@@ -87,7 +87,7 @@ function parseZoneNumber(zone: string | undefined): number | null {
   return parseZoneSpan(zone)?.max ?? null;
 }
 
-const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
+export const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
   E: 2, M: 3, T: 4, I: 5, R: 6,
 };
 
