@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-11-29
+
 ### Added
 - Seven catalogue sessions that plans were missing: an easy long run for intermediates (`LR-017`) and for advanced runners (`LR-020`), a long run with a steady finish for beginners (`LR-018`), a long run with two steady blocks for intermediates (`LR-019`), a plain easy run for intermediates (`END-023`) and advanced runners (`END-024`), and a pre-race pace reminder for beginners (`RP-023`)
 - A ready-made First Half Marathon plan (`semi-debutant`): beginner, 14 weeks, four runs a week. The half-marathon one is renamed Intermediate Half Marathon
