@@ -2,6 +2,108 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.3.2",
+    date: "2026-11-29",
+    changes: {
+      added: [
+        {
+          text: "Sept séances qui manquaient aux plans : une sortie longue tranquille pour intermédiaires (`LR-017`) et pour avancés (`LR-020`), une sortie longue avec fin soutenue pour débutants (`LR-018`), une sortie longue à deux blocs soutenus pour intermédiaires (`LR-019`), un footing simple pour intermédiaires (`END-023`) et avancés (`END-024`), et un rappel d'allure d'avant course pour débutants (`RP-023`).",
+          textEn: "Seven sessions plans were missing: an easy long run for intermediates (`LR-017`) and advanced runners (`LR-020`), a long run with a steady finish for beginners (`LR-018`), a long run with two steady blocks for intermediates (`LR-019`), a plain easy run for intermediates (`END-023`) and advanced runners (`END-024`), and a pre-race pace reminder for beginners (`RP-023`).",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Un plan prêt Premier semi-marathon (`semi-debutant`) : débutant, 14 semaines, quatre sorties par semaine. L'ancien plan semi devient Semi-marathon intermédiaire.",
+          textEn: "A ready-made First Half Marathon plan (`semi-debutant`): beginner, 14 weeks, four runs a week. The former half-marathon plan becomes Intermediate Half Marathon.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "`scripts/plan-matrix.ts` génère 704 plans (toutes les distances, niveaux, objectifs et nombres de jours) et mesure jours durs, côtes cachées, séances au-dessus du niveau, volume de départ et audit, avant et après un changement. `difficulty.properties.test.ts` tient ces règles sur toute la grille.",
+          textEn: "`scripts/plan-matrix.ts` generates 704 plans (every distance, level, goal and number of days) and measures hard days, hidden hill work, sessions above the level, starting volume and the audit, before and after a change. `difficulty.properties.test.ts` holds those rules on the whole grid.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+      ],
+      changed: [
+        {
+          text: "Une sortie longue avec un bloc à allure marathon ou plus vite compte comme un jour dur. Une semaine en tient un en base, deux en développement et au pic, trois seulement pour un avancé ou un élite qui vise la performance sur cinq jours ou plus. Le plan semi par défaut (intermédiaire, un temps, 4 jours) passe de trois jours durs sur quatre à deux.",
+          textEn: "A long run with a block at marathon pace or faster counts as a hard day. A week holds one in the base, two in build and peak, three only for advanced and elite runners who compete on five days or more. The default half-marathon plan (intermediate, a time, 4 days) goes from three hard days out of four to two.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Plus aucune séance au-dessus du niveau du coureur, sorties longues et footings compris. Sur route, les côtes restent dans les séances de côtes.",
+          textEn: "No session above the runner's level any more, long runs and easy runs included. On road plans, hill work stays in the hill sessions.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les plans ne proposent plus de séances qui demandent une piscine, la chaleur, le mauvais temps, un réveil à jeun, une ceinture cardio, un partenaire ou deux sorties le même jour. Les méthodes nommées (Canova, vitesse critique, NRR) sont réservées aux avancés et élites. Toutes restent dans la bibliothèque.",
+          textEn: "Plans no longer draw sessions that need a pool, heat, bad weather, a fasted morning, a heart-rate strap, a partner or two runs the same day. Named methods (Canova, critical velocity, NRRs) are kept for advanced and elite runners. All stay in the library.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Débutants et intermédiaires refont la même séance clé deux semaines de suite, un peu plus longue la seconde fois.",
+          textEn: "Beginners and intermediates run the same key session two weeks in a row, a little longer the second time.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Sans volume déclaré, un plan part du volume habituel du niveau (15, 30, 55, 85 km). Le parcours de création demande ce que tu cours en ce moment sur l'écran Toi et ta semaine, et ne coche plus de niveau d'office.",
+          textEn: "Without a declared weekly volume, a plan starts from the level's usual volume (15, 30, 55, 85 km). The plan wizard asks what you run these days on the You and your week screen and no longer preselects a level.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Semaine de course : footings plafonnés selon la distance, plus de marche-course, et quelques minutes à l'allure de course quand l'objectif est un temps.",
+          textEn: "Race week: jogs capped by distance, no walk-run, and a few minutes at race pace when the goal is a time.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les plans prêts sont régénérés avec ces règles, et le guide des plans (`/plans/methodology`) les explique.",
+          textEn: "The ready-made plans are regenerated with these rules, and the plan guide (`/plans/methodology`) explains them.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+      ],
+      fixed: [
+        {
+          text: "Un footing pouvait durer plus longtemps que la sortie longue de la semaine. Les footings sont plafonnés à la sortie longue, et la première sortie longue suit le volume de la première semaine.",
+          textEn: "An easy run could last longer than the week's long run. Easy runs are now capped at the long run, and the opening long run follows the opening week's volume.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Un plan semi pouvait proposer comme sortie longue de pic 100 minutes à allure marathon, une séance écrite pour le marathon.",
+          textEn: "A half-marathon plan could draw 100 minutes at marathon pace, a session written for the marathon, as its peak long run.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les plans trail posaient des sprints en côte, des bonds et des descentes techniques sur les jours de footing. Seules les séances faciles y restent ; le plan prêt Trail court en contenait douze.",
+          textEn: "Trail plans put hill sprints, bounding and technical descents on easy days. Only easy sessions stay there now; the ready-made short trail plan held twelve of them.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Le rappel d'allure de la semaine de course comptait comme un footing dans la charge ; il compte désormais à l'allure de course.",
+          textEn: "The race-week pace reminder counted as an easy jog in the load; it now counts at race pace.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "L'accueil et le comparatif annonçaient encore 262 séances, 10 plans et 10 calculateurs : ils disent maintenant 274, 11 et 6, cartes de partage comprises, et un test vérifie ces chiffres contre les données.",
+          textEn: "The home page and the comparison table still said 262 sessions, 10 plans and 10 calculators: they now say 274, 11 and 6, share cards included, and a test checks those counts against the data.",
+          category: "SEO",
+          categoryEn: "SEO",
+        },
+      ],
+    },
+  },
+  {
     version: "1.3.1",
     date: "2026-11-26",
     changes: {

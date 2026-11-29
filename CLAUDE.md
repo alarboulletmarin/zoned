@@ -119,7 +119,7 @@ Chrome) writes one per catalogue session into `public/og/workout/<id>.png`, reus
 same template through its `workout` variant. Both are committed, both are skipped by CI,
 and `build:seo:full` runs them. `generate-route-meta.ts` points a workout route at its
 card only when the PNG exists and falls back to `og-library.png`, so adding a session
-without repainting degrades instead of serving a 404. Those 250 files are in the Workbox
+without repainting degrades instead of serving a 404. Those 257 files are in the Workbox
 `globIgnores`: only crawlers fetch them, so precaching them would put 16MB on every
 install.
 

@@ -2180,7 +2180,8 @@
           "ultra",
           "double-day",
           "cumulative-fatigue",
-          "time-on-feet"
+          "time-on-feet",
+          "situational"
         ],
         "priorityScore": 82
       },
