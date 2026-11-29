@@ -15,7 +15,7 @@ Free running training plans and workouts, explained by the science. No account, 
 
 ## Why Zoned
 
-- **A plan for your race.** 5K to marathon, road or trail. Pick one of 10 ready-made plans or let the generator build one from your date, level and days per week. Drag sessions around, block days off, and the rest of the plan reschedules.
+- **A plan for your race.** 5K to marathon, road or trail. Pick one of 11 ready-made plans or let the generator build one from your date, level and days per week. Drag sessions around, block days off, and the rest of the plan reschedules.
 - **274 sessions, each explained.** 237 running sessions in 12 families, plus cycling, swimming and strength. Every one shows its structure block by block, the time spent in each zone, its method and the published reference behind it (Seiler, Billat, Daniels, Coggan, Bangsbo).
 - **Today, at a glance.** The cockpit shows what to run today and how the week is going: endurance, quality and strength, done against planned.
 - **Your numbers.** VMA from a race time, zones, paces, treadmill, cycling FTP and swimming CSS. One model everywhere, and your numbers carry into every session and plan.

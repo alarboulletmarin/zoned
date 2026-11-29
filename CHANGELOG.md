@@ -27,6 +27,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 - An easy run could last longer than the week's long run (an 86-minute Friday before a 78-minute Sunday): easy runs are now capped at the long run, and the opening long run follows the opening week's volume
 - A half-marathon plan could draw "Sortie longue simulation course", 100 minutes at marathon pace, as its peak long run
+- Trail plans put hill sprints, hill bounding and technical descents on easy days: the easy pool of a trail plan takes in hill and trail sessions, and only the easy ones are kept there now. The ready-made short trail plan held twelve of them. "Double sortie sur la journée" is no longer drawn into plans
+- When the catalogue has nothing at the runner's level or below, the fallback is the nearest level above, not any level
+- The race-week pace reminder was scored as an easy jog: its load now counts at race pace, like every other key session
+- The home page metadata and the comparison table still said 262 sessions, 10 plans and 10 calculators: they now say 274, 11 and 6, and `scripts/site-stats.test.ts` holds every hand-written count to the data
 
 ## [1.3.1] - 2026-11-26
 

@@ -44,8 +44,8 @@ const zonedValues: Record<string, ComparisonValue> = {
   personalizedPlans: { type: "yes" },
   exportFit: { type: "yes" },
   exportPdf: { type: "yes" },
-  library: { type: "text", valueFr: "262 séances", valueEn: "262 workouts" },
-  calculators: { type: "text", valueFr: "10 calculateurs", valueEn: "10 calculators" },
+  library: { type: "text", valueFr: "274 séances", valueEn: "274 workouts" },
+  calculators: { type: "text", valueFr: "6 calculateurs", valueEn: "6 calculators" },
   openSource: { type: "yes" },
 };
 
