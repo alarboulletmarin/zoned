@@ -11,6 +11,7 @@ import type { RaceDistance } from "@/types/plan";
 import type { WeekSlot } from "./weekTemplate";
 import { DISTANCE_TAGS, DISTANCE_PROFILE, type DistanceProfile } from "./constants";
 import { planRandom } from "./rng";
+import { parseZoneSpan } from "@/types";
 
 // ── Category mapping ───────────────────────────────────────────────
 // Maps SessionType to the WorkoutCategory(ies) that contain matching workouts
@@ -67,6 +68,15 @@ const QUALITY_INTENSITIES = new Set(["M", "T", "I", "R"]);
  */
 export function isQualityLongRun(w: Pick<WorkoutTemplate, "mainSetTemplate">): boolean {
   return w.mainSetTemplate.some((b) => !!b.intensityType && QUALITY_INTENSITIES.has(b.intensityType));
+}
+
+/**
+ * Nothing in the main set above easy effort: no pace above easy, no block in
+ * zone 4 or higher. Hill bounding and hill sprints carry no pace, only Z6.
+ */
+export function isEasyTemplate(w: Pick<WorkoutTemplate, "mainSetTemplate">): boolean {
+  return w.mainSetTemplate.every((b) =>
+    (!b.intensityType || b.intensityType === "E") && (parseZoneSpan(b.zone)?.max ?? 0) < 4);
 }
 
 /** The template only makes sense on hills: stated, tagged, or climbing in its blocks */
@@ -310,6 +320,13 @@ function findBestWorkout(
     candidates = soft(candidates, (w) => !w.selectionCriteria.tags.some((t) => RACE_AROUND_TAGS.has(t)));
   }
 
+  // Trail plans widen the easy pool with hill and trail templates (above).
+  // Only the easy ones belong on an easy day: hill sprints and bounding filled
+  // the easy days of a 6-day trail plan around its two key sessions.
+  if (slotType === "easy" || slotType === "recovery") {
+    candidates = soft(candidates, (w) => (w.category !== "hills" && w.category !== "trail") || isEasyTemplate(w));
+  }
+
   if (slotType === "long_run") {
     candidates = soft(candidates, (w) => !isOffDistanceLongRun(w, raceDistance));
     if (options.longRunIntent) {
@@ -401,14 +418,23 @@ function findBestWorkout(
       candidates = fromNeighbourPhase;
     } else if (anyPhaseAtOrBelow.length > 0) {
       candidates = anyPhaseAtOrBelow;
-    } else if (slotType === "key_quality") {
-      // Last resort, a catalogue gap: one level up, and only a template tagged
-      // moderate, i.e. softer than what the runner's own level would prescribe.
-      const softerAbove = candidates.filter(
-        (w) => DIFFICULTY_LEVELS[w.difficulty] === diffLevel + 1
-          && w.selectionCriteria.relativeLoad === "moderate",
-      );
-      if (softerAbove.length > 0) candidates = softerAbove;
+    } else {
+      // Last resort, a catalogue gap. A key session takes one level up, and
+      // only a template tagged moderate, i.e. softer than what the runner's
+      // own level would prescribe. Otherwise the smallest step up the
+      // catalogue allows: keeping every level let a beginner draw elite runs.
+      const softerAbove = slotType === "key_quality"
+        ? candidates.filter(
+          (w) => DIFFICULTY_LEVELS[w.difficulty] === diffLevel + 1
+            && w.selectionCriteria.relativeLoad === "moderate",
+        )
+        : [];
+      if (softerAbove.length > 0) {
+        candidates = softerAbove;
+      } else {
+        const nearest = Math.min(...candidates.map((w) => DIFFICULTY_LEVELS[w.difficulty]));
+        candidates = candidates.filter((w) => DIFFICULTY_LEVELS[w.difficulty] === nearest);
+      }
     }
   }
 

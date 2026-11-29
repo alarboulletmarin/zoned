@@ -141,6 +141,24 @@ describe("difficulty calibration on every profile", () => {
     });
   });
 
+  // Trail plans widen the easy pool with hill and trail templates: hill
+  // sprints and bounding then filled the easy days of a 6-day trail plan.
+  test("an easy day never holds a hill or trail session above easy effort", async () => {
+    const aboveEasy = (t: WorkoutTemplate) => t.mainSetTemplate.some((b) =>
+      (b.intensityType && b.intensityType !== "E")
+      || [...String(b.zone ?? "").matchAll(/Z\s*(\d+)/gi)].some((m) => Number(m[1]) >= 4));
+    await each((c, plan, byId) => {
+      for (const week of plan.weeks) {
+        for (const s of runsOf(week)) {
+          if (s.isKeySession || s.sessionType === "long_run") continue;
+          const t = byId.get(s.workoutId)!;
+          if (t.category !== "hills" && t.category !== "trail") continue;
+          expect(aboveEasy(t), `${c.label} S${week.weekNumber} ${t.id}`).toBe(false);
+        }
+      }
+    });
+  });
+
   test("no long run written for a longer race in a 5K, 10K or half-marathon plan", async () => {
     await each((c, plan, byId) => {
       for (const week of plan.weeks) {

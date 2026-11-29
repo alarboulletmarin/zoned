@@ -1035,7 +1035,7 @@ export const plan5kIntermediaire: PrebuiltPlan = {
           "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
           "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
           "targetDistanceKm": 5.5,
-          "loadScore": 24.5
+          "loadScore": 59.5
         },
         {
           "dayOfWeek": 1,
@@ -1081,7 +1081,7 @@ export const plan5kIntermediaire: PrebuiltPlan = {
       "weekLabel": "Semaine de course",
       "weekLabelEn": "Race week",
       "targetKm": 15,
-      "weeklyLoadScore": 81
+      "weeklyLoadScore": 116
     }
   ],
   "tags": [

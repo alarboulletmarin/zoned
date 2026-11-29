@@ -70,7 +70,6 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
               inputMode="numeric"
               min={0}
               max={300}
-              placeholder="25"
               value={form.currentWeeklyKm}
               aria-describedby={`${uid}-weekly-hint`}
               onChange={(e) => patch({ currentWeeklyKm: e.target.value })}

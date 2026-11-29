@@ -2254,7 +2254,7 @@ export const planMarathon: PrebuiltPlan = {
           "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
           "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
           "targetDistanceKm": 7,
-          "loadScore": 31.5
+          "loadScore": 45
         },
         {
           "dayOfWeek": 1,
@@ -2311,7 +2311,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekLabel": "Semaine de course",
       "weekLabelEn": "Race week",
       "targetKm": 26,
-      "weeklyLoadScore": 133
+      "weeklyLoadScore": 147
     }
   ],
   "tags": [

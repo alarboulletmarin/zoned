@@ -1460,7 +1460,7 @@ export const planSemiMarathon: PrebuiltPlan = {
           "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
           "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
           "targetDistanceKm": 7,
-          "loadScore": 31.5
+          "loadScore": 58.5
         },
         {
           "dayOfWeek": 1,
@@ -1506,7 +1506,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabel": "Semaine de course",
       "weekLabelEn": "Race week",
       "targetKm": 18,
-      "weeklyLoadScore": 88
+      "weeklyLoadScore": 115
     }
   ],
   "tags": [

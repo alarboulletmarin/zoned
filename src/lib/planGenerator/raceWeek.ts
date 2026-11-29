@@ -1,7 +1,8 @@
 import type { RaceDistance, PlanWeek, PlanSession, TrainingGoal } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
 import { DISTANCE_TAGS, OPENER_DAYS_BEFORE_RACE } from "./constants";
-import { computeBlockLoad } from "./paceEngine";
+import { computeBlockLoad, sessionTypeToIntensity } from "./paceEngine";
+import { INTENSITY_TO_ZONE } from "./sessionBuilder";
 
 /** Floor for race-week jogs, shorter than this is not a run, it's a warm-up */
 const RACE_WEEK_MIN_SESSION_MIN = 25;
@@ -181,8 +182,12 @@ export function generateRaceWeek(
     for (const s of sessions) {
       if (s.workoutId === "__race_day__") continue;
       s.targetDistanceKm = Math.round((s.estimatedDurationMin / easyPaceMinKm) * 2) / 2;
-      // Easy jogs carry little load, but not none
-      s.loadScore = Math.round(computeBlockLoad(s.estimatedDurationMin, 2) * 10) / 10;
+      // Easy jogs carry little load, but not none. The pace reminder is
+      // scored like any other key session, at its session type's zone.
+      const zone = s.sessionType === "race_specific"
+        ? INTENSITY_TO_ZONE[sessionTypeToIntensity(s.sessionType, raceDistance)]
+        : 2;
+      s.loadScore = Math.round(computeBlockLoad(s.estimatedDurationMin, zone) * 10) / 10;
     }
   }
 
