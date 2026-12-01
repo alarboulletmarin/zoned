@@ -47,6 +47,10 @@ export function SessionStructure({
   // est lu ensuite. `ready` remonte la bascule : sa pilule se pose, sans glisser.
   const [view, setView] = useState<StructureView>("visual");
   const [ready, setReady] = useState(false);
+  // Le fondu ne joue qu'après un choix, jamais au chargement.
+  const [switched, setSwitched] = useState(false);
+  const stickRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     setView(settings.structureView);
     setReady(true);
@@ -94,7 +98,7 @@ export function SessionStructure({
 
   return (
     <section className="zn-session__structure" aria-labelledby="session-structure">
-      <div className="zn-session__stick">
+      <div className="zn-session__stick" ref={stickRef}>
         <p className="zn-sread">
           <span className="zn-sread__name">{name}</span>
           <span className="zn-sread__info">{info}</span>
@@ -142,6 +146,11 @@ export function SessionStructure({
             onChange={(next) => {
               setView(next);
               setStructureView(next);
+              setSwitched(true);
+              // La liste reprend du haut si elle était déjà sous la barre.
+              const gap = (bodyRef.current?.getBoundingClientRect().top ?? 0) -
+                (stickRef.current?.getBoundingClientRect().bottom ?? 0);
+              if (gap < 0) window.scrollBy(0, gap);
               // La vue Texte ne montre pas de choix : rien ne reste éclairé.
               setStep(null);
               setSeg(null);
@@ -156,6 +165,7 @@ export function SessionStructure({
 
       {children}
 
+      <div ref={bodyRef} key={view} className="zn-session__body" data-switched={switched || undefined}>
       {view === "text" ? (
         <SessionPhrases workout={workout} userZones={userZones} />
       ) : (
@@ -170,6 +180,7 @@ export function SessionStructure({
           }}
         />
       )}
+      </div>
     </section>
   );
 }

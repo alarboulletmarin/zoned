@@ -665,6 +665,15 @@
   gap: var(--sp-6);
 }
 
+/* Changer de vue fond la liste ; le premier rendu ne bouge pas. */
+.zn-session__body {
+  min-inline-size: 0;
+}
+
+.zn-session__body[data-switched] {
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
 /* ── header ───────────────────────────────────────────────────────────── */
 
 /* The one metadata line: code, kind, discipline when not running, ground. */
