@@ -305,6 +305,7 @@ export function PlanViewPage() {
         weekNumber: week,
         volumePercent: weekData?.volumePercent,
         estimatedDurationMin: session.estimatedDurationMin,
+        scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
         scrollY: window.scrollY,
       };

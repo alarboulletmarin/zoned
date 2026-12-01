@@ -124,6 +124,7 @@ import {
   getDistanceUnit,
   getPaceUnit,
 } from "@/lib/units";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { useIsEnglish } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
@@ -386,6 +387,7 @@ export function TodayPage() {
         weekNumber: ref?.weekNumber ?? selected.weekNumber,
         volumePercent: planWeek?.volumePercent,
         estimatedDurationMin: session.estimatedDurationMin,
+        scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
       };
     },
@@ -1496,7 +1498,7 @@ function CockpitSession({
     // Une séance de renforcement n'a pas de corps zoné à résumer : son
     // vocabulaire est celui des exercices, pas celui des phases.
     if (!workout || isStrengthWorkout(workout)) return null;
-    const steps = getWorkoutPhaseSteps(workout, "main");
+    const steps = getWorkoutPhaseSteps(planSessionWorkout(workout, session), "main");
     if (steps.length === 0) return null;
     /* Un corps de séance d'un seul segment continu n'a pas de structure à
        résumer : il rendrait sa propre durée de MODÈLE, 35', juste sous la
@@ -1506,7 +1508,7 @@ function CockpitSession({
     if (steps.length === 1 && steps[0].kind === "segment") return null;
     const summary = summarizeWorkoutSteps(steps, isEn).trim();
     return summary.length > 0 ? summary : null;
-  }, [workout, isEn]);
+  }, [workout, session, isEn]);
 
   const pace = useMemo(() => paceRangeOf(session, isEn, unit), [session, isEn, unit]);
 
@@ -1540,8 +1542,8 @@ function CockpitSession({
     if (isStrengthWorkout(workout)) {
       return [{ seconds: Math.max(1, (session.estimatedDurationMin ?? 0) * 60), zone: 0 as const }];
     }
-    return toZoneBarBlocks(workout);
-  }, [workout, session.estimatedDurationMin]);
+    return toZoneBarBlocks(planSessionWorkout(workout, session));
+  }, [workout, session]);
 
   /* Le micro-label au-dessus du titre. Il dit l'état, et, les jours doubles,
      LE RANG : séance 1 / 2 est la seule chose qui distingue deux blocs de
@@ -1897,8 +1899,8 @@ function RailTab({
     if (isStrengthWorkout(workout)) {
       return [{ seconds: Math.max(1, (session.estimatedDurationMin ?? 0) * 60), zone: 0 as const }];
     }
-    return toZoneBarBlocks(workout);
-  }, [workout, session.estimatedDurationMin]);
+    return toZoneBarBlocks(planSessionWorkout(workout, session));
+  }, [workout, session]);
   const name = workout ? (isEn ? workout.nameEn : workout.name) : sessionDeckLabel(session, isEn);
   const label = [
     t("today:rail.tab", {

@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Session page, opened from a plan: the warm-up, the main set and the cool-down add up to the duration the plan announces. Today's profile, the edit view of the plan, the watch exports and the plan PDF follow the same rule.
 - Plan page: after Keep editing, a second press on the browser's back button asks again instead of dropping the draft, and the page stays on the week being edited.
 
 ## [1.3.2] - 2026-11-29

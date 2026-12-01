@@ -330,14 +330,13 @@ describe("exportPlanToPDF: running sessions", () => {
     ]);
   });
 
-  test("doubling the session duration doubles every continuous block", async () => {
+  test("a longer session stretches the main set, the warm-up keeps its length", async () => {
     const run = running(RUNNING_ID);
     const plan = makePlan([session({ dayOfWeek: 0, workoutId: RUNNING_ID, estimatedDurationMin: 100 })]);
     const { strings } = await runExport(plan, {}, { [RUNNING_ID]: run });
 
-    // Proof that the total is computed from the blocks (5+40+5=50) and used as
-    // the scale denominator, not read from typicalDuration.
-    expect(strings).toContain("10' Z1 › 80' Z2 › 10' Z1");
+    // The blocks make the total (5+90+5), not typicalDuration.
+    expect(strings).toContain("5' Z1 › 90' Z2 › 5' Z1");
     expect(strings).toContain("1h40"); // the duration column
   });
 
