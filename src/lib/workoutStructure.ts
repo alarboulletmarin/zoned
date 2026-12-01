@@ -1,3 +1,5 @@
+import { LANGUAGES, type SupportedLanguage } from "@/i18n/languages";
+import { pickField, pickLocaleValue } from "@/lib/i18n-utils";
 import type {
   Discipline,
   WorkoutBlock,
@@ -159,21 +161,23 @@ export function buildLegacyBlocksFromSteps(steps: WorkoutStep[]): WorkoutBlock[]
   return steps.map(buildLegacyBlockFromStep);
 }
 
-export function summarizeWorkoutSteps(steps: WorkoutStep[], isEnglish = false): string {
-  return formatStepsInline(steps, isEnglish);
+export function summarizeWorkoutSteps(steps: WorkoutStep[], lang: SupportedLanguage = "fr"): string {
+  return formatStepsInline(steps, lang);
 }
 
 function convertLegacyBlockToStep(block: WorkoutBlock): WorkoutStep {
   const effort = buildLegacyEffortSegment(block);
-  const repetitionBetween = buildTextSegment(block.recovery ?? block.rest, "recovery", block.recoveryEn);
-  const setBetween = buildTextSegment(block.restBetweenSets, "recovery", block.restBetweenSetsEn)
+  const repetitionBetween = buildTextSegment(block.recovery ?? block.rest, "recovery", block.recoveryEn, block, block.recovery != null ? "recovery" : "rest");
+  const setBetween = buildTextSegment(block.restBetweenSets, "recovery", block.restBetweenSetsEn, block, "restBetweenSets")
     ?? buildBetweenSetsSegment(block.description, block.descriptionEn);
 
   const hasRepeat = (block.repetitions && block.repetitions > 1) || (block.sets && block.sets > 1);
   if (hasRepeat) {
     effort.description = cleanRepeatDescription(effort.description);
-    if (effort.descriptionEn) {
-      effort.descriptionEn = cleanRepeatDescription(effort.descriptionEn);
+    for (const { suffix } of Object.values(LANGUAGES)) {
+      const record = effort as unknown as Record<string, string>;
+      const key = `description${suffix}`;
+      if (record[key]) record[key] = cleanRepeatDescription(record[key]);
     }
   }
 
@@ -216,7 +220,10 @@ function buildLegacyBlockFromStep(step: WorkoutStep): WorkoutBlock {
   if (step.kind === "segment") {
     return {
       description: step.description,
-      ...(step.descriptionEn ? { descriptionEn: step.descriptionEn } : {}),
+      ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+        const value = (step as unknown as Record<string, unknown>)[`description${suffix}`];
+        return value ? [[`description${suffix}`, value]] : [];
+      })),
       ...(step.durationSec != null ? { durationMin: step.durationSec / 60 } : {}),
       ...(step.distanceM != null ? { distanceM: step.distanceM } : {}),
       ...(step.distanceKm != null ? { distanceKm: step.distanceKm } : {}),
@@ -236,7 +243,7 @@ function buildLegacyBlockFromStep(step: WorkoutStep): WorkoutBlock {
   if (simpleBlock) return simpleBlock;
 
   return {
-    description: formatStepsInline([step], false),
+    description: formatStepsInline([step], "fr"),
     durationMin: getStepsDurationSeconds([step]) / 60,
     ...(findPrimaryZone(step) ? { zone: findPrimaryZone(step) } : {}),
   };
@@ -269,7 +276,10 @@ function buildLegacyEffortSegment(block: WorkoutBlock): WorkoutStepSegment {
   return {
     kind: "segment",
     description: block.description,
-    ...(block.descriptionEn ? { descriptionEn: block.descriptionEn } : {}),
+    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+        const value = (block as unknown as Record<string, unknown>)[`description${suffix}`];
+        return value ? [[`description${suffix}`, value]] : [];
+      })),
     ...(durationSec ? { durationSec } : {}),
     ...(block.distanceM != null ? { distanceM: block.distanceM } : {}),
     ...(block.distanceKm != null ? { distanceKm: block.distanceKm } : {}),
@@ -294,7 +304,7 @@ function buildSimpleRepeatBlock(step: Extract<WorkoutStep, { kind: "repeat" }>):
 
     return {
       description: `${step.count} × (${inner.count} × ${effort.description}${recovery ? ` / ${recovery.description}` : ""})`,
-      ...composeDescriptionEn(effort, recovery, (e, r) => `${step.count} × (${inner.count} × ${e}${r ? ` / ${r}` : ""})`),
+      ...composeDescriptions(effort, recovery, (e, r) => `${step.count} × (${inner.count} × ${e}${r ? ` / ${r}` : ""})`),
       ...(effort.durationSec != null ? { durationMin: effort.durationSec / 60 } : {}),
       repetitions: inner.count,
       sets: step.count,
@@ -311,7 +321,7 @@ function buildSimpleRepeatBlock(step: Extract<WorkoutStep, { kind: "repeat" }>):
     const recovery = pickSingleSegment(step.between ?? []);
     return {
       description: `${step.count} × ${effort.description}${recovery ? ` / ${recovery.description}` : ""}`,
-      ...composeDescriptionEn(effort, recovery, (e, r) => `${step.count} × ${e}${r ? ` / ${r}` : ""}`),
+      ...composeDescriptions(effort, recovery, (e, r) => `${step.count} × ${e}${r ? ` / ${r}` : ""}`),
       ...(effort.durationSec != null ? { durationMin: effort.durationSec / 60 } : {}),
       repetitions: step.count,
       ...(recovery ? { recovery: recovery.description } : {}),
@@ -342,24 +352,28 @@ function effortFields(effort: WorkoutStepSegment): Partial<WorkoutBlock> {
 }
 
 /**
- * Rebuild the English description the same way as the French one, so a repeat
- * block keeps both languages. Omitted entirely when the effort has no English
- * twin: half a translation reads worse than none, and the bilingual rule is
- * enforced on committed data rather than on a derived string.
+ * Rebuild every registered description the same way as the French one.
+ * Omit a translation when the effort has no text in that language.
  */
-function composeDescriptionEn(
+function composeDescriptions(
   effort: WorkoutStepSegment,
   recovery: WorkoutStepSegment | null,
   format: (effort: string, recovery?: string) => string,
 ): Partial<WorkoutBlock> {
-  if (!effort.descriptionEn) return {};
-  return { descriptionEn: format(effort.descriptionEn, recovery?.descriptionEn) };
+  return Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+    const key = `description${suffix}`;
+    const text = (effort as unknown as Record<string, string>)[key];
+    const between = (recovery as unknown as Record<string, string> | null)?.[key];
+    return text ? [[key, format(text, between)]] : [];
+  }));
 }
 
 function buildTextSegment(
   text: string | undefined,
   role: WorkoutStepRole,
   textEn?: string,
+  source?: object,
+  field = "description",
 ): WorkoutStepSegment | null {
   if (!text) return null;
 
@@ -371,6 +385,10 @@ function buildTextSegment(
     kind: "segment",
     description: text,
     ...(textEn ? { descriptionEn: textEn } : {}),
+    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+      const value = (source as Record<string, unknown> | undefined)?.[`${field}${suffix}`];
+      return value != null ? [[`description${suffix}`, value]] : [];
+    })),
     ...(durationSec ? { durationSec } : {}),
     ...(distanceM && !durationSec ? { distanceM } : {}),
     ...(zone ? { zone } : {}),
@@ -442,6 +460,11 @@ function flattenSteps(
         phase,
         description: step.description,
         descriptionEn: step.descriptionEn,
+        ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+          const key = `description${suffix}`;
+          const value = (step as unknown as Record<string, unknown>)[key];
+          return value != null ? [[key, value]] : [];
+        })),
         durationSec,
         zone: step.zone ?? null,
         role: step.role ?? "effort",
@@ -483,16 +506,16 @@ function flattenSteps(
   return segments;
 }
 
-function formatStepsInline(steps: WorkoutStep[], isEnglish: boolean): string {
-  return steps.map((step) => formatStepInline(step, isEnglish)).join(" • ");
+function formatStepsInline(steps: WorkoutStep[], lang: SupportedLanguage): string {
+  return steps.map((step) => formatStepInline(step, lang)).join(" • ");
 }
 
-function formatStepInline(step: WorkoutStep, isEnglish: boolean): string {
-  if (step.kind === "segment") return formatSegmentToken(step, isEnglish);
+function formatStepInline(step: WorkoutStep, lang: SupportedLanguage): string {
+  if (step.kind === "segment") return formatSegmentToken(step, lang);
 
-  const content = formatLoopContent(step.steps, isEnglish);
-  const betweenInline = formatBetweenInline(step.between, isEnglish, false);
-  const betweenRecovery = formatBetweenInline(step.between, isEnglish, true);
+  const content = formatLoopContent(step.steps, lang);
+  const betweenInline = formatBetweenInline(step.between, lang, false);
+  const betweenRecovery = formatBetweenInline(step.between, lang, true);
 
   if (step.unit === "reps") {
     return `${step.count} × ${content}${betweenInline ? `/${betweenInline}` : ""}`;
@@ -502,54 +525,54 @@ function formatStepInline(step: WorkoutStep, isEnglish: boolean): string {
     return `${step.count} × (${content})${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
   }
 
-  return `${step.count} ${isEnglish ? "blocks of" : "blocs de"} ${content}${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
+  return `${step.count} ${pickLocaleValue({ fr: "blocs de", en: "blocks of" }, lang)} ${content}${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
 }
 
-function formatLoopContent(steps: WorkoutStep[], isEnglish: boolean): string {
+function formatLoopContent(steps: WorkoutStep[], lang: SupportedLanguage): string {
   if (steps.length === 1) {
     const [onlyStep] = steps;
-    if (onlyStep.kind === "segment") return formatSegmentToken(onlyStep, isEnglish);
-    return formatStepInline(onlyStep, isEnglish);
+    if (onlyStep.kind === "segment") return formatSegmentToken(onlyStep, lang);
+    return formatStepInline(onlyStep, lang);
   }
 
-  return `(${steps.map((step) => formatStepInline(step, isEnglish)).join(" + ")})`;
+  return `(${steps.map((step) => formatStepInline(step, lang)).join(" + ")})`;
 }
 
 function formatBetweenInline(
   steps: WorkoutStep[] | undefined,
-  isEnglish: boolean,
+  lang: SupportedLanguage,
   includeRecoveryWord: boolean,
 ): string {
   if (!steps || steps.length === 0) return "";
 
   if (steps.length === 1 && steps[0]?.kind === "segment") {
-    return formatRecoveryToken(steps[0], isEnglish, includeRecoveryWord);
+    return formatRecoveryToken(steps[0], lang, includeRecoveryWord);
   }
 
-  const content = steps.map((step) => formatStepInline(step, isEnglish)).join(" + ");
-  return includeRecoveryWord ? `${content} ${isEnglish ? "recovery" : "récup"}` : content;
+  const content = steps.map((step) => formatStepInline(step, lang)).join(" + ");
+  return includeRecoveryWord ? `${content} ${pickLocaleValue({ fr: "récup", en: "recovery" }, lang)}` : content;
 }
 
 function formatRecoveryToken(
   segment: WorkoutStepSegment,
-  isEnglish: boolean,
+  lang: SupportedLanguage,
   includeRecoveryWord: boolean,
 ): string {
-  const base = formatSegmentToken(segment, isEnglish);
+  const base = formatSegmentToken(segment, lang);
   const zoneNumbers = extractZoneNumbers(segment.zone);
   const zoneSuffix = zoneNumbers.length > 0 && !(zoneNumbers.length === 1 && zoneNumbers[0] === 1)
     ? ` ${segment.zone}`
     : "";
-  const recoveryWord = includeRecoveryWord ? ` ${isEnglish ? "recovery" : "récup"}` : "";
+  const recoveryWord = includeRecoveryWord ? ` ${pickLocaleValue({ fr: "récup", en: "recovery" }, lang)}` : "";
 
   return `${base}${recoveryWord}${zoneSuffix}`;
 }
 
-function formatSegmentToken(segment: WorkoutStepSegment, isEnglish: boolean): string {
+function formatSegmentToken(segment: WorkoutStepSegment, lang: SupportedLanguage): string {
   if (segment.distanceM != null) return `${segment.distanceM}m`;
   if (segment.distanceKm != null) return `${segment.distanceKm}km`;
   if (segment.durationSec != null) return formatDurationToken(segment.durationSec);
-  return isEnglish && segment.descriptionEn ? segment.descriptionEn : segment.description;
+  return (pickField(segment, "description", lang) as string) || segment.description;
 }
 
 function formatDurationToken(durationSec: number): string {

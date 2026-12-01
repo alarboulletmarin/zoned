@@ -1,3 +1,4 @@
+import { LANGUAGES, fallbackChain, type SupportedLanguage } from "@/i18n/languages";
 /**
  * The house style, for every PDF the app prints.
  *
@@ -18,7 +19,7 @@
 import type { Content, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
 import logoSvg from "@/assets/logo.svg?raw";
 import i18n from "@/i18n";
-import { formatDateMedium, pickLang } from "@/lib/i18n-utils";
+import { formatDateMedium, getLanguage, formatDecimal, pickField } from "@/lib/i18n-utils";
 import { ZONE_HEX_LIGHT } from "@/lib/zoneColors";
 import type { WorkoutBlock, WorkoutTemplate, ZoneNumber } from "@/types";
 import type { StrengthBlock, StrengthWorkoutTemplate } from "@/types/strength";
@@ -50,10 +51,6 @@ export function zoneInk(zone: number | null | undefined): string {
   return zone ? ZONE_HEX_LIGHT[zone as ZoneNumber] : INK_PALE;
 }
 
-export function isEn(): boolean {
-  return i18n.language?.startsWith("en") ?? false;
-}
-
 /** 1h05, 45min. */
 export function formatDuration(min: number): string {
   if (min >= 60) {
@@ -67,7 +64,7 @@ export function formatDuration(min: number): string {
 /** Hours with one decimal, comma in French: 6,1. */
 export function formatHours(hours: number): string {
   const s = hours.toFixed(1);
-  return isEn() ? s : s.replace(".", ",");
+  return formatDecimal(s);
 }
 
 // ── The fonts ────────────────────────────────────────────────────────
@@ -199,7 +196,7 @@ function phaseLabel(phase: "warmup" | "mainSet" | "cooldown"): string {
   return i18n.t(`common:export.planPdf.${phase}`);
 }
 
-export function createHouse(fonts: HouseFonts): House {
+export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLanguage()): House {
   const mono = (text: string, extra: Node = {}): Node => ({
     text,
     font: fonts.mono,
@@ -270,7 +267,7 @@ export function createHouse(fonts: HouseFonts): House {
         }
         rows.push([
           mono(i === 0 ? phase : "", { fontSize: 7 }) as TableCell,
-          { text: pickLang(block, "description"), fontSize: 8.5, color: INK },
+          { text: (pickField(block, "description", lang) as string), fontSize: 8.5, color: INK },
           mono(block.durationMin ? formatDuration(block.durationMin) : "", { alignment: "right", color: INK }) as TableCell,
           mono(block.zone ?? "", { bold: true, alignment: "center", color: INK }) as TableCell,
           mono(reps, { alignment: "right", color: INK }) as TableCell,
@@ -278,11 +275,11 @@ export function createHouse(fonts: HouseFonts): House {
       });
     }
 
-    const tips = isEn() ? template.coachingTipsEn : template.coachingTips;
+    const tips = (pickField(template, "coachingTips", lang) as string[] | undefined) ?? [];
     return {
       unbreakable: true,
       stack: [
-        ...(opts.bare ? [] : [entryTitle(pickLang(template, "name"), opts.facts)]),
+        ...(opts.bare ? [] : [entryTitle((pickField(template, "name", lang) as string), opts.facts)]),
         ...(rows.length
           ? [
               {
@@ -323,9 +320,9 @@ export function createHouse(fonts: HouseFonts): House {
     const rows: TableCell[][] = [];
     for (const { phase, blocks } of sections) {
       blocks.forEach((block, i) => {
-        const exName = isEn()
-          ? exerciseNames[`${block.exerciseId}__en`] || exerciseNames[block.exerciseId] || block.exerciseId
-          : exerciseNames[block.exerciseId] || block.exerciseId;
+        const exName = fallbackChain(lang).map((code) =>
+          exerciseNames[LANGUAGES[code].suffix ? `${block.exerciseId}__${code}` : block.exerciseId],
+        ).find(Boolean) || block.exerciseId;
         rows.push([
           mono(i === 0 ? phase : "", { fontSize: 7 }) as TableCell,
           { text: exName, fontSize: 8.5, color: INK },
@@ -337,11 +334,11 @@ export function createHouse(fonts: HouseFonts): House {
     }
 
     const p = (k: string) => i18n.t(`common:export.planPdf.${k}`);
-    const tips = isEn() ? template.coachingTipsEn : template.coachingTips;
+    const tips = (pickField(template, "coachingTips", lang) as string[] | undefined) ?? [];
     return {
       unbreakable: true,
       stack: [
-        ...(opts.bare ? [] : [entryTitle(pickLang(template, "name"), opts.facts)]),
+        ...(opts.bare ? [] : [entryTitle((pickField(template, "name", lang) as string), opts.facts)]),
         ...(rows.length
           ? [
               {

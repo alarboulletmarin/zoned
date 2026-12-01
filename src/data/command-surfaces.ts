@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 // src/data/command-surfaces.ts
 // Static registry of navigable product surfaces (tools, guides, pages) surfaced
 // in the Command Palette. Each entry is a directly-navigable destination, no
@@ -458,7 +459,7 @@ export function searchSurfaces(query: string): CommandSurface[] {
   if (!q) return [];
   return COMMAND_SURFACES.filter((s) => {
     const haystack = normalizeSearch(
-      [s.title, s.titleEn, s.subtitle, s.subtitleEn, ...s.keywords].join(" "),
+      [s.title, s.titleEn, s.subtitle, s.subtitleEn, ...s.keywords, ...extraLanguages(s, "title"), ...extraLanguages(s, "subtitle"), ...extraLanguages(s, "keywords")].join(" "),
     );
     return haystack.includes(q);
   });

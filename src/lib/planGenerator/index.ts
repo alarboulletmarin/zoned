@@ -1,3 +1,4 @@
+import { LANGUAGES } from "@/i18n/languages";
 /**
  * Plan Generator, Main orchestrator
  *
@@ -80,12 +81,12 @@ function calculateTotalWeeks(startDate: string, raceDate: string): number {
  */
 function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: string } {
   const distMeta = RACE_DISTANCE_META[config.raceDistance];
-  const dateStr = new Date(config.raceDate).toLocaleDateString("fr-FR", {
+  const dateStr = new Date(config.raceDate).toLocaleDateString(LANGUAGES.fr.dateLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
-  const dateStrEn = new Date(config.raceDate).toLocaleDateString("en-GB", {
+  const dateStrEn = new Date(config.raceDate).toLocaleDateString(LANGUAGES.en.dateLocale, {
     month: "long",
     day: "numeric",
     year: "numeric",

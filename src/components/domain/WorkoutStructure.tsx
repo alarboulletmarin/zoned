@@ -18,7 +18,7 @@ import type { WorkoutTemplate, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegmen
 import { getWorkoutDiscipline, parseZoneSpan } from "@/types";
 import { formatPace } from "@/lib/zones";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { useIsEnglish, usePickLang, usePickLangArray } from "@/lib/i18n-utils";
+import { useIsEnglish, usePickLang, usePickLangArray, getLanguage } from "@/lib/i18n-utils";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatDurationMinutes, transformSessionBlocks } from "@/components/visualization/transforms";
 import { ZoneBar, type ZoneBarBlock } from "@/components/visualization/ZoneBar";
@@ -93,19 +93,19 @@ export function WorkoutStructure({ workout, userZones, className, exportable }: 
       key: "warmup" as const,
       label: t("structure.warmup"),
       steps: getWorkoutPhaseSteps(workout, "warmup"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "warmup"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "warmup"), getLanguage()),
     },
     {
       key: "main" as const,
       label: t("structure.main"),
       steps: getWorkoutPhaseSteps(workout, "main"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "main"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "main"), getLanguage()),
     },
     {
       key: "cooldown" as const,
       label: t("structure.cooldown"),
       steps: getWorkoutPhaseSteps(workout, "cooldown"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "cooldown"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "cooldown"), getLanguage()),
     },
   ].filter((phase) => phase.steps.length > 0);
 
@@ -304,12 +304,12 @@ function shouldShowPhaseSummary(steps: WorkoutStep[]): boolean {
 
 function getRecoveryChipLabel(
   step: WorkoutStepRepeat,
-  isEnglish: boolean,
+  _isEnglish: boolean,
   t: StepItemProps["t"],
 ): string | null {
   if (!step.between || step.between.length === 0) return null;
 
-  const value = summarizeWorkoutSteps(step.between, isEnglish);
+  const value = summarizeWorkoutSteps(step.between, getLanguage());
   if (step.unit === "sets") return t("structure.chips.seriesRecovery", { value });
   if (step.unit === "blocks") return t("structure.chips.blocksRecovery", { value });
   return null;

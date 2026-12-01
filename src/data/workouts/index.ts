@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 import type {
   AnyWorkoutTemplate,
   WorkoutTemplate,
@@ -266,7 +267,8 @@ export async function searchWorkouts(
       normalizeSearch(w.name).includes(lowerQuery) ||
       normalizeSearch(w.nameEn).includes(lowerQuery) ||
       normalizeSearch(w.description).includes(lowerQuery) ||
-      normalizeSearch(w.descriptionEn).includes(lowerQuery)
+      normalizeSearch(w.descriptionEn).includes(lowerQuery) ||
+      [...extraLanguages(w, "name"), ...extraLanguages(w, "description")].some((text) => normalizeSearch(text).includes(lowerQuery))
   );
 }
 

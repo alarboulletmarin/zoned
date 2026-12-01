@@ -1,3 +1,4 @@
+import { LANGUAGE_CODES } from "@/i18n/languages";
 /**
  * The training plan as a PDF, in the house style.
  *
@@ -24,7 +25,7 @@ import { computePlanStats, computeWeekKm, computeWeekDuration } from "@/lib/plan
 import { calculatePaceZones, formatPace } from "@/lib/zones";
 import { getExerciseById } from "@/data/strength";
 import i18n from "@/i18n";
-import { formatDateMedium, pickLang } from "@/lib/i18n-utils";
+import { formatDateMedium, pickLang, getLanguage, pickLocaleValue, extraLanguages, pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
@@ -70,10 +71,6 @@ const DAY_SHORT = {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
-function isEn(): boolean {
-  return i18n.language?.startsWith("en") ?? false;
-}
-
 function t(key: string, opts?: Record<string, unknown>): string {
   return i18n.t(`common:export.planPdf.${key}`, opts);
 }
@@ -96,7 +93,7 @@ function paceStr(p: number): string {
 
 /** Day abbreviation from dayOfWeek (0=Mon...6=Sun) */
 function dayLabel(dayOfWeek: number): string {
-  const days = isEn() ? DAY_SHORT.en : DAY_SHORT.fr;
+  const days = DAY_SHORT[pickLocaleValue({ fr: "fr", en: "en" }, getLanguage()) as keyof typeof DAY_SHORT];
   return days[dayOfWeek] ?? "?";
 }
 
@@ -104,10 +101,10 @@ function dayLabel(dayOfWeek: number): string {
 export function typeLabel(sessionType: string, template: AnyWorkoutTemplate | undefined): string {
   if (template && isStrengthWorkout(template)) {
     const label = STRENGTH_CAT_LABELS[template.category];
-    return label ? (isEn() ? label.en : label.fr) : (isEn() ? "Strength" : "Renfo");
+    return label ? (pickLocaleValue(label, getLanguage())) : (pickLocaleValue({ fr: "Renfo", en: "Strength" }, getLanguage()));
   }
   const label = SESSION_TYPE_LABELS_SHORT[sessionType];
-  return label ? (isEn() ? label.en : label.fr) : sessionType;
+  return label ? (pickLocaleValue(label, getLanguage())) : sessionType;
 }
 
 // ── Compact summary builders ───────────────────────────────────────
@@ -253,6 +250,9 @@ export async function resolveExerciseNames(
         names[id] = ex.name;
         // also store english name with suffix
         names[`${id}__en`] = ex.nameEn;
+        for (const code of LANGUAGE_CODES) {
+          names[`${id}__${code}`] = (pickField(ex, "name", code) as string) || ex.name;
+        }
       }
     }),
   );
@@ -286,8 +286,8 @@ export async function exportPlanToPDF(
 
     const raceMeta = plan.config.raceDistance ? RACE_DISTANCE_META[plan.config.raceDistance] : null;
     const isFreePlan = plan.config.planMode === "free";
-    const planName = isFreePlan ? plan.config.planName || plan.name : isEn() ? plan.nameEn : plan.name;
-    const kicker = raceMeta ? (isEn() ? raceMeta.labelEn : raceMeta.label) : t("freePlan");
+    const planName = isFreePlan ? plan.config.planName || plan.name : pickLang(plan, "name");
+    const kicker = raceMeta ? (pickLang(raceMeta, "label")) : t("freePlan");
     const content: Content[] = [];
 
     // ── Page one: the plan ─────────────────────────────────────────
@@ -295,7 +295,7 @@ export async function exportPlanToPDF(
     const totalHours = Math.round(stats.totalDurationMin / 60);
 
     const factsA = [
-      raceMeta ? (isEn() ? raceMeta.labelEn : raceMeta.label) : null,
+      raceMeta ? (pickLang(raceMeta, "label")) : null,
       `${plan.totalWeeks} ${t("weeks")}`,
       `${plan.config.daysPerWeek} ${t("sessionsPerWeek").toLowerCase()}`,
       `${t("start")} ${formatDateMedium(plan.config.createdAt)}`,
@@ -383,9 +383,9 @@ export async function exportPlanToPDF(
         plan.phases.map((phaseRange) => {
           const meta = PHASE_META[phaseRange.phase];
           return [
-            { text: isEn() ? meta.labelEn : meta.label, bold: true, fontSize: 9, color: INK },
+            { text: pickLang(meta, "label"), bold: true, fontSize: 9, color: INK },
             h.mono(`S${phaseRange.startWeek}-S${phaseRange.endWeek}`, { color: INK }) as TableCell,
-            { text: isEn() ? meta.descriptionEn : meta.description, fontSize: 9, color: INK_2 },
+            { text: pickLang(meta, "description"), fontSize: 9, color: INK_2 },
           ];
         }),
       ),
@@ -407,10 +407,10 @@ export async function exportPlanToPDF(
         if (week.weekNumber > 1) {
           content.push(
             {
-              ...h.kicker(isEn() ? phaseMeta.labelEn : phaseMeta.label),
+              ...h.kicker(pickLang(phaseMeta, "label")),
               pageBreak: "before",
             } as unknown as Content,
-            { text: isEn() ? phaseMeta.descriptionEn : phaseMeta.description, fontSize: 9, color: INK_2, margin: [0, 3, 0, 0] },
+            { text: pickLang(phaseMeta, "description"), fontSize: 9, color: INK_2, margin: [0, 3, 0, 0] },
             h.rule(0.75, INK, [0, 8, 0, 14]),
           );
           accumulatedRows = 0;
@@ -419,15 +419,13 @@ export async function exportPlanToPDF(
 
       const weekDuration = computeWeekDuration(week);
       const weekKm = Math.round(computeWeekKm(week));
-      const weekLabel = isEn()
-        ? week.weekLabelEn || `Week ${week.weekNumber}`
-        : week.weekLabel || `Semaine ${week.weekNumber}`;
+      const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}` }, getLanguage());
       const actualKm = week.targetKm ?? weekKm;
       const longRunInfo = week.targetLongRunKm ? ` · SL ${week.targetLongRunKm} km` : "";
 
       const weekSessionCount = week.sessions.length;
       const estimatedNoteRows = week.sessions.filter(
-        (s) => s.isKeySession && (s.notes || s.notesEn || s.paceNotes?.length),
+        (s) => s.isKeySession && (s.notes || s.notesEn || s.paceNotes?.length || extraLanguages(s, "notes").some(Boolean)),
       ).length;
       const weekRows = weekSessionCount + estimatedNoteRows + 2;
       const needsBreak = !isPhaseTransition && accumulatedRows > 0 && accumulatedRows + weekRows > PAGE_ROW_LIMIT;
@@ -435,7 +433,7 @@ export async function exportPlanToPDF(
       content.push({
         columns: [
           h.kicker(
-            `${weekLabel} · ${isEn() ? phaseMeta.labelEn : phaseMeta.label} · ${formatDuration(weekDuration)} · ~${actualKm} km${longRunInfo}`,
+            `${weekLabel} · ${pickLang(phaseMeta, "label")} · ${formatDuration(weekDuration)} · ~${actualKm} km${longRunInfo}`,
           ) as unknown as Content,
           h.mono(week.isRecoveryWeek ? t("recovery").toUpperCase() : "", { alignment: "right" }) as unknown as Content,
         ],
@@ -511,12 +509,12 @@ export async function exportPlanToPDF(
         ]);
 
         if (session.isKeySession) {
-          const notes = isEn() ? session.notesEn : session.notes;
+          const notes = pickLang(session, "notes");
           if (notes) {
             paceNoteRows.push({ afterIndex: rows.length - 1, text: notes });
           } else if (session.paceNotes?.length) {
             const paceText = session.paceNotes
-              .map((pn) => `${isEn() ? pn.descriptionEn : pn.description}: ${formatPace(pn.paceMinKm)} - ${formatPace(pn.paceMaxKm)}`)
+              .map((pn) => `${pickLang(pn, "description")}: ${formatPace(pn.paceMinKm)} - ${formatPace(pn.paceMaxKm)}`)
               .join(" | ");
             paceNoteRows.push({ afterIndex: rows.length - 1, text: paceText });
           }

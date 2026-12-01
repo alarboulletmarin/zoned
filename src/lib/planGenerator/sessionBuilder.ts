@@ -1,3 +1,4 @@
+import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * Session Builder, Workout selection + scaling + pace annotation
  *
@@ -128,7 +129,7 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): Tr
       const fallback = sessionTypeToIntensity(session.sessionType, plan.config.raceDistance);
       const rewrite = (notes: string | undefined, language: "fr" | "en") => {
         const lines = notes?.split("\n").filter(Boolean) ?? [];
-        const colon = language === "fr" ? " : " : ": ";
+        const colon = pickLocaleValue({ fr: " : ", en: ": " }, language);
         const identified = (Object.keys(INTENSITY_LABELS) as DanielsIntensity[]).find((key) => {
           const prefix = INTENSITY_LABELS[key][language] + colon;
           const line = lines[0];
@@ -515,7 +516,7 @@ function estimateSingleBlockEffort(
  * Parse rep duration from block description (e.g., "20s VMA / 20s récup" → 0.33min)
  */
 function parseRepDuration(block: WorkoutBlock): number {
-  const desc = (block.description || "") + " " + (block.descriptionEn || "");
+  const desc = [(block.description || ""), (block.descriptionEn || ""), ...extraLanguages(block, "description")].join(" ");
 
   // Match patterns like "20s", "30s", "45s", "1min", "2min", "3min"
   const secMatch = desc.match(/(\d+)\s*s(?:ec)?\s+(?:VMA|VO2|vite|fast|effort|sprint)/i);

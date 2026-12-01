@@ -125,7 +125,7 @@ import {
   getPaceUnit,
 } from "@/lib/units";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useIsEnglish, getLanguage } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
@@ -382,7 +382,7 @@ export function TodayPage() {
       return {
         from: "plan" as const,
         planId: source?.plan.id,
-        planName: source ? sourceName(source, isEn) : "",
+        planName: source ? sourceName(source, getLanguage()) : "",
         weekNumber: ref?.weekNumber ?? selected.weekNumber,
         volumePercent: planWeek?.volumePercent,
         estimatedDurationMin: session.estimatedDurationMin,
@@ -535,7 +535,7 @@ export function TodayPage() {
       const sources = conflict.planIds
         .map((id) => focus.sources.find((s) => s.plan.id === id))
         .filter((s): s is NonNullable<typeof s> => s != null)
-        .map((s) => sourceName(s, isEn))
+        .map((s) => sourceName(s, getLanguage()))
         .join(" · ");
       return t("today:conflicts.line", {
         day: day.charAt(0).toUpperCase() + day.slice(1),
@@ -883,7 +883,7 @@ export function TodayPage() {
       addTargets.push({
         planId: source.plan.id,
         weekNumber: position.weekNumber,
-        name: sourceName(source, isEn),
+        name: sourceName(source, getLanguage()),
       });
     }
     const dayActivities = activitiesOn(activities, iso);
@@ -1011,7 +1011,7 @@ export function TodayPage() {
           {focus.active.slice(1).map((source) => (
             <Link key={source.plan.id} to={sourceHref(source)} className="zn-cockpit__plan">
               <span className="zn-kicker zn-kicker--xs">{t("today:resume.alsoLabel")}</span>
-              <span className="zn-cockpit__plan-name">{sourceName(source, isEn)}</span>
+              <span className="zn-cockpit__plan-name">{sourceName(source, getLanguage())}</span>
             </Link>
           ))}
           {conflictLines.map((line) => (
@@ -1504,7 +1504,7 @@ function CockpitSession({
        contredisent valent moins que pas de nombre du tout ; l'allure en
        dessous suffit à dire comment courir une sortie continue. */
     if (steps.length === 1 && steps[0].kind === "segment") return null;
-    const summary = summarizeWorkoutSteps(steps, isEn).trim();
+    const summary = summarizeWorkoutSteps(steps, getLanguage()).trim();
     return summary.length > 0 ? summary : null;
   }, [workout, isEn]);
 

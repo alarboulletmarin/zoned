@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 import type {
   StrengthCategory,
   StrengthExercise,
@@ -153,7 +154,8 @@ export async function searchStrengthSessions(
       normalizeSearch(s.name).includes(q) ||
       normalizeSearch(s.nameEn).includes(q) ||
       normalizeSearch(s.description).includes(q) ||
-      normalizeSearch(s.descriptionEn).includes(q)
+      normalizeSearch(s.descriptionEn).includes(q) ||
+      [...extraLanguages(s, "name"), ...extraLanguages(s, "description")].some((text) => normalizeSearch(text).includes(q))
   );
 }
 

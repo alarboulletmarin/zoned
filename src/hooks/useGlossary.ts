@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 import { useState, useEffect, useMemo } from "react";
 import type {
   GlossaryTerm,
@@ -160,6 +161,10 @@ export function useGlossarySearch(query: string): UseGlossaryResult {
         term.shortDefinition,
         term.shortDefinitionEn,
         ...(term.keywords ?? []),
+        ...extraLanguages(term, "term"),
+        ...extraLanguages(term, "shortDefinition"),
+        ...extraLanguages(term, "acronym"),
+        ...extraLanguages(term, "keywords"),
       ]
         .filter(Boolean)
         .join(" ")

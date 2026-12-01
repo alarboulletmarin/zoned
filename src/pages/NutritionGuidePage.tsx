@@ -29,7 +29,7 @@ import {
   calculateFueling,
 } from "@/data/guides/nutrition";
 import type { NutritionBlock } from "@/data/guides/nutrition";
-import { pickLang } from "@/lib/i18n-utils";
+import { pickLang, useLanguage } from "@/lib/i18n-utils";
 import { StepChrono, StepField } from "@/components/calc";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { useSettings } from "@/hooks/useSettings";
@@ -136,8 +136,8 @@ function renderBlock(
 // Fueling Calculator
 // ---------------------------------------------------------------------------
 function FuelingCalculator() {
-  const { t, i18n } = useTranslation(["guides", "simulator"]);
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const { t } = useTranslation(["guides", "simulator"]);
+  const lang = useLanguage();
   const imperial = useSettings().settings.unitSystem === "imperial";
   const { numbers, ready } = useMyNumbers();
   const [params] = useSearchParams();
@@ -187,7 +187,7 @@ function FuelingCalculator() {
           <div className="zn-cluster" role="radiogroup" aria-label={t("simulator:pick.label")}>
             {[...numbers.races.map((r) => ({
               key: r.key,
-              label: `${raceLabel(r, isEn)} · ${t("simulator:pick.daysLeft", { count: r.daysLeft })}`,
+              label: `${raceLabel(r, lang)} · ${t("simulator:pick.daysLeft", { count: r.daysLeft })}`,
             })), { key: "other", label: t("simulator:pick.other") }].map((c) => (
               <button
                 key={c.key}

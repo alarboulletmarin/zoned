@@ -14,6 +14,16 @@ export function useLanguage(): SupportedLanguage {
 export function isEnglish(): boolean { return getLanguage() === "en"; }
 export function useIsEnglish(): boolean { return useLanguage() === "en"; }
 
+/** Extra search values only: retain each index's historical French/English fields. */
+export function extraLanguages(obj: object | null | undefined, field: string, registry: LanguageRegistry = LANGUAGES): string[] {
+  const record = obj as Record<string, unknown> | null | undefined;
+  return Object.entries(registry).flatMap(([code, { suffix }]) => {
+    if (code === "fr" || code === "en") return [];
+    const value = record?.[`${field}${suffix}`];
+    return typeof value === "string" ? [value] : Array.isArray(value) ? value.filter((text): text is string => typeof text === "string") : [];
+  });
+}
+
 /** The registry parameter lets callers exercise optional language data independently. */
 export function pickField(
   obj: object | null | undefined, field: string, lang: string,

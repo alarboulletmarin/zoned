@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { useHeld } from "@/components/ui/native-dialog";
 import { toast } from "@/components/ui/toast";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useIsEnglish, usePickLang, useLanguage } from "@/lib/i18n-utils";
 import { getAllPlans } from "@/lib/planStorage";
 import { loadTodayComposition } from "@/lib/todayComposition";
 import {
@@ -52,6 +52,7 @@ interface AddToSheetProps {
 export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: AddToSheetProps) {
   const { t } = useTranslation(["session", "plan", "today"]);
   const isEn = useIsEnglish();
+  const lang = useLanguage();
   const pick = usePickLang();
   const name = pick(workout, "name");
 
@@ -65,10 +66,10 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
       today,
       plans,
       composition,
-      followed: followedPlans(plans, composition, today, isEn),
+      followed: followedPlans(plans, composition, today, lang),
       templates: savedWeeks(plans),
     };
-  }, [open, isEn]);
+  }, [open, lang]);
 
   // Tenu le temps de la sortie : fermée, la feuille ne relit plus rien.
   const world = useHeld(freshWorld);
@@ -97,7 +98,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
     month: "short",
   });
   const destinationName = (date: Date) => {
-    const destination = destinationForDate(world.plans, world.composition, date, world.today, isEn);
+    const destination = destinationForDate(world.plans, world.composition, date, world.today, lang);
     return destination.kind === "source" ? destination.name : t("session:addTo.freshWeek");
   };
 

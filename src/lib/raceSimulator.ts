@@ -1,3 +1,4 @@
+import { LANGUAGES } from "@/i18n/languages";
 import { calculateFueling } from "@/data/guides/nutrition/calculator";
 import type { FuelingResult } from "@/data/guides/nutrition/calculator";
 import { warmupRoutines } from "@/data/guides/warmup";
@@ -162,6 +163,11 @@ function extractChecklists(): { dayBefore: ChecklistItem[]; raceDay: ChecklistIt
 
     for (const item of block.items) {
       target.push({
+        ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+          const key = `text${suffix}`;
+          const value = (item as unknown as Record<string, unknown>)[key];
+          return value != null ? [[key, value]] : [];
+        })),
         text: item.text,
         textEn: item.textEn,
         checked: false,
@@ -281,6 +287,10 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
       timeline.push({
         time: addMinutesToTime(startTime, Math.round(cp.timeMin)),
         relativeMin: Math.round(cp.timeMin),
+        ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+          const value = (cp as unknown as Record<string, unknown>)[`action${suffix}`];
+          return value != null ? [[`label${suffix}`, value]] : [];
+        })),
         label: cp.action,
         labelEn: cp.actionEn,
         type: "nutrition",

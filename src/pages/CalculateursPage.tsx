@@ -1,3 +1,4 @@
+import { getLanguage } from "@/lib/i18n-utils";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -94,7 +95,7 @@ function useRowAnswers(n: MyNumbers): Record<CalculateurEntry["id"], string> {
       : t("hub.rows.splits"),
     "race-simulator":
       races.length > 0
-        ? races.map((r) => `${raceLabel(r, isEn)} · ${t("hub.daysLeft", { count: r.daysLeft })}`).join(" · ")
+        ? races.map((r) => `${raceLabel(r, getLanguage())} · ${t("hub.daysLeft", { count: r.daysLeft })}`).join(" · ")
         : t("hub.rows.raceSim"),
   };
 }
@@ -238,7 +239,7 @@ export function CalculateursPage() {
                 ink
                 value={
                   <>
-                    {raceLabel(race, isEn)}
+                    {raceLabel(race, getLanguage())}
                     {race.elevationGain ? (
                       <>
                         <br />

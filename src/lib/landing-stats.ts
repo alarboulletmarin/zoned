@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 /**
  * Landing-page statistics, everything shown on the home page is
  * derived from the actual content shipped with the app, not hardcoded.
@@ -114,6 +115,8 @@ function detectSchools(workout: WorkoutTemplate): School[] {
     workout.descriptionEn,
     ...workout.coachingTips,
     ...workout.coachingTipsEn,
+    ...extraLanguages(workout, "name"),
+    ...extraLanguages(workout, "description"),
   ]
     .filter(Boolean)
     .join(" ");

@@ -44,7 +44,7 @@ import { secondsToTimeDigits, hmsParamsToSeconds } from "@/lib/paceFields";
 import { minutesToDurationDigits } from "@/lib/durationFields";
 import { toast } from "@/components/ui/toast";
 import { exportRaceSimToPDF } from "@/lib/export/raceSimPdf";
-import { useIsEnglish, formatDate } from "@/lib/i18n-utils";
+import { useIsEnglish, formatDate, getLanguage } from "@/lib/i18n-utils";
 import { failureReason } from "@/lib/failure";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { minutesToHm } from "@/lib/raceDay";
@@ -210,7 +210,7 @@ export function RaceSimulatorPage() {
 
   const distanceText = (km: number) => (isEn ? getDistanceLabelEn(km) : plan?.distanceLabel ?? `${km} km`);
   const title = race
-    ? raceLabel(race, isEn)
+    ? raceLabel(race, getLanguage())
     : plan
       ? distanceText(plan.distanceKm)
       : t("titleOther");
@@ -235,7 +235,7 @@ export function RaceSimulatorPage() {
 
   const handleSave = useCallback(() => {
     if (!plan || !input) return;
-    const label = `${race ? raceLabel(race, isEn) : distanceText(plan.distanceKm)} - ${formatSplitTime(plan.targetTimeSeconds)}`;
+    const label = `${race ? raceLabel(race, getLanguage()) : distanceText(plan.distanceKm)} - ${formatSplitTime(plan.targetTimeSeconds)}`;
     try {
       saveSimulation({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), label, input });
       setSavedSimulations(getAllSimulations());
@@ -273,7 +273,7 @@ export function RaceSimulatorPage() {
     setExporting(true);
     const toastId = toast.loading(tCommon("export.loading.pdf", tCommon("export.title")));
     try {
-      await exportRaceSimToPDF(plan, isEn);
+      await exportRaceSimToPDF(plan, getLanguage());
       toast.success(tCommon("calculators:raceSimulator.pdfExported"), { id: toastId });
     } catch (err) {
       toast.failure(tCommon("calculators:raceSimulator.exportFailed"), err, { id: toastId });
@@ -440,7 +440,7 @@ export function RaceSimulatorPage() {
                     setChecked({});
                   }}
                 >
-                  <span>{raceLabel(r, isEn)}</span>
+                  <span>{raceLabel(r, getLanguage())}</span>
                   <span className="zn-rs2__chipmeta">{t("pick.daysLeft", { count: r.daysLeft })}</span>
                 </button>
               ))}

@@ -1,3 +1,5 @@
+import { LANGUAGE_CODES } from "@/i18n/languages";
+import { getLanguage, pickField, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * FIT Export - Garmin format
  *
@@ -91,7 +93,11 @@ export async function exportToFIT(workout: WorkoutTemplate): Promise<void> {
     encoder.onMesg(26, {
       sport: FIT_SPORT_RUNNING,
       numValidSteps: segments.length,
-      wktName: (workout.nameEn || workout.name).substring(0, 64), // FIT string limit
+      wktName: pickLocaleValue({
+        ...Object.fromEntries(LANGUAGE_CODES.map((code) => [code, pickField(workout, "name", code) as string])),
+        fr: workout.nameEn || workout.name,
+        en: workout.nameEn || workout.name,
+      }, getLanguage()).substring(0, 64), // FIT string limit
     });
 
     // Write workout steps (message number = 27)

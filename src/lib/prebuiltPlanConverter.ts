@@ -1,3 +1,4 @@
+import { LANGUAGES } from "@/i18n/languages";
 import type { TrainingPlan, PlanConfig } from "@/types/plan";
 import type { PrebuiltPlan } from "@/data/prebuilt-plans/types";
 import { pickLang } from "@/lib/i18n-utils";
@@ -28,6 +29,11 @@ export function convertPrebuiltToPlan(
     weeks: structuredClone(prebuilt.weeks),
     totalWeeks: prebuilt.totalWeeks,
     phases: structuredClone(prebuilt.phases),
+    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+      const key = `name${suffix}`;
+      const value = (prebuilt as unknown as Record<string, unknown>)[key];
+      return value != null ? [[key, value]] : [];
+    })),
     name: prebuilt.name,
     nameEn: prebuilt.nameEn,
   };
