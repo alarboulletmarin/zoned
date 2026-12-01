@@ -87,6 +87,7 @@ import {
 } from "@/lib/cockpitRail";
 import { useTodayComposition } from "@/hooks/useTodayComposition";
 import { TodayComposePanel } from "@/components/domain/TodayComposePanel";
+import { TodayEmpty } from "@/components/domain/TodayEmpty";
 import {
   pushSessionToPlan,
   savePlan,
@@ -848,11 +849,9 @@ export function TodayPage() {
     /* Le titre n'est écrit que pour les journées SANS séance : dès qu'il y
        en a une, c'est la pile qui porte les titres. */
     const headline =
-      dayState === "none"
-        ? t("today:resume.none.line")
-        : dayState === "upcoming"
-          ? t("today:resume.upcoming.line", { count: focus.daysUntilStart })
-          : t("today:resume.rest.line");
+      dayState === "upcoming"
+        ? t("today:resume.upcoming.line", { count: focus.daysUntilStart })
+        : t("today:resume.rest.line");
     /* Un jour de repos dit quand on ressort, dans la semaine du jour. */
     let nextLine: string | null = null;
     if (dayState === "rest" && focus.week.length > 0 && selected.inPlan) {
@@ -871,8 +870,8 @@ export function TodayPage() {
       }
     }
     const emptyCta =
-      !planUrl || dayState === "none"
-        ? { to: "/plan/new", label: t("today:resume.none.cta") }
+      !planUrl
+        ? { to: "/plan/new", label: t("today:empty.plan.cta") }
         : {
             to: focus.weekNumber > 0 ? `${planUrl}?week=${focus.weekNumber}` : planUrl,
             label: t(focus.isWeek ? "today:resume.openWeek" : "today:resume.openPlan"),
@@ -936,6 +935,8 @@ export function TodayPage() {
             );
           })()}
         </div>
+      ) : dayState === "none" ? (
+        <TodayEmpty today={now} />
       ) : (
         <>
           {/* Le titre, sa taille et ce qu'elle demande ne font qu'UNE
@@ -957,14 +958,6 @@ export function TodayPage() {
               {headline}
             </h1>
 
-            {/* Sans plan, le titre dit ce qui manque et cette ligne dit ce
-                que \u00E7a change : ce que l'\u00E9cran deviendra d\u00E8s qu'il y en aura
-                un. Elle pr\u00E9c\u00E8de le bouton, parce qu'on comprend avant
-                d'agir. */}
-            {dayState === "none" && (
-              <p className="zn-body zn-muted zn-measure">{t("today:resume.none.body")}</p>
-            )}
-
             {reserve && <p className="zn-cockpit__size">{"\u00A0"}</p>}
 
             {(reserve || nextLine) && (
@@ -984,20 +977,6 @@ export function TodayPage() {
               </Link>
             </Button>
           </div>
-
-          {/* L'unique alternative, en prose et non en bouton : un état vide
-              qui propose cinq gestes n'en propose aucun. Le tirage garde sa
-              marque de geste (flèche, pas de souligné), c'est le même
-              registre que la rangée des sorties des jours pleins. */}
-          {dayState === "none" && (
-            <p className="zn-cockpit__exits">
-              <span>{t("today:resume.none.hint")}</span>
-              <Link to="/library/draw" className="zn-cockpit__exit" data-role="move">
-                {t("today:resume.none.hintLink")}
-                <ArrowRight />
-              </Link>
-            </p>
-          )}
         </>
       )}
 
@@ -1194,24 +1173,28 @@ export function TodayPage() {
               premier choix, ce que cette page interdit. */}
           <div className="zn-cockpit__date">
             <span className="zn-kicker">{dateLine}</span>
-            <p className="zn-cockpit__date-row" data-hidden={isToday || undefined}>
-              <span className="zn-cockpit__date-gap zn-mono">
-                {dayGap !== 0
-                  ? t(dayGap < 0 ? "today:date.ago" : "today:date.ahead", {
-                      count: Math.abs(dayGap),
-                    })
-                  : "\u00A0"}
-              </span>
-              <button
-                type="button"
-                className="zn-cockpit__back"
-                onClick={() => pickDay(null)}
-                tabIndex={isToday ? -1 : 0}
-                aria-hidden={isToday || undefined}
-              >
-                {t("today:date.back")}
-              </button>
-            </p>
+            {/* Sans plan, il n'y a aucun autre jour à choisir : la ligne ne
+                réserve rien, et l'écran garde sa hauteur pour les choix. */}
+            {focus.state !== "none" && (
+              <p className="zn-cockpit__date-row" data-hidden={isToday || undefined}>
+                <span className="zn-cockpit__date-gap zn-mono">
+                  {dayGap !== 0
+                    ? t(dayGap < 0 ? "today:date.ago" : "today:date.ahead", {
+                        count: Math.abs(dayGap),
+                      })
+                    : "\u00A0"}
+                </span>
+                <button
+                  type="button"
+                  className="zn-cockpit__back"
+                  onClick={() => pickDay(null)}
+                  tabIndex={isToday ? -1 : 0}
+                  aria-hidden={isToday || undefined}
+                >
+                  {t("today:date.back")}
+                </button>
+              </p>
+            )}
           </div>
 
           {/* Dès 900 px, semaine comme mois : l'instrument à gauche, la
@@ -1376,7 +1359,8 @@ export function TodayPage() {
           Elle a maigri d'un quart : elle occupait le tiers bas de l'écran,
           c'est-à-dire la zone du pouce la plus atteignable, dépensée en
           décoration juste sous l'appel primaire. */}
-      {settings.cockpit.art && (
+      {/* Sans plan, les trois cartes portent déjà les dessins. */}
+      {settings.cockpit.art && (isLoading || focus.state !== "none") && (
         <IllustrationSlot
           className="zn-cockpit__art"
           art={DoorToday}

@@ -55,6 +55,14 @@ describe("sanitizeSettings", () => {
     expect(settings.enabledPractices).toEqual(["trail"]);
   });
 
+  test("la vue de la structure : Visuel quand elle est absente ou inconnue", () => {
+    expect(sanitizeSettings({}).structureView).toBe("visual");
+    for (const structureView of ["", "table", 1, null]) {
+      expect(sanitizeSettings({ structureView }).structureView).toBe("visual");
+    }
+    expect(sanitizeSettings({ structureView: "text" }).structureView).toBe("text");
+  });
+
   test("une valeur d'énumération inconnue retombe sur son défaut", () => {
     const settings = sanitizeSettings({
       unitSystem: "furlongs",

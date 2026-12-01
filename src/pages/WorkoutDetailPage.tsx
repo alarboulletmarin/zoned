@@ -39,9 +39,8 @@ import {
 } from "@/components/domain";
 import { CoachingMark, CoachingTips } from "@/components/domain/WorkoutStructure";
 import { AddToSheet } from "@/components/domain/session/AddToSheet";
-import { IntensityBar } from "@/components/domain/session/IntensityBar";
-import { SessionPhaseList } from "@/components/domain/session/SessionPhaseList";
 import { SessionRelated } from "@/components/domain/session/SessionRelated";
+import { SessionStructure } from "@/components/domain/session/SessionStructure";
 import { ZoneSplit } from "@/components/domain/session/ZoneSplit";
 import { ExportMenu } from "@/components/domain/ExportMenu";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
@@ -57,8 +56,6 @@ import { SEOHead } from "@/components/seo";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Section } from "@/components/editorial/Section";
 import {
-  ZoneBar,
-  toZoneBarBlocks,
   transformSessionBlocks,
   formatDurationMinutes,
   MiniElevationProfile,
@@ -71,11 +68,10 @@ import { RelatedContent } from "@/components/domain/RelatedContent";
 import type { UserZonePreferences, ZoneRange } from "@/types";
 import { getWorkoutDiscipline, getPeakZone } from "@/types";
 import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
-import { getWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { IntensityBadge } from "@/components/domain/IntensityBadge";
 import { useIsEnglish, usePickLang, usePickLangArray } from "@/lib/i18n-utils";
-import { estimateDistanceKm, intensitySplit, peakOf } from "@/lib/sessionFacts";
+import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
 import { MuscleGroupBadges } from "@/components/domain/MuscleGroupBadge";
 import { StrengthExerciseList } from "@/components/domain/StrengthExerciseList";
@@ -87,8 +83,6 @@ import {
 } from "@/lib/customWorkoutStorage";
 import { publicWorkoutUrl } from "@/lib/share/workoutShare";
 
-const PHASE_KEYS = ["warmup", "main", "cooldown"] as const;
-
 type BreadcrumbItem = {
   label: string;
   to?: string;
@@ -98,10 +92,6 @@ type BreadcrumbItem = {
 interface Fact {
   label: string;
   value: string;
-  /** The value this one replaced, printed struck through beside it. */
-  was?: string;
-  /** A value that is not a number yet, what is missing to have one. */
-  muted?: boolean;
 }
 
 export function WorkoutDetailPage() {
@@ -116,9 +106,6 @@ export function WorkoutDetailPage() {
   // loading and not-found returns: a hook after an early return is a hook that
   // does not run on every render.
   const isPhone = useMediaQuery("(max-width: 640px)");
-  // From 1024 to 1199px the right column is too narrow for four controls on
-  // one row: Export gives up its word there, as it does in the dock.
-  const isNarrowDesk = useMediaQuery("(min-width: 1024px) and (max-width: 1199px)");
 
   const locationState = location.state as {
     from?: string;
@@ -267,15 +254,6 @@ export function WorkoutDetailPage() {
       ? planDuration
       : baseDuration;
 
-  const profileBlocks = toZoneBarBlocks(workout);
-  const phaseCount = PHASE_KEYS.filter(
-    (key) => getWorkoutPhaseSteps(workout, key).length > 0,
-  ).length;
-  // The template's own minutes, unless a plan scaled them: then the plan's.
-  const split = intensitySplit(
-    workout,
-    hasPlanContext ? duration : sessionData.totalDurationMin,
-  );
   const peak = peakOf(workout);
 
   // Breadcrumb trail
@@ -325,24 +303,29 @@ export function WorkoutDetailPage() {
     trailMetrics.totalElevationLossM > 0 ||
     trailMetrics.dominantTerrain != null;
 
-  // ONE line of metadata, in mono: the code, what the session is, then the
-  // discipline when it is not running (the default goes without saying) and
+  // ONE line of metadata, in mono: the code, what the session is, its level,
+  // then the discipline when it is not running (the default goes without saying) and
   // the ground when the session states one. It replaces five chips in four
   // styles, the zone badge among them, which named the peak as if it were
   // the session's character.
   const metaParts: string[] = [
     workout.id,
     t(`library:metaLine.category.${workout.category}`),
+    t(`library:difficulty.${workout.difficulty}`),
   ];
-  if (workoutDiscipline !== "running") {
-    metaParts.push(t(`library:activityToggle.${workoutDiscipline}`));
-  }
+  // Le téléphone garde le code, le type et la discipline en tête ; le niveau
+  // et le terrain passent dans le repli.
+  const discipline = workoutDiscipline !== "running" ? t(`library:activityToggle.${workoutDiscipline}`) : null;
+  const category = t(`library:metaLine.category.${workout.category}`);
+  // Minuscule en milieu de ligne, sauf pour un sigle (VMA session).
+  const kind = /^\p{Lu}\p{Ll}/u.test(category) ? category.charAt(0).toLocaleLowerCase() + category.slice(1) : category;
+  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(" · ");
+  if (discipline) metaParts.push(discipline);
   if (workout.environment.requiresTrack) metaParts.push(t("library:metaLine.terrain.track"));
   if (workout.environment.requiresHills && !hasTrail) metaParts.push(t("library:metaLine.terrain.hills"));
   if (workout.environment.prefersFlat) metaParts.push(t("library:metaLine.terrain.flat"));
 
-  // The four numbers that decide whether this is today's session. The old
-  // fourth, the target system, repeated the category line and is gone.
+  // The one line of figures: duration, distance, peak.
   const estimatedKm =
     planTargetDistanceKm != null && planTargetDistanceKm > 0
       ? planTargetDistanceKm
@@ -352,38 +335,26 @@ export function WorkoutDetailPage() {
   const kmFormat = new Intl.NumberFormat(isEn ? "en-GB" : "fr-FR", {
     maximumFractionDigits: 1,
   });
-  const facts: Fact[] = [
-    {
-      label: t("session:stats.duration"),
-      value: formatDurationMinutes(duration),
-      was:
-        hasPlanContext && duration < baseDuration - 3
-          ? formatDurationMinutes(baseDuration)
-          : undefined,
-    },
+  const wasDuration =
+    hasPlanContext && duration < baseDuration - 3
+      ? formatDurationMinutes(baseDuration)
+      : null;
+  const figures = [
     estimatedKm != null && estimatedKm > 0
-      ? {
-          label: t("session:stats.distance"),
-          value: t("session:page.distanceEstimate", { km: kmFormat.format(estimatedKm) }),
-        }
-      : {
-          label: t("session:stats.distance"),
-          value: t("session:page.distanceNeedsVma"),
-          muted: true,
-        },
-    {
-      label: t("session:stats.difficulty"),
-      value: t(`library:difficulty.${workout.difficulty}`),
-    },
-    {
-      label: t("session:stats.peak"),
-      value: peak
-        ? peak.seconds > 0
-          ? `Z${peak.zone} · ${formatDurationMinutes(peak.seconds / 60)}`
-          : `Z${peak.zone}`
-        : "-",
-    },
-  ];
+      ? t("session:page.distanceEstimate", { km: kmFormat.format(estimatedKm) })
+      : // A VMA says nothing of a ride or a swim.
+        workoutDiscipline === "running"
+        ? t("session:page.distanceNeedsVma")
+        : null,
+    peak == null
+      ? null
+      : peak.seconds > 0
+        ? t("session:page.peakFor", {
+            zone: peak.zone,
+            duration: formatDurationMinutes(peak.seconds / 60),
+          })
+        : `Z${peak.zone}`,
+  ].filter(Boolean);
 
   // The menu behind the dots: everything that is not the primary action.
   const moreMenu = (
@@ -457,10 +428,17 @@ export function WorkoutDetailPage() {
         </DropdownMenu>
   );
 
+  // Revenir : la page d'avant, ou la rubrique quand on arrive de l'extérieur.
+  const goBack = () => {
+    const parent = breadcrumbs[breadcrumbs.length - 2];
+    if ((window.history.state?.idx ?? 0) > 0 || !parent?.to) navigate(-1);
+    else navigate(parent.to, { state: parent.state });
+  };
+
   // The action cluster, rendered in one of two places: in the page from
   // 641px, docked to the floor of the viewport below (.zn-session__dock).
-  // Ajouter à… is the call, the screen's one vermillon; Export is an outline
-  // button beside it, a glyph alone in the dock.
+  // Ajouter à… is the call, the screen's one vermillon; on a phone the dots
+  // live in the top row, so the dock has room for Export in full.
   const actionCluster = (
     <div className="zn-session__actions">
       <Button
@@ -476,10 +454,9 @@ export function WorkoutDetailPage() {
         workout={workout}
         size="lg"
         variant="outline"
-        iconOnly={isPhone || isNarrowDesk}
       />
       <FavoriteButton workoutId={workout.id} />
-      {moreMenu}
+      {!isPhone && moreMenu}
     </div>
   );
 
@@ -612,15 +589,25 @@ export function WorkoutDetailPage() {
       />
       <div className="zn-session zn-session--run" data-entry-motion={animateEntry || undefined}>
         <SessionTrail breadcrumbs={breadcrumbs} onBack={() => navigate(-1)} />
+        {/* La rangée du téléphone, que session.css montre seule sous 640 px. */}
+        <div className="zn-session__bar">
+          <Button variant="ghost" size="icon" onClick={goBack} aria-label={t("common:pages.workoutDetail.back")}>
+            <ArrowLeft />
+          </Button>
+          <span className="zn-session__bar-meta">{metaShort}</span>
+          {isPhone && moreMenu}
+        </div>
 
-        <div className="zn-session__grid">
-          {/* 1, what the session is */}
+        <div className="zn-session__column">
+          {/* 1, what the session is, and what to do with it */}
           <header className="zn-session__header">
             <p className="zn-session__meta">{metaParts.join(" · ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
             <h1 className="zn-display" style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1>
-            <p className="zn-body zn-body--lead zn-session__lede">
-              <GlossaryLinkedText text={pick(workout, "description")} />
+            <p className="zn-sfacts">
+              <strong>{formatDurationMinutes(duration)}</strong>
+              {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
+              {figures.map((figure) => ` · ${figure}`)}
             </p>
             {workout.sourceWorkoutId && (
               <WorkoutProvenance sourceId={workout.sourceWorkoutId} />
@@ -634,67 +621,26 @@ export function WorkoutDetailPage() {
                 })}
               </p>
             )}
+            {!isPhone && actionCluster}
           </header>
 
-          {/* 2, its numbers, and what to do with it */}
-          <div className="zn-session__summary">
-            <FactStrip facts={facts} variant="grid" />
-            {!isPhone && actionCluster}
-          </div>
-
-          {/* 3, the session itself: intensity, profile, then phase by phase */}
-          <section className="zn-session__structure" aria-labelledby="session-structure">
-            <div className="zn-session__titlerow">
-              <h2 id="session-structure" className="zn-session__h2">
-                {t("session:page.structureTitle")}
-              </h2>
-              <span className="zn-session__kicker">
-                {t("session:page.structureKicker", {
-                  count: phaseCount,
-                  duration: formatDurationMinutes(duration),
-                })}
-              </span>
-            </div>
-
-            <IntensityBar split={split} peakZone={peak?.zone ?? null} />
-
-            <div className="zn-session__profile">
-              {/* Origine : le profil grandit depuis la carte ou le héros. */}
-              <ZoneBar blocks={profileBlocks} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "profile") }} />
-            </div>
-
+          {/* 2, the session itself: profile, then phase by phase */}
+          <SessionStructure
+            key={workout.id}
+            workout={workout}
+            userZones={userZones.length > 0 ? userZones : undefined}
+            duration={duration}
+          >
             <ZonePersonalizationCTA
               className="zn-session__zone-cta"
               current={zonePrefs}
               onSaved={refreshUserZones}
             />
+          </SessionStructure>
 
-            <SessionPhaseList
-              workout={workout}
-              userZones={userZones.length > 0 ? userZones : undefined}
-            />
-          </section>
-
-          {/* 4, where the time goes, then how to spend it */}
-          <aside className="zn-session__aside">
-            <section className="zn-session__distribution" aria-labelledby="session-zones">
-              <h2 id="session-zones" className="zn-session__h2">
-                {t("session:page.distributionTitle")}
-              </h2>
-              <ZoneSplit rows={sessionData.zoneBreakdown} />
-            </section>
-
-            <section className="zn-session__advice" aria-label={t("session:titles.coachingTips")}>
-              <CoachingTips workout={workout} />
-              {tip && (
-                <TipCard tip={tip} variant="banner" className="zn-session__tip" />
-              )}
-            </section>
-          </aside>
-
-          {/* 5, the ground, when the session has one */}
+          {/* 3, the ground, when the session has one */}
           {hasTrail && (
-            <section className="zn-session__wide zn-stack" aria-labelledby="session-trail">
+            <section className="zn-stack" aria-labelledby="session-trail">
               <h2 id="session-trail" className="zn-session__h2">
                 {t("session:titles.trailProfile")}
               </h2>
@@ -722,28 +668,57 @@ export function WorkoutDetailPage() {
             </section>
           )}
 
-          {/* 6, the rest, folded: it stays in the DOM, it just waits its turn */}
-          <div className="zn-session__wide zn-session__folds">
-            <Section collapsible title={t("session:titles.nutritionRecovery")}>
-              <NutritionRecoverySection workout={workout} />
-            </Section>
-            <Section collapsible title={t("session:titles.scienceMode")}>
-              <ScienceSection workout={workout} />
+          {/* 4, everything else, in one fold: closed, but in the DOM */}
+          <div className="zn-session__folds">
+            <Section collapsible title={t("session:page.foldTitle")}>
+              <div className="zn-session__more">
+                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(" · ")}</p>
+                <p className="zn-body zn-session__lede">
+                  <GlossaryLinkedText text={pick(workout, "description")} />
+                </p>
+
+                <section className="zn-session__part" aria-labelledby="session-zones">
+                  <h3 id="session-zones" className="zn-session__h3">
+                    {t("session:page.distributionTitle")}
+                  </h3>
+                  <ZoneSplit rows={sessionData.zoneBreakdown} />
+                </section>
+
+                <section className="zn-session__advice" aria-label={t("session:titles.coachingTips")}>
+                  <CoachingTips workout={workout} />
+                  {tip && (
+                    <TipCard tip={tip} variant="banner" className="zn-session__tip" />
+                  )}
+                </section>
+
+                <section className="zn-session__part" aria-labelledby="session-nutrition">
+                  <h3 id="session-nutrition" className="zn-session__h3">
+                    {t("session:titles.nutritionRecovery")}
+                  </h3>
+                  <NutritionRecoverySection workout={workout} />
+                </section>
+
+                <section className="zn-session__part" aria-labelledby="session-science">
+                  <h3 id="session-science" className="zn-session__h3">
+                    {t("session:titles.scienceMode")}
+                  </h3>
+                  <ScienceSection workout={workout} />
+                </section>
+
+                <section className="zn-session__part" aria-labelledby="session-next">
+                  <h3 id="session-next" className="zn-session__h3">
+                    {t("session:page.relatedTitle")}
+                  </h3>
+                  <SessionRelated workoutId={workout.id} />
+                  <RelatedContent
+                    source={{ type: "workout", id: workout.id }}
+                    showTitle={false}
+                    include={["articles"]}
+                  />
+                </section>
+              </div>
             </Section>
           </div>
-
-          {/* 7, the next tap */}
-          <section className="zn-session__wide zn-session__next" aria-labelledby="session-next">
-            <h2 id="session-next" className="zn-session__h2">
-              {t("session:page.relatedTitle")}
-            </h2>
-            <SessionRelated workoutId={workout.id} />
-            <RelatedContent
-              source={{ type: "workout", id: workout.id }}
-              showTitle={false}
-              include={["articles"]}
-            />
-          </section>
         </div>
 
         <ShareDialog
@@ -823,23 +798,14 @@ function SessionTrail({
   );
 }
 
-/**
- * The facts block: mono label, value. `grid` is the running page's four
- * figures, 2 x 2 on a phone and beside the header on a desktop, 4 x 1 on a
- * tablet; the default is the strength page's strip.
- */
-function FactStrip({ facts, variant }: { facts: Fact[]; variant?: "grid" }) {
+/** The strength page's strip of facts: mono label, value. */
+function FactStrip({ facts }: { facts: Fact[] }) {
   return (
-    <dl className="zn-session__facts" data-variant={variant}>
+    <dl className="zn-session__facts">
       {facts.map((fact) => (
         <div key={fact.label} className="zn-session__fact">
           <dt className="zn-kicker zn-kicker--inline">{fact.label}</dt>
-          <dd className="zn-session__fact-value" data-muted={fact.muted || undefined}>
-            {fact.value}
-            {fact.was && (
-              <span className="zn-session__fact-was">{fact.was}</span>
-            )}
-          </dd>
+          <dd className="zn-session__fact-value">{fact.value}</dd>
         </div>
       ))}
     </dl>

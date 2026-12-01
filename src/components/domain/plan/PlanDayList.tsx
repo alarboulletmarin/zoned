@@ -249,6 +249,7 @@ export function PlanDayList({
         <div className="zn-plansess__card" data-edit={editing || undefined}>
           {editing ? (
             <button
+              key="grip"
               type="button"
               className="zn-plansess__grip"
               aria-label={t("page.edit.grip", { name })}
@@ -270,6 +271,7 @@ export function PlanDayList({
             </button>
           ) : (
             <button
+              key="state"
               type="button"
               className="zn-plansess__state"
               data-status={slot.status}
@@ -435,15 +437,17 @@ export function PlanDayList({
                 )}
                 {day.sessions.map((slot) => card(slot, slot === movable[0], slot === movable.at(-1), slot === dropAfter))}
                 {!editing && day.offPlan.map(offPlanCard)}
-                {editing && edit && (
-                  <button
-                    type="button"
-                    className="zn-planday__add"
-                    onClick={() => edit.onAdd(day.dayOfWeek)}
-                  >
-                    <Plus size={16} />
-                    {t("page.edit.addSession")}
-                  </button>
+                {/* Montée dans les deux modes : elle pousse et se replie au
+                    changement de mode, jamais au chargement. */}
+                {edit && (
+                  <div className="zn-planday__grow">
+                    <div>
+                      <button type="button" className="zn-planday__add" onClick={() => edit.onAdd(day.dayOfWeek)}>
+                        <Plus size={16} />
+                        {t("page.edit.addSession")}
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
             </li>

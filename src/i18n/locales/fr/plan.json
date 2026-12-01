@@ -842,12 +842,8 @@
     },
     "countdown": {
       "days": "J-{{count}}",
-      "race": "avant la course, {{date}}",
       "end": "avant la fin du plan, {{date}}",
-      "raceDay": "Jour de course",
-      "endDay": "Dernier jour du plan",
-      "ended": "Plan terminé le {{date}}",
-      "endDate": "Fin du plan le {{date}}"
+      "endDay": "Dernier jour du plan"
     },
     "week": {
       "title": "Semaine {{n}}",
@@ -858,7 +854,10 @@
       "next": "Semaine suivante",
       "sessions": "Les séances de la semaine {{n}}",
       "today": "Cette semaine",
-      "todayLabel": "Revenir à la semaine en cours, semaine {{n}}"
+      "todayLabel": "Revenir à la semaine en cours, semaine {{n}}",
+      "nav": "Changer de semaine",
+      "open": "{{week}}, {{meta}}, voir toutes les semaines",
+      "now": "{{label}}, semaine en cours"
     },
     "bars": {
       "label": "Les sept jours de la semaine {{n}}",
@@ -925,7 +924,6 @@
     },
     "edit": {
       "title": "Modifier le plan",
-      "loadPrev": "Charger la semaine précédente",
       "addSession": "Ajouter une séance",
       "cancel": "Annuler",
       "save": "Enregistrer",
@@ -953,8 +951,7 @@
       "leaveBody": "Les changements faits dans ce mode seront perdus.",
       "leaveStay": "Continuer à modifier",
       "leaveDiscard": "Quitter sans enregistrer",
-      "dropHere": "Déposer ici",
-      "loadNext": "Charger la semaine suivante"
+      "dropHere": "Déposer ici"
     },
     "change": {
       "title": "Changer de séance",
@@ -1002,10 +999,6 @@
     "validate": {
       "label": "Valider la semaine",
       "count": "{{done}}/{{total}} closes"
-    },
-    "dock": {
-      "label": "Semaine et modification",
-      "week": "Semaine {{n}}, {{dates}}, voir toutes les semaines"
     },
     "ticks": "Repères en minutes"
   },

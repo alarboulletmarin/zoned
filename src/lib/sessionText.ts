@@ -1,0 +1,197 @@
+/**
+ * La structure d'une séance en phrases, la vue Texte de la page de séance.
+ *
+ * Les libellés du catalogue sont libres : la préposition (`de`, `à`) n'est
+ * écrite que devant les mots où elle est sûre, ailleurs la taille et le
+ * libellé sont séparés par deux points.
+ */
+
+import { PHASES, stepSize } from "@/lib/sessionSteps";
+import { stepTarget, zoneCode } from "@/lib/sessionFacts";
+import { parseLeadingDuration, stripLeadingDuration } from "@/lib/stepLabel";
+import { flattenWorkoutSegments, getWorkoutPhaseSteps } from "@/lib/workoutStructure";
+import type {
+  WorkoutPhaseKey,
+  WorkoutRepeatUnit,
+  WorkoutStep,
+  WorkoutStepRepeat,
+  WorkoutStepSegment,
+  WorkoutTemplate,
+  ZoneRange,
+} from "@/types";
+
+type Lang = "fr" | "en";
+
+export interface Sentence {
+  /** Le compte d'une répétition, en gras, devant la suite. */
+  strong?: string;
+  text: string;
+}
+
+export interface PhaseText {
+  key: WorkoutPhaseKey;
+  seconds: number;
+  sentences: Sentence[];
+}
+
+interface Options {
+  lang: Lang;
+  userZones?: readonly ZoneRange[];
+}
+
+const WORDS = {
+  fr: {
+    colon: "\u00a0: ",
+    then: ", puis ",
+    zone: " en ",
+    with: ", avec ",
+    between: { sets: "entre les séries", blocks: "entre les blocs" },
+    direct: /^(à|au|aux|en)\s/iu,
+    at: /^(vma)(?=\s|$)/iu,
+    atWord: "à",
+    of: /^(allure|échauffement|footing|gammes|marche|nage|pédalage|récup|récupération|repos|trot)(?=\s|$)/iu,
+  },
+  en: {
+    colon: ": ",
+    then: ", then ",
+    zone: " in ",
+    with: ", with ",
+    between: { sets: "between sets", blocks: "between blocks" },
+    direct: /^(at|in|on)\s/i,
+    at: /^(vo2max|vma)(?=\s|$)/i,
+    atWord: "at",
+    of: /^((easy|light|slow|recovery) )?(drills|jog|jogging|recovery|rest|running|spinning|swimming|walk|walking)(?=\s|$)/i,
+  },
+};
+
+function plural(count: number, one: string, many: string): string {
+  return `${count}\u00a0${count > 1 ? many : one}`;
+}
+
+function countLabel(count: number, unit: WorkoutRepeatUnit | undefined, lang: Lang): string {
+  if (unit === "sets") return plural(count, lang === "fr" ? "série" : "set", lang === "fr" ? "séries" : "sets");
+  if (unit === "blocks") return plural(count, lang === "fr" ? "bloc" : "block", lang === "fr" ? "blocs" : "blocks");
+  if (lang === "fr") return `${count}\u00a0fois`;
+  return count > 1 ? `${count}\u00a0times` : "once";
+}
+
+function capitalize(text: string, lang: Lang): string {
+  return text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
+}
+
+/** Minuscule en tête, sauf pour un sigle (`VMA`, `Z1`, `CSS`). */
+function uncapitalize(text: string, lang: Lang): string {
+  if (/^\p{Lu}[\p{Lu}\d]/u.test(text)) return text;
+  return text.charAt(0).toLocaleLowerCase(lang) + text.slice(1);
+}
+
+/** Le libellé sans la durée ni la distance que la taille dit déjà. */
+function bareLabel(step: WorkoutStepSegment, lang: Lang): string {
+  const raw = ((lang === "en" && step.descriptionEn) || step.description).trim().replace(/[\s.;,:]+$/, "");
+  const duration = parseLeadingDuration(raw);
+  if (duration && duration.length >= raw.length && duration.seconds === step.durationSec) return "";
+  let label = stripLeadingDuration(raw, step.durationSec);
+  if (!step.durationSec) {
+    const distance = /^(\d+(?:[.,]\d+)?)\s*(km|m)(?=\s|$)/i.exec(label);
+    if (distance) {
+      const value = Number(distance[1].replace(",", "."));
+      const own = distance[2].toLowerCase() === "km" ? step.distanceKm : step.distanceM;
+      if (value === own) label = label.slice(distance[0].length).trim();
+    }
+  }
+  return label;
+}
+
+/** Une étape en une proposition, sans majuscule imposée ni point. */
+function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: boolean): string {
+  const words = WORDS[lang];
+  let size = stepSize(step);
+  if (size && lang === "fr") size = size.replace(".", ",");
+
+  let label = bareLabel(step, lang);
+  const code = zoneCode(step.zone);
+  let zone = code;
+  if (code && /\bZ[1-6]/.test(label)) {
+    const trimmed = label.replace(new RegExp(`\\s*(?:\\b(?:en|in)\\s+)?\\(?\\b${code}\\)?$`, "i"), "");
+    if (trimmed === label) zone = null;
+    else label = trimmed;
+  }
+  label = uncapitalize(label, lang);
+
+  let head: string;
+  if (!size) head = label;
+  else if (!label) head = size;
+  else if (words.direct.test(label)) head = `${size} ${label}`;
+  else if (words.at.test(label)) head = `${size} ${words.atWord} ${label}`;
+  else if (words.of.test(label)) {
+    if (lang === "en") head = `${size} of ${label}`;
+    else head = /^[aeéiou]/i.test(label) ? `${size} d'${label}` : `${size} de ${label}`;
+  } else head = `${size}${words.colon}${label}`;
+
+  if (zone) head = head ? `${head}${words.zone}${zone}` : zone;
+
+  const target = stepTarget(step.zone, userZones, { paces });
+  if (target) {
+    const range = /^(\S+) → (\S+) \/km$/.exec(target);
+    if (range) head += lang === "fr" ? `, de ${range[1]} à ${range[2]} /km` : `, from ${range[1]} to ${range[2]} /km`;
+    else head += `, ${words.atWord} ${target}`;
+  }
+  if (step.elevationGainM != null && step.elevationGainM > 0) head += `, +${step.elevationGainM}\u00a0m D+`;
+  return head;
+}
+
+/** Le compte d'une répétition et ce qu'il répète. `2 séries de 12 fois` d'un seul tenant. */
+function repeatParts(step: WorkoutStepRepeat, options: Options, paces: boolean) {
+  const { lang } = options;
+  const words = WORDS[lang];
+  const only = step.steps.length === 1 ? step.steps[0] : undefined;
+  const merged = step.unit === "sets" && only?.kind === "repeat" && only.unit === "reps" ? only : null;
+  let lead = countLabel(step.count, step.unit, lang);
+  if (merged) {
+    lead +=
+      lang === "fr"
+        ? ` de ${countLabel(merged.count, "reps", lang)}`
+        : ` of ${plural(merged.count, "rep", "reps")}`;
+  }
+  const inner = merged ?? step;
+  const grouped = step.unit === "sets" || step.unit === "blocks";
+  // Entre deux tours : rien à dire quand il n'y a qu'un tour.
+  const reps = merged ? merged : grouped ? null : step;
+  const chain = [...inner.steps, ...(reps && reps.count > 1 ? (reps.between ?? []) : [])];
+  const body = chain.map((child) => inline(child, options, paces)).join(words.then);
+
+  let between: string | null = null;
+  if (grouped && step.count > 1 && step.between?.length) {
+    between = step.between.map((child) => inline(child, options, paces)).join(words.then);
+    const suffix = words.between[step.unit as "sets" | "blocks"];
+    if (!/entre (les )?(séries|blocs)|between (sets|blocks)/i.test(between)) between += ` ${suffix}`;
+  }
+  return { lead, body, between };
+}
+
+/** Une étape à l'intérieur d'une phrase : une répétition imbriquée se met entre parenthèses. */
+function inline(step: WorkoutStep, options: Options, paces: boolean): string {
+  if (step.kind === "segment") return clause(step, options, paces);
+  const { lead, body, between } = repeatParts(step, options, paces);
+  return `${lead} (${body}${between ? `${WORDS[options.lang].with}${between}` : ""})`;
+}
+
+export function sessionText(workout: WorkoutTemplate, options: Options): PhaseText[] {
+  const { lang } = options;
+  const paces = (workout.discipline ?? "running") === "running";
+  const segments = flattenWorkoutSegments(workout);
+  const sentence = (text: string) => `${capitalize(text, lang)}.`;
+
+  return PHASES.map((key) => ({
+    key,
+    seconds: segments.filter((s) => s.phase === key).reduce((sum, s) => sum + s.durationSec, 0),
+    sentences: getWorkoutPhaseSteps(workout, key).flatMap((step): Sentence[] => {
+      if (step.kind === "segment") return [{ text: sentence(clause(step, options, paces)) }];
+      const { lead, body, between } = repeatParts(step, options, paces);
+      return [
+        { strong: lead, text: `${WORDS[lang].colon}${body}.` },
+        ...(between ? [{ text: sentence(between) }] : []),
+      ];
+    }),
+  })).filter((phase) => phase.sentences.length > 0);
+}

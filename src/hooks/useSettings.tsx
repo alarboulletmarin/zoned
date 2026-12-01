@@ -12,6 +12,7 @@ import type {
   UserSettings,
   UnitSystem,
   OpeningAnimation,
+  StructureView,
 } from "@/types/settings";
 import { DEFAULT_SETTINGS } from "@/types/settings";
 import type { Practice } from "@/types/practice";
@@ -27,6 +28,7 @@ interface SettingsContextValue {
   setEnabledPractices: (practices: Practice[]) => void;
   setModuleHidden: (module: ModuleId, hidden: boolean) => void;
   setCockpit: (patch: Partial<CockpitSettings>) => void;
+  setStructureView: (view: StructureView) => void;
   resetSettings: () => void;
 }
 
@@ -105,6 +107,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setSettings((prev) => ({ ...prev, cockpit: { ...prev.cockpit, ...patch } }));
   }, []);
 
+  const setStructureView = useCallback((view: StructureView) => {
+    setSettings((prev) => ({ ...prev, structureView: view }));
+  }, []);
+
   const resetSettings = useCallback(() => {
     setSettings(DEFAULT_SETTINGS);
   }, []);
@@ -118,6 +124,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setEnabledPractices,
         setModuleHidden,
         setCockpit,
+        setStructureView,
         resetSettings,
       }}
     >
