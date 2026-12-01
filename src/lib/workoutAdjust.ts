@@ -1,5 +1,5 @@
-import { copyLanguages, dropOptionalLanguages } from "@/lib/i18n-utils";
-import { LANGUAGES } from "@/i18n/languages";
+import { LANGUAGES, isOptional, type LanguageRegistry } from "@/i18n/languages";
+import { copyLanguages } from "@/lib/i18n-utils";
 /**
  * Turning a catalogue workout into an adjustable one.
  *
@@ -599,12 +599,17 @@ function formatMinuteForm(seconds: number, unit: string): string {
  * `scaling` is kept: it describes how this session is meant to progress, which
  * stays true of a copy, and it is what gives the copy's own bounds a source.
  */
-export function createAdjustedCopy(source: WorkoutTemplate, id = createCustomWorkoutId()): WorkoutTemplate {
+export function createAdjustedCopy(source: WorkoutTemplate, id = createCustomWorkoutId(), registry: LanguageRegistry = LANGUAGES): WorkoutTemplate {
   return {
-    ...dropOptionalLanguages(structuredClone(source)),
+    ...structuredClone(source),
     id,
     name: `${source.name} (ajusté)`,
     nameEn: `${source.nameEn} (adjusted)`,
+    ...Object.fromEntries(Object.entries(registry).filter(([code]) => isOptional(code))
+      .flatMap(([, { suffix }]) => {
+        const name = (source as unknown as Record<string, string | undefined>)[`name${suffix}`];
+        return name ? [[`name${suffix}`, `${name} (adjusted)`]] : [];
+      })),
     sourceWorkoutId: source.id,
   };
 }

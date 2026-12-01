@@ -170,6 +170,20 @@ export function createDefaultSegment(role: WorkoutStepRole, lang: string): Worko
   };
 }
 
+/** Without the optional translations of one field: its text was just rewritten. */
+function withoutOptional<T extends object>(item: T, field: string, registry: LanguageRegistry): T {
+  const stale = Object.entries(registry).filter(([code]) => isOptional(code)).map(([, { suffix }]) => `${field}${suffix}`);
+  return Object.fromEntries(Object.entries(item).filter(([key]) => !stale.includes(key))) as T;
+}
+
+/** Typed in an optional language, which has no field here, the instruction must show there too. */
+export function describeStep(
+  step: WorkoutStepSegment, description: string, lang: string, registry: LanguageRegistry = LANGUAGES,
+): WorkoutStepSegment {
+  const kept = withoutOptional(step, "description", registry);
+  return { ...kept, description, ...(isOptional(lang) ? { descriptionEn: description || undefined } : {}) };
+}
+
 /**
  * The builder is single-language (#67), so it mirrors the name into its English
  * twin. A workout adapted from the catalogue arrives with a real translation,
@@ -181,7 +195,5 @@ export function createDefaultSegment(role: WorkoutStepRole, lang: string): Worko
 export function renameCustomWorkout(
   workout: WorkoutTemplate, name: string, lang: string, registry: LanguageRegistry = LANGUAGES,
 ): WorkoutTemplate {
-  const stale = Object.entries(registry).filter(([code]) => isOptional(code)).map(([, { suffix }]) => `name${suffix}`);
-  const kept = Object.fromEntries(Object.entries(workout).filter(([key]) => !stale.includes(key))) as unknown as WorkoutTemplate;
-  return { ...kept, name, nameEn: isOptional(lang) || workout.nameEn === workout.name ? name : workout.nameEn };
+  return { ...withoutOptional(workout, "name", registry), name, nameEn: isOptional(lang) || workout.nameEn === workout.name ? name : workout.nameEn };
 }

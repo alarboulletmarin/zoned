@@ -1,4 +1,5 @@
-import { extraLanguages, pickLocaleValue, dropOptionalLanguages } from "@/lib/i18n-utils";
+import { LANGUAGES, isOptional, type LanguageRegistry } from "@/i18n/languages";
+import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * Session Builder, Workout selection + scaling + pace annotation
  *
@@ -107,7 +108,7 @@ function noteIntensity(zone: string): DanielsIntensity | undefined {
 }
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
-export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): TrainingPlan {
+export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
   const paces = calculateTrainingPaces(vma, plan.config.runnerLevel);
   const monday = getPlanMonday(plan);
   const weeks = plan.weeks.map((week) => ({
@@ -140,7 +141,22 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): Tr
         const label = INTENSITY_LABELS[intensity][language];
         return [`${label}${colon}${formatPaceRange(paces[intensity])}/km`, ...lines].join("\n");
       };
-      return { ...dropOptionalLanguages(session), paceNotes, notes: rewrite(session.notes, "fr"), notesEn: rewrite(session.notesEn, "en") };
+      const notes = rewrite(session.notes, "fr");
+      // An optional language has no label table: its pace follows the French one,
+      // its words stay. A pace that is not the plan's is dropped for the fallback.
+      const pace = /\d+:\d{2} - \d+:\d{2}\/km$/;
+      const before = session.notes?.split("\n")[0].match(pace)?.[0];
+      const now = notes.split("\n")[0].match(pace)?.[0] ?? "";
+      const follow = (text: string | undefined) => {
+        if (!text) return undefined;
+        const [first, ...rest] = text.split("\n");
+        const own = first.match(pace)?.[0];
+        if (own !== before) return undefined;
+        return (own ? [first.replace(pace, now), ...rest] : [now, text]).join("\n");
+      };
+      const optional = Object.fromEntries(Object.entries(registry).filter(([code]) => isOptional(code)).map(([, { suffix }]) =>
+        [`notes${suffix}`, follow((session as unknown as Record<string, string | undefined>)[`notes${suffix}`])]));
+      return { ...session, ...optional, paceNotes, notes, notesEn: rewrite(session.notesEn, "en") };
     }),
   }));
   return { ...plan, config: { ...plan.config, vma }, weeks };

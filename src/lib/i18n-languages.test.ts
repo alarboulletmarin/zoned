@@ -1,7 +1,12 @@
-import { createDefaultSegment, renameCustomWorkout } from "@/lib/customWorkoutStorage";
+import type { PlanSession } from "@/types/plan";
+import { createAdjustedCopy } from "@/lib/workoutAdjust";
+import { createFreePlan } from "@/lib/createFreePlan";
+import { applyPlanVma } from "@/lib/planGenerator/sessionBuilder";
+import { calculateTrainingPaces, formatPaceRange } from "@/lib/planGenerator/paceEngine";
+import { createDefaultSegment, describeStep, renameCustomWorkout } from "@/lib/customWorkoutStorage";
 import { describe, expect, test } from "bun:test";
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
-import { extraLanguages, everyLanguage, dropOptionalLanguages, pickField } from "./i18n-utils";
+import { extraLanguages, everyLanguage, pickField } from "./i18n-utils";
 import { normalizeStoredPlan, parseImportedPlanJson } from "./planSchema";
 import { getPlan, importPlan, savePlan } from "./planStorage";
 import { sessionText } from "./sessionText";
@@ -95,12 +100,6 @@ test("a typed name replaces every registered language", () => {
   expect(everyLanguage("name", "Mon plan")).toMatchObject({ name: "Mon plan", nameEn: "Mon plan" });
 });
 
-test("rewritten text loses its optional translations at every depth, not its own fields", () => {
-  const item = { name: "A", nameEn: "B", nameIt: "C", unIt: 1, steps: [{ description: "x", descriptionIt: "y" }] };
-  expect(dropOptionalLanguages(item, registry) as object).toEqual({ name: "A", nameEn: "B", unIt: 1, steps: [{ description: "x" }] });
-  expect(dropOptionalLanguages(item, { fr: registry.fr, en: registry.en })).toEqual(item);
-});
-
 test("only null and undefined fall back, an empty text stays empty", () => {
   for (const lang of ["it", "en"]) expect(pickField({ description: "Texte", descriptionEn: "" }, "description", lang, registry)).toBe("");
 });
@@ -120,4 +119,42 @@ test("renaming never leaves the name of another language behind", () => {
   // A translation that came with the copy survives a French rename (#67), unchanged rule.
   const copy = renameCustomWorkout({ name: "A", nameEn: "B", nameIt: "C" } as unknown as WorkoutTemplate, "A2", "fr", registry);
   expect(copy).toEqual({ name: "A2", nameEn: "B" } as WorkoutTemplate);
+});
+
+// ── Text that changed keeps every translation that is still true ──
+const steps = { kind: "segment", description: "Trottinez", descriptionEn: "Jog", descriptionIt: "Corri" } as unknown as WorkoutStepSegment;
+
+test("a typed step instruction shows in the language it was typed in", () => {
+  const it = describeStep(steps, "Camminata", "it", registry);
+  expect(pickField(it, "description", "it", registry)).toBe("Camminata");
+  // French and English keep their own fields, only the stale optional text goes.
+  for (const lang of ["fr", "en"]) expect(describeStep(steps, "Marchez", lang, registry)).toEqual({ kind: "segment", description: "Marchez", descriptionEn: "Jog" } as unknown as WorkoutStepSegment);
+  expect(describeStep(steps, "", "it", registry).description).toBe("");
+});
+
+test("an adjusted copy keeps its steps in every language and only its name changes", () => {
+  const source = { id: "X-001", name: "A", nameEn: "B", nameIt: "C", mainSetTemplate: [steps] } as unknown as WorkoutTemplate;
+  const copy = createAdjustedCopy(source, "CUSTOM-x", registry);
+  expect(copy).toEqual({ ...source, id: "CUSTOM-x", sourceWorkoutId: "X-001", name: "A (ajusté)", nameEn: "B (adjusted)", nameIt: "C (adjusted)" } as unknown as WorkoutTemplate);
+});
+
+test("a new VMA rewrites the pace of an optional note and keeps its text", () => {
+  const plan = createFreePlan("Test", 1);
+  const base = { dayOfWeek: 2, workoutId: "END-001", sessionType: "endurance", isKeySession: false, estimatedDurationMin: 40,
+    notes: "Allure endurance : 7:31 - 8:47/km\nLigne", notesEn: "Easy pace: 7:31 - 8:47/km\nLine" };
+  const notesAfter = (notesIt: string) => {
+    plan.weeks[0].sessions = [{ ...base, notesIt } as unknown as PlanSession];
+    const s = applyPlanVma(plan, 17.5, "2026-11-19", registry).weeks[0].sessions[0] as unknown as Record<string, string>;
+    return s;
+  };
+  const range = formatPaceRange(calculateTrainingPaces(17.5, plan.config.runnerLevel).E);
+  expect(notesAfter("Ritmo facile: 7:31 - 8:47/km\nLungo").notesIt).toBe(`Ritmo facile: ${range}/km\nLungo`);
+  // Not the pace the plan wrote: an accurate English note beats a stale one.
+  expect(notesAfter("Ritmo: 6:00 - 6:30/km").notesIt).toBeUndefined();
+  expect(notesAfter("").notesIt).toBeUndefined();
+  // A note without a pace gets one, as in French, and a second VMA replaces it.
+  plan.weeks[0].sessions = [{ ...base, notes: "Jour de course", notesEn: "Race day", notesIt: "Giorno di gara" } as unknown as PlanSession];
+  const once = applyPlanVma(plan, 15, "2026-11-19", registry);
+  const twice = applyPlanVma(once, 17.5, "2026-11-19", registry).weeks[0].sessions[0] as unknown as Record<string, string>;
+  expect(twice.notesIt).toBe(`${range}/km\nGiorno di gara`);
 });

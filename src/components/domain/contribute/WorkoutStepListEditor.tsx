@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ChevronUp, ChevronDown } from "@/components/icons";
 import type { WorkoutRepeatUnit, WorkoutStep, WorkoutStepRole, WorkoutStepRepeat, WorkoutStepSegment } from "@/types";
 import { cn } from "@/lib/utils";
-import { createDefaultSegment } from "@/lib/customWorkoutStorage";
+import { createDefaultSegment, describeStep } from "@/lib/customWorkoutStorage";
 import { getLanguage } from "@/lib/i18n-utils";
 
 interface WorkoutStepListEditorProps {
@@ -196,7 +196,7 @@ function SegmentEditor({
             id={`${uid}-description`}
             type="text"
             value={step.description}
-            onChange={(e) => onChange({ ...step, description: e.target.value })}
+            onChange={(e) => onChange(describeStep(step, e.target.value, getLanguage()))}
             placeholder={t("blocks.descriptionPlaceholder")}
             className="zn-contrib-input"
           />

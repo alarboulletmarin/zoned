@@ -8,6 +8,7 @@ const PATTERNS = [
   /\bstartsWith\(\s*["'](?:en|fr)["']\s*\)/,
   /[!=]==?\s*["'](?:en|fr)["']/,
   /["'](?:en|fr)["']\s*[!=]==?/,
+  /\{\s*fr\b.*\ben\b.*\}.*\[lang(?:uage)?\]/,
 ];
 
 // Contractual bilingual examples and historical release prose are not UI selectors.
