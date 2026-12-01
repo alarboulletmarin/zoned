@@ -121,6 +121,34 @@
   min-block-size: var(--hit-min);
 }
 
+/* Sous 1024 px, en mode Modifier, Annuler et Enregistrer collent au-dessus de
+   la barre de semaine : une seule zone. La boîte est la même dans les deux
+   modes (8 px de fond repris sur les écarts), rien ne bouge à l'entrée. */
+.zn-planpage {
+  --zn-tools-h: 0px;
+}
+
+@media (max-width: 1023.98px) {
+  .zn-planpage__top {
+    box-sizing: border-box;
+    block-size: calc(var(--hit-min) + 2 * var(--sp-2));
+    margin: calc(-1 * var(--sp-2)) calc(-1 * var(--pad-screen-x));
+    padding: var(--sp-2) var(--pad-screen-x);
+    background: var(--zn-plan-bg);
+  }
+
+  .zn-planpage[data-mode="edit"] {
+    /* Un pixel de recouvrement, contre le demi-pixel entre les deux. */
+    --zn-tools-h: calc(var(--hit-min) + 2 * var(--sp-2) - 1px);
+  }
+
+  .zn-planpage[data-mode="edit"] .zn-planpage__top {
+    position: sticky;
+    z-index: 39;
+    inset-block-start: calc(var(--topbar-h) - 1px);
+  }
+}
+
 .zn-planpage__back {
   display: inline-flex;
   align-items: center;
@@ -250,7 +278,7 @@
   /* Au clavier, ce qui prend le focus ne reste pas sous la barre collante
      (celle du site est déjà dans scroll-padding). */
   .zn-planpage__week :is(button, a, input) {
-    scroll-margin-block-start: 112px;
+    scroll-margin-block-start: calc(112px + var(--zn-tools-h));
   }
 }
 
@@ -293,7 +321,7 @@
     z-index: 39;
     /* Un pixel sous la barre : son filet de 1,5 px s'arrondit au pixel de
        l'appareil, et le demi-pixel laissait voir la page entre les deux. */
-    inset-block-start: calc(var(--topbar-h) - 1px);
+    inset-block-start: calc(var(--topbar-h) - 1px + var(--zn-tools-h));
     margin-inline: calc(-1 * var(--pad-screen-x));
     padding: var(--sp-2) var(--pad-screen-x) 0;
     border-block-end: var(--border-divider);
@@ -403,10 +431,9 @@
   border-block-end-color: var(--line-strong);
 }
 
-/* Sa place est gardée quand il ne sert pas : la frise ne change pas de large. */
-.zn-weekbar__today {
+/* Sa place est gardée quand il ne sert pas : rien ne change de large. */
+.zn-weektoday {
   flex: none;
-  inline-size: 64px;
   min-block-size: var(--hit-min);
   padding: 0;
   border: 0;
@@ -418,8 +445,67 @@
   cursor: pointer;
 }
 
-.zn-weekbar__today[data-hidden] {
+.zn-weektoday[data-hidden] {
   visibility: hidden;
+}
+
+.zn-weektoday:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.zn-weekbar .zn-weektoday {
+  inline-size: 64px;
+}
+
+/* Sous 1024 px, la frise va d'un bord à l'autre de l'écran, 44 px par semaine,
+   et la dernière garde une marge au bout du défilement. */
+@media (max-width: 1023.98px) {
+  .zn-weekbar__row {
+    margin-inline: calc(-1 * var(--pad-screen-x));
+  }
+
+  .zn-weekbar__ribbon {
+    padding-inline: var(--sp-4);
+  }
+
+  .zn-weekbar__ribbon .zn-weekbar__week {
+    flex: none;
+    inline-size: var(--hit-min);
+  }
+}
+
+/* ── Le nom du plan, J-N et Cette semaine, sous 1024 px ──────────────── */
+
+/* La cible de 44 px mord sur les écarts voisins : la ligne reste serrée. */
+.zn-plantitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  min-block-size: var(--hit-min);
+  margin-block: calc(-1 * var(--sp-5));
+  min-inline-size: 0;
+}
+
+.zn-plantitle__name {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--fw-bold) 20px / 1.3 var(--font-display);
+  letter-spacing: var(--ls-h4);
+}
+
+.zn-plantitle__days {
+  flex: none;
+  font-size: var(--fs-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-plantitle .zn-weektoday {
+  margin-inline-start: auto;
 }
 
 /* Vers l'intérieur : la frise défile, un contour extérieur y serait coupé. */
@@ -993,12 +1079,12 @@ span.zn-plansess__state {
 }
 
 .zn-main:has(.zn-planpage[data-swap="edit"]),
-.zn-planpage[data-swap="edit"] .zn-weekbar {
+.zn-planpage[data-swap="edit"] :is(.zn-weekbar, .zn-planpage__top) {
   animation: zn-plan-to-edit var(--dur-slow) var(--ease-out);
 }
 
 .zn-main:has(.zn-planpage[data-swap="read"]),
-.zn-planpage[data-swap="read"] .zn-weekbar {
+.zn-planpage[data-swap="read"] :is(.zn-weekbar, .zn-planpage__top) {
   animation: zn-plan-to-read var(--dur-slow) var(--ease-out);
 }
 
@@ -1093,8 +1179,8 @@ span.zn-plansess__state {
 }
 
 /* Le seul vermillon de l'écran. */
-.zn-edittools__save,
-.zn-edittools__save:hover {
+.zn-sidetools__btn.zn-edittools__save,
+.zn-sidetools__btn.zn-edittools__save:hover {
   background: var(--accent);
   color: var(--accent-fg);
 }

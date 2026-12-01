@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
@@ -12,7 +12,8 @@ interface PlanWeekBarProps {
   plan: TrainingPlan;
   model: PlanWeekModel;
   card: PlanCardModel;
-  currentWeek: number;
+  /** Dès 1024 px, le lien Cette semaine, au bout de la frise. */
+  today?: ReactNode;
   onNavigate: (weekNumber: number) => void;
   onOpenPlan: () => void;
   barRef?: RefObject<HTMLElement | null>;
@@ -27,7 +28,7 @@ interface PlanWeekBarProps {
  * La frise reprend les barres de `.zn-planline` : hauteur du prévu, remplie
  * quand la semaine est passée, trait épais en cours, pointillé à venir.
  */
-export function PlanWeekBar({ plan, model, card, currentWeek, onNavigate, onOpenPlan, barRef }: PlanWeekBarProps) {
+export function PlanWeekBar({ plan, model, card, today, onNavigate, onOpenPlan, barRef }: PlanWeekBarProps) {
   const { t } = useTranslation("plan");
   const f = usePlanFormats();
   const n = model.weekNumber;
@@ -51,10 +52,6 @@ export function PlanWeekBar({ plan, model, card, currentWeek, onNavigate, onOpen
     });
   }, [n, card.weeks.length]);
 
-  // Pas commencé, ou au-delà de la dernière semaine : rien où revenir.
-  const started = currentWeek >= 1 && currentWeek <= model.totalWeeks;
-  const titleButton = useRef<HTMLButtonElement>(null);
-
   return (
     <nav className="zn-weekbar" aria-label={t("page.week.nav")} ref={barRef}>
       <div className="zn-weekbar__head">
@@ -70,7 +67,6 @@ export function PlanWeekBar({ plan, model, card, currentWeek, onNavigate, onOpen
         <h2 className="zn-weekbar__h">
           <button
             type="button"
-            ref={titleButton}
             className="zn-weekbar__open"
             aria-haspopup="dialog"
             aria-label={t("page.week.open", { week: `${title} ${of}`, meta })}
@@ -131,21 +127,7 @@ export function PlanWeekBar({ plan, model, card, currentWeek, onNavigate, onOpen
             );
           })}
         </div>
-        {started && model.totalWeeks > 1 && (
-          <button
-            type="button"
-            className="zn-weekbar__today"
-            data-hidden={currentWeek === n || undefined}
-            aria-label={t("page.week.todayLabel", { n: currentWeek })}
-            onClick={() => {
-              // Le lien s'efface en arrivant : le focus passe au titre.
-              titleButton.current?.focus({ preventScroll: true });
-              onNavigate(currentWeek);
-            }}
-          >
-            {t("page.week.today")}
-          </button>
-        )}
+        {today}
       </div>
     </nav>
   );

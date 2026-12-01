@@ -50,7 +50,6 @@ function render(total: number, week: number, currentWeek: number, minutes: (n: n
         plan,
         model: buildPlanWeekModel(plan, week, today, none, [])!,
         card: buildPlanCardModel(plan, today, none),
-        currentWeek,
         onNavigate: none,
         onOpenPlan: none,
       }),
@@ -89,20 +88,6 @@ describe("PlanWeekBar", () => {
     const empty = render(3, 1, 1, () => 0);
     expect(count(empty, /--zn-h:0%/g)).toBe(3);
     expect(empty).not.toContain("NaN");
-  });
-
-  test("Cette semaine garde sa place, caché sur la semaine en cours", () => {
-    expect(render(10, 4, 4)).toContain('data-hidden="true"');
-    const away = render(10, 5, 4);
-    expect(away).toContain("zn-weekbar__today");
-    expect(away).not.toContain("data-hidden");
-  });
-
-  test("pas commencé, terminé ou une seule semaine : pas de lien", () => {
-    expect(render(10, 1, 0)).not.toContain("zn-weekbar__today");
-    expect(render(10, 1, -3)).not.toContain("zn-weekbar__today");
-    expect(render(10, 10, 11)).not.toContain("zn-weekbar__today");
-    expect(render(1, 1, 1)).not.toContain("zn-weekbar__today");
   });
 
   test("le libellé d'une colonne dit tout", () => {

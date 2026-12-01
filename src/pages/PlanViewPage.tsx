@@ -28,6 +28,7 @@ import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
 import { ChangeSessionSheet, type ChangeTarget } from "@/components/domain/plan/ChangeSessionSheet";
 import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/MoveSessionDialog";
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
+import { PlanTitleRow, PlanWeekToday } from "@/components/domain/plan/PlanTitleRow";
 import { PlanWeekBar } from "@/components/domain/plan/PlanWeekBar";
 import { useWeekSwipe } from "@/components/domain/plan/useWeekSwipe";
 import { usePlanDrag } from "@/components/domain/plan/usePlanDrag";
@@ -361,12 +362,17 @@ export function PlanViewPage() {
      haut de la page, on reste en haut. */
   const gridRef = useRef<HTMLDivElement>(null);
   const weekBar = useRef<HTMLElement>(null);
-  /** Le bas de la barre du site, et de la barre de semaine quand elle y colle. */
+  const topRow = useRef<HTMLDivElement>(null);
+  /* `site` : sous quoi la barre de semaine colle, la barre du site, plus les
+     outils en mode Modifier. `all` : le bas de toute la zone collante. */
   const bars = useCallback(() => {
-    const site = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
-    const week = wide ? 0 : (weekBar.current?.getBoundingClientRect().bottom ?? 0);
+    const topbar = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
+    if (wide) return { site: topbar, all: topbar };
+    const tools = editing ? (topRow.current?.getBoundingClientRect().bottom ?? 0) : 0;
+    const week = weekBar.current?.getBoundingClientRect().bottom ?? 0;
+    const site = Math.max(topbar, tools);
     return { site, all: Math.max(site, week) };
-  }, [wide]);
+  }, [wide, editing]);
   const keepDay = useRef<{ day: number; top: number } | null>(null);
   const holdViewedDay = useCallback(() => {
     const { site, all } = bars();
@@ -708,6 +714,18 @@ export function PlanViewPage() {
     </div>
   );
 
+  const titleTransition = sharedTransitionName("plan", plan.id, "title");
+  const weekToday = {
+    week: selectedWeek,
+    currentWeek,
+    totalWeeks: plan.totalWeeks,
+    onGo: () => {
+      // Le lien s'efface en arrivant : le focus passe au titre de la semaine.
+      weekBar.current?.querySelector<HTMLElement>(".zn-weekbar__open")?.focus({ preventScroll: true });
+      changeWeek(currentWeek);
+    },
+  };
+
   // Une rangée, deux modes : les outils laissent la place à Annuler et
   // Enregistrer, en haut sous 1024 px, dans la colonne fixe au-delà.
   const modeTools = editing ? (
@@ -741,7 +759,7 @@ export function PlanViewPage() {
         data-mode={editing ? "edit" : "read"}
         data-swap={swap.keys.size > 0 ? (editing ? "edit" : "read") : undefined}
       >
-        <div className="zn-planpage__top">
+        <div className="zn-planpage__top" ref={topRow}>
           {editing ? (
             wide && <p className="zn-planpage__mode">{t("page.edit.title")}</p>
           ) : (
@@ -776,8 +794,19 @@ export function PlanViewPage() {
 
         <header className="zn-planpage__plan">
           {/* Origine : le nom rejoint celui de la carte activée. */}
-          <h1 className="zn-planpage__title" style={{ viewTransitionName: sharedTransitionName("plan", plan.id, "title") }}>{planName}</h1>
-          {raceLine && <p className="zn-planpage__raceline">{raceLine}</p>}
+          {wide ? (
+            <>
+              <h1 className="zn-planpage__title" style={{ viewTransitionName: titleTransition }}>{planName}</h1>
+              {raceLine && <p className="zn-planpage__raceline">{raceLine}</p>}
+            </>
+          ) : (
+            <PlanTitleRow
+              name={planName}
+              transitionName={titleTransition}
+              countdown={ended ? null : cardModel.countdown}
+              {...weekToday}
+            />
+          )}
           {/* En mode Modifier, ces panneaux gardent leur place mais n'écrivent
               pas dans le plan à côté du brouillon. */}
           <div className="zn-planpage__notes" inert={editing}>
@@ -830,7 +859,7 @@ export function PlanViewPage() {
               plan={plan}
               model={weekModel}
               card={cardModel}
-              currentWeek={currentWeek}
+              today={wide && <PlanWeekToday {...weekToday} />}
               onNavigate={changeWeek}
               onOpenPlan={openPlan}
               barRef={weekBar}

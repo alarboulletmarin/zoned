@@ -105,10 +105,15 @@ html[data-move]::view-transition-group(zn-plan-week) {
 /* Origine : les contrôles du plan restent devant les séances en transition. */
 html[data-move]:has(.zn-planpage__week) .zn-topbar { view-transition-name: zn-plan-topbar; }
 html[data-move] .zn-weekbar { view-transition-name: zn-plan-week-bar; }
+@media (max-width: 1023.98px) {
+  html[data-move] .zn-planpage[data-mode="edit"] .zn-planpage__top { view-transition-name: zn-plan-tools; }
+}
 
-html[data-move]::view-transition-group(zn-plan-week-bar) { z-index: 1; }
+html[data-move]::view-transition-group(zn-plan-week-bar),
+html[data-move]::view-transition-group(zn-plan-tools) { z-index: 1; }
 html[data-move]::view-transition-group(zn-plan-topbar) { z-index: 2; }
 
+html[data-move]::view-transition-group(zn-plan-tools),
 html[data-move]::view-transition-group(zn-plan-week-bar),
 html[data-move]::view-transition-group(zn-plan-topbar) {
   animation: none;
@@ -116,8 +121,10 @@ html[data-move]::view-transition-group(zn-plan-topbar) {
 /* L'ancienne image reste affichée : tant que la semaine suivante se monte,
    le navigateur ne peint qu'elle, et la cacher laissait la page à la place
    de la barre. La nouvelle se pose dessus, sans fondu additif. */
+html[data-move]::view-transition-old(zn-plan-tools),
 html[data-move]::view-transition-old(zn-plan-week-bar),
 html[data-move]::view-transition-old(zn-plan-topbar),
+html[data-move]::view-transition-new(zn-plan-tools),
 html[data-move]::view-transition-new(zn-plan-week-bar),
 html[data-move]::view-transition-new(zn-plan-topbar) {
   animation: none;
