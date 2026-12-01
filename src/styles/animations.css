@@ -102,6 +102,10 @@ html[data-move]::view-transition-group(zn-plan-week) {
   animation: none;
 }
 
+/* Geste : sur bureau, seule la semaine consultée sort et entre. Sous 1024 px, et
+   au doigt, c'est la piste qui glisse (useWeekPager). */
+html[data-move] .zn-planpage__grid:not(.zn-planpage__ghost) > .zn-planpage__week { view-transition-name: zn-plan-week; }
+
 /* Origine : les contrôles du plan restent devant les séances en transition. */
 html[data-move]:has(.zn-planpage__week) .zn-topbar { view-transition-name: zn-plan-topbar; }
 html[data-move] .zn-weekbar { view-transition-name: zn-plan-week-bar; }
@@ -143,12 +147,6 @@ html[data-move]::view-transition-new(zn-plan-week) {
 @keyframes zn-direction-out {
   from { opacity: 1; transform: translateX(0); }
   to { opacity: 0; transform: translateX(var(--move-out)); }
-}
-/* Geste : après un glissé, la semaine sort d'où le doigt l'a lâchée. */
-html[data-move]::view-transition-old(zn-plan-week) { animation-name: zn-week-out; }
-@keyframes zn-week-out {
-  from { opacity: 1; transform: translateX(var(--zn-week-from, 0px)); }
-  to { opacity: 0; transform: translateX(calc(var(--zn-week-from, 0px) + var(--move-out))); }
 }
 @keyframes zn-direction-in {
   from { opacity: 0; transform: translateX(var(--move-in)); }

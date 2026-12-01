@@ -33,9 +33,17 @@ Dès 1024 px, deux colonnes sous la barre : les barres des jours et les anneaux 
 gauche (380 px, collants si la fenêtre fait au moins 700 px de haut), les jours à
 droite.
 
-Au doigt, la liste des jours se glisse d'une semaine à l'autre : le contenu suit
-le doigt, une semaine par geste, résistance aux deux bornes, sans jamais prendre
-le défilement vertical ni la poignée d'une séance. Au clavier, les flèches gauche
+Au doigt, les semaines sont côte à côte sur une piste (`useWeekPager`) : barres,
+anneaux et jours suivent le doigt, la semaine voisine se découvre à côté, une
+semaine par geste, résistance aux deux bornes, sans jamais prendre le défilement
+vertical ni la poignée d'une séance. La voisine n'est montée que le temps du
+geste, `inert` et sans audit ; elle montre le même jour à la même hauteur, donc
+rien ne saute quand elle devient la semaine regardée. Au lâcher, la piste part
+sans attendre que React ait rendu la semaine : le contenu change en route, à
+position égale (`landingOffset`). Un glissé peut rattraper la piste en vol. Sous
+1024 px, flèches, frise et clavier font glisser la même piste ; au-delà la semaine
+sort et entre de quelques pixels (`animations.css`), une page entière qui file
+serait trop. Au clavier, les flèches gauche
 et droite font de même (`lib/weekKeys.ts`), sauf dans un champ, un menu, une
 boîte de dialogue ou un choix groupé, et sauf touche maintenue ou combinée.
 

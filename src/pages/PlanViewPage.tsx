@@ -1,6 +1,6 @@
 import { startNavTransition, markViewReady } from "@/lib/directionalTransition";
 import { preloadWorkoutDetail, sharedTransitionName, transitionFrom } from "@/lib/sharedTransition";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Calendar, Check, Pencil } from "@/components/icons";
@@ -30,7 +30,7 @@ import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/Mov
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
 import { PlanTitleRow } from "@/components/domain/plan/PlanTitleRow";
 import { PlanWeekBar } from "@/components/domain/plan/PlanWeekBar";
-import { useWeekSwipe } from "@/components/domain/plan/useWeekSwipe";
+import { useWeekPager } from "@/components/domain/plan/useWeekPager";
 import { usePlanDrag } from "@/components/domain/plan/usePlanDrag";
 import { usePlanEditMode } from "@/components/domain/plan/usePlanEditMode";
 import { PlanDialogs, type PlanDialog } from "@/components/domain/plan/PlanDialogs";
@@ -209,11 +209,11 @@ export function PlanViewPage() {
   const practice = plan
     ? plan.config.practice ?? (plan.config.raceDistance ? practiceFromRaceDistance(plan.config.raceDistance) : null)
     : null;
-  const rings = useMemo(() => {
+  const ringsOf = useCallback((weekNumber: number) => {
     if (!plan) return null;
-    const week = plan.weeks.find((w) => w.weekNumber === selectedWeek);
+    const week = plan.weeks.find((w) => w.weekNumber === weekNumber);
     if (!week) return null;
-    const range = planWeekRange(plan, selectedWeek);
+    const range = planWeekRange(plan, weekNumber);
     return buildWeekRings({
       sessions: week.sessions,
       activities: activitiesBetween(log.activities, range.from, range.to),
@@ -222,7 +222,8 @@ export function PlanViewPage() {
       workoutOf,
       practice,
     });
-  }, [plan, selectedWeek, log.activities, today, workoutOf, practice]);
+  }, [plan, log.activities, today, workoutOf, practice]);
+  const rings = useMemo(() => ringsOf(selectedWeek), [ringsOf, selectedWeek]);
   /* La page d'un plan s'ouvre sur le temps, ou sur la dernière mesure
      choisie (le réglage d'Aujourd'hui, partagé) : la mesure par défaut d'un
      plan trail, D+, lisait 0 sur 0 une semaine où trois séances étaient
@@ -332,19 +333,34 @@ export function PlanViewPage() {
     [activitySheetTarget],
   );
 
-  /* Geste : attendre le montage de la semaine dans le sens du parcours. Après
-     un glissé, l'ancienne semaine sort d'où le doigt l'a lâchée. */
+  /* La piste des semaines (docs/plan-page.md). La voisine n'existe que le temps
+     d'un geste ou d'un glissement. */
+  const [track, setTrack] = useState<HTMLElement | null>(null);
+  const pager = useWeekPager(track, {
+    week: selectedWeek,
+    total: plan?.totalWeeks ?? 1,
+    enabled: () => drag.drag === null,
+    onCommit: (week) => changeWeek(week, true),
+  });
+  const { ghost, go } = pager;
+  const ghostModel = useMemo(
+    () => (plan && ghost !== null ? buildPlanWeekModel(plan, ghost, today, workoutOf, log.activities) : null),
+    [plan, ghost, today, workoutOf, log.activities],
+  );
+  const ghostRings = useMemo(() => (ghost === null ? null : ringsOf(ghost)), [ringsOf, ghost]);
+  const ghostRef = useRef<HTMLDivElement>(null);
+  /* Sur bureau, une flèche n'envoie pas toute la page de côté : la semaine sort
+     et entre de quelques pixels. Au doigt, la piste finit sa course. */
   const slideToWeek = useCallback(
-    (week: number, run: () => void, from = 0) => {
-      document.documentElement.style.setProperty("--zn-week-from", `${from}px`);
+    (week: number, run: () => void, swiped = false) => {
+      if (!wide || swiped) return go(week, run);
       startNavTransition(run, {
         direction: week > selectedWeek ? "next" : "prev",
         key: `plan:${id}:week:${week}`,
       });
     },
-    [selectedWeek, id],
+    [wide, go, selectedWeek, id],
   );
-  useEffect(() => () => void document.documentElement.style.removeProperty("--zn-week-from"), []);
 
   const goToWeek = useCallback(
     (week: number) => {
@@ -360,6 +376,10 @@ export function PlanViewPage() {
      après. Lu dimanche, on lit le dimanche suivant ; en
      haut de la page, on reste en haut. */
   const gridRef = useRef<HTMLDivElement>(null);
+  const setGrid = useCallback((el: HTMLDivElement | null) => {
+    gridRef.current = el;
+    setTrack(el);
+  }, []);
   const weekBar = useRef<HTMLElement>(null);
   const topRow = useRef<HTMLDivElement>(null);
   /* `site` : sous quoi la barre de semaine colle, la barre du site, plus les
@@ -372,24 +392,23 @@ export function PlanViewPage() {
     return { site, all: Math.max(site, week) };
   }, [editing]);
   const keepDay = useRef<{ day: number; top: number } | null>(null);
-  const holdViewedDay = useCallback(() => {
+  const viewedDay = useCallback(() => {
     const { site, all } = bars();
-    const grid = gridRef.current;
+    const top = weekBar.current?.getBoundingClientRect().top ?? 0;
+    // La barre de semaine décide : libre, on est encore en haut de la page.
+    if (top >= site) return null;
+    const first = Array.from(
+      document.querySelectorAll<HTMLElement>(`.zn-planpage__week .zn-planday[data-week="${selectedWeek}"]`),
+    ).find((el) => el.getBoundingClientRect().bottom > all + 80);
+    return first ? { day: Number(first.dataset.day), top: first.getBoundingClientRect().top } : null;
+  }, [bars, selectedWeek]);
+  const holdViewedDay = useCallback(() => {
     // Page défilée : ce qui pousse sous les jours au-dessus pousse d'un coup,
     // sinon le jour tenu glisserait avec (plan-page.css).
-    // La barre de semaine décide : libre, on est encore en haut de la page.
+    keepDay.current = viewedDay();
     const top = weekBar.current?.getBoundingClientRect().top ?? 0;
-    const scrolled = top < site;
-    grid?.toggleAttribute("data-held", scrolled);
-    if (!grid || !scrolled) {
-      keepDay.current = null;
-      return;
-    }
-    const first = Array.from(document.querySelectorAll<HTMLElement>(".zn-planpage__week .zn-planday")).find(
-      (el) => el.getBoundingClientRect().bottom > all + 80,
-    );
-    keepDay.current = first ? { day: Number(first.dataset.day), top: first.getBoundingClientRect().top } : null;
-  }, [bars]);
+    gridRef.current?.toggleAttribute("data-held", top < bars().site);
+  }, [bars, viewedDay]);
   useLayoutEffect(() => {
     const keep = keepDay.current;
     if (!keep) return;
@@ -400,14 +419,26 @@ export function PlanViewPage() {
     if (el) window.scrollBy(0, el.getBoundingClientRect().top - keep.top);
   }, [selectedWeek, editing]);
   const changeWeek = useCallback(
-    (week: number, from = 0) => {
+    (week: number, swiped = false) => {
       if (week === selectedWeek) return;
       holdViewedDay();
-      slideToWeek(week, () => setWeekParam(week), from);
+      slideToWeek(week, () => setWeekParam(week), swiped);
     },
     [setWeekParam, holdViewedDay, slideToWeek, selectedWeek],
   );
-  const [weekEl, setWeekEl] = useState<HTMLElement | null>(null);
+  /* La voisine montre le même jour à la même hauteur : rien ne saute quand elle
+     devient la semaine regardée. Les anneaux dépliés le restent. */
+  useLayoutEffect(() => {
+    const el = ghostRef.current;
+    if (!el) return;
+    const open = gridRef.current?.querySelector<HTMLDetailsElement>(".zn-planpage__side details")?.open;
+    const twin = el.querySelector<HTMLDetailsElement>(".zn-planpage__side details");
+    if (twin && open !== undefined) twin.open = open;
+    el.style.insetBlockStart = "0px";
+    const viewed = viewedDay();
+    const day = viewed && el.querySelector<HTMLElement>(`.zn-planday[data-day="${viewed.day}"]`);
+    if (day) el.style.insetBlockStart = `${viewed.top - day.getBoundingClientRect().top}px`;
+  }, [ghost, viewedDay]);
 
   // ── Le mode Modifier ────────────────────────────────────────────────
   // La dernière semaine vue en édition : le retour du navigateur la rend si le
@@ -482,13 +513,6 @@ export function PlanViewPage() {
     const sessions = plan?.weeks.find((w) => w.weekNumber === source.week)?.sessions;
     if (!sessions || (source.week === to.week && staysInPlace(sessions, source.index, to.day, to.before))) return;
     step(() => actions.moveTo(source.week, source.index, to.week, to.day, to.before));
-  });
-
-  useWeekSwipe(weekEl, {
-    week: selectedWeek,
-    total: plan?.totalWeeks ?? 1,
-    enabled: drag.drag === null,
-    onCommit: changeWeek,
   });
 
   // Les flèches du clavier, le pendant du glissé.
@@ -688,42 +712,81 @@ export function PlanViewPage() {
   const pacesEstimated = plan.config.planMode !== "free" && plan.config.vma === undefined;
   const lastChange = plan._lastUndoableChange;
   const showLastChange = lastChange && lastChange.kind !== "edit";
-  const week = plan.weeks.find((w) => w.weekNumber === selectedWeek)!;
-  const blockedDays = new Set(
-    [0, 1, 2, 3, 4, 5, 6].filter((d) => actions.isBlocked(selectedWeek, d)),
-  );
-  const resolution = getWeekResolutionSummary(week);
-  const resolved = resolution.completed + resolution.skipped;
 
   const completionSession = completion
     ? plan.weeks.find((w) => w.weekNumber === completion.week)?.sessions[completion.index] ?? null
     : null;
 
-  const footer = (
-    <div className="zn-planpage__after">
-      {resolved > 0 &&
-        (resolution.unresolved === 0 ? (
-          <p className="zn-planpage__validated">
-            <Check size={14} />
-            {t("completion.validated")}
-          </p>
-        ) : (
-          <span className="zn-planpage__validate">
-            <Button variant="outline" size="sm" onClick={() => actions.validateWeek(selectedWeek)}>
-              <Check />
-              {t("page.validate.label")}
-            </Button>
-            <span className="zn-planpage__count">
-              {t("page.validate.count", { done: resolved, total: week.sessions.length })}
+  const footerOf = (n: number, model: NonNullable<typeof weekModel>) => {
+    const week = plan.weeks.find((w) => w.weekNumber === n)!;
+    const resolution = getWeekResolutionSummary(week);
+    const resolved = resolution.completed + resolution.skipped;
+    return (
+      <div className="zn-planpage__after">
+        {resolved > 0 &&
+          (resolution.unresolved === 0 ? (
+            <p className="zn-planpage__validated">
+              <Check size={14} />
+              {t("completion.validated")}
+            </p>
+          ) : (
+            <span className="zn-planpage__validate">
+              <Button variant="outline" size="sm" onClick={() => actions.validateWeek(n)}>
+                <Check />
+                {t("page.validate.label")}
+              </Button>
+              <span className="zn-planpage__count">
+                {t("page.validate.count", { done: resolved, total: week.sessions.length })}
+              </span>
             </span>
-          </span>
-        ))}
-      {weekModel.state === "current" && (
-        <button type="button" className="zn-planpage__addactivity" onClick={() => log.logOn(isoDateOnly(today))}>
-          <span aria-hidden="true">+</span> {t("page.addActivity")}
-        </button>
-      )}
-    </div>
+          ))}
+        {model.state === "current" && (
+          <button type="button" className="zn-planpage__addactivity" onClick={() => log.logOn(isoDateOnly(today))}>
+            <span aria-hidden="true">+</span> {t("page.addActivity")}
+          </button>
+        )}
+      </div>
+    );
+  };
+
+  // Une semaine de la piste : celle qu'on regarde, ou sa voisine.
+  const weekPage = (n: number, model: NonNullable<typeof weekModel>, weekRings: typeof rings, after?: ReactNode) => (
+    <>
+      <div className="zn-planpage__side">
+        <WeekDayBars model={model} />
+        {weekRings && (
+          <WeekRings model={weekRings} metric={metric} onMetricChange={pickMetric} variant={wide ? "card" : "strip"} showHead={false} />
+        )}
+      </div>
+
+      <section className="zn-planpage__week" aria-label={t("page.week.sessions", { n })}>
+        {plan.weeks.every((w) => w.sessions.length === 0) && (
+          <div className="zn-planpage__emptyplan">
+            <p>{t("page.empty.title")}</p>
+            <Button variant="outline" disabled={editing} onClick={enterEdit}>
+              <Pencil />
+              {t("page.empty.action")}
+            </Button>
+          </div>
+        )}
+        <PlanDayList
+          model={model}
+          mode={editing ? "edit" : "read"}
+          undoToken={undoToken}
+          nameOf={nameOf}
+          workoutOf={workoutOf}
+          raceName={plan.config.raceName}
+          intermediateRace={plan.weeks.find((w) => w.weekNumber === n)?.intermediateRace}
+          blockedDays={new Set([0, 1, 2, 3, 4, 5, 6].filter((d) => actions.isBlocked(n, d)))}
+          onStatus={(index, anchor) => setCompletion({ week: n, index, anchor })}
+          onOpen={editing ? undefined : (index, origin) => openSession(n, index, origin)}
+          onOpenActivity={log.edit}
+          edit={editActionsFor(n)}
+          footer={editing ? undefined : footerOf(n, model)}
+        />
+        {after}
+      </section>
+    </>
   );
 
   // En mode Modifier, le titre colle avec les outils : sans nom à lui, il reste
@@ -867,52 +930,33 @@ export function PlanViewPage() {
           barRef={weekBar}
         />
 
-        <div className="zn-planpage__grid" ref={gridRef}>
-          <div className="zn-planpage__side">
-            <WeekDayBars model={weekModel} />
-            {rings && (
-              <WeekRings model={rings} metric={metric} onMetricChange={pickMetric} variant={wide ? "card" : "strip"} showHead={false} />
-            )}
-          </div>
-
-          {/* Geste : seule la semaine consultée sort et entre. */}
-          <section ref={setWeekEl} className="zn-planpage__week" style={{ viewTransitionName: "zn-plan-week" }} aria-label={t("page.week.sessions", { n: selectedWeek })}>
-            {plan.weeks.every((w) => w.sessions.length === 0) && (
-              <div className="zn-planpage__emptyplan">
-                <p>{t("page.empty.title")}</p>
-                <Button variant="outline" disabled={editing} onClick={enterEdit}>
-                  <Pencil />
-                  {t("page.empty.action")}
-                </Button>
-              </div>
-            )}
-            <PlanDayList
-              model={weekModel}
-              mode={editing ? "edit" : "read"}
-              undoToken={undoToken}
-              nameOf={nameOf}
-              workoutOf={workoutOf}
-              raceName={plan.config.raceName}
-              intermediateRace={week.intermediateRace}
-              blockedDays={blockedDays}
-              onStatus={(index, anchor) => setCompletion({ week: selectedWeek, index, anchor })}
-              onOpen={editing ? undefined : (index, origin) => openSession(selectedWeek, index, origin)}
-              onOpenActivity={log.edit}
-              edit={editActionsFor(selectedWeek)}
-              footer={editing ? undefined : footer}
-            />
-
-            {!editing && auditFindings.length > 0 && (
+        <div className="zn-planpage__grid" ref={setGrid}>
+          {weekPage(
+            selectedWeek,
+            weekModel,
+            rings,
+            !editing && auditFindings.length > 0 && (
               <section className="zn-planpage__review" aria-labelledby="zn-planpage-review">
                 <h2 id="zn-planpage-review" className="zn-planpage__h2">
                   {t("page.review")}
                 </h2>
                 <PlanAuditPanel findings={auditFindings} onFix={actions.fixFinding} onGoToWeek={goToWeek} />
               </section>
-            )}
-          </section>
+            ),
+          )}
+          {ghost !== null && ghostModel && (
+            <div
+              key={ghost}
+              ref={ghostRef}
+              className="zn-planpage__grid zn-planpage__ghost"
+              data-side={ghost > selectedWeek ? "next" : "prev"}
+              inert
+              aria-hidden="true"
+            >
+              {weekPage(ghost, ghostModel, ghostRings)}
+            </div>
+          )}
         </div>
-
       </div>
 
       <PlanSheet

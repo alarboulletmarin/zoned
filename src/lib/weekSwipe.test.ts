@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { swipeAxis, swipeOffset, swipeTarget } from "./weekSwipe";
+import { landingOffset, neighbourWeek, swipeAxis, swipeOffset, swipeTarget } from "./weekSwipe";
 
 describe("swipeAxis", () => {
   test("n'a pas d'axe sous 10 px, un tap reste un tap", () => {
@@ -53,5 +53,22 @@ describe("swipeTarget", () => {
     expect(swipeTarget(300, 2, 1, 1)).toBe(1);
     expect(swipeTarget(-300, -2, 1, 2)).toBe(2);
     expect(swipeTarget(-300, -2, 52, 52)).toBe(52);
+  });
+});
+
+describe("la semaine voisine", () => {
+  test("elle suit le sens du doigt, jamais hors du plan", () => {
+    expect(neighbourWeek(-1, 3, 10)).toBe(4);
+    expect(neighbourWeek(1, 3, 10)).toBe(2);
+    expect(neighbourWeek(0, 3, 10)).toBeNull();
+    expect(neighbourWeek(40, 1, 10)).toBeNull();
+    expect(neighbourWeek(-40, 10, 10)).toBeNull();
+    expect(neighbourWeek(-40, 1, 1)).toBeNull();
+  });
+
+  test("au changement, la piste se pose où la voisine se trouvait", () => {
+    expect(landingOffset(-200, 3, 4, 382)).toBe(182);
+    expect(landingOffset(200, 3, 2, 382)).toBe(-182);
+    expect(landingOffset(0, 2, 9, 382)).toBe(382);
   });
 });

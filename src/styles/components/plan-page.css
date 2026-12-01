@@ -236,9 +236,41 @@
 /* ── La grille : une colonne, puis deux à partir de 1024 px ─────────── */
 
 .zn-planpage__grid {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--sp-12);
+  /* Ce qui sépare deux semaines sur la piste (useWeekPager lit column-gap). */
+  --zn-week-gap: calc(2 * var(--pad-screen-x));
+  column-gap: var(--zn-week-gap);
+  /* Le glissé d'une semaine à l'autre (useWeekPager) : le défilement vertical
+     et le zoom à deux doigts restent au navigateur. */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Geste : la semaine voisine, hors du flux, à côté de celle qu'on regarde. Plus
+   haute, elle ne déborde pas sur ce qui suit la page. */
+.zn-planpage__grid:has(> .zn-planpage__ghost) {
+  overflow: visible clip;
+}
+
+.zn-planpage__grid.zn-planpage__ghost {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin: 0;
+  translate: calc(100% + var(--zn-week-gap));
+}
+
+.zn-planpage__grid.zn-planpage__ghost[data-side="prev"] {
+  translate: calc(-100% - var(--zn-week-gap));
+}
+
+/* Elle arrive telle qu'elle sera : ses anneaux dépliés ne se déplient pas. */
+.zn-planpage__ghost *,
+.zn-planpage__ghost *::details-content {
+  transition: none !important;
+  animation: none !important;
 }
 
 .zn-planpage__side {
@@ -253,9 +285,6 @@
   flex-direction: column;
   gap: var(--sp-12);
   min-inline-size: 0;
-  /* Le glissé d'une semaine à l'autre (useWeekSwipe) : le défilement vertical
-     et le zoom à deux doigts restent au navigateur. */
-  touch-action: pan-y pinch-zoom;
 }
 
 /* Au clavier, ce qui prend le focus ne reste pas sous la barre collante (celle
@@ -264,9 +293,15 @@
   scroll-margin-block-start: calc(var(--zn-weekbar-h) + var(--zn-tools-h) + var(--sp-4));
 }
 
+/* Sous 1024 px, la page reprend la marge d'écran de .zn-page, qui la comptait
+   une seconde fois : la frise et la piste vont d'un bord à l'autre. */
 @media (max-width: 1023.98px) {
+  .zn-planpage {
+    inline-size: calc(100% + 2 * var(--pad-screen-x));
+    margin-inline: calc(-1 * var(--pad-screen-x));
+  }
+
   .zn-planpage__grid {
-    gap: var(--sp-12);
     margin-block-start: calc(-1 * var(--sp-2));
   }
 }
@@ -275,7 +310,8 @@
   .zn-planpage__grid {
     display: grid;
     grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-    gap: var(--sp-19);
+    --zn-week-gap: var(--sp-19);
+    row-gap: var(--sp-19);
     align-items: start;
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Le glissé d'une semaine à l'autre, en chiffres : l'axe, ce que le contenu
- * suit, et ce que le relâcher décide. Le geste lui-même est `useWeekSwipe`.
+ * suit, et ce que le relâcher décide. Le geste lui-même est `useWeekPager`.
  */
 
 /** Sous cette distance, le doigt n'a pas encore choisi : un tap reste un tap. */
@@ -28,6 +28,21 @@ const inPlan = (week: number, total: number) => week >= 1 && week <= total;
 /** De combien le contenu se décale sous le doigt. */
 export function swipeOffset(dx: number, week: number, total: number): number {
   return inPlan(toward(dx, week), total) ? dx : dx * RESISTANCE;
+}
+
+/** La semaine qui se découvre sous le doigt : après à gauche, avant à droite ; `null` aux bornes et au repos. */
+export function neighbourWeek(x: number, week: number, total: number): number | null {
+  const next = toward(x, week);
+  return x !== 0 && inPlan(next, total) ? next : null;
+}
+
+/**
+ * Au changement de semaine, le contenu de `to` prend la place de celui de
+ * `from` : où poser la piste pour que rien ne bouge à l'écran. `span` sépare
+ * deux semaines.
+ */
+export function landingOffset(x: number, from: number, to: number, span: number): number {
+  return x + (to > from ? span : -span);
 }
 
 /**
