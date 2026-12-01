@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Plan page: editing happens in place, the page stays where it was; cancel and save stay within reach. The bottom bar is gone.
 - Plan page, phone: the screen margin, counted twice, is 20 px instead of 40.
 
+### Fixed
+
+- Plan page: after Keep editing, a second press on the browser's back button asks again instead of dropping the draft, and the page stays on the week being edited.
+
 ## [1.3.2] - 2026-11-29
 
 ### Added

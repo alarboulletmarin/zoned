@@ -2,6 +2,78 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.3.3",
+    date: "2026-12-01",
+    changes: {
+      added: [
+        {
+          text: "Page de séance : une vue Texte de la structure, à côté de la vue Visuel imbriquée. Le choix est retenu.",
+          textEn: "Session page: a text view of the structure, next to the nested visual one. The choice is remembered.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Page de séance : le profil et les étapes s'éclairent mutuellement, et parcourir le profil nomme la série et la répétition.",
+          textEn: "Session page: the profile and the steps light each other up, and scrubbing the profile names the set and the repetition.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui, sans plan : trois façons de commencer, avec un aperçu de la semaine.",
+          textEn: "Today, without a plan: three ways to start, with a preview of the week.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Page d'un plan : une frise de toutes les semaines reste en haut, avec des flèches, le glissé au doigt (la semaine voisine arrive sous le doigt) et les flèches du clavier.",
+          textEn: "Plan page: a ribbon of every week stays at the top, with arrows, a swipe on touch screens (the next week slides in under the finger) and arrow keys on a keyboard.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+      changed: [
+        {
+          text: "Page de séance : le profil et la structure d'abord ; conseils, zones, nutrition et science dans un seul repli.",
+          textEn: "Session page: the profile and the structure come first; advice, zones, nutrition and science sit in one fold.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Page de séance, sur téléphone : un en-tête compact avec le code, le type et le menu. Sur ordinateur, le profil reste à côté de la structure.",
+          textEn: "Session page, phone: a compact header with the code, the type and the menu. On a desktop, the profile stays beside the structure.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Page d'un plan : on modifie sur place, la page ne bouge pas, Annuler et Enregistrer restent à portée. La barre du bas disparaît.",
+          textEn: "Plan page: editing happens in place, the page stays where it was; cancel and save stay within reach. The bottom bar is gone.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Page d'un plan : les longs noms de séance et les notes d'allure passent à la ligne dans leur carte au lieu d'en déborder.",
+          textEn: "Plan page: long session names and pace notes wrap inside their card instead of overflowing it.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Page d'un plan, sur téléphone : la marge d'écran, comptée deux fois, passe de 40 à 20 px.",
+          textEn: "Plan page, phone: the screen margin, counted twice, is 20 px instead of 40.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+      ],
+      fixed: [
+        {
+          text: "Page d'un plan : après Continuer à modifier, un second retour du navigateur redemande confirmation au lieu de perdre le brouillon, et la page reste sur la semaine en cours de modification.",
+          textEn: "Plan page: after Keep editing, a second press on the browser's back button asks again instead of dropping the draft, and the page stays on the week being edited.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
     version: "1.3.2",
     date: "2026-11-29",
     changes: {
