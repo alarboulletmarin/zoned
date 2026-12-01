@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 import {
   useCallback,
   useEffect,
@@ -125,7 +126,7 @@ import {
   getPaceUnit,
 } from "@/lib/units";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
-import { useIsEnglish, getLanguage } from "@/lib/i18n-utils";
+import { useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
@@ -250,8 +251,9 @@ const KIND_ICONS: Record<SessionKind, FunctionComponent<IconProps>> = {
  * `noindex`, hors sitemap et hors prérendu.
  */
 export function TodayPage() {
+  const pickLang = usePickLang();
   const { t } = useTranslation(["today", "common", "plan", "activity"]);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const { plans, isLoading, reload } = usePlans();
   const { settings, setCockpit } = useSettings();
 
@@ -348,7 +350,7 @@ export function TodayPage() {
   );
 
   const dateLine = dateFromIso(dayIso).toLocaleDateString(
-    isEn ? "en-GB" : "fr-FR",
+    getDateLocale(),
     { weekday: "long", day: "numeric", month: "long" },
   );
 
@@ -389,7 +391,7 @@ export function TodayPage() {
         targetDistanceKm: session.targetDistanceKm,
       };
     },
-    [focus.sources, selected.weekNumber, isEn],
+    [focus.sources, selected.weekNumber, lang],
   );
 
   /* La clôture, une par séance de la pile. Elle réutilise le panneau du plan,
@@ -467,7 +469,7 @@ export function TodayPage() {
         const monday = dateFromIso(dayIso);
         monday.setDate(monday.getDate() - day);
         name = t("today:add.newWeekName", {
-          date: monday.toLocaleDateString(isEn ? "en-GB" : "fr-FR", { day: "numeric", month: "short" }),
+          date: monday.toLocaleDateString(getDateLocale(), { day: "numeric", month: "short" }),
         });
         const week = createEmptyWeekPlan(name);
         const saved = savePlan(week);
@@ -489,7 +491,7 @@ export function TodayPage() {
       reload();
       toast.success(t("today:add.done", { source: name }));
     },
-    [addTarget, selected.dayOfWeek, dayIso, isEn, composition, updateComposition, reload, t],
+    [addTarget, selected.dayOfWeek, dayIso, lang, composition, updateComposition, reload, t],
   );
 
   /* Le raccourci du bas mène à la semaine où l'on EST, et il ne retombe sur
@@ -542,7 +544,7 @@ export function TodayPage() {
         sources,
       });
     });
-  }, [focus, isEn, t]);
+  }, [focus, lang, t]);
 
   /* Les minutes complémentaires de la semaine EN COURS, case par case. Elles
      nourrissent le canal du dessous de la bande : sans elles, une journée de
@@ -692,11 +694,11 @@ export function TodayPage() {
 
   const monthLabel = useMemo(
     () =>
-      new Date(monthRef.year, monthRef.month, 1).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+      new Date(monthRef.year, monthRef.month, 1).toLocaleDateString(getDateLocale(), {
         month: "long",
         year: "numeric",
       }),
-    [monthRef, isEn],
+    [monthRef, lang],
   );
 
   /* La borne du bilan d'un mois en cours, au 17 sept. : deux périodes sont à
@@ -705,22 +707,22 @@ export function TodayPage() {
   const reviewToDate = useMemo(
     () =>
       monthReview
-        ? dateFromIso(monthReview.range.to).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+        ? dateFromIso(monthReview.range.to).toLocaleDateString(getDateLocale(), {
             day: "numeric",
             month: "short",
           })
         : "",
-    [monthReview, isEn],
+    [monthReview, lang],
   );
 
   /* Le nom du mois seul, pour le micro-label du bilan : la plage de dates à
      côté porte déjà tout ce qu'il faut, et l'année faisait replier la ligne. */
   const monthName = useMemo(
     () =>
-      new Date(monthRef.year, monthRef.month, 1).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+      new Date(monthRef.year, monthRef.month, 1).toLocaleDateString(getDateLocale(), {
         month: "long",
       }),
-    [monthRef, isEn],
+    [monthRef, lang],
   );
 
   /* Les trois blocs de l'écran, écrits une fois : le commutateur, la réponse
@@ -908,7 +910,7 @@ export function TodayPage() {
               onPick={(rank) => pickSession(iso, shownRank, rank)}
               idBase={`zn-day-${iso}`}
               justDone={active ? justDone : NOTHING_DONE}
-              isEn={isEn}
+              lang={lang}
             />
           )}
           {(() => {
@@ -926,7 +928,7 @@ export function TodayPage() {
                 weekNumber={ref?.weekNumber ?? selected.weekNumber}
                 linkState={sessionState(session, ref)}
                 unit={settings.unitSystem}
-                isEn={isEn}
+                lang={lang}
                 onClose={handleClose}
                 panelId={`zn-day-${iso}-hero`}
                 tabId={sessions.length > 1 ? `zn-day-${iso}-tab-${shownRank}` : undefined}
@@ -1001,7 +1003,7 @@ export function TodayPage() {
               {t(focus.isWeek ? "today:resume.inWeek" : "today:resume.inPlan")}
             </span>
             <span className="zn-cockpit__plan-name">
-              {positionLine ?? (isEn ? focus.plan.nameEn : focus.plan.name)}
+              {positionLine ?? (pickLang(focus.plan, "name"))}
             </span>
           </Link>
           {/* Les AUTRES sources de la semaine, une ligne chacune, du même
@@ -1396,7 +1398,7 @@ function CockpitSession({
   weekNumber,
   linkState,
   unit,
-  isEn,
+  lang,
   onClose,
   panelId,
   tabId,
@@ -1412,7 +1414,7 @@ function CockpitSession({
   weekNumber: number;
   linkState: object;
   unit: UnitSystem;
-  isEn: boolean;
+  lang: SupportedLanguage;
   onClose: (ref: SessionRef, data: SessionCompletionData) => void;
   panelId: string;
   /** L'onglet du rail qui nomme ce héros, les jours à plusieurs séances. */
@@ -1420,6 +1422,7 @@ function CockpitSession({
   /** La séance vient d'être faite : le bouton de clôture porte le tampon. */
   justDone: boolean;
 }) {
+  const pickLang = usePickLang();
   const { t } = useTranslation(["today", "plan", "library"]);
   const { workout } = useWorkout(session.workoutId);
   // Origine : le héros partage son titre et son profil avec la page séance.
@@ -1441,9 +1444,7 @@ function CockpitSession({
      une séance t'attend, au singulier : ici on en décrit UNE, même quand la
      journée en porte deux, et c'est la pile qui dit qu'elles sont deux. */
   const title = workout
-    ? isEn
-      ? workout.nameEn
-      : workout.name
+    ? pickLang(workout, "name")
     : t("today:resume.session.line", { count: 1, week: weekNumber });
 
   const status = session.status;
@@ -1506,9 +1507,9 @@ function CockpitSession({
     if (steps.length === 1 && steps[0].kind === "segment") return null;
     const summary = summarizeWorkoutSteps(steps, getLanguage()).trim();
     return summary.length > 0 ? summary : null;
-  }, [workout, isEn]);
+  }, [workout, lang]);
 
-  const pace = useMemo(() => paceRangeOf(session, isEn, unit), [session, isEn, unit]);
+  const pace = useMemo(() => paceRangeOf(session, unit), [session, lang, unit]);
 
   /** Ce qui s'est passé, une fois la séance close. Le point d'arrêt.
    *
@@ -1682,14 +1683,14 @@ function CockpitSession({
  * l'allure, les suivantes disent les répétitions, la sortie longue et le
  * dénivelé, qui sont déjà dits ailleurs sur l'écran.
  */
-function paceRangeOf(session: PlanSession, isEn: boolean, unit: UnitSystem): string | null {
+function paceRangeOf(session: PlanSession, unit: UnitSystem): string | null {
   const note = session.paceNotes?.[0];
   if (note) {
     const lo = formatPace(convertPace(note.paceMinKm, unit));
     const hi = formatPace(convertPace(note.paceMaxKm, unit));
     return `${lo} - ${hi}${getPaceUnit(unit)}`;
   }
-  const raw = (isEn ? session.notesEn : session.notes) ?? session.notes;
+  const raw = (pickLang(session, "notes")) ?? session.notes;
   const first = raw?.split("\n")[0]?.trim();
   return first && first.length > 0 ? first : null;
 }
@@ -1757,9 +1758,9 @@ function paceRangeOf(session: PlanSession, isEn: boolean, unit: UnitSystem): str
  * seulement dès 900 px : les montrer dans la figure élargirait la colonne
  * du téléphone. Le nom accessible, lui, les disait déjà.
  */
-function sessionDeckLabel(session: PlanSession, isEn: boolean): string {
+function sessionDeckLabel(session: PlanSession): string {
   const pair = SESSION_TYPE_LABELS[session.sessionType];
-  return pair ? (isEn ? pair.en : pair.fr) : session.sessionType;
+  return pair ? pickLocale(pair) : session.sessionType;
 }
 
 const NOTHING_DONE: ReadonlySet<string> = new Set();
@@ -1781,7 +1782,7 @@ function SessionRail({
   onPick,
   idBase,
   justDone,
-  isEn,
+  lang,
 }: {
   sessions: readonly PlanSession[];
   refs: readonly (SessionRef | undefined)[];
@@ -1789,7 +1790,7 @@ function SessionRail({
   onPick: (rank: number) => void;
   idBase: string;
   justDone: ReadonlySet<string>;
-  isEn: boolean;
+  lang: SupportedLanguage;
 }) {
   const { t } = useTranslation(["today"]);
   const railRef = useRef<HTMLDivElement>(null);
@@ -1838,7 +1839,7 @@ function SessionRail({
               controls={`${idBase}-hero`}
               justDone={ref != null && justDone.has(sessionKey(ref))}
               onPick={() => onPick(rank)}
-              isEn={isEn}
+              lang={lang}
             />
           );
         })}
@@ -1876,7 +1877,7 @@ function RailTab({
   controls,
   justDone,
   onPick,
-  isEn,
+  lang: _lang,
 }: {
   session: PlanSession;
   rank: number;
@@ -1887,8 +1888,9 @@ function RailTab({
   controls: string;
   justDone: boolean;
   onPick: () => void;
-  isEn: boolean;
+  lang: SupportedLanguage;
 }) {
+  const pickLang = usePickLang();
   const { t } = useTranslation(["today"]);
   const { workout } = useWorkout(session.workoutId);
   const state = isDone(session.status) ? "done" : session.status === "skipped" ? "skipped" : "planned";
@@ -1899,7 +1901,7 @@ function RailTab({
     }
     return toZoneBarBlocks(workout);
   }, [workout, session.estimatedDurationMin]);
-  const name = workout ? (isEn ? workout.nameEn : workout.name) : sessionDeckLabel(session, isEn);
+  const name = workout ? (pickLang(workout, "name")) : sessionDeckLabel(session);
   const label = [
     t("today:rail.tab", {
       n: rank + 1,
@@ -1940,14 +1942,14 @@ function RailTab({
   );
 }
 
-function deskLabel(day: readonly PlanSession[], rest: string, isEn: boolean): string {
-  const locale = isEn ? "en" : "fr";
+function deskLabel(day: readonly PlanSession[], rest: string, lang: SupportedLanguage): string {
+  const locale = lang;
   const cap = (value: string) =>
     value.length === 0 ? value : value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);
   if (day.length === 0) return cap(rest);
   const unique: string[] = [];
   for (const session of day) {
-    const name = sessionDeckLabel(session, isEn);
+    const name = sessionDeckLabel(session);
     if (!unique.includes(name)) unique.push(name);
   }
   return cap(unique.join(" · "));
@@ -1972,7 +1974,7 @@ function WeekStrip({
   dates: readonly string[];
 }) {
   const { t } = useTranslation(["today", "library"]);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const railRef = useRef<HTMLDivElement>(null);
 
   // Les sept jours, en indices : c'est la valeur que le rail déplace, et elle
@@ -2128,7 +2130,7 @@ function WeekStrip({
                 dès 900 px, et le bouton porte déjà tout ça dans son nom. */}
             <span className="zn-cockpit__day-desk" aria-hidden="true">
               <span className="zn-cockpit__day-desk-label">
-                {deskLabel(day, t("week.rest"), isEn)}
+                {deskLabel(day, t("week.rest"), lang)}
               </span>
               <span className="zn-cockpit__day-desk-time">{duration ?? "\u00A0"}</span>
               <span className="zn-cockpit__day-desk-marks">

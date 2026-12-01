@@ -48,7 +48,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
 import { changeLanguage, supportedLanguages } from "@/i18n";
 import { isSupported } from "@/i18n/languages";
-import { useLanguage } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
 import type { ThemePreference } from "@/lib/theme";
@@ -75,7 +75,8 @@ interface AboutRow {
  * is reported to the cleanup lot rather than deleted here.
  */
 export function SettingsPage() {
-  const { t, i18n } = useTranslation(["common", "content"]);
+  const pickLang = usePickLang();
+  const { t } = useTranslation(["common", "content"]);
   const {
     settings,
     setUnitSystem,
@@ -102,9 +103,7 @@ export function SettingsPage() {
     setEnabledPractices(next.length === PRACTICES.length ? [] : [...next]);
   };
   const pickPracticeLabel = (practice: Practice) =>
-    i18n.language.startsWith("en")
-      ? PRACTICE_META[practice].labelEn
-      : PRACTICE_META[practice].label;
+    pickLang(PRACTICE_META[practice], "label");
 
   const language = useLanguage();
 

@@ -1,3 +1,4 @@
+import { usePickLang } from "@/lib/i18n-utils";
 // src/pages/GlossaryTermPage.tsx
 // Detail page for a single glossary term
 
@@ -14,9 +15,9 @@ import { useGlossaryTerm } from "@/hooks/useGlossary";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 
 export function GlossaryTermPage() {
+  const pickLang = usePickLang();
   const { id } = useParams<{ id: string }>();
-  const { t, i18n } = useTranslation("glossary");
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const { t } = useTranslation("glossary");
   const navigate = useNavigate();
 
   // history.length n'existe pas au prerendu. Le bouton arrive apres.
@@ -54,8 +55,8 @@ export function GlossaryTermPage() {
     );
   }
 
-  const termName = term.acronym || (isEn && term.termEn ? term.termEn : term.term);
-  const fullDefinition = isEn && term.fullDefinitionEn ? term.fullDefinitionEn : term.fullDefinition;
+  const termName = term.acronym || ((pickLang(term, "term") || term.term));
+  const fullDefinition = (pickLang(term, "fullDefinition") || term.fullDefinition);
   // The full definition, cut at 155: the short one is a tooltip line of a
   // dozen words, too thin for a search snippet. Same rule as generate-route-meta.
   const flatDefinition = fullDefinition.replace(/\s+/g, " ").trim();

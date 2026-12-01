@@ -1,3 +1,4 @@
+import { copyLanguages } from "@/lib/i18n-utils";
 import { LANGUAGES } from "@/i18n/languages";
 /**
  * Turning a catalogue workout into an adjustable one.
@@ -257,10 +258,7 @@ function describeStep(step: WorkoutStep): { label: string; labelEn?: string } {
   if (step.kind === "segment") {
     return {
       label: step.description,
-      ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-        const value = (step as unknown as Record<string, string>)[`description${suffix}`];
-        return value ? [[`label${suffix}`, value]] : [];
-      })),
+      ...copyLanguages(step, "description", "label", Boolean),
     };
   }
 
@@ -268,10 +266,7 @@ function describeStep(step: WorkoutStep): { label: string; labelEn?: string } {
   if (!segment) return { label: "" };
   return {
     label: segment.description,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-        const value = (segment as unknown as Record<string, string>)[`description${suffix}`];
-        return value ? [[`label${suffix}`, value]] : [];
-      })),
+    ...copyLanguages(segment, "description", "label", Boolean),
   };
 }
 

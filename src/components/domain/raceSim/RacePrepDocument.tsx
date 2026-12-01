@@ -1,3 +1,4 @@
+import { LANGUAGES, parseLanguage } from "@/i18n/languages";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { SplitBars } from "@/components/calc";
@@ -23,7 +24,7 @@ function eveDate(raceDate: string | undefined, lang: string): string | undefined
   if (!raceDate) return undefined;
   const d = new Date(`${raceDate}T12:00:00`);
   d.setDate(d.getDate() - 1);
-  return d.toLocaleDateString(lang.startsWith("en") ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric" });
+  return d.toLocaleDateString(LANGUAGES[parseLanguage(lang)].dateLocale, { weekday: "long", day: "numeric" });
 }
 
 /** The five chapters of the day, shared by the document and its rail. */

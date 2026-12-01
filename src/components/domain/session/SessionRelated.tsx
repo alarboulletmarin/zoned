@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "@/components/icons";
 import { useRelatedContent } from "@/hooks/useRelatedContent";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { usePickLang } from "@/lib/i18n-utils";
 import type { ContentRef } from "@/lib/content-relationships";
 
 /**
@@ -16,7 +16,6 @@ import type { ContentRef } from "@/lib/content-relationships";
 export function SessionRelated({ workoutId }: { workoutId: string }) {
   const { t } = useTranslation(["session", "library"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
   const source = useMemo<ContentRef>(() => ({ type: "workout", id: workoutId }), [workoutId]);
   const { workouts, glossaryTerms, isLoading } = useRelatedContent(source);
 
@@ -51,7 +50,7 @@ export function SessionRelated({ workoutId }: { workoutId: string }) {
             {glossaryTerms.map((term) => (
               <li key={term.id}>
                 <Link to={`/glossary/${term.id}`} className="zn-sgloss__chip">
-                  {term.acronym || (isEn && term.termEn ? term.termEn : term.term)}
+                  {term.acronym || ((pick(term, "term") || term.term))}
                 </Link>
               </li>
             ))}

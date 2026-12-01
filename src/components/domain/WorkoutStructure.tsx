@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
@@ -18,7 +19,7 @@ import type { WorkoutTemplate, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegmen
 import { getWorkoutDiscipline, parseZoneSpan } from "@/types";
 import { formatPace } from "@/lib/zones";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { useIsEnglish, usePickLang, usePickLangArray, getLanguage } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang, usePickLangArray, getLanguage } from "@/lib/i18n-utils";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatDurationMinutes, transformSessionBlocks } from "@/components/visualization/transforms";
 import { ZoneBar, type ZoneBarBlock } from "@/components/visualization/ZoneBar";
@@ -50,13 +51,13 @@ interface StepItemProps {
   depth: number;
   userZones?: ZoneRange[];
   t: (key: string, opts?: Record<string, unknown>) => string;
-  isEnglish: boolean;
+  lang: SupportedLanguage;
 }
 
 export function WorkoutStructure({ workout, userZones, className, exportable }: WorkoutStructureProps) {
   const { t } = useTranslation("session");
   const { t: tCommon } = useTranslation("common");
-  const isEnglish = useIsEnglish();
+  const lang = useLanguage();
   const sheetRef = useRef<HTMLDivElement>(null);
   const phaseCardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -199,7 +200,7 @@ export function WorkoutStructure({ workout, userZones, className, exportable }: 
         }
       >
         {phase.steps.map((step, index) => (
-          <StepItem key={`${phase.key}-${index}`} step={step} depth={0} userZones={effectiveUserZones} t={t} isEnglish={isEnglish} />
+          <StepItem key={`${phase.key}-${index}`} step={step} depth={0} userZones={effectiveUserZones} t={t} lang={lang} />
         ))}
       </PhaseCard>
     );
@@ -304,7 +305,7 @@ function shouldShowPhaseSummary(steps: WorkoutStep[]): boolean {
 
 function getRecoveryChipLabel(
   step: WorkoutStepRepeat,
-  _isEnglish: boolean,
+  _lang: SupportedLanguage,
   t: StepItemProps["t"],
 ): string | null {
   if (!step.between || step.between.length === 0) return null;
@@ -330,7 +331,7 @@ function isCompactNestedRepeat(step: WorkoutStepRepeat): step is WorkoutStepRepe
     && areAllSegments(step.between ?? []);
 }
 
-function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
+function StepItem({ step, depth, userZones, t, lang }: StepItemProps) {
   if (step.kind === "segment") {
     return <StepRow step={step} depth={depth} userZones={userZones} t={t} />;
   }
@@ -340,7 +341,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
   }
 
   if (isCompactRepeat(step)) {
-    return <CompactRepeatItem step={step} depth={depth} userZones={userZones} t={t} isEnglish={isEnglish} />;
+    return <CompactRepeatItem step={step} depth={depth} userZones={userZones} t={t} lang={lang} />;
   }
 
   const repeatLabel = t(`structure.repeatUnits.${step.unit ?? "blocks"}`, { count: step.count });
@@ -353,7 +354,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
 
       <div className="zn-repeat__group">
         {step.steps.map((child, index) => (
-          <StepItem key={`step-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} isEnglish={isEnglish} />
+          <StepItem key={`step-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} lang={lang} />
         ))}
       </div>
 
@@ -363,7 +364,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
           {step.between && step.between.length > 0 ? (
             <div>
               {step.between.map((child, index) => (
-                <StepItem key={`between-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} isEnglish={isEnglish} />
+                <StepItem key={`between-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} lang={lang} />
               ))}
             </div>
           ) : (
@@ -380,7 +381,7 @@ function CompactNestedRepeatItem({
   depth,
   userZones,
   t,
-}: Omit<StepItemProps, "isEnglish"> & { step: WorkoutStepRepeat & { steps: [WorkoutStepRepeat] } }) {
+}: Omit<StepItemProps, "lang"> & { step: WorkoutStepRepeat & { steps: [WorkoutStepRepeat] } }) {
   const inner = step.steps[0];
   const innerSegments = inner.steps as WorkoutStepSegment[];
   const innerBetween = (inner.between ?? []) as WorkoutStepSegment[];
@@ -439,11 +440,11 @@ function CompactRepeatItem({
   depth,
   userZones,
   t,
-  isEnglish,
+  lang,
 }: StepItemProps & { step: WorkoutStepRepeat }) {
   const stepSegments = step.steps as WorkoutStepSegment[];
   const betweenSegments = (step.between ?? []) as WorkoutStepSegment[];
-  const seriesRecovery = getRecoveryChipLabel(step, isEnglish, t);
+  const seriesRecovery = getRecoveryChipLabel(step, lang, t);
   const betweenLabel = t(`structure.between.${step.unit ?? "blocks"}`);
   const showBetweenPlaceholder = (step.unit === "sets" || step.unit === "blocks") && betweenSegments.length === 0;
 

@@ -1,3 +1,4 @@
+import { usePickLang } from "@/lib/i18n-utils";
 // src/components/domain/GlossaryDetail.tsx
 // Full detail view for a glossary term
 
@@ -20,16 +21,16 @@ interface GlossaryDetailProps {
 const BLOCK_GAP = { "--gap": "var(--sp-6)" } as React.CSSProperties;
 
 export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
-  const { t, i18n } = useTranslation("glossary");
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const pickLang = usePickLang();
+  const { t } = useTranslation("glossary");
   const category = useGlossaryCategoryInfo(term.category);
   const { terms: relatedTerms } = useRelatedTerms(term.id);
 
   // Get localized content
-  const displayTerm = isEn && term.termEn ? term.termEn : term.term;
-  const fullDef = isEn && term.fullDefinitionEn ? term.fullDefinitionEn : term.fullDefinition;
-  const example = isEn && term.exampleEn ? term.exampleEn : term.example;
-  const categoryLabel = isEn && category?.labelEn ? category.labelEn : category?.label;
+  const displayTerm = (pickLang(term, "term") || term.term);
+  const fullDef = (pickLang(term, "fullDefinition") || term.fullDefinition);
+  const example = (pickLang(term, "example") || term.example);
+  const categoryLabel = (pickLang(category, "label") || category?.label);
 
   return (
     <div
@@ -81,7 +82,7 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
               <Button key={related.id} variant="outline" size="sm" asChild>
                 <Link to={`/glossary/${related.id}`}>
                   <Link2 />
-                  {related.acronym ?? (isEn && related.termEn ? related.termEn : related.term)}
+                  {related.acronym ?? ((pickLang(related, "term") || related.term))}
                 </Link>
               </Button>
             ))}

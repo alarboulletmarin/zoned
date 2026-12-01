@@ -1,4 +1,4 @@
-import { getLanguage } from "@/lib/i18n-utils";
+import { getLanguage, pickLang, getDateLocale } from "@/lib/i18n-utils";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -69,7 +69,6 @@ function thresholdMid(n: MyNumbers): number | undefined {
 function useRowAnswers(n: MyNumbers): Record<CalculateurEntry["id"], string> {
   const { t, i18n } = useTranslation("calculators");
   const lang = i18n.language;
-  const isEn = lang.startsWith("en");
   const z2 = n.vma ? calculatePaceZones(n.vma).find((z) => z.zone === 2) : undefined;
   const pace = thresholdMid(n);
   const roadRace = n.races.find((r) => !r.isTrail && r.targetSeconds);
@@ -88,7 +87,7 @@ function useRowAnswers(n: MyNumbers): Record<CalculateurEntry["id"], string> {
     "tapis-roulant": t("hub.rows.tapis"),
     splits: roadRace?.targetSeconds
       ? t("hub.rows.splitsAnswer", {
-          distance: raceLabelDistance(roadRace, isEn),
+          distance: raceLabelDistance(roadRace),
           time: formatSplitTime(roadRace.targetSeconds),
           pace: formatPace(roadRace.targetSeconds / 60 / roadRace.distanceKm),
         })
@@ -100,9 +99,9 @@ function useRowAnswers(n: MyNumbers): Record<CalculateurEntry["id"], string> {
   };
 }
 
-function raceLabelDistance(race: UpcomingRace, isEn: boolean): string {
+function raceLabelDistance(race: UpcomingRace): string {
   const meta = RACE_DISTANCE_META[race.distance];
-  return isEn ? meta.labelEn : meta.label;
+  return pickLang(meta, "label");
 }
 
 function Tile({
@@ -132,7 +131,6 @@ function Tile({
 export function CalculateursPage() {
   const { t, i18n } = useTranslation("calculators");
   const lang = i18n.language;
-  const isEn = lang.startsWith("en");
   const { numbers } = useMyNumbers();
   const answers = useRowAnswers(numbers);
   const race = numbers.races[0];
@@ -142,7 +140,7 @@ export function CalculateursPage() {
     </>
   );
   const raceDate = race
-    ? new Date(`${race.date}T12:00:00`).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+    ? new Date(`${race.date}T12:00:00`).toLocaleDateString(getDateLocale(), {
         weekday: "short",
         day: "numeric",
         month: "short",
@@ -250,7 +248,7 @@ export function CalculateursPage() {
                 }
                 foot={
                   <span className="zn-mono">
-                    {raceDate.toLocaleUpperCase(isEn ? "en-GB" : "fr-FR")} · {t("hub.daysLeft", { count: race.daysLeft })}
+                    {raceDate.toLocaleUpperCase(getDateLocale())} · {t("hub.daysLeft", { count: race.daysLeft })}
                   </span>
                 }
               />

@@ -23,6 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
+- An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.
+
 - Plan page: after Keep editing, a second press on the browser's back button asks again instead of dropping the draft, and the page stays on the week being edited.
 
 ## [1.3.2] - 2026-11-29

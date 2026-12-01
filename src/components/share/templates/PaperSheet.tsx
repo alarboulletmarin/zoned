@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * PaperSheet, 1080×1350 in the redesign's own language.
  *
@@ -12,7 +13,7 @@
  * exception, see `AccentPatch`.
  */
 
-import { usePickLang, useIsEnglish } from "@/lib/i18n-utils";
+import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
 import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
@@ -34,8 +35,8 @@ const W = 1080;
 const H = 1350;
 
 export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
+  const { t } = useTranslation("common");
   const pickLang = usePickLang();
-  const isEn = useIsEnglish();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
   // A 40-character name at 92px runs to three lines and its descenders reach
@@ -95,7 +96,7 @@ export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
           >
             <span>Zoned</span>
             <span style={{ color: INK_2 }}>
-              {isEn ? "Session" : "Séance"}
+              {t("library:table.session")}
             </span>
           </div>
 
@@ -127,7 +128,7 @@ export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <Fact
-              label={isEn ? "Duration" : "Durée"}
+              label={t("common:export.planPdf.duration")}
               value={formatDurationMinutes(hero.durationMin)}
             />
             <Fact

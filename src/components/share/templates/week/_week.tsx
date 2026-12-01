@@ -11,7 +11,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { formatDecimal } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { activityKindOf, activitySessionZone } from "@/lib/activitySession";
 import { weekRhythm, type RhythmDay } from "@/lib/weekRhythm";
@@ -101,9 +101,9 @@ export function zoneInk(zone: number | null): string {
 }
 
 /** Hours with one decimal, comma in French: 6,1. */
-export function formatHours(hours: number, isEn: boolean): string {
+export function formatHours(hours: number): string {
   const s = hours.toFixed(1);
-  return isEn ? s : s.replace(".", ",");
+  return formatDecimal(s);
 }
 
 // ── the sheet ────────────────────────────────────────────────────────────
@@ -178,7 +178,7 @@ export function Sheet({
  * week by default, or the label a session sheet passes.
  */
 export function Head({ scale = 1, label }: { scale?: number; label?: string }) {
-  const isEn = useIsEnglish();
+  const { t } = useTranslation("common");
   return (
     <div
       style={{
@@ -198,7 +198,7 @@ export function Head({ scale = 1, label }: { scale?: number; label?: string }) {
           color: INK_2,
         }}
       >
-        {label ?? (isEn ? "Training week" : "Semaine d'entraînement")}
+        {label ?? (t("common:export.weekPdf.kicker"))}
       </span>
     </div>
   );
@@ -247,15 +247,14 @@ export function FactsLine({
   style?: CSSProperties;
 }) {
   const { t } = useTranslation("library");
-  const isEn = useIsEnglish();
   const parts = [
     plan.config.weekCategory
       ? t(`weekly.prebuilt.category.${plan.config.weekCategory}`)
       : null,
     t("weekly.prebuilt.sessions", { count: stats.sessions }),
     plan.config.targetVolumeH != null
-      ? `${formatHours(stats.totalHours, isEn)} / ${plan.config.targetVolumeH} h`
-      : `${formatHours(stats.totalHours, isEn)} h`,
+      ? `${formatHours(stats.totalHours)} / ${plan.config.targetVolumeH} h`
+      : `${formatHours(stats.totalHours)} h`,
     `${stats.totalTss} TSS`,
   ].filter(Boolean);
   return (
@@ -640,7 +639,6 @@ export function SessionRows({
   barHeight = 14,
 }: SessionRowsProps) {
   const { t } = useTranslation("library");
-  const isEn = useIsEnglish();
   const maxMin = Math.max(1, ...lines.map((l) => l.durationMin));
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
@@ -691,7 +689,7 @@ export function SessionRows({
                     color: INK_PALE,
                   }}
                 >
-                  {isEn ? "Rest" : "Repos"}
+                  {t("strength:detail.rest")}
                 </span>
               ) : (
                 own.map((l, i) => (

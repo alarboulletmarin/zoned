@@ -17,7 +17,7 @@ import {
   SlidersHorizontal,
   X,
 } from "@/components/icons";
-import { useLanguage } from "@/lib/i18n-utils";
+import { useLanguage, usePickLocale, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
 import { Button } from "@/components/ui/button";
@@ -115,8 +115,9 @@ function filtersForActivity(prev: WorkoutFiltersState, next: ActivityType): Work
 }
 
 export function LibraryPage() {
-  const { t, i18n } = useTranslation(["library", "common"]);
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const pickLocale = usePickLocale();
+  const pickLang = usePickLang();
+  const { t } = useTranslation(["library", "common"]);
   const lang = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigationType = useNavigationType();
@@ -348,9 +349,7 @@ export function LibraryPage() {
 
   // ── les textes ─────────────────────────────────────────────────────────
 
-  const seoDescription = isEn
-    ? `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`
-    : `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.`;
+  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.` });
 
   const query = filters.searchQuery.trim();
   const resultTitle = openFamily
@@ -522,7 +521,7 @@ export function LibraryPage() {
                   className="zn-lib__practice"
                   onClick={() => handlePracticeChange(option)}
                 >
-                  {meta ? (isEn ? meta.labelEn : meta.label) : t("practice.all")}
+                  {meta ? (pickLang(meta, "label")) : t("practice.all")}
                 </button>
               );
             })}
@@ -758,7 +757,7 @@ export function LibraryPage() {
                 {allWorkouts.map((workout) => (
                   <li key={workout.id}>
                     <Link to={localeTo(`/workout/${workout.id}`, lang)}>
-                      {isEn && workout.nameEn ? workout.nameEn : workout.name}
+                      {(pickLang(workout, "name") || workout.name)}
                     </Link>
                   </li>
                 ))}

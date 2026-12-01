@@ -1,5 +1,5 @@
 import { LANGUAGES, type SupportedLanguage } from "@/i18n/languages";
-import { pickField, pickLocaleValue } from "@/lib/i18n-utils";
+import { copyLanguages, pickField, pickLocaleValue } from "@/lib/i18n-utils";
 import type {
   Discipline,
   WorkoutBlock,
@@ -220,10 +220,7 @@ function buildLegacyBlockFromStep(step: WorkoutStep): WorkoutBlock {
   if (step.kind === "segment") {
     return {
       description: step.description,
-      ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-        const value = (step as unknown as Record<string, unknown>)[`description${suffix}`];
-        return value ? [[`description${suffix}`, value]] : [];
-      })),
+      ...copyLanguages(step, "description", "description", Boolean),
       ...(step.durationSec != null ? { durationMin: step.durationSec / 60 } : {}),
       ...(step.distanceM != null ? { distanceM: step.distanceM } : {}),
       ...(step.distanceKm != null ? { distanceKm: step.distanceKm } : {}),
@@ -276,10 +273,7 @@ function buildLegacyEffortSegment(block: WorkoutBlock): WorkoutStepSegment {
   return {
     kind: "segment",
     description: block.description,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-        const value = (block as unknown as Record<string, unknown>)[`description${suffix}`];
-        return value ? [[`description${suffix}`, value]] : [];
-      })),
+    ...copyLanguages(block, "description", "description", Boolean),
     ...(durationSec ? { durationSec } : {}),
     ...(block.distanceM != null ? { distanceM: block.distanceM } : {}),
     ...(block.distanceKm != null ? { distanceKm: block.distanceKm } : {}),
@@ -385,10 +379,7 @@ function buildTextSegment(
     kind: "segment",
     description: text,
     ...(textEn ? { descriptionEn: textEn } : {}),
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-      const value = (source as Record<string, unknown> | undefined)?.[`${field}${suffix}`];
-      return value != null ? [[`description${suffix}`, value]] : [];
-    })),
+    ...copyLanguages(source, field, "description"),
     ...(durationSec ? { durationSec } : {}),
     ...(distanceM && !durationSec ? { distanceM } : {}),
     ...(zone ? { zone } : {}),
@@ -460,11 +451,7 @@ function flattenSteps(
         phase,
         description: step.description,
         descriptionEn: step.descriptionEn,
-        ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-          const key = `description${suffix}`;
-          const value = (step as unknown as Record<string, unknown>)[key];
-          return value != null ? [[key, value]] : [];
-        })),
+        ...copyLanguages(step, "description"),
         durationSec,
         zone: step.zone ?? null,
         role: step.role ?? "effort",

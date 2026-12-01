@@ -1,3 +1,4 @@
+import { copyLanguages } from "@/lib/i18n-utils";
 import { LANGUAGES } from "@/i18n/languages";
 import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange } from "@/types/plan";
 import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
@@ -601,11 +602,7 @@ export function withUndoSnapshot(
     kind,
     label,
     labelEn,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-      const key = `label${suffix}` as const;
-      const value = localizedLabels?.[key];
-      return value != null ? [[key, value]] : [];
-    })),
+    ...copyLanguages(localizedLabels, "label"),
     before,
     changes,
   };

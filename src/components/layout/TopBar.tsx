@@ -1,3 +1,4 @@
+import { LANGUAGE_CODES, LANGUAGES } from "@/i18n/languages";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -79,9 +80,9 @@ export function TopBar() {
   const themeLabel = t("theme.button", { mode: t(`theme.${themePreference}`) });
   const { pathname } = useLocation();
 
-  const langLabel = currentLang === "fr" ? "EN" : "FR";
-  const langTitle =
-    currentLang === "fr" ? "Switch to English" : "Passer en français";
+  const nextLang = LANGUAGE_CODES[(LANGUAGE_CODES.indexOf(currentLang) + 1) % LANGUAGE_CODES.length];
+  const langLabel = nextLang.toUpperCase();
+  const langTitle = ({ fr: "Passer en français", en: "Switch to English" } as Partial<Record<string, string>>)[nextLang] ?? `Switch to ${LANGUAGES[nextLang].label}`;
 
   return (
     <header className="zn-topbar">
@@ -146,7 +147,7 @@ export function TopBar() {
         {supportedLanguages.length === 2 ? (
           <button
             type="button"
-            onClick={() => changeLanguage(currentLang === "fr" ? "en" : "fr")}
+            onClick={() => changeLanguage(nextLang)}
             title={langTitle}
             aria-label={langTitle}
             className="zn-topbar__tool zn-topbar__tool--lang"

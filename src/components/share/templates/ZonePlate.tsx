@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 /**
  * ZonePlate, 1080×1080 built around the six-zone plate.
  *
@@ -11,7 +12,7 @@
  * no CSS custom property survives. See `AccentPatch` for the one exception.
  */
 
-import { usePickLang, useIsEnglish } from "@/lib/i18n-utils";
+import { usePickLang } from "@/lib/i18n-utils";
 import { ZONE_META, type ZoneNumber } from "@/types";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
@@ -45,8 +46,8 @@ const ZONE_FIGURES = [Zone1, Zone2, Zone3, Zone4, Zone5, Zone6] as const;
 const ZONES: ZoneNumber[] = [1, 2, 3, 4, 5, 6];
 
 export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
+  const { t } = useTranslation("common");
   const pickLang = usePickLang();
-  const isEn = useIsEnglish();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
   const tss = sessionTss(hero.zoneBreakdown);
@@ -102,7 +103,7 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
           >
             <span>Zoned</span>
             <span style={{ color: INK_2 }}>
-              {isEn ? "The six zones" : "Les six zones"}
+              {t("common:languageText.sixZones")}
             </span>
           </div>
 
@@ -131,7 +132,7 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             {formatDurationMinutes(hero.durationMin)} · {tss} TSS ·{" "}
-            {isEn ? "dominant" : "dominante"} Z{hero.dominantZone}
+            {t("common:languageText.dominant")} Z{hero.dominantZone}
           </div>
 
           {/* What the dominant zone feels like, the plate says where, this

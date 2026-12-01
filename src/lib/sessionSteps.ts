@@ -1,4 +1,4 @@
-import { LANGUAGES } from "@/i18n/languages";
+import { copyLanguages } from "@/lib/i18n-utils";
 /**
  * Le lien entre le profil et les étapes de la page de séance.
  *
@@ -60,11 +60,7 @@ export function linkSegments(workout: WorkoutStructureSource): LinkedSegment[] {
       path: segment.description,
       description: step.description,
       descriptionEn: step.descriptionEn,
-      ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-        const key = `description${suffix}`;
-        const value = (step as unknown as Record<string, unknown>)[key];
-        return value != null ? [[key, value]] : [];
-      })),
+      ...copyLanguages(step, "description"),
     };
   });
 }

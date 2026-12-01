@@ -1,3 +1,5 @@
+import { DEFAULT_LANGUAGE } from "@/i18n/languages";
+import { useLanguage, usePickLocale } from "@/lib/i18n-utils";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
@@ -25,8 +27,9 @@ const CONTRACT_URL = "https://github.com/alarboulletmarin/zoned/blob/develop/doc
  * docs/agent-api.md.
  */
 export function AgentsPage() {
-  const { t, i18n } = useTranslation(["content", "common"]);
-  const lang = i18n.language?.startsWith("en") ? "en" : "fr";
+  const pickLocale = usePickLocale();
+  const { t } = useTranslation(["content", "common"]);
+  const lang = useLanguage();
 
   // The examples must stay valid in a browser that keeps the page open for
   // months: the static HTML uses the build day, the client moves to today.
@@ -38,7 +41,7 @@ export function AgentsPage() {
   const examples = exampleImportParams(today);
   const minimal = planImportParamsUrl(examples.minimal, lang);
   const full = planImportParamsUrl(examples.full, lang);
-  const english = planImportParamsUrl(examples.minimal, "en");
+  const englishExample = planImportParamsUrl(examples.minimal, "en");
   const template = `${SITE_URL}${PLAN_IMPORT_PATH}#distance=10K&date=YYYY-MM-DD&days=3&time=1:10:00`;
 
   const resources: { href: string; label: string; text: string }[] = [
@@ -93,7 +96,7 @@ export function AgentsPage() {
             <p className="zn-body zn-body--lead zn-measure">{t("agentsPage.lead")}</p>
             <p className="zn-caption">
               {/* A plain anchor: the other language is another prerendered file. */}
-              <a className="zn-inline-link" href={lang === "en" ? "/agents" : "/agents?lang=en"}>
+              <a className="zn-inline-link" href={pickLocale({ en: "/agents", fr: "/agents?lang=en" })}>
                 {t("agentsPage.englishLink")}
               </a>
             </p>
@@ -126,10 +129,10 @@ export function AgentsPage() {
             {codeLink(minimal)}
             <p className="zn-prose__p">{t("agentsPage.exampleFull")}</p>
             {codeLink(full)}
-            {lang === "fr" && (
+            {lang === DEFAULT_LANGUAGE && (
               <>
                 <p className="zn-prose__p">{t("agentsPage.exampleEnglish")}</p>
-                {codeLink(english)}
+                {codeLink(englishExample)}
               </>
             )}
 
@@ -158,7 +161,7 @@ export function AgentsPage() {
                             ? ` · ${t("agentsPage.defaultValue", { value: p.default })}`
                             : ""}
                       </td>
-                      <td>{lang === "en" ? p.note : p.noteFr}</td>
+                      <td>{pickLocale({ fr: p.noteFr, en: p.note })}</td>
                     </tr>
                   ))}
                 </tbody>

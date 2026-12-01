@@ -1050,5 +1050,28 @@
     "year": "Year",
     "today": "Today, {{date}}",
     "selected": "{{date}}, selected"
+  },
+  "languageText": {
+    "sixZones": "The six zones",
+    "dominant": "dominant",
+    "timeInZones": "Time in zones",
+    "loading": "Loading…",
+    "datePlaceholder": "YYYY-MM-DD"
+  },
+  "calendar": {
+    "shortMonths": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
   }
 }

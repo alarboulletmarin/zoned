@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import type { StrengthWorkoutTemplate, StrengthBlock, StrengthExercise } from "@/types/strength";
 import { loadAllExercises } from "@/data/strength";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { MUSCLE_COLORS } from "@/components/domain/MuscleGroupBadge";
 import {
   Tooltip,
@@ -93,8 +93,9 @@ function getIntensityHeight(block: StrengthBlock): number {
 }
 
 export function StrengthSessionTimeline({ workout, className }: StrengthSessionTimelineProps) {
+  const pickLang = usePickLang();
   const { t } = useTranslation("strength");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [openTooltipIndex, setOpenTooltipIndex] = useState<number | null>(null);
   const [exerciseMap, setExerciseMap] = useState<Map<string, StrengthExercise>>(new Map());
@@ -133,7 +134,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
           phase,
           exerciseId: block.exerciseId,
           exerciseName: exercise
-            ? (isEn ? exercise.nameEn : exercise.name)
+            ? (pickLang(exercise, "name"))
             : block.exerciseId,
           sets: block.sets,
           reps: block.reps,
@@ -158,7 +159,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
       totalSets: sets,
       totalExercises: segs.length,
     };
-  }, [workout, exerciseMap, isEn]);
+  }, [workout, exerciseMap, lang]);
 
   if (segments.length === 0) {
     return (

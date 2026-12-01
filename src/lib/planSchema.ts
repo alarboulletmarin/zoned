@@ -1,4 +1,4 @@
-import { LANGUAGES } from "@/i18n/languages";
+import { copyLanguages } from "@/lib/i18n-utils";
 import type { PhaseRange, PlanConfig, PlanSession, PlanWeek, RaceDistance, TrainingPlan, UnavailabilityReason, WeekCategory } from "@/types/plan";
 import { WEEK_CATEGORIES } from "@/types/plan";
 
@@ -54,10 +54,7 @@ function normalizeSession(raw: unknown): PlanSession | null {
     sessionType: raw.sessionType as PlanSession["sessionType"],
     isKeySession: asBoolean(raw.isKeySession, false),
     estimatedDurationMin: raw.estimatedDurationMin,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-      const key = `notes${suffix}`;
-      return typeof raw[key] === "string" ? [[key, raw[key]]] : [];
-    })),
+    ...copyLanguages(raw, "notes", "notes", (value) => typeof value === "string"),
     notes: typeof raw.notes === "string" ? raw.notes : undefined,
     notesEn: typeof raw.notesEn === "string" ? raw.notesEn : undefined,
     targetDistanceKm: asOptionalNumber(raw.targetDistanceKm),
@@ -101,10 +98,7 @@ function normalizeWeek(raw: unknown): PlanWeek | null {
     volumePercent: raw.volumePercent,
     sessions,
     crossTraining: Array.isArray(raw.crossTraining) ? raw.crossTraining as PlanWeek["crossTraining"] : undefined,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-      const key = `weekLabel${suffix}`;
-      return typeof raw[key] === "string" ? [[key, raw[key]]] : [];
-    })),
+    ...copyLanguages(raw, "weekLabel", "weekLabel", (value) => typeof value === "string"),
     weekLabel: typeof raw.weekLabel === "string" ? raw.weekLabel : undefined,
     weekLabelEn: typeof raw.weekLabelEn === "string" ? raw.weekLabelEn : undefined,
     targetKm: asOptionalNumber(raw.targetKm),
@@ -250,10 +244,7 @@ export function normalizeStoredPlan(raw: unknown): TrainingPlan | null {
     totalWeeks,
     phases,
     raceTimePrediction: typeof raw.raceTimePrediction === "string" ? raw.raceTimePrediction : undefined,
-    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
-      const key = `name${suffix}`;
-      return typeof raw[key] === "string" ? [[key, raw[key]]] : [];
-    })),
+    ...copyLanguages(raw, "name", "name", (value) => typeof value === "string"),
     name: typeof raw.name === "string" && raw.name.trim().length > 0 ? raw.name : (config.planName || "Plan"),
     nameEn: typeof raw.nameEn === "string" && raw.nameEn.trim().length > 0 ? raw.nameEn : (typeof raw.name === "string" && raw.name.trim().length > 0 ? raw.name : (config.planName || "Plan")),
     version: isFiniteNumber(raw.version) ? raw.version : undefined,

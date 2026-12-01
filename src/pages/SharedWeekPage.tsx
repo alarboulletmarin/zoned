@@ -25,7 +25,7 @@ import { computeWeekStats } from "@/lib/weekStats";
 import { savePlan } from "@/lib/planStorage";
 import { triggerStorageWarning } from "@/components/domain/StorageWarning";
 import { getAnyWorkoutTss } from "@/lib/workoutFilters";
-import { usePickLang, useIsEnglish } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage } from "@/lib/i18n-utils";
 import { useWorkouts } from "@/hooks";
 import { useStrengthWorkouts } from "@/hooks/useStrengthWorkouts";
 import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
@@ -46,7 +46,7 @@ export function SharedWeekPage() {
   const navigate = useNavigate();
   const { t } = useTranslation(["library", "plan"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
 
   const encoded = searchParams.get("d");
   const payload = useMemo(
@@ -231,7 +231,7 @@ export function SharedWeekPage() {
                   workoutProfiles={workoutProfiles}
                   currentWeek={1}
                   initialWeek={1}
-                  isEn={isEn}
+                  lang={lang}
                   onSessionClick={(_week, _index, workoutId) => {
                     if (!isActivitySession(workoutId)) navigate(`/workout/${workoutId}`);
                   }}

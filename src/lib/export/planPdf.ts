@@ -248,7 +248,7 @@ export async function resolveExerciseNames(
       const ex = await getExerciseById(id);
       if (ex) {
         names[id] = ex.name;
-        // also store english name with suffix
+        // also store translated names with suffixes
         names[`${id}__en`] = ex.nameEn;
         for (const code of LANGUAGE_CODES) {
           names[`${id}__${code}`] = (pickField(ex, "name", code) as string) || ex.name;

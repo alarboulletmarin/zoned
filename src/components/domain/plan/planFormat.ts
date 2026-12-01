@@ -1,3 +1,4 @@
+import { getDateLocale, useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { PHASE_META } from "@/types/plan";
@@ -31,10 +32,11 @@ export function localDate(iso: string): Date {
 }
 
 export function usePlanFormats(): PlanFormats {
-  const { t, i18n } = useTranslation("plan");
-  const en = i18n.language?.startsWith("en") ?? false;
+  const pickLang = usePickLang();
+  const { t } = useTranslation("plan");
+  const lang = useLanguage();
   return useMemo(() => {
-    const locale = en ? "en-GB" : "fr-FR";
+    const locale = getDateLocale();
     const fmt = (iso: string, options: Intl.DateTimeFormatOptions) =>
       localDate(iso).toLocaleDateString(locale, options);
     const monthShort = (iso: string) => fmt(iso, { month: "short" });
@@ -52,7 +54,7 @@ export function usePlanFormats(): PlanFormats {
         const first = sameMonth ? String(a.getDate()) : fmt(from, { day: "numeric", month: "short" });
         return t("page.week.range", { from: first, to: fmt(to, { day: "numeric", month: "short" }) });
       },
-      phase: (phase) => (en ? PHASE_META[phase].labelEn : PHASE_META[phase].label),
+      phase: (phase) => (pickLang(PHASE_META[phase], "label")),
     };
-  }, [en, t]);
+  }, [lang, t]);
 }

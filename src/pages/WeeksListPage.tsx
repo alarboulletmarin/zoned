@@ -29,7 +29,7 @@ import { computeWeekStats } from "@/lib/weekStats";
 import { duplicatePlan, savePlan } from "@/lib/planStorage";
 import { parseImportedPlanJson } from "@/lib/planSchema";
 import { sharedWeekUrl } from "@/lib/weekShare";
-import { usePickLang, useIsEnglish } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan, WeekCategory } from "@/types/plan";
 import { WEEK_CATEGORIES } from "@/types/plan";
@@ -161,7 +161,7 @@ function WeekCard({
 export function WeeksListPage() {
   const { t } = useTranslation(["library", "common"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const { plans, remove, reload } = usePlans();
   // La composition du cockpit, pour dire où chaque semaine sert. Lue une
   // fois : cette page ne la modifie pas.
@@ -397,7 +397,7 @@ export function WeeksListPage() {
                   week={week}
                   byId={byId}
                   workoutNames={workoutNames}
-                  locale={isEn ? "en" : "fr"}
+                  locale={lang}
                   composition={composition}
                   onDelete={setDeleteTarget}
                   onDuplicate={handleDuplicate}

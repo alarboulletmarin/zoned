@@ -11,8 +11,17 @@ export function useLanguage(): SupportedLanguage {
   return parseLanguage(useTranslation().i18n.language);
 }
 
-export function isEnglish(): boolean { return getLanguage() === "en"; }
-export function useIsEnglish(): boolean { return useLanguage() === "en"; }
+/** Copy registered fields without changing the caller's empty-value policy. */
+export function copyLanguages(
+  from: object | null | undefined, field: string, to = field,
+  accept: (value: unknown) => boolean = (value) => value != null,
+): Record<string, unknown> {
+  const record = from as Record<string, unknown> | null | undefined;
+  return Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+    const value = record?.[`${field}${suffix}`];
+    return accept(value) ? [[`${to}${suffix}`, value]] : [];
+  }));
+}
 
 /** Extra search values only: retain each index's historical French/English fields. */
 export function extraLanguages(obj: object | null | undefined, field: string, registry: LanguageRegistry = LANGUAGES): string[] {
