@@ -11,11 +11,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Session page: text view of the structure, next to the nested visual one; the choice is remembered.
 - Session page: the profile and the steps light each other up, and scrubbing the profile names the set and the repetition.
 - Today, without a plan: three ways to start, with a preview of the week.
+- Plan page: a ribbon of every week at the top, sticky, with arrows, a swipe on touch screens and arrow keys on a keyboard.
 
 ### Changed
 
 - Session page: the profile and the structure come first; advice, zones, nutrition and science sit in one fold.
-- Session page, phone: a compact header with the code, the type and the menu.
+- Session page, phone: a compact header with the code, the type and the menu. On a desktop, the profile stays beside the structure.
+- Plan page: editing happens in place, the page stays where it was; cancel and save stay within reach. The bottom bar is gone.
 
 ## [1.3.2] - 2026-11-29
 
