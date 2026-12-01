@@ -30,7 +30,7 @@ function render(total: number, week: number, currentWeek: number, minutes: (n: n
     name: "P",
     nameEn: "P",
     totalWeeks: total,
-    phases: [],
+    phases: [{ phase: "base", startWeek: 1, endWeek: total }],
     config: { id: "p", createdAt: "2026-10-20T00:00:00.000Z", startDate: "2026-10-26", daysPerWeek: 4 },
     weeks: Array.from({ length: total }, (_, i) => ({
       weekNumber: i + 1,
@@ -66,6 +66,13 @@ describe("PlanWeekBar", () => {
     expect(count(html, /aria-current="true"/g)).toBe(1);
     expect(html).not.toContain("NaN");
     expect(html).not.toContain("page.week");
+  });
+
+  test("les phases couvrent leurs semaines", () => {
+    const html = render(10, 4, 4);
+    expect(count(html, /zn-weekbar__phase/g)).toBe(1);
+    expect(html).toContain("grid-column:1 / span 10");
+    expect(html).toContain("--zn-weeks:10");
   });
 
   test("les flèches s'arrêtent aux bornes", () => {

@@ -105,9 +105,7 @@ html[data-move]::view-transition-group(zn-plan-week) {
 /* Origine : les contrôles du plan restent devant les séances en transition. */
 html[data-move]:has(.zn-planpage__week) .zn-topbar { view-transition-name: zn-plan-topbar; }
 html[data-move] .zn-weekbar { view-transition-name: zn-plan-week-bar; }
-@media (max-width: 1023.98px) {
-  html[data-move] .zn-planpage[data-mode="edit"] .zn-planpage__top { view-transition-name: zn-plan-tools; }
-}
+html[data-move] .zn-planpage[data-mode="edit"] .zn-planpage__top { view-transition-name: zn-plan-tools; }
 
 html[data-move]::view-transition-group(zn-plan-week-bar),
 html[data-move]::view-transition-group(zn-plan-tools) { z-index: 1; }

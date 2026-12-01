@@ -121,31 +121,46 @@
   min-block-size: var(--hit-min);
 }
 
-/* Sous 1024 px, en mode Modifier, Annuler et Enregistrer collent au-dessus de
-   la barre de semaine : une seule zone. La boîte est la même dans les deux
-   modes (8 px de fond repris sur les écarts), rien ne bouge à l'entrée. */
+/* En mode Modifier, la rangée d'outils colle au-dessus de la barre de semaine :
+   une seule zone. La boîte est la même dans les deux modes (8 px de fond repris
+   sur les écarts), rien ne bouge à l'entrée. */
 .zn-planpage {
   --zn-tools-h: 0px;
+  /* La hauteur de la barre de semaine, filet compris : elle ne dépend pas de
+     la semaine. Ce qui colle ou s'ancre dessous s'y réfère. */
+  --zn-weekbar-h: 102px;
 }
 
-@media (max-width: 1023.98px) {
+.zn-planpage[data-mode="edit"] {
+  /* Un pixel de recouvrement, contre le demi-pixel entre les deux. */
+  --zn-tools-h: calc(var(--hit-min) + 2 * var(--sp-2) - 1px);
+}
+
+.zn-planpage__top {
+  box-sizing: border-box;
+  block-size: calc(var(--hit-min) + 2 * var(--sp-2));
+  margin: calc(-1 * var(--sp-2)) calc(-1 * var(--pad-screen-x));
+  padding: var(--sp-2) var(--pad-screen-x);
+  background: var(--zn-plan-bg);
+}
+
+.zn-planpage[data-mode="edit"] .zn-planpage__top {
+  position: sticky;
+  z-index: 39;
+  inset-block-start: calc(var(--topbar-h) - 1px);
+}
+
+.zn-planpage__back[data-hidden] {
+  visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+  .zn-planpage {
+    --zn-weekbar-h: 162px;
+  }
+
   .zn-planpage__top {
-    box-sizing: border-box;
-    block-size: calc(var(--hit-min) + 2 * var(--sp-2));
-    margin: calc(-1 * var(--sp-2)) calc(-1 * var(--pad-screen-x));
-    padding: var(--sp-2) var(--pad-screen-x);
-    background: var(--zn-plan-bg);
-  }
-
-  .zn-planpage[data-mode="edit"] {
-    /* Un pixel de recouvrement, contre le demi-pixel entre les deux. */
-    --zn-tools-h: calc(var(--hit-min) + 2 * var(--sp-2) - 1px);
-  }
-
-  .zn-planpage[data-mode="edit"] .zn-planpage__top {
-    position: sticky;
-    z-index: 39;
-    inset-block-start: calc(var(--topbar-h) - 1px);
+    gap: var(--sp-12);
   }
 }
 
@@ -165,8 +180,14 @@
 }
 
 .zn-planpage__tools {
+  flex: none;
   display: flex;
   gap: var(--sp-3);
+}
+
+/* Rien à dire sous le titre : pas d'écart en trop. */
+.zn-planpage__plan:has(> .zn-planpage__notes:empty:only-child) {
+  display: none;
 }
 
 .zn-planpage__plan {
@@ -174,29 +195,6 @@
   flex-direction: column;
   gap: var(--sp-4);
   min-inline-size: 0;
-}
-
-.zn-planpage__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--fw-black);
-  font-size: var(--fs-display-3);
-  line-height: var(--lh-display-3);
-  letter-spacing: var(--ls-display-3);
-  overflow-wrap: anywhere;
-}
-
-.zn-planpage__raceline {
-  margin: 0;
-  font: var(--type-body);
-  color: var(--text-muted);
-}
-
-.zn-planpage__cd {
-  font-family: var(--font-display);
-  font-weight: var(--fw-black);
-  font-size: var(--fs-h4);
-  color: var(--text-body);
 }
 
 .zn-planpage__notes {
@@ -247,7 +245,6 @@
   flex-direction: column;
   gap: var(--sp-8);
   min-inline-size: 0;
-  scroll-margin-block-start: calc(var(--topbar-h) + var(--sp-8));
 }
 
 .zn-planpage__week {
@@ -260,39 +257,34 @@
   touch-action: pan-y pinch-zoom;
 }
 
-/* La barre de semaine colle le long de toute la page : la colonne s'efface
-   pour qu'elle ait la grille entière comme course. */
+/* Au clavier, ce qui prend le focus ne reste pas sous la barre collante (celle
+   du site est déjà dans scroll-padding). */
+.zn-planpage__week :is(button, a, input) {
+  scroll-margin-block-start: calc(var(--zn-weekbar-h) + var(--zn-tools-h) + var(--sp-4));
+}
+
 @media (max-width: 1023.98px) {
-  .zn-planpage__side {
-    display: contents;
-  }
-
   .zn-planpage__grid {
-    gap: var(--sp-8);
-  }
-
-  .zn-planpage__week {
-    padding-block-start: var(--sp-4);
-  }
-
-  /* Au clavier, ce qui prend le focus ne reste pas sous la barre collante
-     (celle du site est déjà dans scroll-padding). */
-  .zn-planpage__week :is(button, a, input) {
-    scroll-margin-block-start: calc(112px + var(--zn-tools-h));
+    gap: var(--sp-12);
+    margin-block-start: calc(-1 * var(--sp-2));
   }
 }
 
 @media (min-width: 1024px) {
   .zn-planpage__grid {
     display: grid;
-    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
     gap: var(--sp-19);
     align-items: start;
   }
+}
 
+/* Sur une fenêtre basse, la colonne ne tient pas sous les barres : collée, son
+   bas ne se verrait jamais. Elle défile alors avec les jours. */
+@media (min-width: 1024px) and (min-height: 700px) {
   .zn-planpage__side {
     position: sticky;
-    inset-block-start: calc(var(--topbar-h) + var(--sp-8));
+    inset-block-start: calc(var(--topbar-h) + var(--zn-tools-h) + var(--zn-weekbar-h) + var(--sp-8));
   }
 }
 
@@ -307,25 +299,22 @@
 /* ── La barre de semaine ─────────────────────────────────────────────── */
 
 .zn-weekbar {
+  position: sticky;
+  /* Sous .zn-topbar (40). */
+  z-index: 39;
+  /* Un pixel sous la barre : son filet de 1,5 px s'arrondit au pixel de
+     l'appareil, et le demi-pixel laissait voir la page entre les deux. */
+  inset-block-start: calc(var(--topbar-h) - 1px + var(--zn-tools-h));
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
+  box-sizing: border-box;
+  block-size: var(--zn-weekbar-h);
   min-inline-size: 0;
+  margin-inline: calc(-1 * var(--pad-screen-x));
+  padding: var(--sp-2) var(--pad-screen-x) 0;
   background: var(--zn-plan-bg);
-}
-
-@media (max-width: 1023.98px) {
-  .zn-weekbar {
-    position: sticky;
-    /* Sous .zn-topbar (40). */
-    z-index: 39;
-    /* Un pixel sous la barre : son filet de 1,5 px s'arrondit au pixel de
-       l'appareil, et le demi-pixel laissait voir la page entre les deux. */
-    inset-block-start: calc(var(--topbar-h) - 1px + var(--zn-tools-h));
-    margin-inline: calc(-1 * var(--pad-screen-x));
-    padding: var(--sp-2) var(--pad-screen-x) 0;
-    border-block-end: var(--border-divider);
-  }
+  border-block-end: var(--border-divider);
 }
 
 .zn-weekbar__head {
@@ -377,27 +366,26 @@
   color: var(--text-muted);
 }
 
-.zn-weekbar__row {
-  display: flex;
-  align-items: stretch;
-  gap: var(--sp-3);
-  min-inline-size: 0;
-}
-
 .zn-weekbar__ribbon {
   /* Le repère des offsetLeft : la frise défile sans déplacer la page. */
   position: relative;
   flex: 1;
+  min-block-size: 0;
   min-inline-size: 0;
-  display: flex;
-  overflow-x: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--zn-weeks, 1), var(--hit-min));
+  align-content: start;
+  /* D'un bord à l'autre de l'écran, la dernière semaine garde une marge. */
+  margin-inline: calc(-1 * var(--pad-screen-x));
+  padding-inline: var(--sp-4);
+  overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
 .zn-weekbar__week {
-  flex: 1 0 var(--hit-min);
-  max-inline-size: 72px;
+  grid-row: 1;
+  min-inline-size: 0;
   display: flex;
   flex-direction: column;
   padding: 0 var(--sp-2);
@@ -454,28 +442,45 @@
   outline-offset: -2px;
 }
 
-.zn-weekbar .zn-weektoday {
-  inline-size: 64px;
+.zn-weekbar .zn-weekbar__phase {
+  display: none;
 }
 
-/* Sous 1024 px, la frise va d'un bord à l'autre de l'écran, 44 px par semaine,
-   et la dernière garde une marge au bout du défilement. */
-@media (max-width: 1023.98px) {
-  .zn-weekbar__row {
-    margin-inline: calc(-1 * var(--pad-screen-x));
+/* Dès 1024 px : le titre au centre, à largeur fixe pour que les flèches ne
+   bougent pas d'une semaine à l'autre, puis la frise sur toute la largeur,
+   colonnes fluides à partir de 44 px, barres de 56 px, phases nommées. */
+@media (min-width: 1024px) {
+  .zn-weekbar__head {
+    grid-template-columns: var(--hit-min) 320px var(--hit-min);
+    justify-content: center;
+  }
+
+  .zn-weekbar__meta {
+    font: var(--type-body-sm);
   }
 
   .zn-weekbar__ribbon {
-    padding-inline: var(--sp-4);
+    grid-template-columns: repeat(var(--zn-weeks, 1), minmax(var(--hit-min), 1fr));
+    row-gap: var(--sp-2);
+    padding-inline: 0;
+    /* Deux ou trois semaines ne font pas deux ou trois pavés. */
+    inline-size: 100%;
+    max-inline-size: calc(var(--zn-weeks, 1) * 160px);
+    margin-inline: auto;
   }
 
-  .zn-weekbar__ribbon .zn-weekbar__week {
-    flex: none;
-    inline-size: var(--hit-min);
+  .zn-weekbar__col {
+    block-size: 56px;
+  }
+
+  .zn-weekbar .zn-weekbar__phase {
+    grid-row: 2;
+    display: flex;
+    padding-inline: var(--sp-2);
   }
 }
 
-/* ── Le nom du plan, J-N et Cette semaine, sous 1024 px ──────────────── */
+/* ── Le nom du plan, J-N et Cette semaine ────────────────────────────── */
 
 /* La cible de 44 px mord sur les écarts voisins : la ligne reste serrée. */
 .zn-plantitle {
@@ -506,6 +511,23 @@
 
 .zn-plantitle .zn-weektoday {
   margin-inline-start: auto;
+}
+
+@media (min-width: 1024px) {
+  .zn-plantitle {
+    flex: 1;
+    gap: var(--sp-8);
+    margin-block: 0;
+  }
+
+  .zn-plantitle__name {
+    font-size: 28px;
+  }
+
+  /* Titre, J-N, puis Cette semaine : les outils seuls vont à droite. */
+  .zn-plantitle .zn-weektoday {
+    margin-inline-start: 0;
+  }
 }
 
 /* Vers l'intérieur : la frise défile, un contour extérieur y serait coupé. */
@@ -1097,7 +1119,7 @@ span.zn-plansess__state {
 }
 
 /* Geste : ce que le nouveau mode apporte entre à sa place. */
-.zn-planpage[data-swap] :is(.zn-planpage__top, .zn-sidetools) > * {
+.zn-planpage[data-swap] .zn-planpage__top > :not(.zn-plantitle) {
   animation: zn-swap-up var(--dur-slow) var(--ease-out);
 }
 
@@ -1162,20 +1184,21 @@ span.zn-plansess__state {
   outline-offset: -2px;
 }
 
-.zn-planpage__mode {
-  margin: 0;
-  font: var(--type-label);
-}
-
 .zn-planpage__notes[inert] {
   opacity: 0.5;
 }
 
 .zn-edittools {
-  flex: 1;
+  flex: none;
   display: flex;
   justify-content: space-between;
   gap: var(--sp-3);
+}
+
+@media (max-width: 1023.98px) {
+  .zn-edittools {
+    flex: 1;
+  }
 }
 
 /* Le seul vermillon de l'écran. */
@@ -1457,15 +1480,10 @@ span.zn-plansess__state {
 }
 
 .zn-planpage__grid {
-  scroll-margin-block-start: calc(var(--topbar-h) + var(--sp-8));
+  scroll-margin-block-start: calc(var(--zn-weekbar-h) + var(--zn-tools-h) + var(--sp-8));
 }
 
-/* ── Le plan et Modifier, dans la colonne fixe (1024 px et plus) ─────── */
-
-.zn-sidetools {
-  display: flex;
-  gap: var(--sp-3);
-}
+/* ── Les boutons de la rangée d'outils ───────────────────────────────── */
 
 .zn-sidetools__btn {
   display: inline-flex;

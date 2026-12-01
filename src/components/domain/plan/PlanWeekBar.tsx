@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
@@ -12,8 +12,6 @@ interface PlanWeekBarProps {
   plan: TrainingPlan;
   model: PlanWeekModel;
   card: PlanCardModel;
-  /** Dès 1024 px, le lien Cette semaine, au bout de la frise. */
-  today?: ReactNode;
   onNavigate: (weekNumber: number) => void;
   onOpenPlan: () => void;
   barRef?: RefObject<HTMLElement | null>;
@@ -22,13 +20,13 @@ interface PlanWeekBarProps {
 /**
  * Où l'on est, et comment en changer : les deux flèches, Semaine N sur M (qui
  * ouvre Le plan), la phase et les dates, puis la frise de toutes les semaines.
- * Sous 1024 px elle colle sous la barre du site ; au-delà elle ouvre la
- * colonne de gauche. Voir docs/plan-page.md.
+ * Elle colle sous la barre du site. Dès 1024 px elle va sur toute la largeur,
+ * au-dessus des deux colonnes, et nomme les phases. Voir docs/plan-page.md.
  *
  * La frise reprend les barres de `.zn-planline` : hauteur du prévu, remplie
  * quand la semaine est passée, trait épais en cours, pointillé à venir.
  */
-export function PlanWeekBar({ plan, model, card, today, onNavigate, onOpenPlan, barRef }: PlanWeekBarProps) {
+export function PlanWeekBar({ plan, model, card, onNavigate, onOpenPlan, barRef }: PlanWeekBarProps) {
   const { t } = useTranslation("plan");
   const f = usePlanFormats();
   const n = model.weekNumber;
@@ -90,44 +88,57 @@ export function PlanWeekBar({ plan, model, card, today, onNavigate, onOpenPlan, 
       </div>
       <span className="sr-only" role="status">{`${title} ${of}, ${meta}`}</span>
 
-      <div className="zn-weekbar__row">
-        <div className="zn-weekbar__ribbon" ref={ribbon}>
-          {card.weeks.map((w) => {
-            const range = planWeekRange(plan, w.number);
-            const label = t("page.sheet.weekItem", {
-              n: w.number,
-              phase: f.phase(w.phase),
-              dates: f.range(range.from, range.to),
-              done: formatDurationMinutes(w.doneMin),
-              planned: formatDurationMinutes(w.plannedMin),
-            });
-            const height = card.maxWeekMin > 0 ? (w.plannedMin / card.maxWeekMin) * 100 : 0;
-            return (
-              <button
-                key={w.number}
-                type="button"
-                className="zn-weekbar__week"
-                aria-current={w.number === n ? "true" : undefined}
-                aria-label={w.state === "current" ? t("page.week.now", { label }) : label}
-                onClick={() => onNavigate(w.number)}
-              >
-                <span className="zn-weekbar__col">
-                  <span
-                    className="zn-planline__bar"
-                    data-state={w.state}
-                    style={{ "--zn-h": `${height}%` } as CSSProperties}
-                  >
-                    {w.state === "past" && (
-                      <span className="zn-planline__done" style={{ "--zn-fill": "100%" } as CSSProperties} />
-                    )}
-                  </span>
+      <div className="zn-weekbar__ribbon" ref={ribbon} style={{ "--zn-weeks": card.weeks.length } as CSSProperties}>
+        {card.weeks.map((w) => {
+          const range = planWeekRange(plan, w.number);
+          const label = t("page.sheet.weekItem", {
+            n: w.number,
+            phase: f.phase(w.phase),
+            dates: f.range(range.from, range.to),
+            done: formatDurationMinutes(w.doneMin),
+            planned: formatDurationMinutes(w.plannedMin),
+          });
+          const height = card.maxWeekMin > 0 ? (w.plannedMin / card.maxWeekMin) * 100 : 0;
+          return (
+            <button
+              key={w.number}
+              type="button"
+              className="zn-weekbar__week"
+              aria-current={w.number === n ? "true" : undefined}
+              aria-label={w.state === "current" ? t("page.week.now", { label }) : label}
+              onClick={() => onNavigate(w.number)}
+            >
+              <span className="zn-weekbar__col">
+                <span
+                  className="zn-planline__bar"
+                  data-state={w.state}
+                  style={{ "--zn-h": `${height}%` } as CSSProperties}
+                >
+                  {w.state === "past" && (
+                    <span className="zn-planline__done" style={{ "--zn-fill": "100%" } as CSSProperties} />
+                  )}
                 </span>
-                <span className="zn-weekbar__n">{t("page.sheet.weekShort", { n: w.number })}</span>
-              </button>
-            );
-          })}
-        </div>
-        {today}
+              </span>
+              <span className="zn-weekbar__n">{t("page.sheet.weekShort", { n: w.number })}</span>
+            </button>
+          );
+        })}
+        {card.phases.map((p) => (
+          <span
+            key={p.start}
+            className="zn-planline__phase zn-weekbar__phase"
+            data-phase={p.phase}
+            data-current={p.current || undefined}
+            style={{ gridColumn: `${p.start} / span ${p.weeks}` }}
+            aria-hidden="true"
+          >
+            <span className="zn-planline__tone" />
+            <span className="zn-planline__phase-label">
+              <span className="zn-planline__phase-full">{f.phase(p.phase)}</span>
+              <span className="zn-planline__phase-short">{t(`plansPage.phaseShort.${p.phase}`)}</span>
+            </span>
+          </span>
+        ))}
       </div>
     </nav>
   );

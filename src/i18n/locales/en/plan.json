@@ -842,12 +842,8 @@
     },
     "countdown": {
       "days": "D-{{count}}",
-      "race": "to race day, {{date}}",
       "end": "to the end of the plan, {{date}}",
-      "raceDay": "Race day",
-      "endDay": "Last day of the plan",
-      "ended": "Plan ended on {{date}}",
-      "endDate": "Plan ends on {{date}}"
+      "endDay": "Last day of the plan"
     },
     "week": {
       "title": "Week {{n}}",

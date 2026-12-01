@@ -12,7 +12,7 @@ interface PlanWeekTodayProps {
  * Revenir à la semaine en cours. Sa place est gardée quand on y est ; plan pas
  * commencé, au-delà de sa dernière semaine ou d'une seule : rien où revenir.
  */
-export function PlanWeekToday({ week, currentWeek, totalWeeks, onGo }: PlanWeekTodayProps) {
+function PlanWeekToday({ week, currentWeek, totalWeeks, onGo }: PlanWeekTodayProps) {
   const { t } = useTranslation("plan");
   if (totalWeeks <= 1 || currentWeek < 1 || currentWeek > totalWeeks) return null;
   return (
@@ -36,7 +36,10 @@ interface PlanTitleRowProps extends PlanWeekTodayProps {
   countdown: PlanCountdown | null;
 }
 
-/** Sous 1024 px : le nom du plan, J-N et Cette semaine, sur une seule ligne. */
+/**
+ * Le nom du plan, J-N et Cette semaine, sur une seule ligne : sous les outils
+ * en dessous de 1024 px, dans leur rangée au-delà.
+ */
 export function PlanTitleRow({ name, transitionName, countdown, ...today }: PlanTitleRowProps) {
   const { t } = useTranslation("plan");
   return (

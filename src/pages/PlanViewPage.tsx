@@ -28,7 +28,7 @@ import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
 import { ChangeSessionSheet, type ChangeTarget } from "@/components/domain/plan/ChangeSessionSheet";
 import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/MoveSessionDialog";
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
-import { PlanTitleRow, PlanWeekToday } from "@/components/domain/plan/PlanTitleRow";
+import { PlanTitleRow } from "@/components/domain/plan/PlanTitleRow";
 import { PlanWeekBar } from "@/components/domain/plan/PlanWeekBar";
 import { useWeekSwipe } from "@/components/domain/plan/useWeekSwipe";
 import { usePlanDrag } from "@/components/domain/plan/usePlanDrag";
@@ -39,7 +39,6 @@ import { PlanSheet } from "@/components/domain/plan/PlanSheet";
 import { PlanVmaForm } from "@/components/domain/plan/PlanVmaForm";
 import { WeekDayBars } from "@/components/domain/plan/WeekDayBars";
 import { usePlanActions } from "@/components/domain/plan/usePlanActions";
-import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { getWorkoutById, getWorkoutByIdSync, loadAllWorkouts } from "@/data/workouts";
 import { usePlan } from "@/hooks/usePlans";
 import { useActivityLog } from "@/hooks/useActivityLog";
@@ -60,6 +59,7 @@ import { isQualityLongRun, selectWorkout } from "@/lib/planGenerator/selector";
 import { typicalMinutes } from "@/lib/rankAlternatives";
 import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
 import { buildPlanWeekModel, defaultPlanWeek, weeksAround } from "@/lib/planWeekModel";
+import { OPEN_LAYER, weekForKey } from "@/lib/weekKeys";
 import { isShareablePlan, sharedPlanUrl } from "@/lib/share/planShare";
 import { loadTodayComposition, mondayOf, sourcePosition } from "@/lib/todayComposition";
 import { buildWeekRings, resolveRingMetric, type RingMetric } from "@/lib/weekRings";
@@ -97,7 +97,6 @@ export function PlanViewPage() {
   const location = useLocation();
   const { t } = useTranslation(["plan", "activity"]);
   const pick = usePickLang();
-  const f = usePlanFormats();
   const wide = useMediaQuery("(min-width: 1024px)");
   const { settings, setCockpit } = useSettings();
 
@@ -367,20 +366,22 @@ export function PlanViewPage() {
      outils en mode Modifier. `all` : le bas de toute la zone collante. */
   const bars = useCallback(() => {
     const topbar = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
-    if (wide) return { site: topbar, all: topbar };
     const tools = editing ? (topRow.current?.getBoundingClientRect().bottom ?? 0) : 0;
     const week = weekBar.current?.getBoundingClientRect().bottom ?? 0;
     const site = Math.max(topbar, tools);
     return { site, all: Math.max(site, week) };
-  }, [wide, editing]);
+  }, [editing]);
   const keepDay = useRef<{ day: number; top: number } | null>(null);
   const holdViewedDay = useCallback(() => {
     const { site, all } = bars();
     const grid = gridRef.current;
     // Page défilée : ce qui pousse sous les jours au-dessus pousse d'un coup,
     // sinon le jour tenu glisserait avec (plan-page.css).
-    grid?.toggleAttribute("data-held", grid.getBoundingClientRect().top < site);
-    if (!grid || grid.getBoundingClientRect().top >= site) {
+    // La barre de semaine décide : libre, on est encore en haut de la page.
+    const top = weekBar.current?.getBoundingClientRect().top ?? 0;
+    const scrolled = top < site;
+    grid?.toggleAttribute("data-held", scrolled);
+    if (!grid || !scrolled) {
       keepDay.current = null;
       return;
     }
@@ -475,6 +476,22 @@ export function PlanViewPage() {
     enabled: drag.drag === null,
     onCommit: changeWeek,
   });
+
+  // Les flèches du clavier, le pendant du glissé.
+  const onArrow = useRef<(e: KeyboardEvent) => void>(() => {});
+  onArrow.current = (e) => {
+    if (!plan || drag.drag || document.querySelector(OPEN_LAYER)) return;
+    const next = weekForKey(e, selectedWeek, plan.totalWeeks);
+    if (next === null) return;
+    // La frise, qui a peut-être le focus, ne défile pas en plus.
+    e.preventDefault();
+    changeWeek(next);
+  };
+  useEffect(() => {
+    const listen = (e: KeyboardEvent) => onArrow.current(e);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
 
   const sessionAt = useCallback(
     (week: number, index: number) => plan?.weeks.find((w) => w.weekNumber === week)?.sessions[index],
@@ -664,25 +681,6 @@ export function PlanViewPage() {
   const resolution = getWeekResolutionSummary(week);
   const resolved = resolution.completed + resolution.skipped;
 
-  // La ligne sous le titre : le compte à rebours, le jour J, ou la fin.
-  const countdown = cardModel.countdown;
-  let raceLine: React.ReactNode = null;
-  if (ended) {
-    raceLine = t("page.countdown.ended", { date: f.dayDate(cardModel.span.end) });
-  } else if (countdown && countdown.kind === "race") {
-    raceLine =
-      countdown.days === 0 ? (
-        <strong className="zn-planpage__cd">{t("page.countdown.raceDay")}</strong>
-      ) : (
-        <>
-          <strong className="zn-planpage__cd">{t("page.countdown.days", { count: countdown.days })}</strong>{" "}
-          {t("page.countdown.race", { date: f.dayDate(countdown.date) })}
-        </>
-      );
-  } else if (countdown) {
-    raceLine = t("page.countdown.endDate", { date: f.dayDate(countdown.date) });
-  }
-
   const completionSession = completion
     ? plan.weeks.find((w) => w.weekNumber === completion.week)?.sessions[completion.index] ?? null
     : null;
@@ -714,7 +712,9 @@ export function PlanViewPage() {
     </div>
   );
 
-  const titleTransition = sharedTransitionName("plan", plan.id, "title");
+  // En mode Modifier, le titre colle avec les outils : sans nom à lui, il reste
+  // dans leur capture au changement de semaine.
+  const titleTransition = editing ? undefined : sharedTransitionName("plan", plan.id, "title");
   const weekToday = {
     week: selectedWeek,
     currentWeek,
@@ -726,8 +726,17 @@ export function PlanViewPage() {
     },
   };
 
+  const titleRow = (
+    <PlanTitleRow
+      name={planName}
+      transitionName={titleTransition}
+      countdown={ended ? null : cardModel.countdown}
+      {...weekToday}
+    />
+  );
+
   // Une rangée, deux modes : les outils laissent la place à Annuler et
-  // Enregistrer, en haut sous 1024 px, dans la colonne fixe au-delà.
+  // Enregistrer, en haut de la page.
   const modeTools = editing ? (
     <div className="zn-edittools" role="group" aria-label={t("page.edit.title")}>
       <button type="button" ref={cancelRef} className="zn-sidetools__btn" onClick={() => leaveEdit("cancel")}>
@@ -760,19 +769,31 @@ export function PlanViewPage() {
         data-swap={swap.keys.size > 0 ? (editing ? "edit" : "read") : undefined}
       >
         <div className="zn-planpage__top" ref={topRow}>
-          {editing ? (
-            wide && <p className="zn-planpage__mode">{t("page.edit.title")}</p>
-          ) : (
-            <Link to="/plans" className="zn-planpage__back">
+          {/* Dès 1024 px le titre suit ce lien : caché en mode Modifier, il
+              garde sa place et le titre ne bouge pas. */}
+          {(!editing || wide) && (
+            <Link to="/plans" className="zn-planpage__back" data-hidden={editing || undefined}>
               <ArrowLeft size={16} />
               {t("page.back")}
             </Link>
           )}
-          {/* Dès 1024 px, Le plan et Modifier sont dans la colonne fixe. */}
-          {editing && !wide && modeTools}
+          {wide && titleRow}
+          {editing && modeTools}
           {!editing && (
             <div className="zn-planpage__tools">
-              {!wide && modeTools}
+              {wide && (
+                <button
+                  type="button"
+                  className="zn-sidetools__btn"
+                  aria-label={t("page.tools.plan")}
+                  aria-haspopup="dialog"
+                  onClick={openPlan}
+                >
+                  <Calendar size={18} />
+                  {t("page.tools.planShort")}
+                </button>
+              )}
+              {modeTools}
               <PlanMenu
                 plan={plan}
                 name={planName}
@@ -793,20 +814,7 @@ export function PlanViewPage() {
         </div>
 
         <header className="zn-planpage__plan">
-          {/* Origine : le nom rejoint celui de la carte activée. */}
-          {wide ? (
-            <>
-              <h1 className="zn-planpage__title" style={{ viewTransitionName: titleTransition }}>{planName}</h1>
-              {raceLine && <p className="zn-planpage__raceline">{raceLine}</p>}
-            </>
-          ) : (
-            <PlanTitleRow
-              name={planName}
-              transitionName={titleTransition}
-              countdown={ended ? null : cardModel.countdown}
-              {...weekToday}
-            />
-          )}
+          {!wide && titleRow}
           {/* En mode Modifier, ces panneaux gardent leur place mais n'écrivent
               pas dans le plan à côté du brouillon. */}
           <div className="zn-planpage__notes" inert={editing}>
@@ -836,34 +844,17 @@ export function PlanViewPage() {
           </div>
         </header>
 
+        <PlanWeekBar
+          plan={plan}
+          model={weekModel}
+          card={cardModel}
+          onNavigate={changeWeek}
+          onOpenPlan={openPlan}
+          barRef={weekBar}
+        />
+
         <div className="zn-planpage__grid" ref={gridRef}>
           <div className="zn-planpage__side">
-            {wide && (
-              <div className="zn-sidetools">
-                {!editing && (
-                  <button
-                    type="button"
-                    className="zn-sidetools__btn"
-                    aria-label={t("page.tools.plan")}
-                    aria-haspopup="dialog"
-                    onClick={openPlan}
-                  >
-                    <Calendar size={18} />
-                    {t("page.tools.planShort")}
-                  </button>
-                )}
-                {modeTools}
-              </div>
-            )}
-            <PlanWeekBar
-              plan={plan}
-              model={weekModel}
-              card={cardModel}
-              today={wide && <PlanWeekToday {...weekToday} />}
-              onNavigate={changeWeek}
-              onOpenPlan={openPlan}
-              barRef={weekBar}
-            />
             <WeekDayBars model={weekModel} />
             {rings && (
               <WeekRings model={rings} metric={metric} onMetricChange={pickMetric} variant={wide ? "card" : "strip"} showHead={false} />
