@@ -215,3 +215,8 @@ export function defaultPlanWeek(
   if (fromUrl != null && Number.isFinite(fromUrl)) return clamp(fromUrl);
   return clamp(currentWeek);
 }
+
+/** La semaine d'avant, celle-ci et la suivante, dans les bornes du plan. */
+export function weeksAround(week: number, totalWeeks: number): number[] {
+  return [week - 1, week, week + 1].filter((n) => n >= 1 && n <= totalWeeks);
+}

@@ -55,7 +55,9 @@ export function usePlanEditMode(
       return;
     }
     if (dirty) {
-      setEditing(true);
+      // Une entrée de plus, pas un remplacement : sinon le retour suivant sort
+      // de la page sans demander, et le brouillon reste enregistré.
+      setEditing(true, true);
       setLeaving(true);
       return;
     }

@@ -81,6 +81,7 @@ export function sanitizeSettings(raw: unknown): UserSettings {
     enabledPractices: asKnownList<Practice>(raw.enabledPractices, PRACTICES),
     disabledModules: asKnownList<ModuleId>(raw.disabledModules, MODULE_IDS),
     cockpit: asCockpit(raw.cockpit),
+    structureView: raw.structureView === "text" ? "text" : DEFAULT_SETTINGS.structureView,
   };
 }
 

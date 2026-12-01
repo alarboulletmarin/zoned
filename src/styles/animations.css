@@ -102,29 +102,33 @@ html[data-move]::view-transition-group(zn-plan-week) {
   animation: none;
 }
 
+/* Geste : sur bureau, seule la semaine consultée sort et entre. Sous 1024 px, et
+   au doigt, c'est la piste qui glisse (useWeekPager). */
+html[data-move] .zn-planpage__grid:not(.zn-planpage__ghost) > .zn-planpage__week { view-transition-name: zn-plan-week; }
+
 /* Origine : les contrôles du plan restent devant les séances en transition. */
 html[data-move]:has(.zn-planpage__week) .zn-topbar { view-transition-name: zn-plan-topbar; }
-html[data-move] .zn-weekstrip { view-transition-name: zn-plan-week-strip; }
-html[data-move] .zn-weekdock { view-transition-name: zn-plan-week-dock; }
+html[data-move] .zn-weekbar { view-transition-name: zn-plan-week-bar; }
+html[data-move] .zn-planpage[data-mode="edit"] .zn-planpage__top { view-transition-name: zn-plan-tools; }
 
-html[data-move]::view-transition-group(zn-plan-week-strip) { z-index: 1; }
+html[data-move]::view-transition-group(zn-plan-week-bar),
+html[data-move]::view-transition-group(zn-plan-tools) { z-index: 1; }
 html[data-move]::view-transition-group(zn-plan-topbar) { z-index: 2; }
-html[data-move]::view-transition-group(zn-plan-week-dock) { z-index: 3; }
 
-html[data-move]::view-transition-group(zn-plan-week-strip),
-html[data-move]::view-transition-group(zn-plan-topbar),
-html[data-move]::view-transition-group(zn-plan-week-dock) {
+html[data-move]::view-transition-group(zn-plan-tools),
+html[data-move]::view-transition-group(zn-plan-week-bar),
+html[data-move]::view-transition-group(zn-plan-topbar) {
   animation: none;
 }
 /* L'ancienne image reste affichée : tant que la semaine suivante se monte,
    le navigateur ne peint qu'elle, et la cacher laissait la page à la place
    de la barre. La nouvelle se pose dessus, sans fondu additif. */
-html[data-move]::view-transition-old(zn-plan-week-strip),
+html[data-move]::view-transition-old(zn-plan-tools),
+html[data-move]::view-transition-old(zn-plan-week-bar),
 html[data-move]::view-transition-old(zn-plan-topbar),
-html[data-move]::view-transition-old(zn-plan-week-dock),
-html[data-move]::view-transition-new(zn-plan-week-strip),
-html[data-move]::view-transition-new(zn-plan-topbar),
-html[data-move]::view-transition-new(zn-plan-week-dock) {
+html[data-move]::view-transition-new(zn-plan-tools),
+html[data-move]::view-transition-new(zn-plan-week-bar),
+html[data-move]::view-transition-new(zn-plan-topbar) {
   animation: none;
   mix-blend-mode: normal;
 }
