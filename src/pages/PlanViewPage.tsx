@@ -410,12 +410,26 @@ export function PlanViewPage() {
   const [weekEl, setWeekEl] = useState<HTMLElement | null>(null);
 
   // ── Le mode Modifier ────────────────────────────────────────────────
+  // La dernière semaine vue en édition : le retour du navigateur la rend si le
+  // brouillon n'est pas enregistré (il revient sur la semaine de l'adresse d'avant).
+  const editedWeek = useRef<number | null>(null);
   const setEditing = useCallback(
-    (on: boolean, push = false) => setParam("mode", on ? "edit" : null, !push),
-    [setParam],
+    (on: boolean, push = false) => {
+      const next = new URLSearchParams(window.location.search);
+      if (on) next.set("mode", "edit");
+      else next.delete("mode");
+      if (on && push && editedWeek.current !== null) next.set("week", String(editedWeek.current));
+      if (!on) editedWeek.current = null;
+      setSearchParams(next, { replace: !push, state: push ? { returnScrollY: window.scrollY } : undefined });
+    },
+    [setSearchParams],
   );
+  useEffect(() => {
+    if (editing) editedWeek.current = selectedWeek;
+  }, [editing, selectedWeek]);
   const edit = usePlanEditMode(plan?.id, editing, setEditing, reload);
   const enterEdit = () => {
+    editedWeek.current = selectedWeek;
     // Un second appui avant le rendu n'ajoute pas une entrée à l'historique.
     if (new URLSearchParams(window.location.search).get("mode") === "edit") return;
     holdViewedDay();

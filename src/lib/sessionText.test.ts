@@ -51,6 +51,12 @@ describe("sessionText", () => {
     expect(say([seg("3x30s en Z5 puis retour", "x", { zone: "Z5" })])).toEqual(["30 s : 3x30s en Z5 puis retour."]);
   });
 
+  test("une préposition déjà écrite devant la zone n'est pas doublée", () => {
+    const zoned = seg("30s footing très lent en Z1", "30s very slow jog in Z1", { zone: "Z1" });
+    expect(say([zoned]).join(" ")).not.toMatch(/\ben en\b/);
+    expect(say([zoned], "en").join(" ")).not.toMatch(/\bin in\b/);
+  });
+
   test("les allures, du plus lent au plus rapide", () => {
     const [text] = say([fast], "fr", calculateAllZones({ vma: 15 }));
     expect(text).toMatch(/^30 s à VMA en Z5, de \d:\d\d à \d:\d\d \/km\.$/);

@@ -112,7 +112,7 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
   const code = zoneCode(step.zone);
   let zone = code;
   if (code && /\bZ[1-6]/.test(label)) {
-    const trimmed = label.replace(new RegExp(`\\s*\\(?\\b${code}\\)?$`), "");
+    const trimmed = label.replace(new RegExp(`\\s*(?:\\b(?:en|in)\\s+)?\\(?\\b${code}\\)?$`, "i"), "");
     if (trimmed === label) zone = null;
     else label = trimmed;
   }

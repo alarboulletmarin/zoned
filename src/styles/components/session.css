@@ -259,6 +259,17 @@
   color: var(--accent);
 }
 
+/* À 320 px, en français, Ajouter à… et Exporter perdent leur glyphe. */
+@media (max-width: 360px) {
+  .zn-session__dock .zn-btn {
+    padding-inline: var(--sp-5);
+  }
+
+  .zn-session__dock .zn-session__actions > :not(:last-child) > svg {
+    display: none;
+  }
+}
+
 /* The band floats over the last thing in the document, so the page pays for
    its height. */
 @media (max-width: 640px) {
@@ -859,10 +870,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Une étiquette n'est jamais coupée : une durée rognée se lirait autrement. */
 .zn-session__starts > span {
   flex-basis: 0;
-  min-inline-size: 0;
-  overflow: hidden;
+  min-inline-size: max-content;
+  padding-inline-end: var(--sp-2);
   white-space: nowrap;
 }
 
