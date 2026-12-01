@@ -928,7 +928,6 @@
     },
     "edit": {
       "title": "Edit the plan",
-      "loadPrev": "Load the previous week",
       "addSession": "Add a session",
       "cancel": "Cancel",
       "save": "Save",
@@ -956,8 +955,7 @@
       "leaveBody": "The changes made in this mode will be lost.",
       "leaveStay": "Keep editing",
       "leaveDiscard": "Leave without saving",
-      "dropHere": "Drop here",
-      "loadNext": "Load the next week"
+      "dropHere": "Drop here"
     },
     "change": {
       "title": "Change session",

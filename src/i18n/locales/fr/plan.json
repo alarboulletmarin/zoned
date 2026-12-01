@@ -928,7 +928,6 @@
     },
     "edit": {
       "title": "Modifier le plan",
-      "loadPrev": "Charger la semaine précédente",
       "addSession": "Ajouter une séance",
       "cancel": "Annuler",
       "save": "Enregistrer",
@@ -956,8 +955,7 @@
       "leaveBody": "Les changements faits dans ce mode seront perdus.",
       "leaveStay": "Continuer à modifier",
       "leaveDiscard": "Quitter sans enregistrer",
-      "dropHere": "Déposer ici",
-      "loadNext": "Charger la semaine suivante"
+      "dropHere": "Déposer ici"
     },
     "change": {
       "title": "Changer de séance",

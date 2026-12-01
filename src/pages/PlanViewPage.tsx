@@ -3,7 +3,7 @@ import { preloadWorkoutDetail, sharedTransitionName, transitionFrom } from "@/li
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowUp, Calendar, Check, Pencil } from "@/components/icons";
+import { ArrowLeft, Calendar, Check, Pencil } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import { StorageNote } from "@/components/domain/StorageWarning";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,6 @@ import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
 import { ChangeSessionSheet, type ChangeTarget } from "@/components/domain/plan/ChangeSessionSheet";
 import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/MoveSessionDialog";
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
-import { PlanEditDock } from "@/components/domain/plan/PlanEditDock";
 import { PlanWeekBar } from "@/components/domain/plan/PlanWeekBar";
 import { useWeekSwipe } from "@/components/domain/plan/useWeekSwipe";
 import { usePlanDrag } from "@/components/domain/plan/usePlanDrag";
@@ -37,13 +36,13 @@ import { PlanDialogs, type PlanDialog } from "@/components/domain/plan/PlanDialo
 import { PlanMenu } from "@/components/domain/plan/PlanMenu";
 import { PlanSheet } from "@/components/domain/plan/PlanSheet";
 import { PlanVmaForm } from "@/components/domain/plan/PlanVmaForm";
-import { PlanWeekHeader } from "@/components/domain/plan/PlanWeekHeader";
 import { WeekDayBars } from "@/components/domain/plan/WeekDayBars";
 import { usePlanActions } from "@/components/domain/plan/usePlanActions";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { getWorkoutById, getWorkoutByIdSync, loadAllWorkouts } from "@/data/workouts";
 import { usePlan } from "@/hooks/usePlans";
 import { useActivityLog } from "@/hooks/useActivityLog";
+import { useJustChanged } from "@/hooks/useJustChanged";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSettings } from "@/hooks/useSettings";
 import { useShareLink } from "@/hooks/useShareLink";
@@ -59,7 +58,7 @@ import { getAllPlans, undoLastChange } from "@/lib/planStorage";
 import { isQualityLongRun, selectWorkout } from "@/lib/planGenerator/selector";
 import { typicalMinutes } from "@/lib/rankAlternatives";
 import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
-import { buildPlanWeekModel, defaultPlanWeek } from "@/lib/planWeekModel";
+import { buildPlanWeekModel, defaultPlanWeek, weeksAround } from "@/lib/planWeekModel";
 import { isShareablePlan, sharedPlanUrl } from "@/lib/share/planShare";
 import { loadTodayComposition, mondayOf, sourcePosition } from "@/lib/todayComposition";
 import { buildWeekRings, resolveRingMetric, type RingMetric } from "@/lib/weekRings";
@@ -86,7 +85,8 @@ const ACTIVITY_LABEL_KEYS: Record<string, string> = {
  * représente (sept barres, trois anneaux) et chaque jour l'un sous l'autre,
  * avec son statut. Tout le reste se range derrière trois boutons en haut de
  * page : la feuille Le plan (les semaines et les chiffres), le mode Modifier
- * et le menu ···.
+ * et le menu ···. Modifier ne change pas de page : la même liste change de
+ * mode, sur place (docs/plan-page.md).
  *
  * La semaine vit dans l'URL (`?week=N`), la feuille aussi (`?sheet=plan`).
  */
@@ -187,6 +187,7 @@ export function PlanViewPage() {
     () => (plan ? getCurrentWeek(plan.config.startDate || plan.config.createdAt, today) : 0),
     [plan, today],
   );
+  const editing = searchParams.get("mode") === "edit";
   const selectedWeek = plan ? defaultPlanWeek(plan.totalWeeks, currentWeek, weekFromUrl) : 1;
 
   const cardModel = useMemo(
@@ -354,9 +355,9 @@ export function PlanViewPage() {
     [setWeekParam, slideToWeek, selectedWeek],
   );
 
-  /* Changer de semaine ne déplace pas la lecture : le jour qu'on regardait
+  /* Changer de semaine ou de mode ne déplace pas la lecture : le jour qu'on regardait
      (le premier encore visible sous les barres du haut) reste à la même hauteur
-     dans la nouvelle semaine. Lu dimanche, on lit le dimanche suivant ; en
+     après. Lu dimanche, on lit le dimanche suivant ; en
      haut de la page, on reste en haut. */
   const gridRef = useRef<HTMLDivElement>(null);
   const weekBar = useRef<HTMLElement>(null);
@@ -370,6 +371,9 @@ export function PlanViewPage() {
   const holdViewedDay = useCallback(() => {
     const { site, all } = bars();
     const grid = gridRef.current;
+    // Page défilée : ce qui pousse sous les jours au-dessus pousse d'un coup,
+    // sinon le jour tenu glisserait avec (plan-page.css).
+    grid?.toggleAttribute("data-held", grid.getBoundingClientRect().top < site);
     if (!grid || grid.getBoundingClientRect().top >= site) {
       keepDay.current = null;
       return;
@@ -387,7 +391,7 @@ export function PlanViewPage() {
       `.zn-planpage__week .zn-planday[data-week="${selectedWeek}"][data-day="${keep.day}"]`,
     );
     if (el) window.scrollBy(0, el.getBoundingClientRect().top - keep.top);
-  }, [selectedWeek]);
+  }, [selectedWeek, editing]);
   const changeWeek = useCallback(
     (week: number, from = 0) => {
       if (week === selectedWeek) return;
@@ -399,68 +403,49 @@ export function PlanViewPage() {
   const [weekEl, setWeekEl] = useState<HTMLElement | null>(null);
 
   // ── Le mode Modifier ────────────────────────────────────────────────
-  const editing = searchParams.get("mode") === "edit";
   const setEditing = useCallback(
     (on: boolean, push = false) => setParam("mode", on ? "edit" : null, !push),
     [setParam],
   );
   const edit = usePlanEditMode(plan?.id, editing, setEditing, reload);
-  const [prevWeeks, setPrevWeeks] = useState(0);
-  const [nextWeeks, setNextWeeks] = useState(0);
-
-  /* Entrer en mode Modifier, ou en sortir, garde le jour qu'on regardait :
-     le premier jour dont le bas est encore sous la barre du haut. En haut de
-     la page, pas d'ancre, on repart du haut. */
-  const anchor = useRef<{ week: number; day: number } | null | undefined>(undefined);
-  const captureAnchor = useCallback(() => {
-    const { site, all } = bars();
-    const days = Array.from(document.querySelectorAll<HTMLElement>(".zn-planday"));
-    const first = days.find((el) => el.getBoundingClientRect().bottom > all + 80);
-    const grid = gridRef.current ?? document.querySelector(".zn-planpage__editweek");
-    const atTop = !grid || grid.getBoundingClientRect().top >= site;
-    anchor.current =
-      first && !atTop ? { week: Number(first.dataset.week), day: Number(first.dataset.day) } : null;
-  }, [bars]);
-  const enterEdit = useCallback(() => {
-    captureAnchor();
+  const enterEdit = () => {
+    // Un second appui avant le rendu n'ajoute pas une entrée à l'historique.
+    if (new URLSearchParams(window.location.search).get("mode") === "edit") return;
+    holdViewedDay();
     edit.enter();
-  }, [captureAnchor, edit]);
-  const leaveEdit = useCallback(
-    (how: "cancel" | "save") => {
-      captureAnchor();
-      if (how === "cancel") edit.cancel();
-      else edit.save();
-    },
-    [captureAnchor, edit],
-  );
+  };
+  const leaveEdit = (how: "cancel" | "save") => {
+    holdViewedDay();
+    if (how === "cancel") edit.cancel();
+    else edit.save();
+  };
+  // Geste : le mode qui vient de changer, le temps d'un passage. Rien au
+  // montage, y compris sur un lien direct ?mode=edit.
+  const swap = useJustChanged([["mode", editing]], () => true, 400);
+
+  // Le bouton qui a le focus disparaît avec son mode : il passe à son pendant.
+  const modifyRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const wasEditing = useRef(editing);
   useEffect(() => {
-    const a = anchor.current;
-    if (a === undefined) return;
-    // Le jour regardé en mode Modifier appartient peut-être à une autre
-    // semaine que la semaine choisie : la lecture s'y rend d'abord. Une mise
-    // à jour de l'URL à part, après la sortie du mode, sinon les deux
-    // s'écrasent l'une l'autre.
-    if (!editing && a && a.week !== selectedWeek) {
-      setWeekParam(a.week);
-      return;
-    }
-    anchor.current = undefined;
-    requestAnimationFrame(() => {
-      const el = a && document.querySelector<HTMLElement>(`.zn-planday[data-week="${a.week}"][data-day="${a.day}"]`);
-      if (el) el.scrollIntoView({ block: "start" });
-      else window.scrollTo(0, 0);
-    });
-  }, [editing, selectedWeek, setWeekParam]);
+    if (wasEditing.current === editing) return;
+    wasEditing.current = editing;
+    (editing ? cancelRef : modifyRef).current?.focus({ preventScroll: true });
+  }, [editing]);
+  // Le retour du navigateur a démonté puis remonté ces boutons : la boîte qui
+  // se ferme (400 ms au plus, usePresence) ne sait plus à qui rendre le focus.
+  useEffect(() => {
+    if (!edit.leaving) return;
+    return () => {
+      window.setTimeout(() => {
+        if (document.activeElement !== document.body) return;
+        (cancelRef.current ?? modifyRef.current)?.focus({ preventScroll: true });
+      }, 450);
+    };
+  }, [edit.leaving]);
   const [moveTarget, setMoveTarget] = useState<MoveTarget | null>(null);
   const [changeTarget, setChangeTarget] = useState<ChangeTarget | null>(null);
   const [addTarget, setAddTarget] = useState<{ week: number; day: number } | null>(null);
-  useEffect(() => {
-    if (!editing) {
-      setPrevWeeks(0);
-      setNextWeeks(0);
-    }
-  }, [editing]);
-
   /** Un geste du brouillon : l'état d'avant est gardé, le brouillon marqué. */
   const step = useCallback(
     (run: () => boolean) => {
@@ -626,7 +611,9 @@ export function PlanViewPage() {
     [changeTarget, nameOf, pick, step, actions, edit, t],
   );
 
-  const openPlan = () => setParam("sheet", "plan", false);
+  // En mode Modifier, pas d'entrée d'historique en plus : Retour doit quitter
+  // le mode, pas y revenir après l'avoir quitté.
+  const openPlan = () => setParam("sheet", "plan", editing);
 
   // ── Les états vides ─────────────────────────────────────────────────
   if (isLoading) {
@@ -721,93 +708,79 @@ export function PlanViewPage() {
     </div>
   );
 
-  // Le mode Modifier montre la semaine choisie et la suivante, plus les
-  // semaines d'avant qu'on a chargées une à une.
-  const firstEditWeek = Math.max(1, selectedWeek - prevWeeks);
-  const lastEditWeek = Math.min(plan.totalWeeks, selectedWeek + 1 + nextWeeks);
-  const editWeeks: number[] = [];
-  for (let n = firstEditWeek; n <= lastEditWeek; n++) editWeeks.push(n);
-  const editBody = (
-    <div className="zn-planpage zn-planpage--edit">
-      <h1 className="zn-planpage__title zn-planpage__title--edit">{t("page.edit.title")}</h1>
-      {firstEditWeek > 1 && (
-        <button type="button" className="zn-planpage__prev" onClick={() => setPrevWeeks((n) => n + 1)}>
-          <ArrowUp size={16} />
-          {t("page.edit.loadPrev")}
-        </button>
-      )}
-      {editWeeks.map((n) => {
-        const m = n === selectedWeek ? weekModel : buildPlanWeekModel(plan, n, today, workoutOf, log.activities);
-        const w = plan.weeks.find((x) => x.weekNumber === n);
-        if (!m || !w) return null;
-        return (
-          <section key={n} className="zn-planpage__editweek" aria-labelledby={`zn-editweek-${n}`}>
-            <PlanWeekHeader model={m} headingId={`zn-editweek-${n}`} />
-            <PlanDayList
-              model={m}
-              mode="edit"
-              undoToken={undoToken}
-              nameOf={nameOf}
-              workoutOf={workoutOf}
-              raceName={plan.config.raceName}
-              intermediateRace={w.intermediateRace}
-              blockedDays={new Set([0, 1, 2, 3, 4, 5, 6].filter((d) => actions.isBlocked(n, d)))}
-              edit={editActionsFor(n)}
-            />
-          </section>
-        );
-      })}
-      {lastEditWeek < plan.totalWeeks && (
-        <button type="button" className="zn-planpage__prev zn-planpage__next" onClick={() => setNextWeeks((n) => n + 1)}>
-          <ArrowUp size={16} />
-          {t("page.edit.loadNext")}
-        </button>
-      )}
-      <PlanEditDock onCancel={() => leaveEdit("cancel")} onSave={() => leaveEdit("save")} />
+  // Une rangée, deux modes : les outils laissent la place à Annuler et
+  // Enregistrer, en haut sous 1024 px, dans la colonne fixe au-delà.
+  const modeTools = editing ? (
+    <div className="zn-edittools" role="group" aria-label={t("page.edit.title")}>
+      <button type="button" ref={cancelRef} className="zn-sidetools__btn" onClick={() => leaveEdit("cancel")}>
+        {t("page.edit.cancel")}
+      </button>
+      <button type="button" className="zn-sidetools__btn zn-edittools__save" onClick={() => leaveEdit("save")}>
+        {t("page.edit.save")}
+      </button>
     </div>
+  ) : (
+    <button
+      type="button"
+      ref={modifyRef}
+      className="zn-sidetools__btn"
+      aria-label={t("page.tools.edit")}
+      onClick={enterEdit}
+    >
+      <Pencil size={16} />
+      {t("page.tools.editShort")}
+    </button>
   );
 
   return (
     <>
       <SEOHead noindex={true} title={planName} canonical={`/plan/${plan.id}`} />
-      {editing ? editBody : (
-      <div className="zn-planpage" data-wide={wide || undefined}>
+      <div
+        className="zn-planpage"
+        data-wide={wide || undefined}
+        data-mode={editing ? "edit" : "read"}
+        data-swap={swap.keys.size > 0 ? (editing ? "edit" : "read") : undefined}
+      >
         <div className="zn-planpage__top">
-          <Link to="/plans" className="zn-planpage__back">
-            <ArrowLeft size={16} />
-            {t("page.back")}
-          </Link>
+          {editing ? (
+            wide && <p className="zn-planpage__mode">{t("page.edit.title")}</p>
+          ) : (
+            <Link to="/plans" className="zn-planpage__back">
+              <ArrowLeft size={16} />
+              {t("page.back")}
+            </Link>
+          )}
           {/* Dès 1024 px, Le plan et Modifier sont dans la colonne fixe. */}
-          <div className="zn-planpage__tools">
-            {!wide && (
-              <button type="button" className="zn-sidetools__btn" aria-label={t("page.tools.edit")} onClick={enterEdit}>
-                <Pencil size={16} />
-                {t("page.tools.editShort")}
-              </button>
-            )}
-            <PlanMenu
-              plan={plan}
-              name={planName}
-              workoutNames={workoutNames}
-              workoutTemplates={templates}
-              onShare={isShareablePlan(plan.config) ? share : undefined}
-              onEditDates={() => setDialog("dates")}
-              onUnavailability={() => setDialog("unavailability")}
-              onReschedule={() => actions.previewReschedule(currentWeek)}
-              onAddWeek={() => setDialog("addWeek")}
-              onDuplicate={() => setDialog("duplicate")}
-              onRename={() => setDialog("rename")}
-              onDelete={() => setDialog("delete")}
-              onUndo={lastChange?.kind === "edit" ? undoPlanChange : undefined}
-            />
-          </div>
+          {editing && !wide && modeTools}
+          {!editing && (
+            <div className="zn-planpage__tools">
+              {!wide && modeTools}
+              <PlanMenu
+                plan={plan}
+                name={planName}
+                workoutNames={workoutNames}
+                workoutTemplates={templates}
+                onShare={isShareablePlan(plan.config) ? share : undefined}
+                onEditDates={() => setDialog("dates")}
+                onUnavailability={() => setDialog("unavailability")}
+                onReschedule={() => actions.previewReschedule(currentWeek)}
+                onAddWeek={() => setDialog("addWeek")}
+                onDuplicate={() => setDialog("duplicate")}
+                onRename={() => setDialog("rename")}
+                onDelete={() => setDialog("delete")}
+                onUndo={lastChange?.kind === "edit" ? undoPlanChange : undefined}
+              />
+            </div>
+          )}
         </div>
 
         <header className="zn-planpage__plan">
           {/* Origine : le nom rejoint celui de la carte activée. */}
           <h1 className="zn-planpage__title" style={{ viewTransitionName: sharedTransitionName("plan", plan.id, "title") }}>{planName}</h1>
           {raceLine && <p className="zn-planpage__raceline">{raceLine}</p>}
-          <div className="zn-planpage__notes">
+          {/* En mode Modifier, ces panneaux gardent leur place mais n'écrivent
+              pas dans le plan à côté du brouillon. */}
+          <div className="zn-planpage__notes" inert={editing}>
             <StorageNote />
             {ended && <Alert kind="info">{t("view.planEnded")}</Alert>}
             {pacesEstimated && (
@@ -838,20 +811,19 @@ export function PlanViewPage() {
           <div className="zn-planpage__side">
             {wide && (
               <div className="zn-sidetools">
-                <button
-                  type="button"
-                  className="zn-sidetools__btn"
-                  aria-label={t("page.tools.plan")}
-                  aria-haspopup="dialog"
-                  onClick={openPlan}
-                >
-                  <Calendar size={18} />
-                  {t("page.tools.planShort")}
-                </button>
-                <button type="button" className="zn-sidetools__btn" aria-label={t("page.tools.edit")} onClick={enterEdit}>
-                  <Pencil size={16} />
-                  {t("page.tools.editShort")}
-                </button>
+                {!editing && (
+                  <button
+                    type="button"
+                    className="zn-sidetools__btn"
+                    aria-label={t("page.tools.plan")}
+                    aria-haspopup="dialog"
+                    onClick={openPlan}
+                  >
+                    <Calendar size={18} />
+                    {t("page.tools.planShort")}
+                  </button>
+                )}
+                {modeTools}
               </div>
             )}
             <PlanWeekBar
@@ -874,7 +846,7 @@ export function PlanViewPage() {
             {plan.weeks.every((w) => w.sessions.length === 0) && (
               <div className="zn-planpage__emptyplan">
                 <p>{t("page.empty.title")}</p>
-                <Button variant="outline" onClick={enterEdit}>
+                <Button variant="outline" disabled={editing} onClick={enterEdit}>
                   <Pencil />
                   {t("page.empty.action")}
                 </Button>
@@ -882,7 +854,7 @@ export function PlanViewPage() {
             )}
             <PlanDayList
               model={weekModel}
-              mode="read"
+              mode={editing ? "edit" : "read"}
               undoToken={undoToken}
               nameOf={nameOf}
               workoutOf={workoutOf}
@@ -890,12 +862,13 @@ export function PlanViewPage() {
               intermediateRace={week.intermediateRace}
               blockedDays={blockedDays}
               onStatus={(index, anchor) => setCompletion({ week: selectedWeek, index, anchor })}
-              onOpen={(index, origin) => openSession(selectedWeek, index, origin)}
+              onOpen={editing ? undefined : (index, origin) => openSession(selectedWeek, index, origin)}
               onOpenActivity={log.edit}
-              footer={footer}
+              edit={editActionsFor(selectedWeek)}
+              footer={editing ? undefined : footer}
             />
 
-            {auditFindings.length > 0 && (
+            {!editing && auditFindings.length > 0 && (
               <section className="zn-planpage__review" aria-labelledby="zn-planpage-review">
                 <h2 id="zn-planpage-review" className="zn-planpage__h2">
                   {t("page.review")}
@@ -907,7 +880,6 @@ export function PlanViewPage() {
         </div>
 
       </div>
-      )}
 
       <PlanSheet
         open={sheet === "plan"}
@@ -984,7 +956,7 @@ export function PlanViewPage() {
       <MoveSessionDialog
         plan={plan}
         target={moveTarget}
-        weeks={editWeeks}
+        weeks={weeksAround(moveTarget?.week ?? selectedWeek, plan.totalWeeks)}
         onClose={() => setMoveTarget(null)}
         onMove={(toWeek, toDay) => {
           const target = moveTarget;

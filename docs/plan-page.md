@@ -40,6 +40,12 @@ On modifie la semaine regardée, et la navigation reste active : le brouillon
 (`usePlanEditMode`) couvre toutes les semaines visitées jusqu'à Enregistrer.
 Déplacer propose la semaine d'avant, celle-ci et la suivante.
 
+Annuler et Enregistrer prennent la place des outils : la rangée du haut sous
+1024 px, la colonne fixe au-delà. Les panneaux sous le titre gardent leur place
+mais sont inertes, et Plans, le menu et les constats partent : tout ce qui
+écrirait dans le plan à côté du brouillon. Le jour regardé reste à sa hauteur à
+l'entrée et à la sortie (`holdViewedDay`), comme au changement de semaine.
+
 ## Ce qui est parti, et pourquoi
 
 - Le dock du bas et la barre Annuler / Enregistrer flottante : tout est en haut.
