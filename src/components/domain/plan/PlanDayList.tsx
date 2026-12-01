@@ -28,6 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { IntensityMeter } from "@/components/domain/StrengthWorkoutCard";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
@@ -77,10 +78,10 @@ interface PlanDayListProps {
 
 const NBSP = " ";
 
-const EditProfile = memo(function EditProfile({ workout }: { workout: AnyWorkoutTemplate }) {
+const EditProfile = memo(function EditProfile({ workout, session }: { workout: AnyWorkoutTemplate; session: PlanSession }) {
   const className = "zn-profile-mini zn-plansess__profile";
   if (isStrengthWorkout(workout)) return <IntensityMeter intensity={workout.intensity} className={className} />;
-  const blocks = toZoneBarBlocks(workout);
+  const blocks = toZoneBarBlocks(planSessionWorkout(workout, session));
   return blocks.length > 0 ? <ZoneBar condense blocks={blocks} className={className} /> : null;
 });
 
@@ -302,7 +303,7 @@ export function PlanDayList({
             <span className="zn-plansess__text">
               <span className="zn-plansess__name">{name}</span>
               {facts(slot.durationMin, slot.distanceKm)}
-              {editing && workout && <EditProfile workout={workout} />}
+              {editing && workout && <EditProfile workout={workout} session={session} />}
               {notes && (
                 <span className="zn-plansess__note">
                   {noteParts ? (

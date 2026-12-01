@@ -70,6 +70,7 @@ import {
   shiftMonth,
   sourceHref,
   sourceName,
+  upcomingWeek,
   weekConflicts,
   weekShortcut,
   type MonthRef,
@@ -89,6 +90,7 @@ import {
 import { useTodayComposition } from "@/hooks/useTodayComposition";
 import { TodayComposePanel } from "@/components/domain/TodayComposePanel";
 import { TodayEmpty } from "@/components/domain/TodayEmpty";
+import { TodayUpcoming } from "@/components/domain/TodayUpcoming";
 import {
   pushSessionToPlan,
   savePlan,
@@ -125,6 +127,7 @@ import {
   getDistanceUnit,
   getPaceUnit,
 } from "@/lib/units";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
@@ -281,6 +284,9 @@ export function TodayPage() {
     [plans, now, composition],
   );
   const planUrl = focusPlanHref(focus);
+  /* Une source à venir, avec sa première semaine : l'écran ne réserve alors
+     rien et ne montre ni la figure ni les sorties, il a son propre dessin. */
+  const upcoming = useMemo(() => upcomingWeek(focus, now), [focus, now]);
 
   /* Le jour choisi, et c'est une DATE : il vaut `null` tant que personne n'a
      choisi, et se replie sur aujourd'hui à la lecture. Pas une valeur initiale
@@ -388,6 +394,7 @@ export function TodayPage() {
         weekNumber: ref?.weekNumber ?? selected.weekNumber,
         volumePercent: planWeek?.volumePercent,
         estimatedDurationMin: session.estimatedDurationMin,
+        scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
       };
     },
@@ -939,6 +946,17 @@ export function TodayPage() {
         </div>
       ) : dayState === "none" ? (
         <TodayEmpty today={now} />
+      ) : upcoming && planUrl ? (
+        <TodayUpcoming
+          key={focus.plan?.id}
+          week={upcoming}
+          daysUntilStart={focus.daysUntilStart}
+          isWeek={focus.isWeek}
+          href={planUrl}
+          unit={settings.unitSystem}
+          linkState={sessionState}
+          onLog={settings.cockpit.shortcuts ? () => log.logOn(iso) : undefined}
+        />
       ) : (
         <>
           {/* Le titre, sa taille et ce qu'elle demande ne font qu'UNE
@@ -996,7 +1014,7 @@ export function TodayPage() {
           entre deux séances empilées il aurait fallu choisir laquelle des
           deux il commente. Il n'en commente aucune, il commente la
           semaine. */}
-      {focus.plan && dayState !== "none" && planUrl ? (
+      {focus.plan && dayState !== "none" && !upcoming && planUrl ? (
         <div className="zn-cockpit__sources">
           <Link to={planUrl} className="zn-cockpit__plan">
             <span className="zn-kicker zn-kicker--xs">
@@ -1029,7 +1047,7 @@ export function TodayPage() {
           question. Le sélecteur est celui du plan et de la semaine, pas un
           troisième. Sans rien en cours, il n'y a rien à quoi ajouter : le
           bouton attend le premier plan, comme la rangée des sorties. */}
-      {!isLoading && dayState !== "none" && (
+      {!isLoading && dayState !== "none" && !upcoming && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="outline" size="sm" className="zn-cockpit__add">
@@ -1114,7 +1132,7 @@ export function TodayPage() {
           </li>
         </ul>
       )}
-      {settings.cockpit.shortcuts && dayState !== "none" && (
+      {settings.cockpit.shortcuts && dayState !== "none" && !upcoming && (
         <p className="zn-cockpit__exits">
           {/* La saisie n'est PAS une sortie, et elle portait pourtant leur
               marque. La flèche de cette rangée dit deux choses à la fois,
@@ -1177,7 +1195,7 @@ export function TodayPage() {
             <span className="zn-kicker">{dateLine}</span>
             {/* Sans plan, il n'y a aucun autre jour à choisir : la ligne ne
                 réserve rien, et l'écran garde sa hauteur pour les choix. */}
-            {focus.state !== "none" && (
+            {focus.state !== "none" && !upcoming && (
               <p className="zn-cockpit__date-row" data-hidden={isToday || undefined}>
                 <span className="zn-cockpit__date-gap zn-mono">
                   {dayGap !== 0
@@ -1362,7 +1380,7 @@ export function TodayPage() {
           c'est-à-dire la zone du pouce la plus atteignable, dépensée en
           décoration juste sous l'appel primaire. */}
       {/* Sans plan, les trois cartes portent déjà les dessins. */}
-      {settings.cockpit.art && (isLoading || focus.state !== "none") && (
+      {settings.cockpit.art && (isLoading || (focus.state !== "none" && !upcoming)) && (
         <IllustrationSlot
           className="zn-cockpit__art"
           art={DoorToday}
@@ -1497,7 +1515,7 @@ function CockpitSession({
     // Une séance de renforcement n'a pas de corps zoné à résumer : son
     // vocabulaire est celui des exercices, pas celui des phases.
     if (!workout || isStrengthWorkout(workout)) return null;
-    const steps = getWorkoutPhaseSteps(workout, "main");
+    const steps = getWorkoutPhaseSteps(planSessionWorkout(workout, session), "main");
     if (steps.length === 0) return null;
     /* Un corps de séance d'un seul segment continu n'a pas de structure à
        résumer : il rendrait sa propre durée de MODÈLE, 35', juste sous la
@@ -1507,7 +1525,7 @@ function CockpitSession({
     if (steps.length === 1 && steps[0].kind === "segment") return null;
     const summary = summarizeWorkoutSteps(steps, getLanguage()).trim();
     return summary.length > 0 ? summary : null;
-  }, [workout, lang]);
+  }, [workout, session, lang]);
 
   const pace = useMemo(() => paceRangeOf(session, unit), [session, lang, unit]);
 
@@ -1541,8 +1559,8 @@ function CockpitSession({
     if (isStrengthWorkout(workout)) {
       return [{ seconds: Math.max(1, (session.estimatedDurationMin ?? 0) * 60), zone: 0 as const }];
     }
-    return toZoneBarBlocks(workout);
-  }, [workout, session.estimatedDurationMin]);
+    return toZoneBarBlocks(planSessionWorkout(workout, session));
+  }, [workout, session]);
 
   /* Le micro-label au-dessus du titre. Il dit l'état, et, les jours doubles,
      LE RANG : séance 1 / 2 est la seule chose qui distingue deux blocs de
@@ -1899,9 +1917,9 @@ function RailTab({
     if (isStrengthWorkout(workout)) {
       return [{ seconds: Math.max(1, (session.estimatedDurationMin ?? 0) * 60), zone: 0 as const }];
     }
-    return toZoneBarBlocks(workout);
-  }, [workout, session.estimatedDurationMin]);
-  const name = workout ? (pickLang(workout, "name")) : sessionDeckLabel(session);
+    return toZoneBarBlocks(planSessionWorkout(workout, session));
+  }, [workout, session]);
+  const name = workout ? pickLang(workout, "name") : sessionDeckLabel(session);
   const label = [
     t("today:rail.tab", {
       n: rank + 1,

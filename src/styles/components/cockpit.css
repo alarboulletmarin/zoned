@@ -1237,6 +1237,229 @@
   }
 }
 
+/* ── Le plan qui n'a pas commencé ───────────────────────────────────────── */
+
+.zn-tup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-9);
+}
+
+.zn-tup__head,
+.zn-tup__week,
+.zn-tup__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-inline-size: 0;
+}
+
+.zn-tup p,
+.zn-tup__title {
+  margin: 0;
+}
+
+.zn-tup__lede {
+  font: var(--fw-regular) var(--fs-body) / 1.35 var(--font-text);
+  color: var(--text-muted);
+}
+
+.zn-tup__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--sp-6);
+  font-size: var(--fs-mono);
+  color: var(--text-faint);
+}
+
+.zn-tup__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.zn-tup__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: 0;
+  font: var(--type-mono);
+  text-align: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.zn-tup__day:focus-visible,
+.zn-tup :is(a, .zn-tup__before-links button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.zn-tup__day[aria-checked="true"] {
+  font-weight: var(--fw-black);
+  color: var(--text-body);
+}
+
+.zn-tup__track {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  block-size: 72px;
+}
+
+/* En pointillé : prévu, pas encore là. Un jour de repos garde son socle. */
+.zn-tup__bar {
+  box-sizing: border-box;
+  block-size: max(8px, calc(var(--part, 0) * 100%));
+  border: var(--bw-hair) dashed var(--line-strong);
+  border-radius: var(--r-xs);
+}
+
+.zn-tup__bar[data-rest] {
+  block-size: 1px;
+  border-width: 0 0 var(--bw-hair);
+}
+
+.zn-tup__day[aria-checked="true"] .zn-tup__bar:not([data-rest]) {
+  background: var(--zone-2);
+}
+
+.zn-tup__num {
+  padding-block-end: var(--sp-2);
+  border-block-end: 2px solid transparent;
+}
+
+.zn-tup__day[aria-checked="true"] .zn-tup__num {
+  border-color: var(--line-strong);
+}
+
+/* Réservée pour une séance : passer d'un jour à l'autre ne bouge rien. */
+.zn-tup__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  min-block-size: 152px;
+  padding: var(--sp-7);
+  overflow-wrap: anywhere;
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-lg);
+}
+
+.zn-tup__session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.zn-tup__session + .zn-tup__session {
+  padding-block-start: var(--sp-6);
+  border-block-start: var(--border-divider);
+}
+
+.zn-tup__name {
+  font: var(--fw-semibold) var(--fs-h4) / 1.2 var(--font-text);
+}
+
+.zn-tup__name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.zn-tup__size {
+  font: var(--fw-regular) var(--fs-body-sm) / 1.35 var(--font-text);
+  color: var(--text-muted);
+}
+
+.zn-tup__profile {
+  min-block-size: 36px;
+  margin-block-start: var(--sp-3);
+}
+
+.zn-tup__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+}
+
+.zn-tup__cta {
+  inline-size: 100%;
+}
+
+.zn-tup__before-title {
+  font: var(--fw-semibold) var(--fs-body-sm) / 1.3 var(--font-text);
+}
+
+.zn-tup__before-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--sp-10);
+}
+
+.zn-tup__before-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  font: var(--fw-medium) var(--fs-body-sm) / 1.3 var(--font-text);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.zn-tup__weeks {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 36px;
+}
+
+.zn-tup__weeks > span {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: max(3px, calc(var(--part, 0) * 100%));
+  border: var(--bw-hair) solid var(--line-strong);
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+}
+
+.zn-tup__weeks > span[data-first] {
+  background: var(--line-strong);
+}
+
+.zn-cockpit:has(.zn-tup) {
+  min-block-size: calc(100svh - var(--topbar-h));
+}
+
+/* Bureau : la semaine et le chemin à gauche, la séance et l'action à droite. */
+@media (min-width: 900px) {
+  .zn-tup {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "head head" "week card" "plan actions";
+    align-items: start;
+    gap: var(--sp-14) var(--sp-18);
+  }
+
+  .zn-tup__head { grid-area: head; }
+  .zn-tup__week { grid-area: week; }
+  .zn-tup__card { grid-area: card; align-self: stretch; }
+  .zn-tup__plan { grid-area: plan; }
+  .zn-tup__actions { grid-area: actions; }
+
+  .zn-tup__track {
+    block-size: 110px;
+  }
+}
+
 /* ── La figure ──────────────────────────────────────────────────────────── */
 
 /* La figure de la porte est un PORTRAIT : dimensionnée par la largeur, la
@@ -1760,6 +1983,7 @@ button.zn-cockpit__exit {
   }
 
   /* Sans plan, deux colonnes : les choix, puis l'aperçu et son bouton. */
+  .zn-cockpit:has(.zn-tup) .zn-cockpit__resume,
   .zn-cockpit:has(.zn-tempty) .zn-cockpit__resume {
     max-inline-size: 1080px;
   }

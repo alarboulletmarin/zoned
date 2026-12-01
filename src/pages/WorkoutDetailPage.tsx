@@ -8,9 +8,12 @@ import {
   useRef,
   type CSSProperties,
   useCallback,
+  useMemo,
 } from "react";
 import { useParams, Link, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { HOME_LINK_STATE } from "@/components/layout/navigation";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
+import { getStructuredWorkoutDurationMinutes } from "@/lib/workoutStructure";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
@@ -115,6 +118,7 @@ export function WorkoutDetailPage() {
     weekNumber?: number;
     volumePercent?: number;
     estimatedDurationMin?: number;
+    scaledRepetitions?: number;
     targetDistanceKm?: number;
     scrollY?: number;
     collectionSlug?: string;
@@ -124,6 +128,18 @@ export function WorkoutDetailPage() {
   const { workout, isLoading } = useWorkout(id);
   const runningWorkout = workout && isRunningWorkout(workout) ? workout : null;
   const isStrength = workout ? isStrengthWorkout(workout) : false;
+
+  // From a plan, the structure is the one the plan prescribes: its steps add
+  // up to the duration in the header. Everything drawn or exported reads it.
+  const planMinutes = locationState?.from === "plan" ? locationState.estimatedDurationMin : undefined;
+  const planReps = locationState?.scaledRepetitions;
+  const sessionWorkout = useMemo(
+    () =>
+      runningWorkout && planMinutes != null
+        ? planSessionWorkout(runningWorkout, { estimatedDurationMin: planMinutes, scaledRepetitions: planReps })
+        : runningWorkout,
+    [runningWorkout, planMinutes, planReps],
+  );
 
   // The contextual tip follows the session's PEAK zone, as it always did: the
   // tip of a VO2 session is about VO2, even when most of its minutes are easy.
@@ -219,6 +235,8 @@ export function WorkoutDetailPage() {
     );
   }
 
+  // Non null here: the strength branch returned above.
+  const session = sessionWorkout ?? workout;
   const peakZone = getPeakZone(workout);
   const workoutDiscipline = getWorkoutDiscipline(workout);
   // Adjusting means copying: a workout already living in My Workouts is edited
@@ -236,15 +254,16 @@ export function WorkoutDetailPage() {
   // Base session data from workout template. One call, reused: the profile
   // bar, the zone split and the durations all read the same segments.
   const sessionData = transformSessionBlocks({
-    warmupTemplate: workout.warmupTemplate,
-    mainSetTemplate: workout.mainSetTemplate,
-    cooldownTemplate: workout.cooldownTemplate,
-    warmupStructure: workout.warmupStructure,
-    mainSetStructure: workout.mainSetStructure,
-    cooldownStructure: workout.cooldownStructure,
-    discipline: workout.discipline,
+    warmupTemplate: session.warmupTemplate,
+    mainSetTemplate: session.mainSetTemplate,
+    cooldownTemplate: session.cooldownTemplate,
+    warmupStructure: session.warmupStructure,
+    mainSetStructure: session.mainSetStructure,
+    cooldownStructure: session.cooldownStructure,
+    discipline: session.discipline,
   });
-  const baseDuration = Math.round(sessionData.totalDurationMin);
+  // The template's own duration, crossed out when the plan shortens it.
+  const baseDuration = Math.round(getStructuredWorkoutDurationMinutes(workout));
 
   // Always use plan duration when coming from a plan, it's the authoritative value
   // that matches what the calendar shows.
@@ -255,7 +274,7 @@ export function WorkoutDetailPage() {
       ? planDuration
       : baseDuration;
 
-  const peak = peakOf(workout);
+  const peak = peakOf(session);
 
   // Breadcrumb trail
   const workoutName = pick(workout, "name");
@@ -331,7 +350,7 @@ export function WorkoutDetailPage() {
     planTargetDistanceKm != null && planTargetDistanceKm > 0
       ? planTargetDistanceKm
       : zonePrefs?.vma != null
-        ? estimateDistanceKm(workout, zonePrefs.vma)
+        ? estimateDistanceKm(session, zonePrefs.vma)
         : null;
   const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
@@ -404,7 +423,7 @@ export function WorkoutDetailPage() {
             <DropdownMenuItem
               onClick={async () => {
                 const ok = await copyToClipboard(
-                  buildStravaShareText(workout),
+                  buildStravaShareText(session),
                 );
                 if (ok) toast.success(t("session:strava.copied"));
                 else toast.failure(t("common:share.toast.textCopyFailed"));
@@ -452,7 +471,7 @@ export function WorkoutDetailPage() {
         {t("session:addTo.action")}
       </Button>
       <ExportMenu
-        workout={workout}
+        workout={session}
         size="lg"
         variant="outline"
       />
@@ -628,7 +647,7 @@ export function WorkoutDetailPage() {
           {/* 2, the session itself: profile, then phase by phase */}
           <SessionStructure
             key={workout.id}
-            workout={workout}
+            workout={session}
             userZones={userZones.length > 0 ? userZones : undefined}
             duration={duration}
           >
@@ -723,7 +742,7 @@ export function WorkoutDetailPage() {
         </div>
 
         <ShareDialog
-          workout={workout}
+          workout={session}
           open={shareOpen}
           onOpenChange={setShareOpen}
         />

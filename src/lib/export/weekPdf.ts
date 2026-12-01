@@ -152,7 +152,7 @@ export function daysTable(
       const zone = sessionZone(session, template);
       let summary = "";
       if (template && isStrengthWorkout(template)) summary = buildStrengthSummary(template, exerciseNames);
-      else if (template && isRunningWorkout(template)) summary = buildCompactSummary(template, session.estimatedDurationMin);
+      else if (template && isRunningWorkout(template)) summary = buildCompactSummary(template, session);
 
       const nameLine: Content = {
         text: [

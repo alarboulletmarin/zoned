@@ -15,11 +15,12 @@ import { LANGUAGE_CODES } from "@/i18n/languages";
  */
 
 import type { Content, TableCell } from "pdfmake/interfaces";
-import type { TrainingPlan } from "@/types/plan";
+import type { PlanSession, TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate, WorkoutTemplate, WorkoutBlock, Zone } from "@/types";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import { getPeakZone } from "@/types";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { WORKOUT_PHASES, getWorkoutPhaseBlocks, isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import { computePlanStats, computeWeekKm, computeWeekDuration } from "@/lib/planStats";
 import { calculatePaceZones, formatPace } from "@/lib/zones";
@@ -115,13 +116,6 @@ function fmtZone(zone?: Zone | string): string {
   return zone;
 }
 
-/** Compute total duration of template blocks (in minutes) */
-function templateTotalMin(template: WorkoutTemplate): number {
-  const sumBlocks = (blocks?: WorkoutBlock[]) =>
-    (blocks || []).reduce((acc, b) => acc + (b.durationMin || 0), 0);
-  return sumBlocks(template.warmupTemplate) + sumBlocks(template.mainSetTemplate) + sumBlocks(template.cooldownTemplate);
-}
-
 /** Format a duration value for compact display: "10'" or "30s" */
 function fmtDur(min: number): string {
   if (min < 1) return `${Math.round(min * 60)}s`;
@@ -129,11 +123,10 @@ function fmtDur(min: number): string {
 }
 
 /** Build compact block summary string: "10' Z1-Z2" or "2x(12x30s Z5 / 30s Z1)" */
-function buildBlockSummary(block: WorkoutBlock, scale: number): string {
+function buildBlockSummary(block: WorkoutBlock): string {
   const parts: string[] = [];
 
   // Detect interval patterns with sets and repetitions
-  // Intervals: don't scale individual rep durations (they're fixed efforts)
   if (block.sets && block.sets > 1 && block.repetitions && block.repetitions > 1) {
     const dur = block.durationMin ? fmtDur(block.durationMin) : "";
     const zone = fmtZone(block.zone);
@@ -151,9 +144,7 @@ function buildBlockSummary(block: WorkoutBlock, scale: number): string {
     if (rec) seg += ` / ${rec}`;
     parts.push(seg);
   } else {
-    // Continuous blocks: apply scale factor
-    const scaledMin = block.durationMin ? block.durationMin * scale : 0;
-    const dur = scaledMin ? fmtDur(scaledMin) : "";
+    const dur = block.durationMin ? fmtDur(block.durationMin) : "";
     const zone = fmtZone(block.zone);
     if (dur && zone) parts.push(`${dur} ${zone}`);
     else if (dur) parts.push(dur);
@@ -163,30 +154,28 @@ function buildBlockSummary(block: WorkoutBlock, scale: number): string {
   return parts.join(" ");
 }
 
-/** Build compact one-line summary from running template blocks, scaled to actual session duration */
-export function buildCompactSummary(template: WorkoutTemplate, actualDurationMin?: number): string {
-  const baseDuration = templateTotalMin(template);
-  const scale = (actualDurationMin && baseDuration > 0) ? actualDurationMin / baseDuration : 1;
-
+/** Build compact one-line summary of the session as the plan prescribes it */
+export function buildCompactSummary(workout: WorkoutTemplate, session: PlanSession): string {
+  const template = planSessionWorkout(workout, session);
   const segments: string[] = [];
 
   if (template.warmupTemplate?.length) {
     const warmupParts = template.warmupTemplate
-      .map((b) => buildBlockSummary(b, scale))
+      .map((b) => buildBlockSummary(b))
       .filter(Boolean);
     if (warmupParts.length > 0) segments.push(warmupParts.join(" + "));
   }
 
   if (template.mainSetTemplate?.length) {
     const mainParts = template.mainSetTemplate
-      .map((b) => buildBlockSummary(b, scale))
+      .map((b) => buildBlockSummary(b))
       .filter(Boolean);
     if (mainParts.length > 0) segments.push(mainParts.join(" + "));
   }
 
   if (template.cooldownTemplate?.length) {
     const cdParts = template.cooldownTemplate
-      .map((b) => buildBlockSummary(b, scale))
+      .map((b) => buildBlockSummary(b))
       .filter(Boolean);
     if (cdParts.length > 0) segments.push(cdParts.join(" + "));
   }
@@ -490,7 +479,7 @@ export async function exportPlanToPDF(
 
         let summary = "";
         if (template && isStrengthWorkout(template)) summary = buildStrengthSummary(template, exerciseNames);
-        else if (template && isRunningWorkout(template)) summary = buildCompactSummary(template, session.estimatedDurationMin);
+        else if (template && isRunningWorkout(template)) summary = buildCompactSummary(template, session);
 
         rows.push([
           dayCell,

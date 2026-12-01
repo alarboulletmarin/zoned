@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Session page: text view of the structure, next to the nested visual one; the choice is remembered.
 - Session page: the profile and the steps light each other up, and scrubbing the profile names the set and the repetition.
 - Today, without a plan: three ways to start, with a preview of the week.
+- Today, before a plan or a week starts: its first week, day by day, the session of the chosen day and the road to the race.
 - Plan page: a ribbon of every week at the top, sticky, with arrows, a swipe on touch screens (the next week slides in under the finger) and arrow keys on a keyboard.
 
 ### Changed
@@ -23,9 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Session page, opened from a plan: the warm-up, the main set and the cool-down add up to the duration the plan announces. Today's profile, the edit view of the plan, the watch exports and the plan PDF follow the same rule.
 - Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
 - An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.
-
 - Plan page: after Keep editing, a second press on the browser's back button asks again instead of dropping the draft, and the page stays on the week being edited.
 
 ## [1.3.2] - 2026-11-29
