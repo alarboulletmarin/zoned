@@ -14,13 +14,6 @@
       "line_one": "Your plan starts tomorrow.",
       "line_other": "Your plan starts in {{count}} days."
     },
-    "none": {
-      "line": "No plan yet.",
-      "body": "As soon as a plan exists, this screen becomes your session of the day: the duration, the zones, and a box to tick in the evening.",
-      "cta": "Create my plan",
-      "hint": "Not ready to commit to several weeks?",
-      "hintLink": "Draw a session from the library"
-    },
     "inPlan": "Plan",
     "inWeek": "My week",
     "position": "week {{n}} / {{total}}",
@@ -33,6 +26,32 @@
     "rank": "session {{n}} / {{total}}",
     "reclose": "Change the outcome",
     "alsoLabel": "Also"
+  },
+  "empty": {
+    "title": "Where do you start?",
+    "group": "Where to start",
+    "preview": "Preview, example",
+    "plan": {
+      "title": "I'm training for a race",
+      "text": "A dated plan, week by week, up to race day.",
+      "cta": "Create my plan",
+      "head": "week 1 / 10",
+      "line": "Every morning, the day's session and the countdown."
+    },
+    "draw": {
+      "title": "I want to run today",
+      "text": "A session drawn from the library, no strings attached.",
+      "cta": "Draw a session",
+      "head": "today",
+      "line": "One session set on {{day}}, to tick off tonight."
+    },
+    "week": {
+      "title": "I'm building my week",
+      "text": "Your days, your sessions, no end date.",
+      "cta": "Build my week",
+      "head": "your week",
+      "line": "Three runs placed where you like, editable any time."
+    }
   },
   "rail": {
     "label": "Today's sessions",

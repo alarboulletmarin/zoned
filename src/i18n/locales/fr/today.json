@@ -14,13 +14,6 @@
       "line_one": "Ton plan commence demain.",
       "line_other": "Ton plan commence dans {{count}} jours."
     },
-    "none": {
-      "line": "Pas encore de plan.",
-      "body": "Dès qu'un plan existe, cet écran devient ta séance du jour : la durée, les zones, et une case à cocher le soir.",
-      "cta": "Créer mon plan",
-      "hint": "Pas envie de t'engager sur plusieurs semaines ?",
-      "hintLink": "Tire une séance dans la bibliothèque"
-    },
     "inPlan": "Plan",
     "inWeek": "Ma semaine",
     "position": "semaine {{n}} / {{total}}",
@@ -33,6 +26,32 @@
     "rank": "séance {{n}} / {{total}}",
     "reclose": "Modifier la clôture",
     "alsoLabel": "Aussi"
+  },
+  "empty": {
+    "title": "Par quoi tu commences ?",
+    "group": "Par quoi commencer",
+    "preview": "Aperçu, exemple",
+    "plan": {
+      "title": "Je prépare une course",
+      "text": "Un plan daté, semaine par semaine, jusqu'au jour J.",
+      "cta": "Créer mon plan",
+      "head": "semaine 1 / 10",
+      "line": "Chaque matin, ta séance du jour et le compte à rebours."
+    },
+    "draw": {
+      "title": "Je veux courir aujourd'hui",
+      "text": "Une séance tirée de la bibliothèque, sans engagement.",
+      "cta": "Tirer une séance",
+      "head": "aujourd'hui",
+      "line": "Une séance posée sur {{day}}, à cocher ce soir."
+    },
+    "week": {
+      "title": "Je compose ma semaine",
+      "text": "Tes jours, tes séances, sans date de fin.",
+      "cta": "Composer ma semaine",
+      "head": "ta semaine",
+      "line": "Trois sorties placées où tu veux, modifiables à tout moment."
+    }
   },
   "rail": {
     "label": "Séances du jour",

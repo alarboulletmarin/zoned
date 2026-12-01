@@ -222,6 +222,21 @@ Clore une séance du jour regardé, quand il en reste une à faire, fait passer
 le héros à elle après le tampon (700 ms). Jamais sur une réouverture. Les
 règles pures sont dans `src/lib/cockpitRail.ts`, testées.
 
+## Sans plan
+
+Quand rien n'est suivi (`focus.state === "none"`), la réponse est
+`TodayEmpty` : Par quoi tu commences ?, trois choix en groupe radio (course,
+sortie du jour, semaine à composer) avec les dessins des portes, un aperçu de
+semaine annoncé comme exemple, et un seul bouton vermillon dont le texte et la
+destination suivent le choix. La course est cochée d'office. Les barres sont
+en pointillé, glissent au changement de choix seulement, et la sortie du jour
+pose sa barre unique sur le jour réel (`src/lib/todayEmpty.ts`, testé).
+
+La figure de fermeture et la ligne réservée sous la date ne sont pas montées
+dans cet état. Ce qui compose ma semaine, les activités du jour, le journal et
+le bilan du dimanche restent dessous. Rien n'est mémorisé : le choix repart de
+la course à chaque visite.
+
 ## Le mouvement
 
 `src/styles/design/motion.css` fixe la règle, et le cockpit est le premier
