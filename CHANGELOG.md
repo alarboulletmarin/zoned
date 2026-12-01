@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Session page: the profile and the structure come first; advice, zones, nutrition and science sit in one fold.
+- Plan page: long session names and pace notes wrap inside their card instead of overflowing it.
 - Session page, phone: a compact header with the code, the type and the menu. On a desktop, the profile stays beside the structure.
 - Plan page: editing happens in place, the page stays where it was; cancel and save stay within reach. The bottom bar is gone.
 

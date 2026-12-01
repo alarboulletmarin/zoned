@@ -105,7 +105,8 @@
   cursor: default;
 }
 
-.zn-iconbtn--flat {
+.zn-iconbtn--flat,
+.zn-iconbtn--flat:disabled {
   border-color: transparent;
   background: transparent;
 }
@@ -349,6 +350,14 @@
   font-weight: var(--fw-semibold);
   font-size: var(--fs-h4);
   line-height: 1.2;
+  /* La barre a une hauteur fixe : le titre ne passe pas à la ligne. */
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .zn-weekbar__title {
+    font-size: 16px;
+  }
 }
 
 .zn-weekbar__of {
@@ -813,6 +822,16 @@ span.zn-plansess__state {
   font-size: var(--fs-body);
   font-weight: var(--fw-medium);
   line-height: 1.3;
+  /* Un mot long (fondamentale) se coupe, il ne sort pas de sa carte. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Téléphone, en édition : la poignée et le menu prennent la place du pictogramme. */
+@media (max-width: 480px) {
+  .zn-plansess__card[data-edit] .zn-plansess__icon {
+    display: none;
+  }
 }
 
 .zn-plansess[data-status="skipped"] .zn-plansess__name {
@@ -836,7 +855,10 @@ span.zn-plansess__state {
 }
 
 .zn-plansess__pace {
-  white-space: nowrap;
+  /* La fourchette tient d'un bloc ; un texte libre plus long se coupe. */
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 
