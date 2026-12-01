@@ -6,7 +6,7 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { useSettings } from "@/hooks/useSettings";
 import { usePickLang } from "@/lib/i18n-utils";
 import { stepTarget } from "@/lib/sessionFacts";
-import { isUnder, linkSegments, stepAt, stepSize } from "@/lib/sessionSteps";
+import { PHASES, isUnder, linkSegments, stepAt, stepSize } from "@/lib/sessionSteps";
 import { sharedTransitionName } from "@/lib/sharedTransition";
 import { stripLeadingDuration } from "@/lib/stepLabel";
 import type { StructureView } from "@/types/settings";
@@ -31,7 +31,7 @@ export function SessionStructure({
   userZones?: ZoneRange[];
   /** La durée affichée par la page, celle du plan quand on en vient. */
   duration: number;
-  /** Entre la barre collante et la liste : l'encart VMA. */
+  /** Sous la liste : l'encart VMA. */
   children?: ReactNode;
 }) {
   const { t } = useTranslation("session");
@@ -59,6 +59,13 @@ export function SessionStructure({
   const segments = useMemo(() => linkSegments(workout), [workout]);
   const blocks = useMemo(() => toZoneBarBlocks(workout), [workout]);
   const current = seg != null ? segments[seg] : undefined;
+  let elapsed = 0;
+  const phaseStarts = PHASES.map((key) => {
+    const seconds = segments.reduce((sum, s) => (s.phase === key ? sum + s.durationSec : sum), 0);
+    const start = elapsed;
+    elapsed += seconds;
+    return { key, start, seconds };
+  }).filter((s) => s.seconds > 0);
 
   const lit = new Set<number>();
   if (current) lit.add(seg!);
@@ -133,6 +140,13 @@ export function SessionStructure({
             lit={lit.size > 0 ? lit : undefined}
             style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "profile") }}
           />
+          <div className="zn-session__starts" aria-hidden="true">
+            {phaseStarts.map((s) => (
+              <span key={s.key} style={{ flexGrow: s.seconds }}>
+                {s.start === 0 ? "0" : formatDurationMinutes(s.start / 60)}
+              </span>
+            ))}
+          </div>
         </div>
         <div className="zn-session__titlerow">
           <h2 id="session-structure" className="zn-session__h2">
@@ -163,8 +177,6 @@ export function SessionStructure({
         </div>
       </div>
 
-      {children}
-
       <div ref={bodyRef} key={view} className="zn-session__body" data-switched={switched || undefined}>
       {view === "text" ? (
         <SessionPhrases workout={workout} userZones={userZones} />
@@ -181,6 +193,8 @@ export function SessionStructure({
         />
       )}
       </div>
+
+      {children}
     </section>
   );
 }

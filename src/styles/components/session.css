@@ -737,6 +737,25 @@
   letter-spacing: var(--ls-h2);
 }
 
+/* ── the phone row ────────────────────────────────────────────────────── */
+
+/* Retour, le code et le type, les points : la tête de page du téléphone. Le fil
+   d'Ariane et la ligne de métadonnées restent au-delà de 640 px. */
+.zn-session__bar,
+.zn-session__meta--fold {
+  display: none;
+}
+
+.zn-session__bar-meta {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
 /* ── the profile and its reading ──────────────────────────────────────── */
 
 /* The profile, its reading line and the Structure title stay under the site's
@@ -828,6 +847,73 @@
 @media (min-width: 641px) {
   .zn-session__profile {
     --zn-zonebar-h: 128px;
+  }
+}
+
+/* Où commence chaque phase, sous le profil. */
+.zn-session__starts {
+  display: flex;
+  padding: var(--sp-2) var(--sp-2) 0;
+  font: var(--fw-regular) var(--fs-mono-xs) / 1.3 var(--font-mono);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.zn-session__starts > span {
+  flex-basis: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ── the phone ────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .zn-session--run > .zn-session__trail,
+  .zn-session__header > .zn-session__meta,
+  /* Le premier rendu ne sait pas encore la largeur : le dock porte l'action. */
+  .zn-session--run .zn-session__header > .zn-session__actions {
+    display: none;
+  }
+
+  .zn-session__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-block-size: 56px;
+    padding-inline: var(--sp-4);
+    padding-block-start: var(--sp-2);
+  }
+
+  .zn-session__bar .zn-btn {
+    min-inline-size: var(--hit-min);
+    min-block-size: var(--hit-min);
+    border: 0;
+    background: transparent;
+  }
+
+  .zn-session--run .zn-session__header {
+    gap: var(--sp-2);
+  }
+
+  .zn-session--run .zn-session__header > h1 {
+    font-size: 26px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .zn-session__column {
+    gap: var(--sp-8);
+    padding: 0 var(--pad-screen-x) var(--sp-17);
+  }
+
+  .zn-session__h2 {
+    font-size: 17px;
+  }
+
+  .zn-session__meta--fold {
+    display: block;
   }
 }
 

@@ -70,8 +70,14 @@ Dans l'ordre : fil d'Ariane, ligne de métadonnées (identifiant, catégorie,
 niveau, discipline, terrain), titre, **une** ligne de chiffres (durée,
 distance, pic), les actions, le profil, la structure, le profil du parcours en
 trail, puis **un seul repli**. La bande encadrée de quatre chiffres est
-partie, le niveau a rejoint les métadonnées. La barre Endurance / Qualité a
+partie, le niveau a rejoint les métadonnées. Jusqu'à 640 px, une seule rangée
+remplace le fil d'Ariane et les métadonnées : retour, identifiant et type (plus
+la discipline hors course), puis le menu ⋯ ; le titre descend à 26 px, et le
+niveau et le terrain se lisent dans le repli. La barre Endurance / Qualité a
 quitté la page : elle résumait le profil placé juste dessous.
+
+Sous le profil, l'axe donne le début de chaque phase. L'encart VMA vient après
+la structure : il ne la repousse plus.
 
 Hors de la course, la ligne ne réclame pas de VMA : sans distance de plan,
 elle n'écrit pas de distance.
@@ -165,7 +171,7 @@ Une seule colonne, 760 px au plus.
 
 | Largeur | Actions |
 |---|---|
-| jusqu'à 640 px | dock du pouce, Ajouter à… en tête et pleine largeur, Exporter en glyphe |
+| jusqu'à 640 px | dock du pouce, Ajouter à… puis Exporter et le favori ; le menu ⋯ est en haut |
 | au-delà | sous le titre |
 
 Le seuil du dock est celui que la page avait déjà (`isPhone`, 640 px).

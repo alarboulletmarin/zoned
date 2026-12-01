@@ -313,9 +313,14 @@ export function WorkoutDetailPage() {
     t(`library:metaLine.category.${workout.category}`),
     t(`library:difficulty.${workout.difficulty}`),
   ];
-  if (workoutDiscipline !== "running") {
-    metaParts.push(t(`library:activityToggle.${workoutDiscipline}`));
-  }
+  // Le téléphone garde le code, le type et la discipline en tête ; le niveau
+  // et le terrain passent dans le repli.
+  const discipline = workoutDiscipline !== "running" ? t(`library:activityToggle.${workoutDiscipline}`) : null;
+  const category = t(`library:metaLine.category.${workout.category}`);
+  // Minuscule en milieu de ligne, sauf pour un sigle (VMA session).
+  const kind = /^\p{Lu}\p{Ll}/u.test(category) ? category.charAt(0).toLocaleLowerCase() + category.slice(1) : category;
+  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(" · ");
+  if (discipline) metaParts.push(discipline);
   if (workout.environment.requiresTrack) metaParts.push(t("library:metaLine.terrain.track"));
   if (workout.environment.requiresHills && !hasTrail) metaParts.push(t("library:metaLine.terrain.hills"));
   if (workout.environment.prefersFlat) metaParts.push(t("library:metaLine.terrain.flat"));
@@ -423,10 +428,17 @@ export function WorkoutDetailPage() {
         </DropdownMenu>
   );
 
+  // Revenir : la page d'avant, ou la rubrique quand on arrive de l'extérieur.
+  const goBack = () => {
+    const parent = breadcrumbs[breadcrumbs.length - 2];
+    if ((window.history.state?.idx ?? 0) > 0 || !parent?.to) navigate(-1);
+    else navigate(parent.to, { state: parent.state });
+  };
+
   // The action cluster, rendered in one of two places: in the page from
   // 641px, docked to the floor of the viewport below (.zn-session__dock).
-  // Ajouter à… is the call, the screen's one vermillon; Export is an outline
-  // button beside it, a glyph alone in the dock.
+  // Ajouter à… is the call, the screen's one vermillon; on a phone the dots
+  // live in the top row, so the dock has room for Export in full.
   const actionCluster = (
     <div className="zn-session__actions">
       <Button
@@ -442,10 +454,9 @@ export function WorkoutDetailPage() {
         workout={workout}
         size="lg"
         variant="outline"
-        iconOnly={isPhone}
       />
       <FavoriteButton workoutId={workout.id} />
-      {moreMenu}
+      {!isPhone && moreMenu}
     </div>
   );
 
@@ -578,6 +589,14 @@ export function WorkoutDetailPage() {
       />
       <div className="zn-session zn-session--run" data-entry-motion={animateEntry || undefined}>
         <SessionTrail breadcrumbs={breadcrumbs} onBack={() => navigate(-1)} />
+        {/* La rangée du téléphone, que session.css montre seule sous 640 px. */}
+        <div className="zn-session__bar">
+          <Button variant="ghost" size="icon" onClick={goBack} aria-label={t("common:pages.workoutDetail.back")}>
+            <ArrowLeft />
+          </Button>
+          <span className="zn-session__bar-meta">{metaShort}</span>
+          {isPhone && moreMenu}
+        </div>
 
         <div className="zn-session__column">
           {/* 1, what the session is, and what to do with it */}
@@ -653,6 +672,7 @@ export function WorkoutDetailPage() {
           <div className="zn-session__folds">
             <Section collapsible title={t("session:page.foldTitle")}>
               <div className="zn-session__more">
+                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(" · ")}</p>
                 <p className="zn-body zn-session__lede">
                   <GlossaryLinkedText text={pick(workout, "description")} />
                 </p>
