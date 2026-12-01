@@ -31,6 +31,7 @@
     "preview": "vite preview",
     "prerender": "bun run scripts/prerender-routes.ts",
     "prerender:report": "bun run scripts/report-internal-links.ts",
+    "report:i18n": "bun run scripts/report-i18n-coverage.ts",
     "check:i18n": "bun run scripts/check-i18n-parity.ts",
     "build:seo": "tsc && bun run scripts/generate-icons.ts --check && bun run scripts/generate-licenses.ts && vite build && bun run scripts/generate-agent-api.ts && bun run scripts/generate-sitemap.ts && bun run scripts/generate-route-meta.ts && bun run scripts/prerender-routes.ts",
     "build:seo:full": "bun run scripts/generate-og-image.ts && bun run scripts/generate-og-workouts.ts && bun run build:seo",

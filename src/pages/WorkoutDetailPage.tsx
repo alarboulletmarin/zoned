@@ -64,7 +64,8 @@ import {
 import { StrengthSessionTimeline } from "@/components/visualization/StrengthSessionTimeline";
 import { MuscleDistribution } from "@/components/visualization/MuscleDistribution";
 import { MuscleMap } from "@/components/visualization/MuscleMap";
-import { useWorkout, useTips } from "@/hooks";
+import { useWorkout } from "@/hooks";
+import { useTips } from "@/hooks/useTips";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 import type { UserZonePreferences, ZoneRange } from "@/types";
 import { getWorkoutDiscipline, getPeakZone } from "@/types";

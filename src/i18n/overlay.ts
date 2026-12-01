@@ -1,8 +1,8 @@
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "./languages";
 
-type Overlay = Record<string, Record<string, unknown>>;
+export type Overlay = Record<string, Record<string, unknown>>;
 type Loaders = Record<string, () => Promise<{ default: Overlay }>>;
-type Collection = { items: object[]; key: string };
+export type Collection = { items: object[]; key: string };
 
 /** A store owns its loaded overlays; optional registries/loaders also support isolated tests. */
 export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry = LANGUAGES) {
@@ -42,7 +42,10 @@ export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry 
 
   function registerCollection(name: string, items: object[], key = "id") {
     const collection = { items, key };
-    collections.set(name, [...(collections.get(name) ?? []), collection]);
+    const existing = collections.get(name) ?? [];
+    if (!existing.some((entry) => entry.items === items && entry.key === key)) {
+      collections.set(name, [...existing, collection]);
+    }
     for (const [lang, overlays] of loaded) {
       const overlay = overlays.get(name);
       if (overlay) apply(collection, overlay, lang);
@@ -50,6 +53,7 @@ export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry 
   }
 
   function loadOverlays(lang: string): Promise<void> {
+    if (lang === "fr" || lang === "en") return Promise.resolve();
     let promise = pending.get(lang);
     if (promise) return promise;
     promise = Promise.all(Object.entries(loaders).filter(([path]) => path.includes(`/${lang}/`)).map(async ([path, loader]) => {
@@ -68,7 +72,7 @@ export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry 
     return promise;
   }
 
-  return { registerCollection, loadOverlays };
+  return { registerCollection, loadOverlays, getCollections: () => new Map(collections) };
 }
 
 // Vite accepts an empty glob; Bun unit tests use the injectable store above.
@@ -82,6 +86,7 @@ const loaders = (() => {
 })();
 const store = createOverlayStore(loaders);
 export const registerCollection = store.registerCollection;
+export const getRegisteredCollections = store.getCollections;
 export function loadOverlays(lang: SupportedLanguage): Promise<void> {
   return store.loadOverlays(lang);
 }

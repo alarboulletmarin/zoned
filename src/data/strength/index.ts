@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import { extraLanguages } from "@/lib/i18n-utils";
 import type {
   StrengthCategory,
@@ -57,6 +58,7 @@ export async function loadExercises(file: string): Promise<StrengthExercise[]> {
     const loader = exerciseLoaders[file];
     if (!loader) return [];
     const data = await loader();
+    registerCollection(`strength-exercises-${file}`, data.exercises);
     exerciseCache[file] = data.exercises;
     delete exerciseLoadingPromises[file];
     return data.exercises;
@@ -119,6 +121,7 @@ export async function loadStrengthCategory(
     const loader = sessionLoaders[category];
     if (!loader) return [];
     const data = await loader();
+    registerCollection(`strength-sessions-${category}`, data.templates);
     sessionCache[category] = data.templates;
     delete sessionLoadingPromises[category];
     return data.templates;

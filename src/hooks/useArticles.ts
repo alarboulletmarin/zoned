@@ -78,7 +78,7 @@ export function useArticle(slug: string | undefined): UseArticleResult {
     if (isArticleContentLoaded(slug)) {
       loadArticleContent(slug).then((content) => {
         if (content) {
-          setArticle({ ...meta, ...content });
+          setArticle(content as Article);
         }
         setIsLoading(false);
       });
@@ -93,7 +93,7 @@ export function useArticle(slug: string | undefined): UseArticleResult {
       .then((content) => {
         if (!cancelled) {
           if (content) {
-            setArticle({ ...meta, ...content });
+            setArticle(content as Article);
           } else {
             setArticle(null);
           }

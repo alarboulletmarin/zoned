@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 /**
  * Daily endurance quote, 20 attributable, well-documented quotes from
  * runners, coaches and a couple of sports physicians, surfaced on the
@@ -151,3 +152,6 @@ export function getQuoteOfTheDay(now: Date = new Date()): DailyQuote {
   const day = Math.floor((today - start) / 86_400_000);
   return QUOTES[((day % QUOTES.length) + QUOTES.length) % QUOTES.length];
 }
+
+// Overlay ids are array positions; value addresses the original locale object.
+registerCollection("quotes", QUOTES.map((value, index) => ({ id: String(index), value })));

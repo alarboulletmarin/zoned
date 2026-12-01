@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { Discipline } from "@/types";
 import type { RaceDistance } from "@/types/plan";
 
@@ -88,3 +89,6 @@ export function practiceFromRaceDistance(distance: RaceDistance): Practice {
 export function distancesOfPractice(practice: Practice): readonly RaceDistance[] {
   return PRACTICE_META[practice].raceDistances;
 }
+
+// Overlay ids are record keys; paths start with value.
+registerCollection("practice-meta", Object.entries(PRACTICE_META).map(([id, value]) => ({ id, value })));

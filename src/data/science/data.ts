@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { TargetSystemScienceMap } from "./types";
 
 export const TARGET_SYSTEM_SCIENCE: TargetSystemScienceMap = {
@@ -612,3 +613,6 @@ export const TARGET_SYSTEM_SCIENCE: TargetSystemScienceMap = {
     ],
   },
 };
+
+// Overlay ids are record keys; paths start with value.
+registerCollection("science", Object.entries(TARGET_SYSTEM_SCIENCE).map(([id, value]) => ({ id, value })));

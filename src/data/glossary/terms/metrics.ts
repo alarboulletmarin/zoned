@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/metrics.ts
 // Training metrics and performance indicators
 
@@ -452,3 +453,5 @@ export const metricsTerms: GlossaryTerm[] = [
     ],
   },
 ];
+
+registerCollection("glossary", metricsTerms);

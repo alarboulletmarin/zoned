@@ -7,7 +7,7 @@ export {
   useRelatedWorkouts,
   useFilteredWorkouts,
 } from "./useWorkouts";
-export { useTips } from "./useTips";
+// useTips stays out of the barrel: the shell imports it and would carry the tips to every page.
 export { usePWA } from "./usePWA";
 export { useTheme, ThemeProvider } from "./useTheme";
 

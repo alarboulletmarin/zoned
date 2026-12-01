@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
@@ -5359,3 +5360,6 @@ export const changelogVersions: ChangelogVersion[] = [
     },
   },
 ];
+
+// Overlay keys use version.
+registerCollection("changelog", changelogVersions, "version");

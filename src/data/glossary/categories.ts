@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/categories.ts
 // Category metadata for the glossary
 
@@ -77,3 +78,5 @@ export const categories: GlossaryCategoryInfo[] = [
     icon: "Apple",
   },
 ];
+
+registerCollection("glossary-categories", categories);

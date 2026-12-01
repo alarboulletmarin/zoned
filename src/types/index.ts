@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // Zone System Types
 export type Zone = "Z1" | "Z2" | "Z3" | "Z4" | "Z5" | "Z6";
 export type ZoneNumber = 1 | 2 | 3 | 4 | 5 | 6;
@@ -519,3 +520,8 @@ export function isStrengthWorkout(w: AnyWorkoutTemplate): w is StrengthWorkoutTe
 export function isRunningWorkout(w: AnyWorkoutTemplate): w is WorkoutTemplate {
   return !isStrengthWorkout(w);
 }
+
+// Overlay ids are record keys; paths start with value.
+registerCollection("zone-meta", Object.entries(ZONE_META).map(([id, value]) => ({ id, value })));
+registerCollection("category-meta", Object.entries(CATEGORY_META).map(([id, value]) => ({ id, value })));
+registerCollection("difficulty-meta", Object.entries(DIFFICULTY_META).map(([id, value]) => ({ id, value })));

@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/periodization.ts
 // Training periodization concepts
 
@@ -319,3 +320,5 @@ export const periodizationTerms: GlossaryTerm[] = [
     keywords: ["21km", "semi", "course", "seuil", "allure"],
   },
 ];
+
+registerCollection("glossary", periodizationTerms);

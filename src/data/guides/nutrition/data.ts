@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { NutritionSection } from "./types";
 
 export const nutritionSections: NutritionSection[] = [
@@ -607,3 +608,6 @@ export const nutritionSections: NutritionSection[] = [
     ],
   },
 ];
+
+// Overlay ids name the exported arrays; paths start with items and an index.
+registerCollection("guides-nutrition", [{ id: "nutritionSections", items: nutritionSections }]);

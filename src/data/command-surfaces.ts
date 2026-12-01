@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import { extraLanguages } from "@/lib/i18n-utils";
 // src/data/command-surfaces.ts
 // Static registry of navigable product surfaces (tools, guides, pages) surfaced
@@ -464,3 +465,5 @@ export function searchSurfaces(query: string): CommandSurface[] {
     return haystack.includes(q);
   });
 }
+
+registerCollection("command-surfaces", COMMAND_SURFACES);

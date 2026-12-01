@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { PrebuiltWeek } from "./types";
 import { premiersPas } from "./weeks/premiers-pas";
 import { baseAerobie } from "./weeks/base-aerobie";
@@ -36,3 +37,6 @@ export function getPrebuiltWeekBySlug(slug: string): PrebuiltWeek | undefined {
 }
 
 export type { PrebuiltWeek, PrebuiltWeekSession, PrebuiltWeekCategory } from "./types";
+
+// Overlay keys are week slugs.
+registerCollection("prebuilt-weeks", allWeeks, "slug");

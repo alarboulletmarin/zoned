@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import { extraLanguages } from "@/lib/i18n-utils";
 import type {
   AnyWorkoutTemplate,
@@ -102,6 +103,7 @@ export async function loadDisciplineWorkouts(
 
   const promise = (async () => {
     const data = await disciplineLoaders[discipline]();
+    registerCollection(`workouts-${discipline}`, data.templates);
     disciplineCache[discipline] = data.templates;
     delete disciplineLoadingPromises[discipline];
     return data.templates;
@@ -156,6 +158,7 @@ export async function loadCategory(
   const loadPromise = (async () => {
     const loader = categoryLoaders[category];
     const data = await loader();
+    registerCollection(`workouts-${category === "vma_intervals" ? "vma" : category}`, data.templates);
     categoryCache[category] = data.templates;
     delete categoryLoadingPromises[category];
     return data.templates;
