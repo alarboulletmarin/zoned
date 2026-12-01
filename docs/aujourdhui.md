@@ -67,6 +67,13 @@ pose : elles n'ont pas de couche. Une semaine créée aujourd'hui en a toujours
 une, donc la ligne 2 suffit à la prédire : elle est dans le cockpit, cette
 semaine, à côté du plan s'il y en a un.
 
+### Avant le premier jour (`upcomingWeek`)
+
+Une source à venir n'est pas un écran vide : `TodayUpcoming` montre la semaine
+de sa première séance, un jour à la fois, et pour un plan le volume de chaque
+semaine jusqu'à la course. Le compte à rebours vise la première séance, pas le
+lundi. Un plan sans une seule séance garde l'ancienne phrase.
+
 ### Ce que le cockpit rend (`pickTodayFocus`)
 
 - `sources` : **toutes** les sources suivies, primaire en tête, puis les

@@ -27,6 +27,31 @@
     "reclose": "Change the outcome",
     "alsoLabel": "Also"
   },
+  "upcoming": {
+    "plan": {
+      "tomorrow": "Your plan starts tomorrow.",
+      "weekday": "Your plan starts on {{day}}.",
+      "date": "Your plan starts on {{date}}."
+    },
+    "week": {
+      "tomorrow": "Your week starts tomorrow.",
+      "weekday": "Your week starts on {{day}}.",
+      "date": "Your week starts on {{date}}."
+    },
+    "first_one": "First session tomorrow, {{day}}.",
+    "first_other": "First session {{day}}, in {{count}} days.",
+    "position": "Week {{n}} / {{total}}",
+    "range": "{{from}} to {{to}}",
+    "group": "The days of the first week",
+    "rest": "Rest",
+    "restLine": "Nothing planned that day.",
+    "weeks_one": "{{count}} week",
+    "weeks_other": "{{count}} weeks",
+    "race": "Race {{date}} · D-{{days}}",
+    "before": "Run before then?",
+    "draw": "Draw a session",
+    "log": "Log an outing"
+  },
   "empty": {
     "title": "Where do you start?",
     "group": "Where to start",
