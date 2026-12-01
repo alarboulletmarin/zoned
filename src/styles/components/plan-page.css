@@ -3,8 +3,8 @@
    Le déroulé vient de Stamina (la semaine choisie, ses sept jours en barres,
    ses anneaux, puis chaque jour l'un sous l'autre), l'apparence est celle de
    Zoned : papier et encre, filets de 1,5 px, un seul vermillon (Enregistrer,
-   en mode Modifier), rien qui flotte hors de ce mode sauf le bandeau des
-   anneaux au défilement, qui double ce qui vient de sortir de l'écran.
+   en mode Modifier), rien qui flotte hors de ce mode : la barre de semaine
+   colle sous la barre du site. Voir docs/plan-page.md.
 
    Les barres des jours sont la frise du plan (`.zn-planline`, plans.css) à
    sept colonnes : cette feuille n'ajoute que le jour de repos et les
@@ -220,16 +220,36 @@
   scroll-margin-block-start: calc(var(--topbar-h) + var(--sp-8));
 }
 
-.zn-planpage__sentinel {
-  block-size: 1px;
-  margin-block-start: calc(-1 * var(--sp-8));
-}
-
 .zn-planpage__week {
   display: flex;
   flex-direction: column;
   gap: var(--sp-12);
   min-inline-size: 0;
+  /* Le glissé d'une semaine à l'autre (useWeekSwipe) : le défilement vertical
+     et le zoom à deux doigts restent au navigateur. */
+  touch-action: pan-y pinch-zoom;
+}
+
+/* La barre de semaine colle le long de toute la page : la colonne s'efface
+   pour qu'elle ait la grille entière comme course. */
+@media (max-width: 1023.98px) {
+  .zn-planpage__side {
+    display: contents;
+  }
+
+  .zn-planpage__grid {
+    gap: var(--sp-8);
+  }
+
+  .zn-planpage__week {
+    padding-block-start: var(--sp-4);
+  }
+
+  /* Au clavier, ce qui prend le focus ne reste pas sous la barre collante
+     (celle du site est déjà dans scroll-padding). */
+  .zn-planpage__week :is(button, a, input) {
+    scroll-margin-block-start: 112px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -252,6 +272,158 @@
   font-weight: var(--fw-semibold);
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
+}
+
+/* ── La barre de semaine ─────────────────────────────────────────────── */
+
+.zn-weekbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  background: var(--surface-page);
+}
+
+@media (max-width: 1023.98px) {
+  .zn-weekbar {
+    position: sticky;
+    /* Sous .zn-topbar (40). */
+    z-index: 39;
+    /* Un pixel sous la barre : son filet de 1,5 px s'arrondit au pixel de
+       l'appareil, et le demi-pixel laissait voir la page entre les deux. */
+    inset-block-start: calc(var(--topbar-h) - 1px);
+    margin-inline: calc(-1 * var(--pad-screen-x));
+    padding: var(--sp-2) var(--pad-screen-x) 0;
+    border-block-end: var(--border-divider);
+  }
+}
+
+.zn-weekbar__head {
+  display: grid;
+  grid-template-columns: var(--hit-min) minmax(0, 1fr) var(--hit-min);
+  align-items: center;
+}
+
+.zn-weekbar__h {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.zn-weekbar__open {
+  inline-size: 100%;
+  min-block-size: var(--hit-min);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-body);
+  font: inherit;
+  cursor: pointer;
+}
+
+.zn-weekbar__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+}
+
+.zn-weekbar__of {
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
+/* Une seule ligne : la barre colle, sa hauteur ne dépend pas de la semaine. */
+.zn-weekbar__meta {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--type-caption);
+  color: var(--text-muted);
+}
+
+.zn-weekbar__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+
+.zn-weekbar__ribbon {
+  /* Le repère des offsetLeft : la frise défile sans déplacer la page. */
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.zn-weekbar__week {
+  flex: 1 0 var(--hit-min);
+  max-inline-size: 72px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+/* Une rangée définie, pour que la hauteur en % de la barre s'y calcule. */
+.zn-weekbar__col {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  block-size: 28px;
+}
+
+.zn-weekbar__n {
+  padding-block: var(--sp-1);
+  border-block-end: var(--bw-heavy) solid transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.zn-weekbar__week[aria-current] {
+  color: var(--text-body);
+}
+
+.zn-weekbar__week[aria-current] .zn-weekbar__n {
+  border-block-end-color: var(--line-strong);
+}
+
+/* Sa place est gardée quand il ne sert pas : la frise ne change pas de large. */
+.zn-weekbar__today {
+  flex: none;
+  inline-size: 64px;
+  min-block-size: var(--hit-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--type-label);
+  color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: var(--sp-1);
+  cursor: pointer;
+}
+
+.zn-weekbar__today[data-hidden] {
+  visibility: hidden;
+}
+
+/* Vers l'intérieur : la frise défile, un contour extérieur y serait coupé. */
+.zn-weekbar button:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 /* ── L'en-tête de semaine ────────────────────────────────────────────── */
@@ -702,93 +874,6 @@ span.zn-plansess__state {
 
 .zn-planpage__addactivity:hover {
   color: var(--text-body);
-}
-
-/* ── Le bandeau des anneaux, au défilement ───────────────────────────── */
-
-/* Sous la barre du haut, jamais par-dessus : son z-index est sous celui de
-   .zn-topbar (40). Il double les anneaux sortis de l'écran, il est donc
-   caché aux lecteurs d'écran. */
-.zn-weekstrip {
-  position: fixed;
-  z-index: 39;
-  inset-inline: 0;
-  /* Un pixel sous la barre : son filet de 1,5 px s'arrondit au pixel de
-     l'appareil, la barre mesure 61 px quand --topbar-h en dit 61,5, et le
-     demi-pixel laissait voir la page entre les deux. */
-  inset-block-start: calc(var(--topbar-h) - 1px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--sp-6);
-  padding: var(--sp-4) var(--pad-screen-x);
-  background: var(--surface-page);
-  border-block-end: var(--border-rule);
-  transform: translateY(-110%);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    opacity var(--dur-base) var(--ease-out),
-    visibility 0s linear var(--dur-base);
-}
-
-.zn-weekstrip[data-on] {
-  transform: none;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    opacity var(--dur-base) var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zn-weekstrip,
-  .zn-weekstrip[data-on] {
-    transition: none;
-  }
-}
-
-.zn-weekstrip__week {
-  display: flex;
-  flex-direction: column;
-  font: var(--type-label);
-  min-inline-size: 0;
-}
-
-.zn-weekstrip__week small {
-  font: var(--type-caption);
-  color: var(--text-muted);
-}
-
-.zn-weekstrip__rings {
-  display: flex;
-  gap: var(--sp-6);
-}
-
-.zn-weekstrip__ring {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font: var(--type-label);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.zn-weekstrip__ring svg {
-  inline-size: 30px;
-  block-size: 30px;
-}
-
-@media (max-width: 380px) {
-  .zn-weekstrip__rings {
-    gap: var(--sp-4);
-  }
-
-  .zn-weekstrip__ring svg {
-    inline-size: 24px;
-    block-size: 24px;
-  }
 }
 
 /* ── La feuille Le plan ──────────────────────────────────────────────── */
@@ -1284,117 +1369,8 @@ span.zn-plansess__state {
   gap: var(--sp-3);
 }
 
-/* ── La barre de la semaine, en bas (sous 1024 px) ───────────────────── */
-
-/* La même pilule que la barre Annuler / Enregistrer du mode Modifier : on
-   agit en bas, dans la zone du pouce, dans les deux modes. Sans vermillon :
-   en lecture, rien n'est à enregistrer. */
-.zn-weekdock {
-  position: fixed;
-  z-index: 44;
-  inset-inline: var(--pad-screen-x);
-  inset-block-end: calc(var(--sp-8) + env(safe-area-inset-bottom, 0px));
-  max-inline-size: 560px;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: var(--hit-min) minmax(0, 1fr) var(--hit-min) var(--hit-min);
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2);
-  background: var(--surface-card);
-  border: var(--border-rule);
-  border-radius: var(--r-pill);
-  box-shadow: var(--shadow-block);
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    opacity var(--dur-base) var(--ease-out);
-}
-
-/* Le pied de page à l'écran : la barre s'efface pour ne pas couvrir ses liens. */
-.zn-weekdock[data-hidden] {
-  transform: translateY(calc(100% + var(--sp-8)));
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zn-weekdock {
-    transition: none;
-  }
-}
-
-.zn-weekdock__btn,
-.zn-weekdock__edit,
-.zn-weekdock__week {
-  min-block-size: var(--hit-min);
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--text-body);
-  cursor: pointer;
-}
-
-.zn-weekdock__btn,
-.zn-weekdock__edit {
-  inline-size: var(--hit-min);
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-
-.zn-weekdock__btn:disabled {
-  color: var(--state-disabled-text);
-  cursor: default;
-}
-
-/* Modifier se distingue par l'encre pleine : c'est l'entrée dans l'autre
-   mode, pas un pas de plus dans la semaine. */
-.zn-weekdock__edit {
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
-}
-
-.zn-weekdock__week {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  min-inline-size: 0;
-  padding: var(--sp-1) var(--sp-4);
-  font: inherit;
-}
-
-.zn-weekdock__n {
-  font-family: var(--font-display);
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-body);
-  line-height: 1.15;
-}
-
-.zn-weekdock__dates {
-  font: var(--type-caption);
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-inline-size: 100%;
-}
-
-.zn-weekdock__btn:focus-visible,
-.zn-weekdock__edit:focus-visible,
-.zn-weekdock__week:focus-visible {
-  outline: var(--bw-heavy) solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-/* La place de la barre sous la dernière journée. */
-.zn-planpage[data-dock] {
-  padding-block-end: calc(var(--sp-19) + 72px + env(safe-area-inset-bottom, 0px));
-}
-
 /* Un jour retrouvé (entrée et sortie du mode Modifier) se pose sous la barre
-   du haut et sous le bandeau des anneaux. */
+   du haut et sous celle de la semaine. */
 .zn-planday {
   scroll-margin-block-start: calc(var(--topbar-h) + 72px);
 }
@@ -1431,25 +1407,6 @@ span.zn-plansess__state {
 .zn-sidetools__btn:focus-visible {
   outline: var(--bw-heavy) solid var(--focus-ring);
   outline-offset: 2px;
-}
-
-/* ── Revenir à la semaine en cours ───────────────────────────────────── */
-
-.zn-weekhead__today {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  min-block-size: var(--hit-min);
-  margin-block: calc(-1 * var(--sp-3));
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: var(--type-label);
-  color: var(--text-body);
-  text-decoration: underline;
-  text-underline-offset: var(--sp-2);
-  cursor: pointer;
 }
 
 /* Charger la semaine suivante : la flèche de Charger la semaine précédente,

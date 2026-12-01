@@ -18,8 +18,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { SEOHead } from "@/components/seo";
-import { WeekRing, WeekRings } from "@/components/weekly/WeekRings";
-import { formatDurationMinutes } from "@/components/visualization/transforms";
+import { WeekRings } from "@/components/weekly/WeekRings";
 import { ActivityLogPanel } from "@/components/domain/ActivityLogPanel";
 import { LastChangePanel } from "@/components/domain/LastChangePanel";
 import { PlanAuditPanel } from "@/components/domain/PlanAuditPanel";
@@ -30,7 +29,8 @@ import { ChangeSessionSheet, type ChangeTarget } from "@/components/domain/plan/
 import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/MoveSessionDialog";
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
 import { PlanEditDock } from "@/components/domain/plan/PlanEditDock";
-import { PlanWeekDock } from "@/components/domain/plan/PlanWeekDock";
+import { PlanWeekBar } from "@/components/domain/plan/PlanWeekBar";
+import { useWeekSwipe } from "@/components/domain/plan/useWeekSwipe";
 import { usePlanDrag } from "@/components/domain/plan/usePlanDrag";
 import { usePlanEditMode } from "@/components/domain/plan/usePlanEditMode";
 import { PlanDialogs, type PlanDialog } from "@/components/domain/plan/PlanDialogs";
@@ -62,7 +62,7 @@ import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
 import { buildPlanWeekModel, defaultPlanWeek } from "@/lib/planWeekModel";
 import { isShareablePlan, sharedPlanUrl } from "@/lib/share/planShare";
 import { loadTodayComposition, mondayOf, sourcePosition } from "@/lib/todayComposition";
-import { buildWeekRings, resolveRingMetric, ringState, type RingMetric } from "@/lib/weekRings";
+import { buildWeekRings, resolveRingMetric, type RingMetric } from "@/lib/weekRings";
 import { planWeekRange } from "@/lib/weekReview";
 import { getWeekResolutionSummary } from "@/lib/weekValidation";
 import { isStrengthWorkout, type AnyWorkoutTemplate, type Discipline, type WorkoutTemplate } from "@/types";
@@ -107,14 +107,13 @@ export function PlanViewPage() {
 
   const setParam = useCallback(
     (key: string, value: string | null, replace = true) => {
-      setSearchParams(
-        (prev) => {
-          if (value === null) prev.delete(key);
-          else prev.set(key, value);
-          return prev;
-        },
-        { replace },
-      );
+      // L'adresse réelle, pas celle du dernier rendu : un changement de semaine
+      // attend sa transition, et un autre paramètre a pu changer entre-temps.
+      const next = new URLSearchParams(window.location.search);
+      if (value === null) next.delete(key);
+      else next.set(key, value);
+      // Une entrée de plus dans l'historique ne remonte pas la page (App.tsx).
+      setSearchParams(next, { replace, state: replace ? undefined : { returnScrollY: window.scrollY } });
     },
     [setSearchParams],
   );
@@ -279,7 +278,6 @@ export function PlanViewPage() {
   const [undoToken, setUndoToken] = useState(0);
   const [completion, setCompletion] = useState<{ week: number; index: number; anchor: HTMLElement | null } | null>(null);
   const [activityTarget, setActivityTarget] = useState<{ week: number; index: number } | null>(null);
-  const weekTopRef = useRef<HTMLDivElement>(null);
 
   const planName = plan ? plan.config.planName || (plan.config.planMode === "free" ? plan.name : pick(plan, "name")) : "";
   const share = useShareLink(
@@ -333,37 +331,54 @@ export function PlanViewPage() {
     [activitySheetTarget],
   );
 
-  const goToWeek = useCallback(
-    (week: number) => {
-      if (week === selectedWeek) return;
-      // Geste : attendre le montage de la semaine dans le sens du parcours.
-      startNavTransition(() => setWeekParam(week), {
+  /* Geste : attendre le montage de la semaine dans le sens du parcours. Après
+     un glissé, l'ancienne semaine sort d'où le doigt l'a lâchée. */
+  const slideToWeek = useCallback(
+    (week: number, run: () => void, from = 0) => {
+      document.documentElement.style.setProperty("--zn-week-from", `${from}px`);
+      startNavTransition(run, {
         direction: week > selectedWeek ? "next" : "prev",
         key: `plan:${id}:week:${week}`,
       });
-      requestAnimationFrame(() => weekTopRef.current?.scrollIntoView({ block: "start" }));
     },
-    [setWeekParam, selectedWeek, id],
+    [selectedWeek, id],
+  );
+  useEffect(() => () => void document.documentElement.style.removeProperty("--zn-week-from"), []);
+
+  const goToWeek = useCallback(
+    (week: number) => {
+      if (week === selectedWeek) return;
+      slideToWeek(week, () => setWeekParam(week));
+      requestAnimationFrame(() => gridRef.current?.scrollIntoView({ block: "start" }));
+    },
+    [setWeekParam, slideToWeek, selectedWeek],
   );
 
   /* Changer de semaine ne déplace pas la lecture : le jour qu'on regardait
-     (le premier encore visible sous la barre du haut) reste à la même hauteur
+     (le premier encore visible sous les barres du haut) reste à la même hauteur
      dans la nouvelle semaine. Lu dimanche, on lit le dimanche suivant ; en
      haut de la page, on reste en haut. */
   const gridRef = useRef<HTMLDivElement>(null);
+  const weekBar = useRef<HTMLElement>(null);
+  /** Le bas de la barre du site, et de la barre de semaine quand elle y colle. */
+  const bars = useCallback(() => {
+    const site = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
+    const week = wide ? 0 : (weekBar.current?.getBoundingClientRect().bottom ?? 0);
+    return { site, all: Math.max(site, week) };
+  }, [wide]);
   const keepDay = useRef<{ day: number; top: number } | null>(null);
   const holdViewedDay = useCallback(() => {
-    const topbar = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
+    const { site, all } = bars();
     const grid = gridRef.current;
-    if (!grid || grid.getBoundingClientRect().top >= topbar) {
+    if (!grid || grid.getBoundingClientRect().top >= site) {
       keepDay.current = null;
       return;
     }
     const first = Array.from(document.querySelectorAll<HTMLElement>(".zn-planpage__week .zn-planday")).find(
-      (el) => el.getBoundingClientRect().bottom > topbar + 80,
+      (el) => el.getBoundingClientRect().bottom > all + 80,
     );
     keepDay.current = first ? { day: Number(first.dataset.day), top: first.getBoundingClientRect().top } : null;
-  }, []);
+  }, [bars]);
   useLayoutEffect(() => {
     const keep = keepDay.current;
     if (!keep) return;
@@ -374,33 +389,14 @@ export function PlanViewPage() {
     if (el) window.scrollBy(0, el.getBoundingClientRect().top - keep.top);
   }, [selectedWeek]);
   const changeWeek = useCallback(
-    (week: number) => {
-      holdViewedDay();
+    (week: number, from = 0) => {
       if (week === selectedWeek) return;
-      // Geste : attendre le montage de la semaine dans le sens du parcours.
-      startNavTransition(() => setWeekParam(week), {
-        direction: week > selectedWeek ? "next" : "prev",
-        key: `plan:${id}:week:${week}`,
-      });
+      holdViewedDay();
+      slideToWeek(week, () => setWeekParam(week), from);
     },
-    [setWeekParam, holdViewedDay, selectedWeek, id],
+    [setWeekParam, holdViewedDay, slideToWeek, selectedWeek],
   );
-
-  // ── Le bandeau des anneaux, au défilement (téléphone et tablette) ───
-  const sentinel = useRef<HTMLDivElement>(null);
-  const [stripOn, setStripOn] = useState(false);
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el || wide || typeof IntersectionObserver === "undefined") {
-      setStripOn(false);
-      return;
-    }
-    const io = new IntersectionObserver(([entry]) => {
-      setStripOn(!entry.isIntersecting && entry.boundingClientRect.top < window.innerHeight / 2);
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [wide, rings, plan]);
+  const [weekEl, setWeekEl] = useState<HTMLElement | null>(null);
 
   // ── Le mode Modifier ────────────────────────────────────────────────
   const editing = searchParams.get("mode") === "edit";
@@ -417,14 +413,14 @@ export function PlanViewPage() {
      la page, pas d'ancre, on repart du haut. */
   const anchor = useRef<{ week: number; day: number } | null | undefined>(undefined);
   const captureAnchor = useCallback(() => {
-    const topbar = document.querySelector(".zn-topbar")?.getBoundingClientRect().bottom ?? 0;
+    const { site, all } = bars();
     const days = Array.from(document.querySelectorAll<HTMLElement>(".zn-planday"));
-    const first = days.find((el) => el.getBoundingClientRect().bottom > topbar + 80);
+    const first = days.find((el) => el.getBoundingClientRect().bottom > all + 80);
     const grid = gridRef.current ?? document.querySelector(".zn-planpage__editweek");
-    const atTop = !grid || grid.getBoundingClientRect().top >= topbar;
+    const atTop = !grid || grid.getBoundingClientRect().top >= site;
     anchor.current =
       first && !atTop ? { week: Number(first.dataset.week), day: Number(first.dataset.day) } : null;
-  }, []);
+  }, [bars]);
   const enterEdit = useCallback(() => {
     captureAnchor();
     edit.enter();
@@ -480,6 +476,13 @@ export function PlanViewPage() {
     const sessions = plan?.weeks.find((w) => w.weekNumber === source.week)?.sessions;
     if (!sessions || (source.week === to.week && staysInPlace(sessions, source.index, to.day, to.before))) return;
     step(() => actions.moveTo(source.week, source.index, to.week, to.day, to.before));
+  });
+
+  useWeekSwipe(weekEl, {
+    week: selectedWeek,
+    total: plan?.totalWeeks ?? 1,
+    enabled: drag.drag === null,
+    onCommit: changeWeek,
   });
 
   const sessionAt = useCallback(
@@ -623,6 +626,8 @@ export function PlanViewPage() {
     [changeTarget, nameOf, pick, step, actions, edit, t],
   );
 
+  const openPlan = () => setParam("sheet", "plan", false);
+
   // ── Les états vides ─────────────────────────────────────────────────
   if (isLoading) {
     return (
@@ -684,18 +689,6 @@ export function PlanViewPage() {
   } else if (countdown) {
     raceLine = t("page.countdown.endDate", { date: f.dayDate(countdown.date) });
   }
-
-  const ringValues = rings
-    ? ([rings.endurance, rings.quality, rings.strength] as const).map((r) => {
-        const state = ringState(r, metric, rings.reference);
-        let value: string;
-        if (r.kind === "strength") value = `${r.doneSessions}/${r.targetSessions}`;
-        else if (metric === "time") value = formatDurationMinutes(Math.round(r.done.time));
-        else if (metric === "km") value = `${new Intl.NumberFormat(f.locale, { maximumFractionDigits: 1 }).format(r.done.km)} km`;
-        else value = `${Math.round(r.done.dplus)} ${t("today:rings.unit.dplus")}`;
-        return { ring: r, state, value };
-      })
-    : [];
 
   const completionSession = completion
     ? plan.weeks.find((w) => w.weekNumber === completion.week)?.sessions[completion.index] ?? null
@@ -778,15 +771,20 @@ export function PlanViewPage() {
     <>
       <SEOHead noindex={true} title={planName} canonical={`/plan/${plan.id}`} />
       {editing ? editBody : (
-      <div className="zn-planpage" data-wide={wide || undefined} data-dock={!wide || undefined}>
+      <div className="zn-planpage" data-wide={wide || undefined}>
         <div className="zn-planpage__top">
           <Link to="/plans" className="zn-planpage__back">
             <ArrowLeft size={16} />
             {t("page.back")}
           </Link>
-          {/* En haut, les gestes rares seulement. Le plan et Modifier sont
-              dans la barre du bas sous 1024 px, dans la colonne fixe au-delà. */}
+          {/* Dès 1024 px, Le plan et Modifier sont dans la colonne fixe. */}
           <div className="zn-planpage__tools">
+            {!wide && (
+              <button type="button" className="zn-sidetools__btn" aria-label={t("page.tools.edit")} onClick={enterEdit}>
+                <Pencil size={16} />
+                {t("page.tools.editShort")}
+              </button>
+            )}
             <PlanMenu
               plan={plan}
               name={planName}
@@ -837,7 +835,7 @@ export function PlanViewPage() {
         </header>
 
         <div className="zn-planpage__grid" ref={gridRef}>
-          <div className="zn-planpage__side" ref={weekTopRef}>
+          <div className="zn-planpage__side">
             {wide && (
               <div className="zn-sidetools">
                 <button
@@ -845,7 +843,7 @@ export function PlanViewPage() {
                   className="zn-sidetools__btn"
                   aria-label={t("page.tools.plan")}
                   aria-haspopup="dialog"
-                  onClick={() => setParam("sheet", "plan", false)}
+                  onClick={openPlan}
                 >
                   <Calendar size={18} />
                   {t("page.tools.planShort")}
@@ -856,21 +854,23 @@ export function PlanViewPage() {
                 </button>
               </div>
             )}
-            <PlanWeekHeader
+            <PlanWeekBar
+              plan={plan}
               model={weekModel}
-              onNavigate={wide ? changeWeek : undefined}
+              card={cardModel}
               currentWeek={currentWeek}
-              onToday={() => changeWeek(currentWeek)}
+              onNavigate={changeWeek}
+              onOpenPlan={openPlan}
+              barRef={weekBar}
             />
             <WeekDayBars model={weekModel} />
             {rings && (
               <WeekRings model={rings} metric={metric} onMetricChange={pickMetric} variant={wide ? "card" : "strip"} showHead={false} />
             )}
-            <div ref={sentinel} className="zn-planpage__sentinel" aria-hidden="true" />
           </div>
 
           {/* Geste : seule la semaine consultée sort et entre. */}
-          <section className="zn-planpage__week" style={{ viewTransitionName: "zn-plan-week" }} aria-label={t("page.week.sessions", { n: selectedWeek })}>
+          <section ref={setWeekEl} className="zn-planpage__week" style={{ viewTransitionName: "zn-plan-week" }} aria-label={t("page.week.sessions", { n: selectedWeek })}>
             {plan.weeks.every((w) => w.sessions.length === 0) && (
               <div className="zn-planpage__emptyplan">
                 <p>{t("page.empty.title")}</p>
@@ -906,37 +906,6 @@ export function PlanViewPage() {
           </section>
         </div>
 
-        {!wide && (
-          <PlanWeekDock
-            model={weekModel}
-            onNavigate={changeWeek}
-            onOpenPlan={() => setParam("sheet", "plan", false)}
-            onEdit={enterEdit}
-          />
-        )}
-
-        {!wide && rings && (
-          <div className="zn-weekstrip" data-on={stripOn || undefined} aria-hidden="true">
-            <span className="zn-weekstrip__week">
-              {t("page.week.title", { n: selectedWeek })}
-              <small>{f.range(weekModel.from, weekModel.to)}</small>
-            </span>
-            <span className="zn-weekstrip__rings">
-              {ringValues.map(({ ring, state, value }) => (
-                <span key={ring.kind} className="zn-weekstrip__ring">
-                  <WeekRing
-                    kind={ring.kind}
-                    state={state}
-                    reference={rings.reference}
-                    segments={ring.kind === "strength" && rings.reference === "plan" ? ring.targetSessions : 0}
-                    size="strip"
-                  />
-                  <span>{value}</span>
-                </span>
-              ))}
-            </span>
-          </div>
-        )}
       </div>
       )}
 
@@ -957,14 +926,12 @@ export function PlanViewPage() {
           }
           holdViewedDay();
           // Geste : le choix dans le plan suit aussi le parcours des semaines.
-          startNavTransition(() => setSearchParams(
-            (prev) => {
-              prev.set("week", String(n));
-              prev.delete("sheet");
-              return prev;
-            },
-            { replace: true },
-          ), { direction: n > selectedWeek ? "next" : "prev", key: `plan:${id}:week:${n}` });
+          slideToWeek(n, () => {
+            const next = new URLSearchParams(window.location.search);
+            next.set("week", String(n));
+            next.delete("sheet");
+            setSearchParams(next, { replace: true });
+          });
         }}
         onLogActivity={() => log.logOn()}
       />

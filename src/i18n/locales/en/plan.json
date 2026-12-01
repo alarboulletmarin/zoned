@@ -858,7 +858,10 @@
       "next": "Next week",
       "sessions": "The sessions of week {{n}}",
       "today": "This week",
-      "todayLabel": "Back to the current week, week {{n}}"
+      "todayLabel": "Back to the current week, week {{n}}",
+      "nav": "Change week",
+      "open": "{{week}}, {{meta}}, see every week",
+      "now": "{{label}}, current week"
     },
     "bars": {
       "label": "The seven days of week {{n}}",
@@ -1002,10 +1005,6 @@
     "validate": {
       "label": "Close the week",
       "count": "{{done}}/{{total}} closed"
-    },
-    "dock": {
-      "label": "Week and editing",
-      "week": "Week {{n}}, {{dates}}, see every week"
     },
     "ticks": "Minute marks"
   },

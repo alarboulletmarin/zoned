@@ -858,7 +858,10 @@
       "next": "Semaine suivante",
       "sessions": "Les séances de la semaine {{n}}",
       "today": "Cette semaine",
-      "todayLabel": "Revenir à la semaine en cours, semaine {{n}}"
+      "todayLabel": "Revenir à la semaine en cours, semaine {{n}}",
+      "nav": "Changer de semaine",
+      "open": "{{week}}, {{meta}}, voir toutes les semaines",
+      "now": "{{label}}, semaine en cours"
     },
     "bars": {
       "label": "Les sept jours de la semaine {{n}}",
@@ -1002,10 +1005,6 @@
     "validate": {
       "label": "Valider la semaine",
       "count": "{{done}}/{{total}} closes"
-    },
-    "dock": {
-      "label": "Semaine et modification",
-      "week": "Semaine {{n}}, {{dates}}, voir toutes les semaines"
     },
     "ticks": "Repères en minutes"
   },
