@@ -3,7 +3,7 @@ import { describe, expect, mock, test } from "bun:test";
 // `weekRings` charge `planStats`, qui atteint le catalogue et l'entrée i18n.
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
 
-const { buildPlanWeekModel, defaultPlanWeek } = await import("./planWeekModel");
+const { buildPlanWeekModel, defaultPlanWeek, weeksAround } = await import("./planWeekModel");
 
 import type { AnyWorkoutTemplate } from "@/types";
 import type { ComplementaryActivity } from "@/types/activity";
@@ -183,4 +183,12 @@ describe("defaultPlanWeek", () => {
     expect(defaultPlanWeek(10, 4, 40)).toBe(10);
     expect(defaultPlanWeek(10, 4, 0)).toBe(1);
   });
+});
+
+test("weeksAround reste dans le plan", () => {
+  expect(weeksAround(1, 1)).toEqual([1]);
+  expect(weeksAround(1, 2)).toEqual([1, 2]);
+  expect(weeksAround(2, 2)).toEqual([1, 2]);
+  expect(weeksAround(5, 10)).toEqual([4, 5, 6]);
+  expect(weeksAround(52, 52)).toEqual([51, 52]);
 });

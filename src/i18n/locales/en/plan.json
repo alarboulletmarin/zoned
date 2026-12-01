@@ -842,12 +842,8 @@
     },
     "countdown": {
       "days": "D-{{count}}",
-      "race": "to race day, {{date}}",
       "end": "to the end of the plan, {{date}}",
-      "raceDay": "Race day",
-      "endDay": "Last day of the plan",
-      "ended": "Plan ended on {{date}}",
-      "endDate": "Plan ends on {{date}}"
+      "endDay": "Last day of the plan"
     },
     "week": {
       "title": "Week {{n}}",
@@ -858,7 +854,10 @@
       "next": "Next week",
       "sessions": "The sessions of week {{n}}",
       "today": "This week",
-      "todayLabel": "Back to the current week, week {{n}}"
+      "todayLabel": "Back to the current week, week {{n}}",
+      "nav": "Change week",
+      "open": "{{week}}, {{meta}}, see every week",
+      "now": "{{label}}, current week"
     },
     "bars": {
       "label": "The seven days of week {{n}}",
@@ -925,7 +924,6 @@
     },
     "edit": {
       "title": "Edit the plan",
-      "loadPrev": "Load the previous week",
       "addSession": "Add a session",
       "cancel": "Cancel",
       "save": "Save",
@@ -953,8 +951,7 @@
       "leaveBody": "The changes made in this mode will be lost.",
       "leaveStay": "Keep editing",
       "leaveDiscard": "Leave without saving",
-      "dropHere": "Drop here",
-      "loadNext": "Load the next week"
+      "dropHere": "Drop here"
     },
     "change": {
       "title": "Change session",
@@ -1002,10 +999,6 @@
     "validate": {
       "label": "Close the week",
       "count": "{{done}}/{{total}} closed"
-    },
-    "dock": {
-      "label": "Week and editing",
-      "week": "Week {{n}}, {{dates}}, see every week"
     },
     "ticks": "Minute marks"
   },

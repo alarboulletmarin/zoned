@@ -25,7 +25,7 @@ export interface MoveTarget {
 interface MoveSessionDialogProps {
   plan: TrainingPlan;
   target: MoveTarget | null;
-  /** Les semaines affichées en mode Modifier, où la séance peut aller. */
+  /** Les semaines où la séance peut aller : celle d'avant, la sienne, la suivante. */
   weeks: number[];
   onClose: () => void;
   onMove: (toWeek: number, toDay: number) => void;
@@ -33,8 +33,8 @@ interface MoveSessionDialogProps {
 
 /**
  * Déplacer une séance sans glisser : l'équivalent clavier et lecteur
- * d'écran de la poignée. On choisit la semaine parmi celles affichées, puis
- * le jour.
+ * d'écran de la poignée. On choisit la semaine, celle de la séance ou une
+ * voisine, puis le jour.
  */
 export function MoveSessionDialog({ plan, target, weeks, onClose, onMove }: MoveSessionDialogProps) {
   const { t } = useTranslation("plan");
