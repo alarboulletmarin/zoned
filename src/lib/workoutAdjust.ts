@@ -1,4 +1,4 @@
-import { copyLanguages } from "@/lib/i18n-utils";
+import { copyLanguages, dropOptionalLanguages } from "@/lib/i18n-utils";
 import { LANGUAGES } from "@/i18n/languages";
 /**
  * Turning a catalogue workout into an adjustable one.
@@ -601,7 +601,7 @@ function formatMinuteForm(seconds: number, unit: string): string {
  */
 export function createAdjustedCopy(source: WorkoutTemplate, id = createCustomWorkoutId()): WorkoutTemplate {
   return {
-    ...structuredClone(source),
+    ...dropOptionalLanguages(structuredClone(source)),
     id,
     name: `${source.name} (ajusté)`,
     nameEn: `${source.nameEn} (adjusted)`,

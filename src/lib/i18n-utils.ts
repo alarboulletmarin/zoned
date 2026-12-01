@@ -44,6 +44,9 @@ export function pickField(
     const suffix = registry[code]?.suffix;
     if (suffix === undefined) continue;
     const value = record[`${field}${suffix}`] ?? (code === "fr" ? record[`${field}Fr`] : undefined);
+    // A step typed by the runner has an empty English twin: another language
+    // must reach the typed text. French and English keep their nullish rule.
+    if (value === "" && code !== lang && lang !== "fr" && lang !== "en") continue;
     if (value != null) return value;
   }
   return record[`${field}Fr`];
@@ -120,6 +123,20 @@ export function formatWeekday(date: Date | string): string {
 
 export function getDateInputLang(): string {
   return getLanguage();
+}
+
+/**
+ * Text the app or the runner rewrites no longer matches its optional
+ * translations: drop them, at every depth, so the fallback shows the new text.
+ */
+export function dropOptionalLanguages<T>(value: T, registry: LanguageRegistry = LANGUAGES): T {
+  if (!value || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map((item) => dropOptionalLanguages(item, registry)) as T;
+  const record = value as Record<string, unknown>;
+  const suffixes = Object.entries(registry).filter(([code]) => code !== "fr" && code !== "en").map(([, { suffix }]) => suffix);
+  return Object.fromEntries(Object.entries(record)
+    .filter(([key]) => !suffixes.some((suffix) => key.endsWith(suffix) && Object.hasOwn(record, key.slice(0, -suffix.length))))
+    .map(([key, child]) => [key, dropOptionalLanguages(child, registry)])) as T;
 }
 
 /** A name typed by the runner is the same in every language. */

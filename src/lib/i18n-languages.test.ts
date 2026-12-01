@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
-import { extraLanguages, everyLanguage } from "./i18n-utils";
+import { extraLanguages, everyLanguage, dropOptionalLanguages, pickField } from "./i18n-utils";
 import { normalizeStoredPlan, parseImportedPlanJson } from "./planSchema";
 import { getPlan, importPlan, savePlan } from "./planStorage";
 import { sessionText } from "./sessionText";
@@ -92,4 +92,15 @@ describe("additional registered languages", () => {
 
 test("a typed name replaces every registered language", () => {
   expect(everyLanguage("name", "Mon plan")).toMatchObject({ name: "Mon plan", nameEn: "Mon plan" });
+});
+
+test("rewritten text loses its optional translations at every depth, not its own fields", () => {
+  const item = { name: "A", nameEn: "B", nameIt: "C", unIt: 1, steps: [{ description: "x", descriptionIt: "y" }] };
+  expect(dropOptionalLanguages(item, registry) as object).toEqual({ name: "A", nameEn: "B", unIt: 1, steps: [{ description: "x" }] });
+  expect(dropOptionalLanguages(item, { fr: registry.fr, en: registry.en })).toEqual(item);
+});
+
+test("an empty English twin does not hide the typed text in an optional language", () => {
+  expect(pickField({ description: "tape", descriptionEn: "" }, "description", "it", registry)).toBe("tape");
+  expect(pickField({ description: "tape", descriptionEn: "" }, "description", "en", registry)).toBe("");
 });

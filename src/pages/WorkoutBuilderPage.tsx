@@ -1,3 +1,5 @@
+import { everyLanguage, getLanguage } from "@/lib/i18n-utils";
+import { LANGUAGES } from "@/i18n/languages";
 import { useState, useCallback, useReducer, useRef, useEffect, useMemo, type CSSProperties } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -524,6 +526,8 @@ function WorkoutEditorView({ initialWorkout }: { initialWorkout: WorkoutTemplate
               // destroy it on the first keystroke, so mirror only while the
               // two are already the same, i.e. a workout built from scratch.
               nameEn: prev.nameEn === prev.name ? e.target.value : prev.nameEn,
+              // No field of its own in an optional language: what is typed must show.
+              ...(LANGUAGES[getLanguage()].required ? {} : everyLanguage("name", e.target.value)),
             }))}
             placeholder={t("calculators:workoutBuilder.namePlaceholder")}
             aria-label={t("calculators:workoutBuilder.namePlaceholder")}

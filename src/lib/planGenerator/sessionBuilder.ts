@@ -1,4 +1,4 @@
-import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
+import { extraLanguages, pickLocaleValue, dropOptionalLanguages } from "@/lib/i18n-utils";
 /**
  * Session Builder, Workout selection + scaling + pace annotation
  *
@@ -140,7 +140,7 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): Tr
         const label = INTENSITY_LABELS[intensity][language];
         return [`${label}${colon}${formatPaceRange(paces[intensity])}/km`, ...lines].join("\n");
       };
-      return { ...session, paceNotes, notes: rewrite(session.notes, "fr"), notesEn: rewrite(session.notesEn, "en") };
+      return { ...dropOptionalLanguages(session), paceNotes, notes: rewrite(session.notes, "fr"), notesEn: rewrite(session.notesEn, "en") };
     }),
   }));
   return { ...plan, config: { ...plan.config, vma }, weeks };
