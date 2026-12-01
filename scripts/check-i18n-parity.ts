@@ -12,12 +12,11 @@
  * Integrate in pre-commit / CI:
  *   "scripts": { "check:i18n": "bun run scripts/check-i18n-parity.ts" }
  */
-import { readFileSync, readdirSync } from "fs";
+import { existsSync, readFileSync, readdirSync } from "fs";
 import { join } from "path";
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES } from "../src/i18n/languages";
 
 const LOCALES_DIR = join(import.meta.dirname, "../src/i18n/locales");
-const LANGS = ["fr", "en"] as const;
-type Lang = (typeof LANGS)[number];
 
 type Leaf = string | number | boolean | null;
 type JsonValue = Leaf | JsonValue[] | { [k: string]: JsonValue };
@@ -29,7 +28,7 @@ interface Issue {
   detail?: string;
 }
 
-function loadNamespace(lang: Lang, ns: string): JsonValue {
+function loadNamespace(lang: string, ns: string): JsonValue {
   const path = join(LOCALES_DIR, lang, `${ns}.json`);
   return JSON.parse(readFileSync(path, "utf-8")) as JsonValue;
 }
@@ -117,6 +116,27 @@ function checkNamespace(ns: string): Issue[] {
   return issues;
 }
 
+/** Optional locales may be partial, but interpolated values must stay usable. */
+export function checkCoverage(reference: JsonValue, translated: JsonValue) {
+  const referenceKeys = walkKeys(reference);
+  const translatedKeys = walkKeys(translated);
+  const missing: string[] = [];
+  const placeholders: string[] = [];
+  const tokens = (value: JsonValue): string[] => {
+    const text = typeof value === "string" ? value : JSON.stringify(value);
+    return [...new Set([...text.matchAll(/\{\{\s*-?\s*([^{}]+?)\s*\}\}/g)]
+      .map((match) => match[1].split(",")[0].trim()))].sort();
+  };
+  for (const [key, value] of referenceKeys) {
+    if (!translatedKeys.has(key)) {
+      missing.push(key);
+    } else if (JSON.stringify(tokens(value)) !== JSON.stringify(tokens(translatedKeys.get(key)!))) {
+      placeholders.push(key);
+    }
+  }
+  return { total: referenceKeys.size, missing, placeholders };
+}
+
 function main(): void {
   const namespaces = listNamespaces();
   const allIssues: Issue[] = [];
@@ -125,12 +145,26 @@ function main(): void {
     allIssues.push(...checkNamespace(ns));
   }
 
+  let optionalErrors = 0;
+  for (const lang of LANGUAGE_CODES.filter((code) => code !== "fr" && code !== "en")) {
+    for (const ns of namespaces) {
+      const path = join(LOCALES_DIR, lang, `${ns}.json`);
+      const translated = existsSync(path) ? loadNamespace(lang, ns) : {};
+      const coverage = checkCoverage(loadNamespace(DEFAULT_LANGUAGE, ns), translated);
+      console.log(`COVERAGE ${lang} [${ns}]: ${coverage.total - coverage.missing.length}/${coverage.total}, missing keys: ${coverage.missing.join(", ") || "none"}`);
+      for (const key of coverage.placeholders) {
+        console.error(`FAIL, ${lang} [${ns}] wrong interpolation placeholders: ${key}`);
+      }
+      optionalErrors += coverage.placeholders.length;
+    }
+  }
+
   const errors = allIssues.filter((i) => i.kind !== "empty-string");
   const warnings = allIssues.filter((i) => i.kind === "empty-string");
 
   if (errors.length === 0 && warnings.length === 0) {
     console.log(`OK, FR/EN parity across ${namespaces.length} namespaces (${namespaces.join(", ")})`);
-    process.exit(0);
+    process.exit(optionalErrors > 0 ? 1 : 0);
   }
 
   const groupByNs = (issues: Issue[]) => {
@@ -156,7 +190,7 @@ function main(): void {
 
   if (errors.length === 0) {
     console.log(`OK, FR/EN key parity across ${namespaces.length} namespaces (warnings above)`);
-    process.exit(0);
+    process.exit(optionalErrors > 0 ? 1 : 0);
   }
 
   console.error(`FAIL, ${errors.length} error(s) across ${groupByNs(errors).size} namespace(s)\n`);
@@ -171,4 +205,4 @@ function main(): void {
   process.exit(1);
 }
 
-main();
+if (import.meta.main) main();

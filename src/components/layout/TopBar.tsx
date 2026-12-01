@@ -19,18 +19,21 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useCommandPalette } from "@/components/search";
-import { changeLanguage, getCurrentLanguage } from "@/i18n";
+import { changeLanguage, supportedLanguages } from "@/i18n";
+import { isSupported } from "@/i18n/languages";
 import { MobileMenu } from "./MobileMenu";
 import { Wordmark } from "./Wordmark";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useTheme } from "@/hooks/useTheme";
 import { isMac } from "@/lib/platform";
 import { isServerSnapshot } from "@/prerender/snapshot";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -50,9 +53,9 @@ export { PRIMARY_NAV, isNavActive };
 
 export function TopBar() {
   const { t } = useTranslation("common");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const { openPalette } = useCommandPalette();
-  const currentLang = getCurrentLanguage();
+  const currentLang = lang;
   // Below lg (1024px) the five doors plus the tool cluster no longer fit, so
   // the doors move to the full-screen MobileMenu, opened by the one glyph the
   // bar gains at its start.
@@ -97,7 +100,7 @@ export function TopBar() {
           état, la racine renverrait au cockpit quiconque a un plan en cours
           (voir `RootPage`). */}
       <Link
-        to={localeTo("/", isEn)}
+        to={localeTo("/", lang)}
         state={HOME_LINK_STATE}
         viewTransition
         className="zn-topbar__brand"
@@ -140,15 +143,40 @@ export function TopBar() {
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => changeLanguage(currentLang === "fr" ? "en" : "fr")}
-          title={langTitle}
-          aria-label={langTitle}
-          className="zn-topbar__tool zn-topbar__tool--lang"
-        >
-          {langLabel}
-        </button>
+        {supportedLanguages.length === 2 ? (
+          <button
+            type="button"
+            onClick={() => changeLanguage(currentLang === "fr" ? "en" : "fr")}
+            title={langTitle}
+            aria-label={langTitle}
+            className="zn-topbar__tool zn-topbar__tool--lang"
+          >
+            {langLabel}
+          </button>
+        ) : (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={t("language.change", { code: currentLang.toUpperCase() })}
+                className="zn-topbar__tool zn-topbar__tool--lang"
+              >
+                {currentLang.toUpperCase()}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuRadioGroup value={currentLang} onValueChange={(code) => {
+                if (isSupported(code)) void changeLanguage(code);
+              }}>
+                {supportedLanguages.map(({ code, label }) => (
+                  <DropdownMenuRadioItem key={code} value={code}>
+                    <span lang={code}>{label}</span>
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
 
         <button
           type="button"
@@ -181,7 +209,7 @@ export function TopBar() {
 
 function NavDoor({ section, active }: { section: NavSection; active: boolean }) {
   const { t } = useTranslation("common");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const { pathname } = useLocation();
   const hasChildren = !!section.children?.length;
   const [open, setOpen] = useState(false);
@@ -208,7 +236,7 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
   if (!hasChildren) {
     return (
       <Link
-        to={localeTo(section.to, isEn)}
+        to={localeTo(section.to, lang)}
         viewTransition
         aria-current={active ? "page" : undefined}
         className="zn-topbar__door"
@@ -239,7 +267,7 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
             {section.children!.map((child) => (
               <li key={child.to}>
                 <Link
-                  to={localeTo(child.to, isEn)}
+                  to={localeTo(child.to, lang)}
                   viewTransition
                   onClick={() => setOpen(false)}
                   aria-current={pathname === child.to ? "page" : undefined}

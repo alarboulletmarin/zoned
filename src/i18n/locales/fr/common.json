@@ -507,6 +507,7 @@
     "button": "Thème : {{mode}}"
   },
   "language": {
+    "change": "{{code}}, changer de langue",
     "fr": "Français",
     "en": "English"
   },

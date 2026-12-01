@@ -17,6 +17,7 @@ import {
   SlidersHorizontal,
   X,
 } from "@/components/icons";
+import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
 import { Button } from "@/components/ui/button";
@@ -116,6 +117,7 @@ function filtersForActivity(prev: WorkoutFiltersState, next: ActivityType): Work
 export function LibraryPage() {
   const { t, i18n } = useTranslation(["library", "common"]);
   const isEn = i18n.language?.startsWith("en") ?? false;
+  const lang = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigationType = useNavigationType();
   const { settings } = useSettings();
@@ -755,7 +757,7 @@ export function LibraryPage() {
               <ul className="zn-crawl__list">
                 {allWorkouts.map((workout) => (
                   <li key={workout.id}>
-                    <Link to={localeTo(`/workout/${workout.id}`, isEn)}>
+                    <Link to={localeTo(`/workout/${workout.id}`, lang)}>
                       {isEn && workout.nameEn ? workout.nameEn : workout.name}
                     </Link>
                   </li>

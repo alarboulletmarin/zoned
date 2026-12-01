@@ -5,7 +5,7 @@ import { FavoriteMark, PeakFact, LevelFact, ClimbFact, RowProfile } from "./Work
 import type { AnyWorkoutTemplate } from "@/types";
 import { isStrengthWorkout } from "@/types";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useSharedTransition } from "@/lib/sharedTransition";
 import { measureWorkout, type LibrarySort } from "@/lib/libraryFilters";
@@ -86,8 +86,8 @@ function WorkoutTableRow({
 }) {
   const { t } = useTranslation("strength");
   const pick = usePickLang();
-  const isEn = useIsEnglish();
-  const to = localeTo(`/workout/${workout.id}`, isEn);
+  const lang = useLanguage();
+  const to = localeTo(`/workout/${workout.id}`, lang);
   // Le lien est dans la cellule du nom : la portée de la transition est la ligne.
   const shareOrigin = useSharedTransition(to, "wk", workout.id, ".zn-wtable__title", "tr");
   const m = measureWorkout(workout);

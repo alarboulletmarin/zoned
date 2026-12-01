@@ -46,7 +46,9 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { usePlans } from "@/hooks/usePlans";
 import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
-import { changeLanguage } from "@/i18n";
+import { changeLanguage, supportedLanguages } from "@/i18n";
+import { isSupported } from "@/i18n/languages";
+import { useLanguage } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
 import type { ThemePreference } from "@/lib/theme";
@@ -104,7 +106,7 @@ export function SettingsPage() {
       ? PRACTICE_META[practice].labelEn
       : PRACTICE_META[practice].label;
 
-  const language = i18n.language?.startsWith("en") ? "en" : "fr";
+  const language = useLanguage();
 
   // What the app actually occupies in this browser, read from the same keys
   // the backup writes, a number, not an adjective.
@@ -267,9 +269,9 @@ export function SettingsPage() {
                   </p>
                   <Select
                     value={language}
-                    onValueChange={(value) =>
-                      void changeLanguage(value as "fr" | "en")
-                    }
+                    onValueChange={(value) => {
+                      if (isSupported(value)) void changeLanguage(value);
+                    }}
                   >
                     <SelectTrigger
                       id="settings-language"
@@ -279,8 +281,9 @@ export function SettingsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="fr">Français</SelectItem>
-                      <SelectItem value="en">English</SelectItem>
+                      {supportedLanguages.map(({ code, label }) => (
+                        <SelectItem key={code} value={code}>{label}</SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>

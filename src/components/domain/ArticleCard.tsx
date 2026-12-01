@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { ArticleMeta } from "@/data/articles";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 
 interface ArticleCardProps {
@@ -22,10 +22,10 @@ interface ArticleCardProps {
 export function ArticleCard({ article, className }: ArticleCardProps) {
   const { t } = useTranslation(["content", "common"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
 
   return (
-    <Link to={localeTo(`/learn/${article.slug}`, isEn)} className={cn("zn-ecard", className)}>
+    <Link to={localeTo(`/learn/${article.slug}`, lang)} className={cn("zn-ecard", className)}>
       <Badge variant="outline">
         {t(`content:learn.categories.${article.category}`)}
       </Badge>

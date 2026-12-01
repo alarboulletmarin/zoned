@@ -9,7 +9,7 @@
 
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/icons";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { cn } from "@/lib/utils";
 
@@ -40,9 +40,9 @@ export function DoorCard({
   state,
   className,
 }: DoorCardProps) {
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   return (
-    <Link to={localeTo(to, isEn)} state={state} className={cn("zn-door", className)}>
+    <Link to={localeTo(to, lang)} state={state} className={cn("zn-door", className)}>
       <span className="zn-kicker">{kicker}</span>
       <span className="zn-door__title">{title}</span>
       <span className="zn-door__body">{body}</span>
