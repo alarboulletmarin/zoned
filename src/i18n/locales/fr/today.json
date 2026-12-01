@@ -43,7 +43,7 @@
       "text": "Une séance tirée de la bibliothèque, sans engagement.",
       "cta": "Tirer une séance",
       "head": "aujourd'hui",
-      "line": "Une séance posée sur {{day}}, à cocher ce soir."
+      "line": "Une seule séance, {{day}}. Rien d'autre à prévoir."
     },
     "week": {
       "title": "Je compose ma semaine",

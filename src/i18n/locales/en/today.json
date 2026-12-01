@@ -43,7 +43,7 @@
       "text": "A session drawn from the library, no strings attached.",
       "cta": "Draw a session",
       "head": "today",
-      "line": "One session set on {{day}}, to tick off tonight."
+      "line": "Just one session, {{day}}. Nothing else to plan."
     },
     "week": {
       "title": "I'm building my week",
