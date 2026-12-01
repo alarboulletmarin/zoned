@@ -23,7 +23,7 @@ function withItalian(run: () => void) {
 describe("additional registered languages", () => {
   test("search extras retain registry order, skip nullish fields and retain empty text", () => {
     const item = { name: "Nom", nameEn: "Name", nameIt: "Nome", nameDe: "Name DE" };
-    expect(extraLanguages(item, "name")).toEqual([]);
+    expect(extraLanguages(item, "name", { fr: registry.fr, en: registry.en })).toEqual([]);
     expect(extraLanguages(item, "name", registry)).toEqual(["Nome", "Name DE"]);
     expect(extraLanguages({ nameIt: null, nameDe: "" }, "name", registry)).toEqual([""]);
     expect(extraLanguages(undefined, "name", registry)).toEqual([]);
