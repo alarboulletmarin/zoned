@@ -88,8 +88,7 @@
     "environment": "Environment",
     "frequency": "Frequency",
     "recovery": "Recovery",
-    "elevation": "Elevation",
-    "peak": "Peak"
+    "elevation": "Elevation"
   },
   "targetSystems": {
     "aerobic_base": "Aerobic Base",
@@ -188,13 +187,7 @@
   },
   "page": {
     "structureTitle": "Structure",
-    "structureKicker_one": "{{count}} phase · {{duration}}",
-    "structureKicker_other": "{{count}} phases · {{duration}}",
-    "endurance": "Endurance",
-    "quality": "Quality",
-    "intensityLabel": "Intensity: endurance {{endurance}}, quality {{quality}}",
-    "intensityPeak": ", peak in zone {{zone}}",
-    "distanceNeedsVma": "With your VMA",
+    "distanceNeedsVma": "distance with your VMA",
     "distanceEstimate": "≈ {{km}} km",
     "paceNeeded": "Pace · VMA needed",
     "vmaPrompt": "Show your paces on every block",
@@ -209,7 +202,32 @@
     "distributionCaption": "Time spent per zone",
     "distributionLabel": "Time per zone: {{parts}}",
     "relatedTitle": "In the same spirit",
-    "glossary": "Glossary"
+    "glossary": "Glossary",
+    "peakFor": "Z{{zone}} for {{duration}}",
+    "foldTitle": "Advice, zones and science",
+    "readAll": "Whole session",
+    "rankSet": "set {{n}}/{{total}}",
+    "rankRep": "rep {{n}}/{{total}}",
+    "viewLabel": "Structure display",
+    "viewVisual": "Visual",
+    "viewText": "Text",
+    "repeatName": {
+      "reps_one": "{{count}} rep",
+      "reps_other": "{{count}} reps",
+      "sets_one": "{{count}} set",
+      "sets_other": "{{count}} sets",
+      "blocks_one": "{{count}} block",
+      "blocks_other": "{{count}} blocks"
+    },
+    "counterLabel": {
+      "reps_one": "rep",
+      "reps_other": "reps",
+      "sets_one": "set",
+      "sets_other": "sets",
+      "blocks_one": "block",
+      "blocks_other": "blocks",
+      "perSet": "per set"
+    }
   },
   "addTo": {
     "action": "Add to…",

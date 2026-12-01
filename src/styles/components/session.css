@@ -633,82 +633,45 @@
    page is ink: the code, the marks, the links, the VMA line, the related
    sessions. See docs/seance.md.
 
-   Three widths, the dock's line kept where isPhone puts it:
-   - up to 640px, one column, and the actions docked to the floor;
-   - 641-1023px, one roomier column, the facts four across, the advice and
-     the related sessions two across, the actions in the page;
-   - from 1024px, a 1.45fr / 1fr grid inside --page-max: the header and the
-     facts on the first row, the structure and the aside on the second, then
-     the folds and the related sessions across the whole width. */
+   One column at every width, a reading measure wide. Up to 640px the actions
+   are docked to the floor, beyond they sit under the title. */
 
-.zn-session__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  row-gap: var(--sp-12);
+.zn-session--run > .zn-session__trail,
+.zn-session__column {
+  inline-size: 100%;
+  max-inline-size: calc(760px + 2 * var(--pad-screen-x));
+  margin-inline: auto;
+}
+
+.zn-session__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
   padding: var(--sp-6) var(--pad-screen-x) var(--sp-17);
 }
 
 .zn-session__header,
-.zn-session__summary,
-.zn-session__structure,
-.zn-session__aside,
-.zn-session__next {
+.zn-session__structure {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
 }
 
 .zn-session__header {
-  gap: var(--sp-8);
-}
-
-.zn-session__summary {
-  gap: var(--sp-9);
+  gap: var(--sp-5);
 }
 
 .zn-session__structure {
-  gap: var(--sp-10);
-  padding-block-start: var(--sp-8);
+  gap: var(--sp-6);
 }
 
-.zn-session__aside {
-  gap: var(--sp-14);
-  padding-block-start: var(--sp-8);
+/* Changer de vue fond la liste ; le premier rendu ne bouge pas. */
+.zn-session__body {
+  min-inline-size: 0;
 }
 
-.zn-session__next {
-  gap: var(--sp-8);
-}
-
-@media (min-width: 641px) {
-  .zn-session__grid {
-    row-gap: var(--sp-13);
-    padding-block: var(--sp-8) var(--sp-18);
-  }
-  .zn-session__structure,
-  .zn-session__aside {
-    padding-block-start: var(--sp-10);
-  }
-}
-
-@media (min-width: 1024px) {
-  .zn-session__grid {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    column-gap: var(--sp-18);
-    row-gap: var(--sp-14);
-  }
-  .zn-session__wide {
-    grid-column: 1 / -1;
-  }
-  /* The figures start where the name does, not where the kicker does. */
-  .zn-session__summary {
-    padding-block-start: var(--sp-16);
-  }
-  .zn-session__structure,
-  .zn-session__aside {
-    padding-block-start: var(--sp-12);
-  }
+.zn-session__body[data-switched] {
+  animation: fade-in var(--dur-base) var(--ease-out);
 }
 
 /* ── header ───────────────────────────────────────────────────────────── */
@@ -726,53 +689,23 @@
   max-inline-size: 34em;
 }
 
-/* ── the four figures ─────────────────────────────────────────────────── */
+/* ── the one line of figures ──────────────────────────────────────────── */
 
-/* 2 x 2 on a phone and on a desktop, 4 x 1 on a tablet. Restated after the
-   strength strip's rules above, at a higher specificity, so its 3-column
-   edges never leak in. */
-.zn-session__facts[data-variant="grid"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-radius: var(--r-xl);
-}
-
-.zn-session__facts[data-variant="grid"] > .zn-session__fact {
-  gap: var(--sp-2);
-  padding: var(--sp-6) var(--sp-8);
-  border: 0;
-  grid-column: auto;
-}
-
-.zn-session__facts[data-variant="grid"] > .zn-session__fact:nth-child(even) {
-  border-inline-start: var(--border-divider);
-}
-
-.zn-session__facts[data-variant="grid"] > .zn-session__fact:nth-child(n + 3) {
-  border-block-start: var(--border-divider);
-}
-
-@media (min-width: 641px) and (max-width: 1023px) {
-  .zn-session__facts[data-variant="grid"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .zn-session__facts[data-variant="grid"] > .zn-session__fact:nth-child(n) {
-    border-block-start: 0;
-    border-inline-start: var(--border-divider);
-  }
-  .zn-session__facts[data-variant="grid"] > .zn-session__fact:first-child {
-    border-inline-start: 0;
-  }
-}
-
-.zn-session__facts[data-variant="grid"] .zn-session__fact-value {
-  font: var(--fw-medium) var(--fs-body-lg) / 1.25 var(--font-text);
-  letter-spacing: 0;
+.zn-sfacts {
+  margin: 0;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* Not a number yet: what is missing to have one. */
-.zn-session__facts[data-variant="grid"] .zn-session__fact-value[data-muted] {
-  font-size: var(--fs-body);
+.zn-sfacts strong {
+  font-weight: var(--fw-semibold);
+  color: var(--text-body);
+}
+
+/* The full-length duration a plan scaled down. */
+.zn-sfacts__was {
+  margin-inline-start: var(--sp-3);
   color: var(--text-faint);
 }
 
@@ -789,20 +722,13 @@
   min-block-size: var(--hit-min);
 }
 
-/* Four controls on one row of the narrower column: the two pills keep their
-   words and give up some padding, the two glyphs stay 44px round. */
-.zn-session__summary .zn-session__actions .zn-btn:not([data-size="icon"]) {
-  padding-inline: var(--sp-8);
-}
-
 /* ── titles ───────────────────────────────────────────────────────────── */
 
 .zn-session__titlerow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--sp-4) var(--sp-6);
+  gap: var(--sp-6);
 }
 
 .zn-session__h2 {
@@ -811,88 +737,97 @@
   letter-spacing: var(--ls-h2);
 }
 
-.zn-session__kicker {
-  font: var(--type-kicker);
-  letter-spacing: var(--ls-mono-label);
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
+/* ── the profile and its reading ──────────────────────────────────────── */
 
-/* ── intensity ────────────────────────────────────────────────────────── */
-
-/* Endurance and Quality, as wide as their minutes: the profile's summary,
-   so it comes before the profile. */
-.zn-ibar {
+/* The profile, its reading line and the Structure title stay under the site's
+   bar while the steps scroll. Not on a short window, where they would take
+   half of it. */
+.zn-session__stick {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
+  background: var(--surface-page);
 }
 
-.zn-ibar__legend {
+@media (min-height: 640px) {
+  .zn-session__stick {
+    position: sticky;
+    /* Une marge d'un pixel : la barre mesure parfois un demi-pixel de moins
+       que son jeton, et la page passerait dans la fente. */
+    inset-block-start: calc(var(--topbar-h) - 1px);
+    z-index: 20;
+    padding-block-start: var(--sp-3);
+  }
+
+  /* A step reached by keyboard lands below the stuck head. */
+  .zn-plist button {
+    scroll-margin-block-start: 220px;
+  }
+}
+
+/* One line, always: whatever it reads, nothing under it moves. */
+.zn-sread {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--sp-2) var(--sp-6);
-  font: var(--type-kicker);
-  letter-spacing: var(--ls-mono-label);
-  text-transform: uppercase;
-  color: var(--text-body);
-}
-
-.zn-ibar__range {
-  color: var(--text-faint);
-}
-
-.zn-ibar__bar {
-  display: flex;
-  block-size: 14px;
-  border: var(--border-rule);
-  border-radius: var(--r-sm);
+  align-items: baseline;
+  gap: var(--sp-5);
+  margin: 0;
+  block-size: 22px;
   overflow: hidden;
+  white-space: nowrap;
+  font: var(--fw-medium) var(--fs-caption) / 22px var(--font-text);
 }
 
-.zn-ibar__part {
-  flex: var(--flex, 1) 1 0;
-  min-inline-size: 3px;
+.zn-sread__name,
+.zn-sread__info {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.zn-ibar__part[data-kind="endurance"] {
-  background: var(--zone-2);
+.zn-sread__name {
+  min-inline-size: 0;
 }
 
-.zn-ibar__part[data-kind="quality"] {
-  background: var(--zone-5);
+.zn-sread__info {
+  flex: 0 1 auto;
+  max-inline-size: 75%;
+  font: var(--fw-regular) var(--fs-mono) / 22px var(--font-mono);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.zn-ibar__part + .zn-ibar__part {
-  border-inline-start: var(--border-rule);
-}
-
-/* ── the profile ──────────────────────────────────────────────────────── */
-
-/* The bar draws its own --border-rule frame (zone.css); this only sizes it,
-   and the axis that used to sit under it is gone, the kicker gives the
-   duration. */
+/* The bar draws its own --border-rule frame (zone.css); this sizes it. A
+   finger slides along it, the page still scrolls up and down. */
 .zn-session__profile {
-  --zn-zonebar-h: 96px;
+  --zn-zonebar-h: 112px;
+  touch-action: pan-y;
 }
 
 .zn-session__profile .zn-zonebar {
   display: flex;
   inline-size: 100%;
-  padding: var(--sp-4);
+  padding: var(--sp-2) var(--sp-2) 0;
   border-radius: var(--r-lg);
+}
+
+/* Every segment, never condensed: 92 of them still fit a phone. */
+.zn-session--run .zn-session__profile .zn-zonebar {
+  gap: 1px;
+  cursor: crosshair;
+}
+
+.zn-session--run .zn-session__profile .zn-zonebar__block {
+  min-inline-size: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.zn-session__profile .zn-zonebar__block[data-dim] {
+  opacity: 0.25;
 }
 
 @media (min-width: 641px) {
   .zn-session__profile {
-    --zn-zonebar-h: 120px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .zn-session__profile {
-    --zn-zonebar-h: 140px;
+    --zn-zonebar-h: 128px;
   }
 }
 
@@ -962,7 +897,7 @@
 }
 
 .zn-plist__phase {
-  padding: var(--sp-7) var(--sp-8) var(--sp-5);
+  padding: var(--sp-5) var(--sp-4);
 }
 
 .zn-plist__phase + .zn-plist__phase {
@@ -974,48 +909,75 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--sp-6);
-  padding-block-end: var(--sp-3);
+  padding: var(--sp-1) var(--sp-4) var(--sp-2);
 }
 
 .zn-plist__title {
   margin: 0;
-  font: var(--fw-medium) var(--fs-body) / 1.3 var(--font-text);
+  font: var(--fw-semibold) var(--fs-body-sm) / 1.3 var(--font-text);
 }
 
 .zn-plist__dur {
   font: var(--type-mono);
-  color: var(--text-muted);
+  color: var(--text-faint);
   font-variant-numeric: tabular-nums;
+}
+
+.zn-plist__step,
+.zn-plist__counter {
+  inline-size: 100%;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-body);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
 }
 
 .zn-plist__step {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--sp-6);
-  min-block-size: 48px;
+  gap: var(--sp-5);
+  min-block-size: var(--hit-min);
+  padding: var(--sp-1) var(--sp-4);
 }
 
-.zn-plist__step[data-nested] {
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  min-block-size: var(--hit-min);
+.zn-plist__step[data-lit] {
+  background: var(--surface-band);
+}
+
+.zn-plist__step:focus-visible,
+.zn-plist__counter:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* The six-character code (Z1-Z2) holds in its column. */
+.zn-plist .zn-zchip {
+  justify-self: stretch;
+  padding-inline: 0;
+  text-align: center;
 }
 
 .zn-plist__label {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
   min-inline-size: 0;
 }
 
 .zn-plist__name {
-  font: var(--fw-regular) var(--fs-body-sm) / 1.35 var(--font-text);
-  font-size: 15px;
+  font: var(--fw-medium) var(--fs-body-sm) / 1.25 var(--font-text);
   overflow-wrap: anywhere;
 }
 
+.zn-plist__step[data-recovery] .zn-plist__name {
+  font-weight: var(--fw-regular);
+}
+
 .zn-plist__target {
-  font: var(--type-mono);
+  font: var(--fw-regular) var(--fs-mono-sm) / 1.4 var(--font-mono);
   color: var(--text-muted);
 }
 
@@ -1024,39 +986,96 @@
 }
 
 .zn-plist__size {
-  font: var(--fw-regular) var(--fs-caption) / 1.3 var(--font-mono);
+  font: var(--type-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* A repetition: its bracket down the left, its count on top. */
+/* A repetition: a thin grey bracket down the left, its count on top. */
 .zn-plist__repeat {
-  margin: var(--sp-2) 0 var(--sp-1) var(--sp-3);
-  padding-inline-start: var(--sp-7);
-  border-inline-start: var(--border-rule);
+  margin-inline-start: var(--sp-4);
+  padding-inline-start: var(--sp-2);
+  border-inline-start: var(--bw-hair) solid var(--line-axis);
+}
+
+/* 30px and the full width: the one target under 44px on the page, see
+   docs/seance.md. */
+.zn-plist__counter {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-block-size: 30px;
+  padding: 0 var(--sp-1);
 }
 
 .zn-plist__count {
-  display: block;
-  padding-block: var(--sp-1);
-  font: var(--fw-medium) var(--fs-mono) / 1.3 var(--font-mono);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  font: var(--fw-bold) var(--fs-mono) / 1 var(--font-mono);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.zn-plist__counter[aria-pressed="true"] .zn-plist__count {
+  background: var(--ink-1);
+  color: var(--ink-on-dark);
+}
+
+.zn-plist__unit {
+  font: var(--fw-regular) var(--fs-mono-sm) / 1 var(--font-mono);
+  color: var(--text-faint);
 }
 
 .zn-plist__between {
   display: block;
-  padding-block-start: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) 0;
   font: var(--type-kicker);
   letter-spacing: var(--ls-mono-label);
   text-transform: uppercase;
   color: var(--text-faint);
 }
 
+/* ── the same, in sentences ───────────────────────────────────────────── */
+
+.zn-sphrases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-9);
+}
+
+.zn-sphrases__title {
+  margin: 0 0 var(--sp-1);
+  font: var(--fw-semibold) var(--fs-body-sm) / 1.3 var(--font-text);
+}
+
+.zn-sphrases__dur {
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
+.zn-sphrases p {
+  margin: 0;
+  font: var(--type-body);
+  overflow-wrap: anywhere;
+}
+
 /* ── distribution ─────────────────────────────────────────────────────── */
 
-.zn-session__distribution {
+.zn-session__more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-14);
+  padding-block: var(--sp-4) var(--sp-10);
+}
+
+.zn-session__part {
   display: flex;
   flex-direction: column;
   gap: var(--sp-7);
+}
+
+.zn-session__h3 {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-body-lg) / 1.3 var(--font-text);
 }
 
 .zn-zsplit {
@@ -1167,7 +1186,7 @@
   color: var(--text-body);
 }
 
-/* ── folds, on the grid ───────────────────────────────────────────────── */
+/* ── the one fold ───────────────────────────────────────────────── */
 
 .zn-session--run .zn-session__folds {
   border-block-start: var(--border-divider);
@@ -1187,12 +1206,6 @@
 @media (min-width: 641px) {
   .zn-srel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .zn-srel {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

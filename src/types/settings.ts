@@ -41,6 +41,9 @@ export const MODULE_IDS: readonly ModuleId[] = [
  */
 export type OpeningAnimation = "system" | "always" | "never";
 
+/** La structure d'une séance : la liste imbriquée, ou des phrases. */
+export type StructureView = "visual" | "text";
+
 /** Ce que le cockpit montre. Tout à `true` par défaut. */
 export interface CockpitSettings {
   /** La ligne reprendre : le plan ou la semaine en cours. */
@@ -78,6 +81,8 @@ export interface UserSettings {
   /** Les surfaces masquées. Vide = tout est visible. */
   disabledModules: ModuleId[];
   cockpit: CockpitSettings;
+  /** La vue choisie sur la page de séance. */
+  structureView: StructureView;
 }
 
 export const DEFAULT_COCKPIT: CockpitSettings = {
@@ -92,4 +97,5 @@ export const DEFAULT_SETTINGS: UserSettings = {
   enabledPractices: [],
   disabledModules: [],
   cockpit: DEFAULT_COCKPIT,
+  structureView: "visual",
 };

@@ -88,8 +88,7 @@
     "environment": "Terrain",
     "frequency": "Fréquence",
     "recovery": "Récupération",
-    "elevation": "Dénivelé",
-    "peak": "Pic"
+    "elevation": "Dénivelé"
   },
   "targetSystems": {
     "aerobic_base": "Base aérobie",
@@ -188,13 +187,7 @@
   },
   "page": {
     "structureTitle": "Structure",
-    "structureKicker_one": "{{count}} phase · {{duration}}",
-    "structureKicker_other": "{{count}} phases · {{duration}}",
-    "endurance": "Endurance",
-    "quality": "Qualité",
-    "intensityLabel": "Intensité : endurance {{endurance}}, qualité {{quality}}",
-    "intensityPeak": ", pic en zone {{zone}}",
-    "distanceNeedsVma": "Avec ta VMA",
+    "distanceNeedsVma": "distance avec ta VMA",
     "distanceEstimate": "≈ {{km}} km",
     "paceNeeded": "Allure · VMA requise",
     "vmaPrompt": "Affiche tes allures sur chaque bloc",
@@ -209,7 +202,32 @@
     "distributionCaption": "Temps passé par zone",
     "distributionLabel": "Répartition du temps par zone : {{parts}}",
     "relatedTitle": "Dans le même esprit",
-    "glossary": "Glossaire"
+    "glossary": "Glossaire",
+    "peakFor": "Z{{zone}} pendant {{duration}}",
+    "foldTitle": "Conseils, zones et science",
+    "readAll": "Toute la séance",
+    "rankSet": "série {{n}}/{{total}}",
+    "rankRep": "rép. {{n}}/{{total}}",
+    "viewLabel": "Affichage de la structure",
+    "viewVisual": "Visuel",
+    "viewText": "Texte",
+    "repeatName": {
+      "reps_one": "{{count}} répétition",
+      "reps_other": "{{count}} répétitions",
+      "sets_one": "{{count}} série",
+      "sets_other": "{{count}} séries",
+      "blocks_one": "{{count}} bloc",
+      "blocks_other": "{{count}} blocs"
+    },
+    "counterLabel": {
+      "reps_one": "répétition",
+      "reps_other": "répétitions",
+      "sets_one": "série",
+      "sets_other": "séries",
+      "blocks_one": "bloc",
+      "blocks_other": "blocs",
+      "perSet": "par série"
+    }
   },
   "addTo": {
     "action": "Ajouter à…",

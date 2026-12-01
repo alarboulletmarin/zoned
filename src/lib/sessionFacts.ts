@@ -9,25 +9,6 @@ import type { WorkoutTemplate, ZoneNumber, ZoneRange } from "@/types";
 import { getPeakZone, parseZoneSpan } from "@/types";
 import { flattenWorkoutSegments } from "@/lib/workoutStructure";
 import { calculatePaceZones } from "@/lib/zones";
-import { enduranceQualityMinutes, QUALITY_FROM_ZONE } from "@/lib/weekRings";
-
-export { QUALITY_FROM_ZONE };
-
-/** Endurance et Qualité en minutes, sur la règle des anneaux. */
-export interface IntensitySplit {
-  enduranceMin: number;
-  qualityMin: number;
-}
-
-/**
- * La barre d'intensité : Endurance (sous `QUALITY_FROM_ZONE`) et Qualité,
- * bloc par bloc, ramenées à `totalMin` (la durée que la page affiche, celle
- * du plan quand on en vient).
- */
-export function intensitySplit(workout: WorkoutTemplate, totalMin: number): IntensitySplit {
-  const { endurance, quality } = enduranceQualityMinutes(workout, totalMin);
-  return { enduranceMin: endurance, qualityMin: quality };
-}
 
 /**
  * Le pic : la zone la plus haute du corps de séance (`getPeakZone`), et le

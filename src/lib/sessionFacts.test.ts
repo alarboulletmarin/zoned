@@ -2,39 +2,18 @@ import { beforeAll, describe, expect, mock, test } from "bun:test";
 
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
 
-const { estimateDistanceKm, intensitySplit, peakOf, stepTarget, zoneCode, zoneTone } = await import(
+const { estimateDistanceKm, peakOf, stepTarget, zoneCode, zoneTone } = await import(
   "./sessionFacts"
 );
-const { qualityShareOf } = await import("./weekRings");
 const { loadAllWorkouts } = await import("@/data/workouts");
 const { calculateAllZones } = await import("./zones");
 
 import type { WorkoutTemplate } from "@/types";
-import type { PlanSession } from "@/types/plan";
 
 let mix010: WorkoutTemplate;
 
 beforeAll(async () => {
   mix010 = (await loadAllWorkouts()).find((w) => w.id === "MIX-010")!;
-});
-
-describe("intensitySplit", () => {
-  test("MIX-010 sur la règle des anneaux : Z1-Z2 contre Z3 et plus", () => {
-    const split = intensitySplit(mix010, 36.5);
-    // 15 min d'échauffement, 3 min de récup, 2 min de footing et 10 min de
-    // retour au calme en Endurance ; 5 min de Z3-Z4 et 3 × 30 s de Z5 en Qualité.
-    expect(split.enduranceMin).toBeCloseTo(30, 5);
-    expect(split.qualityMin).toBeCloseTo(6.5, 5);
-  });
-
-  test("dit la même chose que les anneaux de la semaine", () => {
-    const session = { workoutId: "MIX-010", estimatedDurationMin: 37 } as PlanSession;
-    const split = intensitySplit(mix010, 37);
-    expect(split.qualityMin / (split.enduranceMin + split.qualityMin)).toBeCloseTo(
-      qualityShareOf(session, mix010, 37),
-      10,
-    );
-  });
 });
 
 describe("peakOf", () => {
