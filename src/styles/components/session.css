@@ -917,6 +917,94 @@
   }
 }
 
+/* ── the desktop ────────────────────────────────────────────────────── */
+
+/* Deux colonnes : le profil, haut et collant, à gauche, la structure à droite ;
+   le titre porte les actions. La séance tient dans un écran de bureau. */
+@media (min-width: 1024px) {
+  .zn-session--run > .zn-session__trail,
+  .zn-session__column {
+    max-inline-size: calc(1120px + 2 * var(--pad-screen-x));
+  }
+
+  .zn-session--run .zn-session__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-12);
+    align-items: center;
+  }
+
+  .zn-session--run .zn-session__header > * {
+    grid-column: 1;
+  }
+
+  .zn-session--run .zn-session__header > h1 {
+    font-size: 44px;
+    line-height: 1.05;
+  }
+
+  .zn-session--run .zn-session__header > .zn-session__actions {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    flex-wrap: nowrap;
+  }
+
+  .zn-session__structure {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-14);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .zn-session__stick {
+    display: contents;
+  }
+
+  .zn-session__graph {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: sticky;
+    inset-block-start: calc(var(--topbar-h) + var(--sp-8));
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .zn-session__titlerow {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    /* Aligné sur le profil ; l'ombre bouche l'espace au-dessus, au défilement. */
+    inset-block-start: calc(var(--topbar-h) + var(--sp-8));
+    z-index: 20;
+    padding-block-end: var(--sp-4);
+    background: var(--surface-page);
+    box-shadow: 0 calc(-1 * var(--sp-10)) 0 var(--surface-page);
+  }
+
+  .zn-session__h2 {
+    font-size: 22px;
+  }
+
+  .zn-session__body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .zn-session__structure > .zn-session__zone-cta {
+    grid-column: 2;
+    grid-row: 3;
+    margin-block-start: var(--sp-8);
+  }
+
+  .zn-session__profile {
+    --zn-zonebar-h: 260px;
+  }
+}
+
 /* ── the VMA line, with zones ─────────────────────────────────────────── */
 
 .zn-zone-line {

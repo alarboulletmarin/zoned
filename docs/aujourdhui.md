@@ -230,7 +230,9 @@ sortie du jour, semaine à composer) avec les dessins des portes, un aperçu de
 semaine annoncé comme exemple, et un seul bouton vermillon dont le texte et la
 destination suivent le choix. La course est cochée d'office. Les barres sont
 en pointillé, glissent au changement de choix seulement, et la sortie du jour
-pose sa barre unique sur le jour réel (`src/lib/todayEmpty.ts`, testé).
+pose sa barre unique sur le jour réel (`src/lib/todayEmpty.ts`, testé). Dès
+900 px, les trois cartes sont de front et un panneau pleine largeur porte la
+phrase et le bouton à gauche, la semaine à droite.
 
 La figure de fermeture et la ligne réservée sous la date ne sont pas montées
 dans cet état. Ce qui compose ma semaine, les activités du jour, le journal et

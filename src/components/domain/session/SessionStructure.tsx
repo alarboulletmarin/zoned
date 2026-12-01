@@ -49,6 +49,7 @@ export function SessionStructure({
   const [ready, setReady] = useState(false);
   // Le fondu ne joue qu'après un choix, jamais au chargement.
   const [switched, setSwitched] = useState(false);
+  // Le bas de la tête collante : la rangée Structure, en colonne ou empilée.
   const stickRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -105,7 +106,8 @@ export function SessionStructure({
 
   return (
     <section className="zn-session__structure" aria-labelledby="session-structure">
-      <div className="zn-session__stick" ref={stickRef}>
+      <div className="zn-session__stick">
+        <div className="zn-session__graph">
         <p className="zn-sread">
           <span className="zn-sread__name">{name}</span>
           <span className="zn-sread__info">{info}</span>
@@ -148,7 +150,8 @@ export function SessionStructure({
             ))}
           </div>
         </div>
-        <div className="zn-session__titlerow">
+        </div>
+        <div className="zn-session__titlerow" ref={stickRef}>
           <h2 id="session-structure" className="zn-session__h2">
             {t("page.structureTitle")}
           </h2>

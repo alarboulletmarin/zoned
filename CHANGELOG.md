@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Session page: text view of the structure, next to the nested visual one; the choice is remembered.
+- Session page: the profile and the steps light each other up, and scrubbing the profile names the set and the repetition.
+- Today, without a plan: three ways to start, with a preview of the week.
+
+### Changed
+
+- Session page: the profile and the structure come first; advice, zones, nutrition and science sit in one fold.
+- Session page, phone: a compact header with the code, the type and the menu.
+
 ## [1.3.2] - 2026-11-29
 
 ### Added

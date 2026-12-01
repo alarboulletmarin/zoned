@@ -1162,16 +1162,78 @@
   min-block-size: calc(100svh - var(--topbar-h));
 }
 
+/* Bureau : trois grandes cartes de front, puis un panneau sur toute la largeur,
+   la phrase et le bouton à gauche, la semaine à droite. */
 @media (min-width: 900px) {
   .zn-tempty {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--sp-14);
-    row-gap: var(--sp-12);
-    align-items: start;
+    gap: var(--sp-10);
   }
 
-  .zn-tempty__title {
-    grid-column: 1 / -1;
+  .zn-tempty__choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-8);
+  }
+
+  .zn-tempty__choice {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    justify-items: start;
+    min-block-size: 220px;
+    padding: var(--sp-9);
+  }
+
+  .zn-tempty__art {
+    inline-size: 92px;
+    block-size: 104px;
+  }
+
+  .zn-tempty__name {
+    font-size: var(--fs-h3);
+  }
+
+  .zn-tempty__answer {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--sp-14);
+    padding: var(--sp-10);
+    background: var(--surface-card);
+    border: var(--border-rule);
+    border-radius: var(--r-lg);
+  }
+
+  .zn-tempty__preview {
+    display: contents;
+  }
+
+  .zn-tempty__head {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .zn-tempty__bars {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    gap: var(--sp-5);
+  }
+
+  .zn-tempty__track {
+    block-size: 150px;
+  }
+
+  .zn-tempty__line {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: var(--fs-h3);
+    min-block-size: 0;
+  }
+
+  .zn-tempty__cta {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 
@@ -1699,7 +1761,7 @@ button.zn-cockpit__exit {
 
   /* Sans plan, deux colonnes : les choix, puis l'aperçu et son bouton. */
   .zn-cockpit:has(.zn-tempty) .zn-cockpit__resume {
-    max-inline-size: 960px;
+    max-inline-size: 1080px;
   }
 
   .zn-cockpit:not(:has(.zn-cockpit__split)):not([data-pending]) .zn-cockpit__art {
