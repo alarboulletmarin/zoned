@@ -5,8 +5,9 @@ import { join, relative } from "node:path";
 const PATTERNS = [
   /\buseIsEnglish\b/, /\bisEnglish\b/, /\bisEn\b/, /\benglish\b/,
   /["'](?:en-GB|fr-FR|en-US)["']/,
-  /\bstartsWith\(\s*["']en["']\s*\)/,
-  /===\s*["'](?:en|fr)["']/,
+  /\bstartsWith\(\s*["'](?:en|fr)["']\s*\)/,
+  /[!=]==?\s*["'](?:en|fr)["']/,
+  /["'](?:en|fr)["']\s*[!=]==?/,
 ];
 
 // Contractual bilingual examples and historical release prose are not UI selectors.

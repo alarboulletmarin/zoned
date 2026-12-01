@@ -18,3 +18,9 @@ test("accepts registry lookups and ordinary code", () => {
     'path.startsWith("entry")', 'const englishExample = "example";',
   ].join("\n"))).toEqual([]);
 });
+
+test("negated, loose, reversed and French tests are caught too", () => {
+  for (const line of ['lang !== "fr" ? a : b', 'lang == "en" ? a : b', "'en' === lang", 'lang.startsWith("fr")', "lang != 'en'"]) {
+    expect(languageTestLines(line)).toEqual([1]);
+  }
+});

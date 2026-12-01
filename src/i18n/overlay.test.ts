@@ -51,3 +51,21 @@ test("two collections may share a name, and a failed load is retried without thr
   await store.loadOverlays("it");
   expect([first[0].nameIt, second[0].nameIt]).toEqual(["A-it", "B-it"]);
 });
+
+test("one failing file does not end the wait for the others", async () => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const store = createOverlayStore({
+    "../data/i18n/it/broken.json": async () => { throw new Error("offline"); },
+    "../data/i18n/it/slow.json": async () => { await gate; return { default: { a: { name: "A-it" } } }; },
+  }, { it: { suffix: "It", dateLocale: "it-IT", decimalComma: true } });
+  const item: Record<string, string> = { id: "a", name: "A" };
+  store.registerCollection("slow", [item]);
+  let done = false;
+  const load = store.loadOverlays("it").then(() => { done = true; });
+  await Bun.sleep(5);
+  expect(done).toBe(false);
+  release();
+  await load;
+  expect(item.nameIt).toBe("A-it");
+});

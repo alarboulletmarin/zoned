@@ -56,17 +56,19 @@ export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry 
     if (lang === "fr" || lang === "en") return Promise.resolve();
     let promise = pending.get(lang);
     if (promise) return promise;
-    promise = Promise.all(Object.entries(loaders).filter(([path]) => path.includes(`/${lang}/`)).map(async ([path, loader]) => {
+    promise = Promise.allSettled(Object.entries(loaders).filter(([path]) => path.includes(`/${lang}/`)).map(async ([path, loader]) => {
       const name = path.slice(path.lastIndexOf("/") + 1, -5);
       const { default: overlay } = await loader();
       let overlays = loaded.get(lang);
       if (!overlays) loaded.set(lang, overlays = new Map());
       overlays.set(name, overlay);
       for (const collection of collections.get(name) ?? []) apply(collection, overlay, lang);
-    })).then(() => undefined, (error) => {
-      // Missing translations fall back to English: never block the app on them.
+    })).then((results) => {
+      // Missing translations fall back to English: wait for every file, block on none.
+      const failed = results.filter((result) => result.status === "rejected");
+      if (!failed.length) return;
       pending.delete(lang);
-      console.warn("i18n: overlay load failed", lang, error);
+      console.warn("i18n: overlay load failed", lang, failed[0].reason);
     });
     pending.set(lang, promise);
     return promise;
