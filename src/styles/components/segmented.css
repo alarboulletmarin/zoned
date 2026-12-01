@@ -134,3 +134,50 @@
     min-block-size: var(--hit-min);
   }
 }
+
+/* La petite bascule : 30px à l'oeil, 44px sous le doigt. Les segments restent
+   hauts, tout ce qui se peint est rentré de 7px (le fond) et de 9px (la
+   pilule), moitié de l'écart. */
+.zn-segmented.zn-segmented--small {
+  flex: none;
+  grid-auto-columns: minmax(64px, 1fr);
+  padding-block: 0;
+  background: transparent;
+  border: 0;
+}
+
+.zn-segmented--small::before {
+  content: "";
+  position: absolute;
+  inset-block: 7px;
+  inset-inline: 0;
+  background: var(--surface-band);
+  border: var(--bw-hair) solid var(--line-axis);
+  border-radius: var(--r-pill);
+}
+
+.zn-segmented--small > .zn-segmented__item {
+  min-block-size: var(--hit-min);
+  padding-block: 0;
+  font-size: var(--fs-caption);
+}
+
+.zn-segmented--small > .zn-segmented__item[aria-checked="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+.zn-segmented--small:not([data-indicator]) > .zn-segmented__item[aria-checked="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 9px;
+  inset-inline: 0;
+  background: var(--ink-1);
+  border-radius: var(--r-pill);
+}
+
+.zn-segmented--small > .zn-segmented__thumb {
+  margin-block-start: 9px;
+  block-size: calc(var(--ind-h) - 18px);
+}

@@ -9,9 +9,10 @@ ou `src/lib/addToSchedule.ts`.
 Le dessin de référence est `docs/design/seance.reference.html`, le composant
 d'un canevas Claude Design (séance MIX-010) : il donne la structure, les
 états et les proportions, pas le code, qui est en styles inline et en
-couleurs en dur là où Zoned a ses tokens et ses feuilles `zn-`. Il écrit
-encore Endurance Z1-Z3 et Qualité Z4+, et `Z5 · 30 s` pour le pic : les
-deux ont été tranchés autrement, voir plus bas.
+couleurs en dur là où Zoned a ses tokens et ses feuilles `zn-`. Sa bande de
+chiffres, sa barre d'intensité et ses deux colonnes sont remplacées depuis
+l'issue #210 (la séance d'abord) ; il reste la référence pour les puces, les
+crochets de répétition et Ajouter à….
 
 La page de renforcement (même route, `StrengthWorkoutDetail`) n'est pas
 concernée, hormis les marques encre des conseils qu'elle partage.
@@ -34,6 +35,10 @@ concernée, hormis les marques encre des conseils qu'elle partage.
    pour MIX-010).
 8. Une seule séance suggérée.
 
+Puis (#210) : environ 3 300 px de haut sur un téléphone pour un 30/30,
+l'intensité racontée trois fois (barre, profil, répartition), et la séance
+elle-même perdue au milieu.
+
 ## Les choix
 
 ### Un seul vermillon par écran
@@ -54,37 +59,68 @@ cartes, PDF, ICS, générateur) voulaient tous la zone maximale. L'ancien nom
 a disparu, plus personne n'avait besoin d'une zone dominante : la
 répartition donne les minutes.
 
-La bande de chiffres dit **Pic**, la zone la plus haute du corps de séance,
-avec sa durée **cumulée** : `Z5 · 1 min 30` pour MIX-010, trois fois 30 s.
-Le canevas écrivait `Z5 · 30 s`, la durée d'une répétition ; la spécification
-demande la durée cumulée, c'est elle qui dit le coût.
+La ligne de chiffres donne la zone la plus haute du corps de séance, avec sa
+durée **cumulée** : `Z5 pendant 1 min 30` pour MIX-010, trois fois 30 s. Le
+canevas écrivait la durée d'une répétition ; c'est la durée cumulée qui dit
+le coût.
 
-### L'intensité sur la règle des anneaux
+### La séance d'abord
 
-La barre Endurance / Qualité, sous le titre Structure, est le résumé du
-profil qui la suit. Elle coupe **exactement là où coupent les anneaux de la
-semaine** (`QUALITY_FROM_ZONE = 3`, la frontière du 80/20, voir
-`docs/anneaux.md`) : Endurance Z1-Z2, Qualité Z3+. Le canevas et la demande
-d'origine disaient Z1-Z3 / Z4+ (32 min 30 / 4 min pour MIX-010) ; c'était
-contredire les anneaux, et deux écrans de la même app ne doivent pas classer
-la même minute de deux façons. MIX-010 se lit donc 30 min / 6 min 30.
+Dans l'ordre : fil d'Ariane, ligne de métadonnées (identifiant, catégorie,
+niveau, discipline, terrain), titre, **une** ligne de chiffres (durée,
+distance, pic), les actions, le profil, la structure, le profil du parcours en
+trail, puis **un seul repli**. La bande encadrée de quatre chiffres est
+partie, le niveau a rejoint les métadonnées. La barre Endurance / Qualité a
+quitté la page : elle résumait le profil placé juste dessous.
 
-Les minutes se comptent bloc par bloc par la fonction des anneaux,
-`enduranceQualityMinutes` (`lib/weekRings.ts`), que `qualityShareOf` lit
-aussi. Ses conventions sont celles de `addSessionZoneMinutes` (échauffement
-moitié Z1 moitié Z2, retour au calme Z1, bloc sans zone en Z2). La
-répartition par zone, elle, garde `transformSessionBlocks`, qui suit les
-zones écrites : pour une séance dont l'échauffement est en Z1 seul, les deux
-peuvent différer de quelques minutes en Z2. C'est voulu : la barre se
-compare aux anneaux, le tableau aux blocs qu'il a au-dessus de lui.
+Hors de la course, la ligne ne réclame pas de VMA : sans distance de plan,
+elle n'écrit pas de distance.
+
+Le repli, Conseils, zones et science, est fermé et contient la description, la
+répartition, les conseils et erreurs, l'astuce, la nutrition, la science, les
+séances liées, le glossaire et les articles. C'est un `<details>`
+(`Section collapsible`) : tout est dans le HTML prérendu.
+
+### Le profil et les étapes
+
+Le profil montre chaque segment, jamais condensé. Le toucher ou le parcourir
+donne, sur une ligne réservée au-dessus de lui, le nom, la série n/N, la
+répétition k/K et l'allure. Toucher une étape ou un compteur (`12 ×`) éclaire
+ses blocs ; un second appui éteint. Le lien est `lib/sessionSteps.ts` : une
+copie de la séance, libellés remplacés par les chemins des étapes, passée à
+`flattenWorkoutSegments`, pour ne pas avoir deux parcours qui divergent.
+
+Profil, ligne de lecture et titre Structure collent sous la barre du site au
+défilement, sauf sous 640 px de hauteur de fenêtre.
+
+### Visuel et Texte
+
+En face du titre Structure, une petite bascule (`Segmented`, variante
+`zn-segmented--small` : 30 px à l'oeil, 44 px de cible). Le choix est dans
+`zoned-settings` (`structureView`, Visuel quand il est absent ou inconnu). Le
+premier rendu est toujours Visuel, comme le HTML prérendu, puis le réglage est
+lu, sans animation.
+
+**Texte** dit les trois phases en phrases (`lib/sessionText.ts`, FR et EN).
+Les libellés du catalogue sont libres : `de` et `à` ne s'écrivent que devant
+les mots où ils sont sûrs (footing, gammes, allure, VMA...), ailleurs la
+taille et le libellé sont séparés par deux points.
 
 ### Une liste unique
 
-Les phases sont une seule liste dans un seul cadre, à toutes les largeurs.
-Une étape est une grille `56px 1fr auto` d'au moins 48 px : une puce de zone
+En vue Visuel, les phases sont une seule liste dans un seul cadre, à toutes
+les largeurs, jamais dépliée.
+Une étape est un bouton, grille `42px 1fr auto` d'au moins 44 px : une puce de zone
 compacte (`Z1`, `Z1-Z2`, `Z5`, teinte de la zone la plus haute couverte, code
 toujours écrit), le libellé avec la cible dessous, la durée. Les
-répétitions gardent leur crochet et leur `3 ×`.
+répétitions gardent leur crochet (1 px gris) et leur compteur `3 ×`.
+
+**Exception assumée** : une ligne compteur fait 30 px de haut, sur toute la
+largeur. À 44 px, deux répétitions imbriquées prenaient la place de deux
+étapes.
+
+Les libellés des étapes ne portent plus de liens de glossaire : un lien dans un
+bouton n'est pas permis. Les termes sont dans le repli.
 
 Sans zones enregistrées, la ligne de cible dit `Allure · VMA requise` en
 `--ink-3` : on voit ce qu'il manque. Avec une VMA, `6:40 → 5:40 /km`, du plus
@@ -105,10 +141,8 @@ seconde. La forme serrée (`37min`, `1h05`) reste disponible par
 frises, peints à largeur fixe. Les exports FIT, GPX, ICS, PDF et le texte
 Strava n'appelaient pas ce formateur.
 
-La durée n'est plus écrite qu'aux endroits où elle sert : la bande de
-chiffres, le kicker `3 phases · 37 min`, la durée de chaque phase et de
-chaque étape. La ligne Total de la répartition et l'axe sous le profil sont
-partis.
+La durée n'est écrite qu'aux endroits où elle sert : la ligne de chiffres, la
+lecture du profil au repos, la durée de chaque phase et de chaque étape.
 
 ### Le glossaire et les séances liées
 
@@ -127,11 +161,12 @@ partagées puis durée proche.
 
 ## Selon la largeur
 
-| Largeur | Disposition | Actions |
-|---|---|---|
-| jusqu'à 640 px | une colonne : en-tête, chiffres 2 × 2, structure (intensité, profil, encart VMA, phases), répartition, conseils, replis, liens | dock du pouce, Ajouter à… en tête et pleine largeur, Exporter en glyphe |
-| 641-1023 px | une colonne aérée : chiffres 4 × 1, conseils sur 2, liens sur 2 | dans la page |
-| dès 1024 px | grille `1.45fr 1fr` dans `--page-max` : en-tête / chiffres et actions, puis structure / répartition et conseils, puis replis et liens sur toute la largeur | dans la page, Exporter en glyphe jusqu'à 1199 px |
+Une seule colonne, 760 px au plus.
+
+| Largeur | Actions |
+|---|---|
+| jusqu'à 640 px | dock du pouce, Ajouter à… en tête et pleine largeur, Exporter en glyphe |
+| au-delà | sous le titre |
 
 Le seuil du dock est celui que la page avait déjà (`isPhone`, 640 px).
 
@@ -185,9 +220,10 @@ annulation, l'absence de Dans mon plan sans plan suivi).
 
 ## Accessibilité
 
-- La barre d'intensité porte un `aria-label` qui la résume, la barre de
-  répartition est décorative et doublée d'un vrai `<table>` avec sa légende.
-- Les cibles font au moins 44 px (étapes, puces du glossaire, jours,
-  boutons du dock, Modifier).
+- Le profil est une image (`role="img"`) dont le libellé le résume ; au
+  clavier on passe par les étapes et les compteurs (`aria-pressed`).
+- La barre de répartition est décorative et doublée d'un vrai `<table>` avec sa légende.
+- Les cibles font au moins 44 px (étapes, bascule, puces du glossaire, jours,
+  boutons du dock, Modifier), compteurs exceptés.
 - L'information ne passe jamais par la couleur seule : le code de zone est
-  toujours écrit, et Endurance / Qualité sont nommées au-dessus de leur barre.
+  toujours écrit.

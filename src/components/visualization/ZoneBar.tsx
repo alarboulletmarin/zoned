@@ -29,6 +29,8 @@ interface ZoneBarProps {
   blocks: ZoneBarBlock[];
   /** Card-size profile: merge repetitions into sets. See `condenseBlocks`. */
   condense?: boolean;
+  /** Indexes of the lit blocks, the others fade. Not for a condensed bar. */
+  lit?: ReadonlySet<number>;
   /** Bar height in px. 36 is the card size the design bundle states. */
   height?: number;
   /** Overrides the spoken description. Leave unset for the generated one. */
@@ -53,6 +55,7 @@ interface ZoneBarProps {
 export function ZoneBar({
   blocks,
   condense = false,
+  lit,
   height,
   label,
   decorative = false,
@@ -84,6 +87,7 @@ export function ZoneBar({
           className="zn-zonebar__block"
           data-zone={block.zone}
           data-set={block.efforts ? "" : undefined}
+          data-dim={lit && !lit.has(i) ? "" : undefined}
           style={
             {
               "--flex": block.seconds / total,
