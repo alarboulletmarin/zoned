@@ -169,7 +169,12 @@ export function ensureTranslations(
   // Optional languages must have both fallback bundles before any render.
   const languages = lng === "fr" || lng === "en" ? [lng] : fallbackChain(lng);
   return Promise.all([
-    ...languages.flatMap((code) => NAMESPACES.map((ns) => loadBundle(code, ns))),
+    ...languages.flatMap((code) => NAMESPACES.map((ns) =>
+      LANGUAGES[code].required ? loadBundle(code, ns) : loadBundle(code, ns).catch((error) => {
+        // Optional languages are not precached: offline, English stands in.
+        bundlePromises.delete(`${code}:${ns}`);
+        console.warn("i18n: bundle load failed", code, ns, error);
+      }))),
     loadOverlays(lng),
   ]).then(() => undefined);
 }
