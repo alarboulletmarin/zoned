@@ -1,0 +1,87 @@
+import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "./languages";
+
+type Overlay = Record<string, Record<string, unknown>>;
+type Loaders = Record<string, () => Promise<{ default: Overlay }>>;
+type Collection = { items: object[]; key: string };
+
+/** A store owns its loaded overlays; optional registries/loaders also support isolated tests. */
+export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry = LANGUAGES) {
+  const collections = new Map<string, Collection[]>();
+  const loaded = new Map<string, Map<string, Overlay>>();
+  const pending = new Map<string, Promise<void>>();
+
+  function apply(collection: Collection, overlay: Overlay, lang: string) {
+    const suffix = registry[lang]?.suffix;
+    if (!suffix) return;
+    for (const item of collection.items) {
+      const record = item as Record<string, unknown>;
+      const fields = overlay[String(record[collection.key])];
+      if (!fields) continue;
+      for (const [path, value] of Object.entries(fields)) {
+        if (path === "$src" || !(typeof value === "string" || Array.isArray(value))) continue;
+        const parts = path.split(".");
+        if (parts.some((part) => ["__proto__", "prototype", "constructor"].includes(part))) continue;
+        let parent: Record<string, unknown> = record;
+        let valid = true;
+        for (const part of parts.slice(0, -1)) {
+          const child = Object.hasOwn(parent, part) ? parent[part] : undefined;
+          if (!child || typeof child !== "object") { valid = false; break; }
+          parent = child as Record<string, unknown>;
+        }
+        const field = parts[parts.length - 1];
+        if (!valid || !Object.hasOwn(parent, field)) continue;
+        const target = parent[field];
+        if (target && typeof target === "object" && Object.hasOwn(target, "fr") && Object.hasOwn(target, "en")) {
+          (target as Record<string, unknown>)[lang] = value;
+        } else {
+          parent[`${field}${suffix}`] = value;
+        }
+      }
+    }
+  }
+
+  function registerCollection(name: string, items: object[], key = "id") {
+    const collection = { items, key };
+    collections.set(name, [...(collections.get(name) ?? []), collection]);
+    for (const [lang, overlays] of loaded) {
+      const overlay = overlays.get(name);
+      if (overlay) apply(collection, overlay, lang);
+    }
+  }
+
+  function loadOverlays(lang: string): Promise<void> {
+    let promise = pending.get(lang);
+    if (promise) return promise;
+    promise = Promise.all(Object.entries(loaders).filter(([path]) => path.includes(`/${lang}/`)).map(async ([path, loader]) => {
+      const name = path.slice(path.lastIndexOf("/") + 1, -5);
+      const { default: overlay } = await loader();
+      let overlays = loaded.get(lang);
+      if (!overlays) loaded.set(lang, overlays = new Map());
+      overlays.set(name, overlay);
+      for (const collection of collections.get(name) ?? []) apply(collection, overlay, lang);
+    })).then(() => undefined, (error) => {
+      // Missing translations fall back to English: never block the app on them.
+      pending.delete(lang);
+      console.warn("i18n: overlay load failed", lang, error);
+    });
+    pending.set(lang, promise);
+    return promise;
+  }
+
+  return { registerCollection, loadOverlays };
+}
+
+// Vite accepts an empty glob; Bun unit tests use the injectable store above.
+const loaders = (() => {
+  try {
+    return import.meta.glob<{ default: Overlay }>("../data/i18n/*/*.json");
+  } catch {
+    // Bun unit tests supply loaders to createOverlayStore instead.
+    return {};
+  }
+})();
+const store = createOverlayStore(loaders);
+export const registerCollection = store.registerCollection;
+export function loadOverlays(lang: SupportedLanguage): Promise<void> {
+  return store.loadOverlays(lang);
+}
