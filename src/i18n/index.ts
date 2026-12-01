@@ -206,10 +206,15 @@ if (activeLanguage() === "en") {
 }
 
 // Helper to change language
+let lastRequested: SupportedLanguage | null = null;
+
 export async function changeLanguage(lang: SupportedLanguage): Promise<void> {
   // Load the target language fully before switching so already-rendered
   // screens swap atomically instead of flashing missing keys.
+  lastRequested = lang;
   await ensureTranslations(lang);
+  // A slower, older request must not override the latest choice.
+  if (lastRequested !== lang) return;
   await i18n.changeLanguage(lang);
   cacheLanguage(lang);
 }

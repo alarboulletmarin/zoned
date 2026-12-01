@@ -56,3 +56,29 @@ test("explicit changes persist, and only they or the URL do", () => {
   expect(runBrowser("", null, "en").stored).toBeNull();
   expect(runBrowser("?lang=en", null, "fr", undefined, true).detected).toBe("en");
 });
+test("two quick switches end on the last choice, even when the first loads slower", () => {
+  const script = `
+    const { mock } = await import("bun:test");
+    const { LANGUAGES, LANGUAGE_CODES } = await import("./src/i18n/languages.ts");
+    LANGUAGES.it = { ...LANGUAGES.en, suffix: "It" };
+    LANGUAGE_CODES.push("it");
+    let release;
+    const slow = new Promise((resolve) => { release = resolve; });
+    mock.module(process.cwd() + "/src/i18n/overlay.ts", () => ({ loadOverlays: (lng) => (lng === "it" ? slow : Promise.resolve()), registerCollection() {} }));
+    const values = new Map();
+    globalThis.localStorage = { getItem: (k) => values.get(k) ?? null, setItem: (k, v) => values.set(k, v), removeItem: (k) => values.delete(k) };
+    globalThis.document = { documentElement: { getAttribute: () => "fr" } };
+    globalThis.window = { localStorage, location: { search: "" } };
+    globalThis.requestIdleCallback = () => 0;
+    const mod = await import("./src/i18n/index.ts");
+    await mod.i18nReady;
+    const first = mod.changeLanguage("it");
+    await mod.changeLanguage("en");
+    release();
+    await first;
+    console.log(JSON.stringify({ lang: mod.getCurrentLanguage(), stored: values.get("zoned-language") }));
+  `;
+  const result = Bun.spawnSync([process.execPath, "--eval", script], { cwd: import.meta.dir + "/../.." });
+  if (result.exitCode !== 0) throw new Error(result.stderr.toString());
+  expect(JSON.parse(result.stdout.toString().trim())).toEqual({ lang: "en", stored: "en" });
+});

@@ -15,7 +15,7 @@ import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { loadAllWorkouts, loadDisciplineWorkouts } from "@/data/workouts";
 import { loadAllStrengthSessions } from "@/data/strength";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { plannedSessionKm } from "@/lib/planStats";
 import { isSessionSubstitutable, rankSubstitutionCandidates } from "@/lib/planGenerator/substitute";
 import {
@@ -90,6 +90,7 @@ const NBSP = " ";
 export function ChangeSessionSheet({ target, current, side, onClose, onPick }: ChangeSessionSheetProps) {
   const { t } = useTranslation("plan");
   const pick = usePickLang();
+  const lang = useLanguage();
   const f = usePlanFormats();
   const open = target !== null;
   const session = target?.session ?? null;
@@ -172,7 +173,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
       sort,
       excludeIds: target?.weekWorkoutIds,
     });
-  }, [session, current, catalogues, family, query, intensity, duration, sort, target?.weekWorkoutIds]);
+  }, [session, current, catalogues, family, query, intensity, duration, sort, target?.weekWorkoutIds, lang]);
 
   const count = result.list.length + (result.easier ? 1 : 0);
 

@@ -121,3 +121,8 @@ export function formatWeekday(date: Date | string): string {
 export function getDateInputLang(): string {
   return getLanguage();
 }
+
+/** A name typed by the runner is the same in every language. */
+export function everyLanguage(field: string, value: string): Record<string, string> {
+  return Object.fromEntries(Object.values(LANGUAGES).map(({ suffix }) => [`${field}${suffix}`, value]));
+}

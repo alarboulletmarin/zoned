@@ -29,7 +29,7 @@ import { computeWeekStats } from "@/lib/weekStats";
 import { duplicatePlan, savePlan } from "@/lib/planStorage";
 import { parseImportedPlanJson } from "@/lib/planSchema";
 import { sharedWeekUrl } from "@/lib/weekShare";
-import { usePickLang, useLanguage } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage, everyLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan, WeekCategory } from "@/types/plan";
 import { WEEK_CATEGORIES } from "@/types/plan";
@@ -254,6 +254,7 @@ export function WeeksListPage() {
       ...week,
       name,
       nameEn: name,
+      ...everyLanguage("name", name),
       config: { ...week.config, planName: name },
     });
     if (!saved.ok) {

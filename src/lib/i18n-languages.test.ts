@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
-import { extraLanguages } from "./i18n-utils";
+import { extraLanguages, everyLanguage } from "./i18n-utils";
 import { normalizeStoredPlan, parseImportedPlanJson } from "./planSchema";
 import { getPlan, importPlan, savePlan } from "./planStorage";
 import { sessionText } from "./sessionText";
@@ -88,4 +88,8 @@ describe("additional registered languages", () => {
       expect(sessionText(workout, { lang })[0].sentences).toEqual([{ text: "Easy." }]);
     });
   });
+});
+
+test("a typed name replaces every registered language", () => {
+  expect(everyLanguage("name", "Mon plan")).toMatchObject({ name: "Mon plan", nameEn: "Mon plan" });
 });

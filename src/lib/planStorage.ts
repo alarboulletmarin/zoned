@@ -1,5 +1,4 @@
-import { copyLanguages } from "@/lib/i18n-utils";
-import { LANGUAGES } from "@/i18n/languages";
+import { copyLanguages, everyLanguage } from "@/lib/i18n-utils";
 import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange } from "@/types/plan";
 import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
 import { getWorkoutById } from "@/data/workouts";
@@ -120,11 +119,7 @@ export function duplicatePlan(id: string, newName?: string): string | null {
   clone.config.createdAt = new Date().toISOString();
   clone._lastUndoableChange = undefined;
   if (newName) {
-    clone.name = newName;
-    clone.nameEn = newName;
-    for (const { suffix } of Object.values(LANGUAGES)) {
-      (clone as unknown as Record<string, unknown>)[`name${suffix}`] = newName;
-    }
+    Object.assign(clone, everyLanguage("name", newName));
     if (clone.config.planName) clone.config.planName = newName;
   }
   for (const week of clone.weeks) {

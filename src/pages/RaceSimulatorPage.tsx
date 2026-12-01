@@ -168,7 +168,7 @@ export function RaceSimulatorPage() {
       : null;
 
   const input = race ? raceInput : otherInput;
-  const plan = useMemo(() => (input ? generateRacePlan(input) : null), [input]);
+  const plan = useMemo(() => (input ? generateRacePlan(input) : null), [input, lang]);
   const isTrail = race?.isTrail ?? false;
   const strategy = input?.strategy ?? "even";
 

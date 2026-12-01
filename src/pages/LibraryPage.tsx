@@ -234,7 +234,8 @@ export function LibraryPage() {
 
   const filteredWorkouts = useMemo(
     () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort),
-    [allWorkouts, deferredFilters, filterCtx, sort],
+    // Overlays translate the sessions in place: search again after a switch.
+    [allWorkouts, deferredFilters, filterCtx, sort, lang],
   );
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 

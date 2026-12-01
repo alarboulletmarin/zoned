@@ -99,7 +99,7 @@ import {
 } from "@/lib/todayComposition";
 import { isoDateOnly } from "@/lib/planDates";
 import { buildScanSchedule } from "@/lib/scanSchedule";
-import { usePickLang, useLanguage, getDateLocale, formatDecimal } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getPeakZone, isStrengthWorkout } from "@/types";
 import { WEEK_CATEGORIES, type WeekCategory } from "@/types/plan";
@@ -664,8 +664,7 @@ export function WeekViewPage() {
       const fresh = getPlan(plan.id);
       if (!fresh) return;
       fresh.config.planName = value;
-      fresh.name = value;
-      fresh.nameEn = value;
+      Object.assign(fresh, everyLanguage("name", value));
       if (!persist(fresh)) return;
       reload();
     },
