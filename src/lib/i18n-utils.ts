@@ -44,9 +44,6 @@ export function pickField(
     const suffix = registry[code]?.suffix;
     if (suffix === undefined) continue;
     const value = record[`${field}${suffix}`] ?? (code === "fr" ? record[`${field}Fr`] : undefined);
-    // A step typed by the runner has an empty English twin: another language
-    // must reach the typed text. French and English keep their nullish rule.
-    if (value === "" && code !== lang && lang !== "fr" && lang !== "en") continue;
     if (value != null) return value;
   }
   return record[`${field}Fr`];

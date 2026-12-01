@@ -20,6 +20,11 @@ export function parseLanguage<R extends LanguageRegistry = typeof LANGUAGES>(raw
   return (isSupported(primary, registry) ? primary : DEFAULT_LANGUAGE) as string & keyof R;
 }
 
+/** Every language but French and English, whose text lives in the data itself. */
+export function isOptional(lang: string): boolean {
+  return lang !== "fr" && lang !== "en";
+}
+
 export function fallbackChain<L extends string>(lang: L): (L | "en" | "fr")[] {
   return lang === "fr" ? ["fr", "en"] : lang === "en" ? ["en", "fr"] : [lang, "en", "fr"];
 }

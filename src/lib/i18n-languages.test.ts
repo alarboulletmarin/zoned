@@ -1,3 +1,4 @@
+import { createDefaultSegment, renameCustomWorkout } from "@/lib/customWorkoutStorage";
 import { describe, expect, test } from "bun:test";
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
 import { extraLanguages, everyLanguage, dropOptionalLanguages, pickField } from "./i18n-utils";
@@ -100,7 +101,23 @@ test("rewritten text loses its optional translations at every depth, not its own
   expect(dropOptionalLanguages(item, { fr: registry.fr, en: registry.en })).toEqual(item);
 });
 
-test("an empty English twin does not hide the typed text in an optional language", () => {
-  expect(pickField({ description: "tape", descriptionEn: "" }, "description", "it", registry)).toBe("tape");
-  expect(pickField({ description: "tape", descriptionEn: "" }, "description", "en", registry)).toBe("");
+test("only null and undefined fall back, an empty text stays empty", () => {
+  for (const lang of ["it", "en"]) expect(pickField({ description: "Texte", descriptionEn: "" }, "description", lang, registry)).toBe("");
+});
+
+test("a step created in an optional language shows what is typed, French and English keep their blank twin", () => {
+  expect(createDefaultSegment("effort", "fr")).toHaveProperty("descriptionEn", "");
+  expect(createDefaultSegment("effort", "en")).toHaveProperty("descriptionEn", "");
+  const step = { ...createDefaultSegment("effort", "it"), description: "Corsa" };
+  expect(pickField(step, "description", "it", registry)).toBe("Corsa");
+});
+
+test("renaming never leaves the name of another language behind", () => {
+  const named = renameCustomWorkout({ name: "", nameEn: "" } as WorkoutTemplate, "Corsa", "it", registry);
+  expect(pickField(named, "name", "it", registry)).toBe("Corsa");
+  const renamed = renameCustomWorkout({ ...named, nameIt: "Corsa" } as WorkoutTemplate, "Renommee", "fr", registry);
+  for (const lang of ["fr", "en", "it"]) expect(pickField(renamed, "name", lang, registry)).toBe("Renommee");
+  // A translation that came with the copy survives a French rename (#67), unchanged rule.
+  const copy = renameCustomWorkout({ name: "A", nameEn: "B", nameIt: "C" } as unknown as WorkoutTemplate, "A2", "fr", registry);
+  expect(copy).toEqual({ name: "A2", nameEn: "B" } as WorkoutTemplate);
 });

@@ -1,4 +1,5 @@
-import type { WorkoutTemplate, WorkoutBlock } from "@/types";
+import type { WorkoutTemplate, WorkoutBlock, WorkoutStepRole, WorkoutStepSegment } from "@/types";
+import { LANGUAGES, isOptional, type LanguageRegistry } from "@/i18n/languages";
 import { normalizeWorkoutStructureSource } from "@/lib/workoutStructure";
 import { triggerDownload } from "@/lib/export/download";
 import { AppFailure } from "@/lib/failure";
@@ -155,4 +156,32 @@ export function importWorkoutsFromJSON(file: File): Promise<number> {
     reader.onerror = () => reject(new Error("Failed to read file"));
     reader.readAsText(file);
   });
+}
+
+/** In an optional language no field edits that language: a blank English twin would hide the typed text. */
+export function createDefaultSegment(role: WorkoutStepRole, lang: string): WorkoutStepSegment {
+  return {
+    kind: "segment",
+    description: "",
+    ...(isOptional(lang) ? {} : { descriptionEn: "" }),
+    durationSec: role === "recovery" ? 60 : 300,
+    zone: role === "recovery" ? "Z1" : "Z2",
+    role,
+  };
+}
+
+/**
+ * The builder is single-language (#67), so it mirrors the name into its English
+ * twin. A workout adapted from the catalogue arrives with a real translation,
+ * though, and mirroring would destroy it on the first keystroke, so mirror only
+ * while the two are already the same, i.e. a workout built from scratch. Typed
+ * in an optional language, the name shows everywhere, that language included.
+ * Optional twins always go: they carry the previous name.
+ */
+export function renameCustomWorkout(
+  workout: WorkoutTemplate, name: string, lang: string, registry: LanguageRegistry = LANGUAGES,
+): WorkoutTemplate {
+  const stale = Object.entries(registry).filter(([code]) => isOptional(code)).map(([, { suffix }]) => `name${suffix}`);
+  const kept = Object.fromEntries(Object.entries(workout).filter(([key]) => !stale.includes(key))) as unknown as WorkoutTemplate;
+  return { ...kept, name, nameEn: isOptional(lang) || workout.nameEn === workout.name ? name : workout.nameEn };
 }
