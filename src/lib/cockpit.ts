@@ -164,6 +164,18 @@ function sourceDay(
   return { ...position, sessions, refs };
 }
 
+function hasSessions(plan: TrainingPlan): boolean {
+  return plan.weeks.some((week) => week.sessions.length > 0);
+}
+
+/** La semaine de la source qui couvre ce jour porte-t-elle au moins une séance ? */
+function weekHasSessions(source: TodaySource, date: Date): boolean {
+  const position = sourcePosition(source, date);
+  if (!position) return false;
+  const week = source.plan.weeks.find((w) => w.weekNumber === position.weekNumber);
+  return (week?.sessions.length ?? 0) > 0;
+}
+
 export function pickTodayFocus(
   plans: readonly TrainingPlan[],
   today: Date = new Date(),
@@ -174,8 +186,15 @@ export function pickTodayFocus(
   const midnight = startOfDay(today);
   const sources = resolveTodaySources(plans, composition, midnight);
   const underWay = sources.filter((s) => sourcePosition(s, midnight) !== null);
+  // Une source en cours qui ne porte aucune séance cette semaine (une semaine
+  // posée encore vide, typiquement) ne retient pas l'écran quand une autre,
+  // qui a des séances, commence plus tard : la semaine d'avant le départ ne
+  // dit alors que repos, et cache le plan qui arrive.
+  const holds =
+    underWay.some((s) => weekHasSessions(s, midnight)) ||
+    !sources.some((s) => s.monday.getTime() > midnight.getTime() && hasSessions(s.plan));
 
-  if (underWay.length > 0) {
+  if (underWay.length > 0 && holds) {
     const primary = primaryOf(underWay)!;
     const ordered = [primary, ...underWay.filter((s) => s !== primary)];
     const rest = sources.filter((s) => !underWay.includes(s));

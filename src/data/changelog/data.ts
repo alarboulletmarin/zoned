@@ -3,6 +3,42 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.3.5",
+    date: "2026-12-02",
+    changes: {
+      fixed: [
+        {
+          text: "Aujourd'hui : une semaine posée sur la semaine en cours, mais encore vide, ne cache plus le plan qui commence la semaine suivante. L'écran d'avant le départ réapparaît.",
+          textEn: "Today: an empty week placed on the current week no longer hides a plan that starts next week. The before-the-start view shows again.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
+    version: "1.3.4",
+    date: "2026-12-02",
+    changes: {
+      added: [
+        {
+          text: "Aujourd'hui, avant le début d'un plan ou d'une semaine : sa première semaine jour par jour, la séance du jour choisi et la route jusqu'à la course.",
+          textEn: "Today, before a plan or a week starts: its first week, day by day, the session of the chosen day and the road to the race.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+      fixed: [
+        {
+          text: "Page de séance, ouverte depuis un plan : échauffement, corps de séance et retour au calme font la durée annoncée par le plan. Le profil d'Aujourd'hui, la vue d'édition du plan, les exports montre et le PDF du plan suivent la même règle.",
+          textEn: "Session page, opened from a plan: the warm-up, the main set and the cool-down add up to the duration the plan announces. Today's profile, the edit view of the plan, the watch exports and the plan PDF follow the same rule.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
     version: "1.3.3",
     date: "2026-12-01",
     changes: {
