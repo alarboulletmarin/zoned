@@ -192,6 +192,32 @@ describe("pickTodayFocus", () => {
     expect(upcomingWeek(pickTodayFocus([], MONDAY), MONDAY)).toBeNull();
   });
 
+  test("une semaine posée vide, en cours, ne cache pas le plan qui commence lundi", () => {
+    const vide = plan({
+      id: "vide",
+      startDate: "2026-09-07",
+      totalWeeks: 1,
+      isSingleWeek: true,
+      weeks: [week(1, [])],
+    });
+    const futur = plan({ id: "futur", startDate: "2026-09-14", weeks: [week(1, [session(1, "S1")])] });
+    const composition = placeWeek(EMPTY_COMPOSITION, "vide", MONDAY);
+    const focus = pickTodayFocus([vide, futur], WEDNESDAY, composition);
+    expect([focus.state, focus.plan?.id, focus.daysUntilStart]).toEqual(["upcoming", "futur", 5]);
+    expect(upcomingWeek(focus, WEDNESDAY)?.daysToFirst).toBe(6);
+  });
+
+  test("une source en cours qui a des séances cette semaine garde l'écran", () => {
+    const now = plan({ id: "encours", startDate: "2026-09-07", totalWeeks: 1, weeks: [week(1, [session(0, "S1")])] });
+    const futur = plan({ id: "futur", startDate: "2026-09-14" });
+    expect(pickTodayFocus([now, futur], WEDNESDAY).state).toBe("rest");
+  });
+
+  test("une semaine en cours sans séance, sans rien à venir : le repos, comme avant", () => {
+    const now = plan({ id: "encours", startDate: "2026-09-07", totalWeeks: 2, weeks: [week(2, [session(0, "S1")])] });
+    expect(pickTodayFocus([now], WEDNESDAY).state).toBe("rest");
+  });
+
   test("une course passée ne se compte plus", () => {
     const base = { id: "c", startDate: "2026-09-14", totalWeeks: 1, weeks: [week(1, [session(0, "S1")])] };
     const raced = (raceDate: string) => {
