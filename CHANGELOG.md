@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-02
+
 ### Added
 
 - Today, before a plan or a week starts: its first week, day by day, the session of the chosen day and the road to the race.
