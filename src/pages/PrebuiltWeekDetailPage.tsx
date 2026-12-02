@@ -19,6 +19,7 @@ import { triggerStorageWarning } from "@/components/domain/StorageWarning";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 import { useWorkouts } from "@/hooks";
 import { useStrengthWorkouts } from "@/hooks/useStrengthWorkouts";
 import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
@@ -46,6 +47,7 @@ export function PrebuiltWeekDetailPage() {
   const placeOn = (location.state as { placeOn?: string } | null)?.placeOn;
   const { t } = useTranslation(["library", "common"]);
   const pick = usePickLang();
+  const localize = useLocalize();
   const pickLocale = usePickLocale();
 
   const week = slug ? getPrebuiltWeekBySlug(slug) : undefined;
@@ -95,9 +97,10 @@ export function PrebuiltWeekDetailPage() {
     );
   }
 
-  const name = pick(week, "name");
-  const description = pick(week, "description");
-  const whyItWorks = pick(week, "whyItWorks");
+  const title = localize.text(week, "name", { badge: true });
+  const lede = localize.text(week, "description");
+  const name = title.value;
+  const description = lede.value;
   const provenance = week.provenance ? pick(week, "provenance") : null;
   const difficultyKey = DIFFICULTY_KEYS[week.difficulty];
 
@@ -160,10 +163,12 @@ export function PrebuiltWeekDetailPage() {
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
               <span className="zn-kicker">{kicker}</span>
-              <h1 className="zn-display" data-level="2">
-                {name}
-              </h1>
-              <p className="zn-body zn-body--lead zn-pw__lede">{description}</p>
+              <FallbackRow mark={title.mark} below>
+                <h1 className="zn-display" data-level="2" lang={title.lang}>
+                  {name}
+                </h1>
+              </FallbackRow>
+              <p className="zn-body zn-body--lead zn-pw__lede"><LocalText of={week} field="description" /></p>
             </div>
 
             {/* The one call. Below 900px the dock carries it instead, so only
@@ -205,8 +210,8 @@ export function PrebuiltWeekDetailPage() {
             <h2 id="pw-why" className="zn-title" data-level="3">
               {t("weekly.prebuilt.whyTitle")}
             </h2>
-            <p className="zn-body">{whyItWorks}</p>
-            {provenance && <span className="zn-source">{provenance}</span>}
+            <p className="zn-body"><LocalText of={week} field="whyItWorks" /></p>
+            {provenance && <span className="zn-source"><LocalText of={week} field="provenance" /></span>}
           </div>
         </section>
 
@@ -227,6 +232,7 @@ export function PrebuiltWeekDetailPage() {
                   : session.workoutId;
                 const sessionLabel = SESSION_TYPE_LABELS[session.sessionType];
                 const why = pick(session, "why");
+                const whyText = localize.text(session, "why");
 
                 return (
                   <div key={idx} className="zn-pw__sess">
@@ -236,7 +242,7 @@ export function PrebuiltWeekDetailPage() {
 
                     <div className="zn-pw__sess-main">
                       <span className="zn-pw__sess-name">{workoutName}</span>
-                      {why && <p className="zn-pw__sess-why">{why}</p>}
+                      {why && <p className="zn-pw__sess-why" lang={whyText.lang}>{why}{whyText.mark}</p>}
                     </div>
 
                     <span className="zn-mono zn-pw__sess-marks">

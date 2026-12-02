@@ -18,6 +18,7 @@ import { warmupSections, warmupRoutines } from "@/data/guides/warmup";
 import Stretching from "@/assets/doodles/stretching.svg?react";
 import type { ContentBlock, Exercise, WarmupRoutine } from "@/data/guides/warmup";
 import { pickLang } from "@/lib/i18n-utils";
+import { useLocalize, LocalText } from "@/components/domain/translate";
 
 const SECTION_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Zap,
@@ -54,8 +55,6 @@ function ExerciseItem({
   exercise: Exercise;
   index: number;
 }) {
-  const name = pickLang(exercise, "name");
-  const description = pickLang(exercise, "description");
 
   return (
     <li className="zn-guide__exercise">
@@ -68,7 +67,7 @@ function ExerciseItem({
           className="zn-cluster"
           style={{ "--gap": "var(--sp-5)" } as CSSProperties}
         >
-          <span className="zn-guide__exname">{name}</span>
+          <span className="zn-guide__exname"><LocalText of={exercise} field="name" /></span>
           {exercise.durationSeconds && (
             <Badge variant="outline">
               {formatDuration(exercise.durationSeconds)}
@@ -83,7 +82,7 @@ function ExerciseItem({
             <Badge variant="outline">x{exercise.sets}</Badge>
           )}
         </div>
-        <p className="zn-body zn-body--sm zn-muted">{description}</p>
+        <p className="zn-body zn-body--sm zn-muted"><LocalText of={exercise} field="description" /></p>
       </div>
     </li>
   );
@@ -91,6 +90,7 @@ function ExerciseItem({
 
 export function WarmupGuidePage() {
   const { t } = useTranslation("guides");
+  const localize = useLocalize();
 
   const [selectedRoutine, setSelectedRoutine] = useState<string | null>(null);
 
@@ -103,7 +103,8 @@ export function WarmupGuidePage() {
    * label saying which kind it is.
    */
   function renderBlock(block: ContentBlock, blockIdx: number) {
-    const text = pickLang(block, "text");
+    const local = localize.text(block, "text");
+    const text = local.value;
 
     switch (block.type) {
       case "paragraph":
@@ -113,16 +114,18 @@ export function WarmupGuidePage() {
             as="p"
             className="zn-prose__p"
             text={text ?? ""}
+            lang={local.lang}
+            after={local.mark}
           />
         );
 
       case "list":
         return (
           <figure key={blockIdx} className="zn-prose__figure">
-            {text && <figcaption>{text}</figcaption>}
+            {text && <figcaption lang={local.lang}>{text}{local.mark}</figcaption>}
             <ul className="zn-prose__list">
               {block.items?.map((item, i) => (
-                <li key={i}>{pickLang(item, "text")}</li>
+                <li key={i}><LocalText of={item} field="text" /></li>
               ))}
             </ul>
           </figure>
@@ -131,7 +134,7 @@ export function WarmupGuidePage() {
       case "exercise":
         return (
           <figure key={blockIdx} className="zn-prose__figure">
-            {text && <figcaption>{text}</figcaption>}
+            {text && <figcaption lang={local.lang}>{text}{local.mark}</figcaption>}
             <ul
               className="zn-stack"
               style={
@@ -161,6 +164,8 @@ export function WarmupGuidePage() {
               as="p"
               className="zn-prose__callout-text"
               text={text ?? ""}
+            lang={local.lang}
+            after={local.mark}
             />
           </aside>
         );

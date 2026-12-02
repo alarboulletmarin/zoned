@@ -33,20 +33,29 @@ export function extraLanguages(obj: object | null | undefined, field: string, re
   });
 }
 
-/** The registry parameter lets callers exercise optional language data independently. */
-export function pickField(
+/** The value and the language it was found in; `from` is undefined when nothing was. */
+export function pickFieldFrom(
   obj: object | null | undefined, field: string, lang: string,
   registry: LanguageRegistry = LANGUAGES,
-): unknown {
-  if (!obj) return undefined;
+): { value: unknown; from: string | undefined } {
+  if (!obj) return { value: undefined, from: undefined };
   const record = obj as Record<string, unknown>;
   for (const code of fallbackChain(lang)) {
     const suffix = registry[code]?.suffix;
     if (suffix === undefined) continue;
     const value = record[`${field}${suffix}`] ?? (code === "fr" ? record[`${field}Fr`] : undefined);
-    if (value != null) return value;
+    if (value != null) return { value, from: code };
   }
-  return record[`${field}Fr`];
+  const value = record[`${field}Fr`];
+  return { value, from: value == null ? undefined : "fr" };
+}
+
+/** The registry parameter lets callers exercise optional language data independently. */
+export function pickField(
+  obj: object | null | undefined, field: string, lang: string,
+  registry: LanguageRegistry = LANGUAGES,
+): unknown {
+  return pickFieldFrom(obj, field, lang, registry).value;
 }
 
 export function pickLang<T extends object, K extends string>(obj: T | null | undefined, field: K, fallback = ""): string {
@@ -74,12 +83,16 @@ export function usePickLangArray() {
 
 type LocaleText = { fr: string; en: string } & Partial<Record<SupportedLanguage, string>>;
 
-export function pickLocaleValue(obj: Partial<Record<string, string>> | null | undefined, lang: string, fallback = ""): string {
+export function pickLocaleFrom(obj: Partial<Record<string, string>> | null | undefined, lang: string): { value: string | undefined; from: string | undefined } {
   for (const code of fallbackChain(lang)) {
     const value = obj?.[code];
-    if (value != null) return value;
+    if (value != null) return { value, from: code };
   }
-  return fallback;
+  return { value: undefined, from: undefined };
+}
+
+export function pickLocaleValue(obj: Partial<Record<string, string>> | null | undefined, lang: string, fallback = ""): string {
+  return pickLocaleFrom(obj, lang).value ?? fallback;
 }
 
 export function pickLocale(obj: LocaleText | null | undefined, fallback = ""): string {

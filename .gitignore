@@ -85,3 +85,6 @@ design_handoff/
 
 # Planches de relecture des doodles (scripts/doodles/run-sheet.mjs)
 .doodles-vu
+
+# Written by report:i18n --write at build: what each optional language lacks
+public/i18n/missing/

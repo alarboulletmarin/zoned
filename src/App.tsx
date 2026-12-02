@@ -8,7 +8,9 @@ import {
   useNavigate,
   useNavigationType,
 } from "react-router-dom";
-import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { fallbackStore } from "@/components/domain/translate/store";
+import { FallbackNotice } from "@/components/domain/translate/FallbackNotice";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "sonner";
 import { toast } from "@/components/ui/toast";
@@ -121,6 +123,26 @@ const LazyCommandPalette = lazy(() =>
 function NavigateKeepingQuery({ to }: { to: string }) {
   const { search, hash } = useLocation();
   return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
+// The translation panel only exists for a reader of a partly translated
+// language who pressed Translate: its chunk loads on that first press.
+const LazyTranslatePanel = lazy(() =>
+  import("@/components/domain/translate/TranslatePanel").then(m => ({ default: m.TranslatePanel }))
+);
+
+function DeferredTranslatePanel() {
+  const { open } = useSyncExternalStore(fallbackStore.subscribe, fallbackStore.get, fallbackStore.getServer);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+  if (!mounted) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyTranslatePanel />
+    </Suspense>
+  );
 }
 
 function DeferredCommandPalette() {
@@ -351,6 +373,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
                 >
                 <main id="main-content" className="zn-main">
                   <div className="zn-page">
+                    <FallbackNotice />
                     <ErrorBoundary>
                         <Routes>
                           <Route path="/" element={<RootPage />} />
@@ -435,6 +458,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
               </div>
             </div>
             <DeferredCommandPalette />
+            <DeferredTranslatePanel />
           </CommandPaletteProvider>
           </GlossaryMatcherProvider>
           <StorageWarning />

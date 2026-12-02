@@ -6,6 +6,7 @@ import { changelogVersions } from "@/data/changelog";
 import type { ChangeType, ChangelogItem } from "@/data/changelog";
 import { useWhatsNew } from "@/hooks/useWhatsNew";
 import { usePickLang } from "@/lib/i18n-utils";
+import { LocalText } from "@/components/domain/translate";
 
 /** How many releases the page opens with. The rest is one click away. */
 const VISIBLE_RELEASES = 5;
@@ -121,7 +122,7 @@ export function ChangelogPage() {
                             </span>
                           ) : null}
                           <span className="zn-body zn-body--sm zn-muted">
-                            {pickLang(item, "text")}
+                            <LocalText of={item} field="text" />
                           </span>
                         </li>
                       ))}

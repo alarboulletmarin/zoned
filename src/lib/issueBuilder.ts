@@ -26,7 +26,7 @@ export interface IssueSubmission {
 // Constants
 // ---------------------------------------------------------------------------
 
-const GITHUB_REPO_URL = "https://github.com/alarboulletmarin/zoned";
+export const GITHUB_REPO_URL = "https://github.com/alarboulletmarin/zoned";
 const MAX_URL_LENGTH = 2000;
 
 // ---------------------------------------------------------------------------
@@ -193,7 +193,7 @@ export function buildFullWorkoutMarkdown(
  * the caller to fall back to clipboard.
  */
 export function buildGithubIssueUrl(
-  template: "workout_idea" | "workout_detailed",
+  template: "workout_idea" | "workout_detailed" | "translation",
   title: string,
   body: string,
 ): string | null {

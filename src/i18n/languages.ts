@@ -7,7 +7,8 @@ export const LANGUAGES = {
 } as const;
 
 export type SupportedLanguage = keyof typeof LANGUAGES;
-export type LanguageRegistry = Readonly<Record<string, { readonly suffix: string; readonly dateLocale: string; readonly decimalComma: boolean }>>;
+/** `translators`: GitHub logins thanked on /contribute, for an optional language. */
+export type LanguageRegistry = Readonly<Record<string, { readonly suffix: string; readonly dateLocale: string; readonly decimalComma: boolean; readonly label?: string; readonly translators?: readonly string[] }>>;
 export const DEFAULT_LANGUAGE = "fr";
 export const LANGUAGE_CODES = Object.keys(LANGUAGES) as SupportedLanguage[];
 

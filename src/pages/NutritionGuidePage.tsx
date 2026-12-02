@@ -23,13 +23,13 @@ import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { SEOHead } from "@/components/seo";
 import { StatBlock } from "@/components/domain/StatBlock";
-import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import {
   nutritionSections,
   calculateFueling,
 } from "@/data/guides/nutrition";
 import type { NutritionBlock } from "@/data/guides/nutrition";
 import { pickLang, useLanguage } from "@/lib/i18n-utils";
+import { LocalText } from "@/components/domain/translate";
 import { StepChrono, StepField } from "@/components/calc";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { useSettings } from "@/hooks/useSettings";
@@ -83,19 +83,14 @@ function renderBlock(
   switch (block.type) {
     case "paragraph":
       return (
-        <GlossaryLinkedText
-          key={index}
-          as="p"
-          className="zn-prose__p"
-          text={pickLang(block, "text")}
-        />
+        <LocalText key={index} of={block} field="text" glossary={{ as: "p", className: "zn-prose__p" }} />
       );
 
     case "list":
       return (
         <ul key={index} className="zn-prose__list">
           {block.items?.map((item, i) => (
-            <li key={i}>{pickLang(item, "text")}</li>
+            <li key={i}><LocalText of={item} field="text" /></li>
           ))}
         </ul>
       );
@@ -107,7 +102,7 @@ function renderBlock(
           <span className="zn-kicker zn-prose__callout-label">
             {calloutLabel(block.type)}
           </span>
-          <p className="zn-prose__callout-text">{pickLang(block, "text")}</p>
+          <p className="zn-prose__callout-text"><LocalText of={block} field="text" /></p>
         </aside>
       );
 
@@ -118,8 +113,8 @@ function renderBlock(
             <tbody>
               {block.rows?.map((row, i) => (
                 <tr key={i}>
-                  <td>{pickLang(row, "label")}</td>
-                  <td>{pickLang(row, "value")}</td>
+                  <td><LocalText of={row} field="label" /></td>
+                  <td><LocalText of={row} field="value" /></td>
                 </tr>
               ))}
             </tbody>
@@ -330,7 +325,7 @@ function FuelingCalculator() {
                           {formatTimeMin(cp.timeMin, t("nutrition.timeStart"))}
                         </span>
                         <span className="zn-body zn-body--sm zn-muted">
-                          {pickLang(cp, "action")}
+                          <LocalText of={cp} field="action" />
                         </span>
                       </div>
                     </li>
@@ -350,7 +345,7 @@ function FuelingCalculator() {
                 <ul className="zn-prose__list zn-measure">
                   {result.tips.map((tip, i) => (
                     <li key={i} className="zn-body zn-body--sm zn-muted">
-                      {pickLang(tip, "text")}
+                      <LocalText of={tip} field="text" />
                     </li>
                   ))}
                 </ul>

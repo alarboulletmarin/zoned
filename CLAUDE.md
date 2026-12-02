@@ -95,6 +95,14 @@ Layout:
   5. `bun run report:i18n --write` measures its coverage (share of the French words,
      overall and per area) into `src/i18n/coverage.json`; `build` reruns it. The
      language menu and settings show those figures once a third language exists.
+     The same run writes what each language lacks into `public/i18n/missing/<code>/<area>.json`
+     (gitignored, not precached), linked from `/contribute?mode=translation`.
+  6. Credit its translators with `translators: [<GitHub login>]` in its registry entry.
+
+In an optional language, catalogue text that fell back is marked where it is shown:
+`useLocalize()` (`src/components/domain/translate/`) returns the text, its `lang` and a
+Translate button that opens a panel preparing a GitHub issue. Without a fallback it returns
+nothing extra, so French and English markup stays identical (compare the prerendered HTML).
 
 Discipline model: `Practice` (`road | trail | ultra | triathlon`) sits *above*
 modality (`running | cycling | swimming | strength`), it does not replace it.

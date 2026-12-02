@@ -21,7 +21,8 @@ import { MuscleGroupBadges } from "./MuscleGroupBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { StrengthBlock, StrengthExercise } from "@/types/strength";
 import { getExerciseById } from "@/data/strength";
-import { usePickLang, usePickLangArray } from "@/lib/i18n-utils";
+import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, LocalText } from "@/components/domain/translate";
 
 const STACK_SM = { "--gap": "var(--sp-5)" } as CSSProperties;
 
@@ -153,7 +154,7 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
   const [showFormCues, setShowFormCues] = useState(false);
   const toggleFormCues = useCallback(() => setShowFormCues((prev) => !prev), []);
   const pickLang = usePickLang();
-  const pickLangArray = usePickLangArray();
+  const localize = useLocalize();
 
   const name = exercise
     ? pickLang(exercise, "name")
@@ -163,9 +164,8 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
     ? `${block.reps} ${t("detail.hold")}`
     : block.reps;
 
-  const formCues = exercise
-    ? pickLangArray<string>(exercise, "formCues")
-    : [];
+  const cues = localize.list(exercise, "formCues");
+  const formCues = cues.value;
 
   return (
     <div className="zn-exercise">
@@ -185,7 +185,7 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
           {/* Header row: name + sets x reps */}
           <div className="zn-row zn-row--start">
             <div className="zn-fill">
-              <p className="zn-exercise__name">{name}</p>
+              <p className="zn-exercise__name">{exercise ? <LocalText of={exercise} field="name" /> : name}</p>
               {exercise?.isUnilateral && (
                 <span className="zn-exercise__aside">
                   ({t("detail.perSide")})
@@ -241,7 +241,7 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
       {/* Notes */}
       {block.notes && (
         <p className="zn-exercise__note">
-          {pickLang(block, "notes") || block.notes}
+          <LocalText of={block} field="notes" />
         </p>
       )}
 
@@ -261,9 +261,9 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
             {t("detail.formCues")}
           </button>
           {showFormCues && (
-            <ul className="zn-exercise__cues">
+            <ul className="zn-exercise__cues" lang={cues.lang}>
               {formCues.map((cue, i) => (
-                <li key={i}>{cue}</li>
+                <li key={i}>{cue}{i === formCues.length - 1 && cues.mark}</li>
               ))}
             </ul>
           )}

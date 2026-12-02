@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/icons";
 import { SEOHead } from "@/components/seo";
@@ -76,7 +76,7 @@ const SCIENTIFIC_REFERENCES: Reference[] = [
 
 export function PlanMethodologyPage() {
   const { t } = useTranslation("common");
-  const pick = usePickLang();
+  const localize = useLocalize();
 
   return (
     <>
@@ -142,31 +142,43 @@ export function PlanMethodologyPage() {
             a div with an onClick and no aria-expanded; <details> gives the
             keyboard path and the state for nothing. */}
         <section className="zn-guide__band">
-          {PLAN_PRINCIPLES.map((principle) => (
+          {PLAN_PRINCIPLES.map((principle) => {
+            const title = localize.text(principle, "title");
+            const summary = localize.text(principle, "summary");
+            const details = localize.text(principle, "details");
+            // The title and the summary sit in the <summary>, where a second
+            // button would nest one control in another: their marks open the body.
+            const marks = title.mark || summary.mark || details.mark
+              ? <>{title.mark}{summary.mark}{details.mark}</>
+              : null;
+            return (
             <Section
               key={principle.id}
               id={principle.id}
               collapsible
               as="h3"
-              title={pick(principle, "title")}
+              title={title.lang ? <span lang={title.lang}>{title.value}</span> : title.value}
               description={
-                <GlossaryLinkedText text={pick(principle, "summary")} />
+                <GlossaryLinkedText text={summary.value} lang={summary.lang} />
               }
             >
               <div
                 className="zn-stack zn-measure"
                 style={{ "--gap": "var(--sp-11)" } as CSSProperties}
               >
-                <GlossaryLinkedText
-                  as="p"
-                  className="zn-body zn-body--sm zn-muted"
-                  text={pick(principle, "details")}
-                />
+                <FallbackRow mark={marks}>
+                  <GlossaryLinkedText
+                    as="p"
+                    className="zn-body zn-body--sm zn-muted"
+                    text={details.value}
+                    lang={details.lang}
+                  />
+                </FallbackRow>
 
                 <ul className="zn-prose__list">
                   {principle.rules.map((rule, ruleIndex) => (
                     <li key={ruleIndex} className="zn-body zn-body--sm zn-muted">
-                      {pick(rule, "text")}
+                      <LocalText of={rule} field="text" />
                     </li>
                   ))}
                 </ul>
@@ -210,7 +222,8 @@ export function PlanMethodologyPage() {
                 )}
               </div>
             </Section>
-          ))}
+            );
+          })}
         </section>
 
         {/* 4, the papers the seven principles are built on */}

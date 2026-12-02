@@ -16,6 +16,7 @@ import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { ReadingProgress } from "@/components/domain/ReadingProgress";
 import { TableOfContents } from "@/components/domain/TableOfContents";
 import { usePickLang, getLanguage } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 
 /** The four kinds of pulled-out block an article can carry. */
@@ -339,6 +340,7 @@ export function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation(["content", "common"]);
   const pick = usePickLang();
+  const localize = useLocalize();
 
   const { article, isLoading, error } = useArticle(slug);
   const { prev, next } = useAdjacentArticles(slug);
@@ -380,9 +382,12 @@ export function ArticlePage() {
     return <Navigate to="/learn" replace />;
   }
 
-  const content = pick(article, "content");
-  const title = pick(article, "title");
-  const description = pick(article, "description");
+  const body = localize.text(article, "content", { kind: "article", badge: true });
+  const heading = localize.text(article, "title", { badge: true });
+  const lede = localize.text(article, "description");
+  const content = body.value;
+  const title = heading.value;
+  const description = lede.value;
   const truncatedDescription = description.length > 155 ? description.slice(0, 152) + "..." : description;
 
   // Build an ISO datetime from the article's YYYY-MM-DD metadata. We avoid
@@ -599,12 +604,14 @@ export function ArticlePage() {
             </span>
           </div>
 
-          <h1 className="zn-display zn-article__title" data-level="2">
-            {title}
-          </h1>
+          <FallbackRow mark={heading.mark} below>
+            <h1 className="zn-display zn-article__title" data-level="2" lang={heading.lang}>
+              {title}
+            </h1>
+          </FallbackRow>
 
           <p className="zn-body zn-body--lead zn-article__lede">
-            <GlossaryLinkedText text={description} />
+            <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
           </p>
         </section>
 
@@ -633,7 +640,8 @@ export function ArticlePage() {
             <TableOfContents content={content} />
           </aside>
 
-          <article className="zn-prose zn-measure">
+          <article className="zn-prose zn-measure" lang={body.lang}>
+            {body.mark && <div className="zn-fallback-row__mark zn-fallback-row__mark--lead">{body.mark}</div>}
             {renderMarkdown(content, calloutLabels)}
           </article>
         </div>

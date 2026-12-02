@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { ArticleMeta } from "@/data/articles";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
+import { useFallbackLang } from "@/components/domain/translate";
 import { localeTo } from "@/lib/seo/locale-to";
 
 interface ArticleCardProps {
@@ -23,6 +24,7 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
   const { t } = useTranslation(["content", "common"]);
   const pick = usePickLang();
   const lang = useLanguage();
+  const fallbackLang = useFallbackLang();
 
   return (
     <Link to={localeTo(`/learn/${article.slug}`, lang)} className={cn("zn-ecard", className)}>
@@ -30,10 +32,10 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
         {t(`content:learn.categories.${article.category}`)}
       </Badge>
 
-      <h3 className="zn-ecard__title">{pick(article, "title")}</h3>
+      <h3 className="zn-ecard__title" lang={fallbackLang(article, "title")}>{pick(article, "title")}</h3>
 
       <p className="zn-ecard__desc">
-        <GlossaryLinkedText text={pick(article, "description")} />
+        <GlossaryLinkedText text={pick(article, "description")} lang={fallbackLang(article, "description")} />
       </p>
 
       <div className="zn-ecard__meta">

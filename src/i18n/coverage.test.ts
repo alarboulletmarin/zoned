@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, percent, sourceHash, translatableFields, words } from "./coverage";
+import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, percent, sourceHash, translatableFields, words, missingFields, missingInterface } from "./coverage";
 import { formatCoverage, languageCoverage } from "./languages";
 import { createOverlayStore } from "./overlay";
 import { LANGUAGES } from "./languages";
@@ -66,4 +66,16 @@ test("French and English are complete, an unmeasured language has no figure, per
   expect(formatCoverage(87, "en")).toBe("87%");
   expect(formatCoverage(99.9, "en")).toBe("99%");
   expect(plain(formatCoverage(0, "fr"))).toBe("0 %");
+});
+
+test("missing fields and interface keys list what a translator still has to write", () => {
+  const item = { id: "a", name: "Nom", nameEn: "Name", tips: ["Un"], tipsEn: ["One"], step: { text: "Texte", textEn: "Text" } };
+  expect(missingFields([{ items: [item], key: "id" }], { a: { name: "Nome" } })).toEqual({
+    a: { "step.text": { fr: "Texte", en: "Text" }, tips: { fr: ["Un"], en: ["One"] } },
+  });
+  expect(missingFields([{ items: [item], key: "id" }], { a: { name: "Nome", tips: ["Uno"], "step.text": "Testo" } })).toEqual({});
+  const fr = { title: "Titre", count_one: "{{count}} séance", count_other: "{{count}} séances", nested: { hint: "Aide" } };
+  const en = { title: "Title", count_one: "{{count}} session", count_other: "{{count}} sessions", nested: { hint: "Help" } };
+  expect(missingInterface(fr, en, { title: "Titolo", count_other: "{{count}} sedute" })).toEqual({ "nested.hint": { fr: "Aide", en: "Help" } });
+  expect(Object.keys(missingInterface(fr, en, undefined))).toEqual(["title", "count_one", "count_other", "nested.hint"]);
 });

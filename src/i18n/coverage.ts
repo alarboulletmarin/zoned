@@ -121,6 +121,40 @@ export function percent({ total, translated }: { total: number; translated: numb
   return total ? Math.floor((100 * translated) / total) : 100;
 }
 
+type Pair = { fr: Text; en: Text };
+
+/** What the overlay still lacks, by item and path, with the French source and
+ *  the English shown in its place: the file a translator downloads. */
+export function missingFields(collections: Collection[], overlay: Overlay = {}): Record<string, Record<string, Pair>> {
+  const missing: Record<string, Record<string, Pair>> = {};
+  for (const [id, item] of itemsById(collections)) {
+    for (const { path, fr, en } of translatableFields(item)) {
+      if (!isText(overlay[id]?.[path])) (missing[id] ??= {})[path] = { fr, en };
+    }
+  }
+  return missing;
+}
+
+/** Interface strings the language lacks, by dotted key, same plural rule as interfaceWords. */
+export function missingInterface(fr: unknown, en: unknown, other: unknown): Record<string, Pair> {
+  const missing: Record<string, Pair> = {};
+  const has = (value: unknown) => typeof value === "string" && value.trim() !== "";
+  (function visit(source: unknown, english: unknown, target: unknown, prefix: string) {
+    if (!source || typeof source !== "object") return;
+    const theirs = target && typeof target === "object" ? (target as Record<string, unknown>) : {};
+    const eng = english && typeof english === "object" ? (english as Record<string, unknown>) : {};
+    for (const [key, child] of Object.entries(source)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (typeof child !== "string") { visit(child, eng[key], theirs[key], path); continue; }
+      const base = key.replace(PLURAL, "");
+      const done = base === key ? has(theirs[key])
+        : Object.entries(theirs).some(([theirKey, value]) => theirKey.replace(PLURAL, "") === base && PLURAL.test(theirKey) && has(value));
+      if (!done) missing[path] = { fr: child, en: typeof eng[key] === "string" ? (eng[key] as string) : "" };
+    }
+  })(fr, en, other, "");
+  return missing;
+}
+
 export function collectionCoverage(collections: Collection[], overlay: Overlay = {}) {
   const items = itemsById(collections);
   const template = collectionTemplate(collections);

@@ -25,6 +25,7 @@ import {
   StrengthWorkoutCardCompact,
 } from "./StrengthWorkoutCard";
 import { usePickLang } from "@/lib/i18n-utils";
+import { useFallbackLang } from "@/components/domain/translate";
 
 interface WorkoutCardProps {
   workout: AnyWorkoutTemplate;
@@ -82,6 +83,7 @@ export function WorkoutCardChrome({
 }: WorkoutCardChromeProps) {
   const { t } = useTranslation(["library", "common"]);
   const pick = usePickLang();
+  const fallbackLang = useFallbackLang();
   const dominantZone = getPeakZone(workout);
   const duration = getWorkoutDuration(workout);
   const name = pick(workout, "name");
@@ -113,7 +115,7 @@ export function WorkoutCardChrome({
       {eyebrow && <div className="zn-wcard__eyebrow">{eyebrow}</div>}
 
       <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}>
-        <h3 className="zn-wcard__title zn-fill">{name}</h3>
+        <h3 className="zn-wcard__title zn-fill" lang={fallbackLang(workout, "name")}>{name}</h3>
         {showFavorite && <FavoriteButton workoutId={workout.id} size="sm" />}
       </div>
 
@@ -172,7 +174,7 @@ export function WorkoutCardChrome({
 
       {showPeek && (
         <>
-          {summary && <p className="zn-wcard__summary">{summary}</p>}
+          {summary && <p className="zn-wcard__summary" lang={fallbackLang(workout.mainSetTemplate[0], "description")}>{summary}</p>}
           {hasTrail && <MiniElevationProfile workout={workout} height={28} />}
         </>
       )}
@@ -228,6 +230,7 @@ function RunningWorkoutCardCompact({ workout, className }: { workout: WorkoutTem
   const shareOrigin = useSharedTransition(localeTo(`/workout/${workout.id}`, lang), "wk", workout.id, ".zn-wcard__title");
   const { t } = useTranslation("library");
   const pick = usePickLang();
+  const fallbackLang = useFallbackLang();
   const dominantZone = getPeakZone(workout);
   const duration = getWorkoutDuration(workout);
   const name = pick(workout, "name");
@@ -245,7 +248,7 @@ function RunningWorkoutCardCompact({ workout, className }: { workout: WorkoutTem
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)} data-size="compact">
         <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
-          <h3 className="zn-wcard__title zn-fill">{name}</h3>
+          <h3 className="zn-wcard__title zn-fill" lang={fallbackLang(workout, "name")}>{name}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>
         {blocks.length > 0 && (

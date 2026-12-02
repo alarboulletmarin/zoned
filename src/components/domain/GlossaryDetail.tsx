@@ -1,4 +1,5 @@
 import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 // src/components/domain/GlossaryDetail.tsx
 // Full detail view for a glossary term
 
@@ -22,14 +23,18 @@ const BLOCK_GAP = { "--gap": "var(--sp-6)" } as React.CSSProperties;
 
 export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
   const pickLang = usePickLang();
+  const localize = useLocalize();
   const { t } = useTranslation("glossary");
   const category = useGlossaryCategoryInfo(term.category);
   const { terms: relatedTerms } = useRelatedTerms(term.id);
 
   // Get localized content
-  const displayTerm = (pickLang(term, "term") || term.term);
-  const fullDef = (pickLang(term, "fullDefinition") || term.fullDefinition);
-  const example = (pickLang(term, "example") || term.example);
+  const title = localize.text(term, "term", { badge: true });
+  const definition = localize.text(term, "fullDefinition");
+  const exampleText = localize.text(term, "example");
+  const displayTerm = title.value || term.term;
+  const fullDef = definition.value || term.fullDefinition;
+  const example = exampleText.value || term.example;
   const categoryLabel = (pickLang(category, "label") || category?.label);
 
   return (
@@ -43,16 +48,18 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
           <Badge variant="outline">{categoryLabel}</Badge>
           {term.zone && <ZoneBadge zone={term.zone} size="md" showLabel />}
         </div>
-        <h1 className="zn-title" data-level="1">
-          {term.acronym && <span className="zn-accent">{term.acronym}</span>}
-          {term.acronym && " · "}
-          {displayTerm}
-        </h1>
+        <FallbackRow mark={title.mark} below>
+          <h1 className="zn-title" data-level="1">
+            {term.acronym && <span className="zn-accent">{term.acronym}</span>}
+            {term.acronym && " · "}
+            {title.lang ? <span lang={title.lang}>{displayTerm}</span> : displayTerm}
+          </h1>
+        </FallbackRow>
       </div>
 
       {/* Definition */}
       <p className="zn-body zn-body--lead">
-        <GlossaryLinkedText text={fullDef} />
+        <GlossaryLinkedText text={fullDef} lang={definition.lang} after={definition.mark} />
       </p>
 
       {/* Formula */}
@@ -68,7 +75,7 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
         <div className="zn-gterm__example zn-stack" style={BLOCK_GAP}>
           <span className="zn-kicker zn-kicker--inline">{t("example")}</span>
           <p className="zn-body zn-body--sm">
-            <GlossaryLinkedText text={example} />
+            <GlossaryLinkedText text={example} lang={exampleText.lang} after={exampleText.mark} />
           </p>
         </div>
       )}
