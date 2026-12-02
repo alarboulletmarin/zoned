@@ -27,6 +27,31 @@
     "reclose": "Modifier la clôture",
     "alsoLabel": "Aussi"
   },
+  "upcoming": {
+    "plan": {
+      "tomorrow": "Ton plan commence demain.",
+      "weekday": "Ton plan commence {{day}}.",
+      "date": "Ton plan commence le {{date}}."
+    },
+    "week": {
+      "tomorrow": "Ta semaine commence demain.",
+      "weekday": "Ta semaine commence {{day}}.",
+      "date": "Ta semaine commence le {{date}}."
+    },
+    "first_one": "Première séance demain, {{day}}.",
+    "first_other": "Première séance {{day}}, dans {{count}} jours.",
+    "position": "Semaine {{n}} / {{total}}",
+    "range": "{{from}} au {{to}}",
+    "group": "Les jours de la première semaine",
+    "rest": "Repos",
+    "restLine": "Rien de prévu ce jour-là.",
+    "weeks_one": "{{count}} semaine",
+    "weeks_other": "{{count}} semaines",
+    "race": "Course {{date}} · J-{{days}}",
+    "before": "Courir avant ?",
+    "draw": "Tirer une séance",
+    "log": "Noter une sortie"
+  },
   "empty": {
     "title": "Par quoi tu commences ?",
     "group": "Par quoi commencer",

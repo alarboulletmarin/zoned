@@ -339,6 +339,63 @@ export function planPosition(focus: TodayFocus, today: Date = new Date()): PlanP
   };
 }
 
+/** Ce que le cockpit montre d'une source qui n'a pas encore commencé. */
+export interface UpcomingWeek {
+  /** Les sept jours de la semaine de la première séance, toutes sources suivies. */
+  days: PlanDay[];
+  /** L'index, dans `days`, du premier jour qui porte une séance. */
+  first: number;
+  /** Jours d'ici la première séance : ce que le coureur attend, pas le lundi. */
+  daysToFirst: number;
+  /** 1-indexé dans le primaire, celle de la première séance. */
+  weekNumber: number;
+  /** Les minutes de chaque semaine du plan ; vide pour une semaine seule. */
+  weeks: number[];
+  /** La course, si le plan en vise une qui n'est pas passée. */
+  race: { date: Date; days: number } | null;
+}
+
+/**
+ * La première semaine d'une source à venir. `null` hors de l'état `upcoming`,
+ * et pour un plan sans une seule séance, qui n'a pas de semaine à montrer.
+ */
+export function upcomingWeek(focus: TodayFocus, today: Date): UpcomingWeek | null {
+  const source = focus.sources[0];
+  if (focus.state !== "upcoming" || !source) return null;
+  const { plan, monday, isWeek } = source;
+  const midnight = startOfDay(today);
+
+  const opening = [...plan.weeks]
+    .sort((a, b) => a.weekNumber - b.weekNumber)
+    .find((week) => week.sessions.length > 0);
+  if (!opening) return null;
+
+  const days = Array.from({ length: 7 }, (_, day) =>
+    planDay(focus, getSessionCalendarDate(monday, opening.weekNumber, day)),
+  );
+  const first = days.findIndex((day) => day.sessions.length > 0);
+  if (first < 0) return null;
+  const until = (date: Date) => Math.round((startOfDay(date).getTime() - midnight.getTime()) / DAY_MS);
+
+  let race: UpcomingWeek["race"] = null;
+  if (!isWeek && plan.config.raceDate) {
+    const date = dateFromIso(plan.config.raceDate.split("T")[0]);
+    const left = until(date);
+    if (left >= 0) race = { date, days: left };
+  }
+
+  return {
+    days,
+    first,
+    daysToFirst: until(dateFromIso(days[first].date)),
+    weekNumber: opening.weekNumber,
+    weeks: isWeek
+      ? []
+      : plan.weeks.map((week) => week.sessions.reduce((sum, s) => sum + (s.estimatedDurationMin ?? 0), 0)),
+    race,
+  };
+}
+
 /** Le plan (ou la semaine) dont vient la séance du jour. */
 export function focusPlanHref(focus: TodayFocus): string | null {
   if (!focus.plan) return null;

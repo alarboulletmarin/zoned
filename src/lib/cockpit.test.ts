@@ -28,6 +28,7 @@ import {
   weekConflicts,
   planPosition,
   sessionHref,
+  upcomingWeek,
   weekShortcut,
 } from "./cockpit";
 import { EMPTY_COMPOSITION, placeWeek, setLayerEnabled } from "./todayComposition";
@@ -158,6 +159,48 @@ describe("pickTodayFocus", () => {
     expect(focus.state).toBe("upcoming");
     expect(focus.plan?.id).toBe("futur");
     expect(focus.daysUntilStart).toBe(7);
+  });
+
+  test("un plan à venir montre la semaine de sa première séance, et compte jusqu'à elle", () => {
+    const p = plan({
+      id: "futur",
+      startDate: "2026-09-14",
+      totalWeeks: 2,
+      weeks: [week(1, [session(1, "S1"), session(6, "S2")]), week(2, [session(0, "S3")])],
+    });
+    const up = upcomingWeek(pickTodayFocus([p], MONDAY), MONDAY)!;
+    expect(up.days.map((d) => d.date)).toEqual([14, 15, 16, 17, 18, 19, 20].map((n) => `2026-09-${n}`));
+    expect([up.first, up.daysToFirst, up.weekNumber, up.weeks.length]).toEqual([1, 8, 1, 2]);
+  });
+
+  test("une première semaine vide : la semaine suivante", () => {
+    const p = plan({
+      id: "futur",
+      startDate: "2026-09-14",
+      totalWeeks: 2,
+      weeks: [week(1, []), week(2, [session(0, "S3")])],
+    });
+    const up = upcomingWeek(pickTodayFocus([p], MONDAY), MONDAY)!;
+    expect([up.weekNumber, up.first, up.daysToFirst]).toEqual([2, 0, 14]);
+  });
+
+  test("sans séance, ou plan en cours : rien à montrer", () => {
+    const empty = plan({ id: "vide", startDate: "2026-09-14", totalWeeks: 1, weeks: [week(1, [])] });
+    expect(upcomingWeek(pickTodayFocus([empty], MONDAY), MONDAY)).toBeNull();
+    const now = plan({ id: "encours", startDate: "2026-09-07", totalWeeks: 1, weeks: [week(1, [session(0, "S1")])] });
+    expect(upcomingWeek(pickTodayFocus([now], MONDAY), MONDAY)).toBeNull();
+    expect(upcomingWeek(pickTodayFocus([], MONDAY), MONDAY)).toBeNull();
+  });
+
+  test("une course passée ne se compte plus", () => {
+    const base = { id: "c", startDate: "2026-09-14", totalWeeks: 1, weeks: [week(1, [session(0, "S1")])] };
+    const raced = (raceDate: string) => {
+      const p = plan(base);
+      p.config = { ...p.config, raceDate } as typeof p.config;
+      return upcomingWeek(pickTodayFocus([p], MONDAY), MONDAY)!.race?.days;
+    };
+    expect(raced("2026-09-20")).toBe(13);
+    expect(raced("2026-09-01")).toBeUndefined();
   });
 
   test("un plan en cours passe devant un plan à venir", () => {

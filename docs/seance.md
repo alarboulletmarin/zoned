@@ -41,6 +41,15 @@ elle-même perdue au milieu.
 
 ## Les choix
 
+### La durée du plan, jusque dans les étapes
+
+Ouverte depuis un plan, la page ne montre pas le gabarit mais la séance que le
+plan prescrit (`lib/planSessionWorkout.ts`) : le continu du corps de séance
+prend l'écart de durée, puis l'échauffement et le retour au calme ; une
+répétition n'est jamais raccourcie, c'est leur nombre qui change. Le profil,
+la liste, le texte, le pic, la répartition et les exports lisent cette
+séance-là, et le cockpit, le plan et son PDF aussi.
+
 ### Un seul vermillon par écran
 
 Il est réservé à Ajouter à…, l'action principale. Exporter devient un
