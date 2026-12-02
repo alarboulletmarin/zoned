@@ -74,6 +74,12 @@ de sa première séance, un jour à la fois, et pour un plan le volume de chaque
 semaine jusqu'à la course. Le compte à rebours vise la première séance, pas le
 lundi. Un plan sans une seule séance garde l'ancienne phrase.
 
+Une source en cours ne retient l'écran que si sa semaine porte au moins une
+séance. Une semaine posée encore vide sur la semaine courante laissait le
+cockpit dire repos toute la semaine d'avant le départ, et cachait le plan
+qui commence lundi : elle passe désormais derrière lui. Sans rien à venir, une
+semaine en cours sans séance reste un repos, comme avant.
+
 ### Ce que le cockpit rend (`pickTodayFocus`)
 
 - `sources` : **toutes** les sources suivies, primaire en tête, puis les

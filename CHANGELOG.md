@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Today: an empty week placed on the current week no longer hides a plan that starts next week; the before-the-start view shows again.
+
+## [1.3.4] - 2026-12-02
+
 ### Added
 
 - Today, before a plan or a week starts: its first week, day by day, the session of the chosen day and the road to the race.
