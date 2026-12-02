@@ -91,19 +91,26 @@ export function collectionWords(collections: Collection[], overlay: Overlay = {}
   return { total, translated };
 }
 
-/** French words of the interface strings, and those the language has, by key. */
+const PLURAL = /_(zero|one|two|few|many|other)$/;
+
+/** French words of the interface strings, and those the language has, by key.
+ *  A plural family counts as translated when the language has any of its forms:
+ *  a language without a singular form has no `_one` key to give. */
 export function interfaceWords(fr: unknown, other: unknown) {
   let total = 0;
   let translated = 0;
+  const has = (value: unknown) => typeof value === "string" && value.trim() !== "";
   (function visit(source: unknown, target: unknown) {
-    if (typeof source === "string") {
-      const count = words(source);
+    if (!source || typeof source !== "object") return;
+    const theirs = target && typeof target === "object" ? (target as Record<string, unknown>) : {};
+    for (const [key, child] of Object.entries(source)) {
+      if (typeof child !== "string") { visit(child, theirs[key]); continue; }
+      const count = words(child);
       total += count;
-      if (typeof target === "string" && target.trim()) translated += count;
-    } else if (source && typeof source === "object") {
-      for (const [key, child] of Object.entries(source)) {
-        visit(child, target && typeof target === "object" ? (target as Record<string, unknown>)[key] : undefined);
-      }
+      const base = key.replace(PLURAL, "");
+      const done = base === key ? has(theirs[key])
+        : Object.entries(theirs).some(([theirKey, value]) => theirKey.replace(PLURAL, "") === base && PLURAL.test(theirKey) && has(value));
+      if (done) translated += count;
     }
   })(fr, other);
   return { total, translated };

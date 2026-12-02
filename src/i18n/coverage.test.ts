@@ -45,6 +45,10 @@ test("coverage counts French words, not fields, and only rounds down to 100 when
 
   expect(interfaceWords({ a: "Un deux", b: { c: "Trois" } }, { a: "Uno due", b: { c: "  " } })).toEqual({ total: 3, translated: 2 });
   expect(interfaceWords({ a: "Un deux" }, undefined)).toEqual({ total: 2, translated: 0 });
+  // A language with one plural form (Japanese) translates the whole family with _other alone.
+  const plural = { a_one: "1 séance", a_other: "{{count}} séances" };
+  expect(interfaceWords(plural, { a_other: "{{count}} セッション" })).toEqual({ total: 3, translated: 3 });
+  expect(interfaceWords(plural, { a: "x", b_other: "y" })).toEqual({ total: 3, translated: 0 });
 
   expect(percent({ total: 0, translated: 0 })).toBe(100);
   expect(percent({ total: 3, translated: 0 })).toBe(0);

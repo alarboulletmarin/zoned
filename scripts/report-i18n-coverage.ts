@@ -86,5 +86,7 @@ if (process.argv.includes("--template")) {
   if (process.argv.includes("--write")) {
     writeFileSync(new URL("../src/i18n/coverage.json", import.meta.url), `${JSON.stringify(measured, null, 2)}\n`);
   }
-  process.exitCode = invalid ? 1 : 0;
+  // A French field renamed under a translation must not block a deploy: the
+  // build writes the figures and prints the drift, a plain run fails on it.
+  process.exitCode = invalid && !process.argv.includes("--write") ? 1 : 0;
 }
