@@ -2,6 +2,20 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.3.5",
+    date: "2026-12-02",
+    changes: {
+      fixed: [
+        {
+          text: "Aujourd'hui : une semaine posée sur la semaine en cours, mais encore vide, ne cache plus le plan qui commence la semaine suivante. L'écran d'avant le départ réapparaît.",
+          textEn: "Today: an empty week placed on the current week no longer hides a plan that starts next week. The before-the-start view shows again.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
     version: "1.3.4",
     date: "2026-12-02",
     changes: {

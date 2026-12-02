@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-02
+
+### Fixed
+
+- Today: an empty week placed on the current week no longer hides a plan that starts next week; the before-the-start view shows again.
+
 ## [1.3.4] - 2026-12-02
 
 ### Added
