@@ -70,6 +70,50 @@ export function collectionTemplate(collections: Collection[]): Overlay {
   }));
 }
 
+/** Words of a French source text; tags and {{variables}} are not words. */
+export function words(text: unknown): number {
+  if (Array.isArray(text)) return text.reduce((sum: number, item) => sum + words(item), 0);
+  if (typeof text !== "string") return 0;
+  return text.replace(/<[^>]*>|\{\{[^}]*\}\}/g, " ").split(/\s+/).filter(Boolean).length;
+}
+
+/** French words of the collection, and those the overlay translates. */
+export function collectionWords(collections: Collection[], overlay: Overlay = {}) {
+  let total = 0;
+  let translated = 0;
+  for (const [id, item] of itemsById(collections)) {
+    for (const { path, fr } of translatableFields(item)) {
+      const count = words(fr);
+      total += count;
+      if (isText(overlay[id]?.[path])) translated += count;
+    }
+  }
+  return { total, translated };
+}
+
+/** French words of the interface strings, and those the language has, by key. */
+export function interfaceWords(fr: unknown, other: unknown) {
+  let total = 0;
+  let translated = 0;
+  (function visit(source: unknown, target: unknown) {
+    if (typeof source === "string") {
+      const count = words(source);
+      total += count;
+      if (typeof target === "string" && target.trim()) translated += count;
+    } else if (source && typeof source === "object") {
+      for (const [key, child] of Object.entries(source)) {
+        visit(child, target && typeof target === "object" ? (target as Record<string, unknown>)[key] : undefined);
+      }
+    }
+  })(fr, other);
+  return { total, translated };
+}
+
+/** Rounded down: 100 only when nothing is missing. An empty source is complete. */
+export function percent({ total, translated }: { total: number; translated: number }): number {
+  return total ? Math.floor((100 * translated) / total) : 100;
+}
+
 export function collectionCoverage(collections: Collection[], overlay: Overlay = {}) {
   const items = itemsById(collections);
   const template = collectionTemplate(collections);

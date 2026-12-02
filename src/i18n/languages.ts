@@ -1,3 +1,5 @@
+import measuredCoverage from "./coverage.json";
+
 /** Shared by the runtime and build scripts: no browser or i18next dependency. */
 export const LANGUAGES = {
   fr: { label: "Français", suffix: "", dateLocale: "fr-FR", hreflang: "fr-FR", ogLocale: "fr_FR", decimalComma: true, required: true },
@@ -18,6 +20,23 @@ export function parseLanguage<R extends LanguageRegistry>(raw: string | null | u
 export function parseLanguage<R extends LanguageRegistry = typeof LANGUAGES>(raw: string | null | undefined, registry?: R): string & keyof R {
   const primary = raw?.toLowerCase().split("-")[0];
   return (isSupported(primary, registry) ? primary : DEFAULT_LANGUAGE) as string & keyof R;
+}
+
+export const COVERAGE_AREAS = ["interface", "sessions", "plans", "glossary", "articles"] as const;
+export type CoverageArea = (typeof COVERAGE_AREAS)[number];
+/** Whole percentages, rounded down, written by `bun run report:i18n --write` at build time. */
+export type Coverage = { overall: number } & Record<CoverageArea, number>;
+const COMPLETE: Coverage = { overall: 100, interface: 100, sessions: 100, plans: 100, glossary: 100, articles: 100 };
+
+/** French is the source and English is required: both are complete by definition.
+ *  An optional language the report has not measured yet has no figure. */
+export function languageCoverage(lang: string): Coverage | undefined {
+  return isOptional(lang) ? (measuredCoverage as Partial<Record<string, Coverage>>)[lang] : COMPLETE;
+}
+
+export function formatCoverage(value: number, lang: string): string {
+  const locale = (LANGUAGES as LanguageRegistry)[lang]?.dateLocale ?? lang;
+  return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(Math.floor(value) / 100);
 }
 
 /** Every language but French and English, whose text lives in the data itself. */

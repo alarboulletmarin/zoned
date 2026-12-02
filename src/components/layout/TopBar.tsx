@@ -1,5 +1,5 @@
-import { LANGUAGE_CODES, LANGUAGES } from "@/i18n/languages";
-import { useEffect, useRef, useState } from "react";
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES, LANGUAGES, formatCoverage, languageCoverage } from "@/i18n/languages";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -20,6 +20,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -163,17 +164,31 @@ export function TopBar() {
                 className="zn-topbar__tool zn-topbar__tool--lang"
               >
                 {currentLang.toUpperCase()}
+                <ChevronDown className="zn-topbar__lang-chevron" aria-hidden />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" className="zn-lang-menu">
+              <DropdownMenuLabel>{t("language.title")}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={currentLang} onValueChange={(code) => {
                 if (isSupported(code)) void changeLanguage(code);
               }}>
-                {supportedLanguages.map(({ code, label }) => (
-                  <DropdownMenuRadioItem key={code} value={code}>
-                    <span lang={code}>{label}</span>
-                  </DropdownMenuRadioItem>
-                ))}
+                {supportedLanguages.map(({ code, label }) => {
+                  const coverage = languageCoverage(code)?.overall;
+                  return (
+                    <DropdownMenuRadioItem key={code} value={code} className="zn-lang-menu__item">
+                      <span className="zn-lang-menu__name" lang={code}>{label}</span>
+                      {coverage !== undefined && (
+                        <>
+                          <span className="zn-lang-menu__pct">{formatCoverage(coverage, currentLang)}</span>
+                          <span className="zn-lang-menu__caption">
+                            {t(code === DEFAULT_LANGUAGE ? "language.source" : coverage >= 100 ? "language.complete" : "language.partial")}
+                          </span>
+                          <span className="zn-lang-menu__bar" aria-hidden style={{ "--coverage": `${coverage}%` } as CSSProperties} />
+                        </>
+                      )}
+                    </DropdownMenuRadioItem>
+                  );
+                })}
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>

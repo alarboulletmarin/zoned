@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { collectionCoverage, collectionTemplate, sourceHash, translatableFields } from "./coverage";
+import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, percent, sourceHash, translatableFields, words } from "./coverage";
+import { formatCoverage, languageCoverage } from "./languages";
 import { createOverlayStore } from "./overlay";
 import { LANGUAGES } from "./languages";
 
@@ -26,4 +27,39 @@ test("a fake language applies templates without making the source stale", async 
   expect((data[0].steps[0] as unknown as Record<string, string>).descriptionXx).toBe("Run");
   data[0].steps[0].description += "!";
   expect(collectionCoverage([{ items: data, key: "id" }], template).stale).toEqual(["one"]);
+});
+
+test("coverage counts French words, not fields, and only rounds down to 100 when complete", () => {
+  expect(words("Footing  facile\nen aisance")).toBe(4);
+  expect(words("<strong>{{count}}</strong> séances")).toBe(1);
+  expect(words(["un deux", "trois"])).toBe(3);
+  expect(words("")).toBe(0);
+  expect(words(undefined)).toBe(0);
+
+  const items = [{ id: "a", name: "Un deux trois", nameEn: "One two three", tip: "Quatre", tipEn: "Four" }];
+  const collection = [{ items, key: "id" }];
+  expect(collectionWords(collection)).toEqual({ total: 4, translated: 0 });
+  expect(collectionWords(collection, { a: { name: "Uno due tre" } })).toEqual({ total: 4, translated: 3 });
+  // A field the overlay does not carry, or carries as something other than text, is missing.
+  expect(collectionWords(collection, { a: { tip: 4 } })).toEqual({ total: 4, translated: 0 });
+
+  expect(interfaceWords({ a: "Un deux", b: { c: "Trois" } }, { a: "Uno due", b: { c: "  " } })).toEqual({ total: 3, translated: 2 });
+  expect(interfaceWords({ a: "Un deux" }, undefined)).toEqual({ total: 2, translated: 0 });
+
+  expect(percent({ total: 0, translated: 0 })).toBe(100);
+  expect(percent({ total: 3, translated: 0 })).toBe(0);
+  expect(percent({ total: 3, translated: 2 })).toBe(66);
+  expect(percent({ total: 1000, translated: 999 })).toBe(99);
+  expect(percent({ total: 7, translated: 7 })).toBe(100);
+});
+
+test("French and English are complete, an unmeasured language has no figure, percentages follow the interface", () => {
+  const plain = (text: string) => text.replace(/\s/g, " ");
+  expect(languageCoverage("fr")?.overall).toBe(100);
+  expect(languageCoverage("en")?.articles).toBe(100);
+  expect(languageCoverage("xx")).toBeUndefined();
+  expect(plain(formatCoverage(87, "fr"))).toBe("87 %");
+  expect(formatCoverage(87, "en")).toBe("87%");
+  expect(formatCoverage(99.9, "en")).toBe("99%");
+  expect(plain(formatCoverage(0, "fr"))).toBe("0 %");
 });

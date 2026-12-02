@@ -92,6 +92,9 @@ Layout:
   2. Add its UI namespaces under `src/i18n/locales/<code>/`.
   3. Add catalogue overlays under `src/data/i18n/<code>/`.
   4. Add its routes to `vercel.json` (a test fails until they are there).
+  5. `bun run report:i18n --write` measures its coverage (share of the French words,
+     overall and per area) into `src/i18n/coverage.json`; `build` reruns it. The
+     language menu and settings show those figures once a third language exists.
 
 Discipline model: `Practice` (`road | trail | ultra | triathlon`) sits *above*
 modality (`running | cycling | swimming | strength`), it does not replace it.

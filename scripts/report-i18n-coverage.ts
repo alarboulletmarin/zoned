@@ -1,7 +1,22 @@
-import { existsSync } from "node:fs";
-import { LANGUAGES } from "../src/i18n/languages";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { COVERAGE_AREAS, LANGUAGES, type Coverage, type CoverageArea } from "../src/i18n/languages";
 import { getRegisteredCollections, type Overlay } from "../src/i18n/overlay";
-import { collectionCoverage, collectionTemplate } from "../src/i18n/coverage";
+import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, percent } from "../src/i18n/coverage";
+
+/** The area a catalogue collection counts in; the others (labels, guides, tips...) only count overall. */
+function areaOf(collection: string): CoverageArea | undefined {
+  if (/^(workouts|strength-sessions|strength-exercises)-/.test(collection)) return "sessions";
+  if (/^(prebuilt-plans|prebuilt-weeks|plan-methodology)$/.test(collection)) return "plans";
+  if (/^glossary/.test(collection)) return "glossary";
+  if (collection === "articles") return "articles";
+  return undefined;
+}
+
+async function readLocale(lang: string) {
+  const directory = new URL(`../src/i18n/locales/${lang}/`, import.meta.url).pathname;
+  const files = existsSync(directory) ? readdirSync(directory).filter((file) => file.endsWith(".json")) : [];
+  return Object.fromEntries(await Promise.all(files.map(async (file) => [file.slice(0, -5), await Bun.file(directory + file).json()])));
+}
 
 // Only this offline report imports the entire catalogue; runtime registration stays local.
 await Promise.all([
@@ -27,7 +42,7 @@ await Promise.all([
 ]);
 
 const collections = getRegisteredCollections();
-const [code, collection] = process.argv.slice(2).filter((arg) => arg !== "--template");
+const [code, collection] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 if (process.argv.includes("--template")) {
   if (!code || !collection || !collections.has(collection)) {
     console.error("Usage: bun run report:i18n --template <code> <collection>");
@@ -38,7 +53,17 @@ if (process.argv.includes("--template")) {
   const languages = Object.keys(LANGUAGES).filter((lang) => lang !== "fr" && lang !== "en" && (!code || code === lang));
   if (!languages.length) console.log("No optional language registered; catalogue overlays fall back to English.");
   let invalid = false;
+  const measured: Record<string, Coverage> = {};
+  const frenchInterface = await readLocale("fr");
   for (const lang of languages) {
+    const sums = Object.fromEntries(COVERAGE_AREAS.map((area) => [area, { total: 0, translated: 0 }])) as Record<CoverageArea, { total: number; translated: number }>;
+    const overall = { total: 0, translated: 0 };
+    const add = (area: CoverageArea | undefined, part: { total: number; translated: number }) => {
+      overall.total += part.total;
+      overall.translated += part.translated;
+      if (area) { sums[area].total += part.total; sums[area].translated += part.translated; }
+    };
+    add("interface", interfaceWords(frenchInterface, await readLocale(lang)));
     const overlays = new Map<string, Overlay>();
     const directory = new URL(`../src/data/i18n/${lang}/`, import.meta.url).pathname;
     for (const file of existsSync(directory) ? new Bun.Glob("*.json").scanSync({ cwd: directory, onlyFiles: true }) : []) {
@@ -53,7 +78,13 @@ if (process.argv.includes("--template")) {
       if (result.unknown.length) console.log(`  unknown: ${result.unknown.slice(0, 20).join(", ")}`);
       if (result.stale.length) console.log(`  stale: ${result.stale.slice(0, 20).join(", ")}`);
       invalid ||= result.unknown.length > 0;
+      if (collections.has(name)) add(areaOf(name), collectionWords(entries, overlays.get(name)));
     }
+    measured[lang] = { overall: percent(overall), ...Object.fromEntries(COVERAGE_AREAS.map((area) => [area, percent(sums[area])])) } as Coverage;
+    console.log(`${lang} words: ${overall.translated}/${overall.total}, ${JSON.stringify(measured[lang])}`);
+  }
+  if (process.argv.includes("--write")) {
+    writeFileSync(new URL("../src/i18n/coverage.json", import.meta.url), `${JSON.stringify(measured, null, 2)}\n`);
   }
   process.exitCode = invalid ? 1 : 0;
 }

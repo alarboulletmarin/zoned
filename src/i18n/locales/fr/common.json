@@ -509,7 +509,11 @@
   "language": {
     "change": "{{code}}, changer de langue",
     "fr": "Français",
-    "en": "English"
+    "en": "English",
+    "title": "Langue",
+    "source": "Langue d'origine",
+    "complete": "Tout Zoned",
+    "partial": "Le reste s'affiche en anglais"
   },
   "zonePersonalization": {
     "noVma": "Je ne connais pas ma VMA"
@@ -981,6 +985,15 @@
     "displayHint": "Langue, thème et unités. Tout reste dans ce navigateur.",
     "language": "Langue de l'interface",
     "languageHint": "Le catalogue existe en français et en anglais.",
+    "languageCoverageHint": "Le pourcentage est la part du texte de Zoned (interface et contenus, comptée en mots) disponible dans la langue. Le français et l'anglais sont toujours complets.",
+    "languagePartial": "Traduit à {{n}}. Ce qui manque s'affiche en anglais.",
+    "languageAreas": {
+      "interface": "Interface",
+      "sessions": "Séances",
+      "plans": "Plans",
+      "glossary": "Glossaire",
+      "articles": "Articles"
+    },
     "unitsHint": "Change les allures, les distances et les dénivelés.",
     "unitsMetric": "km · min/km",
     "unitsImperial": "mi · min/mi",

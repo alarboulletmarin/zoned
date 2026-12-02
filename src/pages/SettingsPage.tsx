@@ -47,7 +47,7 @@ import { usePlans } from "@/hooks/usePlans";
 import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
 import { changeLanguage, supportedLanguages } from "@/i18n";
-import { isSupported } from "@/i18n/languages";
+import { COVERAGE_AREAS, formatCoverage, isSupported, languageCoverage } from "@/i18n/languages";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
@@ -106,6 +106,10 @@ export function SettingsPage() {
     pickLang(PRACTICE_META[practice], "label");
 
   const language = useLanguage();
+  // Coverage only means something next to a partial language: with French and
+  // English alone, both complete, the section stays as it always was.
+  const showCoverage = supportedLanguages.length > 2;
+  const activeCoverage = languageCoverage(language);
 
   // What the app actually occupies in this browser, read from the same keys
   // the backup writes, a number, not an adjective.
@@ -264,7 +268,7 @@ export function SettingsPage() {
                     {t("settingsPage.language")}
                   </label>
                   <p className="zn-caption zn-muted" id="settings-language-hint">
-                    {t("settingsPage.languageHint")}
+                    {t(showCoverage ? "settingsPage.languageCoverageHint" : "settingsPage.languageHint")}
                   </p>
                   <Select
                     value={language}
@@ -280,11 +284,39 @@ export function SettingsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {supportedLanguages.map(({ code, label }) => (
-                        <SelectItem key={code} value={code}>{label}</SelectItem>
-                      ))}
+                      {supportedLanguages.map(({ code, label }) => {
+                        const coverage = showCoverage ? languageCoverage(code)?.overall : undefined;
+                        return (
+                          <SelectItem key={code} value={code}>
+                            <span lang={code}>{label}</span>
+                            {coverage !== undefined && (
+                              <Badge
+                                variant={coverage >= 100 ? "default" : "outline"}
+                                className={coverage < 100 ? "zn-badge--dashed" : undefined}
+                              >
+                                {formatCoverage(coverage, language)}
+                              </Badge>
+                            )}
+                          </SelectItem>
+                        );
+                      })}
                     </SelectContent>
                   </Select>
+                  {showCoverage && activeCoverage && activeCoverage.overall < 100 && (
+                    <div className="zn-set__coverage">
+                      <p className="zn-caption zn-muted">
+                        {t("settingsPage.languagePartial", { n: formatCoverage(activeCoverage.overall, language) })}
+                      </p>
+                      <ul className="zn-set__coverage-areas">
+                        {COVERAGE_AREAS.map((area) => (
+                          <li key={area}>
+                            <span>{t(`settingsPage.languageAreas.${area}`)}</span>
+                            <span className="zn-set__coverage-pct">{formatCoverage(activeCoverage[area], language)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div
