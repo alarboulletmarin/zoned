@@ -15,6 +15,9 @@
   flex-direction: column;
   gap: var(--sp-12);
   max-inline-size: 640px;
+  /* Centred in the page frame. Pinned to its left edge, the column left 720px
+     of paper on the right and none on the left once the frame went to 1440px. */
+  margin-inline: auto;
   padding-block: var(--sp-8) var(--sp-15);
 }
 
