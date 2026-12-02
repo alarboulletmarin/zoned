@@ -11,7 +11,7 @@ import { isStrengthWorkout } from "@/types";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useSharedTransition } from "@/lib/sharedTransition";
 import { measureWorkout } from "@/lib/libraryFilters";
@@ -51,9 +51,9 @@ export function WorkoutRow({
   className?: string;
 }) {
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const id = useId();
-  const to = localeTo(`/workout/${workout.id}`, isEn);
+  const to = localeTo(`/workout/${workout.id}`, lang);
   // Origine : le nom et le profil de la rangée rejoignent ceux de la séance.
   const shareOrigin = useSharedTransition(to, "wk", workout.id, ".zn-wrow__name");
   const name = pick(workout, "name");

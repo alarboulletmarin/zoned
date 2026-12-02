@@ -3,8 +3,8 @@
 
 import { memo } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { useIsEnglish } from "@/lib/i18n-utils";
+
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { ZoneBadge } from "./ZoneBadge";
 import { cn } from "@/lib/utils";
@@ -24,17 +24,16 @@ export const GlossaryCard = memo(function GlossaryCard({
   term,
   className,
 }: GlossaryCardProps) {
-  const { i18n } = useTranslation();
-  const isEn = i18n.language?.startsWith("en") ?? false;
-  const english = useIsEnglish();
+  const pickLang = usePickLang();
+  const lang = useLanguage();
 
   // Get localized content
-  const displayTerm = isEn && term.termEn ? term.termEn : term.term;
-  const shortDef = isEn && term.shortDefinitionEn ? term.shortDefinitionEn : term.shortDefinition;
+  const displayTerm = (pickLang(term, "term") || term.term);
+  const shortDef = (pickLang(term, "shortDefinition") || term.shortDefinition);
 
   return (
     <Link
-      to={localeTo(`/glossary/${term.id}`, english)}
+      to={localeTo(`/glossary/${term.id}`, lang)}
       className={cn("zn-ecard", className)}
       data-size="compact"
     >

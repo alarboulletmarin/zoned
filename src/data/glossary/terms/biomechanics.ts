@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/biomechanics.ts
 // Running biomechanics concepts
 
@@ -245,3 +246,5 @@ export const biomechanicsTerms: GlossaryTerm[] = [
     keywords: ["envol", "a\u00e9rien", "suspension", "vol", "flight", "oscillation"],
   },
 ];
+
+registerCollection("glossary", biomechanicsTerms);

@@ -30,6 +30,8 @@
 
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
 import { dirname, join } from "path";
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath, type SupportedLanguage } from "../src/i18n/languages";
+import { pickField } from "../src/lib/i18n-utils";
 import { readSiteStats } from "./site-stats";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -222,7 +224,7 @@ const getStaticRoutes = (glossaryTerms: number): RouteMeta[] => [
     noscript:
       "<h1>Importer un plan dans Zoned</h1>" +
       "<p>Cette page lit les réglages écrits après le # du lien, par exemple #distance=10K&amp;date=2027-05-30&amp;days=3&amp;time=1:10:00, et construit le plan dans le navigateur. Rien ne part vers un serveur, rien n'est enregistré avant Ajouter à mes plans. Elle a besoin de JavaScript.</p>" +
-      "<p>This page reads the settings after the # of the link and builds the plan in the browser. It needs JavaScript. For AI assistants: <a href=\"https://zoned.run/agents?lang=en\">https://zoned.run/agents?lang=en</a> and <a href=\"https://zoned.run/llms.txt\">https://zoned.run/llms.txt</a>.</p>",
+      `<p>This page reads the settings after the # of the link and builds the plan in the browser. It needs JavaScript. For AI assistants: <a href="${SITE_URL}${localePath("/agents", "en")}">${SITE_URL}${localePath("/agents", "en")}</a> and <a href="https://zoned.run/llms.txt">https://zoned.run/llms.txt</a>.</p>`,
   },
   {
     path: "/agents",
@@ -351,7 +353,7 @@ function getWorkoutRoutes(): RouteMeta[] {
             url: `${SITE_URL}/workout/${w.id}`,
             exerciseType: "Running",
             isAccessibleForFree: true,
-            inLanguage: ["fr-FR", "en-US"],
+            inLanguage: LANGUAGE_CODES.map((lang) => LANGUAGES[lang].hreflang),
             ...(w.difficulty ? { intensity: w.difficulty } : {}),
           },
           breadcrumb([
@@ -445,7 +447,7 @@ async function getArticleRoutes(): Promise<RouteMeta[]> {
         url: `${SITE_URL}/learn/${a.slug}`,
         datePublished: a.publishedAt,
         dateModified: a.updatedAt ?? a.publishedAt,
-        inLanguage: "fr-FR",
+        inLanguage: LANGUAGES[DEFAULT_LANGUAGE].hreflang,
         author: { "@type": "Person", name: "Andrea Larboullet-Marin" },
         publisher: {
           "@type": "Organization",
@@ -563,7 +565,7 @@ async function getPrebuiltRoutes(
             url: `${SITE_URL}${prefix}/${entry.slug}`,
             exerciseType: "Running",
             isAccessibleForFree: true,
-            inLanguage: ["fr-FR", "en-US"],
+            inLanguage: LANGUAGE_CODES.map((lang) => LANGUAGES[lang].hreflang),
           },
           breadcrumb([
             { name: "Accueil", item: `${SITE_URL}/` },
@@ -630,7 +632,7 @@ const BASE_LD: Record<string, unknown>[] = [
     "@type": "WebSite",
     name: "Zoned",
     url: SITE_URL,
-    inLanguage: ["fr-FR", "en-US"],
+    inLanguage: LANGUAGE_CODES.map((lang) => LANGUAGES[lang].hreflang),
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -650,39 +652,40 @@ const BASE_LD: Record<string, unknown>[] = [
   },
 ];
 
-function buildSeoBlock(route: RouteMeta): string {
+function buildSeoBlock(route: RouteMeta, lang: SupportedLanguage = DEFAULT_LANGUAGE): string {
+  const title = pickField(route, "title", lang) as string;
+  const description = pickField(route, "description", lang) as string;
   // "/" is the only path that keeps its trailing slash, matching the sitemap.
-  const url = route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
-  const fullTitle = route.path === "/" ? route.title : `${route.title} | Zoned`;
+  const url = `${SITE_URL}${localePath(route.path, lang)}`;
+  const fullTitle = route.path === "/" ? title : `${title} | Zoned`;
   const image = `${SITE_URL}/${route.image ?? "og-image.png"}`;
-  const alt = `Zoned, ${route.title}`;
+  const alt = `Zoned, ${title}`;
 
   const tags = [
     `<title data-default-seo>${text(fullTitle)}</title>`,
-    `<meta data-default-seo name="description" content="${attr(route.description)}" />`,
+    `<meta data-default-seo name="description" content="${attr(description)}" />`,
     route.noindex
       ? `<meta data-default-seo name="robots" content="noindex, follow" />`
       : `<meta data-default-seo name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />`,
     `<link data-default-seo rel="canonical" href="${attr(url)}" />`,
-    `<link data-default-seo rel="alternate" hreflang="fr-FR" href="${attr(url)}" />`,
-    `<link data-default-seo rel="alternate" hreflang="en-US" href="${attr(`${url}?lang=en`)}" />`,
-    `<link data-default-seo rel="alternate" hreflang="x-default" href="${attr(url)}" />`,
+    ...LANGUAGE_CODES.map((code) => `<link data-default-seo rel="alternate" hreflang="${LANGUAGES[code].hreflang}" href="${attr(`${SITE_URL}${localePath(route.path, code)}`)}" />`),
+    `<link data-default-seo rel="alternate" hreflang="x-default" href="${attr(`${SITE_URL}${localePath(route.path, DEFAULT_LANGUAGE)}`)}" />`,
     `<meta data-default-seo property="og:type" content="${route.ogType ?? "website"}" />`,
     `<meta data-default-seo property="og:site_name" content="Zoned" />`,
     `<meta data-default-seo property="og:title" content="${attr(fullTitle)}" />`,
-    `<meta data-default-seo property="og:description" content="${attr(route.description)}" />`,
+    `<meta data-default-seo property="og:description" content="${attr(description)}" />`,
     `<meta data-default-seo property="og:url" content="${attr(url)}" />`,
     `<meta data-default-seo property="og:image" content="${attr(image)}" />`,
     `<meta data-default-seo property="og:image:width" content="1200" />`,
     `<meta data-default-seo property="og:image:height" content="630" />`,
     `<meta data-default-seo property="og:image:type" content="image/png" />`,
     `<meta data-default-seo property="og:image:alt" content="${attr(alt)}" />`,
-    `<meta data-default-seo property="og:locale" content="fr_FR" />`,
-    `<meta data-default-seo property="og:locale:alternate" content="en_US" />`,
+    `<meta data-default-seo property="og:locale" content="${LANGUAGES[lang].ogLocale}" />`,
+    ...LANGUAGE_CODES.filter((code) => code !== lang).map((code) => `<meta data-default-seo property="og:locale:alternate" content="${LANGUAGES[code].ogLocale}" />`),
     `<meta data-default-seo name="twitter:card" content="summary_large_image" />`,
     `<meta data-default-seo name="twitter:site" content="@zoned_run" />`,
     `<meta data-default-seo name="twitter:title" content="${attr(fullTitle)}" />`,
-    `<meta data-default-seo name="twitter:description" content="${attr(route.description)}" />`,
+    `<meta data-default-seo name="twitter:description" content="${attr(description)}" />`,
     `<meta data-default-seo name="twitter:image" content="${attr(image)}" />`,
     `<meta data-default-seo name="twitter:image:alt" content="${attr(alt)}" />`,
     ...[...BASE_LD, ...(route.jsonLd ?? [])].map(

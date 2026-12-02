@@ -1,3 +1,5 @@
+import { type SupportedLanguage } from "@/i18n/languages";
+import { pickField } from "@/lib/i18n-utils";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import {
   getSessionCalendarDate,
@@ -780,8 +782,8 @@ export function weekConflicts(focus: TodayFocus): { dayOfWeek: number; planIds: 
 }
 
 /** Le nom d'une source, dans la langue. Une semaine seule porte son nom donné. */
-export function sourceName(source: TodaySource, isEn: boolean): string {
-  return isEn ? source.plan.nameEn : source.plan.name;
+export function sourceName(source: TodaySource, lang: SupportedLanguage): string {
+  return pickField(source.plan, "name", lang) as string;
 }
 
 /** Le chemin d'une source : la semaine seule sous /weeks, le plan sous /plan. */

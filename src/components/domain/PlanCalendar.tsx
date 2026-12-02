@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 import { useState, useRef, useMemo, useCallback, useEffect, memo } from "react";
 import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
@@ -24,7 +25,7 @@ interface PlanCalendarProps {
   plan: TrainingPlan;
   workoutNames: Record<string, string>;
   currentWeek: number;
-  isEn: boolean;
+  lang: SupportedLanguage;
   onSessionClick?: (weekNumber: number, sessionIndex: number, workoutId: string) => void;
   onSessionMove?: (
     fromWeek: number,
@@ -56,7 +57,7 @@ export const PlanCalendar = memo(function PlanCalendar({
   plan,
   workoutNames,
   currentWeek,
-  isEn,
+  lang,
   onSessionClick,
   onSessionMove,
   onSessionDelete,
@@ -562,9 +563,7 @@ export const PlanCalendar = memo(function PlanCalendar({
                       // Detect first of month for inline month label
                       isFirstOfMonth = dayOfMonth === 1 && dayIndex > 0; // dayIndex > 0 to skip Monday (already a new row)
                       if (dayOfMonth === 1) {
-                        const shortMonths = isEn
-                          ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-                          : ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+                        const shortMonths = t("common:calendar.shortMonths", { returnObjects: true, lng: lang }) as string[];
                         monthLabel = shortMonths[cellDate.getMonth()];
                       }
                     }

@@ -1,3 +1,4 @@
+import { usePickLang } from "@/lib/i18n-utils";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -62,6 +63,7 @@ type FlatItem =
   | { kind: "generic"; result: UnifiedSearchResult };
 
 export function CommandPalette() {
+  const pickLang = usePickLang();
   const { t, i18n } = useTranslation("common");
   const { isOpen, closePalette } = useCommandPalette();
   const navigate = useNavigate();
@@ -130,7 +132,6 @@ export function CommandPalette() {
 
     // Empty state: surface a few featured destinations for quick access.
     if (!query.trim()) {
-      const en = i18n.language.startsWith("en");
       items.push({ kind: "header", label: t("search.sections.quickAccess"), icon: Sparkles });
       for (const s of FEATURED_SURFACES) {
         items.push({
@@ -138,8 +139,8 @@ export function CommandPalette() {
           result: {
             type: SURFACE_TYPE[s.section],
             id: s.id,
-            title: en ? s.titleEn : s.title,
-            subtitle: en ? s.subtitleEn : s.subtitle,
+            title: pickLang(s, "title"),
+            subtitle: pickLang(s, "subtitle"),
             url: s.url,
           },
         });

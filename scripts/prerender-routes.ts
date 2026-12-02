@@ -10,6 +10,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, prerenderPrefix, type SupportedLanguage } from "../src/i18n/languages";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -62,7 +63,7 @@ function installDomShim(): void {
   };
 
   const documentElement = element();
-  documentElement.lang = "fr";
+  documentElement.lang = DEFAULT_LANGUAGE;
 
   const document = {
     documentElement,
@@ -87,8 +88,8 @@ function installDomShim(): void {
     localStorage,
     sessionStorage: localStorage,
     navigator: {
-      language: "fr-FR",
-      languages: ["fr-FR"],
+      language: LANGUAGES[DEFAULT_LANGUAGE].dateLocale,
+      languages: [LANGUAGES[DEFAULT_LANGUAGE].dateLocale],
       userAgent: "zoned-prerender",
       onLine: true,
       platform: "Linux",
@@ -147,11 +148,12 @@ function pathsFromSitemap(): string[] {
   return unique.filter((path) => path === wanted);
 }
 
-function shellPath(pathname: string, lang: "fr" | "en"): string {
-  if (lang === "fr") {
+function shellPath(pathname: string, lang: SupportedLanguage): string {
+  if (lang === DEFAULT_LANGUAGE) {
     return pathname === "/" ? join(DIST, "index.html") : join(DIST, `${pathname.slice(1)}.html`);
   }
-  return pathname === "/" ? join(DIST, "_en.html") : join(DIST, "_en", `${pathname.slice(1)}.html`);
+  const prefix = prerenderPrefix(lang);
+  return pathname === "/" ? join(DIST, `${prefix}.html`) : join(DIST, prefix, `${pathname.slice(1)}.html`);
 }
 
 function splitPrelude(html: string): { head: string; body: string } {
@@ -189,18 +191,21 @@ function removeLoadingShell(html: string): string {
   return html;
 }
 
-const EN_GUARD = `<script>
+function languageGuard(lang: SupportedLanguage): string {
+  const prefix = `/${prerenderPrefix(lang)}`;
+  return `<script>
 (function () {
   var path = location.pathname;
-  if (path === "/_en" || path.indexOf("/_en/") === 0) {
-    var rest = path === "/_en" ? "/" : path.slice(4);
+  if (path === "${prefix}" || path.indexOf("${prefix}/") === 0) {
+    var rest = path === "${prefix}" ? "/" : path.slice(${prefix.length});
     var search = location.search ? location.search + "&" : "?";
-    location.replace(rest + search + "lang=en");
+    location.replace(rest + search + "lang=${lang}");
   }
 })();
 </script>`;
+}
 
-function applyRender(shell: string, rendered: string, pathname: string, lang: "fr" | "en"): string {
+function applyRender(shell: string, rendered: string, pathname: string, lang: SupportedLanguage): string {
   const { head, body } = splitPrelude(rendered);
   const hoisted = head.replace(/hrefLang=/g, "hreflang=");
   let html = stripDefaultSeo(shell);
@@ -212,9 +217,9 @@ function applyRender(shell: string, rendered: string, pathname: string, lang: "f
     throw new Error(`Pas de #root dans la coquille de ${pathname}`);
   }
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
-  const headInsert = `${lang === "en" ? EN_GUARD : ""}${hoisted}`;
+  const headInsert = `${lang !== DEFAULT_LANGUAGE ? languageGuard(lang) : ""}${hoisted}`;
   html = html.replace("</head>", `${headInsert}</head>`);
-  if (!(pathname === "/" && lang === "fr")) html = removeLoadingShell(html);
+  if (!(pathname === "/" && lang === DEFAULT_LANGUAGE)) html = removeLoadingShell(html);
   return html;
 }
 
@@ -225,10 +230,11 @@ function applyRender(shell: string, rendered: string, pathname: string, lang: "f
  * home page and the wizard and never found the import, the footer link alone
  * went unseen (2026-11-26).
  */
+const agentLink = new RegExp(`href="/agents(?:\\?lang=(?:${LANGUAGE_CODES.filter((code) => code !== DEFAULT_LANGUAGE).join("|")}))?"`);
 const AGENT_DOORS: Record<string, readonly RegExp[]> = {
-  "/": [/href="\/agents(?:\?lang=en)?"/, /\/plan\/import#distance=/],
-  "/plan/new": [/href="\/agents(?:\?lang=en)?"/],
-  "/plans/methodology": [/href="\/agents(?:\?lang=en)?"/],
+  "/": [agentLink, /\/plan\/import#distance=/],
+  "/plan/new": [agentLink],
+  "/plans/methodology": [agentLink],
   "/agents": [/\/plan\/import#distance=/],
 };
 
@@ -263,10 +269,10 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  console.log(`Prerendu de ${paths.length} routes, deux langues.`);
+  console.log(`Prerendu de ${paths.length} routes, ${LANGUAGE_CODES.length === 2 ? "deux" : LANGUAGE_CODES.length} langues.`);
   const shells = new Map<string, string>();
   for (const pathname of paths) {
-    const file = shellPath(pathname, "fr");
+    const file = shellPath(pathname, DEFAULT_LANGUAGE);
     if (!existsSync(file)) {
       console.error(`Coquille absente : ${pathname}`);
       process.exit(1);
@@ -281,7 +287,7 @@ async function main(): Promise<void> {
   );
   writeFileSync(join(DIST, "404.html"), notFound);
 
-  const langs = ["fr", "en"] as const;
+  const langs = LANGUAGE_CODES;
   const failures: string[] = [];
   let done = 0;
 
@@ -307,8 +313,8 @@ async function main(): Promise<void> {
         failures.push(`${lang} ${pathname} : ${message}`);
       }
       done += 1;
-      if (done % 25 === 0 || done === paths.length * 2) {
-        console.log(`  ${done}/${paths.length * 2}`);
+      if (done % 25 === 0 || done === paths.length * LANGUAGE_CODES.length) {
+        console.log(`  ${done}/${paths.length * LANGUAGE_CODES.length}`);
       }
     }
   }
@@ -318,7 +324,7 @@ async function main(): Promise<void> {
     for (const line of failures.slice(0, 40)) console.error(`  ${line}`);
     process.exit(1);
   }
-  console.log(`HTML pret pour ${paths.length * 2} documents.`);
+  console.log(`HTML pret pour ${paths.length * LANGUAGE_CODES.length} documents.`);
 }
 
 await main();

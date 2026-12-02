@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/index.css";
 import "./i18n";
-import { changeLanguage, type SupportedLanguage } from "./i18n";
+import { ensureTranslations } from "./i18n";
 import { isServerSnapshot } from "./prerender/snapshot";
 
 /* The shell holds for two full strides before it hands over: --rc-start
@@ -42,9 +42,7 @@ const app = (
 );
 
 if (rootEl && isServerSnapshot()) {
-  const lang: SupportedLanguage =
-    document.documentElement.getAttribute("data-prerender-lang") === "en" ? "en" : "fr";
-  void changeLanguage(lang)
+  void ensureTranslations()
     .then(() => import("./prerender/preload"))
     .then(({ preloadRoute }) => preloadRoute(window.location.pathname))
     .then(() => {

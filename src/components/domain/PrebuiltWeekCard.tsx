@@ -12,7 +12,7 @@ import {
 import type { IconProps } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import type { PrebuiltWeek } from "@/data/prebuilt-weeks/types";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 
 const ICON_MAP: Record<string, React.ComponentType<IconProps>> = {
@@ -41,13 +41,13 @@ interface PrebuiltWeekCardProps {
 export function PrebuiltWeekCard({ week, state, className }: PrebuiltWeekCardProps) {
   const { t } = useTranslation("library");
   const pickLang = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
 
   const Icon = ICON_MAP[week.icon] ?? Mountain;
 
   return (
     <Link
-      to={localeTo(`/weeks/prebuilt/${week.slug}`, isEn)}
+      to={localeTo(`/weeks/prebuilt/${week.slug}`, lang)}
       state={state}
       className={cn("zn-ecard", className)}
     >

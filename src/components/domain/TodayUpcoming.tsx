@@ -8,7 +8,7 @@ import { useRadioRail } from "@/hooks/useRadioRail";
 import { useWorkout } from "@/hooks/useWorkouts";
 import { activityKindOf } from "@/lib/activitySession";
 import { dateFromIso, sessionHref, type SessionRef, type UpcomingWeek } from "@/lib/cockpit";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useDateLocale, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { useSharedTransition } from "@/lib/sharedTransition";
@@ -41,8 +41,7 @@ interface Props {
  */
 export function TodayUpcoming({ week, daysUntilStart, isWeek, href, unit, linkState, onLog }: Props) {
   const { t } = useTranslation("today");
-  const isEn = useIsEnglish();
-  const locale = isEn ? "en-GB" : "fr-FR";
+  const locale = useDateLocale();
   const [day, setDay] = useState<number>(week.first);
   const railRef = useRef<HTMLDivElement>(null);
   const rail = useRadioRail<number>({ items: DAYS, value: day, onChange: setDay, railRef });
@@ -209,7 +208,7 @@ export function TodayUpcoming({ week, daysUntilStart, isWeek, href, unit, linkSt
 /** Une séance du jour choisi : son nom mène à elle, quand elle a une page. */
 function UpcomingSession({ session, state, unit }: { session: PlanSession; state: object; unit: UnitSystem }) {
   const { t } = useTranslation(["today", "plan"]);
-  const isEn = useIsEnglish();
+  const pickLocale = usePickLocale();
   const pick = usePickLang();
   const { workout } = useWorkout(session.workoutId.startsWith("__") ? undefined : session.workoutId);
   const href = sessionHref(session);
@@ -222,7 +221,7 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
     : activity
       ? t(`plan:activity.${activity}`)
       : type
-        ? isEn ? type.en : type.fr
+        ? pickLocale(type)
         : session.sessionType;
   const km = session.targetDistanceKm ?? 0;
   const size = [

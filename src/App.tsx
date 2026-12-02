@@ -5,6 +5,7 @@ import {
   Route,
   Navigate,
   useLocation,
+  useNavigate,
   useNavigationType,
 } from "react-router-dom";
 import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, type ComponentType, type ReactNode } from "react";
@@ -14,6 +15,7 @@ import { toast } from "@/components/ui/toast";
 import { TopBar, Footer } from "@/components/layout";
 import { ModuleGate } from "@/components/layout/ModuleGate";
 import { getAllPlans } from "@/lib/planStorage";
+import { languageUrl, parseLanguage } from "@/i18n/languages";
 import { isPlanEnded } from "@/lib/planUtils";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { FavoritesProvider } from "@/hooks";
@@ -240,6 +242,26 @@ function ScrollToTopOnNavigate() {
   );
 }
 
+/** Keeps ?lang= true after a switch. Through the router, not replaceState:
+ *  otherwise the next setSearchParams would bring the old language back. */
+function LanguageUrlSync() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { i18n } = useTranslation();
+  useEffect(() => {
+    const sync = (lng: string) => {
+      const { pathname, search, hash } = window.location;
+      const next = languageUrl(pathname + search + hash, parseLanguage(lng));
+      if (next !== null && next !== pathname + search + hash) {
+        navigate(next, { replace: true, state: location.state });
+      }
+    };
+    i18n.on("languageChanged", sync);
+    return () => i18n.off("languageChanged", sync);
+  }, [i18n, navigate, location.state]);
+  return null;
+}
+
 function Router({ location, children }: { location?: string; children: ReactNode }) {
   if (location !== undefined) return <StaticRouter location={location}>{children}</StaticRouter>;
   return <BrowserRouter>{children}</BrowserRouter>;
@@ -300,7 +322,8 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
             <a href="#main-content" className="zn-skip">
               {t("accessibility.skipToContent")}
             </a>
-            <ScrollToTopOnNavigate />
+          <LanguageUrlSync />
+          <ScrollToTopOnNavigate />
             <div className="zn-app">
               {/* Below 1024px navigation is a full-screen menu opened by a
                   glyph at the start of the bar; the bar mounts both itself

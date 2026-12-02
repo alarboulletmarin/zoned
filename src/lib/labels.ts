@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 /**
  * Shared bilingual labels for session types.
  *
@@ -28,3 +29,6 @@ export const SESSION_TYPE_LABELS: Record<string, { fr: string; en: string }> = {
   technique: { fr: "Technique", en: "Technique" },
   "warm-up": { fr: "Échauffement", en: "Warm-up" },
 };
+
+// Overlay ids are session types; value addresses the original locale object.
+registerCollection("session-type-labels", Object.entries(SESSION_TYPE_LABELS).map(([id, value]) => ({ id, value })));

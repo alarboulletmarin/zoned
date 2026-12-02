@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/injuries.ts
 // Running injuries, prévention and treatment
 
@@ -212,3 +213,5 @@ export const injuriesTerms: GlossaryTerm[] = [
     keywords: ["loges", "compartiment", "pression", "fascia", "tension", "chirurgie"],
   },
 ];
+
+registerCollection("glossary", injuriesTerms);

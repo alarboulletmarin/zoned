@@ -44,7 +44,7 @@ import { secondsToTimeDigits, hmsParamsToSeconds } from "@/lib/paceFields";
 import { minutesToDurationDigits } from "@/lib/durationFields";
 import { toast } from "@/components/ui/toast";
 import { exportRaceSimToPDF } from "@/lib/export/raceSimPdf";
-import { useIsEnglish, formatDate } from "@/lib/i18n-utils";
+import { useLanguage, formatDate, getLanguage, getDateLocale, usePickLocale, usePickLang } from "@/lib/i18n-utils";
 import { failureReason } from "@/lib/failure";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { minutesToHm } from "@/lib/raceDay";
@@ -108,9 +108,11 @@ function settingsFromSplitsLink(params: URLSearchParams): RaceSimSettings | null
 }
 
 export function RaceSimulatorPage() {
+  const pickLocale = usePickLocale();
+  const pickLang = usePickLang();
   const { t } = useTranslation("simulator");
   const { t: tCommon } = useTranslation("common");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const { numbers, ready } = useMyNumbers();
   const [searchParams] = useSearchParams();
 
@@ -166,7 +168,7 @@ export function RaceSimulatorPage() {
       : null;
 
   const input = race ? raceInput : otherInput;
-  const plan = useMemo(() => (input ? generateRacePlan(input) : null), [input]);
+  const plan = useMemo(() => (input ? generateRacePlan(input) : null), [input, lang]);
   const isTrail = race?.isTrail ?? false;
   const strategy = input?.strategy ?? "even";
 
@@ -208,15 +210,15 @@ export function RaceSimulatorPage() {
     setIsShared(true);
   }, [sharedParam, handleLoad, t]);
 
-  const distanceText = (km: number) => (isEn ? getDistanceLabelEn(km) : plan?.distanceLabel ?? `${km} km`);
+  const distanceText = (km: number) => (pickLocale({ en: getDistanceLabelEn(km), fr: plan?.distanceLabel ?? `${km} km` }));
   const title = race
-    ? raceLabel(race, isEn)
+    ? raceLabel(race, getLanguage())
     : plan
       ? distanceText(plan.distanceKm)
       : t("titleOther");
 
   const raceDateLong = race
-    ? new Date(`${race.date}T12:00:00`).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+    ? new Date(`${race.date}T12:00:00`).toLocaleDateString(getDateLocale(), {
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -224,7 +226,7 @@ export function RaceSimulatorPage() {
     : "";
   const subline = race
     ? [
-        isEn ? RACE_DISTANCE_META[race.distance].labelEn : RACE_DISTANCE_META[race.distance].label,
+        pickLang(RACE_DISTANCE_META[race.distance], "label"),
         race.elevationGain ? `${race.elevationGain} D+` : null,
         raceDateLong,
         t("pick.fromPlan"),
@@ -235,7 +237,7 @@ export function RaceSimulatorPage() {
 
   const handleSave = useCallback(() => {
     if (!plan || !input) return;
-    const label = `${race ? raceLabel(race, isEn) : distanceText(plan.distanceKm)} - ${formatSplitTime(plan.targetTimeSeconds)}`;
+    const label = `${race ? raceLabel(race, getLanguage()) : distanceText(plan.distanceKm)} - ${formatSplitTime(plan.targetTimeSeconds)}`;
     try {
       saveSimulation({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), label, input });
       setSavedSimulations(getAllSimulations());
@@ -245,7 +247,7 @@ export function RaceSimulatorPage() {
       toast.failure(t(reason === "limit" ? "saved.maxReached" : "saved.saveFailed"), reason);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan, input, race, isEn, t]);
+  }, [plan, input, race, lang, t]);
 
   const shareSimulation = useCallback(
     async (shared: RaceSimInput, shareTitle: string) => {
@@ -273,14 +275,14 @@ export function RaceSimulatorPage() {
     setExporting(true);
     const toastId = toast.loading(tCommon("export.loading.pdf", tCommon("export.title")));
     try {
-      await exportRaceSimToPDF(plan, isEn);
+      await exportRaceSimToPDF(plan, getLanguage());
       toast.success(tCommon("calculators:raceSimulator.pdfExported"), { id: toastId });
     } catch (err) {
       toast.failure(tCommon("calculators:raceSimulator.exportFailed"), err, { id: toastId });
     } finally {
       setExporting(false);
     }
-  }, [plan, isEn, tCommon]);
+  }, [plan, lang, tCommon]);
 
   const confirmDelete = useCallback(() => {
     if (!deleteTarget) return;
@@ -440,7 +442,7 @@ export function RaceSimulatorPage() {
                     setChecked({});
                   }}
                 >
-                  <span>{raceLabel(r, isEn)}</span>
+                  <span>{raceLabel(r, getLanguage())}</span>
                   <span className="zn-rs2__chipmeta">{t("pick.daysLeft", { count: r.daysLeft })}</span>
                 </button>
               ))}

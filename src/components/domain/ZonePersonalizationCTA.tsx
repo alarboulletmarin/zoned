@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { loadUserZonePrefs, saveUserZonePrefs, validateZonePrefs } from "@/lib/zones";
 import type { UserZonePreferences } from "@/types";
 import { cn } from "@/lib/utils";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { formatDecimal } from "@/lib/i18n-utils";
 
 /** The VMA field's DOM id, so another control can focus it. */
 export const ZONE_CTA_INPUT_ID = "zone-cta-vma";
@@ -32,7 +32,6 @@ interface ZonePersonalizationCTAProps {
  */
 export function ZonePersonalizationCTA({ className, current, onSaved }: ZonePersonalizationCTAProps) {
   const { t } = useTranslation(["session", "common"]);
-  const isEn = useIsEnglish();
   const [editing, setEditing] = useState(false);
   const [vma, setVma] = useState(current?.vma != null ? String(current.vma) : "");
 
@@ -53,7 +52,7 @@ export function ZonePersonalizationCTA({ className, current, onSaved }: ZonePers
       <p className={cn("zn-zone-line", className)}>
         <span>
           {current.vma != null
-            ? t("session:page.zonesForVma", { vma: isEn ? String(current.vma) : String(current.vma).replace(".", ",") })
+            ? t("session:page.zonesForVma", { vma: formatDecimal(current.vma) })
             : t("session:page.zonesForHr", { fcMax: current.fcMax })}
         </span>
         <button

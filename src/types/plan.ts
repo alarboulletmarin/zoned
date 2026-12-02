@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { Difficulty, TrainingPhase, SessionType, Discipline } from "@/types";
 import type { Practice } from "@/types/practice";
 
@@ -358,3 +359,7 @@ export const PHASE_META: Record<
     descriptionEn: "Active recovery week",
   },
 };
+
+// Overlay ids are record keys; paths start with value.
+registerCollection("race-distance-meta", Object.entries(RACE_DISTANCE_META).map(([id, value]) => ({ id, value })));
+registerCollection("phase-meta", Object.entries(PHASE_META).map(([id, value]) => ({ id, value })));

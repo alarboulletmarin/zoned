@@ -26,7 +26,7 @@ import { ACTIVITY_STORAGE_SOFT_LIMIT, activitiesBetween } from "@/lib/activitySt
 import { summarizeActivities } from "@/lib/activityStats";
 import { focusSessionsBetween, pickTodayFocus } from "@/lib/cockpit";
 import { loadTodayComposition } from "@/lib/todayComposition";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage, getDateLocale, usePickLocale } from "@/lib/i18n-utils";
 import { buildWeekReview, calendarWeekRange } from "@/lib/weekReview";
 import {
   ACTIVITY_DISCIPLINE_META,
@@ -61,8 +61,9 @@ const DISCIPLINE_ICONS = {
 } as const;
 
 export function ActivitiesPage() {
+  const pickLocale = usePickLocale();
   const { t } = useTranslation(["activity", "common"]);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const log = useActivityLog();
   const activities = log.activities;
   // Origine : la ligne qui vient d'être enregistrée entre, une fois.
@@ -120,13 +121,13 @@ export function ActivitiesPage() {
     return Array.from(groups.entries()).map(([key, items]) => ({
       key,
       label: new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, 1).toLocaleDateString(
-        isEn ? "en-GB" : "fr-FR",
+        getDateLocale(),
         { month: "long", year: "numeric" },
       ),
       items,
       minutes: items.reduce((sum, a) => sum + a.durationMin, 0),
     }));
-  }, [activities, isEn]);
+  }, [activities, lang]);
 
   return (
     <>
@@ -240,7 +241,7 @@ export function ActivitiesPage() {
                           onClick={() => log.edit(activity)}
                         >
                           <span className="zn-acts__date zn-mono">
-                            {isEn ? `${m}/${d}` : `${d}/${m}`}
+                            {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}` })}
                           </span>
                           <Icon size={17} className="zn-acts__icon" />
                           <span className="zn-acts__what">

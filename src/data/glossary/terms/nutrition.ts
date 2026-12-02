@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/nutrition.ts
 // Running nutrition concepts
 
@@ -360,3 +361,5 @@ export const nutritionTerms: GlossaryTerm[] = [
     keywords: ["vitamine D", "calcium", "os", "soleil", "immunité", "carence", "UVB"],
   },
 ];
+
+registerCollection("glossary", nutritionTerms);

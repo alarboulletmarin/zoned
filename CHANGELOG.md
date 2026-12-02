@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
+- An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.
+
 ## [1.3.5] - 2026-12-02
 
 ### Fixed

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/lib/i18n-utils";
 import { getAllTermsSync } from "@/data/glossary";
 import { getWorkoutByIdSync } from "@/data/workouts";
 import { getPeakZone, getWorkoutDiscipline, isRunningWorkout, isStrengthWorkout } from "@/types";
-import { linksFor, type HubLang, type LinkSource } from "@/lib/seo/hub-links";
+import { linksFor, type LinkSource } from "@/lib/seo/hub-links";
 import { preloadRoute } from "@/prerender/preload";
 import { HubLinks } from "./HubLinks";
 
@@ -69,8 +69,7 @@ function sourceFor(pathname: string): LinkSource | null {
  */
 export function RouteHubLinks() {
   const { pathname } = useLocation();
-  const { i18n } = useTranslation("common");
-  const lang: HubLang = i18n.language?.startsWith("en") ? "en" : "fr";
+  const lang = useLanguage();
   const [version, setVersion] = useState(0);
 
   useEffect(() => {

@@ -1,3 +1,5 @@
+import { type SupportedLanguage } from "@/i18n/languages";
+import { pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * Human sentences for import issues, French and English.
  *
@@ -9,7 +11,7 @@
 
 import type { ImportIssue } from "./importPayload";
 
-export type IssueLang = "fr" | "en";
+export type IssueLang = SupportedLanguage;
 
 const DAYS = {
   fr: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
@@ -26,120 +28,75 @@ function where(issue: ImportIssue, lang: IssueLang): string {
   const week = issue.params.week ?? (fromPath ? Number(fromPath[1]) + 1 : undefined);
   const session = issue.params.session ?? (fromPath?.[2] !== undefined ? Number(fromPath[2]) + 1 : undefined);
   if (week === undefined) return "";
-  if (lang === "fr") return session !== undefined ? `semaine ${week}, séance ${session} : ` : `semaine ${week} : `;
-  return session !== undefined ? `week ${week}, session ${session}: ` : `week ${week}: `;
+  return pickLocaleValue({
+    fr: session !== undefined ? `semaine ${week}, séance ${session} : ` : `semaine ${week} : `,
+    en: session !== undefined ? `week ${week}, session ${session}: ` : `week ${week}: `,
+  }, lang);
 }
 
 export function describeIssue(issue: ImportIssue, lang: IssueLang): string {
   const p = issue.params;
-  const fr = lang === "fr";
   const at = where(issue, lang);
   const field = String(p.field ?? issue.path);
 
   switch (issue.code) {
     case "not_object":
-      return fr
-        ? `Le payload doit être un objet JSON, reçu : ${p.got}.`
-        : `The payload must be a JSON object, got ${p.got}.`;
+      return pickLocaleValue({ fr: `Le payload doit être un objet JSON, reçu : ${p.got}.`, en: `The payload must be a JSON object, got ${p.got}.` }, lang);
     case "unsupported_version":
-      return fr
-        ? `version ${p.value} non prise en charge, attendu "version": ${p.expected}.`
-        : `Unsupported version ${p.value}, expected "version": ${p.expected}.`;
+      return pickLocaleValue({ fr: `version ${p.value} non prise en charge, attendu "version": ${p.expected}.`, en: `Unsupported version ${p.value}, expected "version": ${p.expected}.` }, lang);
     case "unknown_kind":
-      return fr
-        ? `kind ${p.value} inconnu, attendu "config" ou "plan".`
-        : `Unknown kind ${p.value}, expected "config" or "plan".`;
+      return pickLocaleValue({ fr: `kind ${p.value} inconnu, attendu "config" ou "plan".`, en: `Unknown kind ${p.value}, expected "config" or "plan".` }, lang);
     case "unknown_field":
-      return fr
-        ? `${at}champ ${issue.path} inconnu. Champs acceptés ici : ${p.allowed}.`
-        : `${at}unknown field ${issue.path}. Allowed here: ${p.allowed}.`;
+      return pickLocaleValue({ fr: `${at}champ ${issue.path} inconnu. Champs acceptés ici : ${p.allowed}.`, en: `${at}unknown field ${issue.path}. Allowed here: ${p.allowed}.` }, lang);
     case "missing_field":
-      return fr ? `${at}champ obligatoire ${issue.path} absent.` : `${at}required field ${issue.path} is missing.`;
+      return pickLocaleValue({ fr: `${at}champ obligatoire ${issue.path} absent.`, en: `${at}required field ${issue.path} is missing.` }, lang);
     case "invalid_type":
-      return fr
-        ? `${at}${issue.path || field} doit être de type ${p.expected}, reçu : ${p.got}.`
-        : `${at}${issue.path || field} must be ${p.expected}, got ${p.got}.`;
+      return pickLocaleValue({ fr: `${at}${issue.path || field} doit être de type ${p.expected}, reçu : ${p.got}.`, en: `${at}${issue.path || field} must be ${p.expected}, got ${p.got}.` }, lang);
     case "invalid_enum":
-      return fr
-        ? `${at}${issue.path} vaut ${p.value}, valeurs acceptées : ${p.allowed}.`
-        : `${at}${issue.path} is ${p.value}, allowed values: ${p.allowed}.`;
+      return pickLocaleValue({ fr: `${at}${issue.path} vaut ${p.value}, valeurs acceptées : ${p.allowed}.`, en: `${at}${issue.path} is ${p.value}, allowed values: ${p.allowed}.` }, lang);
     case "invalid_date":
-      return fr
-        ? `${issue.path} vaut ${p.value}, attendu une date réelle au format AAAA-MM-JJ.`
-        : `${issue.path} is ${p.value}, expected a real date as YYYY-MM-DD.`;
+      return pickLocaleValue({ fr: `${issue.path} vaut ${p.value}, attendu une date réelle au format AAAA-MM-JJ.`, en: `${issue.path} is ${p.value}, expected a real date as YYYY-MM-DD.` }, lang);
     case "date_in_past":
-      return fr
-        ? `${issue.path} (${p.value}) est passée, aujourd'hui est le ${p.today}.`
-        : `${issue.path} (${p.value}) is in the past, today is ${p.today}.`;
+      return pickLocaleValue({ fr: `${issue.path} (${p.value}) est passée, aujourd'hui est le ${p.today}.`, en: `${issue.path} (${p.value}) is in the past, today is ${p.today}.` }, lang);
     case "out_of_range":
-      return fr
-        ? `${at}${issue.path} vaut ${p.value}, attendu ${p.integer ? "un entier " : ""}entre ${p.min} et ${p.max}.`
-        : `${at}${issue.path} is ${p.value}, expected ${p.integer ? "an integer " : ""}between ${p.min} and ${p.max}.`;
+      return pickLocaleValue({ fr: `${at}${issue.path} vaut ${p.value}, attendu ${p.integer ? "un entier " : ""}entre ${p.min} et ${p.max}.`, en: `${at}${issue.path} is ${p.value}, expected ${p.integer ? "an integer " : ""}between ${p.min} and ${p.max}.` }, lang);
     case "race_before_start":
-      return fr
-        ? `${issue.path || "raceDate"} (${p.raceDate}) doit tomber après la date de début (${p.startDate}).`
-        : `${issue.path || "raceDate"} (${p.raceDate}) must fall after the start date (${p.startDate}).`;
+      return pickLocaleValue({ fr: `${issue.path || "raceDate"} (${p.raceDate}) doit tomber après la date de début (${p.startDate}).`, en: `${issue.path || "raceDate"} (${p.raceDate}) must fall after the start date (${p.startDate}).` }, lang);
     case "weeks_out_of_range":
       if (issue.path === "weeks") {
-        return fr
-          ? `Le plan compte ${p.count} semaines, attendu entre ${p.min} et ${p.max}.`
-          : `The plan has ${p.count} weeks, expected between ${p.min} and ${p.max}.`;
+        return pickLocaleValue({ fr: `Le plan compte ${p.count} semaines, attendu entre ${p.min} et ${p.max}.`, en: `The plan has ${p.count} weeks, expected between ${p.min} and ${p.max}.` }, lang);
       }
-      return fr
-        ? `Entre ${p.from} et ${issue.path || "raceDate"} il y a ${p.count} semaines, le générateur en accepte entre ${p.min} et ${p.max}.`
-        : `There are ${p.count} weeks between ${p.from} and ${issue.path || "raceDate"}, the generator accepts ${p.min} to ${p.max}.`;
+      return pickLocaleValue({ fr: `Entre ${p.from} et ${issue.path || "raceDate"} il y a ${p.count} semaines, le générateur en accepte entre ${p.min} et ${p.max}.`, en: `There are ${p.count} weeks between ${p.from} and ${issue.path || "raceDate"}, the generator accepts ${p.min} to ${p.max}.` }, lang);
     case "weeks_below_recommended":
-      return fr
-        ? `${p.count} semaines avant la course, Zoned en recommande au moins ${p.min} pour un ${p.distance}. Le plan est construit, mais court : la progression est resserrée.`
-        : `${p.count} weeks before the race, Zoned recommends at least ${p.min} for a ${p.distance}. The plan is built, but short: the progression is compressed.`;
+      return pickLocaleValue({ fr: `${p.count} semaines avant la course, Zoned en recommande au moins ${p.min} pour un ${p.distance}. Le plan est construit, mais court : la progression est resserrée.`, en: `${p.count} weeks before the race, Zoned recommends at least ${p.min} for a ${p.distance}. The plan is built, but short: the progression is compressed.` }, lang);
     case "text_too_long":
-      return fr
-        ? `${at}${issue.path} fait ${p.length} caractères, maximum ${p.max}.`
-        : `${at}${issue.path} is ${p.length} characters long, maximum ${p.max}.`;
+      return pickLocaleValue({ fr: `${at}${issue.path} fait ${p.length} caractères, maximum ${p.max}.`, en: `${at}${issue.path} is ${p.length} characters long, maximum ${p.max}.` }, lang);
     case "unknown_workout": {
       const hint = p.suggestion
-        ? fr
-          ? ` Vouliez-vous dire ${p.suggestion} ?`
-          : ` Did you mean ${p.suggestion}?`
-        : fr
-          ? " Les ids valides sont listés dans https://zoned.run/api/v1/workouts.json."
-          : " Valid ids are listed in https://zoned.run/api/v1/workouts.json.";
-      return fr ? `${at}séance ${p.workoutId} inconnue.${hint}` : `${at}unknown workout ${p.workoutId}.${hint}`;
+        ? pickLocaleValue({ fr: ` Vouliez-vous dire ${p.suggestion} ?`, en: ` Did you mean ${p.suggestion}?` }, lang)
+        : pickLocaleValue({ fr: " Les ids valides sont listés dans https://zoned.run/api/v1/workouts.json.", en: " Valid ids are listed in https://zoned.run/api/v1/workouts.json." }, lang);
+      return pickLocaleValue({ fr: `${at}séance ${p.workoutId} inconnue.${hint}`, en: `${at}unknown workout ${p.workoutId}.${hint}` }, lang);
     }
     case "custom_workout":
-      return fr
-        ? `${at}${p.workoutId} est une séance personnelle, propre à un navigateur. Utilisez une séance du catalogue.`
-        : `${at}${p.workoutId} is a personal workout stored in one browser. Use a catalogue workout.`;
+      return pickLocaleValue({ fr: `${at}${p.workoutId} est une séance personnelle, propre à un navigateur. Utilisez une séance du catalogue.`, en: `${at}${p.workoutId} is a personal workout stored in one browser. Use a catalogue workout.` }, lang);
     case "too_many_sessions_day": {
-      const day = DAYS[lang][Number(p.day)] ?? String(p.day);
-      return fr
-        ? `${at}${p.count} séances le ${day} (day ${p.day}), maximum ${p.max} par jour.`
-        : `${at}${p.count} sessions on ${day} (day ${p.day}), at most ${p.max} per day.`;
+      const day = DAYS[pickLocaleValue({ fr: "fr", en: "en" }, lang) as keyof typeof DAYS][Number(p.day)] ?? String(p.day);
+      return pickLocaleValue({ fr: `${at}${p.count} séances le ${day} (day ${p.day}), maximum ${p.max} par jour.`, en: `${at}${p.count} sessions on ${day} (day ${p.day}), at most ${p.max} per day.` }, lang);
     }
     case "empty_plan":
-      return fr ? "Aucune semaine ne contient de séance." : "No week contains a session.";
+      return pickLocaleValue({ fr: "Aucune semaine ne contient de séance.", en: "No week contains a session." }, lang);
     case "start_moved_to_monday":
-      return fr
-        ? `startDate ${p.from} n'est pas un lundi, le plan commence le lundi ${p.to}.`
-        : `startDate ${p.from} is not a Monday, the plan starts on Monday ${p.to}.`;
+      return pickLocaleValue({ fr: `startDate ${p.from} n'est pas un lundi, le plan commence le lundi ${p.to}.`, en: `startDate ${p.from} is not a Monday, the plan starts on Monday ${p.to}.` }, lang);
     case "empty_week":
-      return fr ? `${at}aucune séance, semaine de repos.` : `${at}no session, a rest week.`;
+      return pickLocaleValue({ fr: `${at}aucune séance, semaine de repos.`, en: `${at}no session, a rest week.` }, lang);
     case "invalid_format":
-      return fr
-        ? `${issue.path} vaut ${p.value}, format attendu : ${p.expected}.`
-        : `${issue.path} is ${p.value}, expected ${p.expected}.`;
+      return pickLocaleValue({ fr: `${issue.path} vaut ${p.value}, format attendu : ${p.expected}.`, en: `${issue.path} is ${p.value}, expected ${p.expected}.` }, lang);
     case "conflicting_fields":
-      return fr
-        ? `${issue.path} et ${p.other} sont donnés tous les deux. Gardez l'un des deux.`
-        : `Both ${issue.path} and ${p.other} are given. Keep one of them.`;
+      return pickLocaleValue({ fr: `${issue.path} et ${p.other} sont donnés tous les deux. Gardez l'un des deux.`, en: `Both ${issue.path} and ${p.other} are given. Keep one of them.` }, lang);
     case "time_needs_road_distance":
-      return fr
-        ? `${issue.path} demande une distance sur route (5K, 10K, semi, marathon), pas ${p.distance}. Utilisez pace, ou rien.`
-        : `${issue.path} needs a road distance (5K, 10K, semi, marathon), not ${p.distance}. Use pace instead, or nothing.`;
+      return pickLocaleValue({ fr: `${issue.path} demande une distance sur route (5K, 10K, semi, marathon), pas ${p.distance}. Utilisez pace, ou rien.`, en: `${issue.path} needs a road distance (5K, 10K, semi, marathon), not ${p.distance}. Use pace instead, or nothing.` }, lang);
     case "default_applied":
-      return fr
-        ? `${issue.path} absent, valeur par défaut : ${p.value}.`
-        : `${issue.path} not given, defaulting to ${p.value}.`;
+      return pickLocaleValue({ fr: `${issue.path} absent, valeur par défaut : ${p.value}.`, en: `${issue.path} not given, defaulting to ${p.value}.` }, lang);
   }
 }
 

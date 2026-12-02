@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath } from "@/i18n/languages";
+import { useLanguage, pickLocaleValue } from "@/lib/i18n-utils";
 
 const SITE_URL = "https://zoned.run";
 const SITE_NAME = "Zoned";
@@ -47,10 +48,7 @@ export function SEOHead({
   jsonLd,
   article,
 }: SEOHeadProps) {
-  const { i18n } = useTranslation();
-  const rawLang = i18n.language || "fr";
-  const isEn = rawLang.startsWith("en");
-  const lang = isEn ? "en" : "fr";
+  const lang = useLanguage();
 
   // <html lang> can't be hoisted, so we set it imperatively.
   useEffect(() => {
@@ -59,7 +57,7 @@ export function SEOHead({
 
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} · ${isEn ? "Science-Based Running Workouts" : "Séances de course scientifiques par zones"}`;
+    : `${SITE_NAME} · ${pickLocaleValue({ en: "Science-Based Running Workouts", fr: "Séances de course scientifiques par zones" }, lang)}`;
 
   const baseLoc = canonical || "/";
 
@@ -73,11 +71,10 @@ export function SEOHead({
   // scratch (LibraryPage, the calculators), which drops `lang` shortly after
   // mount. i18n.language survives that. The two agree for every crawler
   // anyway, with an empty localStorage the language can only come from the
-  // URL, so ?lang=en ⇔ isEn.
-  const canonicalUrl = `${SITE_URL}${baseLoc}${isEn ? "?lang=en" : ""}`;
+  // URL, which agrees with the registered language.
+  const canonicalUrl = `${SITE_URL}${localePath(baseLoc, lang)}`;
 
-  const locale = isEn ? "en_US" : "fr_FR";
-  const altLocale = isEn ? "fr_FR" : "en_US";
+  const locale = LANGUAGES[lang].ogLocale;
   const fullOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
   const desc = description ?? "";
 
@@ -89,7 +86,7 @@ export function SEOHead({
       "@type": "WebSite",
       name: SITE_NAME,
       url: SITE_URL,
-      inLanguage: ["fr-FR", "en-US"],
+      inLanguage: LANGUAGE_CODES.map((code) => LANGUAGES[code].hreflang),
       potentialAction: {
         "@type": "SearchAction",
         target: {
@@ -130,9 +127,10 @@ export function SEOHead({
       <link rel="canonical" href={canonicalUrl} />
 
       {/* Hreflang -------------------------------------------------------- */}
-      <link rel="alternate" hrefLang="fr-FR" href={`${SITE_URL}${baseLoc}`} />
-      <link rel="alternate" hrefLang="en-US" href={`${SITE_URL}${baseLoc}?lang=en`} />
-      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${baseLoc}`} />
+      {LANGUAGE_CODES.map((code) => (
+        <link key={code} rel="alternate" hrefLang={LANGUAGES[code].hreflang} href={`${SITE_URL}${localePath(baseLoc, code)}`} />
+      ))}
+      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${localePath(baseLoc, DEFAULT_LANGUAGE)}`} />
 
       {/* Open Graph ------------------------------------------------------ */}
       <meta property="og:type" content={ogType} />
@@ -146,7 +144,9 @@ export function SEOHead({
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:locale" content={locale} />
-      <meta property="og:locale:alternate" content={altLocale} />
+      {LANGUAGE_CODES.filter((code) => code !== lang).map((code) => (
+        <meta key={code} property="og:locale:alternate" content={LANGUAGES[code].ogLocale} />
+      ))}
 
       {/* Article-specific OG -------------------------------------------- */}
       {ogType === "article" && article?.publishedTime && (

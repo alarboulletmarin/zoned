@@ -150,3 +150,8 @@ button.zn-badge:active {
     min-block-size: var(--hit-min);
   }
 }
+
+/* A partial figure: the outline breaks where the solid one is whole. */
+.zn-badge--dashed {
+  border-style: dashed;
+}

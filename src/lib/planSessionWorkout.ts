@@ -12,6 +12,7 @@
  * c'est leur nombre qui change, et seulement quand le reste ne suffit pas.
  */
 
+import { copyLanguages } from "@/lib/i18n-utils";
 import { getWorkoutPhaseSteps, getStructuredWorkoutDurationSeconds, replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import type { PlanSession } from "@/types/plan";
 import type { WorkoutPhaseKey, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegment, WorkoutTemplate } from "@/types";
@@ -34,7 +35,8 @@ function resize(step: WorkoutStepSegment, seconds: number): WorkoutStepSegment {
     ...step,
     durationSec: seconds,
     description: relabel(step.description),
-    ...(step.descriptionEn ? { descriptionEn: relabel(step.descriptionEn) } : {}),
+    ...Object.fromEntries(Object.entries(copyLanguages(step, "description", "description", Boolean))
+      .map(([key, text]) => [key, relabel(text as string)])),
   };
 }
 

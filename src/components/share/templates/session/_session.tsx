@@ -15,7 +15,7 @@
 
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { usePickLang, useIsEnglish, usePickLangArray } from "@/lib/i18n-utils";
+import { usePickLang, usePickLangArray } from "@/lib/i18n-utils";
 import {
   CATEGORY_META,
   DIFFICULTY_META,
@@ -34,8 +34,8 @@ import { RULE_HAIR, zoneInk, ZoneDot } from "../week/_week";
 
 /** What the sheet is, on the right of the wordmark. */
 export function useSessionLabel(): string {
-  const isEn = useIsEnglish();
-  return isEn ? "Session" : "Séance";
+  const { t } = useTranslation("common");
+  return t("library:table.session");
 }
 
 /**
@@ -91,7 +91,7 @@ export function ZoneSplit({
   size?: number;
   height?: number;
 }) {
-  const isEn = useIsEnglish();
+  const { t } = useTranslation("common");
   const parts = hero.zoneBreakdown.filter((z) => z.zone != null && z.percent > 0);
   if (parts.length === 0) return null;
   return (
@@ -107,7 +107,7 @@ export function ZoneSplit({
           textTransform: "uppercase",
         }}
       >
-        <span style={{ fontWeight: 700 }}>{isEn ? "Time in zones" : "Temps par zone"}</span>
+        <span style={{ fontWeight: 700 }}>{t("common:languageText.timeInZones")}</span>
         <span style={{ color: INK_2 }}>{formatDurationMinutes(hero.durationMin)}</span>
       </div>
       <div
@@ -166,7 +166,7 @@ export function Tip({
   labelSize?: number;
   style?: CSSProperties;
 }) {
-  const isEn = useIsEnglish();
+  const { t } = useTranslation("common");
   const pickLangArray = usePickLangArray();
   const tip = pickLangArray<string>(workout, "coachingTips")[0];
   if (!tip) return null;
@@ -182,7 +182,7 @@ export function Tip({
           color: INK_2,
         }}
       >
-        {isEn ? "Tip" : "Conseil"}
+        {t("content:article.callout.tip")}
       </span>
       <span
         style={{

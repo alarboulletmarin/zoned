@@ -1,3 +1,4 @@
+import { copyLanguages, everyLanguage } from "@/lib/i18n-utils";
 import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange } from "@/types/plan";
 import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
 import { getWorkoutById } from "@/data/workouts";
@@ -118,8 +119,7 @@ export function duplicatePlan(id: string, newName?: string): string | null {
   clone.config.createdAt = new Date().toISOString();
   clone._lastUndoableChange = undefined;
   if (newName) {
-    clone.name = newName;
-    clone.nameEn = newName;
+    Object.assign(clone, everyLanguage("name", newName));
     if (clone.config.planName) clone.config.planName = newName;
   }
   for (const week of clone.weeks) {
@@ -497,7 +497,7 @@ export function mergeWeekIntoPlan(
   weekNumber: number,
   weekId: string,
   mode: MergeWeekMode,
-  labels: { label: string; labelEn: string },
+  labels: { label: string; labelEn: string } & Partial<Record<`label${string}`, string>>,
 ): boolean {
   const week = getPlan(weekId);
   if (!week || week.config.isSingleWeek !== true) return false;
@@ -517,7 +517,7 @@ export function mergeSessionsIntoPlanWeek(
   weekNumber: number,
   source: readonly PlanSession[],
   mode: MergeWeekMode,
-  labels: { label: string; labelEn: string },
+  labels: { label: string; labelEn: string } & Partial<Record<`label${string}`, string>>,
 ): boolean {
   return withUndoSnapshot(planId, "merge_week", labels.label, labels.labelEn, (plan) => {
     const target = plan.weeks.find(w => w.weekNumber === weekNumber);
@@ -541,7 +541,7 @@ export function mergeSessionsIntoPlanWeek(
       (a, b) => a.dayOfWeek - b.dayOfWeek,
     );
     return [];
-  });
+  }, labels);
 }
 
 // ── Undo last change ───────────────────────────────────────────────
@@ -574,6 +574,7 @@ export function withUndoSnapshot(
   label: string,
   labelEn: string,
   mutator: (plan: TrainingPlan) => AutoChange[],
+  localizedLabels?: Partial<Record<`label${string}`, string>>,
 ): boolean {
   const plans = getAllPlans();
   const planIdx = plans.findIndex(p => p.id === planId);
@@ -596,6 +597,7 @@ export function withUndoSnapshot(
     kind,
     label,
     labelEn,
+    ...copyLanguages(localizedLabels, "label"),
     before,
     changes,
   };

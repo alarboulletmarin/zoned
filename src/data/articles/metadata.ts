@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/articles/metadata.ts
 // Lightweight article metadata - NO content
 
@@ -226,3 +227,5 @@ export function getAdjacentArticleMeta(
     next: index < articleMetadata.length - 1 ? articleMetadata[index + 1] : null,
   };
 }
+
+registerCollection("articles", articleMetadata);

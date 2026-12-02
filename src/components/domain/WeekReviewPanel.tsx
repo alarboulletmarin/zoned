@@ -2,7 +2,7 @@ import { useMemo, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 import { formatDurationMinutes } from "@/components/visualization";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
 import { ACTIVITY_DISCIPLINE_META } from "@/types/activity";
 import type { WeekReview } from "@/lib/weekReview";
 
@@ -77,23 +77,23 @@ interface WeekReviewPanelProps {
   kicker?: string;
 }
 
-function formatRange(from: string, to: string, isEn: boolean): string {
+function formatRange(from: string, to: string): string {
   const parse = (iso: string) => {
     const [y, m, d] = iso.split("-").map(Number);
     return new Date(y, m - 1, d);
   };
   const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
-  const locale = isEn ? "en-GB" : "fr-FR";
+  const locale = getDateLocale();
   return `${parse(from).toLocaleDateString(locale, opts)} - ${parse(to).toLocaleDateString(locale, opts)}`;
 }
 
 export function WeekReviewPanel({ review, variant = "bare", kicker }: WeekReviewPanelProps) {
   const { t } = useTranslation("activity");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
 
   const range = useMemo(
-    () => formatRange(review.range.from, review.range.to, isEn),
-    [review.range.from, review.range.to, isEn],
+    () => formatRange(review.range.from, review.range.to),
+    [review.range.from, review.range.to, lang],
   );
 
   const extra = review.activities.minutes;

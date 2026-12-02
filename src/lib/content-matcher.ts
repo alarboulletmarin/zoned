@@ -1,3 +1,5 @@
+import { fallbackChain } from "@/i18n/languages";
+import { extraLanguages, pickField } from "@/lib/i18n-utils";
 // src/lib/content-matcher.ts
 // Regex-based matcher to detect and link glossary terms AND article
 // references in text.
@@ -149,11 +151,10 @@ export function buildContentMatcher(
     }
 
     // Localised full term
-    if (lang === "en" && term.termEn) {
-      candidates.push(term.termEn);
-    }
+    const localized = pickField(term, "term", lang) as string | undefined;
+    if (localized && localized !== term.term) candidates.push(localized);
     // Always consider the French term (primary language).
-    candidates.push(term.term);
+    candidates.push(term.term, ...extraLanguages(term, "term"), ...extraLanguages(term, "acronym"));
 
     for (const raw of candidates) {
       // Filter out patterns shorter than 3 characters.
@@ -185,7 +186,7 @@ export function buildContentMatcher(
     if (!patterns) continue;
 
     // Collect patterns for the current language.
-    const langPatterns = lang === "en" ? patterns.en : patterns.fr;
+    const langPatterns = fallbackChain(lang).map((code) => (patterns as Record<string, string[]>)[code]).find(Boolean) ?? [];
 
     for (const raw of langPatterns) {
       // Filter out patterns shorter than 3 characters.

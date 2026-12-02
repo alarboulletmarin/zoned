@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { Discipline } from "@/types";
 
 /**
@@ -262,3 +263,6 @@ export const ACTIVITY_DISCIPLINE_META: Record<ActivityDiscipline, ActivityDiscip
     travel: true,
   },
 };
+
+// Overlay ids are record keys; paths start with value.
+registerCollection("activity-discipline-meta", Object.entries(ACTIVITY_DISCIPLINE_META).map(([id, value]) => ({ id, value })));

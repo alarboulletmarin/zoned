@@ -7,6 +7,7 @@
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES, localePath, prerenderPrefix } from "../src/i18n/languages";
 import { SEO_HUBS, SEO_TARGETS } from "../src/data/seo/link-targets";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -25,10 +26,14 @@ function walk(dir: string, out: string[] = []): string[] {
 function pageUrl(file: string): string {
   const rel = relative(DIST, file).split("\\").join("/");
   if (rel === "index.html") return "/";
-  if (rel === "_en.html") return "/?lang=en";
-  if (rel.startsWith("_en/")) {
-    const path = `/${rel.slice(4).replace(/\.html$/, "")}`;
-    return `${path}?lang=en`;
+  for (const lang of LANGUAGE_CODES) {
+    if (lang === DEFAULT_LANGUAGE) continue;
+    const prefix = prerenderPrefix(lang);
+    if (rel === `${prefix}.html`) return localePath("/", lang);
+    if (rel.startsWith(`${prefix}/`)) {
+      const path = `/${rel.slice(prefix.length + 1).replace(/\.html$/, "")}`;
+      return localePath(path, lang);
+    }
   }
   const path = `/${rel.replace(/\.html$/, "")}`;
   return path;
@@ -75,12 +80,11 @@ console.log(`URLs du sitemap : ${locs.length}`);
 console.log(`Orphelines (dans le sitemap, aucun lien entrant) : ${orphans.length}`);
 for (const loc of orphans) console.log(`  ${loc}`);
 
-console.log("\nCibles du maillage (FR et EN) :");
+console.log(`\nCibles du maillage (${LANGUAGE_CODES.map((lang) => lang.toUpperCase()).join(" et ")}) :`);
 const interesting = [...new Set([...SEO_TARGETS, ...SEO_HUBS].map((target) => target.path))];
 for (const path of interesting) {
-  const fr = inbound.get(path) ?? 0;
-  const en = inbound.get(`${path === "/" ? "/" : path}?lang=en`) ?? 0;
-  console.log(`  ${path}  FR ${fr}  EN ${en}`);
+  const counts = LANGUAGE_CODES.map((lang) => `${lang.toUpperCase()} ${inbound.get(localePath(path, lang)) ?? 0}`);
+  console.log(`  ${path}  ${counts.join("  ")}`);
 }
 
 const ranked = [...inbound.entries()].sort((a, b) => b[1] - a[1]);

@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { Tip } from "./types";
 
 export const tips: Tip[] = [
@@ -542,3 +543,5 @@ export const tips: Tip[] = [
     category: "recovery",
   },
 ];
+
+registerCollection("tips", tips);

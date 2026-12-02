@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 /**
  * The tunable numbers of a workout adapted from the catalogue (issue #130).
  *
@@ -22,7 +23,7 @@ import { useTranslation } from "react-i18next";
 import { ChronoInput } from "@/components/ui/chrono-input";
 import { Slider } from "@/components/ui/slider";
 import { secondsToTimeDigits, timeDigitsToSeconds } from "@/lib/paceFields";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage, formatDecimal, usePickLang } from "@/lib/i18n-utils";
 import { getHardLimits, type AdjustableParam, type AdjustableParamKind } from "@/lib/workoutAdjust";
 import type { WorkoutPhaseKey } from "@/types";
 
@@ -44,7 +45,7 @@ const PHASE_LABEL_KEYS: Record<WorkoutPhaseKey, string> = {
 
 export function WorkoutParameterPanel({ params, onPreview, onCommit }: WorkoutParameterPanelProps) {
   const { t } = useTranslation("common");
-  const isEnglish = useIsEnglish();
+  const lang = useLanguage();
 
   if (params.length === 0) return null;
 
@@ -75,7 +76,7 @@ export function WorkoutParameterPanel({ params, onPreview, onCommit }: WorkoutPa
               <ParameterRow
                 key={param.id}
                 param={param}
-                isEnglish={isEnglish}
+                lang={lang}
                 onPreview={onPreview}
                 onCommit={onCommit}
               />
@@ -89,19 +90,20 @@ export function WorkoutParameterPanel({ params, onPreview, onCommit }: WorkoutPa
 
 function ParameterRow({
   param,
-  isEnglish,
+  lang,
   onPreview,
   onCommit,
 }: {
   param: AdjustableParam;
-  isEnglish: boolean;
+  lang: SupportedLanguage;
   onPreview: (paramId: string, value: number) => void;
   onCommit: (paramId: string, value: number) => void;
 }) {
+  const pickLang = usePickLang();
   const { t } = useTranslation("common");
-  const context = (isEnglish ? param.labelEn ?? param.label : param.label).trim();
+  const context = pickLang(param, "label").trim();
   const kindLabel = t(`calculators:workoutBuilder.parameters.kinds.${param.kind}`);
-  const printedValue = formatParamValue(param, isEnglish);
+  const printedValue = formatParamValue(param, lang);
   // Several rows share a kind, so the prose is what tells them apart, without
   // it, a screen reader hears "Effort" four times over.
   const fullLabel = context ? `${kindLabel} · ${context}` : kindLabel;
@@ -136,7 +138,7 @@ function ParameterRow({
       <p className="zn-params__warning" aria-live="polite">
         {offRecommendation
           ? t("calculators:workoutBuilder.parameters.offRecommendation", {
-            range: formatRecommendedRange(param, isEnglish),
+            range: formatRecommendedRange(param),
           })
           : ""}
       </p>
@@ -318,22 +320,22 @@ function isDuration(kind: AdjustableParamKind): boolean {
 }
 
 /** Counts print bare, durations as the prose does, distances in m or km. */
-function formatParamValue(param: AdjustableParam, isEnglish: boolean): string {
-  return formatValue(param.kind, param.value, isEnglish);
+function formatParamValue(param: AdjustableParam, _lang: SupportedLanguage): string {
+  return formatValue(param.kind, param.value);
 }
 
-function formatRecommendedRange(param: AdjustableParam, isEnglish: boolean): string {
-  return `${formatValue(param.kind, param.recommendedMin, isEnglish)} - ${formatValue(param.kind, param.recommendedMax, isEnglish)}`;
+function formatRecommendedRange(param: AdjustableParam): string {
+  return `${formatValue(param.kind, param.recommendedMin)} - ${formatValue(param.kind, param.recommendedMax)}`;
 }
 
-function formatValue(kind: AdjustableParamKind, value: number, isEnglish: boolean): string {
+function formatValue(kind: AdjustableParamKind, value: number): string {
   if (isCount(kind)) return String(value);
 
   if (kind === "distance") {
     if (value < 1000) return `${Math.round(value)} m`;
     const km = value / 1000;
     const printed = Number.isInteger(km) ? String(km) : km.toFixed(1);
-    return `${isEnglish ? printed : printed.replace(".", ",")} km`;
+    return `${formatDecimal(printed)} km`;
   }
 
   return formatSeconds(value);

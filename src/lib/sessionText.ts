@@ -1,3 +1,5 @@
+import { LANGUAGES, type SupportedLanguage } from "@/i18n/languages";
+import { pickField, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * La structure d'une séance en phrases, la vue Texte de la page de séance.
  *
@@ -20,7 +22,7 @@ import type {
   ZoneRange,
 } from "@/types";
 
-type Lang = "fr" | "en";
+type Lang = SupportedLanguage;
 
 export interface Sentence {
   /** Le compte d'une répétition, en gras, devant la suite. */
@@ -69,10 +71,9 @@ function plural(count: number, one: string, many: string): string {
 }
 
 function countLabel(count: number, unit: WorkoutRepeatUnit | undefined, lang: Lang): string {
-  if (unit === "sets") return plural(count, lang === "fr" ? "série" : "set", lang === "fr" ? "séries" : "sets");
-  if (unit === "blocks") return plural(count, lang === "fr" ? "bloc" : "block", lang === "fr" ? "blocs" : "blocks");
-  if (lang === "fr") return `${count}\u00a0fois`;
-  return count > 1 ? `${count}\u00a0times` : "once";
+  if (unit === "sets") return plural(count, pickLocaleValue({ fr: "série", en: "set" }, lang), pickLocaleValue({ fr: "séries", en: "sets" }, lang));
+  if (unit === "blocks") return plural(count, pickLocaleValue({ fr: "bloc", en: "block" }, lang), pickLocaleValue({ fr: "blocs", en: "blocks" }, lang));
+  return pickLocaleValue({ fr: `${count}\u00a0fois`, en: count > 1 ? `${count}\u00a0times` : "once" }, lang);
 }
 
 function capitalize(text: string, lang: Lang): string {
@@ -87,7 +88,7 @@ function uncapitalize(text: string, lang: Lang): string {
 
 /** Le libellé sans la durée ni la distance que la taille dit déjà. */
 function bareLabel(step: WorkoutStepSegment, lang: Lang): string {
-  const raw = ((lang === "en" && step.descriptionEn) || step.description).trim().replace(/[\s.;,:]+$/, "");
+  const raw = ((pickField(step, "description", lang) as string) || step.description).trim().replace(/[\s.;,:]+$/, "");
   const duration = parseLeadingDuration(raw);
   if (duration && duration.length >= raw.length && duration.seconds === step.durationSec) return "";
   let label = stripLeadingDuration(raw, step.durationSec);
@@ -104,9 +105,9 @@ function bareLabel(step: WorkoutStepSegment, lang: Lang): string {
 
 /** Une étape en une proposition, sans majuscule imposée ni point. */
 function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: boolean): string {
-  const words = WORDS[lang];
+  const words = WORDS[pickLocaleValue({ fr: "fr", en: "en" }, lang) as keyof typeof WORDS];
   let size = stepSize(step);
-  if (size && lang === "fr") size = size.replace(".", ",");
+  if (size && LANGUAGES[lang].decimalComma) size = size.replace(".", ",");
 
   let label = bareLabel(step, lang);
   const code = zoneCode(step.zone);
@@ -124,8 +125,10 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
   else if (words.direct.test(label)) head = `${size} ${label}`;
   else if (words.at.test(label)) head = `${size} ${words.atWord} ${label}`;
   else if (words.of.test(label)) {
-    if (lang === "en") head = `${size} of ${label}`;
-    else head = /^[aeéiou]/i.test(label) ? `${size} d'${label}` : `${size} de ${label}`;
+    head = pickLocaleValue({
+      fr: /^[aeéiou]/i.test(label) ? `${size} d'${label}` : `${size} de ${label}`,
+      en: `${size} of ${label}`,
+    }, lang);
   } else head = `${size}${words.colon}${label}`;
 
   if (zone) head = head ? `${head}${words.zone}${zone}` : zone;
@@ -133,7 +136,7 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
   const target = stepTarget(step.zone, userZones, { paces });
   if (target) {
     const range = /^(\S+) → (\S+) \/km$/.exec(target);
-    if (range) head += lang === "fr" ? `, de ${range[1]} à ${range[2]} /km` : `, from ${range[1]} to ${range[2]} /km`;
+    if (range) head += pickLocaleValue({ fr: `, de ${range[1]} à ${range[2]} /km`, en: `, from ${range[1]} to ${range[2]} /km` }, lang);
     else head += `, ${words.atWord} ${target}`;
   }
   if (step.elevationGainM != null && step.elevationGainM > 0) head += `, +${step.elevationGainM}\u00a0m D+`;
@@ -143,15 +146,13 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
 /** Le compte d'une répétition et ce qu'il répète. `2 séries de 12 fois` d'un seul tenant. */
 function repeatParts(step: WorkoutStepRepeat, options: Options, paces: boolean) {
   const { lang } = options;
-  const words = WORDS[lang];
+  const words = WORDS[pickLocaleValue({ fr: "fr", en: "en" }, lang) as keyof typeof WORDS];
   const only = step.steps.length === 1 ? step.steps[0] : undefined;
   const merged = step.unit === "sets" && only?.kind === "repeat" && only.unit === "reps" ? only : null;
   let lead = countLabel(step.count, step.unit, lang);
   if (merged) {
     lead +=
-      lang === "fr"
-        ? ` de ${countLabel(merged.count, "reps", lang)}`
-        : ` of ${plural(merged.count, "rep", "reps")}`;
+      pickLocaleValue({ fr: ` de ${countLabel(merged.count, "reps", lang)}`, en: ` of ${plural(merged.count, "rep", "reps")}` }, lang);
   }
   const inner = merged ?? step;
   const grouped = step.unit === "sets" || step.unit === "blocks";
@@ -173,7 +174,7 @@ function repeatParts(step: WorkoutStepRepeat, options: Options, paces: boolean) 
 function inline(step: WorkoutStep, options: Options, paces: boolean): string {
   if (step.kind === "segment") return clause(step, options, paces);
   const { lead, body, between } = repeatParts(step, options, paces);
-  return `${lead} (${body}${between ? `${WORDS[options.lang].with}${between}` : ""})`;
+  return `${lead} (${body}${between ? `${WORDS[pickLocaleValue({ fr: "fr", en: "en" }, options.lang) as keyof typeof WORDS].with}${between}` : ""})`;
 }
 
 export function sessionText(workout: WorkoutTemplate, options: Options): PhaseText[] {
@@ -189,7 +190,7 @@ export function sessionText(workout: WorkoutTemplate, options: Options): PhaseTe
       if (step.kind === "segment") return [{ text: sentence(clause(step, options, paces)) }];
       const { lead, body, between } = repeatParts(step, options, paces);
       return [
-        { strong: lead, text: `${WORDS[lang].colon}${body}.` },
+        { strong: lead, text: `${WORDS[pickLocaleValue({ fr: "fr", en: "en" }, lang) as keyof typeof WORDS].colon}${body}.` },
         ...(between ? [{ text: sentence(between) }] : []),
       ];
     }),

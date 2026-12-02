@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/articles/index.ts
 // Lazy-loading API with code-splitting for articles
 
@@ -71,7 +72,10 @@ export async function loadArticleContent(
   // Create loading promise with dynamic import
   const loadPromise = (async () => {
     const module = await loader();
-    const content = module.default;
+    const meta = getArticleMetaBySlug(slug);
+    const content = Object.assign(meta ?? {}, module.default);
+    // Extend the registered metadata object, then reapply content paths skipped before loading.
+    if (meta) registerCollection("articles", [content]);
     contentCache.set(slug, content);
     contentLoadingPromises.delete(slug);
     return content;
@@ -96,10 +100,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     return null;
   }
 
-  return {
-    ...meta,
-    ...content,
-  };
+  return content as Article;
 }
 
 /**
@@ -118,10 +119,7 @@ export function getArticleBySlugSync(slug: string): Article | null {
     return null;
   }
 
-  return {
-    ...meta,
-    ...content,
-  };
+  return content as Article;
 }
 
 /**

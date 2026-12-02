@@ -1,3 +1,4 @@
+import { type SupportedLanguage } from "@/i18n/languages";
 /**
  * The race day as a PDF, in the house style.
  *
@@ -14,7 +15,7 @@ import type { RacePlan } from "@/lib/raceSimulator";
 import { getDistanceLabelEn } from "@/lib/raceSimulator";
 import { formatSplitTime, formatPaceDisplay } from "@/lib/splits";
 import i18n from "@/i18n";
-import { pickLang } from "@/lib/i18n-utils";
+import { pickField, pickLocaleValue } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { HAIR, INK, INK_2, createHouse, preparePdfMake, type House } from "./pdfHouse";
 
@@ -50,13 +51,13 @@ function ruledTable(h: House, widths: (number | string)[], head: TableCell[], ro
  * Export a race simulation plan as a PDF document.
  *
  * @param plan - The generated race plan
- * @param isEn - Use English language
+ * @param lang - Language of the export
  */
-export async function exportRaceSimToPDF(plan: RacePlan, isEn: boolean): Promise<void> {
+export async function exportRaceSimToPDF(plan: RacePlan, lang: SupportedLanguage): Promise<void> {
   const { pdfMake, fonts } = await preparePdfMake();
-  const h = createHouse(fonts);
+  const h = createHouse(fonts, lang);
 
-  const distanceLabel = isEn ? getDistanceLabelEn(plan.distanceKm) : plan.distanceLabel;
+  const distanceLabel = pickLocaleValue({ fr: plan.distanceLabel, en: getDistanceLabelEn(plan.distanceKm) }, lang);
   const totalTimeFormatted = formatSplitTime(plan.targetTimeSeconds);
   const facts = t("targetPace", {
     pace: plan.paceFormatted,
@@ -84,7 +85,7 @@ export async function exportRaceSimToPDF(plan: RacePlan, isEn: boolean): Promise
         const isRace = event.type === "race";
         return [
           h.mono(event.time, { bold: true, color: INK }) as TableCell,
-          { text: pickLang(event, "label"), fontSize: 9, bold: isRace, color: INK },
+          { text: (pickField(event, "label", lang) as string), fontSize: 9, bold: isRace, color: INK },
         ];
       }),
     ),
@@ -137,20 +138,20 @@ export async function exportRaceSimToPDF(plan: RacePlan, isEn: boolean): Promise
         [h.headCell(t("minCol")), h.headCell(t("actionCol"))],
         fuelingPlan.timeline.map((cp) => [
           h.mono(`${Math.round(cp.timeMin)}'`, { bold: true, color: INK }) as TableCell,
-          { text: pickLang(cp, "action"), fontSize: 9, color: INK },
+          { text: (pickField(cp, "action", lang) as string), fontSize: 9, color: INK },
         ]),
       ),
     );
   }
 
   if (fuelingPlan.tips.length > 0) {
-    content.push(ruledList(h, fuelingPlan.tips.map((tip) => pickLang(tip, "text")), 8.5));
+    content.push(ruledList(h, fuelingPlan.tips.map((tip) => (pickField(tip, "text", lang) as string)), 8.5));
   }
 
   // ── Breakfast ────────────────────────────────────────────────────
   content.push(
     section(h, t("breakfast")),
-    ruledList(h, [t("breakfastLine", { time: plan.breakfast.time, description: pickLang(plan.breakfast, "description") })]),
+    ruledList(h, [t("breakfastLine", { time: plan.breakfast.time, description: (pickField(plan.breakfast, "description", lang) as string) })]),
   );
 
   // ── Mental cues ──────────────────────────────────────────────────
@@ -162,7 +163,7 @@ export async function exportRaceSimToPDF(plan: RacePlan, isEn: boolean): Promise
       [h.headCell(t("segment")), h.headCell(t("cue"))],
       plan.mentalCues.map((cue) => [
         h.mono(`km ${cue.fromKm}-${cue.toKm}`, { bold: true, color: INK }) as TableCell,
-        { text: pickLang(cue, "text"), fontSize: 9, color: INK },
+        { text: (pickField(cue, "text", lang) as string), fontSize: 9, color: INK },
       ]),
     ),
   );
@@ -171,13 +172,13 @@ export async function exportRaceSimToPDF(plan: RacePlan, isEn: boolean): Promise
   if (plan.dayBeforeChecklist.length > 0) {
     content.push(
       section(h, t("dayBeforeChecklist")),
-      ruledList(h, plan.dayBeforeChecklist.map((item) => pickLang(item, "text"))),
+      ruledList(h, plan.dayBeforeChecklist.map((item) => (pickField(item, "text", lang) as string))),
     );
   }
   if (plan.raceDayChecklist.length > 0) {
     content.push(
       section(h, t("raceDayChecklist")),
-      ruledList(h, plan.raceDayChecklist.map((item) => pickLang(item, "text"))),
+      ruledList(h, plan.raceDayChecklist.map((item) => (pickField(item, "text", lang) as string))),
     );
   }
 

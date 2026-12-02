@@ -1,3 +1,4 @@
+import { copyLanguages } from "@/lib/i18n-utils";
 import { calculateFueling } from "@/data/guides/nutrition/calculator";
 import type { FuelingResult } from "@/data/guides/nutrition/calculator";
 import { warmupRoutines } from "@/data/guides/warmup";
@@ -162,6 +163,7 @@ function extractChecklists(): { dayBefore: ChecklistItem[]; raceDay: ChecklistIt
 
     for (const item of block.items) {
       target.push({
+        ...copyLanguages(item, "text"),
         text: item.text,
         textEn: item.textEn,
         checked: false,
@@ -281,6 +283,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
       timeline.push({
         time: addMinutesToTime(startTime, Math.round(cp.timeMin)),
         relativeMin: Math.round(cp.timeMin),
+        ...copyLanguages(cp, "action", "label"),
         label: cp.action,
         labelEn: cp.actionEn,
         type: "nutrition",

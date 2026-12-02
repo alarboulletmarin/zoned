@@ -1,3 +1,5 @@
+import { LANGUAGES, isOptional, type LanguageRegistry } from "@/i18n/languages";
+import { copyLanguages } from "@/lib/i18n-utils";
 /**
  * Turning a catalogue workout into an adjustable one.
  *
@@ -256,7 +258,7 @@ function describeStep(step: WorkoutStep): { label: string; labelEn?: string } {
   if (step.kind === "segment") {
     return {
       label: step.description,
-      ...(step.descriptionEn ? { labelEn: step.descriptionEn } : {}),
+      ...copyLanguages(step, "description", "label", Boolean),
     };
   }
 
@@ -264,7 +266,7 @@ function describeStep(step: WorkoutStep): { label: string; labelEn?: string } {
   if (!segment) return { label: "" };
   return {
     label: segment.description,
-    ...(segment.descriptionEn ? { labelEn: segment.descriptionEn } : {}),
+    ...copyLanguages(segment, "description", "label", Boolean),
   };
 }
 
@@ -495,7 +497,11 @@ function retimeSegment(segment: WorkoutStepSegment, seconds: number): WorkoutSte
     durationSec: seconds,
     ...scaleElevation(segment, seconds / segment.durationSec!),
     description: retimeText(segment.description, seconds),
-    ...(segment.descriptionEn ? { descriptionEn: retimeText(segment.descriptionEn, seconds) } : {}),
+    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+      const key = `description${suffix}`;
+      const value = (segment as unknown as Record<string, string>)[key];
+      return value ? [[key, retimeText(value, seconds)]] : [];
+    })),
   };
 }
 
@@ -504,7 +510,11 @@ function redistanceSegment(segment: WorkoutStepSegment, meters: number): Workout
     ...segment,
     ...scaleElevation(segment, meters / segmentDistanceMeters(segment)!),
     description: redistanceText(segment.description, meters),
-    ...(segment.descriptionEn ? { descriptionEn: redistanceText(segment.descriptionEn, meters) } : {}),
+    ...Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+      const key = `description${suffix}`;
+      const value = (segment as unknown as Record<string, string>)[key];
+      return value ? [[key, redistanceText(value, meters)]] : [];
+    })),
   };
 
   return segment.distanceM != null
@@ -589,12 +599,17 @@ function formatMinuteForm(seconds: number, unit: string): string {
  * `scaling` is kept: it describes how this session is meant to progress, which
  * stays true of a copy, and it is what gives the copy's own bounds a source.
  */
-export function createAdjustedCopy(source: WorkoutTemplate, id = createCustomWorkoutId()): WorkoutTemplate {
+export function createAdjustedCopy(source: WorkoutTemplate, id = createCustomWorkoutId(), registry: LanguageRegistry = LANGUAGES): WorkoutTemplate {
   return {
     ...structuredClone(source),
     id,
     name: `${source.name} (ajusté)`,
     nameEn: `${source.nameEn} (adjusted)`,
+    ...Object.fromEntries(Object.entries(registry).filter(([code]) => isOptional(code))
+      .flatMap(([, { suffix }]) => {
+        const name = (source as unknown as Record<string, string | undefined>)[`name${suffix}`];
+        return name ? [[`name${suffix}`, `${name} (adjusted)`]] : [];
+      })),
     sourceWorkoutId: source.id,
   };
 }

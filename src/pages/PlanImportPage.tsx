@@ -26,7 +26,7 @@ import { generatePlan } from "@/lib/planGenerator";
 import { computePlanStats } from "@/lib/planStats";
 import { savePlan } from "@/lib/planStorage";
 import { isoDateOnly } from "@/lib/planDates";
-import { usePickLang } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
 
 type State =
@@ -49,9 +49,9 @@ type State =
 export function PlanImportPage() {
   const { hash, search } = useLocation();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation("plan");
+  const { t } = useTranslation("plan");
   const pick = usePickLang();
-  const lang = i18n.language?.startsWith("en") ? "en" : "fr";
+  const lang = useLanguage();
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {

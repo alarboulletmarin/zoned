@@ -3,13 +3,14 @@ import { prerender } from "react-dom/static";
 import i18n, { ensureTranslations, type SupportedLanguage } from "./i18n";
 import { preloadRoute } from "./prerender/preload";
 import App from "./App";
+import { localePath } from "./i18n/languages";
 
 export async function renderRoute(pathname: string, lang: SupportedLanguage): Promise<string> {
   await preloadRoute(pathname);
   await ensureTranslations(lang);
   await i18n.changeLanguage(lang);
 
-  const url = lang === "en" ? `${pathname}?lang=en` : pathname;
+  const url = localePath(pathname, lang);
   const { prelude } = await prerender(
     <StrictMode>
       <App ssrLocation={url} />

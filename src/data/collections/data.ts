@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/collections/data.ts
 // Curated workout collections with REAL workout IDs
 
@@ -450,3 +451,5 @@ export const collections: Collection[] = [
     tags: ["prevention", "injury", "prehab", "mobility", "strength"],
   },
 ];
+
+registerCollection("collections", collections);

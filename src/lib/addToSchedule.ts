@@ -1,3 +1,5 @@
+import { type SupportedLanguage } from "@/i18n/languages";
+import { pickField } from "@/lib/i18n-utils";
 /**
  * Ajouter à… : poser une séance du catalogue dans ce que l'athlète suit.
  *
@@ -59,8 +61,8 @@ export type DayDestination =
   | { kind: "source"; planId: string; weekNumber: number; dayOfWeek: number; name: string; isWeek: boolean }
   | { kind: "fresh"; monday: Date; dayOfWeek: number };
 
-function sourceLabel(source: TodaySource, isEn: boolean): string {
-  return (isEn && source.plan.nameEn) || source.plan.name;
+function sourceLabel(source: TodaySource, lang: SupportedLanguage): string {
+  return (pickField(source.plan, "name", lang) as string) || source.plan.name;
 }
 
 /**
@@ -72,7 +74,7 @@ export function destinationForDate(
   composition: TodayComposition,
   date: Date,
   today: Date,
-  isEn = false,
+  lang: SupportedLanguage = "fr",
 ): DayDestination {
   for (const source of resolveTodaySources(plans, composition, today)) {
     const position = sourcePosition(source, date);
@@ -82,7 +84,7 @@ export function destinationForDate(
         planId: source.plan.id,
         weekNumber: position.weekNumber,
         dayOfWeek: position.dayOfWeek,
-        name: sourceLabel(source, isEn),
+        name: sourceLabel(source, lang),
         isWeek: source.isWeek,
       };
     }
@@ -105,7 +107,7 @@ export function followedPlans(
   plans: readonly TrainingPlan[],
   composition: TodayComposition,
   today: Date,
-  isEn = false,
+  lang: SupportedLanguage = "fr",
 ): FollowedPlan[] {
   const midnight = new Date(today);
   midnight.setHours(0, 0, 0, 0);
@@ -114,9 +116,9 @@ export function followedPlans(
     if (source.isWeek) continue;
     const position = sourcePosition(source, midnight);
     if (position) {
-      result.push({ plan: source.plan, name: sourceLabel(source, isEn), currentWeek: position.weekNumber });
+      result.push({ plan: source.plan, name: sourceLabel(source, lang), currentWeek: position.weekNumber });
     } else if (source.monday > midnight) {
-      result.push({ plan: source.plan, name: sourceLabel(source, isEn), currentWeek: 1 });
+      result.push({ plan: source.plan, name: sourceLabel(source, lang), currentWeek: 1 });
     }
   }
   return result;
@@ -142,6 +144,7 @@ export interface AddLabels {
   /** Le libellé de l'instantané d'annulation, FR et EN. */
   label: string;
   labelEn: string;
+  [key: `label${string}`]: string | undefined;
   /** Le nom d'une semaine neuve, si elle doit être créée. */
   freshWeekName: string;
 }
@@ -161,7 +164,7 @@ function pushUnderSnapshot(
     week.sessions.push(session);
     week.sessions.sort((a, b) => a.dayOfWeek - b.dayOfWeek);
     return [];
-  });
+  }, labels);
 }
 
 /** Poser la séance sur une date, dans la source qui la couvre ou une semaine neuve. */

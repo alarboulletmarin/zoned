@@ -1,3 +1,4 @@
+import { localePath, type SupportedLanguage } from "@/i18n/languages";
 /**
  * The flat form of the `/plan/import` link, for a standard race plan.
  *
@@ -465,9 +466,9 @@ export function validateImportParams(
 const encodeValue = (v: string) => encodeURIComponent(v).replace(/%3A/gi, ":");
 
 /** A flat import link, parameters in the order given. */
-export function planImportParamsUrl(params: Record<string, string | number>, lang: "fr" | "en" = "fr"): string {
+export function planImportParamsUrl(params: Record<string, string | number>, lang: SupportedLanguage = "fr"): string {
   const pairs = Object.entries(params).map(([k, v]) => `${k}=${encodeValue(String(v))}`);
-  return `${SITE_URL}${PLAN_IMPORT_PATH}${lang === "en" ? "?lang=en" : ""}#${pairs.join("&")}`;
+  return `${SITE_URL}${localePath(PLAN_IMPORT_PATH, lang)}#${pairs.join("&")}`;
 }
 
 // ── Examples ────────────────────────────────────────────────────────

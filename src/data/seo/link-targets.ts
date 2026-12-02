@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 /**
  * Maillage interne, une seule liste a editer.
  *
@@ -447,3 +448,7 @@ export const SEO_HUBS: SeoTarget[] = [
     fromWorkouts: { categories: ["tempo", "threshold", "race_pace", "endurance"] },
   },
 ];
+
+// Overlay keys are page paths.
+registerCollection("seo-targets", SEO_TARGETS, "path");
+registerCollection("seo-hubs", SEO_HUBS, "path");

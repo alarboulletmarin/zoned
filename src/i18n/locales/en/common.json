@@ -507,8 +507,13 @@
     "button": "Theme: {{mode}}"
   },
   "language": {
+    "change": "{{code}}, change language",
     "fr": "Français",
-    "en": "English"
+    "en": "English",
+    "title": "Language",
+    "source": "Original language",
+    "complete": "All of Zoned",
+    "partial": "The rest shows in English"
   },
   "zonePersonalization": {
     "noVma": "I don't know my VMA"
@@ -980,6 +985,15 @@
     "displayHint": "Language, theme and units. All of it stays in this browser.",
     "language": "Interface language",
     "languageHint": "The catalogue exists in French and English.",
+    "languageCoverageHint": "The percentage is the share of Zoned's text (interface and content, counted in words) available in the language. French and English are always complete.",
+    "languagePartial": "{{n}} translated. What is missing shows in English.",
+    "languageAreas": {
+      "interface": "Interface",
+      "sessions": "Sessions",
+      "plans": "Plans",
+      "glossary": "Glossary",
+      "articles": "Articles"
+    },
     "unitsHint": "Changes paces, distances and elevation.",
     "unitsMetric": "km · min/km",
     "unitsImperial": "mi · min/mi",
@@ -1049,5 +1063,28 @@
     "year": "Year",
     "today": "Today, {{date}}",
     "selected": "{{date}}, selected"
+  },
+  "languageText": {
+    "sixZones": "The six zones",
+    "dominant": "dominant",
+    "timeInZones": "Time in zones",
+    "loading": "Loading…",
+    "datePlaceholder": "YYYY-MM-DD"
+  },
+  "calendar": {
+    "shortMonths": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
   }
 }

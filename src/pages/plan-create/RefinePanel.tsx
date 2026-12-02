@@ -7,7 +7,7 @@ import { DateInput } from "@/components/ui/date-input";
 import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { usePickLang, formatDecimal } from "@/lib/i18n-utils";
 import {
   formatPaceDigits,
   paceDigits,
@@ -237,7 +237,6 @@ function NumberRow(props: {
 function PaceFields({ form, patch }: { form: PlanForm; patch: (next: Partial<PlanForm>) => void }) {
   const { t } = useTranslation("plan");
   const pick = usePickLang();
-  const isEn = useIsEnglish();
   const uid = useId();
   const meta = form.raceDistance ? RACE_DISTANCE_META[form.raceDistance] : null;
   const distanceKm = meta?.distanceKm ?? 0;
@@ -247,7 +246,7 @@ function PaceFields({ form, patch }: { form: PlanForm; patch: (next: Partial<Pla
   const [finishDigits, setFinishDigits] = useState(() => finishFromPace(paceSeconds));
   const finishSeconds = timeDigitsToSeconds(finishDigits, distanceKm);
   const speed =
-    paceSeconds && paceSeconds > 0 ? (3600 / paceSeconds).toFixed(1).replace(".", isEn ? "." : ",") : null;
+    paceSeconds && paceSeconds > 0 ? formatDecimal((3600 / paceSeconds).toFixed(1)) : null;
 
   return (
     <div className="zn-pc__set">

@@ -1,141 +1,101 @@
-/**
- * i18n data helpers, pick the right language variant from data objects.
- *
- * Data objects (workouts, metadata, articles) have bilingual fields:
- *   { name: "Footing", nameEn: "Easy run" }
- *
- * These helpers replace the repetitive `isEn ? obj.nameEn : obj.name` pattern.
- */
+/** Localized catalogue fields, with nullish fallback (empty strings are intentional). */
 import i18n from "@/i18n";
 import { useTranslation } from "react-i18next";
+import { LANGUAGES, fallbackChain, parseLanguage, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
 
-/**
- * Check if the current language is English.
- * Use for conditional logic (e.g. date format locales).
- */
-export function isEnglish(): boolean {
-  return i18n.language?.startsWith("en") ?? false;
+export function getLanguage(): SupportedLanguage {
+  return parseLanguage(i18n.language);
 }
 
-/**
- * React hook version, reactive to language changes.
- */
-export function useIsEnglish(): boolean {
-  const { i18n: i18nInstance } = useTranslation();
-  return i18nInstance.language?.startsWith("en") ?? false;
+export function useLanguage(): SupportedLanguage {
+  return parseLanguage(useTranslation().i18n.language);
 }
 
-/**
- * Pick the localized field from a data object.
- *
- * @example
- *   pickLang(workout, "name")             // returns workout.nameEn (en) or workout.name (fr)
- *   pickLang(zoneMeta, "label")           // returns zoneMeta.labelEn or zoneMeta.label
- *   pickLang(item, "description", "")     // with fallback
- */
-export function pickLang<T extends object, K extends string>(
-  obj: T | null | undefined,
-  field: K,
-  fallback?: string,
-): string {
-  if (!obj) return fallback ?? "";
+/** Copy registered fields without changing the caller's empty-value policy. */
+export function copyLanguages(
+  from: object | null | undefined, field: string, to = field,
+  accept: (value: unknown) => boolean = (value) => value != null,
+): Record<string, unknown> {
+  const record = from as Record<string, unknown> | null | undefined;
+  return Object.fromEntries(Object.values(LANGUAGES).flatMap(({ suffix }) => {
+    const value = record?.[`${field}${suffix}`];
+    return accept(value) ? [[`${to}${suffix}`, value]] : [];
+  }));
+}
+
+/** Extra search values only: retain each index's historical French/English fields. */
+export function extraLanguages(obj: object | null | undefined, field: string, registry: LanguageRegistry = LANGUAGES): string[] {
+  const record = obj as Record<string, unknown> | null | undefined;
+  return Object.entries(registry).flatMap(([code, { suffix }]) => {
+    if (code === "fr" || code === "en") return [];
+    const value = record?.[`${field}${suffix}`];
+    return typeof value === "string" ? [value] : Array.isArray(value) ? value.filter((text): text is string => typeof text === "string") : [];
+  });
+}
+
+/** The registry parameter lets callers exercise optional language data independently. */
+export function pickField(
+  obj: object | null | undefined, field: string, lang: string,
+  registry: LanguageRegistry = LANGUAGES,
+): unknown {
+  if (!obj) return undefined;
   const record = obj as Record<string, unknown>;
-  const en = record[`${field}En`];
-  // Try `field` first (e.g. `name`), then `${field}Fr` (e.g. `nameFr`)
-  const fr = record[field] ?? record[`${field}Fr`];
-  const value = isEnglish() ? (en ?? fr) : (fr ?? en);
-  return (value as string | undefined) ?? fallback ?? "";
+  for (const code of fallbackChain(lang)) {
+    const suffix = registry[code]?.suffix;
+    if (suffix === undefined) continue;
+    const value = record[`${field}${suffix}`] ?? (code === "fr" ? record[`${field}Fr`] : undefined);
+    if (value != null) return value;
+  }
+  return record[`${field}Fr`];
 }
 
-/**
- * React hook version, reactive to language changes.
- * Use this inside components when you want re-renders on language switch.
- */
+export function pickLang<T extends object, K extends string>(obj: T | null | undefined, field: K, fallback = ""): string {
+  return (pickField(obj, field, getLanguage()) as string | undefined) ?? fallback;
+}
+
 export function usePickLang() {
-  const isEn = useIsEnglish();
-  return <T extends object, K extends string>(
-    obj: T | null | undefined,
-    field: K,
-    fallback?: string,
-  ): string => {
-    if (!obj) return fallback ?? "";
-    const record = obj as Record<string, unknown>;
-    const en = record[`${field}En`];
-    // Try `field` first (e.g. `name`), then `${field}Fr` (e.g. `nameFr`)
-    const fr = record[field] ?? record[`${field}Fr`];
-    const value = isEn ? (en ?? fr) : (fr ?? en);
-    return (value as string | undefined) ?? fallback ?? "";
-  };
+  const lang = useLanguage();
+  return <T extends object, K extends string>(obj: T | null | undefined, field: K, fallback = ""): string =>
+    (pickField(obj, field, lang) as string | undefined) ?? fallback;
 }
 
-/**
- * Pick the localized array field from a data object.
- * Same fallback logic as `pickLang` but for array-typed fields.
- *
- * @example
- *   pickLangArray<string>(workout, "coachingTips")  // workout.coachingTipsEn or workout.coachingTips
- */
-export function pickLangArray<T = unknown>(
-  obj: object | null | undefined,
-  field: string,
-): T[] {
-  if (!obj) return [];
-  const record = obj as Record<string, unknown>;
-  const en = record[`${field}En`];
-  const fr = record[field] ?? record[`${field}Fr`];
-  const value = isEnglish() ? (en ?? fr) : (fr ?? en);
-  return Array.isArray(value) ? (value as T[]) : [];
+export function pickLangArray<T = unknown>(obj: object | null | undefined, field: string): T[] {
+  const value = pickField(obj, field, getLanguage());
+  return Array.isArray(value) ? value : [];
 }
 
-/**
- * React hook version of `pickLangArray`, reactive to language changes.
- */
 export function usePickLangArray() {
-  const isEn = useIsEnglish();
-  return <T = unknown>(
-    obj: object | null | undefined,
-    field: string,
-  ): T[] => {
-    if (!obj) return [];
-    const record = obj as Record<string, unknown>;
-    const en = record[`${field}En`];
-    const fr = record[field] ?? record[`${field}Fr`];
-    const value = isEn ? (en ?? fr) : (fr ?? en);
-    return Array.isArray(value) ? (value as T[]) : [];
+  const lang = useLanguage();
+  return <T = unknown>(obj: object | null | undefined, field: string): T[] => {
+    const value = pickField(obj, field, lang);
+    return Array.isArray(value) ? value : [];
   };
 }
 
-/**
- * Pick the right string from a `{fr, en}` shaped locale object.
- * Use for static label maps: `{sessionType: {fr: "…", en: "…"}}`.
- *
- * @example
- *   pickLocale(SESSION_TYPE_LABELS[type])
- */
-export function pickLocale(
-  obj: { fr: string; en: string } | null | undefined,
-  fallback: string = "",
-): string {
-  if (!obj) return fallback;
-  return isEnglish() ? obj.en : obj.fr;
+type LocaleText = { fr: string; en: string } & Partial<Record<SupportedLanguage, string>>;
+
+export function pickLocaleValue(obj: Partial<Record<string, string>> | null | undefined, lang: string, fallback = ""): string {
+  for (const code of fallbackChain(lang)) {
+    const value = obj?.[code];
+    if (value != null) return value;
+  }
+  return fallback;
 }
 
-/**
- * React hook version of `pickLocale`, reactive to language changes.
- */
+export function pickLocale(obj: LocaleText | null | undefined, fallback = ""): string {
+  return pickLocaleValue(obj, getLanguage(), fallback);
+}
+
 export function usePickLocale() {
-  const isEn = useIsEnglish();
-  return (
-    obj: { fr: string; en: string } | null | undefined,
-    fallback: string = "",
-  ): string => {
-    if (!obj) return fallback;
-    return isEn ? obj.en : obj.fr;
-  };
+  const lang = useLanguage();
+  return (obj: LocaleText | null | undefined, fallback = ""): string => pickLocaleValue(obj, lang, fallback);
 }
 
-function getDateLocale(): string {
-  return isEnglish() ? "en-GB" : "fr-FR";
+export function getDateLocale(): string { return LANGUAGES[getLanguage()].dateLocale; }
+export function useDateLocale(): string { return LANGUAGES[useLanguage()].dateLocale; }
+export function formatDecimal(value: number | string): string {
+  const text = String(value);
+  return LANGUAGES[getLanguage()].decimalComma ? text.replace(".", ",") : text;
 }
 
 export function formatDate(
@@ -159,5 +119,10 @@ export function formatWeekday(date: Date | string): string {
 }
 
 export function getDateInputLang(): string {
-  return isEnglish() ? "en" : "fr";
+  return getLanguage();
+}
+
+/** A name typed by the runner is the same in every language. */
+export function everyLanguage(field: string, value: string): Record<string, string> {
+  return Object.fromEntries(Object.values(LANGUAGES).map(({ suffix }) => [`${field}${suffix}`, value]));
 }

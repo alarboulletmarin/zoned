@@ -1,7 +1,8 @@
 import { DayPicker, type DayPickerProps } from "react-day-picker";
 import { fr, enGB } from "date-fns/locale";
 import { useTranslation } from "react-i18next";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { isOptional } from "@/i18n/languages";
+import { useDateLocale, useLanguage } from "@/lib/i18n-utils";
 import { cn } from "@/lib/utils";
 import {
   ChevronDown,
@@ -10,13 +11,23 @@ import {
   ChevronUp,
 } from "@/components/icons";
 
+const LOCALES: Record<string, typeof fr> = { fr, en: enGB };
+
 type CalendarProps = DayPickerProps & {
   className?: string;
 };
 
 function Calendar({ className, ...props }: CalendarProps) {
-  const isEn = useIsEnglish();
-  const locale = isEn ? enGB : fr;
+  const lang = useLanguage();
+  const dateLocale = useDateLocale();
+  const locale = LOCALES[lang] ?? enGB;
+  // date-fns ships one module per language: an optional one is written by the browser.
+  const write = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString(dateLocale, options);
+  const formatters: DayPickerProps["formatters"] = isOptional(lang) ? {
+    formatCaption: (date) => write(date, { month: "long", year: "numeric" }),
+    formatMonthDropdown: (date) => write(date, { month: "long" }),
+    formatWeekdayName: (date) => write(date, { weekday: "short" }).slice(0, 2),
+  } : undefined;
   const { t } = useTranslation("common");
 
   /* Les noms accessibles par défaut de react-day-picker sont en anglais
@@ -27,7 +38,7 @@ function Calendar({ className, ...props }: CalendarProps) {
     labelMonthDropdown: () => t("datePicker.month"),
     labelYearDropdown: () => t("datePicker.year"),
     labelDayButton: (date, modifiers, _options, dateLib) => {
-      let label = dateLib ? dateLib.format(date, "PPPP") : date.toLocaleDateString();
+      let label = isOptional(lang) ? write(date, { dateStyle: "full" }) : dateLib ? dateLib.format(date, "PPPP") : date.toLocaleDateString();
       if (modifiers.today) label = t("datePicker.today", { date: label });
       if (modifiers.selected) label = t("datePicker.selected", { date: label });
       return label;
@@ -38,6 +49,7 @@ function Calendar({ className, ...props }: CalendarProps) {
     <DayPicker
       locale={locale}
       labels={labels}
+      formatters={formatters}
       showOutsideDays
       fixedWeeks
       /* Structure only. react-day-picker puts every day modifier on the cell as
