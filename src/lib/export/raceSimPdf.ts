@@ -12,10 +12,10 @@ import { type SupportedLanguage } from "@/i18n/languages";
 
 import type { Content, TableCell } from "pdfmake/interfaces";
 import type { RacePlan } from "@/lib/raceSimulator";
-import { getDistanceLabelEn } from "@/lib/raceSimulator";
+import { distanceName } from "@/lib/raceSimulator";
 import { formatSplitTime, formatPaceDisplay } from "@/lib/splits";
 import i18n from "@/i18n";
-import { pickField, pickLocaleValue } from "@/lib/i18n-utils";
+import { pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { HAIR, INK, INK_2, createHouse, preparePdfMake, type House } from "./pdfHouse";
 
@@ -57,7 +57,7 @@ export async function exportRaceSimToPDF(plan: RacePlan, lang: SupportedLanguage
   const { pdfMake, fonts } = await preparePdfMake();
   const h = createHouse(fonts, lang);
 
-  const distanceLabel = pickLocaleValue({ fr: plan.distanceLabel, en: getDistanceLabelEn(plan.distanceKm) }, lang);
+  const distanceLabel = distanceName(plan.distanceKm, lang);
   const totalTimeFormatted = formatSplitTime(plan.targetTimeSeconds);
   const facts = t("targetPace", {
     pace: plan.paceFormatted,

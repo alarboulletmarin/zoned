@@ -38,6 +38,7 @@ export interface RaceSimSettings {
 export interface RaceOption {
   label: string;
   labelEn: string;
+  labelIt?: string;
   value: string;
   distanceKm: number;
 }
@@ -45,8 +46,8 @@ export interface RaceOption {
 export const RACE_OPTIONS: RaceOption[] = [
   { label: "5K", labelEn: "5K", value: "5", distanceKm: 5 },
   { label: "10K", labelEn: "10K", value: "10", distanceKm: 10 },
-  { label: "Semi", labelEn: "Half", value: "21.1", distanceKm: 21.1 },
-  { label: "Marathon", labelEn: "Marathon", value: "42.195", distanceKm: 42.195 },
+  { label: "Semi", labelEn: "Half", labelIt: "Mezza", value: "21.1", distanceKm: 21.1 },
+  { label: "Marathon", labelEn: "Marathon", labelIt: "Maratona", value: "42.195", distanceKm: 42.195 },
 ];
 
 export const DEFAULT_SETTINGS: RaceSimSettings = {
