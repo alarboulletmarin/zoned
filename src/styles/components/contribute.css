@@ -19,16 +19,20 @@
 
 /* ── the surface ──────────────────────────────────────────────────────── */
 
-/* The two contribution routes are one collection, so the tabs sit on their ink
-   rule and the panel breathes below it. Carries .zn-tabs so it wins over
-   tabs.css whatever order the two files are imported in. */
-.zn-tabs.zn-contrib__tabs {
-  gap: var(--sp-13);
+/* Keep the format choice and its help on the same reading axis. */
+.zn-contrib__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
 }
 
-/* The one sentence under the tab, centred over the form it introduces. */
+.zn-contrib__format {
+  align-self: flex-start;
+  max-inline-size: 100%;
+}
+
 .zn-contrib__lead {
-  text-align: center;
+  text-align: start;
 }
 
 /* A wizard step. Motion says where the step came from and nothing else, the
@@ -419,6 +423,12 @@ textarea.zn-contrib-input {
 
 /* ── A translation: where each language stands and how to help ────────── */
 
+.zn-contrib-page__column {
+  inline-size: 100%;
+  max-inline-size: var(--page-max-narrow);
+  margin-inline: auto;
+}
+
 .zn-contrib-page__mode {
   align-self: flex-start;
   inline-size: min(100%, 26rem);
@@ -451,19 +461,34 @@ textarea.zn-contrib-input {
 
 .zn-contrib-tr__langs {
   display: grid;
-  gap: var(--sp-8);
 }
 
-/* Name and figure on one line, the caption under them, the bar under all. */
+/* The identity, remaining-width bar and percentage share one desktop row. */
 .zn-contrib-tr__lang {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--sp-2) var(--sp-6);
+  grid-template-columns: auto minmax(3rem, 1fr) 3.5rem;
+  gap: var(--sp-8);
+  align-items: center;
+  min-block-size: 48px;
+  padding-block: var(--sp-4);
+  border-block-end: var(--border-rule);
+}
+
+.zn-contrib-tr__identity {
+  display: grid;
+  grid-template-columns: 8.75rem 12.5rem;
   align-items: baseline;
+  gap: var(--sp-6);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .zn-contrib-tr__name {
   font: var(--type-label);
+}
+
+.zn-contrib-tr__lang > .zn-contrib-tr__pct {
+  text-align: end;
 }
 
 .zn-contrib-tr__pct {
@@ -474,13 +499,11 @@ textarea.zn-contrib-input {
 }
 
 .zn-contrib-tr__caption {
-  grid-column: 1 / -1;
   font: var(--type-caption);
   color: var(--ink-2);
 }
 
 .zn-contrib-tr__bar {
-  grid-column: 1 / -1;
   block-size: 4px;
   border-radius: var(--r-pill);
   background: linear-gradient(var(--ink-1), var(--ink-1)) 0 0 / var(--coverage, 0%) 100% no-repeat,
@@ -493,7 +516,7 @@ textarea.zn-contrib-input {
 
 .zn-contrib-tr__area {
   display: grid;
-  grid-template-columns: 1fr auto minmax(8rem, auto);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 8rem);
   gap: var(--sp-6);
   align-items: baseline;
   padding-block: var(--sp-5);
@@ -511,17 +534,29 @@ textarea.zn-contrib-input {
   text-underline-offset: 3px;
 }
 
-.zn-contrib-tr__propose {
+.zn-contrib-tr__block.zn-contrib-tr__propose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-8);
   padding: var(--sp-10);
   border: var(--border-dashed);
   border-radius: var(--r-xl);
-  align-items: flex-start;
+}
+
+.zn-contrib-tr__propose-copy {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.zn-contrib-tr__propose-copy > :is(h2, p) {
+  margin: 0;
 }
 
 .zn-contrib-tr__ways {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--sp-10);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
 }
 
 .zn-contrib-tr__way {
@@ -529,13 +564,62 @@ textarea.zn-contrib-input {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-3);
+  min-inline-size: 0;
+  padding: var(--sp-8);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+  overflow-wrap: anywhere;
 }
 
-.zn-contrib-tr__way .zn-btn {
+.zn-contrib-tr__way > .zn-btn {
+  margin-block-start: auto;
   padding-inline: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+  justify-content: flex-start;
+}
+
+.zn-contrib-tr__way > .zn-btn > svg {
+  flex: none;
 }
 
 .zn-contrib-tr__thanks {
   display: grid;
   gap: var(--sp-3);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .zn-contrib-tr__lang {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-3) var(--sp-4);
+  }
+
+  .zn-contrib-tr__identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+  }
+
+  .zn-contrib-tr__bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .zn-contrib-tr__area {
+    gap: var(--sp-4);
+    overflow-wrap: anywhere;
+  }
+
+  .zn-contrib-tr__ways,
+  .zn-contrib-tr__block.zn-contrib-tr__propose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zn-contrib-tr__propose > .zn-btn {
+    justify-self: start;
+    max-inline-size: 100%;
+    white-space: normal;
+  }
 }

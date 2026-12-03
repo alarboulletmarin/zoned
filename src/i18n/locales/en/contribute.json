@@ -113,7 +113,7 @@
     "previous": "Previous",
     "step": "Step"
   },
-  "kicker": "Prefilled GitHub issue",
+  "kicker": "Suggest a workout",
   "translation": {
     "modeLabel": "What you are offering",
     "modeWorkout": "A session",
@@ -162,6 +162,10 @@
         "warnings": "The glossary warnings: hyponatremia as a medical emergency, caffeine side effects above 6 mg/kg, seeing a doctor for a suspected stress fracture."
       }
     },
-    "thanksTitle": "Thank you"
-  }
+    "thanksTitle": "Thank you",
+    "kicker": "Translate Zoned",
+    "areaLanguage": "Language to translate",
+    "thanksBy": ", by "
+  },
+  "workoutFormat": "Workout format"
 }
