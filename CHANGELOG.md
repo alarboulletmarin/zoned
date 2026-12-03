@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-03
+
 ### Added
 
 - Italian, from the translations of Gabriele Stenico (#202): the interface, the sessions, plans, glossary and articles. The language menu and Settings show its measured coverage.
