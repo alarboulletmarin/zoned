@@ -13,6 +13,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Today: a What I follow card lists what is under way and what comes next, and the What I follow sheet draws the next weeks, shows how sources overlap and how far a plan has gone.
 - Today: labels read as short phrases instead of fragments joined by dots.
 
+### Fixed
+
+- On a phone, touching a field no longer zooms the page: every field is at least 16 px on a touch screen.
+- On a phone, Add a session in a plan and the blank plan form no longer open on a field with the keyboard up.
+- In a plan, Edit stays at the top of the screen while scrolling, as Cancel and Save already did.
+
+## [1.4.0] - 2026-12-03
+
 ### Added
 
 - Italian, from the translations of Gabriele Stenico (#202): the interface, the sessions, plans, glossary and articles. The language menu and Settings show its measured coverage.
@@ -23,9 +31,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- On a phone, touching a field no longer zooms the page: every field is at least 16 px on a touch screen.
-- On a phone, Add a session in a plan and the blank plan form no longer open on a field with the keyboard up.
-- In a plan, Edit stays at the top of the screen while scrolling, as Cancel and Save already did.
 - In Italian, the generated plan notes and week names, the plan PDF and calendar export, the share cards, the race simulator and its PDF, the command palette, the date field and the plan import messages no longer show French or English.
 - Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
 - An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.

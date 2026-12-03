@@ -3,6 +3,58 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.4.1",
+    date: "2026-12-03",
+    changes: {
+      changed: [
+        {
+          text: "Aujourd'hui : le bandeau des jours affiche la date et la durée de chaque jour, la séance nomme son jour et sa source, et une séance libre porte le nom de son sport avec un lien pour en choisir une.",
+          textEn: "Today: the day strip shows each day's date and duration, the session names its day and its source, and a free session is named after its sport with a link to pick one.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : une seule feuille Ajouter à ce jour pour une séance à faire, une activité déjà faite ou une séance au hasard, aussi disponible avant le début d'un plan.",
+          textEn: "Today: one Add to this day sheet for a session to do, an activity already done or a random session, also used before a plan starts.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : une carte Ce que je suis liste ce qui est en cours et ce qui vient ensuite, et la feuille Ce que je suis dessine les semaines à venir, montre comment les sources se chevauchent et où en est un plan.",
+          textEn: "Today: a What I follow card lists what is under way and what comes next, and the What I follow sheet draws the next weeks, shows how sources overlap and how far a plan has gone.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : les libellés se lisent comme de courtes phrases au lieu de fragments séparés par des points.",
+          textEn: "Today: labels read as short phrases instead of fragments joined by dots.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+      fixed: [
+        {
+          text: "Sur téléphone, toucher un champ ne zoome plus la page : chaque champ fait au moins 16 px sur écran tactile.",
+          textEn: "On a phone, touching a field no longer zooms the page: every field is at least 16 px on a touch screen.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Sur téléphone, Ajouter une séance dans un plan et le formulaire de plan vierge ne s'ouvrent plus sur un champ avec le clavier sorti.",
+          textEn: "On a phone, Add a session in a plan and the blank plan form no longer open on a field with the keyboard up.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Dans un plan, Modifier reste en haut de l'écran pendant le défilement, comme Annuler et Enregistrer.",
+          textEn: "In a plan, Edit stays at the top of the screen while scrolling, as Cancel and Save already did.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
     version: "1.4.0",
     date: "2026-12-03",
     changes: {
