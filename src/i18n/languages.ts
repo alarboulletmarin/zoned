@@ -4,7 +4,7 @@ import measuredCoverage from "./coverage.json";
 export const LANGUAGES = {
   fr: { label: "Français", suffix: "", dateLocale: "fr-FR", hreflang: "fr-FR", ogLocale: "fr_FR", decimalComma: true, required: true },
   en: { label: "English", suffix: "En", dateLocale: "en-GB", hreflang: "en-US", ogLocale: "en_US", decimalComma: false, required: true },
-  it: { label: "Italiano", suffix: "It", dateLocale: "it-IT", hreflang: "it-IT", ogLocale: "it_IT", decimalComma: true, required: false },
+  it: { label: "Italiano", suffix: "It", dateLocale: "it-IT", hreflang: "it-IT", ogLocale: "it_IT", decimalComma: true, required: false, translators: ["gabrielestenico"] },
 } as const;
 
 export type SupportedLanguage = keyof typeof LANGUAGES;
