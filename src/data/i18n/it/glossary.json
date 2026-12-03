@@ -149,14 +149,14 @@
  "phase-appui": {
   "$src": "754a9730",
   "example": "Il potenziamento di polpacci, quadricipiti e glutei è essenziale per gestire le forze pari a 2-3 volte il tuo peso corporeo sostenute in ogni fase di appoggio.",
-  "fullDefinition": "La fase di appoggio (stance phase) è la porzione del ciclo del passo in cui il piede è a contatto con il terreno (~40% del ciclo totale). Si suddivide in tre sotto-fasi: contatto iniziale (assorbimento dell'impatto), appoggio intermedio (midstance) e spinta (push-off). Le forze di reazione al suolo raggiungono un picco di 2-3 volte il peso corporeo, motivo per cui la maggior parte degli infortuni della corsa avviene in questa fase.",
+  "fullDefinition": "La fase di appoggio è la parte del ciclo del passo in cui il piede è a contatto con il suolo. Nella corsa rappresenta circa il 40% del ciclo totale (meno ad alta velocità, di più a bassa velocità). Si suddivide in tre sottofasi: il contatto iniziale (assorbimento dell'impatto), l'appoggio intermedio (midstance, in cui il corpo passa sopra il piede) e la spinta (push-off, che genera la forza propulsiva). Le forze di reazione al suolo raggiungono un picco pari a 2-3 volte il peso corporeo durante questa fase. È durante la fase di appoggio che si verifica la maggior parte degli infortuni legati alla corsa, perché le strutture muscolo-scheletriche devono assorbire e restituire forze considerevoli.",
   "shortDefinition": "Periodo in cui il piede è a contatto con il suolo (~40% del ciclo del passo).",
   "term": "Fase di Appoggio"
  },
  "phase-envol": {
   "$src": "14dd17b2",
   "example": "Più acceleri, più la fase di volo si allunga: per questo i velocisti sembrano \"galleggiare\" tra un appoggio e l'altro, mentre nella corsa lenta la falcata resta più radente al suolo.",
-  "fullDefinition": "La fase di volo (o fase aerea) è la porzione del ciclo del passo in cui nessun piede è a contatto con il suolo (~60% del ciclo totale) ed è ciò che distingue la corsa dalla camminata. La sua durata aumenta con la velocità; durante questa fase la gamba libera si riporta in avanti preparando il contatto successivo, e un buon richiamo del tallone verso i glutei migliora l'efficienza della falcata.",
+  "fullDefinition": "La fase di volo (o fase aerea) è la parte del ciclo del passo in cui nessun piede è a contatto con il suolo. È la caratteristica che distingue fondamentalmente la corsa dal cammino. Nella corsa rappresenta circa il 60% del ciclo totale e la sua durata aumenta con la velocità. Durante questa fase il runner è sospeso in aria e il corpo segue una traiettoria balistica determinata dalla forza e dalla direzione della spinta precedente. La fase di volo è il momento in cui l'arto oscillante (la gamba libera) torna in avanti, preparando il contatto successivo. Un buon ritorno del tallone verso i glutei (ciclo posteriore) durante questa fase migliora l'efficienza della falcata.",
   "shortDefinition": "Periodo in cui entrambi i piedi sono sollevati da terra (~60% del ciclo del passo).",
   "term": "Fase di Volo"
  },
@@ -625,70 +625,70 @@
  "periostite-tibiale": {
   "$src": "3f24f161",
   "example": "Dopo aver raddoppiato il chilometraggio in due settimane, avverti un dolore sordo lungo la tibia durante la corsa. Riduci il volume, applica ghiaccio dopo lo sforzo e riprendi gradualmente.",
-  "fullDefinition": "La periostite tibiale (sindrome da stress tibiale mediale, MTSS) è un'infiammazione del periostio, la membrana che riveste la tibia. Si manifesta con un dolore diffuso lungo il margine interno della tibia, tipicamente sul terzo medio o inferiore. È uno degli infortuni più comuni nei principianti o dopo un aumento brusco del volume. La prevenzione passa per una progressione graduale (regola del 10%), il potenziamento dei muscoli tibiali e calzature adeguate; se il dolore persiste, è essenziale consultare un medico per escludere una frattura da stress.",
+  "fullDefinition": "La periostite tibiale (sindrome da stress tibiale mediale) è un'infiammazione del periostio, la membrana che avvolge la tibia. Si manifesta con un dolore diffuso lungo la faccia interna della tibia, in genere sul terzo medio o inferiore. È uno degli infortuni più frequenti nei runner principianti o dopo un aumento brusco del volume di allenamento. Le cause includono: aumento troppo rapido del chilometraggio, corsa su superfici dure, scarpe consumate o inadatte e debolezza dei muscoli del piede e del polpaccio. La prevenzione passa da una progressione graduale (regola del 10%), dal rinforzo dei muscoli tibiali, da scarpe adatte e dalla variazione delle superfici di corsa. In caso di dolore persistente è essenziale consultare un medico per escludere una frattura da stress.",
   "shortDefinition": "Dolore lungo il lato interno della tibia causato da stress ripetitivo su osso e tessuti connettivi.",
   "term": "Periostite Tibiale"
  },
  "fasciite-plantaire": {
   "$src": "1f93261e",
   "example": "Ogni mattina i primi passi provocano un dolore acuto sotto il tallone. Fai rotolare una pallina da tennis sotto il piede per 5 minuti e allunga i polpacci prima di correre.",
-  "fullDefinition": "La fascite plantare è un'infiammazione della fascia plantare, la spessa banda di tessuto connettivo che collega il tallone alle dita sostenendo l'arco del piede. Si manifesta con dolore acuto sotto il tallone, intenso ai primi passi del mattino. Tra i fattori di rischio vi sono sovraccarico, polpacci rigidi, piede piatto o cavo e scarpe inadeguate. Il trattamento prevede stretching della fascia e del polpaccio, massaggio plantare e rinforzo del piede.",
+  "fullDefinition": "La fascite plantare è un'infiammazione della fascia plantare, una spessa banda di tessuto connettivo che collega il tallone alle dita e sostiene l'arco del piede. Si manifesta con un dolore acuto sotto il tallone, particolarmente intenso ai primi passi del mattino o dopo un periodo di immobilità. I fattori di rischio includono: sovraccarico (volume di corsa elevato), polpacci e tendini d'Achille rigidi, piedi piatti o arco molto pronunciato, sovrappeso e scarpe con poco sostegno. Il trattamento si basa sull'allungamento della fascia e del polpaccio, sul massaggio dell'arco plantare (pallina da tennis), sul rinforzo del piede e talvolta su plantari. La guarigione può richiedere diversi mesi. Consultare un podologo o un medico dello sport se il dolore persiste oltre qualche settimana.",
   "shortDefinition": "Infiammazione della fascia plantare che provoca un dolore acuto al tallone, soprattutto al mattino.",
   "term": "Fascite Plantare"
  },
  "syndrome-essuie-glace": {
   "$src": "63d0f2b5",
   "example": "A ogni discesa avverti un dolore pungente sull'esterno del ginocchio dopo 20 minuti. Integra esercizi di rinforzo dei glutei come clamshell e monster walk.",
-  "fullDefinition": "La sindrome della bandelletta ileotibiale (ITBS, o ginocchio del corridore laterale) è un infortunio da sovraccarico in cui la bandelletta ileotibiale sfrega contro il condilo femorale laterale, causando dolore sul lato esterno del ginocchio, soprattutto in discesa. I fattori di rischio includono debolezza dei glutei (medio gluteo) e aumento rapido del chilometraggio. Il trattamento combina riposo relativo, rinforzo di abduttori dell'anca e glutei e correzione biomeccanica.",
+  "fullDefinition": "La sindrome della bandelletta ileotibiale (o sindrome del tergicristallo, ITBS) è una lesione da sovraccarico in cui la bandelletta ileotibiale (IT band) sfrega contro il condilo femorale laterale, provocando dolore sul lato esterno del ginocchio. Il dolore compare tipicamente dopo un certo tempo di corsa e peggiora in discesa. I fattori di rischio includono: debolezza dei glutei (soprattutto del medio gluteo), aumento rapido del chilometraggio, corse ripetute in discesa, inclinazione eccessiva di scarpe consumate e squilibri muscolari. Il trattamento combina riposo relativo, rinforzo degli abduttori dell'anca e dei glutei, foam rolling della IT band e correzione dei fattori biomeccanici. Si raccomanda un consulto medico se il dolore impedisce di correre.",
   "shortDefinition": "Dolore sul lato esterno del ginocchio causato dall'attrito della bandelletta ileotibiale.",
   "term": "Sindrome della Bandelletta Ileotibiale"
  },
  "tendinite-achille": {
   "$src": "85b42ba5",
   "example": "Dopo aver aggiunto due sedute di ripetute a settimana, avverti dolore al tendine d'Achille al mattino. Inizia il protocollo eccentrico e riduci temporaneamente l'intensità.",
-  "fullDefinition": "La tendinite achillea (più correttamente tendinopatia achillea) è un infortunio da sovraccarico del tendine d'Achille, che collega i muscoli del polpaccio al calcagno. Si manifesta con dolore e rigidità dietro il tallone, soprattutto all'inizio dell'attività. Il trattamento di riferimento è il protocollo di esercizi eccentrici (Alfredson) su uno scalino; il recupero può richiedere 3-6 mesi.",
+  "fullDefinition": "La tendinite achillea (o più precisamente tendinopatia achillea) è una lesione da sovraccarico del tendine d'Achille, il tendine più grande del corpo, che collega i muscoli del polpaccio al calcagno. Si manifesta con dolore e rigidità nella parte posteriore del tallone o nella parte bassa del polpaccio, soprattutto all'inizio dell'attività. Le cause includono: aumento rapido dell'intensità o del volume (soprattutto le sedute di velocità), polpacci rigidi, drop della scarpa insufficiente per la transizione e terreno collinare. Il trattamento di riferimento è il protocollo di esercizi eccentrici (Alfredson): discese lente sulle punte da uno step. La guarigione può richiedere da 3 a 6 mesi. Una rottura del tendine d'Achille è un'urgenza medica che richiede un intervento immediato.",
   "shortDefinition": "Infiammazione o degenerazione del tendine d'Achille che provoca dolore dietro il tallone.",
   "term": "Tendinite Achillea"
  },
  "syndrome-rotulien": {
   "$src": "ebe2df51",
   "example": "Avverti un dolore sordo dietro la rotula scendendo le scale e dopo essere stato seduto a lungo. Rinforza quadricipiti e glutei con squat su una gamba e ponti per i glutei.",
-  "fullDefinition": "La sindrome femoro-rotulea (o ginocchio del corridore) è una delle cause più frequenti di dolore al ginocchio nei runner. Si manifesta con dolore diffuso intorno o dietro la rotula, aggravato da scale, squat e posizione seduta prolungata. Le cause includono debolezza di quadricipite e glutei e sovraccarico; il trattamento si basa su potenziamento muscolare mirato e propriocezione.",
+  "fullDefinition": "La sindrome femoro-rotulea (o sindrome femoro-patellare, SFP) è una delle cause più frequenti di dolore al ginocchio nei runner. Si manifesta con un dolore diffuso intorno o dietro la rotula, che peggiora salendo e scendendo le scale, con gli squat e restando seduti a lungo (segno del cinema). Le cause sono multifattoriali: debolezza del quadricipite (soprattutto del vasto mediale), debolezza dei glutei, cattivo allineamento della rotula, sovraccarico di allenamento e rigidità degli ischiocrurali o del quadricipite. Il trattamento si basa soprattutto sul rinforzo muscolare mirato: quadricipite (esercizi isometrici, poi progressivi), glutei e lavoro propriocettivo. Il dolore può impiegare diverse settimane a risolversi. Consultare un fisioterapista specializzato in medicina sportiva per un programma personalizzato.",
   "shortDefinition": "Dolore sordo intorno o dietro la rotula, aggravato da scale e posizione seduta prolungata.",
   "term": "Sindrome Femoro-Rotulea"
  },
  "fracture-stress": {
   "$src": "6892a4ae",
   "example": "Un dolore preciso sul dorso del piede che peggiora correndo e non scompare a riposo può essere una frattura da stress del metatarso. Smetti di correre e consulta un medico.",
-  "fullDefinition": "La frattura da stress è una microfissura ossea dovuta all'accumulo di sollecitazioni meccaniche ripetute senza recupero sufficiente. Nei runner colpisce più spesso tibia, metatarsi, femore e calcagno. Il dolore è localizzato, peggiora con l'attività e può persistere a riposo. La diagnosi richiede spesso una risonanza magnetica e il trattamento impone lo stop dalla corsa per 6-12 settimane.",
+  "fullDefinition": "La frattura da stress è una microfessura dell'osso causata dall'accumulo di sollecitazioni meccaniche ripetute senza un tempo di recupero sufficiente. Nei runner le sedi più frequenti sono la tibia, i metatarsi, il femore e il calcagno. Il dolore è localizzato, peggiora con l'attività e finisce per persistere anche a riposo. I fattori di rischio includono: aumento troppo rapido del volume di allenamento, deficit energetico relativo (RED-S), bassa densità ossea, carenza di calcio e vitamina D, disturbi del ciclo mestruale nelle donne e superfici di corsa troppo dure. La diagnosi richiede spesso una risonanza magnetica (all'inizio le radiografie sono spesso normali). Il trattamento impone uno stop completo dalla corsa per 6-12 settimane a seconda della sede. È una lesione seria: in caso di sospetto, consultare immediatamente un medico dello sport.",
   "shortDefinition": "Microfrattura ossea causata da impatti ripetitivi, che richiede diverse settimane di riposo completo.",
   "term": "Frattura da Stress"
  },
  "crampe": {
   "$src": "25ec0f73",
   "example": "Al 35° chilometro di una maratona, il polpaccio si contrae violentemente. Fermati, allunga delicatamente il muscolo, massaggialo e assumi elettroliti prima di ripartire gradualmente.",
-  "fullDefinition": "I crampi muscolari associati all'esercizio (EAMC) sono contrazioni involontarie, dolorose e temporanee di un muscolo durante o subito dopo lo sforzo, frequenti su polpacci, ischiocrurali e quadricipiti. La fatica muscolare è probabilmente il fattore principale, insieme a squilibri idro-elettrolitici. La prevenzione si basa su allenamento adeguato, idratazione con elettroliti e riscaldamento; in caso di crampo, stretching dolce e massaggio sono i rimedi immediati più efficaci.",
+  "fullDefinition": "I crampi muscolari associati all'esercizio (EAMC) sono contrazioni involontarie, dolorose e temporanee di un muscolo durante o subito dopo uno sforzo. Nei runner colpiscono più spesso i polpacci, gli ischiocrurali e i quadricipiti. I meccanismi esatti sono ancora dibattuti in ambito scientifico. Convivono due teorie principali: la teoria della disidratazione e dello squilibrio elettrolitico (perdita di sodio, potassio, magnesio) e la teoria neuromuscolare (la fatica altera il controllo nervo-muscolo). La fatica muscolare è probabilmente il fattore più importante. La prevenzione passa da un allenamento adeguato al livello della gara, un'idratazione adeguata con elettroliti e un riscaldamento sufficiente. In caso di crampo, l'allungamento dolce e il massaggio del muscolo colpito sono i gesti immediati più efficaci.",
   "shortDefinition": "Contrazione muscolare improvvisa e involontaria durante o dopo l'esercizio.",
   "term": "Crampo Muscolare"
  },
  "ampoule": {
   "$src": "bea9de26",
   "example": "Durante il tuo primo lungo con scarpe nuove, si forma una vescica sul mignolo. La prossima volta applica vaselina e indossa calze in lana merino.",
-  "fullDefinition": "Le vesciche sono lesioni cutanee molto comuni nei runner, causate dallo sfregamento ripetuto tra pelle, calza e scarpa su dita, tallone o pianta del piede. La prevenzione consiste nell'usare calze tecniche traspiranti (sintetiche o in lana merino), scarpe della misura corretta, lubrificanti anti-sfregamento e nel testare l'attrezzatura nei lunghi prima della gara.",
+  "fullDefinition": "Le vesciche sono lesioni cutanee molto comuni nei runner, causate dallo sfregamento ripetuto tra la pelle e la scarpa o la calza. Si formano quando gli strati superficiali della pelle si separano e il liquido si accumula nello spazio che si è creato. Le zone più colpite sono le dita dei piedi, il tallone e la pianta del piede. I fattori favorenti includono: scarpe della misura sbagliata (troppo grandi o troppo piccole), calze di cotone che trattengono l'umidità, lunghe distanze, caldo e sudorazione eccessiva. La prevenzione è la strategia migliore: indossare calze tecniche anti-vesciche (in fibre sintetiche o lana merino), regolare bene le scarpe, applicare vaselina o un lubrificante anti-sfregamento sulle zone sensibili e provare la propria attrezzatura nei lunghi prima di una gara. Non bucare mai una vescica con uno strumento non sterile, per evitare un'infezione.",
   "shortDefinition": "Raccolta di liquido sotto la pelle causata dallo sfregamento tra piede e scarpa.",
   "term": "Vescica"
  },
  "ongle-noir": {
   "$src": "e6b5ac13",
   "example": "Dopo la tua prima maratona, l'alluce ha un'unghia completamente nera. Per le prossime gare scegli scarpe mezzo numero più grandi e taglia le unghie il giorno prima.",
-  "fullDefinition": "L'unghia nera del runner (ematoma subungueale) è un accumulo di sangue sotto l'unghia causato da microtraumi ripetuti della punta del dito contro la tomaia o la punta della scarpa, frequente sulle lunghe distanze e in discesa. Per prevenirla conviene usare scarpe con spazio sufficiente in punta (circa mezzo numero in più), tagliare regolarmente le unghie e regolare l'allacciatura.",
+  "fullDefinition": "L'unghia nera del runner (ematoma subungueale) è un accumulo di sangue sotto l'unghia del dito del piede, causato dai microtraumi ripetuti della punta del dito contro la tomaia o la parte anteriore della scarpa. L'unghia assume una caratteristica colorazione blu-nera. È una lesione molto frequente nei runner di lunga distanza, soprattutto nelle discese prolungate o nelle gare su strada. I principali fattori di rischio sono: scarpe troppo piccole (per correre serve circa mezza misura in più della propria taglia abituale), allacciatura troppo lenta che lascia scivolare il piede in avanti, unghie troppo lunghe e corse lunghe in discesa. La prevenzione consiste nello scegliere scarpe con spazio sufficiente sul davanti (la larghezza di un pollice tra il dito e la punta della scarpa), tagliare le unghie regolarmente e regolare l'allacciatura. In genere l'unghia cade da sola e ricresce in qualche mese. Consultare un medico in caso di dolore intenso o di segni di infezione.",
   "shortDefinition": "Ematoma subungueale causato dagli impatti ripetuti del dito contro la scarpa.",
   "term": "Unghia Nera"
  },
  "syndrome-loges": {
   "$src": "6e2c4fad",
   "example": "Ogni volta che corri per più di 15 minuti avverti una tensione estrema nella parte anteriore della gamba con formicolii, e tutto scompare 20 minuti dopo esserti fermato: è un quadro tipico di sindrome compartimentale cronica.",
-  "fullDefinition": "La sindrome compartimentale (o sindrome delle logge) è una condizione in cui la pressione all'interno di un compartimento muscolare aumenta in modo eccessivo. Nei runner la forma cronica da sforzo provoca dolore crescente, tensione estrema e talvolta formicolii nella gamba durante la corsa, che scompaiono dopo 15-30 minuti di riposo. La diagnosi si conferma misurando la pressione intracompartimentale; nei casi resistenti al trattamento conservativo può essere valutata una fasciotomia.",
+  "fullDefinition": "La sindrome compartimentale (o sindrome delle logge) è una patologia in cui la pressione all'interno di un compartimento muscolare (involucro di fascia inestensibile che avvolge un gruppo di muscoli) aumenta in modo eccessivo. Ne esistono due forme: la sindrome cronica da sforzo (la più frequente nei runner) e la sindrome acuta (un'urgenza chirurgica). La forma cronica si manifesta con un dolore crescente, una sensazione di tensione estrema e talvolta intorpidimento della gamba durante lo sforzo, che scompaiono a riposo in 15-30 minuti. Il compartimento anteriore della gamba è il più spesso colpito. Le cause esatte sono poco conosciute, ma l'aumento del flusso sanguigno durante lo sforzo in uno spazio confinato sembra avere un ruolo centrale. La diagnosi si conferma con una misurazione della pressione intracompartimentale. Si tenta prima il trattamento conservativo (modifica dell'allenamento, della tecnica di corsa, plantari). Se non funziona, può essere proposta una fasciotomia chirurgica. Consultare un medico dello sport per qualsiasi dolore alla gamba che si ripresenta durante lo sforzo e passa a riposo.",
   "shortDefinition": "Aumento della pressione in una loggia muscolare che causa dolore e tensione sotto sforzo.",
   "term": "Sindrome Compartimentale"
  },
@@ -702,112 +702,112 @@
  "mur-marathon": {
   "$src": "09fa68cd",
   "example": "Un runner che parte troppo forte in maratona e non si integra regolarmente rischia di incontrare il muro al 32° km: il ritmo crolla bruscamente di 30-60 secondi al chilometro.",
-  "fullDefinition": "Il muro del maratoneta indica un crollo improvviso della prestazione che avviene generalmente tra il 30° e il 35° km di una maratona. Deriva dall'esaurimento delle riserve di glicogeno muscolare ed epatico, costringendo il corpo a dipendere quasi solo dall'ossidazione dei grassi, più lenta. La prevenzione si basa su carico di carboidrati pre-gara, integrazione regolare durante lo sforzo (30-60 g/h) e gestione oculata del ritmo.",
+  "fullDefinition": "Il muro del maratoneta indica un crollo improvviso della prestazione che di solito avviene tra il 30° e il 35° chilometro di una maratona. È dovuto all'esaurimento delle riserve di glicogeno muscolare ed epatico, che costringe il corpo a dipendere quasi esclusivamente dall'ossidazione dei grassi, un processo energetico più lento che non può sostenere un ritmo elevato. I sintomi includono: gambe pesanti, stanchezza estrema, difficoltà di concentrazione, a volte confusione. La prevenzione si basa su tre pilastri: un carico di carboidrati adeguato prima della gara, un rifornimento regolare di carboidrati durante lo sforzo (30-60 g/h) e una strategia di gara prudente che preservi il glicogeno.",
   "shortDefinition": "Calo di energia improvviso legato all'esaurimento del glicogeno, tipicamente intorno al 30° km.",
   "term": "Muro del Maratoneta"
  },
  "fenetre-anabolique": {
   "$src": "1f83e096",
   "example": "Dopo una seduta intensa di ripetute, fai uno spuntino con 40-50 g di carboidrati e 20 g di proteine (es. latte al cioccolato, yogurt + banana) entro un'ora.",
-  "fullDefinition": "La finestra anabolica indica il periodo immediatamente successivo allo sforzo (tradizionalmente 30-60 minuti, oggi esteso fino a 2 ore) in cui la sensibilità all'insulina è elevata e la risintesi del glicogeno è più rapida. L'ideale è assumere un mix di carboidrati (1-1,2 g/kg) e proteine (20-40 g) entro 2 ore dalla fine dell'allenamento per ottimizzare il recupero.",
+  "fullDefinition": "La finestra anabolica indica il periodo subito dopo lo sforzo (tradizionalmente da 30 a 60 minuti) in cui la sensibilità all'insulina è maggiore e la risintesi del glicogeno è più rapida. Le ricerche recenti sfumano questo concetto: la finestra è probabilmente più ampia (fino a 2h) e la sua importanza dipende dal contesto (conta di più se ti alleni a digiuno o se hai un secondo sforzo nella stessa giornata). L'ideale è consumare un mix di carboidrati (1-1,2 g/kg) e proteine (20-40 g) nelle 2 ore successive allo sforzo per massimizzare il recupero.",
   "shortDefinition": "Periodo post-sforzo (30-60 min) in cui il corpo assorbe al meglio i nutrienti per il recupero.",
   "term": "Finestra Anabolica"
  },
  "electrolytes": {
   "$src": "c00bc08b",
   "example": "Durante un lungo di oltre 2 ore in estate, aggiungi una compressa di elettroliti o un pizzico di sale nella borraccia per compensare le perdite di sudore.",
-  "fullDefinition": "Gli elettroliti sono minerali elettricamente carichi disciolti nei fluidi corporei, principalmente sodio (Na+), potassio (K+), magnesio (Mg2+) e calcio (Ca2+). Sono essenziali per la contrazione muscolare, la trasmissione nervosa e l'equilibrio idrico. Per sforzi superiori a 60-90 minuti, un'integrazione di elettroliti aiuta a mantenere la prestazione e favorire l'assorbimento dell'acqua.",
+  "fullDefinition": "Gli elettroliti sono minerali dotati di carica elettrica disciolti nei liquidi corporei. I principali sono il sodio (Na+), il potassio (K+), il magnesio (Mg2+) e il calcio (Ca2+). Hanno un ruolo cruciale nella contrazione muscolare, nella trasmissione nervosa, nell'equilibrio idrico e nella regolazione del pH. Il sudore contiene soprattutto sodio (media ~900 mg/L) e potassio (~200 mg/L). Per gli sforzi sotto i 60-90 minuti in genere basta l'acqua. Oltre, un apporto di elettroliti (bevanda, pastiglia, un pizzico di sale) aiuta a mantenere la prestazione, a prevenire i crampi e a favorire l'assorbimento dell'acqua.",
   "shortDefinition": "Minerali (sodio, potassio, magnesio) persi con il sudore, essenziali per la funzione muscolare.",
   "term": "Elettroliti"
  },
  "hydratation": {
   "$src": "d150bf35",
   "example": "Prima di una maratona con clima caldo, pesati prima e dopo un allenamento simile per stimare il tuo tasso di sudorazione. In gara, bevi secondo la sete con una bevanda contenente sodio.",
-  "fullDefinition": "L'idratazione nella corsa consiste nel mantenere un livello adeguato di liquidi corporei per sostenere termoregolazione e funzione cardiovascolare. Una disidratazione del 2% del peso corporeo riduce già la prestazione, ma anche l'iperidratazione senza elettroliti (iponatriemia) è pericolosa. La raccomandazione attuale è bere secondo la sete, adattandosi a temperatura, umidità e intensità.",
+  "fullDefinition": "L'idratazione nella corsa consiste nel mantenere un livello adeguato di liquidi corporei per sostenere le funzioni di termoregolazione e cardiovascolari. Una disidratazione pari al 2% del peso corporeo provoca già un calo misurabile della prestazione (aumento della frequenza cardiaca, riduzione della gittata, alterazione della termoregolazione). Tuttavia anche l'iperidratazione (iponatriemia) è pericolosa: bere troppa acqua senza elettroliti diluisce il sodio nel sangue e può provocare nausea, confusione e perfino il coma. La raccomandazione attuale è di bere secondo la sete invece di seguire un piano rigido, adattandosi alla temperatura, all'umidità e all'intensità dello sforzo.",
   "shortDefinition": "Mantenimento dell'equilibrio idrico prima, durante e dopo lo sforzo per preservare la prestazione.",
   "term": "Idratazione"
  },
  "gels-energetiques": {
   "$src": "d518c11f",
   "example": "In maratona, inizia a prendere un gel dal 5° km e poi uno ogni 30 min. Con i gel a doppia fonte puoi puntare a 60-90 g di carboidrati/ora.",
-  "fullDefinition": "I gel energetici sono bustine di carboidrati concentrati (tipicamente 20-25 g per gel) pensate per essere assunte durante lo sforzo. I gel a doppia fonte (glucosio/maltodestrine + fruttosio) consentono un assorbimento fino a 60-90 g/ora. Regola d'oro: testarli sempre in allenamento e assumerli con acqua ogni 30-45 minuti negli sforzi oltre 60-90 minuti.",
+  "fullDefinition": "I gel energetici sono bustine di carboidrati concentrati (in genere 20-25 g di carboidrati per gel) pensate per essere consumate durante lo sforzo. Forniscono una fonte di energia assimilabile in fretta senza bisogno di masticare. La maggior parte usa maltodestrina e/o fruttosio. I gel a doppia fonte (glucosio + fruttosio in un rapporto ~2:1) permettono un assorbimento massimo di 60-90 g di carboidrati/ora. Regola d'oro: provarli sempre in allenamento prima della gara, perché i problemi gastrointestinali sono frequenti. Assumerli con acqua, in genere ogni 30-45 minuti negli sforzi oltre i 60-90 minuti.",
   "shortDefinition": "Integratori concentrati di carboidrati da assumere durante gli sforzi lunghi per mantenere l'energia.",
   "term": "Gel Energetici"
  },
  "index-glycemique": {
   "$src": "f4484516",
   "example": "La mattina della gara scegli una colazione a IG basso-moderato (fiocchi d'avena, banana) 3 ore prima della partenza. In gara passa a carboidrati ad alto IG (gel, bevanda isotonica).",
-  "fullDefinition": "L'indice glicemico (IG) classifica i carboidrati su una scala da 0 a 100 in base alla rapidità con cui aumentano la glicemia. Gli alimenti ad alto IG (>70: pane bianco, miele, datteri) sono utili durante e subito dopo lo sforzo; quelli a basso IG (<55: avena, lenticchie, patata dolce) rilasciano energia gradualmente e sono ideali nei pasti pre-gara (2-4 ore prima).",
+  "fullDefinition": "L'indice glicemico (IG) classifica gli alimenti che contengono carboidrati su una scala da 0 a 100 secondo la rapidità con cui alzano la glicemia dopo l'ingestione. Gli alimenti a IG alto (>70: pane bianco, miele, datteri) provocano un rapido aumento dello zucchero nel sangue e sono utili durante e subito dopo lo sforzo, per un apporto energetico rapido e una risintesi rapida del glicogeno. Gli alimenti a IG basso (<55: fiocchi d'avena, lenticchie, patata dolce) rilasciano la loro energia in modo graduale e sono preferibili nel pasto prima della gara (2-4h prima) per un'energia costante senza picco di insulina. L'IG moderato (55-70: riso basmati, banana) è adatto nelle fasi di transizione.",
   "shortDefinition": "Scala (0-100) che misura la velocità con cui un alimento innalza la glicemia.",
   "term": "Indice Glicemico (IG)"
  },
  "charge-glucidique": {
   "$src": "dc87b430",
   "example": "Nei 3 giorni prima della maratona passa a ~10 g di carboidrati/kg/giorno: pasta, riso, pane, frutta. Un runner di 70 kg punterà a ~700 g di carboidrati/giorno, riducendo fibre e grassi.",
-  "fullDefinition": "Il carico di carboidrati (o supercompensazione del glicogeno) è una strategia nutrizionale per massimizzare le riserve di glicogeno muscolare prima di una gara superiore ai 90 minuti. Il protocollo moderno prevede 8-12 g/kg/giorno di carboidrati nei 2-3 giorni precedenti la gara, riducendo il volume di allenamento (tapering), aumentando così le riserve del 25-50%.",
+  "fullDefinition": "Il carico di carboidrati (o supercompensazione del glicogeno) è una strategia nutrizionale che mira a massimizzare le riserve di glicogeno muscolare prima di una gara di resistenza. Il protocollo moderno consiste nell'aumentare la quota di carboidrati a 8-12 g/kg/giorno nei 2-3 giorni prima della gara, riducendo allo stesso tempo il volume di allenamento (tapering). Questo può aumentare le riserve di glicogeno dal 25 al 50% rispetto a un'alimentazione normale. La strategia è utile solo per sforzi oltre i 90 minuti; sulle distanze più brevi bastano le riserve abituali. Attenzione a non confonderla con il mangiare troppo: si tratta di cambiare la proporzione di carboidrati, non di raddoppiare le calorie.",
   "shortDefinition": "Strategia di aumento dell'apporto di carboidrati prima di una gara lunga per massimizzare le riserve di glicogeno.",
   "term": "Carico di Carboidrati (Carbo-Loading)"
  },
  "cafeine": {
   "$src": "9d299155",
   "example": "Assumi 3-4 mg/kg di caffeina (un doppio espresso o un gel con caffeina) 45 min prima della gara. Testala sempre prima in allenamento per valutarne la tolleranza gastrica.",
-  "fullDefinition": "La caffeina è l'aiuto ergogenico legale più studiato ed efficace per la resistenza. Agisce bloccando i recettori dell'adenosina nel cervello, riducendo la percezione dello sforzo e ritardando la fatica centrale. La dose ottimale è 3-6 mg/kg di peso corporeo, assunta 30-60 minuti prima dello sforzo.",
+  "fullDefinition": "La caffeina è l'aiuto ergogenico legale più studiato e più efficace per la prestazione di resistenza. Agisce principalmente bloccando i recettori dell'adenosina nel cervello, riducendo la percezione dello sforzo e ritardando la fatica centrale. Aumenta inoltre la mobilizzazione degli acidi grassi e può migliorare la contrattilità muscolare. La dose ottimale è di 3-6 mg/kg di peso corporeo, assunta 30-60 minuti prima dello sforzo. Per un runner di 70 kg corrisponde a 210-420 mg (circa 2-4 caffè espresso). Oltre i 6 mg/kg gli effetti collaterali (nervosismo, disturbi digestivi, tachicardia) superano i benefici. La tolleranza è individuale e la sensibilità diminuisce con il consumo abituale.",
   "shortDefinition": "Aiuto ergogenico legale che migliora la prestazione di resistenza del 2-4%.",
   "term": "Caffeina"
  },
  "fer-coureur": {
   "$src": "97ceeac8",
   "example": "Se avverti stanchezza persistente e le prestazioni ristagnano nonostante un buon allenamento, fai controllare la ferritina con un esame del sangue.",
-  "fullDefinition": "I runner hanno un fabbisogno di ferro più elevato rispetto alla popolazione generale a causa di emolisi da impatto, perdite sudorali e gastrointestinali e aumento del volume plasmatico. Una carenza, anche senza anemia conclamata (ferritina <30-50 ng/mL), provoca stanchezza, calo di VO2max e recupero lento. Si consiglia un controllo regolare (ferritina, emoglobina) e integrazione sotto controllo medico.",
+  "fullDefinition": "I runner hanno un fabbisogno di ferro superiore a quello della popolazione generale per diversi meccanismi: l'emolisi da impatto al suolo (distruzione dei globuli rossi nei capillari del piede), le perdite gastrointestinali legate allo sforzo, le perdite con il sudore e la diluizione dovuta all'aumento del volume plasmatico (pseudo-anemia dello sportivo). Una carenza di ferro, anche senza un'anemia vera e propria (ferritina <30-50 ng/mL), provoca stanchezza, calo della prestazione, riduzione del VO2max e recupero alterato. Le donne in età fertile sono particolarmente a rischio (mestruazioni). Si raccomanda un controllo regolare (ferritina, emoglobina), soprattutto in caso di stanchezza inspiegabile. L'integrazione va fatta sotto controllo medico.",
   "shortDefinition": "Fabbissogno aumentato di ferro nel runner, con rischio di carenza che influisce sulla prestazione.",
   "term": "Carenza di Ferro nel Runner"
  },
  "proteines-recuperation": {
   "$src": "16fbbaad",
   "example": "Dopo una seduta in salita, prendi un bicchiere di latte al cioccolato (proteine + carboidrati) o uno yogurt greco con una banana: semplice, efficace ed economico.",
-  "fullDefinition": "Le proteine sono fondamentali per il recupero del runner poiché forniscono gli aminoacidi necessari alla riparazione delle microlesioni muscolari. Si raccomandano 20-40 g di proteine di alta qualità (ricche di leucina: whey, uova, soia) entro 2 ore dallo sforzo insieme ai carboidrati, per un apporto quotidiano ottimale di 1,4-1,8 g/kg/giorno.",
+  "fullDefinition": "Le proteine hanno un ruolo chiave nel recupero del runner, perché forniscono gli aminoacidi necessari a riparare le microlesioni muscolari e agli adattamenti strutturali indotti dall'allenamento. La raccomandazione è di consumare 20-40 g di proteine di alta qualità nelle 2 ore successive allo sforzo, idealmente insieme a carboidrati. La qualità delle proteine conta: le fonti ricche di leucina (whey, uova, soia) stimolano la sintesi proteica muscolare in modo più efficace. Per un runner che si allena con regolarità, l'apporto proteico giornaliero ottimale è di 1,4-1,8 g/kg/giorno, distribuito su 3-5 pasti. Il fabbisogno aumenta nei periodi di carico elevato e di restrizione calorica.",
   "shortDefinition": "Apporto proteico post-sforzo per sostenere la riparazione muscolare e l'adattamento.",
   "term": "Proteine per il Recupero"
  },
  "sodium": {
   "$src": "69388bc8",
   "example": "Se vedi aloni bianchi sulla maglia dopo la corsa, perdi molto sodio con il sudore: aggiungilo alla bevanda (500-700 mg/L) e usa capsule di sale nelle gare lunghe.",
-  "fullDefinition": "Il sodio è l'elettrolita più abbondante nel sudore (circa 900 mg/L in media). È fondamentale per mantenere il volume plasmatico, la ritenzione idrica, la trasmissione nervosa e la contrazione muscolare. Negli sforzi prolungati (>2-3h) si consiglia un apporto di 300-600 mg/h tramite bevande sportive o compresse per prevenire l'iponatriemia.",
+  "fullDefinition": "Il sodio è l'elettrolita più abbondante nel sudore (concentrazione media ~900 mg/L, ma variabile da 200 a 1600 mg/L a seconda della persona). Ha un ruolo fondamentale nel mantenimento del volume plasmatico, nella ritenzione idrica, nella trasmissione nervosa e nella contrazione muscolare. I forti sudatori (salty sweaters), riconoscibili dalle tracce bianche sui vestiti, possono perdere 1-2 g di sodio per ogni ora di sforzo intenso. Negli sforzi prolungati (>2-3h) si raccomanda un apporto di sodio (300-600 mg/h) tramite bevande sportive, pastiglie o capsule di sale. Un forte deficit di sodio (iponatriemia) è un'urgenza medica potenzialmente mortale, spesso causata da un'iperidratazione con sola acqua.",
   "shortDefinition": "Elettrolita principale del sudore, essenziale per la ritenzione idrica e la funzione muscolare.",
   "term": "Sodio"
  },
  "boisson-isotonique": {
   "$src": "b9cfa8bb",
   "example": "Prepara la tua bevanda isotonica fatta in casa: 500 ml d'acqua + 30-40 g di maltodestrina + un pizzico di sale (1-2 g) + succo di limone. Testala in allenamento prima della gara.",
-  "fullDefinition": "Una bevanda isotonica ha un'osmolalità simile a quella del plasma sanguigno (~280-320 mOsm/kg), consentendo un rapido assorbimento intestinale. Contiene tipicamente il 6-8% di carboidrati (60-80 g/L) ed elettroliti (sodio 400-800 mg/L) ed è ideale per uscite oltre 60-90 minuti perché idrata, fornisce energia e reintegra i sali simultaneamente.",
+  "fullDefinition": "Una bevanda isotonica ha un'osmolalità simile a quella del plasma sanguigno (~280-320 mOsm/kg), il che ne permette un assorbimento rapido a livello dell'intestino tenue. Contiene in genere il 6-8% di carboidrati (60-80 g/L) ed elettroliti (sodio 400-800 mg/L). È il tipo di bevanda da sforzo più raccomandato per le uscite oltre i 60-90 minuti: idrata, fornisce energia e reintegra gli elettroliti nello stesso momento. Le bevande ipotoniche (<6% di carboidrati) idratano più in fretta ma forniscono meno energia. Le bevande ipertoniche (>8% di carboidrati, come i succhi di frutta puri) rallentano lo svuotamento gastrico e possono causare disturbi digestivi durante lo sforzo.",
   "shortDefinition": "Bevanda con concentrazione di particelle simile a quella del sangue, per ottimizzare l'assorbimento idrico.",
   "term": "Bevanda Isotonica"
  },
  "maltodextrine": {
   "$src": "d2186750",
   "example": "Per una bevanda sportiva fatta in casa economica: 60 g di maltodestrina in polvere + 30 g di fruttosio + 1 g di sale in 750 ml d'acqua, ottenendo ~90 g di carboidrati/ora.",
-  "fullDefinition": "La maltodestrina è un carboidrato ottenuto dall'idrolisi parziale dell'amido, con IG molto elevato (85-105) ma bassa osmolalità, che consente di concentrare più carboidrati in una bevanda senza causare disturbi digestivi. Assorbita tramite il trasportatore SGLT1, combinata con il fruttosio (GLUT5) permette di raggiungere 90-120 g di carboidrati/ora.",
+  "fullDefinition": "La maltodestrina è un carboidrato complesso ottenuto per idrolisi parziale dell'amido (mais, grano o patata). Nonostante sia definita un carboidrato complesso, ha un indice glicemico molto alto (IG 85-105) e viene assorbita quasi alla stessa velocità del glucosio puro. Il suo vantaggio rispetto al glucosio semplice: a parità di concentrazione ha un'osmolalità molto più bassa, il che permette di concentrare più carboidrati in una bevanda senza provocare disturbi digestivi. La maltodestrina viene trasportata dal trasportatore SGLT1 (intestino). Combinandola con il fruttosio (trasportatore GLUT5) si può superare il limite di assorbimento di un solo trasportatore e arrivare a 90-120 g di carboidrati/ora (rapporto maltodestrina:fruttosio da 1:0.8 a 2:1).",
   "shortDefinition": "Polimero del glucosio rapidamente assorbito, ingrediente principale di bevande e gel sportivi.",
   "term": "Maltodestrina"
  },
  "ratio-glucose-fructose": {
   "$src": "021f465f",
   "example": "I gel Maurten, SiS Beta Fuel o Precision Fuel utilizzano questo rapporto glucosio-fruttosio ottimizzato. In maratona, punta a 80-120 g/h di carboidrati a doppia fonte.",
-  "fullDefinition": "Il rapporto glucosio-fruttosio indica la proporzione tra questi due zuccheri negli integratori sportivi. Poiché utilizzano trasportatori intestinali diversi (SGLT1 e GLUT5), la loro combinazione permette di superare il limite di ~60 g/h del solo glucosio raggiungendo 90-120 g/h. Il rapporto ottimale secondo gli studi più recenti è circa 1:0,8 (oltre al classico 2:1).",
+  "fullDefinition": "Il rapporto glucosio-fruttosio indica la proporzione tra questi due zuccheri nei prodotti di nutrizione sportiva. Il glucosio (o la maltodestrina) e il fruttosio usano trasportatori intestinali diversi (rispettivamente SGLT1 e GLUT5). Combinandoli si aprono due vie di assorbimento simultanee, che permettono di superare il limite di ~60 g/h del solo glucosio e arrivare a 90-120 g/h. Il rapporto ottimale, convalidato dalla ricerca, è di circa 1:0.8 (maltodestrina:fruttosio) secondo gli studi più recenti, anche se il rapporto classico 2:1 è ancora molto usato. Questo principio è al centro dei gel e delle bevande moderne a doppia fonte. Il vantaggio: più energia assorbita, migliore tolleranza digestiva e un guadagno di prestazione dimostrato negli sforzi oltre le 2h30.",
   "shortDefinition": "Proporzione ottimale di glucosio e fruttosio nelle bevande sportive per massimizzare l'assorbimento dei carboidrati.",
   "term": "Rapporto Glucosio-Fruttosio"
  },
  "bcaa": {
   "$src": "27e31786",
   "example": "Invece di acquistare BCAA in polvere, investi in buone proteine whey o mangia semplicemente uova o yogurt greco dopo lo sforzo: otterrai tutti i BCAA e gli altri aminoacidi essenziali.",
-  "fullDefinition": "I BCAA (aminoacidi a catena ramificata) sono tre aminoacidi essenziali: leucina, isoleucina e valina (~35% degli aminoacidi muscolari). La ricerca mostra che la loro integrazione isolata è poco utile se l'apporto proteico quotidiano è già sufficiente (1,4-1,8 g/kg/giorno), poiché le proteine complete ne contengono già in abbondanza.",
+  "fullDefinition": "I BCAA (Branched-Chain Amino Acids, aminoacidi a catena ramificata) sono tre aminoacidi essenziali, leucina, isoleucina e valina, che rappresentano circa il 35% degli aminoacidi del muscolo. La leucina è il più importante: attiva la via mTOR, segnalando all'organismo di avviare la sintesi proteica muscolare. I BCAA sono stati promossi in modo massiccio come integratori per il recupero, ma la ricerca mostra che integrarli da soli serve a poco se l'apporto proteico giornaliero è sufficiente (1,4-1,8 g/kg/giorno), perché le proteine complete (whey, uova, carne) contengono già BCAA in abbondanza. Possono avere un interesse marginale durante sforzi molto lunghi (ultra-resistenza) o in periodi di forte restrizione calorica.",
   "shortDefinition": "Aminoacidi a catena ramificata (leucina, isoleucina, valina) spesso usati come integratori, ma poco utili se l'apporto proteico è adeguato.",
   "term": "Aminoacidi Ramificati (BCAA)"
  },
  "vitamine-d": {
   "$src": "b659e3d1",
   "example": "Fai dosare la vitamina D in autunno: se il livello è <30 ng/mL, integra con 1000-2000 UI/giorno da ottobre ad aprile. È uno degli integratori più utili per un runner in clima temperato.",
-  "fullDefinition": "La vitamina D è fondamentale per l'assorbimento del calcio, la salute ossea, il sistema immunitario e la contrattilità muscolare. Una carenza (<30 ng/mL) è frequente nei runner e aumenta il rischio di fratture da stress e infezioni respiratorie. In assenza di sufficiente esposizione solare, è spesso consigliata un'integrazione di 1000-2000 UI/giorno previo esame del sangue.",
+  "fullDefinition": "La vitamina D è un ormone steroideo sintetizzato dalla pelle sotto l'azione dei raggi UVB, fondamentale per l'assorbimento del calcio, la salute delle ossa, la funzione immunitaria e la contrattilità muscolare. Una carenza (livello nel sangue <30 ng/mL) è molto frequente, soprattutto nei runner che si allenano al chiuso o vivono a latitudini elevate (nord della Francia, Belgio, Canada). Le conseguenze per il runner sono importanti: maggiore rischio di fratture da stress, recupero più lento, funzione muscolare alterata e maggiore predisposizione alle infezioni delle vie respiratorie superiori. In assenza di un'esposizione al sole sufficiente (15-30 min/giorno, con braccia e gambe scoperte), si raccomanda in genere un'integrazione di 1000-2000 UI/giorno, idealmente dopo un esame del sangue.",
   "shortDefinition": "Vitamina essenziale per ossa, immunità e funzione muscolare, spesso carente nei runner.",
   "term": "Vitamina D"
  }
