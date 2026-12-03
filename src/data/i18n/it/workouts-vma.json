@@ -526,7 +526,7 @@
   ],
   "cooldownStructure.0.description": "Corsa di recupero",
   "cooldownTemplate.0.description": "Corsa di recupero",
-  "description": "Protocollo originale Billat: 30s al 100% VAM / 30s al 50% VAM. Massimizza il tempo trascorso al VO2max secondo gli studi di Véronique Billat.",
+  "description": "Protocollo originale Billat: 30s al 100% vVO2max / 30s al 50% vVO2max. Massimizza il tempo trascorso al VO2max secondo gli studi di Véronique Billat.",
   "mainSetStructure.0.between.0.description": "5min corsa Z1",
   "mainSetStructure.0.steps.0.between.0.description": "30s corsa lenta al 50% VAM",
   "mainSetStructure.0.steps.0.steps.0.description": "30s al 100% VAM",

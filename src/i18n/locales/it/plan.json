@@ -821,7 +821,7 @@
     "title": "Su cosa corri?",
     "subtitle": "Terreno e dislivello orientano la scelta delle sedute.",
     "kind": "Tipo di terreno",
-    "kindDesc": "Dal corribile al ripido. Nel dubbio, lascia «trail corribile».",
+    "kindDesc": "Dal corribile al ripido. Nel dubbio, lascia “trail corribile”.",
     "kinds": {
       "trail_runnable": "Trail corribile",
       "trail_technical": "Tecnico",

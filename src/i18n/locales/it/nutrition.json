@@ -101,7 +101,7 @@
 
     "hydration": {
       "title": "Idratazione: bevi quando hai sete",
-      "lede": "Per molto tempo la regola era «bevi prima di avere sete». È sbagliato, e perfino pericoloso. Dal 2015 la scienza dice l'opposto: la sete è un buon segnale, fidati. Bere troppo è diventato più rischioso che bere troppo poco (una runner è morta alla Maratona di Boston nel 2002 per iperidratazione). Trucco semplice: il colore delle urine al mattino dice tutto. Giallo pallido = ok. Scuro = bevi di più. Trasparente = bevi meno.",
+      "lede": "Per molto tempo la regola era “bevi prima di avere sete”. È sbagliato, e perfino pericoloso. Dal 2015 la scienza dice l'opposto: la sete è un buon segnale, fidati. Bere troppo è diventato più rischioso che bere troppo poco (una runner è morta alla Maratona di Boston nel 2002 per iperidratazione). Trucco semplice: il colore delle urine al mattino dice tutto. Giallo pallido = ok. Scuro = bevi di più. Trasparente = bevi meno.",
       "morning":  { "label": "Al risveglio",       "value": "400-500 ml",   "helper": "Un bel bicchiere d'acqua semplice dopo 8 ore di digiuno" },
       "day":      { "label": "Durante il giorno",  "value": "1,5 - 2 L",    "helper": "Piccoli sorsi regolari, non grandi bevute" },
       "evening":  { "label": "Sera",               "value": "200-300 ml",   "helper": "Smetti 1 ora prima di dormire per non svegliarti la notte" },
@@ -175,7 +175,7 @@
 
     "supplements": {
       "title": "Integratori, cosa funziona davvero",
-      "lede": "L'Australian Institute of Sport ha classificato tutti gli integratori popolari in 4 livelli in base alle prove scientifiche. Su 28 prodotti comuni tra i runner, solo 5 hanno prove solide. Gli altri vanno da «interessante in alcuni casi» a «puro marketing». Ecco i 17 da conoscere.",
+      "lede": "L'Australian Institute of Sport ha classificato tutti gli integratori popolari in 4 livelli in base alle prove scientifiche. Su 28 prodotti comuni tra i runner, solo 5 hanno prove solide. Gli altri vanno da “interessante in alcuni casi” a “puro marketing”. Ecco i 17 da conoscere.",
       "aisFootnote": "Classe A: più prove solide. B: prove discrete ma in casi specifici. C: prove limitate, caso per caso. D: poche o nessuna prova.",
       "aisLabel": {
         "A": "Livello A, Prove solide",
