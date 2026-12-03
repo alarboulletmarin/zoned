@@ -25,7 +25,6 @@
       --meta-fs: {{META_FS}}px;
       --stat-gap: {{STAT_GAP}}px;
       --duo-w: {{DUO_W}}px;
-      --rule: {{RULE}}px;
 
       --paper-page: #F6F5F2;
       --ink-1: #171614;
@@ -66,11 +65,9 @@
       flex-direction: column;
     }
 
-    /* The stage: the copy on the left, the duo on the right, both standing on
-       the one rule — the stage's bottom border. The figure's viewBox ends at
-       its soles, so a negative margin equal to the rule seats them on it
-       (docs/doodles.md, « le sol est la règle de la page »); the figure is
-       positioned so its vermillon soles paint above the ink rule. */
+    /* The stage: the copy on the left, the duo on the right, aligned on the
+       bottom edge. No rule under the figure (docs/doodles.md, Plus aucune
+       ligne). */
     .stage {
       flex: 1;
       min-height: 0;
@@ -78,7 +75,6 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 40px;
-      border-bottom: var(--rule) solid var(--ink-1);
     }
     .copy {
       align-self: stretch;
@@ -103,7 +99,7 @@
       text-wrap: balance;
     }
 
-    /* The three numbers sit on the rule like the figure does. */
+    /* The three numbers sit on the bottom edge like the figure does. */
     .stats {
       margin-top: auto;
       display: flex;
@@ -126,9 +122,6 @@
 
     .duo {
       flex: none;
-      position: relative;
-      z-index: 1;
-      margin-bottom: calc(-1 * var(--rule));
       color: var(--ink-1);
     }
     .duo svg {

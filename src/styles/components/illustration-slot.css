@@ -58,18 +58,6 @@
   block-size: auto;
 }
 
-/* Ground = rule. The parent draws the rule as its border-block-end and lays
-   the slot out on the cross end; the slot pulls itself down by the rule's
-   rendered thickness (--rule-bite, borders.css) so the bottom of the
-   drawing's box sits on the bottom of the rule. The sole's arc, cut by the
-   viewBox, then ends inside the line: the figure bites the rule rather than
-   hovering a hairline above it, and the accent paints over the ink because a
-   child paints above its parent's border. */
-.zn-slot--ground {
-  position: relative;
-  margin-block-end: calc(-1 * var(--rule-bite));
-}
-
 /* An empty slot is sized in px by its caller, which is right on a 1440px page
    and wrong on a phone: 400px of an 844px screen is half the viewport. Cap the
    height on small screens and keep only enough body to print the brief in. */

@@ -14,8 +14,7 @@
    this file that would fail silently.
 
    The fallback is a CONTACT pose, never an airborne one: an airborne frame has
-   no accent (it touches nothing) and would float above the page's rule, which
-   docs/doodles.md forbids outright.
+   no accent (it touches nothing) and would read as a figure left mid-air.
 
    The cadence is in literal milliseconds, not --dur-* tokens: those top out at
    240ms and are clamped to 1ms under reduced motion, which would break the
@@ -24,16 +23,8 @@
 .zn-run-cycle {
   display: block;
   /* Width only: the viewBox gives the ratio. A fixed height letterboxes the
-     drawing and floats the sole off the rule (docs/doodles.md, Poser une
-     figure sur une règle). */
+     drawing and floats the sole inside the box. */
   inline-size: var(--rc-w, 176px);
-  /* The sole bites the rule the parent draws, like every other figure: the box
-     comes down by the rule's RENDERED thickness (--rule-bite) and paints above
-     it, so the vermillon of the contact sits on the ink and not under it. Same
-     convention as .zn-empty__art. */
-  position: relative;
-  z-index: 1;
-  margin-block-end: calc(-1 * var(--rule-bite));
 }
 
 .zn-run-cycle .rc {

@@ -24,11 +24,9 @@ Pas de remplissage, pas d'ombrage, pas de hachure, pas de dégradé, pas de filt
 pas de `<text>`, pas de raster. Aucun attribut `width`/`height` — c'est
 l'appelant qui dimensionne. Le `viewBox` est serré sur le trait et coupé à la
 semelle, donc en portrait pour une figure debout ; il fut carré, puis en
-paysage autour d'un sol dessiné (voir « Le sol est la règle de la page »).
+paysage autour d'un sol dessiné.
 
-~~Une ligne de sol ondule légèrement.~~ Remplacé le 6 septembre 2026 : le sol
-dessiné a quitté les fichiers, c'est une règle droite de la page qui sert de
-sol (voir « Le sol est la règle de la page »).
+Aucun sol, ni dans le fichier ni dans la page (voir « Plus aucune ligne »).
 
 ## Les trois règles qui font la signature
 
@@ -183,60 +181,30 @@ Trouvé en le poussant, pas en le lisant.
   ne descendent pas au sol. Il demande une traversée écrite pour lui, en
   reprenant les boucles de tête, de main et de pied de `BASE`.
 
-## Le sol n'est plus la règle de la page (12 septembre 2026)
+## Plus aucune ligne (3 décembre 2026)
 
-Décision du propriétaire, qui **renverse la section suivante** : les filets
-horizontaux qui séparaient les sections lui déplaisent, et ils sont retirés de
-toute l'app. La question lui a été posée en nommant le coût ; il a choisi que
-les dessins perdent leur sol.
+Décision du propriétaire (#251) : **la ligne sous les figures part partout**,
+chargement et 404 compris, sans exception. Elle remplace les deux décisions
+précédentes : le sol tracé par une règle de la page (6 septembre), puis le
+retrait des seuls filets de section (12 septembre).
 
-Ce que ça change, et il faut le lire en entier avant de « réparer » quoi que ce
-soit :
+- La figure garde son appui vermillon (règle 3) : sans sol tracé, il marque
+  toujours le contact. Les images en vol du cycle de foulée restent en encre
+  pleine.
+- Plus aucune bordure, pseudo-élément ou filet de carte de partage ne passe
+  sous une semelle : planche des zones, états vides, chargement, coquille, 404,
+  emplacements d'illustration, échauffement, course sur place, images Open
+  Graph.
+- Un filet qui existe pour une autre raison (pied d'une carte de partage) reste
+  là où la section en a besoin, mais la figure ne s'y pose plus : elle s'en
+  écarte.
+- Le jeton `--rule-bite` ne sert plus qu'au cadre de la synchronisation QR.
+- Au chargement, le sol qui s'ouvrait depuis le centre disparaît : la figure
+  court seule.
+- Une règle de placement reste, dans les mots du propriétaire : **à côté,
+  au-dessus ou en dessous, jamais au travers ni par-dessus.**
 
-- **Quatre figures n'ont plus de sol** : le duo du héros d'accueil, le gainage
-  du renforcement, l'étirement de l'échauffement, l'allure facile de la
-  nutrition. Elles se tenaient sur un filet de section, et il n'y en a plus.
-- **Leur appui vermillon ne touche donc plus rien.** C'est la règle 3 de ce
-  document en infraction, sciemment. Le vermillon est écrit DANS le fichier
-  SVG par le gréement (`Figure.paths`), donc aucun CSS ne le retire : si cet
-  appui suspendu dérange une fois vu, le correctif est de régénérer ces quatre
-  dessins en encre pleine — `paths(accents, { sole: false })`, comme le font
-  déjà les images en vol du cycle de foulée. **Ne pas remettre un filet sous
-  une figure pour le réparer** : c'est le filet qui a été retiré, pas le sol
-  par accident.
-- **Sept sols survivent**, parce qu'ils sont INTERNES à un composant et non des
-  séparateurs de page : l'état vide (`empty-state.css`), la coquille de
-  chargement, le menu mobile, la planche des six zones, le 404, le ruban de
-  plan, l'annotation de séance. La grande majorité des figures gardent donc
-  leur appui, et `--rule-bite` reste vivant.
-- `ground="rule"` n'a **plus aucun appelant**. La prop reste pour les sols
-  internes ci-dessus ; les deux appels qui la passaient mordaient un filet de
-  section. Celui du cockpit mordait d'ailleurs déjà du vide depuis b70b2dd.
-
-La liste des grounds légitimes de la section suivante — « filet de section,
-bord bas d'une carte, ligne de base des boutons, axe d'une frise » — perd son
-premier terme. Les trois autres tiennent, et c'est là qu'une figure future doit
-se poser.
-
-## Le sol est la règle de la page (6 septembre 2026)
-
-Décision du propriétaire, qui remplace la section suivante : **le sol dessiné
-quitte les fichiers**. Une figure ne porte plus sa ligne de sol ondulée ; son
-`viewBox` s'arrête à la semelle, et c'est une règle droite de la page qui lui
-sert de sol — filet de section, bord bas d'une carte, ligne de base des
-boutons, axe d'une frise. Le bas du cadre SVG EST la ligne d'appui : poser la
-figure sur un filet, c'est aligner le bas de sa boîte sur ce filet, calcul fait
-depuis le `viewBox`, pas à l'œil.
-
-Ce que ça change pour les règles ci-dessus : la règle 3 tient toujours, le
-vermillon marque l'appui, et l'appui touche désormais une ligne qui existe
-déjà dans la mise en page. La liste de contrôle « une seule ligne de sol » est
-satisfaite par construction.
-
-Et une règle de placement, dans les mots du propriétaire : **à côté, au-dessus
-ou en dessous, jamais au travers ni par-dessus.** Un doodle occupe sa propre
-ligne ou sa propre colonne et touche l'élément par son sol. Il ne chevauche ni
-un texte, ni une frise, ni une carte, ni un bouton.
+La coupe du cadre à la semelle, elle, ne change pas :
 
 ### La coupe, trois fois le 6 septembre
 
@@ -255,8 +223,8 @@ parce qu'elles se reproduiraient.
    des nombres émis, points de contrôle compris ; bas à 1,2 sous le point le
    plus bas du **trait rendu** — `strokeBottom` dans `scripts/doodles/rig.mjs`,
    qui échantillonne chaque cubique, demi-épaisseur du trait comprise. La
-   semelle est entière, et c'est elle, et elle seule, qui touche la règle de
-   la page.
+   semelle est entière, et c'est elle, et elle seule, qui touche le bas du
+   cadre.
 
 `scripts/doodles/recut.mjs` est cette règle : il l'applique à tous les fichiers
 de `src/assets/doodles/` (les flèches exceptées, elles n'ont pas de sol), ne
@@ -264,13 +232,28 @@ touche qu'au `viewBox`, et repasser dessus ne change rien. `svg()` du gréement
 n'émet plus de sol et cadre de la même façon ; `groundY` ne sert plus au cadre.
 Standing, wondering, pointing, easy-run et plank se régénèrent au byte près.
 
-Trois endroits du code recopient un cadre en dur (les sept rapports d'aspect
-du ruban du plan en faisaient un quatrième, jusqu'à ce que le ruban quitte la
-page d'un plan en novembre 2026) : les six largeurs de la planche
-(`ZoneFigures.tsx`), la hauteur de sa scène (`zone-figures.css`) et le duo
-inliné dans `index.html`. `src/assets/doodles/frames.test.ts` lit les SVG et
-les vérifie : trois de ces constantes avaient dérivé le 6 septembre. Une
-recoupe fait échouer le test tant qu'elles ne suivent pas.
+Le cycle de foulée est recopié en dur dans `index.html`, et
+`src/assets/doodles/frames.test.ts` le vérifie. La planche des zones ne recopie
+plus aucun cadre (voir « Les six zones »). **`recut.mjs` ne doit pas recouper
+les `zone-*.svg`** : leur cadre commun est voulu.
+
+## Les six zones (3 décembre 2026)
+
+`scripts/doodles/zones.mjs` écrit `zone-1.svg` à `zone-6.svg` à partir de
+l'allure du duo (#251) : Z1 marche, bras bas ; Z2 est le duo ; de Z3 à Z6 la
+foulée s'allonge, le genou avant monte, les bras se plient et travaillent, le
+buste s'incline jusqu'à 11 degrés. La jambe arrière pousse, presque tendue, le
+genou vers l'avant : le générateur refuse un genou à l'envers ou replié.
+
+Les six sortent dans **un cadre commun** : une seule échelle par construction,
+des semelles sur la même ligne, et dans la page six cases égales où chaque
+figure prend la largeur de sa case. Une figure plus rapide est plus large,
+jamais plus grande.
+
+Ce que les tours ont corrigé : un coude arrière à valeur négative dépliait le
+bras en perche (il se plie en positif) ; un `standKnee` négatif sur une jambe
+d'appui reculée donnait un genou à l'envers ; une hanche avant au-delà de -25
+pinçait la cuisse contre l'aine.
 
 ## La coquille court (9 septembre 2026)
 
@@ -283,21 +266,9 @@ puis en est sorti : le coureur remplace, il ne s'ajoute pas, et un écran de
 chargement porte une figure. Le duo n'a pas quitté le projet pour autant — hero
 de la page d'accueil, menu mobile, feuille de partage, image Open Graph.
 
-Le sol ne défile pas, et le bassin de la figure ne bouge pas d'un pixel
-horizontalement : elle court sur un tapis. La règle traverse toute la largeur et
-la figure se pose en son centre — mais elle s'ouvre **depuis ce centre**, en
-240 ms, c'est-à-dire depuis la semelle vers les deux bords.
-
-Ce détail n'est pas décoratif. Elle se traçait de la gauche, en 400 ms, et la
-figure attendait ces 400 ms avant de partir pour ne pas courir sur du vide.
-Faire partir la figure à l'instant zéro sans rien changer d'autre aurait laissé
-son vermillon marquer un contact avec rien pendant 200 ms, le temps que le trait
-atteigne le milieu — la faute que la règle 3 interdit. En partant du centre, le
-sol existe sous la semelle dès la première image et se déroule sous ses pas.
-
-Ce que ça dit que rien d'autre ne disait : que l'attente **avance**. Un trait
-figé pendant trois secondes de réseau lent dit qu'on attend, pas qu'il se passe
-quelque chose.
+Le bassin de la figure ne bouge pas d'un pixel horizontalement : elle court sur
+un tapis qui n'est pas dessiné (la règle qui s'ouvrait sous elle depuis le
+centre a été retirée le 3 décembre 2026, voir « Plus aucune ligne »).
 
 ### Les deux entorses, assumées
 
@@ -312,10 +283,9 @@ disponible mais sur ce qu'elle retire, et « un dessin remplace » n'est pas une
 préférence de mise en page — c'est ce qui empêche un écran de devenir une
 vitrine.
 
-**Une seconde animation.** `src/styles/design/motion.css` dit « Motion says
-where something came from, or that a wait is real. Nothing else moves », et
-`index.html` disait « The one animation allowed: the rule draws itself ». Il y
-en a deux maintenant. La seconde est **la seconde moitié de la même phrase** :
+**Une animation.** `src/styles/design/motion.css` dit « Motion says
+where something came from, or that a wait is real. Nothing else moves ». La
+figure qui court est **la seconde moitié de cette phrase** :
 elle dit qu'une attente est réelle, ce qui est précisément le seul autre motif
 que la règle autorise. Aucune autre surface n'y a droit — une figure qui court
 ailleurs que sur une attente serait un ornement, et l'ornement reste interdit.
@@ -497,19 +467,7 @@ chaque groupe revient alors à sa déclaration de base — image 1 visible, 2 à
 masquées. Un `forwards` les laisserait toutes sur leur dernière image clé,
 `opacity: 0`, et **la figure disparaîtrait entièrement**.
 
-### Poser une figure sur une règle
-
-Le parent trace la règle en `border-block-end` et aligne la figure sur son bord
-bas. La figure descend ensuite de l'épaisseur **rendue** de la règle, pour la
-mordre : c'est le jeton `--rule-bite`, 1 px, dans
-`src/styles/design/borders.css`. Pas `--bw-rule` : le jeton de la règle dit
-1,5 px, mais Chrome ramène une bordure au pixel CSS entier à tout ratio d'écran
-(mesuré à 1x, 2x et 3x), et avec 1,5 px de marge la semelle passait un
-demi-pixel sous le trait. Firefox trace bien 1,5 px ; la boîte s'arrête alors
-un demi-pixel dans le trait, ce qui est encore dessus. Une seule convention
-pour toutes les semelles. La figure passe devant dans l'ordre de peinture
-(`z-index`), sinon la bande suivante, plus tard dans le DOM, trace son filet
-par-dessus le vermillon.
+### Placer une figure
 
 Les tailles se disent **en hauteur**, depuis la coupe à la semelle. Les cadres
 sont verticaux ; une largeur décrivait l'ancien cadre en paysage qui embarquait
@@ -530,8 +488,7 @@ spinner de la coquille, le glyphe d'un état vide, l'alerte du 404 et le disque
 
 **Et la règle qui aurait évité la foulée de la séance** (6 sept. 2026) : avant
 de poser une figure, nommer ce qu'elle retire et ce qu'elle est seule à dire.
-Un dessin a sa propre ligne, se pose sur un filet que la mise en page trace
-déjà pour une autre raison, remplace un ornement qui existait, et change avec
+Un dessin a sa propre ligne ou sa propre colonne, remplace un ornement qui existait, et change avec
 un état que rien d'autre n'énonce. Une figure posée là où il restait de la
 place, et qui répète ce que la page dit ailleurs, est un dessin pour mettre un
 dessin : la foulée de la séance redisait une quatrième fois la zone dominante,
@@ -542,7 +499,7 @@ en page, en clair et en sombre.
 
 ## Le cadre est en paysage, la figure est verticale — remplacé le 6 sept. 2026
 
-*(Conservé pour l'historique ; voir la section précédente.)*
+*(Conservé pour l'historique ; voir « Plus aucune ligne ».)*
 
 Une silhouette debout serrée dans son propre gabarit fait un trait perdu au
 milieu d'une carte large — vu en page, sur l'état vide de `/plans`, et c'est
@@ -628,7 +585,9 @@ manquant est invisible ; le nœud, lui, se voyait.
 ## Où les dessins sont (6 septembre 2026)
 
 Cette liste remplace le plan d'origine — états vides, portes, 404, en-têtes,
-partage. Chaque emplacement pose sa figure sur une règle de la page.
+partage. Les mentions de filet ou de règle sous une figure sont périmées depuis
+le 3 décembre 2026 (« Plus aucune ligne ») : les emplacements restent, les lignes
+non.
 
 **Le héros de l'accueil.** Le duo se tient sur le filet pleine largeur qui
 ferme le héros ; à gauche, la rangée des boutons finit sur la même règle. 460 px
@@ -647,10 +606,9 @@ active.
 **Les états vides.** `EmptyState` choisit la figure par variante, voir « Le
 composant ».
 
-**Le 404.** La règle part du bord gauche et s'arrête vers 60 % de l'écran ;
-walking-away marche vers le vide à son bout, retourné par CSS — une
-orientation de scène, pas une correction du dessin. Le « 404 » est une cote en
-mono posée après la fin du sol. L'alerte et son glyphe sont partis.
+**Le 404.** walking-away, retourné par CSS (une orientation de scène, pas une
+correction du dessin), marche vers le « 404 », une cote en mono. L'alerte et son
+glyphe sont partis, la ligne aussi.
 
 **Le ruban du plan** (retiré en novembre 2026 : la page d'un plan est
 centrée sur la semaine, et ses phases se lisent dans la feuille Le plan, sur
@@ -663,9 +621,9 @@ vermillon « maintenant » reste, sous la semelle. Un plan pas commencé attend
 debout sur la ligne de départ, un plan terminé s'en va par le bout.
 
 **La planche des six**, sur la méthodologie et les deux pages de chiffres : six
-figures sur une règle d'un bord à l'autre de la colonne, le même corps à la
-même échelle — une figure penchée est plus large, pas plus grande —, le code et
-le nom en graduations dessous. Elle remplace la bande de pastilles. Dans la
+figures alignées par leur semelle dans la colonne, le même corps à la même
+échelle, une figure plus rapide est plus large, pas plus grande, le code et le
+nom dessous. Elle remplace la bande de pastilles. Dans la
 table, entre Z3 et Z4, une annotation avec figure sur bureau, flèche seule sur
 téléphone.
 
@@ -704,8 +662,8 @@ assiette, que la règle 2 interdit ; l'allure tenue dit le POURQUOI au lieu du
 QUOI, avec un corps. Un seul guide et un seul hub portent une figure : c'est la
 répétition qui ferait collection, pas la classe CSS.
 
-**Hors de l'app** : la coquille de chargement (le duo inliné dans `index.html`,
-sur une règle qui s'ouvre en 240 ms), les images Open Graph
+**Hors de l'app** : la coquille de chargement (la course sur place inlinée dans
+`index.html`), les images Open Graph
 (`scripts/generate-og-image.ts`, le duo injecté tel quel) et la bannière du
 README, claire et sombre, générée depuis le même gabarit.
 
@@ -737,18 +695,15 @@ embarque `vite-plugin-svgr`, voir comment `src/assets/logo.svg` est importé :
   slot fixe la largeur — prop `width`, ou `--slot-w` en CSS, parce qu'un style
   inline ne se surcharge pas par media query — et le `viewBox` donne le ratio.
   Une hauteur en pixels ferait centrer le dessin (`preserveAspectRatio`) et
-  flotter la semelle dans la boîte ;
-- `ground="rule"` pose le slot sur la bordure basse de son parent, descendu de
-  `--rule-bite`.
+  flotter la semelle dans la boîte.
 
 `src/components/ui/empty-state.tsx` prend un dessin par variante : standing
 pour ce qui n'est pas commencé, wondering pour ce qui n'a rien trouvé et pour
 une panne ; `art` surcharge, `default` garde le glyphe. Une décision au lieu de
 dix-neuf, et le même état porte toujours la même figure. La carte en tirets a
 disparu : ce contour est la texture du trou réservé, et une étagère vide n'est
-pas un trou. La figure se tient à gauche sur une règle qui court sur toute la
-largeur du conteneur ; les mots sous la règle sur téléphone, à côté sur un
-écran large, où le bouton pose sa base sur la même règle.
+pas un trou. La figure se tient à gauche, sans règle ; les mots dessous sur
+téléphone, à côté sur un écran large.
 
 ## Le dessin jeté du 12 septembre 2026 : comparer au bon voisin
 

@@ -56,12 +56,10 @@ interface EmptyStateProps {
 
 /**
  * The starting line. No dashed card any more, that texture belongs to the
- * reserved hole, and an empty shelf is not a hole. The figure stands on a
- * straight rule that runs the width of the container (the scene's bottom
- * border), and the words sit under the rule on a phone, beside the figure on
- * a wider screen, where the primary button rests its base on the same rule.
- * Everything is left-aligned: nothing in the centre, nothing under the MENU
- * pill on a phone.
+ * reserved hole, and an empty shelf is not a hole. The figure stands alone, with
+ * no rule under it, and the words sit under it on a phone, beside it on a wider
+ * screen. Everything is left-aligned: nothing in the centre, nothing under the
+ * MENU pill on a phone.
  */
 export function EmptyState({
   icon: Icon,

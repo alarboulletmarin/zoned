@@ -29,7 +29,6 @@ import {
   INK_2,
   INK_PALE,
   RULE,
-  RULE_PALE,
   SUNKEN,
   MONO,
   DISPLAY,
@@ -41,7 +40,7 @@ import type { ShareTemplateProps } from "../shareTemplates";
 const W = 1080;
 const H = 1080;
 
-/** The six drawings share one viewBox, so they sit on a single ground line. */
+/** The six drawings share one viewBox: one scale, soles on one line. */
 const ZONE_FIGURES = [Zone1, Zone2, Zone3, Zone4, Zone5, Zone6] as const;
 const ZONES: ZoneNumber[] = [1, 2, 3, 4, 5, 6];
 
@@ -151,15 +150,12 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
             {pickLang(hero.zoneMeta, "sensation")}
           </p>
 
-          {/* The plate, no gap between the cells so the six ground lines read
-              as one, and no box around the dominant figure for the same
-              reason: it is picked out by ink weight and a sunken ground. */}
+          {/* The plate, no gap between the cells and no box around the
+              dominant figure: it is picked out by ink weight and a sunken
+              ground. No rule under the figures. */}
           <div
             style={{
-              // Pulled into the sheet's own padding, and each figure drawn a
-              // little wider than its column: the drawings carry generous
-              // empty margins, so they overlap on paper, not on ink, and the
-              // six ground lines meet into one line.
+              // Pulled into the sheet's own padding: six cells need the room.
               marginInline: -30,
               display: "flex",
               alignItems: "flex-end",
@@ -183,19 +179,10 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
                     flexDirection: "column",
                   }}
                 >
-                  <Figure
-                    style={{
-                      width: "118%",
-                      marginLeft: "-9%",
-                      height: "auto",
-                      display: "block",
-                    }}
-                  />
+                  <Figure style={{ width: "100%", height: "auto", display: "block" }} />
                   <div
                     style={{
-                      marginTop: 14,
-                      paddingTop: 12,
-                      borderTop: on ? RULE : RULE_PALE,
+                      marginTop: 26,
                       fontFamily: MONO,
                       fontWeight: 700,
                       fontSize: 24,

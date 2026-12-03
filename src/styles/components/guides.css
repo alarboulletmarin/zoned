@@ -475,15 +475,8 @@
 
 /* Le dessin d'en-tête d'un guide. Aligné sur la colonne de lecture, pas
    centré : l'en-tête se lit du haut vers le bas et un dessin centré casserait
-   l'axe que le retour, le sur-titre, le titre et le chapô tiennent.
-
-   Il se tient sur le filet de la bande qui suit : le fichier n'a plus de sol,
-   le bas de sa boîte est sa ligne d'appui (docs/doodles.md, Le sol est la
-   règle de la page). L'en-tête qui le porte perd donc sa marge basse, et le
-   dessin descend de l'épaisseur rendue du filet (--rule-bite, borders.css)
-   pour que sa semelle le morde. Même calage que .zn-slot--ground. Il passe
-   devant dans l'ordre de peinture, sinon la bande suivante tracerait sa
-   bordure par-dessus la semelle.
+   l'axe que le retour, le sur-titre, le titre et le chapô tiennent. Aucune
+   règle sous lui (docs/doodles.md, Plus aucune ligne).
 
    200 px de haut (160 sur téléphone). Le cadre coupé fait 118 × 305 : à 148 px
    la figure faisait 56 px de large et son trait de 2 unités rendait à 0,95 px,
@@ -495,13 +488,10 @@
 }
 
 .zn-guide__art {
-  position: relative;
-  z-index: 1;
   block-size: 200px;
   inline-size: auto;
   max-inline-size: 100%;
   align-self: flex-start;
-  margin-block-end: calc(-1 * var(--rule-bite));
   color: var(--text-body);
 }
 

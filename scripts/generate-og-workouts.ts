@@ -56,7 +56,7 @@ const OG_WORKOUT: FormatConfig = {
   ledeFs: 52, ledeMax: 19,
   valueFs: 48, labelFs: 14, metaFs: 16,
   statGap: 36,
-  duoW: 420, rule: 2,
+  duoW: 420,
 };
 
 // --- Catalogue --------------------------------------------------------------
