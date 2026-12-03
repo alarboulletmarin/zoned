@@ -181,7 +181,6 @@ export function FreePlanCreatePage() {
                   id={`${uid}-name`}
                   type="text"
                   required
-                  autoFocus
                   maxLength={100}
                   value={name}
                   onChange={(e) => setName(e.target.value)}

@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, Plus } from "@/components/icons";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { useRadioRail } from "@/hooks/useRadioRail";
 import { useWorkout } from "@/hooks/useWorkouts";
@@ -27,8 +27,8 @@ interface Props {
   href: string;
   unit: UnitSystem;
   linkState: (session: PlanSession, ref: SessionRef | undefined) => object;
-  /** Noter une sortie ; absent, les raccourcis sont éteints dans les réglages. */
-  onLog?: () => void;
+  /** Ouvrir la feuille Ajouter ; absent, les raccourcis sont éteints dans les réglages. */
+  onAdd?: () => void;
 }
 
 /**
@@ -39,7 +39,7 @@ interface Props {
  * Le compte à rebours vise la première séance, pas le lundi : c'est elle qu'on
  * attend, et le lundi est souvent un jour de repos.
  */
-export function TodayUpcoming({ week, daysUntilStart, isWeek, href, unit, linkState, onLog }: Props) {
+export function TodayUpcoming({ week, daysUntilStart, isWeek, href, unit, linkState, onAdd }: Props) {
   const { t } = useTranslation("today");
   const locale = useDateLocale();
   const [day, setDay] = useState<number>(week.first);
@@ -164,15 +164,13 @@ export function TodayUpcoming({ week, daysUntilStart, isWeek, href, unit, linkSt
             <ArrowRight />
           </Link>
         </Button>
-        {onLog && (
+        {onAdd && (
           <div className="zn-tup__before">
             <p className="zn-tup__before-title">{t("upcoming.before")}</p>
-            <div className="zn-tup__before-links">
-              <Link to="/library/draw">{t("upcoming.draw")}</Link>
-              <button type="button" onClick={onLog}>
-                {t("upcoming.log")}
-              </button>
-            </div>
+            <Button type="button" variant="outline" className="zn-cockpit__add" onClick={onAdd}>
+              <Plus size={16} />
+              {t("add.button")}
+            </Button>
           </div>
         )}
       </div>
@@ -229,9 +227,7 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
     km > 0
       ? t("today:facts.distance", { km: Math.round(convertDistance(km, unit)), unit: getDistanceUnit(unit) })
       : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter(Boolean);
   const blocks = useMemo(
     () => (workout && !isStrengthWorkout(workout) ? toZoneBarBlocks(planSessionWorkout(workout, session)) : []),
     [workout, session],
@@ -249,7 +245,13 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
           name
         )}
       </p>
-      {size && <p className="zn-tup__size">{size}</p>}
+      {size.length > 0 && (
+        <p className="zn-tup__size">
+          {size.map((part) => (
+            <span key={part}>{part}</span>
+          ))}
+        </p>
+      )}
       {/* La place du profil est tenue dès le premier rendu, sauf pour ce qui n'en a pas. */}
       {linked && session.sessionType !== "strength" && (
         <div className="zn-tup__profile">{blocks.length > 0 && <ZoneBar blocks={blocks} decorative />}</div>

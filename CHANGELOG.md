@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-03
+
+### Changed
+
+- Today: the day strip shows each day's date and duration, the session names its day and its source, and a free session is named after its sport with a link to pick one.
+- Today: one Add to this day sheet for a session to do, an activity already done or a random session, also used before a plan starts.
+- Today: a What I follow card lists what is under way and what comes next, and the What I follow sheet draws the next weeks, shows how sources overlap and how far a plan has gone.
+- Today: labels read as short phrases instead of fragments joined by dots.
+
+### Fixed
+
+- On a phone, touching a field no longer zooms the page: every field is at least 16 px on a touch screen.
+- On a phone, Add a session in a plan and the blank plan form no longer open on a field with the keyboard up.
+- In a plan, Edit stays at the top of the screen while scrolling, as Cancel and Save already did.
+
 ## [1.4.0] - 2026-12-03
 
 ### Added

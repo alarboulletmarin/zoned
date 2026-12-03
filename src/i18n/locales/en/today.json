@@ -14,18 +14,21 @@
       "line_one": "Your plan starts tomorrow.",
       "line_other": "Your plan starts in {{count}} days."
     },
-    "inPlan": "Plan",
     "inWeek": "My week",
-    "position": "week {{n}} / {{total}}",
-    "positionOpen": "week {{n}}",
-    "countdown": "D-{{days}}",
     "openPlan": "Open my plan",
     "openWeek": "Open my week",
     "openDetail": "See the details",
     "next": "Next session: {{day}}, {{duration}}",
-    "rank": "session {{n}} / {{total}}",
-    "reclose": "Change the outcome",
-    "alsoLabel": "Also"
+    "free": "Free session",
+    "freeFor": "Free session, {{duration}}",
+    "close": "Close",
+    "noContent": "No planned content.",
+    "choose": {
+      "running": "Choose a running workout",
+      "cycling": "Choose a cycling workout",
+      "swimming": "Choose a swimming workout",
+      "strength": "Choose a strength workout"
+    }
   },
   "upcoming": {
     "plan": {
@@ -47,10 +50,8 @@
     "restLine": "Nothing planned that day.",
     "weeks_one": "{{count}} week",
     "weeks_other": "{{count}} weeks",
-    "race": "Race {{date}} · D-{{days}}",
-    "before": "Run before then?",
-    "draw": "Draw a session",
-    "log": "Log an outing"
+    "race": "Race on {{date}}, in {{days}} days",
+    "before": "Run before then?"
   },
   "empty": {
     "title": "Where do you start?",
@@ -81,20 +82,15 @@
   "rail": {
     "label": "Today's sessions",
     "words": "one,two,three,four,five,six",
-    "count_one": "{{n}} session · {{duration}}",
-    "count_other": "{{n}} sessions · {{duration}}",
-    "closed": "Day wrapped · {{duration}}",
+    "count_one": "{{n}} session of {{duration}}",
+    "count_other": "{{n}} sessions totalling {{duration}}",
+    "closed": "Day wrapped in {{duration}}",
     "tab": "Session {{n}} of {{total}}, {{name}}, {{duration}}",
     "state": {
       "completed": "done",
       "modified": "done, modified",
       "skipped": "skipped"
     }
-  },
-  "quick": {
-    "draw": "Draw me a session",
-    "week": "My week",
-    "weekNew": "Build a week"
   },
   "art": {
     "brief": "A figure standing on the rule, at rest before the run.",
@@ -124,8 +120,8 @@
   "month": {
     "previous": "Previous month",
     "next": "Next month",
-    "sessions_one": "one session planned · {{minutes}}",
-    "sessions_other": "{{count}} sessions planned · {{minutes}}",
+    "sessions_one": "one session planned, {{minutes}}",
+    "sessions_other": "{{count}} sessions planned, {{minutes}} in all",
     "empty": "nothing planned",
     "review": "{{month}} review",
     "reviewToDate": "Review to {{date}}",
@@ -145,29 +141,51 @@
     "back": "Back to today"
   },
   "compose": {
-    "open": "What makes up my week",
-    "title": "My week is made of",
-    "body": "The plan under way, and the weeks you follow alongside it. A followed week reads next to the plan, session by session; added to the plan, it goes inside it.",
-    "plans": "Plans",
-    "weeks": "My weeks",
-    "noPlans": "No plan under way or upcoming.",
-    "noWeeks": "No week built yet.",
-    "underWay": "week {{n}} / {{total}}",
-    "startsIn_one": "starts tomorrow",
-    "startsIn_other": "starts in {{count}} days",
-    "placedOn": "followed on the week of {{date}}",
+    "title": "What I follow",
+    "body": "Today shows, day by day, the sessions from everything you follow.",
     "moveHere": "Follow on the week of {{date}}",
-    "newWeek": "Build a new week",
+    "newWeek": "Compose a week",
     "newPlan": "Create a plan",
     "switchPlan": "Follow {{name}}",
-    "switchWeek": "Follow {{name}}",
     "merge": "Add to plan {{plan}}, week {{n}}",
     "mergeAdd": "Add to the plan's sessions",
     "mergeReplace": "Replace the plan's sessions that week",
     "mergeCancel": "Cancel",
     "mergeDone": "Added to the plan. Undo from the plan page.",
     "mergeFailed": "The addition could not be saved.",
-    "mergeLabel": "{{week}} added to week {{n}}"
+    "mergeLabel": "{{week}} added to week {{n}}",
+    "followed": "Following",
+    "follow": "Follow",
+    "weekOf": "week of {{date}}",
+    "week": "week",
+    "sessions_one": "{{count}} session",
+    "sessions_other": "{{count}} sessions",
+    "planStarts_one": "One week, starting {{date}}",
+    "planStarts_other": "{{count}} weeks, starting {{date}}",
+    "raceOn": "race on {{date}}",
+    "distance": {
+      "5K": "5K",
+      "10K": "10K",
+      "semi": "Half marathon",
+      "marathon": "Marathon",
+      "trail_short": "Short trail",
+      "trail": "Trail",
+      "ultra": "Ultra"
+    },
+    "emptyGroup": "No items.",
+    "overlap_one": "Overlaps {{name}} for {{count}} week",
+    "overlap_other": "Overlaps {{name}} for {{count}} weeks",
+    "available": "Available",
+    "weekSummary": "{{period}}, {{sessions}}",
+    "nextWeeks": "The next {{count}} weeks",
+    "mondays": "Mondays",
+    "nothingFollowed": "nothing followed",
+    "column": "Week of {{date}}: {{sources}}",
+    "cumulativeCurrent": "This week, {{count}} sources overlap.",
+    "cumulative": "The week of {{date}}, {{count}} sources overlap.",
+    "followedUntil": "After {{date}}, nothing is followed.",
+    "progress": "Week {{n}} of {{total}}",
+    "identicalPlans": "{{count}} identical plans"
   },
   "add": {
     "action": "Add a session",
@@ -175,19 +193,36 @@
     "newWeek": "A new week, placed here",
     "newWeekName": "Week of {{date}}",
     "done": "Session added to {{source}}.",
-    "failed": "The session could not be saved."
+    "failed": "The session could not be saved.",
+    "button": "Add",
+    "title": "Add to {{day}}",
+    "help": "What you want to put on this day.",
+    "back": "Back",
+    "session": {
+      "title": "A session to do",
+      "help": "In a plan you follow, or in a new week placed here."
+    },
+    "activity": {
+      "title": "An activity already done",
+      "help": "A commute, an outing off plan. It counts in your week, not in the plan."
+    },
+    "random": {
+      "title": "A random session",
+      "help": "Drawn from the library, for a day without ideas."
+    },
+    "toDay": "Add to this day"
   },
   "conflicts": {
     "line": "{{day}}: two key sessions, {{sources}}"
   },
   "rings": {
     "label": "Week rings",
-    "week": "Week {{n}} · {{dates}}",
-    "day": "{{day}} · D{{n}}/7",
-    "strip": "Your week · D{{n}}/7",
+    "week": "Week {{n}}, {{dates}}",
+    "day": "{{day}}, day {{n}} of 7",
+    "strip": "Your week, day {{n}} of 7",
     "details": "Details",
     "fold": "Fold",
-    "reference": "No plan · reference = your 4-week average",
+    "reference": "No plan, so the reference is your 4-week average",
     "metric": {
       "label": "Measure shown",
       "time": "Time",
@@ -229,9 +264,9 @@
       "strengthAvg_other": "Strength: {{done}} sessions, average {{count}}"
     },
     "total": "Week total",
-    "load": "Load · TSS",
+    "load": "Load (TSS)",
     "offPlan": {
-      "title": "Off plan · not in the rings",
+      "title": "Off plan, not in the rings",
       "count_one": "{{count}} activity",
       "count_other": "{{count}} activities",
       "load": "+{{load}} TSS"
@@ -239,5 +274,15 @@
     "unit": {
       "dplus": "m gain"
     }
+  },
+  "following": {
+    "change": "Change what I follow",
+    "thisWeek": "This week, {{from}} to {{to}}",
+    "plan": "Week {{n}} of {{total}}",
+    "planRace": "Week {{n}} of {{total}}, race on {{date}}",
+    "starts_one": "Starts {{date}}, for one week",
+    "starts_other": "Starts {{date}}, runs {{count}} weeks",
+    "gapUntil": "Nothing planned until {{to}}",
+    "gap": "Nothing planned from {{from}} to {{to}}"
   }
 }

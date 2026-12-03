@@ -17,6 +17,7 @@ import { toast } from "@/components/ui/toast";
 import {
   ArrowRight,
   Bike,
+  Check,
   ChevronLeft,
   ChevronRight,
   Dumbbell,
@@ -26,16 +27,9 @@ import {
   type IconProps,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Segmented } from "@/components/ui/segmented";
 import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
+import { TodayAddSheet, type AddTarget, type AddTargetWeek } from "@/components/domain/TodayAddSheet";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
 import { SessionCompletionPanel } from "@/components/domain/SessionCompletionPanel";
 import { SEOHead } from "@/components/seo";
@@ -64,7 +58,6 @@ import {
   monthRange,
   pickTodayFocus,
   planDay,
-  planPosition,
   sessionHref,
   sessionKind,
   shiftMonth,
@@ -72,7 +65,6 @@ import {
   sourceName,
   upcomingWeek,
   weekConflicts,
-  weekShortcut,
   type MonthRef,
   type SessionKind,
   type SessionRef,
@@ -136,6 +128,7 @@ import type { PlanSession } from "@/types/plan";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { UnitSystem } from "@/types/settings";
 import DoorToday from "@/assets/doodles/door-today.svg?react";
+import { shortSourceName } from "@/lib/todayComposeTimeline";
 
 /**
  * Un glyphe par famille de séance, et ce sont ceux de la bibliothèque : le
@@ -254,7 +247,6 @@ const KIND_ICONS: Record<SessionKind, FunctionComponent<IconProps>> = {
  * `noindex`, hors sitemap et hors prérendu.
  */
 export function TodayPage() {
-  const pickLang = usePickLang();
   const { t } = useTranslation(["today", "common", "plan", "activity"]);
   const lang = useLanguage();
   const { plans, isLoading, reload } = usePlans();
@@ -360,22 +352,6 @@ export function TodayPage() {
     { weekday: "long", day: "numeric", month: "long" },
   );
 
-  /** Où l'on en est du plan : le dénominateur, l'échéance, ce qu'on vise. */
-  const position = useMemo(() => planPosition(focus, now), [focus, now]);
-
-  const positionLine = useMemo(() => {
-    if (!position) return null;
-    return [
-      position.totalWeeks > 0
-        ? t("today:resume.position", { n: position.weekNumber, total: position.totalWeeks })
-        : t("today:resume.positionOpen", { n: position.weekNumber }),
-      position.daysToGoal != null ? t("today:resume.countdown", { days: position.daysToGoal }) : null,
-      position.goalName,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  }, [position, t]);
-
   /* L'état de navigation que la page de séance attend. Sans lui elle retombe
      sur la durée du MODÈLE au lieu de celle du plan : c'est pour ça que le
      cockpit disait 93 min pendant qu'elle disait 1h03. Ce ne sont pas deux
@@ -435,10 +411,10 @@ export function TodayPage() {
      Le cockpit lit plusieurs sources ; écrire demande de dire laquelle, parce
      que c'est ce choix qui décide où la séance vit : dans le plan, elle suit
      le plan ; dans une semaine posée, elle se repose avec elle ; dans une
-     semaine neuve, posée ici, elle commence quelque chose. Le menu ne pose la
-     question que s'il y a un choix ; la semaine neuve est toujours proposée,
-     c'est le chemin le plus court pour quelqu'un qui n'a rien encore. */
-  type AddTarget = { planId: string; weekNumber: number; name: string } | { fresh: true };
+     semaine neuve, posée ici, elle commence quelque chose. La feuille Ajouter
+     pose la question ; la semaine neuve est toujours proposée, c'est le
+     chemin le plus court pour quelqu'un qui n'a rien encore. */
+  const [addOpen, setAddOpen] = useState(false);
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
 
   const handleAddWorkout = useCallback(
@@ -501,12 +477,6 @@ export function TodayPage() {
     [addTarget, selected.dayOfWeek, dayIso, lang, composition, updateComposition, reload, t],
   );
 
-  /* Le raccourci du bas mène à la semaine où l'on EST, et il ne retombe sur
-     l'atelier de composition que lorsqu'il n'y a pas de semaine à retrouver.
-     Le libellé suit la destination, il ne la précède pas : c'est tout le
-     défaut qu'avait Ma semaine en menant à une page blanche. */
-  const week = weekShortcut(focus);
-
   /* ── Ce qu'on a fait EN PLUS du plan ──────────────────────────────────
      Le cockpit est le seul écran ouvert tous les jours : c'est donc ici que
      le vélotaf se note, pas dans un formulaire qu'il faudrait aller
@@ -544,11 +514,10 @@ export function TodayPage() {
       const sources = conflict.planIds
         .map((id) => focus.sources.find((s) => s.plan.id === id))
         .filter((s): s is NonNullable<typeof s> => s != null)
-        .map((s) => sourceName(s, getLanguage()))
-        .join(" · ");
+        .map((s) => sourceName(s, getLanguage()));
       return t("today:conflicts.line", {
         day: day.charAt(0).toUpperCase() + day.slice(1),
-        sources,
+        sources: new Intl.ListFormat(getDateLocale(), { type: "conjunction" }).format(sources),
       });
     });
   }, [focus, lang, t]);
@@ -745,7 +714,7 @@ export function TodayPage() {
       value={view}
       onChange={switchView}
       label={t("today:view.label")}
-      className="zn-cockpit__view"
+      className="zn-cockpit__view zn-segmented--small"
       options={[
         { value: "week", label: t("today:view.week") },
         { value: "month", label: t("today:view.month") },
@@ -837,6 +806,17 @@ export function TodayPage() {
   );
   const justDoneRanks = selected.refs.flatMap((ref, rank) => (justDone.has(sessionKey(ref)) ? [rank] : []));
 
+  /* Les sources qui couvrent le jour choisi. Avant le premier jour, aucune
+     n'a de semaine en cours à remplir : seule la semaine neuve est proposée. */
+  const addTargets: AddTargetWeek[] = upcoming
+    ? []
+    : focus.sources.flatMap((source) => {
+        const position = sourcePosition(source, dateFromIso(dayIso));
+        return position
+          ? [{ planId: source.plan.id, weekNumber: position.weekNumber, name: sourceName(source, getLanguage()) }]
+          : [];
+      });
+
   /* Un jour de la carte. Sur bureau les sept jours de la semaine sont
      montés ensemble et empilés : la carte prend la hauteur du plus haut,
      et choisir un autre jour ne déplace plus la liste. */
@@ -885,16 +865,6 @@ export function TodayPage() {
             to: focus.weekNumber > 0 ? `${planUrl}?week=${focus.weekNumber}` : planUrl,
             label: t(focus.isWeek ? "today:resume.openWeek" : "today:resume.openPlan"),
           };
-    const addTargets: { planId: string; weekNumber: number; name: string }[] = [];
-    for (const source of focus.sources) {
-      const position = sourcePosition(source, dateFromIso(iso));
-      if (!position) continue;
-      addTargets.push({
-        planId: source.plan.id,
-        weekNumber: position.weekNumber,
-        name: sourceName(source, getLanguage()),
-      });
-    }
     const dayActivities = activitiesOn(activities, iso);
 
     return (
@@ -923,13 +893,14 @@ export function TodayPage() {
           {(() => {
             const session = sessions[shownRank];
             const ref = refs[shownRank];
+            const source = focus.sources.find((source) => source.plan.id === ref?.planId);
             return (
               <CockpitSession
                 key={ref ? sessionKey(ref) : shownRank}
                 session={session}
                 sessionRef={ref}
-                rank={shownRank}
-                count={sessions.length}
+                sourceLabel={source ? shortSourceName(source.plan, sourceName(source, lang), (d) => t(`today:compose.distance.${d}`)) : ""}
+                dayLabel={dateFromIso(iso).toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "short" })}
                 isActive={active}
                 isToday={isToday}
                 weekNumber={ref?.weekNumber ?? selected.weekNumber}
@@ -955,7 +926,7 @@ export function TodayPage() {
           href={planUrl}
           unit={settings.unitSystem}
           linkState={sessionState}
-          onLog={settings.cockpit.shortcuts ? () => log.logOn(iso) : undefined}
+          onAdd={settings.cockpit.shortcuts ? () => setAddOpen(true) : undefined}
         />
       ) : (
         <>
@@ -1000,104 +971,69 @@ export function TodayPage() {
         </>
       )}
 
-      {/* Le nom du plan était un texte mort. C'est le chemin vers le plan,
-          à un tap, sans ajouter un bouton à l'écran.
-
-          Il ne dit plus seulement d'où vient la séance, il dit OÙ L'ON EN
-          EST : un plan ne tient que par sa fin, et `semaine 1` sans
-          dénominateur ni échéance laissait la sortie du jour flotter. Le
-          rôle en micro-label mono, la valeur à côté ; un libellé, pas une
-          phrase.
-
-          Il est passé SOUS la pile le jour où les séances y sont
-          montées : au-dessus, il séparait le titre de son bouton, et
-          entre deux séances empilées il aurait fallu choisir laquelle des
-          deux il commente. Il n'en commente aucune, il commente la
-          semaine. */}
-      {focus.plan && dayState !== "none" && !upcoming && planUrl ? (
-        <div className="zn-cockpit__sources">
-          <Link to={planUrl} className="zn-cockpit__plan">
-            <span className="zn-kicker zn-kicker--xs">
-              {t(focus.isWeek ? "today:resume.inWeek" : "today:resume.inPlan")}
-            </span>
-            <span className="zn-cockpit__plan-name">
-              {positionLine ?? (pickLang(focus.plan, "name"))}
-            </span>
-          </Link>
-          {/* Les AUTRES sources de la semaine, une ligne chacune, du même
-              dessin que le plan : ce sont des chemins vers ce qui a été posé
-              à côté, et ils disent d'où vient la séance de renforcement qui
-              n'est pas dans le plan marathon. */}
-          {focus.active.slice(1).map((source) => (
-            <Link key={source.plan.id} to={sourceHref(source)} className="zn-cockpit__plan">
-              <span className="zn-kicker zn-kicker--xs">{t("today:resume.alsoLabel")}</span>
-              <span className="zn-cockpit__plan-name">{sourceName(source, getLanguage())}</span>
-            </Link>
-          ))}
-          {conflictLines.map((line) => (
-            <p key={line} className="zn-cockpit__conflict zn-mono">
-              {line}
-            </p>
-          ))}
-        </div>
-      ) : null}
-
-      {/* Ajouter une séance au jour choisi, dans une source nommée. Un menu
-          quand il y a le choix ; sinon la semaine neuve, seule, se pose sans
-          question. Le sélecteur est celui du plan et de la semaine, pas un
-          troisième. Sans rien en cours, il n'y a rien à quoi ajouter : le
-          bouton attend le premier plan, comme la rangée des sorties. */}
       {!isLoading && dayState !== "none" && !upcoming && (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="outline" size="sm" className="zn-cockpit__add">
-              <Plus size={16} />
-              {t("today:add.action")}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            <DropdownMenuLabel>{t("today:add.into")}</DropdownMenuLabel>
-            {addTargets.map((target) => (
-              <DropdownMenuItem
-                key={`${target.planId}:${target.weekNumber}`}
-                onSelect={() => setAddTarget(target)}
-              >
-                {target.name}
-              </DropdownMenuItem>
-            ))}
-            {addTargets.length > 0 && <DropdownMenuSeparator />}
-            <DropdownMenuItem onSelect={() => setAddTarget({ fresh: true })}>
-              {t("today:add.newWeek")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Button type="button" variant="outline" className="zn-cockpit__add" onClick={() => setAddOpen(true)}>
+          <Plus size={16} />
+          {t("today:add.toDay")}
+        </Button>
       )}
 
-      {/* Composer : ce que le cockpit suit, et ce qu'on lui pose. Dès qu'il y
-          a quelque chose à composer, un plan ou une semaine, et aussi quand
-          rien n'est en cours : c'est précisément là qu'on veut poser une
-          semaine sur le calendrier. */}
       {plans.length > 0 && (
-        <button
-          type="button"
-          className="zn-cockpit__compose"
-          onClick={() => setComposeOpen(true)}
-        >
-          {t("today:compose.open")}
-        </button>
+        <section className="zn-cockpit__following" aria-label={t("today:compose.title")}>
+          <span className="zn-kicker zn-kicker--xs">{t("today:compose.title")}</span>
+          {(() => {
+            const shiftDays = (date: Date, days: number) => {
+              const result = new Date(date);
+              result.setDate(result.getDate() + days);
+              return result;
+            };
+            const shortDate = (date: Date) => date.toLocaleDateString(getDateLocale(), { day: "numeric", month: "short" });
+            const currentMonday = dateFromIso(calendarWeekRange(now).from);
+            let coveredUntil = currentMonday;
+            const sources = [
+              ...focus.sources.filter((source) => sourcePosition(source, now) !== null),
+              ...focus.sources.filter((source) => source.monday > now).sort((a, b) => a.monday.getTime() - b.monday.getTime()),
+            ];
+            return sources.map((source) => {
+              const position = sourcePosition(source, now);
+              const end = shiftDays(source.monday, source.plan.totalWeeks * 7);
+              const gap = !position && source.monday > coveredUntil ? { from: shortDate(coveredUntil), to: shortDate(shiftDays(source.monday, -1)), past: coveredUntil <= now } : null;
+              if (end > coveredUntil) coveredUntil = end;
+              const race = source.plan.config.raceDate ? dateFromIso(source.plan.config.raceDate.split("T")[0]) : shiftDays(end, -1);
+              const meta = position
+                ? source.isWeek
+                  ? t("today:following.thisWeek", { from: shortDate(source.monday), to: shortDate(shiftDays(source.monday, 6)) })
+                  : t(source.plan.config.raceDate ? "today:following.planRace" : "today:following.plan", {
+                      n: position.weekNumber,
+                      total: source.plan.totalWeeks,
+                      date: shortDate(race),
+                    })
+                : t("today:following.starts", {
+                    count: source.plan.totalWeeks,
+                    date: source.monday.toLocaleDateString(getDateLocale(), { weekday: "short", day: "numeric", month: "short" }),
+                    weeks: source.plan.totalWeeks,
+                  });
+              return (
+                <div key={source.plan.id} className="zn-cockpit__following-entry">
+                  {gap && <p className="zn-cockpit__following-gap">{t(gap.past ? "today:following.gapUntil" : "today:following.gap", gap)}</p>}
+                  <Link to={sourceHref(source)} className="zn-cockpit__following-link" data-upcoming={!position || undefined}>
+                    <span>
+                      <span className="zn-cockpit__following-name">{sourceName(source, lang)}</span>
+                      <span className="zn-cockpit__following-meta">{meta}</span>
+                    </span>
+                    <ArrowRight size={18} />
+                  </Link>
+                </div>
+              );
+            });
+          })()}
+          {conflictLines.map((line) => <p key={line} className="zn-cockpit__conflict zn-mono">{line}</p>)}
+          <Button type="button" variant="secondary" size="sm" className="zn-cockpit__following-edit" onClick={() => setComposeOpen(true)}>
+            {t("today:following.change")}
+          </Button>
+        </section>
       )}
 
-      {/* Les deux gestes courts, en ligne de liens et non en cartes : ce
-          sont des sorties, pas des actions primaires. Ils répondent aux
-          deux seuls moments où l'on ne veut pas décider, je ne sais pas
-          quoi faire et je ne veux pas m'engager sur seize semaines.
-
-          Ils remontent sous le bouton : ils arrivaient après la figure,
-          donc après un grand vide, alors que ce sont les deux secondes
-          réponses de l'écran. Et les deux registres se distinguent par la
-          MARQUE, pas par le poids : le tirage porte une flèche et pas de
-          souligné, c'est un geste ; la semaine porte un souligné et pas de
-          flèche, c'est un lieu. */}
       {/* Ce que la journée a porté EN PLUS du plan. Une ligne, et
           seulement si elle a eu lieu : c'est l'accusé de réception de la
           saisie, et sans lui on ne sait pas si le trajet est noté. Elle
@@ -1110,15 +1046,14 @@ export function TodayPage() {
               <span>
                 {t(`activity:purpose.${purposeLabelKey(activity.discipline, activity.purpose)}`)}
               </span>
-              <span className="zn-mono">
-                {[
+              <Facts
+                className="zn-mono"
+                items={[
                   formatDurationMinutes(activity.durationMin),
                   activity.distanceKm ? `${activity.distanceKm} km` : null,
                   activity.elevationGainM ? `+${activity.elevationGainM} m` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
+                ]}
+              />
             </li>
           ))}
           {/* Le journal se joint depuis ici, et seulement depuis ici sur
@@ -1131,38 +1066,6 @@ export function TodayPage() {
             </Link>
           </li>
         </ul>
-      )}
-      {settings.cockpit.shortcuts && dayState !== "none" && !upcoming && (
-        <p className="zn-cockpit__exits">
-          {/* La saisie n'est PAS une sortie, et elle portait pourtant leur
-              marque. La flèche de cette rangée dit deux choses à la fois,
-              c'est un geste ET il emmène ailleurs : le tirage tient les
-              deux, la saisie seulement la première. Elle ouvre un panneau
-              sur place et écrit. Un texte fléché promettait donc une page
-              qui ne venait jamais, et se lisait comme une légende.
-
-              D'où un bouton encadré, et un plus : le cadre dit qu'on
-              agit, le plus dit qu'on ajoute, et c'est le même plus que le
-              bouton du journal. Il se distingue à dessein des deux liens
-              sous lui, qui eux emmènent vraiment ailleurs. */}
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="zn-cockpit__log"
-            onClick={() => log.logOn(iso)}
-          >
-            <Plus size={16} />
-            {t("activity:cockpit.add")}
-          </Button>
-          <Link to="/library/draw" className="zn-cockpit__exit" data-role="move">
-            {t("today:quick.draw")}
-            <ArrowRight />
-          </Link>
-          <Link to={week.href} className="zn-cockpit__exit">
-            {t(week.mine ? "today:quick.week" : "today:quick.weekNew")}
-          </Link>
-        </p>
       )}
     </div>
     );
@@ -1192,7 +1095,10 @@ export function TodayPage() {
               date, l'écart la faisait replier à 390 px, et l'écran bougeait au
               premier choix, ce que cette page interdit. */}
           <div className="zn-cockpit__date">
-            <span className="zn-kicker">{dateLine}</span>
+            <div className="zn-cockpit__date-heading">
+              <span className="zn-kicker">{dateLine}</span>
+              {switcher}
+            </div>
             {/* Sans plan, il n'y a aucun autre jour à choisir : la ligne ne
                 réserve rien, et l'écran garde sa hauteur pour les choix. */}
             {focus.state !== "none" && !upcoming && (
@@ -1357,6 +1263,15 @@ export function TodayPage() {
         />
       )}
 
+      <TodayAddSheet
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        date={dateFromIso(dayIso)}
+        targets={addTargets}
+        onPick={setAddTarget}
+        onLog={() => log.logOn(dayIso)}
+      />
+
       <TodayComposePanel
         open={composeOpen}
         onOpenChange={setComposeOpen}
@@ -1409,8 +1324,8 @@ export function TodayPage() {
 function CockpitSession({
   session,
   sessionRef,
-  rank,
-  count,
+  sourceLabel,
+  dayLabel,
   isActive,
   isToday,
   weekNumber,
@@ -1425,8 +1340,8 @@ function CockpitSession({
   session: PlanSession;
   /** L'adresse de la séance dans sa source. Sans elle, pas de clôture. */
   sessionRef: SessionRef | undefined;
-  rank: number;
-  count: number;
+  sourceLabel: string;
+  dayLabel: string;
   isActive: boolean;
   isToday: boolean;
   weekNumber: number;
@@ -1461,9 +1376,14 @@ function CockpitSession({
   /* Le nom de la séance fait le titre. Le repli le temps du chargement est
      une séance t'attend, au singulier : ici on en décrit UNE, même quand la
      journée en porte deux, et c'est la pile qui dit qu'elles sont deux. */
+  /* Une activité (`__activity_*`) n'a pas de modèle au catalogue : son nom est
+     le sien, et elle n'aura jamais de profil. */
+  const activity = activityKindOf(session.workoutId)?.kind;
   const title = workout
     ? pickLang(workout, "name")
-    : t("today:resume.session.line", { count: 1, week: weekNumber });
+    : activity
+      ? t(`plan:activity.${activity}`)
+      : t("today:resume.session.line", { count: 1, week: weekNumber });
 
   const status = session.status;
   const isResolved = status === "completed" || status === "modified" || status === "skipped";
@@ -1493,8 +1413,9 @@ function CockpitSession({
         unit: getDistanceUnit(unit),
       }));
     }
-    return parts.join(" · ") || null;
-  }, [session.estimatedDurationMin, session.targetDistanceKm, unit, t]);
+    if (activity) return [min > 0 ? t("today:resume.freeFor", { duration: formatDurationMinutes(min) }) : t("today:resume.free")];
+    return parts;
+  }, [session.estimatedDurationMin, session.targetDistanceKm, activity, unit, t]);
 
   /**
    * Le comment : ce que la séance demande, AVANT de l'ouvrir.
@@ -1544,10 +1465,10 @@ function CockpitSession({
       parts.push(formatDistanceWithUnit(session.actualDistanceKm, unit));
     }
     if (session.rpe != null) parts.push(t("today:facts.rpe", { n: session.rpe }));
-    return parts.join(" · ") || null;
+    return parts;
   }, [session, isResolved, status, unit, t]);
 
-  const execLine = isResolved ? doneLine : [mainSummary, pace].filter(Boolean).join(" · ") || null;
+  const execLine = (isResolved ? doneLine ?? [] : [mainSummary, pace]).filter(Boolean);
 
   /* Le créneau du profil est réservé, plein ou vide : la barre n'arrivait
      qu'avec le catalogue et poussait de cinquante pixels tout ce qui la suit,
@@ -1562,19 +1483,15 @@ function CockpitSession({
     return toZoneBarBlocks(planSessionWorkout(workout, session));
   }, [workout, session]);
 
-  /* Le micro-label au-dessus du titre. Il dit l'état, et, les jours doubles,
-     LE RANG : séance 1 / 2 est la seule chose qui distingue deux blocs de
-     même forme avant que leurs noms n'arrivent du catalogue.
-
-     Aujourd'hui n'y est que si c'est aujourd'hui : la ligne de date, en haut,
-     dit déjà quel jour on regarde, et le répéter sur chaque bloc ferait dire
-     deux fois la même chose à deux endroits qui ne peuvent pas diverger. */
+  /* Le jour et la source restent lisibles avant d'ouvrir la séance. */
+  /* Le jour à gauche, la source à droite : deux éléments que la mise en page
+     sépare, plutôt qu'une ligne de libellés collés par des points. */
   const label = [
-    count > 1 ? t("today:resume.rank", { n: rank + 1, total: count }) : null,
-    isResolved ? t(`plan:completion.${status}`) : isToday ? t("today:resume.todayLabel") : null,
+    isToday ? t("today:resume.todayLabel") : dayLabel,
+    isResolved ? t(`plan:completion.${status}`) : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   // Un seul `<h1>` par écran : le héros du jour regardé le porte. Sur bureau
   // les six autres jours sont montés, masqués, et portent des `<h2>`.
@@ -1593,7 +1510,10 @@ function CockpitSession({
           suit, et c'est le bouton qui finit par se déplacer sous le pouce :
           l'écran doit répondre au choix, pas se réorganiser. */}
       <div className="zn-cockpit__answer">
-        <span className="zn-kicker zn-kicker--xs">{label || "\u00A0"}</span>
+        <span className="zn-kicker zn-kicker--xs zn-cockpit__session-label">
+          <span>{label || "\u00A0"}</span>
+          {sourceLabel && <span className="zn-cockpit__session-source" title={sourceLabel}>{sourceLabel}</span>}
+        </span>
 
         {/* Le glyphe DEVANT le titre, et pas dedans : le titre garde sa
             réserve de deux lignes et son `text-wrap: balance`, qu'une image
@@ -1610,14 +1530,29 @@ function CockpitSession({
           </Heading>
         </div>
 
-        <p className="zn-cockpit__size">{sizeLine || "\u00A0"}</p>
+        <p className="zn-cockpit__size">{sizeLine.length > 0 ? <Facts items={sizeLine} /> : "\u00A0"}</p>
 
         {/* Réservée sur deux lignes, toujours : le corps de séance arrive avec
             le chunk du catalogue, et une séance close n'en a pas moins besoin
             de la réserve, sinon changer de jour ferait respirer l'écran. */}
-        <p className="zn-cockpit__how" data-hold>
-          {execLine}
-        </p>
+        {activity && (
+          <p className="zn-cockpit__free">
+            {t("today:resume.noContent")}
+            {/* Le lien seulement quand l'activité EST ce sport : un yoga ou un
+                repos n'a pas de séance de course à proposer. */}
+            {(activity === kind || (activity === "commute" && kind === "cycling")) && (
+              <>
+                {" "}
+                <Link to={`/library?type=${kind}`}>{t(`today:resume.choose.${kind}`)}</Link>
+              </>
+            )}
+          </p>
+        )}
+        {(!activity || execLine.length > 0) && (
+          <p className="zn-cockpit__how" data-hold>
+            <Facts items={execLine} />
+          </p>
+        )}
       </div>
 
       {/* L'aperçu de la séance : un bloc par phase, la largeur dit le temps et
@@ -1628,13 +1563,15 @@ function CockpitSession({
 
           Le créneau garde sa hauteur même vide : la barre n'arrive qu'avec le
           chunk du catalogue, et sans réserve elle poussait le bouton. */}
-      <div className="zn-cockpit__profile-slot">
-        {profile && profile.length > 0 && (
-          <ZoneBar blocks={profile} condense height={36} className="zn-cockpit__profile" />
-        )}
-      </div>
+      {!activity && (
+        <div className="zn-cockpit__profile-slot">
+          {profile && profile.length > 0 && (
+            <ZoneBar blocks={profile} condense height={36} className="zn-cockpit__profile" />
+          )}
+        </div>
+      )}
 
-      <div className="zn-cluster" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+      <div className="zn-cockpit__actions">
         {/* Le bouton n'est plus le seul accès à l'information, puisque la
             ligne du dessus dit déjà ce que la séance demande : il ne dit donc
             plus ouvrir mais voir le détail. Et il descend de `lg` à la taille
@@ -1664,7 +1601,8 @@ function CockpitSession({
               setCloseOpen(true);
             }}
           >
-            {isResolved ? t("today:resume.reclose") : t("plan:completion.markDone")}
+            <Check size={18} />
+            {t("today:resume.close")}
             {/* Le tampon : l'encre remplit le bouton depuis le centre, puis la
                 coche se trace. Monté le temps d'un seul passage. */}
             {justDone && <Stamp />}
@@ -1970,7 +1908,7 @@ function deskLabel(day: readonly PlanSession[], rest: string, lang: SupportedLan
     const name = sessionDeckLabel(session);
     if (!unique.includes(name)) unique.push(name);
   }
-  return cap(unique.join(" · "));
+  return cap(new Intl.ListFormat(lang, { type: "conjunction" }).format(unique));
 }
 
 function WeekStrip({
@@ -2074,7 +2012,7 @@ function WeekStrip({
             data-rest={day.length === 0 || undefined}
             onClick={() => onSelect(index)}
           >
-            <span className="zn-cockpit__day-letter">{letters[index]}</span>
+            <span className="zn-cockpit__day-letter">{letters[index]}<span className="zn-cockpit__day-mobile-num"> {dates[index] ? Number(dates[index].slice(8)) : ""}</span></span>
             <span className="zn-cockpit__day-num" aria-hidden="true">
               {dates[index] ? Number(dates[index].slice(8)) : "\u00A0"}
             </span>
@@ -2137,11 +2075,9 @@ function WeekStrip({
               </span>
             </span>
 
-            {/* La valeur est TOUJOURS écrite, vide sur les six autres jours :
-                sans cette réserve, choisir un jour de repos retirait une ligne
-                à la bande et faisait remonter tout l'écran de vingt pixels. */}
+            {/* Une durée par jour, le repos garde la même ligne. */}
             <span className="zn-kicker zn-kicker--xs zn-cockpit__day-value">
-              {(isSelected && duration) || "\u00A0"}
+              {duration ? duration.replace(/\u00A0/g, "") : t("week.rest")}
             </span>
 
             {/* La liste du bureau. Masquée sur la figure : le CSS la montre
@@ -2418,5 +2354,17 @@ function MonthGrid({
         </span>
       </p>
     </div>
+  );
+}
+
+
+/** Des mesures côte à côte : l'écart les sépare, pas un point médian. */
+function Facts({ items, className }: { items: readonly (string | null | undefined)[]; className?: string }) {
+  return (
+    <span className={className ? `zn-facts ${className}` : "zn-facts"}>
+      {items.filter(Boolean).map((item) => (
+        <span key={item}>{item}</span>
+      ))}
+    </span>
   );
 }

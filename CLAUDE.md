@@ -153,8 +153,15 @@ into `vendor-*`.
 
 **Typography gate.** `«` `»` `—` `–` are banned everywhere under `src/` and `scripts/`:
 visible text, editorial data, code comments and tests included. Replacements: bare label
-instead of chevrons, comma instead of an em dash incise, middle dot `·` between two labels,
-hyphen for a range. Enforced by `bun run check:typography`.
+instead of chevrons, comma instead of an em dash incise, hyphen for a range. Enforced by
+`bun run check:typography`.
+
+**No dot separators.** Never glue labels with a middle dot (`36 min · ~6 km`,
+`semaine 4 / 9 · J-72`): it reads as a telegraphic readout, not as text. Measures side by
+side are separated by space from the layout (`Facts` and `.zn-facts` on /today); anything
+else is a short phrase with a comma (`Semaine 4 sur 9, course le 13 févr.`). No telegraphic
+abbreviations either (`sem.`, `J-72`, `×2`). Older screens still carry dots (#240): do
+not copy them, and remove them from what a change touches. No check enforces it yet.
 
 **Workout ids.** `PREFIX-NNN`, prefix registered per bucket in `ID_PREFIX_REGISTRY`
 (`scripts/qa-workout-schema.ts`). An unregistered prefix is a hard failure. Which schema a
