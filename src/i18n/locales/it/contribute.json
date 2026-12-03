@@ -153,6 +153,15 @@
         "link": "Elenco di rilettura"
       }
     },
+    "nativeReview": {
+      "title": "{{language}}, revisione da fare",
+      "hint": "Nessuna persona madrelingua ha ancora fatto questa revisione.",
+      "it": {
+        "terms": "Coerenza nell'uso di VAM e VO2max.",
+        "address": "La forma con cui ci si rivolge a chi legge (tu o voi): i testi le mescolano.",
+        "warnings": "Le avvertenze del glossario: l'iponatriemia come emergenza medica, gli effetti collaterali della caffeina oltre 6 mg/kg, la visita medica in caso di sospetta frattura da stress."
+      }
+    },
     "thanksTitle": "Grazie"
   }
 }

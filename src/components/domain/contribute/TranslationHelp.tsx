@@ -128,6 +128,20 @@ export function TranslationHelp() {
         </ol>
       </section>
 
+      {optional.filter(({ code }) => REGISTRY[code]?.review?.length).map(({ code, label }) => (
+        <section key={code} className="zn-contrib-tr__block" aria-labelledby={`tr-review-${code}`}>
+          <h2 id={`tr-review-${code}`} className="zn-title" data-level="3">
+            {t("translation.nativeReview.title", { language: label })}
+          </h2>
+          <p className="zn-caption zn-muted">{t("translation.nativeReview.hint")}</p>
+          <ul className="zn-prose__list">
+            {REGISTRY[code]!.review!.map((point) => (
+              <li key={point} className="zn-body zn-body--sm">{t(`translation.nativeReview.${code}.${point}`)}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
       {thanks.length > 0 && (
         <section className="zn-contrib-tr__block" aria-labelledby="tr-thanks">
           <h2 id="tr-thanks" className="zn-title" data-level="4">{t("translation.thanksTitle")}</h2>

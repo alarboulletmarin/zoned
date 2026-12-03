@@ -4,12 +4,14 @@ import measuredCoverage from "./coverage.json";
 export const LANGUAGES = {
   fr: { label: "Français", suffix: "", dateLocale: "fr-FR", hreflang: "fr-FR", ogLocale: "fr_FR", decimalComma: true, required: true },
   en: { label: "English", suffix: "En", dateLocale: "en-GB", hreflang: "en-US", ogLocale: "en_US", decimalComma: false, required: true },
-  it: { label: "Italiano", suffix: "It", dateLocale: "it-IT", hreflang: "it-IT", ogLocale: "it_IT", decimalComma: true, required: false, translators: ["gabrielestenico"] },
+  it: { label: "Italiano", suffix: "It", dateLocale: "it-IT", hreflang: "it-IT", ogLocale: "it_IT", decimalComma: true, required: false, translators: ["gabrielestenico"], review: ["terms", "address", "warnings"] },
 } as const;
 
 export type SupportedLanguage = keyof typeof LANGUAGES;
-/** `translators`: GitHub logins thanked on /contribute, for an optional language. */
-export type LanguageRegistry = Readonly<Record<string, { readonly suffix: string; readonly dateLocale: string; readonly decimalComma: boolean; readonly label?: string; readonly translators?: readonly string[] }>>;
+/** For an optional language, shown on /contribute. `translators`: GitHub logins thanked.
+ *  `review`: points a native speaker has not checked yet, each one a text at
+ *  `contribute:translation.nativeReview.<code>.<point>`; remove it once reviewed. */
+export type LanguageRegistry = Readonly<Record<string, { readonly suffix: string; readonly dateLocale: string; readonly decimalComma: boolean; readonly label?: string; readonly translators?: readonly string[]; readonly review?: readonly string[] }>>;
 export const DEFAULT_LANGUAGE = "fr";
 export const LANGUAGE_CODES = Object.keys(LANGUAGES) as SupportedLanguage[];
 
