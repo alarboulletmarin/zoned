@@ -43,7 +43,8 @@ function sameSource(a: Interval, b: Interval) {
     && a.followed === b.followed && a.plan.name === b.plan.name
     && a.plan.config.raceDate === b.plan.config.raceDate
     && a.plan.config.raceName === b.plan.config.raceName
-    && a.plan.config.raceDistance === b.plan.config.raceDistance;
+    && a.plan.config.raceDistance === b.plan.config.raceDistance
+    && day(a.start) === day(b.start) && a.plan.totalWeeks === b.plan.totalWeeks;
 }
 
 export function buildComposeTimeline(entries: readonly TimelineEntry[], today: Date) {

@@ -14,14 +14,11 @@
       "line_one": "Ton plan commence demain.",
       "line_other": "Ton plan commence dans {{count}} jours."
     },
-    "inPlan": "Plan",
     "inWeek": "Ma semaine",
     "openPlan": "Ouvrir mon plan",
     "openWeek": "Ouvrir ma semaine",
     "openDetail": "Voir le détail",
     "next": "Prochaine séance : {{day}}, {{duration}}",
-    "reclose": "Modifier la clôture",
-    "alsoLabel": "Aussi",
     "free": "Séance libre",
     "freeFor": "Séance libre de {{duration}}",
     "close": "Clôturer",
@@ -144,7 +141,6 @@
     "back": "Revenir à aujourd'hui"
   },
   "compose": {
-    "open": "Ce que je suis",
     "title": "Ce que je suis",
     "body": "Aujourd'hui montre, jour par jour, les séances de tout ce qui est suivi.",
     "moveHere": "Suivre sur la semaine du {{date}}",
@@ -164,7 +160,8 @@
     "week": "semaine",
     "sessions_one": "{{count}} séance",
     "sessions_other": "{{count}} séances",
-    "planStarts": "{{count}} semaines, à partir du {{date}}",
+    "planStarts_one": "Une semaine, à partir du {{date}}",
+    "planStarts_other": "{{count}} semaines, à partir du {{date}}",
     "raceOn": "course le {{date}}",
     "distance": {
       "5K": "5 km",
@@ -283,7 +280,8 @@
     "thisWeek": "Cette semaine, du {{from}} au {{to}}",
     "plan": "Semaine {{n}} sur {{total}}",
     "planRace": "Semaine {{n}} sur {{total}}, course le {{date}}",
-    "starts": "Commence {{date}}, sur {{weeks}} semaines",
+    "starts_one": "Commence {{date}}, sur une semaine",
+    "starts_other": "Commence {{date}}, sur {{count}} semaines",
     "gapUntil": "Rien de prévu jusqu'au {{to}}",
     "gap": "Rien de prévu du {{from}} au {{to}}"
   }

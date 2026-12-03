@@ -14,14 +14,11 @@
       "line_one": "Your plan starts tomorrow.",
       "line_other": "Your plan starts in {{count}} days."
     },
-    "inPlan": "Plan",
     "inWeek": "My week",
     "openPlan": "Open my plan",
     "openWeek": "Open my week",
     "openDetail": "See the details",
     "next": "Next session: {{day}}, {{duration}}",
-    "reclose": "Change the outcome",
-    "alsoLabel": "Also",
     "free": "Free session",
     "freeFor": "Free session, {{duration}}",
     "close": "Close",
@@ -144,7 +141,6 @@
     "back": "Back to today"
   },
   "compose": {
-    "open": "What I follow",
     "title": "What I follow",
     "body": "Today shows, day by day, the sessions from everything you follow.",
     "moveHere": "Follow on the week of {{date}}",
@@ -164,7 +160,8 @@
     "week": "week",
     "sessions_one": "{{count}} session",
     "sessions_other": "{{count}} sessions",
-    "planStarts": "{{count}} weeks, starting {{date}}",
+    "planStarts_one": "One week, starting {{date}}",
+    "planStarts_other": "{{count}} weeks, starting {{date}}",
     "raceOn": "race on {{date}}",
     "distance": {
       "5K": "5K",
@@ -283,7 +280,8 @@
     "thisWeek": "This week, {{from}} to {{to}}",
     "plan": "Week {{n}} of {{total}}",
     "planRace": "Week {{n}} of {{total}}, race on {{date}}",
-    "starts": "Starts {{date}}, runs {{weeks}} weeks",
+    "starts_one": "Starts {{date}}, for one week",
+    "starts_other": "Starts {{date}}, runs {{count}} weeks",
     "gapUntil": "Nothing planned until {{to}}",
     "gap": "Nothing planned from {{from}} to {{to}}"
   }

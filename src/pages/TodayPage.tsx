@@ -1009,6 +1009,7 @@ export function TodayPage() {
                       date: shortDate(race),
                     })
                 : t("today:following.starts", {
+                    count: source.plan.totalWeeks,
                     date: source.monday.toLocaleDateString(getDateLocale(), { weekday: "short", day: "numeric", month: "short" }),
                     weeks: source.plan.totalWeeks,
                   });
@@ -1536,8 +1537,15 @@ function CockpitSession({
             de la réserve, sinon changer de jour ferait respirer l'écran. */}
         {activity && (
           <p className="zn-cockpit__free">
-            {t("today:resume.noContent")} {" "}
-            <Link to={`/library?type=${kind}`}>{t(`today:resume.choose.${kind}`)}</Link>
+            {t("today:resume.noContent")}
+            {/* Le lien seulement quand l'activité EST ce sport : un yoga ou un
+                repos n'a pas de séance de course à proposer. */}
+            {(activity === kind || (activity === "commute" && kind === "cycling")) && (
+              <>
+                {" "}
+                <Link to={`/library?type=${kind}`}>{t(`today:resume.choose.${kind}`)}</Link>
+              </>
+            )}
           </p>
         )}
         {(!activity || execLine.length > 0) && (
