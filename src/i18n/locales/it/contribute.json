@@ -113,7 +113,7 @@
     "previous": "Indietro",
     "step": "Passo"
   },
-  "kicker": "Issue GitHub precompilata",
+  "kicker": "Proponi una seduta",
   "translation": {
     "modeLabel": "Cosa proponi",
     "modeWorkout": "Una seduta",
@@ -162,6 +162,10 @@
         "warnings": "Le avvertenze del glossario: l'iponatriemia come emergenza medica, gli effetti collaterali della caffeina oltre 6 mg/kg, la visita medica in caso di sospetta frattura da stress."
       }
     },
-    "thanksTitle": "Grazie"
-  }
+    "thanksTitle": "Grazie",
+    "kicker": "Traduci Zoned",
+    "areaLanguage": "Lingua da tradurre",
+    "thanksBy": ", tradotto da "
+  },
+  "workoutFormat": "Formato della seduta"
 }

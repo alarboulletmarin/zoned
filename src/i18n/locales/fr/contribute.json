@@ -113,7 +113,7 @@
     "previous": "Précédent",
     "step": "Étape"
   },
-  "kicker": "Issue GitHub préremplie",
+  "kicker": "Proposer une séance",
   "translation": {
     "modeLabel": "Ce que tu proposes",
     "modeWorkout": "Une séance",
@@ -162,6 +162,10 @@
         "warnings": "Les avertissements du glossaire : l'hyponatrémie comme urgence médicale, les effets secondaires de la caféine au-delà de 6 mg/kg, la consultation médicale en cas de suspicion de fracture de fatigue."
       }
     },
-    "thanksTitle": "Merci"
-  }
+    "thanksTitle": "Merci",
+    "kicker": "Traduire Zoned",
+    "areaLanguage": "Langue à traduire",
+    "thanksBy": ", par "
+  },
+  "workoutFormat": "Format de la séance"
 }

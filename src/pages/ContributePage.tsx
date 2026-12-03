@@ -38,10 +38,10 @@ export function ContributePage() {
       <div className="zn-contrib-page">
         <section className="zn-section">
           <div
-            className="zn-stack"
+            className="zn-stack zn-contrib-page__column"
             style={{ "--gap": "var(--sp-10)" } as CSSProperties}
           >
-            <span className="zn-kicker">{t("kicker")}</span>
+            <span className="zn-kicker">{t(mode === "translation" ? "translation.kicker" : "kicker")}</span>
             <h1 className="zn-display" data-level="2">
               {t("title")}
             </h1>
@@ -62,15 +62,7 @@ export function ContributePage() {
         </section>
 
         <section className="zn-section">
-          <div
-            className="zn-measure"
-            style={
-              {
-                "--measure": "var(--page-max-narrow)",
-                marginInline: "auto",
-              } as CSSProperties
-            }
-          >
+          <div className="zn-contrib-page__column">
             {mode === "translation" ? <TranslationHelp /> : <ContributeForm />}
           </div>
         </section>

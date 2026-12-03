@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed
