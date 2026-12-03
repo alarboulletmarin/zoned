@@ -12,6 +12,24 @@ interface TimelineEntry {
 const day = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
 const addDays = (date: Date, count: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
 
+/** A calendar week belongs to its Thursday's month. */
+export function monthForColumn(monday: Date, previousMonday?: Date): Date | null {
+  const thursday = addDays(monday, 3);
+  const previous = previousMonday ? addDays(previousMonday, 3) : null;
+  return previous && previous.getMonth() === thursday.getMonth() && previous.getFullYear() === thursday.getFullYear()
+    ? null : thursday;
+}
+
+/** Labels are supplied by the caller so naming stays pure and locale independent. */
+export function shortSourceName(
+  plan: TrainingPlan,
+  name: string,
+  distanceName: (distance: NonNullable<TrainingPlan["config"]["raceDistance"]>) => string,
+): string {
+  if (plan.config.isSingleWeek) return name;
+  return plan.config.raceDistance ? distanceName(plan.config.raceDistance) : name.replace(/^Plan\s+/i, "");
+}
+
 type Interval = TimelineEntry & { start: Date; end: Date };
 
 /** Exclusive end dates: adjacent sources never overlap. */
@@ -39,7 +57,7 @@ export function buildComposeTimeline(entries: readonly TimelineEntry[], today: D
   const followed = intervals.filter(entry => entry.followed);
   const columns = Array.from({ length: count }, (_, index) => {
     const monday = addDays(start, index * 7);
-    return { monday, sources: followed.filter(entry => entry.start <= monday && entry.end > monday) };
+    return { monday, month: monthForColumn(monday, index > 0 ? addDays(monday, -7) : undefined), sources: followed.filter(entry => entry.start <= monday && entry.end > monday) };
   });
   const followedEnd = followed.length ? addDays(new Date(Math.max(...followed.map(entry => entry.end.getTime()))), -1) : null;
   // Include cumulative weeks beyond the visible twelve-column window too.

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildComposeTimeline, overlapWeeks } from "./todayComposeTimeline";
+import { buildComposeTimeline, monthForColumn, overlapWeeks, shortSourceName } from "./todayComposeTimeline";
 import { isoDateOnly } from "./planDates";
 import type { TrainingPlan } from "@/types/plan";
 
@@ -98,5 +98,43 @@ describe("compose timeline", () => {
       if (previousTimezone === undefined) delete process.env.TZ;
       else process.env.TZ = previousTimezone;
     }
+  });
+});
+
+
+describe("compose month labels", () => {
+  test("assigns November 30 to December and skips the next December label", () => {
+    expect(isoDateOnly(monthForColumn(new Date(2026, 10, 30))!)).toBe("2026-12-03");
+    expect(monthForColumn(new Date(2026, 11, 7), new Date(2026, 10, 30))).toBeNull();
+  });
+
+  test("labels only the first Thursday in a new month, including the new year", () => {
+    expect(isoDateOnly(monthForColumn(new Date(2027, 0, 4), new Date(2026, 11, 28))!)).toBe("2027-01-07");
+    expect(monthForColumn(new Date(2027, 0, 11), new Date(2027, 0, 4))).toBeNull();
+    expect(monthForColumn(new Date(2026, 11, 28), new Date(2026, 11, 21))).toBeNull();
+    expect(isoDateOnly(monthForColumn(new Date(2026, 11, 28))!)).toBe("2026-12-31");
+  });
+});
+
+describe("short source names", () => {
+  const distanceName = (distance: string) => distance === "trail_short" ? "Trail court" : "Semi-marathon";
+  test("uses the translated distance for a race plan regardless of its custom name", () => {
+    const race = plan("trail", "2026-11-30");
+    race.config.raceDistance = "trail_short";
+    expect(shortSourceName(race, "Plan Trail court - Monaco Run", distanceName)).toBe("Trail court");
+    race.config.raceDistance = "semi";
+    expect(shortSourceName(race, "Plan Mon semi", distanceName)).toBe("Semi-marathon");
+    expect(shortSourceName(race, "My half", () => "Half marathon")).toBe("Half marathon");
+  });
+
+  test("keeps a week's name even when it has a race distance", () => {
+    const week = plan("week", "2026-11-30", 1, true);
+    week.config.raceDistance = "trail_short";
+    expect(shortSourceName(week, "Semaine tri", distanceName)).toBe("Semaine tri");
+    expect(shortSourceName(week, "Plan de la semaine", distanceName)).toBe("Plan de la semaine");
+  });
+
+  test("falls back to the plan name without the Plan prefix when no distance exists", () => {
+    expect(shortSourceName(plan("base", "2026-11-30"), "Plan Endurance", distanceName)).toBe("Endurance");
   });
 });
