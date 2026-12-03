@@ -1,1 +1,10 @@
-{}
+{
+  "it": {
+    "overall": 100,
+    "interface": 100,
+    "sessions": 100,
+    "plans": 100,
+    "glossary": 100,
+    "articles": 100
+  }
+}
