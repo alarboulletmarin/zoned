@@ -128,6 +128,7 @@ import type { PlanSession } from "@/types/plan";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { UnitSystem } from "@/types/settings";
 import DoorToday from "@/assets/doodles/door-today.svg?react";
+import { shortSourceName } from "@/lib/todayComposeTimeline";
 
 /**
  * Un glyphe par famille de séance, et ce sont ceux de la bibliothèque : le
@@ -898,7 +899,7 @@ export function TodayPage() {
                 key={ref ? sessionKey(ref) : shownRank}
                 session={session}
                 sessionRef={ref}
-                sourceLabel={source ? sourceName(source, lang) : ""}
+                sourceLabel={source ? shortSourceName(source.plan, sourceName(source, lang), (d) => t(`today:compose.distance.${d}`)) : ""}
                 dayLabel={dateFromIso(iso).toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "short" })}
                 isActive={active}
                 isToday={isToday}

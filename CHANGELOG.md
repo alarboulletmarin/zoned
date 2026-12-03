@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Today: the day strip shows each day's date and duration, the session names its day and its source, and a free session is named after its sport with a link to pick one.
+- Today: one Add to this day sheet for a session to do, an activity already done or a random session, also used before a plan starts.
+- Today: a What I follow card lists what is under way and what comes next, and the What I follow sheet draws the next weeks, shows how sources overlap and how far a plan has gone.
+- Today: labels read as short phrases instead of fragments joined by dots.
+
 ### Added
 
 - Italian, from the translations of Gabriele Stenico (#202): the interface, the sessions, plans, glossary and articles. The language menu and Settings show its measured coverage.
