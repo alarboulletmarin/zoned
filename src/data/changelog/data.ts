@@ -3,6 +3,70 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.4.0",
+    date: "2026-12-03",
+    changes: {
+      added: [
+        {
+          text: "Italien, à partir des traductions de Gabriele Stenico (#202) : l'interface, les séances, les plans, le glossaire et les articles. Le menu des langues et les Paramètres affichent sa couverture mesurée.",
+          textEn: "Italian, from the translations of Gabriele Stenico (#202): the interface, the sessions, plans, glossary and articles. The language menu and Settings show its measured coverage.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Contribuer : un mode Traduction qui montre où en est chaque langue, domaine par domaine, ce qui manque et comment aider.",
+          textEn: "Contribute: a Translation mode showing where each language stands, area by area, what is missing, and how to help.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Paramètres : un lien pour aider à traduire Zoned.",
+          textEn: "Settings: a link to help translate Zoned.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Contribuer, Traduction : le traducteur italien est crédité, et la relecture native qu'il reste à faire en italien est listée.",
+          textEn: "Contribute, Translation: the Italian translator is credited, and the native review Italian still needs is listed.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Dans une langue traduite en partie, chaque texte du catalogue affiché en anglais porte un bouton Traduire qui prépare une issue GitHub avec l'original français.",
+          textEn: "In a partly translated language, every catalogue text shown in English carries a Translate button that prepares a GitHub issue with the French original.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+      ],
+      fixed: [
+        {
+          text: "En italien, les notes et noms de semaine des plans générés, le PDF et l'export calendrier du plan, les cartes de partage, le simulateur de course et son PDF, la palette de commandes, le champ de date et les messages d'import de plan ne s'affichent plus en français ou en anglais.",
+          textEn: "In Italian, the generated plan notes and week names, the plan PDF and calendar export, the share cards, the race simulator and its PDF, the command palette, the date field and the plan import messages no longer show French or English.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Changer de langue met à jour un paramètre ?lang= déjà présent, si bien que recharger la page garde le choix.",
+          textEn: "Changing language updates an existing ?lang= parameter, so reloading keeps the choice.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Un paramètre ?lang= vide ou inconnu n'écrase plus la langue enregistrée.",
+          textEn: "An empty or unknown ?lang= parameter no longer overwrites the stored language choice.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Sur ordinateur, les pages des calculateurs sont centrées dans la page au lieu d'être collées à son bord gauche.",
+          textEn: "On desktop, the calculator pages are centred in the page instead of pinned to its left edge.",
+          category: "Calculateurs",
+          categoryEn: "Calculators",
+        },
+      ],
+    },
+  },
+  {
     version: "1.3.5",
     date: "2026-12-02",
     changes: {
