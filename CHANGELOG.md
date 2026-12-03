@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Language pickers use compact rows, browser preferences and a searchable full list above six languages.
 - Desktop navigation restores Learn and adds the race-day simulator to My plan, respecting hidden modules.
 - The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.
 - Workout downloads use Zoned’s own FIT encoder.
