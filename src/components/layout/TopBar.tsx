@@ -1,5 +1,6 @@
-import { DEFAULT_LANGUAGE, LANGUAGE_CODES, LANGUAGES, formatCoverage, languageCoverage } from "@/i18n/languages";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { LANGUAGES, LANGUAGE_CODES, formatCoverage, languageCoverage, type SupportedLanguage } from "@/i18n/languages";
+import { languageMenu, needsLanguageList } from "@/i18n/language-picker";
+import { Fragment, Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -28,7 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useCommandPalette } from "@/components/search";
-import { changeLanguage, supportedLanguages } from "@/i18n";
+import { changeLanguage } from "@/i18n";
 import { isSupported } from "@/i18n/languages";
 import { MobileMenu } from "./MobileMenu";
 import { Wordmark } from "./Wordmark";
@@ -46,6 +47,9 @@ import { localeTo } from "@/lib/seo/locale-to";
 // ────────────────────────────────────────────────────────────────────────────
 
 import type { NavChild, NavSection } from "./navigation";
+
+// Only past the language threshold, after a gesture: kept off the startup path.
+const LanguageList = lazy(() => import("./LanguageList").then((m) => ({ default: m.LanguageList })));
 import { HOME_LINK_STATE, PRIMARY_NAV, desktopNavigation, isNavActive } from "./navigation";
 
 export type { NavChild, NavSection };
@@ -85,9 +89,15 @@ export function TopBar() {
   const themeLabel = t("theme.button", { mode: t(`theme.${themePreference}`) });
   const { pathname } = useLocation();
 
-  const nextLang = LANGUAGE_CODES[(LANGUAGE_CODES.indexOf(currentLang) + 1) % LANGUAGE_CODES.length];
-  const langLabel = nextLang.toUpperCase();
-  const langTitle = ({ fr: "Passer en français", en: "Switch to English" } as Partial<Record<string, string>>)[nextLang] ?? `Switch to ${LANGUAGES[nextLang].label}`;
+  const [browserLanguages, setBrowserLanguages] = useState<readonly string[]>([]);
+  const [languageListOpen, setLanguageListOpen] = useState(false);
+  const languageTrigger = useRef<HTMLButtonElement>(null);
+  const openLanguageList = useRef(false);
+  const menu = languageMenu(currentLang, browserLanguages);
+  const hasLanguageList = needsLanguageList();
+  const chooseLanguage = (code: string) => {
+    if (isSupported(code)) void changeLanguage(code);
+  };
 
   return (
     <header className="zn-topbar">
@@ -150,64 +160,57 @@ export function TopBar() {
           </span>
         </button>
 
-        {supportedLanguages.length === 2 ? (
-          <button
-            type="button"
-            onClick={() => changeLanguage(nextLang)}
-            title={langTitle}
-            aria-label={langTitle}
-            className="zn-topbar__tool zn-topbar__tool--lang"
-          >
-            {langLabel}
-          </button>
-        ) : (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label={t("language.change", { code: currentLang.toUpperCase() })}
-                className="zn-topbar__tool zn-topbar__tool--lang"
-              >
-                {currentLang.toUpperCase()}
-                <ChevronDown className="zn-topbar__lang-chevron" aria-hidden />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="zn-lang-menu">
-              <DropdownMenuLabel>{t("language.title")}</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={currentLang} onValueChange={(code) => {
-                if (isSupported(code)) void changeLanguage(code);
-              }}>
-                {supportedLanguages.map(({ code, label }) => {
-                  const coverage = languageCoverage(code)?.overall;
-                  return (
-                    <DropdownMenuRadioItem key={code} value={code} className="zn-lang-menu__item">
-                      <span className="zn-lang-menu__name" lang={code}>{label}</span>
-                      {coverage !== undefined && (
-                        <>
-                          <span className="zn-lang-menu__pct">{formatCoverage(coverage, currentLang)}</span>
-                          <span className="zn-lang-menu__caption">
-                            {t(code === DEFAULT_LANGUAGE ? "language.source" : coverage >= 100 ? "language.complete" : "language.partial")}
-                          </span>
-                          <span className="zn-lang-menu__bar" aria-hidden style={{ "--coverage": `${coverage}%` } as CSSProperties} />
-                        </>
-                      )}
+        <DropdownMenu onOpenChange={(open) => {
+          if (open) setBrowserLanguages(navigator.languages);
+        }}>
+          <DropdownMenuTrigger asChild>
+            <button
+              ref={languageTrigger}
+              type="button"
+              aria-label={t("language.change", { code: currentLang.toUpperCase() })}
+              className="zn-topbar__tool zn-topbar__tool--lang"
+            >
+              {currentLang.toUpperCase()}
+              <ChevronDown className="zn-topbar__lang-chevron" aria-hidden />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="zn-lang-menu" onCloseAutoFocus={(event) => {
+            if (openLanguageList.current) {
+              event.preventDefault();
+              openLanguageList.current = false;
+              languageTrigger.current?.focus();
+              setLanguageListOpen(true);
+            }
+          }}>
+            <DropdownMenuLabel>{t("language.title")}</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={currentLang} onValueChange={chooseLanguage}>
+              {menu.codes.map((code) => {
+                const coverage = languageCoverage(code)?.overall;
+                return (
+                  <Fragment key={code}>
+                    {hasLanguageList && code === menu.browserCodes[0] && <DropdownMenuLabel>{t("language.browser")}</DropdownMenuLabel>}
+                    <DropdownMenuRadioItem value={code} className="zn-lang-menu__item">
+                      <span className="zn-lang-menu__name"><bdi lang={code}>{LANGUAGES[code as SupportedLanguage].label}</bdi></span>
+                      {coverage !== undefined && <span className="zn-lang-menu__pct">{formatCoverage(coverage, currentLang)}</span>}
                     </DropdownMenuRadioItem>
-                  );
-                })}
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild className="zn-lang-menu__help">
-                <Link to={localeTo("/contribute?mode=translation", lang)}>
-                  <span>{t("language.help")}</span>
-                  {(languageCoverage(currentLang)?.overall ?? 100) < 100 && (
-                    <span className="zn-lang-menu__caption">
-                      {t("language.remaining", { n: formatCoverage(100 - Math.floor(languageCoverage(currentLang)!.overall), currentLang) })}
-                    </span>
-                  )}
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  </Fragment>
+                );
+              })}
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+            {hasLanguageList && <DropdownMenuItem className="zn-lang-menu__item" aria-haspopup="dialog" onSelect={() => { openLanguageList.current = true; }}>
+              <span>{t("language.all")}</span>
+              <span className="zn-lang-menu__pct">{LANGUAGE_CODES.length}</span>
+            </DropdownMenuItem>}
+            <DropdownMenuItem asChild className="zn-lang-menu__help">
+              <Link to={localeTo("/contribute?mode=translation", lang)}>{t("language.help")}</Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {languageListOpen && (
+          <Suspense fallback={null}>
+            <LanguageList current={currentLang} onChoose={chooseLanguage} onClose={() => setLanguageListOpen(false)} />
+          </Suspense>
         )}
 
         <button
