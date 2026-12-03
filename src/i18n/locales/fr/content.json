@@ -1,4 +1,15 @@
 {
+  "legal": {
+    "title": "Mentions légales et crédits",
+    "description": "Hébergement de Zoned et conditions de réutilisation du code, des séances et des plans.",
+    "publisher": "Zoned est édité à titre personnel et non professionnel.",
+    "host": "Hébergeur",
+    "country": "États-Unis",
+    "reuse": "Licences et réutilisation",
+    "code": "Le code de Zoned est disponible sous <terms>licence MIT</terms>.",
+    "workouts": "Les séances et les plans de Zoned sont disponibles sous <terms>licence CC BY 4.0</terms>. Pour les partager ou les adapter, crédite {{credit}}, donne le lien de la licence et indique les modifications apportées.",
+    "thirdParty": "Les polices, les icônes et les bibliothèques ont leurs propres conditions. Consulte les <notices>crédits et licences des ressources tierces</notices>."
+  },
   "about": {
     "seoHeroLabel": "À propos",
     "statsWorkouts": "Séances",

@@ -702,6 +702,12 @@
   background-image: var(--zone-recovery);
 }
 
+/* À clôturer : le contour du prévu, et un point d'encre au centre. */
+.zn-cockpit__day-block[data-shape="toclose"] {
+  border-color: var(--line-strong);
+  background: radial-gradient(circle, var(--ink-1) 2px, transparent 2.5px);
+}
+
 /* Repos : un filet, pas une barre écrasée. L'absence de séance est une
    information, et elle se lit comme un vide dessiné. */
 .zn-cockpit__day-block[data-shape="rest"] {
@@ -1187,6 +1193,10 @@
   .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="modified"],
   .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="rest"] {
     background: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="toclose"] {
+    background: radial-gradient(circle, var(--text-inverse) 2px, transparent 2.5px);
   }
 
   .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-just-done] {
@@ -1823,7 +1833,7 @@
 
 .zn-cockpit__month-nav {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--sp-4);
 }
@@ -1831,16 +1841,29 @@
 .zn-cockpit__month-title {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--sp-1);
-  text-align: center;
+  gap: var(--sp-3);
   min-inline-size: 0;
 }
 
 .zn-cockpit__month-name {
-  font: var(--type-label);
-  color: var(--text-body);
-  text-transform: capitalize;
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.zn-cockpit__month-name::first-letter {
+  text-transform: uppercase;
+}
+
+.zn-cockpit__month-sum {
+  font-size: var(--fs-mono);
+  color: var(--text-muted);
+}
+
+.zn-cockpit__month-arrows {
+  display: flex;
+  flex: none;
+  gap: var(--sp-3);
 }
 
 /* Les deux flèches : un cercle cerné, comme les boutons de pagination du
@@ -1889,11 +1912,35 @@
   }
 }
 
-.zn-cockpit__month-head,
+.zn-cockpit__month-table,
 .zn-cockpit__month-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cell-gap);
+}
+
+.zn-cockpit__month-table {
+  --cell-h: 46px;
+  --cell-gap: 4px;
+  --total-w: 24px;
+}
+
+.zn-cockpit__month-row {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--sp-2);
+  grid-template-columns: repeat(7, minmax(0, 1fr)) var(--total-w);
+  gap: var(--cell-gap);
+}
+
+/* Téléphone étroit : sept cases de 44 px ne tiennent qu'en mordant sur la
+   marge de la page. */
+@media (max-width: 420px) {
+  .zn-cockpit__month-table {
+    --cell-gap: 3px;
+    --total-w: 20px;
+    /* Le téléphone paie 40 px de marge de chaque côté : la grille en reprend
+       ce qu'il lui manque pour ses 350 px. */
+    margin-inline: min(0px, calc((100vw - 430px) / 2));
+  }
 }
 
 .zn-cockpit__month-letter {
@@ -1902,110 +1949,224 @@
   text-align: center;
 }
 
-/* Six rangées, TOUJOURS : février tient en quatre, la grille en garde six.
-   La hauteur de case est fixée ici et nulle part ailleurs, et chaque case
-   porte le même empilement, numéro, familles, marques, complément, plein ou
-   vide : c'est ce qui fait que la grille ne bouge jamais d'un pixel. */
-.zn-cockpit__month-grid {
-  --cell-h: 56px;
-  grid-template-rows: repeat(6, var(--cell-h));
-}
-
+/* Six rangées, TOUJOURS, chacune à hauteur fixe : la grille ne bouge pas. */
 .zn-cockpit__cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--sp-2);
+  position: relative;
+  box-sizing: border-box;
   block-size: var(--cell-h);
-  border-radius: var(--r-xs);
-  color: inherit;
-  /* Le dépouillement du bouton natif, comme le jour de la bande. */
+  min-inline-size: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 4px 5px;
   appearance: none;
   background: none;
-  border: 0;
-  padding: var(--sp-1) 0 0;
-  font: inherit;
+  border: var(--bw-rule) solid transparent;
+  border-radius: 10px;
+  color: var(--text-body);
+  font: var(--type-mono);
+  font-size: var(--fs-mono);
   cursor: pointer;
 }
 
-/* Une case du mois voisin est un blanc qui tient la rangée ; une case du mois
-   hors du plan garde son numéro, en retrait, pour que le mois garde sa
-   forme. Ni l'une ni l'autre ne se choisit. */
 .zn-cockpit__cell[data-void],
 .zn-cockpit__cell[data-outside] {
   cursor: default;
 }
 
-.zn-cockpit__cell[data-outside] .zn-cockpit__cell-num {
+.zn-cockpit__cell[data-outside] {
   color: var(--state-disabled-text);
-}
-
-/* Le numéro tient le rôle de la lettre de la bande, avec ses deux marques :
-   le filet plein du jour CHOISI, le point rond d'AUJOURD'HUI. Le filet est
-   réservé transparent sur toutes les cases, pour la même raison que sur la
-   bande : une marque qui ajoute deux pixels décale sa rangée. */
-.zn-cockpit__cell-num {
-  position: relative;
-  font: var(--type-mono);
-  color: var(--text-faint);
-  padding-block-end: 1px;
-  border-block-end: 2px solid transparent;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-cockpit__cell:hover:not([data-void]):not([data-outside]) .zn-cockpit__cell-num {
-  color: var(--text-body);
 }
 
 .zn-cockpit__cell:active:not([data-void]):not([data-outside]) {
   transform: translateY(var(--press-shift));
 }
 
-.zn-cockpit__cell[data-today] .zn-cockpit__cell-num {
+.zn-cockpit__cell[data-shape="rest"]:hover {
+  border-color: var(--line-divider);
+}
+
+.zn-cockpit__cell-kinds {
+  position: absolute;
+  inset-block-end: 4px;
+  inset-inline-end: 4px;
+  display: flex;
+  gap: 1px;
+}
+
+.zn-cockpit__cell-kind {
+  flex: none;
+}
+
+/* Les cinq statuts, écrits une fois pour la case et pour la légende. Tous se
+   distinguent sans couleur : plein, contour, contour et point, hachures,
+   pointillés. `--ink` et `--paper` s'échangent sur la case d'aujourd'hui. */
+.zn-cockpit__month {
+  --ink: var(--ink-1);
+}
+
+.zn-cockpit__cell[data-shape="planned"],
+.zn-cockpit__swatch[data-shape="planned"],
+.zn-cockpit__cell[data-shape="toclose"],
+.zn-cockpit__swatch[data-shape="toclose"] {
+  border-color: var(--ink);
+}
+
+.zn-cockpit__cell[data-shape="completed"],
+.zn-cockpit__swatch[data-shape="completed"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--text-inverse);
+}
+
+.zn-cockpit__cell[data-shape="modified"] {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+  color: var(--text-inverse);
+}
+
+.zn-cockpit__cell[data-shape="toclose"] {
+  color: var(--ink-2);
+}
+
+.zn-cockpit__cell[data-shape="toclose"]::after,
+.zn-cockpit__swatch[data-shape="toclose"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.zn-cockpit__cell[data-shape="skipped"],
+.zn-cockpit__swatch[data-shape="skipped"] {
+  border-color: var(--ink-3);
+  background-image: repeating-linear-gradient(45deg, var(--ink-3) 0 1px, transparent 1px 5px);
+}
+
+/* Le chiffre et le glyphe d'une case hachurée gardent un fond uni. */
+.zn-cockpit__cell[data-shape="skipped"] .zn-cockpit__cell-num,
+.zn-cockpit__cell[data-shape="skipped"] .zn-cockpit__cell-kinds {
+  background: var(--surface-page);
+  border-radius: 3px;
+  padding-inline: 1px;
+}
+
+.zn-cockpit__cell[data-shape="extra"],
+.zn-cockpit__swatch[data-shape="extra"] {
+  border-style: dashed;
+  border-color: var(--ink);
+}
+
+.zn-cockpit__cell-plus {
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-start: 6px;
+  inline-size: 11px;
+  border-block-end: 2px dotted currentColor;
+}
+
+/* Les jours passés, estompés. Sauf à clôturer, qui attend un geste. */
+.zn-cockpit__cell[data-past][data-shape="rest"] {
+  color: var(--text-faint);
+}
+
+.zn-cockpit__cell[data-past]:is([data-shape="completed"], [data-shape="modified"], [data-shape="skipped"], [data-shape="extra"]) {
+  opacity: 0.8;
+}
+
+/* AUJOURD'HUI à l'encre inversée. Le statut se redessine à l'intérieur :
+   prévue un cadre, faite le glyphe sur pastille pleine. */
+.zn-cockpit__cell[data-today]:not([data-outside]) {
+  background-color: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  border-style: solid;
+  color: var(--text-inverse);
+}
+
+.zn-cockpit__cell[data-today]:is([data-shape="planned"], [data-shape="extra"])::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: var(--bw-rule) solid var(--text-inverse);
+  border-radius: 7px;
+}
+
+.zn-cockpit__cell[data-today][data-shape="extra"]::before {
+  border-style: dashed;
+}
+
+.zn-cockpit__cell[data-today]:is([data-shape="completed"], [data-shape="modified"]) .zn-cockpit__cell-kinds {
+  background: var(--text-inverse);
+  color: var(--surface-inverse);
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+
+.zn-cockpit__cell[data-today][data-shape="skipped"] {
+  background-image: repeating-linear-gradient(45deg, var(--text-inverse) 0 1px, transparent 1px 5px);
+}
+
+.zn-cockpit__cell[data-today][data-shape="skipped"] :is(.zn-cockpit__cell-num, .zn-cockpit__cell-kinds) {
+  background: var(--surface-inverse);
+}
+
+/* Le jour CHOISI : un anneau détaché, qui se pose sur tous les statuts,
+   aujourd'hui compris. */
+.zn-cockpit__cell[data-selected] {
+  box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--ink-1);
+  font-weight: var(--fw-bold);
+}
+
+/* Le total de la semaine : prévues ; une semaine passée met les faites en
+   gras au-dessus. */
+.zn-cockpit__month-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--cell-h);
+  font-size: var(--fs-mono);
+  line-height: 1.2;
   color: var(--text-muted);
 }
 
-/* AUJOURD'HUI dans la grille : un CERCLE autour du numéro, à l'encre, la
-   convention de tout calendrier. Le point rond de la bande suffisait sur sept
-   colonnes ; sur quarante-deux cases, un point de trois pixels se perdait
-   derrière le filet du jour choisi, et l'on pouvait raisonner longtemps sur
-   le 2 septembre en croyant lire aujourd'hui. Le cercle reste quand le jour
-   est aussi choisi : les deux marques ne se confondent pas, un filet et un
-   anneau. */
-.zn-cockpit__cell[data-today] .zn-cockpit__cell-num::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: -50% -50%;
-  inline-size: 24px;
-  block-size: 24px;
-  border-radius: 50%;
-  border: var(--bw-rule) solid var(--ink-1);
-  margin-block-start: -1px;
-}
-
-.zn-cockpit__cell[data-selected] .zn-cockpit__cell-num {
+.zn-cockpit__month-total strong {
   color: var(--text-body);
-  font-weight: var(--fw-bold);
-  border-block-end-color: var(--ink-1);
+  border-block-end: 1px solid var(--line-divider);
 }
 
-/* La légende sous la grille. */
 .zn-cockpit__month-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-7);
+  gap: var(--sp-3) 8px;
   margin: 0;
-  font-size: var(--fs-mono);
+  font-size: 0.6875rem;
   color: var(--text-faint);
+}
+
+.zn-cockpit__swatch {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 11px;
+  border: var(--bw-rule) solid transparent;
+  border-radius: 3px;
+}
+
+.zn-cockpit__swatch[data-shape="toclose"]::after {
+  inset-block-start: 2.5px;
+  inset-inline-end: 2.5px;
+  inline-size: 4px;
+  block-size: 4px;
 }
 
 .zn-cockpit__month-key {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-3);
+  gap: 4px;
 }
 
 /* ── La ligne de date, et le retour à aujourd'hui ───────────────────────── */
@@ -2074,25 +2235,6 @@
 
 
 
-/* Les familles du jour, réservées, à 11 px : encore plus petit que la bande,
-   et pour la même raison, un glyphe se reconnaît, il ne se lit pas. */
-.zn-cockpit__cell-kinds {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  block-size: 11px;
-  color: var(--text-faint);
-}
-
-.zn-cockpit__cell-kind {
-  flex: none;
-}
-
-.zn-cockpit__cell[data-selected] .zn-cockpit__cell-kinds {
-  color: var(--text-body);
-}
-
 /* Une marque par séance, la forme dit le statut : c'est le bloc de la bande,
    couché. Prévu un contour, fait un plein, sauté hachuré, repos un filet. La
    rangée est réservée à sa hauteur, vide ou pleine. */
@@ -2129,20 +2271,18 @@
   background-image: var(--zone-recovery);
 }
 
+.zn-cockpit__cell-mark[data-shape="toclose"] {
+  border-color: var(--line-strong);
+  background: radial-gradient(circle, var(--ink-1) 1.5px, transparent 2px);
+}
+
 .zn-cockpit__cell-mark[data-shape="rest"] {
   block-size: 2px;
   border-color: transparent;
   background: var(--line-divider);
 }
 
-/* Le complément, sous le sol, réservé même vide : un tiret d'un cran plus
-   clair, comme sous la bande. */
-.zn-cockpit__cell-under {
-  display: flex;
-  justify-content: center;
-  block-size: 3px;
-}
-
+/* Le complément dans la liste du bureau : un tiret d'un cran plus clair. */
 .zn-cockpit__cell-extra {
   inline-size: 10px;
   block-size: 3px;

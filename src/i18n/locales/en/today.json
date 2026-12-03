@@ -106,7 +106,9 @@
     "today": "today",
     "done": "done",
     "modified": "changed",
-    "skipped": "skipped"
+    "skipped": "skipped",
+    "planned": "planned",
+    "toClose": "session to close"
   },
   "facts": {
     "distance": "~{{km}} {{unit}}",
@@ -120,18 +122,22 @@
   "month": {
     "previous": "Previous month",
     "next": "Next month",
-    "sessions_one": "one session planned, {{minutes}}",
-    "sessions_other": "{{count}} sessions planned, {{minutes}} in all",
+    "sessions_one": "one session, {{minutes}}",
+    "sessions_other": "{{count}} sessions, {{minutes}}",
     "empty": "nothing planned",
     "review": "{{month}} review",
     "reviewToDate": "Review to {{date}}",
     "legendDone": "done",
     "legendPlanned": "planned",
     "legendSkipped": "skipped",
-    "legendRest": "rest",
     "legendExtra": "off plan",
     "strength": "{{time}} of strength, no zones",
-    "unknown": "{{time}} with no known template"
+    "unknown": "{{time}} with no known template",
+    "legendToClose": "to close",
+    "weekPlanned_one": "{{count}} session planned this week in the month",
+    "weekPlanned_other": "{{count}} sessions planned this week in the month",
+    "weekDone_one": "{{done}} done out of {{count}} session planned this week in the month",
+    "weekDone_other": "{{done}} done out of {{count}} sessions planned this week in the month"
   },
   "date": {
     "ago_one": "a day ago",
@@ -141,6 +147,9 @@
     "back": "Back to today"
   },
   "compose": {
+    "listTitle": "Your plans and weeks",
+    "following": "Following",
+    "unfollow": "Unfollow",
     "title": "What I follow",
     "body": "Today shows, day by day, the sessions from everything you follow.",
     "moveHere": "Follow on the week of {{date}}",
@@ -154,7 +163,6 @@
     "mergeDone": "Added to the plan. Undo from the plan page.",
     "mergeFailed": "The addition could not be saved.",
     "mergeLabel": "{{week}} added to week {{n}}",
-    "followed": "Following",
     "follow": "Follow",
     "weekOf": "week of {{date}}",
     "week": "week",
@@ -175,7 +183,6 @@
     "emptyGroup": "No items.",
     "overlap_one": "Overlaps {{name}} for {{count}} week",
     "overlap_other": "Overlaps {{name}} for {{count}} weeks",
-    "available": "Available",
     "weekSummary": "{{period}}, {{sessions}}",
     "nextWeeks": "The next {{count}} weeks",
     "mondays": "Mondays",

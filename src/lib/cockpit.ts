@@ -301,6 +301,37 @@ export function dayStatus(sessions: readonly PlanSession[]): DayStatus {
   return "planned";
 }
 
+/** Ce que l'écran montre d'une journée : son statut, ou à clôturer. */
+export type ShownStatus = DayStatus | "toclose";
+
+/**
+ * À CLÔTURER : prévue, et sa date est passée. Dérivé à l'affichage, jamais
+ * écrit en stockage. `dayStatus` ignore la date, la comparaison vit ici. Les
+ * deux dates sont des "YYYY-MM-DD", dont l'ordre est celui du calendrier.
+ */
+export function shownStatus(status: DayStatus, date: string, todayIso: string): ShownStatus {
+  return status === "planned" && date < todayIso ? "toclose" : status;
+}
+
+/**
+ * Le total d'une rangée du mois : les séances prévues des jours DU MOIS (leur
+ * somme est celle de l'en-tête), les faites, et si la rangée est passée.
+ * `null` quand aucun de ces jours n'est dans le plan : rien à compter.
+ */
+export function weekTotal(
+  row: readonly MonthCell[],
+  todayIso: string,
+): { planned: number; done: number; past: boolean } | null {
+  const days = row.filter((c) => c.inMonth);
+  if (!days.some((c) => c.inPlan)) return null;
+  const sessions = days.flatMap((c) => c.sessions);
+  return {
+    planned: sessions.length,
+    done: sessions.filter((s) => s.status === "completed" || s.status === "modified").length,
+    past: row[row.length - 1].date < todayIso,
+  };
+}
+
 /** Où l'on en est du plan : le dénominateur, l'échéance, et ce qu'on vise. */
 export interface PlanPosition {
   /** 1-indexé, la semaine courante. */

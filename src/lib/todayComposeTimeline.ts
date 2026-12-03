@@ -75,3 +75,14 @@ export function buildComposeTimeline(entries: readonly TimelineEntry[], today: D
   }
   return { start, columns, intervals, followedEnd, cumulativeWeeks, available };
 }
+
+/**
+ * The list of the sheet, read once at the opening: followed rows first, then
+ * the rest. The caller keeps it while the sheet is open, so no row moves.
+ */
+export function openingRows(timeline: ReturnType<typeof buildComposeTimeline>): { id: string; count: number }[] {
+  return [
+    ...timeline.intervals.filter(row => row.followed).map(row => ({ id: row.plan.id, count: 1 })),
+    ...timeline.available.map(row => ({ id: row.plan.id, count: row.count })),
+  ];
+}

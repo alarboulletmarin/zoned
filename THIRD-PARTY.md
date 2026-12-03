@@ -2,7 +2,7 @@
 
 Zoned's own source code is MIT licensed; see [LICENSE](LICENSE). This file covers the third-party material redistributed inside the repository and the built site, which carries its own terms.
 
-It documents the material **committed into this repository** (icons, typeface) and the **non-open-source dependency** the build redistributes. The licences of the npm dependencies bundled into the built site are not listed by hand: they are generated from `node_modules` into `licenses.txt`, served at [zoned.run/licenses.txt](https://zoned.run/licenses.txt), by [`scripts/generate-licenses.ts`](scripts/generate-licenses.ts) on every build. Minification strips licence comments, so without that file the bundle would ship the code and drop the notice those licences require.
+It documents the material **committed into this repository** (icons, typeface) and the fonts it ships. The licences of the npm dependencies bundled into the built site are not listed by hand: they are generated from `node_modules` into `licenses.txt`, served at [zoned.run/licenses.txt](https://zoned.run/licenses.txt), by [`scripts/generate-licenses.ts`](scripts/generate-licenses.ts) on every build. Minification strips licence comments, so without that file the bundle would ship the code and drop the notice those licences require.
 
 ---
 
@@ -79,27 +79,25 @@ The upstream copyright line carries **no Reserved Font Name**, so clause 3 impos
 
 ---
 
-## Garmin FIT SDK — export format
+## Roboto — typeface (PDF fallback)
 
-- **Copyright:** © Garmin International, Inc.
-- **Licence:** **proprietary, not open source.** The *Flexible and Interoperable Data Transfer (FIT) Protocol License Agreement*, shipped as `LICENSE.txt` inside the [`@garmin/fitsdk`](https://github.com/garmin/fit-javascript-sdk) npm package
-- **Where it lives:** a runtime dependency, imported dynamically in [`src/lib/export/fit.ts`](src/lib/export/fit.ts) to encode `.fit` workout files. It is **not vendored into this repository**, but the build inlines it into the export chunk, so the deployed site serves it
+- **Copyright:** © 2011 The Roboto Project Authors
+- **Licence:** SIL Open Font License 1.1, full text in [licenses/roboto-OFL.txt](licenses/roboto-OFL.txt)
+- **Upstream:** https://github.com/googlefonts/roboto-classic
+- **Where it lives:** not committed here; `pdfmake/build/vfs_fonts` is bundled into the site and used when the house PDF fonts cannot be fetched
 
-**This is the one component of Zoned that is not free software, and MIT does not extend to it.** The [LICENSE](LICENSE) at the root grants you rights over Zoned's own source; it grants you nothing over the FIT SDK. If you fork, self-host or redistribute Zoned, the SDK reaches your users through you, and Garmin's terms — not MIT — govern that copy. Two clauses in particular:
+---
 
-- **§2(c)** restricts making the Licensed Technology available to third parties
-- **§2(d)** forbids distributing it such that any part becomes subject to a licence requiring it be disclosed in source form, or that others may modify it
+## PDF copies of Bricolage Grotesque and JetBrains Mono
 
-Garmin's §1 does grant the right to use the FIT protocol in software you create, which is the basis on which Zoned exports `.fit` files. Read the agreement in `node_modules/@garmin/fitsdk/LICENSE.txt` after install, or at [developer.garmin.com](https://developer.garmin.com/fit/), and reach your own conclusion before redistributing. Its full text is also reproduced in the generated `licenses.txt` on the built site.
-
-**Removing the dependency removes the constraint.** It is reached from a single dynamic `import()` behind the FIT export button; GPX, ICS, PDF and PNG export have no such restriction.
+`public/fonts/pdf/` holds Regular and Bold TrueType files of both families, embedded into exported PDFs. They carry the copyright and OFL 1.1 licence of their entries above.
 
 ---
 
 ## Lucide — icon set (historical, plus one glyph in use)
 
 - **Copyright:** © Lucide Contributors 2022. Portions © Cole Bemis 2013-2022, as part of [Feather](https://github.com/feathericons/feather) (MIT).
-- **Licence:** ISC, full text in [licenses/lucide-ISC.txt](licenses/lucide-ISC.txt)
+- **Licence:** ISC, full text in [licenses/lucide-ISC.txt](licenses/lucide-ISC.txt); Feather's MIT notice in [licenses/feather-MIT.txt](licenses/feather-MIT.txt)
 - **Upstream:** https://github.com/lucide-icons/lucide
 
 Zoned used `lucide-react` as a dependency, then inlined its glyphs by hand into `src/components/icons/index.tsx` (commit `ce613b0`). Those glyphs have since been replaced by Material Symbols, but this attribution is **required regardless**, for two reasons:
