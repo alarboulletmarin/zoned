@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Contribute: a Translation mode showing where each language stands, area by area, what is missing, and how to help.
+- Settings: a link to help translate Zoned.
+- In a partly translated language, every catalogue text shown in English carries a Translate button that prepares a GitHub issue with the French original.
+
 ### Fixed
 
 - Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.

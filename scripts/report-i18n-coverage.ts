@@ -1,7 +1,7 @@
-import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { COVERAGE_AREAS, LANGUAGES, type Coverage, type CoverageArea } from "../src/i18n/languages";
 import { getRegisteredCollections, type Overlay } from "../src/i18n/overlay";
-import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, percent } from "../src/i18n/coverage";
+import { collectionCoverage, collectionTemplate, collectionWords, interfaceWords, missingFields, missingInterface, percent } from "../src/i18n/coverage";
 
 /** The area a catalogue collection counts in; the others (labels, guides, tips...) only count overall. */
 function areaOf(collection: string): CoverageArea | undefined {
@@ -55,7 +55,13 @@ if (process.argv.includes("--template")) {
   let invalid = false;
   const measured: Record<string, Coverage> = {};
   const frenchInterface = await readLocale("fr");
+  const englishInterface = await readLocale("en");
+  // What each language still lacks, one file per area, linked from /contribute.
+  // Written into public/ so Vite copies it; not precached (no .json in globPatterns).
+  const missingRoot = new URL("../public/i18n/missing/", import.meta.url).pathname;
+  const missing: Record<string, Record<string, Record<string, unknown>>> = {};
   for (const lang of languages) {
+    const lacks = (missing[lang] = {} as Record<string, Record<string, unknown>>);
     const sums = Object.fromEntries(COVERAGE_AREAS.map((area) => [area, { total: 0, translated: 0 }])) as Record<CoverageArea, { total: number; translated: number }>;
     const overall = { total: 0, translated: 0 };
     const add = (area: CoverageArea | undefined, part: { total: number; translated: number }) => {
@@ -63,7 +69,12 @@ if (process.argv.includes("--template")) {
       overall.translated += part.translated;
       if (area) { sums[area].total += part.total; sums[area].translated += part.translated; }
     };
-    add("interface", interfaceWords(frenchInterface, await readLocale(lang)));
+    const localeStrings = await readLocale(lang);
+    add("interface", interfaceWords(frenchInterface, localeStrings));
+    lacks.interface = Object.fromEntries(Object.keys(frenchInterface).flatMap((namespace) => {
+      const keys = missingInterface(frenchInterface[namespace], englishInterface[namespace], localeStrings[namespace]);
+      return Object.keys(keys).length ? [[namespace, keys]] : [];
+    }));
     const overlays = new Map<string, Overlay>();
     const directory = new URL(`../src/data/i18n/${lang}/`, import.meta.url).pathname;
     for (const file of existsSync(directory) ? new Bun.Glob("*.json").scanSync({ cwd: directory, onlyFiles: true }) : []) {
@@ -78,13 +89,24 @@ if (process.argv.includes("--template")) {
       if (result.unknown.length) console.log(`  unknown: ${result.unknown.slice(0, 20).join(", ")}`);
       if (result.stale.length) console.log(`  stale: ${result.stale.slice(0, 20).join(", ")}`);
       invalid ||= result.unknown.length > 0;
-      if (collections.has(name)) add(areaOf(name), collectionWords(entries, overlays.get(name)));
+      if (collections.has(name)) {
+        add(areaOf(name), collectionWords(entries, overlays.get(name)));
+        const fields = missingFields(entries, overlays.get(name));
+        if (Object.keys(fields).length) (lacks[areaOf(name) ?? "other"] ??= {})[name] = fields;
+      }
     }
     measured[lang] = { overall: percent(overall), ...Object.fromEntries(COVERAGE_AREAS.map((area) => [area, percent(sums[area])])) } as Coverage;
     console.log(`${lang} words: ${overall.translated}/${overall.total}, ${JSON.stringify(measured[lang])}`);
   }
   if (process.argv.includes("--write")) {
     writeFileSync(new URL("../src/i18n/coverage.json", import.meta.url), `${JSON.stringify(measured, null, 2)}\n`);
+    rmSync(missingRoot, { recursive: true, force: true });
+    for (const [lang, areas] of Object.entries(missing)) {
+      mkdirSync(`${missingRoot}${lang}`, { recursive: true });
+      for (const area of [...COVERAGE_AREAS, "other"]) {
+        writeFileSync(`${missingRoot}${lang}/${area}.json`, `${JSON.stringify(areas[area] ?? {}, null, 2)}\n`);
+      }
+    }
   }
   // A French field renamed under a translation must not block a deploy: the
   // build writes the figures and prints the drift, a plain run fails on it.

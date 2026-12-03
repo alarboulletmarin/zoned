@@ -5,6 +5,7 @@ import { memo } from "react";
 import { Link } from "react-router-dom";
 
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
+import { useFallbackLang } from "@/components/domain/translate";
 import { localeTo } from "@/lib/seo/locale-to";
 import { ZoneBadge } from "./ZoneBadge";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,7 @@ export const GlossaryCard = memo(function GlossaryCard({
 }: GlossaryCardProps) {
   const pickLang = usePickLang();
   const lang = useLanguage();
+  const fallbackLang = useFallbackLang();
 
   // Get localized content
   const displayTerm = (pickLang(term, "term") || term.term);
@@ -45,13 +47,13 @@ export const GlossaryCard = memo(function GlossaryCard({
           {term.acronym && (
             <span className="zn-ecard__acronym">{term.acronym} </span>
           )}
-          <span className="zn-ecard__title">{displayTerm}</span>
+          <span className="zn-ecard__title" lang={fallbackLang(term, "term")}>{displayTerm}</span>
         </span>
         {term.zone && <ZoneBadge zone={term.zone} size="sm" />}
       </div>
 
       <p className="zn-ecard__desc">
-        <GlossaryLinkedText text={shortDef} />
+        <GlossaryLinkedText text={shortDef} lang={fallbackLang(term, "shortDefinition")} />
       </p>
     </Link>
   );

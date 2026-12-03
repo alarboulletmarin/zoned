@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { stepTarget } from "@/lib/sessionFacts";
 import { PHASES, stepSize } from "@/lib/sessionSteps";
 import { stripLeadingDuration } from "@/lib/stepLabel";
@@ -127,8 +127,9 @@ function Steps({
 
 function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; ctx: StepContext }) {
   const { t } = useTranslation("session");
-  const pick = usePickLang();
-  const label = stripLeadingDuration(pick(step, "description"), step.durationSec);
+  const localize = useLocalize();
+  const description = localize.text(step, "description", { kind: "step" });
+  const label = stripLeadingDuration(description.value, step.durationSec);
   const target = stepTarget(step.zone, ctx.userZones, { paces: ctx.paces });
   const extra =
     step.elevationGainM != null && step.elevationGainM > 0 ? `+${step.elevationGainM} m D+` : null;
@@ -138,6 +139,7 @@ function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; 
   const size = stepSize(step);
 
   return (
+    <FallbackRow mark={description.mark} fill>
     <button
       type="button"
       className="zn-plist__step"
@@ -148,7 +150,7 @@ function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; 
     >
       <ZoneChip zone={step.zone} />
       <span className="zn-plist__label">
-        <span className="zn-plist__name">{label}</span>
+        <span className="zn-plist__name" lang={description.lang}>{label}</span>
         {sub && (
           <span className="zn-plist__target" data-missing={!target || undefined}>
             {sub}
@@ -157,5 +159,6 @@ function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; 
       </span>
       {size && <span className="zn-plist__size">{size}</span>}
     </button>
+    </FallbackRow>
   );
 }

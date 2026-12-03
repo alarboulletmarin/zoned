@@ -113,5 +113,46 @@
     "previous": "Précédent",
     "step": "Étape"
   },
-  "kicker": "Issue GitHub préremplie"
+  "kicker": "Issue GitHub préremplie",
+  "translation": {
+    "modeLabel": "Ce que tu proposes",
+    "modeWorkout": "Une séance",
+    "modeTranslation": "Une traduction",
+    "subtitle": "Aide à traduire Zoned dans ta langue, un passage ou un domaine à la fois.",
+    "progressTitle": "Où en est chaque langue",
+    "progressHint": "Part du texte de Zoned, interface et contenus, comptée en mots. Recalculée à chaque version.",
+    "areasTitle": "{{language}}, domaine par domaine",
+    "missing": "Ce qui manque",
+    "complete": "Complet",
+    "proposeTitle": "Ta langue n'est pas là ?",
+    "proposeText": "Ouvre une issue : une langue arrive dès qu'une personne s'engage à la traduire, l'interface d'abord, puis les contenus.",
+    "proposeButton": "Proposer une langue",
+    "rulesTitle": "Les règles",
+    "rules": {
+      "source": "Traduire du français, le texte d'origine. L'anglais est déjà une traduction.",
+      "variables": "Garder les variables comme {{count}} et les balises telles quelles.",
+      "complete": "Tout dire. Un avertissement médical du glossaire se traduit en entier, jamais résumé.",
+      "license": "Écrire toi-même, sans traduction automatique non relue. Licence MIT : tu gardes ton droit d'auteur, aucun CLA."
+    },
+    "waysTitle": "Trois façons d'aider",
+    "ways": {
+      "passage": {
+        "title": "Un passage, sur place",
+        "text": "Ouvre une page dans ta langue : chaque texte marqué EN a un bouton Traduire, qui prépare une issue GitHub.",
+        "link": "Parcourir les séances"
+      },
+      "batch": {
+        "title": "Un lot, sur GitHub",
+        "text": "Télécharge les textes manquants d'un domaine, traduis-les et propose-les en pull request dans src/data/i18n.",
+        "link": "Textes manquants, {{language}} (.json)",
+        "pull": "Ouvrir une pull request de traduction"
+      },
+      "review": {
+        "title": "Une relecture",
+        "text": "Relis une traduction déjà publiée et signale ce qui sonne faux.",
+        "link": "Liste de relecture"
+      }
+    },
+    "thanksTitle": "Merci"
+  }
 }

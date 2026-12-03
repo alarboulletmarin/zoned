@@ -454,6 +454,12 @@ html {
     color-mix(in srgb, currentColor 18%, transparent);
 }
 
+/* The way to help, under the languages: a line, and what is left of the active one. */
+.zn-lang-menu__help {
+  display: grid;
+  row-gap: var(--sp-2);
+}
+
 /* ── the account menu ─────────────────────────────────────────────────── */
 
 /* Everything personal plus settings, behind one glyph. A stated

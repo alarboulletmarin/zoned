@@ -29,6 +29,7 @@ import { PlanStatsSection } from "@/components/domain/PlanStatsSection";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useLanguage, usePickLang, usePickLocale, copyLanguages } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 
 /**
  * One ready-made plan, read before it is taken.
@@ -46,6 +47,7 @@ export function PrebuiltPlanDetailPage() {
   const lang = useLanguage();
   const pick = usePickLang();
   const pickLocale = usePickLocale();
+  const localize = useLocalize();
 
   const prebuilt = slug ? getPrebuiltBySlug(slug) : undefined;
   const [workoutNames, setWorkoutNames] = useState<Record<string, string>>({});
@@ -168,7 +170,8 @@ export function PrebuiltPlanDetailPage() {
     );
   }
 
-  const name = pick(prebuilt, "name");
+  const title = localize.text(prebuilt, "name", { badge: true });
+  const name = title.value;
   const description = pick(prebuilt, "description");
   const raceMeta = prebuilt.raceDistance
     ? RACE_DISTANCE_META[prebuilt.raceDistance]
@@ -242,10 +245,12 @@ export function PrebuiltPlanDetailPage() {
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
               <span className="zn-kicker">{kicker}</span>
-              <h1 className="zn-display" data-level="2">
-                {name}
-              </h1>
-              <p className="zn-body zn-body--lead zn-pw__lede">{description}</p>
+              <FallbackRow mark={title.mark} below>
+                <h1 className="zn-display" data-level="2" lang={title.lang}>
+                  {name}
+                </h1>
+              </FallbackRow>
+              <p className="zn-body zn-body--lead zn-pw__lede"><LocalText of={prebuilt} field="description" /></p>
             </div>
 
             {/* The screen's one vermillon fill. */}

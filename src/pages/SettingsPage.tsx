@@ -317,6 +317,9 @@ export function SettingsPage() {
                       </ul>
                     </div>
                   )}
+                  <Link className="zn-set__translate" to="/contribute?mode=translation">
+                    {t("language.help")}
+                  </Link>
                 </div>
 
                 <div

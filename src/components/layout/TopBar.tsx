@@ -190,6 +190,17 @@ export function TopBar() {
                   );
                 })}
               </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild className="zn-lang-menu__help">
+                <Link to={localeTo("/contribute?mode=translation", lang)}>
+                  <span>{t("language.help")}</span>
+                  {(languageCoverage(currentLang)?.overall ?? 100) < 100 && (
+                    <span className="zn-lang-menu__caption">
+                      {t("language.remaining", { n: formatCoverage(100 - Math.floor(languageCoverage(currentLang)!.overall), currentLang) })}
+                    </span>
+                  )}
+                </Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         )}

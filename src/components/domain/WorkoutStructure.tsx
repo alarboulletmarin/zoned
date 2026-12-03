@@ -19,7 +19,8 @@ import type { WorkoutTemplate, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegmen
 import { getWorkoutDiscipline, parseZoneSpan } from "@/types";
 import { formatPace } from "@/lib/zones";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { useLanguage, usePickLang, usePickLangArray, getLanguage } from "@/lib/i18n-utils";
+import { useLanguage, getLanguage } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatDurationMinutes, transformSessionBlocks } from "@/components/visualization/transforms";
 import { ZoneBar, type ZoneBarBlock } from "@/components/visualization/ZoneBar";
@@ -509,8 +510,8 @@ function StepRow({
   muted?: boolean;
   dashed?: boolean;
 }) {
-  const pickLang = usePickLang();
-  const description = pickLang(step, "description");
+  const localize = useLocalize();
+  const { value: description, lang, mark } = localize.text(step, "description", { kind: "step" });
   const span = parseZoneSpan(step.zone);
   const targets = span && userZones && userZones.length > 0
     ? formatPersonalizedZone(span, userZones)
@@ -539,11 +540,11 @@ function StepRow({
           {targets ? (
             <span className="zn-step__targets">{targets}</span>
           ) : (
-            <GlossaryLinkedText text={description} className="zn-step__label" as="span" />
+            <GlossaryLinkedText text={description} className="zn-step__label" as="span" lang={lang} after={mark} />
           )}
         </div>
         {targets && (
-          <GlossaryLinkedText text={description} className="zn-step__desc" as="span" />
+          <GlossaryLinkedText text={description} className="zn-step__desc" as="span" lang={lang} after={mark} />
         )}
       </div>
       {metaParts.length > 0 && (
@@ -560,10 +561,9 @@ interface CoachingTipsProps {
 
 export function CoachingTips({ workout, className }: CoachingTipsProps) {
   const { t } = useTranslation("session");
-  const pickLangArray = usePickLangArray();
-
-  const tips = pickLangArray<string>(workout, "coachingTips");
-  const mistakes = pickLangArray<string>(workout, "commonMistakes");
+  const localize = useLocalize();
+  const { value: tips, lang: tipsLang, mark: tipsMark } = localize.list(workout, "coachingTips");
+  const { value: mistakes, lang: mistakesLang, mark: mistakesMark } = localize.list(workout, "commonMistakes");
 
   return (
     // Deux listes, et deux marques en ENCRE : un petit carré pour un conseil,
@@ -572,8 +572,8 @@ export function CoachingTips({ workout, className }: CoachingTipsProps) {
     <div className={cn("zn-coaching", className)}>
       {tips.length > 0 && (
         <div className="zn-coaching__group">
-          <h3 className="zn-coaching__title">{t("coaching.tips")}</h3>
-          <ul className="zn-coaching__list">
+          <FallbackRow mark={tipsMark}><h3 className="zn-coaching__title">{t("coaching.tips")}</h3></FallbackRow>
+          <ul className="zn-coaching__list" lang={tipsLang}>
             {tips.map((tip, index) => (
               <li key={index} className="zn-coaching__item">
                 <CoachingMark kind="tip" />
@@ -586,8 +586,8 @@ export function CoachingTips({ workout, className }: CoachingTipsProps) {
 
       {mistakes.length > 0 && (
         <div className="zn-coaching__group">
-          <h3 className="zn-coaching__title">{t("coaching.mistakes")}</h3>
-          <ul className="zn-coaching__list">
+          <FallbackRow mark={mistakesMark}><h3 className="zn-coaching__title">{t("coaching.mistakes")}</h3></FallbackRow>
+          <ul className="zn-coaching__list" lang={mistakesLang}>
             {mistakes.map((mistake, index) => (
               <li key={index} className="zn-coaching__item">
                 <CoachingMark kind="mistake" />

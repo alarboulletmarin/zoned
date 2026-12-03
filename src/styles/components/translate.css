@@ -1,0 +1,157 @@
+/* Translate a passage that fell back: the ghost button after the block, the
+   notice at the top of the page and the side panel. Only ever rendered in a
+   partly translated language. */
+
+/* A block with its mark: the mark follows the block's last line. */
+.zn-fallback-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-4);
+}
+
+.zn-fallback-row > :first-child {
+  min-inline-size: 0;
+}
+
+.zn-fallback-row[data-fill] {
+  align-items: center;
+}
+
+.zn-fallback-row[data-fill] > :first-child {
+  flex: 1;
+}
+
+.zn-fallback-row[data-below] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.zn-fallback-row[data-below] .zn-fallback__badge {
+  margin-inline-start: 0;
+}
+
+.zn-fallback-row__mark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* Above a whole fallen-back body (an article): the badge and the button open it. */
+.zn-fallback-row__mark--lead .zn-fallback__badge {
+  margin-inline-start: 0;
+}
+
+.zn-fallback__button {
+  vertical-align: middle;
+  margin-inline-start: var(--sp-2);
+  color: var(--ink-3);
+}
+
+.zn-fallback__button:hover {
+  color: var(--ink-1);
+}
+
+.zn-fallback__badge {
+  vertical-align: middle;
+  margin-inline-start: var(--sp-4);
+}
+
+.zn-fallback-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+  padding: var(--sp-5) var(--sp-7);
+  border: var(--border-dashed);
+  border-radius: var(--r-lg);
+  font: var(--type-body-sm);
+  color: var(--ink-2);
+}
+
+.zn-fallback-notice__text {
+  flex: 1 1 16rem;
+}
+
+.zn-translate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+}
+
+.zn-translate__title {
+  margin: 0;
+}
+
+.zn-translate__source,
+.zn-translate__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.zn-translate__text {
+  margin: 0;
+  padding: var(--sp-6) var(--sp-8);
+  font: var(--type-body-sm);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: var(--surface-band);
+  border-radius: var(--r-lg);
+}
+
+.zn-translate__text--shown {
+  color: var(--ink-2);
+}
+
+.zn-translate__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--sp-6) var(--sp-8);
+  font: var(--type-body-sm);
+  color: var(--text-body);
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-lg);
+  resize: vertical;
+}
+
+.zn-translate__input::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.zn-translate__input:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.zn-translate__error {
+  margin: 0;
+  color: var(--state-danger);
+}
+
+.zn-translate__legal {
+  margin: 0;
+}
+
+.zn-translate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.zn-translate__done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding: var(--sp-10);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+}
+
+.zn-translate__thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+}

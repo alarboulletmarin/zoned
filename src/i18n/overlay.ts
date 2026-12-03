@@ -3,6 +3,8 @@ import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "./lang
 export type Overlay = Record<string, Record<string, unknown>>;
 type Loaders = Record<string, () => Promise<{ default: Overlay }>>;
 export type Collection = { items: object[]; key: string };
+/** A translatable text's address: the overlay file, the item and the field path. */
+export type TextSource = { collection: string; id: string; path: string };
 
 /** A store owns its loaded overlays; optional registries/loaders also support isolated tests. */
 export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry = LANGUAGES) {
@@ -74,7 +76,29 @@ export function createOverlayStore(loaders: Loaders, registry: LanguageRegistry 
     return promise;
   }
 
-  return { registerCollection, loadOverlays, getCollections: () => new Map(collections) };
+  // Where a catalogue object lives: its collection, its item id and its path in the
+  // item. Built on the first question only, so French and English readers, who
+  // never ask, pay nothing; collections registered later are walked on the next.
+  const located = new WeakMap<object, TextSource>();
+  const walked = new WeakSet<Collection>();
+  function locate(node: object): TextSource | undefined {
+    for (const [name, entries] of collections) {
+      for (const collection of entries) {
+        if (walked.has(collection)) continue;
+        walked.add(collection);
+        for (const item of collection.items) {
+          (function walk(value: unknown, id: string, path: string) {
+            if (!value || typeof value !== "object" || located.has(value)) return;
+            located.set(value, { collection: name, id, path });
+            for (const [key, child] of Object.entries(value)) walk(child, id, path ? `${path}.${key}` : key);
+          })(item, String((item as Record<string, unknown>)[collection.key]), "");
+        }
+      }
+    }
+    return located.get(node);
+  }
+
+  return { registerCollection, loadOverlays, locate, getCollections: () => new Map(collections) };
 }
 
 // Vite accepts an empty glob; Bun unit tests use the injectable store above.
@@ -89,6 +113,7 @@ const loaders = (() => {
 const store = createOverlayStore(loaders);
 export const registerCollection = store.registerCollection;
 export const getRegisteredCollections = store.getCollections;
+export const locateText = store.locate;
 export function loadOverlays(lang: SupportedLanguage): Promise<void> {
   return store.loadOverlays(lang);
 }

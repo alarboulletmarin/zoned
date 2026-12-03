@@ -17,6 +17,10 @@ interface GlossaryLinkedTextProps {
   text: string;
   className?: string;
   as?: "span" | "p";
+  /** Set when the text fell back to another language than the page's. */
+  lang?: string;
+  /** Rendered after the text, inside the element: the translate mark. */
+  after?: ReactNode;
 }
 
 // ---------------------------------------------------------------------------
@@ -113,6 +117,8 @@ export function GlossaryLinkedText({
   text,
   className,
   as: Tag = "span",
+  lang,
+  after,
 }: GlossaryLinkedTextProps) {
   const matcher = useGlossaryMatcher();
 
@@ -153,7 +159,7 @@ export function GlossaryLinkedText({
     return parts;
   }, [text, matcher]);
 
-  return <Tag className={className}>{nodes}</Tag>;
+  return <Tag className={className} lang={lang}>{nodes}{after}</Tag>;
 }
 
 export default GlossaryLinkedText;
