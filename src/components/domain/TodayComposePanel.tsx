@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ArrowRight, ChevronDown } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 import {
   Sheet,
   SheetContent,
@@ -11,9 +11,9 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { buildComposeTimeline, visibleTimelineMonths } from "@/lib/todayComposeTimeline";
+import { buildComposeTimeline, overlapWeeks } from "@/lib/todayComposeTimeline";
 import { Switch } from "@/components/ui/switch";
-import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { getPlanMonday, isoDateOnly } from "@/lib/planDates";
 import { mergeWeekIntoPlan, type MergeWeekMode } from "@/lib/planStorage";
 import {
   byNewest,
@@ -54,23 +54,11 @@ export function TodayComposePanel({
   today: Date;
 }) {
   const pickLang = usePickLang();
-  const { t } = useTranslation(["today", "library"]);
+  const { t } = useTranslation("today");
 
   /* La semaine dont la fusion est en train de se décider, ajouter ou
      remplacer : la question ne se pose qu'une fois le geste demandé. */
   const [merging, setMerging] = useState<string | null>(null);
-  const chartRef = useRef<HTMLDivElement>(null);
-  const [chartWidth, setChartWidth] = useState(0);
-  useEffect(() => {
-    const chart = chartRef.current;
-    if (!chart || !open) return;
-    const measure = () => setChartWidth(chart.clientWidth);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(chart);
-    return () => observer.disconnect();
-  }, [open]);
-
   const active = useMemo(
     () => new Set(resolveTodaySources(plans, composition, today).map((s) => s.plan.id)),
     [plans, composition, today],
@@ -104,12 +92,12 @@ export function TodayComposePanel({
      rien où se fondre, et le geste ne s'affiche pas. */
   const mergeTarget = (anchor: string): { plan: TrainingPlan; weekNumber: number } | null => {
     const [y, m, d] = anchor.split("-").map(Number);
-    return planWeekAt(planRows, new Date(y, m - 1, d));
+    return planWeekAt(planRows.filter(plan => active.has(plan.id)), new Date(y, m - 1, d));
   };
 
   const handleMerge = (week: TrainingPlan, mode: MergeWeekMode) => {
     const layer = layerFor(composition, week.id);
-    const target = layer?.anchor ? mergeTarget(layer.anchor) : null;
+    const target = mergeTarget(layer?.anchor ?? isoDateOnly(getPlanMonday(week)));
     if (!target) return;
     const name = pickLang(week, "name");
     const ok = mergeWeekIntoPlan(target.plan.id, target.weekNumber, week.id, mode, {
@@ -143,47 +131,39 @@ export function TodayComposePanel({
       plan,
       followed,
       monday: plan.config.isSingleWeek
-        ? anchor
-          ? new Date(`${anchor}T00:00:00`)
-          : followed ? getPlanMonday(plan) : lookedMonday
+        ? followed
+          ? anchor ? new Date(`${anchor}T00:00:00`) : getPlanMonday(plan)
+          : lookedMonday
         : undefined,
     };
   }), today);
-  const availableOverlaps = timeline.intervals.filter(row => !row.followed && !row.plan.config.isSingleWeek).flatMap(a =>
-    timeline.intervals.filter(b => b.followed && !b.plan.config.isSingleWeek).flatMap(b => {
-      const start = new Date(Math.max(a.start.getTime(), b.start.getTime()));
-      const end = new Date(Math.min(a.end.getTime(), b.end.getTime()));
-      return start < end ? [{ a: a.plan, b: b.plan, start, end }] : [];
-    }));
   const formatDate = (date: Date) => formatMonday(isoDateOnly(date));
-  const timelineName = (plan: TrainingPlan) => {
-    const name = pickLang(plan, "name").replace(/^Plan\s+/i, "");
-    return plan.config.raceDate && plan.config.raceDistance && !plan.config.isSingleWeek
-      ? `${t(`today:compose.distance.${plan.config.raceDistance}`)} ${formatMonday(plan.config.raceDate)}`
-      : name;
-  };
-
-  const names = new Set<string>();
-  const duplicateIds = new Set<string>();
-  // Match by displayed name across both sections, including nonadjacent copies.
-  for (const plan of [true, false].flatMap(on => rows.filter(row => active.has(row.id) === on))) {
-    const name = pickLang(plan, "name");
-    if (names.has(name)) duplicateIds.add(plan.id);
-    names.add(name);
-  }
+  const sourceName = (plan: TrainingPlan) => pickLang(plan, "name").replace(/^Plan\s+/i, "");
+  const availableName = (plan: TrainingPlan) => plan.config.raceDate && plan.config.raceDistance && !plan.config.isSingleWeek
+    ? `${t(`today:compose.distance.${plan.config.raceDistance}`)}, ${formatMonday(plan.config.raceDate)}`
+    : sourceName(plan);
+  const followed = timeline.intervals.filter(row => row.followed);
   const meta = (plan: TrainingPlan) => {
     const interval = timeline.intervals.find(row => row.plan.id === plan.id)!;
     if (plan.config.isSingleWeek) {
       const count = plan.weeks.reduce((sum, week) => sum + week.sessions.length, 0);
-      return `${active.has(plan.id) ? t("today:compose.weekOf", { date: formatDate(interval.start) }) : t("today:compose.week")} · ${t("today:compose.sessions", { count })}`;
+      return t("today:compose.weekSummary", {
+        period: active.has(plan.id) ? t("today:compose.weekOf", { date: formatDate(interval.start) }) : t("today:compose.week"),
+        sessions: t("today:compose.sessions", { count }),
+      });
     }
-    const timing = active.has(plan.id)
-      ? t("today:compose.planRange", { count: plan.totalWeeks, from: formatDate(interval.start), to: formatMonday(addDaysToDate(isoDateOnly(interval.end), -1)) })
-      : t("today:compose.planStarts", { count: plan.totalWeeks, date: formatDate(interval.start) });
-    return plan.config.raceDate
-      ? `${timing} · ${t("today:compose.raceOn", { date: formatMonday(plan.config.raceDate) })}`
-      : timing;
+    return t("today:compose.planStarts", { count: plan.totalWeeks, date: formatDate(interval.start) });
   };
+  const sample = (plan?: TrainingPlan) => <i aria-hidden="true" className="zn-compose__sample" data-kind={plan ? plan.config.isSingleWeek ? "week" : "plan" : "empty"} />;
+  const cumulative = timeline.cumulativeWeeks[0];
+  const summary = [
+    cumulative ? t("today:compose.cumulative", { date: formatDate(cumulative.monday), count: cumulative.sources.length }) : null,
+    timeline.followedEnd && isoDateOnly(timeline.followedEnd) >= isoDateOnly(today) ? t("today:compose.followedUntil", { date: formatDate(timeline.followedEnd) }) : null,
+  ].filter(Boolean).join(" ");
+  const figureLabel = timeline.columns.map(column => t("today:compose.column", {
+    date: column.monday.toLocaleDateString(getDateLocale(), { day: "numeric", month: "long", year: "numeric" }),
+    sources: column.sources.length ? column.sources.map(source => sourceName(source.plan)).join(", ") : t("today:compose.nothingFollowed"),
+  })).join(". ");
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -193,138 +173,98 @@ export function TodayComposePanel({
           <SheetDescription>{t("today:compose.body")}</SheetDescription>
         </SheetHeader>
 
-        <figure className="zn-compose__timeline">
-          <div className="zn-compose__timeline-scroll" tabIndex={0} role="region" aria-label={t("today:compose.timeline")}>
-            <div className="zn-compose__chart" ref={chartRef}>
-              <svg className="zn-compose__months zn-mono" aria-hidden="true">
-                {visibleTimelineMonths(timeline.months, chartWidth).map(month => (
-                  <text key={isoDateOnly(month.date)} x={`${month.left}%`} y="11">
-                    {month.date.toLocaleDateString(getDateLocale(), { month: "short" })}
-                  </text>
-                ))}
-              </svg>
-              <div className="zn-compose__tracks">
-                <svg className="zn-compose__calendar" aria-hidden="true">
-                  {timeline.gaps.map(gap => (
-                    <foreignObject key={isoDateOnly(gap.start)} x={`${gap.left}%`} width={`${gap.width}%`} height="100%">
-                      <div className="zn-compose__gap" />
-                    </foreignObject>
-                  ))}
-                </svg>
-                {[...timeline.tracks].sort((a, b) => Number(b.followed) - Number(a.followed) || a.start.getTime() - b.start.getTime()).map(({ plan, followed, count, ...interval }) => (
-                  <div key={plan.id} className="zn-compose__track" data-followed={followed}>
-                    <span className="zn-compose__track-name" title={timelineName(plan)}>
-                      {timelineName(plan)}{count > 1 && ` ×${count}`}
-                      {!followed && ` · ${t("today:compose.trackNotFollowed", { count })}`}
-                    </span>
-                    <svg className="zn-compose__track-range">
-                      <title>{meta(plan)} · {t(followed ? "today:compose.followed" : "today:compose.notFollowed")}</title>
-                      {interval.width > 0 && <rect className="zn-compose__bar" data-followed={followed} x={`${interval.left}%`} width={`${interval.width}%`} y="0.75" height="10.5" rx="3" />}
-                    </svg>
-                  </div>
-                ))}
-                <svg className="zn-compose__today" aria-hidden="true">
-                  <line x1={`${timeline.todayLeft}%`} x2={`${timeline.todayLeft}%`} y1="0" y2="100%" />
-                </svg>
-                {rows.length === 0 && <p className="zn-compose__timeline-empty zn-mono">{t("today:compose.emptyGroup")}</p>}
-              </div>
-            </div>
+        <figure className="zn-compose__timeline" role="img" aria-label={figureLabel}>
+          <div className="zn-compose__timeline-heading" aria-hidden="true">
+            <h3 className="zn-kicker zn-kicker--xs">{t("today:compose.nextWeeks", { count: timeline.columns.length })}</h3>
+            <span className="zn-mono">{t("today:compose.mondays")}</span>
           </div>
-          <figcaption className="zn-compose__legend zn-mono">
-            <span><i className="zn-compose__legend-today" />{t("today:compose.today")}</span>
-            {timeline.gaps.map(gap => <span key={isoDateOnly(gap.start)}>{t("today:compose.gap", {
-              from: gap.start.toLocaleDateString(getDateLocale(), { day: "numeric", ...(gap.start.getMonth() !== new Date(gap.end.getTime() - 86400000).getMonth() ? { month: "short" } : {}) }),
-              to: formatMonday(addDaysToDate(isoDateOnly(gap.end), -1)),
-            })}</span>)}
+          <div className="zn-compose__columns" aria-hidden="true">
+            {timeline.columns.map((column, index) => (
+              <div className="zn-compose__column" key={isoDateOnly(column.monday)}>
+                <span className="zn-compose__month">
+                  {(index === 0 || column.monday.getMonth() !== timeline.columns[index - 1].monday.getMonth())
+                    && column.monday.toLocaleDateString(getDateLocale(), { month: "short" })}
+                </span>
+                <div className="zn-compose__week" data-current={index === 0 || undefined}>
+                  <span className="zn-compose__stack">
+                    {column.sources.length ? column.sources.map(source => <span key={source.plan.id}>{sample(source.plan)}</span>) : sample()}
+                  </span>
+                  <span className="zn-compose__day">{column.monday.getDate()}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <figcaption className="zn-compose__legend" aria-hidden="true">
+            {followed.map(source => <span key={source.plan.id}>{sample(source.plan)}{sourceName(source.plan)}</span>)}
+            <span>{sample()}{t("today:compose.nothingFollowed")}</span>
           </figcaption>
         </figure>
+        {summary && <p className="zn-compose__summary">{summary}</p>}
 
         <div className="zn-compose__groups">
           {[true, false].map(on => {
-            const group = rows.filter(plan => active.has(plan.id) === on);
+            const group = on ? followed.map(row => ({ ...row, count: 1 })) : timeline.available;
             return (
               <section key={String(on)} className="zn-compose__group">
-                <h3 className="zn-kicker zn-kicker--xs">{t(on ? "today:compose.followed" : "today:compose.notFollowed")} · {group.length}</h3>
+                <h3 className="zn-kicker zn-kicker--xs">{t(on ? "today:compose.followed" : "today:compose.available")}</h3>
                 {group.length === 0 ? <p className="zn-body zn-muted">{t("today:compose.emptyGroup")}</p> : (
-                  <ul className="zn-compose__list">
-                    {group.map(plan => {
-                      const name = pickLang(plan, "name");
+                  <ul className="zn-compose__list" data-followed={on}>
+                    {group.map(row => {
+                      const { plan } = row;
+                      const name = sourceName(plan);
                       const id = `compose-${plan.id}`;
                       const isWeek = plan.config.isSingleWeek === true;
                       const layer = layerFor(composition, plan.id);
-                      const anchor = layer?.anchor ?? isoDateOnly(getPlanMonday(plan));
-                      const category = isWeek && plan.config.weekCategory
-                        ? t(`library:weekly.prebuilt.category.${plan.config.weekCategory}`)
-                        : null;
+                      const anchor = layer?.anchor ?? isoDateOnly(row.start);
+                      const target = isWeek && on ? mergeTarget(anchor) : null;
+                      const position = !isWeek ? sourcePosition({ plan, isWeek: false, monday: row.start, explicit: false }, today) : null;
+                      const progress = on && position ? t("today:compose.progress", { n: position.weekNumber, total: plan.totalWeeks }) : null;
                       const follow = (checked: boolean) => onChange(
                         isWeek && checked ? placeWeek(composition, plan.id, lookedMonday)
                           : setLayerEnabled(composition, plan.id, checked),
                       );
                       return (
                         <li key={plan.id} className="zn-compose__row" data-followed={on}>
-                          <div className="zn-compose__label">
-                            <label htmlFor={id} className="zn-compose__name">
-                              {name}
-                              {category && <span className="zn-compose__category zn-mono">{category}</span>}
-                            </label>
-                            <span className="zn-compose__status zn-mono">
-                              {duplicateIds.has(plan.id) ? t("today:compose.sameName") : meta(plan)}
-                            </span>
-                                {isWeek && on && anchor !== lookedIso && (
-                                  <button type="button" className="zn-compose__move" onClick={() => onChange(placeWeek(composition, plan.id, lookedMonday))}>
-                                    {t("today:compose.changeWeek")}<ChevronDown size={16} />
-                                  </button>
-                                )}
-                              </div>
-                              {on ? (
-                                <Switch id={id} checked onCheckedChange={follow} aria-label={t(isWeek ? "today:compose.switchWeek" : "today:compose.switchPlan", { name })} />
-                              ) : (
-                                <Button id={id} variant="outline" size="sm" onClick={() => follow(true)} aria-label={t(isWeek ? "today:compose.switchWeek" : "today:compose.switchPlan", { name })}>
-                                  {t("today:compose.follow")}
-                                </Button>
-                              )}
-                          {isWeek && on && layer?.anchor && (() => {
-                            const target = mergeTarget(layer.anchor);
-                            if (!target) return null;
-                            return (
-                              <span className="zn-compose__merge">
-                                {merging === plan.id ? (
-                                  <>
-                                    <button type="button" className="zn-compose__move" onClick={() => handleMerge(plan, "add")}>
-                                      {t("today:compose.mergeAdd")}
-                                    </button>
-                                    <button type="button" className="zn-compose__move" onClick={() => handleMerge(plan, "replace")}>
-                                      {t("today:compose.mergeReplace")}
-                                    </button>
-                                    <button type="button" className="zn-compose__move" onClick={() => setMerging(null)}>
-                                      {t("today:compose.mergeCancel")}
-                                    </button>
-                                  </>
-                                ) : (
-                                  <button type="button" className="zn-compose__move" onClick={() => setMerging(plan.id)}>
-                                    {t("today:compose.merge", {
-                                      plan: pickLang(target.plan, "name"),
-                                      n: target.weekNumber,
-                                    })}
-                                  </button>
-                                )}
-                              </span>
-                            );
-                          })()}
+                          <div className="zn-compose__row-head">
+                            {on && sample(plan)}
+                            <div className="zn-compose__label">
+                              <label htmlFor={id} className="zn-compose__name">{on ? name : availableName(plan)}</label>
+                              <span className="zn-compose__status">{on && !isWeek && plan.config.raceName ? plan.config.raceName : meta(plan)}</span>
+                              {row.count > 1 && <span className="zn-compose__status">{t("today:compose.identicalPlans", { count: row.count })}</span>}
+                              {!on && followed.map(source => {
+                                const count = overlapWeeks(row, source);
+                                return count > 0 && <span className="zn-compose__overlap" key={source.plan.id}>{t("today:compose.overlap", { name: sourceName(source.plan), count })}</span>;
+                              })}
+                            </div>
+                            {on ? <Switch id={id} checked onCheckedChange={follow} aria-label={t("today:compose.switchPlan", { name })} /> : (
+                              <Button id={id} variant="outline" size="sm" onClick={() => follow(true)} aria-label={t("today:compose.switchPlan", { name })}>{t("today:compose.follow")}</Button>
+                            )}
+                          </div>
+                          {progress && <>
+                            <div className="zn-compose__progress" role="img" aria-label={progress}>
+                              {Array.from({ length: plan.totalWeeks }, (_, index) => <span key={index} className="zn-compose__cell" data-state={index + 1 < position!.weekNumber ? "past" : index + 1 === position!.weekNumber ? "current" : "future"} />)}
+                            </div>
+                            <div className="zn-compose__progress-labels">
+                              <span>{progress}</span>
+                              {plan.config.raceDate && <span>{t("today:compose.raceOn", { date: formatMonday(plan.config.raceDate) })}</span>}
+                            </div>
+                          </>}
+                          {on && isWeek && anchor !== lookedIso && <Button variant="outline" size="sm" onClick={() => onChange(placeWeek(composition, plan.id, lookedMonday))}>{t("today:compose.moveHere", { date: formatDate(lookedMonday) })}</Button>}
+                          {target && <div className="zn-compose__merge">
+                            {merging === plan.id ? <>
+                              <Button variant="outline" size="sm" onClick={() => handleMerge(plan, "add")}>{t("today:compose.mergeAdd")}</Button>
+                              <Button variant="outline" size="sm" onClick={() => handleMerge(plan, "replace")}>{t("today:compose.mergeReplace")}</Button>
+                              <Button variant="outline" size="sm" onClick={() => setMerging(null)}>{t("today:compose.mergeCancel")}</Button>
+                            </> : <Button variant="outline" size="sm" onClick={() => setMerging(plan.id)}>{t("today:compose.merge", { plan: sourceName(target.plan), n: target.weekNumber })}</Button>}
+                          </div>}
                         </li>
                       );
                     })}
                   </ul>
                 )}
-                {!on && <>{availableOverlaps.map(overlap => (
-                  <p key={`${overlap.a.id}-${overlap.b.id}`} className="zn-body zn-muted zn-compose__overlap">
-                    {t("today:compose.overlap", { a: pickLang(overlap.a, "name"), b: pickLang(overlap.b, "name"), from: formatDate(overlap.start), to: formatMonday(addDaysToDate(isoDateOnly(overlap.end), -1)) })}
-                  </p>
-                ))}</>}
               </section>
             );
           })}
-
         </div>
 
         {/* Deux sorties, vers les ateliers : une semaine composée depuis ici
