@@ -70,4 +70,4 @@ If Zoned helps you train, you can [support it on Ko-fi](https://ko-fi.com/T6T01W
 
 The code is [MIT](LICENSE). The workouts and plans (`src/data/`) are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse them anywhere, crediting "Zoned (https://zoned.run)".
 
-Garmin `.fit` export uses the [Garmin FIT SDK](https://developer.garmin.com/fit/), which is proprietary and restricts redistribution: read its terms before you fork or self-host. It sits behind one dynamic import in `src/lib/export/fit.ts`; dropping FIT export drops the constraint. Other third-party notices are in [THIRD-PARTY.md](THIRD-PARTY.md).
+Zoned encodes its own FIT workout files. See [legal information and credits](https://zoned.run/legal) and the [third-party notices](THIRD-PARTY.md) for bundled components.

@@ -11,28 +11,74 @@
  * repository already documents the material vendored into git (THIRD-PARTY.md);
  * this covers the material that only appears once the site is built.
  *
- * Scope: `dependencies` from package.json plus their transitive `dependencies`.
- * devDependencies are excluded, they never reach the browser. The walk reads
- * each package's own declared deps rather than listing node_modules, which would
- * otherwise sweep in the whole dev toolchain (bun installs the tree flat).
+ * Scope: `dependencies` from package.json plus their transitive `dependencies`,
+ * the Workbox runtime the service worker ships, what pdfmake inlines into its
+ * prebuilt bundle, Zoned's own licence and the material committed into the
+ * repository (fonts, icons). The walk reads each package's own declared deps
+ * rather than listing node_modules, which would otherwise sweep in the whole dev
+ * toolchain.
  *
- * Licence texts are reproduced in full, verbatim, including proprietary ones such
- * as the Garmin FIT SDK agreement. Summarising or omitting a notice is the exact
- * failure this file exists to prevent.
+ * Licence texts are reproduced in full, verbatim. Summarising or omitting a
+ * notice is the exact failure this file exists to prevent. Texts a package does
+ * not ship are vendored in licenses/packages/, see its README for provenance.
  *
  * Output is sorted by package name so the file is deterministic: rebuilding
  * without a dependency change produces a byte-identical result.
  */
 
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "fs";
-import { join } from "path";
+import { readFileSync, writeFileSync, existsSync, readdirSync, realpathSync } from "fs";
+import { dirname, join } from "path";
 
 const ROOT = join(import.meta.dirname, "..");
-const MODULES_DIR = join(ROOT, "node_modules");
+const LICENSES_DIR = join(ROOT, "licenses");
+const VENDORED_DIR = join(LICENSES_DIR, "packages");
 const OUTPUT_PATH = join(ROOT, "public/licenses.txt");
 
-/** Filenames that hold a licence text, in the order we prefer them. */
-const LICENSE_FILE_PATTERN = /^(LICENSE|LICENCE|COPYING|NOTICE)(\.\w+)?$/i;
+/** Filenames that hold a licence text: LICENSE, LICENSE.md, LICENSE-MIT.txt... */
+const LICENSE_FILE_PATTERN = /^(LICENSE|LICENCE|COPYING|NOTICE)(-\w+)?(\.(md|txt|markdown|mit))?$/i;
+
+/** Declared in `dependencies` but only used by scripts/, never by the browser. */
+const NOT_SHIPPED = new Set(["@sparticuz/chromium", "puppeteer-core", "@types/qrcode"]);
+
+/** devDependencies of Zoned that vite-plugin-pwa ships in sw.js and the client. */
+const SERVICE_WORKER_ROOTS = [
+  "workbox-core",
+  "workbox-expiration",
+  "workbox-precaching",
+  "workbox-routing",
+  "workbox-strategies",
+  "workbox-window",
+];
+
+/** The pdfmake release the vendored notices of its inlined packages match. */
+const PDFMAKE_VERSION = "0.3.3";
+
+/** Said in licenses.txt where a vendored notice is not the installed version's. */
+const LATER_NOTICE =
+  "this version ships no licence file; text added to its repository later";
+const NOTICE_REMARKS: Record<string, string> = {
+  "fontkit@2.0.4": LATER_NOTICE,
+  "html-parse-stringify@3.0.1": LATER_NOTICE,
+  "react-remove-scroll-bar@2.3.8": LATER_NOTICE,
+};
+
+/** Committed material, reproduced from licenses/ after the packages. */
+const COMMITTED_NOTICES: Array<[title: string, file: string, credit?: string]> = [
+  ["Bricolage Grotesque (web and PDF fonts)", "bricolage-grotesque-OFL.txt"],
+  ["JetBrains Mono (web and PDF fonts)", "jetbrains-mono-OFL.txt"],
+  ["Space Grotesk (web font)", "space-grotesk-OFL.txt"],
+  ["Roboto (PDF fallback font, shipped by pdfmake)", "roboto-OFL.txt"],
+  [
+    "Material Symbols (icons, modified)",
+    "APACHE-2.0.txt",
+    "Material Symbols © Google, https://github.com/google/material-design-icons\n" +
+      "Modified by Zoned: each glyph is wrapped in a React component, the <svg>\n" +
+      "attributes are rewritten (size, currentColor, accessibility) and the outline\n" +
+      "and filled variants are merged. The path data is not altered.",
+  ],
+  ["Lucide (icons)", "lucide-ISC.txt"],
+  ["Feather (icons Lucide derives from)", "feather-MIT.txt"],
+];
 
 interface PackageManifest {
   name?: string;
@@ -52,6 +98,8 @@ interface Notice {
   publisher: string;
   url: string;
   text: string;
+  /** Where the text or the version comes from, when that needs saying. */
+  remark?: string;
 }
 
 function readManifest(dir: string): PackageManifest | null {
@@ -109,115 +157,196 @@ function licenseTextOf(dir: string): string {
   return parts.join("\n\n");
 }
 
+/** Node's lookup: the nearest node_modules/<name> above `from`. */
+function resolvePackage(name: string, from: string): string | null {
+  for (let dir = realpathSync(from); ; dir = dirname(dir)) {
+    const candidate = join(dir, "node_modules", name);
+    if (existsSync(join(candidate, "package.json"))) return candidate;
+    if (dir === dirname(dir)) return null;
+  }
+}
+
+/** Notice kept in licenses/packages/ for a package that provides none. */
+function vendoredTextOf(name: string, version: string): string {
+  const file = name.startsWith("@radix-ui/")
+    ? "radix-ui-primitives.txt"
+    : `${name.replace("/", "__")}@${version}.txt`;
+  const path = join(VENDORED_DIR, file);
+  return existsSync(path) ? readFileSync(path, "utf8").trim() : "";
+}
+
+/** Names of the packages pdfmake's prebuilt browser bundle contains. */
+function inlinedByPdfmake(dir: string): string[] {
+  const map = JSON.parse(
+    readFileSync(join(dir, "build/pdfmake.js.map"), "utf8"),
+  ) as { sources: string[] };
+  const names = map.sources
+    // An empty stub left by linebreak's own build, no code of that package.
+    .filter((s) => s.includes("node_modules/") && !s.endsWith("/_empty.js"))
+    .map((s) => {
+      const [first, second] = s.split("node_modules/").pop()!.split("/");
+      return first.startsWith("@") ? `${first}/${second}` : first;
+    });
+  return [...new Set(names)];
+}
+
 /**
- * Walks the production dependency graph breadth-first from the direct
- * dependencies, following each package's own declared `dependencies`.
+ * Walks the shipped dependency graph breadth-first from the direct
+ * dependencies, resolving each package from its parent so that nested versions
+ * get their own notice.
  */
 function collectNotices(): { notices: Notice[]; missing: string[] } {
   const rootManifest = readManifest(ROOT);
-  const queue = Object.keys(rootManifest?.dependencies ?? {});
-  const visited = new Set<string>(queue);
-  const notices: Notice[] = [];
+  const queue: Array<[name: string, from: string]> = [
+    ...Object.keys(rootManifest?.dependencies ?? {}).filter((n) => !NOT_SHIPPED.has(n)),
+    ...SERVICE_WORKER_ROOTS,
+  ].map((name) => [name, ROOT]);
+  // These tools inject helpers in the client. Include their full notices
+  // (Vite also includes its CommonJS helper licence), not their toolchains.
+  const helpers = new Set(["vite", "rollup", "vite-plugin-pwa"]);
+  for (const name of helpers) {
+    const from = name === "rollup" ? resolvePackage("vite", ROOT) ?? ROOT : ROOT;
+    queue.push([name, from]);
+  }
+  const notices = new Map<string, Notice>();
   const missing: string[] = [];
 
+  const add = (notice: Notice) => {
+    if (!notice.text) missing.push(`${notice.name}@${notice.version} (no licence text)`);
+    notices.set(`${notice.name}@${notice.version}`, notice);
+  };
+
   while (queue.length > 0) {
-    const name = queue.shift() as string;
-    const dir = join(MODULES_DIR, name);
-    const manifest = readManifest(dir);
-    if (!manifest) {
+    const [name, from] = queue.shift()!;
+    const dir = resolvePackage(name, from);
+    const manifest = dir ? readManifest(dir) : null;
+    if (!dir || !manifest) {
       missing.push(`${name} (not installed)`);
       continue;
     }
 
-    const text = licenseTextOf(dir);
-    if (!text) missing.push(`${name} (no licence file in package)`);
+    const version = manifest.version ?? "";
+    if (notices.has(`${name}@${version}`)) continue;
 
-    notices.push({
+    add({
       name,
-      version: manifest.version ?? "",
+      version,
       license: licenseOf(manifest),
       publisher: publisherOf(manifest),
       url: urlOf(manifest),
-      text,
+      text: licenseTextOf(dir) || vendoredTextOf(name, version),
+      remark: NOTICE_REMARKS[`${name}@${version}`],
     });
 
+    if (helpers.has(name)) continue;
     for (const dep of Object.keys(manifest.dependencies ?? {})) {
-      if (!visited.has(dep)) {
-        visited.add(dep);
-        queue.push(dep);
-      }
+      queue.push([dep, dir]);
     }
+
+    if (name !== "pdfmake") continue;
+    if (version !== PDFMAKE_VERSION) {
+      missing.push(`pdfmake@${version} (inlined notices were checked for ${PDFMAKE_VERSION})`);
+    }
+    const vendored = readdirSync(VENDORED_DIR);
+    for (const inner of inlinedByPdfmake(dir)) {
+      if (resolvePackage(inner, dir)) {
+        queue.push([inner, dir]);
+        continue;
+      }
+      // Not installed: pdfmake's own devDependencies, known only by the notice.
+      const file = vendored.find((f) => f.startsWith(`${inner}@`));
+      const innerVersion = file?.slice(inner.length + 1, -".txt".length) ?? "";
+      // core-js writes its version into the bundle, the others leave no trace.
+      const confirmed = inner === "core-js";
+      add({
+        name: inner,
+        version: confirmed ? innerVersion : "",
+        license: "see text",
+        publisher: "",
+        url: `https://www.npmjs.com/package/${inner}`,
+        text: vendoredTextOf(inner, innerVersion),
+        remark: confirmed
+          ? undefined
+          : `version inlined by pdfmake unknown; notice taken from candidate version ${innerVersion}`,
+      });
+    }
+    // Copied into pdfmake's own sources, so no node_modules path names it.
+    add({
+      name: "svg-to-pdfkit",
+      version: "b091ebd",
+      license: "MIT",
+      publisher: "",
+      url: "https://github.com/alafr/SVG-to-PDFKit",
+      text: vendoredTextOf("svg-to-pdfkit", "b091ebd"),
+    });
   }
 
-  notices.sort((a, b) => a.name.localeCompare(b.name, "en"));
+  const sorted = [...notices.values()].sort(
+    (a, b) => a.name.localeCompare(b.name, "en") || a.version.localeCompare(b.version, "en"),
+  );
   missing.sort((a, b) => a.localeCompare(b, "en"));
-  return { notices, missing };
+  return { notices: sorted, missing };
+}
+
+function section(header: string, body: string): string {
+  return `${"=".repeat(78)}\n${header}\n${"=".repeat(78)}\n\n${body}`;
 }
 
 function render(notices: Notice[]): string {
+  const label = (n: Notice) => (n.version ? `${n.name}@${n.version}` : n.name);
   const summary = notices
-    .map((n) => `  ${n.name}@${n.version}, ${n.license}`)
+    .map((n) => `  ${label(n)}, ${n.license}`)
     .join("\n");
 
   const bodies = notices.map((n) => {
     const header = [
-      `${n.name}@${n.version}`,
+      label(n),
       `Licence: ${n.license}`,
       n.publisher ? `Publisher: ${n.publisher}` : "",
       n.url ? `Source: ${n.url}` : "",
+      n.remark ? `Note: ${n.remark}` : "",
     ]
       .filter(Boolean)
       .join("\n");
 
-    const body =
-      n.text ||
-      "No licence text ships inside this package. Refer to the source " +
-        "repository above for the terms.";
+    return section(header, n.text);
+  });
 
-    return `${"=".repeat(78)}\n${header}\n${"=".repeat(78)}\n\n${body}`;
+  const own = section("Zoned", readFileSync(join(ROOT, "LICENSE"), "utf8").trim());
+  const committed = COMMITTED_NOTICES.map(([title, file, credit]) => {
+    const text = readFileSync(join(LICENSES_DIR, file), "utf8").trim();
+    return section(title, credit ? `${credit}\n\n${text}` : text);
   });
 
   return `Third-party licences bundled into the Zoned web application
 ${"=".repeat(78)}
 
-Zoned's own source code is MIT licensed, see the LICENSE file in the source
-repository at https://github.com/alarboulletmarin/zoned.
+Zoned's own source code is MIT licensed, reproduced first below. Source:
+https://github.com/alarboulletmarin/zoned.
 
-This file reproduces the licence of every third-party package Zoned depends on
-at runtime, as those licences require. It is generated by
+Then come the fonts and icons committed into the repository or shipped to the
+browser (described in THIRD-PARTY.md), and every third-party package the site
+depends on at runtime, as their licences require. This file is generated by
 scripts/generate-licenses.ts from the "dependencies" declared in package.json
-plus their transitive dependencies; "devDependencies" are excluded.
+plus their transitive dependencies, the Workbox service worker runtime and the
+packages inlined in pdfmake's browser bundle, plus the build tools whose helper
+code ends up in the output.
 
 Some listed packages are not reachable from the browser bundle, code splitting
 means a given build may not include all of them. Erring towards one notice too
 many is deliberate: a missing notice breaks a licence, a surplus one does not.
 
-Third-party material committed into the repository itself, the Material
-Symbols icon set, Lucide, and the Space Grotesk typeface, is documented
-separately in THIRD-PARTY.md, with the full texts under licenses/.
-
-Note: the Garmin FIT SDK below is proprietary, not open source. Its agreement is
-between Garmin and Zoned; it is reproduced here because Zoned redistributes the
-SDK's compiled code, and its terms forbid removing or obscuring its notices. It
-grants you no rights over that SDK.
-
 Packages (${notices.length}):
 
 ${summary}
 
-${bodies.join("\n\n")}
+${[own, ...committed, ...bodies].join("\n\n")}
 `;
 }
 
 const { notices, missing } = collectNotices();
-writeFileSync(OUTPUT_PATH, render(notices), "utf8");
-
-console.log(
-  `licenses.txt: ${notices.length} packages -> ${OUTPUT_PATH.replace(ROOT + "/", "")}`,
-);
 if (missing.length > 0) {
-  // Not fatal: a missing text does not block a deploy, but it is the one thing
-  // in here a human has to resolve by hand, so it must be visible in the log.
-  console.warn(`  ${missing.length} without a bundled licence text:`);
-  for (const entry of missing) console.warn(`    - ${entry}`);
+  throw new Error(`Incomplete redistribution notices:\n${missing.join("\n")}`);
 }
+writeFileSync(OUTPUT_PATH, render(notices), "utf8");
+console.log(`licenses.txt: ${notices.length} packages -> ${OUTPUT_PATH.replace(ROOT + "/", "")}`);

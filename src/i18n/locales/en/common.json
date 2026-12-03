@@ -526,6 +526,8 @@
     "myNumbers": "My numbers"
   },
   "topnav": {
+    "learnRead": "Read",
+    "learnMethod": "The method",
     "account": "Account",
     "libraryAll": "All sessions",
     "libraryAllDesc": "Running, cycling, swimming, strength",
@@ -1120,7 +1122,7 @@
     "tableItem": "Item",
     "tableValue": "Value",
     "rowVersion": "Version",
-    "rowLicence": "Licence",
+    "rowLicence": "Code licence",
     "rowWorkouts": "Workouts in the catalogue",
     "rowOffline": "Offline",
     "offlineInstalled": "installed",
@@ -1272,7 +1274,7 @@
     "placeholder": "Your translation",
     "hint": "Translate from the French if you can: the English is already a translation.",
     "hintList": "One item per line. Translate from the French if you can: the English is already a translation.",
-    "legal": "A GitHub issue opens, prefilled with the id, the field and your text. You need a GitHub account, not a Zoned account. MIT license, no CLA.",
+    "legal": "A GitHub issue opens, prefilled with the id, the field and your text. You need a GitHub account, not a Zoned account. You keep your copyright. Translations use the licence of the original text, CC BY 4.0 for workouts and plans. No CLA is required.",
     "send": "Open the issue on GitHub",
     "next": "Next passage",
     "thanks": "Thank you, the issue is ready on GitHub.",
