@@ -85,7 +85,7 @@
   animation-duration: var(--dur-base);
 }
 
-/* Geste : héros, semaine et étape suivent la direction demandée, à 12 px. */
+/* Geste : semaine et étape suivent la direction demandée, à 12 px. */
 html[data-move="next"] { --move-out: -12px; --move-in: 12px; }
 html[data-move="prev"] { --move-out: 12px; --move-in: -12px; }
 
@@ -97,7 +97,6 @@ html[data-move="prev"] { --move-out: 12px; --move-in: -12px; }
 
 html[data-move]::view-transition-old(root),
 html[data-move]::view-transition-new(root),
-html[data-move]::view-transition-group(zn-cockpit-hero),
 html[data-move]::view-transition-group(zn-plan-week) {
   animation: none;
 }
@@ -133,13 +132,11 @@ html[data-move]::view-transition-new(zn-plan-topbar) {
   mix-blend-mode: normal;
 }
 
-html[data-move]::view-transition-old(zn-cockpit-hero),
 html[data-move]::view-transition-old(zn-plan-week) {
   opacity: 0;
   animation: zn-direction-out var(--dur-fast) var(--ease-out) backwards;
 }
 
-html[data-move]::view-transition-new(zn-cockpit-hero),
 html[data-move]::view-transition-new(zn-plan-week) {
   animation: zn-direction-in var(--dur-base) var(--ease-out) var(--dur-fast) backwards;
 }

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed
