@@ -526,6 +526,8 @@
     "myNumbers": "I miei numeri"
   },
   "topnav": {
+    "learnRead": "Leggere",
+    "learnMethod": "Il metodo",
     "account": "Account",
     "libraryAll": "Tutte le sedute",
     "libraryAllDesc": "Corsa, ciclismo, nuoto, potenziamento",

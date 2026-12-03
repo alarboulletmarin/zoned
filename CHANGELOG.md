@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Desktop navigation restores Learn and adds the race-day simulator to My plan, respecting hidden modules.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

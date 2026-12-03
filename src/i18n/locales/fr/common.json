@@ -526,6 +526,8 @@
     "myNumbers": "Mes chiffres"
   },
   "topnav": {
+    "learnRead": "Lire",
+    "learnMethod": "La méthode",
     "account": "Compte",
     "libraryAll": "Toutes les séances",
     "libraryAllDesc": "Course, vélo, natation, renforcement",
