@@ -22,8 +22,9 @@ const registry = { ...LANGUAGES, it: italian, de: { ...italian, suffix: "De" } }
 /** Install a throwaway registered language without adding catalogue content. */
 function withItalian(run: () => void) {
   const mutable = LANGUAGES as unknown as Record<string, LanguageRegistry[string]>;
+  const real = mutable.it;
   mutable.it = italian;
-  try { run(); } finally { delete mutable.it; }
+  try { run(); } finally { mutable.it = real; }
 }
 
 describe("additional registered languages", () => {

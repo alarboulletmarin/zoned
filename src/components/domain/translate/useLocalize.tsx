@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { isOptional } from "@/i18n/languages";
 import { locateText } from "@/i18n/overlay";
-import { pickFieldFrom, pickLocaleFrom, useLanguage } from "@/lib/i18n-utils";
+import { fallbackLangOf, pickFieldFrom, pickLocaleFrom, useLanguage } from "@/lib/i18n-utils";
 import { fallbackStore, type CatalogueText } from "./store";
 
 type Options = {
@@ -109,9 +109,5 @@ export function useLocalize() {
  *  so a screen reader switches voice, and leave translating to the detail page. */
 export function useFallbackLang() {
   const lang = useLanguage();
-  return useCallback((obj: object | null | undefined, field: string): string | undefined => {
-    if (!isOptional(lang)) return undefined;
-    const { from } = pickFieldFrom(obj, field, lang);
-    return from && from !== lang ? from : undefined;
-  }, [lang]);
+  return useCallback((obj: object | null | undefined, field: string) => fallbackLangOf(obj, field, lang), [lang]);
 }

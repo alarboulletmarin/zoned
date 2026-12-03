@@ -57,7 +57,7 @@
  "calc-table-allures": {
   "$src": "e75c8d87",
   "subtitle": "Tutti i ritmi da 3:00 a 10:00/km con i tempi stimati",
-  "title": "Tabella di riferimento"
+  "title": "Tabella Ritmi"
  },
  "calc-tapis": {
   "$src": "b6d5e8c4",
@@ -67,12 +67,12 @@
  "calc-splits": {
   "$src": "515a5def",
   "subtitle": "Pianifica i tuoi passaggi per rispettare il tempo obiettivo",
-  "title": "Intertempi"
+  "title": "Passaggi"
  },
  "calc-race-simulator": {
   "$src": "759bb4b6",
   "subtitle": "Piano completo per il giorno di gara: orari, ritmi, nutrizione, preparazione mentale",
-  "title": "Giorno di gara"
+  "title": "Giorno gara"
  },
  "guide-nutrition": {
   "$src": "48849945",
@@ -142,7 +142,7 @@
  "about": {
   "$src": "4bad3b97",
   "subtitle": "Scopri di più su Zoned",
-  "title": "Informazioni"
+  "title": "Info"
  },
  "agents": {
   "$src": "f5365775",
@@ -157,7 +157,7 @@
  "library-draw": {
   "$src": "fd19c9ab",
   "subtitle": "Il caso sceglie per te",
-  "title": "Estrai una seduta per me"
+  "title": "Estrai una seduta"
  },
  "weeks": {
   "$src": "c11238e3",
@@ -172,7 +172,7 @@
  "weeks-prebuilt": {
   "$src": "a19aefa5",
   "subtitle": "Dieci settimane già scritte",
-  "title": "Settimane pronte all'uso"
+  "title": "Settimane pronte"
  },
  "workout-builder": {
   "$src": "0772bca0",
@@ -182,7 +182,7 @@
  "learn": {
   "$src": "7b9e8ad9",
   "subtitle": "Gli articoli di approfondimento",
-  "title": "Capire"
+  "title": "Impara"
  },
  "glossary": {
   "$src": "d74ec03e",

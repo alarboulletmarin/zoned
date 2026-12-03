@@ -1,7 +1,7 @@
 /** Localized catalogue fields, with nullish fallback (empty strings are intentional). */
 import i18n from "@/i18n";
 import { useTranslation } from "react-i18next";
-import { LANGUAGES, fallbackChain, parseLanguage, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
+import { LANGUAGES, fallbackChain, isOptional, parseLanguage, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
 
 export function getLanguage(): SupportedLanguage {
   return parseLanguage(i18n.language);
@@ -48,6 +48,14 @@ export function pickFieldFrom(
   }
   const value = record[`${field}Fr`];
   return { value, from: value == null ? undefined : "fr" };
+}
+
+/** The language a text fell back to in an optional language, for a `lang`
+ *  attribute: undefined in French, English, or when the text is translated. */
+export function fallbackLangOf(obj: object | null | undefined, field: string, lang: string): string | undefined {
+  if (!isOptional(lang)) return undefined;
+  const { from } = pickFieldFrom(obj, field, lang);
+  return from && from !== lang ? from : undefined;
 }
 
 /** The registry parameter lets callers exercise optional language data independently. */
