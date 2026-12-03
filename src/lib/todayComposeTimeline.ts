@@ -8,75 +8,51 @@ interface TimelineEntry {
   monday?: Date;
 }
 
-// Calendar days, so a change of UTC offset never stretches a week on the chart.
+// Count calendar days rather than elapsed hours across daylight saving changes.
 const day = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
 const addDays = (date: Date, count: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
 
-/** End dates are exclusive, including overlaps and calendar weeks. */
-export function buildComposeTimeline(entries: readonly TimelineEntry[], today: Date) {
-  const start = mondayOf(today);
-  const dated = entries.map(entry => {
-    const from = entry.monday ? mondayOf(entry.monday) : getPlanMonday(entry.plan);
-    return { ...entry, start: from, end: addDays(from, entry.plan.totalWeeks * 7) };
-  });
-  const end = new Date(Math.max(addDays(start, 7).getTime(), ...dated.map(entry => entry.end.getTime())));
-  const totalDays = day(end) - day(start);
-  const position = (date: Date) => Math.max(0, Math.min(100, (day(date) - day(start)) / totalDays * 100));
-  const range = (from: Date, to: Date) => ({ left: position(from), width: position(to) - position(from) });
-  const intervals = dated.map(entry => ({ ...entry, ...range(entry.start, entry.end) }));
-  // Merge followed spans before finding holes; a trailing empty tail is not a gap.
-  const followed = intervals.filter(entry => entry.followed && entry.width > 0)
-    .sort((a, b) => a.start.getTime() - b.start.getTime());
-  const gaps: { start: Date; end: Date; left: number; width: number }[] = [];
-  let coveredUntil = followed[0]?.end;
-  for (const entry of followed.slice(1)) {
-    if (coveredUntil && coveredUntil < entry.start) {
-      gaps.push({ start: coveredUntil, end: entry.start, ...range(coveredUntil, entry.start) });
-    }
-    if (!coveredUntil || entry.end > coveredUntil) coveredUntil = entry.end;
-  }
-  // Keep the individual intervals for list metadata and group only the figure.
-  const tracks: (typeof intervals[number] & { count: number })[] = [];
-  for (const entry of intervals) {
-    const existing = tracks.find(track => track.plan.name === entry.plan.name
-      && track.plan.nameEn === entry.plan.nameEn && track.followed === entry.followed);
-    if (existing && !entry.plan.config.isSingleWeek) {
-      existing.count++;
-      existing.start = new Date(Math.min(existing.start.getTime(), entry.start.getTime()));
-      existing.end = new Date(Math.max(existing.end.getTime(), entry.end.getTime()));
-      Object.assign(existing, range(existing.start, existing.end));
-    } else tracks.push({ ...entry, count: 1 });
-  }
-  const months = [{ date: start, left: 0 }];
-  for (let date = new Date(start.getFullYear(), start.getMonth() + 1, 1); date < end; date = new Date(date.getFullYear(), date.getMonth() + 1, 1)) {
-    months.push({ date, left: position(date) });
-  }
-  const followedPlans = dated.filter(entry => entry.followed && !entry.plan.config.isSingleWeek);
-  const overlaps = [];
-  for (let i = 0; i < followedPlans.length; i++) {
-    for (let j = i + 1; j < followedPlans.length; j++) {
-      const a = followedPlans[i];
-      const b = followedPlans[j];
-      const from = new Date(Math.max(a.start.getTime(), b.start.getTime()));
-      const to = new Date(Math.min(a.end.getTime(), b.end.getTime()));
-      if (from < to) overlaps.push({ a: a.plan, b: b.plan, start: from, end: to });
-    }
-  }
-  return { start, end, intervals, tracks, gaps, months, todayLeft: position(today), overlaps };
+type Interval = TimelineEntry & { start: Date; end: Date };
+
+/** Exclusive end dates: adjacent sources never overlap. */
+export function overlapWeeks(a: Interval, b: Interval): number {
+  return Math.max(0, (Math.min(day(a.end), day(b.end)) - Math.max(day(a.start), day(b.start))) / 7);
 }
 
-/** A short mono month fits in 40px, with 8px before the next label. */
-export function visibleTimelineMonths(months: readonly { date: Date; left: number }[], width: number) {
-  if (width <= 0) return [];
-  const candidates = months.length > 1 && months[1].left / 100 * width < 48
-    ? months.slice(1) : months;
-  const labels: { date: Date; left: number }[] = [];
-  let previous = -48;
-  for (const month of candidates) {
-    const left = Math.max(0, Math.min(month.left / 100 * width, width - 40));
-    if (left - previous < 48) continue;
-    labels.push({ date: month.date, left: left / width * 100 });
-    previous = left;
+/** Homonyms share a row only when their race and follow state also match. */
+function sameSource(a: Interval, b: Interval) {
+  return !a.plan.config.isSingleWeek && !b.plan.config.isSingleWeek
+    && a.followed === b.followed && a.plan.name === b.plan.name
+    && a.plan.config.raceDate === b.plan.config.raceDate
+    && a.plan.config.raceName === b.plan.config.raceName
+    && a.plan.config.raceDistance === b.plan.config.raceDistance;
+}
+
+export function buildComposeTimeline(entries: readonly TimelineEntry[], today: Date) {
+  const start = mondayOf(today);
+  const intervals = entries.map(entry => {
+    const from = entry.monday ? mondayOf(entry.monday) : getPlanMonday(entry.plan);
+    return { ...entry, start: from, end: addDays(from, (entry.plan.config.isSingleWeek ? 1 : entry.plan.totalWeeks) * 7) };
+  });
+  const lastDay = Math.max(day(start), ...intervals.map(entry => day(entry.end)));
+  const count = Math.max(6, Math.min(12, Math.ceil((lastDay - day(start)) / 7)));
+  const followed = intervals.filter(entry => entry.followed);
+  const columns = Array.from({ length: count }, (_, index) => {
+    const monday = addDays(start, index * 7);
+    return { monday, sources: followed.filter(entry => entry.start <= monday && entry.end > monday) };
+  });
+  const followedEnd = followed.length ? addDays(new Date(Math.max(...followed.map(entry => entry.end.getTime()))), -1) : null;
+  // Include cumulative weeks beyond the visible twelve-column window too.
+  const cumulativeWeeks = [];
+  for (let monday = start; followedEnd && monday <= followedEnd; monday = addDays(monday, 7)) {
+    const sources = followed.filter(entry => entry.start <= monday && entry.end > monday);
+    if (sources.length > 1) cumulativeWeeks.push({ monday, sources });
   }
-  return labels;
+  const available: (Interval & { count: number })[] = [];
+  for (const entry of intervals.filter(entry => !entry.followed)) {
+    const existing = available.find(row => sameSource(row, entry));
+    if (existing) existing.count++;
+    else available.push({ ...entry, count: 1 });
+  }
+  return { start, columns, intervals, followedEnd, cumulativeWeeks, available };
 }
