@@ -8,13 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Italian, from the translations of Gabriele Stenico (#202): the interface, the sessions, plans, glossary and articles. The language menu and Settings show its measured coverage.
 - Contribute: a Translation mode showing where each language stands, area by area, what is missing, and how to help.
 - Settings: a link to help translate Zoned.
-- Contribute, Translation: the Italian translator is credited.
+- Contribute, Translation: the Italian translator is credited, and the native review Italian still needs is listed.
 - In a partly translated language, every catalogue text shown in English carries a Translate button that prepares a GitHub issue with the French original.
 
 ### Fixed
 
+- In Italian, the generated plan notes and week names, the plan PDF and calendar export, the share cards, the race simulator and its PDF, the command palette, the date field and the plan import messages no longer show French or English.
 - Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
 - An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.
 - On desktop, the calculator pages are centred in the page instead of pinned to its left edge.
