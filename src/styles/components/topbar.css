@@ -365,9 +365,9 @@ html {
   color: var(--text-faint);
 }
 
-/* Below 1280 the five doors and a written-out search no longer share the bar,
+/* Below 1440 the doors, Learn and a written-out search no longer share the bar,
    so the search falls back to its glyph. The button keeps its aria-label. */
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   .zn-topbar__search-text,
   .zn-topbar__search-hint {
     display: none;
@@ -504,5 +504,93 @@ html {
 @media (min-width: 1024px) {
   .zn-menu-trigger {
     display: none;
+  }
+}
+
+/* Desktop tools keep the same CSS placement before and after hydration. */
+.zn-topbar__learn-icon,
+.zn-topbar__account-theme {
+  display: none;
+}
+
+.zn-topbar__learn-text {
+  border-inline-start: var(--bw-rule) solid var(--line-divider);
+  padding-inline-start: var(--sp-4);
+  margin-inline-start: var(--sp-2);
+}
+
+.zn-topbar__learn-trigger {
+  color: var(--ink-2);
+}
+
+.zn-topbar__learn-trigger[data-active="true"] {
+  background: var(--ink-1);
+  color: var(--ink-on-dark);
+}
+
+.zn-topbar__learn-menu {
+  inline-size: min(560px, calc(100vw - 32px));
+}
+
+.zn-topbar__learn-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.zn-topbar__learn-group + .zn-topbar__learn-group,
+.zn-topbar__panel-separated {
+  border-block-start: var(--bw-rule) solid var(--line-divider);
+  margin-block-start: var(--sp-3);
+  padding-block-start: var(--sp-3);
+}
+
+.zn-topbar__learn-heading {
+  grid-column: 1 / -1;
+}
+
+.zn-topbar__learn-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: normal;
+}
+
+.zn-topbar__learn-link[aria-current="page"] {
+  background: var(--ink-1);
+  color: var(--ink-on-dark);
+}
+
+.zn-topbar__learn-link[aria-current="page"] .zn-topbar__panel-desc,
+.zn-topbar__learn-link[data-highlighted] .zn-topbar__panel-desc {
+  color: inherit;
+}
+
+@media (min-width: 1024px) {
+  .zn-topbar {
+    gap: 16px;
+  }
+
+  .zn-topbar__nav,
+  .zn-topbar__tools {
+    flex: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zn-topbar__learn-text,
+  .zn-topbar__theme {
+    display: none;
+  }
+
+  .zn-topbar__learn-icon,
+  .zn-topbar__account-theme {
+    display: flex;
+  }
+
+  /* Measured at 1024 in French: at 16px the tools ran 15px into the right
+     padding. */
+  .zn-topbar__door {
+    padding-inline: 14px;
   }
 }

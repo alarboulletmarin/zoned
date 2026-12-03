@@ -65,6 +65,12 @@ function startTransition(run: () => void, options: { direction?: Direction; key?
   return transition;
 }
 
+/** Sens du parcours entre deux positions (rang, date ISO) ; null si rien ne bouge. */
+export function moveBetween<T extends string | number>(from: T, to: T): Direction | null {
+  if (from === to) return null;
+  return to > from ? "next" : "prev";
+}
+
 /** Geste : les changements locaux suivent le parcours, jamais le montage. */
 export function withDirectionalTransition(direction: Direction, update: () => void) {
   return startTransition(update, { direction });

@@ -8,6 +8,9 @@ import {
   EXTRA_MAX,
   dayBarBlocks,
   dayStatus,
+  shownStatus,
+  weekTotal,
+  type MonthCell,
   extraBlockHeight,
   sessionKind,
   focusDayDate,
@@ -1045,5 +1048,48 @@ describe("le mois : les bornes du plan", () => {
     expect(clampMonth({ year: 2026, month: 5 }, bounds)).toEqual(bounds.min);
     expect(clampMonth({ year: 2027, month: 0 }, bounds)).toEqual(bounds.max);
     expect(clampMonth({ year: 2026, month: 9 }, bounds)).toEqual({ year: 2026, month: 9 });
+  });
+});
+
+describe("shownStatus, à clôturer", () => {
+  const today = "2026-12-03";
+  const at = (status?: PlanSession["status"]) => [{ status } as PlanSession];
+  const shown = (sessions: PlanSession[], date: string) => shownStatus(dayStatus(sessions), date, today);
+
+  test("hier prévue, ou sans statut : à clôturer", () => {
+    expect(shown(at("planned"), "2026-12-02")).toBe("toclose");
+    expect(shown(at(undefined), "2026-12-02")).toBe("toclose");
+  });
+  test("aujourd'hui et demain restent prévues", () => {
+    expect(shown(at("planned"), today)).toBe("planned");
+    expect(shown(at(), "2026-12-04")).toBe("planned");
+  });
+  test("hier résolue ou repos : inchangé", () => {
+    expect(shown(at("completed"), "2026-12-02")).toBe("completed");
+    expect(shown(at("skipped"), "2026-12-02")).toBe("skipped");
+    expect(shown([], "2026-12-02")).toBe("rest");
+  });
+  test("une faite et une ouverte hier : à clôturer", () => {
+    expect(shown([...at("completed"), ...at("planned")], "2026-12-02")).toBe("toclose");
+  });
+});
+
+describe("weekTotal, la colonne du mois", () => {
+  const cell = (date: string, statuses: PlanSession["status"][], extra: Partial<MonthCell> = {}) =>
+    ({ date, inMonth: true, inPlan: true, sessions: statuses.map((status) => ({ status })), ...extra }) as MonthCell;
+
+  test("prévues, faites et modifiées, sur les seuls jours du mois", () => {
+    const row = [
+      cell("2026-11-30", ["completed"], { inMonth: false }),
+      cell("2026-12-01", ["completed", "modified"]),
+      cell("2026-12-06", ["skipped", "planned"]),
+    ];
+    expect(weekTotal(row, "2026-12-07")).toEqual({ planned: 4, done: 2, past: true });
+    // Le dimanche même, la semaine n'est pas passée.
+    expect(weekTotal(row, "2026-12-06")?.past).toBe(false);
+  });
+  test("hors du plan : rien ; dans le plan sans séance : zéro", () => {
+    expect(weekTotal([cell("2026-12-01", [], { inPlan: false })], "2026-12-03")).toBeNull();
+    expect(weekTotal([cell("2026-12-01", [])], "2026-12-03")?.planned).toBe(0);
   });
 });

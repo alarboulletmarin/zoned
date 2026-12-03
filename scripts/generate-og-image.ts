@@ -90,8 +90,6 @@ export type Card = {
   stats: [Stat, Stat, Stat];
 };
 
-const FOOTER = "open source &middot; MIT";
-
 export function buildCards(stats: ReturnType<typeof readSiteStats>): Card[] {
   const { workouts, plans, calculators } = stats;
 
@@ -198,7 +196,7 @@ export function buildHtml(
     S2_LABEL: card.stats[1].label,
     S3_VALUE: card.stats[2].value,
     S3_LABEL: card.stats[2].label,
-    FOOTER,
+    FOOTER: variant === "workout" ? "Workout under CC BY 4.0" : "Code MIT, content CC BY 4.0",
     DUO: readFileSync(DUO_PATH, "utf-8"),
   };
 

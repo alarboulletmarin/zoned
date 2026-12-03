@@ -26,7 +26,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
-import { FOOTER_GROUPS, GITHUB_URL } from "./navigation";
+import { FOOTER_GROUPS, FOOTER_LEGAL_LINK, GITHUB_URL } from "./navigation";
 
 // Package version is injected at build time by Vite via __APP_VERSION__.
 // Falls back to "dev" when the constant is missing (eg. unit tests).
@@ -59,16 +59,9 @@ export function Footer() {
           {t("homepage:home.footer.license", { year })}
         </span>
 
-        {/* Static file emitted by scripts/generate-licenses.ts, not a route:
-            plain <a>, so it escapes the SPA instead of hitting the router. */}
-        <a
-          className="zn-footer__item"
-          href="/licenses.txt"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t("homepage:home.footer.licenses")}
-        </a>
+        <Link className="zn-footer__item" to={localeTo(FOOTER_LEGAL_LINK.to, lang)}>
+          {t(FOOTER_LEGAL_LINK.labelKey)}
+        </Link>
 
         <a
           className="zn-footer__item"

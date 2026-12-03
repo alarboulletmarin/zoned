@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { markViewReady, startNavTransition, withDirectionalTransition } from "./directionalTransition";
+import { markViewReady, moveBetween, startNavTransition, withDirectionalTransition } from "./directionalTransition";
 import { sharedTransitionName } from "./sharedTransition";
 
 const originalDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
@@ -171,5 +171,20 @@ describe("transitions de navigation", () => {
     expect(new Set(names).size).toBe(ids.length);
     for (const name of names) expect(name).toMatch(/^[a-zA-Z0-9-]+$/);
     expect(sharedTransitionName("wk", "a", "title")).not.toBe(sharedTransitionName("wk", "a", "profile"));
+  });
+});
+
+describe("moveBetween", () => {
+  test("le sens suit le parcours, entre rangs comme entre dates", () => {
+    expect(moveBetween(0, 1)).toBe("next");
+    expect(moveBetween(1, 0)).toBe("prev");
+    // Revenir à aujourd'hui depuis six jours plus loin, par-dessus un mois et une année.
+    expect(moveBetween("2027-01-04", "2026-12-29")).toBe("prev");
+    expect(moveBetween("2026-12-29", "2027-01-04")).toBe("next");
+  });
+
+  test("choisir ce qui l'est déjà ne bouge rien", () => {
+    expect(moveBetween(2, 2)).toBeNull();
+    expect(moveBetween("2026-12-09", "2026-12-09")).toBeNull();
   });
 });
