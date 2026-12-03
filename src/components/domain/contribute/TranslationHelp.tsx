@@ -49,7 +49,8 @@ export function TranslationHelp() {
         </ul>
       </section>
 
-      {optional.map(({ code, label, coverage }) => coverage && (
+      {/* A complete language has nothing left to list area by area. */}
+      {optional.map(({ code, label, coverage }) => coverage && COVERAGE_AREAS.some((area) => coverage[area] < 100) && (
         <section key={code} className="zn-contrib-tr__block" aria-labelledby={`tr-areas-${code}`}>
           <h2 id={`tr-areas-${code}`} className="zn-title" data-level="3">
             {t("translation.areasTitle", { language: label })}
