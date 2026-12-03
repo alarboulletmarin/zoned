@@ -16,17 +16,14 @@
     },
     "inPlan": "Plan",
     "inWeek": "Ma semaine",
-    "position": "semaine {{n}} / {{total}}",
-    "positionOpen": "semaine {{n}}",
-    "countdown": "J-{{days}}",
     "openPlan": "Ouvrir mon plan",
     "openWeek": "Ouvrir ma semaine",
     "openDetail": "Voir le détail",
     "next": "Prochaine séance : {{day}}, {{duration}}",
-    "rank": "séance {{n}} / {{total}}",
     "reclose": "Modifier la clôture",
     "alsoLabel": "Aussi",
-    "free": "séance libre",
+    "free": "Séance libre",
+    "freeFor": "Séance libre de {{duration}}",
     "close": "Clôturer",
     "noContent": "Sans contenu prévu.",
     "choose": {
@@ -56,7 +53,7 @@
     "restLine": "Rien de prévu ce jour-là.",
     "weeks_one": "{{count}} semaine",
     "weeks_other": "{{count}} semaines",
-    "race": "Course {{date}} · J-{{days}}",
+    "race": "Course le {{date}}, dans {{days}} jours",
     "before": "Courir avant ?"
   },
   "empty": {
@@ -88,9 +85,9 @@
   "rail": {
     "label": "Séances du jour",
     "words": "une,deux,trois,quatre,cinq,six",
-    "count_one": "{{n}} séance · {{duration}}",
-    "count_other": "{{n}} séances · {{duration}}",
-    "closed": "Journée bouclée · {{duration}}",
+    "count_one": "{{n}} séance de {{duration}}",
+    "count_other": "{{n}} séances pour {{duration}}",
+    "closed": "Journée bouclée en {{duration}}",
     "tab": "Séance {{n}} sur {{total}}, {{name}}, {{duration}}",
     "state": {
       "completed": "faite",
@@ -126,8 +123,8 @@
   "month": {
     "previous": "Mois précédent",
     "next": "Mois suivant",
-    "sessions_one": "une séance prévue · {{minutes}}",
-    "sessions_other": "{{count}} séances prévues · {{minutes}}",
+    "sessions_one": "une séance prévue de {{minutes}}",
+    "sessions_other": "{{count}} séances prévues pour {{minutes}}",
     "empty": "rien de prévu",
     "review": "Bilan de {{month}}",
     "reviewToDate": "Bilan au {{date}}",
@@ -222,12 +219,12 @@
   },
   "rings": {
     "label": "Anneaux de la semaine",
-    "week": "Semaine {{n}} · {{dates}}",
-    "day": "{{day}} · J{{n}}/7",
-    "strip": "Ta semaine · J{{n}}/7",
+    "week": "Semaine {{n}}, {{dates}}",
+    "day": "{{day}}, jour {{n}} sur 7",
+    "strip": "Ta semaine, jour {{n}} sur 7",
     "details": "Détails",
     "fold": "Replier",
-    "reference": "Sans plan · repère = ta moyenne sur 4 semaines",
+    "reference": "Sans plan, le repère est ta moyenne sur 4 semaines",
     "metric": {
       "label": "Mesure affichée",
       "time": "Temps",
@@ -269,9 +266,9 @@
       "strengthAvg_other": "Renfo : {{done}} séances, moyenne {{count}}"
     },
     "total": "Total semaine",
-    "load": "Charge · TSS",
+    "load": "Charge (TSS)",
     "offPlan": {
-      "title": "Hors plan · hors anneaux",
+      "title": "Hors plan, hors des anneaux",
       "count_one": "{{count}} activité",
       "count_other": "{{count}} activités",
       "load": "+{{load}} TSS"
@@ -282,8 +279,11 @@
   },
   "following": {
     "change": "Modifier ce que je suis",
-    "thisWeek": "cette semaine · {{dates}}",
-    "starts": "commence {{date}} · {{weeks}} sem.",
-    "gap": "{{dates}} · rien de prévu"
+    "thisWeek": "Cette semaine, du {{from}} au {{to}}",
+    "plan": "Semaine {{n}} sur {{total}}",
+    "planRace": "Semaine {{n}} sur {{total}}, course le {{date}}",
+    "starts": "Commence {{date}}, sur {{weeks}} semaines",
+    "gapUntil": "Rien de prévu jusqu'au {{to}}",
+    "gap": "Rien de prévu du {{from}} au {{to}}"
   }
 }

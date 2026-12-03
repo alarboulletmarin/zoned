@@ -939,12 +939,28 @@
   padding-inline: var(--sp-4);
 }
 
+/* Le jour à gauche, la source à droite : la source cède sa place. */
 .zn-cockpit__session-label {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
   white-space: nowrap;
   max-inline-size: 100%;
+}
+
+.zn-cockpit__session-label > :first-child { flex: none; }
+
+.zn-cockpit__session-source {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Des mesures côte à côte, séparées par l'écart et non par un point. */
+.zn-facts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.75em;
 }
 
 .zn-cockpit__free {
@@ -1500,6 +1516,9 @@
 }
 
 .zn-tup__size {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75em;
   font: var(--fw-regular) var(--fs-body-sm) / 1.35 var(--font-text);
   color: var(--text-muted);
 }

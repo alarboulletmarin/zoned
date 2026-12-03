@@ -227,9 +227,7 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
     km > 0
       ? t("today:facts.distance", { km: Math.round(convertDistance(km, unit)), unit: getDistanceUnit(unit) })
       : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter(Boolean);
   const blocks = useMemo(
     () => (workout && !isStrengthWorkout(workout) ? toZoneBarBlocks(planSessionWorkout(workout, session)) : []),
     [workout, session],
@@ -247,7 +245,13 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
           name
         )}
       </p>
-      {size && <p className="zn-tup__size">{size}</p>}
+      {size.length > 0 && (
+        <p className="zn-tup__size">
+          {size.map((part) => (
+            <span key={part}>{part}</span>
+          ))}
+        </p>
+      )}
       {/* La place du profil est tenue dès le premier rendu, sauf pour ce qui n'en a pas. */}
       {linked && session.sessionType !== "strength" && (
         <div className="zn-tup__profile">{blocks.length > 0 && <ZoneBar blocks={blocks} decorative />}</div>

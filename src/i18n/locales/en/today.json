@@ -16,17 +16,14 @@
     },
     "inPlan": "Plan",
     "inWeek": "My week",
-    "position": "week {{n}} / {{total}}",
-    "positionOpen": "week {{n}}",
-    "countdown": "D-{{days}}",
     "openPlan": "Open my plan",
     "openWeek": "Open my week",
     "openDetail": "See the details",
     "next": "Next session: {{day}}, {{duration}}",
-    "rank": "session {{n}} / {{total}}",
     "reclose": "Change the outcome",
     "alsoLabel": "Also",
-    "free": "free session",
+    "free": "Free session",
+    "freeFor": "Free session, {{duration}}",
     "close": "Close",
     "noContent": "No planned content.",
     "choose": {
@@ -56,7 +53,7 @@
     "restLine": "Nothing planned that day.",
     "weeks_one": "{{count}} week",
     "weeks_other": "{{count}} weeks",
-    "race": "Race {{date}} · D-{{days}}",
+    "race": "Race on {{date}}, in {{days}} days",
     "before": "Run before then?"
   },
   "empty": {
@@ -88,9 +85,9 @@
   "rail": {
     "label": "Today's sessions",
     "words": "one,two,three,four,five,six",
-    "count_one": "{{n}} session · {{duration}}",
-    "count_other": "{{n}} sessions · {{duration}}",
-    "closed": "Day wrapped · {{duration}}",
+    "count_one": "{{n}} session of {{duration}}",
+    "count_other": "{{n}} sessions totalling {{duration}}",
+    "closed": "Day wrapped in {{duration}}",
     "tab": "Session {{n}} of {{total}}, {{name}}, {{duration}}",
     "state": {
       "completed": "done",
@@ -126,8 +123,8 @@
   "month": {
     "previous": "Previous month",
     "next": "Next month",
-    "sessions_one": "one session planned · {{minutes}}",
-    "sessions_other": "{{count}} sessions planned · {{minutes}}",
+    "sessions_one": "one session planned, {{minutes}}",
+    "sessions_other": "{{count}} sessions planned, {{minutes}} in all",
     "empty": "nothing planned",
     "review": "{{month}} review",
     "reviewToDate": "Review to {{date}}",
@@ -222,12 +219,12 @@
   },
   "rings": {
     "label": "Week rings",
-    "week": "Week {{n}} · {{dates}}",
-    "day": "{{day}} · D{{n}}/7",
-    "strip": "Your week · D{{n}}/7",
+    "week": "Week {{n}}, {{dates}}",
+    "day": "{{day}}, day {{n}} of 7",
+    "strip": "Your week, day {{n}} of 7",
     "details": "Details",
     "fold": "Fold",
-    "reference": "No plan · reference = your 4-week average",
+    "reference": "No plan, so the reference is your 4-week average",
     "metric": {
       "label": "Measure shown",
       "time": "Time",
@@ -269,9 +266,9 @@
       "strengthAvg_other": "Strength: {{done}} sessions, average {{count}}"
     },
     "total": "Week total",
-    "load": "Load · TSS",
+    "load": "Load (TSS)",
     "offPlan": {
-      "title": "Off plan · not in the rings",
+      "title": "Off plan, not in the rings",
       "count_one": "{{count}} activity",
       "count_other": "{{count}} activities",
       "load": "+{{load}} TSS"
@@ -282,8 +279,11 @@
   },
   "following": {
     "change": "Change what I follow",
-    "thisWeek": "this week · {{dates}}",
-    "starts": "starts {{date}} · {{weeks}} wk.",
-    "gap": "{{dates}} · nothing planned"
+    "thisWeek": "This week, {{from}} to {{to}}",
+    "plan": "Week {{n}} of {{total}}",
+    "planRace": "Week {{n}} of {{total}}, race on {{date}}",
+    "starts": "Starts {{date}}, runs {{weeks}} weeks",
+    "gapUntil": "Nothing planned until {{to}}",
+    "gap": "Nothing planned from {{from}} to {{to}}"
   }
 }

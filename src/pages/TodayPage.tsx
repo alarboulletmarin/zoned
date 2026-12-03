@@ -513,11 +513,10 @@ export function TodayPage() {
       const sources = conflict.planIds
         .map((id) => focus.sources.find((s) => s.plan.id === id))
         .filter((s): s is NonNullable<typeof s> => s != null)
-        .map((s) => sourceName(s, getLanguage()))
-        .join(" · ");
+        .map((s) => sourceName(s, getLanguage()));
       return t("today:conflicts.line", {
         day: day.charAt(0).toUpperCase() + day.slice(1),
-        sources,
+        sources: new Intl.ListFormat(getDateLocale(), { type: "conjunction" }).format(sources),
       });
     });
   }, [focus, lang, t]);
@@ -901,8 +900,6 @@ export function TodayPage() {
                 sessionRef={ref}
                 sourceLabel={source ? sourceName(source, lang) : ""}
                 dayLabel={dateFromIso(iso).toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "short" })}
-                rank={shownRank}
-                count={sessions.length}
                 isActive={active}
                 isToday={isToday}
                 weekNumber={ref?.weekNumber ?? selected.weekNumber}
@@ -990,7 +987,6 @@ export function TodayPage() {
               return result;
             };
             const shortDate = (date: Date) => date.toLocaleDateString(getDateLocale(), { day: "numeric", month: "short" });
-            const range = (from: Date, to: Date) => `${shortDate(from)} - ${shortDate(to)}`;
             const currentMonday = dateFromIso(calendarWeekRange(now).from);
             let coveredUntil = currentMonday;
             const sources = [
@@ -1000,25 +996,24 @@ export function TodayPage() {
             return sources.map((source) => {
               const position = sourcePosition(source, now);
               const end = shiftDays(source.monday, source.plan.totalWeeks * 7);
-              const gap = !position && source.monday > coveredUntil ? range(coveredUntil, shiftDays(source.monday, -1)) : null;
+              const gap = !position && source.monday > coveredUntil ? { from: shortDate(coveredUntil), to: shortDate(shiftDays(source.monday, -1)), past: coveredUntil <= now } : null;
               if (end > coveredUntil) coveredUntil = end;
               const race = source.plan.config.raceDate ? dateFromIso(source.plan.config.raceDate.split("T")[0]) : shiftDays(end, -1);
-              const days = Math.round((race.getTime() - dateFromIso(todayIso).getTime()) / 86400000);
               const meta = position
                 ? source.isWeek
-                  ? t("today:following.thisWeek", { dates: range(source.monday, shiftDays(source.monday, 6)) })
-                  : [
-                      t("today:resume.position", { n: position.weekNumber, total: source.plan.totalWeeks }),
-                      days >= 0 ? t("today:resume.countdown", { days }) : null,
-                      source.plan.config.raceDate ? t("today:compose.raceOn", { date: shortDate(race) }) : null,
-                    ].filter(Boolean).join(" · ")
+                  ? t("today:following.thisWeek", { from: shortDate(source.monday), to: shortDate(shiftDays(source.monday, 6)) })
+                  : t(source.plan.config.raceDate ? "today:following.planRace" : "today:following.plan", {
+                      n: position.weekNumber,
+                      total: source.plan.totalWeeks,
+                      date: shortDate(race),
+                    })
                 : t("today:following.starts", {
                     date: source.monday.toLocaleDateString(getDateLocale(), { weekday: "short", day: "numeric", month: "short" }),
                     weeks: source.plan.totalWeeks,
                   });
               return (
                 <div key={source.plan.id} className="zn-cockpit__following-entry">
-                  {gap && <p className="zn-cockpit__following-gap">{t("today:following.gap", { dates: gap })}</p>}
+                  {gap && <p className="zn-cockpit__following-gap">{t(gap.past ? "today:following.gapUntil" : "today:following.gap", gap)}</p>}
                   <Link to={sourceHref(source)} className="zn-cockpit__following-link" data-upcoming={!position || undefined}>
                     <span>
                       <span className="zn-cockpit__following-name">{sourceName(source, lang)}</span>
@@ -1049,15 +1044,14 @@ export function TodayPage() {
               <span>
                 {t(`activity:purpose.${purposeLabelKey(activity.discipline, activity.purpose)}`)}
               </span>
-              <span className="zn-mono">
-                {[
+              <Facts
+                className="zn-mono"
+                items={[
                   formatDurationMinutes(activity.durationMin),
                   activity.distanceKm ? `${activity.distanceKm} km` : null,
                   activity.elevationGainM ? `+${activity.elevationGainM} m` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
+                ]}
+              />
             </li>
           ))}
           {/* Le journal se joint depuis ici, et seulement depuis ici sur
@@ -1330,8 +1324,6 @@ function CockpitSession({
   sessionRef,
   sourceLabel,
   dayLabel,
-  rank,
-  count,
   isActive,
   isToday,
   weekNumber,
@@ -1348,8 +1340,6 @@ function CockpitSession({
   sessionRef: SessionRef | undefined;
   sourceLabel: string;
   dayLabel: string;
-  rank: number;
-  count: number;
   isActive: boolean;
   isToday: boolean;
   weekNumber: number;
@@ -1421,8 +1411,8 @@ function CockpitSession({
         unit: getDistanceUnit(unit),
       }));
     }
-    if (activity) parts.push(t("today:resume.free"));
-    return parts.join(" · ") || null;
+    if (activity) return [min > 0 ? t("today:resume.freeFor", { duration: formatDurationMinutes(min) }) : t("today:resume.free")];
+    return parts;
   }, [session.estimatedDurationMin, session.targetDistanceKm, activity, unit, t]);
 
   /**
@@ -1473,10 +1463,10 @@ function CockpitSession({
       parts.push(formatDistanceWithUnit(session.actualDistanceKm, unit));
     }
     if (session.rpe != null) parts.push(t("today:facts.rpe", { n: session.rpe }));
-    return parts.join(" · ") || null;
+    return parts;
   }, [session, isResolved, status, unit, t]);
 
-  const execLine = isResolved ? doneLine : [mainSummary, pace].filter(Boolean).join(" · ") || null;
+  const execLine = (isResolved ? doneLine ?? [] : [mainSummary, pace]).filter(Boolean);
 
   /* Le créneau du profil est réservé, plein ou vide : la barre n'arrivait
      qu'avec le catalogue et poussait de cinquante pixels tout ce qui la suit,
@@ -1492,14 +1482,14 @@ function CockpitSession({
   }, [workout, session]);
 
   /* Le jour et la source restent lisibles avant d'ouvrir la séance. */
+  /* Le jour à gauche, la source à droite : deux éléments que la mise en page
+     sépare, plutôt qu'une ligne de libellés collés par des points. */
   const label = [
-    count > 1 ? t("today:resume.rank", { n: rank + 1, total: count }) : null,
     isToday ? t("today:resume.todayLabel") : dayLabel,
-    sourceLabel,
     isResolved ? t(`plan:completion.${status}`) : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   // Un seul `<h1>` par écran : le héros du jour regardé le porte. Sur bureau
   // les six autres jours sont montés, masqués, et portent des `<h2>`.
@@ -1518,7 +1508,10 @@ function CockpitSession({
           suit, et c'est le bouton qui finit par se déplacer sous le pouce :
           l'écran doit répondre au choix, pas se réorganiser. */}
       <div className="zn-cockpit__answer">
-        <span className="zn-kicker zn-kicker--xs zn-cockpit__session-label" title={label}>{label || "\u00A0"}</span>
+        <span className="zn-kicker zn-kicker--xs zn-cockpit__session-label">
+          <span>{label || "\u00A0"}</span>
+          {sourceLabel && <span className="zn-cockpit__session-source" title={sourceLabel}>{sourceLabel}</span>}
+        </span>
 
         {/* Le glyphe DEVANT le titre, et pas dedans : le titre garde sa
             réserve de deux lignes et son `text-wrap: balance`, qu'une image
@@ -1535,7 +1528,7 @@ function CockpitSession({
           </Heading>
         </div>
 
-        <p className="zn-cockpit__size">{sizeLine || "\u00A0"}</p>
+        <p className="zn-cockpit__size">{sizeLine.length > 0 ? <Facts items={sizeLine} /> : "\u00A0"}</p>
 
         {/* Réservée sur deux lignes, toujours : le corps de séance arrive avec
             le chunk du catalogue, et une séance close n'en a pas moins besoin
@@ -1546,9 +1539,9 @@ function CockpitSession({
             <Link to={`/library?type=${kind}`}>{t(`today:resume.choose.${kind}`)}</Link>
           </p>
         )}
-        {(!activity || execLine) && (
+        {(!activity || execLine.length > 0) && (
           <p className="zn-cockpit__how" data-hold>
-            {execLine}
+            <Facts items={execLine} />
           </p>
         )}
       </div>
@@ -1906,7 +1899,7 @@ function deskLabel(day: readonly PlanSession[], rest: string, lang: SupportedLan
     const name = sessionDeckLabel(session);
     if (!unique.includes(name)) unique.push(name);
   }
-  return cap(unique.join(" · "));
+  return cap(new Intl.ListFormat(lang, { type: "conjunction" }).format(unique));
 }
 
 function WeekStrip({
@@ -2355,3 +2348,14 @@ function MonthGrid({
   );
 }
 
+
+/** Des mesures côte à côte : l'écart les sépare, pas un point médian. */
+function Facts({ items, className }: { items: readonly (string | null | undefined)[]; className?: string }) {
+  return (
+    <span className={className ? `zn-facts ${className}` : "zn-facts"}>
+      {items.filter(Boolean).map((item) => (
+        <span key={item}>{item}</span>
+      ))}
+    </span>
+  );
+}
