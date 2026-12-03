@@ -1,0 +1,373 @@
+{
+ "REC-001": {
+  "$src": "872b1241",
+  "coachingTips": [
+   "Corri abbastanza piano da riuscire a sostenere una conversazione completa",
+   "Se non riesci a respirare dal naso, rallenta",
+   "Scegli un terreno pianeggiante e morbido"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte: è la seduta più facile della settimana",
+   "Saltare questa seduta quando è fondamentale per il recupero"
+  ],
+  "description": "Corsa molto lenta in Zona 1 per favorire il recupero attivo. Ritmo facile da conversazione, respirazione nasale possibile.",
+  "mainSetStructure.0.description": "Corsa molto lenta in Z1",
+  "mainSetTemplate.0.description": "Corsa molto lenta in Z1",
+  "name": "Corsa di recupero"
+ },
+ "REC-002": {
+  "$src": "ac0003be",
+  "coachingTips": [
+   "Non sentirti in colpa nel camminare, è proprio lo scopo",
+   "Ideale due giorni dopo una gara",
+   "Ascolta il tuo corpo"
+  ],
+  "commonMistakes": [
+   "Trasformare le fasi di corsa in una corsa vera e propria",
+   "Ignorare i segnali di stanchezza"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "Alternanza di camminata veloce e corsa molto leggera. Ideale per principianti o dopo una gara.",
+  "mainSetStructure.0.description": "Alternanza 3min corsa Z1 / 2min camminata",
+  "mainSetTemplate.0.description": "Alternanza 3min corsa Z1 / 2min camminata",
+  "name": "Recupero camminata-corsa",
+  "warmupStructure.0.description": "Camminata veloce",
+  "warmupTemplate.0.description": "Camminata veloce"
+ },
+ "REC-003": {
+  "$src": "32c5389e",
+  "coachingTips": [
+   "Da fare 24-48h dopo la gara, non il giorno stesso",
+   "Ritmo ancora più lento del solito",
+   "Idratati bene prima e dopo"
+  ],
+  "commonMistakes": [
+   "Fare questa corsa il giorno stesso della gara",
+   "Correre troppo a lungo pensando di recuperare meglio"
+  ],
+  "cooldownStructure.0.description": "Stretching leggero",
+  "cooldownTemplate.0.description": "Stretching leggero",
+  "description": "Corsa di scarico specifica dopo una gara. Molto breve e molto lenta per smaltire le scorie metaboliche.",
+  "mainSetStructure.0.description": "Corsa ultra-lenta in Z1 bassa",
+  "mainSetTemplate.0.description": "Corsa ultra-lenta in Z1 bassa",
+  "name": "Corsa di scarico post-gara"
+ },
+ "REC-004": {
+  "$src": "3497d6f9",
+  "coachingTips": [
+   "Scegli un percorso piacevole anziché uno veloce",
+   "Goditi il paesaggio, stacca la spina",
+   "Cammina in salita se necessario"
+  ],
+  "commonMistakes": [
+   "Scegliere un percorso troppo tecnico",
+   "Mettersi pressione sul ritmo"
+  ],
+  "description": "Corsa di recupero in ambiente naturale (bosco, parco). Il terreno vario e l'ambiente favoriscono il rilassamento.",
+  "mainSetStructure.0.description": "Corsa nella natura in Z1, terreno vario",
+  "mainSetTemplate.0.description": "Corsa nella natura in Z1, terreno vario",
+  "name": "Recupero nella natura"
+ },
+ "REC-005": {
+  "$src": "eb59b06e",
+  "coachingTips": [
+   "Lo stretching post-corsa è importante qui",
+   "Usa un foam roller se disponibile",
+   "Idratati abbondantemente"
+  ],
+  "commonMistakes": [
+   "Trascurare la parte di mobilità e stretching",
+   "Allungare la durata della corsa"
+  ],
+  "cooldownStructure.0.description": "Stretching e automassaggio",
+  "cooldownTemplate.0.description": "Stretching e automassaggio",
+  "description": "Seduta molto breve che combina corsa leggera e mobilità. Perfetta a fine settimana di carico.",
+  "mainSetStructure.0.description": "Corsa molto lenta",
+  "mainSetTemplate.0.description": "Corsa molto lenta",
+  "name": "Rigenerazione attiva",
+  "warmupStructure.0.description": "Mobilità articolare",
+  "warmupTemplate.0.description": "Mobilità articolare"
+ },
+ "REC-006": {
+  "$src": "b423bb22",
+  "coachingTips": [
+   "Corri a digiuno o dopo uno spuntino leggero",
+   "Obiettivo: attivazione, non allenamento",
+   "Lascia almeno 6 ore prima della seduta successiva"
+  ],
+  "commonMistakes": [
+   "Voler fare troppo in questa corsa",
+   "Non mangiare o recuperare abbastanza prima della seduta principale"
+  ],
+  "description": "Prima corsa di una giornata con due sedute. Ultra-breve per attivare senza affaticare.",
+  "mainSetStructure.0.description": "Corsa di risveglio in Z1",
+  "mainSetTemplate.0.description": "Corsa di risveglio in Z1",
+  "name": "Doppio recupero (mattina)"
+ },
+ "REC-007": {
+  "$src": "496cc800",
+  "coachingTips": [
+   "Gli allunghi attivano le fibre veloci senza affaticare",
+   "Termina sentendoti fresco e reattivo",
+   "Ideale a -2 o -1 giorni dalla gara a seconda della distanza"
+  ],
+  "commonMistakes": [
+   "Fare troppi allunghi",
+   "Allunghi troppo lunghi o intensi"
+  ],
+  "cooldownStructure.0.description": "Corsa di defaticamento",
+  "cooldownTemplate.0.description": "Corsa di defaticamento",
+  "description": "Corsa leggera con qualche allungo uno o due giorni prima della gara. Mantiene le gambe reattive.",
+  "mainSetStructure.0.description": "Corsa facile Z1",
+  "mainSetStructure.1.description": "3-4 allunghi progressivi da 20s",
+  "mainSetTemplate.0.description": "Corsa facile Z1",
+  "mainSetTemplate.1.description": "3-4 allunghi progressivi da 20s",
+  "name": "Sgambata pre-gara"
+ },
+ "REC-008": {
+  "$src": "b714c49c",
+  "coachingTips": [
+   "Da fare 3-4 ore prima della partenza della gara",
+   "Solo se sei abituato a questa routine",
+   "Massimo 15 minuti, non di più"
+  ],
+  "commonMistakes": [
+   "Fare questa sgambata senza averla mai provata prima",
+   "Farla troppo a ridosso della partenza"
+  ],
+  "description": "Corsa molto breve la mattina della gara per risvegliare il corpo. Solo per runner esperti.",
+  "mainSetStructure.0.description": "Corsa molto leggera",
+  "mainSetStructure.1.description": "2-3 allunghi elastici",
+  "mainSetTemplate.0.description": "Corsa molto leggera",
+  "mainSetTemplate.1.description": "2-3 allunghi elastici",
+  "name": "Sgambata del mattino gara"
+ },
+ "REC-009": {
+  "$src": "da25e5da",
+  "coachingTips": [
+   "Ispirata all'approccio keniano: volume elevato, intensità molto bassa",
+   "La FC non deve mai superare il 70% della FCmax",
+   "Preferisci un terreno morbido (erba, sterrato)",
+   "Favorisce gli adattamenti mitocondriali senza fatica"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte: NON è un lungo classico",
+   "Trascurare idratazione e alimentazione durante l'uscita",
+   "Fare questa seduta da stanchi"
+  ],
+  "cooldownStructure.0.description": "Camminata e stretching leggero",
+  "cooldownTemplate.0.description": "Camminata e stretching leggero",
+  "description": "Uscita lunga di recupero di 90-120 min in Z1 rigorosa (<70% FCmax). Stile keniano per massimizzare l'adattamento aerobico senza stress.",
+  "mainSetStructure.0.description": "Corsa ultra-lenta in Z1 rigorosa (FC < 70% FCmax)",
+  "mainSetTemplate.0.description": "Corsa ultra-lenta in Z1 rigorosa (FC < 70% FCmax)",
+  "name": "Rigenerazione lunga"
+ },
+ "REC-010": {
+  "$src": "73ac7cb3",
+  "coachingTips": [
+   "Lo yoga dopo la corsa migliora flessibilità e recupero",
+   "Concentrati sulle posizioni per anche, ischiocrurali e polpacci",
+   "Respira profondamente durante lo stretching",
+   "Approccio raccomandato da coach come Jay Johnson"
+  ],
+  "commonMistakes": [
+   "Saltare la parte di yoga quando si ha fretta",
+   "Fare stretching troppo intenso dopo la corsa",
+   "Non avere uno spazio adatto per lo yoga"
+  ],
+  "cooldownStructure.0.description": "Rilassamento e respirazione profonda",
+  "cooldownTemplate.0.description": "Rilassamento e respirazione profonda",
+  "description": "Seduta combinata 20min corsa Z1 + 20min yoga/stretching. Approccio olistico per il recupero corpo-mente.",
+  "mainSetStructure.0.description": "Corsa leggera Z1",
+  "mainSetStructure.1.description": "Sequenza yoga/stretching (saluti al sole, posizioni di recupero)",
+  "mainSetTemplate.0.description": "Corsa leggera Z1",
+  "mainSetTemplate.1.description": "Sequenza yoga/stretching (saluti al sole, posizioni di recupero)",
+  "name": "Seduta Yoga-Running"
+ },
+ "REC-011": {
+  "$src": "56f3a474",
+  "coachingTips": [
+   "Nessuno sforzo, solo muovere le gambe",
+   "Ideale la vigilia o due giorni prima della gara",
+   "Termina sentendoti fresco e rilassato",
+   "Prova scarpe e abbigliamento da gara"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte per il nervosismo pre-gara",
+   "Allungare la durata per l'ansia"
+  ],
+  "cooldownStructure.0.description": "Camminata e stretching leggero",
+  "cooldownTemplate.0.description": "Camminata e stretching leggero",
+  "description": "Corsa molto facile di 20 minuti in Z1 alla vigilia della gara. Routine pre-gara per mantenere le gambe leggere.",
+  "mainSetStructure.0.description": "Corsa molto facile in Z1",
+  "mainSetTemplate.0.description": "Corsa molto facile in Z1",
+  "name": "Sgambata pre-gara",
+  "warmupStructure.0.description": "Camminata veloce 2-3 minuti",
+  "warmupTemplate.0.description": "Camminata veloce 2-3 minuti"
+ },
+ "REC-012": {
+  "$src": "19771bfb",
+  "coachingTips": [
+   "Gli allunghi risvegliano le fibre veloci senza affaticare",
+   "Termina sentendoti reattivo e pronto",
+   "Ideale a -1 o -2 giorni dalla gara a seconda della distanza",
+   "Non forzare: sono aperture di gamba, non sprint"
+  ],
+  "commonMistakes": [
+   "Fare troppi allunghi e stancarsi",
+   "Correre gli allunghi troppo forte, come sprint",
+   "Fare questa seduta troppo lontano dalla gara"
+  ],
+  "cooldownStructure.0.description": "Corsa di defaticamento e stretching leggero",
+  "cooldownTemplate.0.description": "Corsa di defaticamento e stretching leggero",
+  "description": "Corsa leggera seguita da alcuni brevi allunghi per attivare il sistema neuromuscolare prima di una gara.",
+  "mainSetStructure.0.description": "Corsa facile in Z1",
+  "mainSetStructure.1.between.0.description": "60s corsa lenta Z1",
+  "mainSetStructure.1.steps.0.description": "20s allunghi progressivi in Z4",
+  "mainSetTemplate.0.description": "Corsa facile in Z1",
+  "mainSetTemplate.1.description": "4x 20s allunghi progressivi in Z4 / 60s recupero corsa lenta",
+  "mainSetTemplate.1.recovery": "60s corsa lenta Z1",
+  "name": "Attivazione pre-gara",
+  "warmupStructure.0.description": "Camminata veloce 2 minuti",
+  "warmupTemplate.0.description": "Camminata veloce 2 minuti"
+ },
+ "REC-013": {
+  "$src": "b5fe354d",
+  "coachingTips": [
+   "Inizia con 10-15 minuti se non hai mai corso a piedi nudi, aumenta gradualmente",
+   "Scegli un prato curato e controlla che non ci siano oggetti taglienti",
+   "Il contatto diretto piede-terra favorisce la circolazione e riduce l'infiammazione"
+  ],
+  "commonMistakes": [
+   "Correre a piedi nudi troppo a lungo alla prima seduta comporta rischi di infortunio",
+   "Scegliere un terreno trascurato con sassi o detriti",
+   "Correre troppo forte: è una seduta di recupero, non di allenamento"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla e stretching di piedi e polpacci",
+  "cooldownTemplate.0.description": "Camminata tranquilla e stretching di piedi e polpacci",
+  "description": "Seduta di recupero sull'erba a piedi nudi (o con scarpe minimaliste). Rinforza la propriocezione, stimola l'arco plantare e le terminazioni nervose del piede. Camminata e corsa molto lenta su superficie naturale morbida.",
+  "mainSetStructure.0.description": "5min camminata a piedi nudi sull'erba",
+  "mainSetStructure.1.description": "10min corsa molto lenta a piedi nudi sull'erba",
+  "mainSetStructure.2.description": "5min camminata con esercizi di equilibrio (equilibrio monopodalico, camminata tacco-punta)",
+  "mainSetTemplate.0.description": "5min camminata a piedi nudi sull'erba",
+  "mainSetTemplate.1.description": "10min corsa molto lenta a piedi nudi sull'erba",
+  "mainSetTemplate.2.description": "5min camminata con esercizi di equilibrio (equilibrio monopodalico, camminata tacco-punta)",
+  "name": "Recupero a piedi nudi sull'erba"
+ },
+ "REC-014": {
+  "$src": "eed9eb3a",
+  "coachingTips": [
+   "Usa una cintura galleggiante per mantenere una postura verticale corretta",
+   "La cadenza ottimale è di circa 70-80 passi al minuto, più lenta rispetto alla corsa su terra",
+   "La FC in acqua è in genere 10-15 bpm più bassa rispetto alla corsa a parità di sforzo"
+  ],
+  "commonMistakes": [
+   "Toccare il fondo della piscina con i piedi: l'esercizio deve essere senza impatto",
+   "Inclinare il busto in avanti invece di mantenere una postura verticale",
+   "Riprendere la corsa su terra troppo bruscamente dopo un periodo di solo aqua jogging"
+  ],
+  "cooldownStructure.0.description": "5min aqua jogging molto lento poi stretching in acqua",
+  "cooldownTemplate.0.description": "5min aqua jogging molto lento poi stretching in acqua",
+  "description": "Seduta di corsa in acqua alta (deep water running) senza impatto. Simula la corsa eliminando ogni stress articolare. FC obiettivo 65-75% FCmax. Ideale dopo un carico pesante o per prevenzione infortuni.",
+  "mainSetStructure.0.description": "25-35min aqua jogging a FC 65-75% FCmax. I piedi non toccano il fondo. Cadenza obiettivo: 70-80 falcate/min.",
+  "mainSetTemplate.0.description": "25-35min aqua jogging a FC 65-75% FCmax. I piedi non toccano il fondo. Cadenza obiettivo: 70-80 falcate/min.",
+  "name": "Aqua jogging di recupero",
+  "warmupStructure.0.description": "5min aqua jogging molto lento per adattarsi all'acqua",
+  "warmupTemplate.0.description": "5min aqua jogging molto lento per adattarsi all'acqua"
+ },
+ "REC-015": {
+  "$src": "ae5ba76e",
+  "coachingTips": [
+   "La corsa deve restare molto lenta: l'obiettivo principale è la mobilità, non il cardio",
+   "Concentrati sulle zone di tensione specifiche del tuo corpo",
+   "Seduta ideale il giorno dopo un allenamento intenso o una gara"
+  ],
+  "commonMistakes": [
+   "Accelerare il ritmo di corsa tra i blocchi di mobilità",
+   "Eseguire gli esercizi di mobilità troppo in fretta senza controllo",
+   "Trascurare gli esercizi di mobilità della parte superiore (spalle, torace)"
+  ],
+  "cooldownStructure.0.description": "Camminata e stretching statico 5min",
+  "cooldownTemplate.0.description": "Camminata e stretching statico 5min",
+  "description": "Corsa molto leggera intervallata da esercizi di mobilità articolare. Alternanza di corsa Z1 e soste per mobilizzare anche, caviglie, spalle e colonna. Unisce recupero attivo e mantenimento dell'escursione articolare.",
+  "mainSetStructure.0.description": "5min corsa Z1",
+  "mainSetStructure.1.description": "3min esercizi di mobilità: circonduzioni anche, flessioni caviglie, rotazioni colonna",
+  "mainSetStructure.2.description": "5min corsa Z1",
+  "mainSetStructure.3.description": "3min mobilità: affondi dinamici, slanci delle gambe, apertura toracica",
+  "mainSetStructure.4.description": "5min corsa Z1",
+  "mainSetStructure.5.description": "3min mobilità: squat profondi, rotazioni caviglie, stretching quadricipiti",
+  "mainSetTemplate.0.description": "5min corsa Z1",
+  "mainSetTemplate.1.description": "3min esercizi di mobilità: circonduzioni anche, flessioni caviglie, rotazioni colonna",
+  "mainSetTemplate.2.description": "5min corsa Z1",
+  "mainSetTemplate.3.description": "3min mobilità: affondi dinamici, slanci delle gambe, apertura toracica",
+  "mainSetTemplate.4.description": "5min corsa Z1",
+  "mainSetTemplate.5.description": "3min mobilità: squat profondi, rotazioni caviglie, stretching quadricipiti",
+  "name": "Corsa di recupero con mobilità articolare",
+  "warmupStructure.0.description": "Camminata con rotazioni di braccia e busto",
+  "warmupTemplate.0.description": "Camminata con rotazioni di braccia e busto"
+ },
+ "REC-016": {
+  "$src": "920a32ed",
+  "coachingTips": [
+   "Lascia l'orologio a casa o nascondi lo schermo: corri senza dati",
+   "Se riesci a respirare dal naso per tutto il tempo, sei al ritmo giusto",
+   "Preferisci sentieri sterrati, erba o sottobosco per ridurre l'impatto"
+  ],
+  "commonMistakes": [
+   "Trasformare questa uscita in un vero allenamento accelerando progressivamente",
+   "Correre su asfalto e cemento invece che su terreno naturale morbido",
+   "Sentirsi in colpa a correre così piano: la lentezza è l'obiettivo"
+  ],
+  "cooldownStructure.0.description": "Stretching leggero all'aperto",
+  "cooldownTemplate.0.description": "Stretching leggero all'aperto",
+  "description": "Uscita lunga e molto lenta in ambiente naturale (bosco, parco, sentiero). Sforzo minimo, piacere massimo. 45-60 minuti in Z1 rigorosa su terreno morbido. Favorisce la rigenerazione mentale quanto quella fisica.",
+  "mainSetStructure.0.description": "45-60min corsa molto lenta nella natura (bosco, parco, sentiero). Z1 rigorosa. Nessun obiettivo di ritmo. Cammina in salita se necessario.",
+  "mainSetTemplate.0.description": "45-60min corsa molto lenta nella natura (bosco, parco, sentiero). Z1 rigorosa. Nessun obiettivo di ritmo. Cammina in salita se necessario.",
+  "name": "Corsa lunga rigenerante nella natura"
+ },
+ "REC-017": {
+  "$src": "6182ee0a",
+  "coachingTips": [
+   "Una corsa di recupero troppo veloce è la prima causa di stallo nei runner ad alto volume",
+   "Preferisci terreno morbido: sterrato, erba, pista in terra",
+   "Se la stanchezza è evidente, la camminata veloce è preferibile a una corsa forzata",
+   "Conta nel volume settimanale esattamente come una corsa facile classica"
+  ],
+  "commonMistakes": [
+   "Correrla al ritmo della corsa facile abituale, trasformandola in una terza seduta di carico",
+   "Aggiungere allunghi solo perché le gambe si sciolgono",
+   "Eliminarla per riposare del tutto, perdendo il beneficio circolatorio"
+  ],
+  "cooldownStructure.0.description": "5min camminata e mobilità delle anche",
+  "cooldownTemplate.0.description": "5min camminata e mobilità delle anche",
+  "description": "Corsa di 40-50 minuti in zona 1 rigorosa, il giorno dopo una seduta dura. Abbastanza lunga per riattivare la circolazione e mantenere il volume, abbastanza lenta da non compromettere la seduta di qualità successiva.",
+  "mainSetStructure.0.description": "35-40min in zona 1, senza mai guardare il ritmo. L'unico riferimento valido è riuscire a sostenere una conversazione completa",
+  "mainSetTemplate.0.description": "35-40min in zona 1, senza mai guardare il ritmo. L'unico riferimento valido è riuscire a sostenere una conversazione completa",
+  "name": "Corsa di recupero tra due sedute di qualità",
+  "warmupStructure.0.description": "5min camminata attiva poi avvio graduale in corsa",
+  "warmupTemplate.0.description": "5min camminata attiva poi avvio graduale in corsa"
+ },
+ "REC-018": {
+  "$src": "2026a510",
+  "coachingTips": [
+   "Lo scarto di ritmo rispetto alla corsa facile normale deve essere netto, altrimenti non è recupero",
+   "Ideale come seduta mattutina di un doppio allenamento, prima della qualità pomeridiana",
+   "Il terreno morbido conta più del cronometro, anche a costo di allungare il giro",
+   "Un cardiofrequenzimetro aiuta a non sforare: il solo ritmo può ingannare"
+  ],
+  "commonMistakes": [
+   "Adeguarsi al ritmo di un compagno di allenamento più fresco",
+   "Programmarla su asfalto per risparmiare tempo",
+   "Trasformarla in una seduta di volume mascherata allungandone la durata"
+  ],
+  "cooldownStructure.0.description": "8min camminata e stretching dinamico leggero",
+  "cooldownTemplate.0.description": "8min camminata e stretching dinamico leggero",
+  "description": "Corsa di 55-70 minuti in zona 1, su terreno morbido. Nei runner ad altissimo volume il recupero non avviene fermandosi, ma correndo molto piano per una durata che l'organismo non percepisce più come carico.",
+  "mainSetStructure.0.description": "40-50min in zona 1, ritmo libero. Per un runner allenato questo ritmo è spesso 90-120s/km più lento del ritmo maratona",
+  "mainSetTemplate.0.description": "40-50min in zona 1, ritmo libero. Per un runner allenato questo ritmo è spesso 90-120s/km più lento del ritmo maratona",
+  "name": "Recupero lungo élite",
+  "warmupStructure.0.description": "10min di avvio molto lento",
+  "warmupTemplate.0.description": "10min di avvio molto lento"
+ }
+}

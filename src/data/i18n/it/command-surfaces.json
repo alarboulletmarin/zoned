@@ -1,0 +1,26 @@
+{
+ "calculators": {
+  "$src": "2b3b7ced",
+  "title": "Calcolatori"
+ },
+ "guides": {
+  "$src": "b055370a",
+  "title": "Guide"
+ },
+ "nutrition-hub": {
+  "$src": "e0250bb6",
+  "title": "Nutrizione"
+ },
+ "settings": {
+  "$src": "43005bdb",
+  "title": "Impostazioni"
+ },
+ "library": {
+  "$src": "72979ea9",
+  "title": "Libreria"
+ },
+ "collections": {
+  "$src": "940c135e",
+  "title": "Collezioni"
+ }
+}

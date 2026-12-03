@@ -1,0 +1,595 @@
+{
+ "RP-001": {
+  "$src": "3660c5dd",
+  "coachingTips": [
+   "Punta con precisione al tuo ritmo target",
+   "Mantieni una respirazione controllata",
+   "Ideale su percorsi piatti e misurati"
+  ],
+  "commonMistakes": [
+   "Correre a ritmo mezza maratona invece che ritmo maratona",
+   "Non aver calcolato un ritmo target realistico"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta a ritmo specifico maratona. Abitua il corpo al ritmo gara target.",
+  "mainSetStructure.0.description": "Blocco a ritmo maratona",
+  "mainSetStructure.1.description": "Recupero",
+  "mainSetStructure.2.description": "Blocco a ritmo maratona",
+  "mainSetTemplate.0.description": "Blocco a ritmo maratona",
+  "mainSetTemplate.1.description": "Recupero",
+  "mainSetTemplate.2.description": "Blocco a ritmo maratona",
+  "name": "Ritmo maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-002": {
+  "$src": "8c8bee8d",
+  "coachingTips": [
+   "Ritmo 10K = circa 95-100% della soglia",
+   "Ogni blocco allo stesso ritmo",
+   "Ideale 3-4 settimane prima di una gara 10K"
+  ],
+  "commonMistakes": [
+   "Confondere il ritmo 10K con il ritmo 5K",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta a ritmo specifico 10K. Allenamento alla soglia lattacida.",
+  "mainSetStructure.0.between.0.description": "500m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "2km a ritmo 10K",
+  "mainSetTemplate.0.description": "3x2km a ritmo 10K",
+  "mainSetTemplate.0.recovery": "500m corsetta Z1",
+  "name": "Ritmo 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Allunghi progressivi"
+ },
+ "RP-003": {
+  "$src": "2e99faa2",
+  "coachingTips": [
+   "Ritmo mezza maratona = tra maratona e soglia",
+   "Sforzo sostenuto ma controllato",
+   "Seduta chiave per la preparazione alla mezza maratona"
+  ],
+  "commonMistakes": [
+   "Correre a ritmo 10K",
+   "Non riuscire a mantenere il ritmo nel secondo blocco"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Blocchi a ritmo specifico mezza maratona. Tra ritmo medio e soglia.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "20min a ritmo mezza maratona",
+  "mainSetTemplate.0.description": "2x20min a ritmo mezza maratona",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z1",
+  "name": "Ritmo mezza maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-004": {
+  "$src": "a733b98c",
+  "coachingTips": [
+   "Ritmo 5K = circa 95-100% VAM",
+   "Seduta chiave per gare sui 5K",
+   "La regolarità è essenziale"
+  ],
+  "commonMistakes": [
+   "Confondere con la VAM pura",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute a ritmo specifico 5K. Sviluppa la velocità di gara.",
+  "mainSetStructure.0.between.0.description": "400m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "1000m a ritmo 5K",
+  "mainSetTemplate.0.description": "5x1000m a ritmo 5K",
+  "mainSetTemplate.0.recovery": "400m corsetta Z1",
+  "name": "Ritmo 5K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "RP-005": {
+  "$src": "84c3ffaf",
+  "coachingTips": [
+   "Sforzo costante, non passo costante",
+   "Cammina sulle salite ripide",
+   "Testa la tua attrezzatura"
+  ],
+  "commonMistakes": [
+   "Voler mantenere un passo fisso",
+   "Trascurare l'integrazione"
+  ],
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Lavoro di sforzo specifico trail su terreno adatto.",
+  "mainSetStructure.0.description": "Sforzo specifico trail su terreno vario",
+  "mainSetTemplate.0.description": "Sforzo specifico trail su terreno vario",
+  "name": "Ritmo trail",
+  "warmupStructure.0.description": "Corsa lenta su sentiero",
+  "warmupTemplate.0.description": "Corsa lenta su sentiero"
+ },
+ "RP-006": {
+  "$src": "c5b0dba0",
+  "coachingTips": [
+   "Progressione logica dell'intensità",
+   "Simula un finale di gara",
+   "Seduta mentalmente impegnativa"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Non accelerare abbastanza"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta che inizia a ritmo maratona e termina a ritmo mezza maratona.",
+  "mainSetStructure.0.description": "15min a ritmo maratona",
+  "mainSetStructure.1.description": "10min a ritmo mezza maratona",
+  "mainSetStructure.2.description": "5min a ritmo 10K",
+  "mainSetTemplate.0.description": "15min a ritmo maratona",
+  "mainSetTemplate.1.description": "10min a ritmo mezza maratona",
+  "mainSetTemplate.2.description": "5min a ritmo 10K",
+  "name": "Ritmo progressivo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-007": {
+  "$src": "932f5014",
+  "coachingTips": [
+   "45min a ritmo maratona su gambe affaticate",
+   "Seduta lunga e specifica",
+   "Integrazione e idratazione sono essenziali"
+  ],
+  "commonMistakes": [
+   "Correre il blocco specifico troppo forte",
+   "Trascurare il ristoro"
+  ],
+  "cooldownStructure.0.description": "Recupero",
+  "cooldownTemplate.0.description": "Recupero",
+  "description": "Lungo blocco a ritmo maratona all'interno di un lungo.",
+  "mainSetStructure.0.description": "Resistenza Z2",
+  "mainSetStructure.1.description": "Ritmo maratona",
+  "mainSetStructure.2.description": "Ritorno in Z2",
+  "mainSetTemplate.0.description": "Resistenza Z2",
+  "mainSetTemplate.1.description": "Ritmo maratona",
+  "mainSetTemplate.2.description": "Ritorno in Z2",
+  "name": "Lungo con ritmo maratona",
+  "warmupStructure.0.description": "Corsa lenta tranquilla",
+  "warmupTemplate.0.description": "Corsa lenta tranquilla"
+ },
+ "RP-008": {
+  "$src": "aad82fec",
+  "coachingTips": [
+   "Solo un richiamo delle sensazioni",
+   "Ideale a -4 o -3 giorni dalla gara",
+   "Finisci fresco e fiducioso"
+  ],
+  "commonMistakes": [
+   "Fare troppo prima della gara",
+   "Correre più forte del ritmo gara target"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Richiamo di ritmo nella settimana della gara. Breve e mirato.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "5min a ritmo gara target",
+  "mainSetTemplate.0.description": "2x5min a ritmo gara target",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "Richiamo ritmo pre-gara",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-009": {
+  "$src": "f620933e",
+  "coachingTips": [
+   "Tempo sugli 800m (min:sec) = tempo maratona (h:min)",
+   "Predittore semplice ma non perfetto",
+   "Costruzione progressiva: inizia con 6x800m",
+   "Recupero = stessa durata dello sforzo"
+  ],
+  "commonMistakes": [
+   "Credere che sia un predittore esatto",
+   "Iniziare subito con 10 ripetute",
+   "Recupero troppo breve"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "10x800m con tempo target = obiettivo maratona. Es: maratona 3h30 = 800m in 3min30. Metodo reso popolare da Bart Yasso (Runner's World).",
+  "mainSetStructure.0.between.0.description": "3min corsetta (= tempo degli 800m)",
+  "mainSetStructure.0.steps.0.description": "800m",
+  "mainSetTemplate.0.description": "10x800m con recupero in corsetta pari al tempo degli 800m",
+  "mainSetTemplate.0.recovery": "3min corsetta (= tempo degli 800m)",
+  "name": "Yasso 800",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi"
+ },
+ "RP-010": {
+  "$src": "5f12bee1",
+  "coachingTips": [
+   "Mai fermarsi, flusso continuo",
+   "Gli 800m lenti devono essere davvero in Z2",
+   "Metodo italiano di Renato Canova",
+   "Ottimo per chi prepara mezza maratona o maratona"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte gli 800m lenti",
+   "Fermarsi tra le ripetute",
+   "Non contare i giri"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Alternanza continua di 800m veloci + 800m lenti senza fermarsi. Sviluppa la resistenza al ritmo target con recupero attivo (metodo Canova).",
+  "mainSetStructure.0.description": "8-10km alternati: 800m ritmo mezza maratona / 800m Z2",
+  "mainSetTemplate.0.description": "8-10km alternati: 800m ritmo mezza maratona / 800m Z2",
+  "name": "Rosario 800",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "RP-011": {
+  "$src": "7ac47c6b",
+  "coachingTips": [
+   "Sequenza continua senza pause",
+   "Simula un finale di maratona aggressivo",
+   "Le transizioni devono essere fluide",
+   "Seduta mentalmente molto impegnativa"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte dall'inizio",
+   "Non accelerare abbastanza nel finale",
+   "Fermarsi tra i segmenti"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta a scalare: 5km a ritmo maratona, 3km a ritmo mezza, 1.5km a ritmo 10K. Simula un finale di maratona in negative split.",
+  "mainSetStructure.0.description": "5km a ritmo maratona",
+  "mainSetStructure.1.description": "Transizione senza fermarsi",
+  "mainSetStructure.2.description": "3km a ritmo mezza maratona",
+  "mainSetStructure.3.description": "Transizione senza fermarsi",
+  "mainSetStructure.4.description": "1.5km a ritmo 10K",
+  "mainSetTemplate.0.description": "5km a ritmo maratona",
+  "mainSetTemplate.1.description": "Transizione senza fermarsi",
+  "mainSetTemplate.2.description": "3km a ritmo mezza maratona",
+  "mainSetTemplate.3.description": "Transizione senza fermarsi",
+  "mainSetTemplate.4.description": "1.5km a ritmo 10K",
+  "name": "Cutdown maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-012": {
+  "$src": "dac8c8b8",
+  "coachingTips": [
+   "8km totali a ritmo 10K",
+   "La piramide decrescente aiuta mentalmente",
+   "Seduta chiave 3-4 settimane prima della 10K",
+   "Stesso ritmo su ogni blocco"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sui 3km",
+   "Accelerare sugli ultimi 1km",
+   "Recupero troppo breve"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta specifica 10K in piramide decrescente: 3km + 2km + 2x1km a ritmo 10K target. Sviluppa resistenza specifica e gestione del ritmo.",
+  "mainSetStructure.0.description": "3km a ritmo 10K target",
+  "mainSetStructure.1.description": "2min recupero",
+  "mainSetStructure.2.description": "2km a ritmo 10K target",
+  "mainSetStructure.3.description": "2min recupero",
+  "mainSetStructure.4.between.0.description": "1min30 corsetta Z1",
+  "mainSetStructure.4.steps.0.description": "1km a ritmo 10K target",
+  "mainSetTemplate.0.description": "3km a ritmo 10K target",
+  "mainSetTemplate.1.description": "2min recupero",
+  "mainSetTemplate.2.description": "2km a ritmo 10K target",
+  "mainSetTemplate.3.description": "2min recupero",
+  "mainSetTemplate.4.description": "2x1km a ritmo 10K target",
+  "mainSetTemplate.4.recovery": "1min30 corsetta Z1",
+  "name": "Piramide specifica 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "RP-013": {
+  "$src": "bf064919",
+  "coachingTips": [
+   "Progressione mezza → 10K → 5K",
+   "Simula un finale aggressivo",
+   "I 3min di recupero sono importanti",
+   "Seduta mentalmente impegnativa"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sui 3km a ritmo mezza",
+   "Non accelerare abbastanza nella parte 5K",
+   "Tagliare i tempi di recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta a scala: 3km a ritmo mezza maratona, 2x1km a ritmo 10K target, 2x1km a ritmo 5K. 3min di recupero tra le serie. Sviluppa la capacità di accelerare su gambe stanche.",
+  "mainSetStructure.0.description": "3km a ritmo mezza maratona",
+  "mainSetStructure.1.description": "3min recupero",
+  "mainSetStructure.2.between.0.description": "90s corsetta Z1",
+  "mainSetStructure.2.steps.0.description": "1km a ritmo 10K target",
+  "mainSetStructure.3.description": "3min recupero",
+  "mainSetStructure.4.between.0.description": "90s corsetta Z1",
+  "mainSetStructure.4.steps.0.description": "1km a ritmo 5K",
+  "mainSetTemplate.0.description": "3km a ritmo mezza maratona",
+  "mainSetTemplate.1.description": "3min recupero",
+  "mainSetTemplate.2.description": "2x1km a ritmo 10K target",
+  "mainSetTemplate.2.recovery": "90s corsetta Z1",
+  "mainSetTemplate.3.description": "3min recupero",
+  "mainSetTemplate.4.description": "2x1km a ritmo 5K",
+  "mainSetTemplate.4.recovery": "90s corsetta Z1",
+  "name": "Multi-ritmo progressivo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "RP-014": {
+  "$src": "c63525cf",
+  "coachingTips": [
+   "9km totali con alternanza di ritmi",
+   "Il blocco da 4km a ritmo 10K è il cuore della seduta",
+   "Finire a ritmo mezza = ritorno al controllo",
+   "Ottimo per la preparazione alla mezza maratona"
+  ],
+  "commonMistakes": [
+   "Correre i 4km troppo forte",
+   "Non tornare poi al ritmo mezza",
+   "Recupero troppo breve tra i blocchi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta mista mezza/10K: 1km a ritmo mezza, 4km a ritmo 10K target, 2x2km a ritmo mezza. 2min di recupero tra le serie. Lavora sull'alternanza di ritmi.",
+  "mainSetStructure.0.description": "1km a ritmo mezza maratona",
+  "mainSetStructure.1.description": "2min recupero",
+  "mainSetStructure.2.description": "4km a ritmo 10K target",
+  "mainSetStructure.3.description": "2min recupero",
+  "mainSetStructure.4.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.4.steps.0.description": "2km a ritmo mezza maratona",
+  "mainSetTemplate.0.description": "1km a ritmo mezza maratona",
+  "mainSetTemplate.1.description": "2min recupero",
+  "mainSetTemplate.2.description": "4km a ritmo 10K target",
+  "mainSetTemplate.3.description": "2min recupero",
+  "mainSetTemplate.4.description": "2x2km a ritmo mezza maratona",
+  "mainSetTemplate.4.recovery": "2min corsetta Z1",
+  "name": "Combinato mezza maratona e 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Allunghi progressivi"
+ },
+ "RP-015": {
+  "$src": "f4c13675",
+  "coachingTips": [
+   "Da fare 10 giorni prima della tua 10K",
+   "Dà fiducia per il giorno della gara",
+   "Se riesci a tenere 6km, riuscirai a tenere 10km",
+   "Non forzare troppo, convalida solo il ritmo",
+   "Seduta che rafforza la fiducia mentale"
+  ],
+  "commonMistakes": [
+   "Correre più forte del ritmo gara target",
+   "Fare questa seduta troppo vicino alla gara",
+   "Non sfruttare l'effetto fiducia"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Blocco da 6km al ritmo 10K obiettivo. Seduta di fiducia da fare 10 giorni prima della gara. Conferma la capacità di tenere il ritmo per oltre metà della distanza obiettivo.",
+  "mainSetStructure.0.description": "6km al ritmo 10K obiettivo",
+  "mainSetTemplate.0.description": "6km al ritmo 10K obiettivo",
+  "name": "6km fiducia 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Qualche breve accelerazione",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Qualche breve accelerazione"
+ },
+ "RP-016": {
+  "$src": "a663d329",
+  "coachingTips": [
+   "Riproduci esattamente la tua routine di gara",
+   "Annota i tempi per il giorno della gara",
+   "Testa il tuo abbigliamento e le scarpe",
+   "Termina 5-10min prima della partenza simulata",
+   "Memorizza la sensazione di essere pronto"
+  ],
+  "commonMistakes": [
+   "Non cronometrare il riscaldamento",
+   "Dimenticare una parte della routine",
+   "Affaticarsi con troppe accelerazioni"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Simulazione completa del riscaldamento del giorno della gara. Permette di testare e memorizzare la propria routine. Da fare 1-2 settimane prima della competizione.",
+  "mainSetStructure.0.description": "Andature complete (skip alto, calciata dietro, passo laterale)",
+  "mainSetStructure.1.between.0.description": "Ritorno al passo",
+  "mainSetStructure.1.steps.0.description": "allunghi progressivi da 80m",
+  "mainSetStructure.2.between.0.description": "2min di corsa lenta",
+  "mainSetStructure.2.steps.0.description": "200m a ritmo gara",
+  "mainSetStructure.3.description": "5min di riposo prima della partenza simulata",
+  "mainSetTemplate.0.description": "Andature complete (skip alto, calciata dietro, passo laterale)",
+  "mainSetTemplate.1.description": "4x allunghi progressivi da 80m",
+  "mainSetTemplate.1.recovery": "Ritorno al passo",
+  "mainSetTemplate.2.description": "2x 200m a ritmo gara",
+  "mainSetTemplate.2.recovery": "2min di corsa lenta",
+  "mainSetTemplate.3.description": "5min di riposo prima della partenza simulata",
+  "name": "Simulazione riscaldamento gara",
+  "warmupStructure.0.description": "Corsa lenta molto progressiva",
+  "warmupTemplate.0.description": "Corsa lenta molto progressiva"
+ },
+ "RP-017": {
+  "$src": "02c5f0c3",
+  "coachingTips": [
+   "Ritmo 5K = sforzo sostenuto ma non uno sprint",
+   "Il recupero di 3min permette di recuperare bene tra gli sforzi",
+   "Concentrati sul mantenere un ritmo regolare",
+   "Seduta ideale per scoprire la tua velocità specifica"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nella prima ripetuta",
+   "Confondere il ritmo 5K con lo sprint",
+   "Non rispettare il tempo di recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Seduta introduttiva al ritmo 5K. Tre ripetute brevi per prendere confidenza con l'intensità specifica senza sovraccaricare.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1-Z2",
+  "mainSetStructure.0.steps.0.description": "3min a ritmo 5K",
+  "mainSetTemplate.0.description": "3x 3min a ritmo 5K / 3min recupero in corsa lenta",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z1-Z2",
+  "name": "Introduzione al ritmo 5K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "RP-018": {
+  "$src": "4883fa14",
+  "coachingTips": [
+   "Ritmo 10K = circa 85-90% FCmax",
+   "Sforzo sostenuto ma non massimale",
+   "I 3min di recupero permettono di far scendere bene i battiti",
+   "Primo passo prima delle sedute specifiche 10K più lunghe"
+  ],
+  "commonMistakes": [
+   "Correre a ritmo 5K invece che 10K",
+   "Partire troppo forte e non reggere i 5 minuti",
+   "Camminare durante il recupero invece di correre piano"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Approccio graduale al ritmo specifico 10K. Tre blocchi da 5 minuti per abituare il corpo allo sforzo sostenuto.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1-Z2",
+  "mainSetStructure.0.steps.0.description": "5min a ritmo 10K",
+  "mainSetTemplate.0.description": "3x 5min a ritmo 10K / 3min recupero in corsa lenta",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z1-Z2",
+  "name": "Introduzione al ritmo 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "RP-019": {
+  "$src": "3e08851a",
+  "coachingTips": [
+   "Ritmo mezza = sforzo controllato, respirazione regolare",
+   "Dovresti riuscire a dire qualche parola tra un respiro e l'altro",
+   "Il recupero di 5min è importante: non accorciarlo",
+   "Seduta ponte verso i lunghi a ritmo specifico"
+  ],
+  "commonMistakes": [
+   "Correre il primo blocco troppo forte",
+   "Confondere il ritmo mezza con il ritmo 10K",
+   "Non scaldarsi abbastanza prima dello sforzo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Scoperta progressiva del ritmo mezza maratona. Due blocchi da 10 minuti per imparare a gestire uno sforzo prolungato.",
+  "mainSetStructure.0.description": "10min a ritmo mezza maratona",
+  "mainSetStructure.1.description": "Recupero in corsa lenta",
+  "mainSetStructure.2.description": "10min a ritmo mezza maratona",
+  "mainSetTemplate.0.description": "10min a ritmo mezza maratona",
+  "mainSetTemplate.1.description": "Recupero in corsa lenta",
+  "mainSetTemplate.2.description": "10min a ritmo mezza maratona",
+  "name": "Introduzione al ritmo mezza maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "RP-020": {
+  "$src": "2e0f7e0c",
+  "coachingTips": [
+   "Ritmo maratona = confortevole ma sostenuto",
+   "Dovresti riuscire a sostenere una conversazione con frasi brevi",
+   "Memorizza questa sensazione: è la tua velocità di crociera",
+   "Seduta fondamentale per la preparazione maratona"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte, a ritmo mezza invece che maratona",
+   "Non usare un orologio GPS per calibrare il ritmo",
+   "Accorciare il recupero tra i blocchi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Primi passi a ritmo maratona. Due blocchi da 12 minuti per imparare il ritmo di crociera da maratona.",
+  "mainSetStructure.0.description": "12min a ritmo maratona",
+  "mainSetStructure.1.description": "Recupero in corsa lenta",
+  "mainSetStructure.2.description": "12min a ritmo maratona",
+  "mainSetTemplate.0.description": "12min a ritmo maratona",
+  "mainSetTemplate.1.description": "Recupero in corsa lenta",
+  "mainSetTemplate.2.description": "12min a ritmo maratona",
+  "name": "Introduzione al ritmo maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "RP-021": {
+  "$src": "33b71ca2",
+  "coachingTips": [
+   "Il ritmo di ogni segmento deve corrispondere esattamente al tuo ritmo gara obiettivo",
+   "I recuperi brevi permettono di mantenere la qualità sulla distanza totale",
+   "Adatta la distanza al tuo obiettivo: 10km in 3×3,3km, mezza in 3×7km, 5km in 3×1,7km",
+   "Ideale 2-3 settimane prima della gara obiettivo come prova generale a minor stress"
+  ],
+  "commonMistakes": [
+   "Correre i segmenti più veloce del ritmo obiettivo approfittando dei recuperi",
+   "Prendere troppo recupero (>5 minuti) tra i segmenti",
+   "Programmare questa seduta troppo lontano dalla gara perché abbia un impatto specifico"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Distanza gara obiettivo (es. 10km) corsa a ritmo gara, suddivisa in 3 segmenti uguali con 3-4 minuti di recupero in corsa leggera tra ciascuno. Permette di allenare il ritmo specifico sull'intera distanza con meno stress rispetto a un test cronometrato.",
+  "mainSetStructure.0.between.0.description": "3-4min corsa leggera Z1",
+  "mainSetStructure.0.steps.0.description": "3,3km a ritmo 10K (o 3 × 7km a ritmo mezza maratona), 3-4min recupero in corsa leggera tra ogni segmento",
+  "mainSetTemplate.0.description": "3 × 3,3km a ritmo 10K (o 3 × 7km a ritmo mezza maratona), 3-4min recupero in corsa leggera tra ogni segmento",
+  "mainSetTemplate.0.recovery": "3-4min corsa leggera Z1",
+  "name": "Gara frazionata (Broken Race)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3× allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
+ },
+ "RP-022": {
+  "$src": "2d1e30da",
+  "coachingTips": [
+   "I chilometri di recupero restano all'85-90% del ritmo maratona, non è corsa lenta facile",
+   "Il volume totale (~30km inclusi riscaldamento e defaticamento) la rende una seduta chiave della preparazione maratona",
+   "Programma questa seduta 6-10 settimane prima della maratona, seguita da 5-7 giorni facili",
+   "Se non riesci a mantenere il ritmo nel 4° blocco, la seduta è troppo ambiziosa: riduci a 3 × 5km"
+  ],
+  "commonMistakes": [
+   "Trasformare i km di recupero in corsa lenta facile invece di restare all'85-90% del ritmo maratona",
+   "Correre i blocchi da 5km troppo forte (oltre il 103% del ritmo maratona) all'inizio della seduta",
+   "Programmare questa seduta senza prevedere un recupero sufficiente nei giorni successivi"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di recupero",
+  "cooldownTemplate.0.description": "Corsa lenta di recupero",
+  "description": "4 ripetute da 5km a ritmo maratona (100-103%) con 1km di 'recupero' all'85-90% del ritmo maratona tra ciascuna. Volume totale di qualità: circa 24km. Sviluppa la resistenza alla fatica a ritmo specifico maratona con recupero incompleto.",
+  "mainSetStructure.0.between.0.description": "1km all'85-90% ritmo maratona (~4-5min)",
+  "mainSetStructure.0.steps.0.description": "5km al 100-103% ritmo maratona (Z3),",
+  "mainSetTemplate.0.description": "4 × 5km al 100-103% ritmo maratona (Z3), con 1km di 'recupero' all'85-90% ritmo maratona tra ciascuno (mai sotto Z2 alta)",
+  "mainSetTemplate.0.recovery": "1km all'85-90% ritmo maratona (~4-5min)",
+  "name": "Intervalli specifici estensivi (Canova)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "RP-023": {
+  "$src": "5f459bd7",
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "mainSetStructure.0.between.0.description": "2min di corsa lenta",
+  "mainSetTemplate.0.recovery": "2min di corsa lenta",
+  "warmupStructure.0.description": "Corsa lenta tranquilla",
+  "warmupTemplate.0.description": "Corsa lenta tranquilla"
+ }
+}

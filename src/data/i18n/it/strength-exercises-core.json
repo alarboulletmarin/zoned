@@ -1,0 +1,122 @@
+{
+ "EX-CO-001": {
+  "$src": "620f3521",
+  "description": "Tenuta in plank sugli avambracci. Esercizio anti-estensione fondamentale che rinforza la parete addominale nella sua funzione primaria: stabilizzare il tronco durante la corsa. Un core solido previene dispersioni di energia laterali e rotazionali a ogni falcata.",
+  "formCues": [
+   "Avambracci a terra, gomiti sotto le spalle",
+   "Corpo in linea retta dalla testa ai talloni",
+   "Contrarre i glutei e portare leggermente il bacino in retroversione",
+   "Non lasciare che i fianchi cedano verso il basso o salgano troppo",
+   "Respirare normalmente, non trattenere il respiro"
+  ],
+  "name": "Plank frontale"
+ },
+ "EX-CO-002": {
+  "$src": "75076edf",
+  "description": "Tenuta in plank laterale su un avambraccio. Esercizio di anti-flessione laterale che rinforza gli obliqui e il quadrato dei lombi. Essenziale per i runner perché previene la caduta del bacino (segno di Trendelenburg) durante l'appoggio monopodalico nella corsa.",
+  "formCues": [
+   "Avambraccio a terra, gomito sotto la spalla",
+   "Corpo in linea retta, fianchi allineati uno sopra l'altro",
+   "Spingere il pavimento con l'avambraccio per non cedere",
+   "Piede superiore davanti o appoggiato sopra quello inferiore",
+   "Mantenere il bacino alto, non lasciarlo scendere"
+  ],
+  "name": "Plank laterale"
+ },
+ "EX-CO-003": {
+  "$src": "69217e0e",
+  "description": "Estensione controlaterale braccio-gamba in quadrupedia. Esercizio molto specifico per la corsa che riproduce lo schema crociato braccio-gamba della falcata. Rinforza la stabilità lombo-pelvica allenando al contempo la coordinazione controlaterale, fondamentale nel running.",
+  "formCues": [
+   "In quadrupedia, mani sotto le spalle, ginocchia sotto i fianchi",
+   "Estendere contemporaneamente il braccio destro e la gamba sinistra",
+   "Mantenere la schiena piatta, non inarcare la zona lombare",
+   "Tenere i fianchi livellati (non ruotare il bacino)",
+   "Tornare lentamente in modo controllato, poi alternare"
+  ],
+  "name": "Bird-dog"
+ },
+ "EX-CO-004": {
+  "$src": "3d7d6eac",
+  "description": "Sdraiati sulla schiena con braccia e gambe sollevate, estensione alternata di un braccio e della gamba opposta. Esercizio anti-estensione dinamico che insegna al core a rimanere stabile mentre gli arti si muovono, proprio come durante la corsa.",
+  "formCues": [
+   "Sdraiati sulla schiena, braccia tese verso il soffitto",
+   "Ginocchia a 90 gradi sopra i fianchi",
+   "Premere la zona lombare contro il pavimento",
+   "Abbassare lentamente un braccio e la gamba opposta",
+   "La zona lombare non deve MAI staccarsi da terra"
+  ],
+  "name": "Dead bug"
+ },
+ "EX-CO-005": {
+  "$src": "5d2a2856",
+  "description": "Esercizio anti-rotazione con fascia elastica o cavo. Resiste alla rotazione del tronco, che è esattamente il ruolo del core durante la corsa: evitare rotazioni eccessive di bacino e spalle. Rinforza obliqui e trasverso dell'addome in modo funzionale.",
+  "formCues": [
+   "Elastico fissato all'altezza del petto, posizionarsi perpendicolarmente",
+   "Tenere l'elastico con entrambe le mani davanti al petto",
+   "Spingere le mani in avanti distendendo le braccia",
+   "Resistere alla trazione dell'elastico che tende a far ruotare il busto",
+   "Mantenere fianchi e spalle rivolti in avanti per tutto il movimento"
+  ],
+  "name": "Pallof press"
+ },
+ "EX-CO-006": {
+  "$src": "fbd0cbe0",
+  "description": "Rotazione del tronco da seduti con o senza carico. Rinforza gli obliqui in rotazione, utile per l'oscillazione delle braccia e la dissociazione tra parte superiore e inferiore del corpo nella corsa. Da eseguire con controllo per evitare sovraccarichi sulla colonna lombare.",
+  "formCues": [
+   "Seduti a terra, ginocchia piegate, piedi leggermente sollevati dal pavimento",
+   "Busto inclinato indietro a circa 45 gradi",
+   "Ruotare il busto da un lato e poi dall'altro",
+   "Il movimento nasce dalla rotazione del tronco, non dalle braccia",
+   "Mantenere la schiena dritta, senza incurvarsi"
+  ],
+  "name": "Russian twist"
+ },
+ "EX-CO-007": {
+  "$src": "ba092a6f",
+  "description": "Sdraiati proni, sollevare contemporaneamente braccia e gambe da terra. Rinforza la catena posteriore del tronco (erettori spinali, multifido), spesso trascurata. Fondamentale per mantenere una postura eretta durante la corsa, soprattutto nel finale quando subentra la fatica.",
+  "formCues": [
+   "Sdraiati a pancia in giù, braccia tese in avanti",
+   "Sollevare contemporaneamente braccia, petto e gambe da terra",
+   "Contrarre i glutei per proteggere la zona lombare",
+   "Mantenere lo sguardo rivolto verso il pavimento (non sollevare la testa)",
+   "Mantenere la posizione o eseguire ripetizioni lente"
+  ],
+  "name": "Tenuta Superman"
+ },
+ "EX-CO-008": {
+  "$src": "d3f08de2",
+  "description": "Plank laterale con movimento di salita e discesa dei fianchi. Progressione del plank laterale statico che introduce una componente dinamica. Rinforza obliqui e medio gluteo in movimento, più trasferibile alla corsa rispetto alla sola tenuta statica.",
+  "formCues": [
+   "Posizione di plank laterale sull'avambraccio",
+   "Abbassare il fianco verso il pavimento senza toccarlo",
+   "Sollevare il fianco oltre la linea del corpo",
+   "Movimento lento e controllato lungo tutta l'ampiezza",
+   "Mantenere spalla e gomito allineati e i piedi stabili"
+  ],
+  "name": "Plank laterale dinamico"
+ },
+ "EX-CO-009": {
+  "$src": "99334315",
+  "description": "Crunch con rotazione alternata del gomito verso il ginocchio opposto. Combina flessione e rotazione del tronco per attivare retto dell'addome e obliqui. Il movimento di pedalata delle gambe rinforza anche i flessori dell'anca, attivi nella fase di richiamo della falcata.",
+  "formCues": [
+   "Sdraiati sulla schiena, mani dietro la testa (senza tirare il collo)",
+   "Sollevare le spalle da terra e mantenere la posizione",
+   "Portare il gomito destro verso il ginocchio sinistro ruotando il tronco",
+   "Distendere la gamba opposta senza toccare terra",
+   "Alternare in modo fluido, come pedalando"
+  ],
+  "name": "Bicycle crunch"
+ },
+ "EX-CO-010": {
+  "$src": "8a8dfc67",
+  "description": "Sollevamento delle ginocchia in sospensione alla sbarra. Esercizio avanzato per rinforzare il retto dell'addome e i flessori dell'anca. La sospensione decomprime anche la colonna vertebrale, utile per i runner che accumulano molti impatti.",
+  "formCues": [
+   "Appesi alla sbarra con presa larga quanto le spalle",
+   "Portare le ginocchia verso il petto ruotando il bacino",
+   "Evitare oscillazioni: iniziare il movimento dagli addominali",
+   "Abbassare lentamente le gambe (fase eccentrica controllata)",
+   "Per aumentare la difficoltà, tenere le gambe tese invece che piegate"
+  ],
+  "name": "Sollevamento ginocchia alla sbarra"
+ }
+}

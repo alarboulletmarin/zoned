@@ -1,0 +1,10 @@
+{
+ "cycling": {
+  "$src": "e149fc30",
+  "value.label": "Ciclismo"
+ },
+ "swimming": {
+  "$src": "ac4387a4",
+  "value.label": "Nuoto"
+ }
+}

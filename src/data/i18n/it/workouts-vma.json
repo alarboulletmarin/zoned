@@ -1,0 +1,870 @@
+{
+ "VMA-001": {
+  "$src": "fe3e2e1a",
+  "coachingTips": [
+   "Correte a ritmo VAM o leggermente superiore",
+   "Non camminate durante il recupero, continuate a corricchiare",
+   "Mantenete una falcata fluida"
+  ],
+  "commonMistakes": [
+   "Partire in sprint sulle prime ripetute",
+   "Fermarsi durante la fase di recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta VAM con intervalli brevi: 30 secondi veloci / 30 secondi lenti. Formato base per sviluppare il VO2max.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "30s corsa lenta Z1",
+  "mainSetStructure.0.steps.0.steps.0.description": "30s VAM",
+  "mainSetTemplate.0.description": "2x(12x 30s VAM / 30s recupero)",
+  "mainSetTemplate.0.recovery": "30s corsa lenta Z1",
+  "mainSetTemplate.0.restBetweenSets": "3min corsa lenta Z1",
+  "name": "30/30 classico",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi progressivi"
+ },
+ "VMA-002": {
+  "$src": "71c489d9",
+  "coachingTips": [
+   "Cronometrate ogni 400m per la regolarità",
+   "Il tempo di recupero deve equivalere circa al tempo del 400m",
+   "Visualizzate il vostro ritmo prima di partire"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sul primo 400m",
+   "Correre i 200m di recupero troppo velocemente"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute sui 400m a ritmo VAM in pista. Formato ideale per la regolarità del passo.",
+  "mainSetStructure.0.between.0.description": "200m corsa lenta",
+  "mainSetStructure.0.steps.0.description": "400m VAM",
+  "mainSetTemplate.0.description": "10x400m VAM con 200m recupero in corsa lenta",
+  "mainSetTemplate.0.recovery": "200m corsa lenta",
+  "name": "Ripetute sui 400m in pista",
+  "warmupStructure.0.description": "Corsa lenta intorno alla pista",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta intorno alla pista",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-003": {
+  "$src": "3f5a8a1b",
+  "coachingTips": [
+   "Seduta impegnativa, presentatevi ben riposati",
+   "Ogni 1000m dovrebbe avere lo stesso tempo",
+   "Il recupero deve essere davvero lento"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Recuperare in modo troppo attivo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli lunghi da 1000m a ritmo VAM. Sviluppa la resistenza ad alta intensità.",
+  "mainSetStructure.0.between.0.description": "400m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "1000m VAM",
+  "mainSetTemplate.0.description": "5x1000m VAM con 400m recupero",
+  "mainSetTemplate.0.recovery": "400m corsetta Z1",
+  "name": "Intervalli 1000m VAM",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-004": {
+  "$src": "432ff993",
+  "coachingTips": [
+   "Più veloce del ritmo VAM standard",
+   "Il recupero completo è importante",
+   "Concentratevi sulla tecnica"
+  ],
+  "commonMistakes": [
+   "Fare sprint invece di VAM+",
+   "Non recuperare abbastanza"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute brevi da 200m al 105% VAM. Sviluppa potenza e velocità.",
+  "mainSetStructure.0.between.0.description": "200m camminata / corsa lenta",
+  "mainSetStructure.0.steps.0.description": "200m al 105% VAM",
+  "mainSetTemplate.0.description": "12x200m al 105% VAM con 200m recupero",
+  "mainSetTemplate.0.recovery": "200m camminata / corsa lenta",
+  "name": "Ripetute esplosive sui 200m",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature complete e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature complete e allunghi"
+ },
+ "VMA-005": {
+  "$src": "75b57250",
+  "coachingTips": [
+   "Recupero molto breve = VO2max mantenuto elevato",
+   "Un ritmo leggermente sotto VAM è accettabile",
+   "Seduta molto impegnativa"
+  ],
+  "commonMistakes": [
+   "Partire al ritmo del 30/30",
+   "Non mantenere l'intensità sulle ultime ripetute"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Formato 45 secondi veloci / 15 secondi lenti. Più impegnativo del 30/30.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "15s corsa molto lenta",
+  "mainSetStructure.0.steps.0.steps.0.description": "45s VAM",
+  "mainSetTemplate.0.description": "2x(10x 45s VAM / 15s recupero)",
+  "mainSetTemplate.0.recovery": "15s corsa molto lenta",
+  "mainSetTemplate.0.restBetweenSets": "3min corsa lenta Z1",
+  "name": "Intervalli 45/15",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-006": {
+  "$src": "1e646581",
+  "coachingTips": [
+   "Ritmo VAM sostenuto per un minuto",
+   "Recupero completo prima di ripartire",
+   "Più accessibile del 30/30 per i principianti"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Non rispettare il minuto completo di recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Alternanza 1 minuto veloce / 1 minuto lento. Ottimo compromesso tra intensità e volume.",
+  "mainSetStructure.0.between.0.description": "1min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "1min VAM",
+  "mainSetTemplate.0.description": "12x(1min VAM / 1min recupero)",
+  "mainSetTemplate.0.recovery": "1min corsa lenta Z1",
+  "name": "Intervalli 1min/1min",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "VMA-007": {
+  "$src": "df8ecc9a",
+  "coachingTips": [
+   "Prima scoperta dell'alta intensità",
+   "Non cercate la prestazione",
+   "Recupero lungo per assorbire bene lo sforzo"
+  ],
+  "commonMistakes": [
+   "Voler andare troppo forte fin dall'inizio",
+   "Accorciare il recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa molto lenta",
+  "cooldownTemplate.0.description": "Corsa molto lenta",
+  "description": "Introduzione alla VAM con intervalli brevi e molto recupero.",
+  "mainSetStructure.0.between.0.description": "1min corsa lenta",
+  "mainSetStructure.0.steps.0.description": "30s veloci",
+  "mainSetTemplate.0.description": "8x(30s veloci / 1min recupero)",
+  "mainSetTemplate.0.recovery": "1min corsa lenta",
+  "name": "VAM breve per principianti",
+  "warmupStructure.0.description": "Corsa lenta molto progressiva",
+  "warmupStructure.1.description": "Camminata veloce e accelerazioni dolci",
+  "warmupTemplate.0.description": "Corsa lenta molto progressiva",
+  "warmupTemplate.1.description": "Camminata veloce e accelerazioni dolci"
+ },
+ "VMA-008": {
+  "$src": "5ae37be1",
+  "coachingTips": [
+   "Stesso ritmo su tutte le distanze",
+   "Il 600m è il momento chiave",
+   "Seduta varia e motivante"
+  ],
+  "commonMistakes": [
+   "Accelerare sulle distanze più brevi",
+   "Rallentare sul 600m"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli a piramide: 200-400-600-400-200m.",
+  "mainSetStructure.0.description": "200m VAM",
+  "mainSetStructure.1.description": "200m recupero",
+  "mainSetStructure.2.description": "400m VAM",
+  "mainSetStructure.3.description": "200m recupero",
+  "mainSetStructure.4.description": "600m VAM",
+  "mainSetStructure.5.description": "400m recupero",
+  "mainSetStructure.6.description": "400m VAM",
+  "mainSetStructure.7.description": "200m recupero",
+  "mainSetStructure.8.description": "200m VAM",
+  "mainSetTemplate.0.description": "200m VAM",
+  "mainSetTemplate.0.recovery": "200m recupero",
+  "mainSetTemplate.1.description": "400m VAM",
+  "mainSetTemplate.1.recovery": "200m recupero",
+  "mainSetTemplate.2.description": "600m VAM",
+  "mainSetTemplate.2.recovery": "400m recupero",
+  "mainSetTemplate.3.description": "400m VAM",
+  "mainSetTemplate.3.recovery": "200m recupero",
+  "mainSetTemplate.4.description": "200m VAM",
+  "name": "Piramide VAM",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-009": {
+  "$src": "9ae51f19",
+  "coachingTips": [
+   "15 minuti totali a VAM",
+   "Ogni blocco deve essere allo stesso ritmo",
+   "Seduta d'élite, richiesta ottima forma fisica"
+  ],
+  "commonMistakes": [
+   "Sopravvalutare il proprio livello per questa seduta",
+   "Partire troppo forte nel primo blocco"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli lunghi da 3 minuti a ritmo VAM. Molto impegnativo.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "3min VAM",
+  "mainSetTemplate.0.description": "5x3min VAM con 2min recupero",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "VAM lunga 3min",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-010": {
+  "$src": "5b83fe4c",
+  "coachingTips": [
+   "Buona transizione tra 400m e 1000m",
+   "Circa 90-100s per 500m a seconda del livello",
+   "La regolarità è essenziale"
+  ],
+  "commonMistakes": [
+   "Variare i tempi tra le ripetute",
+   "Recuperare in modo troppo attivo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute sui 500m a ritmo VAM. A metà tra i 400m e i 1000m.",
+  "mainSetStructure.0.between.0.description": "200m corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "500m VAM",
+  "mainSetTemplate.0.description": "8x500m VAM con 200m recupero",
+  "mainSetTemplate.0.recovery": "200m corsa lenta Z1",
+  "name": "Ripetute sui 500m",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "VMA-011": {
+  "$src": "297cb6c3",
+  "coachingTips": [
+   "Basatevi sullo sforzo, non sul passo",
+   "Il terreno vario fornisce uno stimolo aggiuntivo",
+   "Staccate dalla monotonia della pista"
+  ],
+  "commonMistakes": [
+   "Cercare di mantenere il passo della pista",
+   "Scegliere un terreno troppo tecnico"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di rientro",
+  "cooldownTemplate.0.description": "Corsa lenta di rientro",
+  "description": "Ripetute VAM su strada bianca o sentiero. Alternativa al lavoro in pista.",
+  "mainSetStructure.0.between.0.description": "1min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "1min VAM",
+  "mainSetTemplate.0.description": "10x1min VAM / 1min recupero su sentiero",
+  "mainSetTemplate.0.recovery": "1min corsa lenta Z1",
+  "name": "VAM su sentiero",
+  "warmupStructure.0.description": "Corsa lenta su sentiero",
+  "warmupStructure.1.description": "Allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta su sentiero",
+  "warmupTemplate.1.description": "Allunghi progressivi"
+ },
+ "VMA-012": {
+  "$src": "c7b0c595",
+  "coachingTips": [
+   "È possibile un'intensità leggermente superiore alla VAM",
+   "Seduta molto dinamica",
+   "Contate con attenzione le ripetute"
+  ],
+  "commonMistakes": [
+   "Confonderlo con lo sprint",
+   "Perdere il ritmo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Formato ultra-breve: 20 secondi veloci / 20 secondi lenti. Molto dinamico.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "20s corsa molto lenta",
+  "mainSetStructure.0.steps.0.steps.0.description": "20s VAM",
+  "mainSetTemplate.0.description": "3x(15x 20s VAM / 20s recupero)",
+  "mainSetTemplate.0.recovery": "20s corsa molto lenta",
+  "mainSetTemplate.0.restBetweenSets": "3min corsa lenta Z1",
+  "name": "Intervalli 20/20",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e sprint brevi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e sprint brevi"
+ },
+ "VMA-013": {
+  "$src": "7ac078b5",
+  "coachingTips": [
+   "12 minuti totali a VAM",
+   "Rapporto 1:1 lavoro/recupero",
+   "Transizione dal corto al lungo"
+  ],
+  "commonMistakes": [
+   "Sottovalutare la difficoltà",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli di 2 minuti a VAM. Buon equilibrio tra corto e lungo.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "2min VAM",
+  "mainSetTemplate.0.description": "6x2min VAM con 2min recupero",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "VAM 2min",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "VMA-014": {
+  "$src": "dd2b8386",
+  "coachingTips": [
+   "Due giri di pista a ritmo VAM",
+   "Ogni 800m allo stesso tempo",
+   "Seduta di qualità per la preparazione 5K-10K"
+  ],
+  "commonMistakes": [
+   "Partire come se si corresse un 400m",
+   "Variare i tempi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute sui 800m a ritmo VAM. Classico dell'allenamento per il mezzofondo.",
+  "mainSetStructure.0.between.0.description": "400m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "800m VAM",
+  "mainSetTemplate.0.description": "6x800m VAM con 400m recupero",
+  "mainSetTemplate.0.recovery": "400m corsetta Z1",
+  "name": "Ripetute sui 800m",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-015": {
+  "$src": "cab74bfe",
+  "coachingTips": [
+   "Usate i riferimenti del terreno",
+   "Recuperate in Z2, non in Z1",
+   "Seduta varia e piacevole"
+  ],
+  "commonMistakes": [
+   "Trasformarlo in un fartlek non strutturato",
+   "Non raggiungere l'intensità VAM"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek strutturato con tratti a intensità VAM. Più divertente rispetto alla pista.",
+  "mainSetStructure.0.between.0.description": "2min corsa lenta Z2",
+  "mainSetStructure.0.steps.0.description": "1min VAM",
+  "mainSetTemplate.0.description": "Fartlek: 8x(1min VAM + 2min Z2)",
+  "mainSetTemplate.0.recovery": "2min corsa lenta Z2",
+  "name": "Fartlek VAM",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "VMA-016": {
+  "$src": "1327f349",
+  "coachingTips": [
+   "Leggera accelerazione nel corso delle ripetute",
+   "Chiudete forte sul 200m",
+   "Seduta mentalmente progressiva"
+  ],
+  "commonMistakes": [
+   "Esplodere sul 1000m iniziale",
+   "Non accelerare sulle distanze più brevi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli decrescenti: 1000-800-600-400-200m.",
+  "mainSetStructure.0.description": "1000m VAM",
+  "mainSetStructure.1.description": "400m recupero",
+  "mainSetStructure.2.description": "800m VAM",
+  "mainSetStructure.3.description": "300m recupero",
+  "mainSetStructure.4.description": "600m VAM",
+  "mainSetStructure.5.description": "200m recupero",
+  "mainSetStructure.6.description": "400m VAM",
+  "mainSetStructure.7.description": "200m recupero",
+  "mainSetStructure.8.description": "200m VAM",
+  "mainSetTemplate.0.description": "1000m VAM",
+  "mainSetTemplate.0.recovery": "400m recupero",
+  "mainSetTemplate.1.description": "800m VAM",
+  "mainSetTemplate.1.recovery": "300m recupero",
+  "mainSetTemplate.2.description": "600m VAM",
+  "mainSetTemplate.2.recovery": "200m recupero",
+  "mainSetTemplate.3.description": "400m VAM",
+  "mainSetTemplate.3.recovery": "200m recupero",
+  "mainSetTemplate.4.description": "200m VAM",
+  "name": "VAM a scalare",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-017": {
+  "$src": "75bfbb64",
+  "coachingTips": [
+   "La pausa tra le serie aiuta ad assorbire lo sforzo",
+   "Stesso ritmo per entrambe le serie",
+   "Alto volume totale: 4km a VAM"
+  ],
+  "commonMistakes": [
+   "Accelerare nella seconda serie",
+   "Recupero troppo breve tra le serie"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Due o tre serie di ripetute con recupero lungo tra le serie.",
+  "mainSetStructure.0.between.0.description": "Recupero lungo",
+  "mainSetStructure.0.steps.0.between.0.description": "200m corsa lenta",
+  "mainSetStructure.0.steps.0.steps.0.description": "400m VAM",
+  "mainSetTemplate.0.description": "2x(5x 400m VAM / 200m corsa lenta)",
+  "mainSetTemplate.0.recovery": "200m corsa lenta",
+  "mainSetTemplate.0.restBetweenSets": "5min recupero lungo",
+  "name": "VAM a serie",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "VMA-018": {
+  "$src": "989fa95d",
+  "coachingTips": [
+   "Ritmo 5K = circa 95-100% VAM",
+   "Seduta chiave per la preparazione 5K",
+   "Ogni 1000m allo stesso tempo"
+  ],
+  "commonMistakes": [
+   "Confondere il ritmo 5K con la VAM pura",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta VAM orientata alla preparazione 5K. Intervalli vicini al ritmo gara.",
+  "mainSetStructure.0.between.0.description": "400m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "1000m a ritmo 5K",
+  "mainSetTemplate.0.description": "5x1000m a ritmo 5K con 400m recupero",
+  "mainSetTemplate.0.recovery": "400m corsetta Z1",
+  "name": "VAM specifica 5K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-019": {
+  "$src": "252085cd",
+  "coachingTips": [
+   "Il compagno recupera mentre l'altro corre",
+   "Motivazione reciproca",
+   "Trovate un compagno di livello simile"
+  ],
+  "commonMistakes": [
+   "Compagno con troppo divario di livello",
+   "Gareggiare invece di collaborare"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di recupero insieme",
+  "cooldownTemplate.0.description": "Corsa lenta di recupero insieme",
+  "description": "Seduta VAM in coppia in formato staffetta.",
+  "mainSetStructure.0.between.0.description": "Tempo del compagno",
+  "mainSetStructure.0.steps.0.description": "400m a staffetta (uno corre, uno recupera)",
+  "mainSetTemplate.0.description": "10x400m a staffetta (uno corre, uno recupera)",
+  "mainSetTemplate.0.recovery": "Tempo del compagno",
+  "name": "VAM in coppia",
+  "warmupStructure.0.description": "Corsa lenta insieme",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta insieme",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "VMA-020": {
+  "$src": "e053be0e",
+  "coachingTips": [
+   "Solo un richiamo, non una seduta dura",
+   "Ideale 3-4 giorni prima della gara",
+   "Concludete sentendovi freschi e brillanti"
+  ],
+  "commonMistakes": [
+   "Fare troppo nella settimana della gara",
+   "Correre più forte del necessario"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Richiamo VAM nella settimana di gara. Breve e intenso.",
+  "mainSetStructure.0.between.0.description": "30s corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "30s VAM",
+  "mainSetTemplate.0.description": "5x(30s VAM / 30s recupero)",
+  "mainSetTemplate.0.recovery": "30s corsa lenta Z1",
+  "name": "Richiamo VAM pre-gara",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "VMA-021": {
+  "$src": "16d17baf",
+  "coachingTips": [
+   "Il recupero al 50% VAM è essenziale per il protocollo",
+   "Non camminate, corricchiate davvero al 50% VAM",
+   "Riferimento scientifico: Billat et al., 2000",
+   "15 minuti totali a VAM per seduta"
+  ],
+  "commonMistakes": [
+   "Recuperare troppo lentamente (camminando)",
+   "Partire troppo forte sulle prime ripetute",
+   "Non conoscere con precisione la propria VAM"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Protocollo originale Billat: 30s al 100% VAM / 30s al 50% VAM. Massimizza il tempo trascorso al VO2max secondo gli studi di Véronique Billat.",
+  "mainSetStructure.0.between.0.description": "5min corsa Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "30s corsa lenta al 50% VAM",
+  "mainSetStructure.0.steps.0.steps.0.description": "30s al 100% VAM",
+  "mainSetTemplate.0.description": "2x(15x 30s al 100% VAM / 30s al 50% VAM) con 5min tra le serie",
+  "mainSetTemplate.0.recovery": "30s corsa lenta al 50% VAM",
+  "mainSetTemplate.0.restBetweenSets": "5min corsa Z1",
+  "name": "Billat 30/30",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi progressivi"
+ },
+ "VMA-022": {
+  "$src": "4f3b108b",
+  "coachingTips": [
+   "Da 8 a 10 ripetute in base alla forma del giorno, 10 è il riferimento",
+   "Intensità sovramassimale: sopra la VAM",
+   "Recupero completo tra ogni ripetuta",
+   "La qualità prima della quantità",
+   "Seduta riservata a corridori esperti"
+  ],
+  "commonMistakes": [
+   "Recupero troppo breve",
+   "Troppe ripetute",
+   "Fare questa seduta quando si è affaticati"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli brevi ad altissima intensità (105-110% VAM). Sviluppa la resistenza alla velocità e la tolleranza al lattato. Protocollo ispirato alle ricerche di Bangsbo.",
+  "mainSetStructure.0.between.0.description": "2-3min camminata / corsa molto lenta",
+  "mainSetStructure.0.steps.0.description": "20-40s al 105-110% VAM",
+  "mainSetTemplate.0.description": "10 × 20-40s al 105-110% VAM con 2-3min recupero completo",
+  "mainSetTemplate.0.recovery": "2-3min camminata / corsa molto lenta",
+  "name": "Resistenza alla velocità 20-40s",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature complete e 5x accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature complete e 5x accelerazioni"
+ },
+ "VMA-023": {
+  "$src": "5a337064",
+  "coachingTips": [
+   "Da 10 a 12 ripetute in base alla forma del giorno, 12 è il riferimento",
+   "Non sprint massimale: 95% per preservare la tecnica",
+   "Focus su frequenza e ampiezza di falcata",
+   "Migliora l'economia di corsa secondo Hudson",
+   "Può essere integrato in un fondo lento"
+  ],
+  "commonMistakes": [
+   "Fare sprint al 100% perdendo la tecnica",
+   "Recupero troppo breve",
+   "Trascurare il riscaldamento"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "10-12x sprint da 80m con recupero completo. Sviluppa la potenza neuromuscolare e l'economia di corsa. Metodo Hudson/Magness.",
+  "mainSetStructure.0.between.0.description": "Rientro al passo ~2min",
+  "mainSetStructure.0.steps.0.description": "80m sprint (sforzo 95%)",
+  "mainSetTemplate.0.description": "12 × 80m sprint (sforzo 95%) con recupero al passo",
+  "mainSetTemplate.0.recovery": "Rientro al passo ~2min",
+  "name": "Ripetute neuromuscolari (NRRs)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature dinamiche ed esercizi tecnici di sprint",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature dinamiche ed esercizi tecnici di sprint"
+ },
+ "VMA-024": {
+  "$src": "9270c526",
+  "coachingTips": [
+   "Recupero attivo obbligatorio al 50-55% VAM",
+   "Non camminate, corricchiate davvero",
+   "Più impegnativo del 30/30, preparatevi mentalmente",
+   "15min totali a VAM per seduta"
+  ],
+  "commonMistakes": [
+   "Recuperare troppo lentamente (camminando)",
+   "Partire troppo forte sulle prime ripetute",
+   "Non mantenere l'intensità nella seconda serie"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Formato 45 secondi a VAM / 45 secondi recupero attivo. Sviluppa la resistenza ad alta intensità. Più impegnativo del 30/30, basato sui principi di Billat.",
+  "mainSetStructure.0.between.0.description": "4min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "45s corsa lenta al 50-55% VAM",
+  "mainSetStructure.0.steps.0.steps.0.description": "45s VAM",
+  "mainSetTemplate.0.description": "2x(10x 45s VAM / 45s recupero attivo) con 4min tra le serie",
+  "mainSetTemplate.0.recovery": "45s corsa lenta al 50-55% VAM",
+  "mainSetTemplate.0.restBetweenSets": "4min corsa lenta Z1",
+  "name": "Intervalli 45/45",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi progressivi"
+ },
+ "VMA-025": {
+  "$src": "3add8f66",
+  "coachingTips": [
+   "Il recupero float è in Z3, non lento",
+   "Mantiene alto lo stress metabolico",
+   "Più impegnativo rispetto agli intervalli classici",
+   "Ottimo per mezzofondo e 10K"
+  ],
+  "commonMistakes": [
+   "Recuperare troppo lentamente (in Z1)",
+   "Recuperare troppo velocemente (in Z4)",
+   "Non adeguare l'intensità VAM"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli VAM con recupero 'flottante' in Z3 invece che in Z1. Mantiene il metabolismo elevato per tutta la seduta. Metodo di allenamento moderno.",
+  "mainSetStructure.0.between.0.description": "2min in Z3 (non Z1)",
+  "mainSetStructure.0.steps.0.description": "2min VAM",
+  "mainSetTemplate.0.description": "6x(2min VAM / 2min float Z3)",
+  "mainSetTemplate.0.recovery": "2min in Z3 (non Z1)",
+  "name": "Intervalli Float Recovery",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-026": {
+  "$src": "a02611ec",
+  "coachingTips": [
+   "Da 10 a 12 ripetute in base alla forma del giorno, 12 è il riferimento",
+   "Sprint da un angolo all'angolo opposto",
+   "Recuperate corricchiando lungo il lato corto",
+   "Allena accelerazione e cadenza",
+   "Classico esercizio dell'atletica francese"
+  ],
+  "commonMistakes": [
+   "Fare sprint al 100% fin dall'inizio",
+   "Recupero troppo veloce",
+   "Trascurare il riscaldamento"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Sprint in diagonale su un campo da calcio. Classico francese per allenare cadenza, cambi di direzione e velocità.",
+  "mainSetStructure.0.between.0.description": "Corsa lenta sul lato corto (~30s)",
+  "mainSetStructure.0.steps.0.description": "Sprint in diagonale (da angolo ad angolo)",
+  "mainSetTemplate.0.description": "12 × sprint in diagonale (da angolo ad angolo) + recupero in corsa lenta sul lato corto",
+  "mainSetTemplate.0.recovery": "Corsa lenta sul lato corto (~30s)",
+  "name": "Diagonali",
+  "warmupStructure.0.description": "Corsa lenta progressiva intorno al campo",
+  "warmupStructure.1.description": "Andature dinamiche",
+  "warmupTemplate.0.description": "Corsa lenta progressiva intorno al campo",
+  "warmupTemplate.1.description": "Andature dinamiche"
+ },
+ "VMA-027": {
+  "$src": "d15bef0b",
+  "coachingTips": [
+   "Da 8 a 10 ripetute in base alla forma del giorno, 10 è il riferimento",
+   "90% di sforzo, non sprint massimale",
+   "Focus su scioltezza e fluidità",
+   "Recupero completo tra uno e l'altro",
+   "Si può fare a fine corsa lenta",
+   "Migliora l'economia di corsa"
+  ],
+  "commonMistakes": [
+   "Fare sprint invece di correre sciolti",
+   "Recupero troppo breve",
+   "Trascurare la tecnica"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "8-10 allunghi da 100m al 90% con recupero al passo. Lavoro di tecnica, scioltezza ed economia di corsa. Seduta base essenziale.",
+  "mainSetStructure.0.between.0.description": "Rientro al passo ~90s",
+  "mainSetStructure.0.steps.0.description": "100m al 90% (sciolti)",
+  "mainSetTemplate.0.description": "10 × 100m al 90% (sciolti) con recupero al passo",
+  "mainSetTemplate.0.recovery": "Rientro al passo ~90s",
+  "name": "Allunghi",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e mobilità",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e mobilità"
+ },
+ "VMA-028": {
+  "$src": "39c9881a",
+  "coachingTips": [
+   "Recupero breve = seduta molto impegnativa",
+   "Popolare tra i corridori australiani/neozelandesi",
+   "Ottimo per 5K e 10K",
+   "Ogni 1km allo stesso tempo",
+   "Riservato a corridori esperti"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sui primi 1km",
+   "Allungare il recupero quando diventa duro",
+   "Sottovalutare la difficoltà"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "6x1000m con soli 90s di recupero. Formato impegnativo popolare in Australia e Nuova Zelanda. Sviluppa la resistenza ad alta intensità.",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta Z1 (recupero breve)",
+  "mainSetStructure.0.steps.0.description": "1000m al 95% VAM",
+  "mainSetTemplate.0.description": "6x1000m al 95% VAM con 90s recupero",
+  "mainSetTemplate.0.recovery": "90s corsa lenta Z1 (recupero breve)",
+  "name": "6x1km australiano",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-029": {
+  "$src": "66cbb3cf",
+  "coachingTips": [
+   "Simula il finale di gara: passo controllato poi sprint",
+   "Gli ultimi 400m devono essere DAVVERO veloci",
+   "Allena la transizione ritmo→sprint",
+   "Mentale: imparare ad accelerare da stanchi",
+   "Seduta usata da Jimmy Gressier nella preparazione 5K/10K"
+  ],
+  "commonMistakes": [
+   "Correre il 1200m troppo forte",
+   "Non fare davvero lo sprint sui 400m",
+   "Recupero troppo breve"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Allenamento per il finale di gara: capacità di accelerare negli ultimi 400-800m. Seduta chiave per 5K e 10K. Ispirato ai metodi di Jimmy Gressier.",
+  "mainSetStructure.0.between.0.description": "4min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "1200m a ritmo 10K",
+  "mainSetStructure.0.steps.1.description": "400m sprint finale",
+  "mainSetTemplate.0.description": "3x(1200m a ritmo 10K + 400m sprint finale)",
+  "mainSetTemplate.0.recovery": "4min corsa lenta Z1",
+  "name": "Allenamento Final Kick",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "VMA-030": {
+  "$src": "6feb24c3",
+  "coachingTips": [
+   "Solo 8 ripetute invece di 12: volume ridotto per principianti",
+   "Ritmo VAM = sforzo molto intenso ma sostenibile per 30 secondi",
+   "Il recupero di 30s è breve: restate in movimento",
+   "Seduta ponte prima del 30/30 classico"
+  ],
+  "commonMistakes": [
+   "Fare sprint invece di correre a ritmo VAM",
+   "Partire troppo forte e non finire tutte e 8 le ripetute",
+   "Fermarsi completamente durante il recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Introduzione alla VAM per principianti. 8 intervalli da 30 secondi a ritmo VAM con 30 secondi di recupero. Formato accessibile per scoprire l'intensità VO2max.",
+  "mainSetStructure.0.between.0.description": "30s corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "30s VAM",
+  "mainSetTemplate.0.description": "8x 30s VAM / 30s recupero in corsa lenta",
+  "mainSetTemplate.0.recovery": "30s corsa lenta Z1",
+  "name": "Scoperta della VAM",
+  "warmupStructure.0.description": "Corsa lenta con esercizi tecnici",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta con esercizi tecnici",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "VMA-031": {
+  "$src": "aa510106",
+  "coachingTips": [
+   "Puntate al 90-95% FCmax dal secondo minuto di ogni intervallo",
+   "Il recupero attivo deve restare al 70% FCmax, non più basso",
+   "Usate un cardiofrequenzimetro per rispettare le intensità",
+   "Aumentate progressivamente il passo nel corso delle settimane, non dentro le ripetute"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e non reggere i 4 minuti completi",
+   "Recuperare troppo lentamente (camminando) invece di mantenere il 70% FCmax",
+   "Programmare questa seduta più di una volta a settimana"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Protocollo VO2max norvegese: 4 intervalli da 4 minuti al 90-95% della frequenza cardiaca massima con 3 minuti di recupero attivo al 70% FCmax. Metodo Helgerud validato per guadagni significativi di VO2max.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z2 bassa (70% FCmax)",
+  "mainSetStructure.0.steps.0.description": "4min al 90-95% FCmax (Z5)",
+  "mainSetTemplate.0.description": "4 × 4min al 90-95% FCmax (Z5), recupero 3min corsa lenta al 70% FCmax",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z2 bassa (70% FCmax)",
+  "name": "Norvegese 4×4 (Protocollo Helgerud)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4× accelerazioni progressive",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4× accelerazioni progressive"
+ },
+ "VMA-032": {
+  "$src": "0a939e2e",
+  "coachingTips": [
+   "Lo sforzo deve essere davvero massimale su ogni ripetuta da 20 secondi",
+   "Il riposo di 10 secondi è completo: fermo totale, niente corsa lenta",
+   "Una sola serie è sufficiente, la qualità prima del volume",
+   "Riscaldamento accurato indispensabile data l'intensità sovramassimale"
+  ],
+  "commonMistakes": [
+   "Gestire lo sforzo invece di fare sprint al 100% su ogni ripetuta",
+   "Corricchiare durante i 10 secondi di riposo invece di fermarsi",
+   "Fare più serie senza essere pronti per questa intensità"
+  ],
+  "cooldownStructure.0.description": "Camminata 5min poi corsa molto lenta",
+  "cooldownTemplate.0.description": "Camminata 5min poi corsa molto lenta",
+  "description": "Protocollo a intervalli sovramassimali: 7-8 ripetute da 20 secondi a sforzo massimale (~170% VAM) con 10 secondi di riposo completo. Unica seduta che migliora simultaneamente VO2max e capacità anaerobica.",
+  "mainSetStructure.0.between.0.description": "10s riposo completo (da fermo)",
+  "mainSetStructure.0.steps.0.description": "20s sprint massimale",
+  "mainSetTemplate.0.description": "8 × (20s sprint massimale / 10s riposo completo)",
+  "mainSetTemplate.0.recovery": "10s riposo completo (da fermo)",
+  "name": "Protocollo Tabata",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature, esercizi tecnici e 4× accelerazioni brevi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature, esercizi tecnici e 4× accelerazioni brevi"
+ },
+ "VMA-033": {
+  "$src": "49f870d3",
+  "coachingTips": [
+   "Il recupero completo è essenziale: ogni ripetuta deve essere eseguita con una tecnica perfetta",
+   "Il ritmo R corrisponde circa al vostro ritmo gara sul miglio (1.609m)",
+   "Concentratevi su fluidità e scioltezza, non sulla forza bruta",
+   "Se la tecnica peggiora, il recupero è troppo breve"
+  ],
+  "commonMistakes": [
+   "Accorciare il recupero per 'risparmiare tempo'",
+   "Fare sprint invece di correre a ritmo R controllato",
+   "Trascurare la qualità della falcata a fine seduta"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute a ritmo R secondo Jack Daniels: 200m e 400m a ritmo miglio con recupero completo. Sviluppa l'economia di corsa e la coordinazione neuromuscolare tramite sforzi rapidi eseguiti senza fatica.",
+  "mainSetStructure.0.between.0.description": "200m camminata / corsa lenta (recupero completo)",
+  "mainSetStructure.0.steps.0.description": "200m a ritmo R (ritmo miglio), recupero 200m camminata/corsa lenta",
+  "mainSetStructure.1.description": "3-4 min di riposo tra le due serie (camminata o corsa molto lenta)",
+  "mainSetStructure.2.between.0.description": "400m camminata / corsa lenta (recupero completo)",
+  "mainSetStructure.2.steps.0.description": "400m a ritmo R (ritmo miglio), recupero 400m camminata/corsa lenta",
+  "mainSetTemplate.0.description": "8 × 200m a ritmo R (ritmo miglio), recupero 200m camminata/corsa lenta",
+  "mainSetTemplate.0.recovery": "200m camminata / corsa lenta (recupero completo)",
+  "mainSetTemplate.1.description": "3-4 min di riposo tra le due serie (camminata o corsa molto lenta)",
+  "mainSetTemplate.2.description": "4 × 400m a ritmo R (ritmo miglio), recupero 400m camminata/corsa lenta",
+  "mainSetTemplate.2.recovery": "400m camminata / corsa lenta (recupero completo)",
+  "name": "Ripetute a ritmo R (Daniels)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature tecniche e 3× allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature tecniche e 3× allunghi progressivi"
+ }
+}

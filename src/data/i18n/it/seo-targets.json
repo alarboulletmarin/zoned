@@ -1,0 +1,212 @@
+{
+ "/calculators/vma": {
+  "$src": "0de1ab38",
+  "anchors": [
+   "Equivalenze tra distanze, dai 5 km alla maratona",
+   "Stima la maratona da un 10 km"
+  ]
+ },
+ "/learn/testing-vma": {
+  "$src": "92262d01",
+  "anchors": [
+   "Come misurare VAM e FC max",
+   "Protocolli per calcolare la VAM"
+  ]
+ },
+ "/workout/ASS-008": {
+  "$src": "67f3e170",
+  "anchors": [
+   "Test MAF, 5 km a frequenza cardiaca",
+   "Segui i progressi aerobici con il test MAF"
+  ]
+ },
+ "/workout/ASS-005": {
+  "$src": "22787a36",
+  "anchors": [
+   "Test di Cooper, 12 minuti",
+   "Stima il VO2max in 12 minuti"
+  ]
+ },
+ "/workout/ASS-007": {
+  "$src": "d309689d",
+  "anchors": [
+   "Yasso 800, stima la tua maratona",
+   "Dieci volte 800 m per la maratona"
+  ]
+ },
+ "/glossary/surge": {
+  "$src": "f9dd0868",
+  "anchors": [
+   "Il cambio di ritmo, o surge",
+   "Accelerare 20-40 secondi senza recuperare"
+  ]
+ },
+ "/glossary/tempo-run": {
+  "$src": "0816eb8e",
+  "anchors": [
+   "Tempo run",
+   "Correre al ritmo tempo, zona 3"
+  ]
+ },
+ "/glossary/strides": {
+  "$src": "35770ad6",
+  "anchors": [
+   "Gli allunghi (strides)",
+   "Brevi accelerazioni a fine corsa lenta"
+  ]
+ },
+ "/glossary/zone-1": {
+  "$src": "68966245",
+  "anchors": [
+   "Zona 1, recupero",
+   "Ritmo e frequenza cardiaca in zona 1"
+  ]
+ },
+ "/glossary/zone-4": {
+  "$src": "557654c9",
+  "anchors": [
+   "Zona 4, la soglia",
+   "Soglia del lattato, zona 4"
+  ]
+ },
+ "/glossary/zone-5": {
+  "$src": "3c0af69c",
+  "anchors": [
+   "Zona 5, vicino alla VAM",
+   "Ripetute in zona 5"
+  ]
+ },
+ "/glossary/vitesse-critique": {
+  "$src": "5ecb4e52",
+  "anchors": [
+   "Velocità critica",
+   "CSS e velocità critica"
+  ]
+ },
+ "/glossary/oscillation-verticale": {
+  "$src": "b177341a",
+  "anchors": [
+   "Oscillazione verticale",
+   "Limitare il rimbalzo a ogni passo"
+  ]
+ },
+ "/glossary/cycle-foulee": {
+  "$src": "5c57f2ce",
+  "anchors": [
+   "Il ciclo della falcata",
+   "Appoggio del piede e ciclo della gamba"
+  ]
+ },
+ "/glossary/temps-contact-sol": {
+  "$src": "75b0570a",
+  "anchors": [
+   "Tempo di contatto al suolo",
+   "Quanto resta appoggiato il piede"
+  ]
+ },
+ "/glossary/medio-pied": {
+  "$src": "1fe28014",
+  "anchors": [
+   "Appoggio di mesopiede",
+   "Atterrare sotto il baricentro"
+  ]
+ },
+ "/glossary/attaque-talon": {
+  "$src": "8c7f16c7",
+  "anchors": [
+   "Appoggio di tallone",
+   "Cosa cambia appoggiando prima il tallone"
+  ]
+ },
+ "/glossary/semi-marathon": {
+  "$src": "101040ad",
+  "anchors": [
+   "Preparare una mezza maratona",
+   "Ritmi e sedute per la mezza"
+  ]
+ },
+ "/glossary/peaking": {
+  "$src": "e9e249a2",
+  "anchors": [
+   "Il picco di forma",
+   "Arrivare al massimo il giorno della gara"
+  ]
+ },
+ "/learn/warmup": {
+  "$src": "7cab7b10",
+  "anchors": [
+   "Come fare il riscaldamento",
+   "Riscaldamento prima di ripetute o gara"
+  ]
+ },
+ "/learn/supercompensation": {
+  "$src": "22c41639",
+  "anchors": [
+   "La supercompensazione",
+   "Perché la forma sale dopo la fatica"
+  ]
+ },
+ "/learn/zones": {
+  "$src": "8e8857c1",
+  "anchors": [
+   "Le 6 zone di allenamento",
+   "A cosa serve ogni zona"
+  ]
+ },
+ "/race-simulator": {
+  "$src": "3de665db",
+  "anchors": [
+   "Simulatore ritmo e rifornimento",
+   "Pianifica passaggi, gel e ristori"
+  ]
+ },
+ "/guides": {
+  "$src": "2e69ea11",
+  "anchors": [
+   "Guide a riscaldamento, gara e nutrizione",
+   "Le guide pratiche"
+  ]
+ },
+ "/calculators/css": {
+  "$src": "e03e5e53",
+  "anchors": [
+   "Calcolatore velocità critica nel nuoto",
+   "Test CSS"
+  ]
+ },
+ "/calculators/allures": {
+  "$src": "a6c4eb13",
+  "anchors": [
+   "Calcolatore di ritmi",
+   "Converti un tempo in ritmo al km"
+  ]
+ },
+ "/calculators/table-allures": {
+  "$src": "55a78590",
+  "anchors": [
+   "Tabella dei ritmi",
+   "Leggi il tuo ritmo al chilometro"
+  ]
+ },
+ "/workout/FAR-013": {
+  "$src": "7819540c",
+  "anchors": [
+   "Fartlek 2/1 lunga distanza",
+   "Alterna 2 minuti veloci, 1 minuto facile"
+  ]
+ },
+ "/compare/runna": {
+  "$src": "3393457d",
+  "anchors": [
+   "Alternativa a Runna, senza abbonamento",
+   "Zoned a confronto con Runna"
+  ]
+ },
+ "/compare/kiprun-pacer": {
+  "$src": "cba58871",
+  "anchors": [
+   "Runna, Kiprun Pacer e Zoned",
+   "Confronta Kiprun Pacer"
+  ]
+ }
+}

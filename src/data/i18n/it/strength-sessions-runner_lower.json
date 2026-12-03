@@ -1,0 +1,76 @@
+{
+ "STR-005": {
+  "$src": "b9ee02d1",
+  "coachingTips": [
+   "Squat e stacco rumeno sono gli esercizi chiave: aumentate progressivamente il carico su questi",
+   "Il lavoro unilaterale (Bulgarian split squat, step-up) corregge le asimmetrie di forza tra le gambe",
+   "I polpacci sono spesso trascurati dai runner: non saltate i calf raise",
+   "Programmate questa sessione a inizio settimana, lontano dagli allenamenti di corsa chiave"
+  ],
+  "commonMistakes": [
+   "Trascurare gli esercizi unilaterali a favore del solo lavoro bilaterale",
+   "Scendere troppo velocemente nello squat senza controllo eccentrico",
+   "Far rimbalzare il bilanciere in basso nello stacco rumeno invece di controllare l'inversione"
+  ],
+  "cooldownBlocks.0.notes": "Foam roller sui quadricipiti, movimenti lenti",
+  "cooldownBlocks.1.notes": "Foam roller sugli ischiocrurali",
+  "cooldownBlocks.2.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "description": "Sessione dedicata al potenziamento degli arti inferiori per migliorare l'economia di corsa. Lavora su quadricipiti, ischiocrurali e glutei con carichi da moderati a pesanti, in linea con i protocolli di Storen et al. (2008).",
+  "mainBlocks.0.notes": "Alzata principale, carico progressivo. Cosce almeno parallele, petto alto",
+  "mainBlocks.1.notes": "Cerniera d'anca rigorosa, bilanciere o manubri lungo le gambe, si deve sentire l'allungamento degli ischiocrurali",
+  "mainBlocks.2.notes": "8 ripetizioni per gamba, piede posteriore sollevato, discesa di 3 secondi",
+  "mainBlocks.3.notes": "8 ripetizioni per gamba, spingere con il tallone, evitare di spingersi con la gamba posteriore",
+  "mainBlocks.4.notes": "12 ripetizioni per gamba, salita completa sulla punta, discesa lenta di 3 secondi",
+  "name": "Forza gambe per runner",
+  "warmupBlocks.0.notes": "Attivazione glutei, ampiezza completa senza elastico",
+  "warmupBlocks.1.notes": "Mobilità della caviglia al muro, spingere il ginocchio oltre le dita dei piedi"
+ },
+ "STR-006": {
+  "$src": "03a31937",
+  "coachingTips": [
+   "Perfetta come sessione complementare dopo una corsa facile",
+   "Il lavoro unilaterale migliora l'equilibrio e la stabilità articolare del runner",
+   "Aumentate la difficoltà rallentando il tempo di esecuzione invece di aggiungere carico",
+   "Può essere eseguita a piedi nudi per rinforzare la propriocezione del piede"
+  ],
+  "commonMistakes": [
+   "Eseguire i movimenti troppo velocemente trascurando il controllo eccentrico",
+   "Lasciare che il ginocchio ceda verso l'interno durante affondi ed esercizi monopodalici",
+   "Dimenticare di allenare entrambi i lati in modo equilibrato"
+  ],
+  "cooldownBlocks.0.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "cooldownBlocks.1.notes": "Stretching del piriforme, 30 secondi per lato",
+  "description": "Sessione di potenziamento per le gambe senza alcuna attrezzatura. Ideale in viaggio, come complemento alla corsa o per principianti. Focus sui movimenti unilaterali per propriocezione ed equilibrio.",
+  "mainBlocks.0.notes": "A corpo libero, discesa controllata, cosce parallele. Tempo 2-0-1-0",
+  "mainBlocks.1.notes": "12 ripetizioni per gamba, affondi camminati o alternati sul posto",
+  "mainBlocks.2.notes": "12 ripetizioni per gamba, contrarre i glutei in alto, piede opposto sollevato da terra",
+  "mainBlocks.3.notes": "15 ripetizioni per gamba, salita massima e discesa lenta di 3 secondi",
+  "name": "Gambe a corpo libero",
+  "warmupBlocks.0.notes": "Attivazione dei glutei, sdraiati su un fianco",
+  "warmupBlocks.1.notes": "Affondo anteriore con rotazione del tronco verso il ginocchio davanti per aprire le anche"
+ },
+ "STR-007": {
+  "$src": "dead9d26",
+  "coachingTips": [
+   "L'ordine è intenzionale: la forza massimale prima dell'esplosività ottimizza il potenziamento post-attivazione (PAP)",
+   "Recupero completo tra le serie di squat pesante: almeno 2 minuti e 30 secondi",
+   "I movimenti pliometrici vanno eseguiti da freschi, mai in stato di affaticamento",
+   "Sessione riservata a runner con almeno 6 mesi di potenziamento regolare"
+  ],
+  "commonMistakes": [
+   "Eseguire salti in stato di affaticamento: rischio di infortuni tendinei",
+   "Ridurre i tempi di recupero per finire prima: la potenza richiede recupero completo",
+   "Affrontare questa sessione senza esperienza pregressa di potenziamento"
+  ],
+  "cooldownBlocks.0.notes": "Foam roller ischiocrurali, insistere sui punti sensibili",
+  "cooldownBlocks.1.notes": "Foam roller quadricipiti",
+  "description": "Sessione che combina carichi pesanti e movimenti esplosivi per sviluppare la potenza muscolare specifica del runner. Migliora il tasso di sviluppo della forza (RFD) e la reattività al suolo.",
+  "mainBlocks.0.notes": "Carico pesante, fase concentrica esplosiva. Risalita più rapida possibile mantenendo il controllo",
+  "mainBlocks.1.notes": "Squat completo seguito da un salto massimale, atterrare morbidamente piegando le ginocchia",
+  "mainBlocks.2.notes": "6 ripetizioni per gamba, salita esplosiva, altezza box 40-50 cm",
+  "mainBlocks.3.notes": "8 balzi su 20-30 metri, ricercare ampiezza e tempo di volo",
+  "name": "Potenza gambe",
+  "warmupBlocks.0.notes": "Attivazione progressiva dei glutei",
+  "warmupBlocks.1.notes": "Squat a corpo libero come riscaldamento articolare"
+ }
+}

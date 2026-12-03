@@ -1,0 +1,345 @@
+{
+ "SL-001": {
+  "$src": "0ddd62ad",
+  "coachingTips": [
+   "Porta acqua e gel se > 90 min",
+   "L'accelerazione finale deve essere graduale",
+   "Scegli un percorso conosciuto"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e scoppiare",
+   "Non integrare nei lunghi"
+  ],
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Lungo con finale in progressione. Prima metà in Z2, accelerazione verso Z3 nella seconda metà.",
+  "mainSetStructure.0.description": "Corsa in Z2 comoda",
+  "mainSetStructure.1.description": "Accelerazione progressiva verso Z3",
+  "mainSetTemplate.0.description": "Corsa in Z2 comoda",
+  "mainSetTemplate.1.description": "Accelerazione progressiva verso Z3",
+  "name": "Lungo progressivo",
+  "warmupStructure.0.description": "Inizio molto lento",
+  "warmupTemplate.0.description": "Inizio molto lento"
+ },
+ "SL-002": {
+  "$src": "c0e28106",
+  "coachingTips": [
+   "Il blocco a ritmo gara deve restare controllato",
+   "Prova la tua strategia di integrazione",
+   "Termina stanco ma non distrutto"
+  ],
+  "commonMistakes": [
+   "Correre i blocchi specifici troppo forte",
+   "Trascurare l'idratazione"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lungo con blocchi a ritmo maratona. Sviluppa la resistenza specifica.",
+  "mainSetStructure.0.description": "Corsa Z2",
+  "mainSetStructure.1.description": "Blocco ritmo maratona",
+  "mainSetStructure.2.description": "Ritorno in Z2",
+  "mainSetTemplate.0.description": "Corsa Z2",
+  "mainSetTemplate.1.description": "Blocco ritmo maratona",
+  "mainSetTemplate.2.description": "Ritorno in Z2",
+  "name": "Lungo a ritmo specifico",
+  "warmupStructure.0.description": "Corsa lenta tranquilla",
+  "warmupTemplate.0.description": "Corsa lenta tranquilla"
+ },
+ "SL-003": {
+  "$src": "675963c4",
+  "coachingTips": [
+   "Nessun vincolo di ritmo, solo durata",
+   "Cammina se necessario per completare",
+   "Idratati regolarmente"
+  ],
+  "commonMistakes": [
+   "Voler andare troppo forte",
+   "Aumentare la durata troppo rapidamente"
+  ],
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Lungo classico in Z2 pura. Costruzione della base aerobica.",
+  "mainSetStructure.0.description": "Corsa continua Z2",
+  "mainSetTemplate.0.description": "Corsa continua Z2",
+  "name": "Lungo di resistenza pura",
+  "warmupStructure.0.description": "Inizio molto progressivo",
+  "warmupTemplate.0.description": "Inizio molto progressivo"
+ },
+ "SL-004": {
+  "$src": "6fcf1eeb",
+  "coachingTips": [
+   "Ritmo mezza = tra tempo e soglia",
+   "Seduta chiave per preparazione mezza maratona",
+   "Idratazione importante"
+  ],
+  "commonMistakes": [
+   "Confondere ritmo mezza e ritmo 10K",
+   "Non adattare l'alimentazione"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lungo con blocchi a ritmo mezza maratona. Preparazione specifica per la mezza.",
+  "mainSetStructure.0.description": "Corsa Z2",
+  "mainSetStructure.1.description": "Blocco ritmo mezza maratona",
+  "mainSetStructure.2.description": "Ritorno in Z2",
+  "mainSetTemplate.0.description": "Corsa Z2",
+  "mainSetTemplate.1.description": "Blocco ritmo mezza maratona",
+  "mainSetTemplate.2.description": "Ritorno in Z2",
+  "name": "Lungo mezza maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "SL-005": {
+  "$src": "b447687f",
+  "coachingTips": [
+   "Gestisci lo sforzo, non il ritmo",
+   "Cammina nelle salite ripide",
+   "Prevedi più tempo del solito"
+  ],
+  "commonMistakes": [
+   "Attaccare le salite troppo forte",
+   "Sottovalutare il tempo necessario"
+  ],
+  "cooldownStructure.0.description": "Rientro tranquillo",
+  "cooldownTemplate.0.description": "Rientro tranquillo",
+  "description": "Lungo su terreno collinare. Sviluppa forza e resistenza.",
+  "mainSetStructure.0.description": "Corsa su terreno collinare, sforzo Z2",
+  "mainSetTemplate.0.description": "Corsa su terreno collinare, sforzo Z2",
+  "name": "Lungo collinare",
+  "warmupStructure.0.description": "Inizio su terreno facile",
+  "warmupTemplate.0.description": "Inizio su terreno facile"
+ },
+ "SL-006": {
+  "$src": "f841dafa",
+  "coachingTips": [
+   "Cammina nelle salite tecniche",
+   "Porta acqua e rifornimenti",
+   "Prevedi un margine per gli imprevisti"
+  ],
+  "commonMistakes": [
+   "Sottovalutare le difficoltà del terreno",
+   "Non adattare l'attrezzatura"
+  ],
+  "cooldownStructure.0.description": "Ritorno calmo",
+  "cooldownTemplate.0.description": "Ritorno calmo",
+  "description": "Lungo su sentieri. Preparazione alle gare trail.",
+  "mainSetStructure.0.description": "Corsa su sentieri, sforzo Z2",
+  "mainSetTemplate.0.description": "Corsa su sentieri, sforzo Z2",
+  "name": "Lungo trail",
+  "warmupStructure.0.description": "Camminata poi corsa su sentiero",
+  "warmupTemplate.0.description": "Camminata poi corsa su sentiero"
+ },
+ "SL-007": {
+  "$src": "9a1d1d22",
+  "coachingTips": [
+   "Il blocco tempo arriva su gambe stanche",
+   "Simula il finale di maratona",
+   "Seduta mentalmente impegnativa"
+  ],
+  "commonMistakes": [
+   "Correre la Z2 troppo forte",
+   "Cedere nel blocco tempo finale"
+  ],
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Lungo che termina con 20 minuti a ritmo tempo.",
+  "mainSetStructure.0.description": "Corsa Z2",
+  "mainSetStructure.1.description": "Tempo finale",
+  "mainSetTemplate.0.description": "Corsa Z2",
+  "mainSetTemplate.1.description": "Tempo finale",
+  "name": "Lungo con finale tempo",
+  "warmupStructure.0.description": "Inizio molto progressivo",
+  "warmupTemplate.0.description": "Inizio molto progressivo"
+ },
+ "SL-008": {
+  "$src": "c2eacb7a",
+  "coachingTips": [
+   "L'obiettivo è la durata, non la velocità",
+   "Cammina quando ne hai bisogno",
+   "Aumenta di 5-10min ogni settimana"
+  ],
+  "commonMistakes": [
+   "Voler correre senza pause",
+   "Aumentare la durata troppo velocemente"
+  ],
+  "cooldownStructure.0.description": "Camminata e stretching",
+  "cooldownTemplate.0.description": "Camminata e stretching",
+  "description": "Primo lungo per principianti. Durata moderata, ritmo lento.",
+  "mainSetStructure.0.description": "Corsa Z1-Z2, pause camminata consentite",
+  "mainSetTemplate.0.description": "Corsa Z1-Z2, pause camminata consentite",
+  "name": "Lungo principianti",
+  "warmupStructure.0.description": "Camminata poi corsa lenta",
+  "warmupTemplate.0.description": "Camminata poi corsa lenta"
+ },
+ "SL-009": {
+  "$src": "edcdf477",
+  "coachingTips": [
+   "Massimo 90 min a digiuno",
+   "Porta un gel di emergenza",
+   "Idratati prima di partire"
+  ],
+  "commonMistakes": [
+   "Superare i 90 min a digiuno",
+   "Correre troppo forte senza riserve"
+  ],
+  "cooldownStructure.0.description": "Ritorno calmo",
+  "cooldownTemplate.0.description": "Ritorno calmo",
+  "description": "Lungo mattutino a digiuno. Migliora l'ossidazione dei grassi.",
+  "mainSetStructure.0.description": "Corsa in Z1-Z2 bassa",
+  "mainSetTemplate.0.description": "Corsa in Z1-Z2 bassa",
+  "name": "Lungo a digiuno",
+  "warmupStructure.0.description": "Partenza molto lenta",
+  "warmupTemplate.0.description": "Partenza molto lenta"
+ },
+ "SL-010": {
+  "$src": "2b7b9359",
+  "coachingTips": [
+   "Testa la tua attrezzatura da gara",
+   "Esercitati a rifornirti correndo",
+   "Ultima prova generale prima della gara"
+  ],
+  "commonMistakes": [
+   "Provare cose nuove il giorno della gara",
+   "Correre più forte del ritmo obiettivo"
+  ],
+  "cooldownStructure.0.description": "Recupero attivo",
+  "cooldownTemplate.0.description": "Recupero attivo",
+  "description": "Uscita che riproduce le condizioni di gara: rifornimenti, attrezzatura, nutrizione.",
+  "mainSetStructure.0.description": "Corsa a ritmo maratona con ristori ogni 5km",
+  "mainSetTemplate.0.description": "Corsa a ritmo maratona con ristori ogni 5km",
+  "name": "Lungo simulazione gara",
+  "warmupStructure.0.description": "Riscaldamento stile giorno di gara",
+  "warmupTemplate.0.description": "Riscaldamento stile giorno di gara"
+ },
+ "SL-011": {
+  "$src": "1d48d4b2",
+  "coachingTips": [
+   "Lo scopo è correre su gambe stanche",
+   "Riservato a runner esperti",
+   "Recupero importante necessario dopo"
+  ],
+  "commonMistakes": [
+   "Sottovalutare la fatica",
+   "Fare troppi back-to-back"
+  ],
+  "cooldownStructure.0.description": "Ritorno calmo",
+  "cooldownTemplate.0.description": "Ritorno calmo",
+  "description": "Lungo il giorno dopo una seduta dura. Simula la fatica da maratona.",
+  "mainSetStructure.0.description": "Corsa Z2 su gambe stanche",
+  "mainSetTemplate.0.description": "Corsa Z2 su gambe stanche",
+  "name": "Back-to-back giorno 2",
+  "warmupStructure.0.description": "Inizio molto lento",
+  "warmupTemplate.0.description": "Inizio molto lento"
+ },
+ "SL-012": {
+  "$src": "06338f70",
+  "coachingTips": [
+   "Circa 2 settimane prima della gara",
+   "Più corto dei lunghi precedenti",
+   "Termina fiducioso e fresco"
+  ],
+  "commonMistakes": [
+   "Fare un lungo completo troppo vicino alla gara",
+   "Voler compensare il volume ridotto"
+  ],
+  "cooldownStructure.0.description": "Rientro tranquillo",
+  "cooldownTemplate.0.description": "Rientro tranquillo",
+  "description": "Ultimo lungo prima della gara. Durata ridotta, fiducia al massimo.",
+  "mainSetStructure.0.description": "Corsa Z2 con 10min a ritmo gara",
+  "mainSetTemplate.0.description": "Corsa Z2 con 10min a ritmo gara",
+  "name": "Lungo pre-gara",
+  "warmupStructure.0.description": "Inizio progressivo",
+  "warmupTemplate.0.description": "Inizio progressivo"
+ },
+ "LR-013": {
+  "$src": "16538200",
+  "coachingTips": [
+   "L'obiettivo è la durata, non la velocità",
+   "Cammina se ne hai bisogno, è normale",
+   "Aumenta di 5-10 minuti a settimana",
+   "Porta acqua se > 45 minuti"
+  ],
+  "commonMistakes": [
+   "Voler andare troppo forte fin dall'inizio",
+   "Aumentare la durata di oltre il 10% a settimana"
+  ],
+  "cooldownStructure.0.description": "Defaticamento e stretching",
+  "cooldownTemplate.0.description": "Defaticamento e stretching",
+  "description": "Lungo accessibile per principianti. Da 50 a 60 minuti in Z2 continua per costruire gradualmente la base aerobica.",
+  "mainSetStructure.0.description": "Corsa continua in Z2, pause camminata se necessario",
+  "mainSetTemplate.0.description": "Corsa continua in Z2, pause camminata se necessario",
+  "name": "Lungo principianti",
+  "warmupStructure.0.description": "Camminata veloce poi corsa molto lenta",
+  "warmupTemplate.0.description": "Camminata veloce poi corsa molto lenta"
+ },
+ "LR-014": {
+  "$src": "bb96971e",
+  "coachingTips": [
+   "Lungo alleggerito per mantenere il ritmo",
+   "Perfetto per le settimane a carico ridotto",
+   "Non compensare correndo più forte",
+   "Termina sentendoti fresco"
+  ],
+  "commonMistakes": [
+   "Voler compensare la durata ridotta con più velocità",
+   "Confonderlo con una corsa facile classica (il lungo breve resta uno sforzo mentale)"
+  ],
+  "cooldownStructure.0.description": "Defaticamento e stretching",
+  "cooldownTemplate.0.description": "Defaticamento e stretching",
+  "description": "Versione ridotta del lungo per le settimane di scarico o recupero. 40-50 minuti in Z2.",
+  "mainSetStructure.0.description": "Corsa continua in Z2 comoda",
+  "mainSetTemplate.0.description": "Corsa continua in Z2 comoda",
+  "name": "Lungo breve",
+  "warmupStructure.0.description": "Partenza molto progressiva",
+  "warmupTemplate.0.description": "Partenza molto progressiva"
+ },
+ "LR-015": {
+  "$src": "dab39619",
+  "coachingTips": [
+   "Corri a ritmo o potenza COSTANTE, NON adattarti alla frequenza cardiaca",
+   "La deriva cardiaca è normale: +5-10% su 2 ore è un buon indice di durabilità",
+   "Annota le condizioni (caldo, vento, terreno) che influenzano la deriva",
+   "Ripeti questo test ogni 4-6 settimane per misurare i progressi della durabilità"
+  ],
+  "commonMistakes": [
+   "Rallentare quando la FC sale invece di mantenere il ritmo costante",
+   "Correre in Z3 fin dall'inizio, falsando la misura della deriva",
+   "Non annotare i dati di FC agli intervalli previsti"
+  ],
+  "cooldownStructure.0.description": "Defaticamento progressivo",
+  "cooldownTemplate.0.description": "Defaticamento progressivo",
+  "description": "90-120 minuti di corsa a sforzo costante (Z2, guidato da ritmo o potenza) con monitoraggio della frequenza cardiaca ogni 30 minuti. Misura la durabilità aerobica: la resistenza al degrado fisiologico nel tempo.",
+  "mainSetStructure.0.description": "90-120min a ritmo Z2 costante (guidato da passo o potenza, NON dalla FC). Rileva la FC a 30min, 60min, 90min e 120min. Indice durabilità = % deriva cardiaca. Obiettivo: deriva < 10%. Fermati se > 15%",
+  "mainSetTemplate.0.description": "90-120min a ritmo Z2 costante (guidato da passo o potenza, NON dalla FC). Rileva la FC a 30min, 60min, 90min e 120min. Indice durabilità = % deriva cardiaca. Obiettivo: deriva < 10%. Fermati se > 15%",
+  "name": "Lungo durabilità (test deriva cardiaca)",
+  "warmupStructure.0.description": "Corsa molto lenta",
+  "warmupTemplate.0.description": "Corsa molto lenta"
+ },
+ "LR-016": {
+  "$src": "faa9c0aa",
+  "coachingTips": [
+   "L'obiettivo è il tempo sulle gambe, NON la distanza né il ritmo",
+   "La camminata attiva (power hike) è un'abilità di gara nell'ultra, allenala seriamente",
+   "Testa la tua strategia nutrizionale di gara: scopri cosa tollera il tuo stomaco nel tempo",
+   "Resta rigorosamente in Z1: qualsiasi sconfinamento in Z2 su questa durata causa una fatica sproporzionata"
+  ],
+  "commonMistakes": [
+   "Correre in Z2 anziché in Z1, rendendo la seduta troppo pesante su 3-5 ore",
+   "Non provare l'alimentazione in corsa (aspettando la gara per testarla)",
+   "Considerare le fasi di camminata come un fallimento invece che una strategia da ultra"
+  ],
+  "cooldownStructure.0.description": "Camminata di recupero e stretching dolce",
+  "cooldownTemplate.0.description": "Camminata di recupero e stretching dolce",
+  "description": "3-5 ore di movimento continuo in Zona 1 rigorosa, alternando 20-30 minuti di corsa facile e 10-15 minuti di camminata attiva (power hike). Pratica nutrizionale integrata ogni 30-45 minuti. Sviluppa gli adattamenti specifici dell'ultra-endurance.",
+  "mainSetStructure.0.description": "3-5h in Z1 rigorosa (< 70% FCmax). Alternanza: 20-30min corsa facile / 10-15min camminata attiva (power hike, braccia attive). Rifornimento ogni 30-45min (gel, barrette, acqua + elettroliti). Su sentiero se possibile",
+  "mainSetTemplate.0.description": "3-5h in Z1 rigorosa (< 70% FCmax). Alternanza: 20-30min corsa facile / 10-15min camminata attiva (power hike, braccia attive). Rifornimento ogni 30-45min (gel, barrette, acqua + elettroliti). Su sentiero se possibile",
+  "name": "Ultra Time-on-Feet (corsa-camminata)",
+  "warmupStructure.0.description": "Camminata progressiva 10min",
+  "warmupTemplate.0.description": "Camminata progressiva 10min"
+ },
+ "LR-020": {
+  "$src": "3d1664e5",
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento"
+ }
+}

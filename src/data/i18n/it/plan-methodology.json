@@ -1,0 +1,73 @@
+{
+ "phases": {
+  "$src": "9983d1e0",
+  "details": "La periodizzazione segue il modello di Daniels (Fasi I-IV) adattato a ogni distanza. Escluso il tapering, un piano 5K dedica il 35% delle settimane alla Base, il 35% al Build e il 30% al Peak; una maratona 45 / 33 / 22. I piani brevi (< 12 settimane) comprimono la Base di 8 punti a favore di Build e Peak. Il blocco specifico viene dimensionato per primo e mantiene un minimo (2 settimane per 5K, 10K e mezza maratona, 3 per maratona) quando il piano conta almeno 8 settimane escluso il tapering: una sola settimana a ritmo maratona non è una fase di Peak. La Base ha un tetto di 12 settimane; l'eccedenza va al Build (60%) e al Peak (40%).",
+  "rules.0.text": "5K: Base 35% | Build 35% | Peak 30% | Taper 1 sett.",
+  "rules.1.text": "10K / Mezza: Base 40% | Build 35% | Peak 25% | Taper 2 sett.",
+  "rules.2.text": "Maratona: Base 45% | Build 33% | Peak 22% | Taper 3 sett.",
+  "rules.3.text": "Peak minimo: 2 settimane (da 5K a mezza), 3 settimane (maratona); Base con tetto a 12 settimane",
+  "summary": "Il tuo piano è suddiviso in 4 fasi progressive: Base, Build, Peak e Taper. Ogni fase ha un obiettivo preciso.",
+  "title": "Periodizzazione in 4 fasi"
+ },
+ "polarized": {
+  "$src": "92533884",
+  "rules.3.text": "5 giorni/sett.: 1 poi 2 chiave + 1 lungo + 2 o 3 facili",
+  "rules.4.text": "Obiettivo finire: 1 sola seduta chiave a settimana per tutto il piano",
+  "title": "Distribuzione d'intensità piramidale"
+ },
+ "recovery-weeks": {
+  "$src": "d6814847",
+  "details": "Lo scarico si attiva dopo 3 settimane di carico consecutive, e uno scarico di transizione precede la fase di Peak. Il volume scende all'82% della settimana di carico precedente, calcolato sui chilometri effettivamente programmati: è l'entità delle settimane di scarico di Pfitzinger (78-85%) e di Higdon (86-92%). Le sedute chiave vengono sostituite da corsa facile, il lungo viene ridotto al 75%, mai eliminato. Nessuno scarico viene inserito nelle due settimane precedenti il tapering: il tapering è già lo scarico. L'obiettivo \"finire\" scarica ogni 3 settimane al 75%.",
+  "rules.0.text": "Scarico dopo 3 settimane di carico consecutive e prima della fase di Peak",
+  "rules.1.text": "Volume all'82% della settimana di carico precedente (75% per l'obiettivo \"finire\")",
+  "rules.2.text": "Sedute chiave sostituite da corsa facile, lungo al 75%",
+  "rules.3.text": "Nessuno scarico nelle 2 settimane precedenti il tapering",
+  "summary": "Dopo 3 settimane di carico, una settimana all'82% del volume, senza sedute intense. Mai nelle due settimane precedenti il tapering.",
+  "title": "Settimane di scarico"
+ },
+ "volume": {
+  "$src": "c0d0b77d",
+  "rules.1.text": "Pendenza calcolata per raggiungere il picco 2-3 settimane prima del tapering; +10% a settimana come tetto",
+  "rules.2.text": "Ondulazione al picco: alternanza 100% / 93%",
+  "rules.3.text": "Obiettivo \"finire\": volume ridotto del 10% | \"competere\": +12%",
+  "rules.4.text": "Soglia minima di picco per distanza: 15 km (5K), 25 (10K), 35 (mezza), 50 (maratona)",
+  "summary": "La pendenza è calcolata affinché il picco cada 2-3 settimane prima del tapering. Mai più di +10% a settimana, ma è solo un tetto massimo.",
+  "title": "Progressione calcolata del volume"
+ },
+ "long-run": {
+  "$src": "0e5c95b0",
+  "rules.0.text": "Ciclo di 3 settimane: crescita, crescita, scarico all'85%",
+  "rules.1.text": "Picco = max(obiettivo per distanza, 27% del volume settimanale di picco)",
+  "rules.2.text": "Tetti: 36 km o 3 h 15 (maratona), 30 km o 150 min (mezza), 4 h (trail)",
+  "rules.3.text": "Picco 2 settimane prima della gara (5K/10K), 3 (mezza), 4 (maratona)",
+  "summary": "Un ciclo di 3 settimane: 2 settimane di crescita + 1 settimana di scarico all'85%. Il picco arriva 2-4 settimane prima della gara e il lungo segue il tuo volume.",
+  "title": "Lungo progressivo"
+ },
+ "session-types": {
+  "$src": "1e63fd85",
+  "rules.0.text": "5K / 10K: Base fartlek e salite, Build VO2max e soglia, Peak VO2max e ritmo gara",
+  "rules.1.text": "Mezza / Maratona: Base tempo e salite, Build soglia e tempo, Peak ritmo specifico poi VO2max",
+  "rules.2.text": "Trail: salite in Base e Build, ritmo gara e salite in Peak",
+  "rules.5.text": "Rientro da infortunio e ripresa: camminata-corsa nelle prime settimane, nessuna seduta intensa prima della 4ª o 5ª settimana",
+  "summary": "Il fattore limitante cambia tra 5K e maratona: VO2max per le distanze brevi, soglia e ritmo gara per le lunghe. Ogni seduta chiave è calibrata sul tuo livello.",
+  "title": "Sedute adattate alla distanza e alla fase"
+ },
+ "taper": {
+  "$src": "a60fcb91",
+  "rules.0.text": "Maratona: 78% → 60% → 40% del picco (settimana di gara)",
+  "rules.1.text": "10K / Mezza / Trail: 72% → 45%; 5K: 55% nella settimana di gara",
+  "rules.2.text": "L'intensità viene mantenuta, diminuisce solo il volume",
+  "rules.3.text": "Riposo alla vigilia della gara, attivazione leggera a -2 giorni",
+  "summary": "Il volume scende per gradini codificati (78%, 60%, poi 40% nella settimana della maratona), l'intensità resta. Arrivi fresco, non deallenato.",
+  "title": "Tapering progressivo"
+ },
+ "paces": {
+  "$src": "73e02264",
+  "details": "I ritmi E, T, I e R derivano da Daniels (65-76%, 86-90%, 95-100%, 104-108% della VAM). Il ritmo maratona non è una percentuale fissa: un runner da 3 ore sostiene circa l'80% della VAM, uno da 4h30 circa il 72%. Zoned lo ricava dal tempo maratona previsto. La previsione stessa segue il modello di Péronnet e Thibault: %VAM = 100 − E × ln(tempo / 7 min), con un indice di resistenza E pari a 8 per un principiante, 6,5 per un intermedio, 5 per un élite. Una tabella fissa per distanza (97% sui 5K) assegnava un 5K da 31 minuti a un principiante che ne corre 34. Lo stesso modello alimenta il calcolatore della VAM da un tempo di gara e la stima di fattibilità del tuo obiettivo.",
+  "rules.0.text": "E 65-76% | T 86-90% | I 95-100% | R 104-108% della VAM",
+  "rules.1.text": "Ritmo maratona derivato dal tempo previsto (≈ 80% per 3 h, ≈ 72% per 4 h 30)",
+  "rules.2.text": "Previsione: %VAM = 100 − E × ln(t / 7 min), E = 8 (principiante) a 5 (élite)",
+  "summary": "La percentuale di VAM che riesci a sostenere dipende dal tempo di corsa e dalla tua resistenza, non dalla distanza. Ritmi e previsione ne derivano.",
+  "title": "Ritmi e previsione in base alla durata"
+ }
+}
