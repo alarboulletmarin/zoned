@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- No ground rule is drawn under the figures any more: zone plate, empty states, loading screens, 404, guide headers and share cards.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

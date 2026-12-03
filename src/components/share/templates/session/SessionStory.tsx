@@ -3,7 +3,7 @@
  *
  * The profile first and tall, the session's shape at arm's length; the
  * three phase lines under it, large, with the blocks' words; the time in
- * zones; the tip; and the two runners, in ink, on the ground rule of the
+ * zones; the tip; and the two runners, in ink, above the
  * footer. A long session takes its room from the chips' type, in steps,
  * and the runners give way first.
  */
@@ -47,7 +47,7 @@ export function SessionStory({ workout, transparent }: ShareTemplateProps) {
         <ZoneSplit hero={hero} size={18} height={26} />
       </div>
       <Tip workout={workout} size={22} labelSize={17} style={{ marginTop: 36 }} />
-      {/* The two runners, muted, walking off the footer's rule, on the room
+      {/* The two runners, muted, clear of the footer's rule, on the room
           the session leaves them; one that leaves none folds them away. */}
       <div
         data-doodle="mute"
@@ -55,6 +55,7 @@ export function SessionStory({ workout, transparent }: ShareTemplateProps) {
           flex: "1 1 0",
           minHeight: 0,
           marginTop: 24,
+          marginBottom: 32,
           display: "flex",
           justifyContent: "flex-end",
           alignItems: "flex-end",

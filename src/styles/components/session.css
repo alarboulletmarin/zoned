@@ -108,26 +108,24 @@
   grid-template-columns: 1fr 400px;
 }
 
-/* The figure stands on the rule that closes the hero.
+/* The figure closes the hero.
 
-   The drawings stop at the sole, the bottom of the viewBox IS the ground line
-   (docs/doodles.md, 6 September), so putting a figure on a rule is putting the
-   bottom of its box on that rule. The rule here is the next band's top border.
-   The slot is pulled to the end of its row, then down through the hero's own
-   bottom padding and the rule's thickness: its box ends flush with the rule's
-   underside, the sole on the line. Computed from the tokens, never by eye.
+   The drawings stop at the sole, the bottom of the viewBox IS the contact, and
+   no rule is drawn under it (docs/doodles.md, Plus aucune ligne). The slot is
+   pulled to the end of its row, then down through the hero's own bottom
+   padding: its box ends flush with the next band.
 
    The box has to keep the drawing's ratio for that to be true, so one
    dimension is auto: a 400x340 box with a 176x289 drawing centred in it would
-   put the sole 0px above the rule for a runner and 60px above it for the
-   plank. z-index 1 keeps the sole over the rule, since the next band comes
-   later in the DOM and would otherwise paint on top of it. */
+   put the sole 0px above the edge for a runner and 60px above it for the
+   plank. z-index 1 keeps the sole above the next band, which comes later in
+   the DOM and would otherwise paint on top of it. */
 .zn-session__hero > .zn-slot {
   position: relative;
   z-index: 1;
   align-self: end;
   block-size: auto;
-  margin-block-end: calc(-1 * (var(--hero-pad-end) + var(--rule-bite)));
+  margin-block-end: calc(-1 * var(--hero-pad-end));
 }
 
 /* The plank is wider than tall: it takes its column, height from the viewBox.

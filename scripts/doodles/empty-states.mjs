@@ -4,9 +4,8 @@
  * filtre qui ne trouve rien, quelque chose jamais commencé, une panne. D'où
  * deux dessins et non dix-neuf, la variante choisit, pas la page.
  *
- * Le cadre est serré sur la figure et coupé à la semelle : la page fournit le
- * sol, un filet, le bord d'une carte, et la figure s'y tient par le bas de
- * sa boîte (docs/doodles.md, Le sol est la règle de la page).
+ * Le cadre est serré sur la figure et coupé à la semelle : aucun sol n'est
+ * dessiné et la page n'en trace aucun (docs/doodles.md, Plus aucune ligne).
  *
  *   bun scripts/doodles/empty-states.mjs
  */

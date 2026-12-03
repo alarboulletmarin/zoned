@@ -106,11 +106,9 @@ export function NutritionHubPage() {
               assiette ; un objet dessiné perd contre les glyphes Material. Cette
               figure dit le POURQUOI au lieu du QUOI, avec un corps.
 
-              Elle se pose sur le filet qui ferme l'en-tête, comme l'étirement de
-              /guides/warmup : son fichier n'a plus de sol, le bas de sa boîte est
-              sa ligne d'appui, et .zn-guide__art la descend de --rule-bite pour
-              que ses deux semelles le mordent. C'est le seul hub qui en porte
-              une, comme l'échauffement est le seul guide, l'interdiction porte
+              Aucune ligne sous elle (docs/doodles.md, Plus aucune ligne).
+              C'est le seul hub qui en porte une, comme
+              l'échauffement est le seul guide, l'interdiction porte
               sur la répétition, pas sur la classe CSS. */}
           <EasyRun
             className="zn-guide__art"

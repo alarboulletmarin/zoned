@@ -2,8 +2,8 @@
  * WeekStory, 1080×1920, the story format.
  *
  * The rhythm first and tall, the week's shape at arm's length; the sessions
- * as rows under it; the split; and the two runners, in ink, on the ground
- * rule of the footer. A phone screen is read from the top, so the object
+ * as rows under it; the split; and the two runners, in ink, above the
+ * footer. A phone screen is read from the top, so the object
  * that reads in a glance comes first and the text after.
  *
  * A full week takes its room from the bars and from the rows' type, in
@@ -52,7 +52,7 @@ export function WeekStory(p: WeekShareProps) {
       <div style={{ marginTop: 30 }}>
         <SplitBar stats={p.stats} size={18} height={26} />
       </div>
-      {/* The two runners, muted, walking off the footer's rule, on the room
+      {/* The two runners, muted, clear of the footer's rule, on the room
           the week leaves them; a week that leaves none folds them away. */}
       <div
         data-doodle="mute"
@@ -60,6 +60,7 @@ export function WeekStory(p: WeekShareProps) {
           flex: "1 1 0",
           minHeight: 0,
           marginTop: 24,
+          marginBottom: 32,
           display: "flex",
           justifyContent: "flex-end",
           alignItems: "flex-end",

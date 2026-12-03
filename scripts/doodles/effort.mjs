@@ -62,8 +62,8 @@ function plantForward(f, { knee = -34, bite = 3 } = {}) {
   return f;
 }
 
-/** Écrit le SVG. Le cadre est serré sur la figure et coupé à la semelle : le
- *  sol est une règle de la page, pas un trait du fichier. */
+/** Écrit le SVG. Le cadre est serré sur la figure et coupé à la semelle,
+ *  sans sol. */
 function write(name, f) {
   writeFileSync(`${OUT}${name}.svg`, svg(f.paths([Figure.LEAD_SOLE])));
   const acc = [...[63, 64, 65].map((i) => f.P[i][1]), ...f.S.map((p) => p[1])];

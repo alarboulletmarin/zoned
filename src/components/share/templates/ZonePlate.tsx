@@ -29,7 +29,6 @@ import {
   INK_2,
   INK_PALE,
   RULE,
-  RULE_PALE,
   SUNKEN,
   MONO,
   DISPLAY,
@@ -151,15 +150,14 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
             {pickLang(hero.zoneMeta, "sensation")}
           </p>
 
-          {/* The plate, no gap between the cells so the six ground lines read
-              as one, and no box around the dominant figure for the same
-              reason: it is picked out by ink weight and a sunken ground. */}
+          {/* The plate, no gap between the cells and no box around the
+              dominant figure: it is picked out by ink weight and a sunken
+              ground. No rule under the figures. */}
           <div
             style={{
               // Pulled into the sheet's own padding, and each figure drawn a
               // little wider than its column: the drawings carry generous
-              // empty margins, so they overlap on paper, not on ink, and the
-              // six ground lines meet into one line.
+              // empty margins, so they overlap on paper, not on ink.
               marginInline: -30,
               display: "flex",
               alignItems: "flex-end",
@@ -193,9 +191,7 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
                   />
                   <div
                     style={{
-                      marginTop: 14,
-                      paddingTop: 12,
-                      borderTop: on ? RULE : RULE_PALE,
+                      marginTop: 26,
                       fontFamily: MONO,
                       fontWeight: 700,
                       fontSize: 24,

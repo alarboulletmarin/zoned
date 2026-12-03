@@ -1,13 +1,11 @@
 /* ZoneFigures, la planche des six zones.
 
    Six cases d'égale largeur, sans gouttière : c'est l'égalité des cadres qui
-   fait lire la progression, et c'est l'absence de gouttière qui fait que le
-   bord bas de chaque scène se prolonge dans la suivante en UNE règle droite,
-   d'un bord à l'autre de la colonne. La figure se tient dessus : bas du viewBox
-   sur le haut de la règle, calé au calcul (marge basse négative de l'épaisseur
-   de la règle), jamais à l'œil. Une grille, pas un flex, pour que la sixième
-   figure ne soit pas plus large que la première sous prétexte qu'elle est plus
-   penchée. */
+   fait lire la progression. Aucune règle sous les figures (docs/doodles.md,
+   Plus aucune ligne) : les six scènes ont la même hauteur et le bas du viewBox
+   de chaque figure est sa semelle, donc les six appuis vermillon sont alignés
+   d'eux-mêmes. Une grille, pas un flex, pour que la sixième figure ne soit pas
+   plus large que la première sous prétexte qu'elle est plus penchée. */
 
 .zn-zfig {
   /* px par unité de viewBox : les six figures sont le même corps, donc la
@@ -35,16 +33,15 @@
   min-inline-size: 0;
 }
 
-/* La scène : la figure au centre, posée sur le bord bas, qui est la règle.
-   Sa hauteur est celle de la plus haute figure (Z1, 310.2 u de viewBox) et
-   non celle de sa propre figure : c'est ce qui met les six bords bas sur la
-   même ligne quelles que soient la posture et la hauteur des graduations. */
+/* La scène : la figure au centre, alignée en bas. Sa hauteur est celle de la
+   plus haute figure et non celle de sa propre figure : c'est ce qui met les six
+   semelles sur la même ligne quelles que soient la posture et la hauteur des
+   graduations. */
 .zn-zfig__stage {
   display: flex;
   align-items: flex-end;
   justify-content: center;
   block-size: calc(310.2 * var(--zfig-scale) * 1px);
-  border-block-end: var(--border-rule);
   color: color-mix(in srgb, var(--ink-1) var(--zfig-floor), var(--zfig-ink));
 }
 
@@ -53,10 +50,6 @@
   max-inline-size: 100%;
   block-size: auto;
   flex: none;
-  /* La semelle mord la règle de son épaisseur rendue (--rule-bite,
-     borders.css), comme le duo approuvé mordait son sol dessiné : posée
-     dessus, pas au-dessus. */
-  margin-block-end: calc(-1 * var(--rule-bite));
 }
 
 /* Les graduations : code, nom, et la plage du lecteur quand elle est connue. */
@@ -101,9 +94,8 @@
 }
 
 /* Sous 640 px, six cases côte à côte donnent des figures de 40 px : illisible.
-   Deux rangées de trois gardent la lecture de gauche à droite, ligne à ligne,
-   sur deux règles : Z1-Z3 sur un filet, Z4-Z6 sur la règle encre, c'est la
-   seconde qui tient lieu de filet de section. Z1 fait 87 px de large, Z6
+   Deux rangées de trois gardent la lecture de gauche à droite, ligne à ligne.
+   Z1 fait 87 px de large, Z6
    105 px, aucune ne passe sous les 84 px où un trait devient un pictogramme. */
 @media (max-width: 640px) {
   .zn-zfig {
@@ -118,10 +110,6 @@
      13 septembre 2026 et ne recouvre plus rien, donc la planche revient à sa
      place dans le flux, au-dessus de l'outil, qui est l'ordre de lecture
      voulu : on regarde les six zones, puis on calcule les siennes. */
-
-  .zn-zfig__cell:nth-child(-n + 3) .zn-zfig__stage {
-    border-block-end: var(--border-divider);
-  }
 
   .zn-zfig__name {
     font-size: var(--fs-mono);
