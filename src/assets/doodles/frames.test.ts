@@ -25,18 +25,34 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
      en novembre 2026 : les phases se lisent dans la feuille Le plan, sur
      PlanTimeline, sans figure. Plus rien à garder. */
 
-  test("ZoneFigures : les six largeurs de FIGURES", () => {
-    const src = read("src/components/domain/ZoneFigures.tsx");
-    const widths = [...src.matchAll(/\[Zone(\d), ([0-9.]+)\]/g)];
-    expect(widths.length).toBe(6);
-    for (const [, n, w] of widths) expect(Number(w)).toBe(viewBox(`zone-${n}`)[2]);
+  /* La planche des zones : un cadre commun aux six, donc une seule échelle et
+     des cases égales dont aucune figure ne peut sortir. */
+  const zones = [1, 2, 3, 4, 5, 6].map((n) => `zone-${n}`);
+
+  test("zones : un cadre commun, et le trait ne touche pas ses bords latéraux", () => {
+    const [x, y, w, h] = viewBox("zone-1");
+    for (const name of zones) {
+      expect(viewBox(name)).toEqual([x, y, w, h]);
+      const svg = read(`src/assets/doodles/${name}.svg`);
+      const xs = [...svg.matchAll(/ d="([^"]+)"/g)]
+        .flatMap((m) => m[1].match(/-?\d+(?:\.\d+)?/g)!.map(Number))
+        .filter((_, i) => i % 2 === 0);
+      expect(Math.min(...xs) - x).toBeGreaterThanOrEqual(5);
+      expect(x + w - Math.max(...xs)).toBeGreaterThanOrEqual(5);
+    }
   });
 
-  test("zone-figures.css : la scène a la hauteur de la plus haute figure", () => {
+  test("zones : six cases tiennent dans la colonne sans descendre sous 120px de haut", () => {
+    const [, , w, h] = viewBox("zone-1");
     const css = read("src/styles/components/zone-figures.css");
-    const h = Number(css.match(/block-size: calc\(([0-9.]+) \* var\(--zfig-scale\) \* 1px\)/)![1]);
-    const tallest = Math.max(...[1, 2, 3, 4, 5, 6].map((n) => viewBox(`zone-${n}`)[3]));
-    expect(h).toBe(tallest);
+    expect(css).toContain("grid-template-columns: repeat(6, minmax(0, 1fr));");
+    expect(css).toContain("grid-template-columns: repeat(3, minmax(0, 1fr));");
+    expect(css).toMatch(/\.zn-zfig__art \{\s*inline-size: 100%;/);
+    const GAP = 8; // --sp-4
+    // colonne de 640px à six par rangée, de 320px (écran de 360) à trois
+    for (const [column, n] of [[640, 6], [320, 3]]) {
+      expect((((column - (n - 1) * GAP) / n) * h) / w).toBeGreaterThanOrEqual(120);
+    }
   });
 
   /* Le duo était inliné ici lui aussi, et ce test le gardait. Il a quitté la

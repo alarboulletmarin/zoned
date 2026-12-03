@@ -6,22 +6,18 @@
  * les six postures disent la montée en effort sans une ligne de texte, et la
  * table qui suit met les chiffres dessous.
  *
- * Les six se tiennent sur UNE règle droite, le sol dessiné a quitté les
- * fichiers, le bas du viewBox de chaque figure est sa semelle, et c'est le
- * bord bas de sa case qui lui sert de sol. Sous la règle, comme des
- * graduations : le code, le nom, et quand les chiffres du lecteur sont connus
- * (`zones` non vide) la plage de sa zone, l'allure si la VMA est là, sinon la
- * fréquence cardiaque.
+ * Aucune ligne sous les figures : le vermillon dit le contact. Dessous, comme
+ * des graduations : le code, le nom, et quand les chiffres du lecteur sont
+ * connus (`zones` non vide) la plage de sa zone, l'allure si la VMA est là,
+ * sinon la fréquence cardiaque.
  *
  * L'encre de chaque figure est celle de sa zone dans la rampe, Z1 pâle, Z6
  * pleine. L'effort est donc encodé deux fois, par la posture et par le poids du
  * trait, ce qui est exactement la redondance que le système impose déjà aux
  * blocs de séance (teinte + hauteur). Le vermillon reste au contact avec le sol.
  *
- * Chaque figure est dimensionnée depuis la largeur de son viewBox, à une
- * échelle commune (`--zfig-scale`, en CSS) : les six sont le même corps, donc
- * la même échelle, une figure penchée est plus large qu'une figure debout,
- * pas plus grande.
+ * Les six SVG partagent un même cadre : chaque figure prend la largeur de sa
+ * case, donc la même échelle partout, et aucune ne peut toucher sa voisine.
  *
  * Accessibilité : une seule image, un seul nom. Codes, noms et plages sont
  * décoratifs ici, la table ou les cartes dessous les portent comme du texte,
@@ -42,15 +38,8 @@ import { useSettings } from "@/hooks/useSettings";
 import { usePickLang } from "@/lib/i18n-utils";
 import { cn } from "@/lib/utils";
 
-/** Les six figures et la largeur de leur viewBox (src/assets/doodles/zone-N.svg). */
-const FIGURES: [typeof Zone1, number][] = [
-  [Zone1, 154.9],
-  [Zone2, 172.2],
-  [Zone3, 181.9],
-  [Zone4, 175.5],
-  [Zone5, 180.5],
-  [Zone6, 187.2],
-];
+/** Les six figures, dans un cadre commun (scripts/doodles/zones.mjs). */
+const FIGURES = [Zone1, Zone2, Zone3, Zone4, Zone5, Zone6] as const;
 
 interface ZoneFiguresProps {
   /** Nom accessible de la planche entière. */
@@ -79,19 +68,14 @@ export function ZoneFigures({ label, zones, className }: ZoneFiguresProps) {
 
   return (
     <div role="img" aria-label={label} className={cn("zn-zfig", className)}>
-      {FIGURES.map(([Art, vbWidth], i) => {
+      {FIGURES.map((Art, i) => {
         const zone = (i + 1) as ZoneNumber;
         const range = rangeOf(zone);
         return (
           <div
             key={zone}
             className="zn-zfig__cell"
-            style={
-              {
-                "--zfig-ink": `var(--zone-${zone})`,
-                "--zfig-vw": vbWidth,
-              } as CSSProperties
-            }
+            style={{ "--zfig-ink": `var(--zone-${zone})` } as CSSProperties}
           >
             <div className="zn-zfig__stage">
               <Art className="zn-zfig__art" aria-hidden="true" focusable="false" />

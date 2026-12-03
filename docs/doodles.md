@@ -232,13 +232,28 @@ touche qu'au `viewBox`, et repasser dessus ne change rien. `svg()` du gréement
 n'émet plus de sol et cadre de la même façon ; `groundY` ne sert plus au cadre.
 Standing, wondering, pointing, easy-run et plank se régénèrent au byte près.
 
-Trois endroits du code recopient un cadre en dur (les sept rapports d'aspect
-du ruban du plan en faisaient un quatrième, jusqu'à ce que le ruban quitte la
-page d'un plan en novembre 2026) : les six largeurs de la planche
-(`ZoneFigures.tsx`), la hauteur de sa scène (`zone-figures.css`) et le duo
-inliné dans `index.html`. `src/assets/doodles/frames.test.ts` lit les SVG et
-les vérifie : trois de ces constantes avaient dérivé le 6 septembre. Une
-recoupe fait échouer le test tant qu'elles ne suivent pas.
+Le cycle de foulée est recopié en dur dans `index.html`, et
+`src/assets/doodles/frames.test.ts` le vérifie. La planche des zones ne recopie
+plus aucun cadre (voir « Les six zones »). **`recut.mjs` ne doit pas recouper
+les `zone-*.svg`** : leur cadre commun est voulu.
+
+## Les six zones (3 décembre 2026)
+
+`scripts/doodles/zones.mjs` écrit `zone-1.svg` à `zone-6.svg` à partir de
+l'allure du duo (#251) : Z1 marche, bras bas ; Z2 est le duo ; de Z3 à Z6 la
+foulée s'allonge, le genou avant monte, les bras se plient et travaillent, le
+buste s'incline jusqu'à 11 degrés. La jambe arrière pousse, presque tendue, le
+genou vers l'avant : le générateur refuse un genou à l'envers ou replié.
+
+Les six sortent dans **un cadre commun** : une seule échelle par construction,
+des semelles sur la même ligne, et dans la page six cases égales où chaque
+figure prend la largeur de sa case. Une figure plus rapide est plus large,
+jamais plus grande.
+
+Ce que les tours ont corrigé : un coude arrière à valeur négative dépliait le
+bras en perche (il se plie en positif) ; un `standKnee` négatif sur une jambe
+d'appui reculée donnait un genou à l'envers ; une hanche avant au-delà de -25
+pinçait la cuisse contre l'aine.
 
 ## La coquille court (9 septembre 2026)
 

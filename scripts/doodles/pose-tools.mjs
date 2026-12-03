@@ -75,3 +75,39 @@ export const levelStand = (f) =>
  *  vermillon posé. */
 export const levelLead = (f) =>
   sweep(f, "leadFoot", (g) => Math.abs(g.P[63][1] - g.P[65][1]), [-70, 70]);
+
+/** Pose le pied avant au sol, en retenant la solution la plus AVANCÉE.
+ *
+ *  Deux choses que `Figure.plantLead` ne fait pas, et qui coûtent chacune un
+ *  dessin si on les oublie :
+ *
+ *  1. Le sol est atteint par deux angles de hanche, jambe pendante sous le
+ *     bassin, ou jambe tendue devant. Une minimisation naïve prend la première
+ *     et écrase la foulée : les deux pieds finissent au même endroit et il n'y
+ *     a plus de pas. On garde donc la racine la plus avancée.
+ *  2. `bite` fait mordre la semelle avant SOUS la ligne de sol. La semelle
+ *     d'appui déborde d'elle-même de ~4 px (le duo approuvé mord de 3,07) ;
+ *     sans ce décalage le pied avant se retrouve peint en vermillon un pixel
+ *     au-dessus du sol, un accent sur un membre qui flotte, la faute que la
+ *     règle 3 interdit. */
+export function plantForward(f, { knee = -34, bite = 3 } = {}) {
+  f.pose({ leadKnee: knee });
+  const gy = f.groundY() + bite;
+  const pick = (lo, hi, tol = 0.6) => {
+    let best = null, bx = -Infinity;
+    for (let d = lo; d <= hi; d += 0.1) {
+      const g = new Figure(f.P, f.S).pose({ leadHip: d });
+      if (Math.abs(leadSoleY(g) - gy) > tol) continue;
+      const x = footX(g);
+      if (x > bx) { bx = x; best = d; }
+    }
+    return best;
+  };
+  const a = pick(-90, 90, 1.0);
+  if (a === null) throw new Error(`pied avant hors d'atteinte (knee=${knee})`);
+  f.pose({ leadHip: a });
+  levelLead(f);
+  const b = pick(-10, 10);
+  if (b !== null) f.pose({ leadHip: b });
+  return f;
+}
