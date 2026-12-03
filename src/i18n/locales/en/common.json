@@ -624,12 +624,15 @@
     "change": "{{code}}, change language",
     "fr": "Français",
     "en": "English",
+    "browser": "Your browser",
+    "all": "All languages",
+    "search": "Search for a language",
+    "noResults": "No languages found",
     "title": "Language",
     "source": "Original language",
     "complete": "All of Zoned",
     "partial": "The rest shows in English",
-    "help": "Help translate Zoned",
-    "remaining": "{{n}} still to translate"
+    "help": "Help translate Zoned"
   },
   "zonePersonalization": {
     "noVma": "I don't know my VMA"

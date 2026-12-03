@@ -51,6 +51,10 @@
   inline-size: 100%;
 }
 
+.zn-set__language {
+  justify-content: space-between;
+}
+
 /* The switch and its caveat, under the rule that closes the choices above.
    --border-divider, not --border-rule: this separates two parts of one card,
    it does not separate two sections of the page. */

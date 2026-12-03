@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Language pickers use compact rows, browser preferences and a searchable full list above six languages.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

@@ -624,12 +624,15 @@
     "change": "{{code}}, cambia lingua",
     "fr": "Français",
     "en": "English",
+    "browser": "Il tuo browser",
+    "all": "Tutte le lingue",
+    "search": "Cerca una lingua",
+    "noResults": "Nessuna lingua trovata",
     "title": "Lingua",
     "source": "Lingua d'origine",
     "complete": "Tutto Zoned",
     "partial": "Il resto viene mostrato in inglese",
     "help": "Aiuta a tradurre Zoned",
-    "remaining": "Resta da tradurre {{n}}",
     "it": "Italiano"
   },
   "zonePersonalization": {

@@ -131,7 +131,6 @@ export default i18n;
 
 export type { SupportedLanguage } from "./languages";
 
-export const supportedLanguages = LANGUAGE_CODES.map((code) => ({ code, label: LANGUAGES[code].label }));
 
 export function getCurrentLanguage(): SupportedLanguage {
   return parseLanguage(i18n.language);
