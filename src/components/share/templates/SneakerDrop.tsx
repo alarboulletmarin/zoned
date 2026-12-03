@@ -9,13 +9,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX, ZONE_BG_TINT } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, ZONE_BG_TINT, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1920;
 
 export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -76,7 +77,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            Drop · Available now
+            {word("drop")}
           </span>
         </div>
 
@@ -92,7 +93,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
             color: "#64748b",
           }}
         >
-          Zoned Series · No. {(workout.id.match(/(\d+)/) ?? ["", "001"])[1].padStart(3, "0")}
+          {word("series")} {(workout.id.match(/(\d+)/) ?? ["", "001"])[1].padStart(3, "0")}
         </div>
 
         {/* Big model name */}
@@ -144,7 +145,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
                 color: zoneHex,
               }}
             >
-              Colorway
+              {word("colorway")}
             </div>
             <div
               style={{
@@ -155,7 +156,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
                 marginTop: 4,
               }}
             >
-              Zone {hero.dominantZone} / {zoneLabel}
+              {word("zone")} {hero.dominantZone} / {zoneLabel}
             </div>
           </div>
         </div>
@@ -170,10 +171,10 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
             border: "3px solid #0f172a",
           }}
         >
-          <Spec label="Runtime" value={formatDurationMinutes(hero.durationMin)} />
-          <Spec label="Effort" value={`RPE ${hero.rpe} / 10`} right />
-          <Spec label="Level" value={t(`library:difficulty.${workout.difficulty}`)} top />
-          <Spec label="Blocks" value={String(hero.blockCount)} right top />
+          <Spec label={word("runtime")} value={formatDurationMinutes(hero.durationMin)} />
+          <Spec label={word("effortEn")} value={`RPE ${hero.rpe} / 10`} right />
+          <Spec label={word("levelEn")} value={t(`library:difficulty.${workout.difficulty}`)} top />
+          <Spec label={word("blocksEn")} value={String(hero.blockCount)} right top />
         </div>
 
         {/* Bottom, CTA + SKU */}
@@ -198,7 +199,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              Release
+              {word("release")}
             </span>
             <span
               style={{
@@ -224,7 +225,7 @@ export function SneakerDrop({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            Train ▸
+            {word("train")} ▸
           </button>
           <div
             style={{

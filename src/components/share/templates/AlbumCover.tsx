@@ -8,7 +8,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, ZONE_HEX } from "./_shared";
+import { BrandStrip, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -24,6 +24,7 @@ const ZONE_DEEP: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 };
 
 export function AlbumCover({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -146,7 +147,7 @@ export function AlbumCover({ workout }: ShareTemplateProps) {
             color: accent,
           }}
         >
-          SIDE A · Z{zone}
+          {word("side")} A · Z{zone}
         </div>
         <div
           style={{
@@ -183,26 +184,26 @@ export function AlbumCover({ workout }: ShareTemplateProps) {
       >
         <div>
           <div style={{ color: accent, fontWeight: 800, letterSpacing: "0.22em" }}>
-            01. WARM-UP
+            01. {word("warmupUpper")}
           </div>
           <div style={{ marginTop: 4, color: "rgba(248,250,252,0.6)" }}>
-            {workout.warmupTemplate?.length ?? 0} blocks
+            {workout.warmupTemplate?.length ?? 0} {word("blocksPlain")}
           </div>
         </div>
         <div>
           <div style={{ color: accent, fontWeight: 800, letterSpacing: "0.22em" }}>
-            02. MAIN SET
+            02. {word("mainUpper")}
           </div>
           <div style={{ marginTop: 4, color: "rgba(248,250,252,0.6)" }}>
-            {workout.mainSetTemplate.length} blocks
+            {workout.mainSetTemplate.length} {word("blocksPlain")}
           </div>
         </div>
         <div>
           <div style={{ color: accent, fontWeight: 800, letterSpacing: "0.22em" }}>
-            03. COOL-DOWN
+            03. {word("cooldownUpper")}
           </div>
           <div style={{ marginTop: 4, color: "rgba(248,250,252,0.6)" }}>
-            {workout.cooldownTemplate?.length ?? 0} blocks
+            {workout.cooldownTemplate?.length ?? 0} {word("blocksPlain")}
           </div>
         </div>
       </div>
@@ -220,7 +221,7 @@ export function AlbumCover({ workout }: ShareTemplateProps) {
           color: accent,
         }}
       >
-        TOTAL {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10
+        {word("total")} {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10
       </div>
     </div>
   );

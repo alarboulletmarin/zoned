@@ -7,7 +7,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BgLayer, ZONE_HEX } from "./_shared";
+import { BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 480;
@@ -23,6 +23,7 @@ const WAX_HEX: Record<1 | 2 | 3 | 4 | 5 | 6, [string, string, string]> = {
 };
 
 export function WaxSeal({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const zoneLabel = pickLang(hero.zoneMeta, "label");
@@ -128,7 +129,7 @@ export function WaxSeal({ workout, transparent }: ShareTemplateProps) {
             textShadow: `0 -1px 0 ${waxShadow}`,
           }}
         >
-          Sealed by
+          {word("sealedBy")}
         </div>
         <div
           style={{

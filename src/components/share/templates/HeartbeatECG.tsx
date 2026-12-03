@@ -15,7 +15,7 @@ import {
   formatDurationMinutes,
 } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX } from "./_shared";
+import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -100,6 +100,7 @@ function buildEcgPaths(
 }
 
 export function HeartbeatECG({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -153,7 +154,7 @@ export function HeartbeatECG({ workout, transparent }: ShareTemplateProps) {
             marginTop: 16,
           }}
         >
-          Trace ECG · Z{hero.dominantZone} {zoneLabel}
+          {word("ecg")} · Z{hero.dominantZone} {zoneLabel}
         </div>
 
         {/* Workout name */}
@@ -242,8 +243,8 @@ export function HeartbeatECG({ workout, transparent }: ShareTemplateProps) {
             gap: 16,
           }}
         >
-          <Stat label="Durée" value={formatDurationMinutes(hero.durationMin)} accent={zoneHex} />
-          <Stat label="Niveau" value={t(`library:difficulty.${workout.difficulty}`)} accent={zoneHex} />
+          <Stat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} accent={zoneHex} />
+          <Stat label={word("level")} value={t(`library:difficulty.${workout.difficulty}`)} accent={zoneHex} />
           <Stat label="RPE" value={`${hero.rpe} / 10`} accent={zoneHex} />
         </div>
 

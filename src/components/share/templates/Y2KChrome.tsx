@@ -7,13 +7,14 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, ZONE_HEX } from "./_shared";
+import { BrandStrip, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
 export function Y2KChrome({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -96,7 +97,7 @@ export function Y2KChrome({ workout }: ShareTemplateProps) {
             backdropFilter: "blur(4px)",
           }}
         >
-          ENERGY · Z{hero.dominantZone}
+          {word("energy")} · Z{hero.dominantZone}
         </span>
       </div>
 
@@ -125,7 +126,7 @@ export function Y2KChrome({ workout }: ShareTemplateProps) {
             color: accent,
           }}
         >
-          Now Loading · {workout.id}
+          {word("nowLoading")} · {workout.id}
         </div>
         <div
           style={{

@@ -8,13 +8,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { SessionTimeline, formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT } from "./_shared";
+import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
 export function SquareStats({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -97,13 +98,13 @@ export function SquareStats({ workout, transparent }: ShareTemplateProps) {
             flex: 1,
           }}
         >
-          <BigStat label="Durée" value={formatDurationMinutes(hero.durationMin)} />
+          <BigStat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
           <BigStat
-            label="Niveau"
+            label={word("level")}
             value={t(`library:difficulty.${workout.difficulty}`)}
           />
           <BigStat label="RPE" value={`${hero.rpe} / 10`} />
-          <BigStat label="Blocs" value={String(hero.blockCount)} />
+          <BigStat label={word("blocks")} value={String(hero.blockCount)} />
         </div>
 
         {/* Mini timeline */}
