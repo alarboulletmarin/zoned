@@ -121,6 +121,7 @@ describe("params to config", () => {
       ["weeks_below_recommended", "date"],
     ]);
     expect(describeIssue(result.warnings[1], "fr")).toBe("longrun absent, valeur par défaut : sun.");
+    expect(describeIssue(result.warnings[1], "it")).toBe("longrun assente, valore predefinito: sun.");
 
     const plan = await generatePlan({ ...importConfigToPlanConfig(payload), id: "t", createdAt: "2026-11-25T00:00:00Z" });
     expect(plan.weeks.length).toBeGreaterThan(0);
