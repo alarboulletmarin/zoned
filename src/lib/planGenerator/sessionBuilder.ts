@@ -1,3 +1,5 @@
+import { LANGUAGES, isOptional, type LanguageRegistry } from "@/i18n/languages";
+import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * Session Builder, Workout selection + scaling + pace annotation
  *
@@ -91,12 +93,12 @@ export const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
   E: 2, M: 3, T: 4, I: 5, R: 6,
 };
 
-const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string }> = {
-  E: { fr: "Allure endurance", en: "Easy pace" },
-  M: { fr: "Allure marathon", en: "Marathon pace" },
-  T: { fr: "Allure seuil", en: "Threshold pace" },
-  I: { fr: "Allure VMA", en: "VO2max pace" },
-  R: { fr: "Allure vitesse", en: "Repetition pace" },
+const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string; it: string }> = {
+  E: { fr: "Allure endurance", en: "Easy pace", it: "Ritmo facile" },
+  M: { fr: "Allure marathon", en: "Marathon pace", it: "Ritmo maratona" },
+  T: { fr: "Allure seuil", en: "Threshold pace", it: "Ritmo soglia" },
+  I: { fr: "Allure VMA", en: "VO2max pace", it: "Ritmo VO2max" },
+  R: { fr: "Allure vitesse", en: "Repetition pace", it: "Ritmo ripetute" },
 };
 
 function noteIntensity(zone: string): DanielsIntensity | undefined {
@@ -106,7 +108,7 @@ function noteIntensity(zone: string): DanielsIntensity | undefined {
 }
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
-export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): TrainingPlan {
+export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
   const paces = calculateTrainingPaces(vma, plan.config.runnerLevel);
   const monday = getPlanMonday(plan);
   const weeks = plan.weeks.map((week) => ({
@@ -128,7 +130,7 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): Tr
       const fallback = sessionTypeToIntensity(session.sessionType, plan.config.raceDistance);
       const rewrite = (notes: string | undefined, language: "fr" | "en") => {
         const lines = notes?.split("\n").filter(Boolean) ?? [];
-        const colon = language === "fr" ? " : " : ": ";
+        const colon = pickLocaleValue({ fr: " : ", en: ": " }, language);
         const identified = (Object.keys(INTENSITY_LABELS) as DanielsIntensity[]).find((key) => {
           const prefix = INTENSITY_LABELS[key][language] + colon;
           const line = lines[0];
@@ -139,7 +141,22 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string): Tr
         const label = INTENSITY_LABELS[intensity][language];
         return [`${label}${colon}${formatPaceRange(paces[intensity])}/km`, ...lines].join("\n");
       };
-      return { ...session, paceNotes, notes: rewrite(session.notes, "fr"), notesEn: rewrite(session.notesEn, "en") };
+      const notes = rewrite(session.notes, "fr");
+      // An optional language has no label table: its pace follows the French one,
+      // its words stay. A pace that is not the plan's is dropped for the fallback.
+      const pace = /\d+:\d{2} - \d+:\d{2}\/km$/;
+      const before = session.notes?.split("\n")[0].match(pace)?.[0];
+      const now = notes.split("\n")[0].match(pace)?.[0] ?? "";
+      const follow = (text: string | undefined) => {
+        if (!text) return undefined;
+        const [first, ...rest] = text.split("\n");
+        const own = first.match(pace)?.[0];
+        if (own !== before) return undefined;
+        return (own ? [first.replace(pace, now), ...rest] : [now, text]).join("\n");
+      };
+      const optional = Object.fromEntries(Object.entries(registry).filter(([code]) => isOptional(code)).map(([, { suffix }]) =>
+        [`notes${suffix}`, follow((session as unknown as Record<string, string | undefined>)[`notes${suffix}`])]));
+      return { ...session, ...optional, paceNotes, notes, notesEn: rewrite(session.notesEn, "en") };
     }),
   }));
   return { ...plan, config: { ...plan.config, vma }, weeks };
@@ -241,6 +258,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     estimatedDurationMin: Math.max(20, scaledTotal),
     notes: notesParts.notes,
     notesEn: notesParts.notesEn,
+    notesIt: notesParts.notesIt,
     // v2 fields
     targetDurationMin: Math.max(20, dur.totalMin),
     loadScore: Math.round(loadScore * 10) / 10,
@@ -273,6 +291,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
       longRunDurationFromTarget += climb.extraMinutes;
       session.notes = `${session.notes}\nDénivelé : ~${climb.gainM} m D+ (durée ajustée ~${longRunDurationFromTarget} min)`;
       session.notesEn = `${session.notesEn}\nClimb: ~${climb.gainM} m D+ (adjusted duration ~${longRunDurationFromTarget} min)`;
+      session.notesIt = `${session.notesIt}\nDislivello: ~${climb.gainM} m D+ (durata adattata ~${longRunDurationFromTarget} min)`;
     }
     session.targetDurationMin = longRunDurationFromTarget;
     session.estimatedDurationMin = Math.max(session.estimatedDurationMin, longRunDurationFromTarget);
@@ -515,7 +534,7 @@ function estimateSingleBlockEffort(
  * Parse rep duration from block description (e.g., "20s VMA / 20s récup" → 0.33min)
  */
 function parseRepDuration(block: WorkoutBlock): number {
-  const desc = (block.description || "") + " " + (block.descriptionEn || "");
+  const desc = [(block.description || ""), (block.descriptionEn || ""), ...extraLanguages(block, "description")].join(" ");
 
   // Match patterns like "20s", "30s", "45s", "1min", "2min", "3min"
   const secMatch = desc.match(/(\d+)\s*s(?:ec)?\s+(?:VMA|VO2|vite|fast|effort|sprint)/i);
@@ -647,6 +666,7 @@ function buildPaceNotes(workout: WorkoutTemplate, paces: TrainingPaces): PaceNot
       paceMaxKm: range.max,
       description: label.fr,
       descriptionEn: label.en,
+      descriptionIt: label.it,
     });
   }
 
@@ -665,9 +685,10 @@ function buildSessionNotes(
   slotType?: string,
   blockIntensity?: DanielsIntensity | null,
   raceDistance?: RaceDistance,
-): { notes: string; notesEn: string } {
+): { notes: string; notesEn: string; notesIt: string } {
   const parts: string[] = [];
   const partsEn: string[] = [];
+  const partsIt: string[] = [];
 
   // Pace note, prefer what the blocks actually prescribe
   const intensity = blockIntensity ?? sessionTypeToIntensity(sessionType, raceDistance);
@@ -682,27 +703,32 @@ function buildSessionNotes(
 
   parts.push(`${label.fr} : ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
   partsEn.push(`${label.en}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+  partsIt.push(`${label.it}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
 
   // Scaled reps info
   if (scaledReps !== null) {
     parts.push(`${scaledReps} répétitions`);
     partsEn.push(`${scaledReps} repetitions`);
+    partsIt.push(`${scaledReps} ripetute`);
   }
 
   // Long run target
   if (slotType === "long_run" && targetLongRunKm && targetLongRunKm > 0) {
     parts.push(`Sortie longue : ${targetLongRunKm} km (~${targetLongRunMin ?? "?"} min)`);
     partsEn.push(`Long run: ${targetLongRunKm} km (~${targetLongRunMin ?? "?"} min)`);
+    partsIt.push(`Lungo: ${targetLongRunKm} km (~${targetLongRunMin ?? "?"} min)`);
   }
 
   // Elevation
   if (elevationGain && elevationGain > 0 && sessionType === "long_run") {
     parts.push(`Course avec ${elevationGain}m D+, intégrez du dénivelé`);
     partsEn.push(`Race has ${elevationGain}m elevation, include hills`);
+    partsIt.push(`La gara ha ${elevationGain}m D+, inserisci del dislivello`);
   }
 
   return {
     notes: parts.join("\n"),
     notesEn: partsEn.join("\n"),
+    notesIt: partsIt.join("\n"),
   };
 }

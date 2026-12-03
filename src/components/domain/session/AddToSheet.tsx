@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { useHeld } from "@/components/ui/native-dialog";
 import { toast } from "@/components/ui/toast";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang, getDateLocale, usePickLocale } from "@/lib/i18n-utils";
 import { getAllPlans } from "@/lib/planStorage";
 import { loadTodayComposition } from "@/lib/todayComposition";
 import {
@@ -50,8 +50,9 @@ interface AddToSheetProps {
  * séance ne les tient pas, et ils ont pu changer dans un autre onglet.
  */
 export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: AddToSheetProps) {
+  const pickLocale = usePickLocale();
   const { t } = useTranslation(["session", "plan", "today"]);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const pick = usePickLang();
   const name = pick(workout, "name");
 
@@ -65,10 +66,10 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
       today,
       plans,
       composition,
-      followed: followedPlans(plans, composition, today, isEn),
+      followed: followedPlans(plans, composition, today, lang),
       templates: savedWeeks(plans),
     };
-  }, [open, isEn]);
+  }, [open, lang]);
 
   // Tenu le temps de la sortie : fermée, la feuille ne relit plus rien.
   const world = useHeld(freshWorld);
@@ -89,15 +90,15 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
 
   const dayName = (index: number) => {
     const label = t(`plan:days.${index}`);
-    return isEn ? label : label.toLocaleLowerCase("fr");
+    return pickLocale({ en: label, fr: label.toLocaleLowerCase("fr") });
   };
-  const dateFormat = new Intl.DateTimeFormat(isEn ? "en-GB" : "fr-FR", {
+  const dateFormat = new Intl.DateTimeFormat(getDateLocale(), {
     weekday: "short",
     day: "numeric",
     month: "short",
   });
   const destinationName = (date: Date) => {
-    const destination = destinationForDate(world.plans, world.composition, date, world.today, isEn);
+    const destination = destinationForDate(world.plans, world.composition, date, world.today, lang);
     return destination.kind === "source" ? destination.name : t("session:addTo.freshWeek");
   };
 
@@ -126,7 +127,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
     sub: t("session:addTo.templateSub"),
   });
 
-  const templateName = template ? (isEn && template.nameEn) || template.name : "";
+  const templateName = template ? pick(template, "name") || template.name : "";
   const confirm = {
     today: t("session:addTo.confirmToday"),
     day: t("session:addTo.confirmDay", { day: dayName(chosenDay) }),
@@ -163,7 +164,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
       const date = target === "today" ? world.today : dateInWeek(world.today, chosenDay);
       const monday = dateInWeek(date, 0);
       labels.freshWeekName = t("today:add.newWeekName", {
-        date: monday.toLocaleDateString(isEn ? "en-GB" : "fr-FR", { day: "numeric", month: "short" }),
+        date: monday.toLocaleDateString(getDateLocale(), { day: "numeric", month: "short" }),
       });
       result = addToDate(workout, date, labels, world.today);
       message = t("session:addTo.done", {
@@ -307,7 +308,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
                     >
                       {world.templates.map((w) => (
                         <option key={w.id} value={w.id}>
-                          {(isEn && w.nameEn) || w.name}
+                          {pick(w, "name") || w.name}
                         </option>
                       ))}
                     </select>

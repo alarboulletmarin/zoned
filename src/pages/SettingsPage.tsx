@@ -46,7 +46,9 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { usePlans } from "@/hooks/usePlans";
 import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
-import { changeLanguage } from "@/i18n";
+import { changeLanguage, supportedLanguages } from "@/i18n";
+import { COVERAGE_AREAS, formatCoverage, isSupported, languageCoverage } from "@/i18n/languages";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
 import type { ThemePreference } from "@/lib/theme";
@@ -73,7 +75,8 @@ interface AboutRow {
  * is reported to the cleanup lot rather than deleted here.
  */
 export function SettingsPage() {
-  const { t, i18n } = useTranslation(["common", "content"]);
+  const pickLang = usePickLang();
+  const { t } = useTranslation(["common", "content"]);
   const {
     settings,
     setUnitSystem,
@@ -100,11 +103,13 @@ export function SettingsPage() {
     setEnabledPractices(next.length === PRACTICES.length ? [] : [...next]);
   };
   const pickPracticeLabel = (practice: Practice) =>
-    i18n.language.startsWith("en")
-      ? PRACTICE_META[practice].labelEn
-      : PRACTICE_META[practice].label;
+    pickLang(PRACTICE_META[practice], "label");
 
-  const language = i18n.language?.startsWith("en") ? "en" : "fr";
+  const language = useLanguage();
+  // Coverage only means something next to a partial language: with French and
+  // English alone, both complete, the section stays as it always was.
+  const showCoverage = supportedLanguages.length > 2;
+  const activeCoverage = languageCoverage(language);
 
   // What the app actually occupies in this browser, read from the same keys
   // the backup writes, a number, not an adjective.
@@ -263,13 +268,13 @@ export function SettingsPage() {
                     {t("settingsPage.language")}
                   </label>
                   <p className="zn-caption zn-muted" id="settings-language-hint">
-                    {t("settingsPage.languageHint")}
+                    {t(showCoverage ? "settingsPage.languageCoverageHint" : "settingsPage.languageHint")}
                   </p>
                   <Select
                     value={language}
-                    onValueChange={(value) =>
-                      void changeLanguage(value as "fr" | "en")
-                    }
+                    onValueChange={(value) => {
+                      if (isSupported(value)) void changeLanguage(value);
+                    }}
                   >
                     <SelectTrigger
                       id="settings-language"
@@ -279,10 +284,42 @@ export function SettingsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="fr">Français</SelectItem>
-                      <SelectItem value="en">English</SelectItem>
+                      {supportedLanguages.map(({ code, label }) => {
+                        const coverage = showCoverage ? languageCoverage(code)?.overall : undefined;
+                        return (
+                          <SelectItem key={code} value={code}>
+                            <span lang={code}>{label}</span>
+                            {coverage !== undefined && (
+                              <Badge
+                                variant={coverage >= 100 ? "default" : "outline"}
+                                className={coverage < 100 ? "zn-badge--dashed" : undefined}
+                              >
+                                {formatCoverage(coverage, language)}
+                              </Badge>
+                            )}
+                          </SelectItem>
+                        );
+                      })}
                     </SelectContent>
                   </Select>
+                  {showCoverage && activeCoverage && activeCoverage.overall < 100 && (
+                    <div className="zn-set__coverage">
+                      <p className="zn-caption zn-muted">
+                        {t("settingsPage.languagePartial", { n: formatCoverage(activeCoverage.overall, language) })}
+                      </p>
+                      <ul className="zn-set__coverage-areas">
+                        {COVERAGE_AREAS.map((area) => (
+                          <li key={area}>
+                            <span>{t(`settingsPage.languageAreas.${area}`)}</span>
+                            <span className="zn-set__coverage-pct">{formatCoverage(activeCoverage[area], language)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <Link className="zn-set__translate" to="/contribute?mode=translation">
+                    {t("language.help")}
+                  </Link>
                 </div>
 
                 <div

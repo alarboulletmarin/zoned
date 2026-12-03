@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 /**
  * Plan Methodology, The principles behind Zoned's plan generation
  *
@@ -357,3 +358,6 @@ export const PLAN_PRINCIPLES: PlanPrinciple[] = [
     ],
   },
 ];
+
+// Overlay keys use id.
+registerCollection("plan-methodology", PLAN_PRINCIPLES, "id");

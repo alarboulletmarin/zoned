@@ -1,0 +1,98 @@
+{
+ "EX-MO-001": {
+  "$src": "7cd2e906",
+  "description": "Posizione seduta con entrambe le gambe a 90 gradi, alternando rotazione interna ed esterna dell'anca. Esercizio di mobilità fondamentale che lavora sulla rotazione delle anche, spesso limitata nei runner. Una buona rotazione dell'anca è essenziale per una falcata fluida e senza compensazioni.",
+  "formCues": [
+   "Seduti a terra, gamba anteriore a 90 gradi davanti, gamba posteriore a 90 gradi di lato",
+   "Ginocchio e caviglia anteriori a terra (rotazione esterna)",
+   "Ginocchio e caviglia posteriori a terra (rotazione interna)",
+   "Mantenere il busto eretto, inclinarsi dolcemente verso il ginocchio anteriore",
+   "Alternare i lati ruotando entrambe le gambe contemporaneamente"
+  ],
+  "name": "Apertura anche 90/90"
+ },
+ "EX-MO-002": {
+  "$src": "172f9914",
+  "description": "Mobilizzazione della dorsiflessione della caviglia al muro. Una dorsiflessione limitata è una causa frequente di infortuni nei runner (fascite plantare, tendinopatia achillea, dolori al ginocchio). Questo esercizio migliora progressivamente l'ampiezza di movimento della caviglia.",
+  "formCues": [
+   "Di fronte a un muro, un piede avanti con le dita a pochi centimetri dalla parete",
+   "Spingere il ginocchio in avanti verso il muro",
+   "Il tallone deve rimanere a terra per tutto il movimento",
+   "Aumentare la distanza tra piede e muro per progredire",
+   "Eseguire piccoli movimenti avanti e indietro (oscillazioni)"
+  ],
+  "name": "Mobilità della caviglia"
+ },
+ "EX-MO-003": {
+  "$src": "da5c60f4",
+  "description": "Allungamento dello psoas e del retto femorale in posizione di affondo in ginocchio. I flessori dell'anca sono spesso accorciati nei runner e in chi sta molto seduto. Uno psoas accorciato limita l'estensione dell'anca, riducendo la lunghezza della falcata e l'efficienza di corsa.",
+  "formCues": [
+   "Un ginocchio a terra, l'altro piede piatto davanti (posizione di mezzo inginocchiamento)",
+   "Mantenere il busto eretto, portare leggermente il bacino in retroversione",
+   "Spostare dolcemente i fianchi in avanti",
+   "Sentire l'allungamento nella parte anteriore dell'anca della gamba posteriore",
+   "Non inarcare la schiena, mantenere il core attivo"
+  ],
+  "name": "Stretching dello psoas in ginocchio"
+ },
+ "EX-MO-004": {
+  "$src": "217e6ba3",
+  "description": "Affondo anteriore con rotazione del tronco verso la gamba davanti. Combina mobilità dell'anca, allungamento dello psoas e mobilità toracica in un unico movimento. La rotazione toracica è spesso limitata nei runner, riducendo l'efficienza dell'oscillazione delle braccia.",
+  "formCues": [
+   "Fare un lungo passo in avanti in posizione di affondo",
+   "Abbassare il ginocchio posteriore verso terra",
+   "Ruotare il busto verso la gamba anteriore, braccia tese o mani unite",
+   "Mantenere i fianchi rivolti in avanti, ruota solo il tronco",
+   "Tornare al centro poi alternare lato"
+  ],
+  "name": "Affondo con rotazione"
+ },
+ "EX-MO-005": {
+  "$src": "47e391e5",
+  "description": "Automassaggio dei muscoli ischiocrurali con foam roller. Riduce le tensioni muscolari e le aderenze fasciali accumulate con gli allenamenti ripetuti. Migliora la qualità tissutale e la tolleranza all'allungamento degli ischiocrurali, spesso rigidi nei runner.",
+  "formCues": [
+   "Seduti a terra, rullo sotto i muscoli posteriori della coscia",
+   "Mani a terra dietro per sostenersi",
+   "Rullare lentamente da appena sopra il ginocchio fino ai glutei",
+   "Fermarsi sui punti più sensibili (trigger point) per 20-30 secondi",
+   "Ruotare leggermente la gamba per lavorare parte interna ed esterna"
+  ],
+  "name": "Foam roller ischiocrurali"
+ },
+ "EX-MO-006": {
+  "$src": "8e309049",
+  "description": "Automassaggio dei quadricipiti con foam roller. Rilascia le tensioni accumulate nei quadricipiti, sollecitati in ogni fase di ammortizzazione nella corsa. Lavora in particolare su vasto laterale e retto femorale, spesso sovraccaricati nei runner.",
+  "formCues": [
+   "In appoggio sugli avambracci, pancia in giù, rullo sotto le cosce",
+   "Rullare lentamente dalla parte alta del ginocchio fino all'anca",
+   "Fermarsi sui punti sensibili per 20-30 secondi",
+   "Piegare ed estendere il ginocchio su un punto sensibile per un rilascio maggiore",
+   "Ruotare leggermente il corpo per lavorare interno ed esterno coscia"
+  ],
+  "name": "Foam roller quadricipiti"
+ },
+ "EX-MO-007": {
+  "$src": "f344d476",
+  "description": "Automassaggio della bandelletta ileotibiale con foam roller. La bandelletta IT è spesso fonte di dolore laterale al ginocchio nei runner (sindrome della bandelletta ileotibiale). Il rullo agisce sulle tensioni di vasto laterale e tensore della fascia lata che tirano sulla bandelletta.",
+  "formCues": [
+   "Su un fianco, rullo sotto la parte esterna della coscia",
+   "Braccio d'appoggio a terra, gamba superiore appoggiata davanti per controllare la pressione",
+   "Rullare lentamente dall'anca fino a poco sopra il ginocchio",
+   "Fermarsi sui punti sensibili per 20-30 secondi",
+   "Intensità moderata: può risultare fastidioso, non forzare"
+  ],
+  "name": "Foam roller bandelletta ileotibiale"
+ },
+ "EX-MO-008": {
+  "$src": "f8fa9501",
+  "description": "Allungamento profondo dell'anca nella posizione del piccione. Agisce sul piriforme e sugli extrarotatori dell'anca, spesso contratti nei runner. Allevia le tensioni profonde dell'anca e aiuta a prevenire la sindrome del piriforme, causa frequente di dolore sciatico nei runner.",
+  "formCues": [
+   "Dalla quadrupedia, portare un ginocchio in avanti",
+   "La tibia anteriore è inclinata (non necessariamente parallela al bordo del tappetino)",
+   "La gamba posteriore è distesa dritta dietro, dorso del piede a terra",
+   "Inclinarsi dolcemente in avanti sopra la gamba anteriore",
+   "Respirare profondamente e mantenere 30-60 secondi per lato"
+  ],
+  "name": "Stretching del piccione"
+ }
+}

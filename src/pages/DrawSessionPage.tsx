@@ -55,7 +55,7 @@ import {
   isStrengthWorkout,
   isRunningWorkout,
 } from "@/types";
-import { usePickLang } from "@/lib/i18n-utils";
+import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { withDirectionalTransition } from "@/lib/directionalTransition";
 import { cn } from "@/lib/utils";
 
@@ -148,10 +148,10 @@ function writeDrawSnapshot(snap: DrawSnapshot): void {
 // ────────────────────────────────────────────────────────────────────────────
 
 export function DrawSessionPage() {
-  const { t, i18n } = useTranslation(["library", "common"]);
+  const pickLocale = usePickLocale();
+  const { t } = useTranslation(["library", "common"]);
   const { t: tStrength } = useTranslation("strength");
   const pick = usePickLang();
-  const isEn = i18n.language?.startsWith("en") ?? false;
   const isMobile = useIsMobile();
 
   const { workouts: running } = useWorkouts();
@@ -290,9 +290,7 @@ export function DrawSessionPage() {
 
   const resetFilters = () => setFilters(defaultFilters);
 
-  const seoDescription = isEn
-    ? "Let chance pick your next training session. Filter by discipline, zone, duration and level, then draw from the catalogue."
-    : "Laisse le hasard choisir ta prochaine séance. Filtre par discipline, zone, durée et niveau, puis tire dans le catalogue.";
+  const seoDescription = pickLocale({ en: "Let chance pick your next training session. Filter by discipline, zone, duration and level, then draw from the catalogue.", fr: "Laisse le hasard choisir ta prochaine séance. Filtre par discipline, zone, durée et niveau, puis tire dans le catalogue." });
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (

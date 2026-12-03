@@ -1,3 +1,4 @@
+import { LANGUAGES } from "./src/i18n/languages";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
@@ -147,6 +148,17 @@ export default defineConfig({
           // for the app: 2MB of JSON no screen reads. It is written after
           // vite build, so this only guards against a future reordering.
           "**/api/**",
+          // Optional languages (chunkFileNames below): only their readers
+          // download them, so an install does not carry every language.
+          "**/assets/lang-*",
+        ],
+        // Same-hash files never change: kept on first use, for offline reading.
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/lang-[^/]+\.js$/,
+            handler: "CacheFirst",
+            options: { cacheName: "languages", expiration: { maxEntries: 300 } },
+          },
         ],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
@@ -190,6 +202,12 @@ export default defineConfig({
     outDir: "dist",
     rollupOptions: {
       output: {
+        chunkFileNames: ({ facadeModuleId }) => {
+          const code = /\/src\/(?:i18n\/locales|data\/i18n)\/([^/]+)\//.exec(facadeModuleId ?? "")?.[1];
+          return code && !LANGUAGES[code as keyof typeof LANGUAGES]?.required
+            ? `assets/lang-${code}-[name]-[hash].js`
+            : "assets/[name]-[hash].js";
+        },
         manualChunks: {
           // react-dom/client must be listed explicitly: the object form maps
           // resolved entry points, and the /client subpath (where the whole

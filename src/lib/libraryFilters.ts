@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 /**
  * La bibliothèque de séances, sans React : ce qu'un filtre garde, l'ordre d'un
  * tri, l'index des familles et la forme de l'URL.
@@ -202,7 +203,8 @@ export function matchesSearch(workout: AnyWorkoutTemplate, query: string): boole
     normalizeSearch(workout.name).includes(q) ||
     normalizeSearch(workout.nameEn).includes(q) ||
     normalizeSearch(workout.description).includes(q) ||
-    normalizeSearch(workout.descriptionEn).includes(q)
+    normalizeSearch(workout.descriptionEn).includes(q) ||
+    [...extraLanguages(workout, "name"), ...extraLanguages(workout, "description")].some((text) => normalizeSearch(text).includes(q))
   );
 }
 

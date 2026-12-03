@@ -1,3 +1,4 @@
+import { LANGUAGES } from "@/i18n/languages";
 import { markViewReady } from "@/lib/directionalTransition";
 import { sharedTransitionName } from "@/lib/sharedTransition";
 import {
@@ -66,14 +67,16 @@ import {
 import { StrengthSessionTimeline } from "@/components/visualization/StrengthSessionTimeline";
 import { MuscleDistribution } from "@/components/visualization/MuscleDistribution";
 import { MuscleMap } from "@/components/visualization/MuscleMap";
-import { useWorkout, useTips } from "@/hooks";
+import { useWorkout } from "@/hooks";
+import { useTips } from "@/hooks/useTips";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 import type { UserZonePreferences, ZoneRange } from "@/types";
 import { getWorkoutDiscipline, getPeakZone } from "@/types";
 import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { IntensityBadge } from "@/components/domain/IntensityBadge";
-import { useIsEnglish, usePickLang, usePickLangArray } from "@/lib/i18n-utils";
+import { usePickLang, getDateLocale } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow, type Localized } from "@/components/domain/translate";
 import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
 import { MuscleGroupBadges } from "@/components/domain/MuscleGroupBadge";
@@ -104,7 +107,7 @@ export function WorkoutDetailPage() {
   const navigationType = useNavigationType();
   const { t } = useTranslation(["session", "library", "common"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const localize = useLocalize();
   // 640px, the line every mobile rule on this page uses. Read here, above the
   // loading and not-found returns: a hook after an early return is a hook that
   // does not run on every render.
@@ -276,7 +279,9 @@ export function WorkoutDetailPage() {
   const peak = peakOf(session);
 
   // Breadcrumb trail
-  const workoutName = pick(workout, "name");
+  const title = localize.text(workout, "name", { badge: true });
+  const workoutName = title.value;
+  const lede = localize.text(workout, "description");
   const categoryLabel = t(`library:categories.${workout.category}`);
   const breadcrumbs: BreadcrumbItem[] = [
     { label: t("common:nav.home"), to: "/", state: HOME_LINK_STATE },
@@ -351,7 +356,7 @@ export function WorkoutDetailPage() {
       : zonePrefs?.vma != null
         ? estimateDistanceKm(session, zonePrefs.vma)
         : null;
-  const kmFormat = new Intl.NumberFormat(isEn ? "en-GB" : "fr-FR", {
+  const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
   });
   const wasDuration =
@@ -499,7 +504,7 @@ export function WorkoutDetailPage() {
             activityDuration: `PT${duration}M`,
             intensity: workout.difficulty,
             isAccessibleForFree: true,
-            inLanguage: ["fr-FR", "en-US"],
+            inLanguage: Object.values(LANGUAGES).map(({ hreflang }) => hreflang),
             audience: {
               "@type": "Audience",
               audienceType: workout.difficulty,
@@ -622,7 +627,7 @@ export function WorkoutDetailPage() {
           <header className="zn-session__header">
             <p className="zn-session__meta">{metaParts.join(" · ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <h1 className="zn-display" style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1>
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
               {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
@@ -693,7 +698,7 @@ export function WorkoutDetailPage() {
               <div className="zn-session__more">
                 <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(" · ")}</p>
                 <p className="zn-body zn-session__lede">
-                  <GlossaryLinkedText text={pick(workout, "description")} />
+                  <GlossaryLinkedText text={lede.value} lang={lede.lang} after={lede.mark} />
                 </p>
 
                 <section className="zn-session__part" aria-labelledby="session-zones">
@@ -881,11 +886,12 @@ function StrengthWorkoutDetail({
   const { t: tStrength } = useTranslation("strength");
   const { t: tCommon } = useTranslation("common");
   const { t: tLib } = useTranslation("library");
-  const pick = usePickLang();
-  const pickLangArray = usePickLangArray();
+  const localize = useLocalize();
 
-  const workoutName = pick(workout, "name");
-  const description = pick(workout, "description");
+  const title = localize.text(workout, "name", { badge: true });
+  const workoutName = title.value;
+  const lede = localize.text(workout, "description");
+  const description = lede.value;
 
   // Estimate total duration from typical range
   const duration = Math.round(
@@ -917,8 +923,8 @@ function StrengthWorkoutDetail({
   breadcrumbs.push({ label: workoutName });
 
   // Coaching tips (shared shape with running)
-  const tips = pickLangArray<string>(workout, "coachingTips");
-  const mistakes = pickLangArray<string>(workout, "commonMistakes");
+  const tips = localize.list(workout, "coachingTips");
+  const mistakes = localize.list(workout, "commonMistakes");
 
   const equipmentList = workout.equipment.filter((e) => e !== "none");
   const hasEquipment = equipmentList.length > 0;
@@ -1010,10 +1016,10 @@ function StrengthWorkoutDetail({
             </div>
 
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <h1 className="zn-display" style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1>
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
 
             <p className="zn-body zn-body--lead zn-session__lede">
-              <GlossaryLinkedText text={description} />
+              <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
             </p>
 
             <div
@@ -1154,7 +1160,7 @@ function StrengthWorkoutDetail({
               </Section>
             )}
 
-            {(tips.length > 0 || mistakes.length > 0) && (
+            {(tips.value.length > 0 || mistakes.value.length > 0) && (
               <Section collapsible title={tSession("titles.coachingTips")}>
                 <StrengthCoachingTips tips={tips} mistakes={mistakes} />
               </Section>
@@ -1212,12 +1218,12 @@ function StrengthCoachingTips({
   tips,
   mistakes,
 }: {
-  tips: string[];
-  mistakes: string[];
+  tips: Localized<string[]>;
+  mistakes: Localized<string[]>;
 }) {
   const { t } = useTranslation("session");
 
-  const groups: { title: string; mark: "tip" | "mistake"; items: string[] }[] = [
+  const groups: { title: string; mark: "tip" | "mistake"; items: Localized<string[]> }[] = [
     { title: t("coaching.tips"), mark: "tip", items: tips },
     { title: t("coaching.mistakes"), mark: "mistake", items: mistakes },
   ];
@@ -1225,12 +1231,12 @@ function StrengthCoachingTips({
   return (
     <div className="zn-coaching">
       {groups
-        .filter((group) => group.items.length > 0)
+        .filter((group) => group.items.value.length > 0)
         .map((group) => (
           <div key={group.title} className="zn-coaching__group">
-            <h4 className="zn-coaching__title">{group.title}</h4>
-            <ul className="zn-coaching__list">
-              {group.items.map((item, index) => (
+            <FallbackRow mark={group.items.mark}><h4 className="zn-coaching__title">{group.title}</h4></FallbackRow>
+            <ul className="zn-coaching__list" lang={group.items.lang}>
+              {group.items.value.map((item, index) => (
                 <li key={index} className="zn-coaching__item">
                   <CoachingMark kind={group.mark} />
                   <GlossaryLinkedText text={item} />

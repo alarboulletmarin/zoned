@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { PrebuiltPlan } from "./types";
 import { plan5kDebutant } from "./plans/5k-debutant";
 import { plan5kIntermediaire } from "./plans/5k-intermediaire";
@@ -36,3 +37,6 @@ export function getPrebuiltBySlug(slug: string): PrebuiltPlan | undefined {
 }
 
 export type { PrebuiltPlan } from "./types";
+
+// Overlay keys are plan slugs.
+registerCollection("prebuilt-plans", allPlans, "slug");

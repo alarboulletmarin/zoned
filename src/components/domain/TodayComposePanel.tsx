@@ -26,7 +26,7 @@ import {
   type TodayComposition,
   type TodaySource,
 } from "@/lib/todayComposition";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { getDateLocale, usePickLang } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -70,8 +70,8 @@ export function TodayComposePanel({
   lookedAt: Date;
   today: Date;
 }) {
+  const pickLang = usePickLang();
   const { t } = useTranslation(["today", "library"]);
-  const isEn = useIsEnglish();
 
   /* La semaine dont la fusion est en train de se décider, ajouter ou
      remplacer : la question ne se pose qu'une fois le geste demandé. */
@@ -125,7 +125,7 @@ export function TodayComposePanel({
     const layer = layerFor(composition, week.id);
     const target = layer?.anchor ? mergeTarget(layer.anchor) : null;
     if (!target) return;
-    const name = isEn ? week.nameEn : week.name;
+    const name = pickLang(week, "name");
     const ok = mergeWeekIntoPlan(target.plan.id, target.weekNumber, week.id, mode, {
       label: t("today:compose.mergeLabel", { week: name, n: target.weekNumber, lng: "fr" }),
       labelEn: t("today:compose.mergeLabel", { week: name, n: target.weekNumber, lng: "en" }),
@@ -143,7 +143,7 @@ export function TodayComposePanel({
 
   const formatMonday = (iso: string) => {
     const [y, m, d] = iso.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+    return new Date(y, m - 1, d).toLocaleDateString(getDateLocale(), {
       day: "numeric",
       month: "short",
     });
@@ -165,7 +165,7 @@ export function TodayComposePanel({
             ) : (
               <ul className="zn-compose__list">
                 {planRows.map(({ plan, status }) => {
-                  const name = isEn ? plan.nameEn : plan.name;
+                  const name = pickLang(plan, "name");
                   const id = `compose-${plan.id}`;
                   return (
                     <li key={plan.id} className="zn-compose__row">
@@ -195,7 +195,7 @@ export function TodayComposePanel({
             ) : (
               <ul className="zn-compose__list">
                 {weekRows.map((plan) => {
-                  const name = isEn ? plan.nameEn : plan.name;
+                  const name = pickLang(plan, "name");
                   const id = `compose-${plan.id}`;
                   const on = active.has(plan.id);
                   const layer = layerFor(composition, plan.id);
@@ -263,7 +263,7 @@ export function TodayComposePanel({
                             ) : (
                               <button type="button" className="zn-compose__move" onClick={() => setMerging(plan.id)}>
                                 {t("today:compose.merge", {
-                                  plan: isEn ? target.plan.nameEn : target.plan.name,
+                                  plan: pickLang(target.plan, "name"),
                                   n: target.weekNumber,
                                 })}
                               </button>

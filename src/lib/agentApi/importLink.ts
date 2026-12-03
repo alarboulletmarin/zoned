@@ -1,3 +1,4 @@
+import { localePath, type SupportedLanguage } from "@/i18n/languages";
 /**
  * The `/plan/import` link: payload in, URL out, and back.
  *
@@ -57,12 +58,12 @@ export async function encodeImportDeflated(payload: unknown): Promise<string> {
   return DEFLATE_PREFIX + bytesToBase64Url(await pipe(bytes, new CompressionStream("deflate-raw")));
 }
 
-export function planImportUrlFor(encoded: string, lang: "fr" | "en" = "fr"): string {
-  return `${SITE_URL}${PLAN_IMPORT_PATH}${lang === "en" ? "?lang=en" : ""}#d=${encoded}`;
+export function planImportUrlFor(encoded: string, lang: SupportedLanguage = "fr"): string {
+  return `${SITE_URL}${localePath(PLAN_IMPORT_PATH, lang)}#d=${encoded}`;
 }
 
 /** The link to hand a user: plain when short enough to read, deflated otherwise. */
-export async function planImportUrl(payload: unknown, lang: "fr" | "en" = "fr"): Promise<string> {
+export async function planImportUrl(payload: unknown, lang: SupportedLanguage = "fr"): Promise<string> {
   const plain = planImportUrlFor(encodeImportPlain(payload), lang);
   if (plain.length <= PLAIN_URL_BUDGET) return plain;
   return planImportUrlFor(await encodeImportDeflated(payload), lang);

@@ -1,0 +1,240 @@
+{
+ "ASS-001": {
+  "$src": "d3254ab4",
+  "coachingTips": [
+   "Parti forte ma non in sprint",
+   "Mantieni uno sforzo costante per tutti i 6 minuti",
+   "Annota la distanza al metro esatto",
+   "VAM (km/h) = distanza (m) / 100"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e crollare",
+   "Non riscaldarsi abbastanza",
+   "Eseguire il test su terreno non misurato"
+  ],
+  "cooldownStructure.0.description": "Camminata poi corsa molto lenta",
+  "cooldownTemplate.0.description": "Camminata poi corsa molto lenta",
+  "description": "Test di 6 minuti per stimare la VAM (mezzo Cooper). Distanza percorsa x 10 = VAM approssimativa. Protocollo semplice e affidabile.",
+  "mainSetStructure.0.description": "Test 6 minuti: correre la maggiore distanza possibile",
+  "mainSetTemplate.0.description": "Test 6 minuti: correre la maggiore distanza possibile",
+  "name": "Test VAM mezzo Cooper",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3x accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3x accelerazioni"
+ },
+ "ASS-002": {
+  "$src": "e3417dce",
+  "coachingTips": [
+   "CV = (D2-D1) / (T2-T1) con D in metri e T in secondi",
+   "I 1200m devono essere corsi al massimo",
+   "I 3600m richiedono una buona gestione del ritmo",
+   "La CV corrisponde circa al ritmo tra 10K e mezza maratona"
+  ],
+  "commonMistakes": [
+   "Non essere abbastanza riposati per questo test",
+   "Recupero troppo breve tra le due prove",
+   "Gestire male il ritmo sui 3600m"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Test per determinare la velocità critica (CV). Basato su due prove a cronometro (1200m e 3600m) per calcolare la CV. Protocollo Billat.",
+  "mainSetStructure.0.description": "Prova 1200m (sforzo massimale)",
+  "mainSetStructure.1.description": "Recupero completo",
+  "mainSetStructure.2.description": "Prova 3600m (sforzo massimale)",
+  "mainSetTemplate.0.description": "Prova 1200m (sforzo massimale)",
+  "mainSetTemplate.1.description": "Recupero completo",
+  "mainSetTemplate.2.description": "Prova 3600m (sforzo massimale)",
+  "name": "Test velocità critica (CV)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "ASS-003": {
+  "$src": "038ae257",
+  "coachingTips": [
+   "Gestisci il ritmo: il primo km non deve essere il più veloce",
+   "Punta a parziali regolari",
+   "Questo tempo permette di stimare VAM, soglia e ritmi maratona",
+   "Idealmente in pista o su percorso misurato"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Non conoscere il proprio ritmo obiettivo",
+   "Eseguire il test da stanchi"
+  ],
+  "cooldownStructure.0.description": "Camminata poi corsa lenta di recupero",
+  "cooldownTemplate.0.description": "Camminata poi corsa lenta di recupero",
+  "description": "Prova a cronometro sui 5km per valutare la forma attuale e stimare le prestazioni su altre distanze. Riferimento classico.",
+  "mainSetStructure.0.description": "5000m a cronometro (sforzo massimale)",
+  "mainSetTemplate.0.description": "5000m a cronometro (sforzo massimale)",
+  "name": "Test cronometrato 5K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi"
+ },
+ "ASS-004": {
+  "$src": "e894db63",
+  "coachingTips": [
+   "Serve una traccia audio o un'app per il test",
+   "Velocità iniziale: 8 km/h, +0,5 km/h per livello",
+   "VAM = ultimo livello completato",
+   "Test validato scientificamente (Léger & Lambert, 1982)"
+  ],
+  "commonMistakes": [
+   "Non avere il file audio corretto",
+   "Distanza tra i coni misurata male",
+   "Fermarsi prima del reale esaurimento"
+  ],
+  "cooldownStructure.0.description": "Camminata e recupero",
+  "cooldownTemplate.0.description": "Camminata e recupero",
+  "description": "Test VAM da campo con navette da 20m (protocollo VAMEVAL o Luc Léger). Progressivo fino a esaurimento.",
+  "mainSetStructure.0.description": "Test navetta 20m progressivo (segnale acustico) fino all'arresto",
+  "mainSetTemplate.0.description": "Test navetta 20m progressivo (segnale acustico) fino all'arresto",
+  "name": "Test VAM da campo (navetta)",
+  "warmupStructure.0.description": "Corsa leggera",
+  "warmupStructure.1.description": "Mobilità e brevi allunghi",
+  "warmupTemplate.0.description": "Corsa leggera",
+  "warmupTemplate.1.description": "Mobilità e brevi allunghi"
+ },
+ "ASS-005": {
+  "$src": "0af02183",
+  "coachingTips": [
+   "Dosa lo sforzo: parti a un ritmo sostenibile per 12 minuti, non in sprint",
+   "Il ritmo ideale è tra il tuo ritmo dei 3000m e quello dei 5000m",
+   "Annota la distanza totale al metro per il calcolo del VO2max"
+  ],
+  "commonMistakes": [
+   "Partire in sprint e scoppiare dopo 3-4 minuti",
+   "Non riscaldarsi a sufficienza prima di uno sforzo massimale",
+   "Eseguire il test con caldo o vento forte, falsando i risultati"
+  ],
+  "cooldownStructure.0.description": "Camminata 3min poi corsa molto lenta",
+  "cooldownTemplate.0.description": "Camminata 3min poi corsa molto lenta",
+  "description": "Test di resistenza di 12 minuti ideato dal Dr. Kenneth Cooper nel 1968. Corri la maggiore distanza possibile in 12 minuti. Formula: VO2max = (distanza in metri - 504,9) / 44,73. Correlazione di 0,90 con il VO2max misurato in laboratorio.",
+  "mainSetStructure.0.description": "Test 12 minuti: corri la maggiore distanza possibile a sforzo sostenuto",
+  "mainSetTemplate.0.description": "Test 12 minuti: corri la maggiore distanza possibile a sforzo sostenuto",
+  "name": "Test di Cooper (12 minuti)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature atletiche e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature atletiche e 3x allunghi progressivi"
+ },
+ "ASS-006": {
+  "$src": "1ede0b40",
+  "coachingTips": [
+   "Un cardiofrequenzimetro preciso è indispensabile per questo test",
+   "Il punto di deflessione è il momento in cui la FC smette di aumentare linearmente con la velocità",
+   "Esegui il test in pista per un controllo preciso della velocità"
+  ],
+  "commonMistakes": [
+   "Aumentare la velocità in modo irregolare tra i livelli",
+   "Non indossare un cardiofrequenzimetro affidabile",
+   "Eseguire il test in stato di fatica o disidratazione"
+  ],
+  "cooldownStructure.0.description": "Camminata poi corsa molto lenta di recupero",
+  "cooldownTemplate.0.description": "Camminata poi corsa molto lenta di recupero",
+  "description": "Test progressivo per determinare la soglia anaerobica tramite deflessione della frequenza cardiaca. Velocità crescente di 0,5 km/h ogni 2 minuti. Il punto di deflessione (HRDP) indica la soglia anaerobica. Protocollo di Francesco Conconi (1982).",
+  "mainSetStructure.0.description": "Corsa progressiva: parti a 8-9 km/h, aumenta di 0,5 km/h ogni 200m (o 2 min). Annota la FC a ogni livello. Continua fino a esaurimento.",
+  "mainSetTemplate.0.description": "Corsa progressiva: parti a 8-9 km/h, aumenta di 0,5 km/h ogni 200m (o 2 min). Annota la FC a ogni livello. Continua fino a esaurimento.",
+  "name": "Test di Conconi",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Mobilità e 2x allunghi dolci",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Mobilità e 2x allunghi dolci"
+ },
+ "ASS-007": {
+  "$src": "a4dccf46",
+  "coachingTips": [
+   "Costruisci progressivamente: inizia con 4x800m e aggiungi una ripetuta a settimana",
+   "Il recupero deve durare esattamente quanto lo sforzo degli 800m",
+   "Non è un test scientifico preciso ma un ottimo riferimento di forma"
+  ],
+  "commonMistakes": [
+   "Voler fare tutte le 10 ripetute già dalla prima seduta",
+   "Correre i primi 800m troppo forte rispetto agli ultimi",
+   "Accorciare il recupero, falsando la previsione"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Seduta di 10x800m ideata da Bart Yasso per prevedere il tempo in maratona. Il tempo di ogni 800m in minuti:secondi prevede la maratona in ore:minuti. Es.: 3:30 sugli 800m = 3h30 in maratona. Recupero pari al tempo di sforzo.",
+  "mainSetStructure.0.between.0.description": "Corsa lenta 4min (stessa durata dello sforzo)",
+  "mainSetStructure.0.steps.0.description": "800m a ritmo obiettivo (tempo in min:sec = tempo maratona in h:min)",
+  "mainSetTemplate.0.description": "10x800m a ritmo obiettivo (tempo in min:sec = tempo maratona in h:min)",
+  "mainSetTemplate.0.recovery": "Corsa lenta 4min (stessa durata dello sforzo)",
+  "name": "Yasso 800 (Predittore maratona)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4x allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4x allunghi"
+ },
+ "ASS-008": {
+  "$src": "275a9f1f",
+  "coachingTips": [
+   "La FC MAF deve restare costante: se sale, rallenta subito",
+   "Il primo chilometro è normalmente il più veloce e l'ultimo il più lento, è normale",
+   "Ripeti questo test ogni mese nelle stesse condizioni per monitorare i progressi aerobici"
+  ],
+  "commonMistakes": [
+   "Non rispettare rigorosamente la FC MAF e correre troppo forte",
+   "Confrontare test eseguiti in condizioni diverse (caldo, vento, terreno)",
+   "Scoraggiarsi se i ritmi iniziali sono molto lenti: è il punto di partenza normale"
+  ],
+  "cooldownStructure.0.description": "Decelerazione progressiva del ritmo per 10-15 min",
+  "cooldownTemplate.0.description": "Decelerazione progressiva del ritmo per 10-15 min",
+  "description": "Test mensile di monitoraggio aerobico del Dr. Phil Maffetone. Corri 5 km alla frequenza cardiaca MAF (180 - età, adattata). Misura il tempo al chilometro: il miglioramento dei tempi riflette il progresso aerobico.",
+  "mainSetStructure.0.description": "5 km a FC MAF costante (180 - età). Annota il tempo di ogni chilometro.",
+  "mainSetTemplate.0.description": "5 km a FC MAF costante (180 - età). Annota il tempo di ogni chilometro.",
+  "name": "Test MAF (Massima Funzione Aerobica)",
+  "warmupStructure.0.description": "Riscaldamento progressivo: camminata poi accelerazione molto graduale per 12-15 min fino a raggiungere la FC MAF",
+  "warmupTemplate.0.description": "Riscaldamento progressivo: camminata poi accelerazione molto graduale per 12-15 min fino a raggiungere la FC MAF"
+ },
+ "ASS-009": {
+  "$src": "03c27606",
+  "coachingTips": [
+   "Parti forte fin dall'inizio: l'obiettivo è esaurire la riserva anaerobica (D') nei primi 150 secondi",
+   "Velocità critica (CS) = ritmo medio degli ultimi 30 secondi",
+   "D' = distanza totale − (CS in m/s × 180 secondi)",
+   "Usa un GPS o i riferimenti in pista per misurare con precisione"
+  ],
+  "commonMistakes": [
+   "Gestire lo sforzo come un 1000m invece di partire al massimo",
+   "Non mantenere uno sforzo massimale per tutti i 3 minuti",
+   "Dimenticare di annotare separatamente il ritmo degli ultimi 30 secondi"
+  ],
+  "cooldownStructure.0.description": "Camminata poi corsa molto lenta",
+  "cooldownTemplate.0.description": "Camminata poi corsa molto lenta",
+  "description": "Test massimale di 3 minuti in pista per determinare la velocità critica (CS) e la riserva anaerobica (D') in un unico sforzo. Il ritmo degli ultimi 30 secondi corrisponde alla velocità critica.",
+  "mainSetStructure.0.description": "3 minuti di sforzo massimale sostenuto in pista. Annota la distanza totale e il ritmo degli ultimi 30 secondi",
+  "mainSetTemplate.0.description": "3 minuti di sforzo massimale sostenuto in pista. Annota la distanza totale e il ritmo degli ultimi 30 secondi",
+  "name": "Test 3 minuti massimale (All-Out)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3× allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
+ },
+ "ASS-010": {
+  "$src": "40d7f5d5",
+  "coachingTips": [
+   "LT1 (soglia aerobica) ≈ livello in cui la FC aumenta oltre il trend lineare (~2 mmol/L)",
+   "LT2 (soglia anaerobica) ≈ livello in cui lo sforzo diventa molto difficile da mantenere (~4 mmol/L)",
+   "Anche senza lattacidometro, la combinazione FC + RPE per livello permette di stimare le soglie",
+   "Esegui questo test a inizio ciclo per calibrare le tue zone di allenamento"
+  ],
+  "commonMistakes": [
+   "Aumentare la velocità troppo rapidamente tra i livelli",
+   "Non rispettare la durata di ogni livello (4-5 minuti completi)",
+   "Dimenticare di annotare i dati alla fine di ogni livello"
+  ],
+  "cooldownStructure.0.description": "Camminata poi corsa molto lenta",
+  "cooldownTemplate.0.description": "Camminata poi corsa molto lenta",
+  "description": "Test incrementale a gradini di 4-5 minuti in pista con aumento progressivo della velocità. Permette di identificare entrambe le soglie del lattato (LT1 e LT2) e definire con precisione tutte le zone di allenamento.",
+  "mainSetStructure.0.description": "Livelli da 4-5min a velocità crescente (+0,5 km/h per livello). Partenza a ~60% VAM. A fine livello: annota FC, RPE, lattato se disponibile. Continua fino a esaurimento",
+  "mainSetTemplate.0.description": "Livelli da 4-5min a velocità crescente (+0,5 km/h per livello). Partenza a ~60% VAM. A fine livello: annota FC, RPE, lattato se disponibile. Continua fino a esaurimento",
+  "name": "Test a gradini (profilo lattato da campo)",
+  "warmupStructure.0.description": "Corsa lenta",
+  "warmupTemplate.0.description": "Corsa lenta"
+ }
+}

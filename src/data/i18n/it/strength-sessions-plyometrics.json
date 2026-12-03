@@ -1,0 +1,76 @@
+{
+ "STR-011": {
+  "$src": "6ef7c9f6",
+  "coachingTips": [
+   "La qualità viene prima della quantità: ogni salto deve essere massimale e ben controllato in atterraggio",
+   "Se la qualità dei salti cala, fermate la serie anche prima di raggiungere le ripetizioni previste",
+   "Recupero completo tra le serie: almeno 90 secondi per consentire il recupero del sistema nervoso",
+   "Iniziate con un box basso (30 cm) e aumentate progressivamente l'altezza nell'arco di più settimane"
+  ],
+  "commonMistakes": [
+   "Eseguire i salti troppo in fretta senza recupero completo tra le serie",
+   "Atterrare a ginocchia rigide invece di fletterle per assorbire l'impatto",
+   "Provare altezze di box eccessive prima di padroneggiare la tecnica di atterraggio"
+  ],
+  "cooldownBlocks.0.notes": "Foam roller sugli ischiocrurali per iniziare il recupero",
+  "cooldownBlocks.1.notes": "Foam roller sui quadricipiti, movimenti lenti",
+  "description": "Introduzione progressiva alla pliometria per runner. Esercizi a basso impatto per sviluppare la reattività muscolare e preparare i tendini alle sollecitazioni esplosive. Prerequisito: almeno 3 mesi di potenziamento regolare.",
+  "mainBlocks.0.notes": "Squat completo seguito da un salto verticale massimale, atterrare morbidamente a ginocchia flesse",
+  "mainBlocks.1.notes": "Saltare su un box da 40-50 cm, atterrare con i piedi piatti, scendere un passo alla volta",
+  "mainBlocks.2.notes": "Skip alti su 20 metri, ricercare la massima elevazione delle ginocchia",
+  "mainBlocks.3.notes": "Salti laterali oltre una linea, concentrarsi sulla stabilità in atterraggio",
+  "name": "Introduzione alla pliometria",
+  "warmupBlocks.0.notes": "Squat a corpo libero come riscaldamento articolare degli arti inferiori",
+  "warmupBlocks.1.notes": "Mobilità delle caviglie essenziale per gli atterraggi dai salti"
+ },
+ "STR-012": {
+  "$src": "36922c42",
+  "coachingTips": [
+   "I depth jump sono l'esercizio più impegnativo: iniziate con un box alto al massimo 30 cm",
+   "Il tempo di contatto a terra deve essere minimo (<200 ms) nei depth jump: se non rimbalzate subito, il box è troppo alto",
+   "Eseguite questa sessione solo quando siete freschi: mai dopo ripetute o un lungo",
+   "Lasciate almeno 72 ore tra questa sessione e qualsiasi allenamento di corsa intenso"
+  ],
+  "commonMistakes": [
+   "Usare un box troppo alto per i depth jump, trasformando un esercizio reattivo in un esercizio di forza",
+   "Non recuperare abbastanza tra le serie, peggiorando la qualità dei salti",
+   "Svolgere questa sessione il giorno dopo un allenamento di corsa intenso"
+  ],
+  "cooldownBlocks.0.notes": "Foam roller completo sugli ischiocrurali",
+  "cooldownBlocks.1.notes": "Foam roller completo sui quadricipiti",
+  "cooldownBlocks.2.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "description": "Sessione di pliometria avanzata per runner esperti orientata al picco di forma. Include depth jump e balzi unilaterali per massimizzare la stiffness muscolo-tendinea e il tasso di sviluppo della forza.",
+  "mainBlocks.0.notes": "Caduta da un box di 30-40 cm, atterraggio e salto immediato. Ridurre al minimo il tempo a terra",
+  "mainBlocks.1.notes": "8 balzi alternando gamba sinistra e destra su 30 metri, ricercare ampiezza e tempo di volo",
+  "mainBlocks.2.notes": "6 saltelli per gamba, atterraggio stabile su una gamba prima del saltello successivo",
+  "mainBlocks.3.notes": "Salto verticale portando le ginocchia al petto, atterrare in posizione atletica",
+  "name": "Pliometria avanzata per la corsa",
+  "warmupBlocks.0.notes": "Squat dinamici per attivare gli arti inferiori",
+  "warmupBlocks.1.notes": "Squat jump submassimali come riscaldamento specifico"
+ },
+ "STR-013": {
+  "$src": "103d41e9",
+  "coachingTips": [
+   "Questa sessione può essere svolta in pista di atletica o su un prato pianeggiante",
+   "Pensate alla corsa: i balzi imitano la fase di spinta della falcata amplificandola",
+   "Mantenete il busto eretto e le braccia dinamiche durante balzi e skip",
+   "Se avvertite dolore al tendine d'Achille, interrompete subito i balzi"
+  ],
+  "commonMistakes": [
+   "Inclinarsi in avanti durante i balzi invece di restare dritti",
+   "Trascurare il lavoro delle braccia: le braccia generano una parte significativa della spinta",
+   "Concatenare le ripetizioni senza recupero sufficiente, trasformando un esercizio di potenza in resistenza"
+  ],
+  "cooldownBlocks.0.notes": "Foam roller ischiocrurali",
+  "cooldownBlocks.1.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "description": "Sessione incentrata su andature tecniche e balzi per sviluppare la potenza orizzontale del runner. Combina skip alti, balzi e saltelli monopodalici per migliorare falcata e cadenza.",
+  "mainBlocks.0.notes": "Skip alti su 30 metri, portare le ginocchia più in alto possibile con azione dinamica delle braccia",
+  "mainBlocks.1.notes": "Balzi alternati su 30 metri, ricercare ampiezza e potenza orizzontale",
+  "mainBlocks.2.notes": "6 saltelli consecutivi per gamba, atterraggio stabile prima di ogni spinta",
+  "mainBlocks.3.notes": "Squat jump reattivi, ridurre al minimo il tempo di contatto a terra tra i salti",
+  "name": "Sprint e balzi",
+  "warmupBlocks.0.notes": "Squat dinamici a corpo libero",
+  "warmupBlocks.1.notes": "Affondi con rotazione per aprire le anche e attivare la catena posteriore",
+  "warmupBlocks.2.notes": "Mobilità delle caviglie prima di salti e balzi"
+ }
+}

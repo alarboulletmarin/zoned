@@ -1,3 +1,4 @@
+import { copyLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 import { calculateFueling } from "@/data/guides/nutrition/calculator";
 import type { FuelingResult } from "@/data/guides/nutrition/calculator";
 import { warmupRoutines } from "@/data/guides/warmup";
@@ -21,6 +22,7 @@ export interface RaceSimInput {
 export interface ChecklistItem {
   text: string;
   textEn: string;
+  textIt?: string;
   checked: boolean;
 }
 
@@ -29,6 +31,7 @@ export interface MealRecommendation {
   carbsG: string;
   description: string;
   descriptionEn: string;
+  descriptionIt: string;
 }
 
 export interface MentalCue {
@@ -36,6 +39,7 @@ export interface MentalCue {
   toKm: number;
   text: string;
   textEn: string;
+  textIt: string;
 }
 
 export interface TimelineEvent {
@@ -43,6 +47,7 @@ export interface TimelineEvent {
   relativeMin: number;
   label: string;
   labelEn: string;
+  labelIt?: string;
   type: "prep" | "meal" | "warmup" | "race" | "nutrition" | "recovery";
 }
 
@@ -100,6 +105,17 @@ function getDistanceLabelEn(km: number): string {
   return `${km} km`;
 }
 
+function getDistanceLabelIt(km: number): string {
+  if (Math.abs(km - 21.1) < 0.1) return "Mezza maratona";
+  if (Math.abs(km - 42.195) < 0.1) return "Maratona";
+  return getDistanceLabelEn(km);
+}
+
+/** The distance's name, as the page title and the PDF print it. */
+export function distanceName(km: number, lang: string): string {
+  return pickLocaleValue({ fr: getDistanceLabel(km), en: getDistanceLabelEn(km), it: getDistanceLabelIt(km) }, lang);
+}
+
 // ---------------------------------------------------------------------------
 // Mental cues generator
 // ---------------------------------------------------------------------------
@@ -109,37 +125,37 @@ function getDistanceLabelEn(km: number): string {
 function generateMentalCues(distanceKm: number): MentalCue[] {
   if (distanceKm <= 5) {
     return [
-      { fromKm: 0, toKm: 1.5, text: "Trouve ton rythme. Ne pars pas trop vite, laisse le corps se mettre en route.", textEn: "Find your rhythm. Don't start too fast, let your body ease in." },
-      { fromKm: 1.5, toKm: 3.5, text: "Installe-toi dans l'effort. Respire régulièrement, reste relâché.", textEn: "Settle into the effort. Breathe steadily, stay relaxed." },
-      { fromKm: 3.5, toKm: distanceKm, text: "Vide le réservoir. Accélère progressivement jusqu'à la ligne.", textEn: "Empty the tank. Gradually pick up the pace to the finish." },
+      { fromKm: 0, toKm: 1.5, text: "Trouve ton rythme. Ne pars pas trop vite, laisse le corps se mettre en route.", textEn: "Find your rhythm. Don't start too fast, let your body ease in.", textIt: "Trova il tuo ritmo. Non partire troppo forte, lascia che il corpo si metta in moto." },
+      { fromKm: 1.5, toKm: 3.5, text: "Installe-toi dans l'effort. Respire régulièrement, reste relâché.", textEn: "Settle into the effort. Breathe steadily, stay relaxed.", textIt: "Entra nello sforzo. Respira con regolarità, resta sciolto." },
+      { fromKm: 3.5, toKm: distanceKm, text: "Vide le réservoir. Accélère progressivement jusqu'à la ligne.", textEn: "Empty the tank. Gradually pick up the pace to the finish.", textIt: "Svuota il serbatoio. Accelera progressivamente fino al traguardo." },
     ];
   }
 
   if (distanceKm <= 10) {
     return [
-      { fromKm: 0, toKm: 2, text: "Pars prudemment. La course ne se gagne pas dans le premier kilomètre.", textEn: "Start cautiously. The race isn't won in the first kilometre." },
-      { fromKm: 2, toKm: 5, text: "Trouve ton rythme de croisière. Allure régulière, respiration contrôlée.", textEn: "Find your cruising speed. Steady pace, controlled breathing." },
-      { fromKm: 5, toKm: 8, text: "La course commence. Reste concentré, maintiens ta forme de course.", textEn: "The race begins. Stay focused, maintain your running form." },
-      { fromKm: 8, toKm: distanceKm, text: "Sprint final. Donne tout ce qu'il reste, la ligne est proche.", textEn: "Final push. Give everything you have left, the finish is close." },
+      { fromKm: 0, toKm: 2, text: "Pars prudemment. La course ne se gagne pas dans le premier kilomètre.", textEn: "Start cautiously. The race isn't won in the first kilometre.", textIt: "Parti con prudenza. La gara non si vince nel primo chilometro." },
+      { fromKm: 2, toKm: 5, text: "Trouve ton rythme de croisière. Allure régulière, respiration contrôlée.", textEn: "Find your cruising speed. Steady pace, controlled breathing.", textIt: "Trova la tua andatura di crociera. Ritmo regolare, respiro controllato." },
+      { fromKm: 5, toKm: 8, text: "La course commence. Reste concentré, maintiens ta forme de course.", textEn: "The race begins. Stay focused, maintain your running form.", textIt: "La gara comincia. Resta concentrato, mantieni la tua tecnica di corsa." },
+      { fromKm: 8, toKm: distanceKm, text: "Sprint final. Donne tout ce qu'il reste, la ligne est proche.", textEn: "Final push. Give everything you have left, the finish is close.", textIt: "Volata finale. Dai tutto quello che resta, il traguardo è vicino." },
     ];
   }
 
   if (distanceKm <= 22) {
     return [
-      { fromKm: 0, toKm: 5, text: "Patience. Retiens-toi, ce n'est que le début. Allure facile et confortable.", textEn: "Patience. Hold back, it's only the beginning. Easy and comfortable pace." },
-      { fromKm: 5, toKm: 12, text: "Installe ton rythme de croisière. Profite de l'ambiance, reste régulier.", textEn: "Settle into your cruising pace. Enjoy the atmosphere, stay steady." },
-      { fromKm: 12, toKm: 18, text: "La vraie course commence ici. Reste fort mentalement, un kilomètre à la fois.", textEn: "The real race starts here. Stay mentally strong, one kilometre at a time." },
-      { fromKm: 18, toKm: distanceKm, text: "Tu y es presque. Accélère si tu peux, la ligne t'attend.", textEn: "You're almost there. Pick up the pace if you can, the finish line awaits." },
+      { fromKm: 0, toKm: 5, text: "Patience. Retiens-toi, ce n'est que le début. Allure facile et confortable.", textEn: "Patience. Hold back, it's only the beginning. Easy and comfortable pace.", textIt: "Pazienza. Trattieniti, è solo l'inizio. Ritmo facile e comodo." },
+      { fromKm: 5, toKm: 12, text: "Installe ton rythme de croisière. Profite de l'ambiance, reste régulier.", textEn: "Settle into your cruising pace. Enjoy the atmosphere, stay steady.", textIt: "Imposta il tuo ritmo di crociera. Goditi l'atmosfera, resta regolare." },
+      { fromKm: 12, toKm: 18, text: "La vraie course commence ici. Reste fort mentalement, un kilomètre à la fois.", textEn: "The real race starts here. Stay mentally strong, one kilometre at a time.", textIt: "La vera gara comincia qui. Resta forte di testa, un chilometro alla volta." },
+      { fromKm: 18, toKm: distanceKm, text: "Tu y es presque. Accélère si tu peux, la ligne t'attend.", textEn: "You're almost there. Pick up the pace if you can, the finish line awaits.", textIt: "Ci sei quasi. Accelera se puoi, il traguardo ti aspetta." },
     ];
   }
 
   // Marathon
   return [
-    { fromKm: 0, toKm: 10, text: "Le marathon n'a pas encore commencé. Pars LENTEMENT. Chaque seconde grattée ici te coûtera des minutes plus tard.", textEn: "The marathon hasn't started yet. Start SLOWLY. Every second saved here will cost you minutes later." },
-    { fromKm: 10, toKm: 20, text: "Rythme de croisière. Tu dois te sentir confortable. Si c'est dur, tu es trop vite.", textEn: "Cruising pace. You should feel comfortable. If it's hard, you're going too fast." },
-    { fromKm: 20, toKm: 30, text: "Reste fort et régulier. Fragmente : un kilomètre à la fois, un ravitaillement à la fois.", textEn: "Stay strong and steady. Break it down: one kilometre at a time, one aid station at a time." },
-    { fromKm: 30, toKm: 38, text: "Le mur. Concentre-toi sur ta technique, raccourcis la foulée si besoin. Pense à pourquoi tu es là.", textEn: "The 'wall'. Focus on your form, shorten your stride if needed. Think about why you're here." },
-    { fromKm: 38, toKm: distanceKm, text: "Derniers kilomètres. Donne tout. Chaque pas te rapproche de la ligne. Tu es un marathonien.", textEn: "Final kilometres. Give everything. Every step brings you closer to the finish. You are a marathoner." },
+    { fromKm: 0, toKm: 10, text: "Le marathon n'a pas encore commencé. Pars LENTEMENT. Chaque seconde grattée ici te coûtera des minutes plus tard.", textEn: "The marathon hasn't started yet. Start SLOWLY. Every second saved here will cost you minutes later.", textIt: "La maratona non è ancora cominciata. Parti PIANO. Ogni secondo guadagnato qui ti costerà minuti più avanti." },
+    { fromKm: 10, toKm: 20, text: "Rythme de croisière. Tu dois te sentir confortable. Si c'est dur, tu es trop vite.", textEn: "Cruising pace. You should feel comfortable. If it's hard, you're going too fast.", textIt: "Ritmo di crociera. Devi sentirti a tuo agio. Se fai fatica, vai troppo forte." },
+    { fromKm: 20, toKm: 30, text: "Reste fort et régulier. Fragmente : un kilomètre à la fois, un ravitaillement à la fois.", textEn: "Stay strong and steady. Break it down: one kilometre at a time, one aid station at a time.", textIt: "Resta forte e regolare. Spezza la gara: un chilometro alla volta, un ristoro alla volta." },
+    { fromKm: 30, toKm: 38, text: "Le mur. Concentre-toi sur ta technique, raccourcis la foulée si besoin. Pense à pourquoi tu es là.", textEn: "The 'wall'. Focus on your form, shorten your stride if needed. Think about why you're here.", textIt: "Il muro. Concentrati sulla tecnica, accorcia il passo se serve. Pensa al perché sei qui." },
+    { fromKm: 38, toKm: distanceKm, text: "Derniers kilomètres. Donne tout. Chaque pas te rapproche de la ligne. Tu es un marathonien.", textEn: "Final kilometres. Give everything. Every step brings you closer to the finish. You are a marathoner.", textIt: "Ultimi chilometri. Dai tutto. Ogni passo ti avvicina al traguardo. Sei un maratoneta." },
   ];
 }
 
@@ -162,6 +178,7 @@ function extractChecklists(): { dayBefore: ChecklistItem[]; raceDay: ChecklistIt
 
     for (const item of block.items) {
       target.push({
+        ...copyLanguages(item, "text"),
         text: item.text,
         textEn: item.textEn,
         checked: false,
@@ -217,6 +234,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     carbsG: `${carbsMin}-${carbsMax}`,
     description: `${carbsMin}-${carbsMax}g de glucides : riz, pâtes, pain blanc, confiture, miel, banane. Faible en gras et fibres. Boisson : eau ou thé léger.`,
     descriptionEn: `${carbsMin}-${carbsMax}g carbs: rice, pasta, white bread, jam, honey, banana. Low fat and fiber. Drink: water or light tea.`,
+    descriptionIt: `${carbsMin}-${carbsMax}g di carboidrati: riso, pasta, pane bianco, marmellata, miele, banana. Pochi grassi e fibre. Da bere: acqua o tè leggero.`,
   };
 
   // --- Checklists ---
@@ -233,6 +251,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: -210,
     label: "Réveil",
     labelEn: "Wake up",
+    labelIt: "Sveglia",
     type: "prep",
   });
 
@@ -241,6 +260,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: -180,
     label: `Petit-déjeuner (${carbsMin}-${carbsMax}g glucides)`,
     labelEn: `Breakfast (${carbsMin}-${carbsMax}g carbs)`,
+    labelIt: `Colazione (${carbsMin}-${carbsMax}g di carboidrati)`,
     type: "meal",
   });
 
@@ -249,6 +269,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: -60,
     label: "Arrivée sur le site, retrait du dossard, repérage",
     labelEn: "Arrive at venue, pick up bib, scout the area",
+    labelIt: "Arrivo sul posto, ritiro del pettorale, ricognizione",
     type: "prep",
   });
 
@@ -257,6 +278,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: -15,
     label: "Dernière hydratation : 150-200ml d'eau",
     labelEn: "Final hydration: 150-200ml water",
+    labelIt: "Ultima idratazione: 150-200ml d'acqua",
     type: "meal",
   });
 
@@ -265,6 +287,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: warmupOffsetMin,
     label: `Échauffement (${warmupDurationMin} min)`,
     labelEn: `Warm-up (${warmupDurationMin} min)`,
+    labelIt: `Riscaldamento (${warmupDurationMin} min)`,
     type: "warmup",
   });
 
@@ -273,6 +296,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: 0,
     label: "Départ !",
     labelEn: "Start!",
+    labelIt: "Partenza!",
     type: "race",
   });
 
@@ -281,6 +305,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
       timeline.push({
         time: addMinutesToTime(startTime, Math.round(cp.timeMin)),
         relativeMin: Math.round(cp.timeMin),
+        ...copyLanguages(cp, "action", "label"),
         label: cp.action,
         labelEn: cp.actionEn,
         type: "nutrition",
@@ -293,6 +318,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: Math.ceil(durationMin),
     label: "Arrivée estimée",
     labelEn: "Estimated finish",
+    labelIt: "Arrivo stimato",
     type: "race",
   });
 
@@ -301,6 +327,7 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     relativeMin: Math.ceil(durationMin) + 10,
     label: "Récupération : marcher, s'étirer légèrement, manger et boire dans les 30 min",
     labelEn: "Recovery: walk, light stretching, eat and drink within 30 min",
+    labelIt: "Recupero: camminare, stretching leggero, mangiare e bere entro 30 min",
     type: "recovery",
   });
 
@@ -327,5 +354,3 @@ export function generateRacePlan(input: RaceSimInput): RacePlan {
     targetTimeSeconds,
   };
 }
-
-export { getDistanceLabelEn };

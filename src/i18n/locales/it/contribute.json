@@ -1,0 +1,167 @@
+{
+  "title": "Contribuisci",
+  "subtitle": "Proponi una seduta alla community",
+  "description": "Condividi le tue sedute di allenamento preferite con la community di Zoned",
+  "quickIdea": {
+    "title": "Idea rapida",
+    "subtitle": "Descrivi la tua idea di seduta in poche parole",
+    "nameLabel": "Nome della seduta",
+    "namePlaceholder": "Es.: Fartlek nella natura",
+    "descriptionLabel": "Descrizione",
+    "descriptionPlaceholder": "Descrivi la seduta, il suo obiettivo e come svolgerla...",
+    "categoryLabel": "Categoria",
+    "difficultyLabel": "Livello"
+  },
+  "fullWorkout": {
+    "title": "Seduta completa",
+    "subtitle": "Costruisci una seduta dettagliata, con anteprima dal vivo",
+    "step1Title": "Basi",
+    "step2Title": "Riscaldamento e corpo centrale",
+    "step3Title": "Defaticamento",
+    "step4Title": "Anteprima",
+    "nameLabel": "Nome (FR)",
+    "nameEnLabel": "Nome (EN)",
+    "nameEnPlaceholder": "Nome in inglese (facoltativo)",
+    "descriptionLabel": "Descrizione (FR)",
+    "descriptionEnLabel": "Descrizione (EN)",
+    "descriptionEnPlaceholder": "Descrizione in inglese (facoltativa)",
+    "sessionTypeLabel": "Tipo di seduta",
+    "targetSystemLabel": "Sistema target",
+    "durationLabel": "Durata tipica",
+    "durationMin": "Min",
+    "durationMax": "Max"
+  },
+  "blocks": {
+    "warmup": "Riscaldamento",
+    "mainSet": "Corpo centrale",
+    "cooldown": "Defaticamento",
+    "addBlock": "Aggiungi blocco",
+    "addSegment": "Aggiungi segmento",
+    "addRepeat": "Aggiungi ripetizione",
+    "removeBlock": "Rimuovi",
+    "moveUp": "Sposta su",
+    "moveDown": "Sposta giù",
+    "segment": "Segmento",
+    "repeat": "Ripetizione",
+    "description": "Descrizione",
+    "descriptionPlaceholder": "Es.: Corsa progressiva in Z2",
+    "descriptionEn": "Descrizione (EN)",
+    "descriptionEnPlaceholder": "Descrizione in inglese (facoltativa)",
+    "duration": "Durata",
+    "durationMinutes": "Minuti",
+    "durationSeconds": "Secondi",
+    "durationClock": "Durata",
+    "distanceM": "Distanza (m)",
+    "zone": "Zona",
+    "zonePlaceholder": "Es.: Z2 o Z4-Z5",
+    "repetitions": "Ripetizioni",
+    "count": "Numero",
+    "unit": "Unità",
+    "steps": "Fasi nel ciclo",
+    "between": "Fasi tra le serie",
+    "role": "Ruolo",
+    "roles": {
+      "effort": "Sforzo",
+      "recovery": "Recupero",
+      "transition": "Transizione"
+    },
+    "units": {
+      "reps": "Ripetizioni",
+      "sets": "Serie",
+      "blocks": "Blocchi"
+    },
+    "recovery": "Recupero",
+    "recoveryPlaceholder": "Es.: 2min corsa lenta Z1",
+    "emptyState": "Nessun blocco al momento. Aggiungine uno per iniziare."
+  },
+  "tips": {
+    "coachingLabel": "Consigli tecnici",
+    "coachingPlaceholder": "Es.: Mantieni una falcata rilassata e regolare",
+    "mistakesLabel": "Errori comuni",
+    "mistakesPlaceholder": "Es.: Partire troppo forte nelle prime ripetute",
+    "coachingEnLabel": "Consigli tecnici (EN)",
+    "mistakesEnLabel": "Errori comuni (EN)",
+    "addTip": "Aggiungi",
+    "removeTip": "Rimuovi"
+  },
+  "environment": {
+    "title": "Ambiente",
+    "requiresHills": "Richiede salite",
+    "requiresTrack": "Richiede pista",
+    "prefersFlat": "Preferisce terreno pianeggiante",
+    "prefersSoft": "Preferisce terreno morbido"
+  },
+  "preview": {
+    "title": "Anteprima",
+    "show": "Mostra anteprima",
+    "hide": "Nascondi anteprima",
+    "emptyState": "Compila i campi sopra per vedere l'anteprima della seduta"
+  },
+  "submit": {
+    "generateIssue": "Invia su GitHub",
+    "copyDescription": "Copia descrizione",
+    "openGithub": "Apri GitHub",
+    "urlTooLong": "Descrizione troppo lunga per un link diretto. Copiata negli appunti.",
+    "copied": "Copiato negli appunti!",
+    "success": "Grazie per il tuo contributo!",
+    "thankYou": "La tua seduta sarà revisionata dai manutentori del progetto.",
+    "required": "Questo campo è obbligatorio",
+    "atLeastOneBlock": "Aggiungi almeno un blocco al corpo centrale"
+  },
+  "steps": {
+    "next": "Avanti",
+    "previous": "Indietro",
+    "step": "Passo"
+  },
+  "kicker": "Issue GitHub precompilata",
+  "translation": {
+    "modeLabel": "Cosa proponi",
+    "modeWorkout": "Una seduta",
+    "modeTranslation": "Una traduzione",
+    "subtitle": "Aiuta a tradurre Zoned nella tua lingua, un passaggio o un ambito alla volta.",
+    "progressTitle": "A che punto è ogni lingua",
+    "progressHint": "Parte del testo di Zoned, interfaccia e contenuti, conteggiata in parole. Ricalcolata a ogni versione.",
+    "areasTitle": "{{language}}, ambito per ambito",
+    "missing": "Ciò che manca",
+    "complete": "Completo",
+    "proposeTitle": "La tua lingua non c'è?",
+    "proposeText": "Apri una issue: una lingua arriva appena una persona si impegna a tradurla, prima l'interfaccia, poi i contenuti.",
+    "proposeButton": "Proponi una lingua",
+    "rulesTitle": "Le regole",
+    "rules": {
+      "source": "Traduci dal francese, il testo originale. L'inglese è già una traduzione.",
+      "variables": "Mantieni inalterate le variabili come {{count}} e i tag.",
+      "complete": "Di' tutto. Un avvertimento medico del glossario va tradotto per intero, mai riassunto.",
+      "license": "Scrivi tu, senza traduzioni automatiche non rilette. Licenza MIT: mantieni il tuo diritto d'autore, nessun CLA."
+    },
+    "waysTitle": "Tre modi per aiutare",
+    "ways": {
+      "passage": {
+        "title": "Un passaggio, direttamente sulla pagina",
+        "text": "Apri una pagina nella tua lingua: ogni testo contrassegnato EN ha un pulsante Traduci, che prepara una issue GitHub.",
+        "link": "Esplora le sedute"
+      },
+      "batch": {
+        "title": "Un gruppo di testi, su GitHub",
+        "text": "Scarica i testi mancanti di un ambito, traducili e proponili con una pull request in src/data/i18n.",
+        "link": "Testi mancanti, {{language}} (.json)",
+        "pull": "Apri una pull request di traduzione"
+      },
+      "review": {
+        "title": "Una rilettura",
+        "text": "Rileggi una traduzione già pubblicata e segnala ciò che suona male.",
+        "link": "Elenco di rilettura"
+      }
+    },
+    "nativeReview": {
+      "title": "{{language}}, revisione da fare",
+      "hint": "Nessuna persona madrelingua ha ancora fatto questa revisione.",
+      "it": {
+        "terms": "Coerenza nell'uso di VAM e VO2max.",
+        "address": "La forma con cui ci si rivolge a chi legge (tu o voi): i testi le mescolano.",
+        "warnings": "Le avvertenze del glossario: l'iponatriemia come emergenza medica, gli effetti collaterali della caffeina oltre 6 mg/kg, la visita medica in caso di sospetta frattura da stress."
+      }
+    },
+    "thanksTitle": "Grazie"
+  }
+}

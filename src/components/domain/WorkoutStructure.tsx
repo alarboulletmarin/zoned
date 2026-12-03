@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
@@ -18,7 +19,8 @@ import type { WorkoutTemplate, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegmen
 import { getWorkoutDiscipline, parseZoneSpan } from "@/types";
 import { formatPace } from "@/lib/zones";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { useIsEnglish, usePickLang, usePickLangArray } from "@/lib/i18n-utils";
+import { useLanguage, getLanguage } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatDurationMinutes, transformSessionBlocks } from "@/components/visualization/transforms";
 import { ZoneBar, type ZoneBarBlock } from "@/components/visualization/ZoneBar";
@@ -50,13 +52,13 @@ interface StepItemProps {
   depth: number;
   userZones?: ZoneRange[];
   t: (key: string, opts?: Record<string, unknown>) => string;
-  isEnglish: boolean;
+  lang: SupportedLanguage;
 }
 
 export function WorkoutStructure({ workout, userZones, className, exportable }: WorkoutStructureProps) {
   const { t } = useTranslation("session");
   const { t: tCommon } = useTranslation("common");
-  const isEnglish = useIsEnglish();
+  const lang = useLanguage();
   const sheetRef = useRef<HTMLDivElement>(null);
   const phaseCardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -93,19 +95,19 @@ export function WorkoutStructure({ workout, userZones, className, exportable }: 
       key: "warmup" as const,
       label: t("structure.warmup"),
       steps: getWorkoutPhaseSteps(workout, "warmup"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "warmup"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "warmup"), getLanguage()),
     },
     {
       key: "main" as const,
       label: t("structure.main"),
       steps: getWorkoutPhaseSteps(workout, "main"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "main"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "main"), getLanguage()),
     },
     {
       key: "cooldown" as const,
       label: t("structure.cooldown"),
       steps: getWorkoutPhaseSteps(workout, "cooldown"),
-      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "cooldown"), isEnglish),
+      summary: summarizeWorkoutSteps(getWorkoutPhaseSteps(workout, "cooldown"), getLanguage()),
     },
   ].filter((phase) => phase.steps.length > 0);
 
@@ -199,7 +201,7 @@ export function WorkoutStructure({ workout, userZones, className, exportable }: 
         }
       >
         {phase.steps.map((step, index) => (
-          <StepItem key={`${phase.key}-${index}`} step={step} depth={0} userZones={effectiveUserZones} t={t} isEnglish={isEnglish} />
+          <StepItem key={`${phase.key}-${index}`} step={step} depth={0} userZones={effectiveUserZones} t={t} lang={lang} />
         ))}
       </PhaseCard>
     );
@@ -304,12 +306,12 @@ function shouldShowPhaseSummary(steps: WorkoutStep[]): boolean {
 
 function getRecoveryChipLabel(
   step: WorkoutStepRepeat,
-  isEnglish: boolean,
+  _lang: SupportedLanguage,
   t: StepItemProps["t"],
 ): string | null {
   if (!step.between || step.between.length === 0) return null;
 
-  const value = summarizeWorkoutSteps(step.between, isEnglish);
+  const value = summarizeWorkoutSteps(step.between, getLanguage());
   if (step.unit === "sets") return t("structure.chips.seriesRecovery", { value });
   if (step.unit === "blocks") return t("structure.chips.blocksRecovery", { value });
   return null;
@@ -330,7 +332,7 @@ function isCompactNestedRepeat(step: WorkoutStepRepeat): step is WorkoutStepRepe
     && areAllSegments(step.between ?? []);
 }
 
-function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
+function StepItem({ step, depth, userZones, t, lang }: StepItemProps) {
   if (step.kind === "segment") {
     return <StepRow step={step} depth={depth} userZones={userZones} t={t} />;
   }
@@ -340,7 +342,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
   }
 
   if (isCompactRepeat(step)) {
-    return <CompactRepeatItem step={step} depth={depth} userZones={userZones} t={t} isEnglish={isEnglish} />;
+    return <CompactRepeatItem step={step} depth={depth} userZones={userZones} t={t} lang={lang} />;
   }
 
   const repeatLabel = t(`structure.repeatUnits.${step.unit ?? "blocks"}`, { count: step.count });
@@ -353,7 +355,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
 
       <div className="zn-repeat__group">
         {step.steps.map((child, index) => (
-          <StepItem key={`step-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} isEnglish={isEnglish} />
+          <StepItem key={`step-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} lang={lang} />
         ))}
       </div>
 
@@ -363,7 +365,7 @@ function StepItem({ step, depth, userZones, t, isEnglish }: StepItemProps) {
           {step.between && step.between.length > 0 ? (
             <div>
               {step.between.map((child, index) => (
-                <StepItem key={`between-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} isEnglish={isEnglish} />
+                <StepItem key={`between-${depth}-${index}`} step={child} depth={depth + 1} userZones={userZones} t={t} lang={lang} />
               ))}
             </div>
           ) : (
@@ -380,7 +382,7 @@ function CompactNestedRepeatItem({
   depth,
   userZones,
   t,
-}: Omit<StepItemProps, "isEnglish"> & { step: WorkoutStepRepeat & { steps: [WorkoutStepRepeat] } }) {
+}: Omit<StepItemProps, "lang"> & { step: WorkoutStepRepeat & { steps: [WorkoutStepRepeat] } }) {
   const inner = step.steps[0];
   const innerSegments = inner.steps as WorkoutStepSegment[];
   const innerBetween = (inner.between ?? []) as WorkoutStepSegment[];
@@ -439,11 +441,11 @@ function CompactRepeatItem({
   depth,
   userZones,
   t,
-  isEnglish,
+  lang,
 }: StepItemProps & { step: WorkoutStepRepeat }) {
   const stepSegments = step.steps as WorkoutStepSegment[];
   const betweenSegments = (step.between ?? []) as WorkoutStepSegment[];
-  const seriesRecovery = getRecoveryChipLabel(step, isEnglish, t);
+  const seriesRecovery = getRecoveryChipLabel(step, lang, t);
   const betweenLabel = t(`structure.between.${step.unit ?? "blocks"}`);
   const showBetweenPlaceholder = (step.unit === "sets" || step.unit === "blocks") && betweenSegments.length === 0;
 
@@ -508,8 +510,8 @@ function StepRow({
   muted?: boolean;
   dashed?: boolean;
 }) {
-  const pickLang = usePickLang();
-  const description = pickLang(step, "description");
+  const localize = useLocalize();
+  const { value: description, lang, mark } = localize.text(step, "description", { kind: "step" });
   const span = parseZoneSpan(step.zone);
   const targets = span && userZones && userZones.length > 0
     ? formatPersonalizedZone(span, userZones)
@@ -538,11 +540,11 @@ function StepRow({
           {targets ? (
             <span className="zn-step__targets">{targets}</span>
           ) : (
-            <GlossaryLinkedText text={description} className="zn-step__label" as="span" />
+            <GlossaryLinkedText text={description} className="zn-step__label" as="span" lang={lang} after={mark} />
           )}
         </div>
         {targets && (
-          <GlossaryLinkedText text={description} className="zn-step__desc" as="span" />
+          <GlossaryLinkedText text={description} className="zn-step__desc" as="span" lang={lang} after={mark} />
         )}
       </div>
       {metaParts.length > 0 && (
@@ -559,10 +561,9 @@ interface CoachingTipsProps {
 
 export function CoachingTips({ workout, className }: CoachingTipsProps) {
   const { t } = useTranslation("session");
-  const pickLangArray = usePickLangArray();
-
-  const tips = pickLangArray<string>(workout, "coachingTips");
-  const mistakes = pickLangArray<string>(workout, "commonMistakes");
+  const localize = useLocalize();
+  const { value: tips, lang: tipsLang, mark: tipsMark } = localize.list(workout, "coachingTips");
+  const { value: mistakes, lang: mistakesLang, mark: mistakesMark } = localize.list(workout, "commonMistakes");
 
   return (
     // Deux listes, et deux marques en ENCRE : un petit carré pour un conseil,
@@ -571,8 +572,8 @@ export function CoachingTips({ workout, className }: CoachingTipsProps) {
     <div className={cn("zn-coaching", className)}>
       {tips.length > 0 && (
         <div className="zn-coaching__group">
-          <h3 className="zn-coaching__title">{t("coaching.tips")}</h3>
-          <ul className="zn-coaching__list">
+          <FallbackRow mark={tipsMark}><h3 className="zn-coaching__title">{t("coaching.tips")}</h3></FallbackRow>
+          <ul className="zn-coaching__list" lang={tipsLang}>
             {tips.map((tip, index) => (
               <li key={index} className="zn-coaching__item">
                 <CoachingMark kind="tip" />
@@ -585,8 +586,8 @@ export function CoachingTips({ workout, className }: CoachingTipsProps) {
 
       {mistakes.length > 0 && (
         <div className="zn-coaching__group">
-          <h3 className="zn-coaching__title">{t("coaching.mistakes")}</h3>
-          <ul className="zn-coaching__list">
+          <FallbackRow mark={mistakesMark}><h3 className="zn-coaching__title">{t("coaching.mistakes")}</h3></FallbackRow>
+          <ul className="zn-coaching__list" lang={mistakesLang}>
             {mistakes.map((mistake, index) => (
               <li key={index} className="zn-coaching__item">
                 <CoachingMark kind="mistake" />

@@ -1,0 +1,182 @@
+{
+ "EX-LB-001": {
+  "$src": "5ce63e7b",
+  "description": "Squat con carico tenuto davanti al petto. Ottimo per apprendere lo schema motorio dello squat e rinforzare quadricipiti, glutei e core. La posizione frontale del peso favorisce un busto eretto, rendendolo ideale per i runner alle prime armi con i pesi.",
+  "formCues": [
+   "Piedi larghi quanto le spalle, punte leggermente extraruotate",
+   "Tenere il manubrio aderente al petto, gomiti rivolti verso il basso",
+   "Scendere spingendo le ginocchia verso l'esterno",
+   "Mantenere il petto aperto e la schiena dritta",
+   "Scendere finché i gomiti sfiorano l'interno delle ginocchia"
+  ],
+  "name": "Goblet squat"
+ },
+ "EX-LB-002": {
+  "$src": "d6a5a100",
+  "description": "Squat fondamentale senza carico aggiuntivo. Permette di padroneggiare lo schema motorio dello squat prima di aggiungere resistenza. Rinforza quadricipiti e glutei e migliora la mobilità di anche e caviglie.",
+  "formCues": [
+   "Piedi larghi quanto le spalle, punte leggermente extraruotate",
+   "Braccia tese in avanti o incrociate sul petto",
+   "Scendere come per sedersi su una sedia",
+   "Le ginocchia seguono la direzione delle punte dei piedi",
+   "Mantenere i talloni a terra per tutto il movimento"
+  ],
+  "name": "Squat a corpo libero"
+ },
+ "EX-LB-003": {
+  "$src": "1e8605db",
+  "description": "Squat con bilanciere sui trapezi. Esercizio principe per lo sviluppo della forza degli arti inferiori. Studio di Roennestad (2014): i runner che hanno integrato il back squat pesante hanno migliorato l'economia di corsa e la prestazione sui 5 km.",
+  "formCues": [
+   "Bilanciere appoggiato sui trapezi alti, non sul collo",
+   "Piedi larghi quanto le spalle o leggermente di più",
+   "Inspirare in alto, stabilizzare il core prima di scendere",
+   "Scendere almeno fino al parallelo (cosce orizzontali)",
+   "Spingere il pavimento con i piedi per risalire"
+  ],
+  "name": "Back squat"
+ },
+ "EX-LB-004": {
+  "$src": "503997fd",
+  "description": "Esercizio unilaterale fondamentale che riproduce lo schema della falcata. Rinforza quadricipiti e glutei migliorando equilibrio e stabilità del bacino, essenziali per prevenire gli infortuni nei runner.",
+  "formCues": [
+   "Ampio passo in avanti, il ginocchio posteriore scende verso terra",
+   "Il ginocchio anteriore non supera eccessivamente la punta del piede",
+   "Busto eretto, sguardo rivolto in avanti",
+   "Spingere con il tallone della gamba anteriore per tornare",
+   "Alternare le gambe a ogni ripetizione"
+  ],
+  "name": "Affondo anteriore"
+ },
+ "EX-LB-005": {
+  "$src": "9eff8964",
+  "description": "Esercizio unilaterale chiave per i runner: piede posteriore sollevato su una panca. Colpisce intensamente quadricipiti e glutei di una gamba alla volta, corregge le asimmetrie di forza e migliora la stabilità del bacino in corsa. Raccomandato da Beattie (2017) per gli atleti di endurance.",
+  "formCues": [
+   "Piede posteriore appoggiato su una panca o un box (dorso del piede)",
+   "Distanza sufficiente affinché il ginocchio anteriore resti sopra la caviglia",
+   "Scendere verticalmente portando il ginocchio posteriore verso terra",
+   "Busto leggermente inclinato in avanti, schiena dritta",
+   "Spingere con il tallone della gamba anteriore per risalire"
+  ],
+  "name": "Bulgarian split squat"
+ },
+ "EX-LB-006": {
+  "$src": "7c96504a",
+  "description": "Salita unilaterale su box, estremamente specifica per la corsa. Riproduce la fase di spinta della falcata con una componente verticale. Rinforza quadricipiti e glutei e migliora la coordinazione motoria specifica del running.",
+  "formCues": [
+   "Altezza del box: il ginocchio forma un angolo di circa 90 gradi",
+   "Salire spingendo esclusivamente con la gamba sul box",
+   "Non spingersi con il piede a terra (niente slancio)",
+   "Mantenere il busto eretto, sguardo in avanti",
+   "Controllare la discesa senza lasciarsi cadere"
+  ],
+  "name": "Step-up su box"
+ },
+ "EX-LB-007": {
+  "$src": "236263a4",
+  "description": "Stacco a gambe semitese mirato alla catena posteriore. Rinforza ischiocrurali e glutei in fase eccentrica, fondamentale per la fase di richiamo posteriore della falcata e per la prevenzione degli infortuni ai muscoli posteriori della coscia (Lauersen 2014).",
+  "formCues": [
+   "Piedi larghi quanto i fianchi, leggera flessione delle ginocchia",
+   "Spingere i fianchi indietro (cerniera d'anca)",
+   "Il bilanciere scende lungo le cosce, vicino al corpo",
+   "Sentire l'allungamento nei muscoli posteriori della coscia",
+   "Risalire contraendo i glutei nella parte alta del movimento"
+  ],
+  "name": "Stacco rumeno"
+ },
+ "EX-LB-008": {
+  "$src": "f02641fe",
+  "description": "Versione unilaterale dello stacco rumeno su una gamba. Combina il rinforzo di ischiocrurali e glutei con un lavoro di equilibrio e propriocezione. Molto trasferibile alla corsa perché ogni falcata è un appoggio monopodalico.",
+  "formCues": [
+   "In piedi su una gamba, leggera flessione del ginocchio d'appoggio",
+   "Inclinare il busto in avanti spingendo i fianchi indietro",
+   "La gamba libera si estende indietro in linea con il tronco",
+   "Mantenere i fianchi livellati (non aprire l'anca)",
+   "Scendere fino a sentire l'allungamento degli ischiocrurali"
+  ],
+  "name": "Stacco rumeno monopodalico"
+ },
+ "EX-LB-009": {
+  "$src": "2569f109",
+  "description": "Estensione d'anca con carico, parte alta della schiena appoggiata su una panca. Esercizio di riferimento per l'attivazione e il rinforzo dei glutei in massima estensione d'anca. Migliora la potenza di spinta nella corsa e la velocità di punta.",
+  "formCues": [
+   "Parte alta della schiena appoggiata su una panca, piedi piatti a terra",
+   "Bilanciere posizionato sulla piega delle anche (usare un cuscinetto)",
+   "Spingere i fianchi verso il soffitto contraendo i glutei",
+   "In alto, le tibie sono verticali e il busto è orizzontale",
+   "Controllare la discesa, non rimbalzare in basso"
+  ],
+  "name": "Hip thrust"
+ },
+ "EX-LB-010": {
+  "$src": "dad0573e",
+  "description": "Estensione d'anca a terra, esercizio fondamentale per l'attivazione dei glutei. Ideale come riscaldamento prima di una corsa o come esercizio base per principianti. Corregge l'inibizione dei glutei frequente nelle persone sedentarie.",
+  "formCues": [
+   "Sdraiati sulla schiena, ginocchia piegate, piedi piatti a terra",
+   "Piedi larghi quanto i fianchi, talloni vicini ai glutei",
+   "Spingere i fianchi verso il soffitto contraendo i glutei",
+   "Mantenere 1-2 secondi in alto, corpo allineato spalle-fianchi-ginocchia",
+   "Scendere lentamente senza appoggiare del tutto i glutei a terra"
+  ],
+  "name": "Ponte glutei"
+ },
+ "EX-LB-011": {
+  "$src": "0300803a",
+  "description": "Versione unilaterale del ponte glutei con una gamba sollevata. Aumenta il carico sul gluteo della gamba d'appoggio e mette in luce eventuali asimmetrie di forza tra i due lati. Specifico per la corsa perché ogni appoggio carica un solo gluteo.",
+  "formCues": [
+   "Posizione di ponte glutei, sollevare una gamba tesa verso il soffitto",
+   "Spingere attraverso il tallone della gamba d'appoggio",
+   "Mantenere i fianchi livellati, non inclinarsi di lato",
+   "Contrarre il gluteo nella parte alta del movimento",
+   "Completare tutte le ripetizioni da un lato prima di cambiare"
+  ],
+  "name": "Ponte glutei monopodalico"
+ },
+ "EX-LB-012": {
+  "$src": "851d8dd8",
+  "description": "Esercizio di isolamento del medio gluteo con fascia elastica. Essenziale per la stabilizzazione laterale del bacino durante la corsa. Un medio gluteo debole è una delle cause principali della sindrome della bandelletta ileotibiale e di dolori al ginocchio nei runner.",
+  "formCues": [
+   "Sdraiati su un fianco, ginocchia piegate a 90 gradi, elastico sopra le ginocchia",
+   "Piedi uniti, aprire il ginocchio superiore come una conchiglia",
+   "Non lasciare ruotare il bacino indietro durante il movimento",
+   "Controllare la discesa, non lasciar cadere il ginocchio",
+   "Sentire il lavoro sulla parte laterale del gluteo"
+  ],
+  "name": "Clamshell"
+ },
+ "EX-LB-013": {
+  "$src": "3dc822b2",
+  "description": "Camminata laterale con fascia elastica intorno alle caviglie o alle ginocchia. Attiva medio e piccolo gluteo per la stabilità frontale del bacino. Esercizio di prevenzione imprescindibile per prevenire infortuni a ginocchio e anca nei runner.",
+  "formCues": [
+   "Elastico intorno alle caviglie (o sopra le ginocchia per una variante più facile)",
+   "Posizione di quarto di squat, piedi larghi quanto le spalle",
+   "Eseguire passi laterali mantenendo costante la tensione dell'elastico",
+   "Non lasciare che le ginocchia cedano verso l'interno",
+   "Mantenere il busto eretto e i fianchi bassi per tutta la serie"
+  ],
+  "name": "Camminata laterale con elastico"
+ },
+ "EX-LB-014": {
+  "$src": "600ca1ef",
+  "description": "Sollevamento bilaterale dei polpacci in piedi. Rinforza soleo e gastrocnemio, muscoli essenziali per la spinta nella corsa. Il complesso polpaccio-tendine d'Achille immagazzina e restituisce energia elastica a ogni falcata.",
+  "formCues": [
+   "In piedi sul bordo di un gradino, talloni nel vuoto",
+   "Salire sulle punte dei piedi il più in alto possibile",
+   "Mantenere 1-2 secondi al picco della contrazione",
+   "Scendere lentamente sotto il livello del gradino (allungamento completo)",
+   "Mantenere le ginocchia leggermente flesse per coinvolgere il soleo"
+  ],
+  "name": "Sollevamento polpacci in piedi"
+ },
+ "EX-LB-015": {
+  "$src": "fd495de5",
+  "description": "Sollevamento del polpaccio su una sola gamba. L'esercizio di prevenzione per eccellenza per il tendine d'Achille (Lauersen 2014). Rinforza in modo specifico il complesso polpaccio-tendine d'Achille per sopportare le forze d'impatto ripetute nella corsa (2-3 volte il peso corporeo per falcata).",
+  "formCues": [
+   "In piedi su una gamba sul bordo di un gradino, tallone nel vuoto",
+   "Appoggiarsi a un muro o corrimano per equilibrio se necessario",
+   "Salire lentamente sulla punta del piede (3 secondi)",
+   "Scendere ancora più lentamente (4-5 secondi, fase eccentrica)",
+   "Ampiezza completa: massimo allungamento in basso, massima contrazione in alto"
+  ],
+  "name": "Sollevamento polpaccio monopodalico"
+ }
+}

@@ -8,6 +8,7 @@
 - [ ] Correction de bug / Bug fix
 - [ ] Nouvelle fonctionnalite / New feature
 - [ ] Refactoring / Documentation
+- [ ] Traduction / Translation (modele dedie / dedicated template: ajoutez / add `?template=translation.md` a l'URL de la PR)
 
 ## Checklist
 

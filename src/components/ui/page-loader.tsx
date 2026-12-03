@@ -1,4 +1,5 @@
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useTranslation } from "react-i18next";
+
 import { RunCycle } from "@/components/ui/run-cycle";
 
 /**
@@ -17,7 +18,7 @@ import { RunCycle } from "@/components/ui/run-cycle";
  * `common:actions.loading` next time they are open.
  */
 export function PageLoader() {
-  const isEn = useIsEnglish();
+  const { t } = useTranslation("common");
 
   return (
     <div className="zn-page-loader" role="status" aria-live="polite">
@@ -25,7 +26,7 @@ export function PageLoader() {
         <RunCycle width={140} />
       </span>
       <span className="zn-page-loader__label">
-        {isEn ? "Loading…" : "Chargement…"}
+        {t("common:languageText.loading")}
       </span>
     </div>
   );

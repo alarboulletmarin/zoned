@@ -17,6 +17,7 @@ import {
   SlidersHorizontal,
   X,
 } from "@/components/icons";
+import { useLanguage, usePickLocale, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
 import { Button } from "@/components/ui/button";
@@ -114,8 +115,10 @@ function filtersForActivity(prev: WorkoutFiltersState, next: ActivityType): Work
 }
 
 export function LibraryPage() {
-  const { t, i18n } = useTranslation(["library", "common"]);
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const pickLocale = usePickLocale();
+  const pickLang = usePickLang();
+  const { t } = useTranslation(["library", "common"]);
+  const lang = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigationType = useNavigationType();
   const { settings } = useSettings();
@@ -231,7 +234,8 @@ export function LibraryPage() {
 
   const filteredWorkouts = useMemo(
     () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort),
-    [allWorkouts, deferredFilters, filterCtx, sort],
+    // Overlays translate the sessions in place: search again after a switch.
+    [allWorkouts, deferredFilters, filterCtx, sort, lang],
   );
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
@@ -346,9 +350,7 @@ export function LibraryPage() {
 
   // ── les textes ─────────────────────────────────────────────────────────
 
-  const seoDescription = isEn
-    ? `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`
-    : `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.`;
+  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.` });
 
   const query = filters.searchQuery.trim();
   const resultTitle = openFamily
@@ -520,7 +522,7 @@ export function LibraryPage() {
                   className="zn-lib__practice"
                   onClick={() => handlePracticeChange(option)}
                 >
-                  {meta ? (isEn ? meta.labelEn : meta.label) : t("practice.all")}
+                  {meta ? (pickLang(meta, "label")) : t("practice.all")}
                 </button>
               );
             })}
@@ -755,8 +757,8 @@ export function LibraryPage() {
               <ul className="zn-crawl__list">
                 {allWorkouts.map((workout) => (
                   <li key={workout.id}>
-                    <Link to={localeTo(`/workout/${workout.id}`, isEn)}>
-                      {isEn && workout.nameEn ? workout.nameEn : workout.name}
+                    <Link to={localeTo(`/workout/${workout.id}`, lang)}>
+                      {(pickLang(workout, "name") || workout.name)}
                     </Link>
                   </li>
                 ))}

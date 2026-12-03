@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/recovery.ts
 // Recovery and adaptation concepts
 
@@ -153,3 +154,5 @@ export const recoveryTerms: GlossaryTerm[] = [
     keywords: ["surmenage", "non-fonctionnel", "fatigue", "récupération"],
   },
 ];
+
+registerCollection("glossary", recoveryTerms);

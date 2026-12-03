@@ -20,7 +20,7 @@ import {
   summarizeWorkoutSteps,
 } from "@/lib/workoutStructure";
 import { saveCustomWorkout } from "@/lib/customWorkoutStorage";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage } from "@/lib/i18n-utils";
 import type { WorkoutPhaseKey } from "@/types";
 import { failureReason } from "@/lib/failure";
 
@@ -41,7 +41,7 @@ export function SharedWorkoutPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { t } = useTranslation(["calculators", "session", "common"]);
-  const isEnglish = useIsEnglish();
+  const lang = useLanguage();
 
   const encoded = searchParams.get("d");
   const workout = useMemo(() => {
@@ -178,7 +178,7 @@ export function SharedWorkoutPage() {
                   {phase.label}
                 </span>
                 <p className="zn-body zn-body--sm">
-                  {summarizeWorkoutSteps(phase.steps, isEnglish)}
+                  {summarizeWorkoutSteps(phase.steps, lang)}
                 </p>
               </div>
             ))}

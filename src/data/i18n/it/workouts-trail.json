@@ -1,0 +1,386 @@
+{
+ "TRL-001": {
+  "$src": "1fb88829",
+  "coachingTips": [
+   "Pendenza stabile 8-12%, fondo asciutto per avere trazione",
+   "Spingi forte con le braccia, ginocchia alte, sguardo a 10m davanti",
+   "Recupero completo: devi essere fresco a ogni partenza",
+   "Non più di 1× a settimana"
+  ],
+  "commonMistakes": [
+   "Pendenza troppo ripida che costringe a inclinarsi eccessivamente in avanti",
+   "Recupero troppo breve che trasforma la seduta in lattacida"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Sprint alattacidi brevi (15s) su pendenza ripida 8-12%. Sviluppa la potenza neuromuscolare per i rilanci in salita nel trail e migliora l'economia di corsa in salita.",
+  "mainSetStructure.0.between.0.description": "Discesa al passo (2-3 min)",
+  "mainSetStructure.0.steps.0.description": "15s sprint in salita a sforzo massimale, recupero completo scendendo al passo",
+  "mainSetTemplate.0.description": "8×15s sprint in salita a sforzo massimale, recupero completo scendendo al passo",
+  "mainSetTemplate.0.recovery": "Discesa al passo (2-3 min)",
+  "name": "Sprint in salita",
+  "warmupStructure.0.description": "Corsa lenta progressiva in pianura",
+  "warmupStructure.1.description": "Andature + 2 brevi allunghi in salita",
+  "warmupTemplate.0.description": "Corsa lenta progressiva in pianura",
+  "warmupTemplate.1.description": "Andature + 2 brevi allunghi in salita"
+ },
+ "TRL-002": {
+  "$src": "7d4faf2c",
+  "coachingTips": [
+   "Scegli una salita regolare di 250-300m al 6-7%",
+   "Sforzo: intenso ma sostenibile per tutte le 8 ripetute",
+   "La discesa di recupero deve essere davvero facile, non un secondo sforzo",
+   "Se l'ultima ripetuta crolla, scendi a 6 ripetute la prossima volta"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nelle prime 2 ripetute",
+   "Scegliere una pendenza così ripida da costringere a camminare"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di defaticamento",
+  "cooldownTemplate.0.description": "Corsa lenta di defaticamento",
+  "description": "Ripetute brevi VO2max (60s) su pendenza moderata 5-8%. Allena la potenza aerobica specifica da trail con un carico muscolare simile alla gara.",
+  "mainSetStructure.0.between.0.description": "60s discesa in corsa leggera",
+  "mainSetStructure.0.steps.0.description": "60s a ~95-100% VO2max in salita, recupero 60s scendendo in corsa leggera",
+  "mainSetTemplate.0.description": "8×60s a ~95-100% VO2max in salita, recupero 60s scendendo in corsa leggera",
+  "mainSetTemplate.0.recovery": "60s discesa in corsa leggera",
+  "name": "VO2max in salita",
+  "warmupStructure.0.description": "Corsa lenta di riscaldamento",
+  "warmupStructure.1.description": "Andature + 3 allunghi",
+  "warmupTemplate.0.description": "Corsa lenta di riscaldamento",
+  "warmupTemplate.1.description": "Andature + 3 allunghi"
+ },
+ "TRL-003": {
+  "$src": "6164affe",
+  "coachingTips": [
+   "Mantieni la cadenza alta (>170 ppm), senza camminare",
+   "Sforzo sostenuto ma scomodo, tipicamente 85-90% FCmax",
+   "Postura dritta, sguardo lontano davanti, passi corti e rapidi",
+   "Controlla la discesa di recupero per risparmiare i quadricipiti"
+  ],
+  "commonMistakes": [
+   "Allungare la falcata invece di aumentare la cadenza",
+   "Scendere a tutta velocità accumulando fatica eccentrica"
+  ],
+  "cooldownStructure.0.description": "Defaticamento facile",
+  "cooldownTemplate.0.description": "Defaticamento facile",
+  "description": "Ripetute lunghe di forza in salita (3 min) su pendenza 4-7% alla soglia. Costruisce la forza-resistenza necessaria per le salite sostenute nel trail.",
+  "mainSetStructure.0.between.0.description": "3 min discesa in corsa leggera",
+  "mainSetStructure.0.steps.0.description": "3min in salita alla soglia, recupero 3 min scendendo in corsa leggera",
+  "mainSetTemplate.0.description": "5×3min in salita alla soglia, recupero 3 min scendendo in corsa leggera",
+  "mainSetTemplate.0.recovery": "3 min discesa in corsa leggera",
+  "name": "Salite forza-resistenza",
+  "warmupStructure.0.description": "Corsa lenta di riscaldamento progressivo",
+  "warmupTemplate.0.description": "Corsa lenta di riscaldamento progressivo"
+ },
+ "TRL-004": {
+  "$src": "666e9bd4",
+  "coachingTips": [
+   "Ritmo sostenibile per 25-30 min continui, non partire troppo forte",
+   "Su singletrack tecnico, concentrati sull'appoggio dei piedi, non sulla velocità",
+   "Bevi tra le ripetute, il carico termico è elevato",
+   "VAM obiettivo 800-1100 m/h in base al livello"
+  ],
+  "commonMistakes": [
+   "Confondere il ritmo tempo alto con la soglia massimale",
+   "Saltare l'idratazione tra i blocchi"
+  ],
+  "cooldownStructure.0.description": "Defaticamento facile",
+  "cooldownTemplate.0.description": "Defaticamento facile",
+  "description": "Blocchi da 8 minuti in salita a ritmo tempo alto su pendenza 6-10%. Riproduce lo sforzo delle lunghe salite da trail (passi, ascese di 800-1500m).",
+  "mainSetStructure.0.between.0.description": "4 min discesa in corsa leggera",
+  "mainSetStructure.0.steps.0.description": "8min in salita a ritmo tempo alto (~Z3 alta/Z4)",
+  "mainSetTemplate.0.description": "3×8min in salita a ritmo tempo alto (~Z3 alta/Z4)",
+  "mainSetTemplate.0.recovery": "4 min discesa in corsa leggera",
+  "name": "Tempo prolungato in salita",
+  "warmupStructure.0.description": "Corsa lenta + attivazione cardio progressiva",
+  "warmupTemplate.0.description": "Corsa lenta + attivazione cardio progressiva"
+ },
+ "TRL-005": {
+  "$src": "de90b399",
+  "coachingTips": [
+   "Cadenza elevata (>180 ppm), nessuna frenata, lascia assorbire le gambe",
+   "Busto leggermente inclinato in avanti, non indietro (risparmia i quadricipiti)",
+   "Distanzia questa seduta di almeno 14 giorni per sfruttare l'effetto seduta ripetuta",
+   "Se i DOMS durano >48h, riduci a 3 ripetute la prossima volta"
+  ],
+  "commonMistakes": [
+   "Inclinarsi indietro, moltiplicando il carico sui quadricipiti",
+   "Fare due sedute in discesa nella stessa settimana"
+  ],
+  "cooldownStructure.0.description": "Camminata + stretching leggero per quadricipiti e polpacci",
+  "cooldownTemplate.0.description": "Camminata + stretching leggero per quadricipiti e polpacci",
+  "description": "Ripetute da 8 minuti in discesa su pendenza da -8 a -10%. Sviluppa la tolleranza eccentrica (repeated bout effect) e la tecnica di discesa.",
+  "mainSetStructure.0.between.0.description": "12 min risalita in corsa leggera sciolta",
+  "mainSetStructure.0.steps.0.description": "8min discesa controllata su sentiero corribile, risalita in corsa leggera",
+  "mainSetTemplate.0.description": "5×8min discesa controllata su sentiero corribile, risalita in corsa leggera",
+  "mainSetTemplate.0.recovery": "12 min risalita in corsa leggera sciolta",
+  "name": "Ripetute in discesa controllata",
+  "warmupStructure.0.description": "Salita in corsa lenta facile fino in cima",
+  "warmupTemplate.0.description": "Salita in corsa lenta facile fino in cima"
+ },
+ "TRL-006": {
+  "$src": "d710d46a",
+  "coachingTips": [
+   "VAM obiettivo 600-900 m/h in base al livello (conversazione possibile ma affannosa)",
+   "Alterna corsa e camminata veloce quando la pendenza supera il 10%",
+   "Idratati ogni 20 min, integra con carboidrati dopo 60 min",
+   "Seduta ideale per affinare la tecnica con i bastoncini (se la tua gara li prevede)"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e scoppiare nell'ultimo terzo",
+   "Trascurare i carboidrati su sforzi superiori a 60 min"
+  ],
+  "cooldownStructure.0.description": "Discesa in corsa leggera facile",
+  "cooldownTemplate.0.description": "Discesa in corsa leggera facile",
+  "description": "70 minuti di salita continua in Z2-Z3 su pendenza 4-8%. Sviluppa la VAM aerobica e l'economia di salita sulle lunghe ascese.",
+  "mainSetStructure.0.description": "70 min salita continua a ritmo di conversazione sostenuta (Z2 alta → Z3)",
+  "mainSetTemplate.0.description": "70 min salita continua a ritmo di conversazione sostenuta (Z2 alta → Z3)",
+  "name": "Endurance in salita prolungata",
+  "warmupStructure.0.description": "Corsa lenta di avvicinamento in pianura",
+  "warmupTemplate.0.description": "Corsa lenta di avvicinamento in pianura"
+ },
+ "TRL-007": {
+  "$src": "5534d54e",
+  "coachingTips": [
+   "Resta in Z2 anche in salita, rallenta, non forzare la FC",
+   "Allena transizioni fluide corsa → camminata veloce → corsa",
+   "Densità di dislivello obiettivo: 15-25 m/km. Accorcia la seduta se il percorso è più ripido",
+   "Prova l'alimentazione da gara (gel o barretta ogni 30 min)"
+  ],
+  "commonMistakes": [
+   "Rifiutarsi di camminare sulle salite ripide e scoppiare a metà",
+   "Scegliere un percorso troppo tecnico per una seduta di endurance"
+  ],
+  "cooldownStructure.0.description": "Camminata + stretching",
+  "cooldownTemplate.0.description": "Camminata + stretching",
+  "description": "100 minuti di endurance collinare con densità D+ di 15-25 m/km. Costruisce la base aerobica per trail brevi allenando la gestione dei rilanci in salita.",
+  "mainSetStructure.0.description": "80 min su terreno collinare, ritmo endurance, camminata veloce sui tratti >12%",
+  "mainSetTemplate.0.description": "80 min su terreno collinare, ritmo endurance, camminata veloce sui tratti >12%",
+  "name": "Endurance collinare",
+  "warmupStructure.0.description": "Corsa lenta di avvicinamento",
+  "warmupTemplate.0.description": "Corsa lenta di avvicinamento"
+ },
+ "TRL-008": {
+  "$src": "4189aa56",
+  "coachingTips": [
+   "Integrazione completa: 60-80 g carboidrati/h, 500 ml liquidi/h, sodio dopo 90 min",
+   "Testa abbigliamento, zaino e scarpe da gara: questa è la seduta di prova generale",
+   "Nelle discese dell'ultimo terzo, concentrati sulla tecnica, non sulla velocità",
+   "DOMS severi a 48h sono un segnale di sovraccarico: alleggerisci il prossimo lungo"
+  ],
+  "commonMistakes": [
+   "Sottoalimentarsi con i carboidrati e andare in crisi negli ultimi 30 minuti",
+   "Scegliere un percorso più duro della gara obiettivo"
+  ],
+  "cooldownStructure.0.description": "Camminata + stretching completo",
+  "cooldownTemplate.0.description": "Camminata + stretching completo",
+  "description": "Lungo da 150 minuti su terreno collinare denso (25-35 m/km). Specifico per trail lungo (50K). Allena resistenza, gestione energetica e discesa su gambe affaticate.",
+  "mainSetStructure.0.description": "130 min su terreno collinare denso, ritmo endurance basso, camminata veloce >15%",
+  "mainSetTemplate.0.description": "130 min su terreno collinare denso, ritmo endurance basso, camminata veloce >15%",
+  "name": "Lungo specifico trail",
+  "warmupStructure.0.description": "Partenza facile in pianura",
+  "warmupTemplate.0.description": "Partenza facile in pianura"
+ },
+ "TRL-009": {
+  "$src": "9c22c600",
+  "coachingTips": [
+   "Termina in grado di mantenere lo stesso ritmo per altri 20 min",
+   "Carboidrati + proteine entro 30 min dalla fine della seduta",
+   "Idratati bene la sera: urine chiare prima di TRL-010",
+   "Dormi almeno 8h, il fattore chiave del recupero"
+  ],
+  "commonMistakes": [
+   "Svuotare le gambe al 100% e compromettere TRL-010",
+   "Saltare il pasto/spuntino post-seduta"
+  ],
+  "cooldownStructure.0.description": "Camminata + stretching + recupero nutrizionale entro 30 min",
+  "cooldownTemplate.0.description": "Camminata + stretching + recupero nutrizionale entro 30 min",
+  "description": "Giorno 1 di un blocco back-to-back: 120 min collinare sostenuto, seguito da TRL-010 il giorno dopo. Allena il corpo a correre su gambe affaticate.",
+  "mainSetStructure.0.description": "100 min collinare sostenuto, densità ~30 m/km",
+  "mainSetTemplate.0.description": "100 min collinare sostenuto, densità ~30 m/km",
+  "name": "Back-to-back giorno 1",
+  "warmupStructure.0.description": "Corsa lenta facile",
+  "warmupTemplate.0.description": "Corsa lenta facile"
+ },
+ "TRL-010": {
+  "$src": "37949a28",
+  "coachingTips": [
+   "Ritmo molto facile: se la FC sale oltre Z2, rallenta o cammina",
+   "L'obiettivo NON è la prestazione ma l'adattamento neuromuscolare",
+   "Cammina su qualsiasi pendenza superiore all'8%",
+   "Dolore articolare (non indolenzimento muscolare) significa fermarsi e recuperare 48h"
+  ],
+  "commonMistakes": [
+   "Cercare di tenere il ritmo abituale nonostante la fatica",
+   "Scegliere un percorso tecnico che aggravi la fatica eccentrica"
+  ],
+  "cooldownStructure.0.description": "Camminata + stretching dolce",
+  "cooldownTemplate.0.description": "Camminata + stretching dolce",
+  "description": "Giorno 2 del blocco back-to-back, dopo TRL-009. 75 min in endurance bassa su terreno leggermente collinare. Consolida l'adattamento alla corsa su gambe affaticate.",
+  "mainSetStructure.0.description": "60 min corsa facile su terreno leggermente collinare (~10 m/km)",
+  "mainSetTemplate.0.description": "60 min corsa facile su terreno leggermente collinare (~10 m/km)",
+  "name": "Back-to-back giorno 2",
+  "warmupStructure.0.description": "5 min camminata poi corsa molto lenta",
+  "warmupTemplate.0.description": "5 min camminata poi corsa molto lenta"
+ },
+ "TRL-011": {
+  "$src": "090e661b",
+  "coachingTips": [
+   "Camminare in salita non è un fallimento nel trail running, è la tecnica di riferimento sopra il 15% di pendenza",
+   "La frequenza cardiaca sale più velocemente che su strada a fronte di un passo molto più lento, ed è normale",
+   "Scegli un sentiero segnalato e conosciuto per le prime uscite",
+   "Scarpe con tasselli cambiano tutto appena il terreno diventa bagnato"
+  ],
+  "commonMistakes": [
+   "Cercare di tenere il passo su strada e scoppiare alla prima salita",
+   "Guardarsi i piedi invece del sentiero tre metri più avanti",
+   "Uscire da soli senza telefono su un percorso sconosciuto"
+  ],
+  "cooldownStructure.0.description": "8min su terreno facile per sciogliere le caviglie",
+  "cooldownTemplate.0.description": "8min su terreno facile per sciogliere le caviglie",
+  "description": "Uscita da 45 a 60 minuti su sentiero facile senza obiettivi di prestazione. Lo scopo: imparare a sollevare i piedi, guardare tre metri avanti e accettare che il passo non conti più appena si lascia l'asfalto.",
+  "mainSetStructure.0.description": "30-40min su sentiero, camminando le salite ripide senza sensi di colpa. Sguardo 3-4 metri avanti, falcata accorciata, braccia usate per l'equilibrio",
+  "mainSetTemplate.0.description": "30-40min su sentiero, camminando le salite ripide senza sensi di colpa. Sguardo 3-4 metri avanti, falcata accorciata, braccia usate per l'equilibrio",
+  "name": "Primi passi sul sentiero",
+  "warmupStructure.0.description": "10min su sentiero ampio e corribile con falcata corta",
+  "warmupTemplate.0.description": "10min su sentiero ampio e corribile con falcata corta"
+ },
+ "TRL-012": {
+  "$src": "38d03cf9",
+  "coachingTips": [
+   "La camminata sostenuta in salita sollecita il sistema aerobico quanto una corsa lenta: non è riposo",
+   "Portate acqua e uno spuntino oltre i 75 minuti, anche in un'uscita facile",
+   "Questa seduta sostituisce il lungo su strada durante una preparazione trail",
+   "Annotate il dislivello invece della distanza: è il dislivello a misurare il carico nel trail"
+  ],
+  "commonMistakes": [
+   "Correre ogni salita a tutti i costi e finire l'uscita svuotati",
+   "Trascurare le discese, che sono la prima causa di dolori muscolari nel trail",
+   "Scegliere un percorso con troppo dislivello per una prima uscita lunga"
+  ],
+  "cooldownStructure.0.description": "10min su terreno facile, falcata sciolta",
+  "cooldownTemplate.0.description": "10min su terreno facile, falcata sciolta",
+  "description": "Uscita di 75-95 minuti alternando corsa sui tratti scorrevoli e camminata sostenuta in salita. È il formato che costruisce la resistenza del trail runner principiante: il tempo sulle gambe conta più della distanza percorsa.",
+  "mainSetStructure.0.description": "50-65min in alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
+  "mainSetTemplate.0.description": "50-65min in alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
+  "name": "Camminata-corsa nella natura",
+  "warmupStructure.0.description": "15min su sentiero scorrevole, avvio progressivo",
+  "warmupTemplate.0.description": "15min su sentiero scorrevole, avvio progressivo"
+ },
+ "TRL-015": {
+  "$src": "a82050e9",
+  "coachingTips": [
+   "Mani sulle cosce, busto inclinato in avanti, passi corti e rapidi: la camminata da ultra è una spinta, non una passeggiata",
+   "Cercate la cadenza, non la lunghezza del passo: 50-60 passi al minuto per gamba su pendenza ripida",
+   "Con i bastoncini, piantateli davanti al piede e spingete fino alla fine del gesto: sostengono dal 10 al 15% dello sforzo",
+   "Cronometrate lo stesso tratto camminando e correndo: oltre il 15% di pendenza vince quasi sempre la camminata"
+  ],
+  "commonMistakes": [
+   "Camminare con le braccia penzoloni, lasciando tutto il lavoro alle gambe",
+   "Correre la salita per principio e arrivare in cima con dieci battiti di troppo per il seguito",
+   "Scoprire i bastoncini il giorno della gara, quando intralciano più di quanto aiutino"
+  ],
+  "cooldownStructure.0.description": "10min di corsa lenta in piano con falcata corta",
+  "cooldownTemplate.0.description": "10min di corsa lenta in piano con falcata corta",
+  "description": "Tre salite lunghe affrontate a camminata veloce, mani sulle cosce o con i bastoncini, ridiscese in corsa lenta. In un ultra di montagna la camminata rappresenta spesso metà del tempo di gara: è una tecnica, si allena ed è quasi sempre trascurata.",
+  "mainSetStructure.0.between.0.description": "10min di discesa in corsa lenta, sciolta",
+  "mainSetStructure.0.steps.0.description": "20min di camminata veloce su salita ripida (12-20%), mani sulle cosce o bastoncini, discesa in corsa lenta",
+  "mainSetTemplate.0.description": "3×20min di camminata veloce su salita ripida (12-20%), mani sulle cosce o bastoncini, discesa in corsa lenta",
+  "mainSetTemplate.0.recovery": "10min di discesa in corsa lenta, sciolta",
+  "name": "Camminata veloce su salite lunghe",
+  "warmupStructure.0.description": "15min di corsa lenta fino ai piedi della salita",
+  "warmupTemplate.0.description": "15min di corsa lenta fino ai piedi della salita"
+ },
+ "TRL-017": {
+  "$src": "abb57726",
+  "coachingTips": [
+   "Due fonti di luce, sempre: una frontale e una lampada di riserva, con batterie nuove controllate prima di partire",
+   "Una frontale portata bassa appiattisce il terreno; aggiungere una lampada in vita fa risaltare le pietre grazie alle ombre",
+   "Dite a qualcuno dove andate e a che ora rientrate. È l'unica regola non negoziabile di questa seduta",
+   "Portate uno strato in più rispetto al giorno: il ritmo cala e la temperatura corporea lo segue"
+  ],
+  "commonMistakes": [
+   "Scoprire la propria frontale la notte della gara e accorgersi che illumina male in discesa",
+   "Usare il passo diurno per i parziali notturni e costruire un piano gara impossibile",
+   "Partire da soli su un sentiero tecnico mai visto alla luce del giorno"
+  ],
+  "cooldownStructure.0.description": "15min su terreno facile con la frontale in modalità economica",
+  "cooldownTemplate.0.description": "15min su terreno facile con la frontale in modalità economica",
+  "description": "Novanta minuti di sentiero con la frontale, a ritmo di fondo lento. Ogni ultra lungo si corre in parte di notte, e la notte cambia tutto: il ritmo cala, la tecnicità raddoppia, arriva il sonno. Si prova in allenamento, mai il giorno della gara.",
+  "mainSetStructure.0.description": "60min di sentiero con la frontale in resistenza aerobica: passo più lento di 30-60s/km rispetto al giorno, ed è normale",
+  "mainSetTemplate.0.description": "60min di sentiero con la frontale in resistenza aerobica: passo più lento di 30-60s/km rispetto al giorno, ed è normale",
+  "name": "Uscita notturna",
+  "warmupStructure.0.description": "15min su sentiero largo mentre l'occhio si abitua al fascio di luce",
+  "warmupTemplate.0.description": "15min su sentiero largo mentre l'occhio si abitua al fascio di luce"
+ },
+ "TRL-018": {
+  "$src": "85434fa9",
+  "coachingTips": [
+   "Annotate tutto: cosa è andato giù, a che ora e cosa è tornato su. È l'unico modo per avere un piano di rifornimento invece di una semplice intenzione",
+   "Salite gradualmente: prima 60g di carboidrati all'ora, 90g solo quando i 60 passano senza problemi",
+   "Bevete ciò che servirà la gara: una bevanda sconosciuta dell'organizzazione al chilometro 40 è una scommessa",
+   "Alternate solido e liquido: tre ore di soli gel raramente finiscono bene"
+  ],
+  "commonMistakes": [
+   "Non mangiare nulla in allenamento e mangiare tutto in gara, sperando che regga",
+   "Provare le quantità massime già alla prima uscita e passare il pomeriggio piegati in due",
+   "Contare solo i carboidrati dimenticando il sodio, che determina cosa viene effettivamente assorbito"
+  ],
+  "cooldownStructure.0.description": "15min facili, ultimo rifornimento assunto camminando",
+  "cooldownTemplate.0.description": "15min facili, ultimo rifornimento assunto camminando",
+  "description": "Due ore e mezza in resistenza aerobica in cui l'obiettivo non è il passo ma lo stomaco: il cibo della gara, nelle quantità della gara, agli intervalli della gara. La prima causa di ritiro in un ultra non sono le gambe, è lo stomaco, e lo stomaco si allena.",
+  "mainSetStructure.0.description": "2h in resistenza aerobica con un rifornimento ogni 30 minuti: 60-90g di carboidrati all'ora e 500ml di liquidi, esattamente ciò che assumerete in gara",
+  "mainSetTemplate.0.description": "2h in resistenza aerobica con un rifornimento ogni 30 minuti: 60-90g di carboidrati all'ora e 500ml di liquidi, esattamente ciò che assumerete in gara",
+  "name": "Prova rifornimento",
+  "warmupStructure.0.description": "20min facili, primo rifornimento al minuto 20",
+  "warmupTemplate.0.description": "20min facili, primo rifornimento al minuto 20"
+ },
+ "TRL-019": {
+  "$src": "9a325a14",
+  "coachingTips": [
+   "Il riferimento non è il cronometro ma il respiro: dovete riuscire a dire una frase breve, non a sostenere una conversazione",
+   "Stessa pendenza per tutte e quattro le ripetute: cambiare pendenza cambia la seduta e rende inutile il confronto",
+   "La discesa è recupero, non lavoro tecnico: fatela in corsa lenta, non allenate qui il carico eccentrico",
+   "Al massimo due volte a settimana in fase di costruzione, e mai il giorno prima di un lungo"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sulla prima salita e finire la quarta in Z5",
+   "Scegliere una pendenza troppo ripida, che trasforma la seduta in una camminata veloce mascherata",
+   "Accorciare le discese e accumulare fatica invece di ripetere la qualità"
+  ],
+  "cooldownStructure.0.description": "12min di corsa lenta in piano",
+  "cooldownTemplate.0.description": "12min di corsa lenta in piano",
+  "description": "Quattro salite da dieci minuti corse a ritmo tempo su pendenza regolare e corribile. È l'intensità dell'ultra: non lavoro di VAM, non corsa lenta, ma lo sforzo in salita sostenibile per ore senza mai andare in crisi.",
+  "mainSetStructure.0.between.0.description": "6min di discesa in corsa lenta sciolta",
+  "mainSetStructure.0.steps.0.description": "10min su salita regolare (6-10%) a ritmo tempo, discesa in corsa lenta",
+  "mainSetTemplate.0.description": "4×10min su salita regolare (6-10%) a ritmo tempo, discesa in corsa lenta",
+  "mainSetTemplate.0.recovery": "6min di discesa in corsa lenta sciolta",
+  "name": "Salite da dieci minuti",
+  "warmupStructure.0.description": "20min di corsa lenta con tre allunghi progressivi in salita da 30s",
+  "warmupTemplate.0.description": "20min di corsa lenta con tre allunghi progressivi in salita da 30s"
+ },
+ "TRL-020": {
+  "$src": "addac4cd",
+  "coachingTips": [
+   "Mangiate tra le due uscite, davvero: la seconda uscita si decide a tavola, non nelle gambe",
+   "La seconda è più lenta della prima, sempre. Se è più veloce, la prima era troppo facile",
+   "Minimo sei ore di distanza: due uscite a tre ore l'una dall'altra sono un unico lungo tagliato a metà",
+   "È il modo più sicuro per aumentare il volume settimanale quando un'uscita di 3h non entra nella giornata"
+  ],
+  "commonMistakes": [
+   "Correre la seconda uscita più forte perché ci si sente bene, perdendo il senso dell'accumulo",
+   "Non mangiare nulla tra le due e trasformare la seconda in una seduta a digiuno involontaria",
+   "Doppiare tutti i giorni della settimana: è uno strumento occasionale, non una dieta"
+  ],
+  "cooldownStructure.0.description": "10min di camminata dopo la seconda uscita, poi un pasto completo",
+  "cooldownTemplate.0.description": "10min di camminata dopo la seconda uscita, poi un pasto completo",
+  "description": "Due uscite nello stesso giorno, una al mattino e una nel tardo pomeriggio, a sei-otto ore di distanza. Il volume sale senza che una singola corsa diventi schiacciante, e la seconda si corre su gambe già affaticate: un bigiornaliero in miniatura, smaltito in due giorni invece di dieci.",
+  "mainSetStructure.0.description": "Mattina: 60min in resistenza aerobica su sentiero scorrevole con dislivello moderato",
+  "mainSetStructure.1.description": "Tardo pomeriggio, 6-8h dopo: 60min in resistenza bassa, più lenta del mattino",
+  "mainSetTemplate.0.description": "Mattina: 60min in resistenza aerobica su sentiero scorrevole con dislivello moderato",
+  "mainSetTemplate.1.description": "Tardo pomeriggio, 6-8h dopo: 60min in resistenza bassa, più lenta del mattino",
+  "name": "Doppia uscita giornaliera",
+  "warmupStructure.0.description": "10min di avvio graduale, da ripetere prima di ciascuna delle due uscite",
+  "warmupTemplate.0.description": "10min di avvio graduale, da ripetere prima di ciascuna delle due uscite"
+ }
+}

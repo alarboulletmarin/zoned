@@ -12,13 +12,14 @@ import {
   formatDurationMinutes,
 } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT } from "./_shared";
+import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1200;
 const H = 675;
 
 export function LandscapeWide({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -124,8 +125,8 @@ export function LandscapeWide({ workout, transparent }: ShareTemplateProps) {
                 gap: 12,
               }}
             >
-              <Stat label="Durée" value={formatDurationMinutes(hero.durationMin)} />
-              <Stat label="Niveau" value={t(`library:difficulty.${workout.difficulty}`)} />
+              <Stat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
+              <Stat label={word("level")} value={t(`library:difficulty.${workout.difficulty}`)} />
               <Stat label="RPE" value={`${hero.rpe} / 10`} />
             </div>
           </div>

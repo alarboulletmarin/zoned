@@ -8,7 +8,7 @@ import { createEvent, type EventAttributes } from "ics";
 import type { WorkoutTemplate } from "@/types";
 import { getWorkoutDuration } from "@/components/visualization";
 import i18n from "@/i18n";
-import { isEnglish, pickLang } from "@/lib/i18n-utils";
+import { pickLang, pickLangArray } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 
 /**
@@ -46,8 +46,8 @@ export function formatWorkoutDescription(workout: WorkoutTemplate): string {
   }
   lines.push("");
 
-  // Tips (array, keep isEn)
-  const tips = isEnglish() ? workout.coachingTipsEn : workout.coachingTips;
+  // Tips
+  const tips = pickLangArray<string>(workout, "coachingTips");
   if (tips.length > 0) {
     lines.push(t("tipsSep"));
     for (const tip of tips) {
@@ -63,7 +63,6 @@ export function formatWorkoutDescription(workout: WorkoutTemplate): string {
  *
  * @param workout - The workout template to export
  * @param startDateTime - When the workout should be scheduled
- * @param isEn - Use English language
  * @returns Promise that resolves when download is triggered
  */
 export async function exportToICS(

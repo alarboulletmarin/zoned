@@ -19,6 +19,7 @@ import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { racePrepSections, recoveryTimelines } from "@/data/guides/race-prep";
 import type { ContentBlock, RecoveryTimeline } from "@/data/guides/race-prep";
 import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, LocalText } from "@/components/domain/translate";
 
 const SECTION_ICONS: Record<string, React.ComponentType<IconProps>> = {
   ClipboardCheck,
@@ -40,6 +41,7 @@ function rampStep(index: number): number {
 export function RacePrepGuidePage() {
   const { t } = useTranslation("guides");
   const pick = usePickLang();
+  const localize = useLocalize();
 
   const [checked, setChecked] = useState<Record<string, boolean>>(() => {
     try {
@@ -68,7 +70,8 @@ export function RacePrepGuidePage() {
    * pulled-out callout the articles use.
    */
   function renderBlock(block: ContentBlock, blockIdx: number) {
-    const text = pick(block, "text");
+    const local = localize.text(block, "text");
+    const text = local.value;
 
     switch (block.type) {
       case "paragraph":
@@ -78,16 +81,18 @@ export function RacePrepGuidePage() {
             as="p"
             className="zn-prose__p"
             text={text ?? ""}
+            lang={local.lang}
+            after={local.mark}
           />
         );
 
       case "list":
         return (
           <figure key={blockIdx} className="zn-prose__figure">
-            {text && <figcaption>{text}</figcaption>}
+            {text && <figcaption lang={local.lang}>{text}{local.mark}</figcaption>}
             <ul className="zn-prose__list">
               {block.items?.map((item, i) => (
-                <li key={i}>{pick(item, "text")}</li>
+                <li key={i}><LocalText of={item} field="text" /></li>
               ))}
             </ul>
           </figure>
@@ -96,7 +101,7 @@ export function RacePrepGuidePage() {
       case "checklist":
         return (
           <figure key={blockIdx} className="zn-prose__figure">
-            {text && <figcaption>{text}</figcaption>}
+            {text && <figcaption lang={local.lang}>{text}{local.mark}</figcaption>}
             <div
               className="zn-stack"
               style={{ "--gap": "var(--sp-2)" } as CSSProperties}
@@ -116,7 +121,7 @@ export function RacePrepGuidePage() {
                       <CheckIcon aria-hidden="true" />
                     </button>
                     <span className="zn-guide__checktext">
-                      {pick(item, "text")}
+                      <LocalText of={item} field="text" />
                     </span>
                   </label>
                 );
@@ -128,14 +133,14 @@ export function RacePrepGuidePage() {
       case "table":
         return (
           <figure key={blockIdx} className="zn-prose__figure">
-            {text && <figcaption>{text}</figcaption>}
+            {text && <figcaption lang={local.lang}>{text}{local.mark}</figcaption>}
             <div className="zn-scroll-x">
               <table className="zn-prose__table">
                 <tbody>
                   {block.rows?.map((row, i) => (
                     <tr key={i}>
-                      <td>{pick(row, "label")}</td>
-                      <td>{pick(row, "value")}</td>
+                      <td><LocalText of={row} field="label" /></td>
+                      <td><LocalText of={row} field="value" /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -155,6 +160,8 @@ export function RacePrepGuidePage() {
               as="p"
               className="zn-prose__callout-text"
               text={text ?? ""}
+            lang={local.lang}
+            after={local.mark}
             />
           </aside>
         );
@@ -232,7 +239,7 @@ export function RacePrepGuidePage() {
                 >
                   <span className="zn-mono">{phase.dayRange}</span>
                   <span className="zn-body zn-body--sm zn-muted">
-                    {pick(phase, "activity")}
+                    <LocalText of={phase} field="activity" />
                   </span>
                 </div>
               </li>

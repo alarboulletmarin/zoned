@@ -1,3 +1,5 @@
+import { type SupportedLanguage } from "@/i18n/languages";
+import { pickField } from "@/lib/i18n-utils";
 /**
  * Ce que l'app sait déjà de la personne, lu là où ça vit : la VMA et la FC
  * max (profil coureur, sinon l'ancienne clé des zones), le seuil qui en
@@ -44,9 +46,9 @@ export interface MyNumbers {
 export const NO_NUMBERS: MyNumbers = { races: [] };
 
 /** Name of a race as the person wrote it, else its distance. */
-export function raceLabel(race: UpcomingRace, isEn: boolean): string {
+export function raceLabel(race: UpcomingRace, lang: SupportedLanguage): string {
   const meta = RACE_DISTANCE_META[race.distance];
-  return race.name ?? (isEn ? meta.labelEn : meta.label);
+  return race.name ?? (pickField(meta, "label", lang) as string);
 }
 
 /** Days from `fromIso` to `toIso`, both "YYYY-MM-DD", calendar days. */

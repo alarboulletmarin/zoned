@@ -1,0 +1,47 @@
+{
+ "metrics": {
+  "$src": "4e5f8c9e",
+  "description": "Acronimi e indicatori di prestazione",
+  "label": "Metriche"
+ },
+ "periodization": {
+  "$src": "b49bcc25",
+  "description": "Cicli e fasi di allenamento",
+  "label": "Periodizzazione"
+ },
+ "sessions": {
+  "$src": "80b8f608",
+  "description": "Tipi di allenamento",
+  "label": "Sedute"
+ },
+ "zones": {
+  "$src": "21bad1cf",
+  "description": "Intensità di sforzo",
+  "label": "Zone"
+ },
+ "physiology": {
+  "$src": "2bbd4f48",
+  "description": "Meccanismi del corpo",
+  "label": "Fisiologia"
+ },
+ "recovery": {
+  "$src": "a01a212b",
+  "description": "Riposo e adattamento",
+  "label": "Recupero"
+ },
+ "biomechanics": {
+  "$src": "9877593e",
+  "description": "Meccanica della falcata e postura",
+  "label": "Biomeccanica"
+ },
+ "injuries": {
+  "$src": "dba55a36",
+  "description": "Infortuni comuni e come prevenirli",
+  "label": "Infortuni e prevenzione"
+ },
+ "nutrition": {
+  "$src": "4957b7e8",
+  "description": "Alimentazione e idratazione del runner",
+  "label": "Nutrizione"
+ }
+}

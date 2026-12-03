@@ -23,7 +23,7 @@ const LEADING_DURATION =
   /^\s*(\d+(?:[.,]\d+)?)\s*(h|min|mn|sec|s|'|")(?:\s*(\d{1,2})(?:\s*(?:s|sec|"))?)?(?=[\s,:;.·-]|$)/i;
 
 /** Les mots de liaison qu'une durée retirée laisse en tête. */
-const LEADING_LINK = /^(?:de\s+|d'|d’|of\s+)/i;
+const LEADING_LINK = /^(?:de\s+|d'|d’|of\s+|di\s+)/i;
 
 /** La durée en tête d'un libellé, en secondes, et sa longueur, ou `null`. */
 export function parseLeadingDuration(label: string): { seconds: number; length: number } | null {

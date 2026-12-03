@@ -1,3 +1,4 @@
+import { extraLanguages, fallbackLangOf, pickField } from "@/lib/i18n-utils";
 // src/lib/unified-search.ts
 // Unified search across workouts, collections, calculators, guides, articles,
 // glossary terms and navigable product pages.
@@ -24,6 +25,9 @@ export interface UnifiedSearchResult {
   id: string;
   title: string;
   subtitle?: string;
+  /** Set when the text fell back from an optional language. */
+  titleLang?: string;
+  subtitleLang?: string;
   url: string;
 }
 
@@ -56,7 +60,15 @@ const emptyResults = (): UnifiedSearchResults => ({
   total: 0,
 });
 
-const isEn = (lang: string): boolean => lang.startsWith("en");
+/** A result's two lines in `lang`, and the language each one fell back to. */
+export function resultText(obj: object, titleField: string, subtitleField: string, lang: string) {
+  return {
+    title: pickField(obj, titleField, lang) as string,
+    subtitle: pickField(obj, subtitleField, lang) as string,
+    titleLang: fallbackLangOf(obj, titleField, lang),
+    subtitleLang: fallbackLangOf(obj, subtitleField, lang),
+  };
+}
 
 export async function unifiedSearch(
   query: string,
@@ -69,7 +81,6 @@ export async function unifiedSearch(
   }
 
   const lowerQuery = normalizeSearch(trimmed);
-  const en = isEn(lang);
 
   // Run all searches in parallel
   const [workoutResults, strengthResults, glossaryTerms] = await Promise.all([
@@ -79,30 +90,14 @@ export async function unifiedSearch(
   ]);
 
   // --- Workouts (running + strength merged) ---
-  const allWorkoutResults = [
-    ...workoutResults.map((w) => ({
-      id: w.id,
-      name: w.name,
-      nameEn: w.nameEn,
-      description: w.description,
-      descriptionEn: w.descriptionEn,
-    })),
-    ...strengthResults.map((s) => ({
-      id: s.id,
-      name: s.name,
-      nameEn: s.nameEn,
-      description: s.description,
-      descriptionEn: s.descriptionEn,
-    })),
-  ];
+  const allWorkoutResults = [...workoutResults, ...strengthResults];
 
   const workouts: UnifiedSearchResult[] = allWorkoutResults
     .slice(0, maxPerType)
     .map((w) => ({
       type: "workout" as const,
       id: w.id,
-      title: en ? w.nameEn : w.name,
-      subtitle: en ? w.descriptionEn : w.description,
+      ...resultText(w, "name", "description", lang),
       url: `/workout/${w.id}`,
     }));
 
@@ -110,7 +105,7 @@ export async function unifiedSearch(
   const allArticles = getAllArticleMeta();
   const matchingArticles = allArticles.filter((a) => {
     const searchable = normalizeSearch(
-      [a.title, a.titleEn, a.description, a.descriptionEn].join(" ")
+      [a.title, a.titleEn, a.description, a.descriptionEn, ...extraLanguages(a, "title"), ...extraLanguages(a, "description")].join(" ")
     );
     return searchable.includes(lowerQuery);
   });
@@ -120,8 +115,7 @@ export async function unifiedSearch(
     .map((a) => ({
       type: "article" as const,
       id: a.id,
-      title: en ? a.titleEn : a.title,
-      subtitle: en ? a.descriptionEn : a.description,
+      ...resultText(a, "title", "description", lang),
       url: `/learn/${a.slug}`,
     }));
 
@@ -134,6 +128,10 @@ export async function unifiedSearch(
         t.acronym,
         t.shortDefinition,
         ...(t.keywords ?? []),
+        ...extraLanguages(t, "term"),
+        ...extraLanguages(t, "shortDefinition"),
+        ...extraLanguages(t, "acronym"),
+        ...extraLanguages(t, "keywords"),
       ]
         .filter(Boolean)
         .join(" ")
@@ -146,15 +144,14 @@ export async function unifiedSearch(
     .map((t) => ({
       type: "glossary" as const,
       id: t.id,
-      title: en ? (t.termEn ?? t.term) : t.term,
-      subtitle: en ? (t.shortDefinitionEn ?? t.shortDefinition) : t.shortDefinition,
+      ...resultText(t, "term", "shortDefinition", lang),
       url: `/glossary/${t.id}`,
     }));
 
   // --- Collections ---
   const matchingCollections = getAllCollections().filter((c) => {
     const searchable = normalizeSearch(
-      [c.name, c.nameEn, c.description, c.descriptionEn, ...c.tags].join(" ")
+      [c.name, c.nameEn, c.description, c.descriptionEn, ...c.tags, ...extraLanguages(c, "name"), ...extraLanguages(c, "description"), ...extraLanguages(c, "tags")].join(" ")
     );
     return searchable.includes(lowerQuery);
   });
@@ -164,8 +161,7 @@ export async function unifiedSearch(
     .map((c) => ({
       type: "collection" as const,
       id: c.id,
-      title: en ? c.nameEn : c.name,
-      subtitle: en ? c.descriptionEn : c.description,
+      ...resultText(c, "name", "description", lang),
       url: `/collections/${c.slug}`,
     }));
 
@@ -179,8 +175,7 @@ export async function unifiedSearch(
     const result: UnifiedSearchResult = {
       type: SURFACE_SECTION_TYPE[s.section],
       id: s.id,
-      title: en ? s.titleEn : s.title,
-      subtitle: en ? s.subtitleEn : s.subtitle,
+      ...resultText(s, "title", "subtitle", lang),
       url: s.url,
     };
     const bucket =

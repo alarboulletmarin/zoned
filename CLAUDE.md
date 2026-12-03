@@ -26,8 +26,9 @@ DRY_RUN=1 scripts/release.sh X.Y.Z   # see "Branches and releases"
 Gates CI runs on every PR, in this order: `bunx tsc --noEmit`, `bun test`,
 `bun run check:i18n` (FR/EN namespace parity), `bun run check:typography`,
 `bun run check:errors` (no silent `catch` in pages, components, hooks),
+`bun run check:lang` (language selectors use the registry),
 `bun run scripts/generate-wordmark.mjs --check`, `bun run scripts/qa-zone-colors.ts`,
-`bun run scripts/qa-workout-schema.ts`. Run those eight before claiming green.
+`bun run scripts/qa-workout-schema.ts`. Run those nine before claiming green.
 `scripts/qa-zone-audit.ts` also runs but is informational: it exits 0 whatever it
 finds, so read its log rather than its exit code.
 
@@ -84,8 +85,24 @@ Layout:
   (`colors`, `zones`, `spacing`, `typography`, `fonts`, `motion`, `borders`), one sheet
   per component in `src/styles/components/`. **No Tailwind, no shadcn, no CSS-in-JS.**
   Zone colours are checked against `design/zones.css` by `qa-zone-colors.ts`.
-- `src/i18n/locales/{fr,en}/*.json` bilingual namespaces. Both languages always ship
-  together; `check:i18n` fails on a missing key on either side.
+- `src/i18n/locales/{fr,en}/*.json` bilingual namespaces. FR and EN always ship together;
+  other registered languages are optional and fall back to English then French.
+  `check:i18n` fails on a missing required key. To add one:
+  1. Register its code and metadata in `src/i18n/languages.ts`.
+  2. Add its UI namespaces under `src/i18n/locales/<code>/`.
+  3. Add catalogue overlays under `src/data/i18n/<code>/`.
+  4. Add its routes to `vercel.json` (a test fails until they are there).
+  5. `bun run report:i18n --write` measures its coverage (share of the French words,
+     overall and per area) into `src/i18n/coverage.json`; `build` reruns it. The
+     language menu and settings show those figures once a third language exists.
+     The same run writes what each language lacks into `public/i18n/missing/<code>/<area>.json`
+     (gitignored, not precached), linked from `/contribute?mode=translation`.
+  6. Credit its translators with `translators: [<GitHub login>]` in its registry entry.
+
+In an optional language, catalogue text that fell back is marked where it is shown:
+`useLocalize()` (`src/components/domain/translate/`) returns the text, its `lang` and a
+Translate button that opens a panel preparing a GitHub issue. Without a fallback it returns
+nothing extra, so French and English markup stays identical (compare the prerendered HTML).
 
 Discipline model: `Practice` (`road | trail | ultra | triathlon`) sits *above*
 modality (`running | cycling | swimming | strength`), it does not replace it.

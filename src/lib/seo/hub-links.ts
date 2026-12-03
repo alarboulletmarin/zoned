@@ -4,7 +4,9 @@
 
 import { SEO_HUBS, SEO_TARGETS, type SeoMatch, type SeoTarget } from "@/data/seo/link-targets";
 
-export type HubLang = "fr" | "en";
+import { fallbackChain, type SupportedLanguage } from "@/i18n/languages";
+
+export type HubLang = SupportedLanguage;
 
 export type LinkSource =
   | { kind: "workout"; id: string; category?: string; zone?: number | null; discipline?: string }
@@ -91,7 +93,7 @@ function collect(targets: SeoTarget[], source: LinkSource, lang: HubLang, limit:
     if (out.length >= limit) break;
     if (seen.has(target.path)) continue;
     if (!targetMatches(target, source)) continue;
-    const anchors = target.anchors[lang];
+    const anchors = fallbackChain(lang).map((code) => (target.anchors as Partial<Record<string, string[]>>)[code]).find((value) => value != null) ?? [];
     if (!anchors.length) continue;
     seen.add(target.path);
     out.push({

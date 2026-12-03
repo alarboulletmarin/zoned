@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 // src/data/glossary/index.ts
 // Lazy-loading API with code-splitting for glossary terms
 
@@ -200,6 +201,10 @@ export async function searchTerms(query: string): Promise<GlossaryTerm[]> {
       term.shortDefinition,
       term.shortDefinitionEn,
       ...(term.keywords ?? []),
+        ...extraLanguages(term, "term"),
+        ...extraLanguages(term, "shortDefinition"),
+        ...extraLanguages(term, "acronym"),
+        ...extraLanguages(term, "keywords"),
     ]
       .filter(Boolean)
       .join(" ")

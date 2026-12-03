@@ -34,6 +34,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "fs";
 import { execFileSync } from "child_process";
 import { join } from "path";
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath } from "../src/i18n/languages";
 
 const SITE_URL = "https://zoned.run";
 const ROOT = join(import.meta.dirname, "..");
@@ -293,26 +294,19 @@ async function generateSitemap(): Promise<string> {
   }
 
   const alternates = (loc: string) => {
-    const fr = `${SITE_URL}${loc}`;
-    const en = `${SITE_URL}${loc}?lang=en`;
-    return `    <xhtml:link rel="alternate" hreflang="fr-FR" href="${fr}" />
-    <xhtml:link rel="alternate" hreflang="en-US" href="${en}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${fr}" />`;
+    return [
+      ...LANGUAGE_CODES.map((lang) => `    <xhtml:link rel="alternate" hreflang="${LANGUAGES[lang].hreflang}" href="${SITE_URL}${localePath(loc, lang)}" />`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${localePath(loc, DEFAULT_LANGUAGE)}" />`,
+    ].join("\n");
   };
 
   const blocks = urls.flatMap((url) => {
     const lastmod = url.lastmod ? `\n    <lastmod>${url.lastmod}</lastmod>` : "";
     const links = alternates(url.loc);
-    return [
-      `  <url>
-    <loc>${SITE_URL}${url.loc}</loc>
+    return LANGUAGE_CODES.map((lang) => `  <url>
+    <loc>${SITE_URL}${localePath(url.loc, lang)}</loc>
 ${links}${lastmod}
-  </url>`,
-      `  <url>
-    <loc>${SITE_URL}${url.loc}?lang=en</loc>
-${links}${lastmod}
-  </url>`,
-    ];
+  </url>`);
   });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

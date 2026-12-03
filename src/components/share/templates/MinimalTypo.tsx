@@ -10,13 +10,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX } from "./_shared";
+import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
 export function MinimalTypo({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -80,7 +81,7 @@ export function MinimalTypo({ workout, transparent }: ShareTemplateProps) {
             textTransform: "uppercase",
           }}
         >
-          Zone {hero.dominantZone} · {zoneLabel}
+          {word("zone")} {hero.dominantZone} · {zoneLabel}
         </div>
 
         {/* Stats inline */}
@@ -94,11 +95,11 @@ export function MinimalTypo({ workout, transparent }: ShareTemplateProps) {
           }}
         >
           <InlineStat
-            label="Durée"
+            label={word("duration")}
             value={formatDurationMinutes(hero.durationMin)}
           />
           <InlineStat
-            label="Niveau"
+            label={word("level")}
             value={t(`library:difficulty.${workout.difficulty}`)}
           />
           <InlineStat label="RPE" value={`${hero.rpe} / 10`} />

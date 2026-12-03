@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/zones.ts
 // Training zones and intensity levels
 
@@ -263,3 +264,5 @@ export const zonesTerms: GlossaryTerm[] = [
     keywords: ["anaérobie", "sprint", "puissance", "glycolyse"],
   },
 ];
+
+registerCollection("glossary", zonesTerms);

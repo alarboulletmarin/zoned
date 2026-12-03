@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -39,6 +39,7 @@ function detectMethod(workout: { name: string; nameEn: string; coachingTips?: st
 }
 
 export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -130,7 +131,7 @@ export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
             opacity: 0.85,
           }}
         >
-          Workout Pictures
+          {word("pictures")}
         </span>
       </div>
 
@@ -157,7 +158,7 @@ export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
             color: "#94a3b8",
           }}
         >
-          A {method ?? "Zoned"} story
+          {word("story", { method: method ?? "Zoned" })}
         </div>
         <h1
           style={{
@@ -191,33 +192,33 @@ export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
           }}
         >
           <div>
-            <span style={{ color: "#94a3b8" }}>Directed by</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("directedBy")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
-              {method ?? "Zoned Coaches"}
+              {method ?? word("coaches")}
             </span>
             <br />
-            <span style={{ color: "#94a3b8" }}>Starring</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("starring")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
-              Zone {hero.dominantZone} · {zoneLabel}
+              {word("zone")} {hero.dominantZone} · {zoneLabel}
             </span>
             <br />
-            <span style={{ color: "#94a3b8" }}>Runtime</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("runtime")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
               {formatDurationMinutes(hero.durationMin)}
             </span>
           </div>
           <div style={{ textAlign: "right" }}>
-            <span style={{ color: "#94a3b8" }}>Rated</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("rated")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
               {t(`library:difficulty.${workout.difficulty}`)} · RPE {hero.rpe}
             </span>
             <br />
-            <span style={{ color: "#94a3b8" }}>Now playing</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("nowPlaying")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
               zoned.run
             </span>
             <br />
-            <span style={{ color: "#94a3b8" }}>Ref</span>{" "}
+            <span style={{ color: "#94a3b8" }}>{word("ref")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
               {workout.id}
             </span>

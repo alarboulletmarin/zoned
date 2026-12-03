@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/sessions.ts
 // Training session types
 
@@ -373,3 +374,5 @@ export const sessionsTerms: GlossaryTerm[] = [
     keywords: ["longue", "marathon", "progressive", "spécifique", "simulation"],
   },
 ];
+
+registerCollection("glossary", sessionsTerms);

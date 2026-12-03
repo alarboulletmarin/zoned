@@ -4,6 +4,7 @@
  */
 
 import type { CSSProperties } from "react";
+import { useTranslation } from "react-i18next";
 import Logo from "@/assets/logo.svg?react";
 import type { WorkoutTemplate } from "@/types";
 import { ZONE_HEX_LIGHT } from "@/lib/zoneColors";
@@ -17,6 +18,15 @@ import { ZONE_HEX_LIGHT } from "@/lib/zoneColors";
  * pour les cadres des dessins.
  */
 export const LOGO_RATIO = 3.807;
+
+/**
+ * A word a card prints on its own. French and English keep it as the card was
+ * drawn (some read the same in both), an optional language translates it.
+ */
+export function useCardWord() {
+  const { t } = useTranslation("common");
+  return (key: string, values?: Record<string, unknown>) => t(`common:share.print.${key}`, values) as string;
+}
 
 interface BrandMarkProps {
   /** Hauteur du DESSIN en px. La largeur suit le rapport naturel du mot. */

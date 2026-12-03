@@ -27,13 +27,16 @@ const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
 /** The pre-race opener, easy jog plus strides */
 const OPENER_MIN = 25;
 
-function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string } {
+export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string } {
   switch (raceDistance) {
-    case "semi": return { fr: "Semi-marathon", en: "Half Marathon" };
-    case "trail_short": return { fr: "Trail court", en: "Short Trail" };
-    case "trail": return { fr: "Trail", en: "Trail" };
-    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail" };
-    default: return { fr: raceDistance, en: raceDistance };
+    case "5K": return { fr: raceDistance, en: raceDistance, it: "5 km" };
+    case "10K": return { fr: raceDistance, en: raceDistance, it: "10 km" };
+    case "semi": return { fr: "Semi-marathon", en: "Half Marathon", it: "Mezza maratona" };
+    case "marathon": return { fr: raceDistance, en: raceDistance, it: "Maratona" };
+    case "trail_short": return { fr: "Trail court", en: "Short Trail", it: "Trail corto" };
+    case "trail": return { fr: "Trail", en: "Trail", it: "Trail" };
+    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail", it: "Ultra trail" };
+    default: return { fr: raceDistance, en: raceDistance, it: raceDistance };
   }
 }
 
@@ -65,6 +68,7 @@ export function generateRaceWeek(
     estimatedDurationMin: 0, // Race duration varies
     notes: `Jour de course - ${raceLabel.fr}`,
     notesEn: `Race day - ${raceLabel.en}`,
+    notesIt: `Giorno di gara - ${raceLabel.it}`,
   };
   sessions.push(raceDaySession);
 
@@ -84,6 +88,7 @@ export function generateRaceWeek(
       estimatedDurationMin: OPENER_MIN,
       notes: "Activation pré-course : footing léger + quelques accélérations",
       notesEn: "Pre-race activation: easy jog + a few strides",
+      notesIt: "Attivazione pre-gara: corsa facile + qualche allungo",
     });
   }
 
@@ -156,6 +161,7 @@ export function generateRaceWeek(
       estimatedDurationMin: Math.min(maxJog, minutes),
       notes: "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
       notesEn: "Pace reminder: a few minutes at race pace, nothing more",
+      notesIt: "Richiamo di ritmo: qualche minuto al ritmo gara, niente di più",
     });
   }
 
@@ -171,6 +177,7 @@ export function generateRaceWeek(
         estimatedDurationMin: jogMinutes,
         notes: "Footing léger - semaine de course",
         notesEn: "Easy jog - race week",
+        notesIt: "Corsa facile - settimana gara",
       });
     }
   });
@@ -202,6 +209,7 @@ export function generateRaceWeek(
     sessions,
     weekLabel: "Semaine de course",
     weekLabelEn: "Race week",
+    weekLabelIt: "Settimana gara",
   };
 }
 

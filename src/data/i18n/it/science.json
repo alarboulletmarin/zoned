@@ -1,0 +1,148 @@
+{
+ "aerobic_base": {
+  "$src": "727daeee",
+  "value.adaptations": [
+   "Aumento della densità mitocondriale nelle fibre di tipo I (+40-60% dopo 6-8 settimane)",
+   "Sviluppo della rete capillare peri-muscolare (angiogenesi)",
+   "Miglioramento dell'attività degli enzimi ossidativi (citrato sintasi, succinato deidrogenasi)",
+   "Aumento della capacità di ossidazione degli acidi grassi (lipolisi intramuscolare)",
+   "Potenziamento della gittata sistolica a riposo e sotto sforzo"
+  ],
+  "value.rationale": "L'allenamento di resistenza aerobica di base stimola la biogenesi mitocondriale e lo sviluppo della rete capillare attorno alle fibre muscolari di tipo I. Mantenendo un'intensità bassa (sotto la prima soglia ventilatoria), l'organismo ottimizza l'ossidazione degli acidi grassi come substrato energetico, preservando il glicogeno muscolare ed epatico per gli sforzi più intensi.",
+  "value.zoneRationale.0.why": "La Z1 favorisce il recupero attivo e aumenta il flusso sanguigno verso i muscoli senza generare fatica significativa, consentendo un elevato volume di allenamento.",
+  "value.zoneRationale.1.why": "La Z2 è l'intensità ottimale per massimizzare l'ossidazione lipidica e stimolare la proliferazione mitocondriale. È il cuore dell'allenamento polarizzato, pari al 75-80% del volume totale."
+ },
+ "aerobic_power": {
+  "$src": "754c8be2",
+  "value.adaptations": [
+   "Aumento della gittata sistolica massima (ipertrofia eccentrica del ventricolo sinistro)",
+   "Miglioramento della gittata cardiaca massima (Q = GS x FC)",
+   "Aumento della capacità ossidativa muscolare (attività enzimatica mitocondriale)",
+   "Miglioramento della cinetica del VO2 (riduzione del tempo per raggiungere il plateau)"
+  ],
+  "value.rationale": "La potenza aerobica massima corrisponde alla massima quantità di ossigeno che l'organismo può utilizzare nell'unità di tempo (VO2max). Le sedute mirate a questo sistema portano il cuore alla massima gittata cardiaca, aumentando la gittata sistolica e la differenza artero-venosa di ossigeno. L'accumulo di tempo trascorso a VO2max (tlim) è lo stimolo principale di questi adattamenti.",
+  "value.zoneRationale.0.why": "La Z5 corrisponde all'intensità associata al VO2max (vVO2max). Intervalli di 2-5 minuti a questa intensità massimizzano il tempo trascorso al plateau del consumo di ossigeno.",
+  "value.zoneRationale.1.why": "Il recupero in Z1 tra gli intervalli consente la risintesi parziale della fosfocreatina e lo smaltimento del lattato, rendendo possibile ripetere sforzi ad alta intensità."
+ },
+ "vo2max": {
+  "$src": "d6a29c99",
+  "value.adaptations": [
+   "Aumento del VO2max del 5-15% in base al livello iniziale (guadagni maggiori nei soggetti meno allenati)",
+   "Ipertrofia cardiaca eccentrica: aumento del volume telediastolico del ventricolo sinistro",
+   "Miglioramento della densità capillare e dell'estrazione periferica di ossigeno (diff a-vO2)",
+   "Aumento dell'attività degli enzimi della catena di trasporto degli elettroni mitocondriale",
+   "Miglioramento della capacità tampone del muscolo scheletrico"
+  ],
+  "value.rationale": "Il VO2max rappresenta il tetto della capacità aerobica. L'allenamento specifico mira a massimizzare il tempo cumulativo trascorso tra il 90 e il 100% del VO2max in ogni seduta. Gli adattamenti sono sia centrali (gittata cardiaca) che periferici (estrazione muscolare di ossigeno). Il formato intermittente breve (30/30) o lungo (3-5 min) permette di accumulare 10-15 minuti effettivi a VO2max per seduta.",
+  "value.zoneRationale.0.why": "La Z5 è la zona target principale: corrisponde al 95-100% della frequenza cardiaca massima e alla velocità associata al VO2max. Il sistema cardiorespiratorio lavora al massimo.",
+  "value.zoneRationale.1.why": "La Z4 viene utilizzata all'inizio degli intervalli o nei formati piramidali. Permette di elevare progressivamente il consumo di ossigeno verso il plateau del VO2max.",
+  "value.zoneRationale.2.why": "Il recupero attivo in Z1 mantiene un flusso sanguigno elevato, accelerando lo smaltimento metabolico tra le ripetute intense."
+ },
+ "aerobic_threshold": {
+  "$src": "977d3129",
+  "value.adaptations": [
+   "Miglioramento della capacità di smaltimento del lattato (trasportatori monocarbossilati MCT1)",
+   "Aumento dell'utilizzo del lattato come substrato energetico da parte delle fibre ossidative",
+   "Sviluppo della resistenza specifica ai ritmi di gara sulle lunghe distanze",
+   "Miglioramento dell'economia di corsa a intensità moderate"
+  ],
+  "value.rationale": "La soglia aerobica (VT1, prima soglia ventilatoria) corrisponde all'intensità in cui il lattato ematico inizia a salire sopra i valori di riposo (~2 mmol/L). L'allenamento a questa intensità migliora la capacità di smaltimento del lattato e sviluppa la resistenza specifica per i ritmi maratona/mezza maratona. È l'intensità più elevata sostenibile per diverse ore.",
+  "value.zoneRationale.0.why": "La Z3 corrisponde esattamente alla soglia aerobica: l'intensità in cui la produzione di lattato è bilanciata dal suo smaltimento. Sviluppa la resistenza metabolica senza accumulare fatica eccessiva.",
+  "value.zoneRationale.1.why": "La Z2 viene utilizzata nelle fasi di recupero e nei riscaldamenti prolungati, preparando il metabolismo a lavorare in modo efficiente alla soglia."
+ },
+ "lactate_threshold": {
+  "$src": "788030d0",
+  "value.adaptations": [
+   "Aumento dell'espressione dei trasportatori MCT4 (esportazione del lattato dalle fibre muscolari)",
+   "Miglioramento della capacità tampone muscolare (carnosina, bicarbonato)",
+   "Innalzamento della soglia del lattato in percentuale del VO2max (dal ~75% al ~85% negli atleti d'élite)",
+   "Aumento dell'attività della lattato deidrogenasi nella sua forma ossidativa",
+   "Miglioramento della tolleranza psicologica allo sforzo sostenuto alla soglia"
+  ],
+  "value.rationale": "La soglia del lattato (VT2, seconda soglia ventilatoria, ~4 mmol/L) rappresenta il punto di svolta metabolico oltre il quale l'accumulo di lattato nel sangue diventa esponenziale. Allenare questa soglia sposta verso l'alto l'intensità alla quale il runner riesce a mantenere uno stato stazionario del lattato, determinante principale della prestazione dai 10 km alla mezza maratona.",
+  "value.zoneRationale.0.why": "La Z4 corrisponde all'intensità della soglia del lattato. Sforzi tempo di 20-40 minuti a questa intensità innescano gli adattamenti metabolici specifici della soglia: upregulation dei MCT4 e miglioramento della capacità tampone.",
+  "value.zoneRationale.1.why": "La Z3 viene utilizzata nel riscaldamento progressivo e nei blocchi di recupero attivo tra gli intervalli alla soglia, mantenendo un elevato flusso metabolico."
+ },
+ "lactate_tolerance": {
+  "$src": "4d17a35d",
+  "value.adaptations": [
+   "Aumento della capacità tampone muscolare (carnosina, fosfati inorganici)",
+   "Miglioramento dell'attività degli enzimi glicolitici (fosfofruttochinasi, lattato deidrogenasi)",
+   "Aumento della tolleranza all'acidosi intramuscolare (calo del pH fino a 6,8)",
+   "Sviluppo della potenza glicolitica anaerobica",
+   "Miglioramento della capacità di mantenere la velocità nonostante l'accumulo metabolico"
+  ],
+  "value.rationale": "L'allenamento alla tolleranza al lattato mira a migliorare la capacità dell'organismo di funzionare nonostante elevate concentrazioni di lattato e ioni H+. Questo tipo di allenamento sollecita intensamente la glicolisi anaerobica e sviluppa i sistemi tampone intramuscolari. Le ripetute brevi a intensità sovramassimale (> vVO2max) con recupero incompleto sono le sedute più efficaci.",
+  "value.zoneRationale.0.why": "La Z5 genera un'elevata produzione di lattato (8-12 mmol/L) che stimola l'adattamento dei sistemi tampone muscolari ed ematici.",
+  "value.zoneRationale.1.why": "La Z6 massimizza la richiesta glicolitica e la produzione di ioni H+. Gli sprint brevi (20-40 s) a intensità massima creano lo stimolo più potente per la tolleranza all'acidosi."
+ },
+ "neuromuscular": {
+  "$src": "a3f5c95e",
+  "value.adaptations": [
+   "Miglioramento del reclutamento delle unità motorie ad alta soglia (fibre di tipo II)",
+   "Aumento del tasso di sviluppo della forza (rate of force development)",
+   "Miglioramento della rigidezza muscolo-tendinea e del ciclo stiramento-accorciamento",
+   "Miglioramento dell'economia di corsa del 3-5% (riduzione del costo energetico)",
+   "Ottimizzazione della coordinazione intermuscolare agonista-antagonista"
+  ],
+  "value.rationale": "L'allenamento neuromuscolare mira al reclutamento delle unità motorie ad alta soglia (fibre di tipo IIa e IIx), alla coordinazione intermuscolare e all'economia di corsa attraverso il miglioramento della rigidezza muscolo-tendinea. Le salite brevi ad alta intensità e gli esercizi pliometrici migliorano la capacità del sistema nervoso di produrre forza rapidamente (rate of force development).",
+  "value.zoneRationale.0.why": "La Z5 in salita recluta le fibre rapide di tipo IIa limitando la velocità di corsa, riducendo così il rischio di infortuni muscolari rispetto agli sprint in pianura.",
+  "value.zoneRationale.1.why": "La Z6 attiva le unità motorie a soglia più elevata (fibre IIx), necessarie per le accelerazioni e lo sprint finale. Ripetizioni molto brevi (8-15 s) su salite ripide sviluppano la potenza neuromuscolare.",
+  "value.zoneRationale.2.why": "La Z2 tra le ripetizioni consente il recupero completo del sistema nervoso, condizione necessaria per mantenere la qualità del reclutamento motorio in ogni ripetizione."
+ },
+ "speed": {
+  "$src": "8b62eb7f",
+  "value.adaptations": [
+   "Aumento della velocità di contrazione delle fibre di tipo IIx",
+   "Miglioramento della frequenza di scarica dei motoneuroni (firing rate)",
+   "Ottimizzazione del rapporto frequenza/ampiezza della falcata ad alta velocità",
+   "Aumento delle scorte intramuscolari di fosfocreatina",
+   "Miglioramento del tempo di contatto al suolo e della forza reattiva"
+  ],
+  "value.rationale": "L'allenamento di velocità massima mira a ottimizzare la frequenza e l'ampiezza della falcata a intensità sovramassimali. Sollecita il sistema dei fosfageni (ATP-PCr) e migliora la coordinazione neuromuscolare ad alta velocità. Il lavoro di velocità pura (sprint di 6-15 secondi con recupero completo) sviluppa la velocità di contrazione delle fibre rapide e la trasmissione dell'impulso nervoso.",
+  "value.zoneRationale.0.why": "La Z6 è l'unica zona che sollecita pienamente il sistema ATP-PCr e recluta il 100% delle unità motorie. Sforzi di 6-15 secondi a intensità massima sviluppano la velocità pura senza accumulo significativo di lattato.",
+  "value.zoneRationale.1.why": "Il recupero in Z2 (3-5 min tra gli sprint) consente la risintesi quasi completa della fosfocreatina, indispensabile per mantenere la qualità della velocità massima in ogni ripetizione."
+ },
+ "strength": {
+  "$src": "1d57eea0",
+  "value.adaptations": [
+   "Aumento della forza propulsiva per falcata (forza verticale e orizzontale)",
+   "Riduzione del tempo di contatto al suolo (-5% a -10%)",
+   "Miglioramento della rigidezza muscolo-tendinea degli estensori di anca e caviglia",
+   "Aumento della resistenza alla forza (resistenza alla fatica neuromuscolare)",
+   "Prevenzione degli infortuni tramite il rinforzo delle strutture tendinee e articolari"
+  ],
+  "value.rationale": "La resistenza muscolare specifica per la corsa sviluppa la capacità dei muscoli di resistere alla fatica durante sforzi prolungati in salita o a ritmo soglia. Il lavoro in salita a intensità medio-alta (Z4-Z5) aumenta la forza propulsiva per falcata e riduce il tempo di contatto al suolo, migliorando l'economia di corsa nonostante la fatica periferica.",
+  "value.zoneRationale.0.why": "La Z4 in salita lunga (2-6 min) sviluppa la resistenza alla forza: la capacità di mantenere un'elevata forza propulsiva nonostante l'accumulo di metaboliti. È lo stimolo principale per l'economia di corsa su terreno ondulato.",
+  "value.zoneRationale.1.why": "La Z5 in salita breve (30 s-2 min) mira alla forza massima specifica: i muscoli devono produrre più forza per falcata contro la gravità mantenendo una cadenza elevata.",
+  "value.zoneRationale.2.why": "Il ritorno in Z2 in discesa favorisce il recupero muscolare e permette di concatenare le ripetizioni mantenendo la qualità della forza."
+ },
+ "race_specific": {
+  "$src": "86e0faf1",
+  "value.adaptations": [
+   "Automatizzazione dello schema di falcata al ritmo obiettivo (economia di corsa specifica)",
+   "Calibrazione della percezione dello sforzo (RPE) all'intensità di gara",
+   "Adattamenti metabolici specifici per la durata della prova (substrati, sistemi tampone)",
+   "Sviluppo della strategia di ritmo (pacing) e della gestione dello sforzo",
+   "Rafforzamento della fiducia psicologica tramite la familiarizzazione con il ritmo obiettivo"
+  ],
+  "value.rationale": "Il principio di specificità (SAID - Specific Adaptation to Imposed Demands) stabilisce che l'allenamento più efficace riproduce le richieste metaboliche, biomeccaniche e psicologiche della gara obiettivo. Le sedute a ritmo gara sviluppano l'automatizzazione del passo (pacing), la calibrazione dello sforzo percepito e gli adattamenti metabolici specifici per durata e intensità della competizione.",
+  "value.zoneRationale.0.why": "Per la maratona, la Z3 corrisponde al ritmo gara. I lunghi con frazioni a ritmo maratona sviluppano la resistenza metabolica specifica e la gestione nutrizionale in gara.",
+  "value.zoneRationale.1.why": "Per mezza maratona e 10 km, la Z4 riproduce l'intensità di gara. Le sedute tempo e gli intervalli lunghi a ritmo obiettivo calibrano il sistema metabolico e lo sforzo percepito.",
+  "value.zoneRationale.2.why": "Per i 5 km, la Z5 è il ritmo gara. Le ripetute da 800-1600 m a ritmo obiettivo sviluppano la tolleranza al disagio specifica di questa distanza."
+ },
+ "mixed": {
+  "$src": "d6c38fbf",
+  "value.adaptations": [
+   "Sviluppo simultaneo di più vie energetiche (aerobica, soglia, VO2max)",
+   "Miglioramento della flessibilità metabolica (capacità di passare da un substrato all'altro)",
+   "Prevenzione del sovrallenamento grazie alla varietà degli stimoli",
+   "Sviluppo della capacità di cambiare ritmo in gara (variazioni)",
+   "Miglioramento complessivo della condizione fisica nella fase di preparazione generale"
+  ],
+  "value.rationale": "L'allenamento misto combina più stimoli fisiologici all'interno di una stessa seduta o microciclo, seguendo i principi di periodizzazione di Lydiard e dell'allenamento polarizzato. Sollecitando alternativamente diversi sistemi energetici, sviluppa una condizione fisica polivalente e previene la stagnazione dovuta alla monotonia. Questo tipo di seduta è particolarmente adatto alle fasi di preparazione generale.",
+  "value.zoneRationale.0.why": "La Z2 costituisce la base aerobica della seduta, consentendo di accumulare volume di allenamento recuperando tra i blocchi a intensità più elevata.",
+  "value.zoneRationale.1.why": "I blocchi in Z4 stimolano la soglia del lattato e apportano uno stress metabolico moderato, contribuendo agli adattamenti del sistema tampone senza esaurimento completo.",
+  "value.zoneRationale.2.why": "Gli inserimenti in Z5 (variazioni o accelerazioni) aggiungono uno stimolo neuromuscolare e cardiovascolare massimale, migliorando VO2max e reclutamento motorio in contesto di pre-affaticamento."
+ }
+}

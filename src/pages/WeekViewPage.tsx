@@ -99,7 +99,7 @@ import {
 } from "@/lib/todayComposition";
 import { isoDateOnly } from "@/lib/planDates";
 import { buildScanSchedule } from "@/lib/scanSchedule";
-import { usePickLang, useIsEnglish } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getPeakZone, isStrengthWorkout } from "@/types";
 import { WEEK_CATEGORIES, type WeekCategory } from "@/types/plan";
@@ -124,8 +124,8 @@ type RailTool = "generate" | "add" | null;
 const BUDGET_HOURS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
 
 /** 2.5 prints "2,5" in French, "2.5" in English; whole hours print bare. */
-function formatHours(h: number, isEn = false): string {
-  return Number.isInteger(h) ? String(h) : isEn ? String(h) : String(h).replace(".", ",");
+function formatHours(h: number): string {
+  return formatDecimal(h);
 }
 
 /** Pick a uniformly random element. */
@@ -140,7 +140,7 @@ export function WeekViewPage() {
     (location.state as { openSettings?: boolean } | null)?.openSettings === true;
   const { t } = useTranslation(["library", "plan", "common"]);
   const pick = usePickLang();
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const navigate = useNavigate();
   const { plan, isLoading, reload } = usePlan(id);
 
@@ -664,8 +664,7 @@ export function WeekViewPage() {
       const fresh = getPlan(plan.id);
       if (!fresh) return;
       fresh.config.planName = value;
-      fresh.name = value;
-      fresh.nameEn = value;
+      Object.assign(fresh, everyLanguage("name", value));
       if (!persist(fresh)) return;
       reload();
     },
@@ -724,7 +723,7 @@ export function WeekViewPage() {
   const placedOn = layer?.enabled && layer.anchor ? layer.anchor : null;
   const formatMonday = (iso: string) => {
     const [y, m, d] = iso.split("-").map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+    return new Date(y, m - 1, d).toLocaleDateString(getDateLocale(), {
       day: "numeric",
       month: "short",
     });
@@ -896,7 +895,7 @@ export function WeekViewPage() {
                     >
                       {plan.config.targetVolumeH != null
                         ? t("library:weekly.budget.set", {
-                            hours: formatHours(plan.config.targetVolumeH, isEn),
+                            hours: formatHours(plan.config.targetVolumeH),
                           })
                         : t("library:weekly.budget.label")}
                       <ChevronDown size={13} />
@@ -915,7 +914,7 @@ export function WeekViewPage() {
                         </DropdownMenuRadioItem>
                         {budgetOptions.map((h) => (
                           <DropdownMenuRadioItem key={h} value={String(h)}>
-                            {t("library:weekly.budget.hours", { hours: formatHours(h, isEn) })}
+                            {t("library:weekly.budget.hours", { hours: formatHours(h) })}
                           </DropdownMenuRadioItem>
                         ))}
                       </DropdownMenuRadioGroup>
@@ -972,7 +971,7 @@ export function WeekViewPage() {
                           <DropdownMenuSeparator />
                           <DropdownMenuLabel>
                             {t("library:weekly.merge.into", {
-                              plan: isEn ? mergeTarget.plan.nameEn : mergeTarget.plan.name,
+                              plan: pick(mergeTarget.plan, "name"),
                               n: mergeTarget.weekNumber,
                             })}
                           </DropdownMenuLabel>
@@ -1076,7 +1075,7 @@ export function WeekViewPage() {
                     workoutProfiles={workoutProfiles}
                     currentWeek={1}
                     initialWeek={1}
-                    isEn={isEn}
+                    lang={lang}
                     onSessionClick={handleSessionClick}
                     onSessionMove={handleMove}
                     onSessionDelete={handleDelete}

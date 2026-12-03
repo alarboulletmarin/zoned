@@ -1,0 +1,526 @@
+{
+ "THR-001": {
+  "$src": "f2f3b6b9",
+  "coachingTips": [
+   "Ritmo soglia = ritmo 10K o ritmo mezza maratona lento",
+   "Sforzo impegnativo ma sostenibile",
+   "Ideale su percorsi pianeggianti e misurati"
+  ],
+  "commonMistakes": [
+   "Partire a ritmo 5K invece che a ritmo soglia",
+   "Fermarsi al primo segnale di disagio"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Corsa a ritmo soglia (Z4) per 15-20 minuti continui. Allenamento alla soglia lattacida.",
+  "mainSetStructure.0.description": "Corsa alla soglia",
+  "mainSetTemplate.0.description": "Corsa alla soglia",
+  "name": "Soglia continua",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "3x30s accelerazioni progressive",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "3x30s accelerazioni progressive"
+ },
+ "THR-002": {
+  "$src": "5d3c53db",
+  "coachingTips": [
+   "Mantieni lo stesso ritmo in ogni ripetuta",
+   "Recupero attivo ma molto lento",
+   "Progressione verso la soglia continua"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nella prima ripetuta",
+   "Recuperare troppo a lungo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute lunghe alla soglia con recupero breve. Formato 3x8min o 4x6min.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "8min soglia",
+  "mainSetTemplate.0.description": "3x8min soglia con 2min di recupero",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "Soglia frazionata",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "THR-003": {
+  "$src": "faf44e63",
+  "coachingTips": [
+   "Primo approccio alla soglia",
+   "I blocchi brevi aiutano a trovare il ritmo giusto",
+   "Progredisci verso blocchi più lunghi"
+  ],
+  "commonMistakes": [
+   "Voler andare troppo forte",
+   "Saltare questa fase introduttiva"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Introduzione al lavoro alla soglia. Blocchi brevi da 4-5 minuti.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "4min soglia",
+  "mainSetTemplate.0.description": "4x4min soglia con 2min di recupero",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "Soglia breve principianti",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-004": {
+  "$src": "cb7cf779",
+  "coachingTips": [
+   "30 minuti totali alla soglia",
+   "Il secondo blocco deve essere allo stesso ritmo",
+   "Seduta chiave per la mezza maratona"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nel primo blocco",
+   "Cedere nel secondo blocco"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Due blocchi da 15 minuti alla soglia. Ottimo compromesso volume/intensità.",
+  "mainSetStructure.0.description": "15min soglia",
+  "mainSetStructure.1.description": "Recupero",
+  "mainSetStructure.2.description": "15min soglia",
+  "mainSetTemplate.0.description": "15min soglia",
+  "mainSetTemplate.1.description": "Recupero",
+  "mainSetTemplate.2.description": "15min soglia",
+  "name": "Soglia 2x15min",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Accelerazioni"
+ },
+ "THR-005": {
+  "$src": "17df3057",
+  "coachingTips": [
+   "Il blocco centrale è il più duro",
+   "Stesso ritmo per tutta la seduta",
+   "Seduta varia e motivante"
+  ],
+  "commonMistakes": [
+   "Accelerare nei blocchi brevi",
+   "Rallentare nel blocco da 8 minuti"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute alla soglia a piramide: 4-6-8-6-4 minuti.",
+  "mainSetStructure.0.description": "4min soglia",
+  "mainSetStructure.1.description": "Recupero",
+  "mainSetStructure.2.description": "6min soglia",
+  "mainSetStructure.3.description": "Recupero",
+  "mainSetStructure.4.description": "8min soglia",
+  "mainSetStructure.5.description": "Recupero",
+  "mainSetStructure.6.description": "6min soglia",
+  "mainSetStructure.7.description": "Recupero",
+  "mainSetStructure.8.description": "4min soglia",
+  "mainSetTemplate.0.description": "4min soglia",
+  "mainSetTemplate.1.description": "Recupero",
+  "mainSetTemplate.2.description": "6min soglia",
+  "mainSetTemplate.3.description": "Recupero",
+  "mainSetTemplate.4.description": "8min soglia",
+  "mainSetTemplate.5.description": "Recupero",
+  "mainSetTemplate.6.description": "6min soglia",
+  "mainSetTemplate.7.description": "Recupero",
+  "mainSetTemplate.8.description": "4min soglia",
+  "name": "Soglia a piramide",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-006": {
+  "$src": "5d4bc497",
+  "coachingTips": [
+   "Inizia in Z4 bassa, finisci in Z4 alta",
+   "Progressione molto graduale",
+   "Prepara ai finali di gara veloci"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Accelerare troppo bruscamente"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Blocco alla soglia con intensità leggermente crescente dall'inizio alla fine.",
+  "mainSetStructure.0.description": "Soglia progressiva: da Z4 bassa a Z4 alta",
+  "mainSetTemplate.0.description": "Soglia progressiva: da Z4 bassa a Z4 alta",
+  "name": "Soglia progressiva",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-007": {
+  "$src": "6a5a2969",
+  "coachingTips": [
+   "Punta a un tempo preciso al giro",
+   "Ogni 2000m allo stesso crono",
+   "Perfetta per calibrare il ritmo"
+  ],
+  "commonMistakes": [
+   "Non contare i giri",
+   "Variare il ritmo da un blocco all'altro"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lavoro alla soglia su pista di atletica. Controllo perfetto del ritmo.",
+  "mainSetStructure.0.between.0.description": "400m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "2000m soglia",
+  "mainSetTemplate.0.description": "3x2000m soglia con 400m di recupero",
+  "mainSetTemplate.0.recovery": "400m corsetta Z1",
+  "name": "Soglia in pista",
+  "warmupStructure.0.description": "Corsa lenta intorno alla pista",
+  "warmupStructure.1.description": "Rettilinei",
+  "warmupTemplate.0.description": "Corsa lenta intorno alla pista",
+  "warmupTemplate.1.description": "Rettilinei"
+ },
+ "THR-008": {
+  "$src": "ef22064c",
+  "coachingTips": [
+   "Recupero in Z2, non in Z1",
+   "Il corpo impara a riciclare il lattato",
+   "Efficace per migliorare la soglia"
+  ],
+  "commonMistakes": [
+   "Recuperare troppo lentamente (Z1)",
+   "Andare troppo forte nelle fasi di soglia"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Alternanza di soglia e corsa lenta. Insegna al corpo a riciclare il lattato.",
+  "mainSetStructure.0.between.0.description": "2min corsa lenta Z2",
+  "mainSetStructure.0.steps.0.description": "3min soglia",
+  "mainSetTemplate.0.description": "6x(3min soglia + 2min corsa lenta Z2)",
+  "mainSetTemplate.0.recovery": "2min corsa lenta Z2",
+  "name": "Lactate Shuttle",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-009": {
+  "$src": "44025027",
+  "coachingTips": [
+   "Il ritmo tempo prepara alla soglia",
+   "Transizione progressiva",
+   "Simula un aumento graduale di intensità"
+  ],
+  "commonMistakes": [
+   "Fare il ritmo tempo troppo veloce",
+   "Cedere nel blocco alla soglia"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Blocco a ritmo tempo seguito da un blocco alla soglia. Progressione di intensità.",
+  "mainSetStructure.0.description": "15min tempo Z3",
+  "mainSetStructure.1.description": "Transizione",
+  "mainSetStructure.2.description": "10min soglia Z4",
+  "mainSetTemplate.0.description": "15min tempo Z3",
+  "mainSetTemplate.1.description": "Transizione",
+  "mainSetTemplate.2.description": "10min soglia Z4",
+  "name": "Tempo-Soglia",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-010": {
+  "$src": "3576944d",
+  "coachingTips": [
+   "Ritmo 10K = Z4 alta",
+   "Ogni 2km allo stesso crono",
+   "Seduta chiave per la preparazione 10K"
+  ],
+  "commonMistakes": [
+   "Confondere il ritmo 10K con il ritmo 5K",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lavoro specifico a ritmo 10K, leggermente sopra soglia.",
+  "mainSetStructure.0.between.0.description": "500m corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "2km a ritmo 10K",
+  "mainSetTemplate.0.description": "3x2km a ritmo 10K con 500m di recupero",
+  "mainSetTemplate.0.recovery": "500m corsetta Z1",
+  "name": "Soglia ritmo 10K",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Accelerazioni"
+ },
+ "THR-011": {
+  "$src": "5d08d9c9",
+  "coachingTips": [
+   "Mantieni lo sforzo, non il ritmo",
+   "Leggermente più duro in salita",
+   "Recupera in discesa senza rallentare troppo"
+  ],
+  "commonMistakes": [
+   "Cercare di mantenere il ritmo in salita",
+   "Scoppiare sulle prime salite"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lavoro alla soglia su percorso collinare. Forza + soglia.",
+  "mainSetStructure.0.description": "Soglia su percorso collinare, sforzo costante",
+  "mainSetTemplate.0.description": "Soglia su percorso collinare, sforzo costante",
+  "name": "Soglia collinare",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-012": {
+  "$src": "42f2260c",
+  "coachingTips": [
+   "La soglia arriva su gambe affaticate",
+   "Simula le condizioni reali di gara",
+   "Seduta lunga e impegnativa"
+  ],
+  "commonMistakes": [
+   "Correre la parte aerobica troppo veloce",
+   "Cedere nel blocco alla soglia"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Soglia inserita tra due lunghe porzioni di corsa aerobica. Simula una gara.",
+  "mainSetStructure.0.description": "Endurance Z2",
+  "mainSetStructure.1.description": "Soglia Z4",
+  "mainSetStructure.2.description": "Endurance Z2",
+  "mainSetTemplate.0.description": "Endurance Z2",
+  "mainSetTemplate.1.description": "Soglia Z4",
+  "mainSetTemplate.2.description": "Endurance Z2",
+  "name": "Soglia sandwich lunga",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-013": {
+  "$src": "d92c5089",
+  "coachingTips": [
+   "Ogni blocco leggermente più veloce",
+   "Gli ultimi blocchi possono toccare la Z4 alta",
+   "Finire avendo dato tutto"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nel primo blocco",
+   "Non accelerare negli ultimi blocchi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute alla soglia sempre più brevi: 10-8-6-4 min.",
+  "mainSetStructure.0.description": "10min soglia",
+  "mainSetStructure.1.description": "Recupero",
+  "mainSetStructure.2.description": "8min soglia",
+  "mainSetStructure.3.description": "Recupero",
+  "mainSetStructure.4.description": "6min soglia",
+  "mainSetStructure.5.description": "Recupero",
+  "mainSetStructure.6.description": "4min soglia",
+  "mainSetTemplate.0.description": "10min soglia",
+  "mainSetTemplate.1.description": "Recupero",
+  "mainSetTemplate.2.description": "8min soglia",
+  "mainSetTemplate.3.description": "Recupero",
+  "mainSetTemplate.4.description": "6min soglia",
+  "mainSetTemplate.5.description": "Recupero",
+  "mainSetTemplate.6.description": "4min soglia",
+  "name": "Soglia decrescente",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-014": {
+  "$src": "09e853b7",
+  "coachingTips": [
+   "Stare in scia aiuta a mantenere il ritmo",
+   "Trova un compagno di livello simile",
+   "Comunicate per i cambi"
+  ],
+  "commonMistakes": [
+   "Compagno troppo veloce o troppo lento",
+   "Accelerare quando si passa in testa"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lavoro alla soglia con un compagno, cambio ogni 2-3 minuti.",
+  "mainSetStructure.0.description": "Soglia a staffetta (2min in testa ciascuno)",
+  "mainSetTemplate.0.description": "Soglia a staffetta (2min in testa ciascuno)",
+  "name": "Soglia in coppia",
+  "warmupStructure.0.description": "Corsa lenta insieme",
+  "warmupTemplate.0.description": "Corsa lenta insieme"
+ },
+ "THR-015": {
+  "$src": "521a5ff4",
+  "coachingTips": [
+   "Solo un richiamo, non una seduta dura",
+   "Ideale a -4 o -5 giorni dalla gara",
+   "Finisci fresco e fiducioso"
+  ],
+  "commonMistakes": [
+   "Fare troppo nella settimana della gara",
+   "Correre più veloce del ritmo soglia"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Breve richiamo alla soglia nella settimana della gara. Mantiene le sensazioni.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "5min soglia",
+  "mainSetTemplate.0.description": "2x5min soglia con 2min di recupero",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "Soglia pre-gara",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "THR-016": {
+  "$src": "af3c83b9",
+  "coachingTips": [
+   "Metodo utilizzato dai runner norvegesi d'élite",
+   "Minimo 6 ore tra le due sedute",
+   "Solo 60s di recupero tra le ripetute",
+   "Riservata a runner molto esperti"
+  ],
+  "commonMistakes": [
+   "Sedute troppo ravvicinate tra loro",
+   "Andare più veloce della soglia",
+   "Trascurare sonno e nutrizione"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di defaticamento (ogni seduta)",
+  "cooldownTemplate.0.description": "Corsa lenta di defaticamento (ogni seduta)",
+  "description": "Due sedute alla soglia nello stesso giorno (mattina + sera). Metodo norvegese reso popolare dai fratelli Ingebrigtsen. Stimola fortemente gli adattamenti alla soglia.",
+  "mainSetStructure.0.between.0.description": "60s corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "Mattina: 5x6min soglia",
+  "mainSetStructure.1.description": "--- 6-8h di riposo ---",
+  "mainSetStructure.2.between.0.description": "60s corsa lenta Z1",
+  "mainSetStructure.2.steps.0.description": "Sera: 5x6min soglia",
+  "mainSetTemplate.0.description": "Mattina: 5x6min soglia con 60s di recupero",
+  "mainSetTemplate.0.recovery": "60s corsa lenta Z1",
+  "mainSetTemplate.1.description": "--- 6-8h di riposo ---",
+  "mainSetTemplate.2.description": "Sera: 5x6min soglia con 60s di recupero",
+  "mainSetTemplate.2.recovery": "60s corsa lenta Z1",
+  "name": "Doppia soglia norvegese",
+  "warmupStructure.0.description": "Seduta mattutina: corsa lenta + andature",
+  "warmupTemplate.0.description": "Seduta mattutina: corsa lenta + andature"
+ },
+ "THR-017": {
+  "$src": "eb1024cb",
+  "coachingTips": [
+   "Il recupero ultra-breve mantiene elevato il carico metabolico",
+   "Ritmo 10K, non più veloce",
+   "20+ minuti totali al ritmo obiettivo",
+   "Meno traumatica rispetto alla soglia continua"
+  ],
+  "commonMistakes": [
+   "Andare più veloce del ritmo 10K",
+   "Recupero troppo lungo",
+   "Troppo poche ripetute"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "20-25x 45-60s a ritmo 10K con 15-20s di recupero. Metodo norvegese alternativo. Accumula tempo ad alta intensità con poco stress.",
+  "mainSetStructure.0.between.0.description": "15s corsa molto lenta",
+  "mainSetStructure.0.steps.0.description": "50s a ritmo 10K",
+  "mainSetTemplate.0.description": "25x 50s a ritmo 10K con 15s di recupero",
+  "mainSetTemplate.0.recovery": "15s corsa molto lenta",
+  "name": "Micro-intervalli Z3",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "THR-018": {
+  "$src": "8c237ba0",
+  "coachingTips": [
+   "Obiettivo: lattato tra 2 e 4 mmol/L",
+   "Regola il ritmo in tempo reale",
+   "I norvegesi puntano spesso a 3-4 mmol/L",
+   "Richiede attrezzatura specifica (Lactate Pro, ecc.)"
+  ],
+  "commonMistakes": [
+   "Non avere un analizzatore di lattato",
+   "Ignorare le misurazioni e correre troppo forte",
+   "Effettuare le misurazioni troppo frequentemente"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di recupero + misurazione finale",
+  "cooldownTemplate.0.description": "Corsa lenta di recupero + misurazione finale",
+  "description": "Seduta alla soglia con controllo del lattato (2-4 mmol/L). Approccio norvegese basato sulla fisiologia. Richiede un analizzatore di lattato portatile.",
+  "mainSetStructure.0.between.0.description": "60s + misurazione lattato",
+  "mainSetStructure.0.steps.0.description": "6min soglia mantenendo il lattato a 2-4 mmol/L",
+  "mainSetStructure.1.description": "Regola il ritmo in base alle misurazioni",
+  "mainSetTemplate.0.description": "5x6min soglia mantenendo il lattato a 2-4 mmol/L",
+  "mainSetTemplate.0.recovery": "60s + misurazione lattato",
+  "mainSetTemplate.1.description": "Regola il ritmo in base alle misurazioni",
+  "name": "Soglia guidata dal lattato",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Test del lattato basale",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Test del lattato basale"
+ },
+ "THR-019": {
+  "$src": "d90a2ba4",
+  "coachingTips": [
+   "Z4 = sforzo intenso ma sostenibile per 5 minuti",
+   "Il recupero di 3min permette di recuperare bene tra gli sforzi",
+   "Seduta ponte verso la soglia continua",
+   "Inizia con 3 ripetute poi aggiungine una a settimana"
+  ],
+  "commonMistakes": [
+   "Correre in Z5 invece che in Z4",
+   "Partire troppo forte nella prima ripetuta",
+   "Accorciare il recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Introduzione al lavoro alla soglia per principianti. Tre ripetute da 5 minuti in Z4 con recupero completo.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "5min alla soglia (Z4)",
+  "mainSetTemplate.0.description": "3x 5min alla soglia (Z4) / 3min recupero in corsa lenta",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z1",
+  "name": "Introduzione alla soglia",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "THR-020": {
+  "$src": "d0271ba7",
+  "coachingTips": [
+   "Il ritmo CV si colloca tra soglia e VO2max, circa il tuo ritmo gara sui 30 minuti",
+   "Il recupero breve (60-90s) è volutamente insufficiente per evitare l'esaurimento di D'",
+   "Tutte le ripetute devono essere allo stesso ritmo, nessuna progressione",
+   "Se non conosci la tua CV, usa il ritmo 8-10K come approssimazione"
+  ],
+  "commonMistakes": [
+   "Correre le ripetute a ritmo VO2max invece del ritmo CV più moderato",
+   "Allungare il recupero oltre i 90 secondi",
+   "Accelerare nelle ultime ripetute invece di mantenere un ritmo costante"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "5-6 ripetute da 1.000m a velocità critica (circa il ritmo gara sui 30 minuti) con 60-90 secondi di recupero in corsa leggera. Sviluppa specificamente le fibre muscolari di Tipo IIa.",
+  "mainSetStructure.0.between.0.description": "60-90s corsa leggera",
+  "mainSetStructure.0.steps.0.description": "1.000m a ritmo CV (ritmo gara ~30min), 60-90s recupero in corsa leggera",
+  "mainSetTemplate.0.description": "6 × 1.000m a ritmo CV (ritmo gara ~30min), 60-90s recupero in corsa leggera",
+  "mainSetTemplate.0.recovery": "60-90s corsa leggera",
+  "name": "Ripetute a velocità critica (Tinman)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3× allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
+ },
+ "THR-021": {
+  "$src": "9fe76948",
+  "coachingTips": [
+   "Le fasi 'under' al 95% della soglia NON sono recupero, resti sotto carico",
+   "Le fasi 'over' al 105% della soglia devono inondare il sistema di lattato che le fasi 'under' smaltiranno",
+   "Usa il GPS o l'orologio per controllare con precisione i ritmi ±5%",
+   "La difficoltà aumenta blocco dopo blocco, è normale e voluto"
+  ],
+  "commonMistakes": [
+   "Rallentare troppo durante le fasi 'under' trattandole come recupero",
+   "Superare il 110% della soglia durante le fasi 'over', trasformando la seduta in lavoro VO2max",
+   "Non rispettare le transizioni rapide tra le fasi 'over' e 'under'"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "3 blocchi da 12 minuti alternando 2 minuti al 105% del ritmo soglia e 2 minuti al 95% del ritmo soglia, con 3 minuti di recupero tra i blocchi. Allena il ciclo produzione-smaltimento del lattato senza mai scendere sotto soglia.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "12min: alternanza 2min al 105% ritmo soglia (Z4 alta)",
+  "mainSetTemplate.0.description": "3 × 12min: alternanza 2min al 105% ritmo soglia (Z4 alta) / 2min al 95% ritmo soglia (Z4 bassa). Recupero 3min corsa leggera Z1 tra i blocchi",
+  "mainSetTemplate.0.recovery": "3min corsa lenta Z1",
+  "name": "Soglia Over/Under",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3× allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3× allunghi"
+ }
+}

@@ -1,6 +1,6 @@
 import type { TrainingPlan, PlanConfig } from "@/types/plan";
 import type { PrebuiltPlan } from "@/data/prebuilt-plans/types";
-import { pickLang } from "@/lib/i18n-utils";
+import { copyLanguages, pickLang } from "@/lib/i18n-utils";
 import {
   addDaysToDate,
   calculatePlanWeekCount,
@@ -28,6 +28,7 @@ export function convertPrebuiltToPlan(
     weeks: structuredClone(prebuilt.weeks),
     totalWeeks: prebuilt.totalWeeks,
     phases: structuredClone(prebuilt.phases),
+    ...copyLanguages(prebuilt, "name"),
     name: prebuilt.name,
     nameEn: prebuilt.nameEn,
   };

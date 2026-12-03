@@ -28,7 +28,8 @@ import { PlanCalendar } from "@/components/domain/PlanCalendar";
 import { PlanStatsSection } from "@/components/domain/PlanStatsSection";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { useIsEnglish, usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang, usePickLocale, copyLanguages } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 
 /**
  * One ready-made plan, read before it is taken.
@@ -43,9 +44,10 @@ export function PrebuiltPlanDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { t } = useTranslation("plan");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   const pick = usePickLang();
   const pickLocale = usePickLocale();
+  const localize = useLocalize();
 
   const prebuilt = slug ? getPrebuiltBySlug(slug) : undefined;
   const [workoutNames, setWorkoutNames] = useState<Record<string, string>>({});
@@ -79,10 +81,11 @@ export function PrebuiltPlanDetailPage() {
       weeks: prebuilt.weeks,
       totalWeeks: prebuilt.totalWeeks,
       phases: prebuilt.phases,
+      ...copyLanguages(prebuilt, "name"),
       name: prebuilt.name,
       nameEn: prebuilt.nameEn,
     };
-  }, [prebuilt, isEn]);
+  }, [prebuilt, lang]);
 
   // Load workout names
   useEffect(() => {
@@ -109,7 +112,7 @@ export function PrebuiltPlanDetailPage() {
       }
       setWorkoutNames(names);
     });
-  }, [prebuilt, isEn]);
+  }, [prebuilt, lang]);
 
   // Expand first week by default
   useEffect(() => {
@@ -167,7 +170,8 @@ export function PrebuiltPlanDetailPage() {
     );
   }
 
-  const name = pick(prebuilt, "name");
+  const title = localize.text(prebuilt, "name", { badge: true });
+  const name = title.value;
   const description = pick(prebuilt, "description");
   const raceMeta = prebuilt.raceDistance
     ? RACE_DISTANCE_META[prebuilt.raceDistance]
@@ -241,10 +245,12 @@ export function PrebuiltPlanDetailPage() {
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
               <span className="zn-kicker">{kicker}</span>
-              <h1 className="zn-display" data-level="2">
-                {name}
-              </h1>
-              <p className="zn-body zn-body--lead zn-pw__lede">{description}</p>
+              <FallbackRow mark={title.mark} below>
+                <h1 className="zn-display" data-level="2" lang={title.lang}>
+                  {name}
+                </h1>
+              </FallbackRow>
+              <p className="zn-body zn-body--lead zn-pw__lede"><LocalText of={prebuilt} field="description" /></p>
             </div>
 
             {/* The screen's one vermillon fill. */}
@@ -359,7 +365,7 @@ export function PrebuiltPlanDetailPage() {
                 plan={previewPlan}
                 workoutNames={workoutNames}
                 currentWeek={0}
-                isEn={isEn}
+                lang={lang}
               />
             )}
 
@@ -370,9 +376,7 @@ export function PrebuiltPlanDetailPage() {
               >
                 {prebuilt.weeks.map((week) => {
                   const isExpanded = expandedWeeks.has(week.weekNumber);
-                  const weekLabel = isEn
-                    ? week.weekLabelEn || `W${week.weekNumber}`
-                    : week.weekLabel || `S${week.weekNumber}`;
+                  const weekLabel = pick(week, "weekLabel") || pickLocale({ en: `W${week.weekNumber}`, fr: `S${week.weekNumber}` });
 
                   return (
                     <div key={week.weekNumber} className="zn-pw__wk">

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { localeTo } from "@/lib/seo/locale-to";
 import type { HubLang, HubLink } from "@/lib/seo/hub-links";
 
 /**
@@ -17,7 +18,7 @@ export function HubLinks({ links, lang }: { links: HubLink[]; lang: HubLang }) {
         {links.map((link) => (
           <li key={link.path}>
             <Link
-              to={lang === "en" ? { pathname: link.path, search: "?lang=en" } : link.path}
+              to={localeTo(link.path, lang)}
             >
               {link.anchor}
             </Link>

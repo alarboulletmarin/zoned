@@ -1,0 +1,98 @@
+{
+ "EX-PL-001": {
+  "$src": "2fddba3d",
+  "description": "Salto verticale su un box. Sviluppa la potenza esplosiva degli arti inferiori combinando forza e velocità. Migliora il reclutamento delle fibre muscolari rapide e l'economia di corsa grazie a un miglior utilizzo del ciclo allungamento-accorciamento (Beattie 2017).",
+  "formCues": [
+   "In piedi di fronte al box, piedi larghi quanto le spalle",
+   "Oscillare le braccia e flettere le anche per preparare il salto",
+   "Esplodere verso l'alto spingendo con entrambi i piedi",
+   "Atterrare morbidamente sul box con entrambi i piedi piatti",
+   "Distendersi completamente in cima, poi scendere un passo alla volta con controllo"
+  ],
+  "name": "Box jump"
+ },
+ "EX-PL-002": {
+  "$src": "da04015c",
+  "description": "Salti verticali portando le ginocchia al petto in volo. Esercizio di forza reattiva che migliora la potenza del ciclo allungamento-accorciamento. Sviluppa la capacità di esprimere forza rapidamente, direttamente trasferibile alla velocità di corsa.",
+  "formCues": [
+   "In piedi, piedi larghi quanto le spalle",
+   "Saltare verticalmente il più in alto possibile",
+   "Portare le ginocchia verso il petto al culmine del salto",
+   "Atterrare morbidamente sull'avampiede, ginocchia flesse",
+   "Concatenare subito il salto successivo (tempo di contatto minimo)"
+  ],
+  "name": "Tuck jump (salti raccolti)"
+ },
+ "EX-PL-003": {
+  "$src": "7f9fb5b7",
+  "description": "Corsa balzata enfatizzando l'ampiezza di ogni falcata con una fase di volo prolungata. È l'esercizio pliometrico più specifico per la corsa: sviluppa potenza orizzontale, coordinazione braccia-gambe e accumulo di energia elastica nei tendini. Utilizzato sia dai velocisti sia dai fondisti.",
+  "formCues": [
+   "Iniziare con una corsa leggera per prendere slancio",
+   "Enfatizzare ogni falcata: spingere con forza con la gamba posteriore",
+   "Portare il ginocchio in alto e lontano in avanti",
+   "Usare le braccia in modo sincronizzato e ampio",
+   "Ricercare ampiezza ed elevazione, non la velocità pura"
+  ],
+  "name": "Balzi alternati (Bounding)"
+ },
+ "EX-PL-004": {
+  "$src": "e610a7ae",
+  "description": "Saltelli ripetuti in avanti su una sola gamba. Esercizio unilaterale che sviluppa forza reattiva e stabilità della caviglia specifiche per l'appoggio nella corsa. Ogni falcata è un piccolo balzo monopodalico, rendendo questo esercizio direttamente trasferibile.",
+  "formCues": [
+   "In piedi su una gamba, ginocchio leggermente flesso",
+   "Saltellare in avanti spingendo con caviglia e ginocchio",
+   "Atterrare sullo stesso piede, morbidamente, a ginocchio flesso",
+   "Concatenare i saltelli in modo ritmico",
+   "Mantenere il busto eretto e i fianchi stabili"
+  ],
+  "name": "Saltelli monopodalici"
+ },
+ "EX-PL-005": {
+  "$src": "ac8dc43a",
+  "description": "Caduta da un box seguita da un salto verticale immediato. Esercizio pliometrico avanzato che massimizza la forza reattiva del ciclo allungamento-accorciamento. Riservato a runner con una solida base di forza e pliometria. Migliora significativamente l'economia di corsa (Beattie 2017).",
+  "formCues": [
+   "In piedi su un box (30-50 cm), non troppo alto per iniziare",
+   "Lasciarsi cadere dal box (non saltare giù), atterrando su entrambi i piedi",
+   "Al contatto con il suolo, saltare immediatamente il più in alto possibile",
+   "Ridurre al minimo il tempo di contatto a terra (rimbalzare come una palla)",
+   "Atterrare morbidamente dopo il salto finale, ammortizzando con le gambe"
+  ],
+  "name": "Depth jump (salto in profondità)"
+ },
+ "EX-PL-006": {
+  "$src": "dbd5d53e",
+  "description": "Skip portando le ginocchia il più in alto possibile. Esercizio di coordinazione e potenza che riproduce la fase di spinta della falcata enfatizzando la spinta del ginocchio. Ottimo riscaldamento pliometrico ed esercizio tecnico di corsa.",
+  "formCues": [
+   "Iniziare con uno skip normale poi aumentare l'altezza",
+   "Spingere con forza sulla gamba d'appoggio per sollevare il ginocchio opposto",
+   "Il ginocchio sale almeno all'altezza dell'anca",
+   "Usare le braccia in modo coordinato (braccio opposto al ginocchio)",
+   "Mantenere ritmo e fluidità del movimento"
+  ],
+  "name": "Skip alto"
+ },
+ "EX-PL-007": {
+  "$src": "b93ada1b",
+  "description": "Salti da un lato all'altro sul piano frontale. Rinforza adduttori, abduttori e la stabilità laterale di caviglia e ginocchio. Importante per i runner di trail e cross-country e per prevenire distorsioni alla caviglia su terreni irregolari.",
+  "formCues": [
+   "In piedi, piedi uniti o leggermente divaricati",
+   "Saltare lateralmente da un lato (circa 50-80 cm)",
+   "Atterrare morbidamente su entrambi i piedi, ginocchia flesse",
+   "Stabilizzare brevemente poi saltare dall'altro lato",
+   "Mantenere il busto eretto e i fianchi livellati"
+  ],
+  "name": "Salti laterali"
+ },
+ "EX-PL-008": {
+  "$src": "44648b99",
+  "description": "Salto verticale da posizione di squat. Esercizio pliometrico introduttivo ideale per i runner che iniziano la pliometria. Sviluppa la potenza esplosiva di quadricipiti e glutei senza l'elevato stress da impatto degli esercizi più avanzati.",
+  "formCues": [
+   "Posizione di squat, piedi larghi quanto le spalle",
+   "Scendere nella parte bassa dello squat (cosce parallele)",
+   "Esplodere verso l'alto estendendo completamente anche e ginocchia",
+   "Usare le braccia per aumentare la spinta verso l'alto",
+   "Atterrare morbidamente tornando direttamente in posizione di squat"
+  ],
+  "name": "Squat jump"
+ }
+}

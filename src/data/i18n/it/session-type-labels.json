@@ -1,0 +1,86 @@
+{
+ "recovery": {
+  "$src": "0d5f752b",
+  "value": "Recupero"
+ },
+ "endurance": {
+  "$src": "beb0b33f",
+  "value": "Resistenza"
+ },
+ "tempo": {
+  "$src": "0d8cb621",
+  "value": "Tempo"
+ },
+ "threshold": {
+  "$src": "5176cf16",
+  "value": "Soglia"
+ },
+ "vo2max": {
+  "$src": "a7a90b65",
+  "value": "VO2max"
+ },
+ "speed": {
+  "$src": "78d46401",
+  "value": "Velocità"
+ },
+ "long_run": {
+  "$src": "a5a6f35a",
+  "value": "Lungo"
+ },
+ "hills": {
+  "$src": "d0264fbb",
+  "value": "Salite"
+ },
+ "fartlek": {
+  "$src": "75dc5d6b",
+  "value": "Fartlek"
+ },
+ "race_specific": {
+  "$src": "6f014a00",
+  "value": "Ritmo gara"
+ },
+ "strength": {
+  "$src": "6cbe5dd0",
+  "value": "Potenziamento"
+ },
+ "cycling": {
+  "$src": "55ebc900",
+  "value": "Ciclismo"
+ },
+ "swimming": {
+  "$src": "704cd5d4",
+  "value": "Nuoto"
+ },
+ "yoga": {
+  "$src": "0c591a10",
+  "value": "Yoga"
+ },
+ "rest": {
+  "$src": "f6b557ab",
+  "value": "Riposo"
+ },
+ "rest_day": {
+  "$src": "929c53ae",
+  "value": "Riposo attivo"
+ },
+ "cross_training": {
+  "$src": "d9016e6f",
+  "value": "Cross-training"
+ },
+ "intervals": {
+  "$src": "9cf0ce0d",
+  "value": "Ripetute"
+ },
+ "mixed": {
+  "$src": "494a5107",
+  "value": "Misto"
+ },
+ "technique": {
+  "$src": "24f87806",
+  "value": "Tecnica"
+ },
+ "warm-up": {
+  "$src": "bfd192f7",
+  "value": "Riscaldamento"
+ }
+}

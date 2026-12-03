@@ -1,3 +1,4 @@
+import { extraLanguages, useLanguage } from "@/lib/i18n-utils";
 import { useState, useEffect, useMemo } from "react";
 import type {
   GlossaryTerm,
@@ -143,6 +144,7 @@ export function useGlossaryByCategory(
  * Hook to search glossary terms
  */
 export function useGlossarySearch(query: string): UseGlossaryResult {
+  const lang = useLanguage();
   const { terms: allTerms, isLoading, error } = useGlossary();
 
   const terms = useMemo(() => {
@@ -160,6 +162,10 @@ export function useGlossarySearch(query: string): UseGlossaryResult {
         term.shortDefinition,
         term.shortDefinitionEn,
         ...(term.keywords ?? []),
+        ...extraLanguages(term, "term"),
+        ...extraLanguages(term, "shortDefinition"),
+        ...extraLanguages(term, "acronym"),
+        ...extraLanguages(term, "keywords"),
       ]
         .filter(Boolean)
         .join(" ")
@@ -167,7 +173,7 @@ export function useGlossarySearch(query: string): UseGlossaryResult {
 
       return searchableText.includes(normalizedQuery);
     });
-  }, [allTerms, query]);
+  }, [allTerms, query, lang]);
 
   return { terms, isLoading, error };
 }

@@ -113,5 +113,55 @@
     "previous": "Previous",
     "step": "Step"
   },
-  "kicker": "Prefilled GitHub issue"
+  "kicker": "Prefilled GitHub issue",
+  "translation": {
+    "modeLabel": "What you are offering",
+    "modeWorkout": "A session",
+    "modeTranslation": "A translation",
+    "subtitle": "Help translate Zoned into your language, one passage or one area at a time.",
+    "progressTitle": "Where each language stands",
+    "progressHint": "Share of Zoned's text, interface and content, counted in words. Measured again with every release.",
+    "areasTitle": "{{language}}, area by area",
+    "missing": "What is missing",
+    "complete": "Complete",
+    "proposeTitle": "Your language is not here?",
+    "proposeText": "Open an issue: a language arrives once someone commits to translating it, the interface first, then the content.",
+    "proposeButton": "Propose a language",
+    "rulesTitle": "The rules",
+    "rules": {
+      "source": "Translate from the French, the original text. The English is already a translation.",
+      "variables": "Keep variables such as {{count}} and tags as they are.",
+      "complete": "Say everything. A medical warning in the glossary is translated in full, never summarised.",
+      "license": "Write it yourself, no unreviewed machine translation. MIT license: you keep your copyright, no CLA."
+    },
+    "waysTitle": "Three ways to help",
+    "ways": {
+      "passage": {
+        "title": "One passage, in place",
+        "text": "Open a page in your language: every text marked EN has a Translate button that prepares a GitHub issue.",
+        "link": "Browse the sessions"
+      },
+      "batch": {
+        "title": "A batch, on GitHub",
+        "text": "Download what an area is missing, translate it and send it as a pull request into src/data/i18n.",
+        "link": "Missing texts, {{language}} (.json)",
+        "pull": "Open a translation pull request"
+      },
+      "review": {
+        "title": "A review",
+        "text": "Read a published translation and report what sounds wrong.",
+        "link": "Review list"
+      }
+    },
+    "nativeReview": {
+      "title": "{{language}}, review to do",
+      "hint": "No native speaker has done this review yet.",
+      "it": {
+        "terms": "Consistent use of VAM and VO2max.",
+        "address": "The form of address (tu or voi): the texts mix both.",
+        "warnings": "The glossary warnings: hyponatremia as a medical emergency, caffeine side effects above 6 mg/kg, seeing a doctor for a suspected stress fracture."
+      }
+    },
+    "thanksTitle": "Thank you"
+  }
 }

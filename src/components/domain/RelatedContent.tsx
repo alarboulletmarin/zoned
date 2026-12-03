@@ -12,7 +12,7 @@ import type { ContentRef } from "@/lib/content-relationships";
 import type { ArticleMeta } from "@/data/articles/types";
 import type { GlossaryTerm } from "@/data/glossary/types";
 import { cn } from "@/lib/utils";
-import { useIsEnglish, usePickLang } from "@/lib/i18n-utils";
+import { usePickLang } from "@/lib/i18n-utils";
 
 interface RelatedContentProps {
   source: ContentRef;
@@ -46,8 +46,8 @@ function ArticleCardCompact({ article }: { article: ArticleMeta }) {
 }
 
 function GlossaryChip({ term }: { term: GlossaryTerm }) {
-  const isEn = useIsEnglish();
-  const label = term.acronym || (isEn && term.termEn ? term.termEn : term.term);
+  const pickLang = usePickLang();
+  const label = term.acronym || ((pickLang(term, "term") || term.term));
 
   return (
     <Link to={`/glossary/${term.id}`}>

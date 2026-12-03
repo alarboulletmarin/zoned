@@ -1,0 +1,512 @@
+{
+ "END-001": {
+  "$src": "69e4e95b",
+  "coachingTips": [
+   "Punta alla parte alta della Z2 senza sconfinare in Z3",
+   "Respira in modo regolare e controllato",
+   "Varia i percorsi per mantenere alta la motivazione"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire esausti",
+   "Trascurare questa seduta a favore di allenamenti più intensi"
+  ],
+  "cooldownStructure.0.description": "Defaticamento progressivo",
+  "cooldownTemplate.0.description": "Defaticamento progressivo",
+  "description": "Corsa continua in Zona 2 per sviluppare la resistenza di base. Ritmo confortevole che consente di sostenere una conversazione.",
+  "mainSetStructure.0.description": "Corsa continua in Z2",
+  "mainSetTemplate.0.description": "Corsa continua in Z2",
+  "name": "Resistenza di base",
+  "warmupStructure.0.description": "Camminata veloce o corsa molto lenta",
+  "warmupTemplate.0.description": "Camminata veloce o corsa molto lenta"
+ },
+ "END-002": {
+  "$src": "d46f2c8a",
+  "coachingTips": [
+   "L'aumento deve essere molto graduale",
+   "Controlla la respirazione",
+   "Ideale per preparare i lunghi"
+  ],
+  "commonMistakes": [
+   "Accelerare troppo bruscamente tra una fase e l'altra",
+   "Finire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Defaticamento",
+  "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Corsa continua con aumento progressivo dell'intensità. Inizia in Z1 e termina nella parte alta della Z2.",
+  "mainSetStructure.0.description": "Corsa nella parte bassa della Z2",
+  "mainSetStructure.1.description": "Corsa a metà Z2",
+  "mainSetStructure.2.description": "Corsa nella parte alta della Z2",
+  "mainSetTemplate.0.description": "Corsa nella parte bassa della Z2",
+  "mainSetTemplate.1.description": "Corsa a metà Z2",
+  "mainSetTemplate.2.description": "Corsa nella parte alta della Z2",
+  "name": "Resistenza progressiva",
+  "warmupStructure.0.description": "Corsa lenta",
+  "warmupTemplate.0.description": "Corsa lenta"
+ },
+ "END-003": {
+  "$src": "b9ca1526",
+  "coachingTips": [
+   "L'obiettivo è la durata, non la velocità",
+   "Cammina se necessario per completare la durata",
+   "Aumenta al massimo del 5-10% a settimana"
+  ],
+  "commonMistakes": [
+   "Voler andare troppo forte",
+   "Aumentare la durata troppo rapidamente"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta poi camminata",
+  "cooldownTemplate.0.description": "Corsa lenta poi camminata",
+  "description": "Versione prolungata della resistenza di base per principianti. Costruzione progressiva della durata.",
+  "mainSetStructure.0.description": "Corsa continua nella parte bassa della Z2",
+  "mainSetTemplate.0.description": "Corsa continua nella parte bassa della Z2",
+  "name": "Resistenza prolungata per principianti",
+  "warmupStructure.0.description": "5min di camminata poi corsa lenta",
+  "warmupTemplate.0.description": "5min di camminata poi corsa lenta"
+ },
+ "END-004": {
+  "$src": "63998319",
+  "coachingTips": [
+   "Mantieni uno sforzo costante, non un ritmo costante",
+   "Accorcia la falcata in salita",
+   "Sfrutta le discese per recuperare"
+  ],
+  "commonMistakes": [
+   "Affrontare le salite troppo forte",
+   "Frenare eccessivamente in discesa"
+  ],
+  "cooldownStructure.0.description": "Rientro in pianura",
+  "cooldownTemplate.0.description": "Rientro in pianura",
+  "description": "Corsa di resistenza su terreno collinare. Sviluppa la forza e l'adattamento alle variazioni di pendenza.",
+  "mainSetStructure.0.description": "Corsa su terreno collinare, sforzo costante",
+  "mainSetTemplate.0.description": "Corsa su terreno collinare, sforzo costante",
+  "name": "Resistenza collinare",
+  "warmupStructure.0.description": "Corsa lenta in pianura",
+  "warmupTemplate.0.description": "Corsa lenta in pianura"
+ },
+ "END-005": {
+  "$src": "17dcfe45",
+  "coachingTips": [
+   "Esegui le andature su terreno piano e stabile",
+   "Concentrati sulla qualità del gesto",
+   "2x20m per esercizio sono sufficienti"
+  ],
+  "commonMistakes": [
+   "Eseguire le andature troppo velocemente",
+   "Trascurare la tecnica a vantaggio della velocità"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta",
+  "cooldownTemplate.0.description": "Corsa lenta",
+  "description": "Corsa lenta intervallata da andature tecniche. Migliora l'economia di corsa sviluppando al contempo la resistenza.",
+  "mainSetStructure.0.description": "Corsa lenta in Z2",
+  "mainSetStructure.1.description": "Andature tecniche (calciata dietro, skip, passi laterali)",
+  "mainSetStructure.2.description": "Corsa lenta in Z2",
+  "mainSetTemplate.0.description": "Corsa lenta in Z2",
+  "mainSetTemplate.1.description": "Andature tecniche (calciata dietro, skip, passi laterali)",
+  "mainSetTemplate.2.description": "Corsa lenta in Z2",
+  "name": "Resistenza con andature",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "END-006": {
+  "$src": "b74d45be",
+  "coachingTips": [
+   "Idratati prima di uscire",
+   "Porta con te un gel di emergenza",
+   "Massimo 1 ora, resta nella parte bassa di Z1-Z2"
+  ],
+  "commonMistakes": [
+   "Correre troppo a lungo o troppo forte a digiuno",
+   "Non idratarsi prima di partire",
+   "Fare una seduta intensa a digiuno"
+  ],
+  "cooldownStructure.0.description": "Defaticamento facile",
+  "cooldownTemplate.0.description": "Defaticamento facile",
+  "description": "Corsa mattutina a digiuno per migliorare l'ossidazione dei grassi. Riservata a runner esperti.",
+  "mainSetStructure.0.description": "Corsa lenta nella parte bassa di Z1-Z2",
+  "mainSetTemplate.0.description": "Corsa lenta nella parte bassa di Z1-Z2",
+  "name": "Resistenza a digiuno",
+  "warmupStructure.0.description": "Avvio molto progressivo",
+  "warmupTemplate.0.description": "Avvio molto progressivo"
+ },
+ "END-007": {
+  "$src": "672a699e",
+  "coachingTips": [
+   "Adattati al ritmo del gruppo",
+   "La prova: riuscire a chiacchierare facilmente",
+   "Perfetta per le uscite del fine settimana"
+  ],
+  "commonMistakes": [
+   "Forzare il ritmo del gruppo troppo velocemente",
+   "Lasciarsi trascinare troppo forte"
+  ],
+  "cooldownStructure.0.description": "Rientro insieme",
+  "cooldownTemplate.0.description": "Rientro insieme",
+  "description": "Corsa sociale in gruppo a ritmo conversazionale. Ideale per la motivazione e il piacere di correre.",
+  "mainSetStructure.0.description": "Corsa lenta di gruppo, al ritmo del più lento",
+  "mainSetTemplate.0.description": "Corsa lenta di gruppo, al ritmo del più lento",
+  "name": "Corsa di resistenza in gruppo",
+  "warmupStructure.0.description": "Ritrovo e partenza tranquilla",
+  "warmupTemplate.0.description": "Ritrovo e partenza tranquilla"
+ },
+ "END-008": {
+  "$src": "cfcfc976",
+  "coachingTips": [
+   "Più lenta del tuo ritmo abituale",
+   "Ideale il giorno dopo una seduta di VAM",
+   "Privilegia il comfort"
+  ],
+  "commonMistakes": [
+   "Voler compensare una seduta andata male",
+   "Correre nella parte alta della Z2 invece che in quella bassa"
+  ],
+  "cooldownStructure.0.description": "Rientro in Z1",
+  "cooldownTemplate.0.description": "Rientro in Z1",
+  "description": "Corsa di resistenza pensata specificamente per rigenerare dopo una settimana di carico intenso.",
+  "mainSetStructure.0.description": "Corsa lenta costante nella parte bassa della Z2",
+  "mainSetTemplate.0.description": "Corsa lenta costante nella parte bassa della Z2",
+  "name": "Resistenza rigenerante",
+  "warmupStructure.0.description": "Avvio ultra-lento",
+  "warmupTemplate.0.description": "Avvio ultra-lento"
+ },
+ "END-009": {
+  "$src": "59cd0080",
+  "coachingTips": [
+   "Cammina nelle salite ripide",
+   "Gestisci lo sforzo, non il ritmo",
+   "Porta acqua se > 1 ora"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte su terreno tecnico",
+   "Sottovalutare il D+"
+  ],
+  "cooldownStructure.0.description": "Rientro tranquillo",
+  "cooldownTemplate.0.description": "Rientro tranquillo",
+  "description": "Corsa su sentieri con D+ moderato. Prepara alle gare trail.",
+  "mainSetStructure.0.description": "Corsa su sentieri vari, sforzo in Z2",
+  "mainSetTemplate.0.description": "Corsa su sentieri vari, sforzo in Z2",
+  "name": "Resistenza trail",
+  "warmupStructure.0.description": "Partenza su sentiero facile",
+  "warmupTemplate.0.description": "Partenza su sentiero facile"
+ },
+ "END-010": {
+  "$src": "29ca9257",
+  "coachingTips": [
+   "Ideale per aumentare il volume senza sovraccarichi",
+   "Ciclismo e nuoto sono ottimi complementi",
+   "Perfetta in caso di piccoli fastidi fisici"
+  ],
+  "commonMistakes": [
+   "Trascurare l'intensità dell'allenamento incrociato",
+   "Sostituire tutte le corse con l'allenamento incrociato"
+  ],
+  "cooldownStructure.0.description": "Defaticamento facile",
+  "cooldownTemplate.0.description": "Defaticamento facile",
+  "description": "Alternanza tra corsa e un'altra attività (ciclismo, nuoto, nordic walking). Riduce l'impatto mantenendo il volume.",
+  "mainSetStructure.0.description": "Corsa lenta in Z2",
+  "mainSetStructure.1.description": "Attività alternativa in Z2",
+  "mainSetTemplate.0.description": "Corsa lenta in Z2",
+  "mainSetTemplate.1.description": "Attività alternativa in Z2",
+  "name": "Resistenza incrociata",
+  "warmupStructure.0.description": "Attività alternativa 15min",
+  "warmupTemplate.0.description": "Attività alternativa 15min"
+ },
+ "END-011": {
+  "$src": "1007630d",
+  "coachingTips": [
+   "Seduta fondamentale per la preparazione alla maratona",
+   "Porta acqua se > 1 ora",
+   "Approfittane per testare idratazione e nutrizione"
+  ],
+  "commonMistakes": [
+   "Confonderla con il lungo (che include lavori a ritmo gara)",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Rientro in Z1",
+  "cooldownTemplate.0.description": "Rientro in Z1",
+  "description": "Versione estesa della resistenza di base per runner esperti. Costruzione della base aerobica su durata prolungata.",
+  "mainSetStructure.0.description": "Corsa continua in Z2",
+  "mainSetTemplate.0.description": "Corsa continua in Z2",
+  "name": "Resistenza di base prolungata",
+  "warmupStructure.0.description": "Avvio molto progressivo",
+  "warmupTemplate.0.description": "Avvio molto progressivo"
+ },
+ "END-012": {
+  "$src": "04e69d48",
+  "coachingTips": [
+   "Vestiti in modo adeguato al meteo",
+   "Visualizzati mentre tagli il traguardo",
+   "Ogni uscita difficile ti rende più forte"
+  ],
+  "commonMistakes": [
+   "Esporsi a condizioni pericolose",
+   "Non adeguare l'attrezzatura"
+  ],
+  "cooldownStructure.0.description": "Rientro e riscaldamento rapido al chiuso",
+  "cooldownTemplate.0.description": "Rientro e riscaldamento rapido al chiuso",
+  "description": "Corsa in condizioni difficili (pioggia, freddo, vento) per temprare la mente. L'obiettivo è tanto psicologico quanto fisico.",
+  "mainSetStructure.0.description": "Corsa lenta in Z2 nonostante le condizioni",
+  "mainSetTemplate.0.description": "Corsa lenta in Z2 nonostante le condizioni",
+  "name": "Resistenza mentale",
+  "warmupStructure.0.description": "Adattamento alle condizioni",
+  "warmupTemplate.0.description": "Adattamento alle condizioni"
+ },
+ "END-013": {
+  "$src": "3785e03c",
+  "coachingTips": [
+   "Seduta volutamente breve per preservare la freschezza",
+   "Ideale nella settimana di scarico o dopo un blocco intenso",
+   "Non cercare di migliorare, limitati a mantenere"
+  ],
+  "commonMistakes": [
+   "Voler allungare l'uscita per senso di colpa",
+   "Correre troppo forte per una seduta di mantenimento"
+  ],
+  "cooldownStructure.0.description": "Defaticamento e stretching leggero",
+  "cooldownTemplate.0.description": "Defaticamento e stretching leggero",
+  "description": "Corsa lenta breve e facile in Z2 per le fasi di scarico (taper) e recupero. Mantiene la forma senza accumulare fatica.",
+  "mainSetStructure.0.description": "Corsa lenta continua nella parte bassa della Z2",
+  "mainSetTemplate.0.description": "Corsa lenta continua nella parte bassa della Z2",
+  "name": "Corsa di mantenimento",
+  "warmupStructure.0.description": "Camminata veloce poi corsa molto lenta",
+  "warmupTemplate.0.description": "Camminata veloce poi corsa molto lenta"
+ },
+ "END-014": {
+  "$src": "b9af23b4",
+  "coachingTips": [
+   "Resta nella parte bassa della Z2, evita la deriva cardiaca",
+   "Perfetta per tenere il ritmo nella settimana di scarico",
+   "Sfrutta questa seduta per valutare il tuo recupero"
+  ],
+  "commonMistakes": [
+   "Trasformarla in una classica seduta di resistenza (troppo lunga)",
+   "Correre in Z3 per abitudine"
+  ],
+  "cooldownStructure.0.description": "Rientro in Z1 e stretching",
+  "cooldownTemplate.0.description": "Rientro in Z1 e stretching",
+  "description": "Corsa lenta costante di 40 minuti in Z2 per i periodi di scarico e recupero. Mantiene gli adattamenti aerobici acquisiti.",
+  "mainSetStructure.0.description": "Corsa continua stabile in Z2",
+  "mainSetTemplate.0.description": "Corsa continua stabile in Z2",
+  "name": "Uscita aerobica leggera",
+  "warmupStructure.0.description": "Corsa lenta",
+  "warmupTemplate.0.description": "Corsa lenta"
+ },
+ "END-015": {
+  "$src": "2087392f",
+  "coachingTips": [
+   "Corri nelle ore calde (primo pomeriggio) o aggiungi strati se il clima è temperato",
+   "La frequenza cardiaca sarà naturalmente più alta, non forzare per mantenere il ritmo abituale",
+   "Idratati ogni 15-20 minuti con acqua ed elettroliti",
+   "Programma 5-8 sedute in 2 settimane per un'acclimatazione completa prima di una gara al caldo"
+  ],
+  "commonMistakes": [
+   "Mantenere il ritmo abituale nonostante il caldo, rischiando il colpo di calore",
+   "Trascurare l'idratazione durante e dopo la seduta",
+   "Programmare una seduta intensa il giorno dopo senza considerare lo stress termico subito"
+  ],
+  "cooldownStructure.0.description": "Camminata all'ombra e idratazione",
+  "cooldownTemplate.0.description": "Camminata all'ombra e idratazione",
+  "description": "Corsa lenta di 60 minuti in Zona 1-2 in condizioni calde (>25°C) o con strati extra per indurre stress termico. Attiva adattamenti termoregolatori: espansione del volume plasmatico, sudorazione più precoce e frequenza cardiaca ridotta a parità di sforzo.",
+  "mainSetStructure.0.description": "60min di corsa lenta Z1-Z2 al caldo. Attesa una deriva cardiaca naturale del 10-15%. Idratazione regolare indispensabile",
+  "mainSetTemplate.0.description": "60min di corsa lenta Z1-Z2 al caldo. Attesa una deriva cardiaca naturale del 10-15%. Idratazione regolare indispensabile",
+  "name": "Acclimatazione al caldo",
+  "warmupStructure.0.description": "Camminata veloce poi corsa molto lenta",
+  "warmupTemplate.0.description": "Camminata veloce poi corsa molto lenta"
+ },
+ "END-016": {
+  "$src": "2f3e1818",
+  "coachingTips": [
+   "Sera precedente: seduta di soglia o VAM per svuotare il glicogeno muscolare",
+   "Cena leggera con proteine e grassi, senza carboidrati dopo l'allenamento serale",
+   "Mattino: acqua e caffè sono consentiti, ma nessun apporto di carboidrati prima della corsa",
+   "Limita questa seduta al massimo a 1 volta a settimana, lo stress metabolico è rilevante"
+  ],
+  "commonMistakes": [
+   "Confonderla con una semplice corsa a digiuno: la deplezione preventiva è essenziale",
+   "Correre in Z3 o oltre invece di restare rigorosamente in Z2",
+   "Non rifornirsi correttamente dopo la seduta (finestra di 30 minuti)"
+  ],
+  "cooldownStructure.0.description": "Defaticamento poi colazione ricca di carboidrati e proteine entro 30 minuti",
+  "cooldownTemplate.0.description": "Defaticamento poi colazione ricca di carboidrati e proteine entro 30 minuti",
+  "description": "Corsa lenta di 60-75 minuti in Zona 2 a digiuno, svolta al mattino dopo una seduta intensa la sera precedente e sonno senza ricarica di carboidrati. Amplifica la biogenesi mitocondriale e l'ossidazione dei grassi rispetto a una semplice corsa a digiuno.",
+  "mainSetStructure.0.description": "60-75min di corsa lenta Z2 a digiuno con glicogeno parzialmente esaurito (seduta intensa la sera prima + notte senza carboidrati). L'RPE sarà più alto del solito",
+  "mainSetTemplate.0.description": "60-75min di corsa lenta Z2 a digiuno con glicogeno parzialmente esaurito (seduta intensa la sera prima + notte senza carboidrati). L'RPE sarà più alto del solito",
+  "name": "Train Low (deplezione di glicogeno)",
+  "warmupStructure.0.description": "Camminata veloce 5min",
+  "warmupTemplate.0.description": "Camminata veloce 5min"
+ },
+ "END-017": {
+  "$src": "5b021f21",
+  "coachingTips": [
+   "Richiede una fascia cardio compatibile HRV (Polar H10, Garmin HRM-Pro) e un'app per DFA alpha1 (HRV Logger, RUNALYZE)",
+   "DFA alpha1 = 0.75 corrisponde alla soglia aerobica (LT1), il confine tra Z1-Z2 e Z3",
+   "Questa seduta è ideale per calibrare il tuo ritmo Z2 senza test di laboratorio",
+   "Eseguila regolarmente (ogni 4-6 settimane) per monitorare i progressi della soglia aerobica"
+  ],
+  "commonMistakes": [
+   "Usare un sensore ottico da polso invece di una fascia toracica (segnale HRV insufficiente)",
+   "Ignorare le variazioni di alpha1 e correre a ritmo fisso senza aggiustamenti",
+   "Correre su un percorso troppo ondulato che disturba la stabilità del segnale"
+  ],
+  "cooldownStructure.0.description": "Defaticamento progressivo",
+  "cooldownTemplate.0.description": "Defaticamento progressivo",
+  "description": "45-60 minuti di corsa continua mantenendo l'indice DFA alpha1 a 0.75 (±0.05) tramite fascia cardio compatibile HRV. Consente un allenamento polarizzato preciso alla soglia aerobica (LT1) senza lattacidometro, validato scientificamente rispetto alle soglie lattato e ventilatorie.",
+  "mainSetStructure.0.description": "45-60min di corsa continua mantenendo DFA alpha1 = 0.75 (±0.05). Rallenta se alpha1 < 0.70. Accelera leggermente se alpha1 > 0.80. Registra il ritmo medio a alpha1 = 0.75 come ritmo LT1",
+  "mainSetTemplate.0.description": "45-60min di corsa continua mantenendo DFA alpha1 = 0.75 (±0.05). Rallenta se alpha1 < 0.70. Accelera leggermente se alpha1 > 0.80. Registra il ritmo medio a alpha1 = 0.75 come ritmo LT1",
+  "name": "Soglia aerobica guidata DFA alpha1",
+  "warmupStructure.0.description": "Corsa molto lenta per stabilizzare il segnale HRV",
+  "warmupTemplate.0.description": "Corsa molto lenta per stabilizzare il segnale HRV"
+ },
+ "END-018": {
+  "$src": "b5270e95",
+  "coachingTips": [
+   "Giudica questa seduta da quanto ti senti fresco il giorno dopo, non dal ritmo: devi poter affrontare subito dopo una seduta di qualità",
+   "Porta da bere oltre i 75 minuti, anche con clima fresco",
+   "Il terreno ondulato è un valore aggiunto finché lo sforzo resta uniforme in salita",
+   "Due sedute così a settimana bastano per consolidare un volume di 90-120 km"
+  ],
+  "commonMistakes": [
+   "Scivolare verso il ritmo maratona perché le gambe girano bene, vanificando lo scopo della seduta",
+   "Programmarla il giorno prima di una seduta di soglia o VAM",
+   "Saltare il rifornimento pensando che una corsa facile non ne abbia bisogno"
+  ],
+  "cooldownStructure.0.description": "10min in scioltezza, falcata corta",
+  "cooldownTemplate.0.description": "10min in scioltezza, falcata corta",
+  "description": "Corsa continua da 90 a 110 minuti nella parte bassa della zona 2 su terreno scorrevole. È la seduta che costruisce il chilometraggio settimanale dei runner ad alto volume: né tempo né lungo, solo tempo trascorso in puro lavoro aerobico tra due sedute di qualità.",
+  "mainSetStructure.0.description": "70-80min nella parte bassa della zona 2, rigorosamente conversazionale. Il ritmo deve essere lo stesso alla fine come all'inizio: se sale, sei partito troppo forte",
+  "mainSetTemplate.0.description": "70-80min nella parte bassa della zona 2, rigorosamente conversazionale. Il ritmo deve essere lo stesso alla fine come all'inizio: se sale, sei partito troppo forte",
+  "name": "Fondo di volume",
+  "warmupStructure.0.description": "15min di avvio molto progressivo, senza guardare il ritmo",
+  "warmupTemplate.0.description": "15min di avvio molto progressivo, senza guardare il ritmo"
+ },
+ "END-019": {
+  "$src": "680c2e51",
+  "coachingTips": [
+   "Due ore di corsa richiedono 30-60g di carboidrati all'ora dopo la prima ora",
+   "Alterna le superfici di settimana in settimana per distribuire il carico meccanico",
+   "Se la cadenza cala nettamente, accorcia l'uscita: il guadagno aerobico non compensa una falcata degradata",
+   "Questa seduta sostituisce efficacemente un doppio allenamento quando gli impegni non lo consentono"
+  ],
+  "commonMistakes": [
+   "Affrontarla senza una base di volume: due ore facili si costruiscono, non si improvvisano",
+   "Correre sempre su asfalto accumulando carico d'impatto",
+   "Confonderla con un lungo: non c'è alcun blocco a ritmo gara né obiettivo di distanza"
+  ],
+  "cooldownStructure.0.description": "15min in completo rilassamento",
+  "cooldownTemplate.0.description": "15min in completo rilassamento",
+  "description": "Corsa da 110 a 130 minuti in zona 2 su terreno scorrevole, con il solo obiettivo di stare sulle gambe. Per runner sopra i 120 km a settimana la cui economia di corsa regge due ore senza cedimenti tecnici.",
+  "mainSetStructure.0.description": "85-95min in zona 2 a ritmo costante. Controlla la cadenza più che il ritmo: un calo di oltre 3 passi al minuto segnala fatica tecnica",
+  "mainSetTemplate.0.description": "85-95min in zona 2 a ritmo costante. Controlla la cadenza più che il ritmo: un calo di oltre 3 passi al minuto segnala fatica tecnica",
+  "name": "Fondo di volume élite",
+  "warmupStructure.0.description": "20min di avviamento, ritmo libero in zona 1",
+  "warmupTemplate.0.description": "20min di avviamento, ritmo libero in zona 1"
+ },
+ "END-020": {
+  "$src": "546a4cc6",
+  "coachingTips": [
+   "Mantieni modesto il divario tra le due metà: 10-15s/km, non 40",
+   "Il riferimento è la respirazione, che deve restare possibile dal naso fino alla fine",
+   "Utile a fine fase di base per preparare i lavori di soglia successivi",
+   "Collocala a metà settimana, tra due sedute di qualità"
+  ],
+  "commonMistakes": [
+   "Trasformare la seconda metà in una tempo run perdendo il carattere aerobico",
+   "Partire troppo forte e non riuscire ad accelerare, invertendo lo scopo della seduta",
+   "Programmarla il giorno prima di una seduta di soglia"
+  ],
+  "cooldownStructure.0.description": "10min in scioltezza",
+  "cooldownTemplate.0.description": "10min in scioltezza",
+  "description": "Corsa da 70 a 85 minuti divisa in due metà: la prima nella parte alta della zona 1, la seconda nella parte alta della zona 2, senza mai superare la soglia. Insegna a finire più veloci di come si è partiti, un riflesso decisivo in gara.",
+  "mainSetStructure.0.description": "30min nella parte alta della zona 1, ritmo contenuto",
+  "mainSetStructure.1.description": "30min nella parte alta della zona 2, accelerando di 10-15s/km senza mai raggiungere il ritmo soglia",
+  "mainSetTemplate.0.description": "30min nella parte alta della zona 1, ritmo contenuto",
+  "mainSetTemplate.1.description": "30min nella parte alta della zona 2, accelerando di 10-15s/km senza mai raggiungere il ritmo soglia",
+  "name": "Fondo in progressione (negative split)",
+  "warmupStructure.0.description": "10min molto lenti; il ritmo iniziale deve sembrare fin troppo facile",
+  "warmupTemplate.0.description": "10min molto lenti; il ritmo iniziale deve sembrare fin troppo facile"
+ },
+ "END-021": {
+  "$src": "be1803d1",
+  "coachingTips": [
+   "In fase specifica sono queste corse a reggere il volume; le sedute di qualità si accorciano",
+   "Se le gambe sono pesanti, riduci la durata piuttosto che l'intensità, già minima",
+   "Un percorso noto e poco impegnativo elimina la tentazione di spingere"
+  ],
+  "commonMistakes": [
+   "Velocizzarla perché sembra troppo facile, compromettendo la seduta di qualità successiva",
+   "Saltarla in una settimana impegnativa, facendo crollare il volume nel momento peggiore",
+   "Trasformarla in un lungo improvvisato"
+  ],
+  "cooldownStructure.0.description": "8min in scioltezza",
+  "cooldownTemplate.0.description": "8min in scioltezza",
+  "description": "Corsa da 55 a 70 minuti in zona 2 pensata per sostenere il volume nelle settimane in cui le sedute di qualità prendono il sopravvento. Abbastanza lunga per contare, abbastanza facile per non pesare sulla seduta successiva.",
+  "mainSetStructure.0.description": "40-50min in zona 2, regolari e senza pretese. La consegna è finire con la sensazione di poter ripartire",
+  "mainSetTemplate.0.description": "40-50min in zona 2, regolari e senza pretese. La consegna è finire con la sensazione di poter ripartire",
+  "name": "Fondo di supporto in fase specifica",
+  "warmupStructure.0.description": "10min di avviamento",
+  "warmupTemplate.0.description": "10min di avviamento"
+ },
+ "END-022": {
+  "$src": "f1ece021",
+  "coachingTips": [
+   "Da 6 a 8 ripetizioni a seconda della giornata, 7 è il riferimento",
+   "Un allungo non è uno sprint: accelera gradualmente e rilassati prima della fine",
+   "L'obiettivo è tecnico, non energetico. Se hai il fiatone, stai andando troppo forte",
+   "Adatta alla fase di base e di costruzione, due volte a settimana senza rischi",
+   "Preferisci erba o pista all'asfalto per preservare i tendini"
+  ],
+  "commonMistakes": [
+   "Correrli a tutta, trasformandoli in una seduta di velocità mascherata",
+   "Accorciare il recupero tra gli allunghi",
+   "Inserirli a inizio corsa a gambe fredde"
+  ],
+  "cooldownStructure.0.description": "8min in completo rilassamento",
+  "cooldownTemplate.0.description": "8min in completo rilassamento",
+  "description": "Corsa da 60 a 75 minuti in zona 2 conclusa con 6-8 allunghi di 20 secondi in progressione. Mantiene la brillantezza del piede nei blocchi di volume senza generare fatica misurabile.",
+  "mainSetStructure.0.description": "45min in zona 2, ritmo conversazionale",
+  "mainSetStructure.1.between.0.description": "60s",
+  "mainSetStructure.1.steps.0.description": "allunghi da 20s in progressione fino al ritmo 5K, recupero 60s camminando o correndo piano",
+  "mainSetTemplate.0.description": "45min in zona 2, ritmo conversazionale",
+  "mainSetTemplate.1.description": "7 × allunghi da 20s in progressione fino al ritmo 5K, recupero 60s camminando o correndo piano",
+  "mainSetTemplate.1.recovery": "60s",
+  "name": "Fondo con allunghi",
+  "warmupStructure.0.description": "10min di avvio progressivo",
+  "warmupTemplate.0.description": "10min di avvio progressivo"
+ },
+ "END-023": {
+  "$src": "0d2e25ca",
+  "coachingTips": [
+   "Se non riesci più a parlare, rallenta",
+   "Basta un terreno piatto o ondulato"
+  ],
+  "commonMistakes": [
+   "Correre le uscite facili troppo forte",
+   "Aggiungere accelerazioni non previste"
+  ],
+  "cooldownStructure.0.description": "Defaticamento in corsa lenta",
+  "cooldownTemplate.0.description": "Defaticamento in corsa lenta",
+  "description": "La corsa lenta di tutti i giorni: un'uscita tranquilla su terreno piatto, a un ritmo a cui si riesce a parlare. È il grosso del volume di una settimana ben costruita.",
+  "mainSetStructure.0.description": "Corsa continua in resistenza",
+  "mainSetTemplate.0.description": "Corsa continua in resistenza",
+  "name": "Corsa lenta in resistenza di base",
+  "warmupStructure.0.description": "Partenza in corsa lenta",
+  "warmupTemplate.0.description": "Partenza in corsa lenta"
+ },
+ "END-024": {
+  "$src": "d55b9af1",
+  "coachingTips": [
+   "Il ritmo resta facile, è la durata che lavora",
+   "Basta un terreno piatto o ondulato"
+  ],
+  "commonMistakes": [
+   "Correre a ritmo maratona per abitudine"
+  ],
+  "cooldownStructure.0.description": "Defaticamento in corsa lenta",
+  "cooldownTemplate.0.description": "Defaticamento in corsa lenta",
+  "description": "Corsa in resistenza per settimane cariche: una durata più lunga, sempre a ritmo facile, per accumulare volume senza fatica inutile.",
+  "mainSetStructure.0.description": "Corsa continua in resistenza",
+  "mainSetTemplate.0.description": "Corsa continua in resistenza",
+  "name": "Corsa lenta di volume",
+  "warmupStructure.0.description": "Partenza in corsa lenta",
+  "warmupTemplate.0.description": "Partenza in corsa lenta"
+ }
+}

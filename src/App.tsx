@@ -5,15 +5,19 @@ import {
   Route,
   Navigate,
   useLocation,
+  useNavigate,
   useNavigationType,
 } from "react-router-dom";
-import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
+import { fallbackStore } from "@/components/domain/translate/store";
+import { FallbackNotice } from "@/components/domain/translate/FallbackNotice";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "sonner";
 import { toast } from "@/components/ui/toast";
 import { TopBar, Footer } from "@/components/layout";
 import { ModuleGate } from "@/components/layout/ModuleGate";
 import { getAllPlans } from "@/lib/planStorage";
+import { languageUrl, parseLanguage } from "@/i18n/languages";
 import { isPlanEnded } from "@/lib/planUtils";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { FavoritesProvider } from "@/hooks";
@@ -119,6 +123,26 @@ const LazyCommandPalette = lazy(() =>
 function NavigateKeepingQuery({ to }: { to: string }) {
   const { search, hash } = useLocation();
   return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
+// The translation panel only exists for a reader of a partly translated
+// language who pressed Translate: its chunk loads on that first press.
+const LazyTranslatePanel = lazy(() =>
+  import("@/components/domain/translate/TranslatePanel").then(m => ({ default: m.TranslatePanel }))
+);
+
+function DeferredTranslatePanel() {
+  const { open } = useSyncExternalStore(fallbackStore.subscribe, fallbackStore.get, fallbackStore.getServer);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+  if (!mounted) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyTranslatePanel />
+    </Suspense>
+  );
 }
 
 function DeferredCommandPalette() {
@@ -240,6 +264,26 @@ function ScrollToTopOnNavigate() {
   );
 }
 
+/** Keeps ?lang= true after a switch. Through the router, not replaceState:
+ *  otherwise the next setSearchParams would bring the old language back. */
+function LanguageUrlSync() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { i18n } = useTranslation();
+  useEffect(() => {
+    const sync = (lng: string) => {
+      const { pathname, search, hash } = window.location;
+      const next = languageUrl(pathname + search + hash, parseLanguage(lng));
+      if (next !== null && next !== pathname + search + hash) {
+        navigate(next, { replace: true, state: location.state });
+      }
+    };
+    i18n.on("languageChanged", sync);
+    return () => i18n.off("languageChanged", sync);
+  }, [i18n, navigate, location.state]);
+  return null;
+}
+
 function Router({ location, children }: { location?: string; children: ReactNode }) {
   if (location !== undefined) return <StaticRouter location={location}>{children}</StaticRouter>;
   return <BrowserRouter>{children}</BrowserRouter>;
@@ -300,7 +344,8 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
             <a href="#main-content" className="zn-skip">
               {t("accessibility.skipToContent")}
             </a>
-            <ScrollToTopOnNavigate />
+          <LanguageUrlSync />
+          <ScrollToTopOnNavigate />
             <div className="zn-app">
               {/* Below 1024px navigation is a full-screen menu opened by a
                   glyph at the start of the bar; the bar mounts both itself
@@ -328,6 +373,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
                 >
                 <main id="main-content" className="zn-main">
                   <div className="zn-page">
+                    <FallbackNotice />
                     <ErrorBoundary>
                         <Routes>
                           <Route path="/" element={<RootPage />} />
@@ -412,6 +458,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
               </div>
             </div>
             <DeferredCommandPalette />
+            <DeferredTranslatePanel />
           </CommandPaletteProvider>
           </GlossaryMatcherProvider>
           <StorageWarning />

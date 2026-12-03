@@ -12,6 +12,7 @@
  * c'est leur nombre qui change, et seulement quand le reste ne suffit pas.
  */
 
+import { copyLanguages } from "@/lib/i18n-utils";
 import { getWorkoutPhaseSteps, getStructuredWorkoutDurationSeconds, replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import type { PlanSession } from "@/types/plan";
 import type { WorkoutPhaseKey, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegment, WorkoutTemplate } from "@/types";
@@ -21,7 +22,7 @@ const FLOOR = 0.5;
 const CEILING = 1.5;
 
 /** En tête de libellé, la durée ou la plage de durées d'un bloc qui a changé de taille. */
-const LEADING_DURATION = /^\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*(?:min|mn|h|')(?:\s+|\s*[,:]\s*)(?:de\s+|d'|of\s+)?/i;
+const LEADING_DURATION = /^\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*(?:min|mn|h|')(?:\s+|\s*[,:]\s*)(?:de\s+|d'|of\s+|di\s+)?/i;
 
 function relabel(text: string): string {
   const rest = text.replace(LEADING_DURATION, "");
@@ -34,7 +35,8 @@ function resize(step: WorkoutStepSegment, seconds: number): WorkoutStepSegment {
     ...step,
     durationSec: seconds,
     description: relabel(step.description),
-    ...(step.descriptionEn ? { descriptionEn: relabel(step.descriptionEn) } : {}),
+    ...Object.fromEntries(Object.entries(copyLanguages(step, "description", "description", Boolean))
+      .map(([key, text]) => [key, relabel(text as string)])),
   };
 }
 

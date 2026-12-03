@@ -27,6 +27,7 @@ import { ZoneScale } from "@/components/visualization";
 import { useCollection, useCollections } from "@/hooks/useCollections";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { usePickLang } from "@/lib/i18n-utils";
+import { useLocalize, FallbackRow } from "@/components/domain/translate";
 
 /** Map collection icon strings to actual icon components (same as CollectionCard) */
 const ICON_MAP: Record<string, React.ComponentType<IconProps>> = {
@@ -48,6 +49,7 @@ export function CollectionDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation("common");
   const pickLang = usePickLang();
+  const localize = useLocalize();
 
   const { collection, workouts, isLoading } = useCollection(slug);
   const allCollections = useCollections();
@@ -80,8 +82,10 @@ export function CollectionDetailPage() {
   }
 
   const Icon = ICON_MAP[collection.icon] ?? Target;
-  const name = pickLang(collection, "name");
-  const description = pickLang(collection, "description");
+  const title = localize.text(collection, "name", { badge: true });
+  const lede = localize.text(collection, "description");
+  const name = title.value;
+  const description = lede.value;
   const workoutCount = collection.workoutIds.length;
   const kind = collection.isProgression
     ? t("collections.progression")
@@ -134,9 +138,11 @@ export function CollectionDetailPage() {
           <span className="zn-kicker">
             {t("collectionsDetail.kicker", { count: workoutCount, kind })}
           </span>
-          <h1 className="zn-display" data-level="2">
-            {name}
-          </h1>
+          <FallbackRow mark={title.mark} below>
+            <h1 className="zn-display" data-level="2" lang={title.lang}>
+              {name}
+            </h1>
+          </FallbackRow>
         </section>
 
         {/* 2, what the parcours is for */}
@@ -146,7 +152,7 @@ export function CollectionDetailPage() {
               <Icon />
             </div>
             <p className="zn-body zn-body--lead zn-coll__heroinner">
-              <GlossaryLinkedText text={description} />
+              <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
             </p>
             <p className="zn-mono zn-faint">
               {t("collections.workoutCount", { count: workoutCount })} · {kind}

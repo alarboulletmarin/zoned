@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate, WorkoutStep, WorkoutTemplate } from "@/types";
 import { getWorkoutDiscipline, isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
@@ -151,7 +152,7 @@ function normalize(text: string): string {
 export function matchesQuery(workout: AnyWorkoutTemplate, query: string | undefined): boolean {
   const q = normalize(query ?? "");
   if (!q) return true;
-  return [workout.name, workout.nameEn, workout.id].some((s) => s && normalize(s).includes(q));
+  return [workout.name, workout.nameEn, workout.id, ...extraLanguages(workout, "name")].some((s) => s && normalize(s).includes(q));
 }
 
 export function rankAlternatives(

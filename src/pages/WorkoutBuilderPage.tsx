@@ -1,3 +1,5 @@
+import { renameCustomWorkout } from "@/lib/customWorkoutStorage";
+import { getLanguage } from "@/lib/i18n-utils";
 import { useState, useCallback, useReducer, useRef, useEffect, useMemo, type CSSProperties } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -515,16 +517,7 @@ function WorkoutEditorView({ initialWorkout }: { initialWorkout: WorkoutTemplate
           <input
             type="text"
             value={workout.name}
-            onChange={(e) => setWorkout((prev) => ({
-              ...prev,
-              name: e.target.value,
-              // The builder is single-language (#67), so it mirrors the name
-              // into its English twin. A workout adapted from the catalogue
-              // arrives with a real translation, though, and mirroring would
-              // destroy it on the first keystroke, so mirror only while the
-              // two are already the same, i.e. a workout built from scratch.
-              nameEn: prev.nameEn === prev.name ? e.target.value : prev.nameEn,
-            }))}
+            onChange={(e) => setWorkout((prev) => renameCustomWorkout(prev, e.target.value, getLanguage()))}
             placeholder={t("calculators:workoutBuilder.namePlaceholder")}
             aria-label={t("calculators:workoutBuilder.namePlaceholder")}
             className="zn-build__name"

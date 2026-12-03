@@ -1,0 +1,31 @@
+{
+ "/calculators/zones": {
+  "$src": "b9e8acd1",
+  "anchors": [
+   "Calcolatore zone e frequenza cardiaca",
+   "Zone di allenamento dalla VAM",
+   "Calcola le tue zone cardio"
+  ]
+ },
+ "/learn/zones": {
+  "$src": "71dfd564",
+  "anchors": [
+   "Capire le 6 zone",
+   "Quale zona per ogni seduta"
+  ]
+ },
+ "/calculators/vma": {
+  "$src": "3a53d099",
+  "anchors": [
+   "Equivalenze tra distanze",
+   "Proietta un tempo su un'altra distanza"
+  ]
+ },
+ "/calculators/table-allures": {
+  "$src": "3481fd45",
+  "anchors": [
+   "Tabella ritmi da 3:00 a 10:00/km",
+   "Tempi di riferimento per ogni ritmo"
+  ]
+ }
+}

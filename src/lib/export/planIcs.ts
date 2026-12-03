@@ -12,7 +12,7 @@ import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { DAY_LABELS } from "@/lib/planGenerator/constants";
 import i18n from "@/i18n";
-import { isEnglish, pickLang, pickLangArray } from "@/lib/i18n-utils";
+import { getLanguage, pickLang, pickLangArray, pickLocaleValue } from "@/lib/i18n-utils";
 import { activityKindOf, activitySessionZone } from "@/lib/activitySession";
 import { triggerDownload } from "./download";
 import { exportSessionName } from "./sessionName";
@@ -52,10 +52,10 @@ export function exportPlanToICS(
   workoutTemplates: Record<string, AnyWorkoutTemplate>,
 ): void {
   try {
-    const isEn = isEnglish();
+    const lang = getLanguage();
     const t = (key: string, opts?: Record<string, unknown>) => i18n.t(`common:export.planIcs.${key}`, opts);
     const planMonday = getMondayOfWeek(new Date(plan.config.startDate || plan.config.createdAt));
-    const dayLabels = isEn ? DAY_LABELS.en : DAY_LABELS.fr;
+    const dayLabels = DAY_LABELS[pickLocaleValue({ fr: "fr", en: "en", it: "it" }, lang) as keyof typeof DAY_LABELS];
 
     const events: EventAttributes[] = [];
 
@@ -128,9 +128,7 @@ export function exportPlanToICS(
           const workoutName = exportSessionName(session.workoutId, workoutNames);
           const activity = activityKindOf(session.workoutId);
           const dayLabel = dayLabels[session.dayOfWeek];
-          const weekLabel = isEn
-            ? (week.weekLabelEn || `W${week.weekNumber}`)
-            : (week.weekLabel || `S${week.weekNumber}`);
+          const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `S${week.weekNumber}`, en: `W${week.weekNumber}`, it: `S${week.weekNumber}` }, lang);
 
           const descriptionLines: string[] = [];
           descriptionLines.push(`${t("week")}: ${weekLabel}`);
@@ -154,7 +152,7 @@ export function exportPlanToICS(
           const primaryZone = template && isRunningWorkout(template)
             ? `Z${getPeakZone(template)}`
             : activityZone !== null ? `Z${activityZone}` : "";
-          const zoneTag = primaryZone ? ` [${primaryZone}]` : isStrength ? " [Renfo]" : "";
+          const zoneTag = primaryZone ? ` [${primaryZone}]` : isStrength ? ` [${pickLocaleValue({ fr: "Renfo", en: "Renfo", it: "Forza" }, lang)}]` : "";
 
           if (template && isStrengthWorkout(template)) {
             const desc = pickLang(template, "description");

@@ -14,7 +14,7 @@ import { useSharedTransition } from "@/lib/sharedTransition";
  */
 
 import { Link } from "react-router-dom";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useTranslation } from "react-i18next";
 import type { CSSProperties } from "react";
@@ -95,12 +95,12 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
   const pick = usePickLang();
   const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
   const equipment = useEquipmentLabel(workout);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.
-  const shareOrigin = useSharedTransition(localeTo(`/workout/${workout.id}`, isEn), "wk", workout.id, ".zn-wcard__title");
+  const shareOrigin = useSharedTransition(localeTo(`/workout/${workout.id}`, lang), "wk", workout.id, ".zn-wcard__title");
 
   return (
-    <Link to={localeTo(`/workout/${workout.id}`, isEn)} className="zn-wcard-link" onClick={shareOrigin}>
+    <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)}>
         <div className="zn-row zn-row--start" style={HEAD_ROW}>
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>
@@ -155,12 +155,12 @@ export function StrengthWorkoutCardCompact({
   const pick = usePickLang();
   const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
   const needsEquipment = workout.equipment.some((e) => e !== "none");
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.
-  const shareOrigin = useSharedTransition(localeTo(`/workout/${workout.id}`, isEn), "wk", workout.id, ".zn-wcard__title");
+  const shareOrigin = useSharedTransition(localeTo(`/workout/${workout.id}`, lang), "wk", workout.id, ".zn-wcard__title");
 
   return (
-    <Link to={localeTo(`/workout/${workout.id}`, isEn)} className="zn-wcard-link" onClick={shareOrigin}>
+    <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)} data-size="compact">
         <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>

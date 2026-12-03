@@ -8,7 +8,7 @@ import { useWorkouts } from "@/hooks";
 import { useAppStats } from "@/hooks/useAppStats";
 import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
 import { useIdleAfterLoad } from "@/hooks/useIdleAfterLoad";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
 import { getISOWeek, pickRandomWorkouts } from "@/lib/landing-stats";
 import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
@@ -81,7 +81,7 @@ const FAQ_LINKS: Partial<Record<(typeof FAQ_IDS)[number], string>> = { ai: "/age
 
 export function HomePage() {
   const { t } = useTranslation(["homepage", "common", "calculators"]);
-  const isEn = useIsEnglish();
+  const lang = useLanguage();
 
   // Catalogue counts, read straight off the shipped data (never hardcoded).
   const appStats = useAppStats();
@@ -131,13 +131,13 @@ export function HomePage() {
   useEffect(() => {
     const today = new Date();
     setDateLine(
-      `${today.toLocaleDateString(isEn ? "en-GB" : "fr-FR", {
+      `${today.toLocaleDateString(getDateLocale(), {
         weekday: "long",
         day: "numeric",
         month: "long",
       })} · ${t("homepage:home.hero.week", { n: getISOWeek(today) })}`,
     );
-  }, [isEn, t]);
+  }, [lang, t]);
 
   const seoDescription = t("common:pages.home.seoDescription", {
     count: appStats.workouts || 200,

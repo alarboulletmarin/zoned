@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { RacePrepSection, RecoveryTimeline } from "./types";
 
 export const racePrepSections: RacePrepSection[] = [
@@ -501,3 +502,7 @@ export const recoveryTimelines: RecoveryTimeline[] = [
     ],
   },
 ];
+
+// Overlay ids name the exported arrays; paths start with items and an index.
+registerCollection("guides-race-prep", [{ id: "racePrepSections", items: racePrepSections }]);
+registerCollection("guides-race-prep", [{ id: "recoveryTimelines", items: recoveryTimelines }]);

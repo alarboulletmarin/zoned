@@ -1,3 +1,4 @@
+import { useLanguage, usePickLang, extraLanguages } from "@/lib/i18n-utils";
 // src/pages/GlossaryPage.tsx
 // Full glossary page with search and category filtering
 
@@ -27,8 +28,9 @@ import type { GlossaryCategory, GlossaryTerm } from "@/data/glossary/types";
 const HEAD_GAP = { "--gap": "var(--sp-6)" } as CSSProperties;
 
 export function GlossaryPage() {
+  const pickLang = usePickLang();
   const { t, i18n } = useTranslation("glossary");
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const lang = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   // Defer the heavy filtering so typing stays at 60fps even on 50+ terms.
   const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -45,7 +47,7 @@ export function GlossaryPage() {
   // Helper to get the display label for a term (acronym or localized term)
   const getTermDisplayLabel = (term: GlossaryTerm): string => {
     if (term.acronym) return term.acronym;
-    return isEn && term.termEn ? term.termEn : term.term;
+    return (pickLang(term, "term") || term.term);
   };
 
   // Filter and search terms
@@ -65,6 +67,10 @@ export function GlossaryPage() {
           term.shortDefinition,
           term.shortDefinitionEn,
           ...(term.keywords ?? []),
+          ...extraLanguages(term, "term"),
+          ...extraLanguages(term, "shortDefinition"),
+          ...extraLanguages(term, "acronym"),
+          ...extraLanguages(term, "keywords"),
         ]
           .filter(Boolean)
           .join(" ")
@@ -80,7 +86,7 @@ export function GlossaryPage() {
       const bLabel = getTermDisplayLabel(b);
       return aLabel.localeCompare(bLabel, i18n.language);
     });
-  }, [allTerms, deferredSearchQuery, selectedCategory, isEn, i18n.language]);
+  }, [allTerms, deferredSearchQuery, selectedCategory, lang, i18n.language]);
 
   // Group terms by first letter (using localized label)
   const groupedTerms = useMemo(() => {
@@ -96,7 +102,7 @@ export function GlossaryPage() {
     });
 
     return groups;
-  }, [filteredTerms]);
+  }, [filteredTerms, lang]);
 
   const handleClearFilters = () => {
     setSearchQuery("");

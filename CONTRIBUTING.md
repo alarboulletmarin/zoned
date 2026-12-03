@@ -34,6 +34,10 @@ Pour les contributeurs techniques, vous pouvez directement proposer le fichier J
 
 Un formulaire de contribution directement dans l'application est accessible a `/contribute`.
 
+### 4. Traduire Zoned
+
+`/contribute?mode=translation` montre ou en est chaque langue et ce qui manque, domaine par domaine. Dans une langue partiellement traduite, chaque texte affiche en anglais a un bouton Traduire qui prepare une issue. Pour un lot, ouvrez une Pull Request avec le modele de traduction ([https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md)). Pour une nouvelle langue, ouvrez une issue « New language ».
+
 ## Conventions
 
 ### Identifiants de seances
@@ -138,6 +142,10 @@ For technical contributors, you can directly propose the JSON file.
 ### 3. Via the in-app form
 
 A built-in contribution form is available at `/contribute`.
+
+### 4. Translating Zoned
+
+`/contribute?mode=translation` shows where each language stands and what is missing, area by area. In a partly translated language, every text shown in English has a Translate button that prepares an issue. For a batch, open a Pull Request with the translation template ([https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md)). For a new language, open a "New language" issue.
 
 ## Workout format
 

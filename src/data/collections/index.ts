@@ -1,3 +1,4 @@
+import { extraLanguages } from "@/lib/i18n-utils";
 // src/data/collections/index.ts
 // Public API for collections data
 
@@ -63,6 +64,7 @@ export function searchCollections(query: string): Collection[] {
       c.nameEn.toLowerCase().includes(lowerQuery) ||
       c.description.toLowerCase().includes(lowerQuery) ||
       c.descriptionEn.toLowerCase().includes(lowerQuery) ||
+      [...extraLanguages(c, "name"), ...extraLanguages(c, "description"), ...extraLanguages(c, "tags")].some((text) => text.toLowerCase().includes(lowerQuery)) ||
       c.tags.some((t) => t.includes(lowerQuery))
   );
 }

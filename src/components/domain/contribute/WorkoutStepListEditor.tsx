@@ -14,6 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ChevronUp, ChevronDown } from "@/components/icons";
 import type { WorkoutRepeatUnit, WorkoutStep, WorkoutStepRole, WorkoutStepRepeat, WorkoutStepSegment } from "@/types";
 import { cn } from "@/lib/utils";
+import { createDefaultSegment, describeStep } from "@/lib/customWorkoutStorage";
+import { getLanguage } from "@/lib/i18n-utils";
 
 interface WorkoutStepListEditorProps {
   steps: WorkoutStep[];
@@ -25,24 +27,13 @@ interface WorkoutStepListEditorProps {
 const REPEAT_UNITS: WorkoutRepeatUnit[] = ["reps", "sets", "blocks"];
 const STEP_ROLES: WorkoutStepRole[] = ["effort", "recovery", "transition"];
 
-function createDefaultSegment(role: WorkoutStepRole = "effort"): WorkoutStepSegment {
-  return {
-    kind: "segment",
-    description: "",
-    descriptionEn: "",
-    durationSec: role === "recovery" ? 60 : 300,
-    zone: role === "recovery" ? "Z1" : "Z2",
-    role,
-  };
-}
-
 function createDefaultRepeat(): WorkoutStepRepeat {
   return {
     kind: "repeat",
     count: 2,
     unit: "reps",
-    steps: [createDefaultSegment()],
-    between: [createDefaultSegment("recovery")],
+    steps: [createDefaultSegment("effort", getLanguage())],
+    between: [createDefaultSegment("recovery", getLanguage())],
   };
 }
 
@@ -117,7 +108,7 @@ export function WorkoutStepListEditor({ steps, onChange, label, depth = 0 }: Wor
         className="zn-row zn-contrib-add"
         style={{ "--gap": "var(--sp-4)" } as CSSProperties}
       >
-        <Button type="button" variant="outline" size="sm" onClick={() => onChange([...steps, createDefaultSegment()])}>
+        <Button type="button" variant="outline" size="sm" onClick={() => onChange([...steps, createDefaultSegment("effort", getLanguage())])}>
           <Plus />
           {t("blocks.addSegment")}
         </Button>
@@ -205,7 +196,7 @@ function SegmentEditor({
             id={`${uid}-description`}
             type="text"
             value={step.description}
-            onChange={(e) => onChange({ ...step, description: e.target.value })}
+            onChange={(e) => onChange(describeStep(step, e.target.value, getLanguage()))}
             placeholder={t("blocks.descriptionPlaceholder")}
             className="zn-contrib-input"
           />

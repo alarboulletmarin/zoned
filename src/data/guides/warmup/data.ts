@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 import type { WarmupSection, WarmupRoutine } from "./types";
 
 export const warmupSections: WarmupSection[] = [
@@ -589,3 +590,7 @@ export const warmupRoutines: WarmupRoutine[] = [
     ],
   },
 ];
+
+// Overlay ids name the exported arrays; paths start with items and an index.
+registerCollection("guides-warmup", [{ id: "warmupSections", items: warmupSections }]);
+registerCollection("guides-warmup", [{ id: "warmupRoutines", items: warmupRoutines }]);

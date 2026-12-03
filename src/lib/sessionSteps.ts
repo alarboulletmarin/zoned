@@ -1,3 +1,4 @@
+import { copyLanguages } from "@/lib/i18n-utils";
 /**
  * Le lien entre le profil et les étapes de la page de séance.
  *
@@ -59,6 +60,7 @@ export function linkSegments(workout: WorkoutStructureSource): LinkedSegment[] {
       path: segment.description,
       description: step.description,
       descriptionEn: step.descriptionEn,
+      ...copyLanguages(step, "description"),
     };
   });
 }

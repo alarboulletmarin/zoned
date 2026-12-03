@@ -62,6 +62,7 @@ bun test 2>&1 | tail -3
 bun run check:i18n
 bun run check:typography
 bun run check:errors
+bun run check:lang
 bun run scripts/generate-wordmark.mjs --check
 bun run scripts/qa-zone-colors.ts
 bun run scripts/qa-workout-schema.ts

@@ -1,0 +1,77 @@
+{
+ "debuter-le-running": {
+  "$src": "65e3a720",
+  "description": "Un percorso progressivo per passare da zero a runner regolare in tutta sicurezza.",
+  "name": "Iniziare a correre"
+ },
+ "anti-stress": {
+  "$src": "d77c1807",
+  "description": "Sedute dolci e rigeneranti per decomprimere e ritrovare l'equilibrio.",
+  "name": "Running antistress"
+ },
+ "retour-de-blessure": {
+  "$src": "2211e256",
+  "description": "Un protocollo prudente e progressivo per riprendere a correre dopo un infortunio.",
+  "name": "Rientro da infortunio"
+ },
+ "post-course": {
+  "$src": "184e37dd",
+  "description": "Il protocollo ideale per recuperare dopo una gara e riprendere gli allenamenti.",
+  "name": "Recupero post-gara"
+ },
+ "pre-course": {
+  "$src": "2633a26e",
+  "description": "Tapering e attivazione per arrivare al top il giorno della gara, da -14 giorni alla vigilia.",
+  "name": "Preparazione pre-gara"
+ },
+ "séances-mythiques": {
+  "$src": "875bd183",
+  "description": "Le sedute di riferimento utilizzate dai migliori runner del mondo.",
+  "name": "Sedute mitiche"
+ },
+ "objectif-5k": {
+  "$src": "b34c0eef",
+  "description": "Sviluppa la tua VAM e la velocità per abbattere il tuo record sui 5 km.",
+  "name": "Obiettivo 5K"
+ },
+ "objectif-10k": {
+  "$src": "feb4bf33",
+  "description": "Allena la soglia e il tempo run per sostenere il ritmo sui 10 chilometri.",
+  "name": "Obiettivo 10K"
+ },
+ "objectif-semi": {
+  "$src": "9ae5b75b",
+  "description": "Combina resistenza, soglia e ritmo gara per centrare il tuo obiettivo nella mezza maratona.",
+  "name": "Obiettivo mezza maratona"
+ },
+ "objectif-marathon": {
+  "$src": "53d2efc1",
+  "description": "Preparati a correre i 42 km con lunghi, tempo run e lavoro a ritmo maratona.",
+  "name": "Obiettivo maratona"
+ },
+ "objectif-trail-long": {
+  "$src": "31950dd8",
+  "description": "Costruisci la resistenza e la tenuta necessarie per le lunghe distanze nel trail.",
+  "name": "Obiettivo trail lungo"
+ },
+ "progresser-vma": {
+  "$src": "d99316ef",
+  "description": "Un programma progressivo per sviluppare la tua velocità aerobica massima.",
+  "name": "Migliorare la VAM"
+ },
+ "force-pour-coureurs": {
+  "$src": "8b9dc95d",
+  "description": "Programma progressivo di potenziamento muscolare specifico per la corsa. Dall'adattamento anatomico alla forza massima, seguendo i protocolli validati dalla scienza (Beattie 2017, Rønnestad 2014).",
+  "name": "Forza per runner"
+ },
+ "core-stability-coureur": {
+  "$src": "5bbd5cc0",
+  "description": "Rinforzo del core e stabilità del tronco per una migliore postura nella corsa. Anti-estensione, anti-rotazione, anti-flessione laterale: i tre pilastri del core per il runner.",
+  "name": "Core stability per runner"
+ },
+ "prevention-blessures": {
+  "$src": "d62b0c9c",
+  "description": "Rinforzo mirato delle zone vulnerabili del runner: ginocchia, caviglie, anche. Basato sulla meta-analisi di Lauersen (2014) che mostra una riduzione del 50% del rischio di infortuni grazie al potenziamento.",
+  "name": "Prevenzione infortuni"
+ }
+}

@@ -7,13 +7,14 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 480;
 const H = 480;
 
 export function CoffeeStamp({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const zoneLabel = pickLang(hero.zoneMeta, "label");
@@ -83,7 +84,7 @@ export function CoffeeStamp({ workout, transparent }: ShareTemplateProps) {
               lineHeight: 1,
             }}
           >
-            Zoned Loyalty
+            {word("loyalty")}
           </div>
           <div
             style={{
@@ -95,7 +96,7 @@ export function CoffeeStamp({ workout, transparent }: ShareTemplateProps) {
               marginTop: 4,
             }}
           >
-            Train · Recover · Repeat
+            {word("motto")}
           </div>
         </div>
 

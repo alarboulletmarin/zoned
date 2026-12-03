@@ -1,3 +1,4 @@
+import { registerCollection } from "@/i18n/overlay";
 // src/data/glossary/terms/physiology.ts
 // Physiological concepts and mechanisms
 
@@ -210,3 +211,5 @@ export const physiologyTerms: GlossaryTerm[] = [
     keywords: ["fibres", "lent", "rapide", "type I", "type II", "génétique"],
   },
 ];
+
+registerCollection("glossary", physiologyTerms);

@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, ZONE_HEX } from "./_shared";
+import { BrandMark, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -23,6 +23,7 @@ const ZONE_DEEP: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 };
 
 export function SpotifyWrapSquare({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -73,7 +74,7 @@ export function SpotifyWrapSquare({ workout }: ShareTemplateProps) {
               color: "rgba(255,255,255,0.7)",
             }}
           >
-            Ta séance #1
+            {word("yourSession")}
           </span>
         </div>
 
@@ -103,10 +104,10 @@ export function SpotifyWrapSquare({ workout }: ShareTemplateProps) {
             gap: 24,
           }}
         >
-          <BigStat number={formatDurationMinutes(hero.durationMin)} label="durée" rotate={-1.2} />
+          <BigStat number={formatDurationMinutes(hero.durationMin)} label={word("durationLower")} rotate={-1.2} />
           <BigStat number={`Z${hero.dominantZone}`} label={zoneLabel} rotate={1.4} accent={zoneTop} />
           <BigStat number={`${hero.rpe}/10`} label="RPE" rotate={-1} />
-          <BigStat number={t(`library:difficulty.${workout.difficulty}`)} label="niveau" rotate={1.1} />
+          <BigStat number={t(`library:difficulty.${workout.difficulty}`)} label={word("levelLower")} rotate={1.1} />
         </div>
 
         {/* Footer */}

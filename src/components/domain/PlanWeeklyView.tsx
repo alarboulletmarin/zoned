@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "@/i18n/languages";
 import { createSessionDragGhost, slotInDay } from "@/lib/sessionDrag";
 import { useState, useRef, useMemo, useCallback, memo } from "react";
 import { Stamp } from "@/components/ui/stamp";
@@ -98,7 +99,7 @@ interface PlanWeeklyViewProps {
   workoutProfiles?: Record<string, WorkoutCardProfile>;
   currentWeek: number;
   initialWeek?: number;
-  isEn: boolean;
+  lang: SupportedLanguage;
   planStartDate?: string;
   onSessionClick?: (weekNumber: number, sessionIndex: number, workoutId: string) => void;
   /**
@@ -148,7 +149,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
   workoutProfiles,
   currentWeek,
   initialWeek,
-  isEn,
+  lang,
   planStartDate,
   onSessionClick,
   onSessionMove,
@@ -591,9 +592,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
                   {pickLang(phaseMeta, "label")}
                 </span>
                 {parsedStartDate && (() => {
-                  const shortMonths = isEn
-                    ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-                    : ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+                  const shortMonths = t("common:calendar.shortMonths", { returnObjects: true, lng: lang }) as string[];
                   const weekStart = new Date(parsedStartDate);
                   weekStart.setDate(weekStart.getDate() + (selectedWeek - 1) * 7);
                   const weekEnd = new Date(parsedStartDate);
@@ -720,9 +719,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
                         && cellDate.getMonth() === now.getMonth()
                         && cellDate.getDate() === now.getDate();
                       if (dayOfMonth === 1) {
-                        const shortMonths = isEn
-                          ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-                          : ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+                        const shortMonths = t("common:calendar.shortMonths", { returnObjects: true, lng: lang }) as string[];
                         monthLabel = shortMonths[cellDate.getMonth()];
                       }
                     }
@@ -781,9 +778,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
                     && cellDate.getMonth() === now.getMonth()
                     && cellDate.getDate() === now.getDate();
                   if (dayOfMonth === 1) {
-                    const shortMonths = isEn
-                      ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-                      : ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+                    const shortMonths = t("common:calendar.shortMonths", { returnObjects: true, lng: lang }) as string[];
                     monthLabel = shortMonths[cellDate.getMonth()];
                   }
                 }

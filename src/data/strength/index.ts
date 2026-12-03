@@ -1,3 +1,5 @@
+import { registerCollection } from "@/i18n/overlay";
+import { extraLanguages } from "@/lib/i18n-utils";
 import type {
   StrengthCategory,
   StrengthExercise,
@@ -56,6 +58,7 @@ export async function loadExercises(file: string): Promise<StrengthExercise[]> {
     const loader = exerciseLoaders[file];
     if (!loader) return [];
     const data = await loader();
+    registerCollection(`strength-exercises-${file}`, data.exercises);
     exerciseCache[file] = data.exercises;
     delete exerciseLoadingPromises[file];
     return data.exercises;
@@ -118,6 +121,7 @@ export async function loadStrengthCategory(
     const loader = sessionLoaders[category];
     if (!loader) return [];
     const data = await loader();
+    registerCollection(`strength-sessions-${category}`, data.templates);
     sessionCache[category] = data.templates;
     delete sessionLoadingPromises[category];
     return data.templates;
@@ -153,7 +157,8 @@ export async function searchStrengthSessions(
       normalizeSearch(s.name).includes(q) ||
       normalizeSearch(s.nameEn).includes(q) ||
       normalizeSearch(s.description).includes(q) ||
-      normalizeSearch(s.descriptionEn).includes(q)
+      normalizeSearch(s.descriptionEn).includes(q) ||
+      [...extraLanguages(s, "name"), ...extraLanguages(s, "description")].some((text) => normalizeSearch(text).includes(q))
   );
 }
 

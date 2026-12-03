@@ -7,28 +7,20 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, ZONE_HEX } from "./_shared";
+import { BrandStrip, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
-const FIGHTER_NAME: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
-  1: "The Restorer",
-  2: "The Marathoner",
-  3: "The Tempo Kid",
-  4: "The Closer",
-  5: "VO2 Striker",
-  6: "Sprint Phenom",
-};
-
 export function BoxingPoster({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
   const zoneLabel = pickLang(hero.zoneMeta, "label");
   const accent = ZONE_HEX[hero.dominantZone];
-  const fighter = FIGHTER_NAME[hero.dominantZone];
+  const fighter = word(`fighter${hero.dominantZone}`);
 
   const nameSize = name.length <= 14 ? 100 : name.length <= 22 ? 80 : name.length <= 32 ? 60 : 50;
 
@@ -103,7 +95,7 @@ export function BoxingPoster({ workout }: ShareTemplateProps) {
             boxShadow: "6px 6px 0 #fef2f2",
           }}
         >
-          TONIGHT · MAIN EVENT
+          {word("mainEvent")}
         </div>
       </div>
 
@@ -153,7 +145,7 @@ export function BoxingPoster({ workout }: ShareTemplateProps) {
             textShadow: `6px 6px 0 ${accent}, 10px 10px 0 rgba(0,0,0,0.45)`,
           }}
         >
-          YOU
+          {word("you")}
         </div>
         <div
           style={{
@@ -200,9 +192,9 @@ export function BoxingPoster({ workout }: ShareTemplateProps) {
         }}
       >
         {[
-          { l: "ROUNDS", v: `${hero.blockCount}` },
-          { l: "BELL", v: formatDurationMinutes(hero.durationMin) },
-          { l: "PUNCH", v: `RPE ${hero.rpe}` },
+          { l: word("rounds"), v: `${hero.blockCount}` },
+          { l: word("bell"), v: formatDurationMinutes(hero.durationMin) },
+          { l: word("punch"), v: `RPE ${hero.rpe}` },
         ].map((s) => (
           <div key={s.l}>
             <div

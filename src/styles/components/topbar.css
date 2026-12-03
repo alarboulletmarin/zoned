@@ -382,6 +382,84 @@ html {
   line-height: 1;
 }
 
+.zn-topbar__lang-chevron {
+  inline-size: 14px;
+  block-size: 14px;
+  margin-inline-start: var(--sp-2);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.zn-topbar__tool--lang[aria-expanded="true"] .zn-topbar__lang-chevron {
+  transform: rotate(180deg);
+}
+
+/* On a phone the tool cluster keeps its three glyphs within 320px: the
+   chevron's 18px would push the theme tool off the screen. */
+@media (max-width: 1023px) {
+  .zn-topbar__lang-chevron {
+    display: none;
+  }
+}
+
+/* ── the language menu ────────────────────────────────────────────────── */
+
+/* Only mounted with three languages or more. Each entry: the endonym, its
+   coverage as a figure on the right, one line saying what shows, and a bar
+   drawn in currentColor so it inverts with the highlighted row. */
+.zn-lang-menu {
+  min-inline-size: 260px;
+}
+
+.zn-lang-menu__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: var(--sp-2);
+  column-gap: var(--sp-6);
+}
+
+/* The radio dot sits on the name's line, not at the top of the three rows. */
+.zn-lang-menu__item .zn-menu__indicator {
+  inset-block-start: var(--sp-4);
+  block-size: calc(var(--fs-body) * var(--lh-body));
+}
+
+.zn-lang-menu__name {
+  font: var(--type-body);
+  font-weight: var(--fw-medium);
+}
+
+.zn-lang-menu__item[data-state="checked"] .zn-lang-menu__name {
+  font-weight: var(--fw-semibold);
+}
+
+.zn-lang-menu__pct {
+  font: var(--type-mono);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.zn-lang-menu__caption {
+  grid-column: 1 / -1;
+  font: var(--type-caption);
+  opacity: 0.72;
+}
+
+.zn-lang-menu__bar {
+  grid-column: 1 / -1;
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(currentColor, currentColor) 0 0 / var(--coverage, 0%) 100% no-repeat,
+    color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* The way to help, under the languages: a line, and what is left of the active one. */
+.zn-lang-menu__help {
+  display: grid;
+  row-gap: var(--sp-2);
+}
+
 /* ── the account menu ─────────────────────────────────────────────────── */
 
 /* Everything personal plus settings, behind one glyph. A stated

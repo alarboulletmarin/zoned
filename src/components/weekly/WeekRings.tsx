@@ -1,3 +1,4 @@
+import { getDateLocale } from "@/lib/i18n-utils";
 import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Check, ChevronDown } from "@/components/icons";
@@ -210,8 +211,8 @@ interface RingView {
 }
 
 function useRingViews(model: WeekRingsModel, metric: RingMetric): RingView[] {
-  const { t, i18n } = useTranslation("today");
-  const formats = useFormats(i18n.language?.startsWith("en") ? "en-GB" : "fr-FR");
+  const { t } = useTranslation("today");
+  const formats = useFormats(getDateLocale());
   const avg = model.reference === "average";
 
   return useMemo(() => {
@@ -301,9 +302,8 @@ export function WeekRings({
   justDone = false,
   className,
 }: WeekRingsProps) {
-  const { t, i18n } = useTranslation("today");
-  const en = i18n.language?.startsWith("en");
-  const locale = en ? "en-GB" : "fr-FR";
+  const { t } = useTranslation("today");
+  const locale = getDateLocale();
   const views = useRingViews(model, metric);
 
   const monday = useMemo(() => new Date(`${model.range.from}T00:00:00`), [model.range.from]);

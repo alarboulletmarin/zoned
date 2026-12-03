@@ -14,7 +14,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Calendar } from "@/components/ui/calendar";
-import { useIsEnglish } from "@/lib/i18n-utils";
+import { pickLocale } from "@/lib/i18n-utils";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 import type { Matcher } from "react-day-picker";
@@ -43,9 +43,9 @@ function dateToIso(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-function formatDisplayDate(isoDate: string, isEn: boolean): string {
+function formatDisplayDate(isoDate: string): string {
   const [y, m, d] = isoDate.split("-");
-  return isEn ? isoDate : `${d}/${m}/${y}`;
+  return pickLocale({ en: isoDate, fr: `${d}/${m}/${y}`, it: `${d}/${m}/${y}` });
 }
 
 function startOfMonth(date: Date): Date {
@@ -108,7 +108,6 @@ function DateInput({
   "aria-label": ariaLabel,
 }: DateInputProps) {
   const [open, setOpen] = useState(false);
-  const isEn = useIsEnglish();
   const { t } = useTranslation("common");
 
   /* Sur téléphone, le calendrier N'EST PAS un panneau ancré.
@@ -124,7 +123,7 @@ function DateInput({
   const compact = useMediaQuery("(max-width: 640px)");
 
   const selected = value ? isoToDate(value) : undefined;
-  const defaultPlaceholder = isEn ? "YYYY-MM-DD" : "JJ/MM/AAAA";
+  const defaultPlaceholder = t("common:languageText.datePlaceholder");
 
   const disabledMatcher: Matcher[] = [];
   if (min) disabledMatcher.push({ before: isoToDate(min) });
@@ -151,7 +150,7 @@ function DateInput({
   const face = (
     <>
       <span className="zn-date-input__value">
-        {value ? formatDisplayDate(value, isEn) : placeholder ?? defaultPlaceholder}
+        {value ? formatDisplayDate(value) : placeholder ?? defaultPlaceholder}
       </span>
       <CalendarIcon className="zn-date-input__icon" />
     </>

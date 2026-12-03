@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX, workoutShareUrl } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, workoutShareUrl, useCardWord } from "./_shared";
 import { QRSvg } from "./QRSvg";
 import type { ShareTemplateProps } from "../shareTemplates";
 
@@ -15,6 +15,7 @@ const W = 1080;
 const H = 1920;
 
 export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -76,7 +77,7 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <BrandMark height={32} />
               <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em" }}>
-                AIRLINES
+                {word("airlines")}
               </span>
             </div>
             <span
@@ -88,13 +89,13 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
                 textTransform: "uppercase",
               }}
             >
-              Boarding Pass
+              {word("boardingPass")}
             </span>
           </div>
 
           {/* Passenger row */}
           <div style={{ padding: "32px 36px 12px" }}>
-            <Label>Passager · séance</Label>
+            <Label>{word("passenger")}</Label>
             <div
               style={{
                 fontSize: 56,
@@ -120,11 +121,11 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <div>
-              <Label>Origine</Label>
+              <Label>{word("origin")}</Label>
               <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, color: "#0f172a" }}>
-                REP
+                {word("repUnit")}
               </div>
-              <SubLabel>repos</SubLabel>
+              <SubLabel>{word("restLower")}</SubLabel>
             </div>
             <div
               style={{
@@ -159,7 +160,7 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
               </span>
             </div>
             <div style={{ textAlign: "right" }}>
-              <Label align="right">Destination</Label>
+              <Label align="right">{word("destination")}</Label>
               <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1, color: zoneHex }}>
                 Z{hero.dominantZone}
               </div>
@@ -178,10 +179,10 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
               gap: 16,
             }}
           >
-            <Stat label="Vol" value={flightNum} />
-            <Stat label="Gate" value={`G${hero.rpe}`} />
-            <Stat label="Class" value={t(`library:difficulty.${workout.difficulty}`)} />
-            <Stat label="Seat" value={`${hero.blockCount}A`} />
+            <Stat label={word("flight")} value={flightNum} />
+            <Stat label={word("gate")} value={`G${hero.rpe}`} />
+            <Stat label={word("class")} value={t(`library:difficulty.${workout.difficulty}`)} />
+            <Stat label={word("seat")} value={`${hero.blockCount}A`} />
           </div>
 
           {/* Bottom tear-off with QR */}
@@ -199,7 +200,7 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
               <QRSvg value={workoutShareUrl(workout)} size={140} />
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <Label>Scan</Label>
+                <Label>{word("scan")}</Label>
                 <span
                   style={{
                     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
@@ -215,7 +216,7 @@ export function BoardingPass({ workout, transparent }: ShareTemplateProps) {
               </div>
             </div>
             <div style={{ textAlign: "right" }}>
-              <Label align="right">Ref</Label>
+              <Label align="right">{word("ref")}</Label>
               <span
                 style={{
                   fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",

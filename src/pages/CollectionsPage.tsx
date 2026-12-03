@@ -51,8 +51,7 @@ const COLLECTION_GROUPS: { id: string; titleKey: string; members: string[] }[] =
 ];
 
 export function CollectionsPage() {
-  const { t, i18n } = useTranslation("common");
-  const isEn = i18n.language?.startsWith("en") ?? false;
+  const { t } = useTranslation("common");
 
   const collections = useCollections();
   const stats = useAppStats();
@@ -67,9 +66,7 @@ export function CollectionsPage() {
           {
             "@type": "CollectionPage",
             name: "Collections",
-            description: isEn
-              ? "Themed workout paths for every goal. Browse curated running collections."
-              : "Des parcours thématiques pour chaque objectif. Parcourez les collections de course à pied.",
+            description: t("common:seo.collectionsDesc"),
             url: "https://zoned.run/collections",
           },
           {

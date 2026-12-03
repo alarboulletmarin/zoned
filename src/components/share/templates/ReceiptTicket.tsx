@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX, workoutShareUrl } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, workoutShareUrl, useCardWord } from "./_shared";
 import { QRSvg } from "./QRSvg";
 import type { ShareTemplateProps } from "../shareTemplates";
 import type { WorkoutBlock } from "@/types";
@@ -46,6 +46,7 @@ function blockLineItem(block: WorkoutBlock, idx: number): {
 }
 
 export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -141,7 +142,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               marginBottom: 28,
             }}
           >
-            Workout receipt · {workout.id}
+            {word("receipt")} · {workout.id}
           </div>
 
           {/* Workout name */}
@@ -184,11 +185,11 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               justifyContent: "space-between",
             }}
           >
-            <span>Block</span>
+            <span>{word("block")}</span>
             <span style={{ flex: 1, textAlign: "left", marginLeft: 24 }}>
-              Description
+              {word("description")}
             </span>
-            <span>Min</span>
+            <span>{word("min")}</span>
           </div>
 
           {/* Items */}
@@ -238,7 +239,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <span style={{ fontSize: 26, fontWeight: 800, letterSpacing: "0.16em" }}>
-              TOTAL
+              {word("total")}
             </span>
             <span style={{ fontSize: 36, fontWeight: 800, color: zoneHex }}>
               {formatDurationMinutes(hero.durationMin)}
@@ -265,7 +266,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               color: "#64748b",
             }}
           >
-            SCANNE · ZONED.RUN · {workout.id}
+            {word("scanUpper")} · ZONED.RUN · {workout.id}
           </div>
 
           {/* Bottom perforation */}

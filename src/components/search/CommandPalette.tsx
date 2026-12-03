@@ -1,3 +1,4 @@
+import { isOptional } from "@/i18n/languages";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,6 +19,7 @@ import { NativeDialog } from "@/components/ui/native-dialog";
 import { useCommandPalette } from "./CommandPaletteProvider";
 import { SearchResultItem } from "./SearchResultItem";
 import {
+  resultText,
   unifiedSearch,
   type SearchResultType,
   type UnifiedSearchResult,
@@ -130,7 +132,6 @@ export function CommandPalette() {
 
     // Empty state: surface a few featured destinations for quick access.
     if (!query.trim()) {
-      const en = i18n.language.startsWith("en");
       items.push({ kind: "header", label: t("search.sections.quickAccess"), icon: Sparkles });
       for (const s of FEATURED_SURFACES) {
         items.push({
@@ -138,8 +139,7 @@ export function CommandPalette() {
           result: {
             type: SURFACE_TYPE[s.section],
             id: s.id,
-            title: en ? s.titleEn : s.title,
-            subtitle: en ? s.subtitleEn : s.subtitle,
+            ...resultText(s, "title", "subtitle", i18n.language),
             url: s.url,
           },
         });
@@ -266,7 +266,8 @@ export function CommandPalette() {
             type="button"
             onClick={() => setQuery("")}
             className="zn-cmdk__clear"
-            aria-label="Effacer la recherche"
+            // French and English keep the label they always had.
+            aria-label={isOptional(i18n.language) ? t("actions.clear") : "Effacer la recherche"}
           >
             <X />
           </button>
@@ -334,9 +335,9 @@ export function CommandPalette() {
               >
                 <Icon />
                 <div className="zn-fill">
-                  <div className="zn-cmdk__item-title zn-truncate">{item.result.title}</div>
+                  <div className="zn-cmdk__item-title zn-truncate" lang={item.result.titleLang}>{item.result.title}</div>
                   {item.result.subtitle && (
-                    <div className="zn-cmdk__item-sub zn-truncate">{item.result.subtitle}</div>
+                    <div className="zn-cmdk__item-sub zn-truncate" lang={item.result.subtitleLang}>{item.result.subtitle}</div>
                   )}
                 </div>
               </button>

@@ -1,0 +1,12 @@
+{
+ "road": {
+  "$src": "83f755ca",
+  "value.blurb": "Dai 5 km alla maratona, su strada.",
+  "value.label": "Strada"
+ },
+ "trail": {
+  "$src": "8440e67e",
+  "value.blurb": "Dal trail corto ai 60 km: dislivello, terreno, discesa.",
+  "value.label": "Trail"
+ }
+}

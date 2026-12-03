@@ -416,3 +416,126 @@ textarea.zn-contrib-input {
 .zn-contrib-preview__legend {
   padding-block-end: calc(var(--gap-section) / 2);
 }
+
+/* ── A translation: where each language stands and how to help ────────── */
+
+.zn-contrib-page__mode {
+  align-self: flex-start;
+  inline-size: min(100%, 26rem);
+}
+
+.zn-contrib-tr {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-14);
+}
+
+.zn-contrib-tr__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.zn-contrib-tr__block > :is(h2, p) {
+  margin: 0;
+}
+
+.zn-contrib-tr__langs,
+.zn-contrib-tr__areas,
+.zn-contrib-tr__ways,
+.zn-contrib-tr__thanks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.zn-contrib-tr__langs {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+/* Name and figure on one line, the caption under them, the bar under all. */
+.zn-contrib-tr__lang {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sp-2) var(--sp-6);
+  align-items: baseline;
+}
+
+.zn-contrib-tr__name {
+  font: var(--type-label);
+}
+
+.zn-contrib-tr__pct {
+  font: var(--type-mono);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.zn-contrib-tr__caption {
+  grid-column: 1 / -1;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+
+.zn-contrib-tr__bar {
+  grid-column: 1 / -1;
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(var(--ink-1), var(--ink-1)) 0 0 / var(--coverage, 0%) 100% no-repeat,
+    color-mix(in srgb, var(--ink-1) 14%, transparent);
+}
+
+.zn-contrib-tr__areas {
+  display: grid;
+}
+
+.zn-contrib-tr__area {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(8rem, auto);
+  gap: var(--sp-6);
+  align-items: baseline;
+  padding-block: var(--sp-5);
+  border-block-end: var(--border-rule);
+  font: var(--type-body-sm);
+}
+
+.zn-contrib-tr__area > :last-child {
+  text-align: end;
+}
+
+.zn-contrib-tr__link {
+  color: var(--ink-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zn-contrib-tr__propose {
+  padding: var(--sp-10);
+  border: var(--border-dashed);
+  border-radius: var(--r-xl);
+  align-items: flex-start;
+}
+
+.zn-contrib-tr__ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--sp-10);
+}
+
+.zn-contrib-tr__way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.zn-contrib-tr__way .zn-btn {
+  padding-inline: 0;
+}
+
+.zn-contrib-tr__thanks {
+  display: grid;
+  gap: var(--sp-3);
+}

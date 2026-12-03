@@ -9,13 +9,14 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX, ZONE_BG_TINT } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, ZONE_BG_TINT, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 360;
 
 export function HighlightBanner({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -117,8 +118,8 @@ export function HighlightBanner({ workout, transparent }: ShareTemplateProps) {
             gap: 28,
           }}
         >
-          <Stat label="Durée" value={formatDurationMinutes(hero.durationMin)} />
-          <Stat label="Zone" value={`Z${hero.dominantZone}`} color={zoneHex} />
+          <Stat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
+          <Stat label={word("zone")} value={`Z${hero.dominantZone}`} color={zoneHex} />
           <Stat label="RPE" value={`${hero.rpe}`} />
         </div>
       </div>

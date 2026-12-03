@@ -174,3 +174,40 @@
 .zn-log__entry:first-child {
   border-block-start: none;
 }
+
+/* What a partial language covers, area by area, under its select. */
+.zn-set__coverage {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.zn-set__translate {
+  justify-self: start;
+  font: var(--type-body-sm);
+  color: var(--ink-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zn-set__coverage-areas {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-body-sm);
+}
+
+.zn-set__coverage-areas li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  max-inline-size: 320px;
+}
+
+.zn-set__coverage-pct {
+  font: var(--type-mono);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
