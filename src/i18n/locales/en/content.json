@@ -1,4 +1,15 @@
 {
+  "legal": {
+    "title": "Legal information and credits",
+    "description": "Zoned’s hosting provider and the terms for reusing its code, workouts and plans.",
+    "publisher": "Zoned is published by an individual as a personal, non-professional project.",
+    "host": "Hosting provider",
+    "country": "United States",
+    "reuse": "Licences and reuse",
+    "code": "Zoned’s own code is available under the <terms>MIT licence</terms>.",
+    "workouts": "Zoned’s workouts and plans are available under <terms>CC BY 4.0</terms>. When sharing or adapting them, credit {{credit}}, link to the licence and indicate any changes.",
+    "thirdParty": "Fonts, icons and libraries carry their own terms. See the <notices>third-party credits and licences</notices>."
+  },
   "about": {
     "seoHeroLabel": "About",
     "statsWorkouts": "Workouts",

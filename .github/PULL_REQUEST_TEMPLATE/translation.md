@@ -14,4 +14,4 @@
 - [ ] Overlay entries keep their `$src` from `bun run report:i18n --template <code> <collection>`
 - [ ] No `«` `»` `—` `–` in the text (`bun run check:typography`)
 - [ ] `bun run check:i18n` and `bun run report:i18n <code>` pass (no unknown or stale entry)
-- [ ] My own words, no unreviewed machine translation; published under the MIT licence
+- [ ] My own words, no unreviewed machine translation; licensed under the terms of the original (CC BY 4.0 for workouts and plans, MIT for the interface and other original project contributions)

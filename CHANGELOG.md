@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.
+- Workout downloads use Zoned’s own FIT encoder.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

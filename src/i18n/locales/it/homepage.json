@@ -198,7 +198,7 @@
         },
         "free": {
           "q": "Zoned è gratuito?",
-          "a": "Sì, e per sempre. Nessun abbonamento, nessuna pubblicità. Open-source con licenza MIT."
+          "a": "Sì. Nessun abbonamento a pagamento, nessuna pubblicità. Il codice è sotto licenza MIT, gli allenamenti e i piani sotto CC BY 4.0."
         },
         "data": {
           "q": "Dove sono salvati i miei dati?",
@@ -235,8 +235,8 @@
         "github": "GitHub",
         "changelog": "Novità"
       },
-      "license": "© {{year}} · ZONED · MIT",
-      "licenses": "Licenze",
+      "license": "© {{year}} Zoned",
+      "licenses": "Note legali e crediti",
       "sitemap": "Mappa del sito",
       "version": "v.{{version}}"
     }
