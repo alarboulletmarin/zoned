@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Changing language updates an existing `?lang=` parameter, so reloading keeps the choice.
 - An empty or unknown `?lang=` parameter no longer overwrites the stored language choice.
+- On desktop, the calculator pages are centred in the page instead of pinned to its left edge.
 
 ## [1.3.5] - 2026-12-02
 
