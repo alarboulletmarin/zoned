@@ -48,12 +48,16 @@ import {
   dayBarBlocks,
   dayKinds,
   dayStatus,
+  shownStatus,
+  weekTotal,
   extraBlockHeight,
   focusDayDate,
   focusPlanHref,
   focusSessionsBetween,
   monthBounds,
   monthCells,
+  MONTH_ROWS,
+  type MonthCell,
   monthOf,
   monthRange,
   pickTodayFocus,
@@ -903,6 +907,7 @@ export function TodayPage() {
                 dayLabel={dateFromIso(iso).toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "short" })}
                 isActive={active}
                 isToday={isToday}
+                toClose={shownStatus(dayStatus([session]), iso, todayIso) === "toclose"}
                 weekNumber={ref?.weekNumber ?? selected.weekNumber}
                 linkState={sessionState(session, ref)}
                 unit={settings.unitSystem}
@@ -1328,6 +1333,7 @@ function CockpitSession({
   dayLabel,
   isActive,
   isToday,
+  toClose,
   weekNumber,
   linkState,
   unit,
@@ -1344,6 +1350,8 @@ function CockpitSession({
   dayLabel: string;
   isActive: boolean;
   isToday: boolean;
+  /** Prévue à une date passée : clôturer devient l'action mise en avant. */
+  toClose: boolean;
   weekNumber: number;
   linkState: object;
   unit: UnitSystem;
@@ -1582,7 +1590,7 @@ function CockpitSession({
             de l'écran vers une séance. */}
         {/* Une seule chose orange à l'écran, celle qui reste à faire : sur une
             séance close, voir la séance passe au contour, comme la clôture. */}
-        <Button asChild variant={isResolved ? "outline" : "default"} className="zn-cockpit__cta">
+        <Button asChild variant={isResolved || toClose ? "outline" : "default"} className="zn-cockpit__cta">
           <Link to={sessionHref(session)} state={linkState} onClick={shareOrigin}>
             {t("today:resume.openDetail")}
             <ArrowRight />
@@ -1591,7 +1599,7 @@ function CockpitSession({
 
         {sessionRef != null && (
           <Button
-            variant="outline"
+            variant={toClose ? "default" : "outline"}
             className="zn-cockpit__close"
             data-just-done={justDone || undefined}
             onClick={(event) => {
@@ -1963,7 +1971,8 @@ function WeekStrip({
       {focus.week.map((day, index) => {
         const isToday = index === focus.dayOfWeek;
         const isSelected = index === selected;
-        const shape = dayStatus(day);
+        const todayIso = dates[focus.dayOfWeek];
+        const shape = shownStatus(dayStatus(day), dates[index], todayIso);
         const duration = minutes[index] > 0 ? formatDurationMinutes(minutes[index]) : null;
         /* Les familles du jour, une fois chacune : la rangée répond à QUOI,
            pendant que les blocs au-dessus répondent à combien et à combien de
@@ -1990,6 +1999,7 @@ function WeekStrip({
           // Ce que les glyphes disent à l'œil, le nom accessible le dit en
           // toutes lettres : la rangée est muette, elle n'est pas absente.
           ...kinds.map((k) => t(`library:activityToggle.${k}`)),
+          shape === "toclose" ? t("week.toClose") : null,
           shape === "completed" ? t("week.done") : null,
           shape === "modified" ? t("week.modified") : null,
           shape === "skipped" ? t("week.skipped") : null,
@@ -2041,7 +2051,7 @@ function WeekStrip({
                     <span
                       key={i}
                       className="zn-cockpit__day-block"
-                      data-shape={block.shape}
+                      data-shape={shownStatus(block.shape, dates[index], todayIso)}
                       data-just-done={(justDone?.day === index && justDone.ranks.includes(i)) || undefined}
                       /* Un style inline est le bon outil : la valeur est une
                          donnée du plan, pas un réglage de design. */
@@ -2095,7 +2105,7 @@ function WeekStrip({
                     <span
                       key={i}
                       className="zn-cockpit__cell-mark"
-                      data-shape={dayStatus([session])}
+                      data-shape={shownStatus(dayStatus([session]), dates[index], todayIso)}
                     />
                   ))
                 )}
@@ -2114,11 +2124,9 @@ function WeekStrip({
  *
  * Six rangées de sept cases, toujours six, même quand le mois tient en cinq :
  * une grille qui change de hauteur d'un mois à l'autre déplace la pile sous
- * le doigt, et c'est la règle de tout cet écran. Chaque case porte ce que la
- * colonne de la bande porte déjà, ramené à sa taille : le numéro pour la
- * lettre, la rangée des familles, une marque par séance dont la FORME dit le
- * statut, et le tiret du complément sous le sol. Rien de nouveau à apprendre
- * en passant d'un instrument à l'autre.
+ * le doigt, et c'est la règle de tout cet écran. Le statut se lit sur la case
+ * elle-même, comme sur les blocs de la bande ; un jour de repos n'affiche que
+ * son chiffre. En bout de rangée, le total de séances de la semaine.
  *
  * C'est un `role="radiogroup"`, comme la bande, et pour la même raison : on
  * CHOISIT un jour, on n'y va pas. Le contrat clavier vient du même rail. Seuls
@@ -2126,9 +2134,7 @@ function WeekStrip({
  * plan n'a rien à recharger, et une case du mois voisin est un blanc qui
  * tient la rangée.
  *
- * Deux marques, les mêmes que la bande : le jour CHOISI porte l'encre sur son
- * numéro, AUJOURD'HUI porte le point rond, qui ne se voit que lorsqu'on est
- * parti regarder un autre jour.
+ * AUJOURD'HUI est à l'encre inversée, le jour CHOISI porte un anneau.
  */
 function MonthGrid({
   focus,
@@ -2159,6 +2165,16 @@ function MonthGrid({
   const railRef = useRef<HTMLDivElement>(null);
 
   const cells = useMemo(() => monthCells(focus, month, now), [focus, month, now]);
+  const todayIso = isoDateOnly(now);
+  const rows = useMemo(
+    () => Array.from({ length: MONTH_ROWS }, (_, i) => cells.slice(i * 7, i * 7 + 7)),
+    [cells],
+  );
+  /* L'année seulement quand ce n'est pas la nôtre : le mois se lit en grand. */
+  const title = new Date(month.year, month.month, 1).toLocaleDateString(getDateLocale(), {
+    month: "long",
+    ...(month.year !== now.getFullYear() && { year: "numeric" }),
+  });
 
   /* Les minutes complémentaires du mois, par date : le tiret sous le sol. */
   const extras = useMemo(() => {
@@ -2179,7 +2195,6 @@ function MonthGrid({
   const rail = useRadioRail<string>({ items: selectable, value: selected, onChange: onSelect, railRef });
 
   const letters = t("today:week.letters").split(",");
-  const dayNames = t("today:week.dayNames").split(",");
 
   /* Le compte du mois, dans le plan : combien de séances, combien de temps.
      Une ligne de kicker, pas un titre de plus. */
@@ -2191,167 +2206,186 @@ function MonthGrid({
     0,
   );
 
+  const renderCell = (cell: MonthCell) => {
+    if (!cell.inMonth) {
+      return <span key={cell.date} className="zn-cockpit__cell" data-void aria-hidden="true" />;
+    }
+    if (!cell.inPlan) {
+      /* Dans le mois, hors du plan : le numéro, en retrait, pour que le mois
+         garde sa forme. Pas un bouton, il n'y a rien à recharger. */
+      return (
+        <span key={cell.date} className="zn-cockpit__cell" data-outside data-today={cell.isToday || undefined}>
+          {cell.dayOfMonth}
+        </span>
+      );
+    }
+
+    const isSelected = cell.date === selected;
+    const kinds = dayKinds(cell.sessions);
+    const extra = extras.get(cell.date) ?? 0;
+    const status = shownStatus(dayStatus(cell.sessions), cell.date, todayIso);
+    const cellMinutes = cell.sessions.reduce(
+      (n, s) => n + (s.actualDurationMin ?? s.estimatedDurationMin ?? 0),
+      0,
+    );
+    const statusName = {
+      rest: null,
+      planned: "today:week.planned",
+      toclose: "today:week.toClose",
+      completed: "today:week.done",
+      modified: "today:week.modified",
+      skipped: "today:week.skipped",
+    }[status];
+
+    const name = [
+      dateFromIso(cell.date).toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "long" }),
+      cell.isToday ? t("today:week.today") : null,
+      statusName ? t(statusName) : null,
+      cell.sessions.length === 0
+        ? t("today:week.rest")
+        : t("today:week.day", {
+            count: cell.sessions.length,
+            minutes: formatDurationMinutes(cellMinutes),
+          }),
+      extra > 0 ? t("activity:cockpit.dayExtra", { minutes: formatDurationMinutes(extra) }) : null,
+      ...kinds.map((k) => t(`library:activityToggle.${k}`)),
+    ]
+      .filter(Boolean)
+      .join(", ");
+
+    return (
+      <button
+        key={cell.date}
+        type="button"
+        role="radio"
+        aria-checked={isSelected}
+        tabIndex={isSelected ? 0 : -1}
+        className="zn-cockpit__cell"
+        data-shape={status === "rest" && extra > 0 ? "extra" : status}
+        data-past={cell.date < todayIso || undefined}
+        data-today={cell.isToday || undefined}
+        data-selected={isSelected || undefined}
+        aria-current={cell.isToday ? "date" : undefined}
+        aria-label={name}
+        onClick={() => onSelect(cell.date)}
+      >
+        <span className="zn-cockpit__cell-num">{cell.dayOfMonth}</span>
+        {kinds.length > 0 && (
+          <span className="zn-cockpit__cell-kinds">
+            {kinds.map((k) => {
+              const Glyph = KIND_ICONS[k];
+              return <Glyph key={k} className="zn-cockpit__cell-kind" size={kinds.length > 2 ? 9 : 13} />;
+            })}
+          </span>
+        )}
+        {/* Le complément d'un jour qui porte déjà une séance : un trait
+            pointillé, la même écriture que la case hors plan. */}
+        {extra > 0 && status !== "rest" && <span className="zn-cockpit__cell-plus" />}
+      </button>
+    );
+  };
+
   return (
     <div className="zn-cockpit__month">
       <div className="zn-cockpit__month-nav">
-        <button
-          type="button"
-          className="zn-cockpit__month-btn"
-          onClick={() => onShift(-1)}
-          disabled={!canPrev}
-          aria-label={t("today:month.previous")}
-        >
-          <ChevronLeft />
-        </button>
         <div className="zn-cockpit__month-title">
-          <span className="zn-cockpit__month-name">{label}</span>
-          <span className="zn-kicker zn-kicker--xs">
+          <h2 className="zn-display zn-cockpit__month-name">{title}</h2>
+          <span className="zn-mono zn-cockpit__month-sum">
             {count > 0
               ? t("today:month.sessions", { count, minutes: formatDurationMinutes(minutes) })
               : t("today:month.empty")}
           </span>
         </div>
-        <button
-          type="button"
-          className="zn-cockpit__month-btn"
-          onClick={() => onShift(1)}
-          disabled={!canNext}
-          aria-label={t("today:month.next")}
+        <div className="zn-cockpit__month-arrows">
+          <button
+            type="button"
+            className="zn-cockpit__month-btn"
+            onClick={() => onShift(-1)}
+            disabled={!canPrev}
+            aria-label={t("today:month.previous")}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            type="button"
+            className="zn-cockpit__month-btn"
+            onClick={() => onShift(1)}
+            disabled={!canNext}
+            aria-label={t("today:month.next")}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+
+      <div className="zn-cockpit__month-table">
+        {/* Les initiales des jours, pour l'œil ; les noms accessibles sont
+            dans chaque case. */}
+        <div className="zn-cockpit__month-row zn-cockpit__month-head" aria-hidden="true">
+          {letters.map((letter, i) => (
+            <span key={i} className="zn-cockpit__month-letter">
+              {letter}
+            </span>
+          ))}
+        </div>
+
+        <div
+          className="zn-cockpit__month-grid"
+          role="radiogroup"
+          aria-label={label}
+          ref={railRef}
+          onKeyDown={rail.onKeyDown}
         >
-          <ChevronRight />
-        </button>
-      </div>
-
-      {/* Les initiales des jours, pour l'œil ; les noms accessibles sont dans
-          chaque case. */}
-      <div className="zn-cockpit__month-head" aria-hidden="true">
-        {letters.map((letter, i) => (
-          <span key={i} className="zn-cockpit__month-letter">
-            {letter}
-          </span>
-        ))}
-      </div>
-
-      <div
-        className="zn-cockpit__month-grid"
-        role="radiogroup"
-        aria-label={label}
-        ref={railRef}
-        onKeyDown={rail.onKeyDown}
-      >
-        {cells.map((cell) => {
-          if (!cell.inMonth) {
-            return <span key={cell.date} className="zn-cockpit__cell" data-void aria-hidden="true" />;
-          }
-          if (!cell.inPlan) {
-            /* Dans le mois, hors du plan : le numéro, en retrait, pour que le
-               mois garde sa forme. Pas un bouton, il n'y a rien à recharger. */
+          {rows.map((row) => {
+            const total = weekTotal(row, todayIso);
+            const totalName =
+              total &&
+              (total.past
+                ? t("today:month.weekDone", { done: total.done, count: total.planned })
+                : t("today:month.weekPlanned", { count: total.planned }));
             return (
-              <span key={cell.date} className="zn-cockpit__cell" data-outside>
-                <span className="zn-cockpit__cell-num">{cell.dayOfMonth}</span>
-              </span>
+              <div
+                key={row[0].date}
+                className="zn-cockpit__month-row"
+                role={total ? "group" : "presentation"}
+                aria-label={totalName ?? undefined}
+              >
+                {row.map(renderCell)}
+                <span className="zn-cockpit__month-total zn-mono" aria-hidden="true">
+                  {total &&
+                    (total.past && total.planned > 0 ? (
+                      <>
+                        <strong>{total.done}</strong>
+                        <span>{total.planned}</span>
+                      </>
+                    ) : (
+                      <span>{total.planned}</span>
+                    ))}
+                </span>
+              </div>
             );
-          }
-
-          const isSelected = cell.date === selected;
-          const kinds = dayKinds(cell.sessions);
-          const extra = extras.get(cell.date) ?? 0;
-          const shape = dayStatus(cell.sessions);
-          const cellMinutes = cell.sessions.reduce(
-            (n, s) => n + (s.actualDurationMin ?? s.estimatedDurationMin ?? 0),
-            0,
-          );
-
-          const name = [
-            `${dayNames[cell.dayOfWeek]} ${cell.dayOfMonth}`,
-            cell.isToday ? t("today:week.today") : null,
-            cell.sessions.length === 0
-              ? t("today:week.rest")
-              : t("today:week.day", {
-                  count: cell.sessions.length,
-                  minutes: formatDurationMinutes(cellMinutes),
-                }),
-            extra > 0
-              ? t("activity:cockpit.dayExtra", { minutes: formatDurationMinutes(extra) })
-              : null,
-            ...kinds.map((k) => t(`library:activityToggle.${k}`)),
-            shape === "completed" ? t("today:week.done") : null,
-            shape === "modified" ? t("today:week.modified") : null,
-            shape === "skipped" ? t("today:week.skipped") : null,
-          ]
-            .filter(Boolean)
-            .join(", ");
-
-          return (
-            <button
-              key={cell.date}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              tabIndex={isSelected ? 0 : -1}
-              className="zn-cockpit__cell"
-              data-today={cell.isToday || undefined}
-              data-selected={isSelected || undefined}
-              aria-current={cell.isToday ? "date" : undefined}
-              aria-label={name}
-              onClick={() => onSelect(cell.date)}
-            >
-              <span className="zn-cockpit__cell-num">{cell.dayOfMonth}</span>
-
-              <span className="zn-cockpit__cell-kinds">
-                {kinds.map((k) => {
-                  const Glyph = KIND_ICONS[k];
-                  return <Glyph key={k} className="zn-cockpit__cell-kind" size={11} />;
-                })}
-              </span>
-
-              {/* Une marque par séance, la forme dit le statut : c'est le bloc
-                  de la bande, couché. Repos : un filet. */}
-              <span className="zn-cockpit__cell-marks">
-                {cell.sessions.length === 0 ? (
-                  <span className="zn-cockpit__cell-mark" data-shape="rest" />
-                ) : (
-                  cell.sessions.map((session, i) => (
-                    <span
-                      key={i}
-                      className="zn-cockpit__cell-mark"
-                      data-shape={dayStatus([session])}
-                    />
-                  ))
-                )}
-              </span>
-
-              {/* Le complément, sous le sol, réservé même vide. */}
-              <span className="zn-cockpit__cell-under">
-                {extra > 0 && <span className="zn-cockpit__cell-extra" />}
-              </span>
-            </button>
-          );
-        })}
+          })}
+        </div>
       </div>
 
-      {/* La légende, une ligne, sous la grille : plein, creux, hachuré, filet.
-          Quatre marques de dix pixels ne se devinent pas, et le glyphe de
-          sport n'en dit rien. Les marques sont les VRAIES, pas des caractères
-          qui leur ressemblent : la légende ne peut pas diverger du dessin. */}
+      {/* La légende : les mêmes sélecteurs que les cases, elle ne peut pas
+          diverger du dessin. Le repos n'a plus de marque, il n'en a pas
+          besoin. */}
       <p className="zn-cockpit__month-legend zn-mono" aria-hidden="true">
         {(
           [
             ["completed", "legendDone"],
             ["planned", "legendPlanned"],
+            ["toclose", "legendToClose"],
             ["skipped", "legendSkipped"],
-            ["rest", "legendRest"],
+            ["extra", "legendExtra"],
           ] as const
         ).map(([shape, key]) => (
           <span key={shape} className="zn-cockpit__month-key">
-            <span className="zn-cockpit__cell-mark" data-shape={shape} />
+            <span className="zn-cockpit__swatch" data-shape={shape} />
             {t(`today:month.${key}`)}
           </span>
         ))}
-        <span className="zn-cockpit__month-key">
-          <span className="zn-cockpit__cell-extra" />
-          {t("today:month.legendExtra")}
-        </span>
       </p>
     </div>
   );
