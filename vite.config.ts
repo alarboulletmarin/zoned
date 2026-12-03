@@ -134,15 +134,14 @@ export default defineConfig({
       workbox: {
         // ttf: the four TrueType faces the week's PDF embeds, fetched only
         // when a PDF is asked for, and precached so the export works offline.
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2,ttf}"],
+        // Installed copies keep the licence notices alongside the offline assets.
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2,ttf}", "licenses.txt"],
         // og/workout: the 250 per-session share cards, 16MB that only social
         // crawlers ever fetch. Precaching them would make every install pay
         // for images the app never renders.
         globIgnores: [
           "**/pdfmake*",
           "**/vfs_fonts*",
-          "**/fitsdk*",
-          "**/garmin*",
           "**/og/workout/*",
           // The agent API (scripts/generate-agent-api.ts) is for agents, not
           // for the app: 2MB of JSON no screen reads. It is written after

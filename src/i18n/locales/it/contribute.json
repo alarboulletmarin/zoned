@@ -132,7 +132,7 @@
       "source": "Traduci dal francese, il testo originale. L'inglese è già una traduzione.",
       "variables": "Mantieni inalterate le variabili come {{count}} e i tag.",
       "complete": "Di' tutto. Un avvertimento medico del glossario va tradotto per intero, mai riassunto.",
-      "license": "Scrivi tu, senza traduzioni automatiche non rilette. Licenza MIT: mantieni il tuo diritto d'autore, nessun CLA."
+      "license": "Scrivi tu il testo e rivedi ogni traduzione automatica. Mantieni il tuo diritto d’autore. La traduzione segue la licenza del testo originale, CC BY 4.0 per allenamenti e piani. Nessun CLA da firmare."
     },
     "waysTitle": "Tre modi per aiutare",
     "ways": {
