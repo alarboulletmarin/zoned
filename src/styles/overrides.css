@@ -24,11 +24,16 @@
      max() so small type stays visually compact on desktop but the rendered
      font-size never drops below the iOS threshold on touch devices. Touch
      detection via pointer:coarse keeps desktop UIs unaffected. */
+  /* `!important` because this rule sits in @layer base: a normal
+     declaration here loses to every component sheet (@layer components) that
+     sets a smaller size, and that is what let the fields fall back to 14px.
+     An important declaration in an earlier layer wins over later layers, so
+     the floor holds whatever a component says. */
   @media (pointer: coarse) {
     input,
     textarea,
     select {
-      font-size: max(16px, 1rem);
+      font-size: max(16px, 1rem) !important;
     }
   }
 }

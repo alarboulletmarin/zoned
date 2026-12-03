@@ -122,19 +122,16 @@
   min-block-size: var(--hit-min);
 }
 
-/* En mode Modifier, la rangée d'outils colle au-dessus de la barre de semaine :
-   une seule zone. La boîte est la même dans les deux modes (8 px de fond repris
+/* La rangée d'outils colle au-dessus de la barre de semaine, en lecture comme
+   en mode Modifier : une seule zone, et Modifier reste à portée de pouce au
+   milieu du plan. La boîte est la même dans les deux modes (8 px de fond repris
    sur les écarts), rien ne bouge à l'entrée. */
 .zn-planpage {
-  --zn-tools-h: 0px;
+  /* Un pixel de recouvrement, contre le demi-pixel entre les deux. */
+  --zn-tools-h: calc(var(--hit-min) + 2 * var(--sp-2) - 1px);
   /* La hauteur de la barre de semaine, filet compris : elle ne dépend pas de
      la semaine. Ce qui colle ou s'ancre dessous s'y réfère. */
   --zn-weekbar-h: 102px;
-}
-
-.zn-planpage[data-mode="edit"] {
-  /* Un pixel de recouvrement, contre le demi-pixel entre les deux. */
-  --zn-tools-h: calc(var(--hit-min) + 2 * var(--sp-2) - 1px);
 }
 
 .zn-planpage__top {
@@ -145,7 +142,7 @@
   background: var(--zn-plan-bg);
 }
 
-.zn-planpage[data-mode="edit"] .zn-planpage__top {
+.zn-planpage__top {
   position: sticky;
   z-index: 39;
   inset-block-start: calc(var(--topbar-h) - 1px);

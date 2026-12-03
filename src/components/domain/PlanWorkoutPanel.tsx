@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { X, Search, Clock, Loader2, Heart, Dumbbell, Plus } from "@/components/icons";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
@@ -226,6 +226,11 @@ export function PlanWorkoutPanel({
     if (!inline) onClose();
   };
 
+  // La feuille s'ouvre sur son corps, pas sur la recherche : un champ pris
+  // d'office ouvre le clavier, et sur iOS un zoom, sur une question que
+  // personne n'a posée. Même geste que `WeekSessionSheet`.
+  const bodyRef = useRef<HTMLDivElement>(null);
+
   // ── Don't render if closed ───────────────────────────────────
   if (!isOpen && !side) return null;
 
@@ -233,7 +238,7 @@ export function PlanWorkoutPanel({
 
   const Item = side ? "button" : "div";
   const panelContent = (
-    <div className="zn-planpanel__body">
+    <div className="zn-planpanel__body" ref={bodyRef} tabIndex={side ? -1 : undefined}>
       {/* Header, the sheet's drag handle on a phone. */}
       <div className="zn-planpanel__bar" data-sheet-handle={!inline || undefined}>
         {side ? (
@@ -489,7 +494,7 @@ export function PlanWorkoutPanel({
   if (side) {
     return (
       <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-        <SheetContent side={side} className="zn-planpanel zn-planpanel--modal" aria-describedby={undefined}>
+        <SheetContent side={side} className="zn-planpanel zn-planpanel--modal" aria-describedby={undefined} initialFocus={bodyRef}>
           {panelContent}
         </SheetContent>
       </Sheet>
