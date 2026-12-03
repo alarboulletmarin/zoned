@@ -198,7 +198,7 @@
         },
         "free": {
           "q": "Is Zoned free?",
-          "a": "Yes, and forever. No paid tier, no ads. Open-source under the MIT licence."
+          "a": "Yes. No paid tier or ads. The code is MIT licensed, and the workouts and plans are available under CC BY 4.0."
         },
         "data": {
           "q": "Where is my data stored?",
@@ -235,8 +235,8 @@
         "github": "GitHub",
         "changelog": "Changelog"
       },
-      "license": "© {{year}} · ZONED · MIT",
-      "licenses": "Licences",
+      "license": "© {{year}} Zoned",
+      "licenses": "Legal information and credits",
       "sitemap": "Site map",
       "version": "v.{{version}}"
     }

@@ -185,6 +185,30 @@ export function removeLayer(composition: TodayComposition, id: string): TodayCom
 }
 
 /**
+ * Basculer le suivi d'une source. `previous` est la couche telle qu'elle était
+ * avant la bascule précédente de la même ligne : la remettre fait du second
+ * appui une vraie annulation (une semaine retrouve SA semaine, pas celle que
+ * l'on regarde, et une source sans couche n'en garde pas).
+ */
+export function toggleFollow(
+  plans: readonly TrainingPlan[],
+  composition: TodayComposition,
+  plan: TrainingPlan,
+  follow: boolean,
+  lookedAt: Date,
+  today: Date,
+  previous?: { layer: TodayLayer | undefined },
+): TodayComposition {
+  if (previous) {
+    const restored = previous.layer ? upsert(composition, previous.layer) : removeLayer(composition, plan.id);
+    if (resolveTodaySources(plans, restored, today).some((s) => s.plan.id === plan.id) === follow) return restored;
+  }
+  return follow && plan.config.isSingleWeek
+    ? placeWeek(composition, plan.id, lookedAt)
+    : setLayerEnabled(composition, plan.id, follow);
+}
+
+/**
  * Nettoyer les couches dont le plan n'existe plus. Un plan supprimé laissait
  * une couche orpheline, inoffensive mais éternelle.
  */

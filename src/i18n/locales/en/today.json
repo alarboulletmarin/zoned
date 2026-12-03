@@ -147,6 +147,9 @@
     "back": "Back to today"
   },
   "compose": {
+    "listTitle": "Your plans and weeks",
+    "following": "Following",
+    "unfollow": "Unfollow",
     "title": "What I follow",
     "body": "Today shows, day by day, the sessions from everything you follow.",
     "moveHere": "Follow on the week of {{date}}",
@@ -160,7 +163,6 @@
     "mergeDone": "Added to the plan. Undo from the plan page.",
     "mergeFailed": "The addition could not be saved.",
     "mergeLabel": "{{week}} added to week {{n}}",
-    "followed": "Following",
     "follow": "Follow",
     "weekOf": "week of {{date}}",
     "week": "week",
@@ -181,7 +183,6 @@
     "emptyGroup": "No items.",
     "overlap_one": "Overlaps {{name}} for {{count}} week",
     "overlap_other": "Overlaps {{name}} for {{count}} weeks",
-    "available": "Available",
     "weekSummary": "{{period}}, {{sessions}}",
     "nextWeeks": "The next {{count}} weeks",
     "mondays": "Mondays",

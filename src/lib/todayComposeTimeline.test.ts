@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { buildComposeTimeline, monthForColumn, overlapWeeks, shortSourceName } from "./todayComposeTimeline";
+import { buildComposeTimeline, monthForColumn, openingRows, overlapWeeks, shortSourceName } from "./todayComposeTimeline";
+import { EMPTY_COMPOSITION, layerFor, placeWeek, resolveTodaySources, toggleFollow, type TodayComposition } from "./todayComposition";
 import { isoDateOnly } from "./planDates";
 import type { TrainingPlan } from "@/types/plan";
 
@@ -136,5 +137,48 @@ describe("short source names", () => {
 
   test("falls back to the plan name without the Plan prefix when no distance exists", () => {
     expect(shortSourceName(plan("base", "2026-11-30"), "Plan Endurance", distanceName)).toBe("Endurance");
+  });
+});
+
+describe("follow toggle", () => {
+  const running = plan("running", "2026-11-30", 8);
+  const week = plan("week", "2026-11-30", 1, true);
+  const plans = [running, week];
+  const looked = new Date(2026, 11, 14);
+  const followed = (composition: TodayComposition) => resolveTodaySources(plans, composition, today).map(s => s.plan.id);
+
+  function twice(start: TodayComposition, target: TrainingPlan) {
+    const on = followed(start).includes(target.id);
+    const once = toggleFollow(plans, start, target, !on, looked, today);
+    expect(followed(once).includes(target.id)).toBe(!on);
+    return toggleFollow(plans, once, target, on, looked, today, { layer: layerFor(start, target.id) });
+  }
+
+  test("twice gives a plan or an unplaced week its state back, without writing a layer", () => {
+    expect(twice(EMPTY_COMPOSITION, running)).toEqual(EMPTY_COMPOSITION);
+    expect(twice(EMPTY_COMPOSITION, week)).toEqual(EMPTY_COMPOSITION);
+  });
+
+  test("a week followed on another week than the one looked at comes back to it", () => {
+    const placed = placeWeek(EMPTY_COMPOSITION, "week", new Date(2026, 11, 7));
+    expect(twice(placed, week)).toEqual(placed);
+  });
+
+  test("a week followed for the first time lands on the week looked at", () => {
+    expect(layerFor(toggleFollow(plans, EMPTY_COMPOSITION, week, true, looked, today), "week")?.anchor).toBe("2026-12-14");
+  });
+
+  test("a memory that no longer flips the state is ignored", () => {
+    const next = toggleFollow(plans, EMPTY_COMPOSITION, week, true, looked, today, { layer: undefined });
+    expect(followed(next)).toContain("week");
+  });
+
+  test("the order is followed first at the opening, and changes at the next one only", () => {
+    const rows = (composition: TodayComposition) => openingRows(buildComposeTimeline(
+      plans.map(p => ({ plan: p, followed: followed(composition).includes(p.id) })), today,
+    )).map(row => row.id);
+    expect(rows(EMPTY_COMPOSITION)).toEqual(["running", "week"]);
+    const swapped = toggleFollow(plans, placeWeek(EMPTY_COMPOSITION, "week", looked), running, false, looked, today);
+    expect(rows(swapped)).toEqual(["week", "running"]);
   });
 });

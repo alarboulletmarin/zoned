@@ -144,6 +144,10 @@
     "back": "Torna a oggi"
   },
   "compose": {
+    "listTitle": "I tuoi piani e le tue settimane",
+    "follow": "Segui",
+    "following": "Seguito",
+    "unfollow": "Non seguire più",
     "title": "Cosa seguo",
     "body": "Il piano in corso e le settimane che segui in parallelo. Una settimana seguita si legge accanto al piano, seduta per seduta; aggiunta al piano, entra a farne parte.",
     "moveHere": "Segui nella settimana del {{date}}",
