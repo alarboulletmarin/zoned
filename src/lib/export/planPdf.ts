@@ -100,6 +100,11 @@ function dayLabel(dayOfWeek: number): string {
 }
 
 /** Get session type label (short) */
+/** The stored intensity is an English id, printed as is in French and English. */
+export function strengthIntensityLabel(intensity: string): string {
+  return isOptional(getLanguage()) ? i18n.t(`strength:intensity.${intensity}`) : intensity;
+}
+
 export function typeLabel(sessionType: string, template: AnyWorkoutTemplate | undefined): string {
   if (template && isStrengthWorkout(template)) {
     const label = STRENGTH_CAT_LABELS[template.category];
@@ -536,9 +541,7 @@ export async function exportPlanToPDF(
       if (!template) continue;
       const dur = template.typicalDuration ? `${template.typicalDuration.min}-${template.typicalDuration.max} min` : "";
       if (isStrengthWorkout(template)) {
-        // The stored intensity is an English id, printed as is in French and English.
-        const intensity = isOptional(getLanguage()) ? i18n.t(`strength:intensity.${template.intensity}`) : template.intensity;
-        const facts = [typeLabel("strength", template), intensity, dur].filter(Boolean).join(" · ");
+        const facts = [typeLabel("strength", template), strengthIntensityLabel(template.intensity), dur].filter(Boolean).join(" · ");
         entries.push(h.strengthStructure(template, exerciseNames, { facts }));
       } else {
         const facts = [typeLabel(template.sessionType, template), `Z${getPeakZone(template)}`, dur]
