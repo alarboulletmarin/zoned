@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Search,
+  BookOpen,
   Moon,
   Sun,
   ThemeAuto,
@@ -32,6 +33,7 @@ import { isSupported } from "@/i18n/languages";
 import { MobileMenu } from "./MobileMenu";
 import { Wordmark } from "./Wordmark";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
 import { isMac } from "@/lib/platform";
 import { isServerSnapshot } from "@/prerender/snapshot";
@@ -44,7 +46,7 @@ import { localeTo } from "@/lib/seo/locale-to";
 // ────────────────────────────────────────────────────────────────────────────
 
 import type { NavChild, NavSection } from "./navigation";
-import { HOME_LINK_STATE, PRIMARY_NAV, isNavActive } from "./navigation";
+import { HOME_LINK_STATE, PRIMARY_NAV, desktopNavigation, isNavActive } from "./navigation";
 
 export type { NavChild, NavSection };
 export { PRIMARY_NAV, isNavActive };
@@ -58,6 +60,8 @@ export function TopBar() {
   const lang = useLanguage();
   const { openPalette } = useCommandPalette();
   const currentLang = lang;
+  const { settings } = useSettings();
+  const desktop = desktopNavigation(settings.disabledModules);
   // Below lg (1024px) the five doors plus the tool cluster no longer fit, so
   // the doors move to the full-screen MobileMenu, opened by the one glyph the
   // bar gains at its start.
@@ -113,13 +117,14 @@ export function TopBar() {
 
       {showDesktop && (
         <nav aria-label={t("nav.primary")} className="zn-topbar__nav">
-          {PRIMARY_NAV.map((section) => (
+          {desktop.primary.map((section) => (
             <NavDoor
               key={section.id}
               section={section}
               active={isNavActive(pathname, section)}
             />
           ))}
+          {desktop.understand && <UnderstandMenu section={desktop.understand} icon={false} />}
         </nav>
       )}
 
@@ -127,11 +132,11 @@ export function TopBar() {
           the paper, told apart by hairlines. Their 44px target is kept, just
           not drawn.
 
-          Search, language and theme stay on every viewport, they are the
-          three things reached without a destination in mind, and burying them
-          in the menu cost a tap for each. Only the account door is desktop-
-          only: below 1024px its pages are a group of the full-screen menu. */}
+          Search and language stay on every viewport. On compact desktops,
+          Learn takes the theme's place, and the theme moves to the account
+          menu. Below 1024px the account pages live in the full-screen menu. */}
       <div className="zn-topbar__tools">
+        {showDesktop && desktop.understand && <UnderstandMenu section={desktop.understand} icon />}
         <button
           type="button"
           onClick={openPalette}
@@ -210,7 +215,7 @@ export function TopBar() {
           onClick={onThemeCycle}
           title={themeLabel}
           aria-label={themeLabel}
-          className="zn-topbar__tool"
+          className="zn-topbar__tool zn-topbar__theme"
         >
           {themePreference === "system" ? (
             <ThemeAuto />
@@ -221,7 +226,7 @@ export function TopBar() {
           )}
         </button>
 
-        {showDesktop && <AccountMenu />}
+        {showDesktop && <AccountMenu themeLabel={themeLabel} onThemeCycle={onThemeCycle} themePreference={themePreference} />}
       </div>
     </header>
   );
@@ -292,7 +297,7 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
         <div className="zn-topbar__panel-card">
           <ul className="zn-topbar__panel-list">
             {section.children!.map((child) => (
-              <li key={child.to}>
+              <li key={child.to} className={child.separator ? "zn-topbar__panel-separated" : undefined}>
                 <Link
                   to={localeTo(child.to, lang)}
                   viewTransition
@@ -314,9 +319,50 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
   );
 }
 
+/** Radix supplies arrow navigation, Escape and focus restoration in both placements. */
+function UnderstandMenu({ section, icon }: { section: NavSection; icon: boolean }) {
+  const { t } = useTranslation("common");
+  const lang = useLanguage();
+  const { pathname } = useLocation();
+  return (
+    <div className={icon ? "zn-topbar__learn-icon" : "zn-topbar__learn-text"}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" className={icon ? "zn-topbar__tool zn-topbar__learn-trigger" : "zn-topbar__door zn-topbar__learn-trigger"}
+            aria-label={t(section.labelKey)} data-active={isNavActive(pathname, section) || undefined}>
+            {icon ? <BookOpen /> : <>{t(section.labelKey)}<ChevronDown className="zn-topbar__door-chevron" /></>}
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="zn-topbar__learn-menu">
+          {section.groups!.map((group) => (
+            <div key={group.labelKey} className="zn-topbar__learn-group" role="group" aria-label={t(group.labelKey)}>
+              <DropdownMenuLabel className="zn-topbar__learn-heading">{t(group.labelKey)}</DropdownMenuLabel>
+              {group.paths.map((path) => {
+                const child = section.children!.find((item) => item.to === path)!;
+                return (
+                  <DropdownMenuItem asChild key={path}>
+                    <Link to={localeTo(path, lang)} viewTransition className="zn-topbar__learn-link" aria-current={pathname === path ? "page" : undefined}>
+                      <span className="zn-topbar__panel-label">{t(child.labelKey)}</span>
+                      {child.descKey && <span className="zn-topbar__panel-desc">{t(child.descKey)}</span>}
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              })}
+            </div>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
 /** The account door, everything personal, plus settings, behind one glyph.
  *  Click-only (no hover) so it does not fight the nav panels. */
-function AccountMenu() {
+function AccountMenu({ themeLabel, onThemeCycle, themePreference }: {
+  themeLabel: string;
+  onThemeCycle: () => void;
+  themePreference: "system" | "light" | "dark";
+}) {
   const { t } = useTranslation("common");
   return (
     <DropdownMenu>
@@ -326,6 +372,10 @@ function AccountMenu() {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="zn-topbar__account-menu">
+        <DropdownMenuItem className="zn-topbar__account-theme" onSelect={onThemeCycle}>
+          {themePreference === "system" ? <ThemeAuto /> : themePreference === "light" ? <Sun /> : <Moon />}
+          {themeLabel}
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/profile">
             <UserRound />

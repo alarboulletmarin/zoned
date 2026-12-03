@@ -16,6 +16,8 @@
 import type { ModuleId } from "@/types/settings";
 
 export interface NavChild {
+  /** Separate this desktop-only addition from the door's own pages. */
+  separator?: boolean;
   to: string;
   labelKey: string;
   /** Short caption shown under the label in the dropdown. Optional. */
@@ -38,6 +40,7 @@ export interface NavChild {
 export const HOME_LINK_STATE = { landing: true } as const;
 
 export interface NavSection {
+  groups?: { labelKey: string; paths: string[] }[];
   /** Stable id, the door's name in the design kit. */
   id: string;
   to: string;
@@ -181,6 +184,10 @@ export const TOOLS_NAV: NavSection[] = [
     module: "raceSimulator",
   },
   {
+    groups: [
+      { labelKey: "topnav.learnRead", paths: ["/learn", "/guides", "/nutrition", "/glossary"] },
+      { labelKey: "topnav.learnMethod", paths: ["/methodology", "/plans/methodology"] },
+    ],
     id: "understand",
     to: "/learn",
     labelKey: "nav.understand",
@@ -198,6 +205,25 @@ export const TOOLS_NAV: NavSection[] = [
     ],
   },
 ];
+
+/** Desktop additions reuse the mobile tools without changing the hub rails. */
+export function desktopNavigation(disabledModules: readonly ModuleId[]) {
+  const tools = TOOLS_NAV.filter((section) => !section.module || !disabledModules.includes(section.module));
+  const race = tools.find((section) => section.id === "raceSim");
+  return {
+    primary: PRIMARY_NAV.map((section) => section.id === "plan" && race ? {
+      ...section,
+      prefix: [...section.prefix, race.to],
+      children: [...(section.children ?? []), {
+        to: race.to,
+        labelKey: race.labelKey,
+        descKey: "topnav.raceSimDesc",
+        separator: true,
+      }],
+    } : section),
+    understand: tools.find((section) => section.id === "understand"),
+  };
+}
 
 /**
  * Le sol du menu plein écran, sous le filet : ce qui n'est pas une

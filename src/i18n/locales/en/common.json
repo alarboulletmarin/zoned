@@ -526,6 +526,8 @@
     "myNumbers": "My numbers"
   },
   "topnav": {
+    "learnRead": "Read",
+    "learnMethod": "The method",
     "account": "Account",
     "libraryAll": "All sessions",
     "libraryAllDesc": "Running, cycling, swimming, strength",

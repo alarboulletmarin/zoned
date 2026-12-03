@@ -5,6 +5,8 @@ import { join } from "path";
 import {
   FOOTER_GROUPS,
   FOOTER_LEGAL_LINK,
+  desktopNavigation,
+  isNavActive,
   HOME_LINK_STATE,
   MENU_FOOT_LINKS,
   PRIMARY_NAV,
@@ -186,5 +188,43 @@ describe("la navigation elle-même", () => {
         seen.set(child.to, section.id);
       }
     }
+  });
+});
+
+
+describe("desktop navigation", () => {
+  test("understand keeps every child in its two menu groups", () => {
+    const { understand } = desktopNavigation([]);
+    expect(understand).toBeDefined();
+    const paths = understand!.groups!.flatMap((group) => group.paths);
+    expect(paths).toHaveLength(6);
+    expect(new Set(paths).size).toBe(6);
+    expect([...paths].sort()).toEqual(TOOLS_NAV.find((s) => s.id === "understand")!.children!.map((c) => c.to).sort());
+  });
+
+  test("race simulator follows prebuilt plans only on desktop", () => {
+    const plan = desktopNavigation([]).primary.find((s) => s.id === "plan")!;
+    expect(plan.children!.slice(-2).map((c) => c.to)).toEqual(["/plan/new/prebuilt", "/race-simulator"]);
+    expect(plan.children!.at(-1)!.separator).toBe(true);
+    expect(isNavActive("/race-simulator", plan)).toBe(true);
+    expect(PRIMARY_NAV.find((s) => s.id === "plan")!.children!.some((c) => c.to === "/race-simulator")).toBe(false);
+  });
+
+  for (const disabled of [["learn"], ["raceSimulator"], ["learn", "raceSimulator"]] as const) {
+    test(`hidden modules: ${disabled.join(", ")}`, () => {
+      const nav = desktopNavigation(disabled);
+      expect(!!nav.understand).toBe(!disabled.some((id) => id === "learn"));
+      expect(nav.primary.find((s) => s.id === "plan")!.children!.some((c) => c.to === "/race-simulator")).toBe(!disabled.some((id) => id === "raceSimulator"));
+    });
+  }
+
+  test("understand marks its own routes and nested pages active", () => {
+    const section = desktopNavigation([]).understand!;
+    for (const path of ["/learn", "/methodology", "/guides", "/nutrition", "/glossary"]) {
+      expect(isNavActive(path, section)).toBe(true);
+      expect(isNavActive(`${path}/example`, section)).toBe(true);
+    }
+    expect(isNavActive("/plans/methodology", section)).toBe(false);
+    expect(isNavActive("/learning", section)).toBe(false);
   });
 });
