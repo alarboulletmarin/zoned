@@ -101,7 +101,7 @@ En contribuant a ce projet, vous acceptez de maintenir un environnement respectu
 
 ## Licence des contributions
 
-Zoned est publie sous licence MIT (voir [LICENSE](LICENSE)). En proposant une contribution — Pull Request, contenu d'issue, traduction, article ou seance JSON — vous acceptez qu'elle soit publiee sous cette meme licence, et vous confirmez avoir le droit de la soumettre. Vous conservez le droit d'auteur sur ce que vous ecrivez ; vous accordez simplement au projet et a ses utilisateurs les droits que le MIT confere.
+En proposant une contribution, tu confirmes avoir le droit de la soumettre et tu conserves ton droit d’auteur. Les contributions aux séances et aux plans, y compris leurs traductions, sont publiées sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le code, l’interface et les autres contributions originales au projet sont publiés sous [MIT](LICENSE). Les ressources tierces conservent leurs propres licences.
 
 Concretement : ne soumettez que ce que vous avez ecrit vous-meme, ou du contenu dont la licence autorise cette redistribution. Ne recopiez pas une seance, un article ou une traduction depuis un livre, un site ou une application tierce. Citer une source, en revanche, est encourage : une reference bibliographique attribuee a son auteur renforce la page methodologie.
 
@@ -167,7 +167,7 @@ By contributing, you agree to maintain a respectful and inclusive environment. B
 
 ## Licensing of contributions
 
-Zoned is released under the MIT licence (see [LICENSE](LICENSE)). By offering a contribution — a Pull Request, issue content, a translation, an article or a workout JSON — you agree that it is published under that same licence, and you confirm you have the right to submit it. You keep the copyright on what you write; you are granting the project and its users the rights MIT conveys, nothing more.
+By submitting a contribution, you confirm that you have the right to submit it and retain your copyright. Contributions to workouts and plans, including translations, are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code, interface text and other original contributions to the project are published under [MIT](LICENSE). Third-party resources retain their own licences.
 
 In practice: submit only what you wrote yourself, or content whose licence permits this redistribution. Do not copy a workout, an article or a translation out of a book, a website or a competing app. Citing a source is the opposite of a problem. An attributed reference strengthens the methodology page.
 

@@ -4,6 +4,7 @@ import { join } from "path";
 
 import {
   FOOTER_GROUPS,
+  FOOTER_LEGAL_LINK,
   desktopNavigation,
   isNavActive,
   HOME_LINK_STATE,
@@ -70,7 +71,7 @@ function reachableFromNav(): Set<string> {
 }
 
 function reachableFromFooter(): Set<string> {
-  const out = new Set<string>();
+  const out = new Set<string>([FOOTER_LEGAL_LINK.to]);
   for (const group of FOOTER_GROUPS) {
     for (const link of group.links) if (link.to) out.add(link.to);
   }

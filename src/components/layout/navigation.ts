@@ -264,6 +264,8 @@ export interface FooterLink {
 
 export const GITHUB_URL = "https://github.com/alarboulletmarin/zoned";
 
+export const FOOTER_LEGAL_LINK = { to: "/legal", labelKey: "homepage:home.footer.licenses" } as const;
+
 export const FOOTER_GROUPS: { titleKey: string; links: FooterLink[] }[] = [
   {
     titleKey: "homepage:home.footer.groups.product",

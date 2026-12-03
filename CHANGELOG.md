@@ -9,6 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Desktop navigation restores Learn and adds the race-day simulator to My plan, respecting hidden modules.
+- The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.
+- Workout downloads use Zoned’s own FIT encoder.
+- Today: the What I follow sheet follows and unfollows with one toggle button, rows keep their place until it is reopened, and on desktop it opens as a side panel.
+- Today: the month view reads like the day strip, one box per day showing its status, weekly totals, and past sessions left open shown as to close.
+
+### Fixed
+
+- Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
+- Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.
 
 ## [1.4.1] - 2026-12-03
 
