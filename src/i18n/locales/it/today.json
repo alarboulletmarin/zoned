@@ -21,18 +21,11 @@
       "hint": "Non sei pronto a impegnarti per più settimane?",
       "hintLink": "Estrai una seduta dalla libreria"
     },
-    "inPlan": "Piano",
     "inWeek": "La mia settimana",
-    "position": "settimana {{n}} / {{total}}",
-    "positionOpen": "settimana {{n}}",
-    "countdown": "G-{{days}}",
     "openPlan": "Apri il mio piano",
     "openWeek": "Apri la mia settimana",
     "openDetail": "Vedi i dettagli",
-    "next": "Prossima seduta: {{day}}, {{duration}}",
-    "rank": "seduta {{n}} / {{total}}",
-    "reclose": "Modifica l'esito",
-    "alsoLabel": "Anche"
+    "next": "Prossima seduta: {{day}}, {{duration}}"
   },
   "upcoming": {
     "plan": {
@@ -54,10 +47,8 @@
     "restLine": "Nulla di previsto quel giorno.",
     "weeks_one": "{{count}} settimana",
     "weeks_other": "{{count}} settimane",
-    "race": "Gara {{date}} · G-{{days}}",
-    "before": "Correre prima?",
-    "draw": "Estrai una seduta",
-    "log": "Annota un'uscita"
+    "race": "Gara il {{date}}, tra {{days}} giorni",
+    "before": "Correre prima?"
   },
   "empty": {
     "title": "Da cosa cominci?",
@@ -88,20 +79,15 @@
   "rail": {
     "label": "Sedute di oggi",
     "words": "uno,due,tre,quattro,cinque,sei",
-    "count_one": "{{n}} seduta · {{duration}}",
-    "count_other": "{{n}} sedute · {{duration}}",
-    "closed": "Giornata chiusa · {{duration}}",
+    "count_one": "{{n}} seduta di {{duration}}",
+    "count_other": "{{n}} sedute per {{duration}}",
+    "closed": "Giornata chiusa in {{duration}}",
     "tab": "Seduta {{n}} di {{total}}, {{name}}, {{duration}}",
     "state": {
       "completed": "svolta",
       "modified": "svolta, modificata",
       "skipped": "saltata"
     }
-  },
-  "quick": {
-    "draw": "Estrai una seduta",
-    "week": "La mia settimana",
-    "weekNew": "Costruisci una settimana"
   },
   "art": {
     "brief": "Una figura in piedi sulla riga, a riposo prima della corsa.",
@@ -131,8 +117,8 @@
   "month": {
     "previous": "Mese precedente",
     "next": "Mese successivo",
-    "sessions_one": "una seduta pianificata · {{minutes}}",
-    "sessions_other": "{{count}} sedute pianificate · {{minutes}}",
+    "sessions_one": "una seduta pianificata di {{minutes}}",
+    "sessions_other": "{{count}} sedute pianificate per {{minutes}}",
     "empty": "nulla di pianificato",
     "review": "Bilancio di {{month}}",
     "reviewToDate": "Bilancio al {{date}}",
@@ -152,22 +138,12 @@
     "back": "Torna a oggi"
   },
   "compose": {
-    "open": "Cosa compone la mia settimana",
-    "title": "La mia settimana è composta da",
+    "title": "Cosa seguo",
     "body": "Il piano in corso e le settimane che segui in parallelo. Una settimana seguita si legge accanto al piano, seduta per seduta; aggiunta al piano, entra a farne parte.",
-    "plans": "Piani",
-    "weeks": "Le mie settimane",
-    "noPlans": "Nessun piano in corso o in arrivo.",
-    "noWeeks": "Nessuna settimana ancora costruita.",
-    "underWay": "settimana {{n}} / {{total}}",
-    "startsIn_one": "inizia domani",
-    "startsIn_other": "inizia tra {{count}} giorni",
-    "placedOn": "seguita nella settimana del {{date}}",
     "moveHere": "Segui nella settimana del {{date}}",
     "newWeek": "Costruisci una nuova settimana",
     "newPlan": "Crea un piano",
     "switchPlan": "Segui {{name}}",
-    "switchWeek": "Segui {{name}}",
     "merge": "Aggiungi al piano {{plan}}, settimana {{n}}",
     "mergeAdd": "Aggiungi alle sedute del piano",
     "mergeReplace": "Sostituisci le sedute del piano in quella settimana",
@@ -189,12 +165,12 @@
   },
   "rings": {
     "label": "Anelli della settimana",
-    "week": "Settimana {{n}} · {{dates}}",
-    "day": "{{day}} · G{{n}}/7",
-    "strip": "La tua settimana · G{{n}}/7",
+    "week": "Settimana {{n}}, {{dates}}",
+    "day": "{{day}}, giorno {{n}} di 7",
+    "strip": "La tua settimana, giorno {{n}} di 7",
     "details": "Dettagli",
     "fold": "Comprimi",
-    "reference": "Nessun piano · riferimento = la tua media su 4 settimane",
+    "reference": "Nessun piano, il riferimento è la tua media su 4 settimane",
     "metric": {
       "label": "Misura mostrata",
       "time": "Tempo",
@@ -236,9 +212,9 @@
       "strengthAvg_other": "Potenziamento: {{done}} sedute, media {{count}}"
     },
     "total": "Totale settimana",
-    "load": "Carico · TSS",
+    "load": "Carico (TSS)",
     "offPlan": {
-      "title": "Fuori piano · non negli anelli",
+      "title": "Fuori piano, non negli anelli",
       "count_one": "{{count}} attività",
       "count_other": "{{count}} attività",
       "load": "+{{load}} TSS"

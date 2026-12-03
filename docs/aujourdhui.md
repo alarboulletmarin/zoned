@@ -114,8 +114,8 @@ toujours une semaine calendaire, et `calendarWeekRange` suffit pour les bilans.
   Testé, y compris le scénario du bug.
 - `src/hooks/useTodayComposition.ts` : lecture, écriture, nettoyage des
   couches orphelines une fois les plans chargés.
-- `src/components/domain/TodayComposePanel.tsx` : la feuille **Composer le
-  cockpit**. Un interrupteur par plan (en cours ou à venir) et par semaine.
+- `src/components/domain/TodayComposePanel.tsx` : la feuille **Ce que je
+  suis** (voir plus bas). Un interrupteur par plan (en cours ou à venir) et par semaine.
   Allumer une semaine la pose sur la semaine **regardée** dans le cockpit, pas
   forcément celle qu'on vit : depuis la grille du mois, on pose une semaine de
   décharge trois semaines plus loin sans quitter l'écran. Les interrupteurs
@@ -136,15 +136,16 @@ toujours une semaine calendaire, et `calendarWeekRange` suffit pour les bilans.
   badge, Cockpit, à côté de la catégorie et du budget (cette semaine, la
   prochaine, retirer). Poser ailleurs se fait depuis la grille du mois de
   `/today`. `WeeksListPage` dit où chaque semaine est posée.
-- **Écrire depuis le cockpit vers une source** : Ajouter une séance, sur le
-  jour choisi, ouvre un menu qui nomme la source (chaque plan ou semaine
-  couvrant ce jour, plus Une nouvelle semaine, posée ici), puis le
+- **Écrire depuis le cockpit vers une source** : Ajouter à ce jour ouvre la
+  feuille `TodayAddSheet` ; Une séance à faire demande Dans quoi ? et nomme
+  la source (chaque plan ou semaine couvrant ce jour, plus Une nouvelle
+  semaine, posée ici), puis le
   sélecteur de séance du plan (`PlanWorkoutPanel`, en feuille). La séance
   est composée par `sessionFromWorkout` ou `makeActivitySession`, exactement
   comme depuis la page de la semaine, et posée par `pushSessionToPlan`. La
   semaine neuve est nommée par son lundi et posée à sa naissance.
 - **Ajouter une semaine au plan** (le geste s'appelait Fusionner) : depuis la
-  feuille Ce qui compose ma semaine, depuis la page de la semaine (badge
+  feuille Ce que je suis, depuis la page de la semaine (badge
   Ajouter au plan · semaine N, quand elle est suivie sur une semaine d'un
   plan) et depuis la page du plan (Ajouter une semaine ici, sur la semaine
   regardée, une des miennes ou une du catalogue, `AddWeekToPlanSheet`).
@@ -219,8 +220,8 @@ les largeurs :
   aplats noirs devenait la chose la plus lourde de l'écran) et une coche ;
   sautée, la hachure ; prévue, le contour seul. La sélection est un cadre
   épais, un seul élément, qui glisse d'un onglet à l'autre. Au-dessus, le
-  kicker compte la journée, `DEUX SÉANCES · 1 H 31`, puis
-  `JOURNÉE BOUCLÉE · 1 H 31` quand tout est clos ;
+  kicker compte la journée, `DEUX SÉANCES POUR 1 H 31`, puis
+  `JOURNÉE BOUCLÉE EN 1 H 31` quand tout est clos ;
 - **le héros** : la séance choisie, rendue par `CockpitSession` comme avant.
   Une seule est montée. Sans choix, c'est la première qui reste à faire,
   sinon la dernière. Sur une séance close, Voir le détail passe au contour :
@@ -248,9 +249,46 @@ pose sa barre unique sur le jour réel (`src/lib/todayEmpty.ts`, testé). Dès
 phrase et le bouton à gauche, la semaine à droite.
 
 La figure de fermeture et la ligne réservée sous la date ne sont pas montées
-dans cet état. Ce qui compose ma semaine, les activités du jour, le journal et
+dans cet état. Ce que je suis, les activités du jour, le journal et
 le bilan du dimanche restent dessous. Rien n'est mémorisé : le choix repart de
 la course à chaque visite.
+
+## Le cockpit lisible (#238)
+
+Avec un plan en cours et une semaine suivie en même temps, la page ne disait
+ni la date ni la durée de chaque jour, nommait Séance une activité libre, et
+cachait ce qui était suivi derrière deux lignes PLAN et AUSSI.
+
+- **La bande des jours** (téléphone) : chaque jour porte sa lettre, son
+  numéro et sa durée (`2h15`, `repos`). Le jour choisi est en encre
+  inversée ; le total flottant et le trait sous la lettre ont disparu.
+  La date et le sélecteur Semaine / Mois partagent une ligne.
+- **Le héros** : le kicker met le jour à gauche et la source à droite. Une
+  activité libre (`__activity_*`) prend le nom de son sport, Séance libre de
+  45 min, Sans contenu prévu et un lien vers la bibliothèque filtrée sur ce
+  sport, sans profil réservé.
+- **Les gestes** : Voir le détail et Clôturer côte à côte, puis Ajouter à ce
+  jour, la même feuille dans l'état à venir. Les trois façons d'ajouter
+  (séance à faire, activité déjà faite, séance au hasard) y sont nommées une
+  fois.
+- **La carte Ce que je suis** remplace PLAN et AUSSI : les sources en cours,
+  puis le trou s'il y en a un (Rien de prévu jusqu'au 13 déc.), puis la
+  source à venir, et Modifier ce que je suis.
+- **La feuille Ce que je suis** : une bande des prochaines semaines dessinée
+  comme la bande des jours, un bloc par source suivie (plein pour un plan,
+  contour pour une semaine), un tiret quand rien n'est suivi, une semaine
+  rangée dans le mois de son jeudi. Elle se redessine quand on allume ou
+  éteint une source. Une phrase dit le cumul et la fin de ce qui est suivi.
+  Les sources suivies sont des cartes (avancement d'un plan en cellules),
+  les disponibles une liste avec leur chevauchement en semaines. Le calcul
+  est dans `src/lib/todayComposeTimeline.ts`, testé.
+
+**Pas de point médian pour coller des libellés.** Une ligne comme
+`36 min · ~6 km` ou `semaine 4 / 9 · J-72` se lit comme un relevé, pas
+comme une phrase. Sur cette page, des mesures côte à côte sont séparées par
+l'écart (`Facts`, `.zn-facts`), et le reste s'écrit en phrase courte
+(Semaine 4 sur 9, course le 13 févr.). Pas d'abréviation télégraphique non
+plus (`sem.`, `J-72`, `×2`).
 
 ## Le mouvement
 

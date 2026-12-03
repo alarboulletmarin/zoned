@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
@@ -10,6 +10,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { buildComposeTimeline, overlapWeeks, shortSourceName } from "@/lib/todayComposeTimeline";
 import { Switch } from "@/components/ui/switch";
 import { getPlanMonday, isoDateOnly } from "@/lib/planDates";
 import { mergeWeekIntoPlan, type MergeWeekMode } from "@/lib/planStorage";
@@ -29,26 +31,7 @@ import {
 import { getDateLocale, usePickLang } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-/**
- * Ce que le cockpit suit, et ce qu'on lui pose.
- *
- * Une feuille, pas une page : on l'ouvre depuis le cockpit, on allume un plan
- * ou on pose une semaine, on la referme, et l'écran du matin a changé sous
- * elle. Deux listes, parce que ce sont deux objets qui n'entrent pas de la
- * même façon :
- *
- * - un PLAN est daté par lui-même. On le suit ou on l'éteint, et c'est tout ;
- * - une SEMAINE seule n'a pas de date. L'allumer, c'est la POSER sur une
- *   semaine du calendrier, et c'est celle qu'on REGARDE dans le cockpit, pas
- *   forcément celle qu'on vit : depuis la grille du mois, on pose une semaine
- *   de décharge trois semaines plus loin sans quitter l'écran.
- *
- * Les interrupteurs disent l'état RÉEL, celui que `resolveTodaySources` rend,
- * et pas ce que la composition a écrit : une semaine qui se montre par la règle
- * de repli est allumée, même sans couche. L'éteindre écrit alors une couche.
- */
+/** Plans and weeks share the calendar, while keeping their own follow actions. */
 export function TodayComposePanel({
   open,
   onOpenChange,
@@ -71,12 +54,11 @@ export function TodayComposePanel({
   today: Date;
 }) {
   const pickLang = usePickLang();
-  const { t } = useTranslation(["today", "library"]);
+  const { t } = useTranslation("today");
 
   /* La semaine dont la fusion est en train de se décider, ajouter ou
      remplacer : la question ne se pose qu'une fois le geste demandé. */
   const [merging, setMerging] = useState<string | null>(null);
-
   const active = useMemo(
     () => new Set(resolveTodaySources(plans, composition, today).map((s) => s.plan.id)),
     [plans, composition, today],
@@ -89,24 +71,16 @@ export function TodayComposePanel({
      Un plan terminé n'a plus rien à poser dans le cockpit, il n'est pas dans
      la liste, sa page reste sous Mes plans. */
   const planRows = useMemo(() => {
-    const rows: { plan: TrainingPlan; status: string }[] = [];
+    const rows: TrainingPlan[] = [];
     const midnight = new Date(today);
     midnight.setHours(0, 0, 0, 0);
     for (const plan of [...plans].filter((p) => p.config.isSingleWeek !== true).sort(byNewest)) {
       const source: TodaySource = { plan, isWeek: false, monday: getPlanMonday(plan), explicit: false };
       const position = sourcePosition(source, midnight);
-      if (position) {
-        rows.push({
-          plan,
-          status: t("today:compose.underWay", { n: position.weekNumber, total: plan.totalWeeks }),
-        });
-        continue;
-      }
-      const days = Math.ceil((source.monday.getTime() - midnight.getTime()) / DAY_MS);
-      if (days > 0) rows.push({ plan, status: t("today:compose.startsIn", { count: days }) });
+      if (position || source.monday > midnight) rows.push(plan);
     }
     return rows;
-  }, [plans, today, t]);
+  }, [plans, today]);
 
   const weekRows = useMemo(
     () => [...plans].filter((p) => p.config.isSingleWeek === true).sort(byNewest),
@@ -118,12 +92,12 @@ export function TodayComposePanel({
      rien où se fondre, et le geste ne s'affiche pas. */
   const mergeTarget = (anchor: string): { plan: TrainingPlan; weekNumber: number } | null => {
     const [y, m, d] = anchor.split("-").map(Number);
-    return planWeekAt(planRows.map((r) => r.plan), new Date(y, m - 1, d));
+    return planWeekAt(planRows.filter(plan => active.has(plan.id)), new Date(y, m - 1, d));
   };
 
   const handleMerge = (week: TrainingPlan, mode: MergeWeekMode) => {
     const layer = layerFor(composition, week.id);
-    const target = layer?.anchor ? mergeTarget(layer.anchor) : null;
+    const target = mergeTarget(layer?.anchor ?? isoDateOnly(getPlanMonday(week)));
     if (!target) return;
     const name = pickLang(week, "name");
     const ok = mergeWeekIntoPlan(target.plan.id, target.weekNumber, week.id, mode, {
@@ -149,6 +123,47 @@ export function TodayComposePanel({
     });
   };
 
+  const rows = [...planRows, ...weekRows];
+  const timeline = buildComposeTimeline(rows.map(plan => {
+    const followed = active.has(plan.id);
+    const anchor = layerFor(composition, plan.id)?.anchor;
+    return {
+      plan,
+      followed,
+      monday: plan.config.isSingleWeek
+        ? followed
+          ? anchor ? new Date(`${anchor}T00:00:00`) : getPlanMonday(plan)
+          : lookedMonday
+        : undefined,
+    };
+  }), today);
+  const formatDate = (date: Date) => formatMonday(isoDateOnly(date));
+  const sourceName = (plan: TrainingPlan) => pickLang(plan, "name").replace(/^Plan\s+/i, "");
+  const shortName = (plan: TrainingPlan) => shortSourceName(plan, pickLang(plan, "name"),
+    distance => t(`today:compose.distance.${distance}`));
+  const followed = timeline.intervals.filter(row => row.followed);
+  const meta = (plan: TrainingPlan) => {
+    const interval = timeline.intervals.find(row => row.plan.id === plan.id)!;
+    if (plan.config.isSingleWeek) {
+      const count = plan.weeks.reduce((sum, week) => sum + week.sessions.length, 0);
+      return t("today:compose.weekSummary", {
+        period: active.has(plan.id) ? t("today:compose.weekOf", { date: formatDate(interval.start) }) : t("today:compose.week"),
+        sessions: t("today:compose.sessions", { count }),
+      });
+    }
+    return t("today:compose.planStarts", { count: plan.totalWeeks, date: formatDate(interval.start) });
+  };
+  const sample = (plan?: TrainingPlan) => <i aria-hidden="true" className="zn-compose__sample" data-kind={plan ? plan.config.isSingleWeek ? "week" : "plan" : "empty"} />;
+  const cumulative = timeline.cumulativeWeeks[0];
+  const summary = [
+    cumulative ? t(isoDateOnly(cumulative.monday) === isoDateOnly(timeline.start) ? "today:compose.cumulativeCurrent" : "today:compose.cumulative", { date: formatDate(cumulative.monday), count: cumulative.sources.length }) : null,
+    timeline.followedEnd && isoDateOnly(timeline.followedEnd) >= isoDateOnly(today) ? t("today:compose.followedUntil", { date: formatDate(timeline.followedEnd) }) : null,
+  ].filter(Boolean).join(" ");
+  const figureLabel = timeline.columns.map(column => t("today:compose.column", {
+    date: column.monday.toLocaleDateString(getDateLocale(), { day: "numeric", month: "long", year: "numeric" }),
+    sources: column.sources.length ? column.sources.map(source => sourceName(source.plan)).join(", ") : t("today:compose.nothingFollowed"),
+  })).join(". ");
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="zn-compose">
@@ -157,132 +172,103 @@ export function TodayComposePanel({
           <SheetDescription>{t("today:compose.body")}</SheetDescription>
         </SheetHeader>
 
-        <div className="zn-compose__groups">
-          <section className="zn-compose__group">
-            <h3 className="zn-kicker zn-kicker--xs">{t("today:compose.plans")}</h3>
-            {planRows.length === 0 ? (
-              <p className="zn-body zn-muted">{t("today:compose.noPlans")}</p>
-            ) : (
-              <ul className="zn-compose__list">
-                {planRows.map(({ plan, status }) => {
-                  const name = pickLang(plan, "name");
-                  const id = `compose-${plan.id}`;
-                  return (
-                    <li key={plan.id} className="zn-compose__row">
-                      <label htmlFor={id} className="zn-compose__label">
-                        <span className="zn-compose__name">{name}</span>
-                        <span className="zn-compose__status zn-mono">{status}</span>
-                      </label>
-                      <Switch
-                        id={id}
-                        checked={active.has(plan.id)}
-                        onCheckedChange={(checked) =>
-                          onChange(setLayerEnabled(composition, plan.id, checked))
-                        }
-                        aria-label={t("today:compose.switchPlan", { name })}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
+        <figure className="zn-compose__timeline" role="img" aria-label={figureLabel}>
+          <div className="zn-compose__timeline-heading" aria-hidden="true">
+            <h3 className="zn-kicker zn-kicker--xs">{t("today:compose.nextWeeks", { count: timeline.columns.length })}</h3>
+            <span className="zn-mono">{t("today:compose.mondays")}</span>
+          </div>
+          <div className="zn-compose__columns" aria-hidden="true">
+            {timeline.columns.map((column, index) => (
+              <div className="zn-compose__column" key={isoDateOnly(column.monday)}>
+                <span className="zn-compose__month">
+                  {column.month && column.month.toLocaleDateString(getDateLocale(), { month: "short" })}
+                </span>
+                <div className="zn-compose__week" data-current={index === 0 || undefined}>
+                  <span className="zn-compose__stack">
+                    {column.sources.length ? column.sources.map(source => <span key={source.plan.id}>{sample(source.plan)}</span>) : sample()}
+                  </span>
+                  <span className="zn-compose__day">{column.monday.getDate()}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <figcaption className="zn-compose__legend" aria-hidden="true">
+            {followed.map(source => <span key={source.plan.id}>{sample(source.plan)}{shortName(source.plan)}</span>)}
+            <span>{sample()}{t("today:compose.nothingFollowed")}</span>
+          </figcaption>
+        </figure>
+        {summary && <p className="zn-compose__summary">{summary}</p>}
 
-          <section className="zn-compose__group">
-            <h3 className="zn-kicker zn-kicker--xs">{t("today:compose.weeks")}</h3>
-            {weekRows.length === 0 ? (
-              <p className="zn-body zn-muted">{t("today:compose.noWeeks")}</p>
-            ) : (
-              <ul className="zn-compose__list">
-                {weekRows.map((plan) => {
-                  const name = pickLang(plan, "name");
-                  const id = `compose-${plan.id}`;
-                  const on = active.has(plan.id);
-                  const layer = layerFor(composition, plan.id);
-                  // Posée sur son lundi de pose, sinon sur sa semaine de création,
-                  // ce que la règle de repli dit d'elle.
-                  const anchor = layer?.anchor ?? isoDateOnly(getPlanMonday(plan));
-                  const category = plan.config.weekCategory
-                    ? t(`library:weekly.prebuilt.category.${plan.config.weekCategory}`)
-                    : null;
-                  return (
-                    <li key={plan.id} className="zn-compose__row">
-                      <label htmlFor={id} className="zn-compose__label">
-                        <span className="zn-compose__name">
-                          {name}
-                          {category && (
-                            <span className="zn-compose__category zn-mono">{category}</span>
-                          )}
-                        </span>
-                        <span className="zn-compose__status zn-mono">
-                          {on ? t("today:compose.placedOn", { date: formatMonday(anchor) }) : " "}
-                        </span>
-                        {on && anchor !== lookedIso && (
-                          <button
-                            type="button"
-                            className="zn-compose__move"
-                            onClick={() => onChange(placeWeek(composition, plan.id, lookedMonday))}
-                          >
-                            {t("today:compose.moveHere", { date: formatMonday(lookedIso) })}
-                          </button>
-                        )}
-                      </label>
-                      {/* Fusionner : la semaine posée sur une semaine d'un
-                          plan peut y entrer pour de bon. Ajouter par défaut ;
-                          remplacer efface les séances du plan cette
-                          semaine-là, donc il se demande en toutes lettres. */}
-                      <Switch
-                        id={id}
-                        checked={on}
-                        onCheckedChange={(checked) =>
-                          onChange(
-                            checked
-                              ? placeWeek(composition, plan.id, lookedMonday)
-                              : setLayerEnabled(composition, plan.id, false),
-                          )
-                        }
-                        aria-label={t("today:compose.switchWeek", { name })}
-                      />
-                      {on && layer?.anchor && (() => {
-                        const target = mergeTarget(layer.anchor);
-                        if (!target) return null;
-                        return (
-                          <span className="zn-compose__merge">
-                            {merging === plan.id ? (
-                              <>
-                                <button type="button" className="zn-compose__move" onClick={() => handleMerge(plan, "add")}>
-                                  {t("today:compose.mergeAdd")}
-                                </button>
-                                <button type="button" className="zn-compose__move" onClick={() => handleMerge(plan, "replace")}>
-                                  {t("today:compose.mergeReplace")}
-                                </button>
-                                <button type="button" className="zn-compose__move" onClick={() => setMerging(null)}>
-                                  {t("today:compose.mergeCancel")}
-                                </button>
-                              </>
-                            ) : (
-                              <button type="button" className="zn-compose__move" onClick={() => setMerging(plan.id)}>
-                                {t("today:compose.merge", {
-                                  plan: pickLang(target.plan, "name"),
-                                  n: target.weekNumber,
-                                })}
-                              </button>
+        <div className="zn-compose__groups">
+          {[true, false].map(on => {
+            const group = on ? followed.map(row => ({ ...row, count: 1 })) : timeline.available;
+            return (
+              <section key={String(on)} className="zn-compose__group">
+                <h3 className="zn-kicker zn-kicker--xs">{t(on ? "today:compose.followed" : "today:compose.available")}</h3>
+                {group.length === 0 ? <p className="zn-body zn-muted">{t("today:compose.emptyGroup")}</p> : (
+                  <ul className="zn-compose__list" data-followed={on}>
+                    {group.map(row => {
+                      const { plan } = row;
+                      const name = sourceName(plan);
+                      const id = `compose-${plan.id}`;
+                      const isWeek = plan.config.isSingleWeek === true;
+                      const layer = layerFor(composition, plan.id);
+                      const anchor = layer?.anchor ?? isoDateOnly(row.start);
+                      const target = isWeek && on ? mergeTarget(anchor) : null;
+                      const position = !isWeek ? sourcePosition({ plan, isWeek: false, monday: row.start, explicit: false }, today) : null;
+                      const progress = on && position ? t("today:compose.progress", { n: position.weekNumber, total: plan.totalWeeks }) : null;
+                      const follow = (checked: boolean) => onChange(
+                        isWeek && checked ? placeWeek(composition, plan.id, lookedMonday)
+                          : setLayerEnabled(composition, plan.id, checked),
+                      );
+                      return (
+                        <li key={plan.id} className="zn-compose__row" data-followed={on}>
+                          <div className="zn-compose__row-head">
+                            {on && sample(plan)}
+                            <div className="zn-compose__label">
+                              <label htmlFor={id} className="zn-compose__name">{name}</label>
+                              <span className="zn-compose__status">{meta(plan)}</span>
+                              {row.count > 1 && <span className="zn-compose__status">{t("today:compose.identicalPlans", { count: row.count })}</span>}
+                              {!on && followed.map(source => {
+                                const count = overlapWeeks(row, source);
+                                return count > 0 && <span className="zn-compose__overlap" key={source.plan.id}>{t("today:compose.overlap", { name: shortName(source.plan), count })}</span>;
+                              })}
+                            </div>
+                            {on ? <Switch id={id} checked onCheckedChange={follow} aria-label={t("today:compose.switchPlan", { name })} /> : (
+                              <Button id={id} variant="outline" size="sm" onClick={() => follow(true)} aria-label={t("today:compose.switchPlan", { name })}>{t("today:compose.follow")}</Button>
                             )}
-                          </span>
-                        );
-                      })()}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
+                          </div>
+                          {progress && <>
+                            <div className="zn-compose__progress" role="img" aria-label={progress}>
+                              {Array.from({ length: plan.totalWeeks }, (_, index) => <span key={index} className="zn-compose__cell" data-state={index + 1 < position!.weekNumber ? "past" : index + 1 === position!.weekNumber ? "current" : "future"} />)}
+                            </div>
+                            <div className="zn-compose__progress-labels">
+                              <span>{progress}</span>
+                              {plan.config.raceDate && <span>{t("today:compose.raceOn", { date: formatMonday(plan.config.raceDate) })}</span>}
+                            </div>
+                          </>}
+                          {on && isWeek && anchor !== lookedIso && <Button variant="outline" size="sm" onClick={() => onChange(placeWeek(composition, plan.id, lookedMonday))}>{t("today:compose.moveHere", { date: formatDate(lookedMonday) })}</Button>}
+                          {target && <div className="zn-compose__merge">
+                            {merging === plan.id ? <>
+                              <Button variant="outline" size="sm" onClick={() => handleMerge(plan, "add")}>{t("today:compose.mergeAdd")}</Button>
+                              <Button variant="outline" size="sm" onClick={() => handleMerge(plan, "replace")}>{t("today:compose.mergeReplace")}</Button>
+                              <Button variant="outline" size="sm" onClick={() => setMerging(null)}>{t("today:compose.mergeCancel")}</Button>
+                            </> : <Button variant="outline" size="sm" onClick={() => setMerging(plan.id)}>{t("today:compose.merge", { plan: shortName(target.plan), n: target.weekNumber })}</Button>}
+                          </div>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
         </div>
 
         {/* Deux sorties, vers les ateliers : une semaine composée depuis ici
             se pose d'elle-même sur la semaine regardée, c'est ce que `placeOn`
             transporte. */}
-        <p className="zn-compose__exits" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
+        <nav className="zn-compose__exits">
           <Link
             to="/weeks/new"
             state={{ placeOn: lookedIso }}
@@ -296,7 +282,7 @@ export function TodayComposePanel({
             {t("today:compose.newPlan")}
             <ArrowRight />
           </Link>
-        </p>
+        </nav>
       </SheetContent>
     </Sheet>
   );

@@ -14,18 +14,21 @@
       "line_one": "Ton plan commence demain.",
       "line_other": "Ton plan commence dans {{count}} jours."
     },
-    "inPlan": "Plan",
     "inWeek": "Ma semaine",
-    "position": "semaine {{n}} / {{total}}",
-    "positionOpen": "semaine {{n}}",
-    "countdown": "J-{{days}}",
     "openPlan": "Ouvrir mon plan",
     "openWeek": "Ouvrir ma semaine",
     "openDetail": "Voir le détail",
     "next": "Prochaine séance : {{day}}, {{duration}}",
-    "rank": "séance {{n}} / {{total}}",
-    "reclose": "Modifier la clôture",
-    "alsoLabel": "Aussi"
+    "free": "Séance libre",
+    "freeFor": "Séance libre de {{duration}}",
+    "close": "Clôturer",
+    "noContent": "Sans contenu prévu.",
+    "choose": {
+      "running": "Choisir une séance de course",
+      "cycling": "Choisir une séance de vélo",
+      "swimming": "Choisir une séance de natation",
+      "strength": "Choisir une séance de renforcement"
+    }
   },
   "upcoming": {
     "plan": {
@@ -47,10 +50,8 @@
     "restLine": "Rien de prévu ce jour-là.",
     "weeks_one": "{{count}} semaine",
     "weeks_other": "{{count}} semaines",
-    "race": "Course {{date}} · J-{{days}}",
-    "before": "Courir avant ?",
-    "draw": "Tirer une séance",
-    "log": "Noter une sortie"
+    "race": "Course le {{date}}, dans {{days}} jours",
+    "before": "Courir avant ?"
   },
   "empty": {
     "title": "Par quoi tu commences ?",
@@ -81,20 +82,15 @@
   "rail": {
     "label": "Séances du jour",
     "words": "une,deux,trois,quatre,cinq,six",
-    "count_one": "{{n}} séance · {{duration}}",
-    "count_other": "{{n}} séances · {{duration}}",
-    "closed": "Journée bouclée · {{duration}}",
+    "count_one": "{{n}} séance de {{duration}}",
+    "count_other": "{{n}} séances pour {{duration}}",
+    "closed": "Journée bouclée en {{duration}}",
     "tab": "Séance {{n}} sur {{total}}, {{name}}, {{duration}}",
     "state": {
       "completed": "faite",
       "modified": "faite, modifiée",
       "skipped": "sautée"
     }
-  },
-  "quick": {
-    "draw": "Tire-moi une séance",
-    "week": "Ma semaine",
-    "weekNew": "Composer une semaine"
   },
   "art": {
     "brief": "Une figure debout sur le filet, au repos avant la sortie.",
@@ -124,8 +120,8 @@
   "month": {
     "previous": "Mois précédent",
     "next": "Mois suivant",
-    "sessions_one": "une séance prévue · {{minutes}}",
-    "sessions_other": "{{count}} séances prévues · {{minutes}}",
+    "sessions_one": "une séance prévue de {{minutes}}",
+    "sessions_other": "{{count}} séances prévues pour {{minutes}}",
     "empty": "rien de prévu",
     "review": "Bilan de {{month}}",
     "reviewToDate": "Bilan au {{date}}",
@@ -145,29 +141,51 @@
     "back": "Revenir à aujourd'hui"
   },
   "compose": {
-    "open": "Ce qui compose ma semaine",
-    "title": "Ma semaine se compose de",
-    "body": "Le plan en cours, et les semaines que tu suis à côté. Une semaine suivie se lit à côté du plan, séance par séance ; ajoutée au plan, elle entre dedans.",
-    "plans": "Plans",
-    "weeks": "Mes semaines",
-    "noPlans": "Aucun plan en cours ni à venir.",
-    "noWeeks": "Aucune semaine composée.",
-    "underWay": "semaine {{n}} / {{total}}",
-    "startsIn_one": "commence demain",
-    "startsIn_other": "commence dans {{count}} jours",
-    "placedOn": "suivie sur la semaine du {{date}}",
+    "title": "Ce que je suis",
+    "body": "Aujourd'hui montre, jour par jour, les séances de tout ce qui est suivi.",
     "moveHere": "Suivre sur la semaine du {{date}}",
-    "newWeek": "Composer une nouvelle semaine",
+    "newWeek": "Composer une semaine",
     "newPlan": "Créer un plan",
     "switchPlan": "Suivre {{name}}",
-    "switchWeek": "Suivre {{name}}",
     "merge": "Ajouter au plan {{plan}}, semaine {{n}}",
     "mergeAdd": "Ajouter aux séances du plan",
     "mergeReplace": "Remplacer les séances du plan cette semaine-là",
     "mergeCancel": "Annuler",
     "mergeDone": "Ajoutée au plan. Annulable depuis la page du plan.",
     "mergeFailed": "L'ajout n'a pas pu être enregistré.",
-    "mergeLabel": "{{week}} ajoutée à la semaine {{n}}"
+    "mergeLabel": "{{week}} ajoutée à la semaine {{n}}",
+    "followed": "Suivis",
+    "follow": "Suivre",
+    "weekOf": "semaine du {{date}}",
+    "week": "semaine",
+    "sessions_one": "{{count}} séance",
+    "sessions_other": "{{count}} séances",
+    "planStarts_one": "Une semaine, à partir du {{date}}",
+    "planStarts_other": "{{count}} semaines, à partir du {{date}}",
+    "raceOn": "course le {{date}}",
+    "distance": {
+      "5K": "5 km",
+      "10K": "10 km",
+      "semi": "Semi-marathon",
+      "marathon": "Marathon",
+      "trail_short": "Trail court",
+      "trail": "Trail",
+      "ultra": "Ultra"
+    },
+    "emptyGroup": "Aucun élément.",
+    "overlap_one": "Chevauche {{name}} sur {{count}} semaine",
+    "overlap_other": "Chevauche {{name}} sur {{count}} semaines",
+    "available": "Disponibles",
+    "weekSummary": "{{period}}, {{sessions}}",
+    "nextWeeks": "Les {{count}} prochaines semaines",
+    "mondays": "lundis",
+    "nothingFollowed": "rien de suivi",
+    "column": "Semaine du {{date}} : {{sources}}",
+    "cumulativeCurrent": "Cette semaine, {{count}} sources se cumulent.",
+    "cumulative": "La semaine du {{date}}, {{count}} sources se cumulent.",
+    "followedUntil": "Après le {{date}}, plus rien n’est suivi.",
+    "progress": "Semaine {{n}} sur {{total}}",
+    "identicalPlans": "{{count}} plans identiques"
   },
   "add": {
     "action": "Ajouter une séance",
@@ -175,19 +193,36 @@
     "newWeek": "Une nouvelle semaine, posée ici",
     "newWeekName": "Semaine du {{date}}",
     "done": "Séance ajoutée à {{source}}.",
-    "failed": "La séance n'a pas pu être enregistrée."
+    "failed": "La séance n'a pas pu être enregistrée.",
+    "button": "Ajouter",
+    "title": "Ajouter à {{day}}",
+    "help": "Ce que tu veux poser sur ce jour.",
+    "back": "Retour",
+    "session": {
+      "title": "Une séance à faire",
+      "help": "Dans un plan suivi, ou dans une nouvelle semaine posée ici."
+    },
+    "activity": {
+      "title": "Une activité déjà faite",
+      "help": "Un trajet, une sortie hors plan. Elle compte dans ta semaine, pas dans le plan."
+    },
+    "random": {
+      "title": "Une séance au hasard",
+      "help": "Tirée du catalogue, pour un jour sans idée."
+    },
+    "toDay": "Ajouter à ce jour"
   },
   "conflicts": {
     "line": "{{day}} : deux séances clés, {{sources}}"
   },
   "rings": {
     "label": "Anneaux de la semaine",
-    "week": "Semaine {{n}} · {{dates}}",
-    "day": "{{day}} · J{{n}}/7",
-    "strip": "Ta semaine · J{{n}}/7",
+    "week": "Semaine {{n}}, {{dates}}",
+    "day": "{{day}}, jour {{n}} sur 7",
+    "strip": "Ta semaine, jour {{n}} sur 7",
     "details": "Détails",
     "fold": "Replier",
-    "reference": "Sans plan · repère = ta moyenne sur 4 semaines",
+    "reference": "Sans plan, le repère est ta moyenne sur 4 semaines",
     "metric": {
       "label": "Mesure affichée",
       "time": "Temps",
@@ -229,9 +264,9 @@
       "strengthAvg_other": "Renfo : {{done}} séances, moyenne {{count}}"
     },
     "total": "Total semaine",
-    "load": "Charge · TSS",
+    "load": "Charge (TSS)",
     "offPlan": {
-      "title": "Hors plan · hors anneaux",
+      "title": "Hors plan, hors des anneaux",
       "count_one": "{{count}} activité",
       "count_other": "{{count}} activités",
       "load": "+{{load}} TSS"
@@ -239,5 +274,15 @@
     "unit": {
       "dplus": "m D+"
     }
+  },
+  "following": {
+    "change": "Modifier ce que je suis",
+    "thisWeek": "Cette semaine, du {{from}} au {{to}}",
+    "plan": "Semaine {{n}} sur {{total}}",
+    "planRace": "Semaine {{n}} sur {{total}}, course le {{date}}",
+    "starts_one": "Commence {{date}}, sur une semaine",
+    "starts_other": "Commence {{date}}, sur {{count}} semaines",
+    "gapUntil": "Rien de prévu jusqu'au {{to}}",
+    "gap": "Rien de prévu du {{from}} au {{to}}"
   }
 }
