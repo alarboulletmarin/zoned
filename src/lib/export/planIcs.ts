@@ -55,7 +55,7 @@ export function exportPlanToICS(
     const lang = getLanguage();
     const t = (key: string, opts?: Record<string, unknown>) => i18n.t(`common:export.planIcs.${key}`, opts);
     const planMonday = getMondayOfWeek(new Date(plan.config.startDate || plan.config.createdAt));
-    const dayLabels = DAY_LABELS[pickLocaleValue({ fr: "fr", en: "en" }, lang) as keyof typeof DAY_LABELS];
+    const dayLabels = DAY_LABELS[pickLocaleValue({ fr: "fr", en: "en", it: "it" }, lang) as keyof typeof DAY_LABELS];
 
     const events: EventAttributes[] = [];
 
@@ -128,7 +128,7 @@ export function exportPlanToICS(
           const workoutName = exportSessionName(session.workoutId, workoutNames);
           const activity = activityKindOf(session.workoutId);
           const dayLabel = dayLabels[session.dayOfWeek];
-          const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `S${week.weekNumber}`, en: `W${week.weekNumber}` }, lang);
+          const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `S${week.weekNumber}`, en: `W${week.weekNumber}`, it: `S${week.weekNumber}` }, lang);
 
           const descriptionLines: string[] = [];
           descriptionLines.push(`${t("week")}: ${weekLabel}`);
@@ -152,7 +152,7 @@ export function exportPlanToICS(
           const primaryZone = template && isRunningWorkout(template)
             ? `Z${getPeakZone(template)}`
             : activityZone !== null ? `Z${activityZone}` : "";
-          const zoneTag = primaryZone ? ` [${primaryZone}]` : isStrength ? " [Renfo]" : "";
+          const zoneTag = primaryZone ? ` [${primaryZone}]` : isStrength ? ` [${pickLocaleValue({ fr: "Renfo", en: "Renfo", it: "Forza" }, lang)}]` : "";
 
           if (template && isStrengthWorkout(template)) {
             const desc = pickLang(template, "description");

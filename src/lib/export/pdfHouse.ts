@@ -1,4 +1,4 @@
-import { LANGUAGES, fallbackChain, type SupportedLanguage } from "@/i18n/languages";
+import { LANGUAGES, fallbackChain, isOptional, type SupportedLanguage } from "@/i18n/languages";
 /**
  * The house style, for every PDF the app prints.
  *
@@ -19,7 +19,7 @@ import { LANGUAGES, fallbackChain, type SupportedLanguage } from "@/i18n/languag
 import type { Content, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
 import logoSvg from "@/assets/logo.svg?raw";
 import i18n from "@/i18n";
-import { formatDateMedium, getLanguage, formatDecimal, pickField } from "@/lib/i18n-utils";
+import { formatDateMedium, getLanguage, formatDecimal, pickField, pickLocaleValue } from "@/lib/i18n-utils";
 import { ZONE_HEX_LIGHT } from "@/lib/zoneColors";
 import type { WorkoutBlock, WorkoutTemplate, ZoneNumber } from "@/types";
 import type { StrengthBlock, StrengthWorkoutTemplate } from "@/types/strength";
@@ -50,6 +50,15 @@ export type Node = Record<string, unknown>;
 export function zoneInk(zone: number | null | undefined): string {
   return zone ? ZONE_HEX_LIGHT[zone as ZoneNumber] : INK_PALE;
 }
+
+/** The column heads French and English print as they are. */
+export const COLUMN_WORDS = {
+  phase: { fr: "Phase", en: "Phase", it: "Fase" },
+  type: { fr: "Type", en: "Type", it: "Tipo" },
+  zone: { fr: "Zone", en: "Zone", it: "Zona" },
+  description: { fr: "Description", en: "Description", it: "Descrizione" },
+  reps: { fr: "Reps", en: "Reps", it: "Rip." },
+};
 
 /** 1h05, 45min. */
 export function formatDuration(min: number): string {
@@ -250,6 +259,10 @@ export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLang
       ? [{ text: tips.slice(0, count).join("  ·  "), fontSize: 8, color: INK_2, margin: [0, 6, 0, 0] }]
       : [];
 
+  const column = (key: keyof typeof COLUMN_WORDS) => pickLocaleValue(COLUMN_WORDS[key], lang);
+  /** Room for the phase names: a translation can run longer ("Riscaldamento"). */
+  const phaseWidth = isOptional(lang) ? 62 : 44;
+
   const runningStructure = (template: WorkoutTemplate, opts: StructureOptions = {}): Content => {
     const sections: { phase: string; blocks: WorkoutBlock[] }[] = [];
     if (template.warmupTemplate?.length) sections.push({ phase: phaseLabel("warmup"), blocks: template.warmupTemplate });
@@ -285,14 +298,14 @@ export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLang
               {
                 table: {
                   headerRows: 1,
-                  widths: [44, "*", 40, 30, 36],
+                  widths: [phaseWidth, "*", 40, 30, 36],
                   body: [
                     [
-                      headCell("Phase"),
-                      headCell("Description"),
+                      headCell(column("phase")),
+                      headCell(column("description")),
                       headCell(i18n.t("common:export.planPdf.durationCol"), "right"),
-                      headCell("Zone", "center"),
-                      headCell("Reps", "right"),
+                      headCell(column("zone"), "center"),
+                      headCell(column("reps"), "right"),
                     ],
                     ...rows,
                   ],
@@ -328,7 +341,8 @@ export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLang
           { text: exName, fontSize: 8.5, color: INK },
           mono(`${block.sets} × ${block.reps}`, { alignment: "right", color: INK }) as TableCell,
           mono(block.restBetweenSets || "", { alignment: "right", color: INK }) as TableCell,
-          mono(block.intensity, { alignment: "right", color: INK }) as TableCell,
+          // The stored intensity is an English id, printed as is in French and English.
+          mono(isOptional(lang) ? i18n.t(`strength:intensity.${block.intensity}`) : block.intensity, { alignment: "right", color: INK }) as TableCell,
         ]);
       });
     }
@@ -344,10 +358,10 @@ export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLang
               {
                 table: {
                   headerRows: 1,
-                  widths: [44, "*", 40, 40, 56],
+                  widths: [phaseWidth, "*", 40, 40, 56],
                   body: [
                     [
-                      headCell("Phase"),
+                      headCell(column("phase")),
                       headCell(p("exercise")),
                       headCell(p("sets"), "right"),
                       headCell(p("rest"), "right"),

@@ -604,6 +604,15 @@ export const DAY_LABELS = {
     "Saturday",
     "Sunday",
   ],
+  it: [
+    "Lunedì",
+    "Martedì",
+    "Mercoledì",
+    "Giovedì",
+    "Venerdì",
+    "Sabato",
+    "Domenica",
+  ],
 };
 
 // ── Intermediate race volume adjustments ─────────────────────────

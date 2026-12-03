@@ -1,4 +1,4 @@
-import { LANGUAGE_CODES } from "@/i18n/languages";
+import { LANGUAGE_CODES, isOptional } from "@/i18n/languages";
 /**
  * The training plan as a PDF, in the house style.
  *
@@ -26,48 +26,49 @@ import { computePlanStats, computeWeekKm, computeWeekDuration } from "@/lib/plan
 import { calculatePaceZones, formatPace } from "@/lib/zones";
 import { getExerciseById } from "@/data/strength";
 import i18n from "@/i18n";
-import { formatDateMedium, pickLang, getLanguage, pickLocaleValue, extraLanguages, pickField } from "@/lib/i18n-utils";
+import { formatDateMedium, pickLang, getLanguage, pickLocale, pickLocaleValue, extraLanguages, pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
-import { INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
+import { COLUMN_WORDS, INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
 
 // ── Constants ──────────────────────────────────────────────────────
 
 /** Shortened labels for compact PDF tables. */
-const SESSION_TYPE_LABELS_SHORT: Record<string, { fr: string; en: string }> = {
-  recovery: { fr: "Récup", en: "Recovery" },
-  endurance: { fr: "Endurance", en: "Endurance" },
-  tempo: { fr: "Tempo", en: "Tempo" },
-  threshold: { fr: "Seuil", en: "Threshold" },
-  vo2max: { fr: "VO2max", en: "VO2max" },
-  speed: { fr: "Vitesse", en: "Speed" },
-  long_run: { fr: "SL", en: "Long Run" },
-  hills: { fr: "Côtes", en: "Hills" },
-  fartlek: { fr: "Fartlek", en: "Fartlek" },
-  race_specific: { fr: "All. course", en: "Race Pace" },
-  strength: { fr: "Renfo", en: "Strength" },
-  cycling: { fr: "Vélo", en: "Cycling" },
-  swimming: { fr: "Natation", en: "Swimming" },
-  yoga: { fr: "Yoga", en: "Yoga" },
-  rest: { fr: "Repos", en: "Rest" },
-  rest_day: { fr: "Repos", en: "Rest" },
-  cross_training: { fr: "Cross", en: "Cross" },
+const SESSION_TYPE_LABELS_SHORT: Record<string, { fr: string; en: string; it: string }> = {
+  recovery: { fr: "Récup", en: "Recovery", it: "Recupero" },
+  endurance: { fr: "Endurance", en: "Endurance", it: "Resistenza" },
+  tempo: { fr: "Tempo", en: "Tempo", it: "Tempo" },
+  threshold: { fr: "Seuil", en: "Threshold", it: "Soglia" },
+  vo2max: { fr: "VO2max", en: "VO2max", it: "VO2max" },
+  speed: { fr: "Vitesse", en: "Speed", it: "Velocità" },
+  long_run: { fr: "SL", en: "Long Run", it: "Lungo" },
+  hills: { fr: "Côtes", en: "Hills", it: "Salite" },
+  fartlek: { fr: "Fartlek", en: "Fartlek", it: "Fartlek" },
+  race_specific: { fr: "All. course", en: "Race Pace", it: "Ritmo gara" },
+  strength: { fr: "Renfo", en: "Strength", it: "Forza" },
+  cycling: { fr: "Vélo", en: "Cycling", it: "Bici" },
+  swimming: { fr: "Natation", en: "Swimming", it: "Nuoto" },
+  yoga: { fr: "Yoga", en: "Yoga", it: "Yoga" },
+  rest: { fr: "Repos", en: "Rest", it: "Riposo" },
+  rest_day: { fr: "Repos", en: "Rest", it: "Riposo" },
+  cross_training: { fr: "Cross", en: "Cross", it: "Cross" },
 };
 
-const STRENGTH_CAT_LABELS: Record<string, { fr: string; en: string }> = {
-  runner_full_body: { fr: "Renfo", en: "Strength" },
-  runner_lower: { fr: "Renfo", en: "Strength" },
-  runner_core: { fr: "Core", en: "Core" },
-  runner_upper: { fr: "Haut", en: "Upper" },
-  plyometrics: { fr: "Plio", en: "Plyo" },
-  mobility: { fr: "Mobilité", en: "Mobility" },
-  prehab: { fr: "Préhab", en: "Prehab" },
+const STRENGTH_CAT_LABELS: Record<string, { fr: string; en: string; it: string }> = {
+  runner_full_body: { fr: "Renfo", en: "Strength", it: "Forza" },
+  runner_lower: { fr: "Renfo", en: "Strength", it: "Forza" },
+  runner_core: { fr: "Core", en: "Core", it: "Core" },
+  runner_upper: { fr: "Haut", en: "Upper", it: "Busto" },
+  plyometrics: { fr: "Plio", en: "Plyo", it: "Pliom." },
+  mobility: { fr: "Mobilité", en: "Mobility", it: "Mobilità" },
+  prehab: { fr: "Préhab", en: "Prehab", it: "Prevenz." },
 };
 
 const DAY_SHORT = {
   fr: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
   en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  it: ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
 };
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -94,7 +95,7 @@ function paceStr(p: number): string {
 
 /** Day abbreviation from dayOfWeek (0=Mon...6=Sun) */
 function dayLabel(dayOfWeek: number): string {
-  const days = DAY_SHORT[pickLocaleValue({ fr: "fr", en: "en" }, getLanguage()) as keyof typeof DAY_SHORT];
+  const days = DAY_SHORT[pickLocale({ fr: "fr", en: "en", it: "it" }) as keyof typeof DAY_SHORT];
   return days[dayOfWeek] ?? "?";
 }
 
@@ -102,7 +103,7 @@ function dayLabel(dayOfWeek: number): string {
 export function typeLabel(sessionType: string, template: AnyWorkoutTemplate | undefined): string {
   if (template && isStrengthWorkout(template)) {
     const label = STRENGTH_CAT_LABELS[template.category];
-    return label ? (pickLocaleValue(label, getLanguage())) : (pickLocaleValue({ fr: "Renfo", en: "Strength" }, getLanguage()));
+    return label ? (pickLocaleValue(label, getLanguage())) : (pickLocale({ fr: "Renfo", en: "Strength", it: "Forza" }));
   }
   const label = SESSION_TYPE_LABELS_SHORT[sessionType];
   return label ? (pickLocaleValue(label, getLanguage())) : sessionType;
@@ -192,7 +193,9 @@ export function buildStrengthSummary(
   const count = allBlocks.length;
   const names = allBlocks
     .slice(0, 3)
-    .map((b) => exerciseNames[b.exerciseId] || b.exerciseId)
+    // The bare id holds the French name, which English summaries have always
+    // printed; an optional language reads its own.
+    .map((b) => (isOptional(getLanguage()) && exerciseNames[`${b.exerciseId}__${getLanguage()}`]) || exerciseNames[b.exerciseId] || b.exerciseId)
     .join(", ");
   const suffix = count > 3 ? "..." : "";
   return `${count} ${t("exercises")} \u00b7 ${names}${suffix}`;
@@ -348,7 +351,7 @@ export async function exportPlanToPDF(
         h.kicker(t("zonePaces"), { margin: [0, 0, 0, 6] }) as unknown as Content,
         ruledTable(
           [40, "*", 90],
-          [h.headCell("Zone"), h.headCell(t("range")), h.headCell(t("paceCol"), "right")],
+          [h.headCell(pickLocale(COLUMN_WORDS.zone)), h.headCell(t("range")), h.headCell(t("paceCol"), "right")],
           paceZones.map((z) => [
             h.mono(`Z${z.zone}`, { bold: true, color: INK }) as TableCell,
             h.mono(
@@ -368,7 +371,7 @@ export async function exportPlanToPDF(
       h.kicker(t("trainingPhases"), { margin: [0, 0, 0, 6] }) as unknown as Content,
       ruledTable(
         [110, 60, "*"],
-        [h.headCell("Phase"), h.headCell(t("phasesWeeks")), h.headCell("Description")],
+        [h.headCell(pickLocale(COLUMN_WORDS.phase)), h.headCell(t("phasesWeeks")), h.headCell(pickLocale(COLUMN_WORDS.description))],
         plan.phases.map((phaseRange) => {
           const meta = PHASE_META[phaseRange.phase];
           return [
@@ -408,9 +411,9 @@ export async function exportPlanToPDF(
 
       const weekDuration = computeWeekDuration(week);
       const weekKm = Math.round(computeWeekKm(week));
-      const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}` }, getLanguage());
+      const weekLabel = pickLang(week, "weekLabel") || pickLocale({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}`, it: `Settimana ${week.weekNumber}` });
       const actualKm = week.targetKm ?? weekKm;
-      const longRunInfo = week.targetLongRunKm ? ` · SL ${week.targetLongRunKm} km` : "";
+      const longRunInfo = week.targetLongRunKm ? ` · ${pickLocale({ fr: "SL", en: "SL", it: "Lungo" })} ${week.targetLongRunKm} km` : "";
 
       const weekSessionCount = week.sessions.length;
       const estimatedNoteRows = week.sessions.filter(
@@ -441,8 +444,8 @@ export async function exportPlanToPDF(
       const headRow: TableCell[] = [
         h.headCell(t("day")),
         h.headCell(t("workout")),
-        h.headCell("Type"),
-        h.headCell("Zone", "center"),
+        h.headCell(pickLocale(COLUMN_WORDS.type)),
+        h.headCell(pickLocale(COLUMN_WORDS.zone), "center"),
         h.headCell(t("dur"), "right"),
         h.headCell(t("summary")),
       ];
@@ -533,7 +536,9 @@ export async function exportPlanToPDF(
       if (!template) continue;
       const dur = template.typicalDuration ? `${template.typicalDuration.min}-${template.typicalDuration.max} min` : "";
       if (isStrengthWorkout(template)) {
-        const facts = [typeLabel("strength", template), template.intensity, dur].filter(Boolean).join(" · ");
+        // The stored intensity is an English id, printed as is in French and English.
+        const intensity = isOptional(getLanguage()) ? i18n.t(`strength:intensity.${template.intensity}`) : template.intensity;
+        const facts = [typeLabel("strength", template), intensity, dur].filter(Boolean).join(" · ");
         entries.push(h.strengthStructure(template, exerciseNames, { facts }));
       } else {
         const facts = [typeLabel(template.sessionType, template), `Z${getPeakZone(template)}`, dur]
