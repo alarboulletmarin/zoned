@@ -1,26 +1,197 @@
 {
  "calculators": {
   "$src": "2b3b7ced",
-  "title": "Calcolatori"
+  "title": "Calcolatori",
+  "subtitle": "Tutti gli strumenti di calcolo e conversione"
  },
  "guides": {
   "$src": "b055370a",
-  "title": "Guide"
+  "title": "Guide",
+  "subtitle": "Guide pratiche: nutrizione, preparazione alla gara, riscaldamento"
  },
  "nutrition-hub": {
   "$src": "e0250bb6",
-  "title": "Nutrizione"
+  "title": "Nutrizione",
+  "subtitle": "Tutto sulla nutrizione del corridore"
  },
  "settings": {
   "$src": "43005bdb",
-  "title": "Impostazioni"
+  "title": "Impostazioni",
+  "subtitle": "Lingua, tema, unità e preferenze"
  },
  "library": {
   "$src": "72979ea9",
-  "title": "Libreria"
+  "title": "Libreria",
+  "subtitle": "Tutte le sedute, per pratica"
  },
  "collections": {
   "$src": "940c135e",
-  "title": "Collezioni"
+  "title": "Collezioni",
+  "subtitle": "Sedute raggruppate per obiettivo"
+ },
+ "calc-zones": {
+  "$src": "8a853e9d",
+  "subtitle": "Imposta le tue zone FC e i tuoi ritmi a partire dalla VAM o dalla FCmax",
+  "title": "Zone di allenamento"
+ },
+ "calc-vma": {
+  "$src": "9e740b9d",
+  "subtitle": "La tua VAM e i tuoi tempi su tutte le distanze, a partire da un risultato",
+  "title": "Da un tempo di gara"
+ },
+ "calc-ftp": {
+  "$src": "b98fcdf4",
+  "subtitle": "Stima la tua FTP con un test di 20 minuti o un ramp test",
+  "title": "Test FTP ciclismo"
+ },
+ "calc-css": {
+  "$src": "d5d58709",
+  "subtitle": "Stima la tua CSS con un test di 400 m + 200 m",
+  "title": "Test CSS nuoto"
+ },
+ "calc-allures": {
+  "$src": "dcbd1f80",
+  "subtitle": "min/km, km/h, miglio e il tempo corrispondente su ogni distanza",
+  "title": "Ritmi"
+ },
+ "calc-table-allures": {
+  "$src": "e75c8d87",
+  "subtitle": "Tutti i ritmi da 3:00 a 10:00/km con i tempi stimati",
+  "title": "Tabella di riferimento"
+ },
+ "calc-tapis": {
+  "$src": "b6d5e8c4",
+  "subtitle": "Velocità e pendenza del tapis roulant, il tuo ritmo all'aperto",
+  "title": "Tapis roulant"
+ },
+ "calc-splits": {
+  "$src": "515a5def",
+  "subtitle": "Pianifica i tuoi passaggi per rispettare il tempo obiettivo",
+  "title": "Intertempi"
+ },
+ "calc-race-simulator": {
+  "$src": "759bb4b6",
+  "subtitle": "Piano completo per il giorno di gara: orari, ritmi, nutrizione, preparazione mentale",
+  "title": "Giorno di gara"
+ },
+ "guide-nutrition": {
+  "$src": "48849945",
+  "subtitle": "Alimentazione, idratazione e rifornimento in gara",
+  "title": "Guida alla nutrizione"
+ },
+ "guide-race-prep": {
+  "$src": "eec731ae",
+  "subtitle": "Checklist, strategia e recupero prima e dopo la gara",
+  "title": "Guida alla preparazione alla gara"
+ },
+ "guide-warmup": {
+  "$src": "c181b6eb",
+  "subtitle": "Routine di riscaldamento e defaticamento",
+  "title": "Guida al riscaldamento"
+ },
+ "contribute": {
+  "$src": "cc8d21f7",
+  "subtitle": "Proponi contenuti, segnala un bug, dai la tua opinione",
+  "title": "Contribuisci"
+ },
+ "plans": {
+  "$src": "a73031d8",
+  "subtitle": "I tuoi piani di allenamento",
+  "title": "I miei piani"
+ },
+ "plan-new": {
+  "$src": "7ee45987",
+  "subtitle": "Inizia un nuovo piano di allenamento",
+  "title": "Crea un piano"
+ },
+ "plan-methodology": {
+  "$src": "81f66e86",
+  "subtitle": "Come sono costruiti i nostri piani di allenamento",
+  "title": "Metodologia dei piani"
+ },
+ "methodology": {
+  "$src": "38ee3eef",
+  "subtitle": "La scienza alla base di Zoned",
+  "title": "Metodologia"
+ },
+ "compare": {
+  "$src": "a8c70d89",
+  "subtitle": "Confronta Zoned con gli altri strumenti di allenamento",
+  "title": "Confronti"
+ },
+ "profile": {
+  "$src": "6c2f82b2",
+  "subtitle": "I tuoi dati, il tuo livello e i tuoi record",
+  "title": "Profilo del corridore"
+ },
+ "favorites": {
+  "$src": "02cf71ba",
+  "subtitle": "Le tue sedute e i tuoi contenuti salvati",
+  "title": "Preferiti"
+ },
+ "quiz": {
+  "$src": "fd433217",
+  "subtitle": "Metti alla prova le tue conoscenze sull'allenamento",
+  "title": "Quiz"
+ },
+ "changelog": {
+  "$src": "6076dcc0",
+  "subtitle": "Gli ultimi aggiornamenti di Zoned",
+  "title": "Novità"
+ },
+ "about": {
+  "$src": "4bad3b97",
+  "subtitle": "Scopri di più su Zoned",
+  "title": "Informazioni"
+ },
+ "agents": {
+  "$src": "f5365775",
+  "subtitle": "Crea un piano Zoned con ChatGPT, Claude o un altro assistente",
+  "title": "API e assistenti IA"
+ },
+ "today": {
+  "$src": "9bb19908",
+  "subtitle": "La tua seduta del giorno e le due scorciatoie",
+  "title": "Oggi"
+ },
+ "library-draw": {
+  "$src": "fd19c9ab",
+  "subtitle": "Il caso sceglie per te",
+  "title": "Estrai una seduta per me"
+ },
+ "weeks": {
+  "$src": "c11238e3",
+  "subtitle": "Componi una settimana senza impegnarti in un piano",
+  "title": "La mia settimana"
+ },
+ "weeks-new": {
+  "$src": "19813271",
+  "subtitle": "Componi una settimana o parti da una settimana pronta",
+  "title": "Nuova settimana"
+ },
+ "weeks-prebuilt": {
+  "$src": "a19aefa5",
+  "subtitle": "Dieci settimane già scritte",
+  "title": "Settimane pronte all'uso"
+ },
+ "workout-builder": {
+  "$src": "0772bca0",
+  "subtitle": "Scrivi la tua seduta, blocco per blocco",
+  "title": "Crea una seduta"
+ },
+ "learn": {
+  "$src": "7b9e8ad9",
+  "subtitle": "Gli articoli di approfondimento",
+  "title": "Capire"
+ },
+ "glossary": {
+  "$src": "d74ec03e",
+  "subtitle": "Il vocabolario dell'allenamento, con le definizioni",
+  "title": "Glossario"
+ },
+ "activities": {
+  "$src": "6b954967",
+  "subtitle": "I tuoi spostamenti in bici per andare al lavoro e le tue sedute fuori piano",
+  "title": "Attività complementari"
  }
 }

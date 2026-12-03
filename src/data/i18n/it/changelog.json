@@ -10,7 +10,17 @@
   "changes.changed.2.category": "Piani",
   "changes.changed.3.category": "Design",
   "changes.changed.4.category": "Design",
-  "changes.fixed.0.category": "Piani"
+  "changes.fixed.0.category": "Piani",
+  "changes.added.0.text": "Pagina della seduta: una vista Testo della struttura, accanto alla vista Visiva annidata. La scelta viene memorizzata.",
+  "changes.added.1.text": "Pagina della seduta: il profilo e le fasi si evidenziano a vicenda e, percorrendo il profilo, vengono indicati la serie e la ripetizione.",
+  "changes.added.2.text": "Oggi, senza piano: tre modi per iniziare, con un'anteprima della settimana.",
+  "changes.added.3.text": "Pagina di un piano: una sequenza di tutte le settimane rimane in alto, con frecce, scorrimento con il dito (la settimana vicina arriva sotto il dito) e frecce della tastiera.",
+  "changes.changed.0.text": "Pagina della seduta: prima il profilo e la struttura; consigli, zone, nutrizione e scienza in un'unica sezione richiudibile.",
+  "changes.changed.1.text": "Pagina della seduta, sul telefono: un'intestazione compatta con il codice, il tipo e il menu. Sul computer, il profilo rimane accanto alla struttura.",
+  "changes.changed.2.text": "Pagina di un piano: si modifica sul posto, la pagina non si sposta, Annulla e Salva rimangono a portata di mano. La barra inferiore scompare.",
+  "changes.changed.3.text": "Pagina di un piano: i nomi lunghi delle sedute e le note sul ritmo vanno a capo nella loro scheda invece di debordare.",
+  "changes.changed.4.text": "Pagina di un piano, sul telefono: il margine dello schermo, conteggiato due volte, passa da 40 a 20 px.",
+  "changes.fixed.0.text": "Pagina di un piano: dopo Continua a modificare, un secondo ritorno indietro del browser richiede nuovamente conferma invece di perdere la bozza, e la pagina rimane sulla settimana in corso di modifica."
  },
  "1.3.2": {
   "$src": "c8110f47",
@@ -28,7 +38,22 @@
   "changes.fixed.1.category": "Piani",
   "changes.fixed.2.category": "Piani",
   "changes.fixed.3.category": "Piani",
-  "changes.fixed.4.category": "SEO"
+  "changes.fixed.4.category": "SEO",
+  "changes.added.0.text": "Sette sedute che mancavano ai piani: un lungo tranquillo per intermedi (`LR-017`) e per avanzati (`LR-020`), un lungo con finale sostenuto per principianti (`LR-018`), un lungo con due blocchi sostenuti per intermedi (`LR-019`), una corsa facile semplice per intermedi (`END-023`) e avanzati (`END-024`), e un richiamo del ritmo prima della gara per principianti (`RP-023`).",
+  "changes.added.1.text": "Un piano pronto Prima mezza maratona (`semi-debutant`): principiante, 14 settimane, quattro uscite alla settimana. Il precedente piano per la mezza diventa Mezza maratona intermedio.",
+  "changes.added.2.text": "`scripts/plan-matrix.ts` genera 704 piani (tutte le distanze, i livelli, gli obiettivi e i numeri di giorni) e misura giorni intensi, salite nascoste, sedute sopra il livello, volume iniziale e audit, prima e dopo una modifica. `difficulty.properties.test.ts` mantiene queste regole su tutta la griglia.",
+  "changes.changed.0.text": "Un lungo con un blocco a ritmo maratona o più veloce conta come un giorno intenso. Una settimana ne prevede uno nella fase di base, due nello sviluppo e al picco, tre solo per un avanzato o un élite che punta alla prestazione su cinque giorni o più. Il piano predefinito per la mezza (intermedio, un tempo obiettivo, 4 giorni) passa da tre giorni intensi su quattro a due.",
+  "changes.changed.1.text": "Nessuna seduta sopra il livello del corridore, compresi lunghi e corse facili. Su strada, le salite rimangono nelle sedute di salita.",
+  "changes.changed.2.text": "I piani non propongono più sedute che richiedono una piscina, il caldo, il maltempo, un risveglio a digiuno, una fascia cardio, un compagno o due uscite nello stesso giorno. I metodi con un nome specifico (Canova, velocità critica, NRR) sono riservati ad avanzati ed élite. Tutte le sedute rimangono nella libreria.",
+  "changes.changed.3.text": "Principianti e intermedi ripetono la stessa seduta chiave per due settimane consecutive, un po' più lunga la seconda volta.",
+  "changes.changed.4.text": "Senza un volume dichiarato, un piano parte dal volume abituale del livello (15, 30, 55, 85 km). Il percorso di creazione chiede quanto corri attualmente nella schermata Tu e la tua settimana, e non seleziona più un livello in automatico.",
+  "changes.changed.5.text": "Settimana di gara: corse facili limitate in base alla distanza, niente più alternanza cammino-corsa, e qualche minuto al ritmo di gara quando l'obiettivo è un tempo.",
+  "changes.changed.6.text": "I piani pronti vengono rigenerati con queste regole, e la guida ai piani (`/plans/methodology`) le spiega.",
+  "changes.fixed.0.text": "Una corsa facile poteva durare più del lungo della settimana. Le corse facili sono limitate alla durata del lungo, e il primo lungo segue il volume della prima settimana.",
+  "changes.fixed.1.text": "Un piano per la mezza poteva proporre come lungo di picco 100 minuti a ritmo maratona, una seduta scritta per la maratona.",
+  "changes.fixed.2.text": "I piani trail collocavano sprint in salita, balzi e discese tecniche nei giorni di corsa facile. Vi rimangono solo le sedute facili; il piano pronto Trail corto ne conteneva dodici.",
+  "changes.fixed.3.text": "Il richiamo del ritmo della settimana di gara contava come una corsa facile nel carico; ora conta al ritmo di gara.",
+  "changes.fixed.4.text": "La pagina iniziale e il confronto indicavano ancora 262 sedute, 10 piani e 10 calcolatori: ora indicano 274, 11 e 6, comprese le schede di condivisione, e un test verifica questi numeri rispetto ai dati."
  },
  "1.3.1": {
   "$src": "2e9c1368",
@@ -37,7 +62,13 @@
   "changes.added.2.category": "SEO",
   "changes.changed.0.category": "Contenuto",
   "changes.changed.1.category": "SEO",
-  "changes.fixed.0.category": "PWA"
+  "changes.fixed.0.category": "PWA",
+  "changes.added.0.text": "Le pagine che un assistente legge per prime portano all'importazione: le FAQ della pagina iniziale rispondono alla domanda se ChatGPT, Claude o Gemini possano creare il piano, con un link di esempio da copiare, e sia il percorso di creazione (`/plan/new`) sia la guida ai piani rimandano a `/agents`. Il prerendering fallisce se una di queste pagine perde questo link al di fuori del piè di pagina.",
+  "changes.added.1.text": "Un link di importazione per una gara più vicina della durata consigliata (5 km 6 settimane, 10 km 8, mezza 10, maratona 14, trail corto 10, trail 14) costruisce comunque il piano, fino a 4 settimane, e l'anteprima si apre con un avviso: il piano è breve, la progressione serrata.",
+  "changes.added.2.text": "`/plan/import` ha la propria pagina statica (non indicizzata, con titolo, descrizione e un testo per i lettori senza JavaScript): un assistente che apriva il link appena scritto leggeva la pagina iniziale.",
+  "changes.changed.0.text": "Un'unica durata del piano ovunque: la pagina iniziale indicava da 8 a 18 settimane, il percorso un intervallo per distanza, l'importazione da 4 a 52. La pagina iniziale, `/agents`, `llms.txt` e lo schema di importazione leggono ora il minimo consigliato per distanza dal generatore, e `llms.txt` dice agli assistenti di scrivere il link anche senza il livello.",
+  "changes.changed.1.text": "`/agents` ha un titolo che dice ciò che le persone cercano: Un piano di allenamento con ChatGPT, Claude o Gemini.",
+  "changes.fixed.0.text": "Un link di importazione aperto su un dispositivo con un service worker precedente a `/plan/import` mostrava Piano non trovato finché l'aggiornamento non veniva accettato. La pagina di importazione viene ora sempre caricata dalla rete; i dispositivi ancora su quel vecchio worker la vedranno un'ultima volta, fino al loro aggiornamento."
  },
  "1.3.0": {
   "$src": "4ed1f6a0",
@@ -1685,5 +1716,17 @@
   "changes.fixed.3.text": "Stime della durata tramite il campo typicalDuration",
   "changes.fixed.4.text": "Titoli francesi nelle traduzioni della visualizzazione",
   "changes.fixed.5.text": "Mappature dei tipi di categoria (vma -> vma_intervals)"
+ },
+ "1.3.5": {
+  "$src": "ffc58d7a",
+  "changes.fixed.0.category": "Piani",
+  "changes.fixed.0.text": "Oggi: una settimana inserita nella settimana in corso, ma ancora vuota, non nasconde più il piano che inizia la settimana successiva. La schermata prima della partenza riappare."
+ },
+ "1.3.4": {
+  "$src": "c826f25d",
+  "changes.added.0.category": "Piani",
+  "changes.added.0.text": "Oggi, prima dell'inizio di un piano o di una settimana: la sua prima settimana giorno per giorno, la seduta del giorno scelto e il percorso fino alla gara.",
+  "changes.fixed.0.category": "Piani",
+  "changes.fixed.0.text": "Pagina della seduta, aperta da un piano: riscaldamento, parte centrale della seduta e defaticamento compongono la durata indicata dal piano. Il profilo di Oggi, la vista di modifica del piano, le esportazioni per l'orologio e il PDF del piano seguono la stessa regola."
  }
 }
