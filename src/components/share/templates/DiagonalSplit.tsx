@@ -10,13 +10,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ShareFooter, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ShareFooter, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
 export function DiagonalSplit({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -111,7 +112,7 @@ export function DiagonalSplit({ workout, transparent }: ShareTemplateProps) {
               opacity: 0.85,
             }}
           >
-            Zone {hero.dominantZone}
+            {word("zone")} {hero.dominantZone}
           </div>
           <div
             style={{
@@ -159,8 +160,8 @@ export function DiagonalSplit({ workout, transparent }: ShareTemplateProps) {
             borderTop: "2px solid #0f172a",
           }}
         >
-          <StatCell label="Durée" value={formatDurationMinutes(hero.durationMin)} />
-          <StatCell label="Niveau" value={t(`library:difficulty.${workout.difficulty}`)} />
+          <StatCell label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
+          <StatCell label={word("level")} value={t(`library:difficulty.${workout.difficulty}`)} />
           <StatCell label="RPE" value={`${hero.rpe} / 10`} />
         </div>
 

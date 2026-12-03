@@ -1,0 +1,455 @@
+{
+ "TMP-001": {
+  "$src": "fce9b18b",
+  "coachingTips": [
+   "Ritmo tempo = ritmo maratona + 10-20 sec/km",
+   "Devi riuscire a pronunciare frasi brevi",
+   "Mantieni uno sforzo costante"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e calare dopo 15 minuti",
+   "Confondere tempo e soglia (il tempo è più lento)"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Corsa continua a ritmo tempo (Z3/soglia aerobica). Sforzo sostenuto ma controllato, circa 80-85% FCmax.",
+  "mainSetStructure.0.description": "Corsa tempo continua",
+  "mainSetTemplate.0.description": "Corsa tempo continua",
+  "name": "Tempo classico",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e allunghi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e allunghi"
+ },
+ "TMP-002": {
+  "$src": "1a6d7330",
+  "coachingTips": [
+   "Perfetto per iniziare con il tempo",
+   "Concentrati sulle sensazioni",
+   "Progredisci di 2-3 min a settimana"
+  ],
+  "commonMistakes": [
+   "Voler allungare troppo in fretta la durata",
+   "Correre in Z4 invece che in Z3"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Versione breve del tempo per principianti o settimane di recupero. 15 minuti a ritmo tempo.",
+  "mainSetStructure.0.description": "Tempo continuo",
+  "mainSetTemplate.0.description": "Tempo continuo",
+  "name": "Tempo breve",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-003": {
+  "$src": "53704402",
+  "coachingTips": [
+   "Seduta impegnativa, riservala alle settimane di carico normale",
+   "Idratati prima e dopo",
+   "Ottima preparazione per la maratona"
+  ],
+  "commonMistakes": [
+   "Fare questa seduta troppo spesso",
+   "Non recuperare abbastanza dopo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo prolungato di 30-35 minuti. Sviluppa la resistenza specifica e la tenuta alla fatica.",
+  "mainSetStructure.0.description": "Tempo continuo",
+  "mainSetTemplate.0.description": "Tempo continuo",
+  "name": "Tempo lungo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Accelerazioni"
+ },
+ "TMP-004": {
+  "$src": "c0846b1e",
+  "coachingTips": [
+   "Ogni blocco allo stesso ritmo",
+   "Il recupero è breve, resta attivo",
+   "Perfetto per progredire verso il tempo continuo"
+  ],
+  "commonMistakes": [
+   "Accelerare nell'ultimo blocco",
+   "Recuperare troppo a lungo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo suddiviso in blocchi con recupero breve. Più accessibile rispetto al tempo continuo.",
+  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
+  "mainSetStructure.0.steps.0.description": "10min tempo",
+  "mainSetTemplate.0.description": "3x10min tempo con 2min recupero Z1",
+  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "name": "Tempo frazionato",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-005": {
+  "$src": "a2ed53b3",
+  "coachingTips": [
+   "Progressione molto dolce, pochi secondi/km",
+   "L'ultimo blocco deve restare gestibile",
+   "Ottima preparazione per i negative split"
+  ],
+  "commonMistakes": [
+   "Accelerare troppo all'inizio",
+   "Finire in sprint"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo che inizia piano e accelera progressivamente. Insegna a gestire lo sforzo sulla durata.",
+  "mainSetStructure.0.description": "Tempo Z3 bassa",
+  "mainSetStructure.1.description": "Tempo Z3 media",
+  "mainSetStructure.2.description": "Tempo Z3 alta",
+  "mainSetTemplate.0.description": "Tempo Z3 bassa",
+  "mainSetTemplate.1.description": "Tempo Z3 media",
+  "mainSetTemplate.2.description": "Tempo Z3 alta",
+  "name": "Tempo progressivo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-006": {
+  "$src": "a7c84108",
+  "coachingTips": [
+   "Il tempo arriva su gambe già affaticate",
+   "Simula le condizioni di gara",
+   "Ottimo per la tenuta mentale"
+  ],
+  "commonMistakes": [
+   "Correre il fondo iniziale troppo forte",
+   "Non mantenere il tempo nel finale"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo incorniciato da blocchi di fondo. Simula la fatica di gara.",
+  "mainSetStructure.0.description": "Endurance Z2",
+  "mainSetStructure.1.description": "Tempo Z3",
+  "mainSetStructure.2.description": "Endurance Z2",
+  "mainSetTemplate.0.description": "Endurance Z2",
+  "mainSetTemplate.1.description": "Tempo Z3",
+  "mainSetTemplate.2.description": "Endurance Z2",
+  "name": "Tempo sandwich",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-007": {
+  "$src": "bffe3b4a",
+  "coachingTips": [
+   "Ogni blocco leggermente più veloce",
+   "L'ultimo blocco può toccare Z4",
+   "Seduta impegnativa mentalmente"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nel primo blocco",
+   "Non accelerare abbastanza nei blocchi successivi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Blocchi tempo sempre più brevi ma progressivamente più veloci.",
+  "mainSetStructure.0.description": "12min tempo Z3 bassa",
+  "mainSetStructure.1.description": "Recupero",
+  "mainSetStructure.2.description": "8min tempo Z3 media",
+  "mainSetStructure.3.description": "Recupero",
+  "mainSetStructure.4.description": "4min tempo Z3/Z4 alta",
+  "mainSetTemplate.0.description": "12min tempo Z3 bassa",
+  "mainSetTemplate.1.description": "Recupero",
+  "mainSetTemplate.2.description": "8min tempo Z3 media",
+  "mainSetTemplate.3.description": "Recupero",
+  "mainSetTemplate.4.description": "4min tempo Z3/Z4 alta",
+  "name": "Tempo cut-down",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Accelerazioni"
+ },
+ "TMP-008": {
+  "$src": "9461e183",
+  "coachingTips": [
+   "Usa il tuo orologio GPS per calibrare il ritmo",
+   "Senti questo ritmo, memorizzalo",
+   "Ideale su percorso pianeggiante e misurato"
+  ],
+  "commonMistakes": [
+   "Correre più forte del ritmo obiettivo",
+   "Variare il ritmo durante il blocco"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo specifico a ritmo maratona. Sviluppa l'efficienza a questa intensità precisa.",
+  "mainSetStructure.0.description": "Corsa a ritmo maratona esatto",
+  "mainSetTemplate.0.description": "Corsa a ritmo maratona esatto",
+  "name": "Tempo maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-009": {
+  "$src": "1b0796ec",
+  "coachingTips": [
+   "Ritmo mezza = tra maratona e soglia",
+   "Respira in modo controllato",
+   "Seduta chiave per preparazione mezza maratona"
+  ],
+  "commonMistakes": [
+   "Confondere con il ritmo 10K",
+   "Non recuperare abbastanza dopo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo a ritmo mezza maratona. Tra il tempo classico e la soglia.",
+  "mainSetStructure.0.description": "Corsa a ritmo mezza maratona",
+  "mainSetTemplate.0.description": "Corsa a ritmo mezza maratona",
+  "name": "Tempo mezza maratona",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-010": {
+  "$src": "3e2c29fc",
+  "coachingTips": [
+   "Mantieni lo sforzo, non il ritmo",
+   "Spingi leggermente in salita",
+   "Recupera in discesa"
+  ],
+  "commonMistakes": [
+   "Cercare di mantenere lo stesso ritmo ovunque",
+   "Attaccare troppo forte le salite"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo su percorso collinare. Sviluppa forza e adattamento al terreno.",
+  "mainSetStructure.0.description": "Tempo su percorso collinare, sforzo costante",
+  "mainSetTemplate.0.description": "Tempo su percorso collinare, sforzo costante",
+  "name": "Tempo collinare",
+  "warmupStructure.0.description": "Corsa facile in pianura",
+  "warmupTemplate.0.description": "Corsa facile in pianura"
+ },
+ "TMP-011": {
+  "$src": "e9c35ca3",
+  "coachingTips": [
+   "Il finale non deve essere uno sprint",
+   "Transizione progressiva verso Z4",
+   "Simula un finale di gara"
+  ],
+  "commonMistakes": [
+   "Risparmiare troppo all'inizio",
+   "Finire in zona anaerobica"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo classico con accelerazione finale verso la soglia. Insegna a chiudere forte.",
+  "mainSetStructure.0.description": "Tempo Z3",
+  "mainSetStructure.1.description": "Finale a ritmo soglia Z4",
+  "mainSetTemplate.0.description": "Tempo Z3",
+  "mainSetTemplate.1.description": "Finale a ritmo soglia Z4",
+  "name": "Tempo con finale veloce",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-012": {
+  "$src": "4ab2c9ad",
+  "coachingTips": [
+   "Recupero breve = accumulo di fatica",
+   "Ogni intervallo allo stesso ritmo",
+   "Totale di 25min a ritmo tempo"
+  ],
+  "commonMistakes": [
+   "Accelerare nei primi intervalli",
+   "Recuperare troppo a lungo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Intervalli lunghi a ritmo tempo con recupero molto breve. Formato americano molto popolare.",
+  "mainSetStructure.0.between.0.description": "1min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "5min tempo",
+  "mainSetTemplate.0.description": "5x5min tempo con 1min recupero",
+  "mainSetTemplate.0.recovery": "1min corsa lenta Z1",
+  "name": "Cruise intervals",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-013": {
+  "$src": "db16df63",
+  "coachingTips": [
+   "Lascia il GPS a casa",
+   "Corri a sensazione",
+   "Lo sforzo deve essere sostenuto ma gestibile"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte senza riferimenti",
+   "Non ascoltare le proprie sensazioni"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo ispirato agli allenamenti keniani: sforzo sostenuto a sensazione, senza orologio.",
+  "mainSetStructure.0.description": "Corsa a sforzo tempo a sensazione",
+  "mainSetTemplate.0.description": "Corsa a sforzo tempo a sensazione",
+  "name": "Tempo keniano",
+  "warmupStructure.0.description": "Corsa lenta facile",
+  "warmupTemplate.0.description": "Corsa lenta facile"
+ },
+ "TMP-014": {
+  "$src": "cf9a611e",
+  "coachingTips": [
+   "Trova compagni di livello simile",
+   "Alternatevi a tirare ogni 5 minuti",
+   "Correre in scia aiuta a mantenere il ritmo"
+  ],
+  "commonMistakes": [
+   "Correre con qualcuno troppo veloce",
+   "Lasciare che gli altri facciano tutto il lavoro davanti"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta di recupero insieme",
+  "cooldownTemplate.0.description": "Corsa lenta di recupero insieme",
+  "description": "Tempo corso con un compagno o un gruppo di livello simile.",
+  "mainSetStructure.0.description": "Tempo insieme, dandosi il cambio",
+  "mainSetTemplate.0.description": "Tempo insieme, dandosi il cambio",
+  "name": "Tempo in gruppo",
+  "warmupStructure.0.description": "Corsa lenta di gruppo",
+  "warmupTemplate.0.description": "Corsa lenta di gruppo"
+ },
+ "TMP-015": {
+  "$src": "391544c0",
+  "coachingTips": [
+   "Meno lungo e meno intenso del solito",
+   "Obiettivo: mantenere la forma, non progredire",
+   "Ideale a -4 o -5 giorni dalla gara"
+  ],
+  "commonMistakes": [
+   "Fare troppo nella settimana della gara",
+   "Correre a ritmo gara invece che a ritmo tempo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Tempo breve e controllato nella settimana di gara. Mantiene le sensazioni senza affaticare.",
+  "mainSetStructure.0.description": "Tempo controllato",
+  "mainSetTemplate.0.description": "Tempo controllato",
+  "name": "Tempo pre-gara",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-016": {
+  "$src": "e8ec5c08",
+  "coachingTips": [
+   "Ritmo soglia = respirazione controllata ma sostenuta",
+   "Nessuna pausa, sforzo continuo",
+   "Ideale su percorso pianeggiante e misurato",
+   "Seduta mentale quanto fisica",
+   "Riferimento: Jack Daniels Running Formula"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Confondere soglia e ritmo 10K",
+   "Mollare mentalmente a metà percorso"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Il classico di Jack Daniels: 40 minuti continui alla soglia senza pause. Sviluppa la resistenza alla soglia lattacida. Seduta impegnativa mentalmente.",
+  "mainSetStructure.0.description": "40min continui alla soglia",
+  "mainSetTemplate.0.description": "40min continui alla soglia",
+  "name": "Tempo continuo 40min",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Qualche allungo",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Qualche allungo"
+ },
+ "TMP-017": {
+  "$src": "7e68d891",
+  "coachingTips": [
+   "Z3 = sforzo sostenuto ma gestibile",
+   "Devi riuscire a pronunciare frasi brevi",
+   "Seduta ponte verso il tempo classico da 20-25min",
+   "Progredisci di 2min a settimana su ogni blocco"
+  ],
+  "commonMistakes": [
+   "Correre in Z4 invece che in Z3",
+   "Voler allungare i blocchi troppo rapidamente",
+   "Non rispettare il recupero di 3 minuti"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Prima esperienza di tempo per principianti. Due blocchi da 8 minuti in Z3 per scoprire lo sforzo sostenuto.",
+  "mainSetStructure.0.description": "8min tempo Z3",
+  "mainSetStructure.1.description": "Recupero in corsa lenta",
+  "mainSetStructure.2.description": "8min tempo Z3",
+  "mainSetTemplate.0.description": "8min tempo Z3",
+  "mainSetTemplate.1.description": "Recupero in corsa lenta",
+  "mainSetTemplate.2.description": "8min tempo Z3",
+  "name": "Tempo introduttivo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+ },
+ "TMP-018": {
+  "$src": "0305c467",
+  "coachingTips": [
+   "Ogni frazione è a ritmo costante, nessuna variazione all'interno della frazione",
+   "Non superare mai il ritmo maratona, nemmeno a fine seduta",
+   "Le transizioni tra frazioni devono essere fluide, senza accelerazioni brusche",
+   "Adatta la durata totale al tuo livello: 60min per intermedi, 90min per avanzati"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nella prima frazione, oltre l'85% del ritmo maratona",
+   "Accelerare progressivamente dentro una frazione invece di mantenere il ritmo costante",
+   "Confondere questa seduta con un tempo classico spingendo fin dall'inizio"
+  ],
+  "cooldownStructure.0.description": "Defaticamento progressivo",
+  "cooldownTemplate.0.description": "Defaticamento progressivo",
+  "description": "Corsa continua di 60-90 minuti divisa in 3-4 frazioni a ritmo costante ma crescente: dall'85% al 100% del ritmo maratona. Metodo Canova per sviluppare la gestione della fatica su sforzo prolungato.",
+  "mainSetStructure.0.description": "Frazione 1: 20min all'85% ritmo maratona (passaggio diretto alla frazione successiva)",
+  "mainSetStructure.1.description": "Frazione 2: 20min al 90% ritmo maratona (passaggio diretto)",
+  "mainSetStructure.2.description": "Frazione 3: 15min al 95% ritmo maratona (passaggio diretto)",
+  "mainSetStructure.3.description": "Frazione 4: 10min al 100% ritmo maratona",
+  "mainSetTemplate.0.description": "Frazione 1: 20min all'85% ritmo maratona (passaggio diretto alla frazione successiva)",
+  "mainSetTemplate.1.description": "Frazione 2: 20min al 90% ritmo maratona (passaggio diretto)",
+  "mainSetTemplate.2.description": "Frazione 3: 15min al 95% ritmo maratona (passaggio diretto)",
+  "mainSetTemplate.3.description": "Frazione 4: 10min al 100% ritmo maratona",
+  "name": "Corsa progressiva generale (Canova)",
+  "warmupStructure.0.description": "Corsa lenta",
+  "warmupTemplate.0.description": "Corsa lenta"
+ },
+ "TMP-019": {
+  "$src": "7d13e7cf",
+  "coachingTips": [
+   "Questa seduta dà il massimo su gambe stanche: programmala il giorno dopo un allenamento di qualità",
+   "Il ritmo obiettivo si colloca tra ritmo maratona e soglia lattacida: uno sforzo sostenuto ma controllabile",
+   "Inizia con 10 km e progredisci verso i 13 km nel corso delle settimane",
+   "La fatica cumulativa simula le sensazioni dei km 30-42 in maratona"
+  ],
+  "commonMistakes": [
+   "Correre questa seduta su gambe fresche riduce il suo beneficio specifico",
+   "Superare il ritmo soglia invece di restare a ritmo maratona −5/10s",
+   "Programmare questa seduta troppo spesso nella settimana"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "10-13 km a ritmo maratona meno 5-10 secondi al chilometro, idealmente corsi su gambe stanche (il giorno dopo una seduta di qualità). Metodo Hanson basato sulla fatica cumulativa per simulare gli ultimi chilometri di maratona.",
+  "mainSetStructure.0.description": "10-13 km a ritmo maratona −5 / −10s/km (tra Z3 e Z4 bassa)",
+  "mainSetTemplate.0.description": "10-13 km a ritmo maratona −5 / −10s/km (tra Z3 e Z4 bassa)",
+  "name": "Tempo di forza Hanson (Strength Run)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "TMP-020": {
+  "$src": "20522ad3",
+  "coachingTips": [
+   "Il ritorno al ritmo tempo dopo ogni variazione è il momento chiave: mantieni subito il passo Z3",
+   "Le variazioni devono essere decise ma controllate, a ritmo 5K, non sprint massimali",
+   "Controlla la tua capacità di ritrovare una respirazione da tempo tra le variazioni",
+   "Se non riesci più a tornare al ritmo tempo, interrompi le variazioni e termina in tempo continuo"
+  ],
+  "commonMistakes": [
+   "Rallentare sotto il ritmo tempo dopo una variazione invece di tornare subito in Z3",
+   "Sprintare al massimo invece di correre a ritmo 5K controllato",
+   "Ridurre la durata del tempo tra le variazioni per 'riposare'"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "25-30 minuti di tempo continuo in Zona 3 con inserimento di un'accelerazione di 30-40 secondi a ritmo 5K ogni 5 minuti. Allena la capacità di produrre e smaltire lattato sotto sforzo sostenuto.",
+  "mainSetStructure.0.description": "25-30min tempo continuo Z3. Ogni 5min: variazione 30-40s a ritmo 5K (Z5), poi ritorno immediato al tempo. 5-6 variazioni in totale",
+  "mainSetTemplate.0.description": "25-30min tempo continuo Z3. Ogni 5min: variazione 30-40s a ritmo 5K (Z5), poi ritorno immediato al tempo. 5-6 variazioni in totale",
+  "name": "Tempo con variazioni (smaltimento lattato)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ }
+}

@@ -153,6 +153,15 @@
         "link": "Review list"
       }
     },
+    "nativeReview": {
+      "title": "{{language}}, review to do",
+      "hint": "No native speaker has done this review yet.",
+      "it": {
+        "terms": "Consistent use of VAM and VO2max.",
+        "address": "The form of address (tu or voi): the texts mix both.",
+        "warnings": "The glossary warnings: hyponatremia as a medical emergency, caffeine side effects above 6 mg/kg, seeing a doctor for a suspected stress fracture."
+      }
+    },
     "thanksTitle": "Thank you"
   }
 }

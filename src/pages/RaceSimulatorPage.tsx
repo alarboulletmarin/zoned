@@ -35,7 +35,7 @@ import {
   type ChapterId,
 } from "@/components/domain/raceSim/RacePrepDocument";
 import { RaceDayNow } from "@/components/domain/raceSim/RaceDayNow";
-import { generateRacePlan, getDistanceLabelEn } from "@/lib/raceSimulator";
+import { generateRacePlan, distanceName } from "@/lib/raceSimulator";
 import type { RaceSimInput } from "@/lib/raceSimulator";
 import { formatSplitTime, formatPaceDisplay, type SplitStrategy } from "@/lib/splits";
 import { getAllSimulations, saveSimulation, deleteSimulation } from "@/lib/raceSimStorage";
@@ -44,7 +44,7 @@ import { secondsToTimeDigits, hmsParamsToSeconds } from "@/lib/paceFields";
 import { minutesToDurationDigits } from "@/lib/durationFields";
 import { toast } from "@/components/ui/toast";
 import { exportRaceSimToPDF } from "@/lib/export/raceSimPdf";
-import { useLanguage, formatDate, getLanguage, getDateLocale, usePickLocale, usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, formatDate, getLanguage, getDateLocale, usePickLang } from "@/lib/i18n-utils";
 import { failureReason } from "@/lib/failure";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { minutesToHm } from "@/lib/raceDay";
@@ -108,7 +108,6 @@ function settingsFromSplitsLink(params: URLSearchParams): RaceSimSettings | null
 }
 
 export function RaceSimulatorPage() {
-  const pickLocale = usePickLocale();
   const pickLang = usePickLang();
   const { t } = useTranslation("simulator");
   const { t: tCommon } = useTranslation("common");
@@ -210,11 +209,10 @@ export function RaceSimulatorPage() {
     setIsShared(true);
   }, [sharedParam, handleLoad, t]);
 
-  const distanceText = (km: number) => (pickLocale({ en: getDistanceLabelEn(km), fr: plan?.distanceLabel ?? `${km} km` }));
   const title = race
     ? raceLabel(race, getLanguage())
     : plan
-      ? distanceText(plan.distanceKm)
+      ? distanceName(plan.distanceKm, getLanguage())
       : t("titleOther");
 
   const raceDateLong = race
@@ -237,7 +235,7 @@ export function RaceSimulatorPage() {
 
   const handleSave = useCallback(() => {
     if (!plan || !input) return;
-    const label = `${race ? raceLabel(race, getLanguage()) : distanceText(plan.distanceKm)} - ${formatSplitTime(plan.targetTimeSeconds)}`;
+    const label = `${race ? raceLabel(race, getLanguage()) : distanceName(plan.distanceKm, getLanguage())} - ${formatSplitTime(plan.targetTimeSeconds)}`;
     try {
       saveSimulation({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), label, input });
       setSavedSimulations(getAllSimulations());

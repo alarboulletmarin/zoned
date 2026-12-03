@@ -26,7 +26,7 @@ import type { AnyWorkoutTemplate } from "@/types";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import { isRunningWorkout } from "@/lib/workoutTemplate";
 import { triggerDownload } from "./download";
-import { buildCompactSummary, buildStrengthSummary, resolveExerciseNames, typeLabel } from "./planPdf";
+import { buildCompactSummary, buildStrengthSummary, resolveExerciseNames, strengthIntensityLabel, typeLabel } from "./planPdf";
 import {
   COLUMN_W,
   HAIR,
@@ -283,7 +283,7 @@ export async function exportWeekToPDF(
     seen.add(session.workoutId);
     const dur = template.typicalDuration ? `${template.typicalDuration.min}-${template.typicalDuration.max} min` : "";
     if (isStrengthWorkout(template)) {
-      const facts = [typeLabel("strength", template), template.intensity, dur].filter(Boolean).join(" · ");
+      const facts = [typeLabel("strength", template), strengthIntensityLabel(template.intensity), dur].filter(Boolean).join(" · ");
       entries.push(h.strengthStructure(template, exerciseNames, { facts }));
     } else {
       const facts = [typeLabel(template.sessionType, template), `Z${getPeakZone(template)}`, dur]

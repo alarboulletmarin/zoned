@@ -1,0 +1,225 @@
+{
+ "SWM-001": {
+  "$src": "f013d33a",
+  "coachingTips": [
+   "Conta le bracciate per vasca, cerca di ridurle progressivamente",
+   "Respirazione bilaterale se possibile per equilibrare la nuotata",
+   "Priorità alle sensazioni, non al cronometro"
+  ],
+  "commonMistakes": [
+   "Alzare l'intensità per \"non perdere tempo\"",
+   "Trascurare gli esercizi perché noiosi"
+  ],
+  "cooldownStructure.0.description": "200m nuotata completa molto facile",
+  "cooldownTemplate.0.description": "200m nuotata completa molto facile",
+  "description": "Seduta a bassa intensità incentrata sulla tecnica. Alterna esercizi classici (catch-up, pugni chiusi, 6 gambate-3 bracciate) a nuotata completa facile per fissare le sensazioni.",
+  "mainSetStructure.0.between.0.description": "20s riposo",
+  "mainSetStructure.0.steps.0.description": "100m esercizi (catch-up / pugni chiusi",
+  "mainSetStructure.1.between.0.description": "15s riposo",
+  "mainSetStructure.1.steps.0.description": "50m sensazione di scivolamento (poche bracciate, lungo e lento)",
+  "mainSetTemplate.0.description": "6×100m esercizi (catch-up / pugni chiusi / 6-3), 20\" riposo",
+  "mainSetTemplate.0.recovery": "20s riposo",
+  "mainSetTemplate.1.description": "4×50m sensazione di scivolamento (poche bracciate, lungo e lento)",
+  "mainSetTemplate.1.recovery": "15s riposo",
+  "name": "Tecnica ed esercizi",
+  "warmupStructure.0.description": "400m alternati: 100m completo, 100m esercizio, 100m completo, 100m dorso",
+  "warmupTemplate.0.description": "400m alternati: 100m completo, 100m esercizio, 100m completo, 100m dorso"
+ },
+ "SWM-002": {
+  "$src": "97a6ba79",
+  "coachingTips": [
+   "Ritmo regolare, stesso parziale ai 100m su tutti e 3 i blocchi",
+   "Non partire troppo forte: vince la regolarità",
+   "Respirazione ogni 3 bracciate se comoda"
+  ],
+  "commonMistakes": [
+   "Accelerare sull'ultimo 500m falsando i dati",
+   "Accorciare i riposi per finire prima"
+  ],
+  "cooldownStructure.0.description": "200m nuotata facile",
+  "cooldownTemplate.0.description": "200m nuotata facile",
+  "description": "Seduta aerobica continua costruita attorno a un blocco principale di 1500m in Z2. Sviluppa resistenza ed efficienza sul ritmo lungo.",
+  "mainSetStructure.0.between.0.description": "30s riposo",
+  "mainSetStructure.0.steps.0.description": "500m in Z2 (CSS + 8s",
+  "mainSetTemplate.0.description": "3×500m in Z2 (CSS + 8s/100m), 30\" riposo",
+  "mainSetTemplate.0.recovery": "30s riposo",
+  "name": "Resistenza 2000m",
+  "warmupStructure.0.description": "300m progressivi in Z1",
+  "warmupTemplate.0.description": "300m progressivi in Z1"
+ },
+ "SWM-003": {
+  "$src": "61c31d2f",
+  "coachingTips": [
+   "Tempo obiettivo = CSS (secondi/100m) × 2",
+   "Se il parziale peggiora di oltre 3s tra la 1ª e l'8ª ripetuta, la CSS è troppo ambiziosa",
+   "Mantieni un ritmo di respirazione costante"
+  ],
+  "commonMistakes": [
+   "Partire sotto la CSS e crollare a metà seduta",
+   "Allungare i riposi man mano che la seduta prosegue"
+  ],
+  "cooldownStructure.0.description": "300m sciolti",
+  "cooldownTemplate.0.description": "300m sciolti",
+  "description": "Seduta classica di soglia: 8 × 200m alla velocità critica (CSS), 20 secondi di riposo. Innalza la soglia anaerobica nel nuoto.",
+  "mainSetStructure.0.between.0.description": "20s riposo",
+  "mainSetStructure.0.steps.0.description": "200m a CSS, 20\" riposo",
+  "mainSetTemplate.0.description": "8×200m a CSS, 20\" riposo",
+  "mainSetTemplate.0.recovery": "20s riposo",
+  "name": "Soglia 8×200m @ CSS",
+  "warmupStructure.0.description": "400m progressivi + 4×50m in progressione",
+  "warmupTemplate.0.description": "400m progressivi + 4×50m in progressione"
+ },
+ "SWM-004": {
+  "$src": "232e342d",
+  "coachingTips": [
+   "Privilegia la propulsione: ampiezza di bracciata, non frequenza",
+   "Virate pulite: fanno la differenza sui 50m",
+   "Se la tecnica cede, fermati prima invece di forzare"
+  ],
+  "commonMistakes": [
+   "Aumentare troppo la frequenza per andare più forte, perdendo efficienza",
+   "Saltare il defaticamento"
+  ],
+  "cooldownStructure.0.description": "200m defaticamento",
+  "cooldownTemplate.0.description": "200m defaticamento",
+  "description": "Intervalli brevi veloci. 16 × 50m in Z5 (CSS − 3s/100m), 30 secondi di riposo. Sviluppa il VO2max preservando la tecnica di nuotata.",
+  "mainSetStructure.0.between.0.description": "30s riposo",
+  "mainSetStructure.0.steps.0.description": "50m in Z5 (CSS − 3s",
+  "mainSetTemplate.0.description": "16×50m in Z5 (CSS − 3s/100m), 30\" riposo",
+  "mainSetTemplate.0.recovery": "30s riposo",
+  "name": "VO2max 16×50m",
+  "warmupStructure.0.description": "400m + 4×50m in progressione",
+  "warmupTemplate.0.description": "400m + 4×50m in progressione"
+ },
+ "SWM-005": {
+  "$src": "97aa6ff8",
+  "coachingTips": [
+   "Pull-buoy alto tra le cosce, nessun movimento delle gambe",
+   "Concentrati sull'ampiezza della bracciata e sulla trazione subacquea",
+   "Conta le bracciate ogni 50m"
+  ],
+  "commonMistakes": [
+   "Battere le gambe con il pull-buoy vanifica l'obiettivo",
+   "Aumentare la frequenza per mascherare una trazione debole"
+  ],
+  "cooldownStructure.0.description": "200m sciolti",
+  "cooldownTemplate.0.description": "200m sciolti",
+  "description": "Seduta di sole braccia con pull-buoy per isolare la parte superiore del corpo. Cinque blocchi da 200m a CSS+5s/100m, 25 secondi di riposo. Rinforza la spinta delle braccia e migliora la sensibilità in acqua.",
+  "mainSetStructure.0.between.0.description": "25s riposo",
+  "mainSetStructure.0.steps.0.description": "200m pull-buoy a CSS+5s",
+  "mainSetTemplate.0.description": "5×200m pull-buoy a CSS+5s/100m, 25\" riposo",
+  "mainSetTemplate.0.recovery": "25s riposo",
+  "name": "Solo braccia (pull) 5×200m",
+  "warmupStructure.0.description": "300m alternati nuoto / esercizi",
+  "warmupTemplate.0.description": "300m alternati nuoto / esercizi"
+ },
+ "SWM-006": {
+  "$src": "f67009de",
+  "coachingTips": [
+   "Gambata dalle anche, gambe distese, caviglie rilassate",
+   "Testa in acqua, sguardo verso il fondo",
+   "Se possibile alterna prono e dorso per equilibrare"
+  ],
+  "commonMistakes": [
+   "Piegare troppo le ginocchia, gambata a bicicletta inefficace",
+   "Tenere la testa fuori dall'acqua sulla tavoletta rovina l'allineamento"
+  ],
+  "cooldownStructure.0.description": "200m nuotata completa facile",
+  "cooldownTemplate.0.description": "200m nuotata completa facile",
+  "description": "Seduta di sole gambe. Otto blocchi da 50m di gambata (tavoletta o braccia tese), 30 secondi di riposo. Migliora l'assetto, la propulsione delle gambe e la mobilità delle caviglie.",
+  "mainSetStructure.0.between.0.description": "30s riposo",
+  "mainSetStructure.0.steps.0.description": "50m gambe (tavoletta o superman), 30\" riposo",
+  "mainSetTemplate.0.description": "8×50m gambe (tavoletta o superman), 30\" riposo",
+  "mainSetTemplate.0.recovery": "30s riposo",
+  "name": "Solo gambe (kick) 8×50m",
+  "warmupStructure.0.description": "200m nuoto facile",
+  "warmupTemplate.0.description": "200m nuoto facile"
+ },
+ "SWM-007": {
+  "$src": "8e4536df",
+  "coachingTips": [
+   "Massima regolarità, stesso parziale ai 100m su tutti e 4 i blocchi",
+   "Respirazione ogni 3 bracciate se comoda, altrimenti regolare ogni 2",
+   "Bevi tra i blocchi se la seduta supera i 60 minuti"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e rallentare progressivamente",
+   "Trascurare la tecnica con la scusa della fatica"
+  ],
+  "cooldownStructure.0.description": "300m defaticamento misto",
+  "cooldownTemplate.0.description": "300m defaticamento misto",
+  "description": "Seduta di resistenza lunga. Quattro blocchi da 400m in Z2 (CSS+10s/100m), 45 secondi di riposo. Costruisce la base aerobica e l'efficienza sulla distanza.",
+  "mainSetStructure.0.between.0.description": "45s riposo",
+  "mainSetStructure.0.steps.0.description": "400m in Z2 (CSS+10s",
+  "mainSetTemplate.0.description": "4×400m in Z2 (CSS+10s/100m), 45\" riposo",
+  "mainSetTemplate.0.recovery": "45s riposo",
+  "name": "Resistenza lunga 4×400m",
+  "warmupStructure.0.description": "400m progressivi",
+  "warmupTemplate.0.description": "400m progressivi"
+ },
+ "SWM-008": {
+  "$src": "53a87aab",
+  "coachingTips": [
+   "Se uno stile non è padroneggiato, usa un esercizio (gambe dorso, rana subacquea)",
+   "Respirazione adatta a ogni stile, niente panico a delfino",
+   "Il ritmo conta più della velocità"
+  ],
+  "commonMistakes": [
+   "Saltare gli stili meno padroneggiati vanifica il beneficio della varietà",
+   "Forzare il delfino all'inizio e bruciarsi"
+  ],
+  "cooldownStructure.0.description": "200m stile libero facile",
+  "cooldownTemplate.0.description": "200m stile libero facile",
+  "description": "Seduta 4 stili (misti). Otto blocchi da 100m alternando i 4 stili (delfino, dorso, rana, stile libero) a ritmo moderato Z2-Z3, 20 secondi di riposo. Varietà per spezzare la routine dello stile libero e allenare diverse catene muscolari.",
+  "mainSetStructure.0.between.0.description": "20s riposo",
+  "mainSetStructure.0.steps.0.description": "100m misti (2× per stile), 20\" riposo",
+  "mainSetTemplate.0.description": "8×100m misti (2× per stile), 20\" riposo",
+  "mainSetTemplate.0.recovery": "20s riposo",
+  "name": "Misti (IM) 8×100m",
+  "warmupStructure.0.description": "300m stile libero progressivo + 100m esercizi sui 4 stili",
+  "warmupTemplate.0.description": "300m stile libero progressivo + 100m esercizi sui 4 stili"
+ },
+ "SWM-009": {
+  "$src": "0cdf2a1d",
+  "coachingTips": [
+   "Recupero COMPLETO, niente sprint a metà",
+   "Tuffo o spinta dal muro: sfrutta lo slancio iniziale",
+   "Se il tempo peggiora di oltre 1s tra la 1ª e la 12ª ripetuta, fermati prima"
+  ],
+  "commonMistakes": [
+   "Ridurre il riposo per risparmiare tempo annulla l'obiettivo velocità",
+   "Fare serie continue senza riposo è un altro allenamento"
+  ],
+  "cooldownStructure.0.description": "200m defaticamento",
+  "cooldownTemplate.0.description": "200m defaticamento",
+  "description": "Seduta di sprint anaerobico alattacido. Dodici blocchi da 25m al massimo (Z6, più veloce di CSS−10s/100m), 1 minuto di riposo completo. Lavoro di velocità pura e reclutamento neuromuscolare.",
+  "mainSetStructure.0.between.0.description": "1min riposo",
+  "mainSetStructure.0.steps.0.description": "25m massimali, 1' riposo completo",
+  "mainSetTemplate.0.description": "12×25m massimali, 1' riposo completo",
+  "mainSetTemplate.0.recovery": "1min riposo",
+  "name": "Sprint 12×25m massimali",
+  "warmupStructure.0.description": "400m + 4×25m in progressione",
+  "warmupTemplate.0.description": "400m + 4×25m in progressione"
+ },
+ "SWM-010": {
+  "$src": "5d3416e1",
+  "coachingTips": [
+   "Mantieni lo stesso parziale ai 100m su tutti i blocchi (entro ±2s)",
+   "Il 400m è il più duro mentalmente, resta sul ritmo",
+   "Respirazione stabile, non aumentare la frequenza di bracciata"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sul 100m iniziale e perdere il ritmo",
+   "Accelerare sull'ultimo 100m per \"finire forte\""
+  ],
+  "cooldownStructure.0.description": "300m sciolti",
+  "cooldownTemplate.0.description": "300m sciolti",
+  "description": "Seduta a piramide a ritmo CSS. Cinque blocchi crescenti e decrescenti (100, 200, 400, 200, 100m) a CSS, 30 secondi di riposo. Allena la regolarità del ritmo su distanze varie.",
+  "mainSetStructure.0.description": "Piramide 100/200/400/200/100m a CSS, 30\" riposo tra ogni blocco",
+  "mainSetTemplate.0.description": "Piramide 100/200/400/200/100m a CSS, 30\" riposo tra ogni blocco",
+  "mainSetTemplate.0.recovery": "30s riposo",
+  "name": "Piramide CSS 100/200/400/200/100m",
+  "warmupStructure.0.description": "400m progressivi + 4×50m in progressione",
+  "warmupTemplate.0.description": "400m progressivi + 4×50m in progressione"
+ }
+}

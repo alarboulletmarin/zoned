@@ -6,13 +6,14 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 480;
 const H = 480;
 
 export function BadgeChip({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const zoneLabel = pickLang(hero.zoneMeta, "label");
@@ -92,7 +93,7 @@ export function BadgeChip({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            Trained · Zone {hero.dominantZone}
+            {word("trained")} · {word("zone")} {hero.dominantZone}
           </div>
           <div
             style={{

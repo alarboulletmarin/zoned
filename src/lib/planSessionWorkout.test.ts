@@ -97,3 +97,15 @@ describe("planSessionWorkout", () => {
     expect(wrong.slice(0, 20)).toEqual([]);
   });
 });
+
+test("un bloc redimensionné perd aussi le di italien", () => {
+  const source = get("SL-003");
+  const withItalian = {
+    ...source,
+    mainSetStructure: source.mainSetStructure!.map((s) =>
+      s.kind === "segment" ? { ...s, descriptionIt: "70min di corsa lenta" } : s,
+    ),
+  };
+  const main = planSessionWorkout(withItalian, { estimatedDurationMin: 59 }).mainSetStructure![0];
+  expect((main as { descriptionIt?: string }).descriptionIt).toBe("Corsa lenta");
+});

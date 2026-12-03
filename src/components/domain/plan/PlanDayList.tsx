@@ -1,4 +1,4 @@
-import { usePickLang } from "@/lib/i18n-utils";
+import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Stamp } from "@/components/ui/stamp";
 import { restoredPositions, useJustChanged } from "@/hooks/useJustChanged";
@@ -156,6 +156,7 @@ export function PlanDayList({
   undoToken,
 }: PlanDayListProps) {
   const pickLang = usePickLang();
+  const pickLocale = usePickLocale();
   const { t } = useTranslation(["plan", "activity", "library"]);
   const f = usePlanFormats();
   const editing = mode === "edit";
@@ -309,7 +310,7 @@ export function PlanDayList({
                   {noteParts ? (
                     <>
                       {noteParts[1]}
-                      {"\u00a0: "}
+                      {pickLocale({ fr: "\u00a0: ", en: "\u00a0: ", it: ": " })}
                       <span className="zn-plansess__pace">{noteParts[2]}</span>
                     </>
                   ) : (

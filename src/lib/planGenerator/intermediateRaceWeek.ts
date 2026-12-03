@@ -187,6 +187,7 @@ function applyIntermediateRaceToWeek(
     targetDistanceKm: goalDistanceKm,
     notes: `Course interm\u00e9diaire \u00b7 ${goal.raceName || goal.raceDistance}`,
     notesEn: `Intermediate race \u00b7 ${goal.raceName || goal.raceDistance}`,
+    notesIt: `Gara intermedia \u00b7 ${goal.raceName || goal.raceDistance}`,
   };
 
   // 3. Remove conflicting sessions
@@ -262,6 +263,7 @@ function applyIntermediateRaceToWeek(
           estimatedDurationMin: 25,
           notes: "Activation pr\u00e9-course : footing l\u00e9ger + quelques acc\u00e9l\u00e9rations",
           notesEn: "Pre-race activation: easy jog + a few strides",
+          notesIt: "Attivazione pre-gara: corsa facile + qualche allungo",
         });
       }
     }
@@ -280,6 +282,7 @@ function applyIntermediateRaceToWeek(
   const label = goal.raceName || goal.raceDistance;
   week.weekLabel = `Course interm\u00e9diaire \u00b7 ${label}`;
   week.weekLabelEn = `Intermediate race \u00b7 ${label}`;
+  week.weekLabelIt = `Gara intermedia \u00b7 ${label}`;
 
   // 8. Sort sessions by dayOfWeek
   week.sessions.sort((a, b) => a.dayOfWeek - b.dayOfWeek);
@@ -434,6 +437,7 @@ function demoteToEasy(session: PlanSession, workouts: WorkoutTemplate[], duratio
     targetDurationMin: durationMin,
     notes: "Footing facile, semaine allégée autour de la course intermédiaire",
     notesEn: "Easy jog, lightened week around the intermediate race",
+    notesIt: "Corsa facile, settimana alleggerita intorno alla gara intermedia",
     paceNotes: [],
     scaledRepetitions: undefined,
   };

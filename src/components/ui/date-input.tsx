@@ -45,7 +45,7 @@ function dateToIso(date: Date): string {
 
 function formatDisplayDate(isoDate: string): string {
   const [y, m, d] = isoDate.split("-");
-  return pickLocale({ en: isoDate, fr: `${d}/${m}/${y}` });
+  return pickLocale({ en: isoDate, fr: `${d}/${m}/${y}`, it: `${d}/${m}/${y}` });
 }
 
 function startOfMonth(date: Date): Date {

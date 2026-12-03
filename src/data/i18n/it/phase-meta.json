@@ -1,0 +1,27 @@
+{
+ "base": {
+  "$src": "52953f1e",
+  "value.description": "Costruzione della resistenza fondamentale",
+  "value.label": "Base"
+ },
+ "build": {
+  "$src": "8a349064",
+  "value.description": "Aumento progressivo dell'intensità",
+  "value.label": "Costruzione"
+ },
+ "peak": {
+  "$src": "b63f994b",
+  "value.description": "Rifinitura dei ritmi specifici di gara",
+  "value.label": "Picco"
+ },
+ "taper": {
+  "$src": "4e102330",
+  "value.description": "Riduzione del volume, massima freschezza",
+  "value.label": "Scarico"
+ },
+ "recovery": {
+  "$src": "649d49da",
+  "value.description": "Settimana di recupero attivo",
+  "value.label": "Recupero"
+ }
+}

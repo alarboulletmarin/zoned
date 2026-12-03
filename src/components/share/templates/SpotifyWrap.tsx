@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, ZONE_HEX } from "./_shared";
+import { BrandMark, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -23,6 +23,7 @@ const ZONE_DEEP: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 };
 
 export function SpotifyWrap({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -71,7 +72,7 @@ export function SpotifyWrap({ workout }: ShareTemplateProps) {
               color: "rgba(255,255,255,0.85)",
             }}
           >
-            Ta séance #1
+            {word("yourSession")}
           </div>
           <h1
             style={{
@@ -100,8 +101,8 @@ export function SpotifyWrap({ workout }: ShareTemplateProps) {
             gap: 28,
           }}
         >
-          <BigStat number={formatDurationMinutes(hero.durationMin)} label="durée totale" rotate={-1} />
-          <BigStat number={`Z${hero.dominantZone}`} label={`zone · ${zoneLabel}`} rotate={1.2} accent={zoneTop} />
+          <BigStat number={formatDurationMinutes(hero.durationMin)} label={word("totalDuration")} rotate={-1} />
+          <BigStat number={`Z${hero.dominantZone}`} label={`${word("zoneLower")} · ${zoneLabel}`} rotate={1.2} accent={zoneTop} />
           <BigStat number={`${hero.rpe}/10`} label={`RPE · ${t(`library:difficulty.${workout.difficulty}`)}`} rotate={-1.5} />
         </div>
 

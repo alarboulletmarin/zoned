@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT, workoutShareUrl } from "./_shared";
+import { BrandMark, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT, workoutShareUrl, useCardWord } from "./_shared";
 import { QRSvg } from "./QRSvg";
 import type { ShareTemplateProps } from "../shareTemplates";
 
@@ -17,6 +17,7 @@ const W = 1080;
 const H = 1920;
 
 export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -83,7 +84,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              Issue
+              {word("issue")}
             </div>
             <div style={{ fontSize: 36, fontWeight: 800, color: "#0f172a" }}>
               No. {issueNo}
@@ -122,7 +123,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            Zone {hero.dominantZone} · {zoneLabel}
+            {word("zone")} {hero.dominantZone} · {zoneLabel}
           </span>
         </div>
 
@@ -155,18 +156,18 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
         >
           <CoverLine
             kicker="01"
-            title="Structure"
-            detail={`${hero.blockCount} blocs · ${formatDurationMinutes(hero.durationMin)}`}
+            title={word("structure")}
+            detail={`${hero.blockCount} ${word("blocksLower")} · ${formatDurationMinutes(hero.durationMin)}`}
           />
           <CoverLine
             kicker="02"
-            title="Effort"
+            title={word("effort")}
             detail={`RPE ${hero.rpe} / 10 · ${t(`library:difficulty.${workout.difficulty}`)}`}
           />
           <CoverLine
             kicker="03"
-            title="Méthode"
-            detail={`Z${hero.dominantZone} ${zoneLabel} · protocole ciblé`}
+            title={word("method")}
+            detail={`Z${hero.dominantZone} ${zoneLabel} · ${word("protocol")}`}
           />
         </div>
 
@@ -196,7 +197,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
                 lineHeight: 1.4,
               }}
             >
-              Scanne pour<br />ouvrir la séance
+              {word("scanTo")}<br />{word("openSession")}
             </div>
           </div>
           <div
@@ -215,7 +216,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              Free · No subscription
+              {word("free")}
             </div>
             <div style={{ fontSize: 22, fontWeight: 700, color: "#0f172a", marginTop: 4 }}>
               zoned.run · {workout.id}

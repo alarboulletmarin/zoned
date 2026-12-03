@@ -17,7 +17,7 @@ import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
 import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
-import { BgLayer } from "./_shared";
+import { BgLayer, useCardWord } from "./_shared";
 import {
   PAPER,
   INK,
@@ -35,6 +35,7 @@ const W = 1080;
 const H = 1350;
 
 export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation("common");
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -132,7 +133,7 @@ export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
               value={formatDurationMinutes(hero.durationMin)}
             />
             <Fact
-              label={`Zone Z${hero.dominantZone}`}
+              label={`${word("zone")} Z${hero.dominantZone}`}
               value={zoneLabel}
               divided
             />

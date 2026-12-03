@@ -8,6 +8,7 @@ import { getWorkoutDuration } from "@/components/visualization";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { cn } from "@/lib/utils";
 import { usePickLang } from "@/lib/i18n-utils";
+import { useFallbackLang } from "@/components/domain/translate";
 
 interface SearchResultItemProps {
   workout: AnyWorkoutTemplate;
@@ -21,6 +22,7 @@ export function SearchResultItem({ workout, isSelected, onClick }: SearchResultI
 
   const isStrength = isStrengthWorkout(workout);
   const name = pick(workout, "name");
+  const fallbackLang = useFallbackLang();
   const categoryLabel = isStrengthWorkout(workout)
     ? tStrength(`categories.${workout.category}`)
     : pick(CATEGORY_META[workout.category], "label");
@@ -40,7 +42,7 @@ export function SearchResultItem({ workout, isSelected, onClick }: SearchResultI
 
       {/* Content */}
       <div className="zn-fill">
-        <div className="zn-cmdk__item-title zn-truncate">{name}</div>
+        <div className="zn-cmdk__item-title zn-truncate" lang={fallbackLang(workout, "name")}>{name}</div>
         <div className="zn-cmdk__meta">
           <span>{categoryLabel}</span>
           <span className="zn-cmdk__dot">·</span>

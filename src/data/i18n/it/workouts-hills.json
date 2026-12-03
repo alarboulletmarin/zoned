@@ -1,0 +1,570 @@
+{
+ "HIL-001": {
+  "$src": "c09c73d4",
+  "coachingTips": [
+   "Idealmente pendenza 8-12%",
+   "Spingi con le braccia, ginocchia alte",
+   "Recupera completamente prima di ripartire"
+  ],
+  "commonMistakes": [
+   "Salita troppo lunga o troppo ripida",
+   "Non recuperare abbastanza"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Ripetute in salita breve (80-120m) a sforzo massimale. Sviluppa la potenza muscolare.",
+  "mainSetStructure.0.between.0.description": "2-3 min di discesa camminando",
+  "mainSetStructure.0.steps.0.description": "100m in salita a sforzo massimale",
+  "mainSetTemplate.0.description": "8x100m in salita a sforzo massimale",
+  "mainSetTemplate.0.recovery": "2-3 min di discesa camminando",
+  "name": "Salite brevi",
+  "warmupStructure.0.description": "Corsa lenta con attivazione progressiva",
+  "warmupStructure.1.description": "Andature e 2-3 salite di riscaldamento",
+  "warmupTemplate.0.description": "Corsa lenta con attivazione progressiva",
+  "warmupTemplate.1.description": "Andature e 2-3 salite di riscaldamento"
+ },
+ "HIL-002": {
+  "$src": "913286c4",
+  "coachingTips": [
+   "Ritmo sostenuto ma non sprint",
+   "Mantieni la tecnica fino in cima",
+   "Scendi correndo piano per recuperare"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e cedere",
+   "Tecnica che si degrada in cima"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Ripetute in salita di 200-300m. Equilibrio tra potenza e resistenza.",
+  "mainSetStructure.0.between.0.description": "1-2 min di discesa in corsetta",
+  "mainSetStructure.0.steps.0.description": "250m in salita al 90-95%",
+  "mainSetTemplate.0.description": "6x250m in salita al 90-95%",
+  "mainSetTemplate.0.recovery": "1-2 min di discesa in corsetta",
+  "name": "Salite medie",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e salite di riscaldamento",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e salite di riscaldamento"
+ },
+ "HIL-003": {
+  "$src": "3936488f",
+  "coachingTips": [
+   "Sforzo simile alla soglia",
+   "La regolarità è essenziale",
+   "Pendenza moderata 5-8%"
+  ],
+  "commonMistakes": [
+   "Scegliere una pendenza troppo ripida",
+   "Partire troppo forte"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Salite di 400-600m per sviluppare la resistenza in salita.",
+  "mainSetStructure.0.between.0.description": "3 min discesa + 1 min recupero",
+  "mainSetStructure.0.steps.0.description": "500m in salita a sforzo di soglia",
+  "mainSetTemplate.0.description": "5x500m in salita a sforzo di soglia",
+  "mainSetTemplate.0.recovery": "3 min discesa + 1 min recupero",
+  "name": "Salite lunghe",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "HIL-004": {
+  "$src": "e93cc62f",
+  "coachingTips": [
+   "Spingi verso l'alto e in avanti",
+   "Tempo di contatto al suolo minimo",
+   "Pendenza moderata 5-8%"
+  ],
+  "commonMistakes": [
+   "Confondere con lo sprint",
+   "Saltare invece di balzare"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Salite con corsa balzata. Sviluppa l'elasticità e l'economia di corsa.",
+  "mainSetStructure.0.between.0.description": "2-3 min di discesa camminando",
+  "mainSetStructure.0.steps.0.description": "80m in salita con balzi",
+  "mainSetTemplate.0.description": "6x80m in salita con balzi",
+  "mainSetTemplate.0.recovery": "2-3 min di discesa camminando",
+  "name": "Salite balzate",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature con balzi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature con balzi"
+ },
+ "HIL-005": {
+  "$src": "0f8bd41a",
+  "coachingTips": [
+   "Solo recupero attivo",
+   "Formato élite, richiesta ottima condizione fisica",
+   "Simula i metodi di allenamento keniani"
+  ],
+  "commonMistakes": [
+   "Sopravvalutare il proprio livello",
+   "Non fermarsi se la tecnica cede"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Stile keniano: salite brevi ripetute senza pause. Molto impegnativo.",
+  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "Discesa in corsetta",
+  "mainSetStructure.0.steps.0.steps.0.description": "100m salita",
+  "mainSetTemplate.0.description": "3x(5x100m salita con discesa in corsetta)",
+  "mainSetTemplate.0.recovery": "45s discesa in corsetta",
+  "mainSetTemplate.0.restBetweenSets": "3min corsa lenta Z1",
+  "name": "Salite stile keniano",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature"
+ },
+ "HIL-006": {
+  "$src": "739da654",
+  "coachingTips": [
+   "Progressione logica dell'intensità",
+   "Ascolta le tue sensazioni",
+   "Seduta completa e varia"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte",
+   "Non aumentare l'intensità"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Salite a intensità crescente. Dalla resistenza alla VAM.",
+  "mainSetStructure.0.between.0.description": "Discesa in corsetta",
+  "mainSetStructure.0.steps.0.description": "Salita lenta",
+  "mainSetStructure.1.between.0.description": "Discesa in corsetta",
+  "mainSetStructure.1.steps.0.description": "Salita ritmo medio",
+  "mainSetStructure.2.between.0.description": "Discesa in corsetta",
+  "mainSetStructure.2.steps.0.description": "Salita soglia",
+  "mainSetStructure.3.between.0.description": "Discesa in corsetta",
+  "mainSetStructure.3.steps.0.description": "Salita VAM",
+  "mainSetTemplate.0.description": "2x salita lenta Z2",
+  "mainSetTemplate.0.recovery": "2 min discesa",
+  "mainSetTemplate.1.description": "2x salita ritmo medio Z3",
+  "mainSetTemplate.1.recovery": "2 min discesa",
+  "mainSetTemplate.2.description": "2x salita soglia Z4",
+  "mainSetTemplate.2.recovery": "2 min discesa",
+  "mainSetTemplate.3.description": "2x salita VAM Z5",
+  "mainSetTemplate.3.recovery": "2 min discesa",
+  "name": "Salite progressive",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "HIL-007": {
+  "$src": "9698421b",
+  "coachingTips": [
+   "La discesa fa parte del lavoro",
+   "Tecnica di discesa: cadenza elevata",
+   "Indispensabile per il trail"
+  ],
+  "commonMistakes": [
+   "Trascurare il lavoro in discesa",
+   "Frenare eccessivamente"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Lavoro su salite E discese. Completo per il trail running.",
+  "mainSetStructure.0.between.0.description": "30s in fondo",
+  "mainSetStructure.0.steps.0.description": "Salita veloce + discesa tecnica",
+  "mainSetTemplate.0.description": "6x(salita veloce + discesa tecnica)",
+  "mainSetTemplate.0.recovery": "30s in fondo",
+  "name": "Salite e discese",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "HIL-008": {
+  "$src": "c596c0b2",
+  "coachingTips": [
+   "Scegli una pendenza dolce (4-6%)",
+   "Sforzo sostenuto ma non massimale",
+   "Recupero completo tra le ripetute"
+  ],
+  "commonMistakes": [
+   "Scegliere una salita troppo ripida",
+   "Voler andare troppo forte fin dall'inizio"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta",
+  "cooldownTemplate.0.description": "Corsa lenta",
+  "description": "Introduzione alle salite. Pendenza moderata, intensità controllata.",
+  "mainSetStructure.0.between.0.description": "1-2 min discesa camminando",
+  "mainSetStructure.0.steps.0.description": "60m salita moderata",
+  "mainSetTemplate.0.description": "5x60m salita moderata",
+  "mainSetTemplate.0.recovery": "1-2 min discesa camminando",
+  "name": "Salite per principianti",
+  "warmupStructure.0.description": "Corsa lenta molto progressiva",
+  "warmupTemplate.0.description": "Corsa lenta molto progressiva"
+ },
+ "HIL-009": {
+  "$src": "cb70d6fa",
+  "coachingTips": [
+   "Trova un circuito con 3-4 salite",
+   "Mantieni uno sforzo regolare",
+   "Perfetto per preparare gare collinari"
+  ],
+  "commonMistakes": [
+   "Attaccare le salite troppo forte",
+   "Non recuperare nelle discese"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Percorso con più salite in sequenza. Simula una gara collinare.",
+  "mainSetStructure.0.description": "3 giri di un circuito collinare, sforzo sostenuto",
+  "mainSetTemplate.0.description": "3 giri di un circuito collinare, sforzo sostenuto",
+  "name": "Circuito di salite",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "HIL-010": {
+  "$src": "b8110255",
+  "coachingTips": [
+   "Varia i tipi di salita",
+   "Lavora sulla tecnica di trail running",
+   "Usa i bastoncini se previsti in gara"
+  ],
+  "commonMistakes": [
+   "Non adattarsi al terreno",
+   "Dimenticare di testare l'attrezzatura"
+  ],
+  "cooldownStructure.0.description": "Corsa di rientro",
+  "cooldownTemplate.0.description": "Corsa di rientro",
+  "description": "Seduta specifica per il trail con salite varie e terreno tecnico.",
+  "mainSetStructure.0.description": "Salite varie (3 brevi + 2 lunghe) su sentiero",
+  "mainSetTemplate.0.description": "Salite varie (3 brevi + 2 lunghe) su sentiero",
+  "name": "Salite pre-trail",
+  "warmupStructure.0.description": "Corsa lenta su sentiero",
+  "warmupTemplate.0.description": "Corsa lenta su sentiero"
+ },
+ "HIL-011": {
+  "$src": "12cd97d6",
+  "coachingTips": [
+   "Da 6 a 8 ripetizioni a seconda della giornata, 7 è il riferimento",
+   "Cadenza elevata, evita falcate troppo ampie",
+   "Guarda avanti, non ai piedi",
+   "Corpo leggermente inclinato in avanti",
+   "Rilassa spalle e braccia",
+   "Appoggio di mesopiede, non sui talloni"
+  ],
+  "commonMistakes": [
+   "Frenare con i talloni",
+   "Inclinarsi all'indietro",
+   "Contrarre le spalle",
+   "Guardarsi i piedi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Lavoro specifico in discesa: tecnica di appoggio, rilassamento, cadenza. Essenziale per il trail e la prevenzione degli infortuni.",
+  "mainSetStructure.0.between.0.description": "3-4 min risalita camminando",
+  "mainSetStructure.0.steps.0.description": "discesa 200-300m (pendenza 8-12%) in controllo",
+  "mainSetTemplate.0.description": "7 × discesa 200-300m (pendenza 8-12%) in controllo",
+  "mainSetTemplate.0.recovery": "3-4 min risalita camminando",
+  "name": "Allenamento discese tecniche",
+  "warmupStructure.0.description": "Corsa lenta progressiva su terreno ondulato",
+  "warmupStructure.1.description": "Andature e mobilità delle caviglie",
+  "warmupTemplate.0.description": "Corsa lenta progressiva su terreno ondulato",
+  "warmupTemplate.1.description": "Andature e mobilità delle caviglie"
+ },
+ "HIL-012": {
+  "$src": "5c2519d2",
+  "coachingTips": [
+   "Da 6 a 8 ripetizioni a seconda della forma del giorno, 8 è il riferimento",
+   "Ogni sprint deve essere a sforzo massimale; se rallenti, interrompi la seduta",
+   "Il recupero completo (2-3 min) è essenziale: è lavoro neuromuscolare, non cardio",
+   "Inizia con 4 sprint e aggiungine 1 a settimana fino a 8-10"
+  ],
+  "commonMistakes": [
+   "Fare sprint troppo lunghi (15-20s) che diventano lavoro lattacido",
+   "Non recuperare abbastanza tra gli sprint, compromettendo la qualità dello sforzo",
+   "Usare una salita troppo ripida (>15%) che peggiora la meccanica di corsa"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Sprint massimali di 8-10 secondi su salita ripida (pendenza 8-12%). Lavoro neuromuscolare puro: recluta le fibre veloci e migliora la potenza di spinta senza accumulo di lattato. Recupero completo tra gli sprint. Protocollo Hudson/Canova.",
+  "mainSetStructure.0.between.0.description": "2-3 min discesa camminando + recupero completo",
+  "mainSetStructure.0.steps.0.description": "sprint massimale in salita di 8-10 secondi. Pendenza 8-12%. Sforzo 100%.",
+  "mainSetTemplate.0.description": "8 × sprint massimale in salita di 8-10 secondi. Pendenza 8-12%. Sforzo 100%.",
+  "mainSetTemplate.0.recovery": "2-3 min discesa camminando + recupero completo",
+  "name": "Sprint esplosivi in salita",
+  "warmupStructure.0.description": "Corsa lenta con attivazione progressiva includendo la salita",
+  "warmupStructure.1.description": "Andature: skip alto, calciata dietro, rullata, più 2 salite al 70% dello sforzo",
+  "warmupTemplate.0.description": "Corsa lenta con attivazione progressiva includendo la salita",
+  "warmupTemplate.1.description": "Andature: skip alto, calciata dietro, rullata, più 2 salite al 70% dello sforzo"
+ },
+ "HIL-013": {
+  "$src": "6596aadf",
+  "coachingTips": [
+   "L'idea è progredire nella difficoltà: non partire dal tratto più ripido",
+   "Adatta la tecnica alla pendenza: inclinati di più in avanti e accorcia la falcata nei tratti ripidi",
+   "Se non hai una salita a pendenza variabile, usa 3 salite diverse"
+  ],
+  "commonMistakes": [
+   "Correre tutte le ripetute alla stessa intensità senza adattarsi alla pendenza",
+   "Trascurare la tecnica di corsa su salita ripida (braccia, postura, cadenza)",
+   "Passare troppo velocemente tra serie a pendenza diversa senza recuperare"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Seduta su una salita con tratti a pendenza crescente. Inizia dal tratto più dolce e progredisci verso le sezioni più ripide. Sviluppa progressivamente la forza specifica in salita.",
+  "mainSetStructure.0.between.0.description": "1-2 min di discesa in corsetta",
+  "mainSetStructure.0.steps.0.description": "200m salita dolce (pendenza 4-6%)",
+  "mainSetStructure.1.between.0.description": "1-2 min di discesa in corsetta",
+  "mainSetStructure.1.steps.0.description": "200m salita media (pendenza 6-8%)",
+  "mainSetStructure.2.between.0.description": "2 min discesa camminando",
+  "mainSetStructure.2.steps.0.description": "150m salita ripida (pendenza 8-12%)",
+  "mainSetTemplate.0.description": "3x200m salita dolce (pendenza 4-6%)",
+  "mainSetTemplate.0.recovery": "1-2 min di discesa in corsetta",
+  "mainSetTemplate.1.description": "3x200m salita media (pendenza 6-8%)",
+  "mainSetTemplate.1.recovery": "1-2 min di discesa in corsetta",
+  "mainSetTemplate.2.description": "3x150m salita ripida (pendenza 8-12%)",
+  "mainSetTemplate.2.recovery": "2 min discesa camminando",
+  "name": "Salite a gradoni (pendenza progressiva)",
+  "warmupStructure.0.description": "Corsa lenta progressiva in piano e inizio salita",
+  "warmupTemplate.0.description": "Corsa lenta progressiva in piano e inizio salita"
+ },
+ "HIL-014": {
+  "$src": "dd775b9c",
+  "coachingTips": [
+   "Lo sforzo percepito deve restare costante: il passo cambierà col terreno ma la sensazione resta la stessa",
+   "Come diceva Lydiard: 'undulating, undulating, not hills', cerca terreno ondulato, non passi montani",
+   "Un terreno erboso e ondulato (parco, campagna) è ideale per questa seduta"
+  ],
+  "commonMistakes": [
+   "Accelerare in discesa trasformando la seduta in un interval training naturale",
+   "Scegliere un terreno troppo collinare con salite troppo lunghe e ripide",
+   "Concentrarsi sul passo invece che sullo sforzo percepito su questo tipo di terreno"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Corsa continua di 40-50 minuti su terreno ondulato senza struttura a intervalli. Sforzo percepito costante: spingi in salita, rilascia leggermente in discesa. Metodo Lydiard.",
+  "mainSetStructure.0.description": "35-45min corsa continua su terreno ondulato. Sforzo costante (Z2-Z3). Spingi in salita senza andare fuori giri. Rilascia in discesa senza sprintare.",
+  "mainSetTemplate.0.description": "35-45min corsa continua su terreno ondulato. Sforzo costante (Z2-Z3). Spingi in salita senza andare fuori giri. Rilascia in discesa senza sprintare.",
+  "name": "Corsa continua su terreno ondulato",
+  "warmupStructure.0.description": "Corsa lenta progressiva sui primi saliscendi",
+  "warmupTemplate.0.description": "Corsa lenta progressiva sui primi saliscendi"
+ },
+ "HIL-015": {
+  "$src": "177f0d1b",
+  "coachingTips": [
+   "L'obiettivo NON è la velocità ma la tecnica: cadenza alta, passi brevi, busto dritto",
+   "Inizia con pendenze dolci (4-5%) prima di passare a discese più ripide",
+   "Attendi almeno 72h prima di ripetere una seduta di discesa: i DOMS arrivano con 24-48h di ritardo"
+  ],
+  "commonMistakes": [
+   "Frenare con passi lunghi in discesa: usa passi corti e rapidi",
+   "Inclinarsi all'indietro: mantieni il busto sopra i piedi",
+   "Fare questa seduta su superficie dura (cemento): preferisci sentieri in terra"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Seduta dedicata alla tecnica di discesa per preparare gare collinari e trail. Discese ripetute a ritmo moderato con focus sulla tecnica: cadenza elevata, postura eretta, appoggio sotto il baricentro. Allena la contrazione eccentrica dei quadricipiti.",
+  "mainSetStructure.0.steps.0.description": "risalita in corsetta (recupero attivo)",
+  "mainSetStructure.1.between.0.description": "2 min risalita in corsetta",
+  "mainSetStructure.1.steps.0.description": "discesa 200-300m a ritmo moderato (pendenza 5-8%). Focus tecnico: cadenza elevata (>180 ppm), postura eretta, nessuna frenata, appoggio di mesopiede",
+  "mainSetTemplate.0.description": "6x risalita in corsetta (recupero attivo)",
+  "mainSetTemplate.1.description": "6x discesa 200-300m a ritmo moderato (pendenza 5-8%). Focus tecnico: cadenza elevata (>180 ppm), postura eretta, nessuna frenata, appoggio di mesopiede",
+  "mainSetTemplate.1.recovery": "2 min risalita in corsetta",
+  "name": "Tecnica di discesa controllata",
+  "warmupStructure.0.description": "Corsa lenta progressiva su terreno misto",
+  "warmupStructure.1.description": "Salita e discesa dolce in corsetta x2 per riscaldare i quadricipiti",
+  "warmupTemplate.0.description": "Corsa lenta progressiva su terreno misto",
+  "warmupTemplate.1.description": "Salita e discesa dolce in corsetta x2 per riscaldare i quadricipiti"
+ },
+ "HIL-016": {
+  "$src": "0f25efce",
+  "coachingTips": [
+   "Appoggia tutto il piede sul gradino, sguardo 3-4 gradini avanti",
+   "Usa le braccia: danno il ritmo",
+   "Scendi sempre camminando, una mano vicino al corrimano",
+   "Basta una scalinata di 25-40 gradini: parco, stadio, passerella"
+  ],
+  "commonMistakes": [
+   "Scendere correndo: è lì che il rischio di caduta e l'impatto sono maggiori",
+   "Partire troppo forte nelle prime salite",
+   "Iniziare la salita successiva prima di aver recuperato completamente"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Prima seduta di scale: 8 salite di circa trenta gradini, un gradino alla volta, a ritmo sostenuto ma controllato. Discesa camminando. Rinforza quadricipiti, polpacci e glutei con meno impatto rispetto alle salite.",
+  "mainSetStructure.0.between.0.description": "Discesa camminando",
+  "mainSetStructure.0.steps.0.description": "Salita di 30 gradini correndo un gradino alla volta",
+  "mainSetTemplate.0.description": "8x salita di 30 gradini correndo un gradino alla volta (≈20s)",
+  "mainSetTemplate.0.recovery": "Discesa camminando (≈1 min)",
+  "name": "Introduzione alle scale",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature poi 2 salite camminando a passo svelto",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature poi 2 salite camminando a passo svelto"
+ },
+ "HIL-017": {
+  "$src": "e4a07ecd",
+  "coachingTips": [
+   "Busto dritto, non inclinato in avanti: il gradino fornisce già la pendenza",
+   "Spinta esplosiva, ginocchia alte, braccia a 90°",
+   "Bastano 12-15 gradini: oltre la velocità cala e l'obiettivo cambia",
+   "Recupera almeno 1 minuto: la qualità prima della quantità"
+  ],
+  "commonMistakes": [
+   "Allungare la salita a scapito della velocità",
+   "Scendere correndo",
+   "Accorciare il recupero per \"fare di più\""
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "3 serie da 6 sprint di 10 secondi su 12-15 gradini, un gradino alla volta, a sforzo massimale. Recupero completo tra le salite. Potenza, cadenza e tempo di contatto al suolo.",
+  "mainSetStructure.0.between.0.description": "3 min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.between.0.description": "Discesa camminando",
+  "mainSetStructure.0.steps.0.steps.0.description": "Sprint 10s su 12-15 gradini, un gradino alla volta",
+  "mainSetTemplate.0.description": "3x(6x sprint 10s su 12-15 gradini, un gradino alla volta)",
+  "mainSetTemplate.0.recovery": "1 min discesa camminando",
+  "mainSetTemplate.0.restBetweenSets": "3 min corsa lenta Z1",
+  "name": "Sprint sulle scale",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature (skip alto, calciata dietro) poi 3 salite progressive",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature (skip alto, calciata dietro) poi 3 salite progressive"
+ },
+ "HIL-018": {
+  "$src": "ebf97268",
+  "coachingTips": [
+   "Un gradino alla volta: cadenza elevata, piedi leggeri",
+   "Due gradini alla volta: spingi forte sulla gamba d'appoggio, estensione completa dell'anca",
+   "Mantieni il tempo di contatto al suolo più breve possibile",
+   "Aumenta di 10 gradini a settimana, non di più"
+  ],
+  "commonMistakes": [
+   "Passare ai due gradini alla volta prima di padroneggiare il gradino singolo",
+   "Inclinarsi in avanti e appoggiare il tallone",
+   "Scendere correndo con le gambe stanche"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Due blocchi su una scalinata di 40 gradini: 6 salite un gradino alla volta a frequenza rapida, poi 6 salite due gradini alla volta con spinta potente. Contatto al suolo breve, discesa camminando. Forza specifica e ampiezza di falcata.",
+  "mainSetStructure.0.between.0.description": "Discesa camminando",
+  "mainSetStructure.0.steps.0.description": "Salita di 40 gradini, un gradino alla volta, frequenza rapida",
+  "mainSetStructure.1.description": "3 min corsetta tra i due blocchi",
+  "mainSetStructure.2.between.0.description": "Discesa camminando",
+  "mainSetStructure.2.steps.0.description": "Salita di 40 gradini, due gradini alla volta, spinta potente",
+  "mainSetTemplate.0.description": "6x salita di 40 gradini, un gradino alla volta, frequenza rapida (≈25s)",
+  "mainSetTemplate.0.recovery": "1 min discesa camminando",
+  "mainSetTemplate.1.description": "3 min corsetta tra i due blocchi",
+  "mainSetTemplate.2.description": "6x salita di 40 gradini, due gradini alla volta, spinta potente (≈30s)",
+  "mainSetTemplate.2.recovery": "1min15 discesa camminando",
+  "name": "Scale due gradini alla volta",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature poi 2 salite un gradino alla volta a ritmo moderato",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature poi 2 salite un gradino alla volta a ritmo moderato"
+ },
+ "HIL-019": {
+  "$src": "ffab4974",
+  "coachingTips": [
+   "Lo sforzo di 60s richiede circa 150 gradini: su una scala corta, concatena salita, pianerottolo corso e rampa successiva",
+   "Stessa intensità dai 15s ai 60s: regola il ritmo sui 60s, non sui 15s",
+   "Scendi sempre camminando, la corsetta di recupero inizia solo in fondo",
+   "Braccia attive, sguardo verso la cima delle scale"
+  ],
+  "commonMistakes": [
+   "Sprintare nei 15s e scoppiare sui 60s",
+   "Tagliare il recupero nella seconda piramide",
+   "Programmare questa seduta a meno di 48h da un altro allenamento intenso"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Due piramidi 15-30-45-60-45-30-15 secondi di salita correndo a intensità VAM. Recupero in discesa camminando poi corsetta, più lungo dopo gli sforzi lunghi. Richiede una grande scalinata (stadio, tribune) o un concatenamento salita + pianerottolo corso.",
+  "mainSetStructure.0.between.0.description": "4 min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "15s salita correndo",
+  "mainSetStructure.0.steps.1.description": "Discesa camminando poi corsetta",
+  "mainSetStructure.0.steps.10.description": "30s salita correndo",
+  "mainSetStructure.0.steps.11.description": "Discesa camminando poi corsetta",
+  "mainSetStructure.0.steps.12.description": "15s salita correndo",
+  "mainSetStructure.0.steps.2.description": "30s salita correndo",
+  "mainSetStructure.0.steps.3.description": "Discesa camminando poi corsetta",
+  "mainSetStructure.0.steps.4.description": "45s salita correndo",
+  "mainSetStructure.0.steps.5.description": "Discesa camminando poi corsetta",
+  "mainSetStructure.0.steps.6.description": "60s salita correndo",
+  "mainSetStructure.0.steps.7.description": "Discesa camminando poi corsetta",
+  "mainSetStructure.0.steps.8.description": "45s salita correndo",
+  "mainSetStructure.0.steps.9.description": "Discesa camminando poi corsetta",
+  "mainSetTemplate.0.description": "2x piramide 15s-30s-45s-60s-45s-30s-15s di salita correndo, un gradino alla volta",
+  "mainSetTemplate.0.recovery": "1-2 min discesa camminando poi corsetta (più lungo dopo gli sforzi lunghi)",
+  "mainSetTemplate.0.restBetweenSets": "4 min corsa lenta Z1",
+  "name": "Piramide sulle scale",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 4 allunghi progressivi in piano",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 4 allunghi progressivi in piano"
+ },
+ "HIL-020": {
+  "$src": "1288209e",
+  "coachingTips": [
+   "Atterraggio morbido sull'avampiede, ginocchia in asse",
+   "Saltelli su una gamba: massimo 12 gradini, interrompi la serie se l'atterraggio si degrada",
+   "Un gradino prima di due gradini: la qualità del balzo conta più dell'altezza",
+   "Al massimo una volta a settimana, mai il giorno prima di una seduta di qualità"
+  ],
+  "commonMistakes": [
+   "Troppo volume: la pliometria si dosa a decine di salti, non a centinaia",
+   "Saltare su gradini bagnati o irregolari",
+   "Atterrare sul tallone con la gamba rigida"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "Circuito pliometrico ripetuto 3 volte: saltelli a piedi uniti un gradino poi due gradini alla volta, balzi su una gamba per ciascuna gamba e due salite veloci correndo. Potenza, reattività del piede e stabilità della caviglia. Volume volutamente ridotto.",
+  "mainSetStructure.0.between.0.description": "3 min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.description": "15 gradini saltelli a piedi uniti, uno alla volta",
+  "mainSetStructure.0.steps.1.description": "Discesa camminando",
+  "mainSetStructure.0.steps.10.description": "Salita di 40 gradini correndo, frequenza rapida",
+  "mainSetStructure.0.steps.2.description": "15 gradini saltelli a piedi uniti, due alla volta",
+  "mainSetStructure.0.steps.3.description": "Discesa camminando",
+  "mainSetStructure.0.steps.4.description": "12 gradini saltelli su una gamba, gamba destra",
+  "mainSetStructure.0.steps.5.description": "Discesa camminando",
+  "mainSetStructure.0.steps.6.description": "12 gradini saltelli su una gamba, gamba sinistra",
+  "mainSetStructure.0.steps.7.description": "Discesa camminando",
+  "mainSetStructure.0.steps.8.description": "Salita di 40 gradini correndo, frequenza rapida",
+  "mainSetStructure.0.steps.9.description": "Discesa camminando",
+  "mainSetTemplate.0.description": "3x(15 gradini saltelli a piedi uniti uno alla volta + 15 gradini saltelli a piedi uniti due alla volta)",
+  "mainSetTemplate.0.recovery": "45s discesa camminando",
+  "mainSetTemplate.1.description": "3x(12 gradini saltelli gamba destra + 12 gradini gamba sinistra)",
+  "mainSetTemplate.1.recovery": "30-45s discesa camminando",
+  "mainSetTemplate.2.description": "3x(2 salite di 40 gradini correndo, frequenza rapida)",
+  "mainSetTemplate.2.recovery": "1 min discesa camminando",
+  "mainSetTemplate.2.restBetweenSets": "3 min corsa lenta Z1 tra i circuiti",
+  "name": "Circuito balzi sulle scale",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature, mobilità delle caviglie e 2 salite di scale correndo",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature, mobilità delle caviglie e 2 salite di scale correndo"
+ },
+ "HIL-021": {
+  "$src": "a9de1abd",
+  "coachingTips": [
+   "Una scalinata lunga (80-120 gradini) o una passerella con pianerottoli",
+   "Ritmo soglia in salita: dovresti riuscire a dire qualche parola",
+   "La discesa in corsetta fa parte del lavoro: piedi leggeri, sguardo sui gradini",
+   "Tieni traccia del D+ totale: 200 m in 30 min sono già una vera seduta da trail"
+  ],
+  "commonMistakes": [
+   "Salire troppo forte nel primo blocco e camminare nel terzo",
+   "Scendere troppo forte: è la prima causa di cadute",
+   "Trasformare la seduta in sprint: non è l'obiettivo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero in piano",
+  "cooldownTemplate.0.description": "Corsa di recupero in piano",
+  "description": "3 blocchi da 9 minuti alternando salite correndo e discese in corsetta senza fermarsi, a intensità di soglia in salita. Resistenza alla forza per trail e gare collinari: le gambe imparano a spingere con un elevato D+ cumulato.",
+  "mainSetStructure.0.between.0.description": "3 min corsa lenta Z1",
+  "mainSetStructure.0.steps.0.steps.0.description": "45s salita correndo, un gradino alla volta, ritmo soglia",
+  "mainSetStructure.0.steps.0.steps.1.description": "45s discesa in corsetta prudente",
+  "mainSetTemplate.0.description": "3x(6x 45s salita correndo a soglia / 45s discesa in corsetta)",
+  "mainSetTemplate.0.recovery": "45s discesa in corsetta",
+  "mainSetTemplate.0.restBetweenSets": "3 min corsa lenta Z1",
+  "name": "Salite continue sulle scale",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "2 salite camminando a passo svelto poi 2 salite in corsetta",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "2 salite camminando a passo svelto poi 2 salite in corsetta"
+ }
+}

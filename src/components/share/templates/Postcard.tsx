@@ -7,13 +7,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1920;
 
 export function Postcard({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -24,8 +25,8 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
   // Postmark date (today)
   const now = new Date();
   const dd = String(now.getDate()).padStart(2, "0");
-  const monthsFr = ["JAN", "FÉV", "MAR", "AVR", "MAI", "JUIN", "JUI", "AOÛ", "SEP", "OCT", "NOV", "DÉC"];
-  const mm = monthsFr[now.getMonth()];
+  const months = word("months").split(" ");
+  const mm = months[now.getMonth()];
   const yyyy = now.getFullYear();
 
   return (
@@ -67,7 +68,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
               color: "#9c6f3b",
             }}
           >
-            Greetings from
+            {word("greetings")}
           </div>
           {/* Big destination */}
           <div
@@ -83,7 +84,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
               overflowWrap: "break-word",
             }}
           >
-            Zone {hero.dominantZone}
+            {word("zone")} {hero.dominantZone}
           </div>
           <div
             style={{
@@ -182,7 +183,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
           >
             <div>
               <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#9c6f3b" }}>
-                Note du jour
+                {word("dayNote")}
               </div>
               <div
                 style={{
@@ -206,7 +207,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
                 }}
               >
                 {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10<br />
-                {t(`library:difficulty.${workout.difficulty}`)} · {hero.blockCount} blocs
+                {t(`library:difficulty.${workout.difficulty}`)} · {hero.blockCount} {word("blocksLower")}
               </div>
             </div>
             <div
@@ -218,7 +219,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
               }}
             >
               <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#9c6f3b" }}>
-                Adressée à
+                {word("addressedTo")}
               </div>
               <div
                 style={{
@@ -230,9 +231,9 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
                   color: "#3a322a",
                 }}
               >
-                Toi, le coureur<br />
-                qui aime savoir<br />
-                où il met le pied
+                {word("you1")}<br />
+                {word("you2")}<br />
+                {word("you3")}
               </div>
               <div
                 style={{

@@ -1,0 +1,22 @@
+{
+ "beginner": {
+  "$src": "b28fbca1",
+  "value.desc": "1-2 uscite/settimana · meno di 15 km/settimana",
+  "value.label": "Principiante"
+ },
+ "intermediate": {
+  "$src": "4b024792",
+  "value.desc": "3-4 uscite/settimana · 20-40 km/settimana",
+  "value.label": "Intermedio"
+ },
+ "advanced": {
+  "$src": "fb5c8efb",
+  "value.desc": "4-5 uscite/settimana · 40-70 km/settimana",
+  "value.label": "Avanzato"
+ },
+ "elite": {
+  "$src": "01b0b9a9",
+  "value.desc": "5-7 uscite/settimana · 70+ km/settimana",
+  "value.label": "Élite"
+ }
+}

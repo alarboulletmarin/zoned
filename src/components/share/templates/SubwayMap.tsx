@@ -7,7 +7,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, ZONE_HEX } from "./_shared";
+import { BrandStrip, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -22,6 +22,7 @@ interface Station {
 }
 
 export function SubwayMap({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -32,17 +33,17 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
   const cooldownBlocks = workout.cooldownTemplate?.length ?? 0;
 
   const stations: Station[] = [
-    { x: 160, y: 540, label: "Warm-Up", sub: `${warmupBlocks} blocks` },
-    { x: 360, y: 380, label: "Lift-Off", sub: "transition" },
+    { x: 160, y: 540, label: word("warmup"), sub: word("nBlocks", { n: warmupBlocks }) },
+    { x: 360, y: 380, label: word("liftOff"), sub: word("transition") },
     {
       x: 540,
       y: 540,
       label: zoneLabel,
-      sub: `Main · Z${hero.dominantZone}`,
+      sub: `${word("main")} · Z${hero.dominantZone}`,
       big: true,
     },
-    { x: 720, y: 380, label: "Descent", sub: "transition" },
-    { x: 920, y: 540, label: "Cool-Down", sub: `${cooldownBlocks} blocks` },
+    { x: 720, y: 380, label: word("descent"), sub: word("transition") },
+    { x: 920, y: 540, label: word("cooldown"), sub: word("nBlocks", { n: cooldownBlocks }) },
   ];
 
   const nameSize = name.length <= 18 ? 64 : name.length <= 28 ? 52 : 44;
@@ -106,7 +107,7 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
               display: "inline-block",
             }}
           />
-          LINE Z{hero.dominantZone}
+          {word("line")} Z{hero.dominantZone}
         </div>
       </div>
 
@@ -129,7 +130,7 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
             textTransform: "uppercase",
           }}
         >
-          Direction · {zoneLabel}
+          {word("direction")} · {zoneLabel}
         </div>
         <div
           style={{
@@ -256,7 +257,7 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
           letterSpacing: "0.16em",
         }}
       >
-        <span>NEXT TRAIN · {formatDurationMinutes(hero.durationMin)}</span>
+        <span>{word("nextTrain")} · {formatDurationMinutes(hero.durationMin)}</span>
         <span style={{ color: zoneHex }}>RPE {hero.rpe}/10</span>
         <span>zoned.run · {workout.id}</span>
       </div>

@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
 import { formatDurationMinutes } from "@/components/visualization";
-import { BgLayer, BrandStrip, ZONE_HEX, workoutShareUrl } from "./_shared";
+import { BgLayer, BrandStrip, ZONE_HEX, workoutShareUrl, useCardWord } from "./_shared";
 import { QRSvg } from "./QRSvg";
 import type { ShareTemplateProps } from "../shareTemplates";
 
@@ -18,6 +18,7 @@ const W = 1080;
 const H = 1080;
 
 export function QRCard({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -102,7 +103,7 @@ export function QRCard({ workout, transparent }: ShareTemplateProps) {
             color: "#64748b",
           }}
         >
-          Scanne pour ouvrir la séance
+          {word("scanOpen")}
         </div>
 
         {/* Workout label + stat strip */}

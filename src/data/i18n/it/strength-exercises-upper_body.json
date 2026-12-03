@@ -1,0 +1,62 @@
+{
+ "EX-UB-001": {
+  "$src": "ab1753eb",
+  "description": "Esercizio di spinta a corpo libero. Rinforza pettorali, spalle e tricipiti. Per i runner, i piegamenti migliorano la stabilità della parte superiore del corpo e la spinta delle braccia, contribuendo a una falcata più efficiente, soprattutto in salita.",
+  "formCues": [
+   "Mani a terra, leggermente più larghe delle spalle",
+   "Corpo in linea retta dalla testa ai talloni (come in un plank)",
+   "Scendere piegando i gomiti finché il petto sfiora il pavimento",
+   "Gomiti a 45 gradi rispetto al busto (né aderenti né aperti a 90 gradi)",
+   "Spingere il pavimento per risalire mantenendo il core attivo"
+  ],
+  "name": "Piegamenti sulle braccia"
+ },
+ "EX-UB-002": {
+  "$src": "860a4727",
+  "description": "Tirata orizzontale con manubrio, un braccio alla volta. Rinforza la parte alta della schiena e i romboidi, essenziali per mantenere una buona postura di corsa. Una postura eretta con le spalle aperte ottimizza la capacità respiratoria e l'efficienza biomeccanica nella corsa.",
+  "formCues": [
+   "Un ginocchio e una mano su una panca, schiena piatta e parallela al pavimento",
+   "Manubrio nella mano libera, braccio disteso verso il basso",
+   "Tirare il gomito verso il soffitto stringendo la scapola",
+   "Il manubrio sale lungo il costato, gomito vicino al corpo",
+   "Abbassare lentamente con controllo, senza ruotare il tronco"
+  ],
+  "name": "Rematore con manubrio"
+ },
+ "EX-UB-003": {
+  "$src": "56fe19fe",
+  "description": "Apertura di una fascia elastica all'altezza del petto. Colpisce i retrattori scapolari (romboidi, trapezio medio) per correggere la postura cifotica. I runner che trascorrono molte ore curvi in avanti traggono grande beneficio da questo esercizio semplice ed efficace.",
+  "formCues": [
+   "Elastico tenuto con entrambe le mani davanti a sé, braccia tese all'altezza del petto",
+   "Allontanare le mani tirando l'elastico verso il petto",
+   "Avvicinare le scapole tra loro a fine movimento",
+   "Mantenere le spalle basse (non alzarle verso le orecchie)",
+   "Tornare lentamente alla posizione iniziale controllando il ritorno"
+  ],
+  "name": "Aperture con elastico"
+ },
+ "EX-UB-004": {
+  "$src": "188efba6",
+  "description": "Sdraiati proni, sollevare le braccia formando una Y sopra la testa. Rinforza la parte alta della schiena, il trapezio inferiore e i muscoli stabilizzatori della spalla. Corregge la postura della parte superiore del corpo e contrasta lo squilibrio muscolare antero-posteriore frequente nei runner.",
+  "formCues": [
+   "Sdraiati a pancia in giù, braccia tese a forma di Y (45 gradi)",
+   "Pollici rivolti verso l'alto per attivare gli extrarotatori",
+   "Sollevare le braccia da terra stringendo le scapole verso il basso e indietro",
+   "Mantenere la fronte a terra, non sollevare la testa",
+   "Mantenere 2-3 secondi in alto poi abbassare lentamente"
+  ],
+  "name": "Alzate a Y (Y-Raise)"
+ },
+ "EX-UB-005": {
+  "$src": "9573433d",
+  "description": "Piegamenti delle braccia in appoggio posteriore su un box o una panca. Rinforza i tricipiti e la stabilità delle spalle. Per i runner, braccia forti e resistenti sostengono un'oscillazione efficace sulle lunghe distanze, soprattutto nelle fasi di fatica a fine gara.",
+  "formCues": [
+   "Mani sul bordo di un box o di una panca, dita rivolte in avanti",
+   "Piedi a terra, gambe tese o piegate (variante più facile)",
+   "Scendere piegando i gomiti fino a circa 90 gradi",
+   "Mantenere la schiena vicina al box, senza allontanarsi",
+   "Spingere per risalire senza bloccare completamente i gomiti"
+  ],
+  "name": "Dip su panca"
+ }
+}

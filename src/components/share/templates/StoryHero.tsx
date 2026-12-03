@@ -11,13 +11,14 @@ import { usePickLang } from "@/lib/i18n-utils";
 import { SessionTimeline } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
 import { formatDurationMinutes } from "@/components/visualization";
-import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT } from "./_shared";
+import { BrandStrip, BgLayer, ShareFooter, ZONE_HEX, ZONE_BG_TINT, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1920;
 
 export function StoryHero({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library", "common"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -107,7 +108,7 @@ export function StoryHero({ workout, transparent }: ShareTemplateProps) {
               marginBottom: 20,
             }}
           >
-            Structure
+            {word("structure")}
           </div>
           {/* SessionTimeline renders at ~h-40 md:h-56 so we wrap to force a
               clean ratio inside the card. */}
@@ -125,9 +126,9 @@ export function StoryHero({ workout, transparent }: ShareTemplateProps) {
             marginTop: 24,
           }}
         >
-          <Stat label="Durée" value={formatDurationMinutes(hero.durationMin)} />
+          <Stat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
           <Stat
-            label="Niveau"
+            label={word("level")}
             value={t(`library:difficulty.${workout.difficulty}`)}
           />
           <Stat label="RPE" value={`${hero.rpe} / 10`} />

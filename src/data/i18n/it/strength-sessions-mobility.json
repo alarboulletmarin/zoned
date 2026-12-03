@@ -1,0 +1,96 @@
+{
+ "STR-014": {
+  "$src": "514dd34f",
+  "coachingTips": [
+   "Respirate profondamente in ogni posizione: l'espirazione favorisce il rilascio muscolare",
+   "Non forzate mai un allungamento: il dolore è un segnale di stop, non di progresso",
+   "Sessione ideale al mattino per contrastare la rigidità notturna, oppure la sera dopo una giornata seduti",
+   "I runner che corrono più di 40 km a settimana dovrebbero eseguire questa sessione almeno 2 volte a settimana"
+  ],
+  "commonMistakes": [
+   "Forzare gli allungamenti molleggiando invece di mantenere una posizione stabile",
+   "Trattenere il respiro durante le posizioni statiche, aumentando la tensione muscolare",
+   "Trascurare la mobilità delle anche pensando che contino solo gli esercizi per le gambe"
+  ],
+  "cooldownBlocks.0.notes": "Ritorno in posizione 90/90 rilassata, respirazione profonda per concludere la sessione in distensione",
+  "description": "Sessione mirata alla mobilità delle anche, articolazione chiave del runner. Migliora l'ampiezza della falcata, riduce la rigidità dopo gli allenamenti di corsa e previene le compensazioni posturali legate alla posizione seduta prolungata.",
+  "mainBlocks.0.notes": "45 secondi per posizione, transizione fluida tra rotazione interna ed esterna",
+  "mainBlocks.1.notes": "30 secondi per lato, spingere dolcemente il ginocchio in avanti, sentire l'allungamento dello psoas",
+  "mainBlocks.2.notes": "45 secondi per lato, mantenere la schiena dritta, rilassarsi progressivamente nella posizione",
+  "mainBlocks.3.notes": "8 ripetizioni per lato, affondo profondo con rotazione toracica verso il ginocchio anteriore",
+  "name": "Mobilità delle anche per runner",
+  "warmupBlocks.0.notes": "Affondi con rotazione per riscaldare progressivamente le anche"
+ },
+ "STR-015": {
+  "$src": "c1562844",
+  "coachingTips": [
+   "Rullate lentamente: 2-3 cm al secondo, niente movimenti rapidi avanti e indietro",
+   "Insistete 10-15 secondi sui punti sensibili finché non sentite il rilascio",
+   "Ideale la sera dopo una corsa o il giorno successivo a delle ripetute",
+   "Evitate di rullare direttamente sulle ossa (rotula, tibia) e sulle articolazioni"
+  ],
+  "commonMistakes": [
+   "Rullare troppo velocemente senza dare ai tessuti il tempo di rilassarsi",
+   "Rullare direttamente sulla bandelletta ileotibiale con troppa pressione fin da subito",
+   "Usare il foam roller su un infortunio acuto o su una zona infiammata"
+  ],
+  "cooldownBlocks.0.notes": "Allungamento dolce dello psoas per concludere, 30 secondi per lato",
+  "cooldownBlocks.1.notes": "Stretching del piriforme, 30 secondi per lato",
+  "description": "Sessione di recupero tramite automassaggio con foam roller mirata ai muscoli più sollecitati nella corsa. Riduce le tensioni muscolari, migliora la circolazione sanguigna e accelera il recupero tra gli allenamenti.",
+  "mainBlocks.0.notes": "Rullare lentamente dall'inserzione prossimale a quella distale, soffermandosi 10 secondi sui punti sensibili",
+  "mainBlocks.1.notes": "Rullare sui quadricipiti, ruotando leggermente per raggiungere vasto mediale e laterale",
+  "mainBlocks.2.notes": "Rullare sul lato della coscia, dal ginocchio all'anca. Zona spesso sensibile nei runner",
+  "mainBlocks.3.notes": "Mobilità della caviglia dopo il foam roller per verificare il miglioramento dell'ampiezza di movimento",
+  "name": "Recupero con foam roller",
+  "warmupBlocks.0.notes": "Mobilità dolce della caviglia prima del lavoro con foam roller"
+ },
+ "STR-016": {
+  "$src": "bc5efa03",
+  "coachingTips": [
+   "Seguite l'ordine proposto: prima foam roller per rilasciare le tensioni, poi mobilità articolare",
+   "Questa sessione completa sostituisce la combinazione di STR-014 e STR-015 quando avete poco tempo",
+   "Usate questa sessione nel giorno di riposo o la sera dopo una giornata di corsa",
+   "Respirate con il diaframma in ogni posizione: 4 secondi di inspirazione, 6 secondi di espirazione"
+  ],
+  "commonMistakes": [
+   "Cercare di eseguire tutti gli esercizi troppo in fretta per rientrare nel tempo previsto",
+   "Saltare il foam roller passando direttamente allo stretching statico su muscoli freddi",
+   "Non adattare la pressione del foam roller alla propria sensibilità"
+  ],
+  "cooldownBlocks.0.notes": "90/90 finale in completo rilassamento, respirazione addominale profonda",
+  "description": "Sessione di mobilità completa che combina lavoro sulle anche, mobilità della caviglia e automassaggio con foam roller. Copre tutte le aree a rischio del runner per un recupero ottimale e una prevenzione globale degli infortuni.",
+  "mainBlocks.0.notes": "Foam roller ischiocrurali, movimenti lenti e progressivi",
+  "mainBlocks.1.notes": "Foam roller quadricipiti, attenzione a non passare sulla rotula",
+  "mainBlocks.2.notes": "Foam roller sulla parte laterale della coscia, dal ginocchio all'anca",
+  "mainBlocks.3.notes": "Transizioni 90/90 per la mobilità globale delle anche",
+  "mainBlocks.4.notes": "Allungamento dello psoas, 30 secondi per lato, respirare profondamente",
+  "mainBlocks.5.notes": "Posizione del piccione, 45 secondi per lato, lasciare che la gravità faccia il lavoro",
+  "mainBlocks.6.notes": "Mobilità della caviglia al muro, 10 ripetizioni per lato",
+  "name": "Sessione di mobilità completa",
+  "warmupBlocks.0.notes": "Affondi camminati con rotazione toracica per riscaldare tutto il corpo"
+ },
+ "STR-017": {
+  "$src": "444348af",
+  "coachingTips": [
+   "Questa routine è un investimento: 25 minuti di prehab possono evitare settimane di stop",
+   "I calf raise eccentrici sono il miglior esercizio preventivo per le tendinopatie achillee",
+   "Clamshell e camminate con elastico rinforzano il medio gluteo, stabilizzatore chiave del bacino nella corsa",
+   "Integrate questa sessione 2-3 volte a settimana durante l'aumento del volume di allenamento"
+  ],
+  "commonMistakes": [
+   "Abbandonare il prehab quando ci si sente bene: la prevenzione deve essere costante",
+   "Eseguire i calf raise troppo velocemente senza una fase eccentrica lenta",
+   "Trascurare la mobilità della caviglia pensando che contino solo le anche"
+  ],
+  "cooldownBlocks.0.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "cooldownBlocks.1.notes": "Stretching del piriforme, 30 secondi per lato",
+  "description": "Routine di prevenzione degli infortuni mirata alle aree più a rischio del runner: caviglie, ginocchia e anche. Combina mobilità articolare e rinforzo leggero degli stabilizzatori per ridurre il rischio di infortuni da sovraccarico.",
+  "mainBlocks.0.notes": "10 ripetizioni per lato, spingere il ginocchio oltre le dita dei piedi di fronte al muro. Previene le distorsioni",
+  "mainBlocks.1.notes": "15 ripetizioni per lato, attivazione del medio gluteo per stabilizzare il bacino durante la corsa",
+  "mainBlocks.2.notes": "Con fascia elastica sopra le ginocchia, passi laterali in posizione di mezzo squat",
+  "mainBlocks.3.notes": "15 ripetizioni per gamba, salita completa e discesa eccentrica di 3 secondi. Protegge il tendine d'Achille",
+  "mainBlocks.4.notes": "12 ripetizioni per gamba, rinforza i glutei e la stabilità unilaterale del bacino",
+  "name": "Prehab per runner",
+  "warmupBlocks.0.notes": "Affondi con rotazione per riscaldare anche e colonna toracica"
+ }
+}

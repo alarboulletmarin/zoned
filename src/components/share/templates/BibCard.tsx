@@ -10,13 +10,14 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandMark, BgLayer, ShareFooter, ZONE_HEX } from "./_shared";
+import { BrandMark, BgLayer, ShareFooter, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
 const H = 1080;
 
 export function BibCard({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -81,7 +82,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            <span>Zone {hero.dominantZone} · {zoneLabel}</span>
+            <span>{word("zone")} {hero.dominantZone} · {zoneLabel}</span>
             <span>{t(`library:difficulty.${workout.difficulty}`)}</span>
           </div>
 
@@ -113,7 +114,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              Workout bib · {workout.id}
+              {word("workoutBib")} · {workout.id}
             </div>
           </div>
 
@@ -140,7 +141,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              Séance
+              {word("session")}
             </div>
             <h1
               style={{
@@ -184,9 +185,9 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
               background: "#fafafa",
             }}
           >
-            <BibStat label="Durée" value={formatDurationMinutes(hero.durationMin)} />
-            <BibStat label="Effort" value={`RPE ${hero.rpe}`} />
-            <BibStat label="Blocs" value={String(hero.blockCount)} />
+            <BibStat label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
+            <BibStat label={word("effort")} value={`RPE ${hero.rpe}`} />
+            <BibStat label={word("blocks")} value={String(hero.blockCount)} />
           </div>
 
           {/* Footer */}

@@ -1,0 +1,120 @@
+{
+ "premiers-pas": {
+  "$src": "6658771e",
+  "description": "Tre uscite facili, quattro giorni di riposo: la prima settimana di chi non corre ancora. Niente intensità, conta solo la regolarità.",
+  "name": "Primi passi",
+  "provenance": "Progressione prudente per principianti, regola del 10%",
+  "sessions.0.why": "Cammina-corri: alternare le due andature abitua i tendini al carico senza mai forzare il respiro.",
+  "sessions.1.why": "Fondo lento a un ritmo che permette di parlare: è questo il riferimento, non l'orologio.",
+  "sessions.2.why": "Lungo breve: l'uscita più lunga della settimana resta contenuta, e il weekend lascia due giorni per assorbirla.",
+  "whyItWorks": "Per chi inizia a correre il limite sono tendini e ossa, non il fiato: si adattano più lentamente del sistema cardiovascolare. Tre uscite molto facili separate da giorni di riposo danno a questi tessuti il tempo di adeguarsi, e la settimana è pensata per essere ripetuta così com'è prima di aggiungere qualsiasi cosa. Alternare camminata e corsa nella prima seduta non è una scorciatoia, è il modo più sicuro per costruire volume."
+ },
+ "base-aerobie-80-20": {
+  "$src": "2424c382",
+  "description": "Una settimana di costruzione: 4 sedute facili su 5, una sola seduta di qualità. La base che sviluppa la resistenza senza accumulare fatica.",
+  "name": "Base aerobica 80/20",
+  "provenance": "Modello polarizzato 80/20, Stephen Seiler",
+  "sessions.0.why": "Fondo lento in Z2: apre la settimana senza fatica e costruisce la base aerobica.",
+  "sessions.1.why": "L'unica seduta intensa: una soglia breve per spostare la soglia del lattato, lontana dal lungo.",
+  "sessions.2.why": "Corsa di recupero il giorno dopo la qualità: favorisce lo smaltimento e mantiene il volume facile.",
+  "sessions.3.why": "Lungo del sabato in Z1-Z2: il pilastro della resistenza, interamente a ritmo facile.",
+  "sessions.4.why": "Recupero nella natura per chiudere la settimana: circolazione attiva e gambe più leggere.",
+  "whyItWorks": "La maggior parte dei minuti in Z1-Z2 stimola gli adattamenti aerobici centrali (densità mitocondriale, capillarizzazione) con un basso costo neuromuscolare. Una sola seduta intensa è sufficiente per mantenere il VO₂max lasciando spazio a un recupero completo, rendendo il carico sostenibile settimana dopo settimana."
+ },
+ "bloc-developpement-seuil": {
+  "$src": "04b634ae",
+  "description": "Due sedute di soglia distanziate, incorniciate da corsa facile, con lungo. La settimana che alza il tetto aerobico una volta costruita la base.",
+  "name": "Blocco costruzione, soglia",
+  "provenance": "Lavoro alla soglia, Jack Daniels (Running Formula)",
+  "sessions.0.why": "Fondo rigenerante: apre la settimana in modo facile e prepara le gambe alla prima soglia.",
+  "sessions.1.why": "Prima soglia continua: mantenere il ritmo soglia per spostare in avanti il punto di accumulo del lattato.",
+  "sessions.2.why": "Recupero attivo tra i due giorni intensi: ricarica senza annullare lo stimolo.",
+  "sessions.3.why": "Seconda soglia da 2×15 min: maggior tempo alla soglia, 48 ore dopo la prima per recuperare.",
+  "sessions.4.why": "Lungo di pura resistenza il sabato: volume aerobico facile, lontano da entrambe le soglie.",
+  "sessions.5.why": "Corsa rigenerante nella natura: chiude il blocco e scioglie le gambe dopo il lungo.",
+  "whyItWorks": "Due sedute alla soglia a settimana, separate da almeno 48 ore di corsa facile, aumentano la velocità alla quale il lattato inizia ad accumularsi, un fattore chiave della prestazione di resistenza. L'alternanza duro/facile rispetta la supercompensazione: ogni stimolo è seguito da un vero recupero prima del successivo."
+ },
+ "bloc-cotes": {
+  "$src": "b95c938e",
+  "description": "Due sedute di salite distanziate e un lungo collinare: la forza specifica del corridore, senza mettere piede in palestra.",
+  "name": "Blocco salite",
+  "provenance": "Salite come allenamento di forza specifica, Daniels (Running Formula)",
+  "sessions.0.why": "Fondo lento: in piano e facile, prepara le gambe al lavoro in salita.",
+  "sessions.1.why": "Salite brevi: ripetute intense in salita, lo stimolo di forza più diretto della settimana.",
+  "sessions.2.why": "Fondo rigenerante dopo un giorno di riposo: riattiva la circolazione senza appesantire.",
+  "sessions.3.why": "Salite progressive, più brevi di quelle di martedì: si ripete lo stimolo senza raddoppiarlo.",
+  "sessions.4.why": "Lungo collinare: dislivello a ritmo facile, dove la forza costruita in settimana inizia a dare frutti.",
+  "whyItWorks": "Correre in salita recluta più fibre a ogni passo rispetto allo stesso sforzo in pianura, con un impatto al suolo inferiore: si guadagnano potenza ed economia di corsa senza il carico articolare della velocità in piano. Daniels colloca questo lavoro prima delle ripetute in pista, come ponte tra volume di base e intensità. Le discese sollecitano i muscoli in modo eccentrico, da qui i due giorni di riposo completo."
+ },
+ "gros-volume-polarise": {
+  "$src": "b91de101",
+  "description": "Sei sedute, molta corsa facile, un solo giorno di qualità: la settimana ad alto volume dei runner esperti, polarizzata per restare sostenibile.",
+  "name": "Alto volume polarizzato",
+  "provenance": "Distribuzione polarizzata degli atleti d'élite, Seiler & Tønnessen",
+  "sessions.0.why": "Fondo in gruppo: un grande blocco aerobico facile per avviare il volume della settimana.",
+  "sessions.1.why": "Fondo lento: ancora corsa facile, per accumulare volume aerobico senza intensità.",
+  "sessions.2.why": "L'unica seduta intensa: lavoro specifico sul VO₂max per mantenere la brillantezza nonostante l'alto volume.",
+  "sessions.3.why": "Corsa rigenerante lunga dopo la qualità: facile ma consistente, contribuisce comunque al volume.",
+  "sessions.4.why": "Lungo di durata: il blocco più grande della settimana, interamente facile, abbastanza lungo da allenare la resistenza alla deriva cardiaca.",
+  "sessions.5.why": "Fondo rigenerante: scioglie le gambe dopo il lungo e completa il volume con dolcezza.",
+  "whyItWorks": "Gli atleti di resistenza d'élite accumulano la maggior parte del volume ben al di sotto della soglia e concentrano l'intensità in poche sedute. Questo ampio volume facile massimizza gli adattamenti aerobici periferici mentre una sola seduta intensa mantiene il picco, un carico elevato che non supera la capacità di recupero."
+ },
+ "semaine-pic": {
+  "$src": "3cecc17b",
+  "description": "La settimana più impegnativa del ciclo: due sedute di qualità e il lungo più ampio, proprio prima di iniziare a scaricare.",
+  "name": "Settimana di picco",
+  "provenance": "Sovraccarico progressivo poi tapering, Pfitzinger & Douglas",
+  "sessions.0.why": "Fondo lento: apre la settimana in modo facile per arrivare freschi alla prima seduta di qualità.",
+  "sessions.1.why": "Ritmo 10K: la seduta specifica del picco, quella che fissa il ritmo gara nelle gambe.",
+  "sessions.2.why": "Rigenerazione attiva: il giorno cuscinetto obbligatorio tra le due sedute di qualità della settimana.",
+  "sessions.3.why": "Tempo classico: la seconda qualità, questa volta alla soglia, per allenare l'altro versante della prestazione.",
+  "sessions.4.why": "Corsa di recupero: scarica le gambe prima del lungo del giorno successivo.",
+  "sessions.5.why": "Lungo progressivo: il più ampio del blocco, concluso leggermente più veloce di come è iniziato.",
+  "whyItWorks": "Il picco concentra il carico più elevato del blocco finché la freschezza consente ancora di assorbirlo. Due sedute di qualità a due giorni di distanza mantengono soglia e ritmo gara, e il lungo più ampio consolida la resistenza. È l'ultima settimana in cui si accumula: poi il volume cala e resta solo l'intensità."
+ },
+ "allure-specifique": {
+  "$src": "ba4a7aef",
+  "description": "Due sedute al ritmo obiettivo e un lungo concluso più velocemente di come è iniziato: la settimana che insegna al corpo il ritmo del giorno della gara.",
+  "name": "Settimana ritmo gara",
+  "provenance": "Specificità dell'allenamento, Daniels (Running Formula)",
+  "sessions.0.why": "Fondo lento: l'unica seduta della settimana senza vincoli di ritmo.",
+  "sessions.1.why": "Ritmo mezza maratona: il blocco specifico più lungo della settimana, quello che imposta il ritmo.",
+  "sessions.2.why": "Tempo maratona: secondo richiamo di ritmo, più breve, con un giorno di riposo prima e dopo.",
+  "sessions.3.why": "Lungo progressivo: chiudere più forte di come si è partiti, esattamente ciò che richiederà il giorno della gara.",
+  "sessions.4.why": "Recupero nella natura il giorno dopo il lungo: gambe leggere per affrontare la settimana successiva.",
+  "whyItWorks": "Più la gara si avvicina, più l'allenamento deve assomigliare alla gara. Ripetere il ritmo obiettivo su blocchi lunghi consolida il gesto, la respirazione e la gestione dello sforzo a quella cadenza precisa, mentre il lungo progressivo insegna a chiudere forte con le gambe già affaticate. Qui conta la specificità, non il volume né l'intensità massima."
+ },
+ "affutage-vo2": {
+  "$src": "42847a3d",
+  "description": "Volume ridotto, intensità mantenuta: un tocco di lavoro breve sul VO₂max per restare brillanti senza accumulare fatica prima di un obiettivo.",
+  "name": "Rifinitura VO₂",
+  "provenance": "Principi di tapering, Bosquet & Mujika (meta-analisi)",
+  "sessions.0.why": "Corsa breve di mantenimento: tiene attivo il sistema aerobico, con volume ridotto durante lo scarico.",
+  "sessions.1.why": "VO₂max pre-gara: poche ripetute brillanti per restare reattivi senza affaticarsi, la seduta simbolo dello scarico.",
+  "sessions.2.why": "Rigenerazione attiva breve: smaltisce la seduta di ieri senza aggiungere volume a metà scarico.",
+  "sessions.3.why": "Attivazione pre-gara: corsa breve più 4 allunghi da 20 s, il secondo richiamo di intensità che evita che lo scarico diventi una settimana spenta.",
+  "sessions.4.why": "Lungo accorciato: mantiene le sensazioni del lungo ma in dose ridotta per arrivare freschi.",
+  "whyItWorks": "Il tapering riduce il volume del 40-60% mantenendo un po' di intensità: la fatica scende più rapidamente della forma fisica e la freschezza aumenta. Le ripetute brevi a VO₂max mantengono l'economia di corsa e il sistema neuromuscolare senza creare danni duraturi."
+ },
+ "semaine-recuperation": {
+  "$src": "7f33d0c2",
+  "description": "Tre corse brevi e facili, zero intensità. La settimana di scarico che trasforma l'allenamento accumulato in vero progresso.",
+  "name": "Settimana di scarico",
+  "provenance": "Periodizzazione, settimana di scarico (deload)",
+  "sessions.0.why": "Corsa di recupero: ritmo da conversazione, giusto per far circolare il sangue.",
+  "sessions.1.why": "Rigenerazione attiva a metà settimana: mantenimento senza alcun carico.",
+  "sessions.2.why": "Recupero nella natura leggermente più lungo: il piacere di correre sciolti, senza guardare l'orologio.",
+  "whyItWorks": "Il progresso non nasce dal solo allenamento ma dal recupero che lo segue. Ridurre volume e intensità per una settimana dissipa la fatica accumulata e lascia esprimere la supercompensazione: si torna più forti, non più stanchi."
+ },
+ "reprise-douce": {
+  "$src": "8d7c88c8",
+  "description": "Quattro uscite molto facili, brevi e progressive, senza alcuna intensità. La settimana di rientro dopo una pausa o un infortunio.",
+  "name": "Ripresa graduale",
+  "provenance": "Ritorno graduale al carico, attenzione ai tessuti",
+  "sessions.0.why": "Recupero cammina-corri: alternare camminata e corsa protegge i tessuti alla primissima uscita di rientro.",
+  "sessions.1.why": "Rigenerazione attiva: resta facile, ascolta le sensazioni senza spingere.",
+  "sessions.2.why": "Corsa aerobica leggera: la prima vera uscita continua, sempre ampiamente sotto controllo.",
+  "sessions.3.why": "Lungo breve: un sabato leggermente più lungo, facile, per riabituarsi al tempo sulle gambe.",
+  "whyItWorks": "Al rientro i muscoli recuperano più in fretta di tendini, ossa e cartilagini. Mantenere tutto facile e aumentare il volume molto gradualmente dà al tessuto connettivo il tempo di riadattarsi, prevenendo la ricaduta più comune: troppo, troppo presto."
+ }
+}

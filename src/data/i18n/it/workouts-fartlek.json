@@ -1,0 +1,431 @@
+{
+ "FAR-001": {
+  "$src": "9453f868",
+  "coachingTips": [
+   "Usa i punti di riferimento del percorso",
+   "Varia le durate in base a come ti senti",
+   "Una seduta per ritrovare il piacere di correre"
+  ],
+  "commonMistakes": [
+   "Trasformarlo in ripetute strutturate",
+   "Fare solo sforzi brevi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Gioco di velocità non strutturato basato sulle sensazioni. Alterna liberamente sforzi e recuperi.",
+  "mainSetStructure.0.description": "Fartlek libero a sensazione",
+  "mainSetTemplate.0.description": "Fartlek libero a sensazione",
+  "name": "Fartlek libero",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-002": {
+  "$src": "6b5b7c0c",
+  "coachingTips": [
+   "Sfrutta il profilo del terreno",
+   "Spingi in salita",
+   "Recupera in discesa"
+  ],
+  "commonMistakes": [
+   "Ignorare il terreno",
+   "Correre in pianura in modalità cronometro"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek originale in stile svedese: sforzi e recuperi variati in base al terreno.",
+  "mainSetStructure.0.description": "Fartlek su terreno vario: accelerazioni in salita, recupero in discesa",
+  "mainSetTemplate.0.description": "Fartlek su terreno vario: accelerazioni in salita, recupero in discesa",
+  "name": "Fartlek svedese",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-003": {
+  "$src": "b707e4e7",
+  "coachingTips": [
+   "Classica struttura piramidale",
+   "La frazione da 3 minuti è il momento chiave",
+   "Recupero uguale al tempo di sforzo"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sul minuto iniziale",
+   "Rallentare sui 3 minuti"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek con struttura definita: piramide da 1-2-3-2-1 minuti.",
+  "mainSetStructure.0.description": "1min veloce",
+  "mainSetStructure.1.description": "1min recupero",
+  "mainSetStructure.2.description": "2min veloce",
+  "mainSetStructure.3.description": "2min recupero",
+  "mainSetStructure.4.description": "3min veloce",
+  "mainSetStructure.5.description": "3min recupero",
+  "mainSetStructure.6.description": "2min veloce",
+  "mainSetStructure.7.description": "2min recupero",
+  "mainSetStructure.8.description": "1min veloce",
+  "mainSetTemplate.0.description": "1min veloce",
+  "mainSetTemplate.1.description": "1min recupero",
+  "mainSetTemplate.2.description": "2min veloce",
+  "mainSetTemplate.3.description": "2min recupero",
+  "mainSetTemplate.4.description": "3min veloce",
+  "mainSetTemplate.5.description": "3min recupero",
+  "mainSetTemplate.6.description": "2min veloce",
+  "mainSetTemplate.7.description": "2min recupero",
+  "mainSetTemplate.8.description": "1min veloce",
+  "name": "Fartlek strutturato",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-004": {
+  "$src": "0188dac8",
+  "coachingTips": [
+   "Sforzi molto intensi",
+   "Recupero in Z2, non in Z1",
+   "Sviluppa la capacità di ripetere sforzi intensi"
+  ],
+  "commonMistakes": [
+   "Recuperare troppo lentamente",
+   "Partire in sprint fin dall'inizio"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek con sforzi brevi e intensi. Sviluppa la tolleranza al lattato.",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta Z2",
+  "mainSetStructure.0.steps.0.description": "30s molto veloci",
+  "mainSetTemplate.0.description": "10x(30s molto veloci + 90s recupero attivo)",
+  "mainSetTemplate.0.recovery": "90s corsa lenta Z2",
+  "name": "Fartlek lattacido",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Accelerazioni"
+ },
+ "FAR-005": {
+  "$src": "1d9f16de",
+  "coachingTips": [
+   "Lascia che il terreno detti gli sforzi",
+   "Spingi nei tratti corribili",
+   "Goditi il paesaggio"
+  ],
+  "commonMistakes": [
+   "Ignorare il terreno naturale",
+   "Concentrarsi sul ritmo invece che sullo sforzo"
+  ],
+  "cooldownStructure.0.description": "Rientro tranquillo",
+  "cooldownTemplate.0.description": "Rientro tranquillo",
+  "description": "Fartlek su sentieri e sterrati. Sforzi dettati dal terreno.",
+  "mainSetStructure.0.description": "Fartlek trail: sforzi sulle salite e nei tratti tecnici",
+  "mainSetTemplate.0.description": "Fartlek trail: sforzi sulle salite e nei tratti tecnici",
+  "name": "Fartlek trail",
+  "warmupStructure.0.description": "Corsa lenta su sentiero",
+  "warmupTemplate.0.description": "Corsa lenta su sentiero"
+ },
+ "FAR-006": {
+  "$src": "6760e21d",
+  "coachingTips": [
+   "Sforzi a ritmo tempo, non oltre",
+   "Recupero attivo in Z2",
+   "Transizione verso il ritmo tempo continuo"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte le frazioni di sforzo",
+   "Recuperare troppo a lungo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek con frazioni a ritmo tempo. Più controllato rispetto al fartlek classico.",
+  "mainSetStructure.0.between.0.description": "2min corsa lenta Z2",
+  "mainSetStructure.0.steps.0.description": "3min tempo",
+  "mainSetTemplate.0.description": "6x(3min tempo + 2min recupero)",
+  "mainSetTemplate.0.recovery": "2min corsa lenta Z2",
+  "name": "Fartlek tempo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-007": {
+  "$src": "522641ca",
+  "coachingTips": [
+   "Adattati al livello del gruppo",
+   "Alternate chi guida gli sforzi",
+   "Seduta sociale e motivante"
+  ],
+  "commonMistakes": [
+   "Lanciare sforzi troppo duri",
+   "Non partecipare attivamente"
+  ],
+  "cooldownStructure.0.description": "Corsa lenta insieme",
+  "cooldownTemplate.0.description": "Corsa lenta insieme",
+  "description": "Fartlek corso in compagnia. A turno ciascuno guida una frazione di sforzo.",
+  "mainSetStructure.0.description": "Fartlek in gruppo: ciascuno guida una frazione a turno",
+  "mainSetTemplate.0.description": "Fartlek in gruppo: ciascuno guida una frazione a turno",
+  "name": "Fartlek in gruppo",
+  "warmupStructure.0.description": "Corsa lenta di gruppo",
+  "warmupTemplate.0.description": "Corsa lenta di gruppo"
+ },
+ "FAR-008": {
+  "$src": "bcf033b4",
+  "coachingTips": [
+   "Solo qualche sensazione di velocità",
+   "Nessuna fatica residua",
+   "Ideale a 3 o 4 giorni dalla gara"
+  ],
+  "commonMistakes": [
+   "Fare troppo prima della gara",
+   "Correre gli sforzi troppo velocemente"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek leggero per mantenere la brillantezza prima di una competizione.",
+  "mainSetStructure.0.description": "4-5 accelerazioni da 30s-1min a ritmo gara",
+  "mainSetTemplate.0.description": "4-5 accelerazioni da 30s-1min a ritmo gara",
+  "name": "Fartlek pre-gara",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-009": {
+  "$src": "b519b051",
+  "coachingTips": [
+   "Formato piramidale: sforzi via via più brevi",
+   "Recupero = stessa durata dello sforzo",
+   "Intensità crescente lungo la seduta",
+   "Creato da Steve Moneghetti, maratoneta australiano"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sui 90s",
+   "Non accelerare sui 15s finali",
+   "Ridurre i tempi di recupero"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek australiano strutturato creato da Steve Moneghetti: 2x90s, 4x60s, 4x30s, 4x15s. Recupero = durata dello sforzo. Formato piramidale decrescente molto popolare.",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta Z2",
+  "mainSetStructure.0.steps.0.description": "90s veloci",
+  "mainSetStructure.1.between.0.description": "60s corsa lenta Z2",
+  "mainSetStructure.1.steps.0.description": "60s veloci",
+  "mainSetStructure.2.between.0.description": "30s corsa lenta Z2",
+  "mainSetStructure.2.steps.0.description": "30s veloci",
+  "mainSetStructure.3.between.0.description": "15s corsa lenta Z2",
+  "mainSetStructure.3.steps.0.description": "15s sprint",
+  "mainSetTemplate.0.description": "2x(90s veloci / 90s recupero)",
+  "mainSetTemplate.0.recovery": "90s corsa lenta Z2",
+  "mainSetTemplate.1.description": "4x(60s veloci / 60s recupero)",
+  "mainSetTemplate.1.recovery": "60s corsa lenta Z2",
+  "mainSetTemplate.2.description": "4x(30s veloci / 30s recupero)",
+  "mainSetTemplate.2.recovery": "30s corsa lenta Z2",
+  "mainSetTemplate.3.description": "4x(15s sprint / 15s recupero)",
+  "mainSetTemplate.3.recovery": "15s corsa lenta Z2",
+  "name": "Moneghetti Fartlek",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-010": {
+  "$src": "09e39aaa",
+  "coachingTips": [
+   "Le accelerazioni sono moderate, non sprint",
+   "Usa riferimenti visivi (lampioni, alberi)",
+   "Il recupero di 90s permette di recuperare completamente",
+   "Seduta divertente per scoprire i cambi di ritmo"
+  ],
+  "commonMistakes": [
+   "Partire in sprint fin dalla prima accelerazione",
+   "Camminare durante il recupero invece di correre piano",
+   "Non divertirsi: il fartlek è un gioco di velocità"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero e stretching",
+  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
+  "description": "Fartlek accessibile per principianti. Otto brevi accelerazioni di 30 secondi con recupero ampio. Gioco di velocità divertente.",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta Z1-Z2",
+  "mainSetStructure.0.steps.0.description": "30s più veloci (Z3-Z4)",
+  "mainSetTemplate.0.description": "8x 30s più veloci (Z3-Z4) / 90s corsa lenta facile di recupero (Z1-Z2)",
+  "mainSetTemplate.0.recovery": "90s corsa lenta Z1-Z2",
+  "name": "Fartlek introduttivo",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Stretching dinamico",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Stretching dinamico"
+ },
+ "FAR-011": {
+  "$src": "83da659c",
+  "coachingTips": [
+   "Lo sforzo si basa sulle sensazioni, non sul ritmo GPS: corri d'istinto come i kenioti",
+   "Il recupero è una corsa fluida sostenuta (float), non camminata né corsa lentissima",
+   "Variante: usa rapporti 2/1 o 3/1 per variare lo stimolo"
+  ],
+  "commonMistakes": [
+   "Correre gli sforzi troppo forte all'inizio e non riuscire a mantenerli su 20 ripetute",
+   "Recuperare camminando invece di mantenere un ritmo di corsa attivo",
+   "Guardare continuamente l'orologio invece di sentire lo sforzo"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek standard dei campi di allenamento kenioti. Alternanza rigorosa di 1 minuto veloce / 1 minuto di recupero per 30-40 minuti. Basato sulle sensazioni, senza orologio. Seduta iconica del giovedì a Iten (Kenya).",
+  "mainSetStructure.0.between.0.description": "1min corsa sostenuta Z2-Z3",
+  "mainSetStructure.0.steps.0.description": "1min veloce a sforzo 5K-10K",
+  "mainSetTemplate.0.description": "20x(1min veloce a sforzo 5K-10K / 1min corsa attiva)",
+  "mainSetTemplate.0.recovery": "1min corsa sostenuta Z2-Z3",
+  "name": "Fartlek keniota (1/1)",
+  "warmupStructure.0.description": "Corsa lenta progressiva su sentiero",
+  "warmupTemplate.0.description": "Corsa lenta progressiva su sentiero"
+ },
+ "FAR-012": {
+  "$src": "4551dbeb",
+  "coachingTips": [
+   "Lo sforzo deve aumentare progressivamente, non sprintare dall'inizio",
+   "L'ultimo sforzo da 1 minuto deve essere il più veloce dell'intera seduta",
+   "90 secondi di recupero bastano per mantenere il ritmo senza recuperare del tutto"
+  ],
+  "commonMistakes": [
+   "Correre troppo forte i 5 minuti e non riuscire più ad accelerare dopo",
+   "Mantenere lo stesso ritmo su tutti gli sforzi invece di accelerare progressivamente",
+   "Allungare i recuperi oltre i 90 secondi"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek con sforzi progressivamente più brevi ma più veloci. Schema: 5min-4min-3min-2min-1min con recupero di 90 secondi. Intensità crescente dal ritmo tempo allo sprint. Sviluppa la capacità di accelerare nel finale di gara.",
+  "mainSetStructure.0.description": "5min a ritmo tempo",
+  "mainSetStructure.1.description": "90s corsa di recupero",
+  "mainSetStructure.2.description": "4min a ritmo soglia",
+  "mainSetStructure.3.description": "90s corsa di recupero",
+  "mainSetStructure.4.description": "3min a ritmo 10K",
+  "mainSetStructure.5.description": "90s corsa di recupero",
+  "mainSetStructure.6.description": "2min a ritmo 5K",
+  "mainSetStructure.7.description": "90s corsa di recupero",
+  "mainSetStructure.8.description": "1min a sforzo quasi massimale",
+  "mainSetTemplate.0.description": "5min a ritmo tempo",
+  "mainSetTemplate.1.description": "90s corsa di recupero",
+  "mainSetTemplate.2.description": "4min a ritmo soglia",
+  "mainSetTemplate.3.description": "90s corsa di recupero",
+  "mainSetTemplate.4.description": "3min a ritmo 10K",
+  "mainSetTemplate.5.description": "90s corsa di recupero",
+  "mainSetTemplate.6.description": "2min a ritmo 5K",
+  "mainSetTemplate.7.description": "90s corsa di recupero",
+  "mainSetTemplate.8.description": "1min a sforzo quasi massimale",
+  "name": "Fartlek decrescente",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupStructure.1.description": "Andature e 3x accelerazioni",
+  "warmupTemplate.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.1.description": "Andature e 3x accelerazioni"
+ },
+ "FAR-013": {
+  "$src": "25b2b8a0",
+  "coachingTips": [
+   "Il ritmo soglia corrisponde al tuo ritmo mezza maratona o leggermente più veloce",
+   "Il minuto di recupero è una corsa sostenuta, non camminata",
+   "Seduta chiave per mezza maratona e maratona: sviluppa la tenuta alla soglia"
+  ],
+  "commonMistakes": [
+   "Correre gli sforzi troppo forte: è lavoro di soglia, non VAM",
+   "Recuperare troppo lentamente, riducendo lo stimolo aerobico continuo",
+   "Non avere abbastanza base di resistenza per sostenere 40 minuti di lavoro"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero progressiva",
+  "cooldownTemplate.0.description": "Corsa di recupero progressiva",
+  "description": "Fartlek specifico di resistenza per mezza maratona e maratona. Alternanza di 2 minuti a ritmo soglia / 1 minuto di corsa lenta per 40 minuti. Alto volume a intensità medio-alta. Classico dei campi kenioti per la preparazione maratona.",
+  "mainSetStructure.0.between.0.description": "1min corsa lenta Z2-Z3",
+  "mainSetStructure.0.steps.0.description": "2min a ritmo soglia",
+  "mainSetTemplate.0.description": "14x(2min a ritmo soglia / 1min corsa attiva)",
+  "mainSetTemplate.0.recovery": "1min corsa lenta Z2-Z3",
+  "name": "Fartlek 2/1 lunga distanza",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-014": {
+  "$src": "004613c8",
+  "coachingTips": [
+   "Lo sforzo deve restare costante nonostante l'aumento di durata, non rallentare sui 5min",
+   "Il recupero breve (metà del tempo di sforzo) mantiene lo stress metabolico",
+   "Concentrati sulla respirazione: controllata negli sforzi lunghi"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte sul minuto iniziale e non riuscire a reggere gli sforzi successivi",
+   "Allungare i recuperi man mano che gli sforzi diventano più lunghi",
+   "Mollare mentalmente sui 4 o 5 minuti: sono il cuore della seduta"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek progressivo con sforzi via via più lunghi: 1-2-3-4-5 minuti, con recupero pari alla metà del tempo di sforzo. Insegna a gestire lo sforzo crescente e sviluppa la tenuta mentale. Ideale per la preparazione maratona.",
+  "mainSetStructure.0.description": "1min veloce (ritmo 5K)",
+  "mainSetStructure.1.description": "30s corsa di recupero",
+  "mainSetStructure.2.description": "2min veloce (ritmo 10K)",
+  "mainSetStructure.3.description": "1min corsa di recupero",
+  "mainSetStructure.4.description": "3min sostenuti (ritmo soglia)",
+  "mainSetStructure.5.description": "90s corsa di recupero",
+  "mainSetStructure.6.description": "4min sostenuti (ritmo tempo)",
+  "mainSetStructure.7.description": "2min corsa di recupero",
+  "mainSetStructure.8.description": "5min sostenuti (ritmo maratona-mezza)",
+  "mainSetTemplate.0.description": "1min veloce (ritmo 5K)",
+  "mainSetTemplate.1.description": "30s corsa di recupero",
+  "mainSetTemplate.2.description": "2min veloce (ritmo 10K)",
+  "mainSetTemplate.3.description": "1min corsa di recupero",
+  "mainSetTemplate.4.description": "3min sostenuti (ritmo soglia)",
+  "mainSetTemplate.5.description": "90s corsa di recupero",
+  "mainSetTemplate.6.description": "4min sostenuti (ritmo tempo)",
+  "mainSetTemplate.7.description": "2min corsa di recupero",
+  "mainSetTemplate.8.description": "5min sostenuti (ritmo maratona-mezza)",
+  "name": "Fartlek a scala crescente",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-015": {
+  "$src": "5c0be9ec",
+  "coachingTips": [
+   "Usa un'app timer casuale o un compagno con un fischietto",
+   "L'imprevedibilità è la chiave: non pianificare gli intervalli in anticipo",
+   "Reagisci subito al segnale, come a un cambio di ritmo in gara"
+  ],
+  "commonMistakes": [
+   "Rendere gli intervalli prevedibili usando uno schema regolare",
+   "Non reagire abbastanza in fretta al segnale: la transizione deve essere immediata",
+   "Fare solo sforzi brevi a discapito di quelli da 2-3 minuti"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek con cambi di ritmo casuali segnalati da un fischietto (o un allarme). Un compagno o un'app decide quando cambiare. Sforzi da 15s a 3min, imprevedibili. Simula i cambi di ritmo in gara.",
+  "mainSetStructure.0.description": "25 minuti di fartlek a intervalli casuali: al segnale, alterna sforzo veloce (Z4-Z5) e corsa lenta (Z2). Sforzi da 15s a 3min, decisi da un compagno o da un'app.",
+  "mainSetTemplate.0.description": "25 minuti di fartlek a intervalli casuali: al segnale, alterna sforzo veloce (Z4-Z5) e corsa lenta (Z2). Sforzi da 15s a 3min, decisi da un compagno o da un'app.",
+  "name": "Fartlek al fischietto (intervalli casuali)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-016": {
+  "$src": "39be1537",
+  "coachingTips": [
+   "Ogni gradino va corso a un ritmo gara SPECIFICO, non semplicemente 'veloce' o 'moderato'",
+   "Passare da un ritmo all'altro allena il sistema nervoso a cambiare 'marcia' rapidamente",
+   "Resta sciolto nei tratti a ritmo 5K: la velocità nasce dalla fluidità, non dalla tensione",
+   "Usa i tratti a ritmo mezza maratona come recupero attivo relativo"
+  ],
+  "commonMistakes": [
+   "Correre tutti i tratti 'veloci' invece di differenziare i ritmi 5K, 10K e mezza maratona",
+   "Sprintare nei tratti a ritmo 5K invece di rispettare il ritmo specifico",
+   "Corricchiare troppo piano tra i tratti invece di mantenere una corsa attiva"
+  ],
+  "cooldownStructure.0.description": "Corsa di recupero",
+  "cooldownTemplate.0.description": "Corsa di recupero",
+  "description": "Fartlek piramidale ai ritmi gara: 1 minuto a ritmo 5K, 2 minuti a ritmo 10K, 3 minuti a ritmo mezza maratona, poi a scendere. Ogni gradino a un ritmo specifico diverso. Sviluppa la flessibilità neuromuscolare e metabolica.",
+  "mainSetStructure.0.description": "Serie 1, 1min a ritmo 5K / 1min corsa lenta",
+  "mainSetStructure.1.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetStructure.10.description": "1min a ritmo 5K / 1min corsetta",
+  "mainSetStructure.2.description": "3min a ritmo mezza maratona / 1min corsa lenta",
+  "mainSetStructure.3.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetStructure.4.description": "1min a ritmo 5K / 1min corsetta",
+  "mainSetStructure.5.description": "2-3 min di recupero in corsetta leggera tra le serie",
+  "mainSetStructure.6.description": "Serie 2, 1min a ritmo 5K / 1min corsetta",
+  "mainSetStructure.7.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetStructure.8.description": "3min a ritmo mezza maratona / 1min corsa lenta",
+  "mainSetStructure.9.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetTemplate.0.description": "Serie 1, 1min a ritmo 5K / 1min corsa lenta",
+  "mainSetTemplate.1.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetTemplate.10.description": "1min a ritmo 5K / 1min corsetta",
+  "mainSetTemplate.2.description": "3min a ritmo mezza maratona / 1min corsa lenta",
+  "mainSetTemplate.3.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetTemplate.4.description": "1min a ritmo 5K / 1min corsetta",
+  "mainSetTemplate.5.description": "2-3 min di recupero in corsetta leggera tra le serie",
+  "mainSetTemplate.6.description": "Serie 2, 1min a ritmo 5K / 1min corsetta",
+  "mainSetTemplate.7.description": "2min a ritmo 10K / 1min corsa lenta",
+  "mainSetTemplate.8.description": "3min a ritmo mezza maratona / 1min corsa lenta",
+  "mainSetTemplate.9.description": "2min a ritmo 10K / 1min corsa lenta",
+  "name": "Fartlek multi-ritmo Hudson (1-2-3-2-1)",
+  "warmupStructure.0.description": "Corsa lenta progressiva",
+  "warmupTemplate.0.description": "Corsa lenta progressiva"
+ }
+}

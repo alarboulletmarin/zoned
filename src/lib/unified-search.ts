@@ -1,4 +1,4 @@
-import { extraLanguages, pickField } from "@/lib/i18n-utils";
+import { extraLanguages, fallbackLangOf, pickField } from "@/lib/i18n-utils";
 // src/lib/unified-search.ts
 // Unified search across workouts, collections, calculators, guides, articles,
 // glossary terms and navigable product pages.
@@ -25,6 +25,9 @@ export interface UnifiedSearchResult {
   id: string;
   title: string;
   subtitle?: string;
+  /** Set when the text fell back from an optional language. */
+  titleLang?: string;
+  subtitleLang?: string;
   url: string;
 }
 
@@ -57,6 +60,16 @@ const emptyResults = (): UnifiedSearchResults => ({
   total: 0,
 });
 
+/** A result's two lines in `lang`, and the language each one fell back to. */
+export function resultText(obj: object, titleField: string, subtitleField: string, lang: string) {
+  return {
+    title: pickField(obj, titleField, lang) as string,
+    subtitle: pickField(obj, subtitleField, lang) as string,
+    titleLang: fallbackLangOf(obj, titleField, lang),
+    subtitleLang: fallbackLangOf(obj, subtitleField, lang),
+  };
+}
+
 export async function unifiedSearch(
   query: string,
   lang: string,
@@ -84,8 +97,7 @@ export async function unifiedSearch(
     .map((w) => ({
       type: "workout" as const,
       id: w.id,
-      title: pickField(w, "name", lang) as string,
-      subtitle: pickField(w, "description", lang) as string,
+      ...resultText(w, "name", "description", lang),
       url: `/workout/${w.id}`,
     }));
 
@@ -103,8 +115,7 @@ export async function unifiedSearch(
     .map((a) => ({
       type: "article" as const,
       id: a.id,
-      title: pickField(a, "title", lang) as string,
-      subtitle: pickField(a, "description", lang) as string,
+      ...resultText(a, "title", "description", lang),
       url: `/learn/${a.slug}`,
     }));
 
@@ -133,8 +144,7 @@ export async function unifiedSearch(
     .map((t) => ({
       type: "glossary" as const,
       id: t.id,
-      title: pickField(t, "term", lang) as string,
-      subtitle: pickField(t, "shortDefinition", lang) as string,
+      ...resultText(t, "term", "shortDefinition", lang),
       url: `/glossary/${t.id}`,
     }));
 
@@ -151,8 +161,7 @@ export async function unifiedSearch(
     .map((c) => ({
       type: "collection" as const,
       id: c.id,
-      title: pickField(c, "name", lang) as string,
-      subtitle: pickField(c, "description", lang) as string,
+      ...resultText(c, "name", "description", lang),
       url: `/collections/${c.slug}`,
     }));
 
@@ -166,8 +175,7 @@ export async function unifiedSearch(
     const result: UnifiedSearchResult = {
       type: SURFACE_SECTION_TYPE[s.section],
       id: s.id,
-      title: pickField(s, "title", lang) as string,
-      subtitle: pickField(s, "subtitle", lang) as string,
+      ...resultText(s, "title", "subtitle", lang),
       url: s.url,
     };
     const bucket =

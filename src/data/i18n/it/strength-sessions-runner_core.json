@@ -1,0 +1,72 @@
+{
+ "STR-008": {
+  "$src": "d0bf8d3d",
+  "coachingTips": [
+   "Il lavoro sul core per i runner è anti-movimento: l'obiettivo è resistere al movimento, non crearlo",
+   "Privilegiate la qualità: fermatevi appena perdete l'allineamento invece di resistere più a lungo",
+   "Sessione ideale prima o dopo una corsa facile, oppure come routine mattutina",
+   "Progredite aumentando la durata (plank) o le ripetizioni (bird-dog, dead bug) del 10% a settimana"
+  ],
+  "commonMistakes": [
+   "Lasciare che i fianchi cedano durante il plank invece di mantenere l'allineamento",
+   "Compensare la debolezza del core con un movimento eccessivo del bacino nel bird-dog",
+   "Trattenere il respiro: respirate normalmente durante tutti gli esercizi di tenuta"
+  ],
+  "cooldownBlocks.0.notes": "Allungamento dello psoas, 30 secondi per lato per rilassare i flessori dell'anca",
+  "description": "Sessione fondamentale di stabilità del core per runner, basata sui tre pilastri anti-movimento: anti-estensione, anti-rotazione e anti-flessione laterale. Rinforza la stabilità del tronco per un miglior trasferimento di energia a ogni falcata.",
+  "mainBlocks.0.notes": "Anti-estensione: corpo dritto dalla testa ai talloni, contrarre glutei e addominali",
+  "mainBlocks.1.notes": "Anti-flessione laterale: 20 secondi per lato, fianchi allineati uno sopra l'altro, corpo in linea",
+  "mainBlocks.2.notes": "Anti-rotazione: estendere braccio e gamba opposti senza muovere il bacino",
+  "mainBlocks.3.notes": "Anti-estensione dinamica: mantenere la zona lombare a terra per tutto il movimento",
+  "name": "Core stability per runner",
+  "warmupBlocks.0.notes": "Riscaldamento articolare, movimento lento e controllato, 6 ripetizioni per lato",
+  "warmupBlocks.1.notes": "Attivazione progressiva del core, zona lombare aderente al pavimento"
+ },
+ "STR-009": {
+  "$src": "4b614660",
+  "coachingTips": [
+   "Il Pallof press è l'esercizio re dell'anti-rotazione per i runner: padroneggiatelo",
+   "Il Russian twist deve essere un movimento controllato, non balistico",
+   "Se praticate trail running, questa sessione è particolarmente utile per la stabilità su terreni irregolari",
+   "Mantenete il trasverso attivo (ombelico rientrato) per tutta la sessione"
+  ],
+  "commonMistakes": [
+   "Usare lo slancio invece della forza del core nei Russian twist",
+   "Lasciare ruotare il bacino durante il Pallof press invece di stabilizzarlo",
+   "Eseguire i bicycle crunch troppo velocemente perdendo il controllo del movimento"
+  ],
+  "cooldownBlocks.0.notes": "90/90 per rilassare le anche dopo un lavoro intenso sul core",
+  "cooldownBlocks.1.notes": "Allungamento dello psoas, 30 secondi per lato",
+  "description": "Sessione avanzata per il core con esercizi dinamici e carichi anti-rotazione. Sviluppa forza rotazionale e stabilità in movimento, essenziali per i cambi di direzione e i terreni tecnici.",
+  "mainBlocks.0.notes": "10 ripetizioni per lato con elastico o cavo, resistere alla rotazione del tronco",
+  "mainBlocks.1.notes": "10 ripetizioni per lato in plank laterale dinamico, movimento controllato dei fianchi",
+  "mainBlocks.2.notes": "Seduti, piedi leggermente sollevati da terra, rotazione controllata con o senza peso",
+  "mainBlocks.3.notes": "Proni, sollevare braccia e gambe contemporaneamente, mantenere 1 secondo in alto",
+  "mainBlocks.4.notes": "12 ripetizioni per lato, gomito verso ginocchio opposto, la gamba tesa non tocca terra",
+  "name": "Core avanzato",
+  "warmupBlocks.0.notes": "Plank di attivazione rapida per risvegliare il core",
+  "warmupBlocks.1.notes": "Bird-dog lento per preparare alle rotazioni"
+ },
+ "STR-010": {
+  "$src": "693c7299",
+  "coachingTips": [
+   "Sessione ideale da svolgere subito prima o subito dopo una corsa facile",
+   "La costanza è più importante dell'intensità: 4 volte a settimana è meglio di una sola seduta intensa",
+   "Pensate alla vostra postura di corsa durante gli esercizi: stessa attivazione del core",
+   "20 minuti sono sufficienti per mantenere gli adattamenti del core"
+  ],
+  "commonMistakes": [
+   "Saltare questa sessione perché sembra troppo breve per essere utile",
+   "Aggiungere esercizi extra che snaturano l'approccio minimalista e specifico",
+   "Fare i plank in apnea: respirare normalmente è essenziale"
+  ],
+  "cooldownBlocks.0.notes": "Allungamento rapido dello psoas, 20 secondi per lato",
+  "description": "Sessione breve e mirata di potenziamento del core specifica per la corsa. Esercizi anti-movimento minimalisti pensati per essere abbinati a una corsa facile. Mantiene la postura di corsa senza generare affaticamento significativo.",
+  "mainBlocks.0.notes": "10 ripetizioni per lato, movimento lento e perfettamente controllato",
+  "mainBlocks.1.notes": "10 ripetizioni per lato, zona lombare immobile aderente al pavimento",
+  "mainBlocks.2.notes": "Plank rigoroso da 45 secondi, privilegiare la qualità rispetto alla durata",
+  "mainBlocks.3.notes": "30 secondi per lato, corpo perfettamente allineato in posizione laterale",
+  "name": "Core specifico per la corsa",
+  "warmupBlocks.0.notes": "Affondi con rotazione per aprire le anche e mobilizzare la colonna toracica"
+ }
+}

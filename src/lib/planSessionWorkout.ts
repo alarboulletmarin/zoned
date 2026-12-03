@@ -22,7 +22,7 @@ const FLOOR = 0.5;
 const CEILING = 1.5;
 
 /** En tête de libellé, la durée ou la plage de durées d'un bloc qui a changé de taille. */
-const LEADING_DURATION = /^\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*(?:min|mn|h|')(?:\s+|\s*[,:]\s*)(?:de\s+|d'|of\s+)?/i;
+const LEADING_DURATION = /^\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*(?:min|mn|h|')(?:\s+|\s*[,:]\s*)(?:de\s+|d'|of\s+|di\s+)?/i;
 
 function relabel(text: string): string {
   const rest = text.replace(LEADING_DURATION, "");

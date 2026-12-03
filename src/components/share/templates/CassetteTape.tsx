@@ -8,7 +8,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BgLayer, ZONE_HEX } from "./_shared";
+import { BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -24,6 +24,7 @@ const ZONE_TINT: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 };
 
 export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -119,7 +120,7 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
                   color: "#1c1917",
                 }}
               >
-                ZONED TAPES · C{hero.durationMin}
+                {word("tapes")} · C{hero.durationMin}
               </div>
               <div
                 style={{
@@ -146,7 +147,7 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
                 letterSpacing: "0.18em",
               }}
             >
-              SIDE A
+              {word("side")} A
             </div>
           </div>
 
@@ -223,13 +224,13 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <span>
-              01 · Warm-Up · {workout.warmupTemplate?.length ?? 0}
+              01 · {word("warmup")} · {workout.warmupTemplate?.length ?? 0}
             </span>
             <span>
               02 · {zoneLabel} · {workout.mainSetTemplate.length}
             </span>
             <span>
-              03 · Cool-Down · {workout.cooldownTemplate?.length ?? 0}
+              03 · {word("cooldown")} · {workout.cooldownTemplate?.length ?? 0}
             </span>
           </div>
         </div>

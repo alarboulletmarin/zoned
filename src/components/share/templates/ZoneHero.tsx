@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BrandStrip, ShareFooter, ZONE_HEX } from "./_shared";
+import { BrandStrip, ShareFooter, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -28,6 +28,7 @@ const ZONE_DEEP: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
 };
 
 export function ZoneHero({ workout }: ShareTemplateProps) {
+  const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
@@ -99,7 +100,7 @@ export function ZoneHero({ workout }: ShareTemplateProps) {
             color: "rgba(255,255,255,0.85)",
           }}
         >
-          Zone {hero.dominantZone}
+          {word("zone")} {hero.dominantZone}
         </div>
         <div
           style={{
@@ -141,13 +142,13 @@ export function ZoneHero({ workout }: ShareTemplateProps) {
             flexWrap: "wrap",
           }}
         >
-          <Chip label="Durée" value={formatDurationMinutes(hero.durationMin)} />
+          <Chip label={word("duration")} value={formatDurationMinutes(hero.durationMin)} />
           <Chip
-            label="Niveau"
+            label={word("level")}
             value={t(`library:difficulty.${workout.difficulty}`)}
           />
           <Chip label="RPE" value={`${hero.rpe} / 10`} />
-          <Chip label="Blocs" value={String(hero.blockCount)} />
+          <Chip label={word("blocks")} value={String(hero.blockCount)} />
         </div>
 
         <div style={{ marginTop: 36 }}>

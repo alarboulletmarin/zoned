@@ -153,6 +153,15 @@
         "link": "Liste de relecture"
       }
     },
+    "nativeReview": {
+      "title": "{{language}}, relecture à faire",
+      "hint": "Aucune personne de langue maternelle n'a encore fait cette relecture.",
+      "it": {
+        "terms": "Cohérence des termes VAM et VO2max.",
+        "address": "Tutoiement ou vouvoiement (tu ou voi) : les textes mélangent les deux.",
+        "warnings": "Les avertissements du glossaire : l'hyponatrémie comme urgence médicale, les effets secondaires de la caféine au-delà de 6 mg/kg, la consultation médicale en cas de suspicion de fracture de fatigue."
+      }
+    },
     "thanksTitle": "Merci"
   }
 }

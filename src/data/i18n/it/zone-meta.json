@@ -1,0 +1,77 @@
+{
+ "1": {
+  "$src": "c5175b85",
+  "value.benefit": "Accelera il recupero tra le sedute intense",
+  "value.description": "Sforzo molto leggero, recupero attivo",
+  "value.examples": [
+   "Corsa di recupero",
+   "Corsa leggera post-gara"
+  ],
+  "value.label": "Recupero",
+  "value.physiology": "Stimola la circolazione sanguigna senza stress muscolare, favorisce l'eliminazione dei cataboliti",
+  "value.sensation": "Sforzo minimo, respirazione naturale, conversazione facile"
+ },
+ "2": {
+  "$src": "1b12ede0",
+  "value.benefit": "Costruisce la base aerobica, migliora l'economia di corsa",
+  "value.description": "Sforzo moderato, base aerobica",
+  "value.examples": [
+   "Uscita lunga",
+   "Corsa quotidiana",
+   "Riscaldamento"
+  ],
+  "value.label": "Resistenza",
+  "value.physiology": "Sviluppa la rete capillare e la densità mitocondriale, migliora l'ossidazione dei grassi",
+  "value.sensation": "Sforzo confortevole, respirazione regolare, consente di sostenere una conversazione"
+ },
+ "3": {
+  "$src": "dcb9726b",
+  "value.benefit": "Aumenta la resistenza al ritmo maratona",
+  "value.description": "Sforzo sostenuto, soglia aerobica",
+  "value.examples": [
+   "Tempo run",
+   "Corsa a ritmo maratona"
+  ],
+  "value.label": "Tempo",
+  "value.physiology": "Stimola la prima soglia lattacida (LT1), migliora lo smaltimento del lattato",
+  "value.sensation": "Sforzo moderato, respirazione più profonda, possibili frasi brevi"
+ },
+ "4": {
+  "$src": "68909fc1",
+  "value.benefit": "Migliora la velocità di crociera su mezza maratona e oltre",
+  "value.description": "Sforzo intenso, soglia del lattato",
+  "value.examples": [
+   "Ripetute alla soglia",
+   "Tempo sostenuto 20-40 min"
+  ],
+  "value.label": "Soglia",
+  "value.physiology": "Lavora alla seconda soglia lattacida (LT2), sposta più in alto il punto di accumulo",
+  "value.sensation": "Sforzo sostenuto, respirazione controllata ma intensa, solo poche parole"
+ },
+ "5": {
+  "$src": "93f7f437",
+  "value.benefit": "Aumenta la VAM e la capacità di sostenere ritmi elevati",
+  "value.description": "Sforzo molto intenso, potenza aerobica",
+  "value.examples": [
+   "30/30",
+   "Ripetute brevi",
+   "Ripetute 400m-1000m"
+  ],
+  "value.label": "VO2max",
+  "value.physiology": "Sollecita il massimo consumo di ossigeno, sviluppa la potenza aerobica",
+  "value.sensation": "Sforzo intenso, respirazione difficile, impossibile parlare"
+ },
+ "6": {
+  "$src": "809623cf",
+  "value.benefit": "Migliora la velocità pura e lo scatto finale",
+  "value.description": "Sforzo massimale, velocità",
+  "value.examples": [
+   "Sprint brevi",
+   "Salite veloci",
+   "Accelerazioni"
+  ],
+  "value.label": "Sprint",
+  "value.physiology": "Sviluppa la potenza neuromuscolare e la tolleranza al lattato",
+  "value.sensation": "Sforzo massimale, sprint, non sostenibile oltre 30-60 secondi"
+ }
+}

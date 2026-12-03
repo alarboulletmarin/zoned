@@ -7,7 +7,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BgLayer, BrandStrip, ShareFooter, ZONE_BG_TINT, ZONE_HEX } from "./_shared";
+import { BgLayer, BrandStrip, ShareFooter, ZONE_BG_TINT, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -17,6 +17,7 @@ export function PeriodicElement({
   workout,
   transparent,
 }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
@@ -207,7 +208,7 @@ export function PeriodicElement({
               textTransform: "uppercase",
             }}
           >
-            <span>{hero.blockCount} blocks</span>
+            <span>{hero.blockCount} {word("blocksPlain")}</span>
             <span>{formatDurationMinutes(hero.durationMin)}</span>
           </div>
         </div>

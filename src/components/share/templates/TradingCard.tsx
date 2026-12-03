@@ -7,7 +7,7 @@
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import { BgLayer, ZONE_HEX } from "./_shared";
+import { BgLayer, ZONE_HEX, useCardWord } from "./_shared";
 import type { ShareTemplateProps } from "../shareTemplates";
 
 const W = 1080;
@@ -22,23 +22,15 @@ const ZONE_DEEP: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
   6: "#5b21b6",
 };
 
-const ROLE: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
-  1: "Recovery Specialist",
-  2: "Endurance Anchor",
-  3: "Tempo Operator",
-  4: "Threshold Closer",
-  5: "VO2 Striker",
-  6: "Sprint Phenom",
-};
-
 export function TradingCard({ workout, transparent }: ShareTemplateProps) {
+  const word = useCardWord();
   const pickLang = usePickLang();
   const hero = getWorkoutHero(workout);
   const name = pickLang(workout, "name");
   const zoneLabel = pickLang(hero.zoneMeta, "label");
   const zoneHex = ZONE_HEX[hero.dominantZone];
   const zoneBot = ZONE_DEEP[hero.dominantZone];
-  const role = ROLE[hero.dominantZone];
+  const role = word(`role${hero.dominantZone}`);
 
   const nameSize = name.length <= 14 ? 96 : name.length <= 22 ? 76 : name.length <= 32 ? 60 : 50;
 
@@ -102,7 +94,7 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
                   opacity: 0.85,
                 }}
               >
-                Team Zoned · Series 26
+                {word("team")}
               </div>
               <div
                 style={{
@@ -218,7 +210,7 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
                     color: zoneHex,
                   }}
                 >
-                  Featured Session
+                  {word("featured")}
                 </div>
                 <div
                   style={{
@@ -238,10 +230,10 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
 
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {[
-                  { label: "DUR", value: formatDurationMinutes(hero.durationMin) },
+                  { label: word("dur"), value: formatDurationMinutes(hero.durationMin) },
                   { label: "RPE", value: `${hero.rpe}/10` },
-                  { label: "BLOCKS", value: `${hero.blockCount}` },
-                  { label: "ZONE", value: zoneLabel },
+                  { label: word("blocksUpper"), value: `${hero.blockCount}` },
+                  { label: word("zoneUpper"), value: zoneLabel },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -291,7 +283,7 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
                   lineHeight: 1,
                 }}
               >
-                Coach Zoned
+                {word("coach")}
                 <div
                   style={{
                     fontFamily:
@@ -303,7 +295,7 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
                     marginTop: 2,
                   }}
                 >
-                  AUTHENTICATED · zoned.run
+                  {word("authenticated")} · zoned.run
                 </div>
               </div>
             </div>

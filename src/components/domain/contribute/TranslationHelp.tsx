@@ -5,7 +5,7 @@ import { ArrowRight, ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   COVERAGE_AREAS, DEFAULT_LANGUAGE, LANGUAGE_CODES, LANGUAGES, formatCoverage, isOptional, languageCoverage,
-  type LanguageRegistry,
+  type Coverage, type LanguageRegistry,
 } from "@/i18n/languages";
 import { GITHUB_REPO_URL, buildGithubIssueUrl } from "@/lib/issueBuilder";
 import { useLanguage } from "@/lib/i18n-utils";
@@ -22,8 +22,13 @@ export function TranslationHelp() {
   const lang = useLanguage();
   const languages = LANGUAGE_CODES.map((code) => ({ code, label: REGISTRY[code]?.label ?? code, coverage: languageCoverage(code) }));
   const optional = languages.filter(({ code }) => isOptional(code));
-  // The batch link points at the reader's language when it is partial, else the first optional one.
-  const batch = optional.find(({ code }) => code === lang) ?? optional[0];
+  // A complete language has nothing left to download or list area by area.
+  const missingAreas = (coverage: Coverage | undefined) => COVERAGE_AREAS.filter((area) => coverage && coverage[area] < 100);
+  const partial = optional.filter(({ coverage }) => missingAreas(coverage).length);
+  // The batch link points at the reader's language when it is partial, else the first partial one,
+  // and at its first area with something missing.
+  const batch = partial.find(({ code }) => code === lang) ?? partial[0];
+  const batchArea = batch && missingAreas(batch.coverage)[0];
   const proposeUrl = buildGithubIssueUrl("new_language", "[i18n] New language: ", "");
   const thanks = optional.filter(({ code }) => REGISTRY[code]?.translators?.length);
 
@@ -49,7 +54,7 @@ export function TranslationHelp() {
         </ul>
       </section>
 
-      {optional.map(({ code, label, coverage }) => coverage && (
+      {partial.map(({ code, label, coverage }) => coverage && (
         <section key={code} className="zn-contrib-tr__block" aria-labelledby={`tr-areas-${code}`}>
           <h2 id={`tr-areas-${code}`} className="zn-title" data-level="3">
             {t("translation.areasTitle", { language: label })}
@@ -110,7 +115,7 @@ export function TranslationHelp() {
             <span className="zn-caption zn-muted">{t("translation.ways.batch.text")}</span>
             {batch && (
               <Button asChild variant="link" size="sm">
-                <a href={`/i18n/missing/${batch.code}/sessions.json`} download>{t("translation.ways.batch.link", { language: batch.label })}</a>
+                <a href={`/i18n/missing/${batch.code}/${batchArea}.json`} download>{t("translation.ways.batch.link", { language: batch.label })}</a>
               </Button>
             )}
             <Button asChild variant="link" size="sm">
@@ -127,6 +132,20 @@ export function TranslationHelp() {
           </li>
         </ol>
       </section>
+
+      {optional.filter(({ code }) => REGISTRY[code]?.review?.length).map(({ code, label }) => (
+        <section key={code} className="zn-contrib-tr__block" aria-labelledby={`tr-review-${code}`}>
+          <h2 id={`tr-review-${code}`} className="zn-title" data-level="3">
+            {t("translation.nativeReview.title", { language: label })}
+          </h2>
+          <p className="zn-caption zn-muted">{t("translation.nativeReview.hint")}</p>
+          <ul className="zn-prose__list">
+            {REGISTRY[code]!.review!.map((point) => (
+              <li key={point} className="zn-body zn-body--sm">{t(`translation.nativeReview.${code}.${point}`)}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       {thanks.length > 0 && (
         <section className="zn-contrib-tr__block" aria-labelledby="tr-thanks">
