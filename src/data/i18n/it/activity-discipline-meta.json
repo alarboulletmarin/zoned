@@ -3,8 +3,16 @@
   "$src": "e149fc30",
   "value.label": "Ciclismo"
  },
+ "running": {
+  "$src": "e38611a3",
+  "value.label": "Corsa"
+ },
  "swimming": {
   "$src": "ac4387a4",
   "value.label": "Nuoto"
+ },
+ "other": {
+  "$src": "5afa8745",
+  "value.label": "Altro"
  }
 }

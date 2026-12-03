@@ -471,5 +471,42 @@
   "name": "Fondo con allunghi",
   "warmupStructure.0.description": "10min di avvio progressivo",
   "warmupTemplate.0.description": "10min di avvio progressivo"
+ },
+ "END-023": {
+  "$src": "0d2e25ca",
+  "coachingTips": [
+   "Se non riesci più a parlare, rallenta",
+   "Basta un terreno piatto o ondulato"
+  ],
+  "commonMistakes": [
+   "Correre le uscite facili troppo forte",
+   "Aggiungere accelerazioni non previste"
+  ],
+  "cooldownStructure.0.description": "Defaticamento in corsa lenta",
+  "cooldownTemplate.0.description": "Defaticamento in corsa lenta",
+  "description": "La corsa lenta di tutti i giorni: un'uscita tranquilla su terreno piatto, a un ritmo a cui si riesce a parlare. È il grosso del volume di una settimana ben costruita.",
+  "mainSetStructure.0.description": "Corsa continua in resistenza",
+  "mainSetTemplate.0.description": "Corsa continua in resistenza",
+  "name": "Corsa lenta in resistenza di base",
+  "warmupStructure.0.description": "Partenza in corsa lenta",
+  "warmupTemplate.0.description": "Partenza in corsa lenta"
+ },
+ "END-024": {
+  "$src": "d55b9af1",
+  "coachingTips": [
+   "Il ritmo resta facile, è la durata che lavora",
+   "Basta un terreno piatto o ondulato"
+  ],
+  "commonMistakes": [
+   "Correre a ritmo maratona per abitudine"
+  ],
+  "cooldownStructure.0.description": "Defaticamento in corsa lenta",
+  "cooldownTemplate.0.description": "Defaticamento in corsa lenta",
+  "description": "Corsa in resistenza per settimane cariche: una durata più lunga, sempre a ritmo facile, per accumulare volume senza fatica inutile.",
+  "mainSetStructure.0.description": "Corsa continua in resistenza",
+  "mainSetTemplate.0.description": "Corsa continua in resistenza",
+  "name": "Corsa lenta di volume",
+  "warmupStructure.0.description": "Partenza in corsa lenta",
+  "warmupTemplate.0.description": "Partenza in corsa lenta"
  }
 }

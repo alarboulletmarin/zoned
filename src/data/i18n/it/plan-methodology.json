@@ -11,8 +11,14 @@
  },
  "polarized": {
   "$src": "92533884",
+  "details": "L'80/20 di Seiler conta le sedute: circa l'80% delle sedute è facile, 2 o 3 sedute dure ogni 10-14. Zoned lo applica con un budget di giorni duri, in cui un lungo con un blocco a ritmo gara conta come un giorno duro: uno solo in fase di Base fino a 5 giorni a settimana (Pfitzinger ha una sola seduta di soglia nel suo blocco di resistenza, Daniels solo allunghi in fase I), due a partire dal Build. Una settimana che contiene un lungo a ritmo conserva quindi una sola seduta chiave. Il lungo resta facile in Base e nello scarico; in Build e in Peak prende un blocco a ritmo al massimo una settimana su due, mai su 5K e 10K, dove la qualità viene dalle ripetute. Un terzo giorno duro esiste solo per i runner avanzati ed élite che puntano alla prestazione su 5 giorni o più (il 18/55 di Pfitzinger). Su un piano completo si ottiene il 25-30% di sedute dure e circa l'80% del tempo di corsa in Z1-Z2, con tempo e soglia nel mezzo: una distribuzione piramidale, quella che si osserva per gran parte dell'anno nei fondisti ben allenati (Casado 2022, Kenneally 2021). L'obiettivo \"finire\" si limita a una seduta chiave a settimana per tutto il piano, e il lungo a ritmo arriva solo in Peak.",
+  "rules.0.text": "Base: 1 giorno duro a settimana (2 a partire da 6 giorni); Build e Peak: 2 giorni duri",
+  "rules.1.text": "Un lungo a ritmo è un giorno duro: prende il posto di una seduta chiave, al massimo una settimana su due",
+  "rules.2.text": "3 giorni/sett.: 1 chiave + 1 lungo facile + 1 facile",
   "rules.3.text": "5 giorni/sett.: 1 poi 2 chiave + 1 lungo + 2 o 3 facili",
   "rules.4.text": "Obiettivo finire: 1 sola seduta chiave a settimana per tutto il piano",
+  "rules.5.text": "3 giorni duri solo per un runner avanzato o élite che punta alla prestazione su 5 giorni o più",
+  "summary": "Un giorno duro a settimana in Base, due in Build e Peak, lungo a ritmo compreso. Il resto è facile: circa l'80% del tuo tempo di corsa in Z1-Z2.",
   "title": "Distribuzione d'intensità piramidale"
  },
  "recovery-weeks": {
@@ -27,6 +33,8 @@
  },
  "volume": {
   "$src": "c0d0b77d",
+  "details": "Il generatore calcola obiettivi in km reali a partire dalla tua distanza, dal tuo livello, dai giorni a settimana e dal volume che dichiari (un maratoneta intermedio arriva fino a 90 km a settimana, come il piano 18/55 di Pfitzinger). Il piano parte da quello che corri oggi; senza risposta, parte dal riferimento del tuo livello (15 km per un principiante, 30 per un intermedio, 55 per un avanzato, 85 per un élite), mai da più in alto. L'aumento settimanale è quello che porta dalla partenza al picco nelle settimane di carico disponibili, in modo che il picco arrivi 2 settimane (da 5K a mezza) o 3 settimane (maratona) prima del tapering, poi ondula tra il 93 e il 100%. Il +10% è un tetto di sicurezza, non una consegna: la regola del 10% non ha prove sperimentali (Buist 2008), quello che i dati mostrano è il rischio dei salti di oltre il 20-30%. Ogni distanza impone inoltre un volume di picco minimo (50 km per la maratona, 35 per la mezza), che il numero di giorni o l'obiettivo \"finire\" non possono abbassare.",
+  "rules.0.text": "Partenza: il volume che dichiari, altrimenti il riferimento del tuo livello",
   "rules.1.text": "Pendenza calcolata per raggiungere il picco 2-3 settimane prima del tapering; +10% a settimana come tetto",
   "rules.2.text": "Ondulazione al picco: alternanza 100% / 93%",
   "rules.3.text": "Obiettivo \"finire\": volume ridotto del 10% | \"competere\": +12%",
@@ -36,24 +44,30 @@
  },
  "long-run": {
   "$src": "0e5c95b0",
+  "details": "Il lungo segue uno schema di step-back ogni 3 settimane: 2 settimane di costruzione poi 1 settimana all'85%, con ripresa al livello precedente. Il suo picco è il maggiore di due riferimenti: l'obiettivo per distanza (78% della maratona, 90% della mezza, 1,8 volte il 10K) e il 27% del tuo volume settimanale di picco (Daniels: 25-30% della settimana). Si applicano due tetti: in km (36 km per la maratona, 30 per la mezza) e in durata a ritmo facile (150 min su strada, 3 h 15 per la maratona, 4 h nel trail), perché a un runner lento non vengano prescritte quattro ore di corsa. Nella settimana, il lungo non supera il 35-40% del volume, il 45-50% nelle settimane piccole di maratona (Higdon fa correre 32 km su 64). Nel trail, l'obiettivo aggiunge un dislivello e una durata adattata. Nessuna corsa facile della settimana dura più del lungo, e su strada il lungo resta su terreno piatto o ondulato: il lavoro in salita sta nelle sedute di salite.",
   "rules.0.text": "Ciclo di 3 settimane: crescita, crescita, scarico all'85%",
   "rules.1.text": "Picco = max(obiettivo per distanza, 27% del volume settimanale di picco)",
   "rules.2.text": "Tetti: 36 km o 3 h 15 (maratona), 30 km o 150 min (mezza), 4 h (trail)",
   "rules.3.text": "Picco 2 settimane prima della gara (5K/10K), 3 (mezza), 4 (maratona)",
+  "rules.4.text": "Facile in Base e nello scarico; poi un blocco a ritmo al massimo una settimana su due",
   "summary": "Un ciclo di 3 settimane: 2 settimane di crescita + 1 settimana di scarico all'85%. Il picco arriva 2-4 settimane prima della gara e il lungo segue il tuo volume.",
   "title": "Lungo progressivo"
  },
  "session-types": {
   "$src": "1e63fd85",
+  "details": "Su 5K e 10K, il Build lavora VO2max e soglia, il Peak mantiene VO2max e ritmo gara (Pfitzinger programma del VO2max ogni settimana della seconda metà). Su mezza e maratona, soglia e tempo precedono il ritmo specifico, e il VO2max arriva solo a fine Peak (Pfitzinger: soglia prima del VO2max, ritmo maratona come lavoro specifico). Nel trail dominano le salite. La seduta a ritmo specifico è presa dal catalogo della tua distanza, mai da quello di un'altra, e il suo ritmo dipende dalla distanza: ritmo VAM sui 5K, soglia su 10K e mezza, ritmo maratona sulla maratona. Nessuna seduta, chiave, facile o lungo, viene da un modello di livello superiore al tuo: un principiante riceve sedute da principiante. Principianti e intermedi ritrovano la stessa seduta chiave per due settimane di fila, un po' più lunga la seconda, invece di una struttura nuova ogni settimana. Il generatore non programma mai di sua iniziativa una seduta che richiede una piscina, il caldo, un partner, una sveglia a digiuno o una fascia cardio; i metodi che portano un nome (Canova, velocità critica, NRR) sono riservati agli avanzati. Restano nella libreria. Le sedute chiave sono distanziate dal lungo e tra loro.",
   "rules.0.text": "5K / 10K: Base fartlek e salite, Build VO2max e soglia, Peak VO2max e ritmo gara",
   "rules.1.text": "Mezza / Maratona: Base tempo e salite, Build soglia e tempo, Peak ritmo specifico poi VO2max",
   "rules.2.text": "Trail: salite in Base e Build, ritmo gara e salite in Peak",
+  "rules.3.text": "Qualsiasi seduta del tuo livello o inferiore, mai superiore",
+  "rules.4.text": "Principiante e intermedio: la stessa seduta chiave per due settimane di fila, poi la successiva",
   "rules.5.text": "Rientro da infortunio e ripresa: camminata-corsa nelle prime settimane, nessuna seduta intensa prima della 4ª o 5ª settimana",
   "summary": "Il fattore limitante cambia tra 5K e maratona: VO2max per le distanze brevi, soglia e ritmo gara per le lunghe. Ogni seduta chiave è calibrata sul tuo livello.",
   "title": "Sedute adattate alla distanza e alla fase"
  },
  "taper": {
   "$src": "a60fcb91",
+  "details": "La meta-analisi di Bosquet (2007) dà la ricetta: ridurre il volume del 41-60% in totale, progressivamente anziché con un solo gradino, in circa due settimane, mantenendo intensità e frequenza. Zoned segue i gradini dei piani di riferimento: sulla maratona 78% del picco a G−21, 60% a G−14, 40% nella settimana di gara (Pfitzinger: 75 / 60 / 40; Higdon: 73 / 53 / 23), e un tapering di tre settimane disciplinato, che è quello che funziona meglio negli amatori (Smyth & Lawlor 2021). Su 10K e mezza, 72% poi 45%; sui 5K, una settimana di gara al 55%. Le sedute chiave restano, accorciate; il lungo scende insieme al volume. Nella settimana di gara, le corse facili sono dimensionate sull'obiettivo e hanno un tetto (45 minuti prima di una mezza), la gara stessa non è conteggiata; se punti a un tempo, un richiamo di qualche minuto a ritmo gara sostituisce la prima corsa facile.",
   "rules.0.text": "Maratona: 78% → 60% → 40% del picco (settimana di gara)",
   "rules.1.text": "10K / Mezza / Trail: 72% → 45%; 5K: 55% nella settimana di gara",
   "rules.2.text": "L'intensità viene mantenuta, diminuisce solo il volume",

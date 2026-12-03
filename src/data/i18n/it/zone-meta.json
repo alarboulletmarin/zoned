@@ -58,7 +58,8 @@
    "Ripetute 400m-1000m"
   ],
   "value.label": "VO2max",
-  "value.physiology": "Sollecita il massimo consumo di ossigeno, sviluppa la potenza aerobica"
+  "value.physiology": "Sollecita il massimo consumo di ossigeno, sviluppa la potenza aerobica",
+  "value.sensation": "Sforzo intenso, respirazione difficile, impossibile parlare"
  },
  "6": {
   "$src": "809623cf",

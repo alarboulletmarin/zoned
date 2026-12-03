@@ -585,10 +585,22 @@
  },
  "RP-023": {
   "$src": "5f459bd7",
+  "coachingTips": [
+   "Il ritmo deve sembrarti facile, sei riposato",
+   "Fermati lì anche se ne vorresti ancora"
+  ],
+  "commonMistakes": [
+   "Correre più forte del ritmo obiettivo per rassicurarsi",
+   "Aggiungere ripetizioni"
+  ],
   "cooldownStructure.0.description": "Defaticamento",
   "cooldownTemplate.0.description": "Defaticamento",
+  "description": "Qualche minuto al ritmo che punti per il giorno della gara, in mezzo a una corsa lenta tranquilla. Non si cerca alcun guadagno di forma, solo di ritrovare la sensazione del ritmo restando freschi.",
   "mainSetStructure.0.between.0.description": "2min di corsa lenta",
+  "mainSetStructure.0.steps.0.description": "3min a ritmo gara",
+  "mainSetTemplate.0.description": "3x3min al ritmo obiettivo della gara, 2min di corsa lenta tra una e l'altra",
   "mainSetTemplate.0.recovery": "2min di corsa lenta",
+  "name": "Richiamo di ritmo prima della gara",
   "warmupStructure.0.description": "Corsa lenta tranquilla",
   "warmupTemplate.0.description": "Corsa lenta tranquilla"
  }
