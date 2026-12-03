@@ -48,6 +48,8 @@
     "figuresLabel": "Le sei zone disegnate: lo stesso corpo dal passo di camminata allo sprint, con tratto più scuro man mano che lo sforzo sale."
   },
   "planMethodology": {
+    "aiText": "Un assistente IA può configurare questo generatore per te: scrive un link di importazione e Zoned costruisce il piano con questi stessi principi.",
+    "aiLink": "Crea un piano da un assistente IA",
     "title": "Guida ai piani",
     "seoDescription": "I 7 principi basati sulle evidenze dietro la generazione dei piani di Zoned. Scopri come viene costruito il tuo piano.",
     "heading": "Come Zoned costruisce il tuo piano",
@@ -141,8 +143,8 @@
     "showOlder": "Mostra le {{n}} versioni precedenti"
   },
   "agentsPage": {
-    "seoTitle": "API e assistenti IA",
-    "seoDescription": "Come un assistente IA crea un piano di allenamento in Zoned: un link di importazione scritto a mano, nessun account, nessuna API key, nessun server.",
+    "seoTitle": "Un piano di allenamento con ChatGPT, Claude o Gemini",
+    "seoDescription": "Un piano per 5 km, 10 km, mezza maratona, maratona o trail con ChatGPT, Claude o Gemini: l'assistente scrive un link, Zoned costruisce il piano. Gratis, senza account.",
     "kicker": "API · Assistenti IA",
     "title": "Creare un piano Zoned da un assistente IA",
     "lead": "Zoned è un'app di allenamento gratuita, open-source e local-first: tutto resta nel browser. Un assistente IA può comunque crearvi un piano direttamente, scrivendo un link di importazione. Non servono account, chiavi API, automazione browser, backend o server MCP.",
@@ -152,7 +154,7 @@
     "pathsTitle": "Due strade",
     "pathsText": "Un piano gara standard sta in un solo link con parametri, senza codice. Un piano che l'assistente scrive seduta per seduta passa dall'API JSON e da un link codificato.",
     "standardTitle": "Piano gara standard, in tre passi",
-    "step1": "Raccogli la distanza di gara, la data della gara e il numero di uscite a settimana. Se l'utente li ha, anche il tempo obiettivo (o il ritmo) e il suo livello.",
+    "step1": "Raccogli la distanza di gara, la data della gara e il numero di sedute a settimana. Se l'utente li ha, anche il tempo obiettivo (o il ritmo) e il suo livello. Non aspettare di avere il resto per fornire il link: ciò che manca assume un valore predefinito che l'anteprima mostra. Scrivi il link, indica questi valori accanto e proponi di cambiarli. Anche una gara più vicina della durata consigliata ha il suo piano, più compatto, con un avvertimento.",
     "step2": "Scrivi il link con i parametri qui sotto. Nessun JSON, nessuna codifica.",
     "step3": "Forniscilo come link cliccabile. Zoned esegue il proprio generatore (periodizzazione, progressione, ritmi), mostra un'anteprima e non salva nulla finché l'utente non preme Aggiungi ai miei piani.",
     "templateLabel": "Forma del link",

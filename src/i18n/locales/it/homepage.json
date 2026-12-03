@@ -80,7 +80,7 @@
       "e1Body": "Filtra per disciplina, zona, durata, livello. Ogni scheda indica difficoltà e costo TSS.",
       "e1Link": "Libreria",
       "e2Title": "Segui un piano strutturato",
-      "e2Body": "Dai 5 km alla maratona, da 8 a 18 settimane, carico progressivo e scarico.",
+      "e2Body": "Dai 5 km alla maratona, da 6 a 30 settimane secondo la distanza, carico progressivo e scarico.",
       "e2Link": "Piani",
       "e3Title": "Comprendi la scienza",
       "e3Body": "Ogni seduta cita il suo metodo, la zona sollecitata e il riferimento scientifico.",
@@ -188,7 +188,7 @@
     },
     "s09": {
       "kicker": "Domande frequenti",
-      "title": "Tre domande prima di iniziare",
+      "title": "Quattro domande prima di iniziare",
       "more": "Altri {{count}} articoli nella libreria per imparare.",
       "moreLink": "Leggi tutto →",
       "q": {
@@ -203,6 +203,11 @@
         "data": {
           "q": "Dove sono salvati i miei dati?",
           "a": "Tutto resta nella memoria locale del tuo browser. Esporta il file .json dalle Impostazioni per farne il backup o spostarlo."
+        },
+        "ai": {
+          "q": "Posso creare il mio piano con ChatGPT, Claude o Gemini?",
+          "a": "Sì. L'assistente scrive un link di importazione, per esempio https://zoned.run/plan/import#distance=10K&date=2027-05-30&days=3&time=1:10:00, e Zoned costruisce il piano con il proprio generatore. Vedi l'anteprima, nulla viene salvato finché non lo aggiungi. Senza account, senza API key.",
+          "link": "Le istruzioni per gli assistenti IA"
         }
       }
     },

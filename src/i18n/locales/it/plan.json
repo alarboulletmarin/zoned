@@ -30,7 +30,7 @@
     "backToPlans": "I miei piani",
     "raceDay": "Giorno gara",
     "recoveryWeek": "recupero",
-    "warningsTitle": "Adattato all'importazione",
+    "warningsTitle": "Da sapere prima di aggiungere",
     "failed": "Impossibile costruire il piano da questo link.",
     "invalidKicker_one": "{{count}} errore",
     "invalidKicker_other": "{{count}} errori",
@@ -858,7 +858,10 @@
       "next": "Settimana successiva",
       "sessions": "Le sedute della settimana {{n}}",
       "today": "Questa settimana",
-      "todayLabel": "Torna alla settimana corrente, settimana {{n}}"
+      "todayLabel": "Torna alla settimana corrente, settimana {{n}}",
+      "nav": "Cambia settimana",
+      "open": "{{week}}, {{meta}}, vedi tutte le settimane",
+      "now": "{{label}}, settimana in corso"
     },
     "bars": {
       "label": "I sette giorni della settimana {{n}}",
@@ -1033,7 +1036,9 @@
         "beginner_start": "Le mie prime settimane"
       },
       "blank": "Parti da un calendario vuoto",
-      "blankHint": "Disponi ogni seduta tu stesso"
+      "blankHint": "Disponi ogni seduta tu stesso",
+      "assistant": "Con un assistente IA",
+      "assistantHint": "ChatGPT, Claude o Gemini scrivono il link che apre il tuo piano qui"
     },
     "date": {
       "title": "Quando è la tua gara?",
@@ -1073,13 +1078,14 @@
     },
     "you": {
       "title": "Tu e la tua settimana",
-      "lede": "Tutto è precompilato con valori comuni. Cambia ciò che non ti corrisponde.",
+      "lede": "Quasi tutto è già compilato. Dicci il tuo livello e quanto corri oggi, cambia il resto se serve.",
       "level": "Il tuo livello",
       "levelHint": {
         "beginner": "sotto 15 km a settimana",
         "intermediate": "da 20 a 40 km a settimana",
         "advanced": "da 40 a 70 km a settimana",
-        "elite": "oltre 70 km a settimana"
+        "elite": "oltre 70 km a settimana",
+        "none": "Scegli quello che ti corrisponde, in base a quanto corri oggi."
       },
       "vma": "VAM, se la conosci",
       "aim": "A cosa punti",
@@ -1094,7 +1100,9 @@
         "time": "Equilibrio tra qualità e resistenza.",
         "compete": "Più intensità, più volume."
       },
-      "see": "Vedi il mio piano"
+      "see": "Vedi il mio piano",
+      "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello.",
+      "chooseLevel": "Scegli il tuo livello per vedere il tuo piano."
     },
     "preview": {
       "custom": "Su misura",

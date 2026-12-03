@@ -34,6 +34,57 @@
     "reclose": "Modifica l'esito",
     "alsoLabel": "Anche"
   },
+  "upcoming": {
+    "plan": {
+      "tomorrow": "Il tuo piano inizia domani.",
+      "weekday": "Il tuo piano inizia {{day}}.",
+      "date": "Il tuo piano inizia il {{date}}."
+    },
+    "week": {
+      "tomorrow": "La tua settimana inizia domani.",
+      "weekday": "La tua settimana inizia {{day}}.",
+      "date": "La tua settimana inizia il {{date}}."
+    },
+    "first_one": "Prima seduta domani, {{day}}.",
+    "first_other": "Prima seduta {{day}}, tra {{count}} giorni.",
+    "position": "Settimana {{n}} / {{total}}",
+    "range": "{{from}} al {{to}}",
+    "group": "I giorni della prima settimana",
+    "rest": "Riposo",
+    "restLine": "Nulla di previsto quel giorno.",
+    "weeks_one": "{{count}} settimana",
+    "weeks_other": "{{count}} settimane",
+    "race": "Gara {{date}} · G-{{days}}",
+    "before": "Correre prima?",
+    "draw": "Estrai una seduta",
+    "log": "Annota un'uscita"
+  },
+  "empty": {
+    "title": "Da cosa cominci?",
+    "group": "Da cosa cominciare",
+    "preview": "Anteprima, esempio",
+    "plan": {
+      "title": "Preparo una gara",
+      "text": "Un piano con date, settimana per settimana, fino al giorno della gara.",
+      "cta": "Crea il mio piano",
+      "head": "settimana 1 / 10",
+      "line": "Ogni mattina, la tua seduta del giorno e il conto alla rovescia."
+    },
+    "draw": {
+      "title": "Voglio correre oggi",
+      "text": "Una seduta estratta dalla libreria, senza impegno.",
+      "cta": "Estrai una seduta",
+      "head": "oggi",
+      "line": "Una sola seduta, {{day}}. Nient'altro da prevedere."
+    },
+    "week": {
+      "title": "Compongo la mia settimana",
+      "text": "I tuoi giorni, le tue sedute, senza data di fine.",
+      "cta": "Componi la mia settimana",
+      "head": "la tua settimana",
+      "line": "Tre uscite collocate dove vuoi, modificabili in qualsiasi momento."
+    }
+  },
   "rail": {
     "label": "Sedute di oggi",
     "words": "uno,due,tre,quattro,cinque,sei",

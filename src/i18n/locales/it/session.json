@@ -194,7 +194,7 @@
     "quality": "Qualità",
     "intensityLabel": "Intensità: resistenza {{endurance}}, qualità {{quality}}",
     "intensityPeak": ", picco in zona {{zone}}",
-    "distanceNeedsVma": "Con la tua VAM",
+    "distanceNeedsVma": "distanza con la tua VAM",
     "distanceEstimate": "≈ {{km}} km",
     "paceNeeded": "Ritmo · VAM necessaria",
     "vmaPrompt": "Mostra i tuoi ritmi su ogni blocco",
@@ -209,7 +209,32 @@
     "distributionCaption": "Tempo trascorso per zona",
     "distributionLabel": "Tempo per zona: {{parts}}",
     "relatedTitle": "Nello stesso spirito",
-    "glossary": "Glossario"
+    "glossary": "Glossario",
+    "peakFor": "Z{{zone}} per {{duration}}",
+    "foldTitle": "Consigli, zone e scienza",
+    "readAll": "Tutta la seduta",
+    "rankSet": "serie {{n}}/{{total}}",
+    "rankRep": "rip. {{n}}/{{total}}",
+    "viewLabel": "Visualizzazione della struttura",
+    "viewVisual": "Visiva",
+    "viewText": "Testo",
+    "repeatName": {
+      "reps_one": "{{count}} ripetizione",
+      "reps_other": "{{count}} ripetizioni",
+      "sets_one": "{{count}} serie",
+      "sets_other": "{{count}} serie",
+      "blocks_one": "{{count}} blocco",
+      "blocks_other": "{{count}} blocchi"
+    },
+    "counterLabel": {
+      "reps_one": "ripetizione",
+      "reps_other": "ripetizioni",
+      "sets_one": "serie",
+      "sets_other": "serie",
+      "blocks_one": "blocco",
+      "blocks_other": "blocchi",
+      "perSet": "per serie"
+    }
   },
   "addTo": {
     "action": "Aggiungi a…",
