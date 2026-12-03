@@ -106,7 +106,9 @@
     "today": "today",
     "done": "done",
     "modified": "changed",
-    "skipped": "skipped"
+    "skipped": "skipped",
+    "planned": "planned",
+    "toClose": "session to close"
   },
   "facts": {
     "distance": "~{{km}} {{unit}}",
@@ -120,18 +122,22 @@
   "month": {
     "previous": "Previous month",
     "next": "Next month",
-    "sessions_one": "one session planned, {{minutes}}",
-    "sessions_other": "{{count}} sessions planned, {{minutes}} in all",
+    "sessions_one": "one session, {{minutes}}",
+    "sessions_other": "{{count}} sessions, {{minutes}}",
     "empty": "nothing planned",
     "review": "{{month}} review",
     "reviewToDate": "Review to {{date}}",
     "legendDone": "done",
     "legendPlanned": "planned",
     "legendSkipped": "skipped",
-    "legendRest": "rest",
     "legendExtra": "off plan",
     "strength": "{{time}} of strength, no zones",
-    "unknown": "{{time}} with no known template"
+    "unknown": "{{time}} with no known template",
+    "legendToClose": "to close",
+    "weekPlanned_one": "{{count}} session planned this week in the month",
+    "weekPlanned_other": "{{count}} sessions planned this week in the month",
+    "weekDone_one": "{{done}} done out of {{count}} session planned this week in the month",
+    "weekDone_other": "{{done}} done out of {{count}} sessions planned this week in the month"
   },
   "date": {
     "ago_one": "a day ago",

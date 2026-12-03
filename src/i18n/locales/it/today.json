@@ -103,7 +103,9 @@
     "today": "oggi",
     "done": "svolta",
     "modified": "modificata",
-    "skipped": "saltata"
+    "skipped": "saltata",
+    "planned": "prevista",
+    "toClose": "seduta da chiudere"
   },
   "facts": {
     "distance": "~{{km}} {{unit}}",
@@ -117,18 +119,22 @@
   "month": {
     "previous": "Mese precedente",
     "next": "Mese successivo",
-    "sessions_one": "una seduta pianificata di {{minutes}}",
-    "sessions_other": "{{count}} sedute pianificate per {{minutes}}",
+    "sessions_one": "una seduta, {{minutes}}",
+    "sessions_other": "{{count}} sedute, {{minutes}}",
     "empty": "nulla di pianificato",
     "review": "Bilancio di {{month}}",
     "reviewToDate": "Bilancio al {{date}}",
     "legendDone": "svolta",
     "legendPlanned": "pianificata",
     "legendSkipped": "saltata",
-    "legendRest": "riposo",
     "legendExtra": "fuori piano",
     "strength": "{{time}} di potenziamento, senza zone",
-    "unknown": "{{time}} senza modello noto"
+    "unknown": "{{time}} senza modello noto",
+    "legendToClose": "da chiudere",
+    "weekPlanned_one": "{{count}} seduta prevista questa settimana nel mese",
+    "weekPlanned_other": "{{count}} sedute previste questa settimana nel mese",
+    "weekDone_one": "{{done}} fatta su {{count}} seduta prevista questa settimana nel mese",
+    "weekDone_other": "{{done}} fatte su {{count}} sedute previste questa settimana nel mese"
   },
   "date": {
     "ago_one": "un giorno fa",

@@ -106,7 +106,9 @@
     "today": "aujourd'hui",
     "done": "faite",
     "modified": "modifiée",
-    "skipped": "sautée"
+    "skipped": "sautée",
+    "planned": "prévue",
+    "toClose": "séance à clôturer"
   },
   "facts": {
     "distance": "~{{km}} {{unit}}",
@@ -120,18 +122,22 @@
   "month": {
     "previous": "Mois précédent",
     "next": "Mois suivant",
-    "sessions_one": "une séance prévue de {{minutes}}",
-    "sessions_other": "{{count}} séances prévues pour {{minutes}}",
+    "sessions_one": "une séance, {{minutes}}",
+    "sessions_other": "{{count}} séances, {{minutes}}",
     "empty": "rien de prévu",
     "review": "Bilan de {{month}}",
     "reviewToDate": "Bilan au {{date}}",
     "legendDone": "fait",
     "legendPlanned": "prévu",
     "legendSkipped": "sautée",
-    "legendRest": "repos",
     "legendExtra": "hors plan",
     "strength": "{{time}} de renforcement, hors zones",
-    "unknown": "{{time}} sans gabarit connu"
+    "unknown": "{{time}} sans gabarit connu",
+    "legendToClose": "à clôturer",
+    "weekPlanned_one": "{{count}} séance prévue cette semaine dans le mois",
+    "weekPlanned_other": "{{count}} séances prévues cette semaine dans le mois",
+    "weekDone_one": "{{done}} faite sur {{count}} séance prévue cette semaine dans le mois",
+    "weekDone_other": "{{done}} faites sur {{count}} séances prévues cette semaine dans le mois"
   },
   "date": {
     "ago_one": "il y a un jour",
