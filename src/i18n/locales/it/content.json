@@ -1,4 +1,15 @@
 {
+  "legal": {
+    "title": "Note legali e crediti",
+    "description": "Hosting di Zoned e condizioni di riutilizzo del codice, degli allenamenti e dei piani.",
+    "publisher": "Zoned è pubblicato da una persona fisica a titolo personale e non professionale.",
+    "host": "Fornitore di hosting",
+    "country": "Stati Uniti",
+    "reuse": "Licenze e riutilizzo",
+    "code": "Il codice di Zoned è disponibile con <terms>licenza MIT</terms>.",
+    "workouts": "Gli allenamenti e i piani di Zoned sono disponibili con <terms>licenza CC BY 4.0</terms>. Se li condividi o li adatti, cita {{credit}}, inserisci un link alla licenza e indica le modifiche apportate.",
+    "thirdParty": "I caratteri, le icone e le librerie hanno condizioni proprie. Consulta i <notices>crediti e le licenze delle risorse di terze parti</notices>."
+  },
   "about": {
     "seoHeroLabel": "Info",
     "statsWorkouts": "Sedute",

@@ -55,7 +55,6 @@
     "vite-plugin-svgr": "^4.5.0"
   },
   "dependencies": {
-    "@garmin/fitsdk": "^21.188.0",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-popover": "^1.1.15",
     "@radix-ui/react-select": "^2.2.6",
