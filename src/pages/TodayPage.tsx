@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type FunctionComponent,
 } from "react";
-import { withDirectionalTransition } from "@/lib/directionalTransition";
+import { moveBetween } from "@/lib/directionalTransition";
 import { useSharedTransition } from "@/lib/sharedTransition";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -741,16 +741,22 @@ export function TodayPage() {
       ? activeSession.rank
       : defaultSessionRank(sessions.map((s) => s.status));
 
-  /* Changer de séance ou de jour fait partir le contenu du héros dans le sens
-     du geste, vers la gauche quand on avance. */
+  /* Changer de séance ou de jour fait entrer le contenu du héros dans le sens
+     du geste, vers la gauche quand on avance. Une animation CSS, pas une
+     transition de vue : celle-ci retardait la sélection le temps de capturer
+     l'écran, puis le figeait. */
+  const [move, setMove] = useState<ReturnType<typeof moveBetween>>(null);
   const pickSession = (iso: string, from: number, rank: number) => {
-    if (rank === from) return;
-    withDirectionalTransition(rank > from ? "next" : "prev", () => setActiveSession({ iso, rank }));
+    const direction = moveBetween(from, rank);
+    if (!direction) return;
+    setMove(direction);
+    setActiveSession({ iso, rank });
   };
   const pickDay = (iso: string | null) => {
-    const target = iso ?? todayIso;
-    if (target === dayIso) return;
-    withDirectionalTransition(target > dayIso ? "next" : "prev", () => setPicked(iso));
+    const direction = moveBetween(dayIso, iso ?? todayIso);
+    if (!direction) return;
+    setMove(direction);
+    setPicked(iso);
   };
 
   /* ── Ce qui vient d'être fait ─────────────────────────────────────────
@@ -798,7 +804,8 @@ export function TodayPage() {
     if (target == null) return;
     const iso = dayIso;
     advanceTimer.current = window.setTimeout(() => {
-      withDirectionalTransition(target > closed ? "next" : "prev", () => setActiveSession({ iso, rank: target }));
+      setMove(moveBetween(closed, target));
+      setActiveSession({ iso, rank: target });
     }, 700);
   }, [selected, dayIso]);
   useEffect(
@@ -876,6 +883,7 @@ export function TodayPage() {
       key={iso}
       className="zn-cockpit__day-pane"
       data-active={active ? "true" : undefined}
+      data-move={(active && move) || undefined}
       inert={active ? undefined : true}
     >
       {sessions.length > 0 ? (
@@ -1946,6 +1954,7 @@ function WeekStrip({
   // retrouver la position courante.
   const days = useMemo(() => [0, 1, 2, 3, 4, 5, 6], []);
   const rail = useRadioRail<number>({ items: days, value: selected, onChange: onSelect, railRef });
+  const placed = useSlidingIndicator(railRef, '[role="radio"][aria-checked="true"]', selected);
 
   // Les initiales sont pour l'œil ; les noms accessibles ont besoin des noms
   // entiers, samedi et pas S.
@@ -1967,7 +1976,9 @@ function WeekStrip({
       aria-label={t("week.label", { week: focus.weekNumber })}
       ref={railRef}
       onKeyDown={rail.onKeyDown}
+      data-placed={placed || undefined}
     >
+      <span className="zn-cockpit__week-thumb" aria-hidden="true" />
       {focus.week.map((day, index) => {
         const isToday = index === focus.dayOfWeek;
         const isSelected = index === selected;

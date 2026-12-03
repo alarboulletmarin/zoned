@@ -280,13 +280,19 @@
 
 /* ── Le héros change dans le sens du geste ────────────────────────────────
 
-   Une transition de vue nommée sur le héros du jour regardé (un seul nom par
-   page : sur bureau les six autres jours sont montés, masqués). Le contenu
-   sort de 12 px et entre de 12 px, vers la gauche quand on avance. Le reste
-   de la page bascule net pendant ce temps, le fondu de `root` est coupé : le
-   cadre du rail, vivant dans la nouvelle vue, glisse par lui-même. */
-.zn-cockpit__day-pane[data-active] .zn-cockpit__hero {
-  view-transition-name: zn-cockpit-hero;
+   Le contenu du jour regardé entre de 12 px, vers la gauche quand on avance.
+   Une animation CSS, sans transition de vue : la page reste vivante et la
+   sélection répond au clic. Elle joue quand un volet devient le jour regardé,
+   ou quand un nouveau héros s'y monte. Un jour de repos n'a pas de héros :
+   c'est sa réponse qui entre. */
+.zn-cockpit__day-pane[data-move="next"] { --move-in: 12px; }
+.zn-cockpit__day-pane[data-move="prev"] { --move-in: -12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .zn-cockpit__day-pane[data-move] > .zn-cockpit__session-deck > .zn-cockpit__hero,
+  .zn-cockpit__day-pane[data-move] > .zn-cockpit__answer {
+    animation: zn-direction-in var(--dur-base) var(--ease-out);
+  }
 }
 
 .zn-cockpit__session {
@@ -416,6 +422,32 @@
      plus large que les 12 px qu'elle payait : c'est lui, seul, qui doit dire
      que la semaine se termine là. */
   padding-block-end: calc(var(--gap-section) / 2);
+  position: relative;
+}
+
+/* Un seul fond pour le jour choisi, qui glisse d'un jour à l'autre
+   (useSlidingIndicator, comme `.zn-segmented__thumb`). Sa peinture suit la
+   forme de la bande : pastille sur téléphone, ligne de la liste sur bureau. */
+.zn-cockpit__week-thumb {
+  display: none;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--ind-w);
+  block-size: var(--ind-h);
+  transform: translate(var(--ind-x), var(--ind-y));
+  pointer-events: none;
+}
+
+.zn-cockpit__week[data-indicator] > .zn-cockpit__week-thumb {
+  display: block;
+}
+
+.zn-cockpit__week[data-sliding] > .zn-cockpit__week-thumb {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    inline-size var(--dur-base) var(--ease-out),
+    block-size var(--dur-base) var(--ease-out);
 }
 
 /* Chaque jour est un bouton radio, repos compris : il n'y a rien à OUVRIR un
@@ -427,6 +459,8 @@
    valeur : sans plancher, la bande changerait de hauteur selon que le jour le
    plus long est choisi ou non. */
 .zn-cockpit__day {
+  /* Au-dessus du fond glissant. */
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -1125,6 +1159,24 @@
   .zn-cockpit__day[data-selected] {
     background: var(--surface-inverse);
     color: var(--text-inverse);
+  }
+
+  .zn-cockpit__week-thumb {
+    background: var(--surface-inverse);
+    border-radius: 12px;
+  }
+
+  .zn-cockpit__week[data-indicator] > .zn-cockpit__day[data-selected] {
+    background: transparent;
+  }
+
+  /* L'encre des jours quitté et choisi change au rythme de la pastille : un
+     texte inversé d'un coup serait invisible tant qu'elle n'est pas là. */
+  .zn-cockpit__week[data-sliding] :is(.zn-cockpit__day, .zn-cockpit__day-letter, .zn-cockpit__day-kinds, .zn-cockpit__day-value, .zn-cockpit__day-block) {
+    transition:
+      color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
   }
 
   .zn-cockpit__day[data-selected] .zn-cockpit__day-letter,
@@ -2548,6 +2600,15 @@
 
   .zn-cockpit[data-view="week"] .zn-cockpit__day[data-selected] {
     background: var(--surface-band);
+  }
+
+  .zn-cockpit__week-thumb {
+    background: var(--surface-band);
+    border-radius: var(--r-xs);
+  }
+
+  .zn-cockpit[data-view="week"] .zn-cockpit__week[data-indicator] > .zn-cockpit__day[data-selected] {
+    background: transparent;
   }
 
   /* Le filet sous la lettre est la marque de la figure. En liste, le filet
