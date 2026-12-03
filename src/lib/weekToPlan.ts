@@ -9,6 +9,8 @@
 
 import { activitySlotInfo, isActivitySession } from "@/lib/activitySession";
 import { createFreePlan } from "@/lib/createFreePlan";
+import { isOptional } from "@/i18n/languages";
+import { getLanguage, pickField } from "@/lib/i18n-utils";
 import { defaultPrecisionFor, initialDurationFor } from "@/lib/sessionPrecision";
 import { getDrawDiscipline } from "@/lib/workoutFilters";
 import { getPeakZone, isStrengthWorkout } from "@/types";
@@ -169,7 +171,11 @@ export function createWeekPlanFromGenerated(
  * carried into the editable plan.
  */
 export function prebuiltWeekToPlan(week: PrebuiltWeek, name?: string): TrainingPlan {
-  const plan = createEmptyWeekPlan(name ?? week.name);
+  // French and English keep the French name. An optional language gets its own,
+  // when the overlay has it.
+  const lang = getLanguage();
+  const own = isOptional(lang) ? (pickField(week, "name", lang) as string) : week.name;
+  const plan = createEmptyWeekPlan(name ?? own);
   plan.config.longRunDay = week.settings.longRunDay;
   plan.config.targetVolumeH = week.settings.targetVolumeH;
   plan.config.daysPerWeek = week.settings.sessions;

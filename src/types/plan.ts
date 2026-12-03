@@ -120,6 +120,7 @@ export interface PaceNote {
   paceMaxKm: number;      // Slower end of range (min/km)
   description: string;    // e.g., "Allure seuil"
   descriptionEn: string;  // e.g., "Threshold pace"
+  descriptionIt?: string;
 }
 
 // ── Plan session (single scheduled workout) ────────────────────────
@@ -134,6 +135,7 @@ export interface PlanSession {
   estimatedDurationMin: number;
   notes?: string;
   notesEn?: string;
+  notesIt?: string;
   // ── New fields (v2, all optional for backward compat) ──
   targetDistanceKm?: number;     // Target distance for this session
   targetDurationMin?: number;    // Refined duration from pace engine
@@ -204,6 +206,7 @@ export interface PlanWeek {
   crossTraining?: CrossTrainingSession[];
   weekLabel?: string;
   weekLabelEn?: string;
+  weekLabelIt?: string;
   // ── New fields (v2, all optional) ──
   targetKm?: number;             // Weekly km target
   targetLongRunKm?: number;      // Long run distance target
@@ -255,6 +258,7 @@ export interface TrainingPlan {
   raceTimePrediction?: string;
   name: string;
   nameEn: string;
+  nameIt?: string;
   // ── New fields (v2) ──
   version?: number;              // 1 = legacy, 2 = evidence-based engine
   peakWeeklyKm?: number;         // Peak weekly volume

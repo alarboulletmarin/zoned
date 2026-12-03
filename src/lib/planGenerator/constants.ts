@@ -519,6 +519,7 @@ export interface PurposeConfig {
   /** Labels */
   label: string;
   labelEn: string;
+  labelIt: string;
   description: string;
   descriptionEn: string;
 }
@@ -540,6 +541,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     fallbackDistance: "10K",
     label: "Construction de base",
     labelEn: "Base Building",
+    labelIt: "Costruzione della base",
     description: "Construire une base aérobie solide sans objectif de course",
     descriptionEn: "Build a solid aerobic base without a race target",
   },
@@ -558,6 +560,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     fallbackDistance: "5K",
     label: "Retour de blessure",
     labelEn: "Return from Injury",
+    labelIt: "Rientro da infortunio",
     description: "Reprise progressive et sécurisée après une blessure ou un arrêt",
     descriptionEn: "Safe progressive return after injury or break",
   },
@@ -574,6 +577,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     fallbackDistance: "5K",
     label: "Débutant",
     labelEn: "Beginner Start",
+    labelIt: "Inizio da principiante",
     description: "Programme progressif pour commencer la course à pied",
     descriptionEn: "Progressive program to start running from scratch",
   },
