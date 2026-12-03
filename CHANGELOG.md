@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.
+- Workout downloads use Zoned’s own FIT encoder.
+- Today: the What I follow sheet follows and unfollows with one toggle button, rows keep their place until it is reopened, and on desktop it opens as a side panel.
 ### Fixed
 
 - Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.

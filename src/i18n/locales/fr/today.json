@@ -141,6 +141,9 @@
     "back": "Revenir à aujourd'hui"
   },
   "compose": {
+    "listTitle": "Tes plans et tes semaines",
+    "following": "Suivi",
+    "unfollow": "Ne plus suivre",
     "title": "Ce que je suis",
     "body": "Aujourd'hui montre, jour par jour, les séances de tout ce qui est suivi.",
     "moveHere": "Suivre sur la semaine du {{date}}",
@@ -154,7 +157,6 @@
     "mergeDone": "Ajoutée au plan. Annulable depuis la page du plan.",
     "mergeFailed": "L'ajout n'a pas pu être enregistré.",
     "mergeLabel": "{{week}} ajoutée à la semaine {{n}}",
-    "followed": "Suivis",
     "follow": "Suivre",
     "weekOf": "semaine du {{date}}",
     "week": "semaine",
@@ -175,7 +177,6 @@
     "emptyGroup": "Aucun élément.",
     "overlap_one": "Chevauche {{name}} sur {{count}} semaine",
     "overlap_other": "Chevauche {{name}} sur {{count}} semaines",
-    "available": "Disponibles",
     "weekSummary": "{{period}}, {{sessions}}",
     "nextWeeks": "Les {{count}} prochaines semaines",
     "mondays": "lundis",

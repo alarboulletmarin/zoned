@@ -132,7 +132,7 @@
       "source": "Translate from the French, the original text. The English is already a translation.",
       "variables": "Keep variables such as {{count}} and tags as they are.",
       "complete": "Say everything. A medical warning in the glossary is translated in full, never summarised.",
-      "license": "Write it yourself, no unreviewed machine translation. MIT license: you keep your copyright, no CLA."
+      "license": "Write it yourself and review any machine translation. You keep your copyright. Translations use the licence of the original text, CC BY 4.0 for workouts and plans. No CLA is required."
     },
     "waysTitle": "Three ways to help",
     "ways": {

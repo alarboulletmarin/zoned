@@ -64,6 +64,7 @@ const SharedPlanPage = lazyPage(() => import("@/pages/SharedPlanPage").then(m =>
 const PlanImportPage = lazyPage(() => import("@/pages/PlanImportPage").then(m => ({ default: m.PlanImportPage })));
 const FavoritesPage = lazyPage(() => import("@/pages/FavoritesPage").then(m => ({ default: m.FavoritesPage })));
 const ContributePage = lazyPage(() => import("@/pages/ContributePage").then(m => ({ default: m.ContributePage })));
+const LegalPage = lazyPage(() => import("@/pages/LegalPage").then(m => ({ default: m.LegalPage })));
 const AboutPage = lazyPage(() => import("@/pages/AboutPage").then(m => ({ default: m.AboutPage })));
 const AgentsPage = lazyPage(() => import("@/pages/AgentsPage").then(m => ({ default: m.AgentsPage })));
 const LearnPage = lazyPage(() => import("@/pages/LearnPage").then(m => ({ default: m.LearnPage })));
@@ -414,6 +415,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
                           <Route path="/favorites" element={<FavoritesPage />} />
                           <Route path="/quiz" element={<Navigate to="/library/draw" replace />} />
                           <Route path="/contribute" element={<ContributePage />} />
+                          <Route path="/legal" element={<LegalPage />} />
                           <Route path="/about" element={<AboutPage />} />
                           <Route path="/agents" element={<AgentsPage />} />
                           <Route path="/learn" element={<ModuleGate module="learn" canonical="/learn"><LearnPage /></ModuleGate>} />
