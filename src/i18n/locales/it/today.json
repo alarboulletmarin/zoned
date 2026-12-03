@@ -55,9 +55,7 @@
     "weeks_one": "{{count}} settimana",
     "weeks_other": "{{count}} settimane",
     "race": "Gara {{date}} · G-{{days}}",
-    "before": "Correre prima?",
-    "draw": "Estrai una seduta",
-    "log": "Annota un'uscita"
+    "before": "Correre prima?"
   },
   "empty": {
     "title": "Da cosa cominci?",
@@ -97,11 +95,6 @@
       "modified": "svolta, modificata",
       "skipped": "saltata"
     }
-  },
-  "quick": {
-    "draw": "Estrai una seduta",
-    "week": "La mia settimana",
-    "weekNew": "Costruisci una settimana"
   },
   "art": {
     "brief": "Una figura in piedi sulla riga, a riposo prima della corsa.",

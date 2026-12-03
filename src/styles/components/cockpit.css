@@ -858,11 +858,12 @@
 }
 
 
-/* Ajouter une séance : un bouton en contour, à gauche, à sa ligne. Il
-   n'appelle pas, il propose ; le seul aplat de l'écran reste voir le détail. */
+/* Ajouter : un bouton en contour, pleine largeur au doigt. Il n'appelle pas,
+   il propose ; le seul aplat de l'écran reste voir le détail. */
 .zn-cockpit__add {
-  align-self: flex-start;
+  align-self: stretch;
 }
+
 
 /* ── Les sources ────────────────────────────────────────────────────────── */
 
@@ -917,94 +918,220 @@
 }
 
 
-/* ── Les deux sorties ───────────────────────────────────────────────────── */
-
-/* Des liens, pas des cartes : ce sont des sorties, pas des actions primaires.
-   Deux cartes ici coûtaient 300 px et deux boîtes de plus à balayer.
-
-   Elles sont remontées sous le bouton : elles arrivaient après la figure, donc
-   après un grand vide, alors que ce sont les deux secondes réponses de
-   l'écran. Empilées et non séparées par un point médian : deux lignes, deux
-   registres, et 44 px de cible gratuits sans une règle de plus. */
-.zn-cockpit__exits {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-2);
-  font: var(--type-body);
-  color: var(--text-muted);
-  padding-block-start: var(--sp-4);
-}
-
-/* Trois registres, trois marques, et la marque seule les distingue : au même
-   poids typographique, on ne savait pas lequel allait faire quelque chose au
-   plan en cours.
-
-   - Le tirage porte une flèche et pas de souligné : c'est un geste, et il
-     emmène ailleurs. Il n'écrit RIEN, /library/draw ne touche ni le plan ni
-     localStorage, il tire dans la bibliothèque et navigue.
-   - Ma semaine porte un souligné et pas de flèche : c'est un lieu.
-   - La saisie porte un CADRE et un plus, voir .zn-cockpit__log. Elle
-     n'emmène nulle part et elle écrit : les deux marques de texte lui
-     mentaient, l'une en promettant une page, l'autre un lieu. */
-.zn-cockpit__exit {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  color: var(--text-body);
-  text-underline-offset: 3px;
-  padding-block: var(--sp-3);
-}
-
-.zn-cockpit__exit {
-  text-decoration: underline;
-  text-decoration-color: var(--line-divider);
-}
-
-.zn-cockpit__exit[data-role="move"] {
-  text-decoration: none;
-}
-
-.zn-cockpit__exit > svg {
-  inline-size: 15px;
-  block-size: 15px;
-  flex: none;
-  /* La flèche suit le texte au survol, sans se déplacer : rien ne bouge sur
-     cette page, la couleur suffit à dire que c'est vivant. */
-  color: var(--text-faint);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-cockpit__exit:hover {
-  color: var(--accent);
-}
-
-.zn-cockpit__exit:hover > svg {
-  color: currentColor;
-}
-
-/* La saisie, seule chose de cet écran qui écrive quelque chose. Elle sort du
-   registre du texte : un bouton encadré, et le même plus que le bouton du
-   journal. Elle garde sa place en tête de la rangée, parce qu'elle est le
-   geste du jour, et la marge sous elle la sépare des deux liens, qui eux
-   emmènent vraiment ailleurs. */
-.zn-cockpit__log {
-  margin-block-end: var(--sp-3);
-}
-
-/* Le lien doit rester atteignable au doigt même en ligne de texte. */
-@media (pointer: coarse) {
-  .zn-cockpit__exit {
-    padding-block: var(--sp-4);
-  }
-}
-
 /* Le bouton est déjà à la largeur de son libellé, `inline-flex` le veut ainsi :
    ce qui le rendait massif était sa hauteur, et il descend de `lg` (52 px) à
    la taille normale (44 px), ce qui le met au niveau de la clôture à côté de
    lui. Le plafond n'est qu'une sécurité pour un libellé long en anglais. */
 .zn-cockpit__cta {
   max-inline-size: 280px;
+}
+
+.zn-cockpit__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.zn-cockpit__actions > .zn-btn {
+  min-inline-size: 0;
+  max-inline-size: none;
+  justify-content: center;
+  padding-inline: var(--sp-4);
+}
+
+.zn-cockpit__session-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 100%;
+}
+
+.zn-cockpit__free {
+  margin: 0;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-cockpit__free a {
+  color: var(--text-body);
+  text-underline-offset: 3px;
+}
+
+.zn-cockpit__following {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+  padding: var(--sp-9);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+  background: var(--surface-card);
+  min-inline-size: 0;
+}
+
+.zn-cockpit__following-entry + .zn-cockpit__following-entry {
+  border-block-start: var(--border-divider);
+  padding-block-start: var(--sp-7);
+}
+
+.zn-cockpit__following-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  min-block-size: var(--hit-min);
+  color: var(--text-body);
+  text-decoration: none;
+}
+
+.zn-cockpit__following-link > span {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.zn-cockpit__following-link > svg {
+  flex: none;
+}
+
+.zn-cockpit__following-name {
+  display: block;
+  font-size: 17px;
+  font-weight: var(--fw-bold);
+  overflow-wrap: anywhere;
+}
+
+.zn-cockpit__following-link[data-upcoming] .zn-cockpit__following-name {
+  font-size: 15px;
+  font-weight: var(--fw-regular);
+}
+
+.zn-cockpit__following-meta,
+.zn-cockpit__following-gap {
+  display: block;
+  font: var(--type-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.zn-cockpit__following-gap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin: 0 0 var(--sp-7);
+  min-block-size: 28px;
+}
+
+.zn-cockpit__following-gap::before {
+  content: "";
+  flex: none;
+  inline-size: 28px;
+  block-size: 12px;
+  border: var(--bw-hair) dashed var(--text-faint);
+  border-radius: var(--r-xs);
+}
+
+.zn-cockpit__following-edit {
+  align-self: flex-start;
+}
+
+.zn-cockpit__day-mobile-num,
+.zn-cockpit__date-heading > .zn-cockpit__view {
+  display: none;
+}
+
+@media (max-width: 899.98px) {
+  .zn-cockpit__split-switch {
+    display: none;
+  }
+
+  .zn-cockpit__date-heading > .zn-cockpit__view {
+    display: grid;
+  }
+
+  .zn-cockpit__date-heading > .zn-kicker {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .zn-cockpit__week {
+    gap: var(--sp-2);
+    align-items: stretch;
+  }
+
+  .zn-cockpit__day {
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-4) 0 var(--sp-5);
+    border-radius: 12px;
+  }
+
+  .zn-cockpit__day-col {
+    order: 0;
+  }
+
+  .zn-cockpit__day-kinds {
+    order: 1;
+    margin: 0;
+    color: inherit;
+  }
+
+  .zn-cockpit__day-letter {
+    order: 2;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .zn-cockpit__day-mobile-num {
+    display: inline;
+  }
+
+  .zn-cockpit__day-value {
+    order: 3;
+    font: var(--type-mono);
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-faint);
+  }
+
+  .zn-cockpit__day-ground {
+    display: none;
+  }
+
+  .zn-cockpit__day[data-selected] {
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-letter,
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-kinds,
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-value {
+    color: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block {
+    border-color: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="completed"],
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="modified"],
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="rest"] {
+    background: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-just-done] {
+    background: transparent;
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-just-done]::after {
+    background: var(--text-inverse);
+  }
+
+  .zn-cockpit__day[data-selected] .zn-cockpit__day-block[data-shape="skipped"] {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, var(--text-inverse) 2px, var(--text-inverse) 3px);
+  }
 }
 
 /* ── Sans plan ──────────────────────────────────────────────────────────── */
@@ -1293,7 +1420,7 @@
 }
 
 .zn-tup__day:focus-visible,
-.zn-tup :is(a, .zn-tup__before-links button):focus-visible {
+.zn-tup a:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -1392,28 +1519,14 @@
   inline-size: 100%;
 }
 
+.zn-tup__before {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
 .zn-tup__before-title {
   font: var(--fw-semibold) var(--fs-body-sm) / 1.3 var(--font-text);
-}
-
-.zn-tup__before-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--sp-10);
-}
-
-.zn-tup__before-links > * {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding: 0;
-  font: var(--fw-medium) var(--fs-body-sm) / 1.3 var(--font-text);
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  background: none;
-  border: 0;
-  cursor: pointer;
 }
 
 .zn-tup__weeks {
@@ -1532,14 +1645,6 @@
    seul exit qui soit un bouton et non un lien. Il porte la même marque que le
    tirage (flèche, pas de souligné) parce que c'est le même registre ; il ne
    lui faut que la remise à zéro qu'un bouton traîne avec lui. */
-button.zn-cockpit__exit {
-  border: none;
-  background: none;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
 /* Le lien vers le journal, en queue de la liste des activités du jour. Un
    lieu, donc un souligné et pas de flèche, la même grammaire que Ma semaine
    plus bas. */
@@ -1557,14 +1662,79 @@ button.zn-cockpit__exit {
 
 /* ── Semaine ou mois ────────────────────────────────────────────────────── */
 
-/* Deux instruments pour choisir un jour, dans le même créneau. Le contrôle
-   prend la LARGEUR de l'instrument qu'il commande : calé à gauche sur deux
-   mots, il flottait sous la ligne de date, désaxé par rapport à la bande et
-   à la grille qui, elles, vont d'un bord à l'autre, et le mois centré sous
-   lui le faisait paraître de travers. Aux mêmes bords que la bande, il se
-   lit comme son onglet, et ses deux moitiés se centrent d'elles-mêmes. */
+/* Deux instruments pour choisir un jour, dans le même créneau. Un réglage de
+   vue, pas un geste : petite bascule, calée à droite au-dessus de la bande. */
 .zn-cockpit__view {
-  align-self: stretch;
+  align-self: flex-end;
+  inline-size: fit-content;
+  margin-inline-start: auto;
+}
+
+/* ── La feuille Ajouter ─────────────────────────────────────────────────── */
+
+.zn-sheet.zn-addsheet {
+  max-inline-size: 620px;
+  margin-inline: auto;
+}
+
+.zn-addsheet__back {
+  align-self: flex-start;
+}
+
+.zn-addsheet__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zn-addsheet__list > li + li {
+  border-block-start: var(--border-divider);
+}
+
+.zn-addsheet__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding: var(--sp-6) 0;
+  color: var(--text-body);
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.zn-addsheet__row > svg {
+  flex: none;
+}
+
+.zn-addsheet__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border: var(--border-rule);
+  border-radius: var(--r-md);
+}
+
+.zn-addsheet__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.zn-addsheet__title {
+  font: var(--fw-semibold) var(--fs-body) / 1.3 var(--font-text);
+}
+
+.zn-addsheet__help {
+  font: var(--type-body-sm);
+  color: var(--text-muted);
 }
 
 /* ── La grille du mois ──────────────────────────────────────────────────── */
@@ -1780,6 +1950,21 @@ button.zn-cockpit__exit {
 
 /* La seconde ligne est réservée, vide sur aujourd'hui : elle garde sa
    hauteur, et rien ne bouge au premier choix. */
+.zn-cockpit__date-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.zn-cockpit__date-heading > .zn-kicker {
+  min-inline-size: 0;
+}
+
+.zn-cockpit__date-heading > .zn-cockpit__view {
+  flex: none;
+}
+
 .zn-cockpit__date-row {
   display: flex;
   align-items: baseline;
@@ -2090,10 +2275,6 @@ button.zn-cockpit__exit {
 
   .zn-cockpit__split-answer .zn-cockpit__headline {
     max-inline-size: 16ch;
-  }
-
-  .zn-cockpit__split-answer .zn-cockpit__exits {
-    padding-block-start: var(--sp-9);
   }
 
   /* Une illustration de fermeture a une place sur le téléphone, après les
