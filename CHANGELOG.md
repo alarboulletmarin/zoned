@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-03
+
 ### Changed
 
 - Today: the day strip shows each day's date and duration, the session names its day and its source, and a free session is named after its sport with a link to pick one.
