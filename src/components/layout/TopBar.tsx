@@ -1,7 +1,6 @@
 import { LANGUAGES, LANGUAGE_CODES, formatCoverage, languageCoverage, type SupportedLanguage } from "@/i18n/languages";
 import { languageMenu, needsLanguageList } from "@/i18n/language-picker";
-import { LanguageList } from "./LanguageList";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -48,6 +47,9 @@ import { localeTo } from "@/lib/seo/locale-to";
 // ────────────────────────────────────────────────────────────────────────────
 
 import type { NavChild, NavSection } from "./navigation";
+
+// Only past the language threshold, after a gesture: kept off the startup path.
+const LanguageList = lazy(() => import("./LanguageList").then((m) => ({ default: m.LanguageList })));
 import { HOME_LINK_STATE, PRIMARY_NAV, desktopNavigation, isNavActive } from "./navigation";
 
 export type { NavChild, NavSection };
@@ -205,7 +207,11 @@ export function TopBar() {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        {languageListOpen && <LanguageList current={currentLang} onChoose={chooseLanguage} onClose={() => setLanguageListOpen(false)} />}
+        {languageListOpen && (
+          <Suspense fallback={null}>
+            <LanguageList current={currentLang} onChoose={chooseLanguage} onClose={() => setLanguageListOpen(false)} />
+          </Suspense>
+        )}
 
         <button
           type="button"
