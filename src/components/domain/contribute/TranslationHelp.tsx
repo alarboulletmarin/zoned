@@ -12,15 +12,8 @@ import { useLanguage } from "@/lib/i18n-utils";
 
 const REGISTRY = LANGUAGES as LanguageRegistry;
 const REVIEW_URL = `${GITHUB_REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3Ai18n`;
-const PROPOSE_BODY = [
-  "> Feel free to answer in French. Les réponses en français sont les bienvenues.",
-  "",
-  "**Language:** ",
-  "**Code (BCP 47):** ",
-  "**Will you translate it, or review it?** ",
-  "",
-  "A language is added once someone commits to translating it: the interface first, then the catalogue, area by area.",
-].join("\n");
+// The translation pull request template (.github/PULL_REQUEST_TEMPLATE/translation.md).
+const PULL_URL = `${GITHUB_REPO_URL}/compare/develop...?template=translation.md`;
 
 /** /contribute, A translation: where each language stands, what is missing,
  *  the rules, the three ways to help and who already did. */
@@ -31,7 +24,7 @@ export function TranslationHelp() {
   const optional = languages.filter(({ code }) => isOptional(code));
   // The batch link points at the reader's language when it is partial, else the first optional one.
   const batch = optional.find(({ code }) => code === lang) ?? optional[0];
-  const proposeUrl = buildGithubIssueUrl("translation", "[i18n] New language: ", PROPOSE_BODY);
+  const proposeUrl = buildGithubIssueUrl("new_language", "[i18n] New language: ", "");
   const thanks = optional.filter(({ code }) => REGISTRY[code]?.translators?.length);
 
   return (
@@ -120,6 +113,9 @@ export function TranslationHelp() {
                 <a href={`/i18n/missing/${batch.code}/sessions.json`} download>{t("translation.ways.batch.link", { language: batch.label })}</a>
               </Button>
             )}
+            <Button asChild variant="link" size="sm">
+              <a href={PULL_URL} target="_blank" rel="noopener noreferrer">{t("translation.ways.batch.pull")}<ExternalLink size={14} /></a>
+            </Button>
           </li>
           <li className="zn-contrib-tr__way">
             <span className="zn-mono zn-faint">03</span>

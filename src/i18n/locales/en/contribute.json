@@ -144,7 +144,8 @@
       "batch": {
         "title": "A batch, on GitHub",
         "text": "Download what an area is missing, translate it and send it as a pull request into src/data/i18n.",
-        "link": "Missing texts, {{language}} (.json)"
+        "link": "Missing texts, {{language}} (.json)",
+        "pull": "Open a translation pull request"
       },
       "review": {
         "title": "A review",

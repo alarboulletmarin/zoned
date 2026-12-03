@@ -193,7 +193,7 @@ export function buildFullWorkoutMarkdown(
  * the caller to fall back to clipboard.
  */
 export function buildGithubIssueUrl(
-  template: "workout_idea" | "workout_detailed" | "translation",
+  template: "workout_idea" | "workout_detailed" | "translation" | "new_language",
   title: string,
   body: string,
 ): string | null {
@@ -201,7 +201,8 @@ export function buildGithubIssueUrl(
     `${GITHUB_REPO_URL}/issues/new` +
     `?template=${template}.md` +
     `&title=${encodeURIComponent(title)}` +
-    `&body=${encodeURIComponent(body)}`;
+    // No body keeps the template's own text, which a `body=` would replace.
+    (body ? `&body=${encodeURIComponent(body)}` : "");
 
   if (url.length > MAX_URL_LENGTH) {
     return null;

@@ -144,7 +144,8 @@
       "batch": {
         "title": "Un lot, sur GitHub",
         "text": "Télécharge les textes manquants d'un domaine, traduis-les et propose-les en pull request dans src/data/i18n.",
-        "link": "Textes manquants, {{language}} (.json)"
+        "link": "Textes manquants, {{language}} (.json)",
+        "pull": "Ouvrir une pull request de traduction"
       },
       "review": {
         "title": "Une relecture",

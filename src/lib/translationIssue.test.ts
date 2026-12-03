@@ -3,6 +3,7 @@ import { createOverlayStore } from "@/i18n/overlay";
 import { LANGUAGES } from "@/i18n/languages";
 import { pickFieldFrom, pickLocaleFrom } from "./i18n-utils";
 import { buildTranslationIssue, translationValue } from "./translationIssue";
+import { buildGithubIssueUrl } from "./issueBuilder";
 import { fallbackStore } from "@/components/domain/translate/store";
 
 const registry = { ...LANGUAGES, it: { ...LANGUAGES.en, suffix: "It" } };
@@ -62,4 +63,11 @@ test("next passage wraps and closing a removed block clears the panel", () => {
   expect(fallbackStore.get().open).toBeNull();
   fallbackStore.remove("a");
   expect(fallbackStore.next(null)).toBeNull();
+});
+
+test("an issue with no body keeps the template's text", () => {
+  expect(buildGithubIssueUrl("new_language", "[i18n] New language: ", "")).toBe(
+    "https://github.com/alarboulletmarin/zoned/issues/new?template=new_language.md&title=%5Bi18n%5D%20New%20language%3A%20",
+  );
+  expect(buildGithubIssueUrl("translation", "t", "b")).toContain("&body=b");
 });
