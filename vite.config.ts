@@ -7,6 +7,15 @@ import { readFileSync } from "node:fs";
 
 const pkg = JSON.parse(readFileSync("./package.json", "utf-8")) as { version: string };
 
+const PURE_BARRELS =
+  /\/src\/(components\/(domain(\/(raceSim|translate))?|layout|search|seo|skeletons|visualization|weekly)|data\/(guides\/[^/]+|nutrition|recommendations|science)|hooks|lib\/(agentApi|export)|pages)\/index\.ts$/;
+
+const vendor = (name: string, priority: number, packages: string[]) => ({
+  name,
+  priority,
+  test: new RegExp(`node_modules[\\\\/](${packages.join("|")})[\\\\/]`),
+});
+
 export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
@@ -199,7 +208,18 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
-    rollupOptions: {
+    // Vite 7's default browser floor, kept: Vite 8 raises it (Chrome 111,
+    // Firefox 114, Safari 16.4), and a bundler upgrade is not the place to
+    // drop browsers.
+    target: ["chrome107", "edge107", "firefox104", "safari16"],
+    rolldownOptions: {
+      // The index.ts files that only re-export. Told they have no side effect,
+      // Rolldown leaves what nobody asks of them where it is used, as Vite 7
+      // did. Without this, useWorkouts lands on the startup path and a lazy page
+      // wanting one export helper downloads every exporter, yup included.
+      treeshake: {
+        moduleSideEffects: [{ test: PURE_BARRELS, sideEffects: false }],
+      },
       output: {
         chunkFileNames: ({ facadeModuleId }) => {
           const code = /\/src\/(?:i18n\/locales|data\/i18n)\/([^/]+)\//.exec(facadeModuleId ?? "")?.[1];
@@ -207,32 +227,36 @@ export default defineConfig({
             ? `assets/lang-${code}-[name]-[hash].js`
             : "assets/[name]-[hash].js";
         },
-        manualChunks: {
-          // react-dom/client must be listed explicitly: the object form maps
-          // resolved entry points, and the /client subpath (where the whole
-          // 540KB renderer lives) is a separate entry from "react-dom".
-          // Without it the renderer lands in the app entry chunk.
-          "vendor-react": ["react", "react-dom", "react-dom/client", "react-router-dom"],
-          // Rien qui ne soit déclaré dans package.json, ni plus ni moins. Un nom de trop ici est une entrée rollup introuvable, donc
-          // un build mort : dialog, slider, switch et tabs étaient restés dans
-          // la liste après que le projet leur a substitué ses propres
-          // primitives (<dialog> natif, ui/slot.tsx), et n'étaient plus dans le
-          // lockfile. La CI, qui installe propre, échouait sur le premier ;
-          // un node_modules local qui les gardait masquait les trois autres.
-          // react-slot est parti aussi : il n'est là qu'en dépendance
-          // transitive de dropdown-menu, et il atterrit de toute façon dans ce
-          // chunk-ci avec l'importateur qui le tire.
-          //
-          // react-popover n'entre PAS : il est bien déclaré et utilisé, mais il
-          // n'a jamais été listé ici, et l'ajouter ferait entrer son poids dans
-          // le chemin de démarrage que le budget Lighthouse borne à 850KB pour
-          // ~740 observés. Réparer ce chunk n'est pas l'occasion de le changer.
-          "vendor-radix": [
-            "@radix-ui/react-dropdown-menu",
-            "@radix-ui/react-select",
-            "@radix-ui/react-tooltip",
+        // Each group also takes its packages' dependencies, the higher
+        // priority choosing first.
+        codeSplitting: {
+          groups: [
+            // The whole react-dom package, react-dom/client included: that
+            // subpath is where the renderer lives, and without it here the
+            // renderer lands in the app entry chunk. react-router is named too,
+            // although only react-router-dom is declared: the latter merely
+            // re-exports it, and Rolldown skips such a module, dependencies and
+            // all.
+            vendor("vendor-react", 3, ["react", "react-dom", "react-router", "react-router-dom"]),
+            // Rien qui ne soit déclaré dans package.json. Un nom de trop ici
+            // ne casse plus le build, il ne capture simplement rien : relire la
+            // liste quand une dépendance part.
+            //
+            // react-popover n'entre PAS : il est bien déclaré et utilisé, mais
+            // il n'a jamais été listé ici, et l'ajouter ferait entrer son poids
+            // dans le chemin de démarrage que le budget Lighthouse borne à
+            // 850KB. Changer ce chunk n'est pas l'occasion de le changer.
+            vendor("vendor-radix", 2, [
+              "@radix-ui/react-dropdown-menu",
+              "@radix-ui/react-select",
+              "@radix-ui/react-tooltip",
+            ]),
+            vendor("vendor-i18n", 1, ["i18next", "i18next-browser-languagedetector", "react-i18next"]),
+            // Everything else the entry imports statically, in one chunk as
+            // under Vite 7: left to itself Rolldown cuts it into some fifty
+            // files, all preloaded, 15KB more once compressed.
+            { name: "index", tags: ["$initial"] },
           ],
-          "vendor-i18n": ["i18next", "i18next-browser-languagedetector", "react-i18next"],
         },
       },
     },
