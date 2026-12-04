@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
 ### Changed
 
 - Month navigation on /today, the date picker and the share dialog use the bare chevrons of the plan page instead of bordered circles, and dialogs and sheets close with a bare cross; the share arrows sit beside the design name.
