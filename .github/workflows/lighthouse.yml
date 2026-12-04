@@ -68,7 +68,7 @@
 # that slows every run still trips it. CLS stays on "median-run" on purpose,
 # so a single shifting run is not averaged away.
 #
-# Vite 8 (Rolldown), 2026-12, no budget changed. CI runs, develop 16fe426d
+# Vite 8 (Rolldown), 2026-12, no budget changed. CI runs, develop 47b89114
 # then chore/vite-8: FCP 3158-3164ms -> 3008-3013ms on both URLs (the inline
 # style of index.html is now minified), startup JS 249KB -> 243KB gzipped,
 # script bytes on `/` 819-867KB -> 815-826KB. LCP on `/` 7476-7481ms ->
