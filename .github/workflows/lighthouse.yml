@@ -55,6 +55,18 @@
 # another 7KB of render-blocking CSS costs (3.8KB cost 150ms). The lever, if FCP matters more
 # than this budget, is splitting src/styles per lazy page instead of one
 # index.css: the whole app's CSS currently blocks the first paint.
+#
+# TBT aggregated as the median of its own 3 values, 2026-12. The other
+# assertions use "median-run": the run with the median performance SCORE,
+# whose metrics are all asserted together. When that run is the cold first
+# one, its TBT spike rides along. On ec6e0c53 (main, 1.5.0, same code as the
+# release PR that passed) the median-score run on / measured 4269ms, then
+# 2779ms on the re-run, against 541ms and 158ms for the two other runs of the
+# same page. Across seven runs (12-03 to 12-04) the first run on / measured
+# 410-2779ms and every other run 104-541ms. The budget stays 1800ms: it now
+# reads the median TBT the header above always described, and a regression
+# that slows every run still trips it. CLS stays on "median-run" on purpose,
+# so a single shifting run is not averaged away.
 name: Lighthouse CI
 
 on:
