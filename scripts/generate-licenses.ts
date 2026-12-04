@@ -51,13 +51,12 @@ const SERVICE_WORKER_ROOTS = [
 ];
 
 /** The pdfmake release the vendored notices of its inlined packages match. */
-const PDFMAKE_VERSION = "0.3.3";
+const PDFMAKE_VERSION = "0.3.15";
 
 /** Said in licenses.txt where a vendored notice is not the installed version's. */
 const LATER_NOTICE =
   "this version ships no licence file; text added to its repository later";
 const NOTICE_REMARKS: Record<string, string> = {
-  "fontkit@2.0.4": LATER_NOTICE,
   "html-parse-stringify@3.0.1": LATER_NOTICE,
   "react-remove-scroll-bar@2.3.8": LATER_NOTICE,
 };
@@ -270,15 +269,6 @@ function collectNotices(): { notices: Notice[]; missing: string[] } {
           : `version inlined by pdfmake unknown; notice taken from candidate version ${innerVersion}`,
       });
     }
-    // Copied into pdfmake's own sources, so no node_modules path names it.
-    add({
-      name: "svg-to-pdfkit",
-      version: "b091ebd",
-      license: "MIT",
-      publisher: "",
-      url: "https://github.com/alafr/SVG-to-PDFKit",
-      text: vendoredTextOf("svg-to-pdfkit", "b091ebd"),
-    });
   }
 
   const sorted = [...notices.values()].sort(
