@@ -962,6 +962,8 @@ function StrengthWorkoutDetail({
         description={seoDescription}
         canonical={`/workout/${workout.id}`}
         ogType="article"
+        // No per-session card is painted for strength (generate-og-workouts.ts).
+        ogImage="/og-library.png"
         jsonLd={[
           {
             "@type": "ExercisePlan",

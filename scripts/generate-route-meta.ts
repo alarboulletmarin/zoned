@@ -335,11 +335,13 @@ function workoutImage(id: string): string {
 }
 
 function getWorkoutRoutes(): RouteMeta[] {
-  const dir = join(DATA_DIR, "workouts");
   const out: RouteMeta[] = [];
+  const files = ["workouts", "strength/sessions"].flatMap((dir) =>
+    readdirSync(join(DATA_DIR, dir)).filter((f) => f.endsWith(".json")).map((f) => join(DATA_DIR, dir, f)),
+  );
 
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-    const data = JSON.parse(readFileSync(join(dir, file), "utf-8")) as {
+  for (const file of files) {
+    const data = JSON.parse(readFileSync(file, "utf-8")) as {
       templates?: WorkoutTemplate[];
     };
     for (const w of data.templates ?? []) {
@@ -356,7 +358,7 @@ function getWorkoutRoutes(): RouteMeta[] {
             name: w.name,
             description,
             url: `${SITE_URL}/workout/${w.id}`,
-            exerciseType: "Running",
+            exerciseType: w.id.startsWith("STR-") ? "Strength Training" : "Running",
             isAccessibleForFree: true,
             inLanguage: LANGUAGE_CODES.map((lang) => LANGUAGES[lang].hreflang),
             ...(w.difficulty ? { intensity: w.difficulty } : {}),
