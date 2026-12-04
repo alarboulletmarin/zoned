@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The VMA calculator includes a worked race-time example and a link to interval sessions; related glossary terms and the periodization article link to ground contact time.
+
 - The app is built with Vite 8; the supported browsers are unchanged.
 
 ## [1.5.1] - 2026-12-04
