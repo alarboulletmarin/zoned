@@ -13,6 +13,7 @@ import {
   setLayerEnabled,
   sourcePosition,
   planWeekAt,
+  toggleFollow,
 } from "./todayComposition";
 import type { PlanWeek, TrainingPlan } from "@/types/plan";
 
@@ -155,11 +156,39 @@ describe("les sources suivies", () => {
     ]);
   });
 
-  test("un plan à venir ne compte pas comme en cours : la semaine se montre", () => {
+  test("un plan à venir laisse les semaines sans couche se montrer", () => {
     const later = plan({ id: "later", startDate: "2026-10-05" });
     expect(
       resolveTodaySources([later, renfo], EMPTY_COMPOSITION, MONDAY).map((s) => s.plan.id),
     ).toEqual(["later", "renfo"]);
+  });
+
+  test("éteindre puis rallumer un plan ne suit pas les deux semaines jamais posées", () => {
+    const velo = plan({ id: "velo", totalWeeks: 1, isSingleWeek: true });
+    const plans = [marathon, renfo, velo];
+    const followed = (composition: typeof EMPTY_COMPOSITION) =>
+      resolveTodaySources(plans, composition, MONDAY).map((s) => s.plan.id);
+    expect(followed(EMPTY_COMPOSITION)).toEqual(["marathon"]);
+    const off = toggleFollow(plans, EMPTY_COMPOSITION, marathon, false, MONDAY, MONDAY);
+    expect(followed(off)).toEqual([]);
+    const on = toggleFollow(plans, off, marathon, true, MONDAY, MONDAY, { layer: undefined });
+    expect(followed(on)).toEqual(["marathon"]);
+    expect(on).toEqual(EMPTY_COMPOSITION);
+  });
+
+  test("un plan terminé laisse les semaines sans couche se montrer", () => {
+    const finished = plan({ id: "finished", startDate: "2026-07-06" });
+    expect(
+      resolveTodaySources([finished, renfo], EMPTY_COMPOSITION, MONDAY).map((s) => s.plan.id),
+    ).toEqual(["finished", "renfo"]);
+  });
+
+  test("supprimer le seul plan rend les semaines sans couche suivies même avec sa couche éteinte", () => {
+    const off = setLayerEnabled(EMPTY_COMPOSITION, marathon.id, false);
+    expect(resolveTodaySources([marathon, renfo], off, MONDAY)).toEqual([]);
+    expect(resolveTodaySources([renfo], off, MONDAY).map((s) => s.plan.id)).toEqual(["renfo"]);
+    const pruned = pruneComposition(off, [renfo]);
+    expect(resolveTodaySources([renfo], pruned, MONDAY).map((s) => s.plan.id)).toEqual(["renfo"]);
   });
 
   test("une semaine sans couche est datée sur sa semaine de création", () => {
@@ -178,7 +207,7 @@ describe("les sources suivies", () => {
   });
 
   test("éteinte, une source n'est plus suivie, plan ou semaine", () => {
-    let composition = setLayerEnabled(EMPTY_COMPOSITION, "marathon", false);
+    let composition = setLayerEnabled(placeWeek(EMPTY_COMPOSITION, "renfo", MONDAY), "marathon", false);
     expect(
       resolveTodaySources([marathon, renfo], composition, MONDAY).map((s) => s.plan.id),
     ).toEqual(["renfo"]);
