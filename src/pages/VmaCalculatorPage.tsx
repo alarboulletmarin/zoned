@@ -169,10 +169,10 @@ export function VmaCalculatorPage() {
         <section className="zn-calc-section">
           <h2 className="zn-calc-h2">{t("tools.chrono.exampleTitle")}</h2>
           <p>{t("tools.chrono.example", { vma: decimal(exampleVma), pace: formatTime(examplePace * 60) })}</p>
-          {lang === "en" && <p>{t("tools.chrono.exampleImperial", {
+          <p>{t("tools.chrono.exampleImperial", {
             speed: decimal(convertSpeed(exampleVma, "imperial")),
             pace: formatTime(convertPace(examplePace, "imperial") * 60),
-          })}</p>}
+          })}</p>
           <p><Link to={localeTo("/library?category=vma_intervals", lang)}>{t("tools.chrono.exampleSessions")}</Link></p>
         </section>
         <Provenance><p>{t("tools.chrono.provenance")}</p></Provenance>
