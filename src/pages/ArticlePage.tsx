@@ -1,3 +1,5 @@
+import { localePath, type SupportedLanguage } from "@/i18n/languages";
+import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
 import type { CSSProperties } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
@@ -15,8 +17,7 @@ import { useArticle, useAdjacentArticles } from "@/hooks/useArticles";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { ReadingProgress } from "@/components/domain/ReadingProgress";
 import { TableOfContents } from "@/components/domain/TableOfContents";
-import { usePickLang, getLanguage } from "@/lib/i18n-utils";
-import { localePath } from "@/i18n/languages";
+import { useLanguage, usePickLang, getLanguage } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 
@@ -39,6 +40,7 @@ type CalloutLabels = Record<CalloutKind, string>;
 function renderMarkdown(
   content: string,
   labels: CalloutLabels,
+  lang: SupportedLanguage,
 ): React.ReactNode {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
@@ -135,7 +137,7 @@ function renderMarkdown(
       } else if (match[4] !== undefined && match[5] !== undefined) {
         // Link: [text](url)
         parts.push(
-          <a key={partKey++} href={match[5].startsWith("/") ? localePath(match[5], getLanguage()) : match[5]} className="zn-prose__link">
+          <a key={partKey++} href={/^\/(?:workout|glossary|learn|collections|calculators|library|plan\/(?:prebuilt|new\/prebuilt)|weeks\/(?:prebuilt|new\/prebuilt))(?:[/?#]|$)/.test(match[5]) ? localePath(match[5], lang) : match[5]} className="zn-prose__link">
             {match[4]}
           </a>,
         );
@@ -338,6 +340,7 @@ function renderMarkdown(
 }
 
 export function ArticlePage() {
+  const lang = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation(["content", "common"]);
   const pick = usePickLang();
@@ -368,7 +371,7 @@ export function ArticlePage() {
             title={t("content:article.error.title")}
             action={
               <Button variant="outline" asChild>
-                <Link to="/learn">{t("content:learn.backToHub")}</Link>
+                <Link to={localeTo("/learn", lang)}>{t("content:learn.backToHub")}</Link>
               </Button>
             }
           >
@@ -380,7 +383,7 @@ export function ArticlePage() {
   }
 
   if (!article) {
-    return <Navigate to="/learn" replace />;
+    return <Navigate to={localeTo("/learn", lang)} replace />;
   }
 
   const body = localize.text(article, "content", { kind: "article", badge: true });
@@ -581,7 +584,7 @@ export function ArticlePage() {
               <Home size={15} />
             </Link>
             <ChevronRight size={13} />
-            <Link to="/learn" className="zn-body zn-body--sm zn-article__crumb">
+            <Link to={localeTo("/learn", lang)} className="zn-body zn-body--sm zn-article__crumb">
               {t("content:learn.title")}
             </Link>
             <ChevronRight size={13} />
@@ -643,7 +646,7 @@ export function ArticlePage() {
 
           <article className="zn-prose zn-measure" lang={body.lang}>
             {body.mark && <div className="zn-fallback-row__mark zn-fallback-row__mark--lead">{body.mark}</div>}
-            {renderMarkdown(content, calloutLabels)}
+            {renderMarkdown(content, calloutLabels, lang)}
           </article>
         </div>
 
@@ -659,7 +662,7 @@ export function ArticlePage() {
               {t("content:learn.zonesCtaText")}
             </p>
             <Button asChild className="zn-article__cta">
-              <Link to="/calculators/zones">{t("content:learn.zonesCtaButton")}</Link>
+              <Link to={localeTo("/calculators/zones", lang)}>{t("content:learn.zonesCtaButton")}</Link>
             </Button>
           </section>
         )}
@@ -681,7 +684,7 @@ export function ArticlePage() {
             >
               {prev && (
                 <Link
-                  to={`/learn/${prev.slug}`}
+                  to={localeTo(`/learn/${prev.slug}`, lang)}
                   className="zn-article__navcard"
                   data-dir="prev"
                 >
@@ -700,7 +703,7 @@ export function ArticlePage() {
 
               {next && (
                 <Link
-                  to={`/learn/${next.slug}`}
+                  to={localeTo(`/learn/${next.slug}`, lang)}
                   className="zn-article__navcard"
                   data-dir="next"
                 >
@@ -720,7 +723,7 @@ export function ArticlePage() {
           )}
 
           <Button variant="outline" asChild className="zn-article__cta">
-            <Link to="/learn">
+            <Link to={localeTo("/learn", lang)}>
               <BookOpen size={16} />
               {t("content:learn.backToHub")}
             </Link>

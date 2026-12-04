@@ -1,4 +1,5 @@
-import { usePickLang } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 // src/components/domain/GlossaryDetail.tsx
 // Full detail view for a glossary term
@@ -22,6 +23,7 @@ interface GlossaryDetailProps {
 const BLOCK_GAP = { "--gap": "var(--sp-6)" } as React.CSSProperties;
 
 export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
+  const lang = useLanguage();
   const pickLang = usePickLang();
   const localize = useLocalize();
   const { t } = useTranslation("glossary");
@@ -87,7 +89,7 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
           <div className="zn-cluster">
             {relatedTerms.map((related) => (
               <Button key={related.id} variant="outline" size="sm" asChild>
-                <Link to={`/glossary/${related.id}`}>
+                <Link to={localeTo(`/glossary/${related.id}`, lang)}>
                   <Link2 />
                   {related.acronym ?? ((pickLang(related, "term") || related.term))}
                 </Link>

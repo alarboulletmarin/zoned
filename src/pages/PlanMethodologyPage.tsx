@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
@@ -75,6 +77,7 @@ const SCIENTIFIC_REFERENCES: Reference[] = [
 // ---------------------------------------------------------------------------
 
 export function PlanMethodologyPage() {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
   const localize = useLocalize();
 
@@ -213,7 +216,7 @@ export function PlanMethodologyPage() {
 
                 {principle.relatedArticle && (
                   <Link
-                    to={`/learn/${principle.relatedArticle}`}
+                    to={localeTo(`/learn/${principle.relatedArticle}`, lang)}
                     className="zn-prose__link zn-guide__extlink"
                   >
                     {t("content:planMethodology.learnMore")}
