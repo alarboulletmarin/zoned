@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import type { Collection } from "@/data/collections/types";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getAllCollections, getCollectionBySlug } from "@/data/collections";
-import { loadAllWorkouts } from "@/data/workouts";
-import { loadAllStrengthSessions } from "@/data/strength";
+import { getWorkoutByIdAsync, getWorkoutByIdSync } from "@/data/workouts";
 
 // ============================================================
 // Hook Interfaces
@@ -30,67 +29,53 @@ export function useCollections(): Collection[] {
 
 /**
  * Hook to get a single collection by slug with its resolved workouts
- * Returns collection metadata immediately, then loads workouts asynchronously
- * Preserves the order of workoutIds (important for progression collections)
+ * Reads preloaded sessions immediately and falls back to asynchronous loading.
+ * Preserves the order of workoutIds (important for progression collections).
  */
 export function useCollection(slug: string | undefined): UseCollectionResult {
-  const [workouts, setWorkouts] = useState<AnyWorkoutTemplate[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  // Collection metadata is synchronous
   const collection = slug ? getCollectionBySlug(slug) ?? null : null;
+  const cached = collection?.workoutIds.map(getWorkoutByIdSync) ?? [];
+  const complete = cached.every((workout) => workout !== undefined);
+  const [resolved, setResolved] = useState<{
+    slug: string;
+    workouts: AnyWorkoutTemplate[];
+    error: Error | null;
+  } | null>(null);
+  const current = resolved?.slug === slug ? resolved : null;
 
   useEffect(() => {
-    if (!slug || !collection) {
-      setWorkouts([]);
-      setIsLoading(false);
-      return;
-    }
+    if (!collection || complete) return;
 
     let cancelled = false;
-    setIsLoading(true);
-
-    // Check if this collection has strength sessions (STR- prefixed IDs)
-    const hasStrength = collection.workoutIds.some((id) => id.startsWith("STR-"));
-
-    // Load running workouts, and strength sessions if needed
-    const loaders: Promise<AnyWorkoutTemplate[]>[] = [loadAllWorkouts()];
-    if (hasStrength) {
-      loaders.push(loadAllStrengthSessions());
-    }
-
-    Promise.all(loaders)
-      .then((results) => {
+    Promise.all(collection.workoutIds.map(getWorkoutByIdAsync))
+      .then((workouts) => {
         if (!cancelled) {
-          // Build a unified lookup map for O(1) access
-          const workoutMap = new Map<string, AnyWorkoutTemplate>();
-          for (const list of results) {
-            for (const w of list) {
-              workoutMap.set(w.id, w);
-            }
-          }
-
-          // Resolve workouts in the order defined by workoutIds
-          const resolved = collection.workoutIds
-            .map((id) => workoutMap.get(id))
-            .filter((w): w is AnyWorkoutTemplate => w !== undefined);
-
-          setWorkouts(resolved);
-          setIsLoading(false);
+          setResolved({
+            slug: collection.slug,
+            workouts: workouts.filter((workout): workout is AnyWorkoutTemplate => workout !== undefined),
+            error: null,
+          });
         }
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err : new Error(String(err)));
-          setIsLoading(false);
+          setResolved({
+            slug: collection.slug,
+            workouts: [],
+            error: err instanceof Error ? err : new Error(String(err)),
+          });
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [slug, collection]);
+  }, [collection, complete]);
 
-  return { collection, workouts, isLoading, error };
+  return {
+    collection,
+    workouts: complete ? cached as AnyWorkoutTemplate[] : current?.workouts ?? [],
+    isLoading: !complete && !current,
+    error: complete ? null : current?.error ?? null,
+  };
 }

@@ -80,6 +80,8 @@
  * qui recalculait Le reste depuis les portes. Rien ne se déplie plus ici.
  */
 
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -95,6 +97,7 @@ import { isModuleHidden } from "@/lib/settingsSchema";
 import { MENU_FOOT_LINKS, PRIMARY_NAV, TOOLS_NAV, isNavActive } from "./navigation";
 
 export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
   const { pathname } = useLocation();
   const { openPalette } = useCommandPalette();
@@ -260,7 +263,7 @@ export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
                 return (
                   <li key={section.id}>
                     <Link
-                      to={section.to}
+                      to={/^\/(?:library|calculators|learn)(?:[/?#]|$)/.test(section.to) ? localeTo(section.to, lang) : section.to}
                       viewTransition
                       className="zn-display zn-menu__door"
                       data-level="2"
@@ -293,7 +296,7 @@ export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
                     return (
                       <li key={section.id}>
                         <Link
-                          to={section.to}
+                          to={/^\/(?:library|calculators|learn)(?:[/?#]|$)/.test(section.to) ? localeTo(section.to, lang) : section.to}
                           viewTransition
                           className="zn-menu__tool"
                           data-current={here || undefined}
