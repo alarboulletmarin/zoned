@@ -1,20 +1,18 @@
 ## Description
 
-<!-- Decrivez les changements apportes / Describe the changes -->
+<!-- Décrivez les changements apportés, et l'issue qu'ils règlent (Closes #...) / Describe the changes, and the issue they close -->
 
 ## Type de changement / Type of change
 
-- [ ] Nouvelle seance / New workout
+- [ ] Nouvelle séance / New workout
 - [ ] Correction de bug / Bug fix
-- [ ] Nouvelle fonctionnalite / New feature
+- [ ] Nouvelle fonctionnalité / New feature
 - [ ] Refactoring / Documentation
-- [ ] Traduction / Translation (modele dedie / dedicated template: ajoutez / add `?template=translation.md` a l'URL de la PR)
+- [ ] Traduction / Translation: utilisez le [modèle dédié](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md) / use the [dedicated template](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md)
 
 ## Checklist
 
-- [ ] Le build TypeScript passe (`bun run build`)
-- [ ] Les textes sont bilingues FR/EN si applicable
-- [ ] L'identifiant de seance respecte le format `PREFIX-XXX`
-- [ ] La seance a ete testee visuellement dans l'app
-
-<!-- TypeScript build passes / Bilingual texts FR/EN / Workout ID follows PREFIX-XXX format / Tested in app -->
+- [ ] `bun run check` passe / passes (les mêmes contrôles que la CI / the same checks as CI)
+- [ ] Textes en français et en anglais si besoin / French and English texts where relevant
+- [ ] Identifiant de séance au format `PREFIX-NNN` / Workout ID follows `PREFIX-NNN`
+- [ ] Vérifié à l'écran dans l'app (`bun run dev`) / Checked on screen in the app

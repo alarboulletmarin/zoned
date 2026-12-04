@@ -28,7 +28,8 @@ Gates CI runs on every PR, in this order: `bunx tsc --noEmit`, `bun test`,
 `bun run check:errors` (no silent `catch` in pages, components, hooks),
 `bun run check:lang` (language selectors use the registry),
 `bun run scripts/generate-wordmark.mjs --check`, `bun run scripts/qa-zone-colors.ts`,
-`bun run scripts/qa-workout-schema.ts`. Run those nine before claiming green.
+`bun run scripts/qa-workout-schema.ts`. Run those nine before claiming green:
+`bun run check` chains them, in that order, and stops at the first failure.
 `scripts/qa-zone-audit.ts` also runs but is informational: it exits 0 whatever it
 finds, so read its log rather than its exit code.
 
