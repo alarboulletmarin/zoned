@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { ArticleMeta } from "@/data/articles";
-import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { useFallbackLang } from "@/components/domain/translate";
 import { localeTo } from "@/lib/seo/locale-to";
@@ -34,9 +33,7 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
 
       <h3 className="zn-ecard__title" lang={fallbackLang(article, "title")}>{pick(article, "title")}</h3>
 
-      <p className="zn-ecard__desc">
-        <GlossaryLinkedText text={pick(article, "description")} lang={fallbackLang(article, "description")} />
-      </p>
+      <p className="zn-ecard__desc" lang={fallbackLang(article, "description")}>{pick(article, "description")}</p>
 
       <div className="zn-ecard__meta">
         <span className="zn-ecard__code">
