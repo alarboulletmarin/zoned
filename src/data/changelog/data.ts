@@ -39,6 +39,12 @@ export const changelogVersions: ChangelogVersion[] = [
           category: "Infrastructure",
           categoryEn: "Infrastructure",
         },
+        {
+          text: "Dépendances mises à jour : i18next 27 et react-i18next 18, TypeScript 7, ainsi que 18 mises à jour mineures ou correctives et 3 actions GitHub.",
+          textEn: "Dependencies updated: i18next 27 and react-i18next 18, TypeScript 7, plus 18 minor and patch updates and 3 GitHub Actions.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
       ],
       fixed: [
         {

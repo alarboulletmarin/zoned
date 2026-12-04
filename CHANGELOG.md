@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The zones guide answers what Zone 6 is in running, in a short summary and its own section, and its links keep the page language. (#289)
 - The VMA calculator includes a worked race-time example and a link to interval sessions; related glossary terms and the periodization article link to ground contact time. (#289)
 - The app is built with Vite 8; the supported browsers are unchanged.
+- Dependencies updated: i18next 27 and react-i18next 18, TypeScript 7, plus 18 minor and patch updates and 3 GitHub Actions.
 
 ### Fixed
 
