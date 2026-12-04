@@ -97,8 +97,10 @@
   cursor: pointer;
 }
 
-.zn-cockpit__rail-tab:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__rail-tab:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .zn-cockpit__rail-tab:active {
@@ -484,17 +486,19 @@
    transformerait la bande en rangée de boutons. Et elle répond DANS SA FORME :
    repeindre un contour ou une hachure en aplat ferait dire au survol qu'une
    séance prévue est faite. */
-.zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="planned"] {
-  border-color: var(--ink-2);
-}
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="planned"] {
+    border-color: var(--ink-2);
+  }
 
-.zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="completed"],
-.zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="modified"] {
-  background: var(--ink-2);
-}
+  .zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="completed"],
+  .zn-cockpit__day:hover .zn-cockpit__day-block[data-shape="modified"] {
+    background: var(--ink-2);
+  }
 
-.zn-cockpit__day:hover .zn-cockpit__day-letter {
-  color: var(--text-body);
+  .zn-cockpit__day:hover .zn-cockpit__day-letter {
+    color: var(--text-body);
+  }
 }
 
 .zn-cockpit__day:active {
@@ -787,8 +791,10 @@
   border-radius: 1px;
 }
 
-.zn-cockpit__day:hover .zn-cockpit__day-extra {
-  background: var(--ink-2);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__day:hover .zn-cockpit__day-extra {
+    background: var(--ink-2);
+  }
 }
 
 /* ── L'aperçu de la séance ──────────────────────────────────────────────── */
@@ -884,9 +890,11 @@
     text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
-.zn-cockpit__plan:hover .zn-cockpit__plan-name {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__plan:hover .zn-cockpit__plan-name {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* Au doigt, la ligne doit rester atteignable, même règle que les deux
@@ -946,9 +954,11 @@
     text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
-.zn-cockpit__compose:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__compose:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 @media (pointer: coarse) {
@@ -1737,8 +1747,10 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.zn-cockpit__journal:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__journal:hover {
+    color: var(--accent);
+  }
 }
 
 /* ── Semaine ou mois ────────────────────────────────────────────────────── */
@@ -1887,9 +1899,11 @@
     border-color var(--dur-fast) var(--ease-out);
 }
 
-.zn-cockpit__month-btn:hover:not(:disabled) {
-  color: var(--text-body);
-  border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__month-btn:hover:not(:disabled) {
+    color: var(--text-body);
+    border-color: var(--line-strong);
+  }
 }
 
 .zn-cockpit__month-btn:active:not(:disabled) {
@@ -1981,8 +1995,10 @@
   transform: translateY(var(--press-shift));
 }
 
-.zn-cockpit__cell[data-shape="rest"]:hover {
-  border-color: var(--line-divider);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__cell[data-shape="rest"]:hover {
+    border-color: var(--line-divider);
+  }
 }
 
 .zn-cockpit__cell-kinds {
@@ -2229,8 +2245,10 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.zn-cockpit__back:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cockpit__back:hover {
+    color: var(--accent);
+  }
 }
 
 
@@ -2703,9 +2721,11 @@
     color: var(--text-body);
   }
 
-  .zn-cockpit[data-view="week"] .zn-cockpit__day:hover .zn-cockpit__day-desk-label,
-  .zn-cockpit[data-view="week"] .zn-cockpit__day:hover .zn-cockpit__day-num {
-    color: var(--text-body);
+  @media (hover: hover) and (pointer: fine) {
+    .zn-cockpit[data-view="week"] .zn-cockpit__day:hover .zn-cockpit__day-desk-label,
+    .zn-cockpit[data-view="week"] .zn-cockpit__day:hover .zn-cockpit__day-num {
+      color: var(--text-body);
+    }
   }
 }
 
