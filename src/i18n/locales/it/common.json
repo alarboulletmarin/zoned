@@ -211,6 +211,8 @@
         "format": "Il ritmo in grande, poi le sedute · 1080 × 1920"
       }
     },
+    "previous": "Modello precedente",
+    "next": "Modello successivo",
     "toast": {
       "shared": "Condiviso tramite menu del dispositivo",
       "downloaded": "Immagine salvata",

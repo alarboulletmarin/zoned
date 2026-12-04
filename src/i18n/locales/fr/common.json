@@ -211,6 +211,8 @@
         "format": "Le rythme en grand, puis les séances · 1080 × 1920"
       }
     },
+    "previous": "Modèle précédent",
+    "next": "Modèle suivant",
     "toast": {
       "shared": "Partagé via le menu de l'appareil",
       "downloaded": "Image enregistrée",

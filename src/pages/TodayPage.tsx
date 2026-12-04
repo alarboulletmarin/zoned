@@ -2310,21 +2310,21 @@ function MonthGrid({
         <div className="zn-cockpit__month-arrows">
           <button
             type="button"
-            className="zn-cockpit__month-btn"
+            className="zn-iconbtn zn-iconbtn--flat"
             onClick={() => onShift(-1)}
             disabled={!canPrev}
             aria-label={t("today:month.previous")}
           >
-            <ChevronLeft />
+            <ChevronLeft size={20} />
           </button>
           <button
             type="button"
-            className="zn-cockpit__month-btn"
+            className="zn-iconbtn zn-iconbtn--flat"
             onClick={() => onShift(1)}
             disabled={!canNext}
             aria-label={t("today:month.next")}
           >
-            <ChevronRight />
+            <ChevronRight size={20} />
           </button>
         </div>
       </div>

@@ -89,8 +89,11 @@
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
-.zn-iconbtn:hover:not(:disabled) {
-  background: var(--surface-band);
+/* A pointer only: on a touch screen a tapped button would stay grey (#266). */
+@media (hover: hover) and (pointer: fine) {
+  .zn-iconbtn:hover:not(:disabled) {
+    background: var(--surface-band);
+  }
 }
 
 .zn-iconbtn:focus-visible {
