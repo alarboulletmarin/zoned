@@ -65,7 +65,7 @@ C'est la fondation. Tu construis ta [[endurance-fondamentale]], tu renforces tes
 - 80-85% du volume en [[zone-2]]
 - Augmentation progressive du volume (max +10%/semaine)
 - Peu ou pas de séances intenses
-- Travail technique et renforcement musculaire
+- Travail technique et renforcement musculaire, avec le [[temps-contact-sol]] comme indicateur de la foulée
 
 **Durée typique :** 6-8 semaines
 
@@ -273,7 +273,7 @@ This is the foundation. You build your [[endurance-fondamentale]], strengthen yo
 - 80-85% of volume in [[zone-2]]
 - Progressive volume increase (max +10%/week)
 - Little or no intense sessions
-- Technical work and strength training
+- Technical work and strength training, with [[temps-contact-sol]] as a stride metric
 
 **Typical duration:** 6-8 weeks
 

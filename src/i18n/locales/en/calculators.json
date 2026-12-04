@@ -349,7 +349,7 @@
       "jumpPace": "Jump to {{pace}}/km"
     },
     "chrono": {
-      "kicker": "Race time → MAS · times",
+      "kicker": "Race time → MAS, times",
       "title": "VMA calculator",
       "home": "Home",
       "seoTitle": "VMA (MAS) calculator from a race time",
@@ -383,7 +383,11 @@
       "yourChrono": "your race time",
       "provenance": "Péronnet and Thibault model, intermediate profile. The same model gives your MAS and race times, so they cannot contradict each other.",
       "nextSplits": "Split a {{distance}} in {{time}}",
-      "nextZones": "See my zones with {{vma}}"
+      "nextZones": "See my zones with {{vma}}",
+      "exampleTitle": "Worked example: 10 km in 45:00",
+      "example": "For a 10 km race in 45:00, the model with an intermediate profile estimates a MAS (VMA) of {{vma}} km/h, equivalent to a pace at MAS of {{pace}} min/km. This estimate depends on your endurance and does not replace a field test.",
+      "exampleImperial": "In imperial units: {{speed}} mph, equivalent to {{pace}} min/mile at MAS.",
+      "exampleSessions": "Explore MAS interval sessions"
     },
     "splits": {
       "home": "Home",

@@ -349,7 +349,7 @@
       "jumpPace": "Aller à {{pace}}/km"
     },
     "chrono": {
-      "kicker": "Chrono → VMA · temps",
+      "kicker": "Chrono → VMA, temps",
       "title": "Calculateur de VMA",
       "home": "Accueil",
       "seoTitle": "Calculateur de VMA depuis un chrono de course",
@@ -383,7 +383,11 @@
       "yourChrono": "ton chrono",
       "provenance": "Modèle de Péronnet et Thibault, profil intermédiaire. Le même modèle donne ta VMA et tes temps : les deux ne peuvent pas se contredire.",
       "nextSplits": "Découper un {{distance}} en {{time}}",
-      "nextZones": "Voir mes zones avec {{vma}}"
+      "nextZones": "Voir mes zones avec {{vma}}",
+      "exampleTitle": "Exemple : 10 km en 45:00",
+      "example": "Pour un 10 km couru en 45:00, le modèle avec un profil intermédiaire estime une VMA de {{vma}} km/h, soit une allure à VMA de {{pace}} min/km. Cette estimation dépend de ton endurance et ne remplace pas un test de terrain.",
+      "exampleImperial": "En unités impériales : {{speed}} mph, soit {{pace}} min/mile à VMA.",
+      "exampleSessions": "Découvrir les séances de fractionné VMA"
     },
     "splits": {
       "home": "Accueil",

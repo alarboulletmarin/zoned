@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Answer, formatDecimal, NextSteps, Provenance, StepChrono, StepField, ToolHeader } from "@/components/calc";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,14 @@ import { SEOHead } from "@/components/seo";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { useSettings } from "@/hooks/useSettings";
-import { convertPace, getPaceUnit } from "@/lib/units";
+import { convertPace, convertSpeed, getPaceUnit } from "@/lib/units";
 import { buildParamsUrl } from "@/lib/share/urlParams";
 import { hmsParamsToSeconds, secondsToHmsParams } from "@/lib/paceFields";
 import { calculatePaceZones, saveUserZonePrefs } from "@/lib/zones";
 import { loadRunnerProfile, updateBaseData } from "@/lib/runnerProfile";
 import { enduranceIndexFor, equivalentRaceMinutes, predictRaceMinutes, sustainableVmaFraction, vmaFromRaceTime } from "@/lib/racePerformance";
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import type { PerformanceReferences } from "@/types/runner-profile";
 import "@/styles/components/calc-chrono.css";
 
@@ -40,6 +42,7 @@ function threshold(vma: number): string {
 
 export function VmaCalculatorPage() {
   const { t, i18n } = useTranslation("calculators");
+  const lang = useLanguage();
   const [params] = useSearchParams();
   const { numbers, ready, refresh } = useMyNumbers();
   const { settings } = useSettings();
@@ -81,6 +84,8 @@ export function VmaCalculatorPage() {
   const changed = useJustChanged<number | undefined>(ready && references !== undefined ? [["vma", currentVma]] : [], (_before, after) => after !== undefined);
   const justDone = changed.keys.has("vma");
   const decimal = (value: number) => formatDecimal(value, 1, i18n.language);
+  const exampleVma = Math.round(vmaFromRaceTime(10, 45, ENDURANCE) * 10) / 10;
+  const examplePace = 60 / exampleVma;
   const distanceLabel = distanceId === "custom" ? `${formatDecimal(distanceKm ?? 0, 3, i18n.language).replace(/[.,]?0+$/, "")} km` : t(`tools.chrono.distances.${distanceId}`);
   const time = formatTime(seconds ?? 0);
   const comparison = currentVma === undefined
@@ -129,7 +134,7 @@ export function VmaCalculatorPage() {
           {distanceId === "custom" && <StepField label={t("tools.chrono.customDistance")} value={customKm} onChange={setCustomKm} min={0.1} max={1000} step={0.1} decimals={3} unit="km" />}
           <div>
             <StepChrono label={t("tools.chrono.chrono")} format="hms" size="lg" step={5} distanceKm={distanceKm} value={seconds} onChange={(value) => setInput({ key: inputKey, seconds: value })} />
-            {valid && <p className="zn-calc-hint">{t("tools.chrono.paceHint", { pace: pace(seconds!, distanceKm!) })}{settings.unitSystem === "imperial" && ` · ${formatTime(convertPace(seconds! / 60 / distanceKm!, "imperial") * 60)} ${getPaceUnit("imperial")}`}</p>}
+            {valid && <p className="zn-calc-hint">{t("tools.chrono.paceHint", { pace: pace(seconds!, distanceKm!) })}{settings.unitSystem === "imperial" && `, ${formatTime(convertPace(seconds! / 60 / distanceKm!, "imperial") * 60)} ${getPaceUnit("imperial")}`}</p>}
           </div>
         </div>
         {estimated !== undefined && <>
@@ -154,13 +159,22 @@ export function VmaCalculatorPage() {
                 const reference = row.id === distanceId;
                 const duration = reference ? seconds! : equivalentRaceMinutes(distanceKm!, seconds! / 60, row.km, ENDURANCE) * 60;
                 return <tr key={row.id} data-ref={reference || undefined}>
-                  <th scope="row">{row.id === "custom" ? distanceLabel : t(`tools.chrono.distances.${row.id}`)}{reference && ` · ${t("tools.chrono.yourChrono")}`}</th>
+                  <th scope="row">{row.id === "custom" ? distanceLabel : t(`tools.chrono.distances.${row.id}`)}{reference && `, ${t("tools.chrono.yourChrono")}`}</th>
                   <td>{formatTime(duration)}</td><td>{pace(duration, row.km)}</td>
                 </tr>;
               })}</tbody>
             </table></div>
           </section>
         </>}
+        <section className="zn-calc-section">
+          <h2 className="zn-calc-h2">{t("tools.chrono.exampleTitle")}</h2>
+          <p>{t("tools.chrono.example", { vma: decimal(exampleVma), pace: formatTime(examplePace * 60) })}</p>
+          {lang === "en" && <p>{t("tools.chrono.exampleImperial", {
+            speed: decimal(convertSpeed(exampleVma, "imperial")),
+            pace: formatTime(convertPace(examplePace, "imperial") * 60),
+          })}</p>}
+          <p><Link to={localeTo("/library?category=vma_intervals", lang)}>{t("tools.chrono.exampleSessions")}</Link></p>
+        </section>
         <Provenance><p>{t("tools.chrono.provenance")}</p></Provenance>
         {estimated !== undefined && <NextSteps links={[
           { to: `/calculators/splits?${splitsParams}`, label: t("tools.chrono.nextSplits", { distance: distanceLabel, time }) },
