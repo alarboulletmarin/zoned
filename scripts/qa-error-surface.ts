@@ -27,7 +27,7 @@
 
 import { readdirSync, readFileSync, statSync } from "fs";
 import { join, relative } from "path";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 
 const ROOT = join(import.meta.dirname, "..");
 const ROOTS = ["src/pages", "src/components", "src/hooks"];
