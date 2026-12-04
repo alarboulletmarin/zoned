@@ -211,6 +211,8 @@
         "format": "The rhythm large, then the sessions · 1080 × 1920"
       }
     },
+    "previous": "Previous design",
+    "next": "Next design",
     "toast": {
       "shared": "Shared via device menu",
       "downloaded": "Image saved",

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Month navigation on /today, the date picker and the share dialog use the bare chevrons of the plan page instead of bordered circles, and dialogs and sheets close with a bare cross; the share arrows sit beside the design name.
 - No ground rule is drawn under the figures any more: zone plate, empty states, loading screens, 404, guide headers and share cards.
 - The six zone figures are redrawn from the stride of the home page runners, and the plate keeps each one inside its column on every screen.
 - Language pickers use compact rows, browser preferences and a searchable full list above six languages.
@@ -19,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Share dialog: the Next arrow moves past the first design again, and both arrows are labelled in the page language.
 - Glossary and article cards no longer nest links in their description, and linked glossary terms and their previews keep the page language.
 - Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.
 - Today: complete the Italian labels in the daily view, What I follow sheet and Add to this day panel.

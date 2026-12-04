@@ -1875,56 +1875,12 @@
 .zn-cockpit__month-arrows {
   display: flex;
   flex: none;
-  gap: var(--sp-3);
 }
 
-/* Les deux flèches : un cercle cerné, comme les boutons de pagination du
-   calendrier du plan. Elles ne portent pas d'accent, ce sont des sorties de
-   lecture, pas des actions. */
-.zn-cockpit__month-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 36px;
-  block-size: 36px;
-  padding: 0;
-  background: none;
-  border: var(--border-rule);
-  border-radius: var(--r-pill);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .zn-cockpit__month-btn:hover:not(:disabled) {
-    color: var(--text-body);
-    border-color: var(--line-strong);
-  }
-}
-
-.zn-cockpit__month-btn:active:not(:disabled) {
-  transform: translateY(var(--press-shift));
-}
-
-/* Au bord du plan, la flèche reste, éteinte : une flèche qui disparaît
-   ferait sauter le titre au centre, et rien ne dirait qu'il n'y a plus rien
-   à feuilleter. */
-.zn-cockpit__month-btn:disabled {
-  color: var(--state-disabled-text);
-  border-color: var(--state-disabled-border);
-  cursor: default;
-}
-
-@media (pointer: coarse) {
-  .zn-cockpit__month-btn {
-    min-inline-size: var(--hit-min);
-    min-block-size: var(--hit-min);
-  }
-}
+/* Les deux flèches : le chevron nu de la barre des semaines du plan
+   (`zn-iconbtn--flat`, plan-page.css). Au bord du plan, la flèche reste,
+   éteinte : une flèche qui disparaît ferait bouger sa voisine, et rien ne
+   dirait qu'il n'y a plus rien à feuilleter. */
 
 .zn-cockpit__month-table,
 .zn-cockpit__month-grid {

@@ -140,7 +140,8 @@
 
 /* ── close ────────────────────────────────────────────────────────────── */
 
-/* A circle holding one glyph. The label is the sr-only "Fermer" inside it. */
+/* A bare cross, like the bare chevrons of the plan page. The label is the
+   sr-only "Fermer" inside it. */
 .zn-dialog__close {
   position: absolute;
   top: var(--sp-8);
@@ -154,7 +155,7 @@
 
   background: transparent;
   color: var(--ink-1);
-  border: var(--border-rule);
+  border: none;
   border-radius: var(--r-pill);
 
   cursor: pointer;
@@ -171,8 +172,10 @@
   pointer-events: none;
 }
 
-.zn-dialog__close:hover:not(:disabled) {
-  background: var(--surface-band);
+@media (hover: hover) and (pointer: fine) {
+  .zn-dialog__close:hover:not(:disabled) {
+    background: var(--surface-band);
+  }
 }
 
 .zn-dialog__close:active:not(:disabled) {
@@ -181,7 +184,6 @@
 
 .zn-dialog__close:disabled {
   color: var(--state-disabled-text);
-  border-color: var(--state-disabled-border);
   cursor: not-allowed;
   pointer-events: none;
 }
