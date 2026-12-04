@@ -20,6 +20,7 @@ export async function preloadRoute(pathname: string): Promise<void> {
     path.startsWith("/glossary") ||
     path.startsWith("/learn") ||
     path.startsWith("/collections") ||
+    path.startsWith("/compare/") ||
     path === "/plan/new/prebuilt" ||
     path.startsWith("/plan/prebuilt/") ||
     path === "/weeks/new/prebuilt" ||

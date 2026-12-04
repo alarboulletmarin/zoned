@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Comparison pages give dated, sourced criteria, add use cases, mark what could not be confirmed, and count Zoned's workouts and calculators from the data. (#289)
 - The zones guide answers what Zone 6 is in running, in a short summary and its own section, and its links keep the page language. (#289)
 - The app is built with Vite 8; the supported browsers are unchanged.
 
