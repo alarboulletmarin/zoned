@@ -242,7 +242,7 @@
 
   background: transparent;
   color: var(--ink-1);
-  border: var(--border-rule);
+  border: none;
   border-radius: var(--r-pill);
 
   cursor: pointer;
@@ -259,8 +259,10 @@
   pointer-events: none;
 }
 
-.zn-sheet__close:hover:not(:disabled) {
-  background: var(--surface-band);
+@media (hover: hover) and (pointer: fine) {
+  .zn-sheet__close:hover:not(:disabled) {
+    background: var(--surface-band);
+  }
 }
 
 .zn-sheet__close:active:not(:disabled) {
@@ -269,7 +271,6 @@
 
 .zn-sheet__close:disabled {
   color: var(--state-disabled-text);
-  border-color: var(--state-disabled-border);
   cursor: not-allowed;
   pointer-events: none;
 }

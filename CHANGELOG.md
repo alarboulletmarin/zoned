@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Month navigation on /today and the share dialog use the bare chevrons of the plan page instead of bordered circles; the share arrows sit beside the design name.
+- Month navigation on /today, the date picker and the share dialog use the bare chevrons of the plan page instead of bordered circles, and dialogs and sheets close with a bare cross; the share arrows sit beside the design name.
 - No ground rule is drawn under the figures any more: zone plate, empty states, loading screens, 404, guide headers and share cards.
 - The six zone figures are redrawn from the stride of the home page runners, and the plate keeps each one inside its column on every screen.
 - Language pickers use compact rows, browser preferences and a searchable full list above six languages.
