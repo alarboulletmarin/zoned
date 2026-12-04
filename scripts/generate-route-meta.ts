@@ -208,6 +208,11 @@ const getStaticRoutes = (glossaryTerms: number): RouteMeta[] => [
       "Zoned face aux applications d'entraînement payantes : prix, compte requis, données collectées, plans personnalisés, exports et ouverture du code.",
   },
   {
+    path: "/legal",
+    title: "Mentions légales et crédits",
+    description: "Hébergement de Zoned et conditions de réutilisation du code, des séances et des plans.",
+  },
+  {
     path: "/about",
     title: "À propos",
     description: `Pourquoi Zoned existe : ${stats.workouts} séances fondées sur la science, ${stats.plans} plans et ${stats.calculators} calculateurs, gratuits, open source, sans compte ni tracking, pour toujours.`,

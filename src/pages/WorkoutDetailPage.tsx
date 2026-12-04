@@ -1068,8 +1068,7 @@ function StrengthWorkoutDetail({
               jambes. À 260 px, la taille de ce bloc, le manque ne se voit pas.
               Voir docs/doodles.md.
 
-              Il se tient sur le filet qui ferme le héros, comme la foulée de la
-              séance de course : le sol EST la règle de la page. Il prend la
+              Il ferme le héros, sans ligne dessous. Il prend la
               largeur de sa colonne, et sa hauteur suit le viewBox, pas de
               hauteur fixée, elle mentirait sur un dessin en paysage. */}
           <IllustrationSlot

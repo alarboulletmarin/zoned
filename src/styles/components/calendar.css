@@ -151,7 +151,7 @@
   padding: 0;
 
   background: transparent;
-  border: var(--border-rule);
+  border: none;
   border-radius: var(--r-pill);
   color: var(--ink-1);
 
@@ -164,14 +164,16 @@
 }
 
 .zn-cal__nav-btn > svg {
-  inline-size: 15px;
-  block-size: 15px;
+  inline-size: 18px;
+  block-size: 18px;
   flex: none;
   pointer-events: none;
 }
 
-.zn-cal__nav-btn:hover:not([aria-disabled="true"]) {
-  background: var(--surface-band);
+@media (hover: hover) and (pointer: fine) {
+  .zn-cal__nav-btn:hover:not([aria-disabled="true"]) {
+    background: var(--surface-band);
+  }
 }
 
 .zn-cal__nav-btn:active:not([aria-disabled="true"]) {
@@ -181,9 +183,7 @@
 /* rdp keeps the button in the tab order and marks it aria-disabled rather than
    disabling it, so the dead state is painted off the aria attribute. */
 .zn-cal__nav-btn[aria-disabled="true"] {
-  background: var(--state-disabled-fill);
   color: var(--state-disabled-text);
-  border-color: var(--state-disabled-border);
   cursor: not-allowed;
 }
 

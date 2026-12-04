@@ -183,16 +183,15 @@ export class Figure {
   static LEAD_SOLE = [63, 65];
 }
 
-/** Assemble le SVG final. Aucun sol n'est dessiné : depuis le 6 septembre
-    2026 (docs/doodles.md, Le sol est la règle de la page), c'est une règle
-    droite de la page qui sert de sol, et le bas du cadre EST la ligne d'appui.
+/** Assemble le SVG final. Aucun sol n'est dessiné, ni ici ni dans la page
+    (docs/doodles.md, Plus aucune ligne), et le bas du cadre EST la semelle.
 
     Le cadre est serré sur le trait à 6 unités près, sur les nombres émis,
     points de contrôle compris, ce qui est le calcul des fichiers coupés par
     3ce7617, et son bas est posé 1,2 sous le point le plus bas du TRAIT RENDU
     (strokeBottom : les cubiques sont échantillonnées, pas leurs points de
     contrôle), demi-épaisseur comprise : la semelle est entière, et c'est elle
-    qui touche la règle de la page. Deux coupes précédentes ont raté ce point :
+    qui touche le bas du cadre. Deux coupes précédentes ont raté ce point :
     à 0,2 sous `groundY` l'arc de semelle était tronqué (le pied coupé),
     sur les points de contrôle le cadre descendait 3 à 5 unités sous la semelle
     et la figure flottait au-dessus du filet. Le cadre se calcule depuis les

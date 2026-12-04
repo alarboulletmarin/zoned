@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
+### Changed
+
+- Month navigation on /today, the date picker and the share dialog use the bare chevrons of the plan page instead of bordered circles, and dialogs and sheets close with a bare cross; the share arrows sit beside the design name.
+- No ground rule is drawn under the figures any more: zone plate, empty states, loading screens, 404, guide headers and share cards.
+- The six zone figures are redrawn from the stride of the home page runners, and the plate keeps each one inside its column on every screen.
+- Language pickers use compact rows, browser preferences and a searchable full list above six languages.
+- Desktop navigation restores Learn and adds the race-day simulator to My plan, respecting hidden modules.
+- The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.
+- Workout downloads use Zoned’s own FIT encoder.
+- Today: the What I follow sheet follows and unfollows with one toggle button, rows keep their place until it is reopened, and on desktop it opens as a side panel.
+- Today: the month view reads like the day strip, one box per day showing its status, weekly totals, and past sessions left open shown as to close.
+
+### Fixed
+
+- Share dialog: the Next arrow moves past the first design again, and both arrows are labelled in the page language.
+- Glossary and article cards no longer nest links in their description, and linked glossary terms and their previews keep the page language.
+- Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.
+- Today: complete the Italian labels in the daily view, What I follow sheet and Add to this day panel.
+- Today: hover styles only apply to a mouse pointer, so a tapped day, cell or button no longer stays grey on touch screens.
+- Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
+- Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.
+- Dialogs: closing the search palette or the full language list with a click outside gives focus back to the button that opened it.
+
 ## [1.4.1] - 2026-12-03
 
 ### Changed

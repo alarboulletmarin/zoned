@@ -221,76 +221,6 @@
   position: relative;
 }
 
-/* The two arrows. A pointer gets them; a thumb gets the swipe instead, which
-   is why they only appear at the width where the sheet becomes a panel. */
-.zn-share-dialog__arrow {
-  display: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-
-  inline-size: 40px;
-  block-size: 40px;
-  padding: 0;
-
-  background: var(--surface-card);
-  color: var(--ink-1);
-  border: var(--border-rule);
-  border-radius: var(--r-pill);
-  cursor: pointer;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-@media (min-width: 640px) {
-  .zn-share-dialog__arrow {
-    display: grid;
-    place-items: center;
-  }
-}
-
-.zn-share-dialog__arrow--prev {
-  inset-inline-start: var(--sp-6);
-}
-
-.zn-share-dialog__arrow--next {
-  inset-inline-end: var(--sp-6);
-}
-
-.zn-share-dialog__arrow > svg {
-  inline-size: var(--sp-10);
-  block-size: var(--sp-10);
-  flex: none;
-  pointer-events: none;
-}
-
-.zn-share-dialog__arrow:hover:not(:disabled) {
-  background: var(--surface-band);
-}
-
-.zn-share-dialog__arrow:active:not(:disabled) {
-  transform: translateY(calc(-50% + var(--press-shift)));
-}
-
-/* At either end of the 37 there is nowhere to go, and the button says so
-   with the disabled tokens rather than by fading out. */
-.zn-share-dialog__arrow:disabled {
-  background: var(--state-disabled-fill);
-  color: var(--state-disabled-text);
-  border-color: var(--state-disabled-border);
-  cursor: not-allowed;
-}
-
-@media (pointer: coarse) {
-  .zn-share-dialog__arrow {
-    min-inline-size: var(--hit-min);
-    min-block-size: var(--hit-min);
-  }
-}
-
 /* The scroll track. It scrolls inside itself, the page never moves
    sideways, and the side padding is what leaves a peek of the neighbours. */
 /* The side padding is exactly what centres the first and the last slide:
@@ -438,11 +368,34 @@
 
 .zn-share-dialog__caption {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-12) var(--sp-6);
+  text-align: center;
+}
+
+.zn-share-dialog__caption-text {
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--sp-1);
-  padding: var(--sp-4) var(--sp-12) var(--sp-6);
-  text-align: center;
+  min-inline-size: 12ch;
+}
+
+/* The two arrows, the bare chevron of the plan's week bar (`zn-iconbtn--flat`,
+   plan-page.css), on each side of the template's name. A pointer gets them;
+   a thumb gets the swipe instead, which is why they only appear at the width
+   where the sheet becomes a panel. At either end of the 37 the arrow stays,
+   dimmed, so the name does not jump sideways. */
+.zn-share-dialog__arrow {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .zn-share-dialog__arrow {
+    display: inline-grid;
+  }
 }
 
 .zn-share-dialog__caption-label {

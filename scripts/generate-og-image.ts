@@ -11,9 +11,9 @@
  * and the audience there is predominantly English-speaking. Headline numbers are
  * read from the live catalogue (scripts/site-stats.ts) so they can never drift.
  *
- * Composition (docs/doodles.md, le sol est la règle de la page): the
+ * Composition (docs/doodles.md, Plus aucune ligne): the
  * wordmark, one lede, three numbers with their labels, and the approved duo of
- * runners, all standing on the one rule. The duo is the drawing itself,
+ * runners, aligned on one bottom edge, with no rule drawn. The duo is the drawing itself,
  * src/assets/doodles/runners-duo.svg, injected untouched; the tokens are the
  * paper, ink and vermillon of src/styles/design/colors.css; the fonts are the
  * self-hosted woff2s of public/fonts, embedded so the headless page needs no
@@ -50,8 +50,6 @@ export type FormatConfig = {
   statGap: number;
   /** Rendered width of the duo; its height follows the viewBox. */
   duoW: number;
-  /** Thickness of the rule everything stands on. */
-  rule: number;
 };
 
 // The longest stats row (learn: "Practical guides") must fit beside the duo:
@@ -64,7 +62,7 @@ const OG: FormatConfig = {
   ledeFs: 30, ledeMax: 24,
   valueFs: 72, labelFs: 14, metaFs: 16,
   statGap: 40,
-  duoW: 500, rule: 2,
+  duoW: 500,
 };
 
 // Square: the copy column is only 440px wide next to the duo, so the numbers
@@ -77,7 +75,7 @@ const SQUARE: FormatConfig = {
   ledeFs: 34, ledeMax: 22,
   valueFs: 80, labelFs: 16, metaFs: 16,
   statGap: 44,
-  duoW: 440, rule: 2,
+  duoW: 440,
 };
 
 // --- Card copy -------------------------------------------------------------
@@ -91,8 +89,6 @@ export type Card = {
   lede: string;
   stats: [Stat, Stat, Stat];
 };
-
-const FOOTER = "open source &middot; MIT";
 
 export function buildCards(stats: ReturnType<typeof readSiteStats>): Card[] {
   const { workouts, plans, calculators } = stats;
@@ -193,7 +189,6 @@ export function buildHtml(
     META_FS: fmt.metaFs,
     STAT_GAP: fmt.statGap,
     DUO_W: fmt.duoW,
-    RULE: fmt.rule,
     LEDE: card.lede,
     S1_VALUE: card.stats[0].value,
     S1_LABEL: card.stats[0].label,
@@ -201,7 +196,7 @@ export function buildHtml(
     S2_LABEL: card.stats[1].label,
     S3_VALUE: card.stats[2].value,
     S3_LABEL: card.stats[2].label,
-    FOOTER,
+    FOOTER: variant === "workout" ? "Workout under CC BY 4.0" : "Code MIT, content CC BY 4.0",
     DUO: readFileSync(DUO_PATH, "utf-8"),
   };
 

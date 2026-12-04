@@ -430,17 +430,11 @@
 
 /* ── 404 ──────────────────────────────────────────────────────────────── */
 
-/* The ground stops here. The rule starts at the left edge of the screen and
-   ends around 60% of its width; a figure walks towards the void at its end,
-   and the code is a mono dimension printed where the ground ran out. Then the
-   title, the sentence and the button, left-aligned like the rest of the
-   column: the screen reads as one sentence from top to bottom. No alert, no
-   glyph, the drawing is the sentence.
-
-   The only surface of this family that bleeds out of the column: the rule has
-   to start at the screen edge for its end to read as an end. The bleed is to
-   the left only (calc(50% - 50vw) from a centred column), which never
-   creates horizontal scroll. */
+/* A figure walks towards the status code, a mono dimension; then the title,
+   the sentence and the button, left-aligned like the rest of the column: the
+   screen reads as one sentence from top to bottom. No alert, no glyph, the
+   drawing is the sentence. No rule under it, so nothing bleeds out of the
+   column (docs/doodles.md, Plus aucune ligne). */
 .zn-void {
   display: flex;
   flex-direction: column;
@@ -452,24 +446,7 @@
 .zn-void__scene {
   display: flex;
   align-items: flex-end;
-  align-self: stretch;
-  margin-inline-start: calc(50% - 50vw);
   margin-block-end: var(--sp-6);
-}
-
-/* The ground: 60% of the screen, the rule as its bottom border, the figure
-   set at its end. The bottom of the SVG frame is the ground line
-   (docs/doodles.md, "Le sol est la règle de la page"): the frame comes down
-   by the rule's rendered thickness and paints above it, so the vermillon
-   sole touches it. */
-.zn-void__ground {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  flex: none;
-  inline-size: 60vw;
-  padding-inline-end: var(--sp-4);
-  border-block-end: var(--border-rule);
 }
 
 /* Flipped in CSS to walk to the right, towards the void: a scene direction,
@@ -483,19 +460,15 @@
   flex: none;
   color: var(--text-body);
   transform: scaleX(-1);
-  position: relative;
-  z-index: 1;
-  margin-block-end: calc(-1 * var(--rule-bite));
 }
 
-/* The code, as a datum: mono, bold, in faint ink, its baseline resting on the
-   rule. At line-height 1 the JetBrains Mono box extends 0.14em below the
+/* The code, as a datum: mono, bold, in faint ink, its baseline level with the
+   sole. At line-height 1 the JetBrains Mono box extends 0.14em below the
    baseline (0.30em descent minus a negative half-leading of 0.16em); the
-   negative margin gives that descent back, and the rule's rendered thickness
-   (--rule-bite) lifts the digits just above the line. */
+   negative margin gives that descent back. */
 .zn-void__code {
   margin-inline-start: var(--sp-7);
-  margin-block-end: calc(-0.14em + var(--rule-bite));
+  margin-block-end: -0.14em;
   font-family: var(--font-mono);
   font-size: var(--fs-h1);
   font-weight: var(--fw-bold);

@@ -8,11 +8,14 @@ import { findContentMatches, type MatchableContent } from "@/lib/content-matcher
 import { ContentPreview } from "@/components/domain/ContentPreview";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { localePath } from "@/i18n/languages";
+import { useLanguage } from "@/lib/i18n-utils";
 
 // ---------------------------------------------------------------------------
 // Props
 // ---------------------------------------------------------------------------
 
+/** Not for inside a link or a button: it renders links of its own. */
 interface GlossaryLinkedTextProps {
   text: string;
   className?: string;
@@ -50,6 +53,7 @@ function ContentLink({
 }) {
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
+  const lang = useLanguage();
   const openTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -72,7 +76,7 @@ function ContentLink({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <a
-          href={getLinkHref(content)}
+          href={localePath(getLinkHref(content), lang)}
           className="zn-glink"
           data-kind={content.type}
           // Desktop: hover to open

@@ -211,6 +211,8 @@
         "format": "Il ritmo in grande, poi le sedute · 1080 × 1920"
       }
     },
+    "previous": "Modello precedente",
+    "next": "Modello successivo",
     "toast": {
       "shared": "Condiviso tramite menu del dispositivo",
       "downloaded": "Immagine salvata",
@@ -526,6 +528,8 @@
     "myNumbers": "I miei numeri"
   },
   "topnav": {
+    "learnRead": "Leggere",
+    "learnMethod": "Il metodo",
     "account": "Account",
     "libraryAll": "Tutte le sedute",
     "libraryAllDesc": "Corsa, ciclismo, nuoto, potenziamento",
@@ -624,12 +628,15 @@
     "change": "{{code}}, cambia lingua",
     "fr": "Français",
     "en": "English",
+    "browser": "Il tuo browser",
+    "all": "Tutte le lingue",
+    "search": "Cerca una lingua",
+    "noResults": "Nessuna lingua trovata",
     "title": "Lingua",
     "source": "Lingua d'origine",
     "complete": "Tutto Zoned",
     "partial": "Il resto viene mostrato in inglese",
     "help": "Aiuta a tradurre Zoned",
-    "remaining": "Resta da tradurre {{n}}",
     "it": "Italiano"
   },
   "zonePersonalization": {
@@ -1118,7 +1125,7 @@
     "tableItem": "Voce",
     "tableValue": "Valore",
     "rowVersion": "Versione",
-    "rowLicence": "Licenza",
+    "rowLicence": "Licenza del codice",
     "rowWorkouts": "Sedute in catalogo",
     "rowOffline": "Offline",
     "offlineInstalled": "installata",
@@ -1270,7 +1277,7 @@
     "placeholder": "La tua traduzione",
     "hint": "Traduci dal francese se puoi: l'inglese è già una traduzione.",
     "hintList": "Un elemento per riga. Traduci dal francese se puoi: l'inglese è già una traduzione.",
-    "legal": "Si apre una issue GitHub, precompilata con l'identificativo, il campo e il tuo testo. Serve un account GitHub, nessun account Zoned. Licenza MIT, nessun CLA.",
+    "legal": "Si apre una issue GitHub, precompilata con l'identificativo, il campo e il tuo testo. Serve un account GitHub, nessun account Zoned. Mantieni il tuo diritto d’autore. La traduzione segue la licenza del testo originale, CC BY 4.0 per allenamenti e piani. Nessun CLA da firmare.",
     "send": "Apri la issue su GitHub",
     "next": "Passaggio successivo",
     "thanks": "Grazie, la issue è pronta su GitHub.",

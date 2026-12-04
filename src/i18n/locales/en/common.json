@@ -211,6 +211,8 @@
         "format": "The rhythm large, then the sessions · 1080 × 1920"
       }
     },
+    "previous": "Previous design",
+    "next": "Next design",
     "toast": {
       "shared": "Shared via device menu",
       "downloaded": "Image saved",
@@ -526,6 +528,8 @@
     "myNumbers": "My numbers"
   },
   "topnav": {
+    "learnRead": "Read",
+    "learnMethod": "The method",
     "account": "Account",
     "libraryAll": "All sessions",
     "libraryAllDesc": "Running, cycling, swimming, strength",
@@ -624,12 +628,15 @@
     "change": "{{code}}, change language",
     "fr": "Français",
     "en": "English",
+    "browser": "Your browser",
+    "all": "All languages",
+    "search": "Search for a language",
+    "noResults": "No languages found",
     "title": "Language",
     "source": "Original language",
     "complete": "All of Zoned",
     "partial": "The rest shows in English",
-    "help": "Help translate Zoned",
-    "remaining": "{{n}} still to translate"
+    "help": "Help translate Zoned"
   },
   "zonePersonalization": {
     "noVma": "I don't know my VMA"
@@ -1117,7 +1124,7 @@
     "tableItem": "Item",
     "tableValue": "Value",
     "rowVersion": "Version",
-    "rowLicence": "Licence",
+    "rowLicence": "Code licence",
     "rowWorkouts": "Workouts in the catalogue",
     "rowOffline": "Offline",
     "offlineInstalled": "installed",
@@ -1269,7 +1276,7 @@
     "placeholder": "Your translation",
     "hint": "Translate from the French if you can: the English is already a translation.",
     "hintList": "One item per line. Translate from the French if you can: the English is already a translation.",
-    "legal": "A GitHub issue opens, prefilled with the id, the field and your text. You need a GitHub account, not a Zoned account. MIT license, no CLA.",
+    "legal": "A GitHub issue opens, prefilled with the id, the field and your text. You need a GitHub account, not a Zoned account. You keep your copyright. Translations use the licence of the original text, CC BY 4.0 for workouts and plans. No CLA is required.",
     "send": "Open the issue on GitHub",
     "next": "Next passage",
     "thanks": "Thank you, the issue is ready on GitHub.",

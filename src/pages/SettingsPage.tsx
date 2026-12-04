@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { Code, FileText, Send, Trash2 } from "@/components/icons";
+import { ChevronDown, Code, FileText, Send, Trash2 } from "@/components/icons";
 import { SEOHead } from "@/components/seo";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -46,8 +46,10 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { usePlans } from "@/hooks/usePlans";
 import { useSettings } from "@/hooks/useSettings";
 import { useTheme } from "@/hooks/useTheme";
-import { changeLanguage, supportedLanguages } from "@/i18n";
-import { COVERAGE_AREAS, formatCoverage, isSupported, languageCoverage } from "@/i18n/languages";
+import { changeLanguage } from "@/i18n";
+import { COVERAGE_AREAS, LANGUAGES, LANGUAGE_CODES, formatCoverage, isSupported, languageCoverage } from "@/i18n/languages";
+import { needsLanguageList } from "@/i18n/language-picker";
+import { LanguageList } from "@/components/layout/LanguageList";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
@@ -106,9 +108,11 @@ export function SettingsPage() {
     pickLang(PRACTICE_META[practice], "label");
 
   const language = useLanguage();
+  const [languageListOpen, setLanguageListOpen] = useState(false);
+  const hasLanguageList = needsLanguageList();
   // Coverage only means something next to a partial language: with French and
   // English alone, both complete, the section stays as it always was.
-  const showCoverage = supportedLanguages.length > 2;
+  const showCoverage = LANGUAGE_CODES.length > 2;
   const activeCoverage = languageCoverage(language);
 
   // What the app actually occupies in this browser, read from the same keys
@@ -264,13 +268,18 @@ export function SettingsPage() {
                   className="zn-stack"
                   style={{ "--gap": "var(--sp-4)" } as CSSProperties}
                 >
-                  <label className="zn-label" htmlFor="settings-language">
+                  <label className="zn-label" id="settings-language-label" htmlFor="settings-language">
                     {t("settingsPage.language")}
                   </label>
                   <p className="zn-caption zn-muted" id="settings-language-hint">
                     {t(showCoverage ? "settingsPage.languageCoverageHint" : "settingsPage.languageHint")}
                   </p>
-                  <Select
+                  {hasLanguageList ? (
+                    <Button id="settings-language" variant="outline" className="zn-set__control zn-set__language" aria-labelledby="settings-language-label settings-language-value" aria-describedby="settings-language-hint" aria-haspopup="dialog" onClick={() => setLanguageListOpen(true)}>
+                      <bdi id="settings-language-value" lang={language}>{LANGUAGES[language].label}</bdi>
+                      <ChevronDown aria-hidden />
+                    </Button>
+                  ) : <Select
                     value={language}
                     onValueChange={(value) => {
                       if (isSupported(value)) void changeLanguage(value);
@@ -284,7 +293,8 @@ export function SettingsPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {supportedLanguages.map(({ code, label }) => {
+                      {LANGUAGE_CODES.map((code) => {
+                        const label = LANGUAGES[code].label;
                         const coverage = showCoverage ? languageCoverage(code)?.overall : undefined;
                         return (
                           <SelectItem key={code} value={code}>
@@ -301,7 +311,10 @@ export function SettingsPage() {
                         );
                       })}
                     </SelectContent>
-                  </Select>
+                  </Select>}
+                  {languageListOpen && <LanguageList current={language} onChoose={(code) => {
+                    if (isSupported(code)) void changeLanguage(code);
+                  }} onClose={() => setLanguageListOpen(false)} />}
                   {showCoverage && activeCoverage && activeCoverage.overall < 100 && (
                     <div className="zn-set__coverage">
                       <p className="zn-caption zn-muted">

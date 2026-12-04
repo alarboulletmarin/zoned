@@ -134,7 +134,10 @@ export function ShareSheet<P extends object>({
   }, [selected, transparent]);
 
   // When the dialog re-opens, snap the carousel back to the selected slide
-  // (otherwise it stays at scrollLeft: 0).
+  // (otherwise it stays at scrollLeft: 0). Only then: keyed on the selection
+  // too, it fought every smooth scroll. The scroll tracker below reselects the
+  // slide still centred on the first frame, this effect jumped the track back
+  // to it, and the Next arrow never got past the first template.
   useLayoutEffect(() => {
     if (!open) return;
     const el = slideRefs.current.get(selected.id);
@@ -142,7 +145,8 @@ export function ShareSheet<P extends object>({
       // `auto` (not smooth) so the first paint already shows the right slide.
       el.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
     }
-  }, [open, selected.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Track which slide is centered by computing the slide closest to the
   // track centre on every scroll. More precise than IntersectionObserver
@@ -394,26 +398,6 @@ export function ShareSheet<P extends object>({
       {/* Carousel */}
       <div className="zn-share-dialog__body">
         <div className="zn-share-dialog__carousel">
-          {/* Desktop chevrons, hidden on touch / mobile */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            disabled={selectedIndex === 0}
-            aria-label="Previous"
-            className="zn-share-dialog__arrow zn-share-dialog__arrow--prev"
-          >
-            <ChevronLeft />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={selectedIndex === templates.length - 1}
-            aria-label="Next"
-            className="zn-share-dialog__arrow zn-share-dialog__arrow--next"
-          >
-            <ChevronRight />
-          </button>
-
           {/* Scroll track */}
           <div ref={trackRef} className="zn-share-dialog__track">
             {templates.map((tpl) => (
@@ -436,14 +420,35 @@ export function ShareSheet<P extends object>({
           </div>
         </div>
 
-        {/* Caption, label, format, counter */}
+        {/* Caption: label and counter, between the two chevrons of a pointer
+            (a thumb swipes the track instead) */}
         <div className="zn-share-dialog__caption">
-          <p className="zn-share-dialog__caption-label">
-            {t(`share.template.${selected.labelKey}.label`)}
-          </p>
-          <p className="zn-kicker zn-kicker--inline zn-share-dialog__counter">
-            {selectedIndex + 1} / {templates.length}
-          </p>
+          <button
+            type="button"
+            onClick={handlePrev}
+            disabled={selectedIndex === 0}
+            aria-label={t("share.previous")}
+            className="zn-iconbtn zn-iconbtn--flat zn-share-dialog__arrow"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <div className="zn-share-dialog__caption-text">
+            <p className="zn-share-dialog__caption-label">
+              {t(`share.template.${selected.labelKey}.label`)}
+            </p>
+            <p className="zn-kicker zn-kicker--inline zn-share-dialog__counter">
+              {selectedIndex + 1} / {templates.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={selectedIndex === templates.length - 1}
+            aria-label={t("share.next")}
+            className="zn-iconbtn zn-iconbtn--flat zn-share-dialog__arrow"
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
 
         {/* Transparent toggle, only when supported */}

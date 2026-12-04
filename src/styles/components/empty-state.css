@@ -1,13 +1,9 @@
 /* EmptyState, the starting line.
 
    No dashed card any more: that outline is the texture of the hole reserved
-   for a drawing, and an empty shelf is not a hole. In its place, a straight
-   rule running the full width of the container, and the figure standing on
-   it, on the left. The bottom of the SVG frame is the ground line
-   (docs/doodles.md, "Le sol est la règle de la page"): the scene is a flex box
-   aligned at the end whose bottom border is the rule, and the drawing
-   overflows by the rendered thickness of that border so the vermillon sole
-   touches it. Computed, never by eye.
+   for a drawing, and an empty shelf is not a hole. No rule under the figure
+   either (docs/doodles.md, Plus aucune ligne): its vermillon sole says the
+   contact on its own.
 
    Everything is left-aligned. Nothing in the centre, nothing under the MENU
    pill. */
@@ -19,12 +15,10 @@
   text-align: start;
 }
 
-/* The scene: the figure, and the rule that is its ground. */
+/* The scene: the figure, aligned on its sole. */
 .zn-empty__scene {
   display: flex;
   align-items: flex-end;
-  align-self: stretch;
-  border-block-end: var(--border-rule);
 }
 
 /* The size is the drawing's own, now a portrait frame cut at the sole: 144px
@@ -42,17 +36,9 @@
   max-inline-size: 100%;
   flex: none;
   color: var(--text-body);
-
-  /* The sole on the rule: the frame comes down by the rule's rendered
-     thickness (--rule-bite, borders.css) and paints above it, the vermillon
-     of the contact sits on the ink. */
-  position: relative;
-  z-index: 1;
-  margin-block-end: calc(-1 * var(--rule-bite));
 }
 
-/* The fallback without a drawing: 52px circle around a 22px glyph, standing
-   on the rule. */
+/* The fallback without a drawing: 52px circle around a 22px glyph. */
 .zn-empty__icon {
   display: grid;
   place-items: center;
@@ -69,7 +55,7 @@
   block-size: 22px;
 }
 
-/* Under the rule: title, cause, action. */
+/* Under the figure: title, cause, action. */
 .zn-empty__body {
   display: flex;
   flex-direction: column;
@@ -107,10 +93,8 @@
 }
 
 /* ── wide screen ──────────────────────────────────────────────────────────
-   The figure on the left, the words to its right, and the button resting on
-   the same rule. Each of the two boxes carries its own bottom border and they
-   are aligned at the end with no gap between them, so the two rules read as
-   one. 768 is the tablet breakpoint the rest of the app switches at. */
+   The figure on the left, the words to its right, the button's base level with
+   the sole. 768 is the tablet breakpoint the rest of the app switches at. */
 @media (min-width: 768px) {
   .zn-empty {
     flex-direction: row;
@@ -131,21 +115,11 @@
     flex: 1 1 0;
     padding-block-start: 0;
     padding-inline-start: var(--sp-12);
-    border-block-end: var(--border-rule);
   }
 
-  /* The button's base on the rule, like the sole: same overflow, same paint
-     order over the line. */
-  .zn-empty__action {
-    position: relative;
-    z-index: 1;
-    margin-block-end: calc(-1 * var(--rule-bite));
-  }
-
-  /* Sa propre ligne, sous le filet. `flex-basis: 100%` ne suffisait pas : le
+  /* Sa propre ligne, sous la rangée. `flex-basis: 100%` ne suffisait pas : le
      plafond de 44ch de la règle de base le ramenait à 44ch, assez étroit pour
-     tenir sur la rangée du bouton, et le texte flottait à droite en raccourcissant
-     le filet. La mesure passe en marge intérieure, relative à la largeur du
+     tenir sur la rangée du bouton, et le texte flottait à droite. La mesure passe en marge intérieure, relative à la largeur du
      conteneur, et non en plafond. */
   .zn-empty__hint {
     flex-basis: 100%;

@@ -3,6 +3,118 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.5.0",
+    date: "2026-12-04",
+    changes: {
+      changed: [
+        {
+          text: "La navigation par mois sur Aujourd'hui, le sélecteur de date et la fenêtre de partage utilisent les chevrons nus de la page du plan au lieu de cercles bordés, et fenêtres et panneaux se ferment par une croix nue ; les flèches de partage sont à côté du nom du modèle.",
+          textEn: "Month navigation on /today, the date picker and the share dialog use the bare chevrons of the plan page instead of bordered circles, and dialogs and sheets close with a bare cross; the share arrows sit beside the design name.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Plus aucun trait de sol sous les illustrations : planche des zones, états vides, écrans de chargement, 404, en-têtes des guides et cartes de partage.",
+          textEn: "No ground rule is drawn under the figures any more: zone plate, empty states, loading screens, 404, guide headers and share cards.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Les six figures des zones sont redessinées à partir de la foulée des coureurs de l'accueil, et la planche garde chacune dans sa colonne sur tous les écrans.",
+          textEn: "The six zone figures are redrawn from the stride of the home page runners, and the plate keeps each one inside its column on every screen.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Les sélecteurs de langue utilisent des lignes compactes, les préférences du navigateur et, au-delà de six langues, une liste complète avec recherche.",
+          textEn: "Language pickers use compact rows, browser preferences and a searchable full list above six languages.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "La navigation sur ordinateur retrouve Apprendre et ajoute le simulateur de course à Mon plan, en respectant les modules masqués.",
+          textEn: "Desktop navigation restores Learn and adds the race-day simulator to My plan, respecting hidden modules.",
+          category: "Navigation",
+          categoryEn: "Navigation",
+        },
+        {
+          text: "Le pied de page renvoie aux informations d'hébergement, aux crédits et aux conditions de réutilisation du code, des séances et des plans. Les mentions des tiers sont livrées avec l'application.",
+          textEn: "The footer links to hosting details, credits and reuse terms for the code, workouts and plans. Third-party notices ship with the application.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+        {
+          text: "Le téléchargement des séances utilise l'encodeur FIT propre à Zoned.",
+          textEn: "Workout downloads use Zoned's own FIT encoder.",
+          category: "Export",
+          categoryEn: "Export",
+        },
+        {
+          text: "Aujourd'hui : la feuille Ce que je suis suit et arrête de suivre d'un seul bouton, les lignes gardent leur place jusqu'à sa réouverture, et sur ordinateur elle s'ouvre en panneau latéral.",
+          textEn: "Today: the What I follow sheet follows and unfollows with one toggle button, rows keep their place until it is reopened, and on desktop it opens as a side panel.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : la vue du mois se lit comme le bandeau des jours, une case par jour avec son état, les totaux de la semaine, et les séances passées restées ouvertes sont signalées à clore.",
+          textEn: "Today: the month view reads like the day strip, one box per day showing its status, weekly totals, and past sessions left open shown as to close.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+      fixed: [
+        {
+          text: "Partage : la flèche Suivant dépasse de nouveau le premier modèle, et les deux flèches sont nommées dans la langue de la page.",
+          textEn: "Share dialog: the Next arrow moves past the first design again, and both arrows are labelled in the page language.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Les cartes du glossaire et des articles n'imbriquent plus de liens dans leur description, et les termes du glossaire liés et leurs aperçus gardent la langue de la page.",
+          textEn: "Glossary and article cards no longer nest links in their description, and linked glossary terms and their previews keep the page language.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Aujourd'hui : arrêter de suivre un plan en cours ne fait plus suivre les semaines non placées ; les plans terminés ou à venir laissent toujours suivre les semaines implicitement.",
+          textEn: "Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Aujourd'hui : les libellés italiens de la vue du jour, de la feuille Ce que je suis et du panneau Ajouter à ce jour sont complets.",
+          textEn: "Today: complete the Italian labels in the daily view, What I follow sheet and Add to this day panel.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : les effets de survol ne s'appliquent qu'à une souris, si bien qu'un jour, une case ou un bouton touché ne reste plus gris sur écran tactile.",
+          textEn: "Today: hover styles only apply to a mouse pointer, so a tapped day, cell or button no longer stays grey on touch screens.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Aujourd'hui : choisir un jour ou une séance répond dès le clic, la sélection glisse jusqu'à lui et seul le contenu du jour bouge, sans figer la page.",
+          textEn: "Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Contribuer : les deux modes sont alignés sur une colonne, la couverture des langues est compacte et un seul tableau sélectionnable présente les zones à traduire.",
+          textEn: "Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Fenêtres : fermer la palette de recherche ou la liste complète des langues d'un clic à l'extérieur rend le focus au bouton qui l'avait ouverte.",
+          textEn: "Dialogs: closing the search palette or the full language list with a click outside gives focus back to the button that opened it.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+    },
+  },
+  {
     version: "1.4.1",
     date: "2026-12-03",
     changes: {

@@ -211,6 +211,8 @@
         "format": "Le rythme en grand, puis les séances · 1080 × 1920"
       }
     },
+    "previous": "Modèle précédent",
+    "next": "Modèle suivant",
     "toast": {
       "shared": "Partagé via le menu de l'appareil",
       "downloaded": "Image enregistrée",
@@ -526,6 +528,8 @@
     "myNumbers": "Mes chiffres"
   },
   "topnav": {
+    "learnRead": "Lire",
+    "learnMethod": "La méthode",
     "account": "Compte",
     "libraryAll": "Toutes les séances",
     "libraryAllDesc": "Course, vélo, natation, renforcement",
@@ -624,12 +628,15 @@
     "change": "{{code}}, changer de langue",
     "fr": "Français",
     "en": "English",
+    "browser": "Ton navigateur",
+    "all": "Toutes les langues",
+    "search": "Chercher une langue",
+    "noResults": "Aucune langue trouvée",
     "title": "Langue",
     "source": "Langue d'origine",
     "complete": "Tout Zoned",
     "partial": "Le reste s'affiche en anglais",
-    "help": "Aider à traduire Zoned",
-    "remaining": "Il reste {{n}} à traduire"
+    "help": "Aider à traduire Zoned"
   },
   "zonePersonalization": {
     "noVma": "Je ne connais pas ma VMA"
@@ -1117,7 +1124,7 @@
     "tableItem": "Élément",
     "tableValue": "Valeur",
     "rowVersion": "Version",
-    "rowLicence": "Licence",
+    "rowLicence": "Licence du code",
     "rowWorkouts": "Séances au catalogue",
     "rowOffline": "Hors connexion",
     "offlineInstalled": "installée",
@@ -1269,7 +1276,7 @@
     "placeholder": "Ta traduction",
     "hint": "Traduis depuis le français si tu peux : l'anglais est déjà une traduction.",
     "hintList": "Un élément par ligne. Traduis depuis le français si tu peux : l'anglais est déjà une traduction.",
-    "legal": "Une issue GitHub s'ouvre, préremplie avec l'identifiant, le champ et ton texte. Il faut un compte GitHub, pas de compte Zoned. Licence MIT, aucun CLA.",
+    "legal": "Une issue GitHub s'ouvre, préremplie avec l'identifiant, le champ et ton texte. Il faut un compte GitHub, pas de compte Zoned. Tu conserves ton droit d’auteur. La traduction reprend la licence du texte d’origine, CC BY 4.0 pour les séances et les plans. Aucun CLA à signer.",
     "send": "Ouvrir l'issue sur GitHub",
     "next": "Passage suivant",
     "thanks": "Merci, l'issue est prête sur GitHub.",

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ExternalLink } from "@/components/icons";
@@ -27,7 +27,9 @@ export function TranslationHelp() {
   const partial = optional.filter(({ coverage }) => missingAreas(coverage).length);
   // The batch link points at the reader's language when it is partial, else the first partial one,
   // and at its first area with something missing.
-  const batch = partial.find(({ code }) => code === lang) ?? partial[0];
+  const [selection, setSelection] = useState<{ code: string; language: string }>();
+  const batch = partial.find(({ code }) => selection?.language === lang && code === selection.code)
+    ?? partial.find(({ code }) => code === lang) ?? partial[0];
   const batchArea = batch && missingAreas(batch.coverage)[0];
   const proposeUrl = buildGithubIssueUrl("new_language", "[i18n] New language: ", "");
   const thanks = optional.filter(({ code }) => REGISTRY[code]?.translators?.length);
@@ -42,32 +44,43 @@ export function TranslationHelp() {
             const overall = coverage?.overall ?? 0;
             return (
               <li key={code} className="zn-contrib-tr__lang">
-                <span className="zn-contrib-tr__name" lang={code}>{label}</span>
-                <span className="zn-contrib-tr__pct">{formatCoverage(overall, lang)}</span>
-                <span className="zn-contrib-tr__caption">
-                  {t(code === DEFAULT_LANGUAGE ? "common:language.source" : overall >= 100 ? "common:language.complete" : "common:language.partial")}
+                <span className="zn-contrib-tr__identity">
+                  <span className="zn-contrib-tr__name" lang={code}>{label}</span>
+                  <span className="zn-contrib-tr__caption">
+                    {t(code === DEFAULT_LANGUAGE ? "common:language.source" : overall >= 100 ? "common:language.complete" : "common:language.partial")}
+                  </span>
                 </span>
                 <span className="zn-contrib-tr__bar" aria-hidden style={{ "--coverage": `${overall}%` } as CSSProperties} />
+                <span className="zn-contrib-tr__pct">{formatCoverage(overall, lang)}</span>
               </li>
             );
           })}
         </ul>
       </section>
 
-      {partial.map(({ code, label, coverage }) => coverage && (
-        <section key={code} className="zn-contrib-tr__block" aria-labelledby={`tr-areas-${code}`}>
-          <h2 id={`tr-areas-${code}`} className="zn-title" data-level="3">
-            {t("translation.areasTitle", { language: label })}
+      {batch?.coverage && (
+        <section className="zn-contrib-tr__block" aria-labelledby="tr-areas">
+          <h2 id="tr-areas" className="zn-title" data-level="3">
+            {t("translation.areasTitle", { language: batch.label })}
           </h2>
+          {partial.length > 1 && (
+            <div className="zn-contrib-field">
+              <label className="zn-contrib-field__label" htmlFor="tr-language">{t("translation.areaLanguage")}</label>
+              <select id="tr-language" className="zn-contrib-input" value={batch.code}
+                onChange={(event) => setSelection({ code: event.target.value, language: lang })}>
+                {partial.map(({ code, label }) => <option key={code} value={code} lang={code}>{label}</option>)}
+              </select>
+            </div>
+          )}
           <ul className="zn-contrib-tr__areas">
             {COVERAGE_AREAS.map((area) => (
               <li key={area} className="zn-contrib-tr__area">
                 <span>{t(`common:settingsPage.languageAreas.${area}`)}</span>
-                <span className="zn-contrib-tr__pct">{formatCoverage(coverage[area], lang)}</span>
-                {coverage[area] >= 100 ? (
+                <span className="zn-contrib-tr__pct">{formatCoverage(batch.coverage![area], lang)}</span>
+                {batch.coverage![area] >= 100 ? (
                   <span className="zn-caption zn-muted">{t("translation.complete")}</span>
                 ) : (
-                  <a className="zn-contrib-tr__link" href={`/i18n/missing/${code}/${area}.json`} download>
+                  <a className="zn-contrib-tr__link" href={`/i18n/missing/${batch.code}/${area}.json`} download>
                     {t("translation.missing")}
                   </a>
                 )}
@@ -75,11 +88,48 @@ export function TranslationHelp() {
             ))}
           </ul>
         </section>
-      ))}
+      )}
+
+      <section className="zn-contrib-tr__block" aria-labelledby="tr-ways">
+        <h2 id="tr-ways" className="zn-title" data-level="3">{t("translation.waysTitle")}</h2>
+        <ol className="zn-contrib-tr__ways">
+          <li className="zn-contrib-tr__way">
+            <span className="zn-mono zn-faint">01</span>
+            <span className="zn-label">{t("translation.ways.passage.title")}</span>
+            <span className="zn-caption zn-muted">{t("translation.ways.passage.text")}</span>
+            <Button asChild variant="link" size="sm">
+              <Link to="/library">{t("translation.ways.passage.link")}<ArrowRight size={14} /></Link>
+            </Button>
+          </li>
+          <li className="zn-contrib-tr__way">
+            <span className="zn-mono zn-faint">02</span>
+            <span className="zn-label">{t("translation.ways.batch.title")}</span>
+            <span className="zn-caption zn-muted">
+              {t("translation.ways.batch.text")}{" "}
+              <a className="zn-contrib-tr__link" href={PULL_URL} target="_blank" rel="noopener noreferrer">{t("translation.ways.batch.pull")}</a>
+            </span>
+            {batch && (
+              <Button asChild variant="link" size="sm">
+                <a href={`/i18n/missing/${batch.code}/${batchArea}.json`} download>{t("translation.ways.batch.link", { language: batch.label })}</a>
+              </Button>
+            )}
+          </li>
+          <li className="zn-contrib-tr__way">
+            <span className="zn-mono zn-faint">03</span>
+            <span className="zn-label">{t("translation.ways.review.title")}</span>
+            <span className="zn-caption zn-muted">{t("translation.ways.review.text")}</span>
+            <Button asChild variant="link" size="sm">
+              <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">{t("translation.ways.review.link")}<ExternalLink size={14} /></a>
+            </Button>
+          </li>
+        </ol>
+      </section>
 
       <section className="zn-contrib-tr__block zn-contrib-tr__propose" aria-labelledby="tr-propose">
-        <h2 id="tr-propose" className="zn-title" data-level="4">{t("translation.proposeTitle")}</h2>
-        <p className="zn-caption zn-muted">{t("translation.proposeText")}</p>
+        <div className="zn-contrib-tr__propose-copy">
+          <h2 id="tr-propose" className="zn-title" data-level="4">{t("translation.proposeTitle")}</h2>
+          <p className="zn-caption zn-muted">{t("translation.proposeText")}</p>
+        </div>
         {proposeUrl && (
           <Button asChild variant="outline" size="sm">
             <a href={proposeUrl} target="_blank" rel="noopener noreferrer">
@@ -96,41 +146,6 @@ export function TranslationHelp() {
             <li key={rule} className="zn-body zn-body--sm">{t(`translation.rules.${rule}`)}</li>
           ))}
         </ul>
-      </section>
-
-      <section className="zn-contrib-tr__block" aria-labelledby="tr-ways">
-        <h2 id="tr-ways" className="zn-title" data-level="3">{t("translation.waysTitle")}</h2>
-        <ol className="zn-contrib-tr__ways">
-          <li className="zn-contrib-tr__way">
-            <span className="zn-mono zn-faint">01</span>
-            <span className="zn-label">{t("translation.ways.passage.title")}</span>
-            <span className="zn-caption zn-muted">{t("translation.ways.passage.text")}</span>
-            <Button asChild variant="link" size="sm">
-              <Link to="/library">{t("translation.ways.passage.link")}<ArrowRight size={14} /></Link>
-            </Button>
-          </li>
-          <li className="zn-contrib-tr__way">
-            <span className="zn-mono zn-faint">02</span>
-            <span className="zn-label">{t("translation.ways.batch.title")}</span>
-            <span className="zn-caption zn-muted">{t("translation.ways.batch.text")}</span>
-            {batch && (
-              <Button asChild variant="link" size="sm">
-                <a href={`/i18n/missing/${batch.code}/${batchArea}.json`} download>{t("translation.ways.batch.link", { language: batch.label })}</a>
-              </Button>
-            )}
-            <Button asChild variant="link" size="sm">
-              <a href={PULL_URL} target="_blank" rel="noopener noreferrer">{t("translation.ways.batch.pull")}<ExternalLink size={14} /></a>
-            </Button>
-          </li>
-          <li className="zn-contrib-tr__way">
-            <span className="zn-mono zn-faint">03</span>
-            <span className="zn-label">{t("translation.ways.review.title")}</span>
-            <span className="zn-caption zn-muted">{t("translation.ways.review.text")}</span>
-            <Button asChild variant="link" size="sm">
-              <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">{t("translation.ways.review.link")}<ExternalLink size={14} /></a>
-            </Button>
-          </li>
-        </ol>
       </section>
 
       {optional.filter(({ code }) => REGISTRY[code]?.review?.length).map(({ code, label }) => (
@@ -153,7 +168,7 @@ export function TranslationHelp() {
           <ul className="zn-contrib-tr__thanks">
             {thanks.map(({ code, label }) => (
               <li key={code} className="zn-body zn-body--sm">
-                <span lang={code}>{label}</span>{" · "}
+                <span lang={code}>{label}</span>{t("translation.thanksBy")}
                 {REGISTRY[code]!.translators!.map((login, index) => (
                   <span key={login}>
                     {index > 0 && ", "}

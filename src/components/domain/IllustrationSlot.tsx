@@ -16,14 +16,6 @@
  * the bottom of the box IS the line the figure stands on. A height in px would
  * letterbox the drawing and float the sole somewhere inside the box.
  *
- * `ground="rule"` stands the slot on its parent's bottom border. **Plus aucun
- * appel ne l'utilise** depuis le 12 septembre 2026 : les deux qui la passaient
- * (le héros de l'accueil, le cockpit) mordaient un filet de section, et les
- * filets de section ont été retirés. La prop reste parce que sept sols
- * INTERNES à des composants existent encore (état vide, coquille de
- * chargement, menu mobile, planche des zones, 404) et qu'un futur appelant
- * peut légitimement s'y poser, voir docs/doodles.md.
- *
  * Both strings come from the caller so the component itself carries no copy:
  * `brief` is printed, `label` is the accessible name, and `label` names the
  * slot whether or not a drawing is in it.
@@ -45,11 +37,6 @@ interface IllustrationSlotProps {
       unless the caller's CSS reads `--slot-h` back, as session.css does to
       size the hero's stride by height with the width from the viewBox. */
   height?: number;
-  /** `"rule"`: the slot stands on its parent's bottom border. The parent lays
-      it out on the cross end (`align-items: end`) and draws the rule as
-      `border-block-end`; the slot pulls itself down by the rule's thickness so
-      the sole bites the line instead of hovering a hairline above it. */
-  ground?: "rule";
   className?: string;
 }
 
@@ -58,7 +45,6 @@ export function IllustrationSlot({
   label,
   art: Art,
   height = 340,
-  ground,
   className,
 }: IllustrationSlotProps) {
   return (
@@ -68,7 +54,6 @@ export function IllustrationSlot({
       className={cn(
         "zn-slot",
         Art && "zn-slot--art",
-        ground === "rule" && "zn-slot--ground",
         className,
       )}
       style={{ "--slot-h": `${height}px` } as CSSProperties}

@@ -28,8 +28,8 @@ import { dateToWeekAndDay, getPlanMonday, isoDateOnly } from "@/lib/planDates";
  * écrite ici. Sans rien d'enregistré, la règle de repli (`resolveTodaySources`)
  * rend le comportement d'avant pour tout le monde, à une exception près, et
  * c'est le bug : une semaine seule ne passe plus devant un plan en cours. Elle
- * ne s'invite que lorsqu'il n'y a aucun plan sous les pieds, sur sa semaine
- * de création, exactement comme avant.
+ * ne s'invite que lorsqu'aucun plan n'est en cours, même éteint,
+ * sur sa semaine de création, exactement comme avant.
  *
  * Sa propre clé, `zoned-today`, et pas `zoned-plans` : la composition est une
  * vue SUR les plans, elle ne modifie aucun d'eux, et une charge utile cassée
@@ -185,6 +185,30 @@ export function removeLayer(composition: TodayComposition, id: string): TodayCom
 }
 
 /**
+ * Basculer le suivi d'une source. `previous` est la couche telle qu'elle était
+ * avant la bascule précédente de la même ligne : la remettre fait du second
+ * appui une vraie annulation (une semaine retrouve SA semaine, pas celle que
+ * l'on regarde, et une source sans couche n'en garde pas).
+ */
+export function toggleFollow(
+  plans: readonly TrainingPlan[],
+  composition: TodayComposition,
+  plan: TrainingPlan,
+  follow: boolean,
+  lookedAt: Date,
+  today: Date,
+  previous?: { layer: TodayLayer | undefined },
+): TodayComposition {
+  if (previous) {
+    const restored = previous.layer ? upsert(composition, previous.layer) : removeLayer(composition, plan.id);
+    if (resolveTodaySources(plans, restored, today).some((s) => s.plan.id === plan.id) === follow) return restored;
+  }
+  return follow && plan.config.isSingleWeek
+    ? placeWeek(composition, plan.id, lookedAt)
+    : setLayerEnabled(composition, plan.id, follow);
+}
+
+/**
  * Nettoyer les couches dont le plan n'existe plus. Un plan supprimé laissait
  * une couche orpheline, inoffensive mais éternelle.
  */
@@ -276,9 +300,9 @@ export function isUnderWay(source: TodaySource, date: Date): boolean {
  * 2. **Une semaine seule est suivie quand on l'a posée**, sur son lundi de
  *    pose. Éteinte, elle ne l'est plus.
  * 3. **Une semaine seule sans couche** ne se montre que lorsqu'AUCUN plan
- *    suivi n'est en cours à `today`, sur sa semaine de création. C'est le
- *    comportement d'avant pour qui n'a pas de plan, et c'est la fin du bug
- *    pour qui en a un.
+ *    n'est en cours à `today`, même éteint, sur sa semaine de création.
+ *    Éteindre un plan en cours ne réveille pas les semaines. Un plan terminé
+ *    ou à venir les laisse se montrer, tout comme supprimer le seul plan.
  */
 export function resolveTodaySources(
   plans: readonly TrainingPlan[],
@@ -313,6 +337,9 @@ export function resolveTodaySources(
   placedWeeks.sort((a, b) => byNewest(a.plan, b.plan));
   implicitWeeks.sort((a, b) => byNewest(a.plan, b.plan));
 
-  const planUnderWay = planSources.some((s) => isUnderWay(s, today));
+  const planUnderWay = plans.some((plan) =>
+    plan.config.isSingleWeek !== true &&
+    isUnderWay({ plan, isWeek: false, monday: getPlanMonday(plan), explicit: false }, today),
+  );
   return [...planSources, ...placedWeeks, ...(planUnderWay ? [] : implicitWeeks)];
 }

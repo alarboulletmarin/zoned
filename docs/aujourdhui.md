@@ -59,8 +59,10 @@ Trois lignes, et quelqu'un doit pouvoir la prédire :
 
 1. Un plan est suivi tant qu'on ne l'éteint pas.
 2. Une semaine seule est suivie quand on l'a posée, sur son lundi de pose.
-3. Une semaine seule **sans couche** ne se montre que lorsqu'aucun plan suivi
-   n'est en cours aujourd'hui, sur sa semaine de création.
+3. Une semaine seule **sans couche** ne se montre que lorsqu'aucun plan
+   n'est en cours aujourd'hui, même éteint, sur sa semaine de création.
+   Éteindre un plan en cours ne réveille donc pas les semaines. Un plan
+   terminé ou à venir les laisse se montrer, tout comme supprimer le seul plan.
 
 La ligne 3 est la compatibilité des semaines créées avant que la création ne
 pose : elles n'ont pas de couche. Une semaine créée aujourd'hui en a toujours

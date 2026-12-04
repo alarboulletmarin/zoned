@@ -184,8 +184,8 @@
       }
 
       /* Loading shell — the first image of every launch: the wordmark, and one
-         figure running in place on a rule (docs/doodles.md, « le sol est la
-         règle de la page »). It replaced the old pulse logo and spinner rather
+         figure running in place, with no ground drawn (docs/doodles.md, « Plus
+         aucune ligne »). It replaced the old pulse logo and spinner rather
          than joining them, and the approved duo that stood here for a day left
          the same way: ONE figure per screen, and a drawing replaces, it never
          adds. The duo is untouched everywhere else — the home hero, the mobile
@@ -234,54 +234,23 @@
       }
       .shell-wordmark span { color: var(--primary); }
 
-      /* The rule runs the full width — a horizon — and the figure stands at
-         its centre. It was briefly narrowed to hold two drawings side by side;
-         with one figure that constraint is gone. */
+      /* The figure alone, centred. No ground is drawn under it
+         (docs/doodles.md, Plus aucune ligne). */
       .shell-scene {
-        position: relative;
         width: 100%;
         display: flex;
         justify-content: center;
-        align-items: flex-end;
-        padding-bottom: 1.5px;
       }
-      /* The rule opens from the CENTRE, which is where the figure stands. At
-         t=0 it is a point exactly under the sole, so the contact the vermillon
-         marks is real from the first frame; it then runs out to both edges
-         while the figure is already running. Drawn from the left instead — as
-         it was while the figure waited 400ms for it — the ground would not
-         reach the sole until 200ms, and the accent would spend that time
-         marking a contact with nothing, which docs/doodles.md forbids. */
-      .shell-scene::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1.5px;
-        background: var(--fg);
-        transform-origin: center;
-        animation: shell-rule 240ms ease-out both;
-      }
-      /* The rule is the ground. The figure's viewBox stops at its soles, so the
-         bottom of its box IS the contact line: a negative margin equal to the
-         rule's thickness puts that edge on the rule's bottom edge — computed
-         from the box, never eyeballed. It paints above the ink rule, so the
-         vermillon sole sits on it and not under it.
-
-         174px wide is 240px tall through the viewBox — the top of the range
+      /* 174px wide is 240px tall through the viewBox — the top of the range
          docs/doodles.md sanctions for a figure, which is right here: it is
          alone, and the shell is the largest surface in the app. It still fits
          at a 320px viewport without shrinking. */
       .shell-run {
-        position: relative;
-        z-index: 1;
         display: block;
         inline-size: 174px;
         max-inline-size: 100%;
         block-size: auto;
         aspect-ratio: 218.6 / 301.2; /* the viewBox — an svg with no size collapses */
-        margin-bottom: -1.5px;
         color: var(--fg);
       }
 
@@ -310,28 +279,12 @@
         0%, 16.66% { opacity: 1; }
         16.67%, 100% { opacity: 0; }
       }
-      /* Two animations, and only two, and they start TOGETHER at t=0: the
-         figure runs — six frames at 110ms — while the ground opens from under
-         its sole out to both edges in 240ms. src/main.tsx holds the shell for
-         a whole number of strides (SHELL_HOLD_MS), because without a hold the
-         app mounts first and the runner never takes a single step.
-
-         Nothing waits for anything: the rule used to draw itself first over
-         400ms and the figure only started after, which spent a fifth of the
-         opening on a still image. Those two seconds are an OPENING, not a
-         report on a real wait — a departure from src/styles/design/motion.css
-         written down in docs/doodles.md « La coquille court ». Nothing else
-         moves. */
-      /* It opens from 2%, not from 0. At exactly scaleX(0) the ground has no
-         width at all, and the first painted frame would show the figure with
-         its vermillon marking a contact with nothing — one frame, but the rule
-         it breaks does not have a tolerance. 2% is ~25px at a laptop width,
-         centred under the sole, and reads as the ground starting rather than
-         as a tick. */
-      @keyframes shell-rule {
-        from { transform: scaleX(0.02); }
-        to { transform: scaleX(1); }
-      }
+      /* One animation, the figure running: six frames at 110ms from t=0.
+         src/main.tsx holds the shell for a whole number of strides
+         (SHELL_HOLD_MS), because without a hold the app mounts first and the
+         runner never takes a single step. That hold is an OPENING, not a report
+         on a real wait — a departure from src/styles/design/motion.css written
+         down in docs/doodles.md « La coquille court ». Nothing else moves. */
       /* Under reduced motion the shell is still shown and still held — losing
          the launch screen entirely was never what the setting asks for — but
          the figure freezes on pose 1, its contact pose, and the fade is cut.
@@ -339,7 +292,6 @@
          preference the person chose in Settings, never inferred by the code. */
       @media (prefers-reduced-motion: reduce) {
         html:not([data-opening="always"]) #loading-shell { transition: none; }
-        html:not([data-opening="always"]) .shell-scene::after { animation: none; }
         /* No fill-mode on .rc-f, so every group reverts to its base style:
            frame 1, the front-foot strike, holds. It is the only frozen pose
            with a real ground contact, so its vermillon stays honest. */
