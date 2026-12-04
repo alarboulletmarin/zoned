@@ -16,6 +16,7 @@ import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { ReadingProgress } from "@/components/domain/ReadingProgress";
 import { TableOfContents } from "@/components/domain/TableOfContents";
 import { usePickLang, getLanguage } from "@/lib/i18n-utils";
+import { localePath } from "@/i18n/languages";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 
@@ -134,7 +135,7 @@ function renderMarkdown(
       } else if (match[4] !== undefined && match[5] !== undefined) {
         // Link: [text](url)
         parts.push(
-          <a key={partKey++} href={match[5]} className="zn-prose__link">
+          <a key={partKey++} href={match[5].startsWith("/") ? localePath(match[5], getLanguage()) : match[5]} className="zn-prose__link">
             {match[4]}
           </a>,
         );

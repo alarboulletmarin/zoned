@@ -2,7 +2,9 @@
 import type { ArticleContent } from "../types";
 
 const content: ArticleContent = {
-  content: `## Votre corps est une machine à plusieurs vitesses
+  content: `> 📌 En bref : Zoned découpe l'effort en six zones définies en pourcentage de la FCmax : 1 Récupération (50-60%), 2 Endurance fondamentale (60-70%), 3 Tempo (70-80%), 4 Seuil (80-90%), 5 VMA (90-95%) et 6 Sprint (95-100%). En course à pied, la [zone 6](/glossary/zone-6) est le sprint à fond : des efforts maximaux d'environ 10 à 30 secondes, à dominante alactique et neuromusculaire.
+
+## Votre corps est une machine à plusieurs vitesses
 
 Imaginez votre corps comme une voiture hybride dotée de plusieurs moteurs. À basse vitesse, vous roulez à l'électrique : c'est économique, silencieux, vous pouvez tenir des heures. Quand vous accélérez, le moteur thermique prend le relais : plus puissant, mais la consommation grimpe et l'autonomie chute. Poussez à fond, et vous passez en mode boost : des performances maximales, mais impossibles à maintenir plus de quelques secondes.
 
@@ -102,6 +104,24 @@ Les séances de côtes courtes et les sprints en fin de footing sollicitent cett
 
 ---
 
+## Qu'est-ce que la zone 6 en course à pied ?
+
+La zone 6 est la zone du [sprint](/glossary/sprint) : un effort à fond, entre 95 et 100% de la [FCmax](/glossary/fc-max), tenu environ 10 à 30 secondes. Sur un effort aussi court, la fréquence cardiaque n'a pas le temps de suivre : pilotez à la sensation (10 sur l'échelle RPE) plutôt qu'à la montre.
+
+### Quand l'utiliser
+
+Pour travailler la coordination neuromusculaire, la puissance, l'accélération et le finish : côtes courtes, sprints en fin de footing, ou une séance dédiée comme les [Sprints neuromusculaires](/workout/VMA-023).
+
+### Quelle dose
+
+Peu. On compte en secondes, avec une récupération complète entre les répétitions (les réserves de créatine phosphate demandent 2 à 3 minutes pour se reconstituer). Dans la répartition 80/20, ce travail fait partie des 20% intenses.
+
+### Zone 5 ou zone 6 ?
+
+La zone 5 (VMA, 90-95% FCmax) se travaille en intervalles de 30 secondes à 3 minutes et développe la VO2max. La zone 6 va au maximum, sur quelques secondes, et vise la vitesse et la puissance. Beaucoup de montres utilisent un modèle à 5 zones : leur zone 5 regroupe alors ces deux efforts.
+
+---
+
 ## Déterminer vos zones personnelles
 
 Les pourcentages de fréquence cardiaque maximale (FCmax) donnés ci-dessus sont des moyennes. Pour un entraînement précis, vous devez connaître votre propre FCmax.
@@ -148,7 +168,9 @@ Le piège classique est de courir trop vite les jours faciles et trop lentement 
 ## Passez à la pratique
 
 Vous connaissez maintenant la théorie. L'étape suivante est de calculer vos zones personnelles et de les appliquer à vos séances. Notre calculateur vous permet d'obtenir vos plages précises basées sur votre FCmax et votre VMA.`,
-  contentEn: `## Your body is a multi-speed machine
+  contentEn: `> 📌 In short: Zoned splits effort into six zones defined as a percentage of HRmax: 1 Recovery (50-60%), 2 Fundamental endurance (60-70%), 3 Tempo (70-80%), 4 Threshold (80-90%), 5 VO2max (90-95%) and 6 Sprint (95-100%). In running, [Zone 6](/glossary/zone-6) is the all-out sprint: maximal efforts of about 10 to 30 seconds, mainly alactic and neuromuscular.
+
+## Your body is a multi-speed machine
 
 Picture your body as a hybrid car with multiple engines. At low speeds, you run on electric: economical, quiet, you can go for hours. When you accelerate, the combustion engine takes over: more powerful, but fuel consumption rises and range drops. Push to the max, and you switch to boost mode: peak performance, but impossible to maintain for more than a few seconds.
 
@@ -245,6 +267,24 @@ This work develops neuromuscular coordination - your brain's ability to efficien
 Short hill sprints and end-of-jog sprints engage this zone.
 
 **Typical sensation**: total effort, the end feels almost like relief.
+
+---
+
+## What is Zone 6 in running?
+
+Zone 6 is the [sprint](/glossary/sprint) zone: an all-out effort at 95 to 100% of [maximum heart rate](/glossary/fc-max), held for about 10 to 30 seconds. On efforts this short, heart rate has no time to catch up: go by feel (10 on the RPE scale) rather than by your watch.
+
+### When to use it
+
+To train neuromuscular coordination, power, acceleration and your race finish: short hill sprints, sprints at the end of an easy run, or a dedicated session such as [Neuromuscular Running Repeats](/workout/VMA-023).
+
+### How much
+
+Not much. It is counted in seconds, with full recovery between repetitions (creatine phosphate reserves need 2 to 3 minutes to replenish). In the 80/20 split, this work belongs to the hard 20%.
+
+### Zone 5 or Zone 6?
+
+Zone 5 (VO2max, 90-95% HRmax) is trained with intervals of 30 seconds to 3 minutes and develops VO2max. Zone 6 goes flat out, for a few seconds, and targets speed and power. Many watches use a 5-zone model: their Zone 5 then covers both efforts.
 
 ---
 
