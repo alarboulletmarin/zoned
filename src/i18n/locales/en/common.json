@@ -969,6 +969,14 @@
     "aboutSeoTitle": "About"
   },
   "compare": {
+    "checkedOn": "Checked on {{date}}",
+    "sources": "Sources",
+    "counts": {
+      "workouts_one": "{{count}} workout",
+      "workouts_other": "{{count}} workouts",
+      "calculators_one": "{{count}} calculator",
+      "calculators_other": "{{count}} calculators"
+    },
     "title": "Comparisons",
     "subtitle": "Zoned vs alternatives",
     "seoTitle": "Free {{name}} alternative: Zoned vs {{name}}",
@@ -983,7 +991,8 @@
     "values": {
       "yes": "Yes",
       "no": "No",
-      "partial": "Partial"
+      "partial": "Partial",
+      "unknown": "Unconfirmed"
     },
     "advantages": {
       "title": "Why choose Zoned",

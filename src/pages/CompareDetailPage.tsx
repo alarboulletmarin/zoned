@@ -23,7 +23,11 @@ import {
   ArrowLeft,
   ArrowRight,
 } from "@/components/icons";
-import { usePickLang } from "@/lib/i18n-utils";
+import { formatDate, usePickLang } from "@/lib/i18n-utils";
+import { useAppStats } from "@/hooks/useAppStats";
+import { getAllWorkoutsSync, getDisciplineWorkoutsCached, isAllWorkoutsLoaded } from "@/data/workouts";
+import { getAllStrengthSessionsSync, isStrengthLoaded } from "@/data/strength";
+import { CALCULATEURS } from "@/pages/CalculateursPage";
 import type { Translate } from "@/i18n/types";
 
 const SITE_URL = "https://zoned.run";
@@ -42,9 +46,11 @@ const HEAD_GAP = { "--gap": "var(--sp-6)" } as CSSProperties;
 function ComparisonBadge({
   value,
   t,
+  counts,
 }: {
   value: ComparisonValue;
   t: Translate;
+  counts: Counts;
 }) {
   const pickLang = usePickLang();
   switch (value.type) {
@@ -62,6 +68,21 @@ function ComparisonBadge({
           {t("compare.values.no")}
         </span>
       );
+    case "unknown":
+      return (
+        <span className="zn-ref__val" data-value="no">
+          {t("compare.values.unknown")}
+        </span>
+      );
+    case "count":
+      // 0 until the catalogue chunks land after a client-side navigation.
+      return (
+        <span className="zn-ref__val" data-value="text">
+          {counts[value.of]
+            ? t(`compare.counts.${value.of}`, { count: counts[value.of] })
+            : t("compare.values.yes")}
+        </span>
+      );
     case "partial":
       return (
         <span className="zn-ref__val" data-value="partial">
@@ -77,6 +98,20 @@ function ComparisonBadge({
   }
 }
 
+const NOTE_GAP: CSSProperties = { marginTop: "var(--sp-6)" };
+
+type Counts = { workouts: number; calculators: number };
+
+/** Synchronous count, for the prerendered HTML and its hydration (`preloadRoute`). */
+function cachedWorkoutCount(): number {
+  const cycling = getDisciplineWorkoutsCached("cycling");
+  const swimming = getDisciplineWorkoutsCached("swimming");
+  if (!isAllWorkoutsLoaded() || !isStrengthLoaded() || !cycling || !swimming) return 0;
+  return (
+    getAllWorkoutsSync().length + getAllStrengthSessionsSync().length + cycling.length + swimming.length
+  );
+}
+
 /** The four reasons, each an outlined block with an ink glyph. */
 const advantageCards: ReadonlyArray<{ key: string; icon: ReactNode }> = [
   { key: "free", icon: <Sparkles /> },
@@ -89,6 +124,11 @@ export function CompareDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation("common");
   const pickLang = usePickLang();
+  const stats = useAppStats();
+  const counts: Counts = {
+    workouts: stats.workouts || cachedWorkoutCount(),
+    calculators: CALCULATEURS.length,
+  };
 
   const competitor = slug ? getCompetitorBySlug(slug) : undefined;
 
@@ -116,13 +156,13 @@ export function CompareDetailPage() {
       key: "zoned",
       header: t("compare.tableHeader.zoned"),
       className: "zn-ref__us",
-      cell: (criterion) => <ComparisonBadge value={criterion.zoned} t={t} />,
+      cell: (criterion) => <ComparisonBadge value={criterion.zoned} t={t} counts={counts} />,
     },
     {
       key: "competitor",
       header: name,
       cell: (criterion) => (
-        <ComparisonBadge value={criterion.competitor} t={t} />
+        <ComparisonBadge value={criterion.competitor} t={t} counts={counts} />
       ),
     },
   ];
@@ -191,6 +231,21 @@ export function CompareDetailPage() {
             caption={t("comparePage.featureComparison")}
             mobileCardTitle={(criterion) => pickLang(criterion, "label")}
           />
+          <div className="zn-ref__note zn-ref__column" style={NOTE_GAP}>
+            <p className="zn-body zn-body--sm">
+              {t("compare.checkedOn", { date: formatDate(competitor.checkedAt) })}
+            </p>
+            <p className="zn-caption zn-muted">{t("compare.sources")}</p>
+            <ul className="zn-prose__list">
+              {competitor.sources.map((source) => (
+                <li key={source.url} className="zn-caption">
+                  <a href={source.url} className="zn-prose__link" target="_blank" rel="noopener noreferrer">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* 3, the four reasons */}

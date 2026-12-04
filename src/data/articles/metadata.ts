@@ -13,15 +13,15 @@ export const articleMetadata: ArticleMeta[] = [
     id: "zones",
     slug: "zones",
     title: "Comprendre les 6 zones d'entraînement",
-    titleEn: "Understanding the 6 Training Zones",
+    titleEn: "The 6 Training Zones in Running: What Is Zone 6?",
     description:
       "La science derrière l'entraînement par zones et comment l'appliquer à votre pratique",
     descriptionEn:
-      "The science behind zone training and how to apply it to your practice",
+      "The 6 running training zones explained: what Zone 6 is (all-out sprint, 95-100% HRmax) and how to use each one",
     category: "fundamentals",
     readTime: 10,
     publishedAt: "2025-09-12",
-    updatedAt: "2026-04-22",
+    updatedAt: "2026-12-04",
   },
   {
     id: "testing-vma",
