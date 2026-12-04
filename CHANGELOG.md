@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.
 - Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
 - Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.
 
