@@ -47,7 +47,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.2",
-    "fontkit": "2.0.4",
+    "fontkit": "3.0.0",
     "puppeteer": "^24.39.1",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
