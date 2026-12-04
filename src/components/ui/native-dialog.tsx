@@ -306,6 +306,10 @@ export function NativeDialog({
           event.clientY >= box.top &&
           event.clientY <= box.bottom;
         if (insidePanel) return;
+        // React démonte avant que le navigateur ait fini ce mousedown : son
+        // action par défaut déplacerait alors le focus vers `body`, par-dessus
+        // celui que close() vient de rendre au bouton d'ouverture.
+        event.preventDefault();
         // Même chemin qu'Échap : le parent ferme, la sortie se joue.
         if (dismiss.current) dismiss.current();
         else event.currentTarget.close();
