@@ -60,7 +60,7 @@ section and merges main back into develop. Never tag by hand.
 
 ## Architecture
 
-Single static React 19 + Vite 7 SPA. **No backend, no accounts, no database.** All user
+Single static React 19 + Vite 8 SPA. **No backend, no accounts, no database.** All user
 state lives in `localStorage` (and IndexedDB via `idb-keyval` for heavier blobs). Treat
 "add a server call" as out of bounds unless explicitly asked.
 
@@ -145,10 +145,13 @@ Workbox is configured with `registerType: "prompt"` and *no* `skipWaiting`/`clie
 a new service worker never activates behind the app's back, the update banner asks. Do not
 "fix" that by enabling them.
 
-`build.rollupOptions.output.manualChunks` lists only packages actually declared in
-`package.json`; a stale name there is an unresolvable Rollup entry and a dead build. The
-Lighthouse budget bounds the startup path at 850KB, so do not casually move a dependency
-into `vendor-*`.
+The `build.rolldownOptions.output.codeSplitting` groups name only packages declared in
+`package.json` (plus `react-router`, where `react-router-dom`'s code lives); a stale name
+there captures nothing, silently. The last group, `$initial`, keeps the rest of the startup
+path in one chunk. The Lighthouse budget bounds that path at 850KB, so do not casually move
+a dependency into `vendor-*`.
+A new `index.ts` that only re-exports goes into `PURE_BARRELS` (`vite.config.ts`), or
+Rolldown ships everything behind it wherever one export is asked for.
 
 ## House rules
 

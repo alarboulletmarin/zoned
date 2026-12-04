@@ -67,6 +67,14 @@
 # reads the median TBT the header above always described, and a regression
 # that slows every run still trips it. CLS stays on "median-run" on purpose,
 # so a single shifting run is not averaged away.
+#
+# Vite 8 (Rolldown), 2026-12, no budget changed. Same machine, runs on `/`,
+# Vite 7 (3 runs) then Vite 8 (9 runs): FCP 3.16-3.63s -> 3.01-3.40s (the
+# inline style of index.html is now minified), script bytes 819-820KB ->
+# 815-824KB, startup JS 779.6KB -> 772.9KB raw. LCP is bimodal on both, by how
+# much of the idle prefetch starts before the observed paint: 4.4s or 5.7s ->
+# 3.6-4.6s or 7.7-8.6s, the slow mode now close to the 9000ms budget. Script
+# bytes sit only 26-35KB under their budget on both: the ~740KB above is old.
 name: Lighthouse CI
 
 on:
