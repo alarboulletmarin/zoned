@@ -55,6 +55,18 @@
 # another 7KB of render-blocking CSS costs (3.8KB cost 150ms). The lever, if FCP matters more
 # than this budget, is splitting src/styles per lazy page instead of one
 # index.css: the whole app's CSS currently blocks the first paint.
+#
+# TBT aggregated as the median of its own 3 values, 2026-12. The other
+# assertions use "median-run": the run with the median performance SCORE,
+# whose metrics are all asserted together. When that run is the cold first
+# one, its TBT spike rides along. On ec6e0c53 (main, 1.5.0, same code as the
+# release PR that passed) the median-score run on / measured 4269ms, then
+# 2779ms on the re-run, against 541ms and 158ms for the two other runs of the
+# same page. Across seven runs (12-03 to 12-04) the first run on / measured
+# 410-2779ms and every other run 104-541ms. The budget stays 1800ms: it now
+# reads the median TBT the header above always described, and a regression
+# that slows every run still trips it. CLS stays on "median-run" on purpose,
+# so a single shifting run is not averaged away.
 name: Lighthouse CI
 
 on:
@@ -62,15 +74,20 @@ on:
   push:
     branches: [main, develop]
 
+# Read-only token: these jobs only check out and run code, and a pull request
+# from a fork must not get more than that.
+permissions:
+  contents: read
+
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: latest
+          bun-version-file: .bun-version
 
       - name: Install dependencies
         # VERCEL=1 short-circuits the postinstall puppeteer Chrome download
@@ -88,7 +105,7 @@ jobs:
 
       - name: Upload Lighthouse reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: lighthouse-reports
           path: lighthouse-reports

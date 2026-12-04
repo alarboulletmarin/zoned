@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-04
+
+### Changed
+
+- Contributing: `bun run check` runs the same checks as CI, the French half of CONTRIBUTING is rewritten with its accents, and the catalogue folder states its CC BY 4.0 licence.
+- CI pins every GitHub Action to a commit SHA, runs with a read-only token and a fixed Bun version, and Dependabot proposes monthly grouped updates for Bun packages and actions.
+
+### Fixed
+
+- Lighthouse CI judges Total Blocking Time on the median of its three runs, so a slow cold first run no longer fails a release whose code passed on its pull request.
+
 ## [1.5.0] - 2026-12-04
 
 ### Changed
