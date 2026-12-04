@@ -18,6 +18,7 @@ confirmed by the version string in the bundle.
 - `react-remove-scroll-bar@2.3.8.txt`: https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE
 - `type-fest@2.19.0.txt`: https://raw.githubusercontent.com/sindresorhus/type-fest/v2.19.0/license-mit
 - `buffer@6.0.3.txt`: `LICENSE` from https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz
+- `base64-js@1.5.1.txt`: `LICENSE` from https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz
 - `core-js@3.51.0.txt`: `LICENSE` from https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz
 - `process@0.11.10.txt`: `LICENSE` from https://registry.npmjs.org/process/-/process-0.11.10.tgz
 - `file-saver@2.0.5.txt`: `LICENSE.md` from https://registry.npmjs.org/file-saver/-/file-saver-2.0.5.tgz
