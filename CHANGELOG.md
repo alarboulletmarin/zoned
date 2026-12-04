@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-04
+
 ### Added
 
 - The 17 strength sessions are published for search like the other sessions, each with its own page in every language. (#289)
