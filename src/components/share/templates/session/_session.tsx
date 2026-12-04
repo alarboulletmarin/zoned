@@ -31,6 +31,7 @@ import { getWorkoutHero, type WorkoutHero } from "@/lib/export/workoutHero";
 import { UNZONED_HEX } from "@/lib/zoneColors";
 import { PAPER, INK, INK_2, RULE, MONO, sessionTss } from "../_paper";
 import { RULE_HAIR, zoneInk, ZoneDot } from "../week/_week";
+import type { Translate } from "@/i18n/types";
 
 /** What the sheet is, on the right of the wordmark. */
 export function useSessionLabel(): string {
@@ -306,7 +307,7 @@ function flatten(steps: WorkoutStep[], out: WorkoutStepSegment[] = []): WorkoutS
 /** The three phases with steps, in running order, as `WorkoutStructure` reads them. */
 export function sessionPhases(
   workout: WorkoutTemplate,
-  t: (key: string, opts?: Record<string, unknown>) => string,
+  t: Translate,
   pickLang: ReturnType<typeof usePickLang>,
 ): PhaseSheet[] {
   const { segments } = transformSessionBlocks(workout);

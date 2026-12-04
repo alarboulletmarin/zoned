@@ -22,6 +22,7 @@ import i18n from "@/i18n";
 import { pickLang, pickLangArray } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { COLUMN_W, INK, INK_2, HAIR, createHouse, formatDuration, preparePdfMake, type House } from "./pdfHouse";
+import type { TOptions } from "i18next";
 
 /**
  * Geometry of the three phase tables (warmup / main set / cooldown). Declared
@@ -34,8 +35,8 @@ const PHASE_TABLE_COLUMNS = PHASE_TABLE_WIDTHS.length;
 /** Block height per zone on the frieze, mirroring `--zone-h-1..6`; 0 = unzoned. */
 const ZONE_HEIGHT: Record<number, number> = { 0: 0.26, 1: 0.3, 2: 0.44, 3: 0.58, 4: 0.72, 5: 0.86, 6: 1 };
 
-function t(key: string, opts?: Record<string, unknown>): string {
-  return i18n.t(`common:export.workoutPdf.${key}`, opts);
+function t(key: string, opts?: TOptions): string {
+  return i18n.t(`common:export.workoutPdf.${key}`, { ...opts });
 }
 
 /**

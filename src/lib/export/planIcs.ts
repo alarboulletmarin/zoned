@@ -17,6 +17,7 @@ import { activityKindOf, activitySessionZone } from "@/lib/activitySession";
 import { triggerDownload } from "./download";
 import { exportSessionName } from "./sessionName";
 import { planFilename } from "./planFilename";
+import type { TOptions } from "i18next";
 
 /**
  * Get the Monday of the week that contains the given date.
@@ -53,7 +54,7 @@ export function exportPlanToICS(
 ): void {
   try {
     const lang = getLanguage();
-    const t = (key: string, opts?: Record<string, unknown>) => i18n.t(`common:export.planIcs.${key}`, opts);
+    const t = (key: string, opts?: TOptions) => i18n.t(`common:export.planIcs.${key}`, { ...opts });
     const planMonday = getMondayOfWeek(new Date(plan.config.startDate || plan.config.createdAt));
     const dayLabels = DAY_LABELS[pickLocaleValue({ fr: "fr", en: "en", it: "it" }, lang) as keyof typeof DAY_LABELS];
 

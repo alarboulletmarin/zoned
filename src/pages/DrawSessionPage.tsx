@@ -58,6 +58,7 @@ import {
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { withDirectionalTransition } from "@/lib/directionalTransition";
 import { cn } from "@/lib/utils";
+import type { Translate } from "@/i18n/types";
 
 // ────────────────────────────────────────────────────────────────────────────
 // Constants & helpers
@@ -675,8 +676,8 @@ function ResultCard({
 }: {
   workout: AnyWorkoutTemplate;
   pick: ReturnType<typeof usePickLang>;
-  t: (k: string, o?: Record<string, unknown>) => string;
-  tStrength: (k: string) => string;
+  t: Translate;
+  tStrength: Translate;
 }) {
   const isStrength = isStrengthWorkout(workout);
   const discipline = getDrawDiscipline(workout);
