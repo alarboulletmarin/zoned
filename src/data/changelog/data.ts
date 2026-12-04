@@ -3,6 +3,34 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.5.1",
+    date: "2026-12-04",
+    changes: {
+      changed: [
+        {
+          text: "Pour contribuer, `bun run check` lance les mêmes contrôles que la CI, la partie française du guide de contribution est réécrite avec ses accents, et le dossier du catalogue indique sa licence CC BY 4.0.",
+          textEn: "Contributing: `bun run check` runs the same checks as CI, the French half of CONTRIBUTING is rewritten with its accents, and the catalogue folder states its CC BY 4.0 licence.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+        {
+          text: "La CI épingle chaque action GitHub sur un commit précis, tourne avec un jeton en lecture seule et une version de Bun fixée, et Dependabot propose chaque mois les mises à jour des paquets Bun et des actions, regroupées.",
+          textEn: "CI pins every GitHub Action to a commit SHA, runs with a read-only token and a fixed Bun version, and Dependabot proposes monthly grouped updates for Bun packages and actions.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+      ],
+      fixed: [
+        {
+          text: "Lighthouse CI juge le temps de blocage total sur la médiane de ses trois mesures : un premier passage lent, à froid, ne fait plus échouer une version dont le code passait sur sa pull request.",
+          textEn: "Lighthouse CI judges Total Blocking Time on the median of its three runs, so a slow cold first run no longer fails a release whose code passed on its pull request.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.0",
     date: "2026-12-04",
     changes: {
