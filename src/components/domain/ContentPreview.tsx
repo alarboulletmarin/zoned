@@ -7,7 +7,8 @@ import { ZoneBadge } from "@/components/domain/ZoneBadge";
 import { Clock, BookOpen, X } from "@/components/icons";
 import type { GlossaryTerm } from "@/data/glossary/types";
 import type { ArticleMeta } from "@/data/articles/types";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 
 type ContentPreviewProps =
   | { type: "glossary"; data: GlossaryTerm; onNavigate?: () => void; onClose?: () => void }
@@ -51,6 +52,7 @@ interface GlossaryPreviewProps {
 function GlossaryPreview({ term, onNavigate, onClose }: GlossaryPreviewProps) {
   const { t } = useTranslation("glossary");
   const pickLang = usePickLang();
+  const lang = useLanguage();
 
   const displayTerm = pickLang(term, "term");
   const shortDef = pickLang(term, "shortDefinition");
@@ -74,7 +76,7 @@ function GlossaryPreview({ term, onNavigate, onClose }: GlossaryPreviewProps) {
 
       {/* Link to full definition */}
       <Link
-        to={`/glossary/${term.id}`}
+        to={localeTo(`/glossary/${term.id}`, lang)}
         onClick={onNavigate}
         className="zn-clink"
         data-size="sm"
@@ -99,6 +101,7 @@ interface ArticlePreviewProps {
 function ArticlePreview({ article, onNavigate, onClose }: ArticlePreviewProps) {
   const { t } = useTranslation(["glossary", "common"]);
   const pickLang = usePickLang();
+  const lang = useLanguage();
 
   const title = pickLang(article, "title");
   const description = pickLang(article, "description");
@@ -130,7 +133,7 @@ function ArticlePreview({ article, onNavigate, onClose }: ArticlePreviewProps) {
 
       {/* Link to article */}
       <Link
-        to={`/learn/${article.slug}`}
+        to={localeTo(`/learn/${article.slug}`, lang)}
         onClick={onNavigate}
         className="zn-clink"
         data-size="sm"

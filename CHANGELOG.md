@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Glossary and article cards no longer nest links in their description, and linked glossary terms and their previews keep the page language.
 - Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.
 - Today: complete the Italian labels in the daily view, What I follow sheet and Add to this day panel.
 - Today: hover styles only apply to a mouse pointer, so a tapped day, cell or button no longer stays grey on touch screens.

@@ -10,7 +10,6 @@ import { localeTo } from "@/lib/seo/locale-to";
 import { ZoneBadge } from "./ZoneBadge";
 import { cn } from "@/lib/utils";
 import type { GlossaryTerm } from "@/data/glossary/types";
-import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 
 interface GlossaryCardProps {
   term: GlossaryTerm;
@@ -52,9 +51,8 @@ export const GlossaryCard = memo(function GlossaryCard({
         {term.zone && <ZoneBadge zone={term.zone} size="sm" />}
       </div>
 
-      <p className="zn-ecard__desc">
-        <GlossaryLinkedText text={shortDef} lang={fallbackLang(term, "shortDefinition")} />
-      </p>
+      {/* Plain text: the card is already a link. */}
+      <p className="zn-ecard__desc" lang={fallbackLang(term, "shortDefinition")}>{shortDef}</p>
     </Link>
   );
 });
