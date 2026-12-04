@@ -1,3 +1,4 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -26,7 +27,7 @@ import { WorkoutCard } from "@/components/domain";
 import { ZoneScale } from "@/components/visualization";
 import { useCollection, useCollections } from "@/hooks/useCollections";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 
 /** Map collection icon strings to actual icon components (same as CollectionCard) */
@@ -46,6 +47,7 @@ const ICON_MAP: Record<string, React.ComponentType<IconProps>> = {
 };
 
 export function CollectionDetailPage() {
+  const lang = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation("common");
   const pickLang = usePickLang();
@@ -69,7 +71,7 @@ export function CollectionDetailPage() {
             })}
             action={
               <Button variant="outline" asChild>
-                <Link to="/collections">
+                <Link to={localeTo("/collections", lang)}>
                   <ArrowLeft size={16} />
                   {t("collections.backToCollections")}
                 </Link>
@@ -129,7 +131,7 @@ export function CollectionDetailPage() {
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
           <Button variant="link" asChild>
-            <Link to="/collections">
+            <Link to={localeTo("/collections", lang)}>
               <ArrowLeft size={16} />
               {t("collections.backToCollections")}
             </Link>
@@ -202,7 +204,7 @@ export function CollectionDetailPage() {
               })}
               action={
                 <Button variant="outline" asChild>
-                  <Link to="/collections">
+                  <Link to={localeTo("/collections", lang)}>
                     <ArrowLeft size={16} />
                     {t("collections.backToCollections")}
                   </Link>

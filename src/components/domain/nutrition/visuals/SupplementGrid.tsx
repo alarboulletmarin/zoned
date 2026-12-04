@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { NUTRITION_ICONS } from "../icons";
@@ -16,6 +18,7 @@ interface Props {
  * words and loses its coloured dot, which said nothing the words did not.
  */
 export function SupplementGrid({ items }: Props) {
+  const lang = useLanguage();
   const { t } = useTranslation("nutrition");
 
   return (
@@ -69,7 +72,7 @@ export function SupplementGrid({ items }: Props) {
         return item.glossaryTermId ? (
           <Link
             key={item.id}
-            to={`/glossary/${item.glossaryTermId}`}
+            to={localeTo(`/glossary/${item.glossaryTermId}`, lang)}
             className="zn-nut-supp-link"
           >
             {card}

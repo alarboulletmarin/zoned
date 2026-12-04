@@ -1,3 +1,4 @@
+import { localeTo } from "@/lib/seo/locale-to";
 // src/components/domain/RelatedContent.tsx
 // Shared component showing related workouts, articles, and glossary terms.
 
@@ -12,7 +13,7 @@ import type { ContentRef } from "@/lib/content-relationships";
 import type { ArticleMeta } from "@/data/articles/types";
 import type { GlossaryTerm } from "@/data/glossary/types";
 import { cn } from "@/lib/utils";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 
 interface RelatedContentProps {
   source: ContentRef;
@@ -29,11 +30,12 @@ interface RelatedContentProps {
 const ALL_GROUPS = ["articles", "workouts", "glossary"] as const;
 
 function ArticleCardCompact({ article }: { article: ArticleMeta }) {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
   const pick = usePickLang();
 
   return (
-    <Link to={`/learn/${article.slug}`} className="zn-related__row">
+    <Link to={localeTo(`/learn/${article.slug}`, lang)} className="zn-related__row">
       <BookOpen className="zn-related__icon" />
       <div className="zn-fill">
         <p className="zn-related__name">{pick(article, "title")}</p>
@@ -46,11 +48,12 @@ function ArticleCardCompact({ article }: { article: ArticleMeta }) {
 }
 
 function GlossaryChip({ term }: { term: GlossaryTerm }) {
+  const lang = useLanguage();
   const pickLang = usePickLang();
   const label = term.acronym || ((pickLang(term, "term") || term.term));
 
   return (
-    <Link to={`/glossary/${term.id}`}>
+    <Link to={localeTo(`/glossary/${term.id}`, lang)}>
       <Badge variant="outline">{label}</Badge>
     </Link>
   );

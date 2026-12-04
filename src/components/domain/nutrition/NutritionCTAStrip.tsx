@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -24,6 +26,7 @@ const CTAS: CtaItem[] = [
 ];
 
 export function NutritionCTAStrip() {
+  const lang = useLanguage();
   const { t } = useTranslation("nutrition");
 
   return (
@@ -40,7 +43,7 @@ export function NutritionCTAStrip() {
         style={{ "--cols": 4, "--cols-md": 2 } as React.CSSProperties}
       >
         {CTAS.map(({ to, Icon, titleKey, subtitleKey }) => (
-          <Link key={to} to={to} className="zn-nut-cta">
+          <Link key={to} to={/^\/(?:glossary|learn)(?:[/?#]|$)/.test(to) ? localeTo(to, lang) : to} className="zn-nut-cta">
             <div className="zn-nut-cta__head">
               <Icon aria-hidden="true" />
               <ArrowRight className="zn-nut-cta__arrow" aria-hidden="true" />

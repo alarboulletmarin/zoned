@@ -1,19 +1,21 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "@/components/icons";
 import { useRelatedContent } from "@/hooks/useRelatedContent";
-import { usePickLang } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import type { ContentRef } from "@/lib/content-relationships";
 
 /**
  * Dans le même esprit : trois séances en lignes cliquables (nom, puis
- * `ID · catégorie` en mono, et une flèche), puis le glossaire de la séance,
+ * `ID, catégorie` en mono, et une flèche), puis le glossaire de la séance,
  * dans la langue de la page. Les trois séances et les termes viennent de
  * `findRelatedContent`, qui complète jusqu'à trois et ne tire ses termes que
  * de la séance elle-même.
  */
 export function SessionRelated({ workoutId }: { workoutId: string }) {
+  const lang = useLanguage();
   const { t } = useTranslation(["session", "library"]);
   const pick = usePickLang();
   const source = useMemo<ContentRef>(() => ({ type: "workout", id: workoutId }), [workoutId]);
@@ -27,11 +29,11 @@ export function SessionRelated({ workoutId }: { workoutId: string }) {
         <ul className="zn-srel">
           {workouts.map((workout) => (
             <li key={workout.id}>
-              <Link to={`/workout/${workout.id}`} className="zn-srel__row">
+              <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-srel__row">
                 <span className="zn-srel__text">
                   <span className="zn-srel__name">{pick(workout, "name")}</span>
                   <span className="zn-srel__meta">
-                    {workout.id} · {t(`library:categories.${workout.category}`)}
+                    {workout.id}, {t(`library:categories.${workout.category}`)}
                   </span>
                 </span>
                 <ArrowRight className="zn-srel__arrow" aria-hidden="true" />
@@ -49,7 +51,7 @@ export function SessionRelated({ workoutId }: { workoutId: string }) {
           <ul className="zn-sgloss__list" aria-labelledby={`gloss-${workoutId}`}>
             {glossaryTerms.map((term) => (
               <li key={term.id}>
-                <Link to={`/glossary/${term.id}`} className="zn-sgloss__chip">
+                <Link to={localeTo(`/glossary/${term.id}`, lang)} className="zn-sgloss__chip">
                   {term.acronym || ((pick(term, "term") || term.term))}
                 </Link>
               </li>

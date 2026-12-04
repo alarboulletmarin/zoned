@@ -7,6 +7,7 @@
  * anglais vivent sous dist/_en et Vercel les sert pour ?lang=en.
  */
 
+import { unlocalizedContentLinks } from "./prerender-links";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -303,6 +304,10 @@ async function main(): Promise<void> {
         const html = applyRender(shell, rendered, pathname, lang);
         if (!/<h1[\s>]/i.test(html)) failures.push(`${lang} ${pathname} : pas de h1`);
         if (!/<a\s[^>]*href="/i.test(html)) failures.push(`${lang} ${pathname} : pas de lien`);
+        const unlocalized = unlocalizedContentLinks(html, lang);
+        if (unlocalized.length > 0) {
+          failures.push(`${lang} ${pathname} : liens publics sans lang=${lang} : ${unlocalized.slice(0, 5).join(", ")}`);
+        }
         const door = missingAgentDoor(pathname, html);
         if (door) failures.push(`${lang} ${pathname} : ${door}`);
         const out = shellPath(pathname, lang);

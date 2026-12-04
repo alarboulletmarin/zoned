@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Collection pages include their sessions in the initial HTML, in editorial order. Public content links retain the selected language, with a prerender check for English and Italian links.
+
 ### Changed
 
 - The app is built with Vite 8; the supported browsers are unchanged.
