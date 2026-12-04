@@ -202,9 +202,9 @@ function collectNotices(): { notices: Notice[]; missing: string[] } {
   ].map((name) => [name, ROOT]);
   // These tools inject helpers in the client. Include their full notices
   // (Vite also includes its CommonJS helper licence), not their toolchains.
-  const helpers = new Set(["vite", "rollup", "vite-plugin-pwa"]);
+  const helpers = new Set(["vite", "rolldown", "vite-plugin-pwa"]);
   for (const name of helpers) {
-    const from = name === "rollup" ? resolvePackage("vite", ROOT) ?? ROOT : ROOT;
+    const from = name === "rolldown" ? resolvePackage("vite", ROOT) ?? ROOT : ROOT;
     queue.push([name, from]);
   }
   const notices = new Map<string, Notice>();
@@ -233,7 +233,12 @@ function collectNotices(): { notices: Notice[]; missing: string[] } {
       license: licenseOf(manifest),
       publisher: publisherOf(manifest),
       url: urlOf(manifest),
-      text: licenseTextOf(dir) || vendoredTextOf(name, version),
+      // Rolldown's runtime helpers derive from esbuild and Rollup, whose
+      // notices it keeps in a second file.
+      text:
+        name === "rolldown"
+          ? `${licenseTextOf(dir)}\n\n${readFileSync(join(dir, "THIRD-PARTY-LICENSE"), "utf8").trim()}`
+          : licenseTextOf(dir) || vendoredTextOf(name, version),
       remark: NOTICE_REMARKS[`${name}@${version}`],
     });
 
