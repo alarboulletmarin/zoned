@@ -3,6 +3,60 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.5.2",
+    date: "2026-12-04",
+    changes: {
+      added: [
+        {
+          text: "Les 17 séances de renforcement ont désormais leur propre page dans chaque langue, trouvable par les moteurs de recherche comme les autres séances.",
+          textEn: "The 17 strength sessions now have their own page in every language, findable by search engines like the other sessions.",
+          category: "SEO",
+          categoryEn: "SEO",
+        },
+      ],
+      changed: [
+        {
+          text: "Les pages de comparaison donnent des critères datés et sourcés, ajoutent les usages, signalent ce qui n'a pas pu être confirmé et comptent les séances et calculateurs de Zoned à partir des données.",
+          textEn: "Comparison pages give dated, sourced criteria, add use cases, mark what could not be confirmed, and count Zoned's workouts and calculators from the data.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Le guide des zones explique ce qu'est la zone 6 en course à pied, dans un résumé en tête et une section dédiée.",
+          textEn: "The zones guide explains what Zone 6 is in running, in a summary at the top and its own section.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Le calculateur de VMA montre un exemple chiffré à partir d'un temps de course et mène aux séances de fractionné ; le temps de contact au sol est relié depuis les termes voisins du glossaire et l'article sur la périodisation.",
+          textEn: "The VMA calculator shows a worked race-time example and leads to interval sessions; ground contact time is linked from neighbouring glossary terms and the periodization article.",
+          category: "Calculateurs",
+          categoryEn: "Calculators",
+        },
+        {
+          text: "L'application est construite avec Vite 8, les navigateurs pris en charge ne changent pas.",
+          textEn: "The app is built with Vite 8; the supported browsers are unchanged.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+      ],
+      fixed: [
+        {
+          text: "Les pages de collection affichent leurs séances dès le premier chargement, dans l'ordre éditorial, et les liens de contenu gardent la langue choisie en anglais et en italien.",
+          textEn: "Collection pages show their sessions from the first load, in editorial order, and content links keep the chosen language in English and Italian.",
+          category: "SEO",
+          categoryEn: "SEO",
+        },
+        {
+          text: "Les anciennes adresses comme /routes ou /my-zones redirigent aussi vers la bonne page en anglais et en italien, au lieu d'afficher page introuvable.",
+          textEn: "Old addresses such as /routes or /my-zones also redirect to the right page in English and Italian, instead of showing page not found.",
+          category: "SEO",
+          categoryEn: "SEO",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.1",
     date: "2026-12-04",
     changes: {
