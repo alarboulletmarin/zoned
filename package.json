@@ -33,6 +33,7 @@
     "prerender:report": "bun run scripts/report-internal-links.ts",
     "report:i18n": "bun run scripts/report-i18n-coverage.ts",
     "check:i18n": "bun run scripts/check-i18n-parity.ts",
+    "check": "tsc --noEmit && bun test && bun run check:i18n && bun run check:typography && bun run check:errors && bun run check:lang && bun run scripts/generate-wordmark.mjs --check && bun run scripts/qa-zone-colors.ts && bun run check:workouts",
     "build:seo": "tsc && bun run scripts/generate-icons.ts --check && bun run scripts/generate-licenses.ts && bun run report:i18n --write && vite build && bun run scripts/generate-agent-api.ts && bun run scripts/generate-sitemap.ts && bun run scripts/generate-route-meta.ts && bun run scripts/prerender-routes.ts",
     "build:seo:full": "bun run scripts/generate-og-image.ts && bun run scripts/generate-og-workouts.ts && bun run build:seo",
     "deploy": "bun run build:seo && git add -f dist public/sitemap.xml && git diff --cached --quiet || git commit -m 'chore(build): regenerate prerendered dist'",

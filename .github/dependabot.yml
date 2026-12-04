@@ -1,0 +1,23 @@
+# Security updates (Settings > Code security) open their own PRs as soon as an
+# advisory lands. This file adds routine version bumps, grouped so a solo
+# maintainer reviews one PR per ecosystem a month rather than one per package.
+version: 2
+updates:
+  # The workflows pin actions by commit SHA; this is what keeps those SHAs
+  # moving to new releases.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

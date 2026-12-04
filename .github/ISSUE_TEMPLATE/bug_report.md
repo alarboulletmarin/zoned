@@ -30,4 +30,4 @@ assignees: ''
 
 - Browser:
 - OS:
-- App version:
+- App version (Settings, About section):

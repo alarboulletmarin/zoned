@@ -1,50 +1,51 @@
-# Contribuer a Zoned
+# Contribuer à Zoned
 
-Merci de votre interet pour Zoned ! Ce projet est une bibliotheque open-source de seances de course a pied basees sur un systeme d'entrainement a 6 zones. Toute contribution est la bienvenue, que vous soyez coureur debutant ou entraineur confirme.
+Merci de votre intérêt pour Zoned ! Ce projet est une bibliothèque open source de séances de course à pied, construite sur un système d'entraînement à 6 zones. Toute contribution est la bienvenue, que vous soyez coureur débutant ou entraîneur confirmé.
 
 ## Comment contribuer
 
-Il y a trois facons de proposer une nouvelle seance :
+Il y a quatre façons de contribuer :
 
-### 1. Via les templates d'issue GitHub
+### 1. Via les modèles d'issue GitHub
 
-La methode la plus simple pour proposer une seance.
+La méthode la plus simple pour proposer une séance.
 
-- **[Idee de seance](https://github.com/alarboulletmarin/zoned/issues/new?template=workout_idea.md)** : pour partager une idee rapide sans details techniques.
-- **[Soumission detaillee](https://github.com/alarboulletmarin/zoned/issues/new?template=workout_detailed.md)** : pour soumettre une seance complete avec blocs, zones et conseils, alignee sur le format `WorkoutTemplate`.
+- **[Idée de séance](https://github.com/alarboulletmarin/zoned/issues/new?template=workout_idea.md)** : pour partager une idée rapide, sans détails techniques.
+- **[Soumission détaillée](https://github.com/alarboulletmarin/zoned/issues/new?template=workout_detailed.md)** : pour soumettre une séance complète avec blocs, zones et conseils, alignée sur le format `WorkoutTemplate`.
 
-### 2. Via une Pull Request avec les donnees JSON
+### 2. Via une Pull Request avec les données JSON
 
-Pour les contributeurs techniques, vous pouvez directement proposer le fichier JSON.
+Pour les contributeurs techniques, vous pouvez proposer directement le fichier JSON.
 
-1. Forkez le depot.
-2. Ajoutez votre seance dans le fichier JSON correspondant a la categorie dans `src/data/workouts/`.
+1. Forkez le dépôt.
+2. Ajoutez votre séance dans le fichier JSON de sa catégorie, dans `src/data/workouts/`.
 3. Respectez les conventions (voir ci-dessous).
 4. **Validez votre JSON** avant d'ouvrir la PR :
 
    ```bash
-   bun run scripts/qa-workout-schema.ts                                 # tout le catalogue
+   bun run scripts/qa-workout-schema.ts                                    # tout le catalogue
    bun run scripts/qa-workout-schema.ts --file src/data/workouts/vma.json  # un seul fichier
    ```
 
-   Le script **echoue** (code de sortie non nul), il n'avertit pas. Il tourne sur chaque Pull Request en CI : une seance invalide passe au rouge avant la fusion, pas au deploiement.
-5. Ouvrez une Pull Request vers la branche `develop` (`main` ne recoit que les releases).
+   Le script **échoue** (code de sortie non nul), il n'avertit pas. Il tourne sur chaque Pull Request en CI : une séance invalide passe au rouge avant la fusion, pas au déploiement.
+5. Lancez `bun run check` (voir [Tester en local](#tester-en-local)).
+6. Ouvrez une Pull Request vers la branche `develop` (`main` ne reçoit que les releases).
 
-### 3. Via le formulaire integre
+### 3. Via le formulaire intégré
 
-Un formulaire de contribution directement dans l'application est accessible a `/contribute`.
+Un formulaire de contribution est accessible directement dans l'application, à `/contribute`.
 
 ### 4. Traduire Zoned
 
-`/contribute?mode=translation` montre ou en est chaque langue et ce qui manque, domaine par domaine. Dans une langue partiellement traduite, chaque texte affiche en anglais a un bouton Traduire qui prepare une issue. Pour un lot, ouvrez une Pull Request avec le modele de traduction ([https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md)). Pour une nouvelle langue, ouvrez une issue « New language ».
+`/contribute?mode=translation` montre où en est chaque langue et ce qui manque, domaine par domaine. Dans une langue partiellement traduite, chaque texte affiché en anglais a un bouton Traduire qui prépare une issue. Pour un lot, ouvrez une Pull Request avec le [modèle de traduction](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md). Pour une nouvelle langue, ouvrez une issue « New language ».
 
 ## Conventions
 
-### Identifiants de seances
+### Identifiants de séances
 
-Chaque seance a un identifiant unique au format `PREFIX-XXX` (numero a 3 chiffres, commence a 001).
+Chaque séance a un identifiant unique au format `PREFIX-XXX` (numéro à 3 chiffres, à partir de 001).
 
-| `category`      | Fichier                              | Prefixe       | Exemple    |
+| `category`      | Fichier                              | Préfixe       | Exemple    |
 |-----------------|--------------------------------------|---------------|------------|
 | recovery        | `recovery.json`                      | `REC`         | `REC-011`  |
 | endurance       | `endurance.json`                     | `END`         | `END-015`  |
@@ -58,54 +59,51 @@ Chaque seance a un identifiant unique au format `PREFIX-XXX` (numero a 3 chiffre
 | mixed           | `mixed.json`                         | `MIX`         | `MIX-007`  |
 | assessment      | `assessment.json`                    | `ASS`         | `ASS-003`  |
 | trail           | `trail.json`                         | `TRL`         | `TRL-012`  |
-| (velo)          | `cycling.json`                       | `CYC`         | `CYC-010`  |
+| (vélo)          | `cycling.json`                       | `CYC`         | `CYC-010`  |
 | (natation)      | `swimming.json`                      | `SWM`         | `SWM-010`  |
 | (renforcement)  | `src/data/strength/sessions/*.json`  | `STR`         | `STR-017`  |
 
-Trois details qui ne se devinent pas :
+Trois détails qui ne se devinent pas :
 
-- La categorie s'ecrit `vma_intervals` dans le type et dans le JSON, alors que le fichier s'appelle `vma.json`.
-- `long_run.json` accepte deux prefixes : `SL-001` a `SL-012` (l'ancien « Sortie Longue ») puis `LR-013` a `LR-016`. Le compteur est partage : le prochain est `LR-017`, pas `LR-005`. Les nouvelles sorties longues utilisent `LR`.
-- `cycling.json` et `swimming.json` ne sont pas des categories : les seances y portent une `category` de course (`endurance`, `threshold`...) et un champ `discipline`. Les seances de renforcement vivent dans `src/data/strength/sessions/`, une `StrengthCategory` par fichier.
+- La catégorie s'écrit `vma_intervals` dans le type et dans le JSON, alors que le fichier s'appelle `vma.json`.
+- `long_run.json` accepte deux préfixes : `SL-001` à `SL-012` (l'ancien « Sortie Longue ») puis `LR-013` à `LR-016`. Le compteur est partagé : le prochain est `LR-017`, pas `LR-005`. Les nouvelles sorties longues utilisent `LR`.
+- `cycling.json` et `swimming.json` ne sont pas des catégories : les séances y portent une `category` de course (`endurance`, `threshold`...) et un champ `discipline`. Les séances de renforcement vivent dans `src/data/strength/sessions/`, une `StrengthCategory` par fichier.
 
-Verifiez le dernier identifiant utilise dans le fichier JSON avant d'en attribuer un nouveau. Un identifiant est definitif : les plans, les favoris et les liens de partage se resolvent par lui.
+Vérifiez le dernier identifiant utilisé dans le fichier JSON avant d'en attribuer un nouveau. Un identifiant est définitif : les plans, les favoris et les liens de partage se résolvent par lui.
 
 ### Structure WorkoutTemplate
 
-Le format complet vit dans **[docs/workout-format.md](docs/workout-format.md)** : champs obligatoires et optionnels, arbre `WorkoutStep`, specs de zone, champs trail, `scaling`, seances de renforcement, exemple commente de bout en bout.
+Le format complet vit dans **[docs/workout-format.md](docs/workout-format.md)** : champs obligatoires et optionnels, arbre `WorkoutStep`, spécifications de zone, champs trail, `scaling`, séances de renforcement, exemple commenté de bout en bout.
 
-C'est la reference unique, en anglais parce qu'elle nomme du code, et elle vaut pour les deux moities de ce document. Ce fichier-ci decrit le processus de contribution, pas le format.
+C'est la référence unique, en anglais parce qu'elle nomme du code, et elle vaut pour les deux moitiés de ce document. Ce fichier-ci décrit le processus de contribution, pas le format.
 
 ### Bilingue
 
-Toutes les seances doivent inclure les textes en francais (champ principal) et en anglais (champ `*En`). Le francais est la langue primaire du projet. Le validateur refuse une seance dont un champ `*En` manque, ou dont un tableau `*En` n'a pas la meme longueur que son equivalent francais.
+Toutes les séances doivent inclure les textes en français (champ principal) et en anglais (champ `*En`). Le français est la langue primaire du projet. Le validateur refuse une séance dont un champ `*En` manque, ou dont un tableau `*En` n'a pas la même longueur que son équivalent français.
 
 ## Tester en local
 
+Il faut [Bun](https://bun.sh) (la version utilisée par la CI est dans `.bun-version`).
+
 ```bash
 bun install
-bun run dev
+bun run dev     # serveur de développement sur http://localhost:5173
+bun run check   # les mêmes contrôles que la CI, à lancer avant d'ouvrir la PR
 ```
 
-Le serveur de developpement demarre sur `http://localhost:5173`.
-
-Verifiez que le build TypeScript passe :
-
-```bash
-bun run build
-```
+`bun run check` enchaîne la vérification des types, les tests, la parité FR/EN, la typographie, la surface des erreurs, les sélecteurs de langue, les icônes, les couleurs de zones et le schéma des séances. Si ça passe chez vous, la CI passe aussi.
 
 ## Code de conduite
 
-En contribuant a ce projet, vous acceptez de maintenir un environnement respectueux et inclusif. Soyez bienveillant dans vos echanges, acceptez les retours constructifs et concentrez-vous sur ce qui est le mieux pour la communaute.
+Ce projet suit le [code de conduite Contributor Covenant](CODE_OF_CONDUCT.md). Soyez bienveillant dans vos échanges, acceptez les retours constructifs et concentrez-vous sur ce qui est le mieux pour la communauté.
 
 ## Licence des contributions
 
-En proposant une contribution, tu confirmes avoir le droit de la soumettre et tu conserves ton droit d’auteur. Les contributions aux séances et aux plans, y compris leurs traductions, sont publiées sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le code, l’interface et les autres contributions originales au projet sont publiés sous [MIT](LICENSE). Les ressources tierces conservent leurs propres licences.
+En proposant une contribution, vous confirmez avoir le droit de la soumettre et vous conservez votre droit d'auteur. Les contributions aux séances et aux plans, y compris leurs traductions, sont publiées sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le code, l'interface et les autres contributions originales au projet sont publiés sous [MIT](LICENSE). Les ressources tierces conservent leurs propres licences.
 
-Concretement : ne soumettez que ce que vous avez ecrit vous-meme, ou du contenu dont la licence autorise cette redistribution. Ne recopiez pas une seance, un article ou une traduction depuis un livre, un site ou une application tierce. Citer une source, en revanche, est encourage : une reference bibliographique attribuee a son auteur renforce la page methodologie.
+Concrètement : ne soumettez que ce que vous avez écrit vous-même, ou du contenu dont la licence autorise cette redistribution. Ne recopiez pas une séance, un article ou une traduction depuis un livre, un site ou une application tierce. Citer une source, en revanche, est encouragé : une référence bibliographique attribuée à son auteur renforce la page méthodologie.
 
-**Il n'y a aucun CLA a signer.**
+**Il n'y a aucun CLA à signer.**
 
 ---
 
@@ -128,7 +126,7 @@ For technical contributors, you can directly propose the JSON file.
 
 1. Fork the repository.
 2. Add your workout to the appropriate category file in `src/data/workouts/`.
-3. Follow the conventions described above (IDs, bilingual fields, WorkoutTemplate structure).
+3. Follow the conventions described in the French half above (the ID table, bilingual fields, the `WorkoutTemplate` structure).
 4. **Validate your JSON** before opening the PR:
 
    ```bash
@@ -137,7 +135,8 @@ For technical contributors, you can directly propose the JSON file.
    ```
 
    The script **fails** with a non-zero exit code, it does not warn. It runs on every Pull Request in CI, so an invalid workout goes red before merge rather than on deploy.
-5. Open a Pull Request against the `develop` branch (`main` only receives releases).
+5. Run `bun run check` (see [Local testing](#local-testing)).
+6. Open a Pull Request against the `develop` branch (`main` only receives releases).
 
 ### 3. Via the in-app form
 
@@ -145,7 +144,7 @@ A built-in contribution form is available at `/contribute`.
 
 ### 4. Translating Zoned
 
-`/contribute?mode=translation` shows where each language stands and what is missing, area by area. In a partly translated language, every text shown in English has a Translate button that prepares an issue. For a batch, open a Pull Request with the translation template ([https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md)). For a new language, open a "New language" issue.
+`/contribute?mode=translation` shows where each language stands and what is missing, area by area. In a partly translated language, every text shown in English has a Translate button that prepares an issue. For a batch, open a Pull Request with the [translation template](https://github.com/alarboulletmarin/zoned/compare/develop...?template=translation.md). For a new language, open a "New language" issue.
 
 ## Workout format
 
@@ -155,15 +154,19 @@ It is the single reference, shared by both halves of this document. This file co
 
 ## Local testing
 
+You need [Bun](https://bun.sh) (CI uses the version in `.bun-version`).
+
 ```bash
 bun install
-bun run dev    # Dev server at http://localhost:5173
-bun run build  # TypeScript check + production build
+bun run dev     # dev server at http://localhost:5173
+bun run check   # the same checks as CI, run it before opening the PR
 ```
+
+`bun run check` runs the typecheck, the tests, FR/EN parity, typography, error surfacing, language selectors, icons, zone colours and the workout schema. If it passes on your machine, CI passes too.
 
 ## Code of conduct
 
-By contributing, you agree to maintain a respectful and inclusive environment. Be kind, accept constructive feedback, and focus on what is best for the community.
+This project follows the [Contributor Covenant code of conduct](CODE_OF_CONDUCT.md). By contributing, you agree to maintain a respectful and inclusive environment. Be kind, accept constructive feedback, and focus on what is best for the community.
 
 ## Licensing of contributions
 
