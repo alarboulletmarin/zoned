@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Today: unfollowing an ongoing plan no longer follows unplaced weeks; finished and upcoming plans still allow implicit week following.
 - Today: complete the Italian labels in the daily view, What I follow sheet and Add to this day panel.
 - Today: hover styles only apply to a mouse pointer, so a tapped day, cell or button no longer stays grey on touch screens.
 - Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
