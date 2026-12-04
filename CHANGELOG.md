@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- Collection pages include their sessions in the initial HTML, in editorial order. Public content links retain the selected language, with a prerender check for English and Italian links.
+- The 17 strength sessions are published for search like the other sessions, each with its own page in every language. (#289)
 
 ### Changed
 
@@ -16,11 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The zones guide answers what Zone 6 is in running, in a short summary and its own section, and its links keep the page language. (#289)
 - The VMA calculator includes a worked race-time example and a link to interval sessions; related glossary terms and the periodization article link to ground contact time. (#289)
 - The app is built with Vite 8; the supported browsers are unchanged.
-- The 17 strength sessions are published for search like the other sessions, each with its own page in every language.
 
 ### Fixed
 
-- Old addresses such as `/routes` or `/my-zones` redirect to the right page in English and Italian too, instead of answering "page not found".
+- Collection pages include their sessions in the initial HTML, in editorial order. Public content links retain the selected language, with a prerender check for English and Italian links. (#289)
+- Old addresses such as `/routes` or `/my-zones` redirect to the right page in English and Italian too, instead of answering "page not found". (#289)
 
 ## [1.5.1] - 2026-12-04
 
