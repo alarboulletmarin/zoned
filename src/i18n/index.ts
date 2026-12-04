@@ -92,7 +92,7 @@ i18n
     partialBundledLanguages: true,
     supportedLngs: LANGUAGE_CODES,
     fallbackLng: (lng) => fallbackChain(parseLanguage(lng)),
-    // Some keys are empty on purpose (no unit, no detail line); since i18next 26
+    // Some keys are empty on purpose (no unit, no detail line); since i18next 27
     // an empty value would otherwise count as missing and show a fallback or the key.
     returnEmptyString: true,
     defaultNS: "common",
