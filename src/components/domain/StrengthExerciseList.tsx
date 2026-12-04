@@ -20,7 +20,7 @@ import { ExerciseImage } from "./ExerciseImage";
 import { MuscleGroupBadges } from "./MuscleGroupBadge";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { StrengthBlock, StrengthExercise } from "@/types/strength";
-import { getExerciseById } from "@/data/strength";
+import { getAllExercisesSync, loadAllExercises } from "@/data/strength";
 import { usePickLang } from "@/lib/i18n-utils";
 import { useLocalize, LocalText } from "@/components/domain/translate";
 import type { Translate } from "@/i18n/types";
@@ -38,30 +38,18 @@ type ExerciseMap = Map<string, StrengthExercise>;
 
 export function StrengthExerciseList({ blocks, phase, className }: StrengthExerciseListProps) {
   const { t } = useTranslation("strength");
-  const [exercises, setExercises] = useState<ExerciseMap>(new Map());
-  const [isLoading, setIsLoading] = useState(true);
+  // Warm on a prerendered page (preloadRoute), so the names are in the HTML.
+  const [all, setAll] = useState(getAllExercisesSync);
+  const isLoading = all === null;
+  const exercises: ExerciseMap = new Map(all?.map((exercise) => [exercise.id, exercise]));
 
   useEffect(() => {
     let cancelled = false;
-
-    async function loadExercises() {
-      const map = new Map<string, StrengthExercise>();
-      const promises = blocks.map(async (block) => {
-        const exercise = await getExerciseById(block.exerciseId);
-        if (exercise && !cancelled) {
-          map.set(block.exerciseId, exercise);
-        }
-      });
-      await Promise.all(promises);
-      if (!cancelled) {
-        setExercises(map);
-        setIsLoading(false);
-      }
-    }
-
-    loadExercises();
+    loadAllExercises().then((loaded) => {
+      if (!cancelled) setAll(loaded);
+    });
     return () => { cancelled = true; };
-  }, [blocks]);
+  }, []);
 
   if (blocks.length === 0) return null;
 

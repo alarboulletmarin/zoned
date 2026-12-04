@@ -1,3 +1,4 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import { useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,7 +19,7 @@ import { loadTodayComposition, mondayOf, placeWeek, saveTodayComposition } from 
 import { triggerStorageWarning } from "@/components/domain/StorageWarning";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 import { useWorkouts } from "@/hooks";
 import { useStrengthWorkouts } from "@/hooks/useStrengthWorkouts";
@@ -41,6 +42,7 @@ const DIFFICULTY_KEYS: Record<string, string> = {
  * it, never invoked as "des études montrent".
  */
 export function PrebuiltWeekDetailPage() {
+  const lang = useLanguage();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -83,7 +85,7 @@ export function PrebuiltWeekDetailPage() {
             title={t("weekly.prebuilt.notFound")}
             action={
               <Button variant="outline" asChild>
-                <Link to="/weeks/new/prebuilt">
+                <Link to={localeTo("/weeks/new/prebuilt", lang)}>
                   <ArrowLeft size={16} />
                   {t("weekly.prebuilt.backToList")}
                 </Link>
@@ -150,7 +152,7 @@ export function PrebuiltWeekDetailPage() {
 
       <div className="zn-pw" data-dock="true">
         <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to="/weeks/new/prebuilt">
+          <Link to={localeTo("/weeks/new/prebuilt", lang)}>
             <ArrowLeft size={16} />
             {t("weekly.prebuilt.backToList")}
           </Link>

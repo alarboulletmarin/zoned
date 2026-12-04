@@ -6,9 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Collection pages include their sessions in the initial HTML, in editorial order. Public content links retain the selected language, with a prerender check for English and Italian links.
+
 ### Changed
 
 - The app is built with Vite 8; the supported browsers are unchanged.
+- The 17 strength sessions are published for search like the other sessions, each with its own page in every language.
+
+### Fixed
+
+- Old addresses such as `/routes` or `/my-zones` redirect to the right page in English and Italian too, instead of answering "page not found".
 
 ## [1.5.1] - 2026-12-04
 

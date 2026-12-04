@@ -1,3 +1,4 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
 import { markViewReady } from "@/lib/directionalTransition";
 import { sharedTransitionName } from "@/lib/sharedTransition";
@@ -75,7 +76,7 @@ import { getWorkoutDiscipline, getPeakZone } from "@/types";
 import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { IntensityBadge } from "@/components/domain/IntensityBadge";
-import { usePickLang, getDateLocale } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang, getDateLocale } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow, type Localized } from "@/components/domain/translate";
 import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
@@ -101,6 +102,7 @@ interface Fact {
 }
 
 export function WorkoutDetailPage() {
+  const lang = useLanguage();
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const navigate = useNavigate();
@@ -216,7 +218,7 @@ export function WorkoutDetailPage() {
           title={t("session:screen.notFoundTitle")}
           action={
             <Button variant="outline" asChild>
-              <Link to="/library">
+              <Link to={localeTo("/library", lang)}>
                 <ArrowLeft />
                 {t("common:actions.backToLibrary")}
               </Link>
@@ -456,7 +458,7 @@ export function WorkoutDetailPage() {
   const goBack = () => {
     const parent = breadcrumbs[breadcrumbs.length - 2];
     if ((window.history.state?.idx ?? 0) > 0 || !parent?.to) navigate(-1);
-    else navigate(parent.to, { state: parent.state });
+    else navigate(/^\/(?:library|collections)(?:[/?#]|$)/.test(parent.to) ? localeTo(parent.to, lang) : parent.to, { state: parent.state });
   };
 
   // The action cluster, rendered in one of two places: in the page from
@@ -781,6 +783,7 @@ function SessionTrail({
   breadcrumbs: BreadcrumbItem[];
   onBack: () => void;
 }) {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
 
   return (
@@ -809,7 +812,7 @@ function SessionTrail({
                     {crumb.label}
                   </span>
                 ) : (
-                  <Link to={crumb.to} state={crumb.state}>
+                  <Link to={/^\/(?:library|collections)(?:[/?#]|$)/.test(crumb.to) ? localeTo(crumb.to, lang) : crumb.to} state={crumb.state}>
                     {crumb.label}
                   </Link>
                 )}
@@ -842,6 +845,7 @@ function FactStrip({ facts }: { facts: Fact[] }) {
  * is the only thing that has to survive.
  */
 function WorkoutProvenance({ sourceId }: { sourceId: string }) {
+  const lang = useLanguage();
   const { t } = useTranslation("session");
   const pick = usePickLang();
   const { workout: source } = useWorkout(sourceId);
@@ -849,7 +853,7 @@ function WorkoutProvenance({ sourceId }: { sourceId: string }) {
   return (
     <p className="zn-body zn-body--sm zn-muted">
       {t("provenance.adaptedFrom")}{" "}
-      <Link to={`/workout/${sourceId}`} className="zn-clink">
+      <Link to={localeTo(`/workout/${sourceId}`, lang)} className="zn-clink">
         {source ? pick(source, "name") : sourceId}
       </Link>
     </p>
@@ -962,6 +966,8 @@ function StrengthWorkoutDetail({
         description={seoDescription}
         canonical={`/workout/${workout.id}`}
         ogType="article"
+        // No per-session card is painted for strength (generate-og-workouts.ts).
+        ogImage="/og-library.png"
         jsonLd={[
           {
             "@type": "ExercisePlan",

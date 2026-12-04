@@ -1,10 +1,11 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { loadUserZonePrefs, saveUserZonePrefs, validateZonePrefs } from "@/lib/zones";
 import type { UserZonePreferences } from "@/types";
 import { cn } from "@/lib/utils";
-import { formatDecimal } from "@/lib/i18n-utils";
+import { useLanguage, formatDecimal } from "@/lib/i18n-utils";
 
 /** The VMA field's DOM id, so another control can focus it. */
 export const ZONE_CTA_INPUT_ID = "zone-cta-vma";
@@ -31,6 +32,7 @@ interface ZonePersonalizationCTAProps {
  * effacer ses fréquences.
  */
 export function ZonePersonalizationCTA({ className, current, onSaved }: ZonePersonalizationCTAProps) {
+  const lang = useLanguage();
   const { t } = useTranslation(["session", "common"]);
   const [editing, setEditing] = useState(false);
   const [vma, setVma] = useState(current?.vma != null ? String(current.vma) : "");
@@ -74,7 +76,7 @@ export function ZonePersonalizationCTA({ className, current, onSaved }: ZonePers
     <form className={cn("zn-zone-cta", className)} onSubmit={handleSubmit}>
       <p className="zn-zone-cta__text">
         <label htmlFor={ZONE_CTA_INPUT_ID}>{t("session:page.vmaPrompt")}</label>
-        <Link to="/calculators/vma" className="zn-zone-cta__help">
+        <Link to={localeTo("/calculators/vma", lang)} className="zn-zone-cta__help">
           {t("common:zonePersonalization.noVma")}
         </Link>
       </p>

@@ -1,3 +1,4 @@
+import { localeTo } from "@/lib/seo/locale-to";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -158,7 +159,7 @@ export function PrebuiltPlanDetailPage() {
             title={t("prebuilt.notFound")}
             action={
               <Button variant="outline" asChild>
-                <Link to="/plan/new/prebuilt">
+                <Link to={localeTo("/plan/new/prebuilt", lang)}>
                   <ArrowLeft size={16} />
                   {t("prebuilt.backToPlans")}
                 </Link>
@@ -232,7 +233,7 @@ export function PrebuiltPlanDetailPage() {
 
       <div className="zn-pw">
         <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to="/plan/new/prebuilt">
+          <Link to={localeTo("/plan/new/prebuilt", lang)}>
             <ArrowLeft size={16} />
             {t("prebuilt.backToPlans")}
           </Link>
