@@ -1,4 +1,5 @@
-import { usePickLang } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 // src/pages/GlossaryTermPage.tsx
 // Detail page for a single glossary term
 
@@ -15,6 +16,7 @@ import { useGlossaryTerm } from "@/hooks/useGlossary";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 
 export function GlossaryTermPage() {
+  const lang = useLanguage();
   const pickLang = usePickLang();
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation("glossary");
@@ -47,7 +49,7 @@ export function GlossaryTermPage() {
           description={t("termNotFoundDescription")}
           action={
             <Button variant="outline" asChild>
-              <Link to="/glossary">{t("backToGlossary")}</Link>
+              <Link to={localeTo("/glossary", lang)}>{t("backToGlossary")}</Link>
             </Button>
           }
         />
@@ -106,7 +108,7 @@ export function GlossaryTermPage() {
               {t("back")}
             </button>
           )}
-          <Link to="/glossary" className="zn-ref__back">
+          <Link to={localeTo("/glossary", lang)} className="zn-ref__back">
             <Book />
             {t("backToGlossary")}
           </Link>

@@ -69,7 +69,7 @@ const MUSCLE_MAP: Record<MuscleGroup, string[]> = {
 
 export function MuscleMap({ workout, className }: MuscleMapProps) {
   const { t } = useTranslation("strength");
-  const isDark = useSyncExternalStore(subscribeToDarkMode, getIsDark);
+  const isDark = useSyncExternalStore(subscribeToDarkMode, getIsDark, () => false);
   const [exerciseMap, setExerciseMap] = useState<Map<string, StrengthExercise>>(new Map());
 
   useEffect(() => {

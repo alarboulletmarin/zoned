@@ -18,9 +18,10 @@ import i18n from "@/i18n";
 import { pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { HAIR, INK, INK_2, createHouse, preparePdfMake, type House } from "./pdfHouse";
+import type { TOptions } from "i18next";
 
-function t(key: string, opts?: Record<string, unknown>): string {
-  return i18n.t(`common:export.raceSimPdf.${key}`, opts);
+function t(key: string, opts?: TOptions): string {
+  return i18n.t(`common:export.raceSimPdf.${key}`, { ...opts });
 }
 
 /** A ruled list: a rule above, a hairline between two lines, a rule below. */

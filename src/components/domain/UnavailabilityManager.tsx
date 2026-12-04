@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Trash2, Plus } from "@/components/icons";
 import { DateInput } from "@/components/ui/date-input";
 import type { Unavailability, UnavailabilityReason } from "@/types/plan";
+import type { Translate } from "@/i18n/types";
 
 interface UnavailabilityManagerProps {
   open: boolean;
@@ -54,7 +55,7 @@ function groupConsecutive(items: Unavailability[]): UnavailGroup[] {
   return groups;
 }
 
-function reasonLabel(reason: UnavailabilityReason, t: (key: string) => string): string {
+function reasonLabel(reason: UnavailabilityReason, t: Translate): string {
   const map: Record<UnavailabilityReason, string> = {
     travel: t("unavailability.reasonTravel"),
     injury: t("unavailability.reasonInjury"),

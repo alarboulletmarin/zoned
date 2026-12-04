@@ -78,6 +78,11 @@ export async function loadAllExercises(): Promise<StrengthExercise[]> {
   return allExercisesCache;
 }
 
+/** Null until loadAllExercises has resolved. */
+export function getAllExercisesSync(): StrengthExercise[] | null {
+  return allExercisesCache;
+}
+
 export async function getExerciseById(
   id: string
 ): Promise<StrengthExercise | undefined> {

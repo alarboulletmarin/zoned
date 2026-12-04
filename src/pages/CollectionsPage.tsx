@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -51,6 +53,7 @@ const COLLECTION_GROUPS: { id: string; titleKey: string; members: string[] }[] =
 ];
 
 export function CollectionsPage() {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
 
   const collections = useCollections();
@@ -111,7 +114,7 @@ export function CollectionsPage() {
               })}
               action={
                 <Button variant="outline" asChild>
-                  <Link to="/library">{t("collections.emptyAction")}</Link>
+                  <Link to={localeTo("/library", lang)}>{t("collections.emptyAction")}</Link>
                 </Button>
               }
             />

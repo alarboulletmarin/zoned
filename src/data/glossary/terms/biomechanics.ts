@@ -182,7 +182,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
       "Plut\u00f4t que de chercher \u00e0 allonger ta foul\u00e9e en avan\u00e7ant le pied, concentre-toi sur une pouss\u00e9e arri\u00e8re dynamique et un bon travail de hanche. La longueur viendra naturellement.",
     exampleEn:
       "Rather than trying to lengthen your stride by reaching forward, focus on a dynamic push-off and good hip drive. The length will come naturally.",
-    relatedTerms: ["cadence", "running-economy", "oscillation-verticale"],
+    relatedTerms: ["cadence", "running-economy", "oscillation-verticale", "temps-contact-sol"],
     keywords: ["foul\u00e9e", "longueur", "overstriding", "hanche", "propulsion"],
   },
   {

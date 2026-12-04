@@ -26,6 +26,8 @@
  * primaire, une pilule à elle ; le doublon est le seul cas où le rail ment.
  */
 
+import { useLanguage } from "@/lib/i18n-utils";
+import { localeTo } from "@/lib/seo/locale-to";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronRight } from "@/components/icons";
@@ -39,6 +41,7 @@ export function HubNav({
   /** Les pages que la page porte déjà autrement, à ne pas répéter. */
   omit?: string[];
 }) {
+  const lang = useLanguage();
   const { t } = useTranslation("common");
   const { pathname } = useLocation();
 
@@ -57,7 +60,7 @@ export function HubNav({
         {pages.map((page) => (
           <li key={page.to}>
             <Link
-              to={page.to}
+              to={/^\/(?:library|collections|calculators|learn|glossary|plan\/new\/prebuilt|weeks\/new\/prebuilt|plan\/prebuilt|weeks\/prebuilt)(?:[/?#]|$)/.test(page.to) ? localeTo(page.to, lang) : page.to}
               viewTransition
               className="zn-hubnav__link"
               aria-current={pathname === page.to ? "page" : undefined}

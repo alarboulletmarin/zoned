@@ -7,7 +7,7 @@
 
 import { loadArticleContent } from "@/data/articles";
 import { loadAllTerms } from "@/data/glossary";
-import { loadAllStrengthSessions } from "@/data/strength";
+import { loadAllExercises, loadAllStrengthSessions } from "@/data/strength";
 import { loadAllWorkouts, loadDisciplineWorkouts } from "@/data/workouts";
 
 export async function preloadRoute(pathname: string): Promise<void> {
@@ -20,6 +20,7 @@ export async function preloadRoute(pathname: string): Promise<void> {
     path.startsWith("/glossary") ||
     path.startsWith("/learn") ||
     path.startsWith("/collections") ||
+    path.startsWith("/compare/") ||
     path === "/plan/new/prebuilt" ||
     path.startsWith("/plan/prebuilt/") ||
     path === "/weeks/new/prebuilt" ||
@@ -33,6 +34,8 @@ export async function preloadRoute(pathname: string): Promise<void> {
       loadDisciplineWorkouts("swimming"),
     );
   }
+
+  if (path.startsWith("/workout/STR-")) jobs.push(loadAllExercises());
 
   const article = path.match(/^\/learn\/([^/]+)$/);
   if (article?.[1]) jobs.push(loadArticleContent(decodeURIComponent(article[1])));

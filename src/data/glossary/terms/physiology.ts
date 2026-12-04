@@ -99,7 +99,7 @@ export const physiologyTerms: GlossaryTerm[] = [
       "Les coureurs kényans ont souvent une excellente économie de course grâce à des jambes légères, une foulée efficace, et des années de course pieds nus pendant l'enfance.",
     exampleEn:
       "Kenyan runners often have excellent running economy thanks to light legs, efficient stride, and years of barefoot running during childhood.",
-    relatedTerms: ["vo2max", "cadence", "strides"],
+    relatedTerms: ["vo2max", "cadence", "strides", "temps-contact-sol"],
     keywords: ["efficacité", "biomécanique", "oxygène", "foulée"],
     externalLinks: [
       {
@@ -126,7 +126,7 @@ export const physiologyTerms: GlossaryTerm[] = [
       "La cadence 'idéale' de 180 spm est un mythe : elle varie selon la vitesse et l'anatomie. L'important est d'éviter les cadences très basses (< 160 spm) qui augmentent l'impact.",
     exampleEn:
       "The 'ideal' 180 spm cadence is a myth: it varies by speed and anatomy. The important thing is to avoid very low cadences (< 160 spm) which increase impact.",
-    relatedTerms: ["running-economy", "strides"],
+    relatedTerms: ["running-economy", "strides", "temps-contact-sol"],
     keywords: ["fréquence", "pas", "pédale", "rpm", "spm"],
   },
   {

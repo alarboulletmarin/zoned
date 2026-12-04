@@ -22,6 +22,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import type { Translate } from "@/i18n/types";
 
 interface SessionTimelineProps {
   workout: WorkoutTemplate;
@@ -60,7 +61,7 @@ function buildTimeTicks(totalMin: number): number[] {
 interface SegmentTooltipContentProps {
   segment: TimelineSegment;
   zoneColors: ZoneColorMap;
-  t: (key: string) => string;
+  t: Translate;
 }
 
 function SegmentTooltipContent({ segment, zoneColors, t }: SegmentTooltipContentProps) {

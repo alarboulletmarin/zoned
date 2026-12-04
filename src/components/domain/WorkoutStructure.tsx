@@ -26,6 +26,7 @@ import { formatDurationMinutes, transformSessionBlocks } from "@/components/visu
 import { ZoneBar, type ZoneBarBlock } from "@/components/visualization/ZoneBar";
 import { ZoneScale } from "@/components/visualization/ZoneScale";
 import type { BlockType, ZoneNumber } from "@/components/visualization/types";
+import type { Translate } from "@/i18n/types";
 
 interface WorkoutStructureProps {
   workout: WorkoutTemplate;
@@ -51,7 +52,7 @@ interface StepItemProps {
   step: WorkoutStep;
   depth: number;
   userZones?: ZoneRange[];
-  t: (key: string, opts?: Record<string, unknown>) => string;
+  t: Translate;
   lang: SupportedLanguage;
 }
 

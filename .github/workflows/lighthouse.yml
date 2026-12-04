@@ -67,6 +67,16 @@
 # reads the median TBT the header above always described, and a regression
 # that slows every run still trips it. CLS stays on "median-run" on purpose,
 # so a single shifting run is not averaged away.
+#
+# Vite 8 (Rolldown), 2026-12, no budget changed. CI runs, develop 47b89114
+# then chore/vite-8: FCP 3158-3164ms -> 3008-3013ms on both URLs (the inline
+# style of index.html is now minified), startup JS 249KB -> 243KB gzipped,
+# script bytes on `/` 819-867KB -> 815-826KB. LCP on `/` 7476-7481ms ->
+# 8673-8688ms, its element unchanged (the prerendered lede): same requests,
+# the entry chunk now carries the common and homepage namespaces. LCP is
+# bimodal on both (3.7s on a run that starts less idle prefetch before the
+# paint), and the slow mode now sits ~300ms under its 9000ms budget. Script
+# bytes sit only 24-35KB under their budget: the ~740KB above is old.
 name: Lighthouse CI
 
 on:
@@ -83,7 +93,7 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -105,7 +115,7 @@ jobs:
 
       - name: Upload Lighthouse reports
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lighthouse-reports
           path: lighthouse-reports

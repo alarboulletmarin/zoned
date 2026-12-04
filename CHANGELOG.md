@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-04
+
+### Added
+
+- The 17 strength sessions are published for search like the other sessions, each with its own page in every language. (#289)
+
+### Changed
+
+- Comparison pages give dated, sourced criteria, add use cases, mark what could not be confirmed, and count Zoned's workouts and calculators from the data. (#289)
+- The zones guide answers what Zone 6 is in running, in a short summary and its own section, and its links keep the page language. (#289)
+- The VMA calculator includes a worked race-time example and a link to interval sessions; related glossary terms and the periodization article link to ground contact time. (#289)
+- The app is built with Vite 8; the supported browsers are unchanged.
+- Dependencies updated: i18next 27 and react-i18next 18, TypeScript 7, plus 18 minor and patch updates and 3 GitHub Actions.
+
+### Fixed
+
+- Collection pages include their sessions in the initial HTML, in editorial order. Public content links retain the selected language, with a prerender check for English and Italian links. (#289)
+- Old addresses such as `/routes` or `/my-zones` redirect to the right page in English and Italian too, instead of answering "page not found". (#289)
+
 ## [1.5.1] - 2026-12-04
 
 ### Changed

@@ -100,12 +100,12 @@ const HEAD_DATE = GIT_DATES_AVAILABLE ? (() => {
 // ── Data extractors ─────────────────────────────────────────────────────────
 
 function getWorkoutIds(): { id: string; lastmod?: string }[] {
-  const workoutsDir = join(DATA_DIR, "workouts");
   const out: { id: string; lastmod?: string }[] = [];
 
-  const files = readdirSync(workoutsDir).filter((f) => f.endsWith(".json"));
-  for (const file of files) {
-    const fullPath = join(workoutsDir, file);
+  const files = ["workouts", "strength/sessions"].flatMap((dir) =>
+    readdirSync(join(DATA_DIR, dir)).filter((f) => f.endsWith(".json")).map((f) => join(DATA_DIR, dir, f)),
+  );
+  for (const fullPath of files) {
     const lastmod = fileCommitIso(fullPath);
     const content = readFileSync(fullPath, "utf-8");
     const data = JSON.parse(content);

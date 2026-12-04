@@ -40,15 +40,16 @@ import {
   zoneInk,
   type House,
 } from "./pdfHouse";
+import type { TOptions } from "i18next";
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 
-function t(key: string, opts?: Record<string, unknown>): string {
-  return i18n.t(`common:export.weekPdf.${key}`, opts);
+function t(key: string, opts?: TOptions): string {
+  return i18n.t(`common:export.weekPdf.${key}`, { ...opts });
 }
 
-function tLib(key: string, opts?: Record<string, unknown>): string {
-  return i18n.t(`library:weekly.${key}`, opts);
+function tLib(key: string, opts?: TOptions): string {
+  return i18n.t(`library:weekly.${key}`, { ...opts });
 }
 
 /** The zone a session prints: the template's dominant zone, or the activity's planned effort. */

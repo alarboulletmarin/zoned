@@ -349,7 +349,7 @@
       "jumpPace": "Vai a {{pace}}/km"
     },
     "chrono": {
-      "kicker": "Tempo di gara → VAM · tempi",
+      "kicker": "Tempo di gara → VAM, tempi",
       "title": "Calcolatore VAM",
       "home": "Home",
       "seoTitle": "Calcolatore VAM da un tempo di gara",
@@ -383,7 +383,11 @@
       "yourChrono": "il tuo tempo",
       "provenance": "Modello di Péronnet e Thibault, profilo intermedio. Lo stesso modello calcola la VAM e i tempi di gara, quindi non possono contraddirsi.",
       "nextSplits": "Dividi {{distance}} in {{time}}",
-      "nextZones": "Vedi le mie zone con {{vma}}"
+      "nextZones": "Vedi le mie zone con {{vma}}",
+      "exampleTitle": "Esempio: 10 km in 45:00",
+      "example": "Per una gara di 10 km in 45:00, il modello con un profilo intermedio stima una VMA di {{vma}} km/h, pari a un ritmo alla VMA di {{pace}} min/km. Questa stima dipende dalla tua resistenza e non sostituisce un test sul campo.",
+      "exampleImperial": "In unità imperiali: {{speed}} mph, pari a {{pace}} min/miglio alla VMA.",
+      "exampleSessions": "Scopri le sessioni di ripetute VMA"
     },
     "splits": {
       "home": "Home",

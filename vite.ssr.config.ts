@@ -44,7 +44,7 @@ export default defineConfig({
     ssr: "src/entry-server.tsx",
     outDir: "dist-ssr",
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         format: "esm",
       },
