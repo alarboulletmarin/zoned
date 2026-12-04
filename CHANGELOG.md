@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Today: hover styles only apply to a mouse pointer, so a tapped day, cell or button no longer stays grey on touch screens.
 - Today: choosing a day or a session answers on the click, the selection slides to it and only the day's content moves, without freezing the page.
 - Contribute: align both modes on one column, compact language coverage, and show one selectable translation area table.
+- Dialogs: closing the search palette or the full language list with a click outside gives focus back to the button that opened it.
 
 ## [1.4.1] - 2026-12-03
 
