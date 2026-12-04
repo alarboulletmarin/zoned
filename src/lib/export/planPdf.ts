@@ -31,6 +31,7 @@ import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
 import { COLUMN_WORDS, INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
+import type { TOptions } from "i18next";
 
 // ── Constants ──────────────────────────────────────────────────────
 
@@ -73,8 +74,8 @@ const DAY_SHORT = {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
-function t(key: string, opts?: Record<string, unknown>): string {
-  return i18n.t(`common:export.planPdf.${key}`, opts);
+function t(key: string, opts?: TOptions): string {
+  return i18n.t(`common:export.planPdf.${key}`, { ...opts });
 }
 
 

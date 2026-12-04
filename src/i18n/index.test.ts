@@ -50,6 +50,11 @@ test("bare URL reads storage before the HTML language, including a third languag
   expect(runBrowser("", "it", "en", undefined, true).detected).toBe("en");
   expect(runBrowser("", "it", "en", undefined, "read").detected).toBe("en");
 });
+test("codes in another case or with a region are still understood", () => {
+  expect(runBrowser("?lang=EN", null, "fr")).toMatchObject({ detected: "en", stored: "en" });
+  expect(runBrowser("", "EN", "fr").detected).toBe("en");
+  expect(runBrowser("", "en-US", "fr").detected).toBe("en");
+});
 test("explicit changes persist, and only they or the URL do", () => {
   expect(runBrowser("", "en", "en", "fr").stored).toBe("fr");
   expect(runBrowser("?lang=en", null, "en").stored).toBe("en");

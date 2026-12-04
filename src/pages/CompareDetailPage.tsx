@@ -24,6 +24,7 @@ import {
   ArrowRight,
 } from "@/components/icons";
 import { usePickLang } from "@/lib/i18n-utils";
+import type { Translate } from "@/i18n/types";
 
 const SITE_URL = "https://zoned.run";
 
@@ -43,7 +44,7 @@ function ComparisonBadge({
   t,
 }: {
   value: ComparisonValue;
-  t: (key: string) => string;
+  t: Translate;
 }) {
   const pickLang = usePickLang();
   switch (value.type) {

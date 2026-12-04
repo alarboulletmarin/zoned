@@ -25,7 +25,7 @@ export const LOGO_RATIO = 3.807;
  */
 export function useCardWord() {
   const { t } = useTranslation("common");
-  return (key: string, values?: Record<string, unknown>) => t(`common:share.print.${key}`, values) as string;
+  return (key: string, values?: Record<string, unknown>) => t(`common:share.print.${key}`, { ...values });
 }
 
 interface BrandMarkProps {

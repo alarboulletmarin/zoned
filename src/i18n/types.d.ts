@@ -12,6 +12,7 @@
  * The exported types below can still be consumed by external scripts (e.g. the
  * FR/EN parity checker in Phase 4) without enabling module augmentation.
  */
+import type { Namespace, TFunction } from "i18next";
 import type frCommon from "./locales/fr/common.json";
 import type frLibrary from "./locales/fr/library.json";
 import type frSession from "./locales/fr/session.json";
@@ -41,3 +42,6 @@ export type I18nResources = {
 };
 
 export type I18nNamespace = keyof I18nResources;
+
+/** A `t` handed down to a helper or a child, whichever namespaces it was bound to. */
+export type Translate = TFunction<Namespace>;

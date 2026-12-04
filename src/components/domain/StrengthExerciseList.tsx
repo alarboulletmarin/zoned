@@ -23,6 +23,7 @@ import type { StrengthBlock, StrengthExercise } from "@/types/strength";
 import { getExerciseById } from "@/data/strength";
 import { usePickLang } from "@/lib/i18n-utils";
 import { useLocalize, LocalText } from "@/components/domain/translate";
+import type { Translate } from "@/i18n/types";
 
 const STACK_SM = { "--gap": "var(--sp-5)" } as CSSProperties;
 
@@ -147,7 +148,7 @@ function groupBySupersets(blocks: StrengthBlock[]): StrengthBlock[][] {
 interface ExerciseItemProps {
   block: StrengthBlock;
   exercise?: StrengthExercise;
-  t: (key: string, opts?: Record<string, unknown>) => string;
+  t: Translate;
 }
 
 function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
