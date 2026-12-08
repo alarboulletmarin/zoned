@@ -503,8 +503,14 @@ export function PlanViewPage() {
         ...sessionsOf(addTarget.week - 1).filter((s) => s.dayOfWeek === 6).map((s) => ({ ...s, dayOfWeek: -1 })),
         ...sessionsOf(addTarget.week + 1).filter((s) => s.dayOfWeek === 0).map((s) => ({ ...s, dayOfWeek: 7 })),
       ],
+      reference: sessionsOf(addTarget.week - 1),
       phase: week?.phase,
+      recoveryWeek: week?.isRecoveryWeek,
       weekNumber: addTarget.week,
+      raceDistance: plan.config.raceDistance,
+      level: plan.config.runnerLevel,
+      longRunDay: plan.config.longRunDay,
+      daysPerWeek: plan.config.daysPerWeek,
       date: getSessionCalendarDate(getPlanMonday(plan), addTarget.week, addTarget.day),
     };
   }, [plan, addTarget]);

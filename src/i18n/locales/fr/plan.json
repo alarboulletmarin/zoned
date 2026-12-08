@@ -445,7 +445,7 @@
       },
       "race": {
         "name": "Allure course",
-        "hint": "Spécifique à ton objectif"
+        "hint": "À l'allure visée"
       },
       "other": {
         "name": "Renfo et autres",
@@ -457,6 +457,7 @@
       "beforeHard": "La veille d'une séance dure, on reste facile",
       "noLong": "Pas encore de sortie longue cette semaine",
       "noQuality": "Pas encore de séance de qualité cette semaine",
+      "secondQuality": "Une seule qualité cette semaine, la phase en prévoit deux",
       "noStrength": "Aucune séance de renfo cette semaine",
       "likeEasy": "Comme les autres jours faciles de la semaine",
       "easy": "Un footing facile ne gêne rien dans la semaine"

@@ -1789,7 +1789,7 @@
   gap: var(--sp-4);
   inline-size: 100%;
 
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   text-align: start;
 
   background: var(--surface-card);
@@ -1822,7 +1822,7 @@
 .zn-planpanel__item-main {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-1);
   flex: 1;
   min-inline-size: 0;
 }
@@ -1839,10 +1839,20 @@
   overflow: hidden;
 }
 
-/* The duration, on the right of a row, as the rest of the app states it. */
+/* The name and, on its right, the duration the session will be placed with. */
+.zn-planpanel__item-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+}
+
+.zn-planpanel__item-head > .zn-planpanel__item-name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
 .zn-planpanel__item-dur {
   flex: none;
-  align-self: center;
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
@@ -1902,6 +1912,46 @@
 
 .zn-planpanel__tile-hint {
   font: var(--type-caption);
+  color: var(--text-faint);
+}
+
+/* Why this one, for this day: the line that matters most under a suggestion. */
+.zn-planpanel__item-reason {
+  font: var(--fw-medium) var(--fs-caption) / var(--lh-caption) var(--font-text);
+  color: var(--text-body);
+}
+
+/* What the session is: the first sentence of its description, two lines at most. */
+.zn-planpanel__item-desc {
+  font: var(--type-caption);
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Under a suggestion the reason already takes a line: one for the
+   description, so Pour ce jour and the families still fit a phone. */
+.zn-planpanel__item-reason ~ .zn-planpanel__item-desc {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+/* How it runs: the library's condensed zone profile, full width. */
+.zn-planpanel__item-profile {
+  display: flex;
+  inline-size: 100%;
+  margin-block-start: var(--sp-1);
+}
+
+/* Strength has no zone: its category in the profile's place. */
+.zn-planpanel__item-kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
   color: var(--text-faint);
 }
 

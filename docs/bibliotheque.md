@@ -205,10 +205,20 @@ Allure course, Renfo et autres. Toute catégorie de course y est une fois et
 une seule (test dans `daySuggestions.test.ts`) ; une famille sans séance
 n'est pas proposée (`pickerFamilies`, sur `familyIndex`). L'accueil montre
 d'abord Pour ce jour, deux séances choisies par `suggestForDay`
-(`lib/daySuggestions.ts`) avec leur raison : un voisin dur ne laisse
-proposer que du facile ; sinon la longue qui manque (le week-end), la
-qualité qui manque (selon la phase) ; puis le renfo qui manque, puis un
-footing de la durée des autres jours faciles.
+(`lib/daySuggestions.ts`) avec leur raison, sur les règles du générateur :
+un voisin dur ne laisse proposer que du facile ; sinon la longue qui manque
+(le jour de la longue du plan, le week-end sans plan), une ou deux qualités
+selon la phase et les jours par semaine, du type que donne
+`getKeySessionTypes` pour la phase et la distance ; puis le renfo qui
+manque, puis un footing. Rien au-dessus du niveau du coureur ni rien
+qu'`isPlanEligible` écarte ; la durée visée est celle des séances du même
+type déjà posées. L'éditeur de semaine, sans plan, suppose un niveau
+intermédiaire.
+
+Chaque rangée donne la durée que la séance aura une fois posée
+(`placedDurationFor`, la même que `sessionFromWorkout`, test à l'appui), la
+première phrase de sa description et le profil de zones condensé de la
+bibliothèque (le renfo n'en a pas).
 
 ## Les données
 

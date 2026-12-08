@@ -9,6 +9,8 @@ const { loadAllWorkouts, categories } = await import("@/data/workouts");
 const { loadAllStrengthSessions } = await import("@/data/strength");
 const { suggestForDay } = await import("./daySuggestions");
 const { PICKER_FAMILIES, pickerFamilies } = await import("./libraryFilters");
+const { placedDurationFor } = await import("./sessionPrecision");
+const { sessionFromWorkout } = await import("./weekToPlan");
 
 const workouts = await loadAllWorkouts();
 const strength = await loadAllStrengthSessions();
@@ -24,46 +26,99 @@ const session = (dayOfWeek: number, sessionType: WeekSession["sessionType"], min
 const suggest = (day: number, week: WeekSession[], phase?: Parameters<typeof suggestForDay>[0]["phase"]) =>
   suggestForDay({ day, week, phase, workouts, strength });
 
-const categoryOf = (id: string) => byId.get(id)?.category ?? "strength";
+
+type Ctx = Omit<Parameters<typeof suggestForDay>[0], "day" | "week" | "workouts" | "strength">;
+
+const suggestWith = (day: number, week: WeekSession[], ctx: Ctx = {}) =>
+  suggestForDay({ day, week, ...ctx, workouts, strength });
+
+const typeOf = (id: string) => byId.get(id)?.sessionType ?? "strength";
+const LEVELS = ["beginner", "intermediate", "advanced", "elite"] as const;
+const levelOf = (w: { difficulty: string }) => LEVELS.indexOf(w.difficulty as (typeof LEVELS)[number]);
 
 describe("suggestForDay", () => {
   test("an empty week: a quality for the phase, then strength", () => {
     const out = suggest(2, [], "build");
     expect(out.map((s) => s.reason)).toEqual(["noQuality", "noStrength"]);
-    expect(categoryOf(out[0].workout.id)).toBe("threshold");
+    expect(typeOf(out[0].workout.id)).toBe("vo2max");
     const renfo = strength.find((s) => s.id === out[1].workout.id);
     expect(["runner_full_body", "runner_lower", "runner_core"]).toContain(renfo?.category ?? "");
   });
 
-  test("the quality follows the phase", () => {
-    expect(categoryOf(suggest(2, [], "base")[0].workout.id)).toBe("fartlek");
-    expect(categoryOf(suggest(2, [], "peak")[0].workout.id)).toBe("vma_intervals");
-    expect(categoryOf(suggest(2, [], "taper")[0].workout.id)).toBe("race_pace");
+  test("the quality follows the phase and the race distance, as the generator", () => {
+    expect(typeOf(suggestWith(2, [], { phase: "base", raceDistance: "10K" })[0].workout.id)).toBe("fartlek");
+    expect(typeOf(suggestWith(2, [], { phase: "build", raceDistance: "10K" })[0].workout.id)).toBe("vo2max");
+    expect(typeOf(suggestWith(2, [], { phase: "build", raceDistance: "marathon" })[0].workout.id)).toBe("threshold");
+    expect(typeOf(suggestWith(2, [], { phase: "base", raceDistance: "trail" })[0].workout.id)).toBe("hills");
+    expect(typeOf(suggestWith(2, [], { phase: "taper", raceDistance: "semi" })[0].workout.id)).toBe("race_specific");
   });
 
-  test("no quality in a recovery phase", () => {
+  test("the quality type turns from one week to the next", () => {
+    const one = suggestWith(2, [], { phase: "build", raceDistance: "10K", weekNumber: 0 })[0];
+    const two = suggestWith(2, [], { phase: "build", raceDistance: "10K", weekNumber: 1 })[0];
+    expect(typeOf(one.workout.id)).toBe("vo2max");
+    expect(typeOf(two.workout.id)).toBe("threshold");
+  });
+
+  test("no quality in a recovery phase or a recovery week", () => {
     expect(suggest(2, [], "recovery").map((s) => s.reason)).toEqual(["noStrength", "easy"]);
+    expect(suggestWith(2, [], { phase: "build", recoveryWeek: true }).map((s) => s.reason)).toEqual(["noStrength", "easy"]);
+  });
+
+  test("one quality in base up to five days a week, two later", () => {
+    const week = [session(0, "fartlek", 50)];
+    expect(suggestWith(3, week, { phase: "base", daysPerWeek: 4 }).map((s) => s.reason)).not.toContain("secondQuality");
+    expect(suggestWith(3, week, { phase: "base", daysPerWeek: 6 })[0].reason).toBe("secondQuality");
+    expect(suggestWith(3, week, { phase: "build", daysPerWeek: 4 })[0].reason).toBe("secondQuality");
+    const two = [...week, session(5, "threshold", 50)];
+    expect(suggestWith(3, two, { phase: "build" }).map((s) => s.reason)).not.toContain("secondQuality");
+  });
+
+  test("nothing above the runner's level, nothing a plan cannot promise", () => {
+    for (const level of LEVELS) {
+      for (const phase of ["base", "build", "peak", "taper"] as const) {
+        for (let day = 0; day < 7; day++) {
+          for (const s of suggestWith(day, [], { phase, level, raceDistance: "10K" })) {
+            expect(levelOf(s.workout)).toBeLessThanOrEqual(LEVELS.indexOf(level));
+            if ("selectionCriteria" in s.workout) {
+              expect(s.workout.selectionCriteria.tags).not.toContain("situational");
+              expect(s.workout.selectionCriteria.tags).not.toContain("social");
+            }
+          }
+        }
+      }
+    }
   });
 
   test("the day after a hard session: never a quality nor the long run", () => {
     const week = [session(1, "threshold", 60)];
     const out = suggest(2, week, "build");
     expect(out[0].reason).toBe("afterHard");
-    expect(categoryOf(out[0].workout.id)).toBe("recovery");
+    expect(typeOf(out[0].workout.id)).toBe("recovery");
     expect(out.map((s) => s.reason)).not.toContain("noQuality");
   });
 
   test("the day before a long run stays easy", () => {
     const out = suggest(5, [session(6, "long_run", 100)], "build");
     expect(out[0].reason).toBe("beforeHard");
-    expect(categoryOf(out[0].workout.id)).toBe("endurance");
+    expect(typeOf(out[0].workout.id)).toBe("endurance");
     expect(out.map((s) => s.reason)).not.toContain("noLong");
   });
 
-  test("the long run is offered on a weekend day only", () => {
+  test("the long run on the plan's long run day, the weekend without a plan", () => {
     const week = [session(1, "threshold"), session(3, "endurance")];
     expect(suggest(6, week)[0].reason).toBe("noLong");
     expect(suggest(4, week).map((s) => s.reason)).not.toContain("noLong");
+    expect(suggestWith(5, week, { longRunDay: 5 })[0].reason).toBe("noLong");
+    expect(suggestWith(6, week, { longRunDay: 5 }).map((s) => s.reason)).not.toContain("noLong");
+  });
+
+  test("the target duration is the one of the same sessions already placed", () => {
+    const week = [session(1, "threshold"), session(3, "endurance")];
+    const short = suggestWith(6, week, { reference: [session(6, "long_run", 60)] })[0];
+    const long = suggestWith(6, week, { reference: [session(6, "long_run", 150)] })[0];
+    expect(placedDurationFor(short.workout)).toBeLessThan(placedDurationFor(long.workout));
+    expect(Math.abs(placedDurationFor(long.workout) - 150)).toBeLessThanOrEqual(20);
   });
 
   test("a full week: strength, then a footing as long as the other easy days", () => {
@@ -74,8 +129,11 @@ describe("suggestForDay", () => {
       session(6, "long_run", 100),
     ];
     const out = suggest(4, week, "build");
-    expect(out.map((s) => s.reason)).toEqual(["noStrength", "likeEasy"]);
-    expect(out[1].workout.typicalDuration.min).toBeLessThanOrEqual(60);
+    expect(out[0].reason).toBe("secondQuality");
+    const full = [...week, session(2, "strength", 25)];
+    const easy = suggestWith(4, full, { phase: "base" });
+    expect(easy.map((s) => s.reason)).toEqual(["likeEasy"]);
+    expect(Math.abs(placedDurationFor(easy[0].workout) - 40)).toBeLessThanOrEqual(5);
   });
 
   test("never twice the same session, never one already in the week", () => {
@@ -89,7 +147,7 @@ describe("suggestForDay", () => {
   test("a day that already holds a hard session gets no second one", () => {
     const out = suggest(5, [session(5, "threshold", 60)], "build");
     expect(out.map((s) => s.reason)).not.toContain("noLong");
-    expect(out.map((s) => s.reason)).not.toContain("noQuality");
+    expect(out.map((s) => s.reason)).not.toContain("secondQuality");
   });
 
   test("the neighbouring weeks count as neighbours, not as the week", () => {
@@ -104,6 +162,14 @@ describe("suggestForDay", () => {
 
   test("an empty catalogue gives nothing", () => {
     expect(suggestForDay({ day: 2, week: [], workouts: [], strength: [] })).toEqual([]);
+  });
+});
+
+describe("placedDurationFor", () => {
+  test("the duration shown is the one placed, for every session of the catalogue", () => {
+    for (const w of [...workouts, ...strength]) {
+      expect(placedDurationFor(w)).toBe(sessionFromWorkout(0, w).estimatedDurationMin);
+    }
   });
 });
 

@@ -433,9 +433,24 @@ export function TodayPage() {
     const week = [0, 1, 2, 3, 4, 5, 6].flatMap(sessionsOn);
     // Le dimanche d'avant et le lundi d'après, posés à -1 et 7.
     const around = [-1, 7].flatMap((d) => sessionsOn(d).map((s) => ({ ...s, dayOfWeek: d })));
+    // La semaine d'avant, pour les durées visées seulement.
+    const reference = [-7, -6, -5, -4, -3, -2, -1].flatMap(sessionsOn);
     const weekNumber = selected.weekNumber || undefined;
-    const phase = focus.plan?.weeks.find((w) => w.weekNumber === weekNumber)?.phase;
-    return { week, around, phase, weekNumber, date };
+    const planWeek = focus.plan?.weeks.find((w) => w.weekNumber === weekNumber);
+    const config = focus.plan?.config;
+    return {
+      week,
+      around,
+      reference,
+      phase: planWeek?.phase,
+      recoveryWeek: planWeek?.isRecoveryWeek,
+      weekNumber,
+      raceDistance: config?.raceDistance,
+      level: config?.runnerLevel,
+      longRunDay: config?.longRunDay,
+      daysPerWeek: config?.daysPerWeek,
+      date,
+    };
   }, [addTarget, dayIso, selected, focus]);
 
   const handleAddWorkout = useCallback(

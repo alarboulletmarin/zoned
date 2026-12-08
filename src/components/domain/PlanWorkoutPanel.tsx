@@ -10,7 +10,7 @@ import { useScrollLock } from "@/components/ui/native-dialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSheetDrag } from "@/hooks/useSheetDrag";
-import { isStrengthWorkout, type AnyWorkoutTemplate, type TrainingPhase, type WorkoutTemplate } from "@/types";
+import { isStrengthWorkout, type AnyWorkoutTemplate, type WorkoutTemplate } from "@/types";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { getDateLocale, usePickLang } from "@/lib/i18n-utils";
 import { PANEL_ACTIVITY_KINDS, activityWorkoutId, type ActivityKind } from "@/lib/activitySession";
@@ -20,10 +20,11 @@ import {
   matchesSearch,
   measureWorkout,
   pickerFamilies,
-  sortWorkouts,
   type PickerFamily,
 } from "@/lib/libraryFilters";
-import { suggestForDay, type WeekSession } from "@/lib/daySuggestions";
+import { suggestForDay, type DayContext } from "@/lib/daySuggestions";
+import { placedDurationFor } from "@/lib/sessionPrecision";
+import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { normalizeSearch } from "@/lib/search-utils";
 
 // ── Views ─────────────────────────────────────────────────────────
@@ -46,12 +47,7 @@ const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 // ── Props ─────────────────────────────────────────────────────────
 
 /** The week the day sits in: what Pour ce jour reads, and the subtitle. */
-export interface AddSessionContext {
-  week: readonly WeekSession[];
-  /** The previous Sunday (`dayOfWeek` -1) and the next Monday (7), when known. */
-  around?: readonly WeekSession[];
-  phase?: TrainingPhase;
-  weekNumber?: number;
+export interface AddSessionContext extends DayContext {
   date?: Date;
 }
 
@@ -155,10 +151,8 @@ export function PlanWorkoutPanel({
   const suggestions = useMemo(() => {
     if (!context || day == null || isLoading) return [];
     return suggestForDay({
+      ...context,
       day,
-      week: context.week,
-      around: context.around,
-      phase: context.phase,
       workouts: allWorkouts.filter((w) => !isCustomWorkoutId(w.id)),
       strength: strengthSessions,
     });
@@ -190,19 +184,19 @@ export function PlanWorkoutPanel({
   const query = normalizeSearch(search.trim());
   const searched = useMemo(() => pool.filter((w) => matchesSearch(w, query)), [pool, query]);
   const hasTrack = useMemo(() => searched.some((w) => measureWorkout(w).needsTrack), [searched]);
-  const hasShort = useMemo(() => searched.some((w) => measureWorkout(w).duration <= SHORT_MAX_MIN), [searched]);
+  const hasShort = useMemo(() => searched.some((w) => placedDurationFor(w) <= SHORT_MAX_MIN), [searched]);
 
-  // By duration; inside a family, first in the order of its categories, so
-  // the VMA comes before the tests in Fractionné.
+  // By the duration a session will be placed with, the one each row shows;
+  // inside a family, first in the order of its categories, so the VMA comes
+  // before the tests in Fractionné.
   const listed = useMemo(() => {
-    const byDuration = sortWorkouts(
-      searched.filter(
+    const byDuration = searched
+      .filter(
         (w) =>
-          (!shortOnly || measureWorkout(w).duration <= SHORT_MAX_MIN) &&
+          (!shortOnly || placedDurationFor(w) <= SHORT_MAX_MIN) &&
           (!trackOnly || measureWorkout(w).needsTrack),
-      ),
-      "duration",
-    );
+      )
+      .sort((a, b) => placedDurationFor(a) - placedDurationFor(b) || a.id.localeCompare(b.id));
     const order = PICKER_FAMILIES.find((f) => f.id === view)?.categories;
     if (!order?.length) return byDuration;
     const rank = (w: AnyWorkoutTemplate) => (isStrengthWorkout(w) ? 0 : order.indexOf(w.category));
@@ -239,7 +233,9 @@ export function PlanWorkoutPanel({
     return parts.filter(Boolean).join(", ");
   }, [context, day, t, tLibrary]);
 
-  const durationOf = useCallback((w: AnyWorkoutTemplate) => formatDurationMinutes(measureWorkout(w).duration), []);
+  // The duration the session is placed with, not the template's: a loose
+  // session lands on the middle of its range (`placedDurationFor`).
+  const durationOf = useCallback((w: AnyWorkoutTemplate) => formatDurationMinutes(placedDurationFor(w)), []);
 
   // ── Don't render if closed ───────────────────────────────────
   if (!isOpen && !side) return null;
@@ -248,7 +244,7 @@ export function PlanWorkoutPanel({
   const row = (
     id: string,
     name: string,
-    options: { workout?: AnyWorkoutTemplate; sub?: string; duration?: string },
+    options: { workout?: AnyWorkoutTemplate; reason?: string; sub?: string; duration?: string },
   ) => (
     <Item
       type={inline ? undefined : "button"}
@@ -281,10 +277,14 @@ export function PlanWorkoutPanel({
       data-draggable={inline ? "true" : undefined}
     >
       <span className="zn-planpanel__item-main">
-        <span className="zn-planpanel__item-name">{name}</span>
+        <span className="zn-planpanel__item-head">
+          <span className="zn-planpanel__item-name">{name}</span>
+          {options.duration && <span className="zn-planpanel__item-dur">{options.duration}</span>}
+        </span>
+        {options.reason && <span className="zn-planpanel__item-reason">{options.reason}</span>}
         {options.sub && <span className="zn-planpanel__item-sub">{options.sub}</span>}
+        {options.workout && <RowFacts workout={options.workout} />}
       </span>
-      {options.duration && <span className="zn-planpanel__item-dur">{options.duration}</span>}
       {inline && <Grab />}
     </Item>
   );
@@ -312,7 +312,7 @@ export function PlanWorkoutPanel({
           {suggestions.map((s) =>
             row(s.workout.id, pick(s.workout, "name"), {
               workout: s.workout,
-              sub: t(`workoutPanel.reasons.${s.reason}`),
+              reason: t(`workoutPanel.reasons.${s.reason}`),
               duration: durationOf(s.workout),
             }),
           )}
@@ -543,6 +543,43 @@ export function PlanWorkoutPanel({
         <div data-sheet-handle className="zn-planpanel__grip" />
         {panelContent}
       </div>
+    </>
+  );
+}
+
+/** The first sentence of a description: what the session is, in a line or two. */
+function firstSentence(text: string): string {
+  const trimmed = text.trim();
+  const end = trimmed.search(/[.!?](\s|$)/);
+  return end === -1 ? trimmed : trimmed.slice(0, end + 1);
+}
+
+/**
+ * What a session is and how it runs, under its name: the first sentence of
+ * its description, then the library's condensed zone profile. Strength has no
+ * zone, and its category shows only without a description.
+ */
+function RowFacts({ workout }: { workout: AnyWorkoutTemplate }) {
+  const pick = usePickLang();
+  const { t: tStrength } = useTranslation("strength");
+  const strength = isStrengthWorkout(workout);
+  const blocks = useMemo(
+    () => (strength ? [] : toZoneBarBlocks(workout as WorkoutTemplate)),
+    [workout, strength],
+  );
+  const description = firstSentence(pick(workout, "description") ?? "");
+  return (
+    <>
+      {description && <span className="zn-planpanel__item-desc">{description}</span>}
+      {strength ? (
+        // Its description already says what it works on; the category only
+        // stands in when there is none.
+        !description && <span className="zn-planpanel__item-kind">{tStrength(`categories.${workout.category}`)}</span>
+      ) : (
+        blocks.length > 0 && (
+          <ZoneBar condense decorative blocks={blocks} height={24} className="zn-planpanel__item-profile" />
+        )
+      )}
     </>
   );
 }

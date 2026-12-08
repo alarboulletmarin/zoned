@@ -445,7 +445,7 @@
       },
       "race": {
         "name": "Ritmo gara",
-        "hint": "Specifico per il tuo obiettivo"
+        "hint": "Al ritmo obiettivo"
       },
       "other": {
         "name": "Forza e altro",
@@ -457,6 +457,7 @@
       "beforeHard": "Il giorno prima di una seduta dura, si resta facili",
       "noLong": "Ancora nessun lungo questa settimana",
       "noQuality": "Ancora nessuna seduta di qualità questa settimana",
+      "secondQuality": "Una sola seduta di qualità questa settimana, la fase ne prevede due",
       "noStrength": "Nessuna seduta di forza questa settimana",
       "likeEasy": "Come gli altri giorni facili della settimana",
       "easy": "Una corsa facile non intralcia mai la settimana"
