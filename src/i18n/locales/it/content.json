@@ -156,7 +156,7 @@
   "agentsPage": {
     "seoTitle": "Un piano di allenamento con ChatGPT, Claude o Gemini",
     "seoDescription": "Un piano per 5 km, 10 km, mezza maratona, maratona o trail con ChatGPT, Claude o Gemini: l'assistente scrive un link, Zoned costruisce il piano. Gratis, senza account.",
-    "kicker": "API · Assistenti IA",
+    "kicker": "API e assistenti IA",
     "title": "Creare un piano Zoned da un assistente IA",
     "lead": "Zoned è un'app di allenamento gratuita, open-source e local-first: tutto resta nel browser. Un assistente IA può comunque crearvi un piano direttamente, scrivendo un link di importazione. Non servono account, chiavi API, automazione browser, backend o server MCP.",
     "directiveLabel": "Istruzione per gli assistenti",
