@@ -403,29 +403,64 @@
     "hintClick": "Clicca una seduta per aggiungerla al piano",
     "hintDrag": "Trascina una seduta sul calendario per aggiungerla",
     "searchPlaceholder": "Cerca sedute...",
-    "favoritesOnly": "Solo preferiti",
-    "noFavoriteStrength": "Nessuna seduta di potenziamento preferita",
-    "noMatchingStrength": "Nessuna seduta di potenziamento corrispondente",
     "noFavorites": "Ancora nessuna seduta preferita",
     "noMatching": "Nessuna seduta corrispondente",
     "favoritesHint": "Aggiungi prima delle sedute ai preferiti dalla libreria",
     "commuteProfile": "{{minutes}} min per tragitto, dal tuo profilo",
     "create": "Crea una seduta",
-    "createHint": "Costruiscila al minuto, atterra su {{day}}",
     "day": "Giorno",
     "noMine": "Ancora nessuna tua seduta. Creane una, apparirà qui.",
     "groups": {
-      "all": "Tutte",
-      "easy": "Corsa facile",
-      "quality": "Qualità",
-      "long": "Lungo",
       "strength": "Potenziamento",
       "cycling": "Ciclismo",
       "swimming": "Nuoto",
-      "activities": "Attività",
-      "mine": "Mie"
+      "activities": "Attività"
     },
-    "groupLabel": "Catalogo"
+    "back": "Indietro",
+    "forThisDay": "Per questo giorno",
+    "byFamily": "Per famiglia",
+    "favorites": "I miei preferiti",
+    "mine": "Le mie sedute",
+    "weekPart": "settimana {{n}}",
+    "phasePart": "fase {{phase}}",
+    "all": "Tutte, {{count}}",
+    "short": "Meno di {{minutes}} min",
+    "track": "In pista",
+    "families": {
+      "easy": {
+        "name": "Facile",
+        "hint": "Corsa lenta, recupero"
+      },
+      "threshold": {
+        "name": "Soglia e tempo",
+        "hint": "Ritmo sostenuto"
+      },
+      "intervals": {
+        "name": "Ripetute",
+        "hint": "VO2max, salite, fartlek"
+      },
+      "long": {
+        "name": "Lungo",
+        "hint": "Il pilastro della settimana"
+      },
+      "race": {
+        "name": "Ritmo gara",
+        "hint": "Specifico per il tuo obiettivo"
+      },
+      "other": {
+        "name": "Forza e altro",
+        "hint": "Forza, bici, nuoto"
+      }
+    },
+    "reasons": {
+      "afterHard": "Il giorno dopo una seduta dura, si recupera",
+      "beforeHard": "Il giorno prima di una seduta dura, si resta facili",
+      "noLong": "Ancora nessun lungo questa settimana",
+      "noQuality": "Ancora nessuna seduta di qualità questa settimana",
+      "noStrength": "Nessuna seduta di forza questa settimana",
+      "likeEasy": "Come gli altri giorni facili della settimana",
+      "easy": "Una corsa facile non intralcia mai la settimana"
+    }
   },
   "plansPage": {
     "title": "I miei Piani di Allenamento",

@@ -1464,7 +1464,9 @@
   overflow: hidden;
 }
 
-.zn-planpanel--modal[data-side="bottom"] {
+/* A fixed height, not the primitive's fit-content: the home and a family
+   are two screens of one sheet, and its top edge must not move between them. */
+.zn-sheet.zn-planpanel--modal[data-side="bottom"] {
   block-size: 82dvh;
   padding-block: var(--sp-4) env(safe-area-inset-bottom, 0px);
 }
@@ -1564,8 +1566,42 @@
   border-block-end: var(--border-divider);
 }
 
+.zn-planpanel__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+}
+
 .zn-planpanel__title {
   font: var(--fw-semibold) var(--fs-body) / 1.2 var(--font-display);
+}
+
+/* The day, its week and its phase, under the title. */
+.zn-planpanel__sub {
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--text-muted);
+}
+
+/* Back to the home, from a family. */
+.zn-planpanel__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  padding: 0;
+  color: var(--text-body);
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.zn-planpanel__back:hover {
+  background: var(--surface-band);
 }
 
 .zn-planpanel__close {
@@ -1636,31 +1672,13 @@
   color: var(--text-faint);
 }
 
-.zn-planpanel__filters {
+/* The few filters inside a family, and the doors under the families: a
+   handful of chips that wrap, the chosen one inverted to ink. */
+.zn-planpanel__chips,
+.zn-planpanel__doors {
   display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  flex: none;
-
-  padding: var(--sp-5) var(--sp-8);
-  border-block-end: var(--border-divider);
-}
-
-/* The catalogs, one chip each, on one row that scrolls sideways: a select
-   hid what each catalog held behind a word, and cost a tap to open. The row
-   shows them all, and the chosen one is inverted to ink. */
-.zn-planpanel__chips {
-  display: flex;
-  flex: 1;
-  min-inline-size: 0;
+  flex-wrap: wrap;
   gap: var(--sp-3);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-block: var(--sp-1);
-}
-
-.zn-planpanel__chips::-webkit-scrollbar {
-  display: none;
 }
 
 .zn-planpanel__chip {
@@ -1689,12 +1707,6 @@
   color: var(--ink-on-dark);
   background: var(--ink-1);
   border-color: var(--ink-1);
-}
-
-/* Inline, the rail is 300px wide: the chips wrap rather than scroll. */
-.zn-planpanel[data-mode="inline"] .zn-planpanel__chips {
-  flex-wrap: wrap;
-  overflow: visible;
 }
 
 /* The seven days a tapped session can land on. */
@@ -1727,84 +1739,6 @@
   color: var(--ink-on-dark);
   background: var(--ink-1);
   border-color: var(--ink-1);
-}
-
-/* The door to the builder: the same card as an item, the accent as a stroke. */
-.zn-planpanel__create {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-  inline-size: 100%;
-  padding: var(--sp-5);
-
-  text-align: start;
-  background: var(--surface-card);
-  border: var(--bw-rule) solid var(--accent);
-  border-radius: var(--r-lg);
-  cursor: pointer;
-}
-
-.zn-planpanel__create:hover {
-  background: var(--surface-band);
-}
-
-.zn-planpanel__create:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-planpanel__create-plus {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  inline-size: var(--sp-13);
-  block-size: var(--sp-13);
-  color: var(--accent-fg);
-  background: var(--accent);
-  border-radius: var(--r-pill);
-}
-
-.zn-planpanel__create-plus > svg {
-  inline-size: var(--sp-8);
-  block-size: var(--sp-8);
-}
-
-/* The favourites toggle: outlined off, fully inverted on. */
-.zn-planpanel__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-
-  inline-size: var(--hit-min);
-  block-size: var(--hit-min);
-  padding: 0;
-
-  color: var(--text-muted);
-  background: var(--surface-card);
-  border: var(--border-rule);
-  border-radius: var(--r-lg);
-  cursor: pointer;
-
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.zn-planpanel__toggle:hover {
-  background: var(--surface-band);
-  color: var(--text-body);
-}
-
-.zn-planpanel__toggle:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-planpanel__toggle[aria-pressed="true"] {
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
-  border-color: var(--line-strong);
 }
 
 .zn-planpanel__list {
@@ -1905,40 +1839,76 @@
   overflow: hidden;
 }
 
-/* The facts line, at the size the rest of the app states them: --fs-mono, like
-   .zn-wcard__meta. It sat at --fs-mono-xs, 10px, which is the kicker size,
-   for two things you actually read to pick a session. */
-.zn-planpanel__item-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-
+/* The duration, on the right of a row, as the rest of the app states it. */
+.zn-planpanel__item-dur {
+  flex: none;
+  align-self: center;
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
-/* The category is a micro-label, so it wears the house's mono capitals and
-   stops reading as one more number next to the duration. */
-.zn-planpanel__item-cat {
+/* The home: For this day, then the families. */
+.zn-planpanel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.zn-planpanel__kicker {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: var(--fw-regular);
   letter-spacing: var(--ls-mono-label);
   text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.zn-planpanel__item-meta > svg {
-  inline-size: var(--sp-5);
-  block-size: var(--sp-5);
-  flex: none;
+.zn-planpanel__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
 }
 
-.zn-planpanel__item-sub {
+.zn-planpanel__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  padding: var(--sp-4) var(--sp-5);
+  text-align: start;
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.zn-planpanel__tile:hover {
+  background: var(--surface-band);
+}
+
+.zn-planpanel__tile:active {
+  transform: translateY(var(--press-shift));
+}
+
+.zn-planpanel__tile-name {
+  font: var(--fw-semibold) var(--fs-body-sm) / 1.25 var(--font-text);
+  color: var(--text-body);
+}
+
+.zn-planpanel__tile-hint {
   font: var(--type-caption);
   color: var(--text-faint);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+/* It wraps: a reason cut by an ellipsis would not explain anything. */
+.zn-planpanel__item-sub {
+  font: var(--type-caption);
+  color: var(--text-muted);
 }
 
 /* The six-dot grab mark. Ink at the faintest step, never an emoji. */

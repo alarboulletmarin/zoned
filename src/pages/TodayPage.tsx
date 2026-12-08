@@ -28,7 +28,7 @@ import {
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
-import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
+import { PlanWorkoutPanel, type AddSessionContext } from "@/components/domain/PlanWorkoutPanel";
 import { TodayAddSheet, type AddTarget, type AddTargetWeek } from "@/components/domain/TodayAddSheet";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
 import { SessionCompletionPanel } from "@/components/domain/SessionCompletionPanel";
@@ -420,6 +420,20 @@ export function TodayPage() {
      chemin le plus court pour quelqu'un qui n'a rien encore. */
   const [addOpen, setAddOpen] = useState(false);
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
+  // La semaine du jour choisi, toutes sources : Pour ce jour s'y lit. La phase
+  // est celle du primaire, quand le jour tombe dedans.
+  const addContext = useMemo((): AddSessionContext | undefined => {
+    if (!addTarget) return undefined;
+    const date = dateFromIso(dayIso);
+    const week = [0, 1, 2, 3, 4, 5, 6].flatMap((d) => {
+      const other = new Date(date);
+      other.setDate(date.getDate() - selected.dayOfWeek + d);
+      return planDay(focus, other).sessions;
+    });
+    const weekNumber = selected.weekNumber || undefined;
+    const phase = focus.plan?.weeks.find((w) => w.weekNumber === weekNumber)?.phase;
+    return { week, phase, weekNumber, date };
+  }, [addTarget, dayIso, selected, focus]);
 
   const handleAddWorkout = useCallback(
     async (workoutId: string) => {
@@ -1259,6 +1273,7 @@ export function TodayPage() {
               onClose={() => setAddTarget(null)}
               inline
               day={selected.dayOfWeek}
+              context={addContext}
               onSelectWorkout={(workoutId) => {
                 void handleAddWorkout(workoutId);
               }}
@@ -1270,6 +1285,7 @@ export function TodayPage() {
           isOpen={addTarget !== null}
           onClose={() => setAddTarget(null)}
           day={selected.dayOfWeek}
+          context={addContext}
           onSelectWorkout={(workoutId) => {
             void handleAddWorkout(workoutId);
           }}

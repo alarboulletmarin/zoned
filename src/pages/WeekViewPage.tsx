@@ -1191,6 +1191,7 @@ export function WeekViewPage() {
         onClose={closePanel}
         day={addTarget?.day}
         onDayChange={(day) => setAddTarget({ day })}
+        context={{ week: plan?.weeks[0]?.sessions ?? [] }}
         onCreateWorkout={handleCreateWorkout}
         onSelectWorkout={
           addTarget

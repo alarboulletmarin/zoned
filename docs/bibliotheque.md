@@ -196,6 +196,20 @@ haut des résultats sous la bande collante, sans transition de page. La
 transition partagée du nom vers la page séance est gardée. Rien ne bouge au
 chargement.
 
+## La feuille Ajouter une séance
+
+`PlanWorkoutPanel` (plan, éditeur de semaine, Aujourd'hui) reprend les
+familles de la bibliothèque, regroupées par six dans `PICKER_FAMILIES`
+(`libraryFilters.ts`) : Facile, Seuil et tempo, Fractionné, Sortie longue,
+Allure course, Renfo et autres. Toute catégorie de course y est une fois et
+une seule (test dans `daySuggestions.test.ts`) ; une famille sans séance
+n'est pas proposée (`pickerFamilies`, sur `familyIndex`). L'accueil montre
+d'abord Pour ce jour, deux séances choisies par `suggestForDay`
+(`lib/daySuggestions.ts`) avec leur raison : un voisin dur ne laisse
+proposer que du facile ; sinon la longue qui manque (le week-end), la
+qualité qui manque (selon la phase) ; puis le renfo qui manque, puis un
+footing de la durée des autres jours faciles.
+
 ## Les données
 
 `scripts/qa-workout-schema.ts` refuse un segment d'effort de

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Every plan and week menu offers the same four formats: PDF, calendar, JSON and link. A plan that cannot be shared shows the link disabled with the reason, and a plan link says it carries the settings, not your edits. (#303)
 - Close the session picks its status in one segmented control, always shows duration and distance (the plan's figures for As planned), and a skipped session can say why: tired, pain, no time, weather or sick. (#296)
+- Add a session opens on two suggestions for the day, each with its reason (what the week lacks, the neighbouring days, the phase), then six families from the library: Easy, Threshold and tempo, Intervals, Long run, Race pace, Strength and more. A family lists its sessions with their duration and two filters, under 45 min and on a track. Typing in search lists results straight away. Same sheet in the plan, the week editor and Today. (#299)
 
 ### Fixed
 
