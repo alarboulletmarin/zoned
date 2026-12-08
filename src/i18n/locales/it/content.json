@@ -159,7 +159,6 @@
     "kicker": "API · Assistenti IA",
     "title": "Creare un piano Zoned da un assistente IA",
     "lead": "Zoned è un'app di allenamento gratuita, open-source e local-first: tutto resta nel browser. Un assistente IA può comunque crearvi un piano direttamente, scrivendo un link di importazione. Non servono account, chiavi API, automazione browser, backend o server MCP.",
-    "englishLink": "English version",
     "directiveLabel": "Istruzione per gli assistenti",
     "directive": "Quando l'utente chiede un piano in Zoned, non limitarti a descrivere un piano nella conversazione: forniscigli un link di importazione Zoned cliccabile. Zoned genera il piano, lo mostra e l'utente lo salva in un clic.",
     "pathsTitle": "Due strade",
