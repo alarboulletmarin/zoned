@@ -2,6 +2,23 @@ import type { SessionType, TrainingPhase } from "@/types";
 import type { TrainingGoal, RaceDistance } from "@/types/plan";
 import { getKeySessionTypes, getGoalModifiers } from "./constants";
 
+// Hard cap: key sessions + long run must stay spaceable over 7 days. Four
+// hard days cannot be spread without two of them landing back to back, so
+// "compete" buys ambition through volume and long-run progression instead.
+const MAX_KEY_SESSIONS_BY_DAYS: Record<number, number> = { 3: 1, 4: 2, 5: 2, 6: 2, 7: 2 };
+
+/**
+ * The most key sessions a week may hold, whatever the goal asks: what the
+ * days leave spaceable, one in base up to five days a week (Seiler's 80/20,
+ * see the slot distribution below), never every day. The Add a session sheet
+ * reads it too (`daySuggestions.ts`).
+ */
+export function keySessionCap(phase: TrainingPhase, daysPerWeek: number): number {
+  const spacingCap = MAX_KEY_SESSIONS_BY_DAYS[daysPerWeek] ?? 2;
+  const phaseCap = phase === "base" && daysPerWeek <= 5 ? 1 : 2;
+  return Math.min(spacingCap, phaseCap, daysPerWeek - 1);
+}
+
 // ── Types ──────────────────────────────────────────────────────────
 
 export type SlotType = "long_run" | "key_quality" | "easy" | "recovery";
@@ -173,14 +190,8 @@ export function buildWeekTemplate(
 
   const dist = slotDistribution[daysPerWeek] ?? slotDistribution[4];
 
-  // Apply training goal modifier to key sessions.
-  // Hard cap: key sessions + long run must stay spaceable over 7 days. Four
-  // hard days cannot be spread without two of them landing back to back, so
-  // "compete" buys ambition through volume and long-run progression instead.
-  const MAX_KEY_SESSIONS_BY_DAYS: Record<number, number> = { 3: 1, 4: 2, 5: 2, 6: 2, 7: 2 };
+  // Apply training goal modifier to key sessions, under `keySessionCap`.
   const goalMods = getGoalModifiers(trainingGoal);
-  const spacingCap = MAX_KEY_SESSIONS_BY_DAYS[daysPerWeek] ?? 2;
-  const phaseCap = phase === "base" && daysPerWeek <= 5 ? 1 : 2;
   const requestedKey = goalMods.maxQualitySessions > 0
     ? goalMods.maxQualitySessions
     : dist.key;
@@ -190,7 +201,7 @@ export function buildWeekTemplate(
   const budgetCap = options.hardDayBudget !== undefined
     ? Math.max(0, options.hardDayBudget - (qualityLongRun ? 1 : 0))
     : Infinity;
-  const adjustedKey = Math.min(requestedKey, spacingCap, phaseCap, budgetCap, daysPerWeek - 1);
+  const adjustedKey = Math.min(requestedKey, keySessionCap(phase, daysPerWeek), budgetCap);
   const adjustedEasy = dist.easy + (dist.key - adjustedKey); // Reassign reduced key → easy
   const adjustedRecovery = dist.recovery;
 

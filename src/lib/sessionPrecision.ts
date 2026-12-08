@@ -89,6 +89,14 @@ export function initialDurationFor(
 }
 
 /**
+ * La durée qu'une séance aura une fois posée dans un plan ou une semaine,
+ * celle que la feuille Ajouter une séance affiche avant qu'on la choisisse.
+ */
+export function placedDurationFor(workout: AnyWorkoutTemplate): number {
+  return initialDurationFor(workout, defaultPrecisionFor(workout));
+}
+
+/**
  * Rendue souple : la fourchette reprend la main, la semaine compte le milieu,
  * et les kilomètres posés partent, puisqu'ils redeviennent une estimation.
  */

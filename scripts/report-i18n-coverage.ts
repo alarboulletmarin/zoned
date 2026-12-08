@@ -53,6 +53,11 @@ if (process.argv.includes("--template")) {
   const languages = Object.keys(LANGUAGES).filter((lang) => lang !== "fr" && lang !== "en" && (!code || code === lang));
   if (!languages.length) console.log("No optional language registered; catalogue overlays fall back to English.");
   let invalid = false;
+  // --complete (`check:translations`, in `bun run check` and CI): every
+  // optional language ships whole, see "Translations, on every change" in
+  // CLAUDE.md. Italian sat at 99% for five releases with nothing failing.
+  const complete = process.argv.includes("--complete");
+  const gaps: string[] = [];
   const measured: Record<string, Coverage> = {};
   const frenchInterface = await readLocale("fr");
   const englishInterface = await readLocale("en");
@@ -73,6 +78,10 @@ if (process.argv.includes("--template")) {
     add("interface", interfaceWords(frenchInterface, localeStrings));
     lacks.interface = Object.fromEntries(Object.keys(frenchInterface).flatMap((namespace) => {
       const keys = missingInterface(frenchInterface[namespace], englishInterface[namespace], localeStrings[namespace]);
+      // A key left empty in French has nothing to translate.
+      for (const [key, { fr }] of Object.entries(keys)) {
+        if (fr.trim()) gaps.push(`${lang} interface ${namespace}:${key} missing`);
+      }
       return Object.keys(keys).length ? [[namespace, keys]] : [];
     }));
     const overlays = new Map<string, Overlay>();
@@ -89,6 +98,9 @@ if (process.argv.includes("--template")) {
       if (result.unknown.length) console.log(`  unknown: ${result.unknown.slice(0, 20).join(", ")}`);
       if (result.stale.length) console.log(`  stale: ${result.stale.slice(0, 20).join(", ")}`);
       invalid ||= result.unknown.length > 0;
+      if (result.missing) gaps.push(`${lang} ${name}: ${result.missing} missing`);
+      if (result.stale.length) gaps.push(`${lang} ${name}: stale ${result.stale.join(", ")}`);
+      if (result.unknown.length) gaps.push(`${lang} ${name}: unknown ${result.unknown.join(", ")}`);
       if (collections.has(name)) {
         add(areaOf(name), collectionWords(entries, overlays.get(name)));
         const fields = missingFields(entries, overlays.get(name));
@@ -108,7 +120,20 @@ if (process.argv.includes("--template")) {
       }
     }
   }
+  if (complete) {
+    // The figures the language menu shows must be the measured ones.
+    const recorded = await Bun.file(new URL("../src/i18n/coverage.json", import.meta.url)).json();
+    if (JSON.stringify(recorded) !== JSON.stringify(measured)) {
+      gaps.push("src/i18n/coverage.json is out of date: run bun run report:i18n --write");
+    }
+    if (gaps.length) {
+      console.error(`\nTranslations incomplete (${gaps.length}):\n${gaps.map((gap) => `  ${gap}`).join("\n")}`);
+      console.error("Translate every language in the same change, see CLAUDE.md.");
+    } else {
+      console.log(`\nOK, ${languages.join(", ")} complete.`);
+    }
+  }
   // A French field renamed under a translation must not block a deploy: the
   // build writes the figures and prints the drift, a plain run fails on it.
-  process.exitCode = invalid && !process.argv.includes("--write") ? 1 : 0;
+  process.exitCode = (invalid && !process.argv.includes("--write")) || (complete && gaps.length > 0) ? 1 : 0;
 }
