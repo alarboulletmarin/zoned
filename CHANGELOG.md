@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Removed
 
 - The unused Remotion project for marketing videos and its dependencies.
+- The old prerender script and its Chrome dependencies (`puppeteer-core`, `@sparticuz/chromium`), superseded by `scripts/prerender-routes.ts`.
 
 ## [1.5.2] - 2026-12-04
 

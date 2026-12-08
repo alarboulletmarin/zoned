@@ -3,6 +3,84 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.5.3",
+    date: "2026-12-08",
+    changes: {
+      added: [
+        {
+          text: "Zoned parle allemand : l'interface et le catalogue sont traduits, et le menu des langues montre la part traduite de chaque langue.",
+          textEn: "Zoned speaks German: the interface and the catalogue are translated, and the language menu shows how much of each language is translated.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "La création de plan, la page Mes plans vide et /agents proposent un message prêt à copier dans ChatGPT, Claude ou Gemini pour obtenir un lien d'import Zoned.",
+          textEn: "Plan creation, an empty My plans page and /agents show a ready message to copy into ChatGPT, Claude or Gemini to get a Zoned import link.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+      changed: [
+        {
+          text: "Ajouter une séance s'ouvre sur deux suggestions pour le jour, chacune avec sa raison, choisies selon les règles du générateur de plan : alternance des jours durs et faciles, type de qualité de la phase et de la distance de course, jour de sortie longue du plan, rien au-dessus du niveau du coureur. Viennent ensuite six familles de la bibliothèque : Facile, Seuil et tempo, Fractionné, Sortie longue, Allure course, Renfo et autres. Chaque séance dit en une phrase ce qu'elle est, montre son profil de zones et la durée avec laquelle elle sera placée. Une famille liste ses séances avec deux filtres, moins de 45 min et sur piste, et la recherche affiche les résultats dès la frappe. La même fenêtre sert dans le plan, l'éditeur de semaine et Aujourd'hui.",
+          textEn: "Add a session opens on two suggestions for the day, each with its reason, chosen by the plan generator's rules: hard and easy days alternate, the quality type of the phase and race distance, the plan's long run day, nothing above the runner's level. Then come six families from the library: Easy, Threshold and tempo, Intervals, Long run, Race pace, Strength and more. Every session says what it is in a sentence and shows its zone profile and the duration it will be placed with. A family lists its sessions with two filters, under 45 min and on a track, and search lists results as you type. The same sheet serves the plan, the week editor and Today.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Clôturer la séance choisit son statut dans un seul sélecteur, montre toujours la durée et la distance (celles du plan pour Comme prévu), et une séance sautée peut dire pourquoi : fatigue, douleur, pas le temps, météo ou malade.",
+          textEn: "Close the session picks its status in one segmented control, always shows duration and distance (the plan's figures for As planned), and a skipped session can say why: tired, pain, no time, weather or sick.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Chaque menu de plan et de semaine propose les quatre mêmes formats : PDF, calendrier, JSON et lien. Un plan qui ne peut pas être partagé montre le lien désactivé avec la raison, et un lien de plan précise qu'il transporte les réglages, pas tes modifications.",
+          textEn: "Every plan and week menu offers the same four formats: PDF, calendar, JSON and link. A plan that cannot be shared shows the link disabled with the reason, and a plan link says it carries the settings, not your edits.",
+          category: "Export",
+          categoryEn: "Export",
+        },
+        {
+          text: "Le pied de chaque page renvoie vers la page Ko-fi du projet, et les liens Ko-fi pointent vers ko-fi.com/andrealarboulletmarin.",
+          textEn: "The footer of every page links to the project's Ko-fi page, and the Ko-fi links point to ko-fi.com/andrealarboulletmarin.",
+          category: "Navigation",
+          categoryEn: "Navigation",
+        },
+        {
+          text: "/agents n'affiche plus de lien vers la version anglaise sous son introduction : le menu des langues change déjà la langue de la page.",
+          textEn: "/agents no longer carries an English version link under its introduction: the language menu already switches the page.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Le projet Remotion inutilisé des vidéos marketing est retiré avec ses dépendances, tout comme l'ancien script de prérendu et ses dépendances Chrome.",
+          textEn: "The unused Remotion project for marketing videos is removed with its dependencies, as is the old prerender script with its Chrome dependencies.",
+          category: "Infrastructure",
+          categoryEn: "Infrastructure",
+        },
+      ],
+      fixed: [
+        {
+          text: "Clôturer la séance, la fenêtre du plan et celle de changement de séance gardent leur hauteur sur téléphone quand une option change, au lieu de déplacer leur bord haut sous le doigt.",
+          textEn: "Close the session, the plan sheet and the change session sheet keep their height on a phone when an option changes, instead of moving their top edge under the finger.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "L'aperçu d'import nomme le niveau supposé, le jour de sortie longue et la distance de course dans la langue de la page au lieu d'afficher des paramètres bruts.",
+          textEn: "The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "L'italien est de nouveau complet : il manquait encore les nouveautés de 1.4.0 à 1.5.2 et une phrase de l'article sur la périodisation.",
+          textEn: "Italian is complete again: the What's new entries of 1.4.0 to 1.5.2 and a sentence of the periodization article were still missing.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.2",
     date: "2026-12-04",
     changes: {
