@@ -4,9 +4,6 @@ import { expect, test } from "bun:test";
 // fresh processes, with browser storage and history, without leaking mocks.
 function runBrowser(search: string, stored: string | null, stamped: string, switchTo?: string, unreadable: boolean | "read" = false) {
   const script = `
-    const { LANGUAGES, LANGUAGE_CODES } = await import('./src/i18n/languages.ts');
-    LANGUAGES.it = { ...LANGUAGES.en, suffix: 'It' };
-    LANGUAGE_CODES.push('it');
     const initial = ${JSON.stringify(stored)};
     const values = new Map(initial === null ? [] : [['zoned-language', initial]]);
     const writes = [];
@@ -33,20 +30,20 @@ function runBrowser(search: string, stored: string | null, stamped: string, swit
 }
 
 test("detector clamps query codes without writing over a stored preference", () => {
-  for (const [query, expected] of [["en", "en"], ["it-IT", "it"], ["de", "fr"], ["", "fr"]]) {
+  for (const [query, expected] of [["en", "en"], ["it-IT", "it"], ["de-DE", "de"], ["ja", "fr"], ["", "fr"]]) {
     const result = runBrowser(`?lang=${query}`, "it", "fr");
     expect(result.detected).toBe(expected);
     // A supported ?lang= is a choice and is kept; anything else never is.
-    expect(result.stored).toBe(query === "en" ? "en" : "it");
+    expect(result.stored).toBe(expected === "fr" ? "it" : expected);
   }
 });
-test("bare URL reads storage before the HTML language, including a third language", () => {
-  for (const stored of ["fr", "en", "it"]) {
+test("bare URL reads storage before the HTML language, including optional languages", () => {
+  for (const stored of ["fr", "en", "it", "de"]) {
     expect(runBrowser("", stored, "fr").detected).toBe(stored);
     expect(runBrowser("", stored, "en").stored).toBe(stored);
   }
   expect(runBrowser("", null, "en").detected).toBe("en");
-  expect(runBrowser("", "de", "fr").detected).toBe("fr");
+  expect(runBrowser("", "ja", "fr").detected).toBe("fr");
   expect(runBrowser("", "it", "en", undefined, true).detected).toBe("en");
   expect(runBrowser("", "it", "en", undefined, "read").detected).toBe("en");
 });
@@ -64,9 +61,6 @@ test("explicit changes persist, and only they or the URL do", () => {
 test("two quick switches end on the last choice, even when the first loads slower", () => {
   const script = `
     const { mock } = await import("bun:test");
-    const { LANGUAGES, LANGUAGE_CODES } = await import("./src/i18n/languages.ts");
-    LANGUAGES.it = { ...LANGUAGES.en, suffix: "It" };
-    LANGUAGE_CODES.push("it");
     let release;
     const slow = new Promise((resolve) => { release = resolve; });
     mock.module(process.cwd() + "/src/i18n/overlay.ts", () => ({ loadOverlays: (lng) => (lng === "it" ? slow : Promise.resolve()), registerCollection() {} }));

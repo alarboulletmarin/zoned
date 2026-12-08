@@ -79,3 +79,13 @@ test("missing fields and interface keys list what a translator still has to writ
   expect(missingInterface(fr, en, { title: "Titolo", count_other: "{{count}} sedute" })).toEqual({ "nested.hint": { fr: "Aide", en: "Help" } });
   expect(Object.keys(missingInterface(fr, en, undefined))).toEqual(["title", "count_one", "count_other", "nested.hint"]);
 });
+
+test("intentional blanks in both source languages need no translation", () => {
+  const fr = { unit: "", detail: "", label: "Séance" };
+  const en = { unit: "", detail: "Details", label: "Session" };
+  expect(missingInterface(fr, en, { unit: "", label: "" })).toEqual({
+    detail: { fr: "", en: "Details" },
+    label: { fr: "Séance", en: "Session" },
+  });
+  expect(missingInterface({ unit: "" }, { unit: "" }, {})).toEqual({});
+});

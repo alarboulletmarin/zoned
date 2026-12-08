@@ -1,0 +1,12 @@
+{
+  "road": {
+    "$src": "83f755ca",
+    "value.blurb": "Von 5 km bis zum Marathon auf der Straße.",
+    "value.label": "Straße"
+  },
+  "trail": {
+    "$src": "8440e67e",
+    "value.blurb": "Vom kurzen Trail bis 60K: Höhenmeter, Gelände, Abstieg.",
+    "value.label": "Trail"
+  }
+}

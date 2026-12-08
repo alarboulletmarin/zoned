@@ -1,0 +1,77 @@
+{
+  "debuter-le-running": {
+    "$src": "65e3a720",
+    "description": "Schritt für Schritt vom Einstieg zum regelmäßigen Laufen, sicher und nachhaltig",
+    "name": "Mit dem Laufen anfangen"
+  },
+  "anti-stress": {
+    "$src": "d77c1807",
+    "description": "Sanfte, erholsame Einheiten zum Abschalten und Ausgleichen",
+    "name": "Laufen zum Stressabbau"
+  },
+  "retour-de-blessure": {
+    "$src": "2211e256",
+    "description": "Ein vorsichtiges, schrittweises Vorgehen für den Wiedereinstieg ins Laufen nach einer Verletzung",
+    "name": "Wiedereinstieg nach Verletzung"
+  },
+  "post-course": {
+    "$src": "184e37dd",
+    "description": "Das ideale Vorgehen, um dich nach einem Wettkampf zu erholen und wieder ins Training einzusteigen",
+    "name": "Erholung nach dem Wettkampf"
+  },
+  "pre-course": {
+    "$src": "2633a26e",
+    "description": "Tapering und Aktivierung für deine Bestform am Wettkampftag, von 14 Tagen vor dem Start bis zum Vortag",
+    "name": "Wettkampfvorbereitung"
+  },
+  "séances-mythiques": {
+    "$src": "875bd183",
+    "description": "Die Referenzeinheiten der besten Läuferinnen und Läufer der Welt",
+    "name": "Legendäre Trainingseinheiten"
+  },
+  "objectif-5k": {
+    "$src": "b34c0eef",
+    "description": "Entwickle deine vVO2max und dein Lauftempo, um deine persönliche 5-km-Bestzeit zu knacken",
+    "name": "Ziel: 5 km"
+  },
+  "objectif-10k": {
+    "$src": "feb4bf33",
+    "description": "Arbeite an Schwelle und Tempodauerlauf, um dein Tempo über 10 Kilometer zu halten",
+    "name": "Ziel 10 km"
+  },
+  "objectif-semi": {
+    "$src": "9ae5b75b",
+    "description": "Kombiniere Ausdauer, Schwelle und Wettkampftempo für einen erfolgreichen Halbmarathon",
+    "name": "Ziel Halbmarathon"
+  },
+  "objectif-marathon": {
+    "$src": "53d2efc1",
+    "description": "Bereite dich mit langen Läufen, Tempodauerläufen und wettkampfspezifischem Tempo auf 42 km vor",
+    "name": "Ziel Marathon"
+  },
+  "objectif-trail-long": {
+    "$src": "31950dd8",
+    "description": "Baue die Ausdauer und Belastbarkeit auf, die du für lange Trail-Distanzen brauchst.",
+    "name": "Ziel: langer Trail"
+  },
+  "progresser-vma": {
+    "$src": "d99316ef",
+    "description": "Ein progressives Programm zur Entwicklung deiner vVO2max",
+    "name": "Deine vVO2max verbessern"
+  },
+  "force-pour-coureurs": {
+    "$src": "8b9dc95d",
+    "description": "Progressives, laufspezifisches Krafttrainingsprogramm. Von der anatomischen Anpassung bis zur Maximalkraft nach wissenschaftlich validierten Protokollen (Beattie 2017, Rønnestad 2014).",
+    "name": "Kraft für Läufer"
+  },
+  "core-stability-coureur": {
+    "$src": "5bbd5cc0",
+    "description": "Rumpfstabilität und Rumpfkontrolle für eine bessere Laufhaltung. Anti-Extension, Anti-Rotation, Anti-Lateralflexion: die drei Säulen der Rumpfstabilität beim Laufen.",
+    "name": "Rumpfstabilität für Läufer"
+  },
+  "prevention-blessures": {
+    "$src": "d62b0c9c",
+    "description": "Gezielte Kräftigung der verletzungsanfälligen Bereiche beim Laufen: Knie, Sprunggelenke, Hüften. Basierend auf der Metaanalyse von Lauersen (2014), die eine Senkung des Verletzungsrisikos um 50 % durch Krafttraining zeigt.",
+    "name": "Verletzungsprävention"
+  }
+}

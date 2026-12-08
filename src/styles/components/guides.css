@@ -184,6 +184,12 @@
   gap: var(--sp-2) var(--sp-6);
 }
 
+.zn-guide__tabs > .zn-tabs__trigger {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* A tab panel's own band. */
 .zn-guide__panel {
   padding-block: var(--sp-13) 0;

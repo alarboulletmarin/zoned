@@ -1,0 +1,30 @@
+{
+  "5K": {
+    "$src": "4ed48503",
+    "value.label": "5K"
+  },
+  "10K": {
+    "$src": "befd5b7d",
+    "value.label": "10K"
+  },
+  "semi": {
+    "$src": "481fd33d",
+    "value.label": "Halbmarathon"
+  },
+  "marathon": {
+    "$src": "7244470a",
+    "value.label": "Marathon"
+  },
+  "trail_short": {
+    "$src": "bbb0b66d",
+    "value.label": "Kurzer Trail"
+  },
+  "trail": {
+    "$src": "ad8dbc5c",
+    "value.label": "Trail"
+  },
+  "ultra": {
+    "$src": "94ec3fd2",
+    "value.label": "Ultra-Trail"
+  }
+}

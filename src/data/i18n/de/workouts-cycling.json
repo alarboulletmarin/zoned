@@ -1,0 +1,214 @@
+{
+  "CYC-001": {
+    "$src": "65a7e9ce",
+    "coachingTips": [
+      "Kleiner Gang, hohe Trittfrequenz, keine Belastung der Beine",
+      "Durch die Nase atmen, um die Intensität niedrig zu halten",
+      "Flache Straßen, keine Antritte"
+    ],
+    "commonMistakes": [
+      "An jeder Steigung zu stark drücken",
+      "Unbemerkt in Z3 geraten"
+    ],
+    "description": "Sehr lockeres Radfahren in Z1-Z2, um die Beine zu lockern, den venösen Rückfluss zu fördern und die Erholung zu unterstützen, ohne zusätzliche Ermüdung.",
+    "mainSetStructure.0.description": "Lockeres Fahren in Z1, Trittfrequenz 90-100 rpm",
+    "mainSetTemplate.0.description": "Lockeres Fahren in Z1, Trittfrequenz 90-100 rpm",
+    "name": "Regeneratives Radfahren"
+  },
+  "CYC-002": {
+    "$src": "1fc5151f",
+    "coachingTips": [
+      "Im unteren Bereich der Zone bleiben und nicht in Z3 abdriften",
+      "Gleichmäßige Trittfrequenz und gleichmäßige Belastung, ein Gespräch sollte möglich sein",
+      "Ab 45 min trinken und nach 90 min Energie zuführen"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und unnötige Ermüdung anhäufen",
+      "Die Trittfrequenz vernachlässigen und mit zu schwerem Gang treten"
+    ],
+    "cooldownStructure.0.description": "Ausfahren in Z1",
+    "cooldownTemplate.0.description": "Ausfahren in Z1",
+    "description": "Gleichmäßige Ausfahrt im aeroben Bereich Z2. Verbessert die Grundlagenausdauer, die Tretökonomie und die Fähigkeit zur Fettoxidation. Natürliche Trittfrequenz von 85-95 rpm.",
+    "mainSetStructure.0.description": "Gleichmäßige Grundlagenausdauer in Z2, Trittfrequenz 85-95 rpm",
+    "mainSetTemplate.0.description": "Gleichmäßige Grundlagenausdauer in Z2, Trittfrequenz 85-95 rpm",
+    "name": "Grundlagenausdauer",
+    "warmupStructure.0.description": "Progressives Aufwärmen",
+    "warmupTemplate.0.description": "Progressives Aufwärmen"
+  },
+  "CYC-003": {
+    "$src": "0686b3dd",
+    "coachingTips": [
+      "Auf „angenehm anstrengend“ zielen, nicht auf volles Z4",
+      "Trittfrequenz 85-95 rpm, Atmung kontrolliert halten",
+      "Wenn der zweite Block auseinanderfällt, die Leistung senken, statt abzubrechen"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu hart fahren",
+      "Sweet Spot mit Schwelle verwechseln, unter FTP bleiben"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Einheit im oberen Tempobereich und unteren Schwellenbereich. Zwei 15-minütige Blöcke bei 88-94 % FTP, dazwischen 8 Minuten Erholung. Entwickelt nachhaltige aerobe Leistung.",
+    "mainSetStructure.0.between.0.description": "8min Z1",
+    "mainSetStructure.0.steps.0.description": "15' Sweet Spot (88-94 % FTP, oberes Z3 / unteres Z4), dazwischen 8' Erholung in Z1",
+    "mainSetTemplate.0.description": "2×15' Sweet Spot (88-94 % FTP, oberes Z3 / unteres Z4), dazwischen 8' Erholung in Z1",
+    "mainSetTemplate.0.recovery": "8min Z1",
+    "name": "Sweet Spot 2×15'",
+    "warmupStructure.0.description": "Progressives Aufwärmen + 3×1' in Z3 zur Aktivierung",
+    "warmupTemplate.0.description": "Progressives Aufwärmen + 3×1' in Z3 zur Aktivierung"
+  },
+  "CYC-004": {
+    "$src": "43553d7f",
+    "coachingTips": [
+      "Erste Minute an der unteren Schwelle, letzte Minute an der oberen Schwelle",
+      "Fällt die Leistung in der letzten Wiederholung um mehr als 5 %, war die Belastung zu hoch",
+      "Rund treten und am Ende der Intervalle nicht stampfen"
+    ],
+    "commonMistakes": [
+      "Oberhalb der Schwelle starten und im dritten Intervall einbrechen",
+      "Die Erholung verkürzen, um „schneller zu fahren“"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Schwellenintervalle. Vier 8-Minuten-Blöcke bei 95-102 % FTP, dazwischen 4 Minuten Erholung. Eine wichtige Einheit zur Anhebung der Laktatschwelle.",
+    "mainSetStructure.0.between.0.description": "4min Z1",
+    "mainSetStructure.0.steps.0.description": "8' an der Schwelle (95-102 % FTP), 4' Erholung in Z1",
+    "mainSetTemplate.0.description": "4×8' an der Schwelle (95-102 % FTP), 4' Erholung in Z1",
+    "mainSetTemplate.0.recovery": "4min Z1",
+    "name": "Schwelle 4×8'",
+    "warmupStructure.0.description": "Aufwärmen + 3×30\"\" Z5-Antritte",
+    "warmupTemplate.0.description": "Aufwärmen + 3×30\"\" Z5-Antritte"
+  },
+  "CYC-005": {
+    "$src": "b96fa474",
+    "coachingTips": [
+      "Die Leistung während der ersten 45 Sekunden schrittweise steigern",
+      "Hohe Trittfrequenz (95-105 rpm), um die muskuläre Belastung zu reduzieren",
+      "Die stärkste Atemnot setzt etwa bei Minute 2 ein, das ist zu erwarten"
+    ],
+    "commonMistakes": [
+      "Das erste Intervall völlig überziehen und dadurch die nächsten vier ruinieren",
+      "Die Erholung verkürzen"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Klassische VO2max-Intervalle. Fünf 3-Minuten-Blöcke bei 110-120 % FTP mit jeweils 3 Minuten Erholung. Steigert die maximale Sauerstoffaufnahme.",
+    "mainSetStructure.0.between.0.description": "3min Z1",
+    "mainSetStructure.0.steps.0.description": "3' Z5 (110-120 % FTP), 3' Erholung in Z1",
+    "mainSetTemplate.0.description": "5×3' Z5 (110-120 % FTP), 3' Erholung in Z1",
+    "mainSetTemplate.0.recovery": "3min Z1",
+    "name": "VO2max 5×3'",
+    "warmupStructure.0.description": "Progressives Aufwärmen + 2×1' Z4 + 2×30\" Z5",
+    "warmupTemplate.0.description": "Progressives Aufwärmen + 2×1' Z4 + 2×30\" Z5"
+  },
+  "CYC-006": {
+    "$src": "0a21db8d",
+    "coachingTips": [
+      "Alle 45 min essen, mindestens 60g Kohlenhydrate pro Stunde",
+      "Je nach Hitze 500-750 ml pro Stunde trinken",
+      "Durchschnittlich gleichmäßige Trittfrequenz von 85-90 rpm, auf flachen Abschnitten nicht darunter"
+    ],
+    "commonMistakes": [
+      "In den ersten 30 min zu schnell fahren",
+      "Nach 90 min die Energiezufuhr auslassen"
+    ],
+    "cooldownStructure.0.description": "Ausfahren in Z1",
+    "cooldownTemplate.0.description": "Ausfahren in Z1",
+    "description": "Lange Ausfahrt mit moderater Intensität. Im Mittelpunkt steht ein ausgedehnter Z2-Block, der Kapillarisierung, Fettverbrennung und Grundlagenausdauer entwickelt. Ideal fürs Wochenende.",
+    "mainSetStructure.0.description": "Durchgehende Grundlagenausdauer in Z2 mit gelegentlichen Antritten in Z3, wenn das Gelände es zulässt",
+    "mainSetTemplate.0.description": "Durchgehende Grundlagenausdauer in Z2 mit gelegentlichen Antritten in Z3, wenn das Gelände es zulässt",
+    "name": "Lange Ausfahrt zur Grundlagenausdauer",
+    "warmupStructure.0.description": "Progressives Aufwärmen in Z1",
+    "warmupTemplate.0.description": "Progressives Aufwärmen in Z1"
+  },
+  "CYC-007": {
+    "$src": "39fc1368",
+    "coachingTips": [
+      "Wenn die Leistung im letzten Block um mehr als 5 % abfällt, war die Einheit zu hart",
+      "Gleichmäßige Trittfrequenz um 90 rpm",
+      "Bei einer Einheit von mehr als 75 Minuten zwischen den Blöcken etwas essen"
+    ],
+    "commonMistakes": [
+      "Sweet Spot mit Schwelle verwechseln und dazu neigen, zu stark zu drücken",
+      "Die Erholung verkürzen, um früher fertig zu werden"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Sweet-Spot-Variante mit höherem Umfang. Drei Blöcke von 12 Minuten bei 90-94 % FTP, mit jeweils 6 Minuten Erholung. Baut nachhaltige aerobe Leistungsfähigkeit auf, ohne in eine zunehmende Laktatbelastung zu geraten.",
+    "mainSetStructure.0.between.0.description": "6min Z1",
+    "mainSetStructure.0.steps.0.description": "12' Sweet Spot (90-94 % FTP), 6' Erholung in Z1",
+    "mainSetTemplate.0.description": "3×12' Sweet Spot (90-94 % FTP), 6' Erholung in Z1",
+    "mainSetTemplate.0.recovery": "6min Z1",
+    "name": "Sweet Spot 3×12'",
+    "warmupStructure.0.description": "Progressives Aufwärmen + 2×1' in Z3 zur Aktivierung",
+    "warmupTemplate.0.description": "Progressives Aufwärmen + 2×1' in Z3 zur Aktivierung"
+  },
+  "CYC-008": {
+    "$src": "e96e2fce",
+    "coachingTips": [
+      "Zwischen den Belastungen vollständig erholen, hier zählen Qualität und nicht Umfang",
+      "Für maximales Drehmoment im Wiegetritt starten",
+      "Sinkt die Spitzenleistung zwischen Wiederholung 1 und 8 um mehr als 10 %, bei 6 Wiederholungen abbrechen"
+    ],
+    "commonMistakes": [
+      "Die Erholung abkürzen, um Zeit zu sparen, mindert den Trainingseffekt",
+      "Die Einheit vorermüdet absolvieren, dann ist keine neuronale Anpassung möglich"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Neuromuskuläre Aktivierung. Acht maximale Sprints über 30 Sekunden (Z6+, ≥150 % FTP) mit jeweils 4 Minuten vollständiger Erholung. Verbessert Spitzenleistung und Rekrutierung motorischer Einheiten ohne hohe Herz-Kreislauf-Belastung.",
+    "mainSetStructure.0.between.0.description": "4min Z1",
+    "mainSetStructure.0.steps.0.description": "30\" maximaler Sprint, 4' vollständige Erholung in Z1",
+    "mainSetTemplate.0.description": "8×30\" maximale Sprints, 4' vollständige Erholung in Z1",
+    "mainSetTemplate.0.recovery": "4min Z1",
+    "name": "Neuromuskuläre Sprints 8×30\"",
+    "warmupStructure.0.description": "Vollständiges Aufwärmen + 3×10\" Steigerungen",
+    "warmupTemplate.0.description": "Vollständiges Aufwärmen + 3×10\" Steigerungen"
+  },
+  "CYC-009": {
+    "$src": "fdf53eb5",
+    "coachingTips": [
+      "Z5 = 110-120 % FTP, Z2 = 65-75 % FTP, ni trop bas ni trop haut",
+      "Die Herzfrequenz bleibt zwischen den Belastungen erhöht, das ist beabsichtigt",
+      "Hohe Trittfrequenz (95-105 rpm), um die Muskelbelastung zu verringern"
+    ],
+    "commonMistakes": [
+      "Zwischen den Belastungen zu weit heruntergehen (Z1), dadurch verändert sich der Trainingsreiz",
+      "Z5 und Z6 verwechseln: Es geht nicht um Sprints, sondern um eine anhaltend hohe Intensität"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Anpassung des Bangsbo-Protokolls fürs Radfahren: kurze, hochintensive Belastungen im Wechsel mit aktiver Erholung. Zwei Blöcke mit je 10 Wiederholungen und 5 Minuten Erholung zwischen den Blöcken.",
+    "mainSetStructure.0.between.0.description": "5min Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30s Z2",
+    "mainSetStructure.0.steps.0.steps.0.description": "(10×(30 s Z5 / 30 s Z2)), 5' Z1 zwischen den Blöcken",
+    "mainSetTemplate.0.description": "2×(10×(30 s Z5 / 30 s Z2)), 5' Z1 zwischen den Blöcken",
+    "mainSetTemplate.0.recovery": "30s Z2",
+    "mainSetTemplate.0.restBetweenSets": "5min Z1",
+    "name": "Bangsbo 30/30 auf dem Rad",
+    "warmupStructure.0.description": "Progressives Aufwärmen + 2×30 s Z5",
+    "warmupTemplate.0.description": "Progressives Aufwärmen + 2×30 s Z5"
+  },
+  "CYC-010": {
+    "$src": "3e9f18a1",
+    "coachingTips": [
+      "Strikt niedrige Trittfrequenz, der Fokus liegt auf Kraft",
+      "Sitzen bleiben, nur bei Antritten im Stehen ziehen",
+      "Wenn die Trittfrequenz über 80 rpm steigt, einen Gang höher schalten"
+    ],
+    "commonMistakes": [
+      "Einen zu kurzen Anstieg wählen, der zum Fahren auf der Ebene zwingt",
+      "Die ganze Zeit im Stehen fahren, das ist nicht das Ziel"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Spezifische Krafteinheit an Anstiegen. Sechs Wiederholungen à 4 Minuten bei 100-110 % FTP mit niedriger Trittfrequenz (60-70 rpm) bergauf, 4 Minuten Erholung bergab. Entwickelt Kraftausdauer und Kletterfähigkeit.",
+    "mainSetStructure.0.between.0.description": "4min Z1",
+    "mainSetStructure.0.steps.0.description": "4' bergauf bei 100-110 % FTP, 60-70 rpm Trittfrequenz, 4' Erholung bergab in Z1",
+    "mainSetTemplate.0.description": "6×4' bergauf bei 100-110 % FTP, 60-70 rpm Trittfrequenz, 4' Erholung bergab in Z1",
+    "mainSetTemplate.0.recovery": "4min Z1",
+    "name": "Bergintervalle 6×4'",
+    "warmupStructure.0.description": "Progressives Aufwärmen + 2×30\" Z4 bergauf",
+    "warmupTemplate.0.description": "Progressives Aufwärmen + 2×30\" Z4 bergauf"
+  }
+}

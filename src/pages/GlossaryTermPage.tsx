@@ -57,7 +57,8 @@ export function GlossaryTermPage() {
     );
   }
 
-  const termName = term.acronym || ((pickLang(term, "term") || term.term));
+  const acronym = pickLang(term, "acronym");
+  const termName = acronym || pickLang(term, "term") || term.term;
   const fullDefinition = (pickLang(term, "fullDefinition") || term.fullDefinition);
   // The full definition, cut at 155: the short one is a tooltip line of a
   // dozen words, too thin for a search snippet. Same rule as generate-route-meta.
@@ -77,7 +78,7 @@ export function GlossaryTermPage() {
             name: termName,
             description: fullDefinition,
             url: `https://zoned.run/glossary/${id}`,
-            ...(term.acronym && { termCode: term.acronym }),
+            ...(acronym && { termCode: acronym }),
             inDefinedTermSet: {
               "@type": "DefinedTermSet",
               name: t("seoDefinedTermSetName"),

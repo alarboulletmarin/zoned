@@ -1,0 +1,182 @@
+{
+  "EX-LB-001": {
+    "$src": "5ce63e7b",
+    "description": "Kniebeuge mit einem Gewicht auf Brusthöhe. Ideal, um das Bewegungsmuster der Kniebeuge zu erlernen und Quadrizeps, Gesäßmuskeln und Rumpf zu stärken. Die vorne gehaltene Last fördert einen aufrechten Oberkörper und eignet sich daher besonders für Laufanfängerinnen und Laufanfänger im Krafttraining.",
+    "formCues": [
+      "Füße schulterbreit aufstellen, Zehen leicht nach außen drehen",
+      "Die Kurzhantel an die Brust halten, Ellenbogen zeigen nach unten",
+      "Absenken und dabei die Knie nach außen drücken",
+      "Brust aufrecht und Rücken gerade halten",
+      "So tief gehen, bis die Ellenbogen die Innenseiten der Knie berühren"
+    ],
+    "name": "Goblet-Kniebeuge"
+  },
+  "EX-LB-002": {
+    "$src": "d6a5a100",
+    "description": "Grundlegende Kniebeuge ohne Zusatzgewicht. Ermöglicht es, das Bewegungsmuster der Kniebeuge zu beherrschen, bevor Widerstand hinzugefügt wird. Stärkt Quadrizeps und Gesäß und verbessert die Beweglichkeit von Hüfte und Sprunggelenk.",
+    "formCues": [
+      "Füße schulterbreit, Zehen leicht nach außen gedreht",
+      "Arme nach vorn gestreckt oder vor der Brust verschränkt",
+      "Absenken, als würdest du dich auf einen Stuhl setzen",
+      "Knie bleiben während der gesamten Bewegung über den Zehen",
+      "Fersen bleiben während der gesamten Bewegung am Boden"
+    ],
+    "name": "Kniebeuge mit dem eigenen Körpergewicht"
+  },
+  "EX-LB-003": {
+    "$src": "1e8605db",
+    "description": "Kniebeuge mit der Langhantel auf dem oberen Rücken. Die Standardübung für den Kraftaufbau im Unterkörper. In der Studie von Roennestad (2014) verbesserten Läufer, die schwere Kniebeugen in ihr Training aufnahmen, ihre Laufökonomie und ihre 5-km-Leistung.",
+    "formCues": [
+      "Die Stange liegt auf dem oberen Trapezmuskel, nicht auf dem Nacken",
+      "Füße schulterbreit oder etwas weiter auseinander",
+      "Oben einatmen und die Rumpfmuskulatur vor dem Absenken anspannen",
+      "Mindestens bis zur Waagerechten absenken, bis die Oberschenkel horizontal sind",
+      "Zum Aufstehen den Boden mit den Füßen wegdrücken"
+    ],
+    "name": "Kniebeuge mit Langhantel"
+  },
+  "EX-LB-004": {
+    "$src": "503997fd",
+    "description": "Grundlegende einbeinige Übung, die das Bewegungsmuster des Laufschritts nachahmt. Kräftigt Oberschenkelvorderseite und Gesäß und trainiert zugleich Gleichgewicht und Beckenstabilität, die für die Verletzungsprävention bei Läufern entscheidend sind.",
+    "formCues": [
+      "Großen Schritt nach vorn machen, hinteres Knie Richtung Boden senken",
+      "Das vordere Knie nicht übermäßig über die Zehen schieben",
+      "Oberkörper aufrecht halten, Blick nach vorn",
+      "Dich über die vordere Ferse zurückdrücken",
+      "Bei jeder Wiederholung das Bein wechseln"
+    ],
+    "name": "Ausfallschritt nach vorn"
+  },
+  "EX-LB-005": {
+    "$src": "9eff8964",
+    "description": "Wichtige einbeinige Übung für Läufer: Der hintere Fuß liegt auf einer Bank. Beansprucht Quadrizeps und Gesäß intensiv auf einem Bein, gleicht Kraftunterschiede aus und verbessert die Beckenstabilität beim Laufen. Von Beattie (2017) für Ausdauersportler empfohlen.",
+    "formCues": [
+      "Den hinteren Fuß mit dem Fußrücken auf einer Bank oder Box ablegen",
+      "Genügend Abstand wählen, damit das vordere Knie über dem Sprunggelenk bleibt",
+      "Senkrecht absenken, das hintere Knie in Richtung Boden führen",
+      "Den Oberkörper leicht nach vorn neigen und den Rücken gerade halten",
+      "Zum Aufstehen über die vordere Ferse drücken"
+    ],
+    "name": "Bulgarische Kniebeuge"
+  },
+  "EX-LB-006": {
+    "$src": "7c96504a",
+    "description": "Einbeiniger Step-up auf eine Box, sehr laufspezifisch. Bildet die Abdruckphase des Laufschritts mit einer vertikalen Komponente nach. Stärkt Quadrizeps und Gesäß und verbessert die laufspezifische motorische Koordination.",
+    "formCues": [
+      "Boxhöhe: Knie ungefähr im 90-Grad-Winkel",
+      "Mit dem Bein auf der Box nach oben drücken",
+      "Mit dem Fuß am Boden nicht abstoßen und keinen Schwung holen",
+      "Oberkörper aufrecht halten, Blick nach vorn",
+      "Den Abstieg kontrollieren und nicht herunterspringen"
+    ],
+    "name": "Step-Up"
+  },
+  "EX-LB-007": {
+    "$src": "236263a4",
+    "description": "Kreuzheben mit fast gestreckten Beinen für die hintere Muskelkette. Stärkt die hinteren Oberschenkelmuskeln und Gesäßmuskeln exzentrisch, wichtig für die Rückschwungphase des Laufschritts und zur Vorbeugung von Oberschenkelverletzungen (Lauersen 2014).",
+    "formCues": [
+      "Füße hüftbreit aufstellen, Knie leicht beugen",
+      "Hüfte nach hinten schieben, als würde man sich aus der Hüfte beugen",
+      "Die Stange dicht am Körper entlang an den Oberschenkeln nach unten führen",
+      "Die Dehnung in den hinteren Oberschenkeln spüren",
+      "Zurückkommen und die Gesäßmuskeln am höchsten Punkt anspannen"
+    ],
+    "name": "Rumänisches Kreuzheben"
+  },
+  "EX-LB-008": {
+    "$src": "f02641fe",
+    "description": "Einbeinige Variante des rumänischen Kreuzhebens. Verbindet die Kräftigung von hinterem Oberschenkel und Gesäß mit Gleichgewichts- und Propriozeptionstraining. Lässt sich gut aufs Laufen übertragen, da jeder Schritt ein einbeiniger Stand ist.",
+    "formCues": [
+      "Auf einem Bein stehen, das Standknie leicht beugen",
+      "Die Hüfte nach hinten schieben und den Oberkörper nach vorn neigen",
+      "Das freie Bein in Verlängerung des Oberkörpers nach hinten strecken",
+      "Die Hüften waagerecht halten, nicht aufdrehen",
+      "Absenken, bis die Dehnung im hinteren Oberschenkel spürbar ist"
+    ],
+    "name": "Einbeiniges rumänisches Kreuzheben"
+  },
+  "EX-LB-009": {
+    "$src": "2569f109",
+    "description": "Hüftstreckung mit Zusatzgewicht und dem oberen Rücken auf einer Bank. Die Referenzübung zur Aktivierung und Kräftigung des Gesäßes bei maximaler Hüftstreckung. Verbessert die Laufabdruckkraft und die Höchstgeschwindigkeit.",
+    "formCues": [
+      "Oberer Rücken auf einer Bank, Füße flach auf dem Boden",
+      "Langhantel in der Hüftbeuge positionieren (Polster verwenden)",
+      "Hüfte durch Anspannen des Gesäßes zur Decke drücken",
+      "Oben stehen die Schienbeine senkrecht und der Oberkörper waagerecht",
+      "Absenken kontrollieren, unten nicht federn"
+    ],
+    "name": "Hip Thrust"
+  },
+  "EX-LB-010": {
+    "$src": "dad0573e",
+    "description": "Hüftstreckung am Boden, eine grundlegende Übung zur Aktivierung der Gesäßmuskulatur. Ideal zum Aufwärmen vor einem Lauf oder als Basisübung für Einsteiger. Wirkt der bei Bewegungsmangel häufigen Hemmung der Gesäßmuskulatur entgegen.",
+    "formCues": [
+      "Auf dem Rücken liegen, Knie gebeugt, Füße flach auf dem Boden",
+      "Füße hüftbreit aufstellen, Fersen nahe am Gesäß",
+      "Hüfte durch Anspannen des Gesäßes zur Decke drücken",
+      "Oben 1-2 Sekunden halten, Körper von Schultern über Hüfte bis Knie ausrichten",
+      "Langsam absenken, ohne das Gesäß ganz am Boden abzulegen"
+    ],
+    "name": "Beckenheben"
+  },
+  "EX-LB-011": {
+    "$src": "0300803a",
+    "description": "Einbeinige Variante des Beckenhebens mit angehobenem Bein. Erhöht die Belastung des arbeitenden Gesäßmuskels und macht Kraftunterschiede zwischen den Seiten sichtbar. Laufspezifisch, da bei jedem Schritt jeweils ein Gesäßmuskel belastet wird.",
+    "formCues": [
+      "Position für das Beckenheben einnehmen und ein Bein gestreckt zur Decke heben",
+      "Dich über die Ferse des arbeitenden Beins abdrücken",
+      "Hüfte waagerecht halten und nicht zu einer Seite kippen",
+      "Gesäßmuskel am höchsten Punkt der Bewegung anspannen",
+      "Alle Wiederholungen auf einer Seite ausführen, bevor du wechselst"
+    ],
+    "name": "Einbeiniges Beckenheben"
+  },
+  "EX-LB-012": {
+    "$src": "851d8dd8",
+    "description": "Isolationsübung für den mittleren Gesäßmuskel mit Widerstandsband. Wichtig für die seitliche Stabilisierung des Beckens beim Laufen. Ein schwacher mittlerer Gesäßmuskel ist eine häufige Ursache des Tractus-iliotibialis-Syndroms und von Knieschmerzen bei Läufern.",
+    "formCues": [
+      "Auf der Seite liegen, Knie im 90-Grad-Winkel gebeugt, Band oberhalb der Knie",
+      "Füße zusammenlassen und das obere Knie wie eine Muschelschale öffnen",
+      "Das Becken während der Bewegung nicht nach hinten rollen lassen",
+      "Das Absenken kontrollieren und das Knie nicht absinken lassen",
+      "Die Arbeit seitlich im Gesäß spüren"
+    ],
+    "name": "Muschelübung"
+  },
+  "EX-LB-013": {
+    "$src": "3dc822b2",
+    "description": "Seitliches Gehen mit einem Widerstandsband um Knöchel oder Knie. Aktiviert den mittleren und kleinen Gesäßmuskel für die Stabilität des Beckens in der Frontalebene. Eine wichtige Präventionsübung, um Knie- und Hüftverletzungen bei Läufern vorzubeugen.",
+    "formCues": [
+      "Band um die Knöchel legen (für eine leichtere Variante oberhalb der Knie)",
+      "Leicht in die Knie gehen, Füße schulterbreit auseinander",
+      "Seitliche Schritte machen und die Spannung im Band halten",
+      "Knie nicht nach innen fallen lassen",
+      "Oberkörper aufrecht und Hüften während der gesamten Übung tief halten"
+    ],
+    "name": "Seitliches Gehen mit Widerstandsband"
+  },
+  "EX-LB-014": {
+    "$src": "600ca1ef",
+    "description": "Beidbeinige Wadenhebung im Stand. Stärkt den Schollenmuskel und den Zwillingswadenmuskel, wichtige Muskeln für den Laufabstoß. Der Komplex aus Wade und Achillessehne speichert und gibt bei jedem Laufschritt elastische Energie frei.",
+    "formCues": [
+      "Auf die Kante einer Stufe stellen, Fersen hängen frei",
+      "So hoch wie möglich auf die Zehenspitzen gehen",
+      "1-2 Sekunden in der höchsten Position halten",
+      "Langsam unter das Stufenniveau absenken (volle Dehnung)",
+      "Knie leicht beugen, um den Schollenmuskel gezielt zu trainieren"
+    ],
+    "name": "Wadenheben im Stand"
+  },
+  "EX-LB-015": {
+    "$src": "fd495de5",
+    "description": "Einbeinige Wadenhebung. Die klassische Präventionsübung für die Achillessehne (Lauersen 2014). Stärkt gezielt den Waden-Achillessehnen-Komplex, damit er die wiederholten Aufprallkräfte beim Laufen aushält (2-3x Körpergewicht pro Schritt).",
+    "formCues": [
+      "Auf einem Bein an der Kante einer Stufe stehen, die Ferse hängt frei",
+      "Bei Bedarf zur Balance an einer Wand oder einem Geländer festhalten",
+      "Langsam auf die Zehenspitzen heben (3 Sekunden)",
+      "Noch langsamer absenken (4-5 Sekunden, exzentrische Phase)",
+      "Volle Bewegungsamplitude: unten maximal dehnen, oben maximal anspannen"
+    ],
+    "name": "Einbeiniges Wadenheben"
+  }
+}

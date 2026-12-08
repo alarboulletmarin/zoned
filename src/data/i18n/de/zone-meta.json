@@ -1,0 +1,77 @@
+{
+  "1": {
+    "$src": "c5175b85",
+    "value.benefit": "Beschleunigt die Erholung zwischen intensiven Einheiten",
+    "value.description": "Sehr leichte Belastung, aktive Erholung",
+    "value.examples": [
+      "Regenerationslauf",
+      "Lockerer Lauf am Tag nach einem Wettkampf"
+    ],
+    "value.label": "Erholung",
+    "value.physiology": "Regt die Durchblutung ohne Muskelbelastung an und unterstützt den Abbau von Stoffwechselprodukten",
+    "value.sensation": "Minimale Anstrengung, ruhige Atmung, mühelose Unterhaltung"
+  },
+  "2": {
+    "$src": "1b12ede0",
+    "value.benefit": "Baut die Grundlagenausdauer auf und verbessert die Laufökonomie",
+    "value.description": "Mäßige Belastung, aerobe Grundlage",
+    "value.examples": [
+      "Langer Lauf",
+      "Lockerer Dauerlauf",
+      "Aufwärmen"
+    ],
+    "value.label": "Ausdauer",
+    "value.physiology": "Fördert den Ausbau des Kapillarnetzes und erhöht die Mitochondriendichte, verbessert die Fettverwertung",
+    "value.sensation": "Angenehme Belastung, gleichmäßige Atmung, eine Unterhaltung ist möglich"
+  },
+  "3": {
+    "$src": "dcb9726b",
+    "value.benefit": "Verbessert die Ausdauer im Marathontempo",
+    "value.description": "Anhaltende Belastung, aerobe Schwelle",
+    "value.examples": [
+      "Tempodauerlauf",
+      "Lauf im Marathontempo"
+    ],
+    "value.label": "Tempo",
+    "value.physiology": "Setzt einen Trainingsreiz an der ersten Laktatschwelle (LT1) und verbessert den Laktatabbau",
+    "value.sensation": "Mäßige Anstrengung, tiefere Atmung, kurze Sätze sind möglich"
+  },
+  "4": {
+    "$src": "68909fc1",
+    "value.benefit": "Erhöht das Tempo, das du über einen Halbmarathon oder länger halten kannst",
+    "value.description": "Hohe Belastung, Laktatschwelle",
+    "value.examples": [
+      "Schwellenintervalle",
+      "20 bis 40 Minuten zügiges Tempo"
+    ],
+    "value.label": "Schwelle",
+    "value.physiology": "Training an der zweiten Laktatschwelle (LT2) verschiebt den Punkt, ab dem sich Laktat stärker ansammelt",
+    "value.sensation": "Spürbare Anstrengung, kräftige, aber kontrollierte Atmung, nur wenige Worte sind möglich"
+  },
+  "5": {
+    "$src": "93f7f437",
+    "value.benefit": "Erhöht die vVO2max und hilft dir, ein hohes Tempo länger zu halten",
+    "value.description": "Sehr hohe Belastung, aerobe Leistung",
+    "value.examples": [
+      "30/30-Intervalle",
+      "Kurze Intervalle",
+      "Intervalle über 400 bis 1.000 m"
+    ],
+    "value.label": "VO2max",
+    "value.physiology": "Fordert die maximale Sauerstoffaufnahme und steigert die aerobe Leistung",
+    "value.sensation": "Hohe Anstrengung, schwere Atmung, Sprechen ist kaum möglich"
+  },
+  "6": {
+    "$src": "809623cf",
+    "value.benefit": "Verbessert die Höchstgeschwindigkeit und den Endspurt",
+    "value.description": "Maximale Belastung, Schnelligkeit",
+    "value.examples": [
+      "Kurze Sprints",
+      "Schnelle Berganläufe",
+      "Steigerungsläufe"
+    ],
+    "value.label": "Sprint",
+    "value.physiology": "Steigert die neuromuskuläre Leistung und die Laktattoleranz",
+    "value.sensation": "Maximale Anstrengung wie beim Sprint, höchstens 30 bis 60 Sekunden durchzuhalten"
+  }
+}

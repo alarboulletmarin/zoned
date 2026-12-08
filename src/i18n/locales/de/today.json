@@ -1,0 +1,295 @@
+{
+  "seoTitle": "Heute",
+  "seoDescription": "Deine heutige Einheit, was sie von dir verlangt und zwei Abkürzungen, wenn du nicht weißt, was du machen sollst.",
+  "resume": {
+    "todayLabel": "Heute",
+    "session": {
+      "line_one": "Eine Einheit wartet, Woche {{week}}.",
+      "line_other": "{{count}} Einheiten warten, Woche {{week}}."
+    },
+    "rest": {
+      "line": "Ruhetag. Er ist eingeplant und zählt."
+    },
+    "upcoming": {
+      "line_one": "Dein Plan beginnt morgen.",
+      "line_other": "Dein Plan beginnt in {{count}} Tagen."
+    },
+    "inWeek": "Meine Woche",
+    "openPlan": "Meinen Plan öffnen",
+    "openWeek": "Meine Woche öffnen",
+    "openDetail": "Details ansehen",
+    "next": "Nächste Einheit: {{day}}, {{duration}}",
+    "free": "Freie Einheit",
+    "freeFor": "Freie Einheit, {{duration}}",
+    "close": "Schließen",
+    "noContent": "Keine Inhalte geplant.",
+    "choose": {
+      "running": "Laufeinheit wählen",
+      "cycling": "Radeinheit wählen",
+      "swimming": "Schwimmeinheit wählen",
+      "strength": "Krafteinheit wählen"
+    }
+  },
+  "upcoming": {
+    "plan": {
+      "tomorrow": "Dein Plan beginnt morgen.",
+      "weekday": "Dein Plan beginnt am {{day}}.",
+      "date": "Dein Plan beginnt am {{date}}."
+    },
+    "week": {
+      "tomorrow": "Deine Woche beginnt morgen.",
+      "weekday": "Deine Woche beginnt am {{day}}.",
+      "date": "Deine Woche beginnt am {{date}}."
+    },
+    "first_one": "Erste Einheit morgen, {{day}}.",
+    "first_other": "Erste Einheit am {{day}}, in {{count}} Tagen.",
+    "position": "Woche {{n}} / {{total}}",
+    "range": "{{from}} bis {{to}}",
+    "group": "Die Tage der ersten Woche",
+    "rest": "Ruhetag",
+    "restLine": "An diesem Tag ist nichts geplant.",
+    "weeks_one": "{{count}} Woche",
+    "weeks_other": "{{count}} Wochen",
+    "race": "Wettkampf am {{date}}, in {{days}} Tagen",
+    "before": "Vorher noch laufen?"
+  },
+  "empty": {
+    "title": "Wo fängst du an?",
+    "group": "Der Einstieg",
+    "preview": "Vorschau, Beispiel",
+    "plan": {
+      "title": "Ich trainiere für einen Wettkampf",
+      "text": "Ein Plan mit festen Terminen, Woche für Woche bis zum Wettkampftag.",
+      "cta": "Meinen Plan erstellen",
+      "head": "Woche 1 / 10",
+      "line": "Jeden Morgen die heutige Einheit und die verbleibende Zeit."
+    },
+    "draw": {
+      "title": "Ich möchte heute laufen",
+      "text": "Eine zufällige Einheit aus der Bibliothek, ganz unverbindlich.",
+      "cta": "Einheit auslosen",
+      "head": "heute",
+      "line": "Nur eine Einheit, {{day}}. Sonst nichts zu planen."
+    },
+    "week": {
+      "title": "Ich stelle meine Woche zusammen",
+      "text": "Deine Tage, deine Einheiten, ohne Enddatum.",
+      "cta": "Meine Woche zusammenstellen",
+      "head": "deine Woche",
+      "line": "Drei Läufe an deinen Wunschtagen, jederzeit anpassbar."
+    }
+  },
+  "rail": {
+    "label": "Heutige Einheiten",
+    "words": "eins,zwei,drei,vier,fünf,sechs",
+    "count_one": "{{n}} Einheit mit {{duration}}",
+    "count_other": "{{n}} Einheiten mit insgesamt {{duration}}",
+    "closed": "Tag mit {{duration}} abgeschlossen",
+    "tab": "Einheit {{n}} von {{total}}, {{name}}, {{duration}}",
+    "state": {
+      "completed": "erledigt",
+      "modified": "erledigt, angepasst",
+      "skipped": "ausgelassen"
+    }
+  },
+  "art": {
+    "brief": "Eine Figur steht auf der Linie und ruht sich vor dem Lauf aus.",
+    "label": "Zeichnung: ein stehender Läufer, bereit zum Loslaufen"
+  },
+  "week": {
+    "letters": "M,D,M,D,F,S,S",
+    "dayNames": "Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag",
+    "label": "Woche {{week}}",
+    "rest": "Ruhetag",
+    "day_one": "eine Einheit, {{minutes}}",
+    "day_other": "{{count}} Einheiten, {{minutes}}",
+    "today": "heute",
+    "done": "erledigt",
+    "modified": "geändert",
+    "skipped": "ausgelassen",
+    "planned": "geplant",
+    "toClose": "Einheit abzuschließen"
+  },
+  "facts": {
+    "distance": "~{{km}} {{unit}}",
+    "rpe": "RPE {{n}}"
+  },
+  "view": {
+    "label": "Woche oder Monat",
+    "week": "Woche",
+    "month": "Monat"
+  },
+  "month": {
+    "previous": "Vorheriger Monat",
+    "next": "Nächster Monat",
+    "sessions_one": "eine Einheit, {{minutes}}",
+    "sessions_other": "{{count}} Einheiten, {{minutes}}",
+    "empty": "nichts geplant",
+    "review": "Rückblick auf {{month}}",
+    "reviewToDate": "Rückblick bis {{date}}",
+    "legendDone": "erledigt",
+    "legendPlanned": "geplant",
+    "legendSkipped": "ausgelassen",
+    "legendExtra": "außerhalb des Plans",
+    "strength": "{{time}} Krafttraining, ohne Zonen",
+    "unknown": "{{time}} ohne bekannte Vorlage",
+    "legendToClose": "abzuschließen",
+    "weekPlanned_one": "{{count}} Einheit in dieser Woche des Monats geplant",
+    "weekPlanned_other": "{{count}} Einheiten in dieser Woche des Monats geplant",
+    "weekDone_one": "{{done}} von {{count}} geplanter Einheit in dieser Woche des Monats erledigt",
+    "weekDone_other": "{{done}} von {{count}} geplanten Einheiten in dieser Woche des Monats erledigt"
+  },
+  "date": {
+    "ago_one": "vor einem Tag",
+    "ago_other": "vor {{count}} Tagen",
+    "ahead_one": "in einem Tag",
+    "ahead_other": "in {{count}} Tagen",
+    "back": "Zurück zu heute"
+  },
+  "compose": {
+    "listTitle": "Deine Pläne und Wochen",
+    "following": "Aktiv",
+    "unfollow": "Nicht mehr folgen",
+    "title": "Was ich verfolge",
+    "body": "Heute zeigt dir Tag für Tag die Einheiten aus allem, dem du folgst.",
+    "moveHere": "Ab der Woche vom {{date}} folgen",
+    "newWeek": "Woche zusammenstellen",
+    "newPlan": "Plan erstellen",
+    "switchPlan": "{{name}} folgen",
+    "merge": "Zu Plan {{plan}}, Woche {{n}} hinzufügen",
+    "mergeAdd": "Zu den Einheiten des Plans hinzufügen",
+    "mergeReplace": "Die Einheiten des Plans in dieser Woche ersetzen",
+    "mergeCancel": "Abbrechen",
+    "mergeDone": "Zum Plan hinzugefügt. Auf der Planseite rückgängig zu machen.",
+    "mergeFailed": "Das Hinzufügen konnte nicht gespeichert werden.",
+    "mergeLabel": "{{week}} zu Woche {{n}} hinzugefügt",
+    "follow": "Folgen",
+    "weekOf": "Woche vom {{date}}",
+    "week": "Woche",
+    "sessions_one": "{{count}} Einheit",
+    "sessions_other": "{{count}} Einheiten",
+    "planStarts_one": "Eine Woche, ab {{date}}",
+    "planStarts_other": "{{count}} Wochen, ab {{date}}",
+    "raceOn": "Wettkampf am {{date}}",
+    "distance": {
+      "5K": "5 km",
+      "10K": "10 km",
+      "semi": "Halbmarathon",
+      "marathon": "Marathon",
+      "trail_short": "Kurzer Trail",
+      "trail": "Trail",
+      "ultra": "Ultra"
+    },
+    "emptyGroup": "Keine Einträge.",
+    "overlap_one": "Überschneidet sich {{count}} Woche lang mit {{name}}",
+    "overlap_other": "Überschneidet sich {{count}} Wochen lang mit {{name}}",
+    "weekSummary": "{{period}}, {{sessions}}",
+    "nextWeeks": "Die nächsten {{count}} Wochen",
+    "mondays": "Montage",
+    "nothingFollowed": "nichts aktiv",
+    "column": "Woche vom {{date}}: {{sources}}",
+    "cumulativeCurrent": "Diese Woche überschneiden sich {{count}} Quellen.",
+    "cumulative": "In der Woche vom {{date}} überschneiden sich {{count}} Quellen.",
+    "followedUntil": "Nach dem {{date}} ist nichts mehr aktiv.",
+    "progress": "Woche {{n}} von {{total}}",
+    "identicalPlans": "{{count}} identische Pläne"
+  },
+  "add": {
+    "action": "Einheit hinzufügen",
+    "into": "Wohin?",
+    "newWeek": "Eine neue Woche, die hier beginnt",
+    "newWeekName": "Woche vom {{date}}",
+    "done": "Einheit zu {{source}} hinzugefügt.",
+    "failed": "Die Einheit konnte nicht gespeichert werden.",
+    "button": "Hinzufügen",
+    "title": "Zu {{day}} hinzufügen",
+    "help": "Was du für diesen Tag eintragen möchtest.",
+    "back": "Zurück",
+    "session": {
+      "title": "Eine geplante Einheit",
+      "help": "In einem aktiven Plan oder in einer neuen Woche, die hier beginnt."
+    },
+    "activity": {
+      "title": "Eine erledigte Aktivität",
+      "help": "Ein Arbeitsweg, eine Tour außerhalb des Plans. Sie zählt für deine Woche, aber nicht für den Plan."
+    },
+    "random": {
+      "title": "Eine zufällige Einheit",
+      "help": "Aus der Bibliothek ausgelost, für einen Tag ohne Ideen."
+    },
+    "toDay": "Zu diesem Tag hinzufügen"
+  },
+  "conflicts": {
+    "line": "{{day}}: zwei Schlüsseleinheiten, {{sources}}"
+  },
+  "rings": {
+    "label": "Wochenringe",
+    "week": "Woche {{n}}, {{dates}}",
+    "day": "{{day}}, Tag {{n}} von 7",
+    "strip": "Deine Woche, Tag {{n}} von 7",
+    "details": "Details",
+    "fold": "Einklappen",
+    "reference": "Ohne Plan dient dein Durchschnitt der letzten 4 Wochen als Richtwert",
+    "metric": {
+      "label": "Angezeigte Messgröße",
+      "time": "Zeit",
+      "km": "km",
+      "dplus": "Anstieg"
+    },
+    "endurance": {
+      "label": "Ausdauer",
+      "short": "Ausdauer",
+      "code": "Z1-Z2",
+      "spoken": "Z1 bis Z2"
+    },
+    "quality": {
+      "label": "Qualität",
+      "short": "Qualität",
+      "code": "Z3+",
+      "spoken": "Z3 und höher"
+    },
+    "strength": {
+      "label": "Krafttraining",
+      "short": "Kraft",
+      "code": "Einheiten",
+      "planned_one": "{{count}} geplant",
+      "planned_other": "{{count}} geplant",
+      "average_one": "Ø {{count}} Einheit",
+      "average_other": "Ø {{count}} Einheiten",
+      "none": "keine geplant"
+    },
+    "of": "von {{value}}",
+    "avg": "Ø {{value}}",
+    "over": "+{{value}}",
+    "aria": {
+      "zone": "{{label}} {{code}}: {{done}} von {{target}}",
+      "zoneAvg": "{{label}} {{code}}: {{done}}, Durchschnitt {{target}}",
+      "over": ", {{value}} über dem Plan",
+      "strength_one": "Krafttraining: {{done}} von {{count}} geplanter Einheit erledigt",
+      "strength_other": "Krafttraining: {{done}} von {{count}} geplanten Einheiten erledigt",
+      "strengthAvg_one": "Krafttraining: {{done}} Einheit, Durchschnitt {{count}}",
+      "strengthAvg_other": "Krafttraining: {{done}} Einheiten, Durchschnitt {{count}}"
+    },
+    "total": "Wochensumme",
+    "load": "Belastung (TSS)",
+    "offPlan": {
+      "title": "Außerhalb des Plans und der Ringe",
+      "count_one": "{{count}} Aktivität",
+      "count_other": "{{count}} Aktivitäten",
+      "load": "+{{load}} TSS"
+    },
+    "unit": {
+      "dplus": "m Anstieg"
+    }
+  },
+  "following": {
+    "change": "Aktive Pläne und Wochen ändern",
+    "thisWeek": "Diese Woche, {{from}} bis {{to}}",
+    "plan": "Woche {{n}} von {{total}}",
+    "planRace": "Woche {{n}} von {{total}}, Wettkampf am {{date}}",
+    "starts_one": "Beginnt am {{date}}, für eine Woche",
+    "starts_other": "Beginnt am {{date}}, für {{count}} Wochen",
+    "gapUntil": "Nichts geplant bis {{to}}",
+    "gap": "Nichts geplant von {{from}} bis {{to}}"
+  }
+}

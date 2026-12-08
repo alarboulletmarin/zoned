@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- German translations of the interface and catalogue, with translation coverage shown in the language picker. (#305)
 - Plan creation, an empty My plans page and `/agents` show a ready message to copy into ChatGPT, Claude or Gemini to get a Zoned import link. (#304)
 
 ### Changed

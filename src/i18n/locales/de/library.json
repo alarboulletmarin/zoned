@@ -1,0 +1,493 @@
+{
+  "title": "Trainingsbibliothek",
+  "catalogueIndex": "Verzeichnis aller Einheiten",
+  "catalogue": "{{workouts}} Einheiten, {{categories}} Kategorien, {{disciplines}} Disziplinen",
+  "catalogueFamilies": "{{workouts}} Einheiten, {{families}} Gruppen",
+  "results": {
+    "all": "Einheiten",
+    "forQuery": "Ergebnisse für {{query}}",
+    "backToFamilies": "Alle Gruppen"
+  },
+  "shortcuts": {
+    "label": "Schnellzugriff",
+    "favorites": "Favoriten"
+  },
+  "families": {
+    "label": "Gruppen",
+    "all": "Alle"
+  },
+  "index": {
+    "title": "Nach Gruppe",
+    "otherSports": "Weitere Sportarten",
+    "meta_one": "{{count}} Einheit, {{duration}}",
+    "meta_other": "{{count}} Einheiten, {{duration}}",
+    "durationRange": "{{min}} bis {{max}}"
+  },
+  "durationBucket": {
+    "le30": "Bis 30 min",
+    "30_45": "30 bis 45 min",
+    "45_60": "45 bis 60 min",
+    "60_90": "1 h bis 1 h 30",
+    "gt90": "Länger"
+  },
+  "subtitle": "{{count}} wissenschaftlich fundierte Trainingseinheiten",
+  "subtitleStrength": "{{count}} Krafteinheiten",
+  "subtitleAll": "{{count}} Einheiten insgesamt",
+  "activityToggle": {
+    "all": "Alle",
+    "running": "Laufen",
+    "cycling": "Radfahren",
+    "swimming": "Schwimmen",
+    "strength": "Krafttraining"
+  },
+  "activityToggleShort": {
+    "all": "Alle",
+    "running": "Lauf",
+    "cycling": "Rad",
+    "swimming": "Schwimmen",
+    "strength": "Kraft"
+  },
+  "meta": {
+    "results_one": "{{count}} Einheit",
+    "results_other": "{{count}} Einheiten"
+  },
+  "filters": {
+    "title": "Filter",
+    "duration": "Dauer",
+    "terrain": "Gelände",
+    "searchPlaceholder": "Suche: „30/30“, „Schwelle“, „Hügel“…",
+    "searchLabel": "Einheiten suchen",
+    "seeResults_one": "{{count}} Einheit anzeigen",
+    "seeResults_other": "{{count}} Einheiten anzeigen",
+    "peak": "Spitzenintensität",
+    "sport": "Sport",
+    "level": "Niveau"
+  },
+  "emptyState": {
+    "noResults": "Keine Einheiten gefunden",
+    "noResultsDescription": "Passe die Filter an, um Einheiten zu finden.",
+    "noFavorites": "Noch keine Favoriten",
+    "noFavoritesDescription": "Füge Einheiten zu deinen Favoriten hinzu, um sie hier leicht wiederzufinden.",
+    "filteredOut_one": "{{count}} aktiver Filter schließt alle {{total}} Einheiten aus. Setze ihn zurück, um alle anzuzeigen.",
+    "filteredOut_other": "{{count}} aktive Filter schließen alle {{total}} Einheiten aus. Setze sie zurück, um alle anzuzeigen.",
+    "noMatchForQuery": "„{{query}}“ passt zu keiner der {{total}} Einheiten im Katalog."
+  },
+  "terrain": {
+    "no_track": "Ohne Laufbahn",
+    "climb": "Mit Höhenmetern",
+    "no_hills": "Ohne Hügel"
+  },
+  "categories": {
+    "recovery": "Erholung",
+    "endurance": "Ausdauer",
+    "tempo": "Tempodauerlauf",
+    "threshold": "Schwelle",
+    "vma_intervals": "VO2max",
+    "long_run": "Langer Lauf",
+    "hills": "Hügel",
+    "fartlek": "Fahrtspiel",
+    "race_pace": "Wettkampftempo",
+    "mixed": "Gemischt",
+    "assessment": "Leistungstest",
+    "trail": "Trail"
+  },
+  "trail": {
+    "elevationGain": "+{{value}} m Anstieg",
+    "elevationLoss": "-{{value}} m Abstieg",
+    "verticalDensity": "{{value}} m/km",
+    "gradientAvg": "Ø Steigung {{value}} %",
+    "terrainType": {
+      "road": "Straße",
+      "trail_runnable": "Gut laufbarer Trail",
+      "trail_technical": "Technischer Trail",
+      "mountain": "Gebirge"
+    }
+  },
+  "zoneBar": {
+    "of": "Profil von {{name}}"
+  },
+  "row": {
+    "favorite": "In deinen Favoriten",
+    "track": "Laufbahn"
+  },
+  "table": {
+    "session": "Einheit",
+    "profile": "Profil",
+    "peak": "Spitze",
+    "climb": "D+"
+  },
+  "difficulty": {
+    "beginner": "Einsteiger",
+    "intermediate": "Fortgeschritten",
+    "advanced": "Erfahren",
+    "elite": "Elite"
+  },
+  "sort": {
+    "by": {
+      "duration": "Dauer",
+      "intensity": "Intensität",
+      "level": "Niveau"
+    },
+    "word": {
+      "duration": "Dauer",
+      "intensity": "Intensität",
+      "level": "Niveau"
+    },
+    "cycle": "Nach {{current}} sortiert. Tippe, um nach {{next}} zu sortieren"
+  },
+  "noResults": "Keine Einheiten passen zu deinen Kriterien",
+  "clearFilters": "Filter zurücksetzen",
+  "clearSearch": "Suche löschen",
+  "showMore_one": "Die weitere Einheit anzeigen",
+  "showMore_other": "Die weiteren {{count}} anzeigen",
+  "showingCount": "{{visible}} von {{total}} Einheiten",
+  "draw": {
+    "title": "Einheit auslosen",
+    "subtitle": "Lass den Zufall deine nächste Einheit aus dem Katalog wählen",
+    "draw": "Einheit auslosen",
+    "redraw": "Erneut auslosen",
+    "surprise": "Überrasch mich (gesamter Katalog)",
+    "spaceHint": "oder drücke die Leertaste",
+    "start": "Einheit starten",
+    "viewDetail": "Details ansehen",
+    "filters": {
+      "title": "Filter",
+      "discipline": "Disziplin",
+      "zone": "Ziel und Zielzone",
+      "maxDuration": "Maximale Dauer",
+      "level": "Niveau",
+      "reset": "Zurücksetzen"
+    },
+    "zoneChips": {
+      "1": "Z1 Erholung",
+      "2": "Z2 Ausdauer",
+      "3": "Z3 Tempo",
+      "4": "Z4 Schwelle",
+      "5": "Z5 VO2max",
+      "6": "Z6 Sprint"
+    },
+    "counter": {
+      "match_one": "Einheit passt",
+      "match_other": "Einheiten passen",
+      "short_one": "{{count}} Einheit",
+      "short_other": "{{count}} Einheiten",
+      "ofTotal": "von {{total}} im Katalog"
+    },
+    "metrics": {
+      "duration": "Dauer",
+      "tss": "TSS",
+      "zone": "Zone",
+      "level": "Niveau"
+    },
+    "recent": {
+      "title": "Zuletzt ausgelost",
+      "avoidRepeats": "Wiederholungen vermeiden"
+    },
+    "placeholder": {
+      "title": "Bereit zum Auslosen?",
+      "description": "Stelle links deine Filter ein und lose eine Einheit aus, oder lass den Zufall entscheiden."
+    },
+    "empty": {
+      "title": "Keine passende Einheit",
+      "description": "Erweitere die Filter oder setze sie zurück, um erneut auszulosen.",
+      "reset": "Filter zurücksetzen"
+    },
+    "toWeek": "Meine Woche zusammenstellen"
+  },
+  "weekly": {
+    "title": "Meine Woche",
+    "subtitle": "Stelle eine polarisierte 80/20-Woche zusammen: 3 bis 6 sich ergänzende Einheiten, ausgewogen zwischen lockerem und intensivem Training.",
+    "presets": {
+      "title": "Wochenvorlagen",
+      "options": {
+        "recovery": "Erholung",
+        "base": "Grundlage",
+        "build": "Aufbau",
+        "volume": "Umfang",
+        "sharpening": "Formschliff"
+      },
+      "label": "Schnellzugriff"
+    },
+    "list": {
+      "title": "Meine Wochen",
+      "subtitle": "Deine Trainingswochen, generiert oder selbst zusammengestellt.",
+      "create": "Woche erstellen",
+      "empty": "Eine einzelne Woche besteht aus sieben Tagen ohne übergeordneten Plan: ein sanfter Wiedereinstieg, ein Hügelblock oder ein unverbindlicher Test des Generators. Sobald sie erstellt ist, erscheint sie in deinem Cockpit.",
+      "emptyAction": "Meine Woche zusammenstellen",
+      "emptyHint": "Es gibt auch zehn fertige Wochen, die du direkt übernehmen kannst.",
+      "emptyHintLink": "Fertige Wochen ansehen",
+      "sessionsCount_one": "{{count}} Einheit",
+      "sessionsCount_other": "{{count}} Einheiten",
+      "delete": "Löschen",
+      "filterAll": "Alle",
+      "deleteTitle": "Diese Woche löschen?",
+      "deleteConfirm": "„{{name}}“ wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+      "import": "Importieren",
+      "saved_one": "{{count}} gespeicherte Woche",
+      "saved_other": "{{count}} gespeicherte Wochen",
+      "emptyTitle": "Noch keine Wochen",
+      "filteredOut": "Keine deiner {{total}} Wochen gehört zu dieser Kategorie."
+    },
+    "category": {
+      "label": "Kategorie",
+      "none": "Keine Kategorie"
+    },
+    "cockpit": {
+      "label": "Aktiv",
+      "place": "Dieser Woche folgen",
+      "placed": "Aktiv, Woche vom {{date}}",
+      "thisWeek": "Diese Woche",
+      "nextWeek": "Nächste Woche",
+      "remove": "Nicht mehr folgen",
+      "listPlaced": "aktiv, Woche vom {{date}}",
+      "toastPlaced": "Aktiv in der Woche vom {{date}}",
+      "toastRemoved": "Nicht mehr aktiv"
+    },
+    "merge": {
+      "into": "In {{plan}}, Woche {{n}}",
+      "add": "Zu den Einheiten des Plans hinzufügen",
+      "replace": "Die Einheiten des Plans ersetzen",
+      "done": "Zum Plan hinzugefügt. Auf der Planseite rückgängig zu machen.",
+      "failed": "Das Hinzufügen konnte nicht gespeichert werden.",
+      "label": "{{week}} zu Woche {{n}} hinzugefügt"
+    },
+    "budget": {
+      "label": "Zeitbudget",
+      "none": "Ohne Zeitbudget",
+      "hours": "{{hours}} h",
+      "set": "Zeitbudget {{hours}} h"
+    },
+    "share": {
+      "action": "Teilen"
+    },
+    "shared": {
+      "title": "Geteilte Woche",
+      "subtitle": "Jemand hat diese Woche mit dir geteilt. Füge sie hinzu, um sie zu deiner eigenen zu machen.",
+      "invalid": "Dieser Freigabelink ist ungültig oder unvollständig.",
+      "add": "Zu meinen Wochen hinzufügen",
+      "unknownCount_one": "{{count}} Einheit fehlt in deinem Katalog und wird übersprungen.",
+      "unknownCount_other": "{{count}} Einheiten fehlen in deinem Katalog und werden übersprungen.",
+      "invalidHelp": "Der Link ist abgeschnitten oder veraltet. Deine gespeicherten Wochen sind unverändert. Bitte um einen neuen Link.",
+      "unknownHelp": "Die übrigen {{count}} Einheiten werden unverändert hinzugefügt."
+    },
+    "new": {
+      "title": "Woche erstellen",
+      "creating": "Deine Woche wird vorbereitet…"
+    },
+    "prebuilt": {
+      "title": "Fertige Wochen",
+      "subtitle": "Wochenvorlagen mit Quellen: Wähle eine, verstehe ihre Wirkung und passe sie dir an.",
+      "back": "Zurück zur Erstellung",
+      "backToList": "Alle fertigen Wochen",
+      "available": "{{count}} Wochen verfügbar",
+      "notFound": "Woche nicht gefunden.",
+      "sessions": "{{count}} Einheiten",
+      "volume": "{{hours}} h",
+      "whyTitle": "Warum diese Woche wirkt",
+      "whySessionTitle": "Warum diese Einheiten",
+      "useThisWeek": "Diese Woche verwenden",
+      "weekAdded": "Woche zu deinen Wochen hinzugefügt",
+      "preview": "Wochenvorschau",
+      "category": {
+        "base": "Grundlage",
+        "build": "Aufbau",
+        "peak": "Höchstform",
+        "recovery": "Erholung",
+        "sharpening": "Formschliff"
+      },
+      "notFoundHelp": "Dieser Link verweist auf eine Woche, die nicht mehr existiert. Deine gespeicherten Wochen sind unverändert."
+    },
+    "generate": {
+      "title": "Meine Woche generieren",
+      "subtitle": "Passe die Einstellungen an, generiere die Woche und erstelle sie anschließend zum Bearbeiten.",
+      "action": "Meine Woche generieren",
+      "actionShort": "Generieren",
+      "busy": "Wird generiert…",
+      "hint": "Stellt anhand deiner Einstellungen automatisch 3-6 ausgewogene Einheiten im 80/20-Verhältnis zusammen.",
+      "hintRegen": "Stellt mit deinen aktuellen Einstellungen eine neue Woche zusammen.",
+      "create": "Woche erstellen",
+      "namePlaceholder": "Name der Woche",
+      "defaultName": "Meine Woche",
+      "hintLocked_one": "{{count}} gesperrte Einheit bleibt erhalten, der Rest wird neu zusammengestellt.",
+      "hintLocked_other": "{{count}} gesperrte Einheiten bleiben erhalten, der Rest wird neu zusammengestellt."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "sessions": "Einheiten",
+      "volume": "Zielumfang",
+      "quality": "Intensive Einheit",
+      "qualityOptions": {
+        "random": "Zufällig",
+        "tempo": "Tempodauerlauf",
+        "threshold": "Schwelle",
+        "vo2vma": "VO2max / vVO2max"
+      },
+      "disciplines": "Disziplinen",
+      "levels": "Niveau",
+      "longRunDay": "Tag für den langen Lauf",
+      "show": "Einstellungen anzeigen",
+      "hide": "Einstellungen ausblenden",
+      "allDisciplines": "Alle",
+      "allLevels": "Alle"
+    },
+    "actions": {
+      "regenerate": "Neu generieren",
+      "adjust": "Anpassen",
+      "unlockAll": "Alle entsperren",
+      "export": "Woche exportieren",
+      "exportIcs": "Kalender (.ics)",
+      "exportPdf": "Dokument (.pdf)",
+      "exportJson": "Daten (.json)",
+      "save": "Woche speichern",
+      "addSession": "Einheit hinzufügen"
+    },
+    "table": {
+      "day": "Tag",
+      "type": "Typ",
+      "session": "Einheit",
+      "duration": "Dauer",
+      "zone": "Zone"
+    },
+    "summary": {
+      "title": "Wochenübersicht",
+      "sessions": "Einheiten",
+      "volume": "Umfang",
+      "load": "Belastung",
+      "hard": "Harte Einheiten",
+      "polarisation": "Locker {{low}} %, Tempo {{mid}} %, intensiv {{high}} %",
+      "balanced": "80/20-Verhältnis",
+      "overBudget": "Über dem Zeitbudget von {{target}} h",
+      "details": "Details",
+      "strip": "{{sessions}} Einheiten, {{hours}} h, {{tss}} TSS",
+      "stripBudget": "{{sessions}} Einheiten, {{hours}}/{{target}} h, {{tss}} TSS"
+    },
+    "gauge": {
+      "title": "Polarisierung",
+      "easy": "Locker",
+      "tempo": "Tempo",
+      "intense": "Intensiv",
+      "target": "Ziel 80 %",
+      "balanced": "80/20-Verhältnis",
+      "tooEasy": "Zu wenig Intensität",
+      "tooHard": "Zu viel Intensität",
+      "tooEasyHint": "Diese Woche enthält kaum intensives Training. Ergänze einen Tempodauerlauf oder eine Schwelleneinheit, um ~20 % Intensität zu erreichen.",
+      "tooHardHint": "Viel Intensität. Ergänze lockeren Umfang oder entschärfe eine harte Einheit.",
+      "tolerance": "Ausgewogen zwischen {{min}} und {{max}} % Intensität"
+    },
+    "rhythm": {
+      "title": "Wochenrhythmus"
+    },
+    "daysShort": {
+      "0": "Mo",
+      "1": "Di",
+      "2": "Mi",
+      "3": "Do",
+      "4": "Fr",
+      "5": "Sa",
+      "6": "So"
+    },
+    "kinds": {
+      "easy": "Locker",
+      "quality": "Intensiv",
+      "long": "Langer Lauf",
+      "rest": "Ruhetag"
+    },
+    "slot": {
+      "lock": "Sperren",
+      "unlock": "Entsperren",
+      "reroll": "Neu auslosen",
+      "moveUp": "Im Tag nach oben verschieben",
+      "moveDown": "Im Tag nach unten verschieben",
+      "duplicate": "Duplizieren",
+      "viewDetail": "Details ansehen",
+      "rest": "Ruhetag",
+      "lockedHint": "Gesperrt: bleibt beim Neugenerieren erhalten",
+      "adjust": "Einheit anpassen",
+      "loose": "flexibel",
+      "fixed": "fest"
+    },
+    "days": {
+      "0": "Montag",
+      "1": "Dienstag",
+      "2": "Mittwoch",
+      "3": "Donnerstag",
+      "4": "Freitag",
+      "5": "Samstag",
+      "6": "Sonntag"
+    },
+    "empty": {
+      "title": "Keine passende Einheit",
+      "description": "Erweitere deine Disziplinen oder Niveaus und generiere die Woche erneut."
+    },
+    "saved": {
+      "title": "Gespeicherte Wochen",
+      "empty": "Noch keine Wochen gespeichert.",
+      "restore": "Laden",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen",
+      "copySuffix": "(Kopie)"
+    },
+    "toast": {
+      "sessionDuplicated": "Einheit dupliziert. Ziehe die Kopie an die gewünschte Stelle",
+      "saved": "Woche gespeichert",
+      "exported": "Export bereit",
+      "exportError": "Export fehlgeschlagen",
+      "duplicateError": "Die Woche wurde nicht dupliziert.",
+      "saveFailed": "Die Woche wurde nicht gespeichert.",
+      "importError": "Import fehlgeschlagen: ungültige Datei",
+      "importNotWeek": "Diese Datei enthält einen vollständigen Plan, keine einzelne Woche",
+      "rerollEmpty": "Mit diesen Einstellungen ist keine andere Einheit verfügbar"
+    },
+    "boardHint": "Klicke zum Bearbeiten auf eine Einheit. Ziehe sie zum Verschieben oder Entfernen",
+    "boardHintTouch": "Tippe zum Anpassen auf eine Einheit. Ziehe sie zum Verschieben",
+    "card": {
+      "zone": "Zone {{zone}}"
+    },
+    "keySession": "Schlüsseleinheit",
+    "sheet": {
+      "how": "Wie sie zählt",
+      "loose": "Flexibel",
+      "fixed": "Fest",
+      "looseTitle": "Nach Gefühl, zwischen {{min}} und {{max}} min",
+      "looseCounts": "Für die Woche zählen {{minutes}} min, die Mitte des Bereichs.",
+      "looseCountsKm": "Für die Woche zählen {{minutes}} min, die Mitte des Bereichs, und etwa {{km}} km in deinem Tempo.",
+      "looseHint": "Fest: Du legst Dauer und Kilometer fest, und diese Werte zählen. So sieht eine absolvierte oder geteilte Woche aus.",
+      "fixedHint": "Flexibel: Die Einheit behält ihren Zeitbereich und wird nach Gefühl absolviert. So sieht eine Wochenvorlage aus.",
+      "duration": "Dauer",
+      "distance": "Distanz",
+      "distanceUnit": "km",
+      "distanceOptional": "optional",
+      "view": "Einheit ansehen",
+      "move": "Auf einen anderen Tag verschieben",
+      "moveTo": "Verschieben auf…",
+      "remove": "Aus der Woche entfernen",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
+    }
+  },
+  "practice": {
+    "label": "Disziplin",
+    "all": "Alle"
+  },
+  "metaLine": {
+    "category": {
+      "recovery": "Regenerationseinheit",
+      "endurance": "Ausdauereinheit",
+      "tempo": "Tempodauerlauf",
+      "threshold": "Schwelleneinheit",
+      "vma_intervals": "VO2max-Einheit",
+      "long_run": "Langer Lauf",
+      "hills": "Hügeleinheit",
+      "fartlek": "Fahrtspiel",
+      "race_pace": "Einheit im Wettkampftempo",
+      "mixed": "Gemischte Einheit",
+      "assessment": "Test",
+      "trail": "Traileinheit"
+    },
+    "terrain": {
+      "flat": "Flaches Gelände bevorzugt",
+      "hills": "Hügel erforderlich",
+      "track": "Laufbahn erforderlich"
+    }
+  }
+}

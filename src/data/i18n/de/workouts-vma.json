@@ -1,0 +1,870 @@
+{
+  "VMA-001": {
+    "$src": "fe3e2e1a",
+    "coachingTips": [
+      "Im VO2max-Tempo oder etwas schneller laufen",
+      "Bei der Erholung nicht gehen, weitertraben",
+      "Einen flüssigen Schritt beibehalten"
+    ],
+    "commonMistakes": [
+      "Die ersten Wiederholungen sprinten",
+      "Während der Erholung stehen bleiben"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "VO2max-Einheit mit kurzen Intervallen: 30 Sekunden schnell / 30 Sekunden langsam. Bewährtes Grundformat zur Entwicklung der VO2max.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30s traben in Z1",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s im VO2max-Tempo",
+    "mainSetTemplate.0.description": "2x(12x 30s im VO2max-Tempo / 30s Erholung)",
+    "mainSetTemplate.0.recovery": "30s traben in Z1",
+    "mainSetTemplate.0.restBetweenSets": "3min traben in Z1",
+    "name": "Klassische 30/30-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe"
+  },
+  "VMA-002": {
+    "$src": "71c489d9",
+    "coachingTips": [
+      "Jede 400m-Zeit für gleichmäßige Wiederholungen messen",
+      "Die Erholungszeit sollte ungefähr der Zeit für 400m entsprechen",
+      "Das Tempo vor dem Start visualisieren"
+    ],
+    "commonMistakes": [
+      "Die ersten 400m zu schnell beginnen",
+      "Die 200m-Erholung zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "400m-Wiederholungen auf der Bahn im VO2max-Tempo. Ideales Format für gleichmäßiges Tempo.",
+    "mainSetStructure.0.between.0.description": "200m traben",
+    "mainSetStructure.0.steps.0.description": "400m VO2max",
+    "mainSetTemplate.0.description": "10x400m bei VO2max mit 200m Erholungstraben",
+    "mainSetTemplate.0.recovery": "200m traben",
+    "name": "400m-Bahnwiederholungen",
+    "warmupStructure.0.description": "Auf der Bahn joggen",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Auf der Bahn joggen",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-003": {
+    "$src": "3f5a8a1b",
+    "coachingTips": [
+      "Fordernde Einheit, vorher gut erholt sein",
+      "Jede 1000m-Strecke in derselben Zeit laufen",
+      "Die Erholung muss wirklich locker sein"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten",
+      "Zu aktiv erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Lange 1000m-Intervalle im VO2max-Tempo. Entwickelt die Ausdauer bei hoher Intensität.",
+    "mainSetStructure.0.between.0.description": "400m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "1000m VO2max",
+    "mainSetTemplate.0.description": "5x1000m im VO2max-Tempo mit 400m Erholung",
+    "mainSetTemplate.0.recovery": "400m traben in Z1",
+    "name": "1000m-Intervalle im VO2max-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-004": {
+    "$src": "432ff993",
+    "coachingTips": [
+      "Schneller als das übliche VO2max-Tempo",
+      "Vollständige Erholung ist wichtig",
+      "Auf die Technik konzentrieren"
+    ],
+    "commonMistakes": [
+      "Sprinten statt schneller als VO2max zu laufen",
+      "Nicht ausreichend erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurze 200m-Wiederholungen bei 105 % VO2max. Entwickelt Kraft und Geschwindigkeit.",
+    "mainSetStructure.0.between.0.description": "200m gehen / traben",
+    "mainSetStructure.0.steps.0.description": "200m bei 105 % VO2max",
+    "mainSetTemplate.0.description": "12x200m bei 105 % VO2max mit 200m Erholung",
+    "mainSetTemplate.0.recovery": "200m gehen / traben",
+    "name": "Explosive 200m-Wiederholungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Vollständiges Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Vollständiges Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-005": {
+    "$src": "75b57250",
+    "coachingTips": [
+      "Sehr kurze Erholung = anhaltend hohe VO2max",
+      "Etwas langsamer als VO2max-Tempo ist in Ordnung",
+      "Sehr anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Mit 30/30-Tempo beginnen",
+      "Bei den letzten Wiederholungen die Intensität nicht halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Format mit 45 Sekunden schnell / 15 Sekunden langsam. Anspruchsvoller als 30/30.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "15s sehr locker traben",
+    "mainSetStructure.0.steps.0.steps.0.description": "45s VO2max",
+    "mainSetTemplate.0.description": "2x(10x 45s VO2max / 15s Erholung)",
+    "mainSetTemplate.0.recovery": "15s sehr locker traben",
+    "mainSetTemplate.0.restBetweenSets": "3min traben in Z1",
+    "name": "45/15-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-006": {
+    "$src": "1e646581",
+    "coachingTips": [
+      "VO2max-Tempo eine Minute lang halten",
+      "Vor dem Neustart vollständig erholen",
+      "Für Einsteiger leichter zugänglich als 30/30"
+    ],
+    "commonMistakes": [
+      "Zu schnell beginnen",
+      "Die volle Erholungsminute nicht einhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Abwechselnd 1 Minute schnell und 1 Minute langsam. Ausgezeichnete Balance zwischen Intensität und Umfang.",
+    "mainSetStructure.0.between.0.description": "1min in Z1 traben",
+    "mainSetStructure.0.steps.0.description": "1min VO2max",
+    "mainSetTemplate.0.description": "12x(1min VO2max / 1min Erholung)",
+    "mainSetTemplate.0.recovery": "1min in Z1 traben",
+    "name": "1min/1min-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "VMA-007": {
+    "$src": "df8ecc9a",
+    "coachingTips": [
+      "Erster Einstieg in hohe Intensität",
+      "Nicht auf Leistung aus sein",
+      "Lange Erholung, um die Belastung zu verarbeiten"
+    ],
+    "commonMistakes": [
+      "Von Anfang an zu schnell laufen wollen",
+      "Die Erholung verkürzen"
+    ],
+    "cooldownStructure.0.description": "Sehr langsames Traben",
+    "cooldownTemplate.0.description": "Sehr langsames Traben",
+    "description": "Einstieg in das VO2max-Training mit kurzen Intervallen und reichlich Erholung.",
+    "mainSetStructure.0.between.0.description": "1min locker traben",
+    "mainSetStructure.0.steps.0.description": "30s schnell",
+    "mainSetTemplate.0.description": "8x(30s schnell / 1min Erholung)",
+    "mainSetTemplate.0.recovery": "1min locker traben",
+    "name": "Kurzes VO2max-Training für Einsteiger",
+    "warmupStructure.0.description": "Sehr lockeres, progressives Joggen",
+    "warmupStructure.1.description": "Zügiges Gehen und sanfte Steigerungen",
+    "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen",
+    "warmupTemplate.1.description": "Zügiges Gehen und sanfte Steigerungen"
+  },
+  "VMA-008": {
+    "$src": "5ae37be1",
+    "coachingTips": [
+      "Bei allen Distanzen dasselbe Tempo laufen",
+      "Die 600m sind der entscheidende Abschnitt",
+      "Abwechslungsreiche und motivierende Einheit"
+    ],
+    "commonMistakes": [
+      "Auf den kürzeren Distanzen beschleunigen",
+      "Auf den 600m langsamer werden"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Pyramidenintervalle: 200-400-600-400-200m.",
+    "mainSetStructure.0.description": "200m VO2max",
+    "mainSetStructure.1.description": "200m Erholung",
+    "mainSetStructure.2.description": "400m VO2max",
+    "mainSetStructure.3.description": "200m Erholung",
+    "mainSetStructure.4.description": "600m VO2max",
+    "mainSetStructure.5.description": "400m Erholung",
+    "mainSetStructure.6.description": "400m VO2max",
+    "mainSetStructure.7.description": "200m Erholung",
+    "mainSetStructure.8.description": "200m VO2max",
+    "mainSetTemplate.0.description": "200m VO2max",
+    "mainSetTemplate.0.recovery": "200m Erholung",
+    "mainSetTemplate.1.description": "400m VO2max",
+    "mainSetTemplate.1.recovery": "200m Erholung",
+    "mainSetTemplate.2.description": "600m VO2max",
+    "mainSetTemplate.2.recovery": "400m Erholung",
+    "mainSetTemplate.3.description": "400m VO2max",
+    "mainSetTemplate.3.recovery": "200m Erholung",
+    "mainSetTemplate.4.description": "200m VO2max",
+    "name": "VO2max-Pyramide",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-009": {
+    "$src": "9ae51f19",
+    "coachingTips": [
+      "Insgesamt 15 Minuten im vVO2max-Bereich",
+      "Jeder Block muss im gleichen Tempo gelaufen werden",
+      "Einheit auf Elite-Niveau, hervorragende Fitness erforderlich"
+    ],
+    "commonMistakes": [
+      "Die eigene Fitness für diese Einheit überschätzen",
+      "Den ersten Block zu schnell angehen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Lange Intervalle von 3 Minuten im vVO2max-Tempo. Sehr fordernd.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "3min VO2max",
+    "mainSetTemplate.0.description": "5×3 min vVO2max mit 2 min Erholung",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Longs intervalles VO2max de 3min",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-010": {
+    "$src": "5b83fe4c",
+    "coachingTips": [
+      "Guter Übergang zwischen 400m und 1000m",
+      "Je nach Leistungsniveau etwa 90-100s pro 500m",
+      "Konstanz ist entscheidend"
+    ],
+    "commonMistakes": [
+      "Unterschiedliche Zeiten bei den Wiederholungen",
+      "Zu aktiv erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "500m-Wiederholungen im VO2max-Tempo. Zwischen 400m- und 1000m-Intervallen.",
+    "mainSetStructure.0.between.0.description": "200m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "500m VO2max",
+    "mainSetTemplate.0.description": "8x500m VO2max mit 200m Erholung",
+    "mainSetTemplate.0.recovery": "200m traben in Z1",
+    "name": "500m-Wiederholungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "VMA-011": {
+    "$src": "297cb6c3",
+    "coachingTips": [
+      "Nach Belastungsgefühl laufen, nicht nach Tempo",
+      "Abwechslungsreiches Gelände sorgt für einen zusätzlichen Trainingsreiz",
+      "Hilft, der Monotonie auf der Laufbahn zu entkommen"
+    ],
+    "commonMistakes": [
+      "Versuchen, das von der Laufbahn gewohnte Tempo zu halten",
+      "Ein zu technisches Gelände wählen"
+    ],
+    "cooldownStructure.0.description": "Locker zurücktraben",
+    "cooldownTemplate.0.description": "Locker zurücktraben",
+    "description": "vVO2max-Intervalle auf einem Weg oder Trail. Eine Alternative zum Training auf der Laufbahn.",
+    "mainSetStructure.0.between.0.description": "1min in Z1 traben",
+    "mainSetStructure.0.steps.0.description": "1min VO2max",
+    "mainSetTemplate.0.description": "10×1 min vVO2max / 1 min Erholung auf einem Weg",
+    "mainSetTemplate.0.recovery": "1min in Z1 traben",
+    "name": "vVO2max auf dem Trail",
+    "warmupStructure.0.description": "Auf dem Trail traben",
+    "warmupStructure.1.description": "Progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Auf dem Trail traben",
+    "warmupTemplate.1.description": "Progressive Steigerungsläufe"
+  },
+  "VMA-012": {
+    "$src": "c7b0c595",
+    "coachingTips": [
+      "Eine Intensität leicht über VO2max ist möglich",
+      "Sehr dynamische Einheit",
+      "Wiederholungen sorgfältig zählen"
+    ],
+    "commonMistakes": [
+      "Mit Sprinten verwechseln",
+      "Den Rhythmus verlieren"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Ultrakurzes Format: 20 Sekunden schnell und 20 Sekunden langsam. Sehr dynamisch.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "20s sehr locker traben",
+    "mainSetStructure.0.steps.0.steps.0.description": "20s VO2max",
+    "mainSetTemplate.0.description": "3x(15x 20s VO2max / 20s Erholung)",
+    "mainSetTemplate.0.recovery": "20s sehr locker traben",
+    "mainSetTemplate.0.restBetweenSets": "3min traben in Z1",
+    "name": "20/20-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und kurze Sprints",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und kurze Sprints"
+  },
+  "VMA-013": {
+    "$src": "7ac078b5",
+    "coachingTips": [
+      "Insgesamt 12 Minuten im VO2max-Tempo",
+      "Verhältnis von Belastung zu Erholung: 1:1",
+      "Übergang von kurzen zu langen Intervallen"
+    ],
+    "commonMistakes": [
+      "Den Schwierigkeitsgrad unterschätzen",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "2-Minuten-Intervalle im VO2max-Tempo. Gute Balance zwischen kurzen und langen Intervallen.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "2min im VO2max-Tempo",
+    "mainSetTemplate.0.description": "6x2min im VO2max-Tempo mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "2-Minuten-Intervalle im VO2max-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "VMA-014": {
+    "$src": "dd2b8386",
+    "coachingTips": [
+      "Zwei Runden im VO2max-Tempo",
+      "Jede 800m-Strecke in derselben Zeit laufen",
+      "Qualitätseinheit zur Vorbereitung auf 5K- und 10K-Wettkämpfe"
+    ],
+    "commonMistakes": [
+      "Starten, als würde man 400m laufen",
+      "Unterschiedliche Zeiten laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "800m-Wiederholungen im VO2max-Tempo. Klassisches Mittelstreckentraining.",
+    "mainSetStructure.0.between.0.description": "400m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "800m VO2max",
+    "mainSetTemplate.0.description": "6x800m im VO2max-Tempo mit 400m Erholung",
+    "mainSetTemplate.0.recovery": "400m traben in Z1",
+    "name": "800m-Wiederholungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-015": {
+    "$src": "cab74bfe",
+    "coachingTips": [
+      "Orientierungspunkte im Gelände nutzen",
+      "In Z2 erholen, nicht in Z1",
+      "Abwechslungsreiche und angenehme Einheit"
+    ],
+    "commonMistakes": [
+      "Daraus ein unstrukturiertes Fahrtspiel machen",
+      "Die VO2max-Intensität nicht erreichen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Strukturiertes Fahrtspiel mit Belastungen in VO2max-Intensität. Spielerischer als Bahntraining.",
+    "mainSetStructure.0.between.0.description": "2min traben in Z2",
+    "mainSetStructure.0.steps.0.description": "1min VO2max",
+    "mainSetTemplate.0.description": "Fahrtspiel: 8x(1min VO2max + 2min Z2)",
+    "mainSetTemplate.0.recovery": "2min traben in Z2",
+    "name": "VO2max-Fahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "VMA-016": {
+    "$src": "1327f349",
+    "coachingTips": [
+      "Während der Wiederholungen leicht beschleunigen",
+      "Die 200m stark beenden",
+      "Mental progressive Einheit"
+    ],
+    "commonMistakes": [
+      "Die anfänglichen 1000m mit maximaler Anstrengung laufen",
+      "Bei kürzeren Strecken nicht beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Absteigende Intervalle: 1000-800-600-400-200m.",
+    "mainSetStructure.0.description": "1000m VO2max",
+    "mainSetStructure.1.description": "400m Erholung",
+    "mainSetStructure.2.description": "800m VO2max",
+    "mainSetStructure.3.description": "300m Erholung",
+    "mainSetStructure.4.description": "600m VO2max",
+    "mainSetStructure.5.description": "200m Erholung",
+    "mainSetStructure.6.description": "400m VO2max",
+    "mainSetStructure.7.description": "200m Erholung",
+    "mainSetStructure.8.description": "200m VO2max",
+    "mainSetTemplate.0.description": "1000m VO2max",
+    "mainSetTemplate.0.recovery": "400m Erholung",
+    "mainSetTemplate.1.description": "800m VO2max",
+    "mainSetTemplate.1.recovery": "300m Erholung",
+    "mainSetTemplate.2.description": "600m VO2max",
+    "mainSetTemplate.2.recovery": "200m Erholung",
+    "mainSetTemplate.3.description": "400m VO2max",
+    "mainSetTemplate.3.recovery": "200m Erholung",
+    "mainSetTemplate.4.description": "200m VO2max",
+    "name": "Absteigende VO2max-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-017": {
+    "$src": "75bfbb64",
+    "coachingTips": [
+      "Die Pause zwischen den Sätzen hilft, die Belastung zu verarbeiten",
+      "Für beide Sätze dasselbe Tempo laufen",
+      "Hohes Gesamtvolumen: 4km im VO2max-Tempo"
+    ],
+    "commonMistakes": [
+      "Im zweiten Satz beschleunigen",
+      "Die Erholung zwischen den Sätzen zu kurz halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Zwei oder drei Sätze mit Wiederholungen und langer Erholung zwischen den Sätzen.",
+    "mainSetStructure.0.between.0.description": "Lange Erholung",
+    "mainSetStructure.0.steps.0.between.0.description": "200m traben",
+    "mainSetStructure.0.steps.0.steps.0.description": "400m VO2max",
+    "mainSetTemplate.0.description": "2x(5x 400m im VO2max-Tempo / 200m joggen)",
+    "mainSetTemplate.0.recovery": "200m traben",
+    "mainSetTemplate.0.restBetweenSets": "5min lange Erholung",
+    "name": "VO2max-Sätze",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "VMA-018": {
+    "$src": "989fa95d",
+    "coachingTips": [
+      "5-km-Tempo = ungefähr 95-100 % VO2max",
+      "Wichtige Einheit zur Vorbereitung auf 5 km",
+      "Jede 1000m-Strecke in derselben Zeit laufen"
+    ],
+    "commonMistakes": [
+      "5-km-Tempo mit reinem VO2max-Tempo verwechseln",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "VO2max-Einheit zur Vorbereitung auf 5 km. Intervalle nahe am Wettkampftempo.",
+    "mainSetStructure.0.between.0.description": "400m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "1000m im 5-km-Tempo",
+    "mainSetTemplate.0.description": "5x1000m im 5-km-Tempo mit 400m Erholung",
+    "mainSetTemplate.0.recovery": "400m traben in Z1",
+    "name": "Spezifische VO2max-Einheit für 5 km",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-019": {
+    "$src": "252085cd",
+    "coachingTips": [
+      "Der Partner erholt sich, während die andere Person läuft",
+      "Gegenseitige Motivation",
+      "Einen Partner mit ähnlichem Fitnessniveau finden"
+    ],
+    "commonMistakes": [
+      "Partner mit zu großem Leistungsunterschied wählen",
+      "Miteinander konkurrieren statt zusammenzuarbeiten"
+    ],
+    "cooldownStructure.0.description": "Gemeinsam erholsam auslaufen",
+    "cooldownTemplate.0.description": "Gemeinsam erholsam auslaufen",
+    "description": "VO2max-Einheit mit Partner im Staffelformat.",
+    "mainSetStructure.0.between.0.description": "Laufzeit des Partners",
+    "mainSetStructure.0.steps.0.description": "400m-Staffel (eine Person läuft, die andere erholt sich)",
+    "mainSetTemplate.0.description": "10x400m-Staffel (eine Person läuft, die andere erholt sich)",
+    "mainSetTemplate.0.recovery": "Laufzeit des Partners",
+    "name": "Partnertraining für VO2max",
+    "warmupStructure.0.description": "Gemeinsam locker auslaufen",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Gemeinsam locker auslaufen",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "VMA-020": {
+    "$src": "e053be0e",
+    "coachingTips": [
+      "Nur eine Aktivierung, keine harte Einheit",
+      "Ideal 3-4 Tage vor dem Wettkampf",
+      "Frisch und spritzig aufhören"
+    ],
+    "commonMistakes": [
+      "In der Wettkampfwoche zu viel machen",
+      "Schneller als nötig laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "VO2max-Aktivierung in der Wettkampfwoche. Kurz und intensiv.",
+    "mainSetStructure.0.between.0.description": "30s traben in Z1",
+    "mainSetStructure.0.steps.0.description": "30s im VO2max-Tempo",
+    "mainSetTemplate.0.description": "5x(30s VO2max / 30s Erholung)",
+    "mainSetTemplate.0.recovery": "30s traben in Z1",
+    "name": "VO2max-Aktivierung vor dem Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "VMA-021": {
+    "$src": "16d17baf",
+    "coachingTips": [
+      "Erholung bei 50 % vVO2max ist für das Protokoll entscheidend",
+      "Nicht gehen, sondern tatsächlich bei 50 % vVO2max traben",
+      "Wissenschaftliche Referenz: Billat et al., 2000",
+      "Insgesamt 15 Minuten pro Einheit bei vVO2max"
+    ],
+    "commonMistakes": [
+      "Zu langsam erholen (gehen)",
+      "Die ersten Wiederholungen zu schnell beginnen",
+      "Die genaue vVO2max nicht kennen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Originalprotokoll von Billat: 30s bei 100 % vVO2max / 30s bei 50 % vVO2max. Maximiert die Zeit bei VO2max gemäß der Forschung von Veronique Billat.",
+    "mainSetStructure.0.between.0.description": "5min traben in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30s traben bei 50 % vVO2max",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s bei 100 % vVO2max",
+    "mainSetTemplate.0.description": "2x(15x 30s bei 100 % vVO2max / 30s bei 50 % vVO2max) mit 5min zwischen den Sätzen",
+    "mainSetTemplate.0.recovery": "30s traben bei 50 % vVO2max",
+    "mainSetTemplate.0.restBetweenSets": "5min traben in Z1",
+    "name": "Billat 30/30",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe"
+  },
+  "VMA-022": {
+    "$src": "4f3b108b",
+    "coachingTips": [
+      "Je nach Tagesform 8 bis 10 Wiederholungen, 10 sind der Richtwert",
+      "Übermaximale Intensität: über vVO2max",
+      "Zwischen den Wiederholungen vollständig erholen",
+      "Qualität vor Umfang",
+      "Einheit nur für erfahrene Läufer"
+    ],
+    "commonMistakes": [
+      "Zu kurze Erholung",
+      "Zu viele Wiederholungen",
+      "Die Einheit trotz Ermüdung absolvieren"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurze Intervalle mit sehr hoher Intensität (105-110 % vVO2max). Entwickelt Schnelligkeitsausdauer und Laktattoleranz. Protokoll nach Forschung von Bangsbo.",
+    "mainSetStructure.0.between.0.description": "2-3min gehen oder locker traben",
+    "mainSetStructure.0.steps.0.description": "20-40s bei 105-110 % vVO2max",
+    "mainSetTemplate.0.description": "10 × 20-40s bei 105-110 % vVO2max mit 2-3min vollständiger Erholung",
+    "mainSetTemplate.0.recovery": "2-3min gehen oder locker traben",
+    "name": "Schnelligkeitsausdauer 20-40s",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Vollständiges Lauf-ABC und 5 Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Vollständiges Lauf-ABC und 5 Steigerungsläufe"
+  },
+  "VMA-023": {
+    "$src": "5a337064",
+    "coachingTips": [
+      "Je nach Tagesform 10 bis 12 Wiederholungen, 12 ist der Richtwert",
+      "Kein maximaler Sprint: 95 %, um die Technik zu bewahren",
+      "Auf Schrittfrequenz und Schrittlänge achten",
+      "Verbessert laut Hudson die Laufökonomie",
+      "Kann in einen Grundlagenausdauerlauf integriert werden"
+    ],
+    "commonMistakes": [
+      "Mit 100 % sprinten und die Technik verlieren",
+      "Erholung zu kurz halten",
+      "Das Aufwärmen vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "10-12x 80m Sprints mit vollständiger Erholung. Entwickelt neuromuskuläre Kraft und Laufökonomie. Methode von Hudson/Magness.",
+    "mainSetStructure.0.between.0.description": "Etwa 2min zurückgehen",
+    "mainSetStructure.0.steps.0.description": "80m Sprint (95 % Anstrengung)",
+    "mainSetTemplate.0.description": "12 × 80m Sprint (95 % Anstrengung) mit Geh-Erholung zurück zum Start",
+    "mainSetTemplate.0.recovery": "Etwa 2min zurückgehen",
+    "name": "Neuromuskuläre Laufwiederholungen (NRRs)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Lauf-ABC und Übungen zur Sprinttechnik",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Lauf-ABC und Übungen zur Sprinttechnik"
+  },
+  "VMA-024": {
+    "$src": "9270c526",
+    "coachingTips": [
+      "Aktive Erholung bei 50-55 % VO2max ist Pflicht",
+      "Nicht gehen, tatsächlich traben",
+      "Anspruchsvoller als 30/30, mental darauf vorbereiten",
+      "Pro Einheit insgesamt 15 Minuten bei VO2max"
+    ],
+    "commonMistakes": [
+      "Zu langsam erholen und dabei gehen",
+      "Die ersten Wiederholungen zu schnell beginnen",
+      "Im zweiten Satz die Intensität nicht halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Format mit 45 Sekunden bei VO2max und 45 Sekunden aktiver Erholung. Entwickelt Ausdauer bei hoher Intensität. Anspruchsvoller als 30/30, nach den Prinzipien von Billat.",
+    "mainSetStructure.0.between.0.description": "4 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "45s traben bei 50-55 % vVO2max",
+    "mainSetStructure.0.steps.0.steps.0.description": "45s VO2max",
+    "mainSetTemplate.0.description": "2x(10x 45s bei VO2max / 45s aktive Erholung) mit 4min zwischen den Sätzen",
+    "mainSetTemplate.0.recovery": "45s traben bei 50-55 % vVO2max",
+    "mainSetTemplate.0.restBetweenSets": "4 min Joggen in Z1",
+    "name": "45/45-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe"
+  },
+  "VMA-025": {
+    "$src": "3add8f66",
+    "coachingTips": [
+      "Die aktive Erholung erfolgt in Z3, nicht langsam",
+      "Hält die Stoffwechselbelastung hoch",
+      "Fordernder als klassische Intervalle",
+      "Ausgezeichnet für Mittelstrecke und 10K"
+    ],
+    "commonMistakes": [
+      "Zu langsam erholen (in Z1)",
+      "Zu schnell erholen (in Z4)",
+      "Die VO2max-Intensität nicht anpassen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "VO2max-Intervalle mit aktiver „float“-Erholung in Z3 statt Z1. Hält den Stoffwechsel während der gesamten Einheit auf erhöhtem Niveau. Moderne Trainingsmethode.",
+    "mainSetStructure.0.between.0.description": "2min in Z3 (nicht Z1)",
+    "mainSetStructure.0.steps.0.description": "2min im VO2max-Tempo",
+    "mainSetTemplate.0.description": "6x(2min im VO2max-Tempo / 2min aktive Erholung in Z3)",
+    "mainSetTemplate.0.recovery": "2min in Z3 (nicht Z1)",
+    "name": "Intervalle mit aktiver Erholung",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-026": {
+    "$src": "a02611ec",
+    "coachingTips": [
+      "Je nach Tag 10 bis 12 Wiederholungen, 12 ist der Richtwert",
+      "Von einer Ecke diagonal zur gegenüberliegenden Ecke sprinten",
+      "Auf der kurzen Seite locker traben",
+      "Trainiert Beschleunigung und Schrittfrequenz",
+      "Klassische Übung der französischen Leichtathletik"
+    ],
+    "commonMistakes": [
+      "Von Beginn an mit 100 % sprinten",
+      "Zu schnell erholen",
+      "Das Aufwärmen vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Diagonalsprints auf einem Fußballfeld. Ein französischer Klassiker zur Verbesserung von Schrittfrequenz, Richtungswechseln und Geschwindigkeit.",
+    "mainSetStructure.0.between.0.description": "Auf der kurzen Seite traben (~30 s)",
+    "mainSetStructure.0.steps.0.description": "Diagonalsprint (von einer Ecke zur anderen)",
+    "mainSetTemplate.0.description": "12× Diagonalsprints (von einer Ecke zur anderen) + Erholung im Trab auf der kurzen Seite",
+    "mainSetTemplate.0.recovery": "Auf der kurzen Seite traben (~30 s)",
+    "name": "Sprints en diagonale",
+    "warmupStructure.0.description": "Progressiv rund um das Spielfeld traben",
+    "warmupStructure.1.description": "Dynamische Laufübungen",
+    "warmupTemplate.0.description": "Progressiv rund um das Spielfeld traben",
+    "warmupTemplate.1.description": "Dynamische Laufübungen"
+  },
+  "VMA-027": {
+    "$src": "d15bef0b",
+    "coachingTips": [
+      "Je nach Tagesform 8 bis 10 Wiederholungen, 10 sind der Richtwert",
+      "90 % Belastung, kein maximaler Sprint",
+      "Auf Entspannung und flüssige Bewegung konzentrieren",
+      "Zwischen den Wiederholungen vollständig erholen",
+      "Kann am Ende eines lockeren Laufs absolviert werden",
+      "Verbessert die Laufökonomie"
+    ],
+    "commonMistakes": [
+      "Sprinten statt locker zu laufen",
+      "Erholung zu kurz",
+      "Technik vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "8-10 Steigerungen über 100m bei 90 % mit Erholung im Zurückgehen. Trainiert Technik, Entspannung und Laufökonomie. Eine grundlegende und wichtige Einheit.",
+    "mainSetStructure.0.between.0.description": "Etwa 90s zurückgehen",
+    "mainSetStructure.0.steps.0.description": "100m bei 90 % (locker)",
+    "mainSetTemplate.0.description": "10 × 100m bei 90 % (locker) mit Erholung im Zurückgehen",
+    "mainSetTemplate.0.recovery": "Etwa 90s zurückgehen",
+    "name": "Steigerungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Mobilität",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Mobilität"
+  },
+  "VMA-028": {
+    "$src": "39c9881a",
+    "coachingTips": [
+      "Kurze Erholung = sehr fordernde Einheit",
+      "Beliebt bei Läufern aus Australien/Neuseeland",
+      "Ausgezeichnet für 5K und 10K",
+      "Jede 1km-Strecke in derselben Zeit laufen",
+      "Erfahrenen Läufern vorbehalten"
+    ],
+    "commonMistakes": [
+      "Bei den ersten 1km-Strecken zu schnell starten",
+      "Bei zunehmender Schwierigkeit die Erholung verlängern",
+      "Den Schwierigkeitsgrad unterschätzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "6x1000m mit nur 90s Erholung. Forderndes Format, beliebt in Australien und Neuseeland. Entwickelt die Ausdauer bei hoher Intensität.",
+    "mainSetStructure.0.between.0.description": "90s Joggen in Z1 (kurze Erholung)",
+    "mainSetStructure.0.steps.0.description": "1000m bei 95 % der VO2max",
+    "mainSetTemplate.0.description": "6x1000m bei 95 % der VO2max mit 90s Erholung",
+    "mainSetTemplate.0.recovery": "90s Joggen in Z1 (kurze Erholung)",
+    "name": "Australische 6x1km-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-029": {
+    "$src": "66cbb3cf",
+    "coachingTips": [
+      "Simuliert den Wettkampfabschluss: kontrolliertes Tempo, dann Sprint",
+      "Die letzten 400 m müssen WIRKLICH schnell sein",
+      "Trainiert den Übergang vom Tempo zum Sprint",
+      "Mental: lernen, mit müden Beinen zu beschleunigen",
+      "Einheit von Jimmy Gressier zur Vorbereitung auf 5 km und 10 km verwendet"
+    ],
+    "commonMistakes": [
+      "Die 1200 m zu schnell laufen",
+      "Die 400 m nicht wirklich sprinten",
+      "Erholung zu kurz"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Training des Wettkampfabschlusses: Fähigkeit, auf den letzten 400-800 m zu beschleunigen. Wichtige Einheit für 5 km und 10 km. Inspiriert von Jimmy Gressiers Methoden.",
+    "mainSetStructure.0.between.0.description": "4 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "1200 m im 10-km-Tempo",
+    "mainSetStructure.0.steps.1.description": "400 m Sprintabschluss",
+    "mainSetTemplate.0.description": "3x(1200 m im 10-km-Tempo + 400 m Sprintabschluss)",
+    "mainSetTemplate.0.recovery": "4 min Joggen in Z1",
+    "name": "Endspurttraining",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "VMA-030": {
+    "$src": "6feb24c3",
+    "coachingTips": [
+      "Nur 8 statt 12 Wiederholungen: reduzierter Umfang für Anfänger",
+      "VO2max-Tempo = sehr intensiv, aber 30 Sekunden lang haltbar",
+      "Die 30-s-Erholung ist kurz: in Bewegung bleiben",
+      "Vorstufe zum klassischen 30/30-Training"
+    ],
+    "commonMistakes": [
+      "Sprinten statt im VO2max-Tempo zu laufen",
+      "Zu schnell starten und nicht alle 8 Wiederholungen beenden",
+      "Während der Erholung ganz stehen bleiben"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Einstieg in VO2max-Training für Anfänger. 8 Intervalle mit jeweils 30 Sekunden im VO2max-Tempo und 30 Sekunden Erholung. Ein zugängliches Format, um die VO2max-Intensität kennenzulernen.",
+    "mainSetStructure.0.between.0.description": "30s traben in Z1",
+    "mainSetStructure.0.steps.0.description": "30s im VO2max-Tempo",
+    "mainSetTemplate.0.description": "8x 30 s VO2max / 30 s Erholungsjoggen",
+    "mainSetTemplate.0.recovery": "30s traben in Z1",
+    "name": "VO2max kennenlernen",
+    "warmupStructure.0.description": "Langsames Joggen mit Lauf-ABC",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames Joggen mit Lauf-ABC",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "VMA-031": {
+    "$src": "aa510106",
+    "coachingTips": [
+      "Ab der zweiten Minute jedes Intervalls 90-95 % der maximalen Herzfrequenz anstreben",
+      "Die aktive Erholung muss bei 70 % der maximalen Herzfrequenz bleiben, nicht darunter",
+      "Einen Herzfrequenzmesser verwenden, um die Intensitäten einzuhalten",
+      "Das Tempo über mehrere Wochen progressiv steigern, nicht innerhalb der Wiederholungen"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und die vollen 4 Minuten nicht durchhalten",
+      "Zu langsam erholen (gehen), statt 70 % der maximalen Herzfrequenz zu halten",
+      "Diese Einheit mehr als einmal pro Woche ansetzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Norwegisches VO2max-Protokoll: 4 Intervalle zu je 4 Minuten bei 90-95 % der maximalen Herzfrequenz mit 3 Minuten aktiver Erholung bei 70 % der maximalen Herzfrequenz. Helgerud-Methode, deren deutliche VO2max-Steigerungen belegt sind.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen im unteren Bereich von Z2 (70 % der maximalen Herzfrequenz)",
+    "mainSetStructure.0.steps.0.description": "4 min bei 90-95 % der maximalen Herzfrequenz (Z5)",
+    "mainSetTemplate.0.description": "4 × 4 min bei 90-95 % der maximalen Herzfrequenz (Z5), 3 min Erholungsjoggen bei 70 % der maximalen Herzfrequenz",
+    "mainSetTemplate.0.recovery": "3 min Joggen im unteren Bereich von Z2 (70 % der maximalen Herzfrequenz)",
+    "name": "Norwegisch 4×4 (Helgerud-Protokoll)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4× progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4× progressive Steigerungsläufe"
+  },
+  "VMA-032": {
+    "$src": "0a939e2e",
+    "coachingTips": [
+      "Die Belastung muss bei jeder Wiederholung von 20 Sekunden wirklich maximal sein",
+      "Die 10 Sekunden Pause sind vollständig: ganz anhalten, nicht traben",
+      "Ein Satz reicht, Qualität geht vor Umfang",
+      "Wegen der supramaximalen Intensität ist ein vollständiges Aufwärmen wichtig"
+    ],
+    "commonMistakes": [
+      "Die Belastung dosieren, statt bei jeder Wiederholung mit 100 % zu sprinten",
+      "Während der 10 Sekunden Pause traben, statt stehenzubleiben",
+      "Mehrere Sätze absolvieren, obwohl man für diese Intensität noch nicht bereit ist"
+    ],
+    "cooldownStructure.0.description": "5 min gehen und dann sehr langsam traben",
+    "cooldownTemplate.0.description": "5 min gehen und dann sehr langsam traben",
+    "description": "Supramaximales Intervallprotokoll: 7-8 Wiederholungen von je 20 Sekunden bei maximaler Anstrengung (~170 % vVO2max), mit 10 Sekunden vollständiger Pause. Eine besondere Einheit, die gleichzeitig die VO2max und die anaerobe Kapazität verbessert.",
+    "mainSetStructure.0.between.0.description": "10 s vollständige Pause (im Stillstand)",
+    "mainSetStructure.0.steps.0.description": "20s de sprint maximal",
+    "mainSetTemplate.0.description": "8 × (20s de sprint maximal / 10s de repos complet)",
+    "mainSetTemplate.0.recovery": "10 s vollständige Pause (im Stillstand)",
+    "name": "Protocole Tabata",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Laufübungen, Techniktraining und 4× kurze Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Laufübungen, Techniktraining und 4× kurze Steigerungsläufe"
+  },
+  "VMA-033": {
+    "$src": "49f870d3",
+    "coachingTips": [
+      "Vollständige Erholung ist entscheidend: Jede Wiederholung muss technisch sauber ausgeführt werden",
+      "Das R-Tempo entspricht ungefähr dem Meilentempo (1,609m)",
+      "Auf flüssige und entspannte Bewegung konzentrieren, nicht auf rohe Kraft",
+      "Verschlechtert sich die Lauftechnik, ist die Erholung zu kurz"
+    ],
+    "commonMistakes": [
+      "Die Erholung verkürzen, um Zeit zu sparen",
+      "Sprinten statt kontrolliert im R-Tempo zu laufen",
+      "Die Qualität der Schritte am Ende der Einheit vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "R-Tempo-Wiederholungen nach Jack Daniels: 200m und 400m im Meilentempo mit vollständiger Erholung. Entwickelt Laufökonomie und neuromuskuläre Koordination durch schnelle Belastungen ohne Ermüdung.",
+    "mainSetStructure.0.between.0.description": "200m gehen / traben (vollständige Erholung)",
+    "mainSetStructure.0.steps.0.description": "200m im R-Tempo (Meilentempo), 200m Erholung gehend/trabend",
+    "mainSetStructure.1.description": "3-4 min Pause zwischen den beiden Serien (gehen oder sehr langsam traben)",
+    "mainSetStructure.2.between.0.description": "400m gehen / traben (vollständige Erholung)",
+    "mainSetStructure.2.steps.0.description": "400m im R-Tempo (Meilentempo), 400m Erholung gehend/trabend",
+    "mainSetTemplate.0.description": "8 × 200m im R-Tempo (Meilentempo), 200m Erholung gehend/trabend",
+    "mainSetTemplate.0.recovery": "200m gehen / traben (vollständige Erholung)",
+    "mainSetTemplate.1.description": "3-4 min Pause zwischen den beiden Serien (gehen oder sehr langsam traben)",
+    "mainSetTemplate.2.description": "4 × 400m im R-Tempo (Meilentempo), 400m Erholung gehend/trabend",
+    "mainSetTemplate.2.recovery": "400m gehen / traben (vollständige Erholung)",
+    "name": "R-Tempo-Wiederholungen (Daniels)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Technische Laufübungen und 3× progressive Steigerungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Technische Laufübungen und 3× progressive Steigerungen"
+  }
+}

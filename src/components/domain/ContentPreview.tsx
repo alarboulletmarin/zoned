@@ -54,6 +54,7 @@ function GlossaryPreview({ term, onNavigate, onClose }: GlossaryPreviewProps) {
   const pickLang = usePickLang();
   const lang = useLanguage();
 
+  const acronym = pickLang(term, "acronym");
   const displayTerm = pickLang(term, "term");
   const shortDef = pickLang(term, "shortDefinition");
 
@@ -64,8 +65,8 @@ function GlossaryPreview({ term, onNavigate, onClose }: GlossaryPreviewProps) {
       <div className="zn-row" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
         <span className="zn-preview__title">
           {displayTerm}
-          {term.acronym && (
-            <span className="zn-preview__aside"> ({term.acronym})</span>
+          {acronym && (
+            <span className="zn-preview__aside"> ({acronym})</span>
           )}
         </span>
         {term.zone && <ZoneBadge zone={term.zone} size="sm" />}

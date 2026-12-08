@@ -1,0 +1,76 @@
+{
+  "STR-011": {
+    "$src": "6ef7c9f6",
+    "coachingTips": [
+      "Qualität vor Quantität: Jeder Sprung sollte maximal und sauber gelandet sein",
+      "Bei nachlassender Sprungqualität den Satz auch vor der Zielwiederholungszahl beenden",
+      "Zwischen den Sätzen vollständig erholen: mindestens 90 Sekunden für die Erholung des Nervensystems",
+      "Mit einer niedrigen Box von 30 cm beginnen und die Höhe über mehrere Wochen schrittweise steigern"
+    ],
+    "commonMistakes": [
+      "Sprünge zu schnell aneinanderreihen, ohne sich zwischen den Sätzen vollständig zu erholen",
+      "Mit steifen Knien landen, statt den Aufprall durch Beugen abzufangen",
+      "Zu hohe Boxen versuchen, bevor die Landetechnik sicher beherrscht wird"
+    ],
+    "cooldownBlocks.0.notes": "Die hinteren Oberschenkel mit der Faszienrolle bearbeiten und die Regeneration einleiten",
+    "cooldownBlocks.1.notes": "Den Quadrizeps langsam mit der Faszienrolle bearbeiten",
+    "description": "Schrittweiser Einstieg in die Plyometrie für Laufende. Übungen mit geringer Belastung entwickeln die Muskelreaktivität und bereiten Sehnen auf explosive Anforderungen vor. Voraussetzung: mindestens 3 Monate regelmäßiges Krafttraining.",
+    "mainBlocks.0.notes": "Tiefe Kniebeuge, dann maximaler Strecksprung; sanft mit gebeugten Knien landen",
+    "mainBlocks.1.notes": "Auf eine 40-50 cm hohe Box springen, mit ganzen Fußsohlen landen und heruntersteigen",
+    "mainBlocks.2.notes": "Auf 20 Metern mit hohen Knien laufen und die Knie möglichst weit anheben",
+    "mainBlocks.3.notes": "Seitliche Sprünge über eine Linie, auf eine stabile Landung achten",
+    "name": "Einstieg in die Plyometrie",
+    "warmupBlocks.0.notes": "Kniebeugen mit dem eigenen Körpergewicht zum Aufwärmen der Gelenke im Unterkörper",
+    "warmupBlocks.1.notes": "Sprunggelenksmobilisation ist für Sprunglandungen wichtig"
+  },
+  "STR-012": {
+    "$src": "36922c42",
+    "coachingTips": [
+      "Tiefensprünge sind die anspruchsvollste Übung: zunächst höchstens eine 30 cm hohe Box verwenden",
+      "Bei Tiefensprüngen sollte die Bodenkontaktzeit minimal sein (<200ms): Wenn du nicht sofort wieder abspringst, ist die Box zu hoch",
+      "Diese Einheit nur in ausgeruhtem Zustand absolvieren, nie nach Intervallen oder einem langen Lauf",
+      "Zwischen dieser Einheit und jeder intensiven Laufeinheit mindestens 72h Abstand lassen"
+    ],
+    "commonMistakes": [
+      "Eine zu hohe Box für Tiefensprünge verwenden und aus einer reaktiven Übung eine Kraftübung machen",
+      "Zwischen den Sätzen nicht ausreichend erholen und dadurch die Sprungqualität verschlechtern",
+      "Diese Einheit am Tag nach einer intensiven Laufeinheit absolvieren"
+    ],
+    "cooldownBlocks.0.notes": "Oberschenkelrückseite vollständig mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.1.notes": "Oberschenkelvorderseite vollständig mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.2.notes": "Hüftbeuger dehnen, 30 Sekunden pro Seite",
+    "description": "Fortgeschrittene plyometrische Einheit für erfahrene Läufer mit Leistungsziel. Tiefensprünge und einbeinige Sprungläufe verbessern die Steifigkeit des Muskel-Sehnen-Systems und die Kraftentwicklungsrate.",
+    "mainBlocks.0.notes": "Von einer 30-40 cm hohen Box herunterspringen, landen und sofort wieder abspringen. Bodenkontaktzeit minimieren",
+    "mainBlocks.1.notes": "8 Sprungläufe im Wechsel links und rechts über 30 Meter, auf Sprungweite und Flugzeit achten",
+    "mainBlocks.2.notes": "6 Hüpfer pro Bein, vor dem nächsten Sprung stabil auf einem Bein landen",
+    "mainBlocks.3.notes": "Vertikalsprung mit angezogenen Knien, in athletischer Position landen",
+    "name": "Fortgeschrittene plyometrische Laufeinheit",
+    "warmupBlocks.0.notes": "Dynamische Kniebeugen zur Aktivierung der unteren Gliedmaßen",
+    "warmupBlocks.1.notes": "Kniebeugensprünge mit submaximaler Intensität als spezifisches Aufwärmen"
+  },
+  "STR-013": {
+    "$src": "103d41e9",
+    "coachingTips": [
+      "Diese Einheit kann auf einer Laufbahn oder einer ebenen Rasenfläche absolviert werden",
+      "Denk ans Laufen: Sprungläufe verstärken die Abdruckphase des Schritts",
+      "Bei Sprungläufen und Skippings eine aufrechte Haltung und dynamische Armbewegungen beibehalten",
+      "Bei Schmerzen an der Achillessehne Sprungläufe sofort abbrechen"
+    ],
+    "commonMistakes": [
+      "Bei Sprungläufen nach vorn lehnen, statt aufrecht zu bleiben",
+      "Die Armarbeit vernachlässigen: Die Arme erzeugen einen erheblichen Teil der Kraft",
+      "Wiederholungen ohne ausreichende Erholung aneinanderreihen und so aus einer Kraftübung eine Ausdauerübung machen"
+    ],
+    "cooldownBlocks.0.notes": "Oberschenkelrückseite mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.1.notes": "Hüftbeuger dehnen, 30 Sekunden pro Seite",
+    "description": "Einheit mit Lauf-ABC und Sprungläufen zur Entwicklung horizontaler Kraft für Läufer. Hohe Skippings, Sprungläufe und einbeinige Hüpfer verbessern den Laufschritt und die Schrittfrequenz.",
+    "mainBlocks.0.notes": "Hohe Skippings über 30 Meter, die Knie möglichst hoch anheben und die Arme dynamisch einsetzen",
+    "mainBlocks.1.notes": "Abwechselnde Sprungläufe über 30 Meter, auf Sprungweite und horizontale Kraft achten",
+    "mainBlocks.2.notes": "6 Hüpfer hintereinander je Bein, vor jedem Absprung stabil landen",
+    "mainBlocks.3.notes": "Reaktive Kniebeugensprünge, die Bodenkontaktzeit zwischen den Sprüngen möglichst kurz halten",
+    "name": "Sprint und Sprungläufe",
+    "warmupBlocks.0.notes": "Dynamische Kniebeugen mit dem eigenen Körpergewicht",
+    "warmupBlocks.1.notes": "Ausfallschritte mit Rotation, um die Hüfte zu öffnen und die hintere Muskelkette zu aktivieren",
+    "warmupBlocks.2.notes": "Sprunggelenke vor den Sprüngen und Sprungläufen mobilisieren"
+  }
+}

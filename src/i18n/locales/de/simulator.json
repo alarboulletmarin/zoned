@@ -1,0 +1,297 @@
+{
+  "title": "Wettkampftag-Simulator",
+  "kicker": "Wettkampftag",
+  "description": "Erstelle deinen vollständigen Wettkampftag: Tempo für jeden Kilometer, Verpflegung, Aufwärmen, Zeitplan und Checkliste.",
+  "inputs": {
+    "title": "Wettkampfdaten",
+    "distance": "Distanz",
+    "targetTime": "Zielzeit",
+    "startTime": "Startzeit",
+    "strategy": "Tempostrategie",
+    "weight": "Gewicht (optional)",
+    "weightUnit": "kg",
+    "weightHint": "Zur Anpassung von Ernährung und Flüssigkeitszufuhr.",
+    "timeHint": "Gib die Ziffern ein, sie werden automatisch eingeordnet: 4500 ergibt 45:00, 33000 ergibt 3:30:00.",
+    "timeInvalid": "Diese Zeit ist ungültig. Versuche 4500 für 45:00.",
+    "timeReading": "Das ergibt {{time}}, {{pace}}",
+    "startInvalid": "Die Startzeit liegt zwischen 0:00 und 23:59, zum Beispiel 830 für 8:30.",
+    "generate": "Wettkampfplan erstellen",
+    "regenerate": "Plan neu erstellen",
+    "adjust": "Anpassen",
+    "close": "Parameter ausblenden",
+    "custom": "Andere Distanz",
+    "even": "Gleichmäßig",
+    "negative": "Schneller werden",
+    "positive": "Langsamer werden",
+    "evenDesc": "Alle Abschnitte im gleichen Tempo.",
+    "negativeDesc": "Langsamer starten, schneller ins Ziel.",
+    "positiveDesc": "Schneller starten, langsamer ins Ziel.",
+    "unset": "noch festlegen"
+  },
+  "view": {
+    "label": "Ansicht",
+    "prepare": "Vorbereitung",
+    "raceDay": "Wettkampftag",
+    "prepareHint": "Der ganze Plan, zum Lesen in deinem Tempo.",
+    "raceDayHint": "Das Wesentliche, der Reihe nach und zur richtigen Zeit."
+  },
+  "nav": {
+    "title": "Der Plan",
+    "expandAll": "Alles aufklappen",
+    "collapseAll": "Alles zuklappen",
+    "timeline": "Zeitplan",
+    "dayBefore": "Vortag",
+    "packing": "Sporttasche",
+    "morning": "Morgen",
+    "warmup": "Aufwärmen",
+    "race": "Wettkampf",
+    "nutrition": "Ernährung",
+    "mental": "Mental",
+    "recovery": "Danach"
+  },
+  "sections": {
+    "dayBefore": "Vortag (1 Tag vorher)",
+    "packing": "Sporttasche und Organisation",
+    "morning": "Morgen",
+    "warmup": "Aufwärmen",
+    "race": "Der Wettkampf: Tempostrategie",
+    "nutrition": "Wettkampfverpflegung",
+    "mental": "Mentale Impulse",
+    "recovery": "Nach dem Wettkampf",
+    "timeline": "Tagesablauf",
+    "checklist": "Checkliste",
+    "splits": "Zwischenzeiten"
+  },
+  "labels": {
+    "wakeUp": "Aufstehen",
+    "breakfast": "Frühstück",
+    "warmupStart": "Beginn des Aufwärmens",
+    "raceStart": "Start",
+    "estimatedFinish": "Voraussichtlicher Zieleinlauf",
+    "targetPace": "Zieltempo",
+    "perKm": "/km",
+    "km": "km",
+    "total": "Gesamt",
+    "split": "Abschnittszeit",
+    "pace": "Tempo",
+    "cumulative": "Gesamtzeit",
+    "dist": "Distanz"
+  },
+  "summary": {
+    "startAt": "Start {{time}}"
+  },
+  "timeline": {
+    "now": "Jetzt"
+  },
+  "meta": {
+    "items_one": "{{count}} Punkt",
+    "items_other": "{{count}} Punkte",
+    "segments_one": "{{count}} Abschnitt",
+    "segments_other": "{{count}} Abschnitte",
+    "carbs": "{{amount}} g Kohlenhydrate",
+    "hydrationOnly": "nur trinken"
+  },
+  "splits": {
+    "evenSummary": "Gleichmäßiges Tempo: {{pace}} vom Start bis ins Ziel.",
+    "negativeSummary": "Du wirst schneller: {{first}} im ersten Abschnitt, {{last}} im letzten.",
+    "positiveSummary": "Du wirst langsamer: {{first}} im ersten Abschnitt, {{last}} im letzten.",
+    "showTable": "Alle Zwischenzeiten anzeigen",
+    "hideTable": "Details ausblenden",
+    "curve": "Tempokurve",
+    "curveAria": "Tempokurve von {{fastest}} bis {{slowest}}",
+    "curveStart": "Start",
+    "curveEnd": "Ziel",
+    "curveFaster": "↑ schneller"
+  },
+  "warmup": {
+    "window": "{{start}} → {{end}}, insgesamt {{minutes}} min"
+  },
+  "raceDay": {
+    "nextUp": "Als Nächstes",
+    "notToday": "Noch kein Wettkampftag",
+    "startsAt": "Der Plan beginnt um {{time}}.",
+    "inNow": "jetzt",
+    "inMin": "in {{min}} min",
+    "inH": "in {{h}} h",
+    "inHM": "in {{h}} h {{min}}"
+  },
+  "shared": {
+    "banner": "Diese Simulation wurde mit dir geteilt. Passe die Angaben an deinen eigenen Wettkampf an.",
+    "invalid": "Dieser Freigabelink ist ungültig oder unvollständig."
+  },
+  "actions": {
+    "share": "Teilen",
+    "save": "Speichern",
+    "exportPdf": "PDF exportieren",
+    "delete": "Löschen",
+    "load": "Laden",
+    "newSimulation": "Neue Simulation",
+    "deleteMenu": "Löschen …",
+    "wristband": "Armband"
+  },
+  "saved": {
+    "title": "Gespeicherte Simulationen",
+    "empty": "Keine gespeicherten Simulationen",
+    "maxReached": "Maximal 10 Simulationen erreicht",
+    "saveFailed": "Die Simulation wurde nicht gespeichert.",
+    "actionsLabel": "Aktionen für Simulation {{name}}",
+    "done": "Simulation gespeichert."
+  },
+  "nutrition": {
+    "carbsPerHour": "Kohlenhydrate/h",
+    "fluidPerHour": "Flüssigkeit/h",
+    "gelCount": "Anzahl Gels",
+    "gelFrequency": "Gelabstand",
+    "everyMin": "alle {{min}} min",
+    "totalCarbs": "{{total}} g insgesamt",
+    "totalFluid": "{{total}} ml insgesamt",
+    "noCarbs": "Bei {{duration}} Belastung sind keine Kohlenhydrate nötig. Achte auf die Flüssigkeitszufuhr.",
+    "toThirst": "Nach Durst trinken, nichts erzwingen.",
+    "durationMin": "{{min}} min",
+    "durationH": "{{h}} h",
+    "durationHM": "{{h}} h {{min}}",
+    "tips": "Ernährungstipps"
+  },
+  "empty": "Gib deine Wettkampfdaten ein, um deinen Plan zu erstellen.",
+  "emptyState": {
+    "timeline": "Der Tagesablauf, vom Aufstehen bis ins Ziel",
+    "splits": "Dein Tempo, Abschnitt für Abschnitt",
+    "nutrition": "Was du wann trinkst und isst",
+    "mental": "Mentale Impulse für jeden Abschnitt"
+  },
+  "titleOther": "Ein Wettkampf",
+  "descriptionShort": "Wähle einen Wettkampf aus deinem Plan oder gib einen an. Daraus ergibt sich der ganze Tag, vom Vorabend bis ins Ziel.",
+  "pick": {
+    "label": "Wettkampf",
+    "fromPlan": "aus deinem Plan",
+    "daysLeft_one": "Noch {{count}} Tag",
+    "daysLeft_other": "Noch {{count}} Tage",
+    "other": "Andere"
+  },
+  "band": {
+    "target": "Ziel",
+    "pace": "Tempo",
+    "start": "Start",
+    "missing": "Lege Ziel und Startzeit fest. Daraus ergibt sich der gesamte Tagesablauf.",
+    "saveFailed": "Deine Zeiten wurden auf diesem Gerät nicht gespeichert.",
+    "missingStart": "Lege die Startzeit fest. Daraus ergibt sich der gesamte Tagesablauf."
+  },
+  "doc": {
+    "chapters": "Kapitel",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "eve": {
+      "name": "Der Vorabend",
+      "dayBefore": "Vortag",
+      "title": "Tasche packen, schlafen",
+      "bag_one": "Die Tasche, {{count}} Gegenstand",
+      "bag_other": "Die Tasche, {{count}} Gegenstände"
+    },
+    "morning": {
+      "name": "Der Morgen",
+      "title": "Früh essen, mit Zeitpuffer ankommen",
+      "wake": "Aufstehen",
+      "breakfast": "Frühstück",
+      "venue": "Vor Ort, Startnummer abholen, Startblock finden"
+    },
+    "warmup": {
+      "name": "Aufwärmen",
+      "title_one": "{{minutes}} min in {{count}} Teil",
+      "title_other": "{{minutes}} min in {{count}} Teilen",
+      "jog": "Locker einlaufen",
+      "drills": "Lauf-ABC: {{list}}",
+      "strides": "4 bis 6 Steigerungen mit {{pace}}",
+      "rest": "Im Startblock, ruhig atmen",
+      "stridesTrail": "4 bis 6 lockere Steigerungen"
+    },
+    "race": {
+      "name": "Der Wettkampf",
+      "titleTrail": "Zielzeit {{time}}",
+      "titleEven": "Halte {{pace}} vom Start bis ins Ziel",
+      "titleSplit": "Starte mit {{first}}, beende mit {{last}}",
+      "chart": "Tempo pro Kilometer, von {{first}} bis {{last}}",
+      "halfway": "Halbzeit",
+      "trailSoon": "Kilometertempi für Trail folgen noch: Die Anstiege bestimmen alles, deshalb gibt es noch keine Aufteilung.",
+      "fuel": "Verpflegung: {{carbs}} g Kohlenhydrate pro Stunde, {{gels}} Gels, eines alle {{every}} min, dazu {{fluid}} ml Wasser pro Stunde.",
+      "fuelWater": "Verpflegung: Wasser nach Durst, über {{minutes}} min nichts Weiteres nötig.",
+      "passages_one": "Die Zwischenzeit",
+      "passages_other": "Alle {{count}} Zwischenzeiten"
+    },
+    "after": {
+      "name": "Danach",
+      "title": "Gehen, trinken, essen",
+      "body": "Innerhalb von 2 h: Kohlenhydrate und Protein, mindestens 200 ml Wasser."
+    },
+    "table": {
+      "km": "Km",
+      "split": "Abschnitt",
+      "passage": "Gesamtzeit",
+      "clock": "Uhrzeit"
+    },
+    "passagesTitle": "Zwischenzeiten, {{strategy}}",
+    "passagesHint": "Uhrzeit an jeder Zwischenzeit, Start um {{time}}."
+  },
+  "day": {
+    "rehearsal": "Probelauf.",
+    "rehearsalIn_one": "Dein Wettkampf ist morgen. Verschiebe die Uhrzeit, um den Ablauf zu sehen. Am {{date}} läuft die Uhr in Echtzeit.",
+    "rehearsalIn_other": "Dein Wettkampf ist in {{count}} Tagen. Verschiebe die Uhrzeit, um den Ablauf zu sehen. Am {{date}} läuft die Uhr in Echtzeit.",
+    "rehearsalNoDate": "Ohne Wettkampfdatum läuft die Uhr nie in Echtzeit. Verschiebe die Uhrzeit, um den Tag durchzugehen.",
+    "itIs": "Es ist",
+    "now": "Jetzt",
+    "next": "Danach",
+    "notStarted": "Der Tag hat noch nicht begonnen",
+    "startsAt": "Er beginnt um {{time}}.",
+    "left_one": "Noch {{count}} min",
+    "left_other": "Noch {{count}} min",
+    "over": "geschafft, gut gemacht",
+    "kmNow": "km {{km}}, Zieltempo {{pace}}",
+    "passage": "Zwischenzeit bei km {{km}} um {{time}}",
+    "done": "Als erledigt markieren",
+    "doneDone": "Erledigt",
+    "nothingElse": "Heute nichts Weiteres",
+    "inMin_one": "in {{count}} min",
+    "inMin_other": "in {{count}} min",
+    "list": "Der Tag",
+    "lastSip": "Letzter Schluck gegen {{time}}.",
+    "steps": {
+      "wake": {
+        "title": "Aufstehen",
+        "detail": "Ein Glas Wasser trinken und ohne Trödeln aufstehen."
+      },
+      "breakfast": {
+        "title": "Frühstück",
+        "detail": ""
+      },
+      "venue": {
+        "title": "Vor Ort",
+        "detail": "Startnummer abholen, Startblock und Toiletten finden."
+      },
+      "jog": {
+        "title": "Locker einlaufen",
+        "detail": "10 lockere Minuten zum Aufwärmen."
+      },
+      "drills": {
+        "title": "Lauf-ABC",
+        "detail": ""
+      },
+      "strides": {
+        "title": "Steigerungen",
+        "detail": "4 bis 6 Steigerungen über 80 m mit {{pace}}, zurückgehen.",
+        "detailTrail": "4 bis 6 lockere Steigerungen über 80 m, zurückgehen."
+      },
+      "rest": {
+        "title": "Im Startblock",
+        "detail": "Gehen, ruhig atmen. Uhr bereit."
+      },
+      "race": {
+        "title": "Der Wettkampf",
+        "detail": "Laufe dein Tempo, nicht das der anderen."
+      },
+      "finish": {
+        "title": "Ziel",
+        "detail": "Gehen, leicht dehnen, trinken. Innerhalb von 2 Stunden essen."
+      }
+    }
+  },
+  "descriptionNoPlan": "Beschreibe deinen Wettkampf. Daraus ergibt sich der ganze Tag, vom Vorabend bis ins Ziel."
+}

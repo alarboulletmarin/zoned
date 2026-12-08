@@ -1,0 +1,47 @@
+{
+  "metrics": {
+    "$src": "4e5f8c9e",
+    "description": "Abkürzungen und Leistungsindikatoren",
+    "label": "Kennzahlen"
+  },
+  "periodization": {
+    "$src": "b49bcc25",
+    "description": "Trainingszyklen und -phasen",
+    "label": "Periodisierung"
+  },
+  "sessions": {
+    "$src": "80b8f608",
+    "description": "Arten von Trainingseinheiten",
+    "label": "Einheiten"
+  },
+  "zones": {
+    "$src": "21bad1cf",
+    "description": "Belastungsintensitäten",
+    "label": "Zonen"
+  },
+  "physiology": {
+    "$src": "2bbd4f48",
+    "description": "Mechanismen des Körpers",
+    "label": "Physiologie"
+  },
+  "recovery": {
+    "$src": "a01a212b",
+    "description": "Erholung und Anpassung",
+    "label": "Erholung"
+  },
+  "biomechanics": {
+    "$src": "9877593e",
+    "description": "Laufmechanik und Körperhaltung",
+    "label": "Biomechanik"
+  },
+  "injuries": {
+    "$src": "dba55a36",
+    "description": "Häufige Verletzungen und wie man ihnen vorbeugt",
+    "label": "Verletzungen und Prävention"
+  },
+  "nutrition": {
+    "$src": "4957b7e8",
+    "description": "Ernährung und Flüssigkeitszufuhr für Läufer",
+    "label": "Ernährung"
+  }
+}

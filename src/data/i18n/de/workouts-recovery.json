@@ -1,0 +1,373 @@
+{
+  "REC-001": {
+    "$src": "872b1241",
+    "coachingTips": [
+      "Langsam genug laufen, um sich problemlos zu unterhalten",
+      "Wenn du nicht durch die Nase atmen kannst, langsamer werden",
+      "Flaches Gelände mit weichem Untergrund wählen"
+    ],
+    "commonMistakes": [
+      "Zu schnell laufen: Dies ist die lockerste Einheit der Woche",
+      "Diese Einheit auslassen, obwohl sie für die Erholung entscheidend ist"
+    ],
+    "description": "Sehr langsamer Lauf in Zone 1 zur aktiven Erholung. Lockeres Gesprächstempo, Nasenatmung sollte möglich sein.",
+    "mainSetStructure.0.description": "Sehr langsam in Z1 traben",
+    "mainSetTemplate.0.description": "Sehr langsam in Z1 traben",
+    "name": "Regenerationstrab"
+  },
+  "REC-002": {
+    "$src": "ac0003be",
+    "coachingTips": [
+      "Du musst dich nicht schlecht fühlen, wenn du gehst, genau darum geht es",
+      "Ideal zwei Tage nach einem Wettkampf",
+      "Auf den Körper hören"
+    ],
+    "commonMistakes": [
+      "Die Laufabschnitte in tatsächliches Traben verwandeln",
+      "Ermüdungssignale ignorieren"
+    ],
+    "cooldownStructure.0.description": "Locker gehen",
+    "cooldownTemplate.0.description": "Locker gehen",
+    "description": "Abwechselnd zügiges Gehen und sehr leichtes Traben. Ideal für Anfänger oder nach einem Lauf/Wettkampf.",
+    "mainSetStructure.0.description": "Abwechselnd 3min in Z1 traben / 2min gehen",
+    "mainSetTemplate.0.description": "Abwechselnd 3min in Z1 traben / 2min gehen",
+    "name": "Erholung mit Gehen und Laufen",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "REC-003": {
+    "$src": "32c5389e",
+    "coachingTips": [
+      "24-48h nach dem Wettkampf absolvieren, nicht am Wettkampftag",
+      "Noch langsamer laufen als sonst",
+      "Vorher und nachher ausreichend trinken"
+    ],
+    "commonMistakes": [
+      "Diesen Lauf noch am Wettkampftag absolvieren",
+      "Zu lange laufen, weil man glaubt, das verbessere die Erholung"
+    ],
+    "cooldownStructure.0.description": "Leichtes Dehnen",
+    "cooldownTemplate.0.description": "Leichtes Dehnen",
+    "description": "Gezielter Regenerationslauf nach einem Wettkampf. Sehr kurz und sehr langsam, um Stoffwechselabfälle abzutransportieren.",
+    "mainSetStructure.0.description": "Ultralangsames Joggen im unteren Bereich von Z1",
+    "mainSetTemplate.0.description": "Ultralangsames Joggen im unteren Bereich von Z1",
+    "name": "Regenerationslauf nach dem Wettkampf"
+  },
+  "REC-004": {
+    "$src": "3497d6f9",
+    "coachingTips": [
+      "Eine angenehme statt einer möglichst effizienten Strecke wählen",
+      "Die Landschaft genießen und abschalten",
+      "Bei Bedarf Anstiege gehen"
+    ],
+    "commonMistakes": [
+      "Eine zu technische Strecke wählen",
+      "Sich wegen des Tempos unter Druck setzen"
+    ],
+    "description": "Erholungsjoggen in natürlicher Umgebung (Wald, Park). Abwechslungsreiches Gelände und eine natürliche Umgebung fördern die Entspannung.",
+    "mainSetStructure.0.description": "Joggen in der Natur in Z1, abwechslungsreiches Gelände",
+    "mainSetTemplate.0.description": "Joggen in der Natur in Z1, abwechslungsreiches Gelände",
+    "name": "Erholungslauf in der Natur"
+  },
+  "REC-005": {
+    "$src": "eb59b06e",
+    "coachingTips": [
+      "Dehnen nach dem Lauf ist hier wichtig",
+      "Bei Verfügbarkeit eine Faszienrolle verwenden",
+      "Reichlich trinken"
+    ],
+    "commonMistakes": [
+      "Den Beweglichkeits- und Dehnungsanteil vernachlässigen",
+      "Die Dauer des Trabens verlängern"
+    ],
+    "cooldownStructure.0.description": "Dehnen und Selbstmassage",
+    "cooldownTemplate.0.description": "Dehnen und Selbstmassage",
+    "description": "Sehr kurze Einheit aus lockerem Traben und Beweglichkeitsübungen. Ideal am Ende einer anstrengenden Trainingswoche.",
+    "mainSetStructure.0.description": "Sehr langsames Traben",
+    "mainSetTemplate.0.description": "Sehr langsames Traben",
+    "name": "Aktive Regeneration",
+    "warmupStructure.0.description": "Gelenkmobilität",
+    "warmupTemplate.0.description": "Gelenkmobilität"
+  },
+  "REC-006": {
+    "$src": "b423bb22",
+    "coachingTips": [
+      "Nüchtern oder nach einem kleinen Snack laufen",
+      "Ziel ist die Aktivierung, nicht das Training",
+      "Vor der nächsten Einheit mindestens 6 Stunden Abstand lassen"
+    ],
+    "commonMistakes": [
+      "Bei diesem Lauf zu viel versuchen",
+      "Vor der Haupteinheit nicht genug essen oder sich erholen"
+    ],
+    "description": "Erster Lauf an einem Tag mit zwei Einheiten. Sehr kurz, um den Körper zu aktivieren, ohne ihn zu ermüden.",
+    "mainSetStructure.0.description": "Lockerungslauf zum Aufwachen in Z1",
+    "mainSetTemplate.0.description": "Lockerungslauf zum Aufwachen in Z1",
+    "name": "Erholung am Doppeltag (morgens)"
+  },
+  "REC-007": {
+    "$src": "496cc800",
+    "coachingTips": [
+      "Beschleunigungen aktivieren schnell zuckende Muskelfasern, ohne Ermüdung zu verursachen",
+      "Am Ende frisch und reaktionsfähig fühlen",
+      "Ideal am Tag vor dem Wettkampf oder zwei Tage davor, je nach Wettkampfdistanz"
+    ],
+    "commonMistakes": [
+      "Zu viele Beschleunigungen ausführen",
+      "Beschleunigungen zu lang oder zu intensiv laufen"
+    ],
+    "cooldownStructure.0.description": "Joggen zum Auslaufen",
+    "cooldownTemplate.0.description": "Joggen zum Auslaufen",
+    "description": "Lockeres Joggen mit einigen Beschleunigungen am Tag vor oder zwei Tage vor einem Wettkampf. Hält die Beine reaktionsfähig.",
+    "mainSetStructure.0.description": "Lockeres Joggen in Z1",
+    "mainSetStructure.1.description": "3-4 progressive Beschleunigungen von je 20s",
+    "mainSetTemplate.0.description": "Lockeres Joggen in Z1",
+    "mainSetTemplate.1.description": "3-4 progressive Beschleunigungen von je 20s",
+    "name": "Lockerung vor dem Wettkampf"
+  },
+  "REC-008": {
+    "$src": "b714c49c",
+    "coachingTips": [
+      "3-4 Stunden vor dem Wettkampfstart absolvieren",
+      "Nur, wenn du diese Routine gewohnt bist",
+      "Höchstens 15 Minuten, nicht länger"
+    ],
+    "commonMistakes": [
+      "Diesen Shake-out absolvieren, ohne ihn vorher ausprobiert zu haben",
+      "Zu kurz vor dem Wettkampfstart absolvieren"
+    ],
+    "description": "Sehr kurzer Lauf am Wettkampfmorgen, um den Körper aufzuwecken. Nur für erfahrene Läufer.",
+    "mainSetStructure.0.description": "Sehr lockeres Traben",
+    "mainSetStructure.1.description": "2-3 Sprungläufe",
+    "mainSetTemplate.0.description": "Sehr lockeres Traben",
+    "mainSetTemplate.1.description": "2-3 Sprungläufe",
+    "name": "Lockerer Lauf am Wettkampfmorgen"
+  },
+  "REC-009": {
+    "$src": "da25e5da",
+    "coachingTips": [
+      "Inspiriert vom kenianischen Ansatz: hoher Umfang, sehr niedrige Intensität",
+      "Die Herzfrequenz sollte 70 % der maximalen Herzfrequenz nie überschreiten",
+      "Weichen Untergrund wählen (Gras, Erde)",
+      "Fördert mitochondriale Anpassungen ohne Ermüdung"
+    ],
+    "commonMistakes": [
+      "Zu schnell laufen: Dies ist KEIN klassischer langer Lauf",
+      "Währenddessen Flüssigkeitszufuhr und Verpflegung vernachlässigen",
+      "Diese Einheit in ermüdetem Zustand absolvieren"
+    ],
+    "cooldownStructure.0.description": "Gehen und leichtes Dehnen",
+    "cooldownTemplate.0.description": "Gehen und leichtes Dehnen",
+    "description": "Langer Regenerationslauf von 90-120 min strikt in Z1 (<70 % der maximalen Herzfrequenz). Im kenianischen Stil, um die aerobe Anpassung ohne Belastungsstress zu maximieren.",
+    "mainSetStructure.0.description": "Ultralangsames Joggen strikt in Z1 (Herzfrequenz < 70 % der maximalen Herzfrequenz)",
+    "mainSetTemplate.0.description": "Ultralangsames Joggen strikt in Z1 (Herzfrequenz < 70 % der maximalen Herzfrequenz)",
+    "name": "Langer Regenerationslauf"
+  },
+  "REC-010": {
+    "$src": "73ac7cb3",
+    "coachingTips": [
+      "Yoga nach dem Lauf verbessert Beweglichkeit und Erholung",
+      "Auf Positionen für Hüfte, hintere Oberschenkelmuskulatur und Waden konzentrieren",
+      "Während der Dehnungen tief atmen",
+      "Ein Ansatz, den Coaches wie Jay Johnson empfehlen"
+    ],
+    "commonMistakes": [
+      "Den Yoga-Teil aus Zeitmangel auslassen",
+      "Nach dem Laufen zu intensiv dehnen",
+      "Keinen geeigneten Platz für Yoga haben"
+    ],
+    "cooldownStructure.0.description": "Entspannung und tiefe Atmung",
+    "cooldownTemplate.0.description": "Entspannung und tiefe Atmung",
+    "description": "Kombinierte Einheit mit 20min Laufen in Z1 und 20min Yoga/Dehnen. Ganzheitlicher Ansatz für die Erholung von Körper und Geist.",
+    "mainSetStructure.0.description": "Lockerer Lauf in Z1",
+    "mainSetStructure.1.description": "Yoga- und Dehnungsabfolge (Sonnengrüße, Erholungspositionen)",
+    "mainSetTemplate.0.description": "Lockerer Lauf in Z1",
+    "mainSetTemplate.1.description": "Yoga- und Dehnungsabfolge (Sonnengrüße, Erholungspositionen)",
+    "name": "Yoga-Laufeinheit"
+  },
+  "REC-011": {
+    "$src": "56f3a474",
+    "coachingTips": [
+      "Keine Belastung, nur die Beine bewegen",
+      "Ideal am Tag vor oder zwei Tage vor einem Wettkampf",
+      "Sich am Ende frisch und locker fühlen",
+      "Wettkampfschuhe und Wettkampfkleidung ausprobieren"
+    ],
+    "commonMistakes": [
+      "Wegen der Nervosität vor dem Wettkampf zu schnell laufen",
+      "Die Dauer aus Angst verlängern"
+    ],
+    "cooldownStructure.0.description": "Gehen und leicht dehnen",
+    "cooldownTemplate.0.description": "Gehen und leicht dehnen",
+    "description": "Sehr lockerer 20-minütiger Lauf in Z1 am Tag vor einem Wettkampf. Routine vor dem Wettkampf, damit sich die Beine leicht anfühlen.",
+    "mainSetStructure.0.description": "Sehr locker in Z1 laufen",
+    "mainSetTemplate.0.description": "Sehr locker in Z1 laufen",
+    "name": "Lockerungslauf",
+    "warmupStructure.0.description": "2-3 Minuten zügig gehen",
+    "warmupTemplate.0.description": "2-3 Minuten zügig gehen"
+  },
+  "REC-012": {
+    "$src": "19771bfb",
+    "coachingTips": [
+      "Die Steigerungsläufe aktivieren schnell zuckende Muskelfasern, ohne zu ermüden",
+      "Sich am Ende reaktionsbereit und startklar fühlen",
+      "Je nach Wettkampfdistanz ideal am Tag vor oder zwei Tage vor dem Wettkampf",
+      "Nicht erzwingen: Das sind Aktivierungen, keine Sprints"
+    ],
+    "commonMistakes": [
+      "Zu viele Steigerungsläufe machen und müde werden",
+      "Die Steigerungsläufe zu schnell und mit maximalem Sprintaufwand laufen",
+      "Diese Einheit zu weit vor dem Wettkampf absolvieren"
+    ],
+    "cooldownStructure.0.description": "Auslaufen und leicht dehnen",
+    "cooldownTemplate.0.description": "Auslaufen und leicht dehnen",
+    "description": "Lockerer Lauf mit einigen kurzen Steigerungsläufen zur Aktivierung des neuromuskulären Systems vor einem Wettkampf.",
+    "mainSetStructure.0.description": "Locker in Z1 laufen",
+    "mainSetStructure.1.between.0.description": "60s traben in Z1",
+    "mainSetStructure.1.steps.0.description": "20s progressive Steigerungsläufe in Z4",
+    "mainSetTemplate.0.description": "Locker in Z1 laufen",
+    "mainSetTemplate.1.description": "4x 20s progressive Steigerungsläufe in Z4 / 60s Erholung trabend",
+    "mainSetTemplate.1.recovery": "60s traben in Z1",
+    "name": "Aktivierung vor dem Wettkampf",
+    "warmupStructure.0.description": "2 Minuten zügig gehen",
+    "warmupTemplate.0.description": "2 Minuten zügig gehen"
+  },
+  "REC-013": {
+    "$src": "b5fe354d",
+    "coachingTips": [
+      "Mit 10-15 Minuten beginnen, wenn du noch nie barfuß gelaufen bist, und allmählich steigern",
+      "Eine gepflegte Rasenfläche wählen und auf spitze Gegenstände prüfen",
+      "Grounding (Kontakt zwischen Fuß und Erde) fördert die Durchblutung und lindert Entzündungen"
+    ],
+    "commonMistakes": [
+      "Schon bei der ersten Einheit zu lange barfuß laufen: Verletzungsgefahr",
+      "Eine ungepflegte Fläche mit Steinen oder herumliegenden Gegenständen wählen",
+      "Zu schnell laufen: Dies ist eine Regenerationseinheit, kein Training"
+    ],
+    "cooldownStructure.0.description": "Locker gehen und Füße/Waden dehnen",
+    "cooldownTemplate.0.description": "Locker gehen und Füße/Waden dehnen",
+    "description": "Regenerationseinheit barfuß auf Gras (oder mit minimalistischen Schuhen). Stärkt die Propriozeption und stimuliert das Fußgewölbe sowie die Nervenenden im Fuß. Gehen und sehr langsames Joggen auf weichem Naturboden.",
+    "mainSetStructure.0.description": "5min barfuß auf Gras gehen",
+    "mainSetStructure.1.description": "10min sehr langsam barfuß auf Gras joggen",
+    "mainSetStructure.2.description": "5min gehen und Gleichgewichtsübungen machen (Einbeinstand, Ferse-an-Zehen-Gang)",
+    "mainSetTemplate.0.description": "5min barfuß auf Gras gehen",
+    "mainSetTemplate.1.description": "10min sehr langsam barfuß auf Gras joggen",
+    "mainSetTemplate.2.description": "5min gehen und Gleichgewichtsübungen machen (Einbeinstand, Ferse-an-Zehen-Gang)",
+    "name": "Barfuß-Regeneration auf Gras"
+  },
+  "REC-014": {
+    "$src": "eed9eb3a",
+    "coachingTips": [
+      "Einen Auftriebsgürtel nutzen, um eine aufrechte Haltung beizubehalten",
+      "Die optimale Schrittfrequenz liegt bei etwa 70-80 Schritten pro Minute und ist damit niedriger als beim Laufen an Land",
+      "Die Herzfrequenz im Wasser liegt bei gleicher Belastung normalerweise 10-15 bpm unter der beim Laufen"
+    ],
+    "commonMistakes": [
+      "Mit den Füßen den Beckenboden berühren, die Übung muss stoßfrei sein",
+      "Den Oberkörper nach vorn neigen, statt ihn aufrecht zu halten",
+      "Nach einer Phase ausschließlich im Wasser zu schnell wieder mit dem Laufen an Land beginnen"
+    ],
+    "cooldownStructure.0.description": "5min sehr langsames Aqua-Jogging, danach Dehnübungen im Wasser",
+    "cooldownTemplate.0.description": "5min sehr langsames Aqua-Jogging, danach Dehnübungen im Wasser",
+    "description": "Laufeinheit im tiefen Wasser ohne Stoßbelastung. Simuliert das Laufen und nimmt dabei jede Gelenkbelastung weg. Ziel-HF: 65-75 % der HFmax. Ideal nach hoher Trainingsbelastung oder zur Verletzungsprävention.",
+    "mainSetStructure.0.description": "25-35min Aqua-Jogging bei 65-75 % HFmax. Die Füße berühren nicht den Boden. Ziel-Schrittfrequenz: 70-80 Schritte/min.",
+    "mainSetTemplate.0.description": "25-35min Aqua-Jogging bei 65-75 % HFmax. Die Füße berühren nicht den Boden. Ziel-Schrittfrequenz: 70-80 Schritte/min.",
+    "name": "Erholung durch Aqua-Jogging",
+    "warmupStructure.0.description": "5min sehr langsames Aqua-Jogging, um sich an das Wasser zu gewöhnen",
+    "warmupTemplate.0.description": "5min sehr langsames Aqua-Jogging, um sich an das Wasser zu gewöhnen"
+  },
+  "REC-015": {
+    "$src": "ae5ba76e",
+    "coachingTips": [
+      "Der Lauf sollte sehr langsam bleiben: Hauptziel ist Mobilität, nicht Ausdauertraining",
+      "Auf die für den eigenen Körper typischen Spannungsbereiche konzentrieren",
+      "Ideale Einheit am Tag nach einem intensiven Training oder Wettkampf"
+    ],
+    "commonMistakes": [
+      "Das Lauftempo zwischen Mobilitätsblöcken steigern",
+      "Mobilitätsübungen zu schnell und ohne Bewegungskontrolle ausführen",
+      "Mobilität des Oberkörpers vernachlässigen (Schultern, Brustwirbelsäule)"
+    ],
+    "cooldownStructure.0.description": "5min gehen und statisch dehnen",
+    "cooldownTemplate.0.description": "5min gehen und statisch dehnen",
+    "description": "Sehr lockerer Lauf, unterbrochen von Mobilitätsübungen für die Gelenke. Wechselt zwischen Laufen in Z1 und Pausen für Mobilisationen von Hüften, Sprunggelenken, Schultern und Wirbelsäule. Verbindet aktive Erholung mit dem Erhalt des Bewegungsumfangs.",
+    "mainSetStructure.0.description": "5min traben in Z1",
+    "mainSetStructure.1.description": "3min Mobilitätsübungen: Hüftkreisen, Sprunggelenk beugen, Wirbelsäule drehen",
+    "mainSetStructure.2.description": "5min traben in Z1",
+    "mainSetStructure.3.description": "3min Mobilität: dynamische Ausfallschritte, Beinschwünge, Brustwirbelsäule öffnen",
+    "mainSetStructure.4.description": "5min traben in Z1",
+    "mainSetStructure.5.description": "3min Mobilität: tiefe Kniebeugen, Sprunggelenke kreisen, Quadrizeps dehnen",
+    "mainSetTemplate.0.description": "5min traben in Z1",
+    "mainSetTemplate.1.description": "3min Mobilitätsübungen: Hüftkreisen, Sprunggelenk beugen, Wirbelsäule drehen",
+    "mainSetTemplate.2.description": "5min traben in Z1",
+    "mainSetTemplate.3.description": "3min Mobilität: dynamische Ausfallschritte, Beinschwünge, Brustwirbelsäule öffnen",
+    "mainSetTemplate.4.description": "5min traben in Z1",
+    "mainSetTemplate.5.description": "3min Mobilität: tiefe Kniebeugen, Sprunggelenke kreisen, Quadrizeps dehnen",
+    "name": "Erholungslauf mit Mobilitätsfokus",
+    "warmupStructure.0.description": "Gehen mit Arm- und Rumpfdrehungen",
+    "warmupTemplate.0.description": "Gehen mit Arm- und Rumpfdrehungen"
+  },
+  "REC-016": {
+    "$src": "920a32ed",
+    "coachingTips": [
+      "Die Uhr zu Hause lassen oder das Display verdecken: ohne Daten laufen",
+      "Wenn du die ganze Zeit durch die Nase atmen kannst, ist das Tempo richtig",
+      "Zur Verringerung der Belastung lieber Schotterwege, Gras oder Waldboden wählen"
+    ],
+    "commonMistakes": [
+      "Den Lauf durch schrittweise Beschleunigung zu einem richtigen Training machen",
+      "Auf Straßen und Beton statt auf weichem Naturboden laufen",
+      "Sich wegen des langsamen Tempos schuldig fühlen: Langsamkeit ist das Ziel"
+    ],
+    "cooldownStructure.0.description": "Leichte Dehnungen im Freien",
+    "cooldownTemplate.0.description": "Leichte Dehnungen im Freien",
+    "description": "Langer, sehr langsamer Lauf in der Natur (Wald, Park, Trails). Minimale Anstrengung, maximaler Genuss. 45-60 Minuten strikt in Z1 auf weichem Untergrund. Fördert die mentale ebenso wie die körperliche Regeneration.",
+    "mainSetStructure.0.description": "45-60min sehr langsam in der Natur traben (Wald, Park, Trail). Strikt Z1. Kein Tempovorgabe. Bei Bedarf bergauf gehen.",
+    "mainSetTemplate.0.description": "45-60min sehr langsam in der Natur traben (Wald, Park, Trail). Strikt Z1. Kein Tempovorgabe. Bei Bedarf bergauf gehen.",
+    "name": "Langer Regenerationslauf in der Natur"
+  },
+  "REC-017": {
+    "$src": "6182ee0a",
+    "coachingTips": [
+      "Ein zu schneller Erholungslauf ist die häufigste Ursache für Stagnation bei Läuferinnen und Läufern mit hohem Umfang",
+      "Weichen Untergrund bevorzugen: Trail, Gras, Aschenbahn",
+      "Bei deutlicher Ermüdung ist zügiges Gehen besser als erzwungenes Traben",
+      "Zählt wie jeder andere lockere Lauf zum Wochenumfang"
+    ],
+    "commonMistakes": [
+      "Im üblichen lockeren Tempo laufen, sodass daraus eine dritte Belastungseinheit wird",
+      "Steigerungen hinzufügen, weil sich die Beine lockern",
+      "Den Lauf durch vollständige Ruhe ersetzen und so den Durchblutungseffekt verpassen"
+    ],
+    "cooldownStructure.0.description": "5min gehen und die Hüfte mobilisieren",
+    "cooldownTemplate.0.description": "5min gehen und die Hüfte mobilisieren",
+    "description": "40 bis 50 Minuten strikter Lauf in Zone 1 am Tag nach einer harten Einheit. Lang genug, um die Durchblutung anzuregen und den Umfang zu halten, langsam genug, um die nächste Qualitätseinheit nicht zu beeinträchtigen.",
+    "mainSetStructure.0.description": "35-40min in Zone 1, Tempo nicht überprüfen. Entscheidend ist allein, sich durchgehend unterhalten zu können",
+    "mainSetTemplate.0.description": "35-40min in Zone 1, Tempo nicht überprüfen. Entscheidend ist allein, sich durchgehend unterhalten zu können",
+    "name": "Erholungslauf zwischen Qualitätseinheiten",
+    "warmupStructure.0.description": "5min zügig gehen, dann allmählich ins Traben übergehen",
+    "warmupTemplate.0.description": "5min zügig gehen, dann allmählich ins Traben übergehen"
+  },
+  "REC-018": {
+    "$src": "2026a510",
+    "coachingTips": [
+      "Der Abstand zum Tempo eines normalen lockeren Laufs muss deutlich sein, sonst ist es keine Regeneration",
+      "Ideal als Laufeinheit am Morgen eines Doppeltages vor einer intensiven Einheit am Nachmittag",
+      "Weicher Untergrund ist wichtiger als die Zeit, auch wenn dadurch die Strecke länger wird",
+      "Ein Herzfrequenzmesser hilft, einen Anstieg der Herzfrequenz zu vermeiden; das Tempo allein ist irreführend"
+    ],
+    "commonMistakes": [
+      "Das Tempo eines erholteren Trainingspartners übernehmen",
+      "Auf Asphalt laufen, um Zeit zu sparen",
+      "Die Dauer verlängern und daraus einen getarnten Umfangslauf machen"
+    ],
+    "cooldownStructure.0.description": "8min gehen und leicht dynamisch dehnen",
+    "cooldownTemplate.0.description": "8min gehen und leicht dynamisch dehnen",
+    "description": "55 bis 70 Minuten Lauf in Zone 1 auf weichem Untergrund. Für Läufer mit sehr hohem Umfang entsteht Erholung nicht durch völligen Verzicht aufs Laufen, sondern dadurch, sehr langsam und so lange zu laufen, dass der Körper die Belastung nicht mehr als solche wahrnimmt.",
+    "mainSetStructure.0.description": "40-50min in Zone 1 bei freiem Tempo. Für trainierte Läufer ist das oft 90 bis 120s/km langsamer als das Marathontempo",
+    "mainSetTemplate.0.description": "40-50min in Zone 1 bei freiem Tempo. Für trainierte Läufer ist das oft 90 bis 120s/km langsamer als das Marathontempo",
+    "name": "Langer Regenerationslauf für Eliteläufer",
+    "warmupStructure.0.description": "10min ganz langsam anlaufen",
+    "warmupTemplate.0.description": "10min ganz langsam anlaufen"
+  }
+}

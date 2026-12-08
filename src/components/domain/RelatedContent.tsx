@@ -50,7 +50,7 @@ function ArticleCardCompact({ article }: { article: ArticleMeta }) {
 function GlossaryChip({ term }: { term: GlossaryTerm }) {
   const lang = useLanguage();
   const pickLang = usePickLang();
-  const label = term.acronym || ((pickLang(term, "term") || term.term));
+  const label = pickLang(term, "acronym") || pickLang(term, "term") || term.term;
 
   return (
     <Link to={localeTo(`/glossary/${term.id}`, lang)}>
