@@ -86,6 +86,22 @@ describe("suggestForDay", () => {
     for (const s of first) expect(ids).not.toContain(s.workout.id);
   });
 
+  test("a day that already holds a hard session gets no second one", () => {
+    const out = suggest(5, [session(5, "threshold", 60)], "build");
+    expect(out.map((s) => s.reason)).not.toContain("noLong");
+    expect(out.map((s) => s.reason)).not.toContain("noQuality");
+  });
+
+  test("the neighbouring weeks count as neighbours, not as the week", () => {
+    const around = [session(-1, "long_run", 100), session(7, "threshold", 60)];
+    const monday = suggestForDay({ day: 0, week: [], phase: "build", workouts, strength, around });
+    expect(monday[0].reason).toBe("afterHard");
+    const sunday = suggestForDay({ day: 6, week: [], phase: "build", workouts, strength, around });
+    expect(sunday[0].reason).toBe("beforeHard");
+    const wednesday = suggestForDay({ day: 2, week: [], phase: "build", workouts, strength, around });
+    expect(wednesday[0].reason).toBe("noQuality");
+  });
+
   test("an empty catalogue gives nothing", () => {
     expect(suggestForDay({ day: 2, week: [], workouts: [], strength: [] })).toEqual([]);
   });

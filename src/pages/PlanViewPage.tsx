@@ -496,8 +496,13 @@ export function PlanViewPage() {
   const addContext = useMemo((): AddSessionContext | undefined => {
     if (!plan || !addTarget) return undefined;
     const week = plan.weeks.find((w) => w.weekNumber === addTarget.week);
+    const sessionsOf = (n: number) => plan.weeks.find((w) => w.weekNumber === n)?.sessions ?? [];
     return {
       week: week?.sessions ?? [],
+      around: [
+        ...sessionsOf(addTarget.week - 1).filter((s) => s.dayOfWeek === 6).map((s) => ({ ...s, dayOfWeek: -1 })),
+        ...sessionsOf(addTarget.week + 1).filter((s) => s.dayOfWeek === 0).map((s) => ({ ...s, dayOfWeek: 7 })),
+      ],
       phase: week?.phase,
       weekNumber: addTarget.week,
       date: getSessionCalendarDate(getPlanMonday(plan), addTarget.week, addTarget.day),

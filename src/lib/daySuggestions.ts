@@ -5,8 +5,9 @@
  * voisins) et sur la phase quand le plan en a une ; l'éditeur de semaine
  * n'en a pas, et seules les règles sans phase s'y appliquent.
  *
- * Dans l'ordre : un voisin dur (la veille ou le lendemain) ne laisse
- * proposer que du facile, jamais une qualité ni la longue ; sinon la longue
+ * Dans l'ordre : un voisin dur (la veille ou le lendemain, semaines voisines
+ * comprises) ne laisse proposer que du facile, jamais une qualité ni la
+ * longue, pas plus qu'une séance dure déjà posée ce jour-là ; sinon la longue
  * si la semaine n'en a pas (le week-end seulement), une qualité si elle n'en
  * a pas ; puis le renfo s'il manque, puis un footing.
  */
@@ -97,15 +98,22 @@ export function suggestForDay(args: {
   /** Le catalogue de course ; les autres sports et les séances à soi sont écartés. */
   workouts: readonly WorkoutTemplate[];
   strength: readonly StrengthWorkoutTemplate[];
+  /**
+   * Les séances des semaines voisines qui touchent celle-ci : le dimanche
+   * d'avant (`dayOfWeek` -1) et le lundi d'après (7). Elles ne comptent que
+   * comme voisines, jamais dans ce qui manque à la semaine.
+   */
+  around?: readonly WeekSession[];
 }): DaySuggestion[] {
   const { day, week, phase } = args;
+  const near = [...week, ...(args.around ?? [])];
   const used = new Set(week.map((s) => s.workoutId));
   const running = args.workouts.filter(
     (w) => getWorkoutDiscipline(w) === "running" && !used.has(w.id),
   );
   const ofCategory = (category: WorkoutCategory) => running.filter((w) => w.category === category);
   const isHard = (s: WeekSession) => QUALITY.has(s.sessionType) || s.sessionType === "long_run";
-  const hardOn = (d: number) => week.some((s) => s.dayOfWeek === d && isHard(s));
+  const hardOn = (d: number) => near.some((s) => s.dayOfWeek === d && isHard(s));
   const easyTarget = median(week.filter((s) => EASY.has(s.sessionType)).map((s) => s.estimatedDurationMin));
 
   const candidates: [SuggestionReason, DaySuggestion["workout"] | undefined][] = [];
@@ -113,7 +121,8 @@ export function suggestForDay(args: {
     candidates.push(["afterHard", closest(ofCategory("recovery"), easyTarget ?? EASY_TARGET_MIN)]);
   } else if (hardOn(day + 1)) {
     candidates.push(["beforeHard", closest(ofCategory("endurance"), easyTarget ?? EASY_TARGET_MIN)]);
-  } else {
+  } else if (!hardOn(day)) {
+    // Le jour porte déjà une séance dure : on n'en ajoute pas une seconde.
     if (day >= 5 && !week.some((s) => s.sessionType === "long_run")) {
       candidates.push(["noLong", closest(ofCategory("long_run"), LONG_TARGET_MIN)]);
     }

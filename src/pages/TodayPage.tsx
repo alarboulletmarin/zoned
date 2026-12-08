@@ -425,14 +425,17 @@ export function TodayPage() {
   const addContext = useMemo((): AddSessionContext | undefined => {
     if (!addTarget) return undefined;
     const date = dateFromIso(dayIso);
-    const week = [0, 1, 2, 3, 4, 5, 6].flatMap((d) => {
+    const sessionsOn = (d: number) => {
       const other = new Date(date);
       other.setDate(date.getDate() - selected.dayOfWeek + d);
       return planDay(focus, other).sessions;
-    });
+    };
+    const week = [0, 1, 2, 3, 4, 5, 6].flatMap(sessionsOn);
+    // Le dimanche d'avant et le lundi d'après, posés à -1 et 7.
+    const around = [-1, 7].flatMap((d) => sessionsOn(d).map((s) => ({ ...s, dayOfWeek: d })));
     const weekNumber = selected.weekNumber || undefined;
     const phase = focus.plan?.weeks.find((w) => w.weekNumber === weekNumber)?.phase;
-    return { week, phase, weekNumber, date };
+    return { week, around, phase, weekNumber, date };
   }, [addTarget, dayIso, selected, focus]);
 
   const handleAddWorkout = useCallback(

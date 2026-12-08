@@ -48,6 +48,8 @@ const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 /** The week the day sits in: what Pour ce jour reads, and the subtitle. */
 export interface AddSessionContext {
   week: readonly WeekSession[];
+  /** The previous Sunday (`dayOfWeek` -1) and the next Monday (7), when known. */
+  around?: readonly WeekSession[];
   phase?: TrainingPhase;
   weekNumber?: number;
   date?: Date;
@@ -155,6 +157,7 @@ export function PlanWorkoutPanel({
     return suggestForDay({
       day,
       week: context.week,
+      around: context.around,
       phase: context.phase,
       workouts: allWorkouts.filter((w) => !isCustomWorkoutId(w.id)),
       strength: strengthSessions,
@@ -261,6 +264,19 @@ export function PlanWorkoutPanel({
           : undefined
       }
       onClick={() => select(id, options.workout)}
+      // Inline the row stays a div (a draggable button drags badly in Firefox),
+      // but when a click places it, the keyboard must reach it too.
+      {...(inline && onSelectWorkout
+        ? {
+            role: "button",
+            tabIndex: 0,
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              e.preventDefault();
+              select(id, options.workout);
+            },
+          }
+        : {})}
       className="zn-planpanel__item"
       data-draggable={inline ? "true" : undefined}
     >
@@ -292,7 +308,7 @@ export function PlanWorkoutPanel({
     <>
       {suggestions.length > 0 && (
         <section className="zn-planpanel__section">
-          <h4 className="zn-planpanel__kicker">{t("workoutPanel.forThisDay")}</h4>
+          <h3 className="zn-planpanel__kicker">{t("workoutPanel.forThisDay")}</h3>
           {suggestions.map((s) =>
             row(s.workout.id, pick(s.workout, "name"), {
               workout: s.workout,
@@ -304,7 +320,7 @@ export function PlanWorkoutPanel({
       )}
 
       <section className="zn-planpanel__section">
-        <h4 className="zn-planpanel__kicker">{t("workoutPanel.byFamily")}</h4>
+        <h3 className="zn-planpanel__kicker">{t("workoutPanel.byFamily")}</h3>
         <div className="zn-planpanel__tiles">
           {families.map((family) => (
             <button key={family} type="button" className="zn-planpanel__tile" onClick={() => openView(family)}>
@@ -423,7 +439,7 @@ export function PlanWorkoutPanel({
           {side ? (
             <SheetTitle className="zn-planpanel__title">{title}</SheetTitle>
           ) : (
-            <h3 className="zn-planpanel__title">{title}</h3>
+            <h2 className="zn-planpanel__title">{title}</h2>
           )}
           {subtitle && <p className="zn-planpanel__sub">{subtitle}</p>}
         </div>
