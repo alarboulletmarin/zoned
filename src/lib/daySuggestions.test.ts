@@ -10,6 +10,8 @@ const { loadAllStrengthSessions } = await import("@/data/strength");
 const { suggestForDay } = await import("./daySuggestions");
 const { PICKER_FAMILIES, pickerFamilies } = await import("./libraryFilters");
 const { placedDurationFor } = await import("./sessionPrecision");
+const constants = await import("./planGenerator/constants");
+const { RACE_SPECIFIC_FALLBACK } = await import("./planGenerator/selector");
 const { sessionFromWorkout } = await import("./weekToPlan");
 
 const workouts = await loadAllWorkouts();
@@ -134,6 +136,54 @@ describe("suggestForDay", () => {
     const easy = suggestWith(4, full, { phase: "base" });
     expect(easy.map((s) => s.reason)).toEqual(["likeEasy"]);
     expect(Math.abs(placedDurationFor(easy[0].workout) - 40)).toBeLessThanOrEqual(5);
+  });
+
+  test("race pace is the target race's, or the generator's fallback", () => {
+    const { DISTANCE_TAGS, DISTANCE_PROFILE } = constants;
+    for (const raceDistance of ["5K", "10K", "semi", "marathon", "trail"] as const) {
+      for (const phase of ["build", "peak", "taper"] as const) {
+        for (let weekNumber = 0; weekNumber < 4; weekNumber++) {
+          for (const reference of [[], [session(1, "threshold", 30)], [session(1, "threshold", 90)]]) {
+            const quality = suggestWith(2, [], { phase, raceDistance, weekNumber, reference }).find(
+              (s) => s.reason === "noQuality",
+            );
+            const w = quality && byId.get(quality.workout.id);
+            if (!w || w.sessionType !== "race_specific") continue;
+            const tagged = w.selectionCriteria.tags.some((t) => DISTANCE_TAGS[raceDistance].includes(t));
+            const fallback = RACE_SPECIFIC_FALLBACK[DISTANCE_PROFILE[raceDistance]].includes(w.category);
+            expect({ raceDistance, id: w.id, ok: tagged || fallback }).toEqual({ raceDistance, id: w.id, ok: true });
+          }
+        }
+      }
+    }
+  });
+
+  test("no race pace without a target race", () => {
+    for (let weekNumber = 0; weekNumber < 4; weekNumber++) {
+      for (const phase of ["build", "peak", "taper"] as const) {
+        for (const s of suggestWith(2, [], { phase, weekNumber })) {
+          expect(typeOf(s.workout.id)).not.toBe("race_specific");
+        }
+      }
+    }
+  });
+
+  test("three days a week hold one quality session, whatever the phase", () => {
+    const week = [session(0, "threshold", 50)];
+    for (const phase of ["base", "build", "peak", "taper"] as const) {
+      expect(suggestWith(3, week, { phase, daysPerWeek: 3 }).map((s) => s.reason)).not.toContain("secondQuality");
+    }
+  });
+
+  test("the week's own durations come before the previous week's", () => {
+    const week = [session(1, "threshold", 50), session(3, "endurance", 30)];
+    const reference = [session(0, "endurance", 80), session(2, "endurance", 80), session(4, "endurance", 80)];
+    const easy = suggestWith(4, [...week, session(6, "long_run", 90), session(0, "strength", 25)], {
+      phase: "base",
+      reference,
+    }).find((s) => s.reason === "likeEasy");
+    expect(easy).toBeDefined();
+    expect(Math.abs(placedDurationFor(easy!.workout) - 30)).toBeLessThanOrEqual(5);
   });
 
   test("never twice the same session, never one already in the week", () => {

@@ -9,11 +9,13 @@
  *   veille ou le lendemain, semaines voisines comprises, ou une séance dure
  *   déjà posée ce jour-là, ne laisse proposer que du facile.
  * - La longue, le jour de la longue du plan (le week-end sans plan).
- * - Une ou deux séances de qualité : une en phase de base jusqu'à cinq jours
- *   par semaine, deux ensuite, aucune en semaine ou en phase de récupération
- *   (80/20 de Seiler, `buildWeekTemplate`). Son type suit la phase et la
- *   distance visée (`getKeySessionTypes`), en tournant d'une semaine à
- *   l'autre comme le générateur.
+ * - Autant de séances de qualité que `keySessionCap` en permet (une en base
+ *   jusqu'à cinq jours par semaine, une à trois jours, deux sinon), aucune en
+ *   semaine ou en phase de récupération (80/20 de Seiler). Son type suit la
+ *   phase et la distance visée (`getKeySessionTypes`), en tournant d'une
+ *   semaine à l'autre comme le générateur ; l'allure course est celle de la
+ *   distance visée, ou son repli (`RACE_SPECIFIC_FALLBACK`), et sans course
+ *   visée il n'y en a pas.
  * - Le renfo s'il manque (Rønnestad 2014, `strengthIntegration.ts`), du
  *   renforcement, pas de la mobilité.
  * - Sinon un footing.
@@ -21,9 +23,13 @@
  * Le choix d'une séance suit aussi le sélecteur (`selector.ts`) : rien au
  * dessus du niveau du coureur, rien de situationnel, de social ou d'expert
  * pour qui n'est pas avancé, et la phase quand le catalogue le permet. La
- * durée visée est celle des séances du même type déjà posées (la semaine,
- * puis la précédente), et la durée comparée est celle que la séance aura une
- * fois posée (`placedDurationFor`).
+ * durée visée est celle des séances du même type déjà posées dans la semaine,
+ * ou à défaut dans la précédente, et la durée comparée est celle que la
+ * séance aura une fois posée (`placedDurationFor`).
+ *
+ * ponytail: le but d'entraînement du plan (`getGoalModifiers`) et le budget
+ * de jours durs ne sont pas relus ; ils ne font que baisser le plafond, à
+ * reprendre si une suggestion de qualité dépasse ce que le plan a prévu.
  */
 
 import type { Difficulty, SessionType, TrainingPhase, WorkoutTemplate } from "@/types";
@@ -31,8 +37,9 @@ import { getWorkoutDiscipline } from "@/types";
 import type { PlanSession, RaceDistance } from "@/types/plan";
 import type { StrengthCategory, StrengthWorkoutTemplate } from "@/types/strength";
 import { DIFFICULTIES } from "@/lib/libraryFilters";
-import { getKeySessionTypes } from "@/lib/planGenerator/constants";
-import { isPlanEligible } from "@/lib/planGenerator/selector";
+import { DISTANCE_PROFILE, DISTANCE_TAGS, getKeySessionTypes } from "@/lib/planGenerator/constants";
+import { isPlanEligible, RACE_SPECIFIC_FALLBACK } from "@/lib/planGenerator/selector";
+import { keySessionCap } from "@/lib/planGenerator/weekTemplate";
 import { placedDurationFor } from "@/lib/sessionPrecision";
 
 export type SuggestionReason =
@@ -141,23 +148,44 @@ export function suggestForDay(
 
   // Le vivier du sélecteur : la course, rien au-dessus du niveau, rien que
   // le plan ne saurait promettre, la phase si le catalogue le permet.
-  let running = args.workouts.filter(
+  const eligible = args.workouts.filter(
     (w) =>
       getWorkoutDiscipline(w) === "running" &&
       !used.has(w.id) &&
       DIFFICULTIES.indexOf(w.difficulty) <= rank &&
       isPlanEligible(w, level),
   );
-  if (phase) running = soft(running, (w) => w.selectionCriteria.phases.includes(phase));
+  const inPhase = (pool: WorkoutTemplate[]) =>
+    phase ? soft(pool, (w) => w.selectionCriteria.phases.includes(phase)) : pool;
+  const running = inPhase(eligible);
   const ofType = (type: SessionType) => running.filter((w) => w.sessionType === type);
+  // L'allure course est celle de la course visée, comme au sélecteur : un
+  // modèle écrit pour une autre distance, jamais. La distance passe avant la
+  // phase, là aussi comme au sélecteur : en affûtage, l'allure semi d'une
+  // phase voisine vaut mieux qu'un seuil.
+  const qualityOf = (type: SessionType) => {
+    if (type !== "race_specific") return ofType(type);
+    const distance = args.raceDistance;
+    if (!distance) return [];
+    const tags = DISTANCE_TAGS[distance];
+    const tagged = eligible.filter(
+      (w) => w.sessionType === type && w.selectionCriteria.tags.some((t) => tags.includes(t)),
+    );
+    if (tagged.length > 0) return inPhase(tagged);
+    const fallback = RACE_SPECIFIC_FALLBACK[DISTANCE_PROFILE[distance]];
+    return running.filter((w) => fallback.includes(w.category));
+  };
 
   const near = [...week, ...(args.around ?? [])];
   const isHard = (s: WeekSession) => QUALITY.has(s.sessionType) || s.sessionType === "long_run";
   const hardOn = (d: number) => near.some((s) => s.dayOfWeek === d && isHard(s));
 
-  const measured = [...week, ...(args.reference ?? [])];
+  // La semaine d'abord : la précédente ne compte que si celle-ci n'a rien
+  // du même type, sans quoi trois anciens footings de 80 min l'emportaient
+  // sur celui de 30 posé cette semaine.
   const typical = (keep: (s: WeekSession) => boolean) =>
-    median(measured.filter(keep).map((s) => s.estimatedDurationMin));
+    median(week.filter(keep).map((s) => s.estimatedDurationMin)) ??
+    median((args.reference ?? []).filter(keep).map((s) => s.estimatedDurationMin));
   const easyTarget = typical((s) => EASY.has(s.sessionType)) ?? FALLBACK_MIN.easy;
 
   const candidates: [SuggestionReason, DaySuggestion["workout"] | undefined][] = [];
@@ -173,18 +201,14 @@ export function suggestForDay(
     }
     const qualityCount = week.filter((s) => QUALITY.has(s.sessionType)).length;
     const qualityCap =
-      args.recoveryWeek || phase === "recovery"
-        ? 0
-        : !phase || (phase === "base" && (args.daysPerWeek ?? 4) <= 5)
-          ? 1
-          : 2;
+      args.recoveryWeek || phase === "recovery" ? 0 : !phase ? 1 : keySessionCap(phase, args.daysPerWeek ?? 4);
     if (qualityCount < qualityCap) {
       // Le type du générateur, tourné d'une semaine à l'autre : le premier
       // qui a une séance dans le vivier.
       const types = getKeySessionTypes(phase ?? "build", args.raceDistance);
       const offset = types.length > 0 ? (args.weekNumber ?? 0) % types.length : 0;
       const rotated = [...types.slice(offset), ...types.slice(0, offset)];
-      const pool = rotated.map(ofType).find((list) => list.length > 0) ?? [];
+      const pool = rotated.map(qualityOf).find((list) => list.length > 0) ?? [];
       const target = typical((s) => QUALITY.has(s.sessionType)) ?? FALLBACK_MIN.quality;
       candidates.push([qualityCount === 0 ? "noQuality" : "secondQuality", closest(pool, target)]);
     }
