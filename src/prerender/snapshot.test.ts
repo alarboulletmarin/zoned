@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { LANGUAGES } from "../i18n/languages";
+import { LANGUAGE_CODES } from "../i18n/languages";
 import { isServerSnapshot } from "./snapshot";
 
 const g = globalThis as Record<string, unknown>;
@@ -33,37 +33,36 @@ describe("isServerSnapshot", () => {
   });
 });
 
-const registry = { ...LANGUAGES, it: { ...LANGUAGES.en, suffix: "It" } };
-for (const stamped of ["fr", "en", "it"]) {
+for (const stamped of LANGUAGE_CODES) {
   test(`bare URL stamped ${stamped} follows supported stored languages`, () => {
-    for (const stored of ["fr", "en", "it", "it-IT"]) {
+    for (const stored of [...LANGUAGE_CODES, "it-IT", "de-DE"]) {
       page("/x", "", stamped, stored);
-      expect(isServerSnapshot(registry)).toBe(stored.split("-")[0] === stamped);
+      expect(isServerSnapshot()).toBe(stored.split("-")[0] === stamped);
     }
     page("/x", "", stamped);
-    expect(isServerSnapshot(registry)).toBe(true);
+    expect(isServerSnapshot()).toBe(true);
   });
   test(`URL wins over storage for ${stamped}`, () => {
     page("/x", `?lang=${stamped}`, stamped, "en");
-    expect(isServerSnapshot(registry)).toBe(true);
+    expect(isServerSnapshot()).toBe(true);
     page("/x", "", stamped);
     g.localStorage = { getItem: () => { throw new Error("denied"); } };
-    expect(isServerSnapshot(registry)).toBe(true);
+    expect(isServerSnapshot()).toBe(true);
   });
 }
-test("service worker French document repaints for English and third-language URLs", () => {
-  for (const lang of ["en", "it", "it-IT"]) {
+test("service worker French document repaints for non-default language URLs", () => {
+  for (const lang of ["en", "it", "it-IT", "de", "de-DE"]) {
     page("/x", `?lang=${lang}`, "fr", lang);
-    expect(isServerSnapshot(registry)).toBe(false);
+    expect(isServerSnapshot()).toBe(false);
   }
 });
 test("empty and unsupported URL codes clamp to French; unsupported storage is not cached", () => {
-  for (const lang of ["", "de"]) {
+  for (const lang of ["", "ja"]) {
     page("/x", `?lang=${lang}`, "fr", "en");
-    expect(isServerSnapshot(registry)).toBe(true);
+    expect(isServerSnapshot()).toBe(true);
     page("/x", `?lang=${lang}`, "en");
-    expect(isServerSnapshot(registry)).toBe(false);
+    expect(isServerSnapshot()).toBe(false);
   }
-  page("/x", "", "fr", "de");
-  expect(isServerSnapshot(registry)).toBe(true);
+  page("/x", "", "fr", "ja");
+  expect(isServerSnapshot()).toBe(true);
 });

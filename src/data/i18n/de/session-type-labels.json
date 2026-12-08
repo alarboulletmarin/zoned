@@ -1,0 +1,86 @@
+{
+  "recovery": {
+    "$src": "0d5f752b",
+    "value": "Erholung"
+  },
+  "endurance": {
+    "$src": "beb0b33f",
+    "value": "Grundlagenausdauer"
+  },
+  "tempo": {
+    "$src": "0d8cb621",
+    "value": "Tempodauerlauf"
+  },
+  "threshold": {
+    "$src": "5176cf16",
+    "value": "Schwelle"
+  },
+  "vo2max": {
+    "$src": "a7a90b65",
+    "value": "VO2max"
+  },
+  "speed": {
+    "$src": "78d46401",
+    "value": "Schnelligkeit"
+  },
+  "long_run": {
+    "$src": "a5a6f35a",
+    "value": "Langer Lauf"
+  },
+  "hills": {
+    "$src": "d0264fbb",
+    "value": "Bergläufe"
+  },
+  "fartlek": {
+    "$src": "75dc5d6b",
+    "value": "Fahrtspiel"
+  },
+  "race_specific": {
+    "$src": "6f014a00",
+    "value": "Wettkampftempo"
+  },
+  "strength": {
+    "$src": "6cbe5dd0",
+    "value": "Krafttraining"
+  },
+  "cycling": {
+    "$src": "55ebc900",
+    "value": "Radfahren"
+  },
+  "swimming": {
+    "$src": "704cd5d4",
+    "value": "Schwimmen"
+  },
+  "yoga": {
+    "$src": "0c591a10",
+    "value": "Yoga"
+  },
+  "rest": {
+    "$src": "f6b557ab",
+    "value": "Ruhe"
+  },
+  "rest_day": {
+    "$src": "929c53ae",
+    "value": "Aktive Erholung"
+  },
+  "cross_training": {
+    "$src": "d9016e6f",
+    "value": "Alternativtraining"
+  },
+  "intervals": {
+    "$src": "9cf0ce0d",
+    "value": "Intervalle"
+  },
+  "mixed": {
+    "$src": "494a5107",
+    "value": "Gemischt"
+  },
+  "technique": {
+    "$src": "24f87806",
+    "value": "Technik"
+  },
+  "warm-up": {
+    "$src": "bfd192f7",
+    "value": "Aufwärmen"
+  }
+}

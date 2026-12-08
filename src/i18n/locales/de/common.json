@@ -1,0 +1,1301 @@
+{
+  "accessibility": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "app": {
+    "name": "Zoned",
+    "tagline": "219 Läufe, 10 Rad-, 10 Schwimm- und 17 Krafteinheiten, Pläne von 5 km bis Marathon und 10 Rechner. Kostenlos, ohne Konto.",
+    "heroTitle": "Bereite dein nächstes",
+    "heroTitleAccent": "Rennen vor"
+  },
+  "share": {
+    "title": "Aktivität teilen",
+    "weekTitle": "Woche teilen",
+    "subtitle": "Wähle ein Motiv",
+    "trigger": "Teilen",
+    "link": "Teilen",
+    "copiedShort": "Kopiert",
+    "close": "Schließen",
+    "shareOn": "Teilen über",
+    "action": {
+      "download": "Speichern",
+      "copy": "Kopieren",
+      "copyLink": "Link kopieren",
+      "share": "Teilen"
+    },
+    "transparent": {
+      "label": "Transparenter Hintergrund",
+      "hint": "Um das Motiv auf ein Foto zu legen (Insta Story usw.)",
+      "notForZoneHero": "Für diese Vorlage nicht verfügbar"
+    },
+    "privacy": "Das Bild entsteht in deinem Browser, es werden keine Daten gesendet.",
+    "template": {
+      "sessionSheet": {
+        "label": "Blatt",
+        "format": "Die Einheit als Zeilen, das Profil als Fries, 1080 × 1350"
+      },
+      "sessionSquare": {
+        "label": "Quadrat",
+        "format": "Profil, Blöcke und Zeit in Zonen, 1080 × 1080"
+      },
+      "sessionLandscape": {
+        "label": "Querformat",
+        "format": "Profil und Blöcke, breit, 1200 × 675"
+      },
+      "sessionStory": {
+        "label": "Story",
+        "format": "Das Profil groß, dann die Blöcke, 1080 × 1920"
+      },
+      "storyHero": {
+        "label": "Story",
+        "format": "Insta, 1080 × 1920"
+      },
+      "squareStats": {
+        "label": "Zahlen im Quadrat",
+        "format": "Insta Feed, 1080 × 1080"
+      },
+      "landscapeWide": {
+        "label": "Querformat",
+        "format": "Twitter, 1200 × 675"
+      },
+      "minimalTypo": {
+        "label": "Minimal",
+        "format": "Editorial, 1080 × 1080"
+      },
+      "zoneHero": {
+        "label": "Zone groß",
+        "format": "Farbige Story, 1080 × 1920"
+      },
+      "heartbeatEcg": {
+        "label": "Puls-EKG",
+        "format": "Herzkurve, 1080 × 1920"
+      },
+      "magazineCover": {
+        "label": "Magazin",
+        "format": "Titelseite, 1080 × 1920"
+      },
+      "diagonalSplit": {
+        "label": "Diagonal",
+        "format": "Geometrisch, 1080 × 1080"
+      },
+      "receiptTicket": {
+        "label": "Ticket",
+        "format": "Kassenbon / Startnummer, 1080 × 1920"
+      },
+      "qrCard": {
+        "label": "QR-Code",
+        "format": "Direkt zur Einheit scannen, 1080 × 1080"
+      },
+      "bibCard": {
+        "label": "Startnummer",
+        "format": "Im Stil einer Laufstartnummer, 1080 × 1080"
+      },
+      "spotifyWrap": {
+        "label": "Rückblick",
+        "format": "Kräftiger Verlauf & XL-Typo, 1080 × 1920"
+      },
+      "boardingPass": {
+        "label": "Bordkarte",
+        "format": "Flugticket, 1080 × 1920"
+      },
+      "postcard": {
+        "label": "Postkarte",
+        "format": "Retro mit Briefmarke, 1080 × 1920"
+      },
+      "moviePoster": {
+        "label": "Filmplakat",
+        "format": "Kino im A24-Stil, 1080 × 1920"
+      },
+      "sneakerDrop": {
+        "label": "SNKRS Drop",
+        "format": "Karte zum Sneaker-Release, 1080 × 1920"
+      },
+      "highlightBanner": {
+        "label": "Banner",
+        "format": "Sticker für den unteren Rand eines Querfotos, 1080 × 360"
+      },
+      "cornerStamp": {
+        "label": "Stempel",
+        "format": "Kleiner Ecksticker, 480 × 480"
+      },
+      "spotifyWrapSquare": {
+        "label": "Rückblick-Quadrat",
+        "format": "Version für Insta Feed, 1080 × 1080"
+      },
+      "badgeChip": {
+        "label": "Chip",
+        "format": "Neo-brutalistisches Badge, 480 × 480"
+      },
+      "holographicCard": {
+        "label": "Holo",
+        "format": "Schillernde Chromkarte, 480 × 480"
+      },
+      "waxSeal": {
+        "label": "Wachssiegel",
+        "format": "Edles geprägtes Siegel, 480 × 480"
+      },
+      "casinoChip": {
+        "label": "Jeton",
+        "format": "Pokerchip, 480 × 480"
+      },
+      "vinylDieCut": {
+        "label": "Sticker",
+        "format": "Konturgeschnittener Laptop-Sticker, 480 × 480"
+      },
+      "mapPinDrop": {
+        "label": "Pin",
+        "format": "Kartenmarkierung, 480 × 480"
+      },
+      "coffeeStamp": {
+        "label": "Treue",
+        "format": "Stempelkarte, 480 × 480"
+      },
+      "enamelPin": {
+        "label": "Pin",
+        "format": "Emaille-Pin im College-Stil, 480 × 480"
+      },
+      "polaroidSquare": {
+        "label": "Polaroid",
+        "format": "Handbeschriftetes Polaroid, 1080 × 1080"
+      },
+      "periodicElement": {
+        "label": "Element",
+        "format": "Feld im Periodensystem, 1080 × 1080"
+      },
+      "albumCover": {
+        "label": "Vinyl",
+        "format": "Duoton-Albumcover, 1080 × 1080"
+      },
+      "tradingCard": {
+        "label": "Sammelkarte",
+        "format": "Sammlerkarte im NBA-Stil, 1080 × 1080"
+      },
+      "subwayMap": {
+        "label": "U-Bahn",
+        "format": "Stilisierte U-Bahn-Linie, 1080 × 1080"
+      },
+      "cassetteTape": {
+        "label": "Kassette",
+        "format": "Retro-Audiokassette, 1080 × 1080"
+      },
+      "y2kChrome": {
+        "label": "Y2K",
+        "format": "Chrom im Frutiger-Aero-Stil, 1080 × 1080"
+      },
+      "boxingPoster": {
+        "label": "Kampf",
+        "format": "Boxkampfplakat, 1080 × 1080"
+      },
+      "paperSheet": {
+        "label": "Papier",
+        "format": "Papier, Tinte, eine Zeichnung, 1080 × 1350"
+      },
+      "zonePlate": {
+        "label": "Zonentafel",
+        "format": "Die sechs Zonen, gezeichnet, 1080 × 1080"
+      },
+      "weekSheet": {
+        "label": "Blatt",
+        "format": "Die Woche als Zeilen, der Rhythmus als Balken, 1080 × 1350"
+      },
+      "weekSquare": {
+        "label": "Quadrat",
+        "format": "Rhythmus und Sieben-Tage-Tafel, 1080 × 1080"
+      },
+      "weekLandscape": {
+        "label": "Querformat",
+        "format": "Rhythmus und Tafel, breit, 1200 × 675"
+      },
+      "weekStory": {
+        "label": "Story",
+        "format": "Der Rhythmus groß, dann die Einheiten, 1080 × 1920"
+      }
+    },
+    "previous": "Vorheriges Design",
+    "next": "Nächstes Design",
+    "toast": {
+      "shared": "Über das Gerätemenü geteilt",
+      "downloaded": "Bild gespeichert",
+      "copied": "Bild in die Zwischenablage kopiert",
+      "linkCopied": "Link in die Zwischenablage kopiert",
+      "linkCopyFailed": "Der Link wurde nicht kopiert.",
+      "textCopyFailed": "Der Text wurde nicht kopiert.",
+      "copyUnsupported": "Bilder kopieren geht nur mit HTTPS (nutze Speichern oder Teilen)",
+      "loading": "Bild wird erstellt…",
+      "error": "Das Bild konnte nicht erstellt werden."
+    },
+    "print": {
+      "duration": "Dauer",
+      "level": "Niveau",
+      "blocks": "Blöcke",
+      "effort": "Belastung",
+      "zone": "Zone",
+      "structure": "Aufbau",
+      "warmupUpper": "EINLAUFEN",
+      "mainUpper": "HAUPTTEIL",
+      "cooldownUpper": "AUSLAUFEN",
+      "side": "SEITE",
+      "total": "GESAMT",
+      "trained": "Trainiert",
+      "trainedHere": "Hier trainiert",
+      "workoutBib": "Startnummer",
+      "session": "Einheit",
+      "airlines": "AIRLINES",
+      "boardingPass": "Bordkarte",
+      "passenger": "Passagier, Einheit",
+      "origin": "Abflug",
+      "repUnit": "WDH",
+      "destination": "Ziel",
+      "flight": "Flug",
+      "gate": "Gate",
+      "class": "Klasse",
+      "seat": "Sitz",
+      "scan": "Scannen",
+      "ref": "Ref",
+      "fighter1": "Der Erholer",
+      "fighter2": "Der Marathoni",
+      "fighter3": "Das Tempo-Kid",
+      "fighter4": "Der Finisher",
+      "fighter5": "VO2-Striker",
+      "fighter6": "Sprint-Wunder",
+      "mainEvent": "HEUTE ABEND: HAUPTKAMPF",
+      "you": "DU",
+      "rounds": "RUNDEN",
+      "bell": "GONG",
+      "punch": "PUNCH",
+      "tapes": "ZONED TAPES",
+      "warmup": "Einlaufen",
+      "cooldown": "Auslaufen",
+      "loyalty": "Zoned Treuekarte",
+      "motto": "Trainieren, erholen, wiederholen",
+      "estToday": "Seit heute",
+      "ecg": "EKG-Kurve",
+      "issue": "Ausgabe",
+      "method": "Methode",
+      "blocksLower": "Blöcke",
+      "protocol": "gezieltes Protokoll",
+      "scanTo": "Scannen, um",
+      "openSession": "die Einheit zu öffnen",
+      "free": "Kostenlos, ohne Abo",
+      "scanOpen": "Scannen und Einheit öffnen",
+      "pictures": "Workout Pictures",
+      "story": "Eine {{method}}-Story",
+      "directedBy": "Regie",
+      "coaches": "Zoned Coaches",
+      "starring": "Mit",
+      "runtime": "Laufzeit",
+      "rated": "Freigabe",
+      "nowPlaying": "Jetzt im Kino",
+      "months": "JAN FEB MÄR APR MAI JUN JUL AUG SEP OKT NOV DEZ",
+      "greetings": "Grüße aus",
+      "dayNote": "Notiz des Tages",
+      "addressedTo": "An",
+      "you1": "Dich, den Läufer,",
+      "you2": "der gern weiß,",
+      "you3": "wohin er tritt",
+      "receipt": "Trainingsbeleg",
+      "block": "Block",
+      "description": "Beschreibung",
+      "min": "Min",
+      "scanUpper": "SCANNEN",
+      "drop": "Drop, jetzt erhältlich",
+      "series": "Zoned Series, Nr.",
+      "colorway": "Farbvariante",
+      "effortEn": "Belastung",
+      "levelEn": "Niveau",
+      "blocksEn": "Blöcke",
+      "release": "Release",
+      "train": "Training",
+      "yourSession": "Deine Einheit #1",
+      "totalDuration": "Gesamtdauer",
+      "zoneLower": "Zone",
+      "durationLower": "Dauer",
+      "levelLower": "Niveau",
+      "liftOff": "Abheben",
+      "descent": "Landung",
+      "transition": "Übergang",
+      "nBlocks": "{{n}} Blöcke",
+      "main": "Hauptteil",
+      "line": "LINIE",
+      "direction": "Richtung",
+      "nextTrain": "NÄCHSTE BAHN",
+      "role1": "Erholungsprofi",
+      "role2": "Ausdaueranker",
+      "role3": "Tempomacher",
+      "role4": "Schwellen-Finisher",
+      "role5": "VO2-Striker",
+      "role6": "Sprint-Wunder",
+      "team": "Team Zoned, Serie 26",
+      "featured": "Einheit im Fokus",
+      "dur": "DAUER",
+      "blocksUpper": "BLÖCKE",
+      "zoneUpper": "ZONE",
+      "coach": "Coach Zoned",
+      "authenticated": "ECHTHEIT GEPRÜFT",
+      "sealedBy": "Besiegelt von",
+      "energy": "ENERGIE",
+      "nowLoading": "Wird geladen",
+      "restLower": "Pause",
+      "blocksPlain": "Blöcke"
+    }
+  },
+  "export": {
+    "title": "Exportieren",
+    "calendar": "Kalender (ICS)",
+    "image": "Bild (PNG)",
+    "pdf": "Dokument (PDF)",
+    "json": "Daten (JSON)",
+    "garmin": "Garmin (FIT)",
+    "selectDateTime": "Datum und Uhrzeit wählen",
+    "download": "Herunterladen",
+    "dateLabel": "Datum",
+    "timeLabel": "Uhrzeit",
+    "success": {
+      "calendar": "Kalendereintrag exportiert",
+      "image": "Bild exportiert",
+      "imageShared": "Bild zum Speichern bereit",
+      "pdf": "PDF-Dokument exportiert",
+      "garmin": "Garmin-Datei exportiert"
+    },
+    "error": {
+      "calendar": "Kalenderexport fehlgeschlagen.",
+      "image": "Bildexport fehlgeschlagen.",
+      "pdf": "PDF-Export fehlgeschlagen.",
+      "garmin": "Garmin-Export fehlgeschlagen."
+    },
+    "loading": {
+      "calendar": "Kalender wird erstellt…",
+      "image": "Bild wird erstellt…",
+      "pdf": "PDF wird erstellt…",
+      "garmin": "Garmin-Datei wird erstellt…"
+    },
+    "planPdf": {
+      "freePlan": "Kostenloser Plan",
+      "start": "Start",
+      "race": "Rennen",
+      "duration": "Dauer",
+      "weeks": "Wochen",
+      "peakVolume": "Spitzenumfang",
+      "wk": "Wo",
+      "raceName": "Name des Rennens",
+      "target": "Ziel",
+      "sessionsPerWeek": "Einheiten/Woche",
+      "peakLongRun": "Längster langer Lauf",
+      "sessions": "Einheiten",
+      "key": "Schlüssel",
+      "peakWeek": "Spitzenwoche",
+      "appendixNote": "Hochgestellte Zahlen (z. B. ¹²³) verweisen auf die Einheitenübersicht am Ende dieses Dokuments ({{count}} verschiedene Einheiten).",
+      "targetPaces": "Zieltempi",
+      "raceThreshold": "Rennen / Schwelle",
+      "easyLongRun": "Locker / Langer Lauf",
+      "sessionType": "Art der Einheit",
+      "paceCol": "Pace",
+      "zonePaces": "Zonentempi (aus vVO2max)",
+      "range": "Bereich",
+      "trainingPhases": "Trainingsphasen",
+      "phasesWeeks": "Wochen",
+      "noSessions": "Keine Einheiten in dieser Woche",
+      "day": "Tag",
+      "workout": "Einheit",
+      "dur": "Dauer",
+      "summary": "Übersicht",
+      "raceDay": "RENNTAG",
+      "recovery": "Erholung",
+      "workoutReference": "EINHEITENÜBERSICHT",
+      "generatedBy": "Erstellt mit",
+      "exercises": "Übungen",
+      "warmup": "Aufwärmen",
+      "mainSet": "Hauptteil",
+      "cooldown": "Cooldown",
+      "durationCol": "Dauer",
+      "exercise": "Übung",
+      "sets": "Sätze",
+      "rest": "Pause",
+      "intensity": "Intensität"
+    },
+    "workoutPdf": {
+      "description": "Beschreibung",
+      "durationCol": "Dauer",
+      "zone": "Zone",
+      "reps": "Wdh.",
+      "rest": "Pause",
+      "none": "Keine",
+      "category": "Kategorie",
+      "difficulty": "Schwierigkeit",
+      "durationLabel": "Dauer",
+      "durationValue": "{{duration}} min",
+      "warmup": "Aufwärmen",
+      "mainSet": "Hauptteil",
+      "cooldown": "Cooldown",
+      "coachingTips": "Trainertipps",
+      "noTips": "Keine besonderen Tipps",
+      "commonMistakes": "Häufige Fehler",
+      "noMistakes": "Keine besonderen Hinweise",
+      "generatedBy": "Erstellt mit",
+      "kicker": "Trainingseinheit"
+    },
+    "raceSimPdf": {
+      "racePlanTitle": "Rennplan - {{distance}}",
+      "targetPace": "Zielpace: {{pace}}/km | Start: {{start}} | Zielankunft ca.: {{finish}} | Gesamt: {{total}}",
+      "timeline": "Zeitplan am Renntag",
+      "timeCol": "Uhrzeit",
+      "eventCol": "Programmpunkt",
+      "splitTable": "Splittabelle",
+      "dist": "Dist.",
+      "split": "Split",
+      "paceCol": "Pace",
+      "cumul": "Summe",
+      "nutrition": "Ernährung",
+      "carbsSummary": "Kohlenhydrate: {{perHour}}g/h ({{total}}g gesamt)",
+      "fluidsSummary": "Flüssigkeit: {{perHour}}ml/h ({{total}}ml gesamt)",
+      "sodiumSummary": "Natrium: {{perHour}}mg/h",
+      "gelsSummary": "Gels: {{count}} gesamt, alle ~{{frequency}} min",
+      "fuelingTimeline": "Verpflegungsplan",
+      "minCol": "Min",
+      "actionCol": "Aktion",
+      "breakfast": "Frühstück vor dem Rennen",
+      "breakfastLine": "{{time}} - {{description}}",
+      "mentalCues": "Mentale Stützen",
+      "segment": "Abschnitt",
+      "cue": "Merksatz",
+      "dayBeforeChecklist": "Checkliste für den Vortag",
+      "raceDayChecklist": "Checkliste für den Renntag",
+      "generatedBy": "Erstellt mit",
+      "filename": "race-plan-{{slug}}.pdf",
+      "kicker": "Rennplan"
+    },
+    "ics": {
+      "warmupSep": "=== AUFWÄRMEN ===",
+      "mainSetSep": "=== HAUPTTEIL ===",
+      "cooldownSep": "=== COOLDOWN ===",
+      "tipsSep": "=== TIPPS ==="
+    },
+    "planIcs": {
+      "raceDay": "Renntag",
+      "race": "Rennen",
+      "targetTime": "Zielzeit",
+      "week": "Woche",
+      "dayLabel": "Tag",
+      "durationLabel": "Dauer",
+      "keySession": "Schlüsseleinheit",
+      "warmup": "Aufwärmen",
+      "mainSet": "Hauptteil",
+      "cooldown": "Cooldown",
+      "warmupSep": "--- Aufwärmen ---",
+      "mainSetSep": "--- Hauptteil ---",
+      "cooldownSep": "--- Cooldown ---",
+      "tips": "Tipps",
+      "rest": "Pause"
+    },
+    "weekPdf": {
+      "kicker": "Trainingswoche",
+      "key": "Schlüssel",
+      "structures": "Die Einheiten",
+      "filePrefix": "woche"
+    }
+  },
+  "randomWorkout": {
+    "title": "Zufällige Einheit",
+    "description": "Keine Idee? Lass den Zufall entscheiden.",
+    "button": "Versuch dein Glück"
+  },
+  "nav": {
+    "home": "Start",
+    "library": "Bibliothek",
+    "learn": "Lernen",
+    "glossary": "Glossar",
+    "favorites": "Favoriten",
+    "about": "Über uns",
+    "contribute": "Mitmachen",
+    "settings": "Einstellungen",
+    "changelog": "Neuigkeiten",
+    "plans": "Pläne",
+    "discover": "Entdecken",
+    "training": "Training",
+    "sessions": "Einheiten",
+    "plan": "Plan",
+    "quickActions": "Schnellaktionen",
+    "methodology": "Methodik",
+    "builder": "Einheit erstellen",
+    "planMethodology": "Planleitfaden",
+    "profile": "Mein Profil",
+    "nutrition": "Ernährung",
+    "calculators": "Rechner",
+    "primary": "Hauptnavigation",
+    "today": "Heute",
+    "myPlan": "Mein Plan",
+    "understand": "Verstehen",
+    "myNumbers": "Meine Werte"
+  },
+  "topnav": {
+    "learnRead": "Lesen",
+    "learnMethod": "Die Methode",
+    "account": "Konto",
+    "libraryAll": "Alle Einheiten",
+    "libraryAllDesc": "Laufen, Radfahren, Schwimmen, Kraft",
+    "drawSession": "Einheit auslosen",
+    "drawSessionDesc": "Lass den Zufall deine Einheit wählen",
+    "weeks": "Meine Wochen",
+    "weeksDesc": "Eine 80/20-Woche oder frei zusammenstellen",
+    "collections": "Sammlungen",
+    "collectionsDesc": "Einheiten nach Themen",
+    "builder": "Einheit erstellen",
+    "builderDesc": "Eine Einheit Block für Block bauen",
+    "plansMine": "Meine Pläne",
+    "plansMineDesc": "Aktive und frühere Pläne",
+    "plansNew": "Neuer Plan",
+    "plansNewDesc": "Ein Rennen, ein Datum, deine Tage",
+    "raceSim": "Renntag-Simulator",
+    "raceSimDesc": "Splits, Ernährung und Pacing für dein Rennen",
+    "calculatorsAll": "Alle Rechner",
+    "calculatorsAllDesc": "10 Tools, sofort und lokal berechnet",
+    "calcZones": "Trainingszonen",
+    "calcVma": "vVO2max aus einer Rennzeit",
+    "calcFtp": "FTP-Radtest",
+    "calcCss": "CSS-Schwimmtest",
+    "calcEquivalence": "Distanzvergleich",
+    "methodScience": "Wissenschaftliche Methodik",
+    "methodScienceDesc": "Zonen, Polarisierung, Trainingsbelastung",
+    "methodPlans": "Planmethodik",
+    "methodPlansDesc": "So baut Zoned einen Plan",
+    "learnArticles": "Artikel",
+    "learnArticlesDesc": "Grundlagen und Training",
+    "learnNutrition": "Ernährung",
+    "learnNutritionDesc": "Trinken, Kohlenhydrate, Protein",
+    "learnGuides": "Praxisleitfäden",
+    "learnGuidesDesc": "Aufwärmen, Rennvorbereitung, Ernährung",
+    "learnGlossary": "Glossar",
+    "learnGlossaryDesc": "Über 50 Fachbegriffe",
+    "favoritesDesc": "Deine gemerkten Einheiten",
+    "profileDesc": "Dein Niveau, deine Rahmenbedingungen, deine Bestzeiten",
+    "activities": "Zusätzliche Aktivitäten",
+    "activitiesDesc": "Deine Radwege und Einheiten außerhalb des Plans",
+    "plansPrebuilt": "Fertige Pläne",
+    "plansPrebuiltDesc": "Schon geschriebene Pläne zum Übernehmen",
+    "weeksPrebuilt": "Fertige Wochen"
+  },
+  "errors": {
+    "workoutNotFound": "Einheit nicht gefunden",
+    "generic": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
+    "planSaveFailed": "Der Plan wurde nicht gespeichert.",
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "description": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
+      "backHome": "Zur Startseite",
+      "body": "Unter dieser Adresse gibt es keine Seite. Deine gespeicherten Pläne, Einheiten und Einstellungen sind unverändert."
+    },
+    "boundary": {
+      "title": "Etwas ist schiefgelaufen",
+      "description": "Ein unerwarteter Fehler ist aufgetreten. Lade die Seite neu.",
+      "reload": "Neu laden",
+      "backHome": "Zur Startseite"
+    }
+  },
+  "actions": {
+    "search": "Suchen",
+    "filter": "Filtern",
+    "clear": "Löschen",
+    "pickDate": "Datum wählen",
+    "viewDetails": "Details ansehen",
+    "backToLibrary": "Zurück zur Bibliothek",
+    "cancel": "Abbrechen",
+    "tools": "Tools",
+    "navigate": "Navigieren",
+    "more": "Weitere Optionen",
+    "close": "Schließen",
+    "menu": "Menü",
+    "scrollToTop": "Nach oben",
+    "addToFavorites": "Zu Favoriten hinzufügen",
+    "removeFromFavorites": "Aus Favoriten entfernen",
+    "viewRepo": "GitHub-Repository",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert!"
+  },
+  "units": {
+    "minutes": "min",
+    "minutesFull": "Minuten",
+    "workouts": "Einheiten",
+    "categories": "Kategorien",
+    "zones": "Zonen"
+  },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "button": "Design: {{mode}}"
+  },
+  "language": {
+    "change": "{{code}}, Sprache ändern",
+    "fr": "Français",
+    "en": "English",
+    "browser": "Dein Browser",
+    "all": "Alle Sprachen",
+    "search": "Sprache suchen",
+    "noResults": "Keine Sprache gefunden",
+    "title": "Sprache",
+    "source": "Originalsprache",
+    "complete": "Ganz Zoned",
+    "partial": "Der Rest erscheint auf Englisch",
+    "help": "Hilf beim Übersetzen von Zoned"
+  },
+  "zonePersonalization": {
+    "noVma": "Ich kenne meine vVO2max nicht"
+  },
+  "myZones": {
+    "zoneCalculator": {
+      "invalidVma": "Die vVO2max muss zwischen 8 und 30 km/h liegen"
+    }
+  },
+  "search": {
+    "placeholder": "Einheiten, Tools, Leitfäden, Seiten suchen...",
+    "shortcut": "Cmd+K",
+    "noResults": "Keine Ergebnisse",
+    "viewAll": "Alle in der Bibliothek ansehen",
+    "sections": {
+      "quickAccess": "Schnellzugriff",
+      "workouts": "Einheiten",
+      "collections": "Sammlungen",
+      "calculators": "Rechner",
+      "guides": "Leitfäden",
+      "articles": "Artikel",
+      "glossary": "Glossar",
+      "pages": "Seiten"
+    }
+  },
+  "hubLinks": {
+    "title": "Weiter geht's",
+    "label": "Verwandte Seiten"
+  },
+  "relatedContent": {
+    "title": "Passende Inhalte",
+    "articles": "Artikel",
+    "workouts": "Einheiten",
+    "glossary": "Glossar"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Passe alles an dich an",
+    "theme": {
+      "title": "Design",
+      "description": "Hell, dunkel oder wie dein System"
+    },
+    "openingAnimation": {
+      "title": "Startanimation",
+      "description": "Eine laufende Figur, während die App startet. „Wie das System“ beachtet deine Bedienungshilfen: Hast du weniger Bewegung gewählt, erscheint der Bildschirm trotzdem, die Figur steht aber still. „Immer“ spielt sie dennoch ab, das entscheidest du.",
+      "system": "Wie das System",
+      "always": "Immer",
+      "never": "Nie"
+    },
+    "colorPalette": {
+      "title": "Farbpalette",
+      "description": "Angepasst für gute Erkennbarkeit",
+      "options": {
+        "standard": "Standard",
+        "deuteranopia": "Deuteranopie (Rot-Grün)",
+        "tritanopia": "Tritanopie (Blau-Gelb)"
+      }
+    },
+    "unitSystem": {
+      "title": "Einheitensystem",
+      "description": "Metrisch oder imperial",
+      "metric": "Metrisch (km)",
+      "imperial": "Imperial (Meilen)"
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "description": "Es wird nichts erfasst",
+      "noServer": "Keine Daten gehen an einen Server",
+      "noAccount": "Kein Benutzerkonto nötig",
+      "localStorage": "Alle deine Daten bleiben in deinem Browser (localStorage)",
+      "analytics": "Keine Analyse und kein Tracking. Nichts verlässt diesen Browser."
+    },
+    "scienceMode": {
+      "title": "Wissenschaftsmodus",
+      "description": "Wissenschaftliche Erklärungen auf den Einheitenseiten zeigen",
+      "enabled": "An",
+      "disabled": "Aus"
+    },
+    "data": {
+      "title": "Deine Daten",
+      "description": "Alles liegt in diesem Browser: Profil, Favoriten, Pläne, Zonen. Das Leeren des Caches löscht es.",
+      "exportButton": "Meine Daten exportieren",
+      "importButton": "Daten wiederherstellen",
+      "exportSuccess": "Sicherung exportiert",
+      "importSuccess": "Daten wiederhergestellt. Die Seite wird neu geladen.",
+      "importError": "Wiederherstellung fehlgeschlagen. Deine Daten sind unverändert.",
+      "invalidFile": "Nichts wurde geändert, Profil und Plan sind unversehrt. Wähle eine aus Zoned exportierte .json-Datei.",
+      "invalidFileTitle": "Diese Datei ist keine Zoned-Sicherung",
+      "chooseAnotherFile": "Andere Datei wählen",
+      "reading": "Datei wird gelesen",
+      "confirmTitle": "Daten wiederherstellen?",
+      "confirmDescription": "Wähle, wie die Sicherung angewendet werden soll.",
+      "confirmButton": "Wiederherstellen",
+      "restoreModeLabel": "Art der Wiederherstellung",
+      "replaceModeTitle": "Ersetzen",
+      "replaceModeDescription": "Löscht zuerst die lokalen Zoned-Daten und stellt dann nur den Inhalt der Sicherung wieder her.",
+      "mergeModeTitle": "Zusammenführen",
+      "mergeModeDescription": "Behält lokale Zoned-Daten, die in der Sicherung fehlen, und ersetzt nur die Schlüssel aus der Datei."
+    },
+    "qrSync": {
+      "title": "Auf ein anderes Gerät",
+      "description": "Schicke Pläne, Aktivitäten und Profile auf dein Handy oder deinen Computer, ohne Netz und ohne Konto: ein animierter QR-Code, den das andere Gerät filmt. Design, Sprache und Layout bleiben je Gerät eigen.",
+      "sendButton": "Senden",
+      "receiveButton": "Empfangen",
+      "unsupported": "Dieser Browser kann keine Daten entpacken, daher ist die QR-Übertragung hier nicht möglich. Nutze den Dateiexport.",
+      "sendTitle": "An ein anderes Gerät senden",
+      "sendHint": "Öffne auf dem anderen Gerät Einstellungen, dann Empfangen, und richte seine Kamera auf diesen Code. Lass beide Bildschirme an, bis alles übertragen ist.",
+      "preparing": "Code wird vorbereitet",
+      "sendFailed": "Die Daten konnten nicht vorbereitet werden. Nichts wurde geändert.",
+      "qrLabel": "QR-Code, Bild {{current}} von {{total}}",
+      "pause": "Pause",
+      "resume": "Fortsetzen",
+      "localNote": "Nichts läuft über einen Server: Die Daten verlassen dieses Gerät nur über den Bildschirm.",
+      "done": "Fertig",
+      "receiveTitle": "Von einem anderen Gerät empfangen",
+      "receiveHint": "Öffne auf dem anderen Gerät Einstellungen, dann Senden, und richte diese Kamera auf seinen Bildschirm.",
+      "starting": "Kamera wird geöffnet",
+      "aim": "Auf den QR-Code des anderen Geräts richten",
+      "progress": "{{got}} von {{count}} Bildern",
+      "camera": "Kamerabild",
+      "denied": "Der Kamerazugriff wurde verweigert. Erlaube ihn in den Browsereinstellungen und versuch es erneut.",
+      "unavailable": "Auf diesem Gerät ist keine Kamera verfügbar. Nutze den Dateiexport.",
+      "newer": "Diese Daten stammen aus einer neueren Version von Zoned. Aktualisiere dieses Gerät und versuch es erneut.",
+      "invalid": "Die empfangenen Daten sind unlesbar oder unvollständig. Nichts wurde geändert, starte das Senden neu.",
+      "retry": "Erneut versuchen",
+      "close": "Schließen",
+      "confirmTitle": "Daten empfangen",
+      "confirmDescription": "Wähle, wie sie auf diesem Gerät angewendet werden. Design und Sprache bleiben gleich.",
+      "apply": "Anwenden",
+      "applied": "Daten empfangen. Die Seite wird neu geladen.",
+      "applyError": "Anwenden fehlgeschlagen. Deine Daten sind unverändert."
+    }
+  },
+  "tips": {
+    "title": "Schon gewusst?",
+    "learnMore": "Mehr erfahren",
+    "dismiss": "Ausblenden"
+  },
+  "simulator": {
+    "title": "Rennsimulator",
+    "ctaTitle": "Simuliere dein Rennen",
+    "ctaSubtitle": "Splits, Ernährung, Renntag"
+  },
+  "stats": {
+    "workoutsTitle": "Einheiten",
+    "workoutsSubtitle": "Garmin-FIT-Export mit einem Klick",
+    "calculatorsTitle": "10 Rechner",
+    "calculatorsSubtitle": "vVO2max, Zonen, Splits, Vergleiche...",
+    "simulatorTitle": "Rennsimulator",
+    "simulatorSubtitle": "Splits, Ernährung, Aufwärmen, Renntag"
+  },
+  "workoutDetail": {
+    "back": "Zurück",
+    "environment": {
+      "any": "Beliebig"
+    }
+  },
+  "footer": {
+    "strength": "Kraft"
+  },
+  "donate": {
+    "title": "Projekt unterstützen",
+    "description": "Zoned ist zu 100 % kostenlos und Open Source. Wenn dir die App nützt, kannst du ihre Entwicklung unterstützen.",
+    "button": "Projekt unterstützen",
+    "footerLink": "Unterstützen"
+  },
+  "storageWarning": {
+    "title": "Deine Daten bleiben auf diesem Gerät",
+    "description": "Zoned hat keinen Server. Favoriten, Pläne und Einstellungen liegen in deinem Browser.",
+    "warning": "Das Leeren des Browsercaches löscht sie. Exportiere vorher eine Sicherung.",
+    "exportButton": "Meine Daten exportieren",
+    "understand": "Verstanden"
+  },
+  "collections": {
+    "title": "Sammlungen",
+    "subtitle": "Themenwege mit Einheiten für jedes Ziel",
+    "workoutCount": "{{count}} Einheit",
+    "workoutCount_plural": "{{count}} Einheiten",
+    "viewAll": "Alle Sammlungen ansehen",
+    "backToCollections": "Zurück zu den Sammlungen",
+    "progression": "Aufbauender Weg",
+    "freeSelection": "Freie Auswahl",
+    "step": "Schritt {{number}}",
+    "featured": "Ausgewählte Sammlungen",
+    "groups": {
+      "starter": "Einstieg & Wohlbefinden",
+      "race": "Wettkampfziele",
+      "speed": "Tempo & Schlüsseleinheiten",
+      "strength": "Kraft & Vorbeugung"
+    },
+    "difficulty": {
+      "beginner": "Einsteiger",
+      "intermediate": "Fortgeschritten",
+      "advanced": "Erfahren"
+    },
+    "kicker": "{{collections}} Sammlungen, {{groups}} Themen",
+    "groupCount_one": "{{count}} Sammlung",
+    "groupCount_other": "{{count}} Sammlungen",
+    "workoutCount_one": "{{count}} Einheit",
+    "workoutCount_other": "{{count}} Einheiten",
+    "emptyTitle": "Keine Sammlung geladen",
+    "emptyDescription": "Der Katalog hat nichts geliefert. Lade die Seite neu oder öffne die Bibliothek mit ihren {{workouts}} Einheiten.",
+    "emptyAction": "Bibliothek öffnen"
+  },
+  "library": {
+    "track": "Bahn",
+    "hills": "Hügel"
+  },
+  "plans": {
+    "backToPlans": "Zurück zu den Plänen",
+    "createPlan": "Plan erstellen",
+    "choosePlanType": "Wähle die passende Art von Plan",
+    "myPlans": "Meine Pläne",
+    "createMyPlan": "Meinen Plan erstellen",
+    "assistedPlan": "Geführter Plan",
+    "assistedPlanDesc": "Beantworte ein paar Fragen und erhalte einen automatisch erstellten Plan",
+    "freePlan": "Freier Plan",
+    "freePlanDesc": "Leeren Plan anlegen und Einheiten selbst einsetzen",
+    "prebuiltPlans": "Fertige Pläne",
+    "prebuiltPlansDesc": "Wähle einen strukturierten Plan und leg sofort los",
+    "planExported": "Plan exportiert",
+    "weeks": "Wo.",
+    "weeksEn": "Wo."
+  },
+  "zones": {
+    "scaleTitle": "Intensitätsskala",
+    "profile": "Profil der Einheit: {{parts}}.",
+    "profileSegment": "{{zone}} {{minutes}} min",
+    "profileRecovery": "Erholung {{minutes}} min",
+    "physiology": "Physiologie",
+    "howItFeels": "So fühlt es sich an",
+    "benefits": "Nutzen",
+    "exampleWorkouts": "Beispieleinheiten",
+    "seeAllWorkouts": "Alle Einheiten ansehen",
+    "trainingZones": "Trainingszonen",
+    "clickZoneToLearn": "Klick auf eine Zone, um mehr zu erfahren"
+  },
+  "icsExport": {
+    "chooseTrainingDays": "Wähle deine Trainingstage",
+    "selectDays": "Wähle {{count}} Tage für deine Einheiten pro Woche.",
+    "longRunDay": "Tag des langen Laufs",
+    "select": "Auswählen...",
+    "cancel": "Abbrechen",
+    "export": "Exportieren"
+  },
+  "fitTransfer": {
+    "workoutDownloaded": "Einheit heruntergeladen!",
+    "fileDownloaded": "Die Datei {{filename}} wurde heruntergeladen.",
+    "step1": "Verbinde deine Garmin-Uhr mit dem USB-Kabel mit deinem Computer",
+    "step2OsPath": "Deine Uhr erscheint als USB-Laufwerk: {{path}}",
+    "step3": "Öffne den Ordner der Uhr und gehe zu: GARMIN → NewFiles",
+    "step4": "Kopiere die Datei {{filename}} in diesen Ordner",
+    "step5": "Wirf die Uhr sicher aus, die Einheit erscheint unter Training → Meine Trainings",
+    "compatible": "Kompatibel mit: Forerunner, Fenix, Enduro, Venu, Epix, Instinct, Vivoactive",
+    "noGarmin": "Keine Garmin-Uhr?",
+    "fitGarminOnly": "Der FIT-Export funktioniert nur mit Garmin-Uhren. Bei anderen Marken legst du die Einheit von Hand in der App deiner Uhr an.",
+    "copyInstructions": "Anleitung der Einheit kopieren",
+    "instructionsCopied": "Anleitung kopiert!",
+    "copyFailed": "Die Anleitung wurde nicht kopiert.",
+    "gotIt": "Alles klar",
+    "osPath": {
+      "windows": "Datei-Explorer → Dieser PC → GARMIN",
+      "macos": "Finder → Seitenleiste → GARMIN",
+      "linux": "Dateimanager → /media/GARMIN",
+      "other": "Dein Dateimanager → Laufwerk GARMIN"
+    },
+    "warmup": "Aufwärmen",
+    "mainSet": "Hauptteil",
+    "cooldown": "Cooldown"
+  },
+  "feedback": {
+    "enduranceRun": "Starker Ausdauerlauf!",
+    "tempoWork": "Solide Tempoarbeit!",
+    "intenseSession": "Harte Einheit geschafft!",
+    "recoverySession": "Wohlverdiente Erholung!",
+    "sessionCompleted": "Einheit abgeschlossen!",
+    "howDidItFeel": "Wie hat es sich angefühlt?",
+    "easy": "Leicht",
+    "skip": "Überspringen",
+    "save": "Speichern",
+    "rpeVeryEasy": "Sehr leicht",
+    "rpeEasy": "Leicht",
+    "rpeModerate": "Mittel",
+    "rpeHard": "Hart",
+    "rpeVeryHard": "Sehr hart",
+    "rpeMaximal": "Maximal"
+  },
+  "collectionsDetail": {
+    "collectionNotFound": "Sammlung nicht gefunden",
+    "noWorkoutsFound": "Keine Einheiten für diese Sammlung gefunden.",
+    "notFoundDescription": "Diese Adresse passt zu keinem der {{count}} Wege. Die Übersicht zeigt alle.",
+    "noWorkoutsTitle": "Keine Einheit geladen",
+    "noWorkoutsDescription": "Die {{count}} Einheiten dieses Weges konnten nicht gelesen werden. Lade die Seite neu.",
+    "kicker": "{{count}} Einheiten, {{kind}}"
+  },
+  "favorites": {
+    "title": "Meine Favoriten",
+    "savedWorkouts": "{{count}} gespeicherte Einheit",
+    "savedWorkouts_plural": "{{count}} gespeicherte Einheiten",
+    "noFavoritesYet": "Noch keine Favoriten",
+    "noFavoritesDesc": "Stöbere in der Bibliothek und tippe auf das Herz, um deine Lieblingseinheiten hier zu speichern.",
+    "subtitle": "Deine markierten Einheiten, bereit für die nächste Runde.",
+    "kicker_one": "{{count}} Favorit, {{total}} im Katalog",
+    "kicker_other": "{{count}} Favoriten, {{total}} im Katalog",
+    "emptyDescription": "Das Herz einer Einheit hält sie hier fest, ohne neu zu filtern. Die Bibliothek umfasst {{total}}.",
+    "emptyAction": "Bibliothek erkunden"
+  },
+  "comparePage": {
+    "whyComparisons": "Warum diese Vergleiche?",
+    "whyComparisonsDesc": "Zoned ist kostenlos, Open Source, braucht kein Konto und sammelt keine Daten. Wir finden, diese Unterschiede zählen, und diese Seiten helfen dir bei der Entscheidung.",
+    "featureComparison": "Funktionsvergleich",
+    "badgeFree": "Für immer gratis",
+    "badgeNoAccount": "Ohne Konto"
+  },
+  "toc": {
+    "title": "Inhaltsverzeichnis"
+  },
+  "seo": {
+    "drawTitle": "Einheit auslosen",
+    "contribute": "Mitmachen",
+    "contributeDesc": "Teile deine Lieblingseinheiten mit der Zoned-Community",
+    "quiz": "Trainingsquiz",
+    "quizDesc": "Beantworte ein paar Fragen und finde die passende Laufeinheit für deine Ziele und dein Niveau.",
+    "settings": "Einstellungen",
+    "favorites": "Meine Favoriten",
+    "planNew": "Neuer Trainingsplan",
+    "planNewDesc": "Ein Rennen, ein Datum, deine Trainingstage: Der Plan entsteht in sieben Schritten.",
+    "collectionsDesc": "Themenwege mit Einheiten für jedes Ziel. Stöbere in ausgewählten Laufsammlungen.",
+    "libraryTitle": "Trainingsbibliothek",
+    "aboutSeoTitle": "Über uns"
+  },
+  "compare": {
+    "checkedOn": "Geprüft am {{date}}",
+    "sources": "Quellen",
+    "counts": {
+      "workouts_one": "{{count}} Einheit",
+      "workouts_other": "{{count}} Einheiten",
+      "calculators_one": "{{count}} Rechner",
+      "calculators_other": "{{count}} Rechner"
+    },
+    "title": "Vergleiche",
+    "subtitle": "Zoned und die Alternativen",
+    "seoTitle": "Kostenlose {{name}}-Alternative: Zoned vs {{name}}",
+    "backToCompare": "Zurück zu den Vergleichen",
+    "criteriaCount_one": "{{count}} Kriterium",
+    "criteriaCount_other": "{{count}} Kriterien",
+    "tableHeader": {
+      "criterion": "Kriterium",
+      "zoned": "Zoned",
+      "competitor": "Mitbewerber"
+    },
+    "values": {
+      "yes": "Ja",
+      "no": "Nein",
+      "partial": "Teilweise",
+      "unknown": "Unbestätigt"
+    },
+    "advantages": {
+      "title": "Warum Zoned",
+      "free": {
+        "title": "100 % kostenlos",
+        "description": "Kein Abo, keine Testphase. Alle Funktionen, für immer."
+      },
+      "noAccount": {
+        "title": "Ohne Anmeldung",
+        "description": "Kein Formular, kein Passwort. App öffnen und loslaufen."
+      },
+      "noData": {
+        "title": "Keine persönlichen Daten",
+        "description": "Kein Konto, keine Analyse, keine Trainingsdaten werden gesendet."
+      },
+      "openSource": {
+        "title": "Open Source",
+        "description": "Quellcode auf GitHub. Prüfbar, anpassbar, vertrauenswürdig."
+      }
+    },
+    "cta": {
+      "title": "Teste Zoned kostenlos",
+      "subtitle": "Ohne Konto. Ohne Kreditkarte. Sofort.",
+      "button": "Loslegen"
+    },
+    "hub": {
+      "title": "Alternativen zu Runna, Kiprun Pacer & Campus Coach",
+      "description": "Vergleiche Zoned mit den großen Lauf-Apps. Preise, Datenschutz, Funktionen.",
+      "compareWith": "Mit {{name}} vergleichen",
+      "kicker_one": "{{count}} App verglichen",
+      "kicker_other": "{{count}} Apps verglichen",
+      "readComparison": "Vergleich lesen",
+      "noteKicker": "Unser Standpunkt"
+    }
+  },
+  "pages": {
+    "workoutDetail": {
+      "back": "Zurück",
+      "planFallback": "Plan",
+      "collectionFallback": "Sammlung",
+      "envAny": "Beliebig",
+      "exerciseCredits": "Übungsillustrationen aus free-exercise-db (Public Domain)."
+    },
+    "about": {
+      "seoDescription": "Erfahre mehr über Zoned, eine quelloffene Bibliothek für Lauftraining nach Zonen.",
+      "seoOrgDescription": "Eine quelloffene Bibliothek für Lauftraining nach Zonen."
+    },
+    "home": {
+      "seoDescription": "{{count}} wissenschaftlich fundierte Laufeinheiten, geordnet nach Trainingszonen. Kostenlose Bibliothek für jedes Niveau.",
+      "accentWords": [
+        "5 km",
+        "10 km",
+        "Halbmarathon",
+        "Marathon",
+        "Trail"
+      ]
+    },
+    "articleFaq": {
+      "q1": "Meine Uhr zeigt Zone 4, aber es fühlt sich wie Zone 2 an. Wem soll ich glauben?",
+      "a1": "Vertrau deinem Gefühl. Die Herzfrequenz kann durch Hitze, Stress, Müdigkeit, Koffein und die Position des Sensors verfälscht sein. Die goldene Regel für Zone 2: Wenn du dich mühelos normal unterhalten kannst, bist du richtig, egal was die Uhr anzeigt.",
+      "q2": "Muss ich genau in meiner Zone bleiben?",
+      "a2": "Nein, Zonen sind Richtbereiche und keine Vorgaben auf den Schlag genau. 3-5 bpm über oder unter der Grenze haben physiologisch keine große Bedeutung. Entscheidend ist, das Ziel der Einheit einzuhalten.",
+      "q3": "Wie oft pro Woche soll ich laufen?",
+      "a3": "Einsteiger (< 1 Jahr): 2-3 Läufe pro Woche. Regelmäßige Läufer: 3-5 Läufe decken die meisten Ziele von 10 km bis Marathon ab, mit harten und lockeren Tagen im Wechsel. Erfahrene: 5-7 Läufe, manchmal zwei am Tag, was Jahre schrittweisen Aufbaus voraussetzt.",
+      "q4": "Ist die 10-%-Regel Mythos oder Realität?",
+      "a4": "Die 10-%-Regel (den Wochenumfang nicht um mehr als 10 % steigern) ist eine nützliche Leitplanke, kein absolutes Naturgesetz. Sie erzwingt schrittweises Steigern, berücksichtigt aber deine Trainingsgeschichte nicht. Nutze sie als Orientierung, nicht als starre Regel.",
+      "q5": "Wann sehe ich Fortschritte?",
+      "a5": "Erste Veränderungen im Herz-Kreislauf-System zeigen sich schon nach 2-3 Wochen regelmäßigen Trainings. Messbare Fortschritte in Test oder Rennen kommen meist nach 6-12 Wochen konsequenter Arbeit. Geduld ist entscheidend: Wer alle 3 Wochen das Programm wechselt, lässt die Anpassungen nie ankommen.",
+      "q6": "Mir tut beim Laufen etwas weh. Weitermachen oder aufhören?",
+      "a6": "Unterscheide Unbehagen von Schmerz. Unbehagen (schwere Beine, leichte Steifheit, Muskelkater) ist oft normal und vergeht meist nach 10-15 Minuten. Schmerz (stechend, punktuell, zunehmend oder mit Humpeln): sofort aufhören. Im Zweifel ist eine aus Vorsicht ausgelassene Einheit immer besser als Wochen Zwangspause.",
+      "q7": "Wie beuge ich Laufverletzungen vor?",
+      "a7": "Steigere schrittweise (die meisten Verletzungen entstehen, weil Umfang oder Intensität zu schnell wachsen). Variiere die Reize (verschiedene Untergründe, Schuhe im Wechsel, verschiedene Tempi). Mach zweimal pro Woche 15-20 Minuten Krafttraining für hintere Oberschenkel, Quadrizeps, Waden und Gesäß. Achte früh auf Warnsignale.",
+      "q8": "Morgens oder abends, wann läuft man besser?",
+      "a8": "Physiologisch ist der Abend leicht im Vorteil: höhere Körpertemperatur, beweglichere Gelenke, bessere Reaktionszeit. Die beste Zeit ist aber die, zu der du wirklich läufst. Regelmäßigkeit schlägt theoretische Optimierung.",
+      "q9": "Kann ich jeden Tag laufen?",
+      "a9": "Möglich, aber mit Vorsicht: Wechsle lockere und harte Tage ab, halte mindestens 1-2 Tage pro Woche sehr leicht oder mach Alternativtraining (Rad, Schwimmen) und hör auf deinen Körper. Vielen tun 5-6 Tage pro Woche und 1-2 komplette Ruhetage gut. Ruhe gehört zum Training."
+    }
+  },
+  "pwa": {
+    "installTitle": "Zoned installieren",
+    "installDesc": "Zoned auf deinem Startbildschirm, auch offline.",
+    "install": "Installieren",
+    "dismiss": "Später",
+    "updateTitle": "Update verfügbar",
+    "updateAvailable": "Eine neue Version ist bereit. Deine laufende Arbeit bleibt erhalten.",
+    "update": "Aktualisieren",
+    "offline": "Du bist offline. Deine Daten bleiben verfügbar.",
+    "backOnline": "Wieder online."
+  },
+  "domain": {
+    "fitTransfer": {
+      "polarPath": "Favoriten → Erstellen",
+      "suuntoPath": "Training → Erstellen",
+      "corosPath": "Erstellen",
+      "applePath": "Training → Erstellen (watchOS 9+)"
+    }
+  },
+  "failure": {
+    "quota": "Der Speicher des Browsers ist voll, nichts wurde geschrieben. Deine gespeicherten Daten sind unversehrt. Schaffe Platz, indem du einen Plan, eine Woche oder eine Strecke löschst, oder exportiere in den Einstellungen eine Sicherung.",
+    "invalid": "Die Prüfung hat die Daten abgelehnt, nichts wurde geschrieben. Das Gespeicherte ist unversehrt. Lade die Seite neu und versuch es erneut.",
+    "notFound": "Dieses Element gibt es in diesem Browser nicht mehr, vielleicht wurde es in einem anderen Tab gelöscht. Sonst hat sich nichts geändert. Lade die Seite neu, um den aktuellen Stand zu sehen.",
+    "limit": "Die Höchstzahl gespeicherter Elemente ist erreicht, nichts wurde hinzugefügt. Lösche eines, um Platz zu schaffen.",
+    "timeout": "Das Erzeugen hat zu lange gedauert und wurde abgebrochen. Nichts ging verloren. Versuch es erneut und schließe bei Wiederholung speicherhungrige Tabs.",
+    "offline": "Du bist offline und diese Aktion braucht das Netz. Deine Daten bleiben verfügbar. Versuch es, sobald die Verbindung zurück ist.",
+    "denied": "Der Browser hat den Zugriff auf Zwischenablage oder Teilen-Menü verweigert. Nichts ging verloren. Erlaube ihn in der Adressleiste oder nutze stattdessen Speichern.",
+    "unsupported": "Dieser Browser unterstützt die Funktion nicht. Nichts ging verloren. Probiere ein aktuelles Chrome, Firefox oder Safari, oder nutze stattdessen Speichern.",
+    "unknown": "Etwas Unerwartetes ist passiert, nichts wurde geändert. Versuch es erneut und lade bei Wiederholung die Seite neu."
+  },
+  "alert": {
+    "error": "Fehler",
+    "success": "Erfolg",
+    "warning": "Achtung",
+    "info": "Info",
+    "loading": "Läuft"
+  },
+  "status": {
+    "loading": "Lädt"
+  },
+  "settingsPage": {
+    "kicker": "Lokales Profil, ohne Konto",
+    "display": "Anzeige",
+    "displayHint": "Sprache, Design und Einheiten. Alles bleibt in diesem Browser.",
+    "language": "Sprache der Oberfläche",
+    "languageHint": "Den Katalog gibt es auf Französisch und Englisch.",
+    "languageCoverageHint": "Der Prozentwert ist der Anteil des Zoned-Textes (Oberfläche und Inhalte, in Wörtern gezählt), der in der Sprache vorliegt. Französisch und Englisch sind immer vollständig.",
+    "languagePartial": "{{n}} übersetzt. Was fehlt, erscheint auf Englisch.",
+    "languageAreas": {
+      "interface": "Oberfläche",
+      "sessions": "Einheiten",
+      "plans": "Pläne",
+      "glossary": "Glossar",
+      "articles": "Artikel"
+    },
+    "unitsHint": "Ändert Tempo, Distanzen und Höhenmeter.",
+    "unitsMetric": "km und min/km",
+    "unitsImperial": "mi und min/mi",
+    "about": "Über",
+    "tableItem": "Angabe",
+    "tableValue": "Wert",
+    "rowVersion": "Version",
+    "rowLicence": "Lizenz des Codes",
+    "rowWorkouts": "Einheiten im Katalog",
+    "rowOffline": "Offline",
+    "offlineInstalled": "installiert",
+    "offlineTab": "Browsertab",
+    "sourceCode": "Quellcode",
+    "contribute": "Einheit vorschlagen",
+    "privacyTitle": "Was auf deinem Gerät bleibt",
+    "privacyBody": "Kein Konto, kein Server, keine Analyse, kein Tracking. Deine Daten bleiben in diesem Browser.",
+    "statStorage": "lokale Daten",
+    "statFavorites": "Favoriten",
+    "storageValue": "{{n}} kB",
+    "storageFoot": "von {{n}} MB verfügbar",
+    "wipeTitle": "Alles löschen",
+    "wipeBadge": "endgültig",
+    "wipeBody": "Löscht das Profil, Favoriten ({{favorites}}), Pläne ({{plans}}) und den Testverlauf. Exportiere vorher eine Sicherung: Ohne sie kommt nichts zurück.",
+    "wipeButton": "Meine Daten löschen",
+    "wipeConfirmTitle": "Alle deine Daten löschen?",
+    "wipeConfirmBody": "Profil, Favoriten ({{favorites}}), Pläne ({{plans}}) und Testverlauf. Das lässt sich nicht rückgängig machen.",
+    "wipeConfirmButton": "Endgültig löschen",
+    "wipeDone": "Daten gelöscht. Es gibt nichts rückgängig zu machen.",
+    "tailored": "Nach Maß",
+    "tailoredDesc": "Was Zoned in den Vordergrund stellt und was es weglässt.",
+    "practices": "Deine Disziplinen",
+    "practicesHint": "Standardmäßig wird alles gezeigt. Wähle ab, was du nicht machst: Bibliothek und Pläne werden schlanker.",
+    "modules": "Was die App zeigt",
+    "modulesHint": "Ausblenden entfernt etwas aus der Navigation, ohne es zu löschen: Links und Seiten funktionieren weiter."
+  },
+  "mobileMenu": {
+    "goTo": "Gehe zu",
+    "search": "Alles durchsuchen",
+    "tools": "Tools"
+  },
+  "hubNav": {
+    "label": "In diesem Bereich"
+  },
+  "modules": {
+    "raceSimulator": {
+      "name": "Rennsimulator"
+    },
+    "learn": {
+      "name": "Lernen"
+    },
+    "collections": {
+      "name": "Sammlungen"
+    },
+    "strength": {
+      "name": "Kraft"
+    },
+    "hidden": {
+      "title": "{{module}} ist ausgeblendet",
+      "description": "Du hast diesen Teil der App in den Einstellungen ausgeblendet. Der Link funktioniert weiter, du kannst ihn sofort zurückholen.",
+      "cta": "Wieder einblenden"
+    }
+  },
+  "datePicker": {
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "month": "Monat",
+    "year": "Jahr",
+    "today": "Heute, {{date}}",
+    "selected": "{{date}}, ausgewählt"
+  },
+  "languageText": {
+    "sixZones": "Die sechs Zonen",
+    "dominant": "dominant",
+    "timeInZones": "Zeit in Zonen",
+    "loading": "Lädt…",
+    "datePlaceholder": "TT.MM.JJJJ"
+  },
+  "calendar": {
+    "shortMonths": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ]
+  },
+  "translate": {
+    "button": "{{field}} übersetzen",
+    "fields": {
+      "default": "Diesen Text",
+      "name": "Titel",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "step": "Diesen Abschnitt",
+      "shortDefinition": "Kurzdefinition",
+      "fullDefinition": "Definition",
+      "example": "Beispiel",
+      "coachingTips": "Tipps",
+      "commonMistakes": "Häufige Fehler",
+      "tips": "Tipps",
+      "summary": "Zusammenfassung",
+      "content": "Diesen Abschnitt",
+      "text": "Diesen Abschnitt",
+      "term": "Begriff",
+      "details": "Details",
+      "whyItWorks": "Begründung",
+      "why": "Begründung",
+      "notes": "Hinweis",
+      "formCues": "Technikhinweise",
+      "action": "Diese Anweisung",
+      "activity": "Diesen Schritt",
+      "label": "Diese Beschriftung",
+      "value": "Diesen Wert",
+      "provenance": "Quelle",
+      "article": "Artikel"
+    },
+    "titles": {
+      "default": "Text",
+      "name": "Titel",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "step": "Abschnitt",
+      "shortDefinition": "Kurzdefinition",
+      "fullDefinition": "Definition",
+      "example": "Beispiel",
+      "coachingTips": "Tipps",
+      "commonMistakes": "Häufige Fehler",
+      "tips": "Tipps",
+      "summary": "Zusammenfassung",
+      "content": "Abschnitt",
+      "text": "Abschnitt",
+      "term": "Begriff",
+      "details": "Details",
+      "whyItWorks": "Warum es wirkt",
+      "why": "Warum",
+      "notes": "Hinweis",
+      "formCues": "Technikhinweise",
+      "action": "Anweisung",
+      "activity": "Schritt",
+      "label": "Beschriftung",
+      "value": "Wert",
+      "provenance": "Quelle",
+      "article": "Artikel"
+    },
+    "kicker": "Übersetzen: {{id}}, {{position}} / {{total}}",
+    "description": "Der französische Originaltext, der aktuell gezeigte Text und ein Feld für deine Übersetzung.",
+    "french": "Französisch (Original)",
+    "englishPlain": "Englisch",
+    "englishShown": "Englisch (jetzt angezeigt)",
+    "placeholder": "Deine Übersetzung",
+    "hint": "Übersetze möglichst aus dem Französischen: Das Englische ist schon eine Übersetzung.",
+    "hintList": "Ein Eintrag pro Zeile. Übersetze möglichst aus dem Französischen: Das Englische ist schon eine Übersetzung.",
+    "legal": "Es öffnet sich ein GitHub-Issue, vorausgefüllt mit Kennung, Feld und deinem Text. Du brauchst ein GitHub-Konto, kein Zoned-Konto. Dein Urheberrecht bleibt bei dir. Übersetzungen stehen unter der Lizenz des Originaltexts, CC BY 4.0 für Einheiten und Pläne. Ein CLA ist nicht nötig.",
+    "send": "Issue auf GitHub öffnen",
+    "next": "Nächster Abschnitt",
+    "thanks": "Danke, das Issue ist auf GitHub vorbereitet.",
+    "copied": "Der Issue-Text ist kopiert: Füge ihn in ein neues Issue auf GitHub ein.",
+    "after": "Eine betreuende Person prüft und übernimmt es. Dein Name bleibt am Commit, und der Prozentwert der Sprache steigt mit dem nächsten Release.",
+    "nextAfterSend": "Nächsten Abschnitt übersetzen",
+    "everything": "Alles, was noch fehlt",
+    "notice": "Ein Teil dieser Seite ist noch nicht übersetzt und erscheint auf {{language}}. Jede solche Stelle hat eine Schaltfläche zum Übersetzen.",
+    "help": "Hilf beim Übersetzen",
+    "copyFailed": "Kopieren fehlgeschlagen und der Text ist zu lang für einen Link: Übertrage deine Übersetzung von Hand in ein neues GitHub-Issue.",
+    "openBlank": "Issue auf GitHub öffnen"
+  }
+}

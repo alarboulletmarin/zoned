@@ -1,0 +1,268 @@
+{
+  "structure": {
+    "warmup": "Aufwärmen",
+    "main": "Hauptteil",
+    "cooldown": "Auslaufen",
+    "recovery": "Erholung",
+    "interSeries": "{{count}} Sätze, dazwischen ~3 min traben",
+    "loopTemplate": "Unten ist ein Durchgang dargestellt",
+    "noZone": "Keine Zone",
+    "repeatUnits": {
+      "reps": "{{count}} Wiederholungen",
+      "sets": "{{count}} Sätze",
+      "blocks": "{{count}} Blöcke"
+    },
+    "between": {
+      "reps": "Zwischen Wiederholungen",
+      "sets": "Zwischen Sätzen",
+      "blocks": "Zwischen Blöcken"
+    },
+    "chips": {
+      "seriesRecovery": "Satzpause {{value}}",
+      "blocksRecovery": "Blockpause {{value}}"
+    }
+  },
+  "zones": {
+    "Z1": "Zone 1 - Erholung",
+    "Z2": "Zone 2 - Ausdauer",
+    "Z3": "Zone 3 - Tempo",
+    "Z4": "Zone 4 - Schwelle",
+    "Z5": "Zone 5 - VO2max",
+    "Z6": "Zone 6 - Sprint"
+  },
+  "zoneShort": {
+    "Z1": "Z1",
+    "Z2": "Z2",
+    "Z3": "Z3",
+    "Z4": "Z4",
+    "Z5": "Z5",
+    "Z6": "Z6"
+  },
+  "visualization": {
+    "noData": "Keine Zonendaten verfügbar",
+    "timeline": "Einheitenverlauf",
+    "start": "Start",
+    "end": "Ende",
+    "zoneDistribution": "Zonenverteilung",
+    "backToTimeline": "Zurück zum Verlauf"
+  },
+  "details": {
+    "duration": "Dauer",
+    "difficulty": "Schwierigkeit",
+    "category": "Kategorie",
+    "environment": "Umgebung",
+    "targetSystem": "Trainingsziel"
+  },
+  "titles": {
+    "sessionTimeline": "Einheitenverlauf",
+    "workoutStructure": "Einheitenaufbau",
+    "coachingTips": "Trainingstipps",
+    "zoneDistribution": "Zonenverteilung",
+    "details": "Details",
+    "relatedWorkouts": "Ähnliche Einheiten",
+    "nutritionRecovery": "Ernährung & Erholung",
+    "scienceMode": "Warum es wirkt",
+    "continueExploring": "Weiter entdecken",
+    "trailProfile": "Trailprofil",
+    "commonMistakes": "Häufige Fehler",
+    "equipment": "Ausrüstung",
+    "suitablePhases": "Geeignete Phasen",
+    "scientificRefs": "Wissenschaftliche Quellen",
+    "muscleGroups": "Muskelgruppen"
+  },
+  "captions": {
+    "viz": "Darstellung",
+    "nutrition": "Vorher, währenddessen, danach",
+    "science": "Die Wissenschaft hinter der Einheit",
+    "mistakes": "Was du vermeiden solltest",
+    "equipment": "Vorbereitung",
+    "phases": "Periodisierung",
+    "refs": "Quellen",
+    "related": "Mehr entdecken"
+  },
+  "stats": {
+    "duration": "Dauer",
+    "distance": "Distanz",
+    "difficulty": "Niveau",
+    "target": "Ziel",
+    "environment": "Umgebung",
+    "frequency": "Häufigkeit",
+    "recovery": "Erholung",
+    "elevation": "Höhenmeter"
+  },
+  "targetSystems": {
+    "aerobic_base": "Grundlagenausdauer",
+    "aerobic_power": "Aerobe Leistungsfähigkeit",
+    "aerobic_threshold": "Aerobe Schwelle",
+    "lactate_threshold": "Laktatschwelle",
+    "lactate_tolerance": "Laktattoleranz",
+    "vo2max": "VO2max",
+    "speed": "Schnelligkeit",
+    "strength": "Kraft",
+    "neuromuscular": "Neuromuskulär",
+    "race_specific": "Wettkampfspezifisch",
+    "mixed": "Gemischt"
+  },
+  "environment": {
+    "requiresHills": "Hügel erforderlich",
+    "requiresTrack": "Laufbahn erforderlich",
+    "prefersFlat": "Flaches Gelände bevorzugt",
+    "noRequirements": "Keine besonderen Anforderungen"
+  },
+  "coaching": {
+    "tips": "Tipps",
+    "mistakes": "Häufige Fehler"
+  },
+  "actions": {
+    "shareStrava": "Auf Strava teilen",
+    "moreActions": "Weitere Aktionen",
+    "adjust": "Anpassen",
+    "edit": "Bearbeiten"
+  },
+  "strava": {
+    "copied": "Einheit kopiert, einfach auf Strava einfügen!"
+  },
+  "variations": {
+    "title": "Varianten",
+    "related": "Ähnliche Einheiten"
+  },
+  "recommendations": {
+    "phases": {
+      "before": "Vorher",
+      "during": "Währenddessen",
+      "after": "Danach"
+    },
+    "domains": {
+      "nutrition": "Ernährung",
+      "hydration": "Flüssigkeitszufuhr",
+      "recovery": "Erholung"
+    },
+    "learnMore": {
+      "nutrition": "Ausführlicher Ernährungsratgeber",
+      "recovery": "Ausführlicher Erholungsratgeber"
+    },
+    "crossDisciplineNote": "Die Empfehlungen beziehen sich auf das Laufen. Aerobe Prinzipien lassen sich auf Radfahren und Schwimmen übertragen. Sportspezifische Ergänzungen (Verpflegung auf langen Radtouren, Trinken im Schwimmbad) folgen noch."
+  },
+  "planContext": {
+    "banner": "Woche {{week}}, an den Umfang angepasst ({{volume}} %): ~{{duration}} min",
+    "fullSession": "(vollständige Version: {{duration}} min)",
+    "longRunBanner": "Woche {{week}}, Ziel für den langen Lauf: {{distance}} km (~{{duration}} min in deinem Tempo)",
+    "longRunStructure": "Der folgende Aufbau dient als Grundlage ({{duration}} min)"
+  },
+  "science": {
+    "toggle": "Aktivieren",
+    "rationale": "Warum dieses Format",
+    "zonesSolicited": "Beanspruchte Zonen",
+    "adaptations": "Erwartete Anpassungen",
+    "references": "Wissenschaftliche Quellen",
+    "referencesCount_one": "{{count}} Studie",
+    "referencesCount_other": "{{count}} Studien",
+    "viewStudy": "Studie ansehen",
+    "crossDisciplineNote": "Die folgenden wissenschaftlichen Erläuterungen beziehen sich auf das Laufen. Die Prinzipien (Zonen, Stoffwechselanpassungen) gelten mit sportspezifischen Unterschieden auch für Radfahren und Schwimmen."
+  },
+  "provenance": {
+    "adaptedFrom": "Nach einer Vorlage von"
+  },
+  "export": {
+    "blockCount_one": "{{count}} Block",
+    "blockCount_other": "{{count}} Blöcke",
+    "andMore_one": "+{{count}} weitere",
+    "andMore_other": "+{{count}} weitere"
+  },
+  "screen": {
+    "structureTitle": "Einheitenaufbau",
+    "structureKicker": "{{duration}}, {{phases}} Phasen",
+    "structureDownload": "Aufbau herunterladen",
+    "structureDownloadAll": "Gesamter Block",
+    "axisStart": "0 min, Start",
+    "axisEnd": "{{duration}}, Ende",
+    "total": "Gesamt {{duration}}",
+    "exportFormats": ".fit, .ics, .pdf, .png",
+    "notFoundTitle": "Diese Einheit ist nicht mehr im Katalog",
+    "notFoundBody": "Der Link verweist auf eine ID, die im Katalog nicht mehr vorhanden ist. Deine Favoriten, Pläne und gespeicherten Einheiten bleiben erhalten."
+  },
+  "illustration": {
+    "strengthBrief": "Unterarmstütz von der Seite, 2 px Linienbreite, Kontaktpunkte in Akzentfarbe",
+    "strengthLabel": "Der Unterarmstütz der Einheit, mit einer Linie gezeichnet, Kontaktpunkte in Akzentfarbe"
+  },
+  "page": {
+    "structureTitle": "Aufbau",
+    "distanceNeedsVma": "Distanz mit deiner vVO2max",
+    "distanceEstimate": "≈ {{km}} km",
+    "paceNeeded": "Tempo, vVO2max erforderlich",
+    "vmaPrompt": "Zeige dein Tempo für jeden Block",
+    "vmaSubmit": "Anzeigen",
+    "zonesForVma": "Tempo bei einer vVO2max von {{vma}} km/h",
+    "zonesForHr": "Herzfrequenz bei einer HFmax von {{fcMax}} bpm",
+    "zonesEdit": "Bearbeiten",
+    "zonesEditLabel": "Meine vVO2max bearbeiten",
+    "repeat": "{{count}} ×",
+    "noZone": "Keine Zone",
+    "distributionTitle": "Verteilung",
+    "distributionCaption": "Zeit pro Zone",
+    "distributionLabel": "Zeit pro Zone: {{parts}}",
+    "relatedTitle": "Ähnlicher Schwerpunkt",
+    "glossary": "Glossar",
+    "peakFor": "Z{{zone}} für {{duration}}",
+    "foldTitle": "Tipps, Zonen und Wissenschaft",
+    "readAll": "Gesamte Einheit",
+    "rankSet": "Satz {{n}}/{{total}}",
+    "rankRep": "Wiederholung {{n}}/{{total}}",
+    "viewLabel": "Aufbauansicht",
+    "viewVisual": "Grafik",
+    "viewText": "Text",
+    "repeatName": {
+      "reps_one": "{{count}} Wiederholung",
+      "reps_other": "{{count}} Wiederholungen",
+      "sets_one": "{{count}} Satz",
+      "sets_other": "{{count}} Sätze",
+      "blocks_one": "{{count}} Block",
+      "blocks_other": "{{count}} Blöcke"
+    },
+    "counterLabel": {
+      "reps_one": "Wiederholung",
+      "reps_other": "Wiederholungen",
+      "sets_one": "Satz",
+      "sets_other": "Sätze",
+      "blocks_one": "Block",
+      "blocks_other": "Blöcke",
+      "perSet": "pro Satz"
+    }
+  },
+  "addTo": {
+    "action": "Einplanen",
+    "title": "Einheit hinzufügen",
+    "subtitle": "{{name}}, {{duration}}",
+    "legend": "Wohin die Einheit hinzufügen",
+    "today": "Heute",
+    "day": "Anderer Tag dieser Woche",
+    "daySub": "Woche {{week}}",
+    "plan": "In meinen Plan",
+    "planSub": "{{name}}, Woche {{week}}",
+    "planPick": "Plan",
+    "weekPick": "Woche",
+    "weekOption": "Woche {{week}}",
+    "template": "In eine Wochenvorlage",
+    "templateSub": "Meine Wochen",
+    "templatePick": "Wochenvorlage",
+    "templateNone": "Noch keine Woche gespeichert.",
+    "templateCreate": "Woche erstellen",
+    "dayGroup": "Wochentag",
+    "freshWeek": "neue Woche",
+    "confirmToday": "Zu heute hinzufügen",
+    "confirmDay": "Am {{day}} hinzufügen",
+    "confirmPlan": "Am {{day}}, Woche {{week}} hinzufügen",
+    "confirmTemplate": "Am {{day}} in {{name}} hinzufügen",
+    "done": "Am {{day}}, {{date}} hinzugefügt",
+    "donePlan": "Zu {{name}}, {{day}} in Woche {{week}} hinzugefügt",
+    "doneTemplate": "Zu {{name}}, {{day}} hinzugefügt",
+    "openToday": "Im Cockpit ansehen",
+    "openPlan": "Im Plan ansehen",
+    "openWeek": "Woche ansehen",
+    "undo": "Rückgängig",
+    "undone": "Hinzufügen rückgängig gemacht",
+    "undoFailed": "Das Hinzufügen konnte nicht rückgängig gemacht werden.",
+    "failed": "Die Einheit konnte nicht hinzugefügt werden.",
+    "snapshot": "Einheit hinzugefügt: {{name}}"
+  }
+}

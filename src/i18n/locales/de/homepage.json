@@ -1,0 +1,244 @@
+{
+  "home": {
+    "seoTitle": "Strukturiertes Training, ohne Ballast.",
+    "findWorkout": "Finde deine Einheit",
+    "findWorkoutDesc": "5 Fragen zur passenden Einheit",
+    "raceSimulator": "Rennsimulator",
+    "raceSimulatorSplits": "Splits, Ernährung, Renntag",
+    "planYourRace": "Plane dein Rennen",
+    "random": "Zufall",
+    "surpriseMe": "Überrasch mich!",
+    "calculators": "Rechner",
+    "nineTools": "10 Tools",
+    "myZones": "Meine Zonen",
+    "hrPaceZones": "HF- und Pace-Zonen",
+    "featuredWorkouts": "Ausgewählte Einheiten",
+    "viewAll": "Alle ansehen",
+    "strengthForRunners": "Krafttraining für Läufer",
+    "strengthForRunnersDesc": "Wissenschaftlich fundierte Krafteinheiten für bessere Laufökonomie und weniger Verletzungen.",
+    "seeAll": "Alle ansehen",
+    "browseByCategory": "Nach Kategorie stöbern",
+    "masthead": {
+      "volume": "Bd.",
+      "issue": "Nr.",
+      "openSource": "Open Source",
+      "local": "100 % lokal",
+      "noAccount": "Ohne Konto"
+    },
+    "hero": {
+      "head": "Training",
+      "tail": "ohne Ballast",
+      "accent": [
+        "strukturiert",
+        "verständlich",
+        "messbar",
+        "belegt"
+      ],
+      "lead": "Wisse genau, was du morgen läufst. {{plans}} Trainingspläne von 5 km bis Marathon, {{sessions}} wissenschaftlich fundierte Einheiten (Seiler, Daniels, Billat, Coggan) und {{calculators}} Rechner. Kostenlos, ohne Konto, alles bleibt in deinem Browser.",
+      "ctaPrimary": "Meinen Plan erstellen",
+      "ctaSecondary": "Einheiten erkunden",
+      "scrollHint": "Scrollen und entdecken",
+      "title": "Was laufe ich heute?",
+      "lede": "{{plans}} Pläne von 5 km bis Marathon, {{sessions}} wissenschaftlich erklärte Einheiten, {{calculators}} Rechner. Kostenlos, ohne Konto, alles bleibt in deinem Browser.",
+      "week": "Woche {{n}}",
+      "illustrationBrief": "Zwei Läufer, durchgehende 2-px-Linie, ohne Füllung, Tinte currentColor, Bodenkontakt in Zinnoberrot",
+      "illustrationLabel": "Zwei Läufer, in einer Linie gezeichnet",
+      "fig": {
+        "kicker": "Abb. 01, polarisiertes Modell",
+        "source": "Seiler, Scand J Med Sci Sports, 2006",
+        "title": "So sieht eine gut dosierte Woche aus",
+        "body": "Zeit nach Belastungszonen verteilt. Die Regel: 80 % locker, 20 % hart, fast nichts dazwischen.",
+        "zones": {
+          "z1": "Erholung",
+          "z2": "Grundlagenausdauer",
+          "z3": "Tempo",
+          "z4": "Schwelle",
+          "z5": "VO₂max",
+          "z6": "Anaerob"
+        },
+        "lowRange": "Locker (Z1-Z2)",
+        "lowCaption": "aerober Umfang",
+        "highRange": "Über der Schwelle (Z4-Z6)",
+        "highCaption": "intensive Qualität"
+      }
+    },
+    "stats": {
+      "sessions": "Einheiten im Katalog",
+      "plansFrom": "Pläne",
+      "calculators": "Rechner",
+      "trackers": "Tracker",
+      "noAccount": "0 Konten"
+    },
+    "s01": {
+      "kicker": "Drei Einstiege",
+      "title": "Ein Werkzeug je Zweck, nicht je Typ",
+      "body": "Zoned fragt nicht, wer du bist. Du wählst, wie du an die Arbeit gehst.",
+      "e1Kicker": "Der Katalog",
+      "e2Kicker": "Längerfristig",
+      "e3Kicker": "Die Wissenschaft",
+      "e1Title": "Finde die Einheit für heute",
+      "e1Body": "Filtere nach Disziplin, Zone, Dauer, Niveau. Jede Karte nennt Schwierigkeit und TSS-Kosten.",
+      "e1Link": "Bibliothek",
+      "e2Title": "Folge einem strukturierten Plan",
+      "e2Body": "Von 5 km bis Marathon, je nach Distanz 6 bis 30 Wochen, mit steigender Belastung und Tapering.",
+      "e2Link": "Pläne",
+      "e3Title": "Versteh die Wissenschaft",
+      "e3Body": "Jede Einheit nennt ihre Methode, ihre Zielzone und ihre veröffentlichte Quelle.",
+      "e3Link": "Methoden"
+    },
+    "s02": {
+      "kicker": "Zufällig aus dem Katalog",
+      "title": "Ein Lauf, eine Radfahrt, ein Schwimmen",
+      "body": "Bei jedem Besuch drei zufällige Einheiten, eine je Sportart. Lade die Seite neu für andere.",
+      "sport": {
+        "running": "Laufen",
+        "cycling": "Radfahren",
+        "swimming": "Schwimmen"
+      }
+    },
+    "s04": {
+      "kicker": "Die Methoden",
+      "title": "Forschende & Referenzmethoden",
+      "body": "Jede Zone und jede Einheit stützt sich auf veröffentlichte Arbeiten. Hier sind die Quellen.",
+      "viewPublication": "Publikation ansehen",
+      "researchers": {
+        "seiler": {
+          "contribution": "Polarisiertes Trainingsmodell (80/20).",
+          "citation": "„Quantifying training intensity distribution in elite endurance athletes“, Scand J Med Sci Sports, 2006."
+        },
+        "billat": {
+          "contribution": "Französische Forscherin. vVO₂max und das 30/30-Protokoll.",
+          "citation": "„Interval training at VO₂max: effects on aerobic performance“, Med Sci Sports Exerc, 1999."
+        },
+        "daniels": {
+          "contribution": "VDOT-System und Trainingszonen (1933-2025).",
+          "citation": "Daniels' Running Formula (Human Kinetics, 3rd ed., 2014)."
+        },
+        "lydiard": {
+          "contribution": "Periodisierung und Aufbau der aeroben Basis.",
+          "citation": "Neuseeländischer Pionier des Grundlagenaufbaus, 1950er und 60er Jahre."
+        },
+        "noakes": {
+          "contribution": "Theorie des zentralen Regulators und empfundene Anstrengung.",
+          "citation": "Lore of Running (Oxford University Press, 4th ed., 2003)."
+        },
+        "cologne": {
+          "contribution": "Ursprung des Konzepts der Laktatschwelle, Kölner Schule.",
+          "citation": "Grundlegende Arbeiten zum Laktatstoffwechsel, 1970er Jahre."
+        },
+        "faude": {
+          "contribution": "Maßgebliche Übersicht über die Laktatschwellenkonzepte.",
+          "citation": "„Lactate Threshold Concepts: How Valid Are They?“, Sports Med, 2009."
+        },
+        "sanMillan": {
+          "contribution": "Zone-2-Training und Stoffwechselgesundheit.",
+          "citation": "Forschung zu Mitochondrienfunktion und metabolischer Flexibilität bei Ausdauersportlern."
+        }
+      }
+    },
+    "s05": {
+      "kicker": "Pläne, 5 km → Marathon",
+      "title": "Ein Verlauf je Distanz",
+      "body": "{{count}} Pläne, {{min}} bis {{max}} Wochen. Steigende Belastung, Erholung alle 21 Tage, Tapering.",
+      "quick": "Ein aktiver Plan mit 2 Klicks, als PDF oder Kalender exportierbar.",
+      "weeks": "Wochen",
+      "sessionsPerWeek": "Einheiten / Woche",
+      "choose": "wählen",
+      "legend": "Phasen des Makrozyklus",
+      "phases": {
+        "base": "Aerobe Basis",
+        "build": "Aufbau",
+        "peak": "Spezifisch",
+        "taper": "Tapering"
+      },
+      "fig": "Abb. 03, Übliche Phasen des Makrozyklus: Basis, Aufbau, spezifisch, Tapering",
+      "distance": {
+        "5K": "5 km",
+        "10K": "10 km",
+        "semi": "Halb",
+        "marathon": "Marathon",
+        "trail": "Trail"
+      }
+    },
+    "s06": {
+      "kicker": "Rechner",
+      "title": "Meine Bereiche messen",
+      "link": "Rechner",
+      "body": "Alles wird in deinem Browser berechnet. Die Formeln sind dokumentiert.",
+      "tools": {
+        "zones": "Berechne deine HF- und Pace-Zonen aus vVO2max oder HFmax.",
+        "treadmill": "Rechne Tempo und Steigung in eine gleichwertige Pace im Freien um.",
+        "splits": "Plane deine Splits für deine Zielzeit.",
+        "vma": "Deine vVO2max und deine Zeiten über alle Distanzen, aus einem Ergebnis.",
+        "raceSimulator": {
+          "title": "Renntag-Simulator",
+          "desc": "Kompletter Plan für den Renntag: Zeitplan, Tempo, Ernährung, mentale Stützen."
+        },
+        "allures": "Rechne zwischen min/km, km/h und Meile um und sieh die Zeit von 5 km bis Marathon."
+      }
+    },
+    "s07": {
+      "kicker": "Einheit der Woche",
+      "open": "Einheit starten",
+      "target": "Angestrebte Anpassung",
+      "metrics": "Kennzahlen",
+      "dur": "Dauer",
+      "zone": "Zone",
+      "lvl": "Niveau"
+    },
+    "s09": {
+      "kicker": "Häufige Fragen",
+      "title": "Vier Fragen vor dem Start",
+      "more": "{{count}} weitere Artikel in der Lernbibliothek.",
+      "moreLink": "Alle lesen →",
+      "q": {
+        "hrm": {
+          "q": "Brauche ich einen Brustgurt?",
+          "a": "Nein. Die Zonen lassen sich über Pace oder Leistung kalibrieren. Ein Brustgurt hilft vor allem, Z1-Z2 zu überprüfen."
+        },
+        "free": {
+          "q": "Ist Zoned kostenlos?",
+          "a": "Ja. Keine Bezahlstufe, keine Werbung. Der Code steht unter MIT-Lizenz, Einheiten und Pläne unter CC BY 4.0."
+        },
+        "data": {
+          "q": "Wo werden meine Daten gespeichert?",
+          "a": "Alles bleibt im lokalen Speicher deines Browsers. Exportiere in den Einstellungen eine .json-Datei zum Sichern oder Umziehen."
+        },
+        "ai": {
+          "q": "Kann ich meinen Plan mit ChatGPT, Claude oder Gemini erstellen?",
+          "a": "Ja. Der Assistent schreibt einen Importlink, zum Beispiel https://zoned.run/plan/import#distance=10K&date=2027-05-30&days=3&time=1:10:00, und Zoned baut den Plan mit seinem eigenen Generator. Du siehst eine Vorschau, gespeichert wird erst, wenn du ihn hinzufügst. Ohne Konto, ohne API-Schlüssel.",
+          "link": "Anleitung für KI-Assistenten"
+        }
+      }
+    },
+    "tip": "Tipp des Tages",
+    "footer": {
+      "groups": {
+        "product": "Produkt",
+        "science": "Wissenschaft",
+        "project": "Projekt",
+        "tools": "Tools"
+      },
+      "product": {
+        "library": "Bibliothek",
+        "plans": "Pläne",
+        "calculators": "Rechner"
+      },
+      "science": {
+        "methodology": "Methoden",
+        "glossary": "Glossar",
+        "guides": "Leitfäden"
+      },
+      "project": {
+        "about": "Über uns",
+        "agents": "API und KI-Assistenten",
+        "github": "GitHub",
+        "changelog": "Änderungsprotokoll"
+      },
+      "license": "© {{year}} Zoned",
+      "licenses": "Rechtliches und Danksagungen",
+      "sitemap": "Seitenübersicht",
+      "version": "v.{{version}}"
+    }
+  }
+}

@@ -156,6 +156,9 @@
     "nativeReview": {
       "title": "{{language}}, review to do",
       "hint": "No native speaker has done this review yet.",
+      "de": {
+        "terms": "Check the use of Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max and vVO2max in running terminology."
+      },
       "it": {
         "terms": "Consistent use of VAM and VO2max.",
         "address": "The form of address (tu or voi): the texts mix both.",

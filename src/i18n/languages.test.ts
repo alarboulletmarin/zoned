@@ -1,26 +1,27 @@
 import { expect, test } from "bun:test";
 import { LANGUAGES, fallbackChain, isSupported, localePath, parseLanguage, prerenderPrefix, languageUrl } from "./languages";
 
-export const registry = { ...LANGUAGES, it: { ...LANGUAGES.en, label: "Italiano", suffix: "It" } };
-
 test("registry parses primary subtags and clamps unsupported codes", () => {
   expect(parseLanguage("en-GB")).toBe("en");
-  expect(parseLanguage("de")).toBe("fr");
+  expect(parseLanguage("ja")).toBe("fr");
   expect(parseLanguage(null)).toBe("fr");
-  expect(parseLanguage("it-IT", registry)).toBe("it");
-  expect(isSupported("de")).toBe(false);
-  expect(isSupported("en")).toBe(true);
+  expect(parseLanguage("de-DE")).toBe("de");
+  expect(isSupported("ja")).toBe(false);
+  expect(isSupported("de")).toBe(true);
 });
-test("fallback order includes a third language without registering it globally", () => {
+test("optional languages fall back to English, then French", () => {
   expect(fallbackChain("fr")).toEqual(["fr", "en"]);
   expect(fallbackChain("en")).toEqual(["en", "fr"]);
-  expect(fallbackChain("it")).toEqual(["it", "en", "fr"]);
+  expect(fallbackChain("de")).toEqual(["de", "en", "fr"]);
 });
 test("paths and prerender prefixes", () => {
   expect(localePath("/x", "fr")).toBe("/x");
   expect(localePath("/x", "en")).toBe("/x?lang=en");
   expect(prerenderPrefix("fr")).toBe("");
   expect(prerenderPrefix("it")).toBe("_it");
+  expect(prerenderPrefix("de")).toBe("_de");
+  expect(LANGUAGES.de.dateLocale).toBe("de-DE");
+  expect(LANGUAGES.de.decimalComma).toBe(true);
 });
 test("language switches only rewrite URLs already carrying lang", () => {
   expect(languageUrl("/x?foo=1&lang=en#part", "fr")).toBe("/x?foo=1#part");

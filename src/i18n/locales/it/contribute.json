@@ -156,6 +156,9 @@
     "nativeReview": {
       "title": "{{language}}, revisione da fare",
       "hint": "Nessuna persona madrelingua ha ancora fatto questa revisione.",
+      "de": {
+        "terms": "Verificare l’uso di Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max e vVO2max nella terminologia della corsa."
+      },
       "it": {
         "terms": "Coerenza nell'uso di VAM e VO2max.",
         "address": "La forma con cui ci si rivolge a chi legge (tu o voi): i testi le mescolano.",

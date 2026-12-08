@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES } from "../src/i18n/languages";
 import { unlocalizedContentLinks } from "./prerender-links";
 
 describe("prerender public content language guard", () => {
-  for (const lang of ["en", "it"]) {
+  for (const lang of LANGUAGE_CODES.filter((code) => code !== DEFAULT_LANGUAGE)) {
     test(`rejects missing and incorrect language parameters (${lang})`, () => {
       for (const path of ["/workout/TMP-013", "/glossary/vma", "/learn/zones", "/collections/objectif-marathon"]) {
         expect(unlocalizedContentLinks(`<a href="${path}">Link</a>`, lang)).toEqual([path]);

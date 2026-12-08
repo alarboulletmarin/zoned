@@ -1,0 +1,133 @@
+{
+  "title": "Krafttraining",
+  "subtitle": "Krafteinheiten für Läufer",
+  "description": "Wissenschaftlich fundierte Krafteinheiten, die deine Laufleistung verbessern und Verletzungen vorbeugen.",
+  "activityToggle": {
+    "all": "Alle",
+    "running": "Laufen",
+    "strength": "Krafttraining"
+  },
+  "categories": {
+    "runner_full_body": "Ganzkörper für Läufer",
+    "runner_lower": "Beine",
+    "runner_core": "Rumpf",
+    "runner_upper": "Oberkörper",
+    "plyometrics": "Plyometrie",
+    "mobility": "Mobilität",
+    "prehab": "Verletzungsprävention"
+  },
+  "intensity": {
+    "mobility": "Mobilität",
+    "endurance": "Kraftausdauer",
+    "hypertrophy": "Hypertrophie",
+    "strength": "Kraft",
+    "power": "Schnellkraft"
+  },
+  "intensityDescription": {
+    "mobility": "RPE 2-3, sanfte Bewegungen, Vorbereitung der Gelenke",
+    "endurance": "RPE 4-5, lange Sätze, geringe Last (12-15 Wiederholungen)",
+    "hypertrophy": "RPE 6-7, moderater Umfang, mittlere Last (8-12 Wiederholungen)",
+    "strength": "RPE 8-9, kurze Sätze, hohe Last (3-6 Wiederholungen)",
+    "power": "RPE 7-8, explosive Bewegungen (4-6 Wiederholungen)"
+  },
+  "muscles": {
+    "quadriceps": "Quadrizeps",
+    "hamstrings": "Hintere Oberschenkel",
+    "glutes": "Gesäß",
+    "calves": "Waden",
+    "hip_flexors": "Hüftbeuger",
+    "adductors": "Adduktoren",
+    "core_anterior": "Bauchmuskeln",
+    "core_lateral": "Seitliche Bauchmuskeln",
+    "core_posterior": "Unterer Rücken",
+    "upper_back": "Oberer Rücken",
+    "shoulders": "Schultern",
+    "chest": "Brust"
+  },
+  "equipment": {
+    "none": "Ohne Geräte",
+    "resistance_band": "Widerstandsband",
+    "dumbbells": "Kurzhanteln",
+    "kettlebell": "Kettlebell",
+    "barbell": "Langhantel",
+    "pull_up_bar": "Klimmzugstange",
+    "box": "Box / Bank",
+    "foam_roller": "Faszienrolle",
+    "medicine_ball": "Medizinball"
+  },
+  "detail": {
+    "exercises": "Übungen",
+    "sets": "Sätze",
+    "reps": "Wiederholungen",
+    "rest": "Pause",
+    "formCues": "Technikhinweise",
+    "targetMuscles": "Zielmuskeln",
+    "primaryMuscles": "Hauptmuskeln",
+    "secondaryMuscles": "Unterstützende Muskeln",
+    "equipmentNeeded": "Benötigte Geräte",
+    "noEquipment": "Keine Geräte nötig",
+    "suitablePhases": "Geeignete Trainingsphasen",
+    "warmup": "Aufwärmen",
+    "mainSet": "Hauptteil",
+    "cooldown": "Abwärmen",
+    "superset": "Supersatz",
+    "perSide": "pro Seite",
+    "hold": "halten",
+    "rpe": "RPE",
+    "intensity": "Intensität",
+    "sessionTimeline": "Einheitenaufbau",
+    "muscleDistribution": "Muskelverteilung",
+    "exerciseDetail": "Übungsdetails",
+    "totalSets": "Sätze insgesamt",
+    "totalExercises": "Übungen",
+    "estimatedDuration": "~{{minutes}} min",
+    "recovery": "Erholung",
+    "weeklyMax": "Max. {{count}}-mal / Woche",
+    "minRecovery": "Mind. {{days}} Tage Erholung",
+    "references": "Wissenschaftliche Quellen",
+    "viewStudy": "Studie ansehen",
+    "loadingExercises": "Übungen werden geladen...",
+    "muscleMap": "Muskelübersicht",
+    "front": "Vorne",
+    "back": "Hinten",
+    "lowIntensity": "Niedrig",
+    "mediumIntensity": "Mittel",
+    "highIntensity": "Hoch",
+    "secondary": "unterstützend",
+    "imageUnavailable": "Abbildung nicht verfügbar",
+    "positionStart": "Ausgangsposition",
+    "positionEnd": "Endposition",
+    "zoomImages": "Bilder von {{name}} vergrößern"
+  },
+  "trainingPhases": {
+    "base": "Grundlagenaufbau",
+    "build": "Aufbau",
+    "peak": "Höchstform",
+    "taper": "Tapering",
+    "recovery": "Erholung"
+  },
+  "plan": {
+    "includeStrength": "Krafttraining einplanen",
+    "includeStrengthDescription": "Füge Krafteinheiten hinzu, die zu jeder Phase deines Plans passen",
+    "strengthFrequency": "Krafteinheiten pro Woche",
+    "strengthFrequencyDescription": "Anzahl der Krafteinheiten pro Woche",
+    "perWeek": "{{count}}-mal / Woche",
+    "suggested": "Vorgeschlagen",
+    "suggestedTooltip": "Vom Generator vorgeschlagene Einheit. Zum Übernehmen oder Entfernen anklicken."
+  },
+  "science": {
+    "title": "Warum Krafttraining für Läufer?",
+    "economy": "Verbessert die Laufökonomie um 2-8 % (Denadai 2017)",
+    "injury": "Senkt das Verletzungsrisiko um ~50 % (Lauersen 2014)",
+    "performance": "Schweres Krafttraining ist für Läufer wirksamer als Kraftausdauertraining (Beattie 2017)",
+    "periodization": "Die Abfolge Kraft → Schnellkraft → Erhalt optimiert die Fortschritte (Rønnestad 2014)"
+  },
+  "collections": {
+    "strengthForRunners": "Kraft für Läufer",
+    "strengthForRunnersDesc": "Progressives Kraftprogramm speziell für das Laufen",
+    "coreStability": "Rumpfstabilität",
+    "coreStabilityDesc": "Rumpfstabilität und -kontrolle für eine bessere Laufhaltung",
+    "injuryPrevention": "Verletzungsprävention",
+    "injuryPreventionDesc": "Gezielte Kräftigung empfindlicher Bereiche: Knie, Sprunggelenke, Hüften"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "page": {
+    "title": "Zusätzliche Aktivitäten",
+    "description": "Was du zusätzlich zu deinem Plan machst: Radpendeln, Alltagswege und Einheiten außerhalb des Plans.",
+    "kicker_one": "{{count}} Aktivität erfasst",
+    "kicker_other": "{{count}} Aktivitäten erfasst",
+    "lede": "Radpendeln, Alltagswege und Einheiten, von denen dein Plan nichts weiß. Erfasse sie hier, damit dein Trainingsumfang vollständig ist.",
+    "add": "Aktivität erfassen",
+    "added": "Aktivität hinzugefügt",
+    "edit": "Aktivität bearbeiten",
+    "back": "Zurück",
+    "allTime": "Gesamter Zeitraum",
+    "softLimitTitle": "Das Protokoll wird lang",
+    "softLimit": "Du näherst dich {{limit}} Aktivitäten. Es geht nichts verloren, aber die Liste wird unübersichtlich. Erstelle am besten eine Sicherung in den Einstellungen."
+  },
+  "empty": {
+    "title": "Noch keine Zusatzaktivität",
+    "description": "Wenn du zur Arbeit radelst, eine Besorgung mit dem Rad erledigst oder außerhalb deines Plans trainierst, erfasse es hier. Die Dauer reicht aus."
+  },
+  "discipline": {
+    "cycling": "Radfahren",
+    "running": "Laufen",
+    "swimming": "Schwimmen",
+    "other": "Sonstiges"
+  },
+  "purpose": {
+    "commute": "Arbeitsweg",
+    "commuteCycling": "Radpendeln",
+    "transport": "Alltagsweg",
+    "training": "Training"
+  },
+  "purposeHint": {
+    "commute": "Der Weg zur Arbeit, der jede Woche wiederkehrt",
+    "commuteCycling": "Die Fahrt zur Arbeit, die jede Woche wiederkehrt",
+    "transport": "Alle anderen Wege: Besorgungen, zum Bahnhof",
+    "training": "Eine richtige Trainingseinheit außerhalb deines Plans"
+  },
+  "form": {
+    "title": "Aktivität erfassen",
+    "editTitle": "Aktivität bearbeiten",
+    "sub": "Nur die Dauer ist Pflicht. Alles Weitere verfeinert die Angaben und ist freiwillig.",
+    "date": "Datum",
+    "discipline": "Sportart",
+    "purpose": "Zweck",
+    "duration": "Dauer (h:min)",
+    "durationPlaceholder": "0:00",
+    "more": "Details ergänzen",
+    "moreNote": "Notiz ergänzen",
+    "distanceKm": "Distanz (km)",
+    "distanceMeters": "Distanz (m)",
+    "elevation": "Höhenmeter + (m)",
+    "watts": "Durchschnittliche Watt",
+    "rpe": "Empfundene Anstrengung",
+    "note": "Notiz",
+    "notePlaceholder": "Gegenwind, schwere Tasche ...",
+    "save": "Speichern",
+    "delete": "Löschen"
+  },
+  "summary": {
+    "time": "Zeit",
+    "load": "Belastung",
+    "loadUnit": "Dauer x Anstrengung",
+    "elevation": "Höhenmeter +",
+    "share": "Anteil am Umfang",
+    "shareFoot": "Anteil an der Gesamtzeit",
+    "activities_one": "{{count}} Aktivität",
+    "activities_other": "{{count}} Aktivitäten",
+    "split": "Davon {{travel}} für Wege und {{training}} für Training."
+  },
+  "review": {
+    "kicker": "Wochenrückblick",
+    "kickerWeek": "Rückblick auf Woche {{n}}",
+    "headDone": "Einheiten absolviert",
+    "headPlanned": "Einheiten geplant",
+    "headExtra": "zusätzlich zum Plan",
+    "noPlan": "Diese Woche gibt es keinen Plan. Was du gemacht hast, zählt trotzdem.",
+    "nothingClosed": "Noch ist nichts abgeschlossen. Schließe deine Einheiten ab, damit der Rückblick aussagekräftig wird.",
+    "barDone": "{{time}} aus dem Plan",
+    "barExtra": "{{time}} zusätzlich",
+    "barPlanned": "{{time}} geplant",
+    "legendDone": "aus dem Plan",
+    "legendExtra": "zusätzlich",
+    "legendPlanned": "geplant",
+    "total": "gesamt",
+    "keySessions": "Schlüsseleinheiten",
+    "km": "km",
+    "kmRun": "Laufkilometer",
+    "sport": "Sport",
+    "colTime": "Zeit",
+    "colDistance": "Distanz",
+    "colElevation": "Höhenmeter +",
+    "ofWhichExtra": "davon {{time}} zusätzlich",
+    "skipped": "ausgelassen",
+    "avgRpe": "RPE",
+    "pending_one": "Eine Einheit ist noch offen.",
+    "pending_other": "{{count}} Einheiten sind noch offen."
+  },
+  "cockpit": {
+    "add": "Ich habe noch etwas gemacht",
+    "journal": "Mein Protokoll",
+    "reviewLink": "Protokoll öffnen",
+    "dayExtra": "{{minutes}} zusätzlich zum Plan"
+  },
+  "toast": {
+    "saveFailed": "Die Aktivität konnte nicht gespeichert werden"
+  },
+  "plan": {
+    "title": "Zusätzliche Aktivitäten",
+    "note": "Was du im Zeitraum dieses Plans zusätzlich gemacht hast. Die Zeit zählt zum Umfang, Kilometer bleiben der jeweiligen Sportart zugeordnet.",
+    "empty": "Keine zusätzliche Aktivität im Zeitraum dieses Plans."
+  }
+}

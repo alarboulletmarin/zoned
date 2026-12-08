@@ -156,6 +156,9 @@
     "nativeReview": {
       "title": "{{language}}, relecture à faire",
       "hint": "Aucune personne de langue maternelle n'a encore fait cette relecture.",
+      "de": {
+        "terms": "Vérifier l’usage de Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max et vVO2max dans le vocabulaire de la course à pied."
+      },
       "it": {
         "terms": "Cohérence des termes VAM et VO2max.",
         "address": "Tutoiement ou vouvoiement (tu ou voi) : les textes mélangent les deux.",

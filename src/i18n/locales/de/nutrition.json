@@ -1,0 +1,681 @@
+{
+  "hub": {
+    "pageTitle": "Ernährung beim Laufen",
+    "title": "Iss so, wie du läufst",
+    "subtitle": "Das Wesentliche ohne Fachjargon: im Alltag, vor einem Wettkampf, während der Belastung und danach.",
+    "eyebrow": "Ernährungsübersicht",
+    "seoDescription": "Ernährungswissen für Laufeinsteiger und Erfahrene: Essen im Alltag und in der Wettkampfwoche, Kaffee, Flüssigkeit, wirksame Nahrungsergänzung und überholte Mythen.",
+    "cta": {
+      "calculator": "Verpflegungsrechner",
+      "calculatorSub": "Wie viele Kohlenhydrate, Gels und wie viel Wasser du für deinen Wettkampf brauchst"
+    },
+    "toc": {
+      "heading": "Auf dieser Seite"
+    },
+    "breadcrumbs": {
+      "home": "Startseite"
+    },
+    "themes": {
+      "daily": {
+        "title": "Ernährung im Alltag",
+        "tagline": "Was du jeden Tag essen solltest"
+      },
+      "carbs": {
+        "title": "Kohlenhydrate im Wettkampf",
+        "tagline": "Die 1:0,8-Regel, einfach erklärt"
+      },
+      "protein": {
+        "title": "Protein",
+        "tagline": "Wie viel, wann und in welcher Form"
+      },
+      "caffeine": {
+        "title": "Kaffee",
+        "tagline": "Wann du ihn vor einem Wettkampf trinken solltest"
+      },
+      "hydration": {
+        "title": "Trinken",
+        "tagline": "Wie viel, wann und was genau"
+      },
+      "raceWeek": {
+        "title": "Wettkampfwoche",
+        "tagline": "Was in den letzten 7 Tagen wichtig ist"
+      },
+      "before": {
+        "title": "Vor der Belastung",
+        "tagline": "Energie vor dem Start"
+      },
+      "during": {
+        "title": "Während der Belastung",
+        "tagline": "Beim Laufen essen, ohne Magenprobleme"
+      },
+      "recovery": {
+        "title": "Nach der Belastung",
+        "tagline": "Gut erholen in 3 Schritten"
+      },
+      "supplements": {
+        "title": "Nahrungsergänzung",
+        "tagline": "Was wirklich wirkt"
+      },
+      "cramps": {
+        "title": "Krämpfe",
+        "tagline": "Die wahre Ursache (es ist nicht Wassermangel)"
+      },
+      "heat": {
+        "title": "Hitze",
+        "tagline": "Anpassen und im Sommer besser laufen"
+      },
+      "women": {
+        "title": "Frauen",
+        "tagline": "Was für Läuferinnen anders ist"
+      },
+      "myths": {
+        "title": "10 Irrtümer",
+        "tagline": "Was die Wissenschaft widerlegt hat"
+      }
+    },
+    "daily": {
+      "title": "Ernährung im Alltag",
+      "lede": "Gut essen fürs Laufen heißt, die Grundlagen richtig umzusetzen: genug Nudeln, Reis und Brot für Energie, Fleisch/Fisch/Eier/Hülsenfrüchte für die Muskelreparatur und Wasser über den ganzen Tag. Keine Zauberei. Einfach konsequent bleiben.",
+      "chips": {
+        "carbs": {
+          "label": "Kohlenhydrate",
+          "value": "5-7 g/kg",
+          "helper": "Dein Gewicht × 5 bis 7. Beispiel: 70 kg → 350-490 g/Tag aus Nudeln, Reis und Brot"
+        },
+        "protein": {
+          "label": "Protein",
+          "value": "1,8 g/kg",
+          "helper": "Beispiel: 70 kg → 126 g/Tag. Eine Portion Fleisch/Fisch = 25-30 g"
+        },
+        "fat": {
+          "label": "Fett",
+          "value": "1 g/kg",
+          "helper": "Vor allem Olivenöl, Avocado, Nüsse und fettreicher Fisch"
+        },
+        "water": {
+          "label": "Wasser",
+          "value": "30-35 ml/kg",
+          "helper": "Beispiel: 70 kg → 2 bis 2,5 L/Tag. Dazu 500 ml pro Laufstunde"
+        }
+      }
+    },
+    "carbs": {
+      "title": "Das Verhältnis 1:0,8, die neue Kohlenhydratregel",
+      "lede": "Bei langen Belastungen nimmt dein Körper zwei Zuckerarten zusammen besser auf als eine allein. So schaffen Profis bis zu 120 g Zucker pro Stunde ohne Magenprobleme. Die richtige Mischung: etwas mehr Glukose als Fruktose im Verhältnis 1 zu 0,8. Maurten, Precision Fuel und SiS Beta Fuel nutzen dieses Prinzip.",
+      "ratios": {
+        "recommended": "Ideal",
+        "glucose": {
+          "label": "Nur Glukose",
+          "capacity": "Maximal 60 g/h, die Grenze ist schnell erreicht"
+        },
+        "classic": {
+          "label": "Mischung 2:1",
+          "capacity": "90 g/h, der frühere Richtwert"
+        },
+        "modern": {
+          "label": "Mischung 1:0,8",
+          "capacity": "120 g/h, oberer Bereich für Profis"
+        },
+        "footnote": "Rezept zum Selbermachen: 50 g Maltodextrin + 40 g Fruktose + eine Prise Salz in 500 ml Wasser. Das Salz ist wichtig: Es hilft deinem Körper, Zucker schneller aufzunehmen."
+      }
+    },
+    "protein": {
+      "title": "Protein: 1,8 g/kg in 4 Portionen",
+      "lede": "Die alten Empfehlungen (1,2 bis 1,6 g/kg) sind überholt. Läufer brauchen mehr Protein als früher angenommen: etwa 1,8 g pro Kilogramm Körpergewicht. Noch wichtiger: Verteile es über 4 Mahlzeiten am Tag statt auf 1 oder 2 große. So regenerieren deine Muskeln besser.",
+      "targets": {
+        "headers": {
+          "profile": "Laufprofil",
+          "volume": "Stunden pro Woche",
+          "target": "Tagesziel"
+        },
+        "amateur": {
+          "profile": "Freizeitsport",
+          "hours": "3-5 h/Woche",
+          "target": "1,4-1,6 g/kg",
+          "helper": "Lockere Läufe, keine Wettkampfvorbereitung"
+        },
+        "serious": {
+          "profile": "Ambitioniert",
+          "hours": "6-10 h/Woche",
+          "target": "1,6-1,8 g/kg",
+          "helper": "Vorbereitung auf lange Wettkämpfe oder zwei Einheiten täglich"
+        },
+        "elite": {
+          "profile": "Sehr gut trainiert",
+          "hours": "15+ h/Woche",
+          "target": "1,8-2,2 g/kg",
+          "helper": "Hohe Belastung, mehrere Einheiten pro Tag"
+        },
+        "ultra": {
+          "profile": "Nach einem Ultralauf",
+          "hours": "Erholung",
+          "target": "Bis zu 2,5 g/kg",
+          "helper": "Für 5 bis 7 Tage nach einem Wettkampf über mindestens 50 km"
+        }
+      },
+      "timeline": {
+        "morning": {
+          "label": "Frühstück",
+          "value": "30 g",
+          "helper": "Eier, Quark, Skyr, nicht nur Brot mit Marmelade"
+        },
+        "lunch": {
+          "label": "Mittagessen",
+          "value": "30-40 g",
+          "helper": "Fleisch, Fisch oder Hülsenfrüchte + eine stärkehaltige Beilage"
+        },
+        "snack": {
+          "label": "Zwischenmahlzeit",
+          "value": "20-25 g",
+          "helper": "Griechischer Joghurt oder ein Proteinshake nach dem Training"
+        },
+        "dinner": {
+          "label": "Abendessen",
+          "value": "30-40 g",
+          "helper": "Proteinquelle + Gemüse"
+        },
+        "bedtime": {
+          "label": "Vor dem Schlafen",
+          "value": "40 g Kasein",
+          "helper": "Quark eignet sich gut. Versorgt deine Muskeln die ganze Nacht"
+        },
+        "footnote": "Für eine gute Muskelreparatur brauchst du pro Mahlzeit mindestens 25-30 g vollständiges Protein (Fleisch, Fisch, Eier, Quark, Hülsenfrüchte mit Getreide). Darunter ist die Wirkung gering, darüber flacht sie ab."
+      }
+    },
+    "caffeine": {
+      "title": "Kaffee vor dem Wettkampf",
+      "lede": "Kaffee (oder Koffein) gehört zu den wenigen Mitteln, die die Laufleistung tatsächlich verbessern. Rechne mit 3 bis 6 mg pro Kilogramm Körpergewicht, 60 Minuten vor dem Start. Bei 70 kg sind das 210 bis 420 mg oder 2 bis 4 Tassen. Kapseln lassen sich genauer dosieren. Manche Menschen bauen Kaffee genetisch bedingt langsam ab. Bei ihnen kann die Wirkung umschlagen: Herzklopfen, Bauchschmerzen. Wenn das auf dich zutrifft, reduziere auf 1-2 mg/kg oder verzichte darauf.",
+      "steps": {
+        "t90": {
+          "label": "90 min vorher",
+          "action": "Kaffee oder Kapsel. Wenn du nicht täglich Kaffee trinkst: 3 mg/kg. Wenn doch: 6 mg/kg."
+        },
+        "t60": {
+          "label": "60 min vorher",
+          "action": "Jetzt erreicht das Koffein im Blut seinen Höchststand. Trinke noch etwas und gehe auf die Toilette."
+        },
+        "t30": {
+          "label": "30 min vorher",
+          "action": "Du beginnst mit dem Aufwärmen. Jetzt kein Kaffee mehr, er würde zu spät wirken."
+        },
+        "t0": {
+          "label": "Wettkampfstart",
+          "action": "Volle Wirkung für 3-4 Stunden. Bei einem Ultralauf kannst du zur Rennmitte noch eine kleine Dosis nehmen."
+        }
+      },
+      "contraindications": {
+        "heading": "Wann du vorsichtig sein solltest",
+        "items": {
+          "evening": "Kein Kaffee nach 14 Uhr, wenn du am nächsten Morgen früh startest. Dein Körper braucht 5 Stunden, um die Hälfte abzubauen.",
+          "sensitive": "Bei Herzklopfen, Unruhe oder Bauchschmerzen ist die Menge für dich zu hoch. Reduziere sie oder verzichte darauf.",
+          "gi": "Zusammen mit langer Belastung kann Kaffee die Darmtätigkeit anregen (plötzlicher Stuhldrang). Teste das im Training, nicht am Wettkampftag.",
+          "untested": "Goldene Regel: Am Wettkampftag nie eine neue Dosis ausprobieren. Vorher immer 2- bis 3-mal testen.",
+          "cyp1a2": "Wenn schon kleine Kaffeemengen dich nervös machen, baust du Koffein möglicherweise langsam ab. Versuche 1 oder 2 mg/kg oder verzichte darauf."
+        }
+      }
+    },
+    "hydration": {
+      "title": "Flüssigkeit: Trinke nach Durst",
+      "lede": "Lange galt die Regel „Trinken, bevor du Durst hast“. Das ist falsch und sogar gefährlich. Die Wissenschaft sagt seit 2015 das Gegenteil: Durst ist ein gutes Signal, vertraue ihm. Zu viel zu trinken ist inzwischen riskanter als zu wenig (2002 starb eine Läuferin beim Boston-Marathon an übermäßigem Trinken). Ein einfacher Hinweis ist die Farbe deines Morgenurins: Hellgelb = gut. Dunkel = mehr trinken. Klar = weniger trinken.",
+      "morning": {
+        "label": "Nach dem Aufstehen",
+        "value": "400-500 ml",
+        "helper": "Ein großes Glas Wasser nach 8 Stunden ohne Nahrungsaufnahme"
+      },
+      "day": {
+        "label": "Über den Tag",
+        "value": "1,5 bis 2 L",
+        "helper": "Regelmäßig kleine Schlucke statt großer Mengen auf einmal"
+      },
+      "evening": {
+        "label": "Abends",
+        "value": "200-300 ml",
+        "helper": "1 Stunde vor dem Schlafen aufhören, damit du nachts nicht aufwachen musst"
+      },
+      "footnote": "Beim Laufen: 500 bis 800 ml pro Stunde, je nach Schweißmenge. Bei mehr als 1 Stunde Belastung Salz ergänzen (0,5-0,7 g pro Liter, etwa eine kleine Prise). Beim Ultralauf bis zu 1 g Salz pro Stunde. Nie mehr als 800 ml reines Wasser pro Stunde: Gefahr einer Wasservergiftung (selten, aber ernst). Kein Ibuprofen oder andere Entzündungshemmer im Wettkampf: Sie hemmen die Wasserausscheidung der Nieren."
+    },
+    "raceWeek": {
+      "title": "Die Woche vor dem Wettkampf",
+      "lede": "Das Ziel dieser Woche: Die Muskeln mit Energie (Glykogen) füllen, ohne sie zu ermüden. Die Methode aus den 80ern (3 Tage hungern, dann 3 Tage laden) ist überholt. Heute gilt: Trainingsumfang senken, Nudeln/Reis/Brot schrittweise erhöhen und schlafen. In den letzten Tagen wirst du 1 bis 2 kg zunehmen, das ist normal. Jedes Gramm gespeicherter Energie bindet 3 Gramm Wasser.",
+      "timelineLabel": "Ablauf der Wettkampfwoche",
+      "stepLabel": "Schritt {{current}} von {{total}}",
+      "dayLabels": {
+        "j7": "7 Tage vorher",
+        "j6": "6 Tage vorher",
+        "j5": "5 Tage vorher",
+        "j4": "4 Tage vorher",
+        "j3": "3 Tage vorher",
+        "j2": "2 Tage vorher",
+        "j1": "1 Tag vorher",
+        "j0": "Wettkampftag"
+      },
+      "j7": {
+        "title": "Umfang senken",
+        "detail": "Umfang auf ein Fünftel reduzieren. Kurze intensive Reize beibehalten. Regelmäßig und ausgewogen essen."
+      },
+      "j6": {
+        "title": "Übermaß vermeiden",
+        "detail": "Kein Alkohol (er beeinträchtigt die Muskelreparatur). Keine frittierten Speisen oder schweren Mahlzeiten."
+      },
+      "j5": {
+        "title": "Mehr Kohlenhydrate",
+        "detail": "Nudeln, Reis, Süßkartoffeln, Brot. Ziel: 6 bis 8 g Kohlenhydrate pro Kilogramm Körpergewicht."
+      },
+      "j4": {
+        "title": "Ausreichend trinken",
+        "detail": "1,5 bis 2 L Wasser + ein Getränk mit etwas Salz. Hellgelber Urin."
+      },
+      "j3": {
+        "title": "Kohlenhydrate laden",
+        "detail": "Jetzt 10 bis 12 g Kohlenhydrate pro Kilogramm (also 700-800 g bei 70 kg). Bevorzuge einfache Quellen: helle Nudeln, weißen Reis, Weißbrot."
+      },
+      "j2": {
+        "title": "Lockerer Lauf",
+        "detail": "20-30 min locker. Nichts Neues: keine neuen Gels, Schuhe oder ungetragene Kleidung."
+      },
+      "j1": {
+        "title": "Essen und vorbereiten",
+        "detail": "Vertrautes Abendessen, kohlenhydratreich und ballaststoffarm. Früh schlafen. Startnummer, Gels, Schuhe und Uhr bereitlegen."
+      },
+      "j0": {
+        "title": "Frühstück 3 h vorher",
+        "detail": "1 bis 3 g Kohlenhydrate pro Kilogramm, leicht verdaulich. 500 ml Wasser. Letzter Kaffee 90 min vor dem Start."
+      }
+    },
+    "before": {
+      "title": "Vor der Belastung",
+      "lede": "Je näher der Start rückt, desto eher brauchst du schnell verfügbaren Zucker in kleinen Mengen. Dein Magen sollte beim Start ruhig sein. Goldene Regel: Nichts Neues am Wettkampftag. Was du dann isst, hast du bei langen Läufen schon mehrfach getestet.",
+      "chips": {
+        "t3h": {
+          "label": "3 h vorher",
+          "value": "1 bis 3 g/kg Kohlenhydrate",
+          "helper": "Vertraute Mahlzeit mit wenig Ballaststoffen und Fett. Beispiel: helle Nudeln + Hähnchenbrust + reife Banane"
+        },
+        "t1h": {
+          "label": "1 h vorher",
+          "value": "30 bis 60 g Kohlenhydrate",
+          "helper": "Leichter Snack: reife Banane, Apfelmus, Weißbrot mit Honig"
+        },
+        "t15min": {
+          "label": "15 min vorher",
+          "value": "Gel oder Getränk",
+          "helper": "Optional. Vor allem bei Wettkämpfen über 1 h 30 sinnvoll"
+        }
+      }
+    },
+    "during": {
+      "title": "Während der Belastung",
+      "lede": "Bei mehr als 1 Stunde Belastung macht Essen einen echten Unterschied. Ziel sind 60 bis 90 g Zucker pro Stunde (1 Gel = durchschnittlich 25 g). Spitzenläufer erreichen bis zu 120 g/h, dafür braucht es aber wochenlanges Darmtraining. Die Falle: Warte nicht, bis du Hunger oder Durst hast. Beginne ab Minute 30 mit regelmäßigen kleinen Mengen.",
+      "headers": {
+        "distance": "Distanz",
+        "carbsPerHour": "Zucker pro Stunde",
+        "ratio": "Empfohlene Mischung",
+        "total": "Übliche Gesamtmenge"
+      },
+      "rows": {
+        "short": {
+          "distance": "5 km (unter 30 min)",
+          "ratio": "-",
+          "total": "Wasser reicht"
+        },
+        "tenK": {
+          "distance": "10 km (40-60 min)",
+          "ratio": "1:0",
+          "total": "1 bis 2 Gels oder 500 ml Getränk"
+        },
+        "semi": {
+          "distance": "Halbmarathon (~1 h 30)",
+          "ratio": "2:1",
+          "total": "2 bis 3 Gels + Getränk"
+        },
+        "marathon": {
+          "distance": "Marathon (3-4 h)",
+          "ratio": "1:0,8",
+          "total": "5 bis 7 Gels + Sportgetränk"
+        },
+        "elite": {
+          "distance": "Elite (unter 3 h)",
+          "ratio": "1:0,8",
+          "total": "120 g/h, trainierter Magen"
+        },
+        "ultra": {
+          "distance": "Ultra (über 4 h)",
+          "ratio": "1:0,8",
+          "total": "Feste Nahrung + Gels + Getränk + salzige Suppe"
+        }
+      },
+      "gut": {
+        "heading": "Trainiere deinen Magen, ein Ablauf für 6 bis 12 Wochen",
+        "phase1": {
+          "weeks": "Woche 1-2",
+          "detail": "Sanft beginnen, bei Läufen über 1 h 30."
+        },
+        "phase2": {
+          "weeks": "Woche 3-4",
+          "detail": "Der Magen passt sich allmählich an."
+        },
+        "phase3": {
+          "weeks": "Woche 5-6",
+          "detail": "Du erreichst das übliche Ziel."
+        },
+        "phase4": {
+          "weeks": "Ab Woche 7",
+          "detail": "Profiniveau. Mischung 1:0,8 zwingend nötig."
+        }
+      }
+    },
+    "recovery": {
+      "title": "Nach der Belastung",
+      "lede": "Lange glaubten wir, in den ersten 30 Minuten nach dem Sport essen zu müssen. Falsch: Das tatsächliche Zeitfenster ist größer. Dein Körper nimmt Zucker noch 4 bis 6 Stunden und Protein noch 24 bis 48 h auf. Wenn du nach Hause gehst und innerhalb von 2 Stunden normal isst, passt das. Das kurze Zeitfenster ist nur wichtig, wenn du am selben Tag noch eine zweite Einheit hast.",
+      "phases": {
+        "immediate": {
+          "window": "0 bis 30 min",
+          "title": "Schnell auffüllen",
+          "detail": "Weitere Einheit innerhalb von 4 h: 1 g Zucker + 0,3 g Protein pro Kilogramm. Sonst reicht die nächste Mahlzeit."
+        },
+        "short": {
+          "window": "0 bis 2 h",
+          "title": "Vollständige Mahlzeit",
+          "detail": "Kohlenhydrate + Protein + etwas Fett + Gemüse. Trinke das 1,5-Fache der ausgeschwitzten Menge."
+        },
+        "long": {
+          "window": "24 bis 48 h",
+          "title": "Gründliche Reparatur",
+          "detail": "4 Portionen mit je 25-30 g Protein. Lange schlafen. Alkohol meiden: Er verringert die Muskelreparatur um 24 %."
+        }
+      }
+    },
+    "supplements": {
+      "title": "Nahrungsergänzung: Was wirklich wirkt",
+      "lede": "Das Australian Institute of Sport hat verbreitete Nahrungsergänzungsmittel nach wissenschaftlicher Beweislage in 4 Stufen eingeteilt. Von 28 unter Läufern gängigen Produkten haben nur 5 solide Belege. Die anderen reichen von „in manchen Fällen interessant“ bis „reines Werbeversprechen“. Diese 17 solltest du kennen.",
+      "aisFootnote": "Klasse A: mehrere solide Belege. B: brauchbare Belege für bestimmte Fälle. C: begrenzte Belege, Einzelfallentscheidung. D: wenige oder keine Belege.",
+      "aisLabel": {
+        "A": "Stufe A, solide Belege",
+        "B": "Stufe B, brauchbare Belege",
+        "C": "Stufe C, begrenzte Belege",
+        "D": "Stufe D, keine Belege"
+      },
+      "doseLabel": "Dosis",
+      "whenLabel": "Zeitpunkt",
+      "verdicts": {
+        "proven": "Wirkt",
+        "conditional": "Kommt darauf an",
+        "marketing": "Marketing"
+      },
+      "caffeine": {
+        "name": "Koffein",
+        "dose": "3-6 mg/kg",
+        "when": "60 min vorher",
+        "rationale": "Das am besten belegte Nahrungsergänzungsmittel fürs Laufen. Verbessert die Leistung bei langen Belastungen um 2 bis 7 %. Kapseln erlauben eine genaue Dosierung."
+      },
+      "creatine": {
+        "name": "Kreatin",
+        "dose": "3-5 g/Tag",
+        "when": "Ganzjährig",
+        "rationale": "Das zusätzliche Kilo ist in den Muskeln gebundenes Wasser, keine Bodybuilder-Masse. Sinnvoll für Ultra, Trail und ab 40."
+      },
+      "bicarbonate": {
+        "name": "Bikarbonat",
+        "dose": "0,2-0,3 g/kg",
+        "when": "1.500 m bis 10 km",
+        "rationale": "Hilft, die Säurebildung im Muskel bei kurzen, intensiven Belastungen zu puffern. Das Maurten Bicarb System vermeidet Magenprobleme. Bei Distanzen über Marathon nutzlos."
+      },
+      "betaalanine": {
+        "name": "Beta-Alanin",
+        "dose": "4-6 g/Tag über 4-12 Wochen",
+        "when": "800 m bis 5 km",
+        "rationale": "Hilft den Muskeln, bei 1 bis 10 Minuten Belastung besser mit Ermüdung umzugehen. Eine große Einzeldosis kann Kribbeln verursachen."
+      },
+      "beetroot": {
+        "name": "Rote-Bete-Saft",
+        "dose": "5-15 mmol Nitrat",
+        "when": "2-3 h vorher",
+        "rationale": "Verbessert die Laufökonomie (+1-3 %) bei Freizeitläufern. Am Wettkampftag keine antiseptische Mundspülung: Sie tötet die Bakterien, die den Wirkstoff aktivieren."
+      },
+      "collagen": {
+        "name": "Kollagen + Vitamin C",
+        "dose": "15 g + 50 mg",
+        "when": "30-60 min vor der Einheit",
+        "rationale": "Verdoppelt die Kollagenproduktion in den Sehnen. Sinnvoll bei chronischen Sehnenentzündungen oder Einheiten mit Sprüngen/Plyometrie."
+      },
+      "tartcherry": {
+        "name": "Sauerkirsche",
+        "dose": "30 ml, 2-mal/Tag",
+        "when": "5-7 Tage vor und nach dem Wettkampf",
+        "rationale": "Verringert Muskelkater und Entzündungen. Sinnvoll nach Marathon oder Ultra. Nicht ganzjährig nehmen (könnte Trainingsfortschritte abschwächen)."
+      },
+      "curcumin": {
+        "name": "Kurkuma",
+        "dose": "200-1500 mg/Tag",
+        "when": "Rund um den Wettkampf",
+        "rationale": "Natürlicher Entzündungshemmer. Für die Aufnahme braucht es eine spezielle Form (mit schwarzem Pfeffer oder als Phytosom). Nicht zur Dauereinnahme."
+      },
+      "probiotics": {
+        "name": "Probiotika",
+        "dose": "10-30 Milliarden Bakterien/Tag",
+        "when": "4 Wochen vor dem Wettkampf",
+        "rationale": "Verringert Erkältungen und Darmprobleme bei Marathon/Ultra. Mischung aus Lactobacillus- und Bifidobacterium-Bakterien."
+      },
+      "omega3": {
+        "name": "Omega-3",
+        "dose": "2 g/Tag",
+        "when": "Ganzjährig",
+        "rationale": "Natürlicher Entzündungshemmer. Verringert Verletzungen und beschleunigt die Erholung. Wenn du zweimal pro Woche fettreichen Fisch isst, kannst du darauf verzichten."
+      },
+      "vitD": {
+        "name": "Vitamin D",
+        "dose": "2000-4000 IU",
+        "when": "Winter",
+        "rationale": "In Nordeuropa hat im Winter jeder zweite Sportler einen Mangel. Lass einen Bluttest machen. Ziel: mindestens 30 ng/mL, idealerweise 40-50."
+      },
+      "iron": {
+        "name": "Eisen",
+        "dose": "60-120 mg, 3-mal/Woche",
+        "when": "Bei Ferritin < 35",
+        "rationale": "Jede dritte Läuferin hat Eisenmangel. Nie ohne Bluttest ergänzen. Morgens mit Vitamin C, mit Abstand zum Kaffee."
+      },
+      "magnesium": {
+        "name": "Magnesium",
+        "dose": "200-400 mg",
+        "when": "Abends",
+        "rationale": "Als Bisglycinat (bessere Aufnahme, magenfreundlich). Unterstützt Schlaf und Erholung. Gegen Krämpfe wirkungslos (Cochrane-Studie 2020)."
+      },
+      "bcaa": {
+        "name": "BCAA (verzweigtkettige Aminosäuren)",
+        "dose": "-",
+        "when": "Meiden",
+        "rationale": "Nutzlos, wenn du genug Protein isst. Ein griechischer Joghurt liefert genauso viel in besserer Form. Für 99 % der Läufer nur Marketing."
+      },
+      "lcarnitine": {
+        "name": "L-Carnitin",
+        "dose": "-",
+        "when": "Meiden",
+        "rationale": "Wird bei oraler Einnahme schlecht aufgenommen. Studien finden keine Wirkung auf die Laufleistung. Spare dein Geld für Mittel, die wirklich wirken."
+      },
+      "ketones": {
+        "name": "Ketone",
+        "dose": "-",
+        "when": "Meiden",
+        "rationale": "Von 2018 bis 2022 sehr im Trend, aber keine Belege für eine bessere Laufleistung (Übersichtsarbeit 2024). Teuer, unangenehmer Geschmack, mögliche Magenprobleme."
+      },
+      "antioxidants": {
+        "name": "Hoch dosierte Antioxidantien",
+        "dose": "-",
+        "when": "Meiden",
+        "rationale": "Täglich 1.000 mg Vitamin C + hoch dosiertes Vitamin E BLOCKIEREN Trainingsfortschritte (Studie 2014). Iss stattdessen Obst und Gemüse."
+      }
+    },
+    "cramps": {
+      "title": "Krämpfe: Die wahre Ursache (es ist nicht Wassermangel)",
+      "lede": "Ein Jahrhundert lang galten Flüssigkeits- und Mineralstoffmangel als Ursache von Krämpfen. Das ist falsch. Moderne Studien zeigen eine nervliche Ursache: Deine Muskeln ermüden, ihre Steuerung gerät durcheinander und der Krampf setzt ein. Der eindrucksvollste Beleg: Ein Schluck Gurkenwasser beendet einen Krampf in weniger als 90 Sekunden, viel zu schnell für eine Änderung der Blutzusammensetzung. Es ist ein Nervenreflex, ausgelöst durch den sauren Geschmack im Mund.",
+      "old": {
+        "label": "Alte Theorie",
+        "title": "Wasser- und Mineralstoffmangel",
+        "detail": "Nie wissenschaftlich belegt. Magnesium hat keine Wirkung auf Krämpfe (Cochrane-Studie 2020)."
+      },
+      "new": {
+        "label": "Aktuelle Theorie",
+        "title": "Ermüdung von Nerven und Muskeln",
+        "detail": "Gegen Ende einer Belastung gerät die Muskelsteuerung aus dem Gleichgewicht. Krämpfe entstehen, wenn du über dein Trainingsniveau hinausgehst, nicht durch Flüssigkeitsmangel."
+      },
+      "fix": {
+        "label": "Was hilft",
+        "title": "Dehnen + Gurkenwasser",
+        "detail": "Dehnen beruhigt den Muskel fast immer. Echte Vorbeugung: nicht zu schnell starten und das Training sinnvoll aufbauen."
+      }
+    },
+    "heat": {
+      "title": "Hitze: Anpassen und im Sommer besser laufen",
+      "lede": "Hitzeanpassung ist wahrscheinlich eine der am wenigsten genutzten Möglichkeiten, die Laufleistung zu verbessern. In 10 bis 14 Tagen kannst du 5 bis 10 % Blutvolumen gewinnen, effizienter schwitzen und weniger Salz verlieren. Bonus: Auch bei kühlem Wetter steigt die Leistung. Sauna oder ein heißes Bad nach dem Training sind die einfachsten Methoden.",
+      "sauna": {
+        "title": "Sauna nach dem Training",
+        "duration": "12-15 Einheiten",
+        "detail": "30 min bei etwa 87°C direkt nach dem Training, über 3 Wochen. Studien: +7 % Blutvolumen, +1,9 % über 5 km."
+      },
+      "bath": {
+        "title": "Heißes Bad",
+        "duration": "6 Tage in Folge",
+        "detail": "40°C für 40 Minuten nach dem Training. Ähnliche Wirkung wie Sauna. Leichter zugänglich."
+      },
+      "icySlush": {
+        "title": "Crushed Ice vor dem Wettkampf",
+        "duration": "30 min vorher",
+        "detail": "Iss 7 bis 14 g zerstoßenes Eis pro Kilogramm Körpergewicht. Senkt die Körperkerntemperatur um 0,3 bis 0,5°C. Ermöglicht bei Hitze 19 % längeres Durchhalten."
+      },
+      "altitude": {
+        "title": "Höhe",
+        "duration": "2-4 Wochen Trainingslager",
+        "detail": "Hoch schlafen, tief trainieren, auf etwa 2200-2500 m. Vorher: Ferritin im Blut bestimmen lassen. Unter 50 ng/mL ist das Höhentrainingslager vergebens."
+      }
+    },
+    "women": {
+      "title": "Läuferinnen: Was anders ist",
+      "lede": "Standardempfehlungen beruhen oft auf Studien mit Männern. Für Frauen verdienen 4 Punkte besondere Aufmerksamkeit: Eisen (jede dritte hat einen Mangel), Protein je nach Zyklusphase, Kalzium und Vitamin D für die Knochen sowie das Risiko eines chronischen Energiedefizits (8 von 10 Spitzenathletinnen haben mindestens ein Symptom).",
+      "iron": {
+        "title": "Eisen und Ferritin",
+        "detail": "Lass deine Eisenwerte einmal jährlich prüfen. Ziel: Ferritin über 50 ng/mL (nicht 30, wie oft zu lesen). Bei Mangel: jeden zweiten Tag morgens 60-100 mg Eisen mit Vitamin C, mit Abstand zu Kaffee oder Tee."
+      },
+      "protein": {
+        "title": "Protein in der zweiten Zyklushälfte",
+        "detail": "In den 2 Wochen vor der Periode um 0,1 bis 0,2 g/kg erhöhen. Bevorzuge Fleisch, Eier und Fisch (reich an Lysin). In dieser Phase kein Intervallfasten."
+      },
+      "calcium": {
+        "title": "Kalzium und Vitamin D",
+        "detail": "Bei Zyklusstörungen 1300-1500 mg Kalzium pro Tag. 800-2000 IU Vitamin D. Entscheidend für die Knochen: Bei ausbleibender Periode sind Ermüdungsbrüche 4,5-mal häufiger."
+      },
+      "reds": {
+        "title": "Chronisches Energiedefizit: Warnzeichen",
+        "detail": "Wenn du weniger als 30 Kalorien pro Kilogramm fettfreier Masse am Tag isst, gerätst du in einen Risikobereich. Signale: ausbleibende Periode, chronische Müdigkeit, wiederkehrende Verletzungen, schwache Immunabwehr, schlechter Schlaf. Suche ärztlichen Rat."
+      }
+    },
+    "myths": {
+      "title": "10 Irrtümer, die die Wissenschaft widerlegt hat",
+      "lede": "Fitnessmarketing verbreitet Ideen, die neuere Studien widerlegt haben. Hier stehen die hartnäckigsten Irrtümer und das, was die Wissenschaft heute tatsächlich dazu sagt.",
+      "mythLabel": "Irrtum",
+      "truthLabel": "Was die Wissenschaft sagt",
+      "window30": {
+        "myth": "Du musst unbedingt in den ersten 30 Minuten nach dem Sport essen",
+        "truth": "Das tatsächliche Zeitfenster beträgt 4 bis 6 Stunden zum Auffüllen der Energiespeicher und 24 bis 48 Stunden für die Muskelreparatur. In 9 von 10 Fällen reicht die nächste Mahlzeit.",
+        "source": "Studien von Aragon & Schoenfeld 2013, Margolis 2021"
+      },
+      "ratio4to1": {
+        "myth": "Die Mischung aus 4 Teilen Zucker und 1 Teil Protein ist ideal für die Erholung",
+        "truth": "Protein hilft nicht beim Auffüllen der Energiespeicher, wenn du bereits genug Zucker isst. Die scheinbare Wirkung kommt allein von den zusätzlichen Kalorien.",
+        "source": "Auswertung von 19 Studien (Margolis 2021)"
+      },
+      "magnesium": {
+        "myth": "Magnesium verhindert Krämpfe",
+        "truth": "Keine nachgewiesene Wirkung auf Krämpfe bei Sportlern. Placebo. Krämpfe entstehen durch nervliche Ermüdung, nicht durch Mineralstoffmangel.",
+        "source": "Cochrane-Studie 2020, Arbeiten von Schwellnus"
+      },
+      "coffee": {
+        "myth": "Kaffee entzieht dem Körper Wasser",
+        "truth": "Falsch bei regelmäßigem Konsum. Eine große Studie zeigt: 4 Tassen pro Tag versorgen genauso gut mit Flüssigkeit wie Wasser. Kaffee zählt zu deiner täglichen Trinkmenge.",
+        "source": "Studie von Killer 2014 (PLOS One)"
+      },
+      "thirst": {
+        "myth": "Wenn du Durst hast, bist du schon dehydriert",
+        "truth": "Durst setzt genau dann ein, wenn deine Leistung nachlässt (1-2 % Flüssigkeitsverlust). Er ist ein verlässliches Signal, auf das du hören solltest.",
+        "source": "Internationaler Konsens zur Flüssigkeitszufuhr 2015"
+      },
+      "creatine": {
+        "myth": "Kreatin macht massig und schadet Läufern",
+        "truth": "Die zusätzlichen 0,5 bis 1,5 kg sind Wasser in den Muskeln, kein Fett. Sehr nützlich für Ultra, Trail, ältere Läufer und Phasen mit zwei Einheiten täglich.",
+        "source": "Studien von Forbes 2023, Davies 2024"
+      },
+      "bcaa": {
+        "myth": "BCAAs unterstützen die Erholung",
+        "truth": "Nutzlos, wenn du genug Protein isst. Ein griechischer Joghurt oder eine Portion Hähnchen liefert genauso viele BCAAs wie ein Supplement, dazu die anderen benötigten Aminosäuren.",
+        "source": "Offizielle Stellungnahme der ISSN 2024"
+      },
+      "carbload3d": {
+        "myth": "Vor einem Marathon: 3 Tage hungern, dann 3 Tage Kohlenhydrate laden",
+        "truth": "Seit 2002 überholt. Heute: 36 bis 48 Stunden lang 10-12 g Kohlenhydrate pro Kilogramm, ohne Hungerphase. Wirksamer und deutlich weniger belastend.",
+        "source": "Studien von Bussau 2002, Burke 2019"
+      },
+      "drinkmore": {
+        "myth": "Je mehr du trinkst, desto besser",
+        "truth": "Falsch und gefährlich. Zu viel Trinken verdünnt das Natrium im Blut und kann tödlich sein (Cynthia Lucero, Boston-Marathon 2002). Trinke nach Durst. Maximal etwa 800 ml pro Stunde.",
+        "source": "NEJM-Studie 2005, Hew-Butler 2017"
+      },
+      "antiox": {
+        "myth": "Hoch dosierte Antioxidantien beschleunigen die Erholung",
+        "truth": "Täglich hoch dosiertes Vitamin C und E BLOCKIEREN Trainingsfortschritte. Die beim Sport entstehenden freien Radikale sind Signale, die deine Anpassung auslösen.",
+        "source": "Studie von Paulsen 2014 (J Physiol)"
+      }
+    },
+    "ctaStrip": {
+      "heading": "Mehr erfahren",
+      "guide": {
+        "title": "Praxisleitfaden",
+        "subtitle": "Rechner + 7 ausführliche Abschnitte"
+      },
+      "glossary": {
+        "title": "Ernährungsglossar",
+        "subtitle": "Alle wichtigen Begriffe"
+      },
+      "article": {
+        "title": "Vollständiger Artikel",
+        "subtitle": "Das Warum hinter dem Wie"
+      },
+      "simulator": {
+        "title": "Wettkampfsimulator",
+        "subtitle": "Plan für jeden Kilometer"
+      }
+    },
+    "faq": {
+      "q1": {
+        "question": "Wie viel Protein brauchst du beim Laufen wirklich?",
+        "answer": "Alte Empfehlungen (1,2 bis 1,6 g pro Kilogramm Körpergewicht) sind überholt. Heute gelten 1,8 g pro Kilogramm, an Ruhetagen 2 g und mehr. Bei 70 kg sind das 126 g am Tag. Noch wichtiger als die Gesamtmenge: auf 4 Mahlzeiten verteilen (25 bis 30 g pro Mahlzeit). Eine Portion Hähnchen, griechischer Joghurt oder Quark reicht. 40 g Quark oder Kasein vor dem Schlafen versorgen die Muskeln die ganze Nacht."
+      },
+      "q2": {
+        "question": "Was verändert das berühmte Verhältnis 1:0,8 tatsächlich?",
+        "answer": "Bei langen Belastungen (über 90 g Zucker pro Stunde) ermöglicht eine Mischung aus Glukose und Fruktose im Verhältnis 1 zu 0,8 die Aufnahme von 45 % mehr Zucker ohne Magenprobleme. Warum? Dein Körper nutzt für die beiden Zucker parallel zwei unterschiedliche Aufnahmewege. Maurten, Precision Fuel, SiS Beta Fuel und Styrkr setzen alle auf dieses Prinzip. Unter 90 g/h funktioniert das klassische Verhältnis 2:1 genauso gut."
+      },
+      "q3": {
+        "question": "Macht Kreatin Läufer schwerer?",
+        "answer": "Ja, etwas (0,5 bis 1,5 kg), aber durch Wasser in den Muskeln, nicht durch Fett. Wer einen Marathon unter 3 Stunden anstrebt, profitiert nicht von diesem Zusatzgewicht. Für Ultra- und Trailläufer, Läufer über 40 oder bei mehreren Einheiten überwiegen die Vorteile (Erholung, Tempowechsel, Vorbeugung altersbedingten Muskelabbaus). Dosis: dauerhaft 3 bis 5 g pro Tag, keine Ladephase nötig."
+      },
+      "q4": {
+        "question": "Wie viele Gels brauche ich für einen Marathon?",
+        "answer": "Ziel sind 60 bis 90 g Zucker pro Stunde, also 5 bis 7 Gels über die gesamte Distanz. Am besten früh beginnen (km 8-10), alle 25 bis 30 Minuten eines nehmen und mit Sportgetränk abwechseln. Für 120 g/h (Profiniveau) brauchst du 8 bis 12 Wochen Darmtraining und zwingend die Mischung 1:0,8. Maurten-Hydrogel-Gels: vor allem über 150 g/h nützlich, darunter kein Wundermittel."
+      },
+      "q5": {
+        "question": "Kaffee vor dem Wettkampf: Hilft er oder macht er müde?",
+        "answer": "Bei 3 mg/kg als Kapsel, 60 Minuten vor dem Start, verbessert Kaffee die Leistung bei langen Belastungen um 2 bis 7 %. Kapseln sind genauer als gewöhnlicher Kaffee (je nach Maschine 50 bis 300 mg). Achtung: Manche Menschen bauen Kaffee genetisch bedingt langsam ab. Bei hoher Dosis kann ihre Leistung sogar sinken. Macht Kaffee dich nervös, reduziere auf 1-2 mg/kg oder verzichte darauf. Kein Kaffee nach 14 Uhr, wenn du am nächsten Tag früh startest."
+      },
+      "q6": {
+        "question": "Wie vermeide ich den Einbruch beim Marathon?",
+        "answer": "Drei Hebel: 36 bis 48 Stunden vor dem Wettkampf Kohlenhydrate laden (keine 3 Tage), während des Laufs regelmäßig essen (60-90 g/h ab dem Start mit Mischung 1:0,8) und das Tempo anfangs zügeln. Der Einbruch entsteht nicht im Kopf: Die Reserven deiner Leber sind erschöpft. Deinen Magen in den 6 bis 12 Wochen vorher an Essen beim Laufen zu gewöhnen, ist entscheidend."
+      },
+      "q7": {
+        "question": "Welche Nahrungsergänzungsmittel sollten Läufer wirklich nehmen?",
+        "answer": "Für 5 gibt es solide Belege im Laufsport: Koffein, Kreatin, Bikarbonat (für kurze Wettkämpfe von 1.500 m bis 10 km), Beta-Alanin (intensive Belastungen von 1-10 min), Rote-Bete-Saft (bei Freizeitläufern). Je nach Bedarf ergänzen: Omega-3, Vitamin D im Winter, Eisen bei Mangel (Bluttest zwingend). Meiden: BCAAs, L-Carnitin, Ketone und vor allem täglich hoch dosierte Antioxidantien (sie blockieren Trainingsfortschritte)."
+      },
+      "q8": {
+        "question": "Entstehen Krämpfe wirklich durch Flüssigkeitsmangel?",
+        "answer": "Nein. Studien haben diese Vorstellung widerlegt (Schwellnus 2009-2018). Die eigentliche Ursache liegt im Nervensystem: Ermüdung stört die Muskelsteuerung. Der eindrucksvollste Beleg: Ein Schluck Gurkenwasser beendet einen Krampf in weniger als einer Minute, viel zu schnell für eine Änderung der Blutzusammensetzung. Es ist ein Nervenreflex. Magnesium wirkt nicht (Cochrane-Studie 2020). Echte Vorbeugung: nicht zu schnell starten und das Training sinnvoll aufbauen."
+      }
+    }
+  }
+}
