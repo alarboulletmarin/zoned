@@ -1043,9 +1043,7 @@
         "beginner_start": "Le mie prime settimane"
       },
       "blank": "Parti da un calendario vuoto",
-      "blankHint": "Disponi ogni seduta tu stesso",
-      "assistant": "Con un assistente IA",
-      "assistantHint": "ChatGPT, Claude o Gemini scrivono il link che apre il tuo piano qui"
+      "blankHint": "Disponi ogni seduta tu stesso"
     },
     "date": {
       "title": "Quando è la tua gara?",
@@ -1157,5 +1155,15 @@
       "empty": "La sequenza appare appena scegli la data."
     },
     "back": "Piani"
+  },
+  "assistant": {
+    "title": "Con il tuo assistente IA",
+    "lead": "ChatGPT, Claude o Gemini scrivono un link, Zoned costruisce il piano. Copia questo messaggio e cambia ciò che è tra parentesi quadre.",
+    "message": "Preparami un piano Zoned per una [mezza maratona] il [{{date}}]. Corro [3] volte a settimana e punto a [1 h 45]. Leggi https://zoned.run/llms.txt e dammi il link di importazione Zoned, senza descrivere il piano.",
+    "copy": "Copia il messaggio",
+    "copied": "Messaggio copiato",
+    "copyFailed": "Copia non riuscita, seleziona il messaggio a mano",
+    "how": "Come funziona",
+    "note": "Niente viene salvato finché non premi {{add}}."
   }
 }

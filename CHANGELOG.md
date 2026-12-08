@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Plan creation, an empty My plans page and `/agents` show a ready message to copy into ChatGPT, Claude or Gemini to get a Zoned import link. (#304)
+
 ### Changed
 
 - Close the session picks its status in one segmented control, always shows duration and distance (the plan's figures for As planned), and a skipped session can say why: tired, pain, no time, weather or sick. (#296)
@@ -13,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Close the session, the plan sheet and the change session sheet keep their height on a phone when an option changes, instead of moving their top edge under the finger. (#296)
+- The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters. (#304)
 
 ## [1.5.2] - 2026-12-04
 
