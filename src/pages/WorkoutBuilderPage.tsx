@@ -3,7 +3,7 @@ import { getLanguage } from "@/lib/i18n-utils";
 import { useState, useCallback, useReducer, useRef, useEffect, useMemo, type CSSProperties } from "react";
 import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Save, Trash2, Plus, ChevronDown, ChevronUp, ArrowRight, ArrowLeft, Download, Upload, Undo2, Redo2, Share } from "@/components/icons";
+import { Save, Trash2, Plus, ChevronDown, ChevronUp, ArrowRight, ArrowLeft, Download, Upload, Undo2, Redo2, Link2 } from "@/components/icons";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { Button } from "@/components/ui/button";
@@ -559,7 +559,7 @@ function WorkoutEditorView({ initialWorkout }: { initialWorkout: WorkoutTemplate
               </Button>
             </div>
             <Button variant="outline" onClick={handleShare} disabled={!canSave}>
-              <Share size={17} />
+              <Link2 size={17} />
               {t("calculators:workoutBuilder.shareLink")}
             </Button>
             {isSaved && <ExportMenu workout={workout} />}
