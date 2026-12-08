@@ -409,6 +409,11 @@ textarea.zn-pfield {
   .zn-grid.zn-pstats__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .zn-pstats__grid .zn-stat__label {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 .zn-pstats__week {

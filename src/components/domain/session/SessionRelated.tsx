@@ -52,7 +52,7 @@ export function SessionRelated({ workoutId }: { workoutId: string }) {
             {glossaryTerms.map((term) => (
               <li key={term.id}>
                 <Link to={localeTo(`/glossary/${term.id}`, lang)} className="zn-sgloss__chip">
-                  {term.acronym || ((pick(term, "term") || term.term))}
+                  {pick(term, "acronym") || pick(term, "term") || term.term}
                 </Link>
               </li>
             ))}

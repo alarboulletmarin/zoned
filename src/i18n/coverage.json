@@ -8,11 +8,11 @@
     "articles": 100
   },
   "de": {
-    "overall": 16,
+    "overall": 100,
     "interface": 100,
-    "sessions": 0,
-    "plans": 0,
-    "glossary": 0,
-    "articles": 0
+    "sessions": 100,
+    "plans": 100,
+    "glossary": 100,
+    "articles": 100
   }
 }

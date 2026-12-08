@@ -1,0 +1,122 @@
+{
+  "EX-CO-001": {
+    "$src": "620f3521",
+    "description": "Unterarmstütz. Eine grundlegende Anti-Extensions-Übung, die die Bauchwand in ihrer Hauptfunktion stärkt: den Rumpf beim Laufen zu stabilisieren. Eine kräftige Körpermitte verhindert seitliche und rotatorische Energieverluste bei jedem Schritt.",
+    "formCues": [
+      "Unterarme am Boden, Ellbogen unter den Schultern",
+      "Körper in einer geraden Linie von Kopf bis Fersen",
+      "Gesäß anspannen und das Becken leicht nach hinten kippen",
+      "Hüfte weder durchhängen noch nach oben schieben lassen",
+      "Normal weiteratmen, nicht die Luft anhalten"
+    ],
+    "name": "Unterarmstütz"
+  },
+  "EX-CO-002": {
+    "$src": "75076edf",
+    "description": "Seitstütz auf dem Unterarm. Eine Übung gegen seitliche Rumpfbeugung, die die schrägen Bauchmuskeln und den quadratus lumborum stärkt. Für Läufer unverzichtbar, da sie ein Absinken des Beckens (Trendelenburg-Zeichen) im Einbeinstand beim Laufen verhindert.",
+    "formCues": [
+      "Unterarm am Boden, Ellbogen unter der Schulter",
+      "Körper in einer geraden Linie, Hüften übereinander",
+      "Den Boden mit dem Unterarm wegdrücken, damit die Hüfte nicht absinkt",
+      "Oberen Fuß vor den unteren stellen oder die Füße übereinanderlegen",
+      "Hüfte oben halten und nicht absinken lassen"
+    ],
+    "name": "Seitstütz"
+  },
+  "EX-CO-003": {
+    "$src": "69217e0e",
+    "description": "Streckung von gegenüberliegendem Arm und Bein im Vierfüßlerstand. Eine sehr laufspezifische Übung, die das diagonale Arm-Bein-Muster des Laufschritts nachbildet. Stärkt die lumbopelvine Stabilität und trainiert die diagonale Koordination, die beim Laufen grundlegend ist.",
+    "formCues": [
+      "Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte",
+      "Gleichzeitig den rechten Arm und das linke Bein strecken",
+      "Den Rücken gerade halten und den unteren Rücken nicht durchdrücken",
+      "Die Hüfte waagerecht halten und das Becken nicht drehen",
+      "Langsam und kontrolliert zurückkehren, dann die Seite wechseln"
+    ],
+    "name": "Bird-Dog"
+  },
+  "EX-CO-004": {
+    "$src": "3d7d6eac",
+    "description": "Auf dem Rücken liegend, Arme und Beine in der Luft, abwechselnd den gegenüberliegenden Arm und das Bein strecken. Eine Anti-Extensionsübung mit Bewegung, bei der der Rumpf stabil bleibt, während sich die Gliedmaßen bewegen, genau wie beim Laufen.",
+    "formCues": [
+      "Auf dem Rücken liegen, Arme zur Decke gestreckt",
+      "Knie im 90-Grad-Winkel über der Hüfte halten",
+      "Den unteren Rücken in den Boden drücken und die Lendenwirbelsäule abflachen",
+      "Einen Arm und das gegenüberliegende Bein langsam absenken",
+      "Der untere Rücken darf sich NIEMALS vom Boden lösen"
+    ],
+    "name": "Dead Bug"
+  },
+  "EX-CO-005": {
+    "$src": "5d2a2856",
+    "description": "Anti-Rotationsübung mit Widerstandsband oder Kabelzug. Wirkt der Rumpfrotation entgegen, genau wie die Rumpfmuskulatur beim Laufen: Sie verhindert eine übermäßige Rotation von Becken und Schultern. Kräftigt funktionell die schrägen Bauchmuskeln und die Funktion des quer verlaufenden Bauchmuskels.",
+    "formCues": [
+      "Band auf Brusthöhe befestigen und seitlich dazu hinstellen",
+      "Band mit beiden Händen vor der Brust halten",
+      "Arme strecken und Hände nach vorn drücken",
+      "Dem Zug des Bands widerstehen, der dich drehen will",
+      "Hüften und Schultern während der gesamten Übung nach vorn ausrichten"
+    ],
+    "name": "Pallof Press"
+  },
+  "EX-CO-006": {
+    "$src": "fbd0cbe0",
+    "description": "Rumpfdrehung im Sitzen, mit oder ohne Zusatzgewicht. Stärkt die schrägen Bauchmuskeln bei Drehbewegungen und unterstützt den Armeinsatz sowie die Entkopplung von Ober- und Unterkörper beim Laufen. Kontrolliert ausführen, um die Lendenwirbelsäule nicht übermäßig zu belasten.",
+    "formCues": [
+      "Auf dem Boden sitzen, Knie beugen und Füße leicht vom Boden abheben",
+      "Oberkörper etwa 45 Grad nach hinten lehnen",
+      "Oberkörper abwechselnd zu einer und zur anderen Seite drehen",
+      "Die Bewegung kommt aus der Rumpfdrehung, nicht aus den Armen",
+      "Rücken gerade halten und nicht runden"
+    ],
+    "name": "Russian Twist"
+  },
+  "EX-CO-007": {
+    "$src": "ba092a6f",
+    "description": "In Bauchlage gleichzeitig Arme und Beine vom Boden abheben. Stärkt die oft vernachlässigte hintere Rumpfkette (Rückenstrecker, Multifidi). Entscheidend für eine aufrechte Laufhaltung, besonders gegen Ende einer Einheit, wenn die Ermüdung einsetzt.",
+    "formCues": [
+      "In Bauchlage liegen, Arme nach vorn über den Kopf strecken",
+      "Gleichzeitig Arme, Brust und Beine vom Boden abheben",
+      "Gesäß anspannen, um den unteren Rücken zu schützen",
+      "Blick zum Boden richten und den Kopf nicht anheben",
+      "Die Position halten oder langsame Wiederholungen ausführen"
+    ],
+    "name": "Superman Hold"
+  },
+  "EX-CO-008": {
+    "$src": "d3f08de2",
+    "description": "Seitstütz mit kontrolliertem Heben und Senken der Hüfte. Eine Weiterentwicklung des statischen Seitstützes mit dynamischer Komponente. Kräftigt durch die Bewegung die schrägen Bauchmuskeln und den mittleren Gesäßmuskel und lässt sich dadurch besser auf das Laufen übertragen als statisches Halten allein.",
+    "formCues": [
+      "Seitstützposition auf dem Unterarm einnehmen",
+      "Die Hüfte in Richtung Boden senken, ohne ihn zu berühren",
+      "Die Hüfte über die Körperlinie anheben",
+      "Die gesamte Bewegungsamplitude langsam und kontrolliert ausführen",
+      "Schulter und Ellbogen übereinander halten und die Füße stabil lassen"
+    ],
+    "name": "Dynamischer Seitstütz"
+  },
+  "EX-CO-009": {
+    "$src": "99334315",
+    "description": "Crunch mit abwechselnder Drehung des Ellenbogens zum gegenüberliegenden Knie. Kombiniert Rumpfbeugung und Drehung, um den geraden Bauchmuskel und die schrägen Bauchmuskeln zu beanspruchen. Die Tretbewegung der Beine stärkt außerdem die Hüftbeuger, die während der Schwungphase des Laufschritts aktiv sind.",
+    "formCues": [
+      "Auf dem Rücken liegen, Hände hinter dem Kopf, ohne am Nacken zu ziehen",
+      "Schultern vom Boden abheben und die Position halten",
+      "Den rechten Ellenbogen durch Drehung des Rumpfs zum linken Knie führen",
+      "Das gegenüberliegende Bein strecken, ohne den Boden zu berühren",
+      "Fließend abwechseln, als würde man in die Pedale treten"
+    ],
+    "name": "Fahrrad-Crunch"
+  },
+  "EX-CO-010": {
+    "$src": "8a8dfc67",
+    "description": "Knieheben im Hang an einer Stange. Anspruchsvolle Übung zur Kräftigung des geraden Bauchmuskels und der Hüftbeuger. Die hängende Position entlastet außerdem die Wirbelsäule, was für Läufer hilfreich ist, die wiederholt Stoßbelastungen ausgesetzt sind.",
+    "formCues": [
+      "Im schulterbreiten Griff an einer Stange hängen",
+      "Die Knie durch Einrollen des Beckens zur Brust heben",
+      "Schwingen vermeiden: Die Bewegung aus der Bauchmuskulatur einleiten",
+      "Die Beine langsam und kontrolliert absenken",
+      "Für mehr Schwierigkeit die Beine gestreckt statt gebeugt halten"
+    ],
+    "name": "Knieheben im Hang"
+  }
+}

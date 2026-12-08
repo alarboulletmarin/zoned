@@ -1,0 +1,96 @@
+{
+  "STR-014": {
+    "$src": "514dd34f",
+    "coachingTips": [
+      "In jeder Position tief atmen: Beim Ausatmen entspannen sich die Muskeln leichter",
+      "Dehnungen nie erzwingen: Schmerz ist ein Stoppsignal und kein Zeichen für Fortschritt",
+      "Die Einheit eignet sich morgens gegen die Steifheit nach der Nacht oder abends nach langem Sitzen",
+      "Laufende mit mehr als 40 km pro Woche sollten diese Einheit mindestens zweimal pro Woche absolvieren"
+    ],
+    "commonMistakes": [
+      "Dehnungen durch Wippen erzwingen, statt die Position stabil zu halten",
+      "In den Positionen die Luft anhalten, wodurch die Muskelspannung steigt",
+      "Die Hüftbeweglichkeit vernachlässigen und nur die Beine dehnen"
+    ],
+    "cooldownBlocks.0.notes": "Entspannt in die 90/90-Position zurückkehren und die Einheit mit tiefem Atmen ausklingen lassen",
+    "description": "Gezielte Einheit für die Hüftbeweglichkeit, ein wichtiges Gelenk beim Laufen. Verbessert die Schrittlänge, verringert Steifheit nach Laufeinheiten und beugt Haltungsausweichungen durch langes Sitzen vor.",
+    "mainBlocks.0.notes": "45 Sekunden pro Position, fließend zwischen Innen- und Außenrotation wechseln",
+    "mainBlocks.1.notes": "30 Sekunden pro Seite, das Knie sanft nach vorn drücken und die Dehnung im Hüftbeuger spüren",
+    "mainBlocks.2.notes": "45 Sekunden pro Seite, den Rücken gerade halten und die Haltung schrittweise vertiefen",
+    "mainBlocks.3.notes": "8 Wiederholungen pro Seite, tiefer Ausfallschritt mit Brustwirbelsäulenrotation zum vorderen Knie",
+    "name": "Hüftmobilisation für Laufende",
+    "warmupBlocks.0.notes": "Ausfallschritte mit Drehung, um die Hüfte schrittweise aufzuwärmen"
+  },
+  "STR-015": {
+    "$src": "c1562844",
+    "coachingTips": [
+      "Langsam rollen: 2-3 cm pro Sekunde, ohne schnelle Vor- und Rückbewegungen",
+      "Empfindliche Stellen 10-15 Sekunden bearbeiten, bis sich die Spannung löst",
+      "Ideal abends nach einer Laufeinheit oder am Tag nach Intervallen",
+      "Nicht direkt über Knochen wie Kniescheibe und Schienbein oder über Gelenke rollen"
+    ],
+    "commonMistakes": [
+      "Zu schnell rollen, ohne dem Gewebe Zeit zum Entspannen zu geben",
+      "Das IT-Band von Anfang an mit zu viel Druck direkt bearbeiten",
+      "Die Faszienrolle bei einer akuten Verletzung oder an einer entzündeten Stelle verwenden"
+    ],
+    "cooldownBlocks.0.notes": "Zum Abschluss die Hüftbeuger sanft dehnen, 30 Sekunden pro Seite",
+    "cooldownBlocks.1.notes": "Piriformis-Dehnung, 30 Sekunden pro Seite",
+    "description": "Regenerationseinheit mit Selbstmassage durch die Faszienrolle für die beim Laufen am stärksten beanspruchten Muskeln. Verringert Muskelspannung, fördert die Durchblutung und beschleunigt die Erholung zwischen den Einheiten.",
+    "mainBlocks.0.notes": "Langsam vom körpernahen zum körperfernen Ansatz rollen, empfindliche Stellen 10 Sekunden halten",
+    "mainBlocks.1.notes": "Über den Quadrizeps rollen und leicht drehen, um den inneren und äußeren breiten Muskel zu erreichen",
+    "mainBlocks.2.notes": "An der Oberschenkelaußenseite vom Knie zur Hüfte rollen. Bei Laufenden oft eine empfindliche Stelle",
+    "mainBlocks.3.notes": "Nach der Faszienrolle die Sprunggelenksbeweglichkeit testen",
+    "name": "Regeneration mit der Faszienrolle",
+    "warmupBlocks.0.notes": "Vor der Arbeit mit der Faszienrolle die Sprunggelenke sanft mobilisieren"
+  },
+  "STR-016": {
+    "$src": "bc5efa03",
+    "coachingTips": [
+      "Die vorgeschlagene Reihenfolge einhalten: zuerst mit der Faszienrolle Verspannungen lösen, dann die Gelenke mobilisieren",
+      "Diese vollständige Einheit ersetzt die Kombination aus STR-014 und STR-015, wenn wenig Zeit ist",
+      "Diese Einheit an einem Ruhetag oder abends nach einem Lauftag durchführen",
+      "In jeder Position in den Bauch atmen: 4 Sekunden einatmen, 6 Sekunden ausatmen"
+    ],
+    "commonMistakes": [
+      "Alle Übungen hastig durchführen, um das Zeitlimit einzuhalten",
+      "Die Faszienrolle auslassen und bei kalter Muskulatur direkt mit statischen Dehnungen beginnen",
+      "Den Druck der Faszienrolle nicht an die eigene Empfindlichkeit anpassen"
+    ],
+    "cooldownBlocks.0.notes": "Zum Abschluss vollständig in der 90/90-Position entspannen und tief in den Bauch atmen",
+    "description": "Vollständige Mobilitätseinheit mit Hüftübungen, Sprunggelenksmobilität und Selbstmassage mit der Faszienrolle. Deckt alle Risikobereiche von Läufern ab und unterstützt eine optimale Erholung sowie eine umfassende Verletzungsprävention.",
+    "mainBlocks.0.notes": "Oberschenkelrückseite mit der Faszienrolle bearbeiten, langsam und progressiv",
+    "mainBlocks.1.notes": "Oberschenkelvorderseite mit der Faszienrolle bearbeiten, nicht über die Kniescheibe rollen",
+    "mainBlocks.2.notes": "Seitlichen Oberschenkel von Knie bis Hüfte mit der Faszienrolle bearbeiten",
+    "mainBlocks.3.notes": "Übergänge in der 90/90-Position für die allgemeine Hüftmobilität",
+    "mainBlocks.4.notes": "Hüftbeugerdehnung, 30 Sekunden pro Seite, tief atmen",
+    "mainBlocks.5.notes": "Taube, 45 Sekunden pro Seite, die Schwerkraft wirken lassen",
+    "mainBlocks.6.notes": "Sprunggelenksmobilität an der Wand, 10 Wiederholungen pro Seite",
+    "name": "Einheit für die gesamte Mobilität",
+    "warmupBlocks.0.notes": "Gehende Ausfallschritte mit Brustwirbelsäulenrotation zum Aufwärmen des ganzen Körpers"
+  },
+  "STR-017": {
+    "$src": "444348af",
+    "coachingTips": [
+      "Diese Routine ist eine Investition: 25 Minuten Prehab können Trainingsausfälle von mehreren Wochen verhindern",
+      "Exzentrische Wadenheber sind die beste Vorbeugungsübung gegen Achillessehnenbeschwerden",
+      "Clamshells und Seitwärtsschritte mit Band kräftigen den mittleren Gesäßmuskel, einen wichtigen Beckenstabilisator beim Laufen",
+      "Diese Einheit während Steigerungen des Trainingsumfangs 2-3-mal pro Woche einplanen"
+    ],
+    "commonMistakes": [
+      "Prehab auslassen, wenn man sich gut fühlt: Vorbeugung muss regelmäßig sein",
+      "Wadenheber zu schnell und ohne langsame exzentrische Phase ausführen",
+      "Sprunggelenksmobilität vernachlässigen, weil man nur an die Hüften denkt"
+    ],
+    "cooldownBlocks.0.notes": "Hüftbeugerdehnung, 30 Sekunden pro Seite",
+    "cooldownBlocks.1.notes": "Piriformis-Dehnung, 30 Sekunden pro Seite",
+    "description": "Routine zur Verletzungsprävention mit Fokus auf typische Risikobereiche von Läufern: Sprunggelenke, Knie und Hüften. Verbindet Gelenkmobilität mit leichter Kräftigung der Stabilisatoren, um das Risiko von Überlastungsverletzungen zu senken.",
+    "mainBlocks.0.notes": "10 Wiederholungen pro Seite, das Knie an der Wand über die Zehen schieben. Beugt Verstauchungen vor",
+    "mainBlocks.1.notes": "15 Wiederholungen pro Seite, aktiviert den mittleren Gesäßmuskel zur Beckenstabilisierung beim Laufen",
+    "mainBlocks.2.notes": "Widerstandsband oberhalb der Knie, Seitwärtsschritte in halber Kniebeuge",
+    "mainBlocks.3.notes": "15 Wiederholungen pro Bein, ganz auf die Zehenspitzen heben und in 3 Sekunden absenken. Schützt die Achillessehne",
+    "mainBlocks.4.notes": "12 Wiederholungen pro Bein, kräftigt Gesäß und einbeinige Beckenstabilität",
+    "name": "Prehab für Läufer",
+    "warmupBlocks.0.notes": "Ausfallschritte mit Drehung zum Aufwärmen von Hüften und Brustwirbelsäule"
+  }
+}

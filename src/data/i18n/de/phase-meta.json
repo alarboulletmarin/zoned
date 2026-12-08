@@ -1,0 +1,27 @@
+{
+  "base": {
+    "$src": "52953f1e",
+    "value.description": "Grundlagenausdauer aufbauen",
+    "value.label": "Grundlage"
+  },
+  "build": {
+    "$src": "8a349064",
+    "value.description": "Intensität schrittweise steigern",
+    "value.label": "Aufbau"
+  },
+  "peak": {
+    "$src": "b63f994b",
+    "value.description": "Wettkampfspezifische Tempi schärfen",
+    "value.label": "Höhepunkt"
+  },
+  "taper": {
+    "$src": "4e102330",
+    "value.description": "Umfang reduzieren, maximale Frische",
+    "value.label": "Tapering"
+  },
+  "recovery": {
+    "$src": "649d49da",
+    "value.description": "Aktive Regenerationswoche",
+    "value.label": "Regeneration"
+  }
+}

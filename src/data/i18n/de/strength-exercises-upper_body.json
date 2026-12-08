@@ -1,0 +1,62 @@
+{
+  "EX-UB-001": {
+    "$src": "ab1753eb",
+    "description": "Drückübung mit dem eigenen Körpergewicht. Kräftigt Brust, Schultern und Trizeps. Bei Läufern verbessern Liegestütze die Stabilität des Oberkörpers und die Kraft des Armschwungs. Das trägt zu einem effizienteren Schritt bei, besonders bergauf.",
+    "formCues": [
+      "Hände etwas weiter als schulterbreit auf den Boden setzen",
+      "Körper in einer geraden Linie vom Kopf bis zu den Fersen halten (wie bei einem Unterarmstütz)",
+      "Ellbogen beugen und absenken, bis die Brust fast den Boden berührt",
+      "Ellbogen in einem 45-Grad-Winkel zum Körper halten (nicht anlegen oder auf 90 Grad abspreizen)",
+      "Den Boden wegdrücken und den Rumpf dabei angespannt halten"
+    ],
+    "name": "Liegestütze"
+  },
+  "EX-UB-002": {
+    "$src": "860a4727",
+    "description": "Horizontales Ziehen mit einer Kurzhantel, ein Arm nach dem anderen. Kräftigt den oberen Rücken und die Rautenmuskeln, die für eine gute Laufhaltung wichtig sind. Eine aufrechte Haltung mit zurückgenommenen Schultern verbessert die Atemkapazität und die biomechanische Effizienz beim Laufen.",
+    "formCues": [
+      "Ein Knie und eine Hand auf eine Bank stützen, Rücken flach und parallel zum Boden",
+      "Kurzhantel in der freien Hand, Arm gerade nach unten hängen lassen",
+      "Ellbogen Richtung Decke ziehen und dabei das Schulterblatt zusammenführen",
+      "Kurzhantel an den Rippen entlangführen, Ellbogen nah am Körper halten",
+      "Langsam und kontrolliert absenken, ohne den Rumpf zu drehen"
+    ],
+    "name": "Kurzhantelrudern"
+  },
+  "EX-UB-003": {
+    "$src": "56fe19fe",
+    "description": "Ein Widerstandsband auf Brusthöhe auseinanderziehen. Beansprucht die Schulterblatt-Retraktoren (Rhomboiden, mittlerer Trapezmuskel) und wirkt einer Rundrückenhaltung entgegen. Läufer, die viele Stunden nach vorn gebeugt verbringen, profitieren von dieser einfachen und wirksamen Übung.",
+    "formCues": [
+      "Das Band mit beiden Händen vor dem Körper halten, Arme auf Brusthöhe gestreckt",
+      "Die Hände auseinanderziehen und das Band zur Brust ziehen",
+      "Am Ende der Bewegung die Schulterblätter zusammenziehen",
+      "Die Schultern unten halten, nicht hochziehen",
+      "Langsam in die Ausgangsposition zurückkehren und das Band kontrolliert lösen"
+    ],
+    "name": "Band auseinanderziehen"
+  },
+  "EX-UB-004": {
+    "$src": "188efba6",
+    "description": "Mit dem Gesicht nach unten liegen und die Arme in Y-Form über den Kopf heben. Kräftigt den oberen Rücken, den unteren Trapezmuskel und die stabilisierende Schultermuskulatur. Verbessert die Haltung des Oberkörpers und wirkt dem bei Läufern häufigen muskulären Ungleichgewicht zwischen Vorder- und Rückseite entgegen.",
+    "formCues": [
+      "Mit dem Gesicht nach unten liegen, die Arme in Y-Form um 45 Grad ausgestreckt",
+      "Die Daumen zeigen nach oben, um die Außenrotatoren zu aktivieren",
+      "Die Arme vom Boden heben und dabei die Schulterblätter nach unten und hinten zusammenziehen",
+      "Die Stirn am Boden lassen und den Kopf nicht anheben",
+      "Oben 2-3 Sekunden halten und dann langsam absenken"
+    ],
+    "name": "Y-Heben"
+  },
+  "EX-UB-005": {
+    "$src": "9573433d",
+    "description": "Armbeugen und -strecken mit den Händen hinter dem Körper auf einer Box oder Bank. Kräftigt den Trizeps und stabilisiert die Schultern. Läufern helfen kräftige, ausdauernde Arme, auch auf langen Strecken effizient mit den Armen zu schwingen, besonders bei Ermüdung gegen Ende eines Wettkampfs.",
+    "formCues": [
+      "Hände an die Kante einer Box oder Bank setzen, Finger zeigen nach vorn",
+      "Füße am Boden, Beine gestreckt oder gebeugt (leichter)",
+      "Ellbogen beugen und bis etwa 90 Grad absenken",
+      "Rücken nahe an der Box halten und nicht nach vorn wegrutschen",
+      "Zum Hochdrücken die Ellbogen nicht vollständig durchstrecken"
+    ],
+    "name": "Bankstütz-Dips"
+  }
+}

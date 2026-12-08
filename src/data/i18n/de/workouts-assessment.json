@@ -1,0 +1,240 @@
+{
+  "ASS-001": {
+    "$src": "d3254ab4",
+    "coachingTips": [
+      "Schnell anlaufen, aber nicht sprinten",
+      "6 Minuten lang eine gleichmäßige Belastung halten",
+      "Die Distanz auf den nächsten Meter genau notieren",
+      "vVO2max (km/h) = Distanz (m) / 100"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und einbrechen",
+      "Nicht ausreichend aufwärmen",
+      "Den Test auf nicht vermessener Strecke laufen"
+    ],
+    "cooldownStructure.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "cooldownTemplate.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "description": "6-Minuten-Test zur Schätzung der VO2max (Half-Cooper-Test). Gelaufene Distanz x 10 = ungefähre vVO2max. Einfaches und zuverlässiges Protokoll.",
+    "mainSetStructure.0.description": "6-Minuten-Test: die größtmögliche Distanz laufen",
+    "mainSetTemplate.0.description": "6-Minuten-Test: die größtmögliche Distanz laufen",
+    "name": "Half-Cooper-Test für VO2max",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3 Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3 Steigerungsläufe"
+  },
+  "ASS-002": {
+    "$src": "e3417dce",
+    "coachingTips": [
+      "CV = (D2-D1) / (T2-T1), mit D in Metern und T in Sekunden",
+      "Die 1200 m müssen mit maximalem Einsatz gelaufen werden",
+      "Für die 3600 m ist eine gute Renneinteilung nötig",
+      "Die CV entspricht ungefähr dem Tempo über 10 km bis zum Halbmarathon"
+    ],
+    "commonMistakes": [
+      "Für diesen Test nicht ausgeruht genug sein",
+      "Zwischen den beiden Zeitläufen zu kurz erholen",
+      "Die 3600 m schlecht einteilen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Test zur Bestimmung der kritischen Geschwindigkeit (CV). Die CV wird anhand zweier Zeitläufe über 1200 m und 3600 m berechnet. Protokoll nach Billat.",
+    "mainSetStructure.0.description": "Zeitlauf über 1200 m (maximaler Einsatz)",
+    "mainSetStructure.1.description": "Vollständige Erholung",
+    "mainSetStructure.2.description": "Zeitlauf über 3600 m (maximaler Einsatz)",
+    "mainSetTemplate.0.description": "Zeitlauf über 1200 m (maximaler Einsatz)",
+    "mainSetTemplate.1.description": "Vollständige Erholung",
+    "mainSetTemplate.2.description": "Zeitlauf über 3600 m (maximaler Einsatz)",
+    "name": "Test zur kritischen Geschwindigkeit",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "ASS-003": {
+    "$src": "038ae257",
+    "coachingTips": [
+      "Das Tempo einteilen: Der erste km sollte nicht der schnellste sein",
+      "Ein gleichmäßiges Tempo anstreben",
+      "Anhand dieser Zeit lassen sich VO2max, Schwelle und Marathontempo schätzen",
+      "Idealerweise auf einer Laufbahn oder einer zertifizierten Strecke laufen"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten",
+      "Das angestrebte Tempo nicht kennen",
+      "Den Test ermüdet laufen"
+    ],
+    "cooldownStructure.0.description": "Gehen, anschließend lockeres Auslaufen",
+    "cooldownTemplate.0.description": "Gehen, anschließend lockeres Auslaufen",
+    "description": "5K-Zeitlauf zur Bewertung der aktuellen Fitness und zur Prognose der Leistung über andere Distanzen. Ein klassischer Richtwert.",
+    "mainSetStructure.0.description": "5000m-Zeitlauf (maximale Anstrengung)",
+    "mainSetTemplate.0.description": "5000m-Zeitlauf (maximale Anstrengung)",
+    "name": "5K-Zeitlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x Steigerungsläufe"
+  },
+  "ASS-004": {
+    "$src": "e894db63",
+    "coachingTips": [
+      "Für den Test wird eine Audiodatei oder App benötigt",
+      "Starttempo: 8 km/h, pro Stufe +0,5 km/h",
+      "vVO2max = letzte vollständig absolvierte Stufe",
+      "Wissenschaftlich validierter Test (Leger & Lambert, 1982)"
+    ],
+    "commonMistakes": [
+      "Die passende Audiodatei fehlt",
+      "Der Abstand zwischen den Hütchen ist ungenau abgemessen",
+      "Vor der tatsächlichen Erschöpfung aufhören"
+    ],
+    "cooldownStructure.0.description": "Gehen und Erholung",
+    "cooldownTemplate.0.description": "Gehen und Erholung",
+    "description": "Feldtest zur Bestimmung der VO2max mit 20m-Pendelstrecken (VAMEVAL- oder Luc-Leger-Protokoll). Stufenweise Steigerung bis zur Erschöpfung.",
+    "mainSetStructure.0.description": "Progressiver 20m-Pendeltest (Signalton) bis zum Abbruch",
+    "mainSetTemplate.0.description": "Progressiver 20m-Pendeltest (Signalton) bis zum Abbruch",
+    "name": "VO2max-Feldtest (Pendeltest)",
+    "warmupStructure.0.description": "Locker joggen",
+    "warmupStructure.1.description": "Mobilitätsübungen und kurze Beschleunigungen",
+    "warmupTemplate.0.description": "Locker joggen",
+    "warmupTemplate.1.description": "Mobilitätsübungen und kurze Beschleunigungen"
+  },
+  "ASS-005": {
+    "$src": "0af02183",
+    "coachingTips": [
+      "Kräfte einteilen: mit einem Tempo starten, das sich 12 Minuten halten lässt, nicht mit einem Sprint",
+      "Das ideale Tempo liegt zwischen dem 3000-m- und dem 5000-m-Tempo",
+      "Die Gesamtdistanz für die VO2max-Berechnung auf den nächsten Meter genau erfassen"
+    ],
+    "commonMistakes": [
+      "Mit einem Sprint starten und nach 3-4 Minuten einbrechen",
+      "Vor einer maximalen Anstrengung nicht ausreichend aufwärmen",
+      "Den Test bei Hitze oder Wind durchführen und dadurch die Ergebnisse verfälschen"
+    ],
+    "cooldownStructure.0.description": "3 min gehen, dann sehr langsam joggen",
+    "cooldownTemplate.0.description": "3 min gehen, dann sehr langsam joggen",
+    "description": "12-Minuten-Ausdauertest, den Dr. Kenneth Cooper 1968 entwickelt hat. In 12 Minuten die größtmögliche Distanz laufen. Formel: VO2max = (Distanz in Metern - 504.9) / 44.73. Korrelation von 0.90 mit im Labor gemessener VO2max.",
+    "mainSetStructure.0.description": "12-Minuten-Test: mit anhaltender Anstrengung die größtmögliche Distanz laufen",
+    "mainSetTemplate.0.description": "12-Minuten-Test: mit anhaltender Anstrengung die größtmögliche Distanz laufen",
+    "name": "Cooper-Test (12 Minuten)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3x progressive Steigerungsläufe"
+  },
+  "ASS-006": {
+    "$src": "1ede0b40",
+    "coachingTips": [
+      "Für diesen Test ist ein genauer Herzfrequenzmesser unerlässlich",
+      "Der Abknickpunkt ist erreicht, wenn die Herzfrequenz nicht mehr linear mit der Geschwindigkeit steigt",
+      "Den Test auf einer Laufbahn durchführen, um die Geschwindigkeit genau zu steuern"
+    ],
+    "commonMistakes": [
+      "Die Geschwindigkeit zwischen den Stufen unregelmäßig steigern",
+      "Keinen zuverlässigen Herzfrequenzmesser tragen",
+      "Den Test ermüdet oder dehydriert durchführen"
+    ],
+    "cooldownStructure.0.description": "Gehen, dann sehr locker auslaufen",
+    "cooldownTemplate.0.description": "Gehen, dann sehr locker auslaufen",
+    "description": "Stufentest zur Bestimmung der anaeroben Schwelle anhand des Herzfrequenzknickpunkts. Die Geschwindigkeit steigt alle 2 Minuten um 0,5 km/h. Der Knickpunkt (HRDP) zeigt die anaerobe Schwelle an. Protokoll von Francesco Conconi (1982).",
+    "mainSetStructure.0.description": "Progressiver Lauf: mit 8-9 km/h beginnen und alle 200 m (oder 2 min) um 0,5 km/h steigern. Die Herzfrequenz auf jeder Stufe aufzeichnen. Bis zur Erschöpfung fortsetzen.",
+    "mainSetTemplate.0.description": "Progressiver Lauf: mit 8-9 km/h beginnen und alle 200 m (oder 2 min) um 0,5 km/h steigern. Die Herzfrequenz auf jeder Stufe aufzeichnen. Bis zur Erschöpfung fortsetzen.",
+    "name": "Conconi-Test",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Mobilisation und 2x lockere Steigerungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Mobilisation und 2x lockere Steigerungen"
+  },
+  "ASS-007": {
+    "$src": "a4dccf46",
+    "coachingTips": [
+      "Schrittweise steigern: mit 4x800m beginnen und pro Woche eine Wiederholung hinzufügen",
+      "Die Erholung muss genau so lange dauern wie die 800m-Belastung",
+      "Das ist kein präziser wissenschaftlicher Test, aber ein hervorragender Fitnessmaßstab"
+    ],
+    "commonMistakes": [
+      "Schon bei der ersten Einheit alle 10 Wiederholungen laufen",
+      "Die ersten 800m-Wiederholungen schneller laufen als die letzten",
+      "Die Erholung verkürzen und dadurch die Vorhersage verfälschen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Einheit mit 10x800m, entwickelt von Bart Yasso zur Vorhersage der Marathonzeit. Die Zeit für jede 800m-Strecke in Minuten:Sekunden sagt die Marathonzeit in Stunden:Minuten voraus. Z. B. 3:30 pro 800m = Marathon in 3h30. Die Erholung dauert so lange wie die Belastung.",
+    "mainSetStructure.0.between.0.description": "4min lockeres Traben (so lange wie die Belastung)",
+    "mainSetStructure.0.steps.0.description": "800m im Zieltempo (Zeit in min:sec = Marathonzeit in h:min)",
+    "mainSetTemplate.0.description": "10x800m im Zieltempo (Zeit in min:sec = Marathonzeit in h:min)",
+    "mainSetTemplate.0.recovery": "4min lockeres Traben (so lange wie die Belastung)",
+    "name": "Yasso 800 zur Marathonprognose",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x Steigerungsläufe"
+  },
+  "ASS-008": {
+    "$src": "275a9f1f",
+    "coachingTips": [
+      "Die MAF-HF muss konstant bleiben: steigt sie, sofort langsamer laufen",
+      "Der erste Kilometer ist meist der schnellste und der letzte der langsamste, das ist normal",
+      "Diesen Test monatlich unter denselben Bedingungen wiederholen, um den aeroben Fortschritt zu verfolgen"
+    ],
+    "commonMistakes": [
+      "Die MAF-HF nicht strikt einhalten und zu schnell laufen",
+      "Tests unter unterschiedlichen Bedingungen vergleichen (Hitze, Wind, Gelände)",
+      "Sich von anfangs sehr langsamen Tempi entmutigen lassen, das ist zu Beginn normal"
+    ],
+    "cooldownStructure.0.description": "Tempo über 10-15 min schrittweise verringern",
+    "cooldownTemplate.0.description": "Tempo über 10-15 min schrittweise verringern",
+    "description": "Monatlicher Test zur Erfassung der aeroben Entwicklung von Dr. Phil Maffetone. 5 km bei MAF-Herzfrequenz laufen (180 minus Alter, angepasst). Zeit pro Kilometer messen: Verbesserte Zeiten zeigen aeroben Fortschritt.",
+    "mainSetStructure.0.description": "5 km bei konstanter MAF-HF (180 minus Alter). Zeit für jeden Kilometer notieren.",
+    "mainSetTemplate.0.description": "5 km bei konstanter MAF-HF (180 minus Alter). Zeit für jeden Kilometer notieren.",
+    "name": "MAF Test (Maximum Aerobic Function)",
+    "warmupStructure.0.description": "Progressives Aufwärmen: erst gehen, dann über 12-15 min sehr allmählich beschleunigen, bis die MAF-HF erreicht ist",
+    "warmupTemplate.0.description": "Progressives Aufwärmen: erst gehen, dann über 12-15 min sehr allmählich beschleunigen, bis die MAF-HF erreicht ist"
+  },
+  "ASS-009": {
+    "$src": "03c27606",
+    "coachingTips": [
+      "Von Anfang an schnell anlaufen. Ziel ist es, die anaerobe Reserve (D') innerhalb der ersten 150 Sekunden aufzubrauchen",
+      "Kritische Geschwindigkeit (CS) = Durchschnittstempo der letzten 30 Sekunden",
+      "D' = Gesamtdistanz − (CS in m/s × 180 Sekunden)",
+      "Für eine genaue Messung GPS oder Bahnmarkierungen verwenden"
+    ],
+    "commonMistakes": [
+      "Die Anstrengung wie bei einem 1.000-m-Lauf einteilen, statt alles zu geben",
+      "Die maximale Anstrengung nicht die vollen 3 Minuten halten",
+      "Vergessen, das Tempo der letzten 30 Sekunden gesondert zu erfassen"
+    ],
+    "cooldownStructure.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "cooldownTemplate.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "description": "Maximaler 3-Minuten-Test auf der Bahn zur Bestimmung der kritischen Geschwindigkeit (CS) und der anaeroben Reserve (D') in einer einzigen Anstrengung. Das Tempo der letzten 30 Sekunden entspricht der kritischen Geschwindigkeit.",
+    "mainSetStructure.0.description": "3 Minuten anhaltende maximale Anstrengung auf der Bahn. Gesamtdistanz und Tempo der letzten 30 Sekunden erfassen",
+    "mainSetTemplate.0.description": "3 Minuten anhaltende maximale Anstrengung auf der Bahn. Gesamtdistanz und Tempo der letzten 30 Sekunden erfassen",
+    "name": "3-Minuten-All-Out-Test",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
+  },
+  "ASS-010": {
+    "$src": "40d7f5d5",
+    "coachingTips": [
+      "LT1 (aerobe Schwelle) ≈ Stufe, ab der die Herzfrequenz vom linearen Verlauf abweicht (~2 mmol/L)",
+      "LT2 (anaerobe Schwelle) ≈ Stufe, ab der die Belastung nur noch sehr schwer aufrechtzuerhalten ist (~4 mmol/L)",
+      "Auch ohne Laktatmessgerät lässt sich die Schwelle anhand von Herzfrequenz und Belastungsempfinden pro Stufe abschätzen",
+      "Diesen Test zu Beginn eines Trainingszyklus durchführen, um deine Trainingszonen festzulegen"
+    ],
+    "commonMistakes": [
+      "Das Tempo zwischen den Stufen zu schnell steigern",
+      "Die Dauer jeder Stufe nicht einhalten (volle 4-5 Minuten)",
+      "Am Ende jeder Stufe vergessen, die Daten aufzuzeichnen"
+    ],
+    "cooldownStructure.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "cooldownTemplate.0.description": "Gehen, anschließend sehr langsames Joggen",
+    "description": "Stufentest mit ansteigender Belastung: 4-5-minütige Stufen auf der Laufbahn mit schrittweiser Temposteigerung. Ermittelt beide Laktatschwellen (LT1 und LT2) und legt alle Trainingszonen präzise fest.",
+    "mainSetStructure.0.description": "4-5min-Stufen mit steigendem Tempo (+0,5 km/h pro Stufe). Bei ~60 % vVO2max starten. Am Ende jeder Stufe Herzfrequenz, Belastungsempfinden und, falls verfügbar, Laktat aufzeichnen. Bis zur Erschöpfung fortsetzen",
+    "mainSetTemplate.0.description": "4-5min-Stufen mit steigendem Tempo (+0,5 km/h pro Stufe). Bei ~60 % vVO2max starten. Am Ende jeder Stufe Herzfrequenz, Belastungsempfinden und, falls verfügbar, Laktat aufzeichnen. Bis zur Erschöpfung fortsetzen",
+    "name": "Laktatstufentest (Feldprotokoll)",
+    "warmupStructure.0.description": "Langsames Joggen",
+    "warmupTemplate.0.description": "Langsames Joggen"
+  }
+}

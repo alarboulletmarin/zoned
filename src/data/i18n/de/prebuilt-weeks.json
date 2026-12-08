@@ -1,0 +1,120 @@
+{
+  "premiers-pas": {
+    "$src": "6658771e",
+    "description": "Drei lockere Läufe, vier Ruhetage: die erste Woche für jemanden, der noch nicht läuft. Nichts Intensives, es geht nur darum, anzufangen.",
+    "name": "Erste Schritte",
+    "provenance": "Vorsichtiger Aufbau für Einsteiger, die 10-Prozent-Regel",
+    "sessions.0.why": "Geh-Lauf-Wechsel: So gewöhnen sich Sehnen und Bänder an die Belastung, ohne dass die Atmung außer Kontrolle gerät.",
+    "sessions.1.why": "Grundlagenausdauer in einem Tempo, bei dem du noch sprechen kannst: Das ist der Maßstab, nicht die Uhr.",
+    "sessions.2.why": "Kurzer langer Lauf: Der längste Lauf der Woche bleibt überschaubar, und am Wochenende bleiben zwei Tage zur Erholung.",
+    "whyItWorks": "Bei Laufanfängern sind Sehnen und Knochen der begrenzende Faktor, nicht die Atmung: Sie passen sich langsamer an als das Herz-Kreislauf-System. Drei sehr lockere Läufe mit Ruhetagen dazwischen geben diesen Geweben Zeit, mitzuhalten. Die Woche sollte unverändert wiederholt werden, bevor etwas hinzukommt. Der Wechsel aus Gehen und Laufen in der ersten Einheit ist keine Abkürzung, sondern der sicherste Weg, den Umfang aufzubauen."
+  },
+  "base-aerobie-80-20": {
+    "$src": "2424c382",
+    "description": "Eine Grundlagenwoche: 4 von 5 Einheiten locker, eine einzige Qualitätseinheit. So baust du Ausdauer auf, ohne dich müde zu laufen.",
+    "name": "Aerobe Grundlage 80/20",
+    "provenance": "Polarisiertes 80/20-Modell, Stephen Seiler",
+    "sessions.0.why": "Grundlagenausdauer in Z2: eröffnet die Woche ohne Ermüdung und baut die aerobe Grundlage auf.",
+    "sessions.1.why": "Die einzige harte Einheit: ein kurzer Schwellenlauf verbessert die Laktatschwelle und liegt weit entfernt vom langen Lauf.",
+    "sessions.2.why": "Regenerationslauf am Tag nach der Qualitätseinheit: unterstützt den Abbau und hält den Umfang locker.",
+    "sessions.3.why": "Langer Lauf am Samstag in Z1-Z2: das Fundament der Ausdauer, vollständig locker.",
+    "sessions.4.why": "Natürliche Regeneration zum Wochenabschluss: bringt den Kreislauf in Schwung und macht die Beine leichter.",
+    "whyItWorks": "Die meisten Minuten in Z1-Z2 bewirken zentrale aerobe Anpassungen (Mitochondriendichte, Kapillarisierung) bei geringer neuromuskulärer Belastung. Eine einzige harte Einheit reicht aus, um die VO2max zu erhalten und zugleich Raum für vollständige Erholung zu lassen. So bleibt die Belastung Woche für Woche nachhaltig."
+  },
+  "bloc-developpement-seuil": {
+    "$src": "04b634ae",
+    "description": "Zwei zeitlich getrennte Schwellen-Einheiten, eingerahmt von lockeren Läufen und einem langen Lauf. Diese Woche hebt nach dem Grundlagenaufbau die aerobe Leistungsgrenze an.",
+    "name": "Aufbaublock, Schwelle",
+    "provenance": "Schwellentraining, Jack Daniels (Running Formula)",
+    "sessions.0.why": "Regenerative Ausdauer: beginnt die Woche locker und bereitet die Beine auf den ersten Schwellenlauf vor.",
+    "sessions.1.why": "Erster durchgehender Schwellenlauf: das Schwellentempo halten, um den Punkt der Laktatansammlung hinauszuschieben.",
+    "sessions.2.why": "Aktive Erholung zwischen den beiden harten Tagen: lädt die Kräfte auf, ohne den Trainingsreiz zunichtezumachen.",
+    "sessions.3.why": "Zweiter Schwellenlauf als 2×15 min: mehr Zeit an der Schwelle, 48 h nach dem ersten Lauf zur Erholung.",
+    "sessions.4.why": "Langer Lauf mit reiner Ausdauer am Samstag: lockerer aerober Umfang, mit großem Abstand zu beiden Schwellenläufen.",
+    "sessions.5.why": "Natürlicher Regenerationslauf: schließt den Block ab und lockert die Beine nach dem langen Lauf.",
+    "whyItWorks": "Zwei Schwellen-Einheiten pro Woche, getrennt durch mindestens 48 h lockeres Laufen, erhöhen das Tempo, bei dem sich Laktat anzusammeln beginnt. Das ist ein wichtiger Faktor für Ausdauer. Der Wechsel zwischen hart und locker respektiert die Superkompensation: Auf jeden Reiz folgt echte Erholung, bevor der nächste kommt."
+  },
+  "bloc-cotes": {
+    "$src": "b95c938e",
+    "description": "Zwei zeitlich getrennte Bergeinheiten und ein langer Lauf mit Höhenmetern: spezifische Laufkraft, ganz ohne Fitnessstudio.",
+    "name": "Bergblock",
+    "provenance": "Berge als spezifisches Krafttraining, Daniels (Running Formula)",
+    "sessions.0.why": "Grundlagenausdauer: flach und locker, bereitet die Beine auf die bevorstehenden Bergeinheiten vor.",
+    "sessions.1.why": "Kurze Bergläufe: flotte Anstiege, der direkteste Kraftreiz der Woche.",
+    "sessions.2.why": "Regenerative Ausdauer nach einem Ruhetag: bringt den Kreislauf in Schwung, ohne zu belasten.",
+    "sessions.3.why": "Progressive Bergläufe, kürzer als am Dienstag: der Reiz wird wiederholt, nicht verdoppelt.",
+    "sessions.4.why": "Langer Lauf mit Höhenmetern: locker bergauf, hier beginnt sich der Kraftzuwachs der Woche auszuzahlen.",
+    "whyItWorks": "Beim Bergauflaufen werden pro Schritt mehr Muskelfasern beansprucht als bei gleicher Anstrengung auf flachem Boden, bei geringerer Aufprallbelastung. So gewinnst du Kraft und Laufökonomie, ohne die Gelenke wie bei maximalem Tempo zu belasten. Daniels setzt dieses Training vor den Bahnintervallen ein, als Brücke von der Grundlagenausdauer zur Intensität. Bergablaufen belastet die Muskeln exzentrisch, daher folgen zwei vollständige Ruhetage."
+  },
+  "gros-volume-polarise": {
+    "$src": "b91de101",
+    "description": "Sechs Einheiten, viele lockere Läufe, ein einziger Qualitätstag: die umfangreiche Woche erfahrener Läufer, polarisiert und dadurch nachhaltig.",
+    "name": "Hoher Umfang, polarisiert",
+    "provenance": "Polarisierte Verteilung im Spitzensport, Seiler & Tønnessen",
+    "sessions.0.why": "Ausdauer in der Gruppe: ein großer lockerer aerober Block eröffnet den Wochenumfang.",
+    "sessions.1.why": "Grundlagenausdauer: weitere lockere Kilometer sammeln aeroben Umfang ohne Intensität.",
+    "sessions.2.why": "Die einzige harte Einheit: gezieltes VO2-Training erhält trotz des hohen Umfangs die obere Leistungsgrenze.",
+    "sessions.3.why": "Langer Regenerationslauf nach der Qualitätseinheit: locker, aber ordentlich umfangreich, denn auch das sind Kilometer.",
+    "sessions.4.why": "Langer Lauf für Ausdauerfestigkeit: der größte Block der Woche, vollständig locker und lang genug, um die Widerstandsfähigkeit gegen Herzdrift zu trainieren.",
+    "sessions.5.why": "Regenerative Ausdauer: lockert die Beine nach dem langen Lauf und rundet den Umfang behutsam ab.",
+    "whyItWorks": "Ausdauersportler auf Spitzenniveau sammeln den Großteil ihres Umfangs deutlich unterhalb der Schwelle und konzentrieren die Intensität auf wenige Einheiten. Viele lockere Kilometer maximieren die peripheren aeroben Anpassungen, während eine einzige harte Einheit die obere Leistungsgrenze erhält. Der hohe Umfang übersteigt so nicht die Erholungskapazität."
+  },
+  "semaine-pic": {
+    "$src": "3cecc17b",
+    "description": "Die härteste Woche des Zyklus: zwei Qualitätseinheiten und der längste Lauf, bevor du den Umfang reduzierst.",
+    "name": "Spitzenwoche",
+    "provenance": "Progressive Belastungssteigerung und anschließendes Taper, Pfitzinger & Douglas",
+    "sessions.0.why": "Grundlagenausdauer: beginnt die Woche locker, damit du die erste Qualitätseinheit frisch angehst.",
+    "sessions.1.why": "10-km-Tempo: die spezifische Einheit der Spitzenphase, die das Wettkampftempo in den Beinen verankert.",
+    "sessions.2.why": "Aktive Regeneration: der nötige Puffertag zwischen den zwei Qualitätseinheiten der Woche.",
+    "sessions.3.why": "Klassischer Tempodauerlauf: die zweite Qualitätseinheit, diesmal an der Schwelle, und trainiert die andere Seite der Leistung.",
+    "sessions.4.why": "Regenerationslauf: lockert die Beine vor dem langen Lauf am nächsten Tag.",
+    "sessions.5.why": "Progressiver langer Lauf: der längste des Blocks, zum Schluss etwas schneller als zu Beginn.",
+    "whyItWorks": "In der Spitzenphase konzentriert sich die höchste Belastung des Blocks, solange der Körper sie noch frisch verarbeiten kann. Zwei Qualitätseinheiten mit zwei Tagen Abstand halten Schwelle und Wettkampftempo aufrecht, der längste Lauf festigt die Ausdauer. Es ist die letzte Woche mit Umfangsaufbau: Danach sinkt der Umfang, während nur die Intensität bleibt."
+  },
+  "allure-specifique": {
+    "$src": "ba4a7aef",
+    "description": "Zwei Einheiten im Zieltempo und ein langer Lauf, der schneller endet als er beginnt: Diese Woche prägt den Wettkampfrhythmus im Körper.",
+    "name": "Woche im Wettkampftempo",
+    "provenance": "Trainingsspezifität, Daniels (Running Formula)",
+    "sessions.0.why": "Grundlagenausdauer: die einzige Einheit der Woche ohne Tempovorgabe.",
+    "sessions.1.why": "Halbmarathontempo: der längste spezifische Block der Woche, der den Rhythmus festlegt.",
+    "sessions.2.why": "Marathon-Tempodauerlauf: eine zweite, kürzere Temposterinnerung, mit einem Ruhetag auf beiden Seiten.",
+    "sessions.3.why": "Progressiver langer Lauf: schneller beenden als begonnen, genau wie am Wettkampftag gefordert.",
+    "sessions.4.why": "Natürliche Regeneration am Tag nach dem langen Lauf: mit lockeren Beinen in die nächste Woche.",
+    "whyItWorks": "Je näher der Wettkampf rückt, desto ähnlicher sollte das Training dem Rennen sein. Wiederholte längere Abschnitte im Zieltempo verankern Schritt, Atmung und Krafteinteilung genau in diesem Rhythmus. Der progressive lange Lauf bringt dir bei, mit müden Beinen schnell zu beenden. Hier zählt die Spezifität, nicht der Umfang oder die höchste Intensität."
+  },
+  "affutage-vo2": {
+    "$src": "42847a3d",
+    "description": "Reduzierter Umfang, gleichbleibende Intensität: ein wenig kurzes VO2-Training hält dich spritzig, ohne vor dem Wettkampfziel Müdigkeit anzuhäufen.",
+    "name": "VO2-Schärfung im Taper",
+    "provenance": "Tapering-Prinzipien, Bosquet & Mujika (Metaanalyse)",
+    "sessions.0.why": "Kurzer Erhaltungslauf: hält das aerobe System in Gang, während des Tapers bleibt der Umfang niedrig.",
+    "sessions.1.why": "VO2max vor dem Rennen: einige flotte Wiederholungen halten dich frisch, ohne zu ermüden, die typische Taper-Einheit.",
+    "sessions.2.why": "Kurze aktive Regeneration: baut die Einheit von gestern ab, ohne den Umfang mitten im Taper zu erhöhen.",
+    "sessions.3.why": "Aktivierung vor dem Rennen: kurzer Lauf und 4x20s Steigerungsläufe, der zweite Intensitätsreiz verhindert, dass aus dem Taper eine lockere Woche wird.",
+    "sessions.4.why": "Verkürzter langer Lauf: das Gefühl eines langen Laufs bleibt erhalten, aber du kommst frisch ins Rennen.",
+    "whyItWorks": "Beim Taper wird der Umfang um 40-60 % reduziert, während etwas Intensität erhalten bleibt: Die Müdigkeit nimmt schneller ab als die Fitness, und die Frische steigt. Kurze VO2-Wiederholungen erhalten die Laufökonomie und das neuromuskuläre System, ohne anhaltende Ermüdung zu verursachen."
+  },
+  "semaine-recuperation": {
+    "$src": "7f33d0c2",
+    "description": "Drei kurze lockere Läufe, keinerlei Intensität. Die Entlastungswoche macht aus dem gesammelten Training tatsächlichen Fortschritt.",
+    "name": "Erholungswoche",
+    "provenance": "Periodisierung, Entlastungswoche",
+    "sessions.0.why": "Regenerationslauf: in einem Tempo, bei dem du dich unterhalten kannst, einfach um den Kreislauf in Gang zu bringen.",
+    "sessions.1.why": "Aktive Regeneration zur Wochenmitte: Bewegung ohne zusätzliche Belastung.",
+    "sessions.2.why": "Etwas längere natürliche Regeneration: entspannt laufen und die Uhr ausgeschaltet lassen.",
+    "whyItWorks": "Fortschritt entsteht nicht allein durch Training, sondern auch durch die anschließende Erholung. Eine Woche mit weniger Umfang und Intensität lässt die angesammelte Müdigkeit abklingen und die Superkompensation wirken. Du kommst stärker zurück, nicht müder."
+  },
+  "reprise-douce": {
+    "$src": "8d7c88c8",
+    "description": "Vier sehr lockere, kurze und progressive Läufe ganz ohne Intensität. Die Wiedereinstiegswoche nach einer Pause oder Verletzung.",
+    "name": "Sanfter Wiedereinstieg",
+    "provenance": "Schrittweise Rückkehr zur Belastung, Vorsicht mit Vorrang für das Gewebe",
+    "sessions.0.why": "Regeneration mit Geh-Lauf-Wechsel: Der Wechsel zwischen Gehen und Laufen schont das Gewebe beim allerersten Lauf nach dem Wiedereinstieg.",
+    "sessions.1.why": "Aktive Regeneration: locker bleiben und auf den Körper hören, ohne zu forcieren.",
+    "sessions.2.why": "Leichter aerober Lauf: der erste richtige Lauf ohne Unterbrechung, weiterhin gut kontrolliert.",
+    "sessions.3.why": "Kurzer langer Lauf: ein etwas längerer lockerer Samstag, damit sich der Körper wieder an die Zeit auf den Beinen gewöhnt.",
+    "whyItWorks": "Nach dem Wiedereinstieg erholen sich Muskeln schneller als Sehnen, Knochen und Knorpel. Wenn alles locker bleibt und der Umfang sehr allmählich steigt, hat das Bindegewebe Zeit, sich wieder anzupassen. So lässt sich der häufigste Rückfall vermeiden: zu viel, zu früh."
+  }
+}

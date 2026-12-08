@@ -1,0 +1,31 @@
+{
+  "/calculators/zones": {
+    "$src": "b9e8acd1",
+    "anchors": [
+      "Herzfrequenzzonen-Rechner",
+      "Trainingszonen anhand der vVO2max",
+      "Deine Herzfrequenzzonen berechnen"
+    ]
+  },
+  "/learn/zones": {
+    "$src": "71dfd564",
+    "anchors": [
+      "Die 6 Zonen verstehen",
+      "Zu welcher Zone eine Einheit gehört"
+    ]
+  },
+  "/calculators/vma": {
+    "$src": "3a53d099",
+    "anchors": [
+      "Äquivalente Wettkampfzeiten",
+      "Eine Zeit auf eine andere Distanz übertragen"
+    ]
+  },
+  "/calculators/table-allures": {
+    "$src": "3481fd45",
+    "anchors": [
+      "Tempotabelle von 3:00 bis 10:00 min/km",
+      "Referenzzeiten für jedes Tempo"
+    ]
+  }
+}

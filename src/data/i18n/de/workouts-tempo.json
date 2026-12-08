@@ -1,0 +1,455 @@
+{
+  "TMP-001": {
+    "$src": "fce9b18b",
+    "coachingTips": [
+      "Tempodauerlauf-Tempo = Marathon-Tempo + 10-20 s/km",
+      "Du solltest kurze Sätze sprechen können",
+      "Die Anstrengung gleichmäßig halten"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und nach 15 Minuten nachlassen",
+      "Tempodauerlauf und Schwelle verwechseln (Tempodauerlauf ist langsamer)"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Gleichmäßiger Lauf im Tempodauerlauf-Tempo (Z3/aerobe Schwelle). Anhaltende, aber kontrollierte Anstrengung bei ungefähr 80-85 % der maximalen Herzfrequenz.",
+    "mainSetStructure.0.description": "Gleichmäßiger Tempodauerlauf",
+    "mainSetTemplate.0.description": "Gleichmäßiger Tempodauerlauf",
+    "name": "Klassischer Tempodauerlauf",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "TMP-002": {
+    "$src": "1a6d7330",
+    "coachingTips": [
+      "Perfekt für den Einstieg in den Tempodauerlauf",
+      "Auf das Körpergefühl achten",
+      "Die Dauer pro Woche um 2-3 min steigern"
+    ],
+    "commonMistakes": [
+      "Die Dauer zu schnell verlängern wollen",
+      "In Z4 statt in Z3 laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurze Tempodauerlauf-Variante für Anfänger oder Erholungswochen. 15 Minuten im Tempodauerlauf-Tempo.",
+    "mainSetStructure.0.description": "Durchgehender Tempodauerlauf",
+    "mainSetTemplate.0.description": "Durchgehender Tempodauerlauf",
+    "name": "Kurzer Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-003": {
+    "$src": "53704402",
+    "coachingTips": [
+      "Anspruchsvolle Einheit, für normale Trainingswochen einplanen",
+      "Vorher und nachher trinken",
+      "Sehr gute Marathonvorbereitung"
+    ],
+    "commonMistakes": [
+      "Diese Einheit zu oft absolvieren",
+      "Danach nicht ausreichend erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Verlängerter Tempodauerlauf über 30-35 Minuten. Entwickelt spezifische Ausdauer und Ermüdungsresistenz.",
+    "mainSetStructure.0.description": "Durchgehender Tempodauerlauf",
+    "mainSetTemplate.0.description": "Durchgehender Tempodauerlauf",
+    "name": "Langer Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Steigerungsläufe"
+  },
+  "TMP-004": {
+    "$src": "c0846b1e",
+    "coachingTips": [
+      "Jeden Abschnitt im gleichen Tempo laufen",
+      "Die Erholung ist kurz, in Bewegung bleiben",
+      "Ideal, um auf einen durchgehenden Tempodauerlauf hinzuarbeiten"
+    ],
+    "commonMistakes": [
+      "Den letzten Abschnitt schneller laufen",
+      "Zu lange erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf in Abschnitte mit kurzen Erholungen aufgeteilt. Zugänglicher als ein durchgehender Tempodauerlauf.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "10min Tempodauerlauf",
+    "mainSetTemplate.0.description": "3x10min Tempodauerlauf mit 2min Erholung in Z1",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Intervall-Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-005": {
+    "$src": "a2ed53b3",
+    "coachingTips": [
+      "Sehr allmählich steigern, nur um wenige Sekunden/km",
+      "Der letzte Block sollte gut zu bewältigen sein",
+      "Ausgezeichnete Vorbereitung auf negative Splits"
+    ],
+    "commonMistakes": [
+      "Zu Beginn zu stark beschleunigen",
+      "Mit einem Sprint abschließen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf, der locker beginnt und schrittweise schneller wird. Vermittelt die Steuerung der Anstrengung über längere Zeit.",
+    "mainSetStructure.0.description": "Tempodauerlauf im unteren Bereich von Z3",
+    "mainSetStructure.1.description": "Tempodauerlauf im mittleren Bereich von Z3",
+    "mainSetStructure.2.description": "Tempodauerlauf im oberen Bereich von Z3",
+    "mainSetTemplate.0.description": "Tempodauerlauf im unteren Bereich von Z3",
+    "mainSetTemplate.1.description": "Tempodauerlauf im mittleren Bereich von Z3",
+    "mainSetTemplate.2.description": "Tempodauerlauf im oberen Bereich von Z3",
+    "name": "Progressiver Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-006": {
+    "$src": "a7c84108",
+    "coachingTips": [
+      "Der Tempodauerlauf folgt auf bereits müde Beine",
+      "Simuliert Wettkampfbedingungen",
+      "Hervorragend für mentale Stärke"
+    ],
+    "commonMistakes": [
+      "Den anfänglichen Ausdauerabschnitt zu schnell laufen",
+      "Das Tempo am Ende nicht halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf zwischen Ausdauerabschnitten. Simuliert die Ermüdung im Wettkampf.",
+    "mainSetStructure.0.description": "Grundlagenausdauer in Z2",
+    "mainSetStructure.1.description": "Tempodauerlauf in Z3",
+    "mainSetStructure.2.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.0.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.1.description": "Tempodauerlauf in Z3",
+    "mainSetTemplate.2.description": "Grundlagenausdauer in Z2",
+    "name": "Sandwich-Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-007": {
+    "$src": "bffe3b4a",
+    "coachingTips": [
+      "Jeder Block etwas schneller",
+      "Der letzte Block kann Z4 berühren",
+      "Mental anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu schnell beginnen",
+      "Bei den folgenden Blöcken nicht ausreichend beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf-Blöcke, die kürzer, aber progressiv schneller werden.",
+    "mainSetStructure.0.description": "12min Tempodauerlauf, unterer Z3-Bereich",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "8min Tempodauerlauf, mittlerer Z3-Bereich",
+    "mainSetStructure.3.description": "Erholung",
+    "mainSetStructure.4.description": "4min Tempodauerlauf, oberer Z3-Bereich/Z4",
+    "mainSetTemplate.0.description": "12min Tempodauerlauf, unterer Z3-Bereich",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "8min Tempodauerlauf, mittlerer Z3-Bereich",
+    "mainSetTemplate.3.description": "Erholung",
+    "mainSetTemplate.4.description": "4min Tempodauerlauf, oberer Z3-Bereich/Z4",
+    "name": "Verkürzter Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Steigerungsläufe"
+  },
+  "TMP-008": {
+    "$src": "9461e183",
+    "coachingTips": [
+      "Mit der GPS-Uhr das Tempo einstellen",
+      "Das Tempo bewusst wahrnehmen und verinnerlichen",
+      "Ideal auf flachen, vermessenen Strecken"
+    ],
+    "commonMistakes": [
+      "Schneller als das angestrebte Tempo laufen",
+      "Das Tempo während des Abschnitts variieren"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Marathonspezifischer Tempodauerlauf. Verbessert die Effizienz bei genau dieser Intensität.",
+    "mainSetStructure.0.description": "Im exakten Marathontempo laufen",
+    "mainSetTemplate.0.description": "Im exakten Marathontempo laufen",
+    "name": "Tempodauerlauf im Marathontempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-009": {
+    "$src": "1b0796ec",
+    "coachingTips": [
+      "Halbmarathontempo liegt zwischen Marathon- und Schwellentempo",
+      "Kontrolliert atmen",
+      "Schlüsseleinheit zur Vorbereitung auf den Halbmarathon"
+    ],
+    "commonMistakes": [
+      "Mit dem 10-km-Tempo verwechseln",
+      "Danach nicht ausreichend erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf im Halbmarathontempo. Liegt zwischen dem klassischen Tempodauerlauf und der Schwelle.",
+    "mainSetStructure.0.description": "Im Halbmarathontempo laufen",
+    "mainSetTemplate.0.description": "Im Halbmarathontempo laufen",
+    "name": "Tempodauerlauf im Halbmarathontempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-010": {
+    "$src": "3e2c29fc",
+    "coachingTips": [
+      "Die Anstrengung halten, nicht das Tempo",
+      "Bergauf etwas mehr Druck geben",
+      "Bergab erholen"
+    ],
+    "commonMistakes": [
+      "Überall dasselbe Tempo halten wollen",
+      "Anstiege zu aggressiv angehen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf auf hügeliger Strecke. Entwickelt Kraft und Anpassungsfähigkeit ans Gelände.",
+    "mainSetStructure.0.description": "Tempodauerlauf auf hügeliger Strecke, gleichmäßige Anstrengung",
+    "mainSetTemplate.0.description": "Tempodauerlauf auf hügeliger Strecke, gleichmäßige Anstrengung",
+    "name": "Tempodauerlauf auf hügeliger Strecke",
+    "warmupStructure.0.description": "Auf flachem Gelände joggen",
+    "warmupTemplate.0.description": "Auf flachem Gelände joggen"
+  },
+  "TMP-011": {
+    "$src": "e9c35ca3",
+    "coachingTips": [
+      "Das Finish sollte kein Sprint sein",
+      "Progressiver Übergang in Richtung Z4",
+      "Simuliert ein Wettkampffinish"
+    ],
+    "commonMistakes": [
+      "Am Anfang zu viel zurückhalten",
+      "Im anaeroben Bereich finishen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Klassischer Tempodauerlauf mit abschließender Beschleunigung in Richtung Schwelle. Vermittelt, am Ende stark zu laufen.",
+    "mainSetStructure.0.description": "Tempodauerlauf in Z3",
+    "mainSetStructure.1.description": "Auf der Schwelle in Z4 finishen",
+    "mainSetTemplate.0.description": "Tempodauerlauf in Z3",
+    "mainSetTemplate.1.description": "Auf der Schwelle in Z4 finishen",
+    "name": "Tempodauerlauf mit schnellem Finish",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-012": {
+    "$src": "4ab2c9ad",
+    "coachingTips": [
+      "Kurze Erholung bedeutet kumulative Ermüdung",
+      "Jedes Intervall im gleichen Tempo laufen",
+      "Insgesamt 25min im Tempotempo"
+    ],
+    "commonMistakes": [
+      "Die ersten Intervalle schneller laufen",
+      "Zu lange erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Lange Intervalle im Tempotempo mit sehr kurzer Erholung. Beliebtes amerikanisches Format.",
+    "mainSetStructure.0.between.0.description": "1min in Z1 traben",
+    "mainSetStructure.0.steps.0.description": "5min Tempodauerlauf",
+    "mainSetTemplate.0.description": "5x5min Tempodauerlauf mit 1min Erholung",
+    "mainSetTemplate.0.recovery": "1min in Z1 traben",
+    "name": "Cruise-Intervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-013": {
+    "$src": "db16df63",
+    "coachingTips": [
+      "GPS zu Hause lassen",
+      "Nach Gefühl laufen",
+      "Die Belastung sollte anhaltend, aber durchhaltbar sein"
+    ],
+    "commonMistakes": [
+      "Ohne Orientierungspunkte zu schnell laufen",
+      "Nicht auf den eigenen Körper hören"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Vom kenianischen Training inspirierter Tempodauerlauf: anhaltende Belastung nach Gefühl, ohne Uhr.",
+    "mainSetStructure.0.description": "Nach Gefühl im Tempo laufen",
+    "mainSetTemplate.0.description": "Nach Gefühl im Tempo laufen",
+    "name": "Kenianischer Tempodauerlauf",
+    "warmupStructure.0.description": "Locker joggen",
+    "warmupTemplate.0.description": "Locker joggen"
+  },
+  "TMP-014": {
+    "$src": "cf9a611e",
+    "coachingTips": [
+      "Trainingspartner auf ähnlichem Niveau finden",
+      "Alle 5 Minuten wechseln, wer führt",
+      "Windschatten hilft, das Tempo zu halten"
+    ],
+    "commonMistakes": [
+      "Mit jemandem laufen, der zu schnell ist",
+      "Andere die ganze Führungsarbeit machen lassen"
+    ],
+    "cooldownStructure.0.description": "Gemeinsam erholsam auslaufen",
+    "cooldownTemplate.0.description": "Gemeinsam erholsam auslaufen",
+    "description": "Tempodauerlauf mit einem Trainingspartner oder einer Gruppe auf ähnlichem Niveau.",
+    "mainSetStructure.0.description": "Gemeinsam Tempodauerlauf, mit wechselnder Führung",
+    "mainSetTemplate.0.description": "Gemeinsam Tempodauerlauf, mit wechselnder Führung",
+    "name": "Gruppen-Tempodauerlauf",
+    "warmupStructure.0.description": "Gemeinsam locker einlaufen",
+    "warmupTemplate.0.description": "Gemeinsam locker einlaufen"
+  },
+  "TMP-015": {
+    "$src": "391544c0",
+    "coachingTips": [
+      "Kürzer und weniger intensiv als üblich",
+      "Ziel: Fitness erhalten, nicht steigern",
+      "Ideal an Tag -4 oder -5 vor dem Wettkampf"
+    ],
+    "commonMistakes": [
+      "In der Wettkampfwoche zu viel machen",
+      "Im Wettkampftempo statt im Tempodauerlauftempo laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurzer und kontrollierter Tempodauerlauf in der Wettkampfwoche. Erhält das Tempogefühl ohne Ermüdung.",
+    "mainSetStructure.0.description": "Kontrollierter Tempodauerlauf",
+    "mainSetTemplate.0.description": "Kontrollierter Tempodauerlauf",
+    "name": "Tempodauerlauf vor dem Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-016": {
+    "$src": "e8ec5c08",
+    "coachingTips": [
+      "Schwellentempo bedeutet kontrollierte, aber anhaltende Atmung",
+      "Keine Pausen, durchgehende Belastung",
+      "Flache, vermessene Strecke ideal",
+      "Ebenso eine mentale wie körperliche Einheit",
+      "Referenz: Jack Daniels Running Formula"
+    ],
+    "commonMistakes": [
+      "Zu schnell beginnen",
+      "Schwelle mit 10-km-Tempo verwechseln",
+      "Auf halber Strecke mental aufgeben"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Klassiker von Jack Daniels: 40 durchgehende Minuten an der Schwelle ohne Pausen. Entwickelt die Ausdauer an der Laktatschwelle. Mental anspruchsvolle Einheit.",
+    "mainSetStructure.0.description": "40min durchgehend an der Schwelle",
+    "mainSetTemplate.0.description": "40min durchgehend an der Schwelle",
+    "name": "40-minütiger durchgehender Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Einige Steigerungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Einige Steigerungen"
+  },
+  "TMP-017": {
+    "$src": "7e68d891",
+    "coachingTips": [
+      "Z3 = anhaltende, aber gut zu bewältigende Anstrengung",
+      "Kurze Sätze solltest du noch sprechen können",
+      "Zwischenschritt zum klassischen 20-25min-Tempodauerlauf",
+      "Jeden Block pro Woche um 2min verlängern"
+    ],
+    "commonMistakes": [
+      "In Z4 statt in Z3 laufen",
+      "Die Blöcke zu schnell verlängern wollen",
+      "Die 3-minütige Erholung nicht einhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Erste Erfahrung mit Tempodauerläufen für Anfänger. Zwei 8-Minuten-Blöcke in Z3, um anhaltende Anstrengung kennenzulernen.",
+    "mainSetStructure.0.description": "8min Tempodauerlauf in Z3",
+    "mainSetStructure.1.description": "Erholung mit lockerem Traben",
+    "mainSetStructure.2.description": "8min Tempodauerlauf in Z3",
+    "mainSetTemplate.0.description": "8min Tempodauerlauf in Z3",
+    "mainSetTemplate.1.description": "Erholung mit lockerem Traben",
+    "mainSetTemplate.2.description": "8min Tempodauerlauf in Z3",
+    "name": "Einstieg in den Tempodauerlauf",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "TMP-018": {
+    "$src": "0305c467",
+    "coachingTips": [
+      "Jeder Abschnitt wird in gleichmäßigem Tempo gelaufen, ohne Tempowechsel innerhalb des Abschnitts",
+      "Nie schneller als im Marathon-Tempo laufen, auch nicht am Ende der Einheit",
+      "Übergänge zwischen Abschnitten sollen fließend sein, ohne abrupte Beschleunigung",
+      "Gesamtdauer an dein Niveau anpassen: 60 min für Fortgeschrittene, 90 min für Erfahrene"
+    ],
+    "commonMistakes": [
+      "Den ersten Abschnitt zu schnell, oberhalb von 85 % des Marathon-Tempos, beginnen",
+      "Innerhalb eines Abschnitts progressiv beschleunigen, statt das Tempo konstant zu halten",
+      "Diese Einheit mit einem klassischen Tempodauerlauf verwechseln und von Beginn an forcieren"
+    ],
+    "cooldownStructure.0.description": "Progressives Auslaufen",
+    "cooldownTemplate.0.description": "Progressives Auslaufen",
+    "description": "Gleichmäßiger 60-90-min-Lauf, aufgeteilt in 3-4 Abschnitte mit konstantem, aber zunehmendem Tempo: von 85 % bis 100 % des Marathon-Tempos. Canova-Methode zur Entwicklung des Umgangs mit Ermüdung bei längerer Belastung.",
+    "mainSetStructure.0.description": "Abschnitt 1: 20 min bei 85 % des Marathon-Tempos (direkter Übergang zum nächsten Abschnitt)",
+    "mainSetStructure.1.description": "Abschnitt 2: 20 min bei 90 % des Marathon-Tempos (direkter Übergang)",
+    "mainSetStructure.2.description": "Abschnitt 3: 15 min bei 95 % des Marathon-Tempos (direkter Übergang)",
+    "mainSetStructure.3.description": "Abschnitt 4: 10 min bei 100 % des Marathon-Tempos",
+    "mainSetTemplate.0.description": "Abschnitt 1: 20 min bei 85 % des Marathon-Tempos (direkter Übergang zum nächsten Abschnitt)",
+    "mainSetTemplate.1.description": "Abschnitt 2: 20 min bei 90 % des Marathon-Tempos (direkter Übergang)",
+    "mainSetTemplate.2.description": "Abschnitt 3: 15 min bei 95 % des Marathon-Tempos (direkter Übergang)",
+    "mainSetTemplate.3.description": "Abschnitt 4: 10 min bei 100 % des Marathon-Tempos",
+    "name": "Allgemeiner progressiver Lauf (Canova)",
+    "warmupStructure.0.description": "Langsames Joggen",
+    "warmupTemplate.0.description": "Langsames Joggen"
+  },
+  "TMP-019": {
+    "$src": "7d13e7cf",
+    "coachingTips": [
+      "Diese Einheit wirkt am besten mit müden Beinen. Am Tag nach einem Qualitätstraining einplanen",
+      "Das Zieltempo liegt zwischen Marathontempo und Laktatschwelle: gleichmäßig anstrengend, aber kontrollierbar",
+      "Mit 10 km beginnen und über mehrere Wochen auf 13 km steigern",
+      "Die kumulierte Ermüdung simuliert das Gefühl von Kilometer 30-42 eines Marathons"
+    ],
+    "commonMistakes": [
+      "Diese Einheit mit frischen Beinen laufen und so den spezifischen Nutzen verringern",
+      "Schneller als Schwellentempo laufen, statt bei Marathonpace −5/10s zu bleiben",
+      "Diese Einheit zu oft in die Woche einplanen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "10-13 km bei Marathontempo minus 5-10 Sekunden pro Kilometer, idealerweise mit müden Beinen am Tag nach einer anspruchsvollen Einheit. Hanson-Methode mit kumulierter Ermüdung zur Simulation der letzten Marathonskilometer.",
+    "mainSetStructure.0.description": "10-13 km bei Marathontempo −5 bis −10s/km (zwischen Z3 und niedrigem Z4)",
+    "mainSetTemplate.0.description": "10-13 km bei Marathontempo −5 bis −10s/km (zwischen Z3 und niedrigem Z4)",
+    "name": "Hanson-Kraftlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "TMP-020": {
+    "$src": "20522ad3",
+    "coachingTips": [
+      "Der entscheidende Moment ist die Rückkehr zum Tempodauerlauf nach jedem Antritt: sofort das Tempo in Z3 halten",
+      "Die Antritte sollten knackig, aber kontrolliert sein: 5K-Tempo, kein maximaler Sprint",
+      "Beobachte, ob du zwischen den Antritten beim Atmen wieder zum Tempodauerlauf zurückfindest",
+      "Wenn du nicht mehr zum Tempodauerlauf zurückfindest, beende die Antritte und laufe den Tempodauerlauf durchgehend zu Ende"
+    ],
+    "commonMistakes": [
+      "Nach einem Antritt langsamer als das Tempo des Tempodauerlaufs werden, statt sofort zu Z3 zurückzukehren",
+      "Maximal sprinten statt kontrolliert im 5K-Tempo zu laufen",
+      "Die Dauer des Tempodauerlaufs zwischen den Antritten verkürzen, um sich zu „erholen“"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "25-30 Minuten Tempodauerlauf durchgehend in Zone 3, mit einem 30-40-sekündigen Antritt im 5K-Tempo alle 5 Minuten. Trainiert die Fähigkeit, unter anhaltender Belastung Laktat zu bilden und abzubauen.",
+    "mainSetStructure.0.description": "25-30min Tempodauerlauf durchgehend in Z3. Alle 5min: 30-40s Antritt im 5K-Tempo (Z5), dann sofort zum Tempodauerlauf zurückkehren. Insgesamt 5-6 Antritte",
+    "mainSetTemplate.0.description": "25-30min Tempodauerlauf durchgehend in Z3. Alle 5min: 30-40s Antritt im 5K-Tempo (Z5), dann sofort zum Tempodauerlauf zurückkehren. Insgesamt 5-6 Antritte",
+    "name": "Tempodauerlauf mit Antritten (Laktatabbau)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  }
+}

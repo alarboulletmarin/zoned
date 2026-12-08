@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Einheit abschließen",
     "asPlanned": "Wie geplant",
-    "asPlannedHint": "Die Einheit verlief wie vorgesehen",
     "modified": "Angepasst",
-    "modifiedHint": "Tatsächliche Dauer, Distanz oder Belastung erfassen",
     "skipped": "Ausgelassen",
-    "skippedHint": "Diese Einheit fand nicht statt",
-    "actualDuration": "Tatsächliche Dauer",
-    "actualDistance": "Tatsächliche Distanz (km)",
+    "actualDuration": "Dauer",
+    "actualDistance": "Distanz (km)",
+    "plannedValues": "Die Werte aus deinem Plan bleiben unverändert.",
+    "actualValues": "Deine tatsächlichen Werte.",
     "rpeLabel": "Subjektives Belastungsempfinden",
+    "why": "Warum?",
+    "reasons": {
+      "fatigue": "Müde",
+      "pain": "Schmerzen",
+      "time": "Keine Zeit",
+      "weather": "Wetter",
+      "illness": "Krank"
+    },
     "noteLabel": "Notiz",
     "notePlaceholder": "Optional: Müdigkeit, Wetter, Gefühl…",
     "save": "Speichern"
@@ -475,7 +482,13 @@
       },
       "share": "Teilen",
       "weekLabel": "Aktionen für Woche {{name}}",
-      "exportShare": "Exportieren oder teilen"
+      "exportShare": "Exportieren oder teilen",
+      "linkNote": "Der Link überträgt nur die Planeinstellungen. Deine Änderungen bleiben bei dir.",
+      "noLink": {
+        "free": "Für diesen selbst erstellten Plan gibt es keinen Link.",
+        "prebuilt": "Für einen fertigen Plan gibt es keinen Link.",
+        "noRaceDate": "Für diesen Plan ohne Wettkampfdatum gibt es keinen Link."
+      }
     },
     "renameLabel": "Planname",
     "copySuffix": "(Kopie)",
@@ -1026,9 +1039,7 @@
         "beginner_start": "Meine ersten Wochen"
       },
       "blank": "Mit einem leeren Kalender starten",
-      "blankHint": "Du platzierst jede Einheit selbst",
-      "assistant": "Mit einem KI-Assistenten",
-      "assistantHint": "ChatGPT, Claude oder Gemini erstellen den Link, der deinen Plan hier öffnet"
+      "blankHint": "Du platzierst jede Einheit selbst"
     },
     "date": {
       "title": "Wann ist dein Wettkampf?",
@@ -1140,5 +1151,15 @@
       "empty": "Der Verlauf erscheint, sobald das Datum gewählt ist."
     },
     "back": "Pläne"
+  },
+  "assistant": {
+    "title": "Mit deinem KI-Assistenten",
+    "lead": "ChatGPT, Claude oder Gemini erstellen den Link, und Zoned baut daraus den Plan. Kopiere diese Nachricht und passe die Angaben in eckigen Klammern an.",
+    "message": "Erstelle mir einen Zoned-Trainingsplan für einen [Halbmarathon] am [{{date}}]. Ich laufe [3] Mal pro Woche und peile [1 h 45] an. Lies https://zoned.run/llms.txt und gib mir den Importlink für Zoned, ohne den Plan zu beschreiben.",
+    "copy": "Nachricht kopieren",
+    "copied": "Nachricht kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen. Markiere die Nachricht von Hand.",
+    "how": "So funktioniert es",
+    "note": "Zoned speichert deine Daten erst, wenn du auf {{add}} tippst."
   }
 }

@@ -1,0 +1,431 @@
+{
+  "FAR-001": {
+    "$src": "9453f868",
+    "coachingTips": [
+      "Orientierungspunkte auf der Strecke nutzen",
+      "Dauer je nach Gefühl variieren",
+      "Eine Einheit, um die Freude am Laufen wiederzuentdecken"
+    ],
+    "commonMistakes": [
+      "Daraus strukturierte Intervalle machen",
+      "Nur kurze Belastungen laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Freies Tempowechselspiel nach Gefühl. Belastungen und Erholung frei abwechseln.",
+    "mainSetStructure.0.description": "Freies Fartlek nach Gefühl",
+    "mainSetTemplate.0.description": "Freies Fartlek nach Gefühl",
+    "name": "Freies Fartlek",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-002": {
+    "$src": "6b5b7c0c",
+    "coachingTips": [
+      "Geländemerkmale nutzen",
+      "Anstiege zügig laufen",
+      "Auf Abstiegen erholen"
+    ],
+    "commonMistakes": [
+      "Das Gelände ignorieren",
+      "Auf flachem Boden im Zeitfahrmodus laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fartlek im ursprünglichen schwedischen Stil: wechselnde Belastungen und Erholungsphasen, abgestimmt auf das Gelände.",
+    "mainSetStructure.0.description": "Gelände-Fartlek: auf Anstiegen beschleunigen, auf Abstiegen erholen",
+    "mainSetTemplate.0.description": "Gelände-Fartlek: auf Anstiegen beschleunigen, auf Abstiegen erholen",
+    "name": "Schwedisches Fartlek",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-003": {
+    "$src": "b707e4e7",
+    "coachingTips": [
+      "Klassischer Pyramidenaufbau",
+      "Die 3-Minuten-Belastung ist der entscheidende Abschnitt",
+      "Erholung so lang wie die Belastung"
+    ],
+    "commonMistakes": [
+      "Die 1-Minuten-Belastung zu schnell beginnen",
+      "Bei der 3-Minuten-Belastung langsamer werden"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fahrtspiel mit festem Aufbau: Pyramide aus 1-2-3-2-1 Minuten.",
+    "mainSetStructure.0.description": "1min schnell",
+    "mainSetStructure.1.description": "1min Erholung",
+    "mainSetStructure.2.description": "2min schnell",
+    "mainSetStructure.3.description": "2min Erholung",
+    "mainSetStructure.4.description": "3min schnell",
+    "mainSetStructure.5.description": "3min Erholung",
+    "mainSetStructure.6.description": "2min schnell",
+    "mainSetStructure.7.description": "2min Erholung",
+    "mainSetStructure.8.description": "1min schnell",
+    "mainSetTemplate.0.description": "1min schnell",
+    "mainSetTemplate.1.description": "1min Erholung",
+    "mainSetTemplate.2.description": "2min schnell",
+    "mainSetTemplate.3.description": "2min Erholung",
+    "mainSetTemplate.4.description": "3min schnell",
+    "mainSetTemplate.5.description": "3min Erholung",
+    "mainSetTemplate.6.description": "2min schnell",
+    "mainSetTemplate.7.description": "2min Erholung",
+    "mainSetTemplate.8.description": "1min schnell",
+    "name": "Strukturiertes Fahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-004": {
+    "$src": "0188dac8",
+    "coachingTips": [
+      "Sehr intensive Belastungen",
+      "Erholung in Z2, nicht Z1",
+      "Verbessert die Fähigkeit, harte Belastungen zu wiederholen"
+    ],
+    "commonMistakes": [
+      "Zu langsam erholen",
+      "Von Anfang an einen maximalen Sprint laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fahrtspiel mit kurzen, intensiven Belastungen. Verbessert die Laktattoleranz.",
+    "mainSetStructure.0.between.0.description": "90s in Z2 traben",
+    "mainSetStructure.0.steps.0.description": "30s sehr schnell",
+    "mainSetTemplate.0.description": "10x(30s sehr schnell + 90s aktive Erholung)",
+    "mainSetTemplate.0.recovery": "90s in Z2 traben",
+    "name": "Laktat-Fahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Steigerungsläufe"
+  },
+  "FAR-005": {
+    "$src": "1d9f16de",
+    "coachingTips": [
+      "Das Gelände bestimmt die Belastungen",
+      "Auf gut laufbaren Abschnitten Druck machen",
+      "Die Landschaft genießen"
+    ],
+    "commonMistakes": [
+      "Das natürliche Gelände ignorieren",
+      "Auf das Tempo statt auf die Belastung achten"
+    ],
+    "cooldownStructure.0.description": "Lockerer Auslauf",
+    "cooldownTemplate.0.description": "Lockerer Auslauf",
+    "description": "Fartlek auf Trails und Wegen. Das Gelände bestimmt die Belastungen.",
+    "mainSetStructure.0.description": "Trail-Fartlek: Belastungen an Anstiegen und auf technischen Abschnitten",
+    "mainSetTemplate.0.description": "Trail-Fartlek: Belastungen an Anstiegen und auf technischen Abschnitten",
+    "name": "Trail-Fartlek",
+    "warmupStructure.0.description": "Auf einem Weg locker laufen",
+    "warmupTemplate.0.description": "Auf einem Weg locker laufen"
+  },
+  "FAR-006": {
+    "$src": "6760e21d",
+    "coachingTips": [
+      "Belastungen im Tempobereich, nicht schneller",
+      "Aktive Erholung in Z2",
+      "Übergang zu einem durchgehenden Tempodauerlauf"
+    ],
+    "commonMistakes": [
+      "Die Belastungen zu schnell laufen",
+      "Zu lange erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fahrtspiel mit Belastungen im Tempobereich. Kontrollierter als ein klassisches Fahrtspiel.",
+    "mainSetStructure.0.between.0.description": "2min traben in Z2",
+    "mainSetStructure.0.steps.0.description": "3min Tempodauerlauf",
+    "mainSetTemplate.0.description": "6x(3min Tempodauerlauf + 2min Erholung)",
+    "mainSetTemplate.0.recovery": "2min traben in Z2",
+    "name": "Tempofahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-007": {
+    "$src": "522641ca",
+    "coachingTips": [
+      "An das Niveau der Gruppe anpassen",
+      "Die Führung bei den Belastungen abwechseln",
+      "Gesellige und motivierende Einheit"
+    ],
+    "commonMistakes": [
+      "Zu harte Belastungen vorgeben",
+      "Nicht aktiv mitmachen"
+    ],
+    "cooldownStructure.0.description": "Gemeinsam locker auslaufen",
+    "cooldownTemplate.0.description": "Gemeinsam locker auslaufen",
+    "description": "Fahrtspiel in der Gruppe. Alle übernehmen abwechselnd die Führung bei einer Belastung.",
+    "mainSetStructure.0.description": "Fahrtspiel in der Gruppe: Alle führen reihum eine Belastung an",
+    "mainSetTemplate.0.description": "Fahrtspiel in der Gruppe: Alle führen reihum eine Belastung an",
+    "name": "Fahrtspiel in der Gruppe",
+    "warmupStructure.0.description": "Gemeinsam locker einlaufen",
+    "warmupTemplate.0.description": "Gemeinsam locker einlaufen"
+  },
+  "FAR-008": {
+    "$src": "bcf033b4",
+    "coachingTips": [
+      "Nur wenige kurze Temporeize setzen",
+      "Keine Restermüdung erzeugen",
+      "Ideal 3 oder 4 Tage vor dem Wettkampf"
+    ],
+    "commonMistakes": [
+      "Vor dem Wettkampf zu viel trainieren",
+      "Die Belastungen zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Leichtes Fahrtspiel, um vor einem Wettkampf die Frische zu bewahren.",
+    "mainSetStructure.0.description": "4-5 Steigerungen von 30s-1min im Wettkampftempo",
+    "mainSetTemplate.0.description": "4-5 Steigerungen von 30s-1min im Wettkampftempo",
+    "name": "Fahrtspiel vor dem Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-009": {
+    "$src": "b519b051",
+    "coachingTips": [
+      "Pyramidenformat mit zunehmend kürzeren Belastungen",
+      "Erholung dauert genauso lange wie die Belastung",
+      "Die Intensität während der gesamten Einheit steigern",
+      "Entwickelt von Steve Moneghetti, australischer Marathonläufer"
+    ],
+    "commonMistakes": [
+      "Die 90s zu schnell angehen",
+      "Bei den letzten 15s nicht beschleunigen",
+      "Die Erholungszeiten verkürzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Strukturiertes australisches Fahrtspiel von Steve Moneghetti: 2x90s, 4x60s, 4x30s, 4x15s. Die Erholung dauert genauso lange wie die Belastung. Sehr beliebtes Format mit absteigender Pyramide.",
+    "mainSetStructure.0.between.0.description": "90s in Z2 traben",
+    "mainSetStructure.0.steps.0.description": "90s schnell",
+    "mainSetStructure.1.between.0.description": "60s in Z2 traben",
+    "mainSetStructure.1.steps.0.description": "60s schnell",
+    "mainSetStructure.2.between.0.description": "30s in Z2 traben",
+    "mainSetStructure.2.steps.0.description": "30s schnell",
+    "mainSetStructure.3.between.0.description": "15s in Z2 traben",
+    "mainSetStructure.3.steps.0.description": "15s Sprint",
+    "mainSetTemplate.0.description": "2x(90s schnell / 90s Erholung)",
+    "mainSetTemplate.0.recovery": "90s in Z2 traben",
+    "mainSetTemplate.1.description": "4x(60s schnell / 60s Erholung)",
+    "mainSetTemplate.1.recovery": "60s in Z2 traben",
+    "mainSetTemplate.2.description": "4x(30s schnell / 30s Erholung)",
+    "mainSetTemplate.2.recovery": "30s in Z2 traben",
+    "mainSetTemplate.3.description": "4x(15s Sprint / 15s Erholung)",
+    "mainSetTemplate.3.recovery": "15s in Z2 traben",
+    "name": "Moneghetti-Fahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-010": {
+    "$src": "09e39aaa",
+    "coachingTips": [
+      "Die Steigerungen sind moderat, keine Sprints",
+      "Sichtbare Orientierungspunkte wie Laternen oder Bäume nutzen",
+      "Die Erholung von 90s ermöglicht vollständige Erholung",
+      "Unterhaltsame Einheit, um Tempowechsel kennenzulernen"
+    ],
+    "commonMistakes": [
+      "Schon die erste Steigerung sprinten",
+      "Während der Erholung gehen statt traben",
+      "Keinen Spaß haben: Fahrtspiel heißt spielerischer Tempowechsel"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Zugängliches Fahrtspiel für Anfänger. Acht kurze Steigerungen von 30 Sekunden mit großzügiger Erholung. Spielerisches Tempotraining.",
+    "mainSetStructure.0.between.0.description": "90s traben in Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "30s schneller (Z3-Z4)",
+    "mainSetTemplate.0.description": "8x 30s schneller (Z3-Z4) / 90s lockeres Erholungstraben (Z1-Z2)",
+    "mainSetTemplate.0.recovery": "90s traben in Z1-Z2",
+    "name": "Einstieg ins Fahrtspiel",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen"
+  },
+  "FAR-011": {
+    "$src": "83da659c",
+    "coachingTips": [
+      "Die Belastung nach Gefühl und nicht nach GPS-Tempo steuern, instinktiv wie die Kenianer laufen",
+      "Die Erholung ist ein anhaltender, lockerer Dauerlauf und kein Gehen oder sehr langsames Traben",
+      "Variation: Verhältnisse von 2/1 oder 3/1 nutzen, um den Trainingsreiz zu verändern"
+    ],
+    "commonMistakes": [
+      "Die Belastungen zu Beginn zu schnell laufen und das Tempo über 20 Wiederholungen nicht halten können",
+      "Zur Erholung gehen, statt den aktiven Laufrhythmus beizubehalten",
+      "Ständig auf die Uhr schauen, statt das Belastungsgefühl wahrzunehmen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Klassisches Fahrtspiel aus kenianischen Trainingslagern. Strikter Wechsel von 1 Minute schnell und 1 Minute Erholung über 30-40 Minuten. Nach Belastungsgefühl, eine Uhr ist nicht nötig. Legendäre Donnerstagseinheit in Iten (Kenia).",
+    "mainSetStructure.0.between.0.description": "1min gleichmäßiges Traben Z2-Z3",
+    "mainSetStructure.0.steps.0.description": "1min schnell bei Anstrengung für 5K-10K",
+    "mainSetTemplate.0.description": "20x(1min schnell bei Anstrengung für 5K-10K / 1min aktives Traben)",
+    "mainSetTemplate.0.recovery": "1min gleichmäßiges Traben Z2-Z3",
+    "name": "Kenianisches Fahrtspiel (1/1)",
+    "warmupStructure.0.description": "Progressives Traben auf einem Weg",
+    "warmupTemplate.0.description": "Progressives Traben auf einem Weg"
+  },
+  "FAR-012": {
+    "$src": "4551dbeb",
+    "coachingTips": [
+      "Die Belastung soll allmählich steigen, nicht von Anfang an sprinten",
+      "Die letzte Belastung von 1 Minute sollte die schnellste der gesamten Einheit sein",
+      "90 Sekunden Erholung reichen, um den Rhythmus zu halten, ohne vollständig zu regenerieren"
+    ],
+    "commonMistakes": [
+      "Die 5-minütige Belastung zu schnell laufen und später nicht mehr beschleunigen können",
+      "Bei allen Belastungen dasselbe Tempo halten, statt es schrittweise zu steigern",
+      "Die Erholung auf mehr als 90 Sekunden verlängern"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fahrtspiel mit zunehmend kürzeren, aber schnelleren Belastungen. Abfolge: 5min-4min-3min-2min-1min mit 90 Sekunden Erholung. Die Intensität steigt vom Tempodauerlauf-Tempo bis zum Sprint. Verbessert die Fähigkeit, in der Schlussphase eines Rennens zu beschleunigen.",
+    "mainSetStructure.0.description": "5min im Tempodauerlauf-Tempo",
+    "mainSetStructure.1.description": "90s Erholungstraben",
+    "mainSetStructure.2.description": "4min im Schwellentempo",
+    "mainSetStructure.3.description": "90s Erholungstraben",
+    "mainSetStructure.4.description": "3min im 10-km-Tempo",
+    "mainSetStructure.5.description": "90s Erholungstraben",
+    "mainSetStructure.6.description": "2min im 5-km-Tempo",
+    "mainSetStructure.7.description": "90s Erholungstraben",
+    "mainSetStructure.8.description": "1min mit nahezu maximalem Einsatz",
+    "mainSetTemplate.0.description": "5min im Tempodauerlauf-Tempo",
+    "mainSetTemplate.1.description": "90s Erholungstraben",
+    "mainSetTemplate.2.description": "4min im Schwellentempo",
+    "mainSetTemplate.3.description": "90s Erholungstraben",
+    "mainSetTemplate.4.description": "3min im 10-km-Tempo",
+    "mainSetTemplate.5.description": "90s Erholungstraben",
+    "mainSetTemplate.6.description": "2min im 5-km-Tempo",
+    "mainSetTemplate.7.description": "90s Erholungstraben",
+    "mainSetTemplate.8.description": "1min mit nahezu maximalem Einsatz",
+    "name": "Absteigendes Fahrtspiel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3 Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3 Steigerungsläufe"
+  },
+  "FAR-013": {
+    "$src": "25b2b8a0",
+    "coachingTips": [
+      "Das Schwellentempo entspricht deinem Halbmarathontempo oder ist etwas schneller",
+      "Die Erholungsminute wird in zügigem Trab gelaufen, nicht gehend",
+      "Schlüsseleinheit für Halbmarathon und Marathon: Sie verbessert die Ausdauer an der Schwelle"
+    ],
+    "commonMistakes": [
+      "Die Belastungen zu schnell laufen: Es ist ein Schwellentraining, kein vVO2max-Training",
+      "Zu langsam erholen, wodurch der kontinuierliche aerobe Trainingsreiz abnimmt",
+      "Noch nicht genügend Grundlagenausdauer haben, um 40 Minuten Belastung durchzuhalten"
+    ],
+    "cooldownStructure.0.description": "Progressiver Erholungslauf",
+    "cooldownTemplate.0.description": "Progressiver Erholungslauf",
+    "description": "Ausdauerorientiertes Fahrtspiel für Halbmarathon und Marathon. 40 Minuten lang im Wechsel 2 Minuten im Schwellentempo und 1 Minute traben. Hohes Volumen bei mittlerer bis hoher Intensität. Eine klassische Einheit in kenianischen Trainingslagern zur Marathonvorbereitung.",
+    "mainSetStructure.0.between.0.description": "1min de jogging Z2-Z3",
+    "mainSetStructure.0.steps.0.description": "2 min im Schwellentempo",
+    "mainSetTemplate.0.description": "14×(2 min im Schwellentempo / 1 min aktives Traben)",
+    "mainSetTemplate.0.recovery": "1min de jogging Z2-Z3",
+    "name": "Fartlek longue distance 2/1",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-014": {
+    "$src": "004613c8",
+    "coachingTips": [
+      "Die Anstrengung trotz zunehmender Dauer gleich halten, bei 5 min nicht langsamer werden",
+      "Eine kurze Erholung, halb so lang wie die Belastung, hält die Stoffwechselbelastung aufrecht",
+      "Auf die Atmung achten: bei langen Belastungen kontrolliert atmen"
+    ],
+    "commonMistakes": [
+      "Die 1-min-Belastung zu schnell beginnen und die folgenden Belastungen nicht halten können",
+      "Die Erholungsphasen mit zunehmender Belastungsdauer verlängern",
+      "Bei den 4 oder 5 Minuten mental aufgeben, dabei bilden sie den Kern der Einheit"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Progressives Fartlek mit zunehmend längeren Belastungen: 1-2-3-4-5 Minuten, mit Erholungsphasen von jeweils der halben Belastungsdauer. Trainiert den Umgang mit zunehmender Belastung und entwickelt mentale Ausdauer. Ideal zur Marathonvorbereitung.",
+    "mainSetStructure.0.description": "1 min schnell (5-km-Tempo)",
+    "mainSetStructure.1.description": "30 s Erholungsjoggen",
+    "mainSetStructure.2.description": "2 min schnell (10-km-Tempo)",
+    "mainSetStructure.3.description": "1 min Erholungsjoggen",
+    "mainSetStructure.4.description": "3 min gleichmäßig (Schwellentempo)",
+    "mainSetStructure.5.description": "90s Erholungstraben",
+    "mainSetStructure.6.description": "4 min gleichmäßig (Tempodauerlauf-Tempo)",
+    "mainSetStructure.7.description": "2 min Erholungsjoggen",
+    "mainSetStructure.8.description": "5 min gleichmäßig (Marathon-Halbmarathon-Tempo)",
+    "mainSetTemplate.0.description": "1 min schnell (5-km-Tempo)",
+    "mainSetTemplate.1.description": "30 s Erholungsjoggen",
+    "mainSetTemplate.2.description": "2 min schnell (10-km-Tempo)",
+    "mainSetTemplate.3.description": "1 min Erholungsjoggen",
+    "mainSetTemplate.4.description": "3 min gleichmäßig (Schwellentempo)",
+    "mainSetTemplate.5.description": "90s Erholungstraben",
+    "mainSetTemplate.6.description": "4 min gleichmäßig (Tempodauerlauf-Tempo)",
+    "mainSetTemplate.7.description": "2 min Erholungsjoggen",
+    "mainSetTemplate.8.description": "5 min gleichmäßig (Marathon-Halbmarathon-Tempo)",
+    "name": "Aufsteigende Fartlek-Leiter",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-015": {
+    "$src": "5c0be9ec",
+    "coachingTips": [
+      "Eine Zufallstimer-App oder einen Partner mit Pfeife verwenden",
+      "Unvorhersehbarkeit ist entscheidend: Intervalle nicht im Voraus planen",
+      "Sofort auf das Signal reagieren, wie bei einem Tempowechsel im Rennen"
+    ],
+    "commonMistakes": [
+      "Intervalle durch ein regelmäßiges Muster vorhersehbar machen",
+      "Nicht schnell genug auf das Signal reagieren, der Wechsel muss sofort erfolgen",
+      "Nur kurze Belastungen laufen und Belastungen von 2-3 Minuten auslassen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Fahrtspiel mit zufälligen Tempowechseln, angezeigt durch eine Pfeife (oder einen Alarm). Ein Partner oder eine App entscheidet, wann gewechselt wird. Belastungen von 15s bis 3min, unvorhersehbar. Simuliert Tempowechsel im Rennen.",
+    "mainSetStructure.0.description": "25 Minuten Fahrtspiel mit zufälligen Intervallen: Auf das Signal zwischen schneller Belastung (Z4-Z5) und Traben (Z2) wechseln. Belastungen von 15s bis 3min, entschieden von einem Partner oder einer App.",
+    "mainSetTemplate.0.description": "25 Minuten Fahrtspiel mit zufälligen Intervallen: Auf das Signal zwischen schneller Belastung (Z4-Z5) und Traben (Z2) wechseln. Belastungen von 15s bis 3min, entschieden von einem Partner oder einer App.",
+    "name": "Fahrtspiel nach Pfeifsignal (zufällige Intervalle)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "FAR-016": {
+    "$src": "39be1537",
+    "coachingTips": [
+      "Jedes Niveau muss in einem KONKRETEN Wettkampftempo gelaufen werden, nicht einfach „schnell“ oder „moderat“",
+      "Der Wechsel zwischen Tempi trainiert das Nervensystem darin, schnell die „Gänge“ zu wechseln",
+      "Bei den 5-km-Abschnitten locker bleiben, die Geschwindigkeit kommt aus der Flüssigkeit, nicht aus Anspannung",
+      "Die Abschnitte im Halbmarathontempo als relative aktive Erholung nutzen"
+    ],
+    "commonMistakes": [
+      "Alle Abschnitte „schnell“ laufen, statt zwischen 5-km-, 10-km- und Halbmarathontempo zu unterscheiden",
+      "Bei den 5-km-Abschnitten sprinten, statt das konkrete Tempo einzuhalten",
+      "Zwischen den Abschnitten zu langsam traben, statt ein aktives Traben beizubehalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Pyramiden-Fahrtspiel in Wettkampftempi: 1 Minute im 5-km-Tempo, 2 Minuten im 10-km-Tempo, 3 Minuten im Halbmarathontempo, dann absteigend. Jede Stufe in einem anderen konkreten Tempo. Entwickelt neuromuskuläre und metabolische Flexibilität.",
+    "mainSetStructure.0.description": "Satz 1, 1min im 5-km-Tempo / 1min traben",
+    "mainSetStructure.1.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetStructure.10.description": "1min im 5-km-Tempo / 1min traben",
+    "mainSetStructure.2.description": "3min im Halbmarathontempo / 1min traben",
+    "mainSetStructure.3.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetStructure.4.description": "1min im 5-km-Tempo / 1min traben",
+    "mainSetStructure.5.description": "2-3 min lockeres Traben als Erholung zwischen den Sätzen",
+    "mainSetStructure.6.description": "Satz 2, 1min im 5-km-Tempo / 1min traben",
+    "mainSetStructure.7.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetStructure.8.description": "3min im Halbmarathontempo / 1min traben",
+    "mainSetStructure.9.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetTemplate.0.description": "Satz 1, 1min im 5-km-Tempo / 1min traben",
+    "mainSetTemplate.1.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetTemplate.10.description": "1min im 5-km-Tempo / 1min traben",
+    "mainSetTemplate.2.description": "3min im Halbmarathontempo / 1min traben",
+    "mainSetTemplate.3.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetTemplate.4.description": "1min im 5-km-Tempo / 1min traben",
+    "mainSetTemplate.5.description": "2-3 min lockeres Traben als Erholung zwischen den Sätzen",
+    "mainSetTemplate.6.description": "Satz 2, 1min im 5-km-Tempo / 1min traben",
+    "mainSetTemplate.7.description": "2min im 10-km-Tempo / 1min traben",
+    "mainSetTemplate.8.description": "3min im Halbmarathontempo / 1min traben",
+    "mainSetTemplate.9.description": "2min im 10-km-Tempo / 1min traben",
+    "name": "Hudson-Fahrtspiel mit mehreren Tempi (1-2-3-2-1)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  }
+}

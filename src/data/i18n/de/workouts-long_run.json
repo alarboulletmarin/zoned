@@ -1,0 +1,424 @@
+{
+  "SL-001": {
+    "$src": "0ddd62ad",
+    "coachingTips": [
+      "Bei > 90 min Wasser und Gels mitnehmen",
+      "Die abschließende Beschleunigung allmählich steigern",
+      "Eine vertraute Strecke wählen"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und einbrechen",
+      "Bei langen Läufen keine Verpflegung zu sich nehmen"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Langer Lauf mit progressivem Abschluss. Die erste Hälfte in Z2, in der zweiten Hälfte bis Z3 beschleunigen.",
+    "mainSetStructure.0.description": "Bequemes Laufen in Z2",
+    "mainSetStructure.1.description": "Progressiv bis Z3 beschleunigen",
+    "mainSetTemplate.0.description": "Bequemes Laufen in Z2",
+    "mainSetTemplate.1.description": "Progressiv bis Z3 beschleunigen",
+    "name": "Progressiver langer Lauf",
+    "warmupStructure.0.description": "Sehr langsam beginnen",
+    "warmupTemplate.0.description": "Sehr langsam beginnen"
+  },
+  "SL-002": {
+    "$src": "c0e28106",
+    "coachingTips": [
+      "Der Abschnitt im Wettkampftempo sollte kontrolliert bleiben",
+      "Die Verpflegungsstrategie üben",
+      "Müde, aber nicht völlig erschöpft ins Ziel kommen"
+    ],
+    "commonMistakes": [
+      "Die wettkampfspezifischen Abschnitte zu schnell laufen",
+      "Trinken vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Langer Lauf mit Abschnitten im Marathontempo. Entwickelt wettkampfspezifische Ausdauer.",
+    "mainSetStructure.0.description": "Laufen in Z2",
+    "mainSetStructure.1.description": "Abschnitt im Marathontempo",
+    "mainSetStructure.2.description": "Zurück zu Z2",
+    "mainSetTemplate.0.description": "Laufen in Z2",
+    "mainSetTemplate.1.description": "Abschnitt im Marathontempo",
+    "mainSetTemplate.2.description": "Zurück zu Z2",
+    "name": "Wettkampfspezifischer langer Lauf",
+    "warmupStructure.0.description": "Lockeres Traben",
+    "warmupTemplate.0.description": "Lockeres Traben"
+  },
+  "SL-003": {
+    "$src": "675963c4",
+    "coachingTips": [
+      "Kein Tempovorgabe, nur die Dauer zählt",
+      "Bei Bedarf gehen, um die Einheit zu beenden",
+      "Regelmäßig trinken"
+    ],
+    "commonMistakes": [
+      "Zu schnell laufen wollen",
+      "Die Dauer zu schnell steigern"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Klassischer langer Lauf ausschließlich in Z2. Baut die Grundlagenausdauer auf.",
+    "mainSetStructure.0.description": "Durchgehend in Z2 laufen",
+    "mainSetTemplate.0.description": "Durchgehend in Z2 laufen",
+    "name": "Langer Lauf für reine Grundlagenausdauer",
+    "warmupStructure.0.description": "Sehr allmählich beginnen",
+    "warmupTemplate.0.description": "Sehr allmählich beginnen"
+  },
+  "SL-004": {
+    "$src": "6fcf1eeb",
+    "coachingTips": [
+      "Halbmarathontempo liegt zwischen Tempodauerlauf-Tempo und Schwelle",
+      "Schlüsseleinheit zur Vorbereitung auf den Halbmarathon",
+      "Ausreichend trinken"
+    ],
+    "commonMistakes": [
+      "Halbmarathontempo mit 10-km-Tempo verwechseln",
+      "Die Ernährung nicht anpassen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Langer Lauf mit Abschnitten im Halbmarathontempo. Spezifische Vorbereitung auf den Halbmarathon.",
+    "mainSetStructure.0.description": "Laufen in Z2",
+    "mainSetStructure.1.description": "Abschnitt im Halbmarathontempo",
+    "mainSetStructure.2.description": "Zurück zu Z2",
+    "mainSetTemplate.0.description": "Laufen in Z2",
+    "mainSetTemplate.1.description": "Abschnitt im Halbmarathontempo",
+    "mainSetTemplate.2.description": "Zurück zu Z2",
+    "name": "Langer Lauf im Halbmarathontempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "SL-005": {
+    "$src": "b447687f",
+    "coachingTips": [
+      "Die Anstrengung steuern, nicht das Tempo",
+      "Steile Anstiege gehend bewältigen",
+      "Mehr Zeit als gewöhnlich einplanen"
+    ],
+    "commonMistakes": [
+      "Anstiege zu aggressiv angehen",
+      "Den benötigten Zeitaufwand unterschätzen"
+    ],
+    "cooldownStructure.0.description": "Lockerer Auslauf",
+    "cooldownTemplate.0.description": "Lockerer Auslauf",
+    "description": "Langer Lauf in hügeligem Gelände. Entwickelt Kraft und Ausdauer.",
+    "mainSetStructure.0.description": "Laufen in hügeligem Gelände, Anstrengung in Z2",
+    "mainSetTemplate.0.description": "Laufen in hügeligem Gelände, Anstrengung in Z2",
+    "name": "Langer Lauf in hügeligem Gelände",
+    "warmupStructure.0.description": "Auf leichtem Gelände beginnen",
+    "warmupTemplate.0.description": "Auf leichtem Gelände beginnen"
+  },
+  "SL-006": {
+    "$src": "f841dafa",
+    "coachingTips": [
+      "Technische Anstiege gehend bewältigen",
+      "Wasser und Verpflegung mitnehmen",
+      "Für Unvorhergesehenes zusätzliche Zeit einplanen"
+    ],
+    "commonMistakes": [
+      "Den Schwierigkeitsgrad des Geländes unterschätzen",
+      "Die Ausrüstung nicht anpassen"
+    ],
+    "cooldownStructure.0.description": "Ruhiger Ausklang",
+    "cooldownTemplate.0.description": "Ruhiger Ausklang",
+    "description": "Langer Lauf auf Trails. Vorbereitung auf Trail-Wettkämpfe.",
+    "mainSetStructure.0.description": "Trail-Lauf mit Belastung in Z2",
+    "mainSetTemplate.0.description": "Trail-Lauf mit Belastung in Z2",
+    "name": "Langer Trail-Lauf",
+    "warmupStructure.0.description": "Auf dem Weg erst gehen, dann joggen",
+    "warmupTemplate.0.description": "Auf dem Weg erst gehen, dann joggen"
+  },
+  "SL-007": {
+    "$src": "9a1d1d22",
+    "coachingTips": [
+      "Der Tempodauerlauf kommt mit müden Beinen",
+      "Simuliert das Marathonfinale",
+      "Mental anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Z2 zu schnell laufen",
+      "Beim abschließenden Tempodauerlauf einbrechen"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Langer Lauf mit abschließend 20 Minuten im Tempobereich.",
+    "mainSetStructure.0.description": "Laufen in Z2",
+    "mainSetStructure.1.description": "Abschließender Tempodauerlauf",
+    "mainSetTemplate.0.description": "Laufen in Z2",
+    "mainSetTemplate.1.description": "Abschließender Tempodauerlauf",
+    "name": "Langer Lauf mit Tempofinale",
+    "warmupStructure.0.description": "Sehr allmählich beginnen",
+    "warmupTemplate.0.description": "Sehr allmählich beginnen"
+  },
+  "SL-008": {
+    "$src": "c2eacb7a",
+    "coachingTips": [
+      "Ziel ist die Dauer, nicht die Geschwindigkeit",
+      "Bei Bedarf gehen",
+      "Jede Woche um 5-10min steigern"
+    ],
+    "commonMistakes": [
+      "Ohne Pausen laufen wollen",
+      "Die Dauer zu schnell steigern"
+    ],
+    "cooldownStructure.0.description": "Gehen und Dehnen",
+    "cooldownTemplate.0.description": "Gehen und Dehnen",
+    "description": "Erster langer Lauf für Einsteiger. Mäßige Dauer, langsames Tempo.",
+    "mainSetStructure.0.description": "Traben in Z1-Z2, Gehpausen sind erlaubt",
+    "mainSetTemplate.0.description": "Traben in Z1-Z2, Gehpausen sind erlaubt",
+    "name": "Langer Lauf für Einsteiger",
+    "warmupStructure.0.description": "Gehen, dann langsam traben",
+    "warmupTemplate.0.description": "Gehen, dann langsam traben"
+  },
+  "SL-009": {
+    "$src": "edcdf477",
+    "coachingTips": [
+      "Nüchtern höchstens 90 min laufen",
+      "Ein Notfallgel mitnehmen",
+      "Vor dem Lauf ausreichend trinken"
+    ],
+    "commonMistakes": [
+      "Nüchtern länger als 90 min laufen",
+      "Ohne Energiereserven zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Ruhiger Ausklang",
+    "cooldownTemplate.0.description": "Ruhiger Ausklang",
+    "description": "Langer Lauf am Morgen im nüchternen Zustand. Verbessert die Fettoxidation.",
+    "mainSetStructure.0.description": "Laufen in niedriger Z1-Z2",
+    "mainSetTemplate.0.description": "Laufen in niedriger Z1-Z2",
+    "name": "Nüchterner langer Lauf",
+    "warmupStructure.0.description": "Sehr langsam beginnen",
+    "warmupTemplate.0.description": "Sehr langsam beginnen"
+  },
+  "SL-010": {
+    "$src": "2b7b9359",
+    "coachingTips": [
+      "Wettkampfausrüstung testen",
+      "Verpflegung während des Laufens üben",
+      "Letzte Generalprobe vor dem Wettkampf"
+    ],
+    "commonMistakes": [
+      "Am Wettkampftag Neues ausprobieren",
+      "Schneller als das Zieltempo laufen"
+    ],
+    "cooldownStructure.0.description": "Aktive Erholung",
+    "cooldownTemplate.0.description": "Aktive Erholung",
+    "description": "Lauf unter Wettkampfbedingungen: Verpflegung, Ausrüstung, Ernährung.",
+    "mainSetStructure.0.description": "Laufen im Marathontempo mit Verpflegungsstationen alle 5km",
+    "mainSetTemplate.0.description": "Laufen im Marathontempo mit Verpflegungsstationen alle 5km",
+    "name": "Langer Lauf als Wettkampfsimulation",
+    "warmupStructure.0.description": "Aufwärmen wie am Wettkampftag",
+    "warmupTemplate.0.description": "Aufwärmen wie am Wettkampftag"
+  },
+  "SL-011": {
+    "$src": "1d48d4b2",
+    "coachingTips": [
+      "Ziel ist es, mit müden Beinen zu laufen",
+      "Erfahrenen Läufern vorbehalten",
+      "Danach ist eine längere Erholung nötig"
+    ],
+    "commonMistakes": [
+      "Die Ermüdung unterschätzen",
+      "Zu viele Läufe an aufeinanderfolgenden Tagen absolvieren"
+    ],
+    "cooldownStructure.0.description": "Ruhiger Ausklang",
+    "cooldownTemplate.0.description": "Ruhiger Ausklang",
+    "description": "Langer Lauf am Tag nach einer harten Einheit. Simuliert die Ermüdung beim Marathon.",
+    "mainSetStructure.0.description": "In Z2 mit müden Beinen laufen",
+    "mainSetTemplate.0.description": "In Z2 mit müden Beinen laufen",
+    "name": "Zwei aufeinanderfolgende Tage, Tag 2",
+    "warmupStructure.0.description": "Sehr langsam beginnen",
+    "warmupTemplate.0.description": "Sehr langsam beginnen"
+  },
+  "SL-012": {
+    "$src": "06338f70",
+    "coachingTips": [
+      "Etwa 2 Wochen vor dem Wettkampf",
+      "Kürzer als die vorherigen langen Läufe",
+      "Selbstbewusst und frisch beenden"
+    ],
+    "commonMistakes": [
+      "Zu kurz vor dem Wettkampf einen vollständigen langen Lauf absolvieren",
+      "Versuchen, das reduzierte Volumen auszugleichen"
+    ],
+    "cooldownStructure.0.description": "Lockerer Auslauf",
+    "cooldownTemplate.0.description": "Lockerer Auslauf",
+    "description": "Letzter langer Lauf vor dem Wettkampf. Kürzere Dauer, stärkt das Selbstvertrauen.",
+    "mainSetStructure.0.description": "Laufen in Z2 mit 10min im Wettkampftempo",
+    "mainSetTemplate.0.description": "Laufen in Z2 mit 10min im Wettkampftempo",
+    "name": "Langer Lauf vor dem Wettkampf",
+    "warmupStructure.0.description": "Allmählich beginnen",
+    "warmupTemplate.0.description": "Allmählich beginnen"
+  },
+  "LR-013": {
+    "$src": "16538200",
+    "coachingTips": [
+      "Das Ziel ist die Dauer, nicht die Geschwindigkeit",
+      "Geh, wenn nötig, das ist normal",
+      "Pro Woche um 5 bis 10 Minuten steigern",
+      "Bei mehr als 45 Minuten Wasser mitnehmen"
+    ],
+    "commonMistakes": [
+      "Versuchen, von Anfang an zu schnell zu laufen",
+      "Die Dauer pro Woche um mehr als 10 % steigern"
+    ],
+    "cooldownStructure.0.description": "Auslaufen und Dehnen",
+    "cooldownTemplate.0.description": "Auslaufen und Dehnen",
+    "description": "Zugänglicher langer Lauf für Einsteiger. 50 bis 60 Minuten kontinuierlich in Z2, um die aerobe Grundlage schrittweise aufzubauen.",
+    "mainSetStructure.0.description": "Kontinuierlicher Lauf in Z2, bei Bedarf Gehpausen",
+    "mainSetTemplate.0.description": "Kontinuierlicher Lauf in Z2, bei Bedarf Gehpausen",
+    "name": "Langer Lauf für Einsteiger",
+    "warmupStructure.0.description": "Zügig gehen, dann sehr langsam anlaufen",
+    "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam anlaufen"
+  },
+  "LR-014": {
+    "$src": "bb96971e",
+    "coachingTips": [
+      "Leichterer langer Lauf, um den Rhythmus zu halten",
+      "Ideal für Wochen mit reduzierter Belastung",
+      "Die kürzere Dauer nicht durch schnelleres Laufen ausgleichen",
+      "Mit frischen Beinen abschließen"
+    ],
+    "commonMistakes": [
+      "Die kürzere Dauer durch mehr Tempo ausgleichen wollen",
+      "Mit einem normalen Jogginglauf verwechseln (auch der kurze lange Lauf ist mental anstrengend)"
+    ],
+    "cooldownStructure.0.description": "Auslaufen und Dehnen",
+    "cooldownTemplate.0.description": "Auslaufen und Dehnen",
+    "description": "Verkürzte Variante des langen Laufs für Tapering- oder Erholungswochen. 40 bis 50 Minuten in Z2.",
+    "mainSetStructure.0.description": "Komfortabler, gleichmäßiger Lauf in Z2",
+    "mainSetTemplate.0.description": "Komfortabler, gleichmäßiger Lauf in Z2",
+    "name": "Kurzer langer Lauf",
+    "warmupStructure.0.description": "Sehr allmählich beginnen",
+    "warmupTemplate.0.description": "Sehr allmählich beginnen"
+  },
+  "LR-015": {
+    "$src": "dab39619",
+    "coachingTips": [
+      "Mit KONSTANTEM Tempo oder konstanter Leistung laufen, die Herzfrequenz NICHT als Steuerung verwenden",
+      "Herzfrequenzdrift ist normal: +5-10 % über 2 Stunden ist ein guter Wert für die Ermüdungsresistenz",
+      "Bedingungen notieren (Hitze, Wind, Gelände), die den Drift beeinflussen",
+      "Diesen Test alle 4-6 Wochen wiederholen, um die Entwicklung der Ermüdungsresistenz zu messen"
+    ],
+    "commonMistakes": [
+      "Bei steigender Herzfrequenz langsamer werden, statt das Tempo konstant zu halten",
+      "Von Anfang an in Z3 laufen und dadurch die Driftmessung verfälschen",
+      "Herzfrequenzdaten nicht zu den geplanten Zeitpunkten erfassen"
+    ],
+    "cooldownStructure.0.description": "Progressives Auslaufen",
+    "cooldownTemplate.0.description": "Progressives Auslaufen",
+    "description": "90-120 Minuten Laufen mit gleichmäßiger Anstrengung (Z2, gesteuert nach Tempo oder Leistung) und Herzfrequenzmessung alle 30 Minuten. Misst die aerobe „Ermüdungsresistenz“: den Widerstand gegen die mit der Zeit eintretende Verschlechterung physiologischer Reaktionen.",
+    "mainSetStructure.0.description": "90-120 min in gleichmäßigem Z2-Tempo (nach Tempo oder Leistung gesteuert, NICHT nach Herzfrequenz). Herzfrequenz nach 30 min, 60 min, 90 min und 120 min erfassen. Wert der Ermüdungsresistenz = % Herzfrequenzdrift. Ziel: Drift < 10 %. Bei > 15 % abbrechen",
+    "mainSetTemplate.0.description": "90-120 min in gleichmäßigem Z2-Tempo (nach Tempo oder Leistung gesteuert, NICHT nach Herzfrequenz). Herzfrequenz nach 30 min, 60 min, 90 min und 120 min erfassen. Wert der Ermüdungsresistenz = % Herzfrequenzdrift. Ziel: Drift < 10 %. Bei > 15 % abbrechen",
+    "name": "Langer Lauf zur Ermüdungsresistenz (Herzfrequenzdrift-Test)",
+    "warmupStructure.0.description": "Sehr langsames Traben",
+    "warmupTemplate.0.description": "Sehr langsames Traben"
+  },
+  "LR-016": {
+    "$src": "faa9c0aa",
+    "coachingTips": [
+      "Ziel ist die Zeit auf den Beinen, NICHT die Distanz oder das Tempo",
+      "Aktives Gehen bergauf ist eine Fähigkeit für Ultraläufe: ernsthaft trainieren",
+      "Die Wettkampfverpflegung testen und herausfinden, was der Magen über längere Zeit verträgt",
+      "Strikt in Z1 bleiben, jede Abweichung in Z2 verursacht bei dieser Dauer unverhältnismäßige Ermüdung"
+    ],
+    "commonMistakes": [
+      "In Z2 statt Z1 laufen und die Einheit über 3-5 Stunden zu anstrengend machen",
+      "Die Wettkampfverpflegung nicht üben und bis zum Wettkampf damit warten",
+      "Gehphasen als Scheitern statt als Ultralaufstrategie betrachten"
+    ],
+    "cooldownStructure.0.description": "Erholungsspaziergang und sanfte Dehnungen",
+    "cooldownTemplate.0.description": "Erholungsspaziergang und sanfte Dehnungen",
+    "description": "3-5 Stunden durchgehende Bewegung in strikter Zone 1, abwechselnd 20-30 Minuten locker laufen und 10-15 Minuten aktiv gehen, zügig bergauf wandern. Alle 30-45 Minuten die Verpflegung üben. Entwickelt spezifische Anpassungen für die Ultradistanz.",
+    "mainSetStructure.0.description": "3-5h strikt in Z1 (< 70 % HRmax). Im Wechsel: 20-30min locker laufen / 10-15min aktiv gehen, zügig bergauf wandern und die Arme einsetzen. Alle 30-45min Energie zuführen (Gels, Riegel, Wasser + Elektrolyte). Wenn möglich auf Trails",
+    "mainSetTemplate.0.description": "3-5h strikt in Z1 (< 70 % HRmax). Im Wechsel: 20-30min locker laufen / 10-15min aktiv gehen, zügig bergauf wandern und die Arme einsetzen. Alle 30-45min Energie zuführen (Gels, Riegel, Wasser + Elektrolyte). Wenn möglich auf Trails",
+    "name": "Ultra-Zeit auf den Beinen (Laufen und Wandern)",
+    "warmupStructure.0.description": "10min progressiv gehen",
+    "warmupTemplate.0.description": "10min progressiv gehen"
+  },
+  "LR-017": {
+    "$src": "70ac2017",
+    "coachingTips": [
+      "Langsamer anfangen als gedacht, am Ende soll es sich noch leicht anfühlen",
+      "Bei Läufen über eine Stunde Wasser mitnehmen",
+      "Flaches oder leicht hügeliges Gelände reicht aus"
+    ],
+    "commonMistakes": [
+      "Am Ende beschleunigen, um Zeit aufzuholen",
+      "Aus dem Lauf eine Tempoeinheit machen"
+    ],
+    "cooldownStructure.0.description": "Erholung im Trab",
+    "cooldownTemplate.0.description": "Erholung im Trab",
+    "description": "Der alltägliche lange Lauf: gleichbleibende Dauer bei einem Gesprächstempo, ohne Tempowechsel. So entsteht Ausdauer für Halb- und ganze Marathons, nicht Schnelligkeit.",
+    "mainSetStructure.0.description": "Durchgehend locker laufen, sodass man sich unterhalten kann",
+    "mainSetTemplate.0.description": "Durchgehend locker laufen, sodass man sich unterhalten kann",
+    "name": "Lockerer langer Lauf",
+    "warmupStructure.0.description": "Sehr locker beginnen",
+    "warmupTemplate.0.description": "Sehr locker beginnen"
+  },
+  "LR-018": {
+    "$src": "9c275d68",
+    "coachingTips": [
+      "Der gleichmäßige Abschluss bleibt kontrolliert, du könntest weiterlaufen",
+      "Wenn du dich müde fühlst, bleib die ganze Zeit locker"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und am Ende keine Kraft mehr haben",
+      "Am Ende sprinten"
+    ],
+    "cooldownStructure.0.description": "Erholung im Trab",
+    "cooldownTemplate.0.description": "Erholung im Trab",
+    "description": "Ein lockerer langer Lauf, bei dem die letzten zehn Minuten eine Stufe schneller werden, ohne zu forcieren. Ein erster Schritt, um zu lernen, mit müden Beinen gut zu laufen.",
+    "mainSetStructure.0.description": "Durchgehender lockerer Lauf",
+    "mainSetStructure.1.description": "Eine Stufe schneller, kurze Sätze sind weiterhin möglich",
+    "mainSetTemplate.0.description": "Durchgehender lockerer Lauf",
+    "mainSetTemplate.1.description": "Eine Stufe schneller, kurze Sätze sind weiterhin möglich",
+    "name": "Langer Lauf mit gleichmäßigem Abschluss",
+    "warmupStructure.0.description": "Sehr locker beginnen",
+    "warmupTemplate.0.description": "Sehr locker beginnen"
+  },
+  "LR-019": {
+    "$src": "d96fc2bf",
+    "coachingTips": [
+      "Die Blöcke locker und nicht am Limit laufen",
+      "Beide Blöcke im gleichen Tempo laufen"
+    ],
+    "commonMistakes": [
+      "Den zweiten Block schneller als den ersten laufen",
+      "Den lockeren Abschnitt abkürzen, um früher fertig zu werden"
+    ],
+    "cooldownStructure.0.description": "Erholung im Trab",
+    "cooldownTemplate.0.description": "Erholung im Trab",
+    "description": "Lockerer langer Lauf mit zwei zehnminütigen Blöcken in gleichmäßigem Tempo und fünf lockeren Minuten dazwischen. Gewöhnt den Körper an die Wettkampfbelastung, ohne aus dem Lauf ein Rennen zu machen.",
+    "mainSetStructure.0.description": "Durchgehender lockerer Lauf",
+    "mainSetStructure.1.between.0.description": "5min traben",
+    "mainSetStructure.1.steps.0.description": "10min gleichmäßiges Tempo",
+    "mainSetStructure.2.description": "Zum lockeren Laufen zurückkehren",
+    "mainSetTemplate.0.description": "Durchgehender lockerer Lauf",
+    "mainSetTemplate.1.description": "2x10min in gleichmäßigem Tempo, dazwischen 5min traben",
+    "mainSetTemplate.1.recovery": "5min traben",
+    "mainSetTemplate.2.description": "Zum lockeren Laufen zurückkehren",
+    "name": "Langer Lauf mit zwei gleichmäßigen Blöcken",
+    "warmupStructure.0.description": "Sehr locker beginnen",
+    "warmupTemplate.0.description": "Sehr locker beginnen"
+  },
+  "LR-020": {
+    "$src": "3d1664e5",
+    "coachingTips": [
+      "Alle 30 bis 40 Minuten verpflegen",
+      "Locker bleiben, auch wenn sich die Beine gut anfühlen"
+    ],
+    "commonMistakes": [
+      "Unbemerkt ins Marathontempo geraten"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Lockerer langer Lauf für Läufer, die an hohe Umfänge gewöhnt sind: lange Zeit mit gleichmäßiger Anstrengung, ohne Tempoblock. Die Grundlage für die spezifischen langen Läufe.",
+    "mainSetStructure.0.description": "Durchgehend locker laufen, gleichmäßige Anstrengung",
+    "mainSetTemplate.0.description": "Durchgehend locker laufen, gleichmäßige Anstrengung",
+    "name": "Langer Lauf für aeroben Umfang",
+    "warmupStructure.0.description": "Sehr locker beginnen",
+    "warmupTemplate.0.description": "Sehr locker beginnen"
+  }
+}

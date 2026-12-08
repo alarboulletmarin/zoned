@@ -1,0 +1,526 @@
+{
+  "THR-001": {
+    "$src": "f2f3b6b9",
+    "coachingTips": [
+      "Schwellentempo = 10-km-Tempo oder langsames Halbmarathontempo",
+      "Anstrengend, aber durchhaltbar",
+      "Ideal auf flachen, markierten Strecken"
+    ],
+    "commonMistakes": [
+      "Im 5-km-Tempo statt an der Schwelle starten",
+      "Beim ersten Anzeichen von Unwohlsein aufhören"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "15-20 Minuten durchgehend im Schwellentempo (Z4) laufen. Training der Laktatschwelle.",
+    "mainSetStructure.0.description": "Schwellenlauf",
+    "mainSetTemplate.0.description": "Schwellenlauf",
+    "name": "Durchgehender Schwellenlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "3x30s progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "3x30s progressive Steigerungsläufe"
+  },
+  "THR-002": {
+    "$src": "5d3c53db",
+    "coachingTips": [
+      "Jedes Intervall im gleichen Tempo laufen",
+      "Aktive, aber sehr langsame Erholung",
+      "Schrittweise auf einen durchgehenden Tempodauerlauf hinarbeiten"
+    ],
+    "commonMistakes": [
+      "Das erste Intervall zu schnell beginnen",
+      "Zu lange erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Lange Schwellenintervalle mit kurzen Erholungen. Format 3x8min oder 4x6min.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "8min an der Schwelle",
+    "mainSetTemplate.0.description": "3x8min an der Schwelle mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Schwellenintervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "THR-003": {
+    "$src": "faf44e63",
+    "coachingTips": [
+      "Erste Annäherung an das Schwellentempo",
+      "Kurze Blöcke helfen, den richtigen Rhythmus zu finden",
+      "Zu längeren Blöcken steigern"
+    ],
+    "commonMistakes": [
+      "Zu schnell laufen wollen",
+      "Diese Einführungsphase überspringen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Einführung ins Schwellentraining. Kurze Blöcke von 4-5 Minuten.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "4min an der Schwelle",
+    "mainSetTemplate.0.description": "4x4min an der Schwelle mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Kurzes Schwellentraining für Einsteiger",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-004": {
+    "$src": "cb7cf779",
+    "coachingTips": [
+      "Insgesamt 30 Minuten an der Schwelle",
+      "Der zweite Block sollte im gleichen Tempo gelaufen werden",
+      "Wichtige Einheit für den Halbmarathon"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu schnell beginnen",
+      "Im zweiten Block einbrechen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Zwei Blöcke von je 15 Minuten an der Schwelle. Sehr guter Kompromiss aus Umfang und Intensität.",
+    "mainSetStructure.0.description": "15min an der Schwelle",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "15min an der Schwelle",
+    "mainSetTemplate.0.description": "15min an der Schwelle",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "15min an der Schwelle",
+    "name": "Schwelle 2x15min",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Steigerungsläufe"
+  },
+  "THR-005": {
+    "$src": "17df3057",
+    "coachingTips": [
+      "Der mittlere Abschnitt ist am anspruchsvollsten",
+      "Während der gesamten Einheit dasselbe Tempo halten",
+      "Abwechslungsreiche und motivierende Einheit"
+    ],
+    "commonMistakes": [
+      "Bei den kurzen Abschnitten schneller werden",
+      "Beim 8-minütigen Abschnitt langsamer werden"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellenintervalle in Pyramidenform: 4-6-8-6-4 Minuten.",
+    "mainSetStructure.0.description": "4min an der Schwelle",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "6min an der Schwelle",
+    "mainSetStructure.3.description": "Erholung",
+    "mainSetStructure.4.description": "8min an der Schwelle",
+    "mainSetStructure.5.description": "Erholung",
+    "mainSetStructure.6.description": "6min an der Schwelle",
+    "mainSetStructure.7.description": "Erholung",
+    "mainSetStructure.8.description": "4min an der Schwelle",
+    "mainSetTemplate.0.description": "4min an der Schwelle",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "6min an der Schwelle",
+    "mainSetTemplate.3.description": "Erholung",
+    "mainSetTemplate.4.description": "8min an der Schwelle",
+    "mainSetTemplate.5.description": "Erholung",
+    "mainSetTemplate.6.description": "6min an der Schwelle",
+    "mainSetTemplate.7.description": "Erholung",
+    "mainSetTemplate.8.description": "4min an der Schwelle",
+    "name": "Schwellenpyramide",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-006": {
+    "$src": "5d4bc497",
+    "coachingTips": [
+      "In Z4 im unteren Bereich beginnen und in Z4 im oberen Bereich abschließen",
+      "Sehr allmählich steigern",
+      "Bereitet auf schnelle Wettkampffinals vor"
+    ],
+    "commonMistakes": [
+      "Zu schnell beginnen",
+      "Zu abrupt beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellenblock mit leicht zunehmender Intensität vom Anfang bis zum Ende.",
+    "mainSetStructure.0.description": "Progressive Schwelle: von niedrigem Z4 zu hohem Z4",
+    "mainSetTemplate.0.description": "Progressive Schwelle: von niedrigem Z4 zu hohem Z4",
+    "name": "Progressives Schwellentraining",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-007": {
+    "$src": "6a5a2969",
+    "coachingTips": [
+      "Eine genaue Zeit pro Runde anstreben",
+      "Jede 2000-m-Wiederholung in derselben Zeit laufen",
+      "Perfekt zur Tempokalibrierung"
+    ],
+    "commonMistakes": [
+      "Runden nicht mitzählen",
+      "Das Tempo von einem Block zum nächsten variieren"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellentraining auf der Bahn. Perfekte Tempokontrolle.",
+    "mainSetStructure.0.between.0.description": "400m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "2000 m an der Schwelle",
+    "mainSetTemplate.0.description": "3x2000 m an der Schwelle mit 400 m Erholung",
+    "mainSetTemplate.0.recovery": "400m traben in Z1",
+    "name": "Schwellentraining auf der Bahn",
+    "warmupStructure.0.description": "Auf der Bahn joggen",
+    "warmupStructure.1.description": "Geraden",
+    "warmupTemplate.0.description": "Auf der Bahn joggen",
+    "warmupTemplate.1.description": "Geraden"
+  },
+  "THR-008": {
+    "$src": "ef22064c",
+    "coachingTips": [
+      "Erholung in Z2, nicht Z1",
+      "Der Körper lernt, Laktat wiederzuverwerten",
+      "Wirksam zur Verbesserung der Schwelle"
+    ],
+    "commonMistakes": [
+      "Zu langsam in Z1 erholen",
+      "Die Schwellenabschnitte zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Abwechselnd an der Schwelle laufen und traben. Bringt dem Körper bei, Laktat wiederzuverwerten.",
+    "mainSetStructure.0.between.0.description": "2min traben in Z2",
+    "mainSetStructure.0.steps.0.description": "3min an der Schwelle",
+    "mainSetTemplate.0.description": "6x(3min an der Schwelle + 2min in Z2 traben)",
+    "mainSetTemplate.0.recovery": "2min traben in Z2",
+    "name": "Laktat-Shuttle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-009": {
+    "$src": "44025027",
+    "coachingTips": [
+      "Der Tempodauerlauf bereitet auf die Schwelle vor",
+      "Allmählicher Übergang",
+      "Simuliert die schrittweise Steigerung der Intensität"
+    ],
+    "commonMistakes": [
+      "Den Tempodauerlauf zu schnell laufen",
+      "Beim Schwellenblock einbrechen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Tempodauerlauf-Abschnitt gefolgt von einem Schwellenblock. Progressive Steigerung der Intensität.",
+    "mainSetStructure.0.description": "15min Tempodauerlauf in Z3",
+    "mainSetStructure.1.description": "Übergang",
+    "mainSetStructure.2.description": "10min an der Schwelle in Z4",
+    "mainSetTemplate.0.description": "15min Tempodauerlauf in Z3",
+    "mainSetTemplate.1.description": "Übergang",
+    "mainSetTemplate.2.description": "10min an der Schwelle in Z4",
+    "name": "Tempodauerlauf und Schwelle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-010": {
+    "$src": "3576944d",
+    "coachingTips": [
+      "10-km-Tempo entspricht einer hohen Z4",
+      "Jede 2-km-Strecke in derselben Zeit laufen",
+      "Wichtige Einheit zur Vorbereitung auf 10 km"
+    ],
+    "commonMistakes": [
+      "10-km-Tempo mit 5-km-Tempo verwechseln",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Spezifisches Training für 10 km, leicht oberhalb der Schwelle.",
+    "mainSetStructure.0.between.0.description": "500m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "2km im 10-km-Tempo",
+    "mainSetTemplate.0.description": "3x2km im 10-km-Tempo mit 500m Erholung",
+    "mainSetTemplate.0.recovery": "500m traben in Z1",
+    "name": "Schwelle im 10-km-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Steigerungsläufe"
+  },
+  "THR-011": {
+    "$src": "5d08d9c9",
+    "coachingTips": [
+      "Die Belastung halten, nicht das Tempo",
+      "An Anstiegen etwas stärker belasten",
+      "An Abstiegen erholen, ohne zu stark zu verlangsamen"
+    ],
+    "commonMistakes": [
+      "Anstiege im gleichen Tempo laufen wollen",
+      "An den ersten Hügeln überziehen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellentraining auf hügeligem Gelände. Kraft plus Schwelle.",
+    "mainSetStructure.0.description": "Schwellenlauf auf hügeliger Strecke bei gleichbleibender Belastung",
+    "mainSetTemplate.0.description": "Schwellenlauf auf hügeliger Strecke bei gleichbleibender Belastung",
+    "name": "Schwellenlauf auf hügeliger Strecke",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-012": {
+    "$src": "42f2260c",
+    "coachingTips": [
+      "Der Schwellenabschnitt kommt mit müden Beinen",
+      "Simuliert reale Wettkampfbedingungen",
+      "Lange und anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Die Grundlagenausdauer-Abschnitte zu schnell laufen",
+      "Beim Schwellenblock einbrechen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellenabschnitt zwischen längeren Grundlagenausdauer-Abschnitten. Simuliert ein Rennen.",
+    "mainSetStructure.0.description": "Grundlagenausdauer in Z2",
+    "mainSetStructure.1.description": "Schwelle in Z4",
+    "mainSetStructure.2.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.0.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.1.description": "Schwelle in Z4",
+    "mainSetTemplate.2.description": "Grundlagenausdauer in Z2",
+    "name": "Langer Schwellen-Sandwichlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-013": {
+    "$src": "d92c5089",
+    "coachingTips": [
+      "Jeder Block etwas schneller",
+      "Die letzten Blöcke können den oberen Z4-Bereich erreichen",
+      "Am Ende alles gegeben haben"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu schnell beginnen",
+      "Bei den letzten Blöcken nicht beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellenintervalle mit abnehmender Dauer: 10-8-6-4 min.",
+    "mainSetStructure.0.description": "10min an der Schwelle",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "8min an der Schwelle",
+    "mainSetStructure.3.description": "Erholung",
+    "mainSetStructure.4.description": "6min an der Schwelle",
+    "mainSetStructure.5.description": "Erholung",
+    "mainSetStructure.6.description": "4min an der Schwelle",
+    "mainSetTemplate.0.description": "10min an der Schwelle",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "8min an der Schwelle",
+    "mainSetTemplate.3.description": "Erholung",
+    "mainSetTemplate.4.description": "6min an der Schwelle",
+    "mainSetTemplate.5.description": "Erholung",
+    "mainSetTemplate.6.description": "4min an der Schwelle",
+    "name": "Absteigende Schwellenintervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-014": {
+    "$src": "09e853b7",
+    "coachingTips": [
+      "Windschatten hilft, das Tempo zu halten",
+      "Trainingspartner auf ähnlichem Niveau finden",
+      "Übergaben absprechen"
+    ],
+    "commonMistakes": [
+      "Trainingspartner ist zu schnell oder zu langsam",
+      "Beim Übernehmen der Führung beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Schwellentraining mit Trainingspartner, mit Wechsel alle 2-3 Minuten.",
+    "mainSetStructure.0.description": "Schwellen-Staffel (jeweils 2min Führung)",
+    "mainSetTemplate.0.description": "Schwellen-Staffel (jeweils 2min Führung)",
+    "name": "Schwellentraining zu zweit",
+    "warmupStructure.0.description": "Gemeinsam locker auslaufen",
+    "warmupTemplate.0.description": "Gemeinsam locker auslaufen"
+  },
+  "THR-015": {
+    "$src": "521a5ff4",
+    "coachingTips": [
+      "Nur eine Erinnerung, keine harte Einheit",
+      "Ideal 4 oder 5 Tage vor dem Wettkampf",
+      "Frisch und selbstbewusst aufhören"
+    ],
+    "commonMistakes": [
+      "In der Wettkampfwoche zu viel trainieren",
+      "Schneller als im Schwellentempo laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurzer Schwellenreiz in der Wettkampfwoche, um das Tempogefühl zu erhalten.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "5min an der Schwelle",
+    "mainSetTemplate.0.description": "2x5min an der Schwelle mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Schwellenlauf vor dem Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "THR-016": {
+    "$src": "af3c83b9",
+    "coachingTips": [
+      "Methode, die von norwegischen Spitzenläufern verwendet wird",
+      "Mindestens 6 Stunden zwischen den Einheiten",
+      "Nur 60s Erholung zwischen den Intervallen",
+      "Sehr erfahrenen Läufern vorbehalten"
+    ],
+    "commonMistakes": [
+      "Einheiten zu dicht hintereinander",
+      "Schneller als an der Schwelle laufen",
+      "Zu wenig Schlaf oder unzureichende Ernährung"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben (jede Einheit)",
+    "cooldownTemplate.0.description": "Regeneratives Traben (jede Einheit)",
+    "description": "Zwei Schwellen-Einheiten am selben Tag (morgens + abends). Norwegische Methode, bekannt gemacht von den Brüdern Ingebrigtsen. Setzt starke Schwellenanpassungen in Gang.",
+    "mainSetStructure.0.between.0.description": "60s traben in Z1",
+    "mainSetStructure.0.steps.0.description": "Morgens: 5x6min an der Schwelle",
+    "mainSetStructure.1.description": "--- 6-8h Pause ---",
+    "mainSetStructure.2.between.0.description": "60s traben in Z1",
+    "mainSetStructure.2.steps.0.description": "Abends: 5x6min an der Schwelle",
+    "mainSetTemplate.0.description": "Morgens: 5x6min an der Schwelle mit 60s Erholung",
+    "mainSetTemplate.0.recovery": "60s traben in Z1",
+    "mainSetTemplate.1.description": "--- 6-8h Pause ---",
+    "mainSetTemplate.2.description": "Abends: 5x6min an der Schwelle mit 60s Erholung",
+    "mainSetTemplate.2.recovery": "60s traben in Z1",
+    "name": "Doppelte Schwellen-Einheit nach norwegischer Methode",
+    "warmupStructure.0.description": "Morgeneinheit: traben + Lauf-ABC",
+    "warmupTemplate.0.description": "Morgeneinheit: traben + Lauf-ABC"
+  },
+  "THR-017": {
+    "$src": "eb1024cb",
+    "coachingTips": [
+      "Die ultrakurze Erholung hält die Stoffwechselaktivität hoch",
+      "Im 10-km-Tempo, nicht schneller",
+      "Insgesamt mehr als 20 Minuten im Zieltempo",
+      "Weniger belastend als ein durchgehender Tempodauerlauf"
+    ],
+    "commonMistakes": [
+      "Schneller als im 10-km-Tempo laufen",
+      "Zu lange erholen",
+      "Zu wenige Wiederholungen laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "20-25x 45-60s im 10-km-Tempo mit 15-20s Erholung. Alternative nach norwegischer Methode. Sammelt Zeit bei hoher Intensität und geringer Belastung.",
+    "mainSetStructure.0.between.0.description": "15s sehr locker traben",
+    "mainSetStructure.0.steps.0.description": "50s im 10-km-Tempo",
+    "mainSetTemplate.0.description": "25x 50s im 10-km-Tempo mit 15s Erholung",
+    "mainSetTemplate.0.recovery": "15s sehr locker traben",
+    "name": "Z3-Mikrointervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "THR-018": {
+    "$src": "8c237ba0",
+    "coachingTips": [
+      "Ziel: Laktat zwischen 2 und 4 mmol/L",
+      "Tempo in Echtzeit anpassen",
+      "Norweger zielen oft auf 3-4 mmol/L",
+      "Erfordert spezielle Ausrüstung (Lactate Pro usw.)"
+    ],
+    "commonMistakes": [
+      "Kein Laktatmessgerät dabeihaben",
+      "Messwerte ignorieren und zu schnell laufen",
+      "Zu häufig messen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen + abschließende Messung",
+    "cooldownTemplate.0.description": "Erholungsjoggen + abschließende Messung",
+    "description": "Schwelleneinheit mit Laktatmessung (2-4 mmol/L). Norwegischer, physiologisch orientierter Ansatz. Erfordert ein tragbares Laktatmessgerät.",
+    "mainSetStructure.0.between.0.description": "60 s + Laktatmessung",
+    "mainSetStructure.0.steps.0.description": "6 min an der Schwelle, Laktat zwischen 2 und 4 mmol/L halten",
+    "mainSetStructure.1.description": "Tempo anhand der Messwerte anpassen",
+    "mainSetTemplate.0.description": "5x6 min an der Schwelle, Laktat zwischen 2 und 4 mmol/L halten",
+    "mainSetTemplate.0.recovery": "60 s + Laktatmessung",
+    "mainSetTemplate.1.description": "Tempo anhand der Messwerte anpassen",
+    "name": "Laktatgesteuertes Schwellentraining",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Laktatmessung zu Beginn",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Laktatmessung zu Beginn"
+  },
+  "THR-019": {
+    "$src": "d90a2ba4",
+    "coachingTips": [
+      "Z4 = intensive, aber 5 Minuten lang durchhaltbare Anstrengung",
+      "Die 3min Erholung ermöglichen eine vollständige Erholung zwischen den Belastungen",
+      "Vorbereitende Einheit für kontinuierliches Schwellentraining",
+      "Mit 3 Wiederholungen beginnen und jede Woche eine hinzufügen"
+    ],
+    "commonMistakes": [
+      "In Z5 statt Z4 laufen",
+      "Die erste Wiederholung zu schnell beginnen",
+      "Die Erholung verkürzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Einführung ins Schwellentraining für Anfänger. Drei 5-Minuten-Wiederholungen in Z4 mit vollständiger Erholung.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.description": "5min an der Schwelle (Z4)",
+    "mainSetTemplate.0.description": "3x 5min an der Schwelle (Z4) / 3min Erholungstraben",
+    "mainSetTemplate.0.recovery": "3min traben in Z1",
+    "name": "Einführung ins Schwellentraining",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "THR-020": {
+    "$src": "d0271ba7",
+    "coachingTips": [
+      "Das CV-Tempo liegt zwischen Schwelle und VO2max, ungefähr beim Wettkampftempo über 30 Minuten",
+      "Die kurze Erholung (60-90s) reicht absichtlich nicht aus, damit sich D' erschöpft",
+      "Alle Wiederholungen im selben Tempo laufen, ohne Temposteigerung",
+      "Bei unbekanntem CV das 8- bis 10-km-Tempo als Näherung verwenden"
+    ],
+    "commonMistakes": [
+      "Die Wiederholungen im VO2max-Tempo statt im moderateren CV-Tempo laufen",
+      "Die Erholung auf mehr als 90 Sekunden verlängern",
+      "Bei den letzten Wiederholungen beschleunigen, statt das Tempo konstant zu halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "5-6 Wiederholungen über 1,000m im Tempo der kritischen Geschwindigkeit (etwa Wettkampftempo über 30 Minuten) mit 60-90 Sekunden Traberholung. Entwickelt gezielt Typ-IIa-Muskelfasern.",
+    "mainSetStructure.0.between.0.description": "60-90s locker traben",
+    "mainSetStructure.0.steps.0.description": "1,000m im CV-Tempo (~30min Wettkampftempo), 60-90s Traberholung",
+    "mainSetTemplate.0.description": "6 × 1,000m im CV-Tempo (~30min Wettkampftempo), 60-90s Traberholung",
+    "mainSetTemplate.0.recovery": "60-90s locker traben",
+    "name": "Intervalle bei kritischer Geschwindigkeit (Tinman)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
+  },
+  "THR-021": {
+    "$src": "9fe76948",
+    "coachingTips": [
+      "Die „Unter“-Phasen bei 95 % des Schwellentempos sind KEINE Erholung: Die Belastung bleibt bestehen",
+      "Die „Über“-Phasen bei 105 % des Schwellentempos sollen das System mit Laktat fluten, das in den „Unter“-Phasen abgebaut wird",
+      "GPS oder Laufuhr verwenden, um das Tempo präzise auf ±5 % zu steuern",
+      "Die Schwierigkeit nimmt mit jedem Block zu: Das ist normal und beabsichtigt"
+    ],
+    "commonMistakes": [
+      "Während der „Unter“-Phasen zu stark abbremsen, als wären sie Erholung",
+      "Während der „Über“-Phasen 110 % der Schwelle überschreiten und die Einheit so in VO2max-Training verwandeln",
+      "Die schnellen Wechsel zwischen „Über“- und „Unter“-Phasen nicht einhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "3 Blöcke à 12 Minuten im Wechsel: 2 Minuten bei 105 % des Schwellentempos und 2 Minuten bei 95 % des Schwellentempos, mit 3 Minuten Erholung zwischen den Blöcken. Trainiert den Zyklus aus Laktatbildung und -abbau, ohne jemals unter die Schwelle zu fallen.",
+    "mainSetStructure.0.between.0.description": "3min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "12min: im Wechsel 2min bei 105 % des Schwellentempos (oberes Z4)",
+    "mainSetTemplate.0.description": "3 × 12min: im Wechsel 2min bei 105 % des Schwellentempos (oberes Z4) / 2min bei 95 % des Schwellentempos (unteres Z4). Zwischen den Blöcken 3min Erholung, Joggen in Z1",
+    "mainSetTemplate.0.recovery": "3min Joggen in Z1",
+    "name": "Schwellenintervalle im Wechsel über/unter der Schwelle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3× Beschleunigungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3× Beschleunigungen"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "SWM-001": {
+    "$src": "f013d33a",
+    "coachingTips": [
+      "Die Züge pro Bahn zählen und versuchen, sie im Satz zu verringern",
+      "Wenn möglich beidseitig atmen, um den Zug auszugleichen",
+      "Das Bewegungsgefühl hat Vorrang, die Stoppuhr nicht"
+    ],
+    "commonMistakes": [
+      "Die Intensität steigern, um „keine Zeit zu verschwenden“",
+      "Übungen auslassen, weil sie langweilig sind"
+    ],
+    "cooldownStructure.0.description": "200m sehr locker in vollständiger Schwimmtechnik",
+    "cooldownTemplate.0.description": "200m sehr locker in vollständiger Schwimmtechnik",
+    "description": "Technikeinheit mit niedriger Intensität. Wechselt klassische Übungen (Abschlag, Fäuste, 6-3) mit lockerem Schwimmen in vollständiger Technik ab, um das Bewegungsgefühl zu festigen.",
+    "mainSetStructure.0.between.0.description": "20 s Pause",
+    "mainSetStructure.0.steps.0.description": "100 m Technikübungen (Abschlag, Fäuste oder 6-3)",
+    "mainSetStructure.1.between.0.description": "15s Pause",
+    "mainSetStructure.1.steps.0.description": "50m Gleitgefühl (wenige Züge, lang und langsam)",
+    "mainSetTemplate.0.description": "6×100m Technikübungen (Abschlag / Fäuste / 6-3), dazwischen 20\" Pause",
+    "mainSetTemplate.0.recovery": "20 s Pause",
+    "mainSetTemplate.1.description": "4×50m Gleitgefühl (wenige Züge, lang und langsam)",
+    "mainSetTemplate.1.recovery": "15s Pause",
+    "name": "Technik und Übungen",
+    "warmupStructure.0.description": "400m gemischt: 100m vollständige Technik, 100m Übung, 100m vollständige Technik, 100m Rückenschwimmen",
+    "warmupTemplate.0.description": "400m gemischt: 100m vollständige Technik, 100m Übung, 100m vollständige Technik, 100m Rückenschwimmen"
+  },
+  "SWM-002": {
+    "$src": "97a6ba79",
+    "coachingTips": [
+      "Gleichmäßiges Tempo, dieselbe 100-m-Zwischenzeit in allen drei Blöcken",
+      "Nicht zu schnell starten: Konstanz zahlt sich aus",
+      "Wenn es sich angenehm anfühlt, alle 3 Züge atmen"
+    ],
+    "commonMistakes": [
+      "Auf den letzten 500m das Tempo stark erhöhen und dadurch die Daten verfälschen",
+      "Die Pausen verkürzen, um früher fertig zu sein"
+    ],
+    "cooldownStructure.0.description": "200m locker",
+    "cooldownTemplate.0.description": "200m locker",
+    "description": "Kontinuierliche aerobe Einheit mit einem Hauptsatz über 1500m in Z2. Entwickelt Ausdauer und Effizienz bei einem Tempo für lange Schwimmstrecken.",
+    "mainSetStructure.0.between.0.description": "30s Pause",
+    "mainSetStructure.0.steps.0.description": "500 m in Z2 (CSS + 8 s pro 100 m)",
+    "mainSetTemplate.0.description": "3×500m in Z2 (CSS + 8s/100m), 30\" Pause zwischen den Abschnitten",
+    "mainSetTemplate.0.recovery": "30s Pause",
+    "name": "Ausdauer 2000m",
+    "warmupStructure.0.description": "300m progressiv in Z1",
+    "warmupTemplate.0.description": "300m progressiv in Z1"
+  },
+  "SWM-003": {
+    "$src": "61c31d2f",
+    "coachingTips": [
+      "Zielzeit = CSS (Sekunden/100 m) × 2",
+      "Weicht die Zwischenzeit zwischen der 1. und 8. Wiederholung um mehr als 3 s ab, war die CSS zu ambitioniert",
+      "Atemrhythmus gleichmäßig halten"
+    ],
+    "commonMistakes": [
+      "Unterhalb der CSS starten und in der Mitte des Satzes einbrechen",
+      "Die Erholungsintervalle im Verlauf des Satzes verlängern"
+    ],
+    "cooldownStructure.0.description": "300 m locker",
+    "cooldownTemplate.0.description": "300 m locker",
+    "description": "Klassische Schwellen-Einheit: 8 × 200 m bei kritischer Schwimmgeschwindigkeit (CSS), 20 Sekunden Pause. Hebt die anaerobe Schwelle beim Schwimmen an.",
+    "mainSetStructure.0.between.0.description": "20 s Pause",
+    "mainSetStructure.0.steps.0.description": "200 m bei CSS, 20\"\" Pause zwischen den Wiederholungen",
+    "mainSetTemplate.0.description": "8×200 m bei CSS, 20\"\" Pause zwischen den Wiederholungen",
+    "mainSetTemplate.0.recovery": "20 s Pause",
+    "name": "Schwelle 8×200 m @ CSS",
+    "warmupStructure.0.description": "400 m progressiv + 4×50 m Steigerungen",
+    "warmupTemplate.0.description": "400 m progressiv + 4×50 m Steigerungen"
+  },
+  "SWM-004": {
+    "$src": "232e342d",
+    "coachingTips": [
+      "Auf Vortrieb konzentrieren: auf die Zuglänge, nicht die Frequenz",
+      "Sauber wenden, das ist bei 50ern wichtig",
+      "Bei nachlassender Technik frühzeitig aufhören, statt weiterzumachen"
+    ],
+    "commonMistakes": [
+      "Den Zug überstrecken, um schneller zu schwimmen, und dadurch Effizienz verlieren",
+      "Das Ausschwimmen auslassen"
+    ],
+    "cooldownStructure.0.description": "200m Ausschwimmen",
+    "cooldownTemplate.0.description": "200m Ausschwimmen",
+    "description": "Kurze, schnelle Intervalle. 16 × 50m in Z5 (CSS − 3s/100m), 30 Sekunden Pause. Verbessert die VO2max und erhält die Zugtechnik.",
+    "mainSetStructure.0.between.0.description": "30s Pause",
+    "mainSetStructure.0.steps.0.description": "50 m in Z5 (CSS minus 3 s pro 100 m)",
+    "mainSetTemplate.0.description": "16×50m in Z5 (CSS − 3s/100m), 30\" Pause",
+    "mainSetTemplate.0.recovery": "30s Pause",
+    "name": "VO2max 16×50m",
+    "warmupStructure.0.description": "400m + 4×50m mit progressiver Steigerung",
+    "warmupTemplate.0.description": "400m + 4×50m mit progressiver Steigerung"
+  },
+  "SWM-005": {
+    "$src": "97aa6ff8",
+    "coachingTips": [
+      "Pullbuoy hoch zwischen den Oberschenkeln halten, Beine nicht bewegen",
+      "Auf Zuglänge und Unterwasserzug konzentrieren",
+      "Alle 50m die Züge zählen"
+    ],
+    "commonMistakes": [
+      "Trotz Pullbuoy mit den Beinen schlagen und so den Zweck der Übung verfehlen",
+      "Zu viele Züge machen, um einen schwachen Armzug auszugleichen"
+    ],
+    "cooldownStructure.0.description": "200m locker",
+    "cooldownTemplate.0.description": "200m locker",
+    "description": "Einheit mit Pullbuoy, die den Oberkörpereinsatz isoliert. Fünf Blöcke über 200m bei CSS+5s/100m, mit 25 Sekunden Pause. Kräftigt den Armzug und verbessert das Wassergefühl.",
+    "mainSetStructure.0.between.0.description": "25s Pause",
+    "mainSetStructure.0.steps.0.description": "200m mit Pullbuoy bei CSS+5s",
+    "mainSetTemplate.0.description": "5×200m mit Pullbuoy bei CSS+5s/100m, 25\" Pause",
+    "mainSetTemplate.0.recovery": "25s Pause",
+    "name": "Pull-Set 5×200m",
+    "warmupStructure.0.description": "300m Schwimmen im Wechsel mit Technikübungen",
+    "warmupTemplate.0.description": "300m Schwimmen im Wechsel mit Technikübungen"
+  },
+  "SWM-006": {
+    "$src": "f67009de",
+    "coachingTips": [
+      "Aus der Hüfte kicken, Beine lang halten, Knöchel locker lassen",
+      "Kopf ins Wasser, Blick nach unten",
+      "Wenn möglich zwischen Bauch- und Rückenlage wechseln, um die Belastung auszugleichen"
+    ],
+    "commonMistakes": [
+      "Knie zu stark beugen, wodurch die Bewegung ineffizient wie beim Radfahren wird",
+      "Den Kopf beim Schwimmen mit Brett aus dem Wasser heben und dadurch die Ausrichtung verlieren"
+    ],
+    "cooldownStructure.0.description": "200m locker mit vollständigem Schwimmstil",
+    "cooldownTemplate.0.description": "200m locker mit vollständigem Schwimmstil",
+    "description": "Einheit nur mit Beinschlag. Acht Abschnitte über 50m (mit Schwimmbrett oder ausgestreckten Armen), je 30 Sekunden Pause. Verbessert Wasserlage, Vortrieb durch die Beine und Beweglichkeit der Knöchel.",
+    "mainSetStructure.0.between.0.description": "30s Pause",
+    "mainSetStructure.0.steps.0.description": "50m Beinschlag (mit Schwimmbrett oder in Superman-Position), 30\" Pause",
+    "mainSetTemplate.0.description": "8×50m Beinschlag (mit Schwimmbrett oder in Superman-Position), 30\" Pause",
+    "mainSetTemplate.0.recovery": "30s Pause",
+    "name": "Beinschlagserie 8×50m",
+    "warmupStructure.0.description": "200m locker schwimmen",
+    "warmupTemplate.0.description": "200m locker schwimmen"
+  },
+  "SWM-007": {
+    "$src": "8e4536df",
+    "coachingTips": [
+      "Maximale Gleichmäßigkeit: in allen 4 Blöcken dieselbe 100-m-Zwischenzeit",
+      "Wenn es sich gut anfühlt, alle 3 Züge atmen, sonst gleichmäßig alle 2 Züge",
+      "Bei einer Einheit von mehr als 60 Minuten zwischen den Blöcken trinken"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und nach und nach langsamer werden",
+      "Nachlassende Technik als Ermüdung abtun"
+    ],
+    "cooldownStructure.0.description": "300m abwechslungsreich ausschwimmen",
+    "cooldownTemplate.0.description": "300m abwechslungsreich ausschwimmen",
+    "description": "Lange Ausdauereinheit. Vier Blöcke über 400m in Z2 (CSS+10s/100m), mit 45 Sekunden Pause. Baut Grundlagenausdauer auf und verbessert die Effizienz des Schwimmzugs über längere Strecken.",
+    "mainSetStructure.0.between.0.description": "45s Pause",
+    "mainSetStructure.0.steps.0.description": "400 m in Z2 (CSS + 10 s pro 100 m)",
+    "mainSetTemplate.0.description": "4×400m in Z2 (CSS+10s/100m), 45\" Pause",
+    "mainSetTemplate.0.recovery": "45s Pause",
+    "name": "Lange Grundlagenausdauer 4×400m",
+    "warmupStructure.0.description": "400m progressiv schwimmen",
+    "warmupTemplate.0.description": "400m progressiv schwimmen"
+  },
+  "SWM-008": {
+    "$src": "53a87aab",
+    "coachingTips": [
+      "Wenn ein Schwimmstil unsicher ist, eine Übung dazu machen (Rückenkraul-Beinschlag, Brustarmzug)",
+      "Die Atmung an jeden Schwimmstil anpassen, beim Schmetterling ruhig bleiben",
+      "Frequenz vor Geschwindigkeit"
+    ],
+    "commonMistakes": [
+      "Schwächere Schwimmstile auslassen und damit den Vorteil der Abwechslung verlieren",
+      "Den Schmetterling zu früh erzwingen und vorzeitig ermüden"
+    ],
+    "cooldownStructure.0.description": "200 m lockeres Kraulen",
+    "cooldownTemplate.0.description": "200 m lockeres Kraulen",
+    "description": "Einheit im Lagenschwimmen. Acht 100-m-Blöcke im Wechsel der 4 Schwimmstile (Schmetterling, Rücken, Brust, Kraul) bei moderater Belastung in Z2-Z3, jeweils 20 Sekunden Pause. Abwechslung vom gewohnten Kraulen und Training verschiedener Muskelketten.",
+    "mainSetStructure.0.between.0.description": "20 s Pause",
+    "mainSetStructure.0.steps.0.description": "100 m Lagen (jeder Schwimmstil 2×), 20\" Pause",
+    "mainSetTemplate.0.description": "8×100 m Lagen (jeder Schwimmstil 2×), 20\" Pause",
+    "mainSetTemplate.0.recovery": "20 s Pause",
+    "name": "Lagen 8×100 m",
+    "warmupStructure.0.description": "300 m progressives Kraulen + 100 m Übungen zu den 4 Schwimmstilen",
+    "warmupTemplate.0.description": "300 m progressives Kraulen + 100 m Übungen zu den 4 Schwimmstilen"
+  },
+  "SWM-009": {
+    "$src": "0cdf2a1d",
+    "coachingTips": [
+      "VOLLSTÄNDIGE Erholung, keine halben Sprints",
+      "Mit Startsprung oder Abstoß starten: den Anfangsimpuls nutzen",
+      "Wenn die Zwischenzeit zwischen Wiederholung 1 und 12 um mehr als 1s abweicht, die Einheit vorzeitig beenden"
+    ],
+    "commonMistakes": [
+      "Die Pause verkürzen, um Zeit zu sparen; das zerstört den Geschwindigkeitsfokus",
+      "Serien ohne Pause absolvieren, das ist eine andere Einheit"
+    ],
+    "cooldownStructure.0.description": "200m Ausschwimmen",
+    "cooldownTemplate.0.description": "200m Ausschwimmen",
+    "description": "Anaerob-alaktazide Sprinteinheit. Zwölf 25m-Abschnitte mit maximaler Anstrengung (Z6, schneller als CSS−10s/100m), 1 Minute vollständige Pause. Reine Arbeit an Geschwindigkeit und neuromuskulärer Rekrutierung.",
+    "mainSetStructure.0.between.0.description": "1min Pause",
+    "mainSetStructure.0.steps.0.description": "25m mit maximaler Anstrengung, 1' vollständige Pause",
+    "mainSetTemplate.0.description": "12×25m mit maximaler Anstrengung, 1' vollständige Pause",
+    "mainSetTemplate.0.recovery": "1min Pause",
+    "name": "Sprints mit maximaler Anstrengung 12×25m",
+    "warmupStructure.0.description": "400m + 4×25m Steigerungen",
+    "warmupTemplate.0.description": "400m + 4×25m Steigerungen"
+  },
+  "SWM-010": {
+    "$src": "5d3416e1",
+    "coachingTips": [
+      "In allen Blöcken dieselbe 100-m-Zwischenzeit halten (innerhalb von ±2s)",
+      "Die 400m sind mental am anspruchsvollsten, das Tempo halten",
+      "Gleichmäßig atmen und die Zugfrequenz nicht erhöhen"
+    ],
+    "commonMistakes": [
+      "Die ersten 100m zu schnell angehen und den Rhythmus verlieren",
+      "Auf den letzten 100m zulegen, um „stark abzuschließen“"
+    ],
+    "cooldownStructure.0.description": "300 m locker",
+    "cooldownTemplate.0.description": "300 m locker",
+    "description": "Pyramideneinheit nach CSS. Fünf progressive und dann absteigende Abschnitte (100, 200, 400, 200, 100m) bei CSS, jeweils 30 Sekunden Pause. Trainiert ein gleichmäßiges Tempo über unterschiedliche Distanzen.",
+    "mainSetStructure.0.description": "Pyramide 100/200/400/200/100m bei CSS, zwischen den Abschnitten jeweils 30\" Pause",
+    "mainSetTemplate.0.description": "Pyramide 100/200/400/200/100m bei CSS, zwischen den Abschnitten jeweils 30\" Pause",
+    "mainSetTemplate.0.recovery": "30s Pause",
+    "name": "CSS-Pyramide 100/200/400/200/100m",
+    "warmupStructure.0.description": "400 m progressiv + 4×50 m Steigerungen",
+    "warmupTemplate.0.description": "400 m progressiv + 4×50 m Steigerungen"
+  }
+}

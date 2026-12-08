@@ -1,0 +1,72 @@
+{
+  "STR-008": {
+    "$src": "d0bf8d3d",
+    "coachingTips": [
+      "Rumpftraining für Läufer setzt auf Widerstand gegen Bewegung: Ziel ist es, Bewegung zu verhindern, nicht sie auszuführen",
+      "Qualität hat Vorrang: abbrechen, sobald du die Ausrichtung nicht mehr halten kannst, statt länger durchzuhalten",
+      "Ideale Einheit vor oder nach einem lockeren Lauf oder als morgendliche Routine",
+      "Steigere die Dauer (Unterarmstütz) oder die Wiederholungen (Bird-Dog, Dead Bug) pro Woche um 10 %"
+    ],
+    "commonMistakes": [
+      "Die Hüfte im Unterarmstütz absinken lassen, statt die Ausrichtung zu halten",
+      "Eine schwache Rumpfmuskulatur beim Bird-Dog durch übermäßige Beckenbewegung ausgleichen",
+      "Den Atem anhalten: bei allen Rumpfübungen normal weiteratmen"
+    ],
+    "cooldownBlocks.0.notes": "Hüftbeuger 30 Sekunden pro Seite dehnen, um sie zu lockern",
+    "description": "Grundlegende Einheit zur Rumpfstabilität für Läufer, basierend auf den drei Säulen des Widerstands gegen Bewegung: Streckung, Rotation und Seitneigung. Kräftigt die Rumpfstabilität für eine bessere Kraftübertragung bei jedem Schritt.",
+    "mainBlocks.0.notes": "Widerstand gegen Streckung: Körper von Kopf bis Fersen gerade halten, Gesäß und Bauch anspannen",
+    "mainBlocks.1.notes": "Widerstand gegen Seitneigung: 20 Sekunden pro Seite, Hüfte übereinander und Körper ausgerichtet",
+    "mainBlocks.2.notes": "Widerstand gegen Rotation: gegenüberliegenden Arm und gegenüberliegendes Bein ausstrecken, ohne das Becken zu bewegen",
+    "mainBlocks.3.notes": "Dynamischer Widerstand gegen Streckung: den unteren Rücken während der gesamten Bewegung am Boden halten",
+    "name": "Rumpfstabilität für Läufer",
+    "warmupBlocks.0.notes": "Gelenke aufwärmen, langsam und kontrolliert bewegen, 6 Wiederholungen pro Seite",
+    "warmupBlocks.1.notes": "Rumpf schrittweise aktivieren, unteren Rücken auf den Boden drücken"
+  },
+  "STR-009": {
+    "$src": "4b614660",
+    "coachingTips": [
+      "Der Pallof Press ist die wichtigste Anti-Rotationsübung für Laufende: die Bewegung sicher beherrschen",
+      "Der Russian Twist sollte kontrolliert und nicht schwungvoll ausgeführt werden",
+      "Bei Trailläufen ist diese Einheit besonders hilfreich für Stabilität auf unebenem Gelände",
+      "Den queren Bauchmuskel während der gesamten Einheit aktiv halten, den Bauchnabel einziehen"
+    ],
+    "commonMistakes": [
+      "Beim Russian Twist Schwung statt Rumpfkraft einsetzen",
+      "Das Becken beim Pallof Press drehen lassen, statt es zu stabilisieren",
+      "Fahrrad-Crunches zu schnell ausführen und die Bewegungskontrolle verlieren"
+    ],
+    "cooldownBlocks.0.notes": "Die Hüfte nach intensivem Rumpftraining in der 90/90-Position entspannen",
+    "cooldownBlocks.1.notes": "Hüftbeugerdehnung, 30 Sekunden pro Seite",
+    "description": "Fortgeschrittene Rumpfeinheit mit dynamischen Übungen und Anti-Rotationsbelastung. Entwickelt Rotationskraft und Stabilität in der Bewegung, wichtig für Richtungswechsel und technisches Gelände.",
+    "mainBlocks.0.notes": "10 Wiederholungen pro Seite mit Band oder Kabelzug, der Rumpfdrehung widerstehen",
+    "mainBlocks.1.notes": "10 Wiederholungen pro Seite im Unterarmstütz, das Knie zum gegenüberliegenden Ellenbogen führen",
+    "mainBlocks.2.notes": "Im Sitzen, Füße leicht angehoben, kontrolliert mit oder ohne Gewicht drehen",
+    "mainBlocks.3.notes": "In Bauchlage Arme und Beine gleichzeitig anheben, oben 1 Sekunde halten",
+    "mainBlocks.4.notes": "12 Wiederholungen pro Seite, Ellenbogen zum gegenüberliegenden Knie führen, das gestreckte Bein berührt nicht den Boden",
+    "name": "Fortgeschrittenes Rumpftraining",
+    "warmupBlocks.0.notes": "Kurzer Unterarmstütz, um den Rumpf zu aktivieren",
+    "warmupBlocks.1.notes": "Bird-Dog langsam ausführen, um auf Drehbewegungen vorzubereiten"
+  },
+  "STR-010": {
+    "$src": "693c7299",
+    "coachingTips": [
+      "Ideale Einheit direkt vor oder nach einem lockeren Lauf",
+      "Regelmäßigkeit ist wichtiger als Intensität: 4-mal pro Woche ist besser als eine intensive Einheit",
+      "Bei den Übungen an die Laufhaltung denken: dieselbe Rumpfspannung",
+      "20 Minuten reichen aus, um die Anpassungen der Rumpfmuskulatur zu erhalten"
+    ],
+    "commonMistakes": [
+      "Diese Einheit auslassen, weil sie zu kurz und daher vermeintlich wirkungslos ist",
+      "Zusätzliche Übungen ergänzen und damit den minimalistischen, gezielten Zweck verfehlen",
+      "Bei Planks den Atem anhalten: normales Atmen ist wichtig"
+    ],
+    "cooldownBlocks.0.notes": "Kurze Dehnung des Hüftbeugers, 20 Sekunden pro Seite",
+    "description": "Kurze, gezielte Rumpfeinheit speziell fürs Laufen. Minimalistische Anti-Bewegungsübungen, die sich mit einem lockeren Lauf kombinieren lassen. Erhält die Laufhaltung, ohne nennenswerte Ermüdung zu verursachen.",
+    "mainBlocks.0.notes": "10 Wiederholungen pro Seite, langsam und perfekt kontrolliert",
+    "mainBlocks.1.notes": "10 Wiederholungen pro Seite, der untere Rücken bleibt unbeweglich am Boden",
+    "mainBlocks.2.notes": "Strikter Plank für 45 Sekunden, Qualität geht vor Dauer",
+    "mainBlocks.3.notes": "30 Sekunden pro Seite, Körper in Seitenlage perfekt ausgerichtet",
+    "name": "Running Core",
+    "warmupBlocks.0.notes": "Ausfallschritte mit Rotation, um die Hüfte zu öffnen und die Brustwirbelsäule zu mobilisieren"
+  }
+}

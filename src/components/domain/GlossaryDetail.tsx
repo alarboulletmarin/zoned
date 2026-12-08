@@ -34,6 +34,8 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
   const title = localize.text(term, "term", { badge: true });
   const definition = localize.text(term, "fullDefinition");
   const exampleText = localize.text(term, "example");
+  const acronym = pickLang(term, "acronym");
+  const formula = pickLang(term, "formula");
   const displayTerm = title.value || term.term;
   const fullDef = definition.value || term.fullDefinition;
   const example = exampleText.value || term.example;
@@ -52,8 +54,8 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
         </div>
         <FallbackRow mark={title.mark} below>
           <h1 className="zn-title" data-level="1">
-            {term.acronym && <span className="zn-accent">{term.acronym}</span>}
-            {term.acronym && " · "}
+            {acronym && <span className="zn-accent">{acronym}</span>}
+            {acronym && ", "}
             {title.lang ? <span lang={title.lang}>{displayTerm}</span> : displayTerm}
           </h1>
         </FallbackRow>
@@ -65,10 +67,10 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
       </p>
 
       {/* Formula */}
-      {term.formula && (
+      {formula && (
         <div className="zn-gterm__formula zn-stack" style={BLOCK_GAP}>
           <span className="zn-kicker zn-kicker--inline">{t("formula")}</span>
-          <code className="zn-gterm__code">{term.formula}</code>
+          <code className="zn-gterm__code">{formula}</code>
         </div>
       )}
 
@@ -91,7 +93,7 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
               <Button key={related.id} variant="outline" size="sm" asChild>
                 <Link to={localeTo(`/glossary/${related.id}`, lang)}>
                   <Link2 />
-                  {related.acronym ?? ((pickLang(related, "term") || related.term))}
+                  {pickLang(related, "acronym") || pickLang(related, "term") || related.term}
                 </Link>
               </Button>
             ))}
@@ -113,7 +115,7 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
                 className="zn-gterm__link"
               >
                 <ExternalLinkIcon />
-                <span>{link.label}</span>
+                <span>{pickLang(link, "label") || link.label}</span>
                 {link.author && <span className="zn-faint">({link.author})</span>}
               </a>
             ))}
