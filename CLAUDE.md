@@ -24,11 +24,12 @@ DRY_RUN=1 scripts/release.sh X.Y.Z   # see "Branches and releases"
 ```
 
 Gates CI runs on every PR, in this order: `bunx tsc --noEmit`, `bun test`,
-`bun run check:i18n` (FR/EN namespace parity), `bun run check:typography`,
+`bun run check:i18n` (FR/EN namespace parity), `bun run check:translations` (every
+optional language complete, `coverage.json` up to date), `bun run check:typography`,
 `bun run check:errors` (no silent `catch` in pages, components, hooks),
 `bun run check:lang` (language selectors use the registry),
 `bun run scripts/generate-wordmark.mjs --check`, `bun run scripts/qa-zone-colors.ts`,
-`bun run scripts/qa-workout-schema.ts`. Run those nine before claiming green:
+`bun run scripts/qa-workout-schema.ts`. Run those ten before claiming green:
 `bun run check` chains them, in that order, and stops at the first failure.
 `scripts/qa-zone-audit.ts` also runs but is informational: it exits 0 whatever it
 finds, so read its log rather than its exit code.
@@ -161,12 +162,11 @@ article, a changelog entry in `src/data/changelog/data.ts`) updates every other 
 the same change: the key in each `src/i18n/locales/<code>/`, the field in each
 `src/data/i18n/<code>/` overlay. An edited French catalogue text makes its overlay stale:
 retranslate the field and take the new `$src` from
-`bun run report:i18n --template <code> <collection>`, never compute it by hand. Before
-calling a change done, run `bun run report:i18n <code>` for each optional language: it must
-show `missing=0 stale=0 unknown=0` everywhere and 100 overall, then
-`bun run report:i18n --write` to record it in `src/i18n/coverage.json`. `check:i18n` only
-guards FR/EN parity, so nothing else catches a forgotten Italian text: Italian sat at 99%
-because five releases of changelog and one article sentence were never carried over.
+`bun run report:i18n --template <code> <collection>`, never compute it by hand. `bun run check:translations`
+(in `bun run check` and CI) fails on any missing, stale or unknown text in an optional
+language, and when `src/i18n/coverage.json` differs from the measure: fix the text, then
+`bun run report:i18n --write`. `bun run report:i18n <code>` lists every collection to find
+the gap. Italian sat at 99% for five releases before that check existed.
 
 **Typography gate.** `«` `»` `—` `–` are banned everywhere under `src/` and `scripts/`:
 visible text, editorial data, code comments and tests included. Replacements: bare label
