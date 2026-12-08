@@ -71,7 +71,7 @@ Deux reprises directes de l'ancien set n'avaient aucun rapport avec ce qu'elles 
 
 ## Points restés en l'état
 
-- **Deux manquants.** Material Symbols ne publie pas de logos tiers. `GithubIcon` et `StravaIcon` gardent leur géométrie d'origine (viewBox 24) dans `src/components/icons/brand.tsx`, fichier maintenu à la main et réexporté par le fichier généré. `GithubIcon` vient de Lucide, d'où la section ISC de THIRD-PARTY.md.
+- **Trois manquants.** Material Symbols ne publie pas de logos tiers. `GithubIcon`, `StravaIcon` et `KofiIcon` gardent leur géométrie d'origine (viewBox 24) dans `src/components/icons/brand.tsx`, fichier maintenu à la main et réexporté par le fichier généré. `GithubIcon` vient de Lucide, d'où la section ISC de THIRD-PARTY.md ; `KofiIcon` vient de Simple Icons (CC0).
 - **Doublons.** `Check`/`CheckIcon` et `Circle`/`CircleIcon` étaient des tracés identiques dans l'ancien set ; les quatre exports sont conservés et pointent sur le même SVG.
 - **Exports sans usage.** `Bell`, `Mail`, `Users`, `Languages`, `Minus`, `PanelLeftClose`, `PanelLeftOpen` n'étaient déjà importés nulle part, et `Waves` l'est devenu depuis le passage à `Pool`/`Stretching`. Tous sont conservés.
 
@@ -204,3 +204,4 @@ Deux reprises directes de l'ancien set n'avaient aucun rapport avec ce qu'elles 
 | `UpperBody` | `rowing` | oui | exact | catégorie renforcement « haut du corps » : mouvement de tirage |
 | `GithubIcon` | — | — | **MANQUANT** | logo de marque, hors périmètre Material Symbols |
 | `StravaIcon` | — | — | **MANQUANT** | logo de marque, hors périmètre Material Symbols |
+| `KofiIcon` | — | — | **MANQUANT** | logo de marque, hors périmètre Material Symbols |

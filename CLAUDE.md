@@ -24,11 +24,12 @@ DRY_RUN=1 scripts/release.sh X.Y.Z   # see "Branches and releases"
 ```
 
 Gates CI runs on every PR, in this order: `bunx tsc --noEmit`, `bun test`,
-`bun run check:i18n` (FR/EN namespace parity), `bun run check:typography`,
+`bun run check:i18n` (FR/EN namespace parity), `bun run check:translations` (every
+optional language complete, `coverage.json` up to date), `bun run check:typography`,
 `bun run check:errors` (no silent `catch` in pages, components, hooks),
 `bun run check:lang` (language selectors use the registry),
 `bun run scripts/generate-wordmark.mjs --check`, `bun run scripts/qa-zone-colors.ts`,
-`bun run scripts/qa-workout-schema.ts`. Run those nine before claiming green:
+`bun run scripts/qa-workout-schema.ts`. Run those ten before claiming green:
 `bun run check` chains them, in that order, and stops at the first failure.
 `scripts/qa-zone-audit.ts` also runs but is informational: it exits 0 whatever it
 finds, so read its log rather than its exit code.
@@ -52,7 +53,7 @@ and the full `build`, because they drive a headless Chrome and cost minutes.
 Vercel gives it preview deployments. `main` is production (Vercel deploys it to zoned.run)
 and only receives release PRs. Write each user-visible change into `## [Unreleased]` of
 `CHANGELOG.md` as it lands. To release: add the FR/EN entry for the version to
-`src/data/changelog/data.ts`, then from a clean, up-to-date develop run
+`src/data/changelog/data.ts` (and its translation in every `src/data/i18n/<code>/changelog.json`), then from a clean, up-to-date develop run
 `scripts/release.sh X.Y.Z` (`DRY_RUN=1` first). It dates the changelog, bumps
 `package.json`, runs the CI gates and opens `release/X.Y.Z` -> `main`. Merging that PR is
 the release: `release.yml` tags `vX.Y.Z`, publishes the GitHub Release from the CHANGELOG
@@ -119,8 +120,7 @@ otherwise hand every URL the same `index.html` with a homepage canonical. `clean
 makes Vercel serve `dist/library.html` for `/library` before the SPA rewrite.
 `scripts/prerender-routes.ts`, last step of every `build`, then renders each sitemap URL
 in French and English with `react-dom/static` into those files, and the client hydrates
-them (`src/main.tsx`). `scripts/prerender.ts`, the older Puppeteer variant, is no longer
-wired into any script.
+them (`src/main.tsx`).
 
 Hydration rule: on a prerendered page, the first client render must equal the server
 one, so `isServerSnapshot()` (`src/prerender/snapshot.ts`) makes hooks start from neutral
@@ -154,6 +154,18 @@ A new `index.ts` that only re-exports goes into `PURE_BARRELS` (`vite.config.ts`
 Rolldown ships everything behind it wherever one export is asked for.
 
 ## House rules
+
+**Translations, on every change.** Every registered language ships complete, not only FR
+and EN. A change that adds or edits French text (an interface key, a catalogue entry, an
+article, a changelog entry in `src/data/changelog/data.ts`) updates every other language in
+the same change: the key in each `src/i18n/locales/<code>/`, the field in each
+`src/data/i18n/<code>/` overlay. An edited French catalogue text makes its overlay stale:
+retranslate the field and take the new `$src` from
+`bun run report:i18n --template <code> <collection>`, never compute it by hand. `bun run check:translations`
+(in `bun run check` and CI) fails on any missing, stale or unknown text in an optional
+language, and when `src/i18n/coverage.json` differs from the measure: fix the text, then
+`bun run report:i18n --write`. `bun run report:i18n <code>` lists every collection to find
+the gap. Italian sat at 99% for five releases before that check existed.
 
 **Typography gate.** `«` `»` `—` `–` are banned everywhere under `src/` and `scripts/`:
 visible text, editorial data, code comments and tests included. Replacements: bare label

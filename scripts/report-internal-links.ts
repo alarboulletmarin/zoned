@@ -40,11 +40,14 @@ function pageUrl(file: string): string {
 }
 
 function normalize(href: string): string | null {
-  if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return null;
   let url = href;
-  if (url.startsWith("https://zoned.run")) url = url.slice("https://zoned.run".length) || "/";
-  if (url.startsWith("http://") || url.startsWith("https://")) return null;
-  if (!url.startsWith("/")) return null;
+  if (/^https?:\/\//i.test(href)) {
+    const absolute = URL.parse(href);
+    if (absolute?.origin !== "https://zoned.run") return null;
+    url = absolute.pathname + absolute.search;
+  } else if (!href.startsWith("/") || href.startsWith("//")) {
+    return null;
+  }
   url = url.split("#")[0];
   if (/\.(txt|xml|png|svg|jpg|jpeg|webp|ico|webmanifest|css|js|woff2?)$/i.test(url.split("?")[0])) return null;
   if (url === "") return "/";

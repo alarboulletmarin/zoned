@@ -20,7 +20,7 @@
  *     component, selected at runtime by the `filled` prop
  *   - the path data itself is copied verbatim, unaltered
  *
- * Brand logos (GithubIcon, StravaIcon) have no Material equivalent and are
+ * Brand logos (GithubIcon, StravaIcon, KofiIcon) have no Material equivalent and are
  * re-exported from ./brand, that file is hand-maintained.
  */
 
@@ -28,7 +28,7 @@ import type { ReactNode } from "react";
 import type { IconProps } from "./types";
 
 export type { IconProps } from "./types";
-export { GithubIcon, StravaIcon } from "./brand";
+export { GithubIcon, StravaIcon, KofiIcon } from "./brand";
 
 /**
  * Shared <svg> wrapper. The viewBox is supplied per icon rather than fixed

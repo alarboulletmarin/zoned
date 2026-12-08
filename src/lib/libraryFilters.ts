@@ -385,6 +385,33 @@ export function familyIndex(
   });
 }
 
+// ── Les familles du sélecteur de séance ──────────────────────────────────
+
+export type PickerFamily = "easy" | "threshold" | "intervals" | "long" | "race" | "other";
+
+/**
+ * Les familles de la bibliothèque, regroupées par six pour la feuille Ajouter
+ * une séance (`PlanWorkoutPanel`) : on y compose une semaine (un footing, une
+ * qualité, la longue), et douze rangées ne tiennent pas dans un écran à côté
+ * des suggestions. Toute catégorie de course est dans une famille et une
+ * seule (test à côté). `other` regroupe le renfo et les autres sports, qui ne
+ * sont pas des catégories.
+ */
+export const PICKER_FAMILIES: readonly { id: PickerFamily; categories: readonly WorkoutCategory[] }[] = [
+  { id: "easy", categories: ["recovery", "endurance"] },
+  { id: "threshold", categories: ["tempo", "threshold"] },
+  { id: "intervals", categories: ["vma_intervals", "hills", "fartlek", "mixed", "assessment", "trail"] },
+  { id: "long", categories: ["long_run"] },
+  { id: "race", categories: ["race_pace"] },
+  { id: "other", categories: [] },
+];
+
+/** Les familles du sélecteur qui ont au moins une séance, lues sur `familyIndex`. */
+export function pickerFamilies(list: readonly AnyWorkoutTemplate[]): PickerFamily[] {
+  const present = new Set(familyIndex(list, { practice: null, activityType: "running" }).map((f) => f.category));
+  return PICKER_FAMILIES.filter((f) => f.id === "other" || f.categories.some((c) => present.has(c))).map((f) => f.id);
+}
+
 // ── L'URL ────────────────────────────────────────────────────────────────
 
 export interface LibraryParams {

@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-08
+
+### Added
+
+- German translations of the interface and catalogue, with translation coverage shown in the language picker. (#305)
+- Plan creation, an empty My plans page and `/agents` show a ready message to copy into ChatGPT, Claude or Gemini to get a Zoned import link. (#304)
+
+### Changed
+
+- The footer of every page links to the project's Ko-fi page, and the Ko-fi links point to `ko-fi.com/andrealarboulletmarin`.
+- `/agents` no longer carries an English version link under its introduction: the language menu already switches the page.
+- Every plan and week menu offers the same four formats: PDF, calendar, JSON and link. A plan that cannot be shared shows the link disabled with the reason, and a plan link says it carries the settings, not your edits. (#303)
+- Close the session picks its status in one segmented control, always shows duration and distance (the plan's figures for As planned), and a skipped session can say why: tired, pain, no time, weather or sick. (#296)
+- Add a session opens on two suggestions for the day, each with its reason, chosen by the plan generator's rules (hard and easy days alternate, the quality type of the phase and race distance, the plan's long run day, nothing above the runner's level), then six families from the library: Easy, Threshold and tempo, Intervals, Long run, Race pace, Strength and more. Every session shows what it is in a sentence, its zone profile and the duration it will be placed with. A family lists its sessions with two filters, under 45 min and on a track. Typing in search lists results straight away. Same sheet in the plan, the week editor and Today. (#299)
+
+### Fixed
+
+- Italian is complete again: the What's new entries of 1.4.0 to 1.5.2 and a sentence of the periodization article were still missing.
+- Close the session, the plan sheet and the change session sheet keep their height on a phone when an option changes, instead of moving their top edge under the finger. (#296)
+- The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters. (#304)
+
+### Removed
+
+- The unused Remotion project for marketing videos and its dependencies.
+- The old prerender script and its Chrome dependencies (`puppeteer-core`, `@sparticuz/chromium`), superseded by `scripts/prerender-routes.ts`.
+
 ## [1.5.2] - 2026-12-04
 
 ### Added

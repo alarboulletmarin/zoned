@@ -1185,12 +1185,15 @@ export function WeekViewPage() {
         onDelete={(index) => handleDelete(1, index)}
       />
 
-      {/* Mobile bottom-sheet picker (tap to place on the chosen day) */}
+      {/* Below 900px, where the rail folds away: the plan's own bottom
+          sheet, tap to place on the chosen day. */}
       <PlanWorkoutPanel
-        isOpen={showPanel}
+        isOpen={showPanel && railIsHidden}
+        side="bottom"
         onClose={closePanel}
         day={addTarget?.day}
         onDayChange={(day) => setAddTarget({ day })}
+        context={{ week: plan?.weeks[0]?.sessions ?? [] }}
         onCreateWorkout={handleCreateWorkout}
         onSelectWorkout={
           addTarget

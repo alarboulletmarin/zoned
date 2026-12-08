@@ -409,6 +409,11 @@ textarea.zn-pfield {
   .zn-grid.zn-pstats__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .zn-pstats__grid .zn-stat__label {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 .zn-pstats__week {
@@ -1021,92 +1026,69 @@ textarea.zn-pfield {
   gap: var(--sp-9);
 }
 
-.zn-pcomplete__choices {
+/* At 320px "Comme prévu" does not fit a third of the row: here it wraps onto
+   two lines rather than losing its end, the three segments stay one height. */
+.zn-pcomplete .zn-segmented__item {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* One grid cell holding every variant of a part, the ones not in use hidden
+   (and inert in the markup). The cell is as tall as the tallest variant, so
+   changing the status changes what shows, never the height (#296). */
+.zn-pcomplete__stack {
+  display: grid;
+}
+.zn-pcomplete__stack > * {
+  grid-area: 1 / 1;
+}
+/* Geste : the status just changed, so what it shows crossfades. The part
+   leaving fades out and only then turns hidden (the delayed `visibility`),
+   the part arriving is visible at once and fades in. Nothing moves on
+   arrival: the first render already has the right part shown. */
+.zn-pcomplete__stack > * {
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s;
+}
+.zn-pcomplete__stack > [data-off] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+
+.zn-pcomplete__done,
+.zn-pcomplete__why {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-9);
+}
+.zn-pcomplete__why {
+  gap: var(--sp-5);
+}
+
+.zn-pcomplete__reasons {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-4);
 }
 
-.zn-pcomplete__choice {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-6);
-  padding: var(--sp-6);
-
-  text-align: start;
-  background: var(--surface-card);
-  color: var(--text-body);
-  border: var(--border-rule);
-  border-radius: var(--r-lg);
-  cursor: pointer;
-
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.zn-pcomplete__choice:hover[aria-checked="false"] {
-  background: var(--surface-band);
-}
-
-.zn-pcomplete__choice:active {
-  transform: translateY(var(--press-shift));
-}
-
-/* Chosen is a full ink inversion, the system's other way of saying selected,
-   and the right one here because the vermillon belongs to the save button. */
-.zn-pcomplete__choice[aria-checked="true"] {
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
-}
-
-.zn-pcomplete__radio {
-  flex: none;
-  display: grid;
-  place-items: center;
-  inline-size: 16px;
-  block-size: 16px;
-  margin-block-start: 2px;
-
-  border: var(--border-rule);
-  border-color: currentColor;
-  border-radius: var(--r-pill);
-}
-
-.zn-pcomplete__radio::after {
-  content: "";
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--r-pill);
-  background: currentColor;
-  transform: scale(0);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-pcomplete__choice[aria-checked="true"] .zn-pcomplete__radio::after {
-  transform: scale(1);
-}
-
-.zn-pcomplete__label {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.zn-pcomplete__name {
-  font: var(--type-label);
-}
-
 .zn-pcomplete__hint {
+  grid-column: 1 / -1;
+  margin: 0;
   font: var(--type-caption);
   color: var(--text-muted);
 }
 
-.zn-pcomplete__choice[aria-checked="true"] .zn-pcomplete__hint {
-  color: inherit;
+/* As planned shows the plan's figures in the same fields, sunk and inert:
+   the same place as Modified, nothing to type. */
+.zn-pcomplete__actual .zn-pfield {
+  transition:
+    background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+.zn-pcomplete__actual[data-readonly] .zn-pfield {
+  background: var(--surface-band);
+  color: var(--text-muted);
 }
 
 .zn-pcomplete__actual {

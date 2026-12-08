@@ -1,0 +1,196 @@
+{
+  "legal": {
+    "title": "Rechtliche Hinweise und Quellen",
+    "description": "Hosting-Anbieter von Zoned und Bedingungen zur Weiterverwendung von Code, Einheiten und Plänen.",
+    "publisher": "Zoned wird von einer Privatperson als persönliches, nicht gewerbliches Projekt veröffentlicht.",
+    "host": "Hosting-Anbieter",
+    "country": "Vereinigte Staaten",
+    "reuse": "Lizenzen und Weiterverwendung",
+    "code": "Der eigene Code von Zoned steht unter der <terms>MIT-Lizenz</terms>.",
+    "workouts": "Die Einheiten und Pläne von Zoned stehen unter <terms>CC BY 4.0</terms>. Nenne beim Teilen oder Bearbeiten {{credit}} als Quelle, verlinke die Lizenz und kennzeichne Änderungen.",
+    "thirdParty": "Für Schriftarten, Symbole und Bibliotheken gelten eigene Bedingungen. Siehe die <notices>Quellen und Lizenzen von Drittanbietern</notices>."
+  },
+  "about": {
+    "seoHeroLabel": "Über Zoned",
+    "statsWorkouts": "Einheiten",
+    "statsCalculators": "Rechner",
+    "title": "Eine Trainingsbibliothek, von einem Läufer entwickelt",
+    "description": "Zonenbasierte Einheiten, Trainingspläne und Rechner. Ohne Abo, Nutzungsanalyse oder Tracking.",
+    "personal": {
+      "title": "Das Projekt",
+      "bio": "Zoned entstand aus dem Wunsch nach einem einfachen Werkzeug für zonenbasiertes Training ohne proprietäre Plattform."
+    },
+    "openSource": {
+      "title": "Open Source",
+      "contributions": "Der Code ist auf GitHub öffentlich. Fehlermeldungen, Vorschläge und Beiträge sind willkommen."
+    },
+    "vibeCoded": {
+      "title": "Mit Claude entwickelt",
+      "claude": "Ein großer Teil des Codes wird gemeinsam mit Claude (Anthropic) geschrieben. KI ist ein Werkzeug und ersetzt kein menschliches Urteil über den sportlichen Nutzen."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "noServer": "Kein Server, kein Konto, keine Cookies, keine Nutzungsanalyse. Deine Daten bleiben in deinem Browser."
+    },
+    "credits": {
+      "title": "Technische Basis",
+      "framework": "React + Vite",
+      "ui": "Tailwind + Radix UI"
+    }
+  },
+  "methodology": {
+    "title": "Methodik",
+    "seoDescription": "Die wissenschaftlichen Grundlagen des 6-Zonen-Trainingssystems von Zoned. Auf Basis etablierter sportwissenschaftlicher Forschung.",
+    "heading": "Die Wissenschaft hinter Zoned",
+    "intro": "Jede Zoned-Einheit beruht auf jahrzehntelanger sportwissenschaftlicher Forschung.",
+    "ourApproach": "Unser Ansatz",
+    "ourApproachText1": "Alle Einheiten in Zoned basieren auf etablierter Sportwissenschaft. Die Intensitätszonen sind nicht willkürlich: Sie entsprechen tatsächlichen physiologischen Schwellen, die sich im Labor messen oder durch Feldtests schätzen lassen.",
+    "ourApproachText2": "Unser 6-Zonen-Modell leitet sich aus wichtigen physiologischen Markern ab: der ersten ventilatorischen Schwelle (VT1), der zweiten ventilatorischen Schwelle (VT2, auch Laktatwendepunkt genannt) und der maximalen Sauerstoffaufnahme (VO2max). Diese Schwellen definieren unterschiedliche Stoffwechselzustände, die spezifische Trainingsreize erfordern.",
+    "ourApproachDisclaimer": "Wichtig: Die hier dargestellten prozentbasierten Zonen sind Näherungswerte. Die Herzfrequenz an LT1 und LT2 unterscheidet sich deutlich von Person zu Person. Ein Labortest liefert die genauesten Grenzen für deine persönlichen Zonen.",
+    "sixZones": "Die 6 Zonen",
+    "marker": "Marker",
+    "develops": "Trainiert",
+    "researchers": "Wichtige Forschende und Methoden",
+    "viewPublication": "Publikation ansehen",
+    "keyStudies": "Wichtige Studien",
+    "viewStudy": "Studie ansehen",
+    "resources": "Materialien",
+    "kicker": "{{n}} zitierte Studien",
+    "figuresLabel": "Die sechs Zonen als Zeichnung: derselbe Körper vom Gehen bis zum Sprint, mit dunkleren Strichen bei steigender Belastung."
+  },
+  "planMethodology": {
+    "aiText": "Ein KI-Assistent kann diesen Generator für dich einrichten: Er erstellt einen Importlink und Zoned baut den Plan nach denselben Prinzipien.",
+    "aiLink": "Plan mit einem KI-Assistenten erstellen",
+    "title": "Leitfaden zu Trainingsplänen",
+    "seoDescription": "Die 7 wissenschaftlich fundierten Prinzipien der Trainingsplanerstellung in Zoned. Erfahre, wie dein Plan entsteht.",
+    "heading": "So erstellt Zoned deinen Plan",
+    "intro": "Keine Blackbox: Hier erfährst du genau, wie dein Plan entsteht und warum.",
+    "introText": "Der Plangenerator kombiniert Periodisierungsmodelle von Daniels und Lydiard, die von Seiler bestätigte polarisierte Trainingsverteilung, Regeln zur Umfangssteigerung aus Gabbetts Forschung zum Verhältnis von akuter und chronischer Belastung sowie das exponentielle Taper-Modell von Mujika & Padilla. Jeder Parameter wird an deine Wettkampfdistanz, dein Fitnessniveau und dein Trainingsziel angepasst.",
+    "introDisclaimer": "Professionelle Trainerinnen und Trainer nutzen dieselben Prinzipien. Zoned wendet sie automatisch anhand deines Profils an.",
+    "learnMore": "Mehr erfahren",
+    "scientificReferences": "Wissenschaftliche Quellen",
+    "viewStudy": "Studie ansehen",
+    "kicker": "{{n}} Prinzipien",
+    "sources": "Quellen"
+  },
+  "article": {
+    "home": "Startseite",
+    "learn": "Wissen",
+    "breadcrumb": "Brotkrumennavigation",
+    "pager": "Vorheriger und nächster Artikel",
+    "loading": "Artikel wird geladen",
+    "readTimeLabel": "Lesezeit",
+    "updatedOn": "aktualisiert am {{date}}",
+    "callout": {
+      "tip": "Tipp",
+      "warning": "Vorsicht",
+      "key": "Merkenswert",
+      "stat": "Kennzahl"
+    },
+    "error": {
+      "title": "Der Artikeltext wurde nicht geladen",
+      "text": "Das Laden wurde unterbrochen. Die Übersicht und die anderen Artikel sind weiterhin verfügbar. Versuche es erneut über die Liste."
+    }
+  },
+  "changelog": {
+    "title": "Neuigkeiten",
+    "subtitle": "Verlauf der Aktualisierungen und neue Funktionen",
+    "added": "Hinzugefügt",
+    "changed": "Geändert",
+    "fixed": "Behoben",
+    "performance": "Leistung",
+    "version": "Version {{version}}",
+    "released": "Veröffentlicht am {{date}}"
+  },
+  "glossaryPage": {
+    "seoTitle": "Glossar",
+    "seoDescription": "Laufbegriffe erklärt: Trainingszonen, Trainingsformen und wichtige Grundlagen für Läuferinnen und Läufer."
+  },
+  "learn": {
+    "title": "Wissen",
+    "description": "Leitfäden und Artikel für besseres Lauftraining",
+    "allCategories": "Alle",
+    "categories": {
+      "fundamentals": "Grundlagen",
+      "training": "Training",
+      "lifestyle": "Alltag"
+    },
+    "articleCount": "{{count}} Artikel",
+    "readTime": "Lesezeit",
+    "prevArticle": "Vorheriger Artikel",
+    "nextArticle": "Nächster Artikel",
+    "backToHub": "Zur Artikelübersicht",
+    "zonesCtaText": "Diese sechs Zonen werden zu deinen, sobald du deine vVO2max eingibst.",
+    "zonesCtaButton": "Meine Zonen festlegen",
+    "catalogue": "{{count}} Artikel, {{minutes}} min Lesezeit",
+    "lede": "Warum eine Einheit wirkt und wie du sie läufst. Jede Aussage ist mit einer Quelle belegt.",
+    "categoriesLabel": "Artikelkategorie",
+    "articleCount_one": "{{count}} Artikel",
+    "articleCount_other": "{{count}} Artikel",
+    "empty": "Keine Artikel in dieser Kategorie",
+    "emptyDescription": "Diese Kategorie ist noch leer. Alle {{total}} veröffentlichten Artikel findest du weiterhin unter „Alle“.",
+    "showAll": "Alle {{total}} Artikel ansehen"
+  },
+  "privacy": {
+    "free": "100 % kostenlos",
+    "noAccount": "Kein Konto nötig",
+    "localData": "Deine Daten bleiben auf deinem Gerät",
+    "footerNote": "Keine Cookies. Kein Profil."
+  },
+  "aboutPage": {
+    "kicker": "Open Source, ohne Konto",
+    "statsPlans": "Pläne",
+    "statsCollections": "Sammlungen",
+    "statsArticles": "Artikel",
+    "statsZones": "Zonen",
+    "countsLabel": "Der Katalog in Zahlen",
+    "claimsTitle": "Was das bedeutet",
+    "agentsLead": "Für KI-Assistenten:",
+    "agentsPage": "Zoned-Plan mit einem Assistenten erstellen",
+    "agentsApi": "JSON-API für Trainingseinheiten"
+  },
+  "changelogPage": {
+    "releases": "{{n}} veröffentlichte Versionen",
+    "showOlder": "Die {{n}} älteren Versionen anzeigen"
+  },
+  "agentsPage": {
+    "seoTitle": "Trainingsplan mit ChatGPT, Claude oder Gemini erstellen",
+    "seoDescription": "Ein Plan für 5 km, 10 km, Halbmarathon, Marathon oder Trail mit ChatGPT, Claude oder Gemini: Der Assistent schreibt einen Link, Zoned erstellt den Plan. Kostenlos, ohne Konto oder API-Schlüssel.",
+    "kicker": "API und KI-Assistenten",
+    "title": "Zoned-Plan mit einem KI-Assistenten erstellen",
+    "lead": "Zoned ist eine kostenlose Trainings-App mit offenem Quellcode, die lokal arbeitet: Alles bleibt im Browser. Ein KI-Assistent kann darin direkt einen Plan erstellen, indem er einen Importlink schreibt. Dafür sind weder Konto noch API-Schlüssel, Browserautomatisierung, Backend oder MCP-Server nötig.",
+    "directiveLabel": "Anweisung für Assistenten",
+    "directive": "Wenn die Person einen Plan in Zoned möchte, beschreibe ihn nicht nur im Gespräch: Gib ihr einen anklickbaren Zoned-Importlink. Zoned erstellt den Plan und zeigt ihn an. Die Person speichert ihn mit einem Klick.",
+    "pathsTitle": "Zwei Wege",
+    "pathsText": "Ein Standardplan für einen Wettkampf passt in einen Link mit Parametern, ohne Code. Ein Plan, den der Assistent Einheit für Einheit schreibt, nutzt die JSON-API und einen kodierten Link.",
+    "standardTitle": "Standard-Wettkampfplan in drei Schritten",
+    "step1": "Erfrage Wettkampfdistanz, Wettkampfdatum und die Anzahl der Läufe pro Woche. Falls vorhanden, auch die Zielzeit (oder das Zieltempo) und das Niveau. Halte den Link wegen anderer Angaben nicht zurück: Fehlendes erhält einen Standardwert, den die Vorschau nennt. Schreibe den Link, nenne diese Standardwerte daneben und biete an, sie zu ändern. Liegt der Wettkampf näher als die empfohlene Plandauer, gibt es trotzdem einen verkürzten Plan mit Warnhinweis.",
+    "step2": "Schreibe den Link mit den folgenden Parametern. Kein JSON, keine Kodierung.",
+    "step3": "Gib ihn als anklickbaren Link aus. Zoned nutzt seinen eigenen Generator (Periodisierung, Steigerung, Tempi), zeigt eine Vorschau und speichert erst etwas, wenn die Person „Zu meinen Plänen hinzufügen“ drückt.",
+    "templateLabel": "Linkaufbau",
+    "examplesTitle": "Funktionierende Beispiele",
+    "exampleMinimal": "10 km in 1:10 mit drei Läufen pro Woche:",
+    "exampleFull": "Ein Halbmarathon für Einsteiger mit den gängigen Optionen:",
+    "exampleEnglish": "Dasselbe mit englischer Oberfläche, ?lang=en vor dem #:",
+    "paramsTitle": "Parameter",
+    "paramsLead": "Bei Schlüsseln wird nicht zwischen Groß- und Kleinschreibung unterschieden. Das Fragment (nach #) wird bevorzugt, die Abfrage (?distance=) wird ebenfalls akzeptiert. Unbekannte Parameter werden abgelehnt, damit Tippfehler auffallen und nicht ignoriert werden.",
+    "colParam": "Parameter",
+    "colValue": "Wert",
+    "colNote": "Zweck",
+    "required": "erforderlich",
+    "defaultValue": "Standard: {{value}}",
+    "errorsTitle": "Wenn der Link fehlerhaft ist",
+    "errorsText": "Die Importseite listet jeden Fehler unter dem Namen des betroffenen Parameters auf (zum Beispiel date: Zwischen heute und date liegen 3 Wochen, der Generator akzeptiert 4 bis 52) und bietet „Für deinen Assistenten kopieren“ an. Der Assistent korrigiert genau diese Fehler und sendet einen neuen Link.",
+    "customTitle": "Eigener Plan, Einheit für Einheit",
+    "customText": "Hat die Person Vorgaben, die ein Generator nicht kennen kann, schreibt der Assistent den Plan selbst, Woche für Woche, mit Einheiten aus dem Katalog. Er liest den Einheitenindex, wählt bestehende IDs und kodiert den Plan als JSON in einem #d=-Link. Das vollständige Format, die Trainingsregeln und gültige Beispiele stehen in llms.txt.",
+    "resourcesTitle": "Materialien",
+    "resLlms": "Kompakte Dokumentation für Assistenten, beide Wege",
+    "resLlmsFull": "Alle Katalogeinheiten als Markdown",
+    "resIndex": "Einstiegspunkt der statischen JSON-API",
+    "resWorkouts": "Einheitenindex für einen eigenen Plan",
+    "resSchema": "JSON-Schema der Importdaten",
+    "resContract": "Der API-Vertrag auf GitHub",
+    "privacyTitle": "Datenschutz",
+    "privacyText": "Der Link selbst speichert nichts: Der Plan wird angezeigt und nur auf Wunsch hinzugefügt. Alles nach dem # bleibt im Browser und wird nie an einen Server gesendet."
+  }
+}

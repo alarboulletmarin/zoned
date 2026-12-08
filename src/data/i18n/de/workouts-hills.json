@@ -1,0 +1,570 @@
+{
+  "HIL-001": {
+    "$src": "c09c73d4",
+    "coachingTips": [
+      "Idealerweise 8-12 % Steigung",
+      "Arme aktiv einsetzen, Knie hochziehen",
+      "Vor dem nächsten Start vollständig erholen"
+    ],
+    "commonMistakes": [
+      "Der Hügel ist zu lang oder zu steil",
+      "Nicht ausreichend erholen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Kurze Bergwiederholungen (80-120 m) mit maximaler Anstrengung. Entwickelt Muskelkraft.",
+    "mainSetStructure.0.between.0.description": "2-3 min bergab gehen",
+    "mainSetStructure.0.steps.0.description": "100 m bergauf mit maximaler Anstrengung",
+    "mainSetTemplate.0.description": "8x100 m bergauf mit maximaler Anstrengung",
+    "mainSetTemplate.0.recovery": "2-3 min bergab gehen",
+    "name": "Kurze Bergwiederholungen",
+    "warmupStructure.0.description": "Joggen mit progressiver Aktivierung",
+    "warmupStructure.1.description": "Lauf-ABC und 2-3 Aufwärm-Bergläufe",
+    "warmupTemplate.0.description": "Joggen mit progressiver Aktivierung",
+    "warmupTemplate.1.description": "Lauf-ABC und 2-3 Aufwärm-Bergläufe"
+  },
+  "HIL-002": {
+    "$src": "913286c4",
+    "coachingTips": [
+      "Gleichmäßiges Tempo halten, aber nicht sprinten",
+      "Bis zum Gipfel auf die Technik achten",
+      "Aktiv zum Erholen hinuntertraben"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und nachlassen",
+      "Am Gipfel die Technik verlieren"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Bergwiederholungen über 200-300m. Ausgewogenes Training von Kraft und Ausdauer.",
+    "mainSetStructure.0.between.0.description": "1-2 min hinuntertraben",
+    "mainSetStructure.0.steps.0.description": "250m bergauf bei 90-95 %",
+    "mainSetTemplate.0.description": "6x250m bergauf bei 90-95 %",
+    "mainSetTemplate.0.recovery": "1-2 min hinuntertraben",
+    "name": "Mittlere Bergwiederholungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Aufwärmen am Berg",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Aufwärmen am Berg"
+  },
+  "HIL-003": {
+    "$src": "3936488f",
+    "coachingTips": [
+      "Belastung ähnlich der Schwelle",
+      "Gleichmäßigkeit ist entscheidend",
+      "Moderate Steigung von 5-8 %"
+    ],
+    "commonMistakes": [
+      "Eine zu steile Steigung wählen",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "400-600 m lange Bergläufe zur Entwicklung der Ausdauer bergauf.",
+    "mainSetStructure.0.between.0.description": "3 Minuten bergab + 1 Minute Erholung",
+    "mainSetStructure.0.steps.0.description": "500 m bergauf mit Schwellenbelastung",
+    "mainSetTemplate.0.description": "5x500 m bergauf mit Schwellenbelastung",
+    "mainSetTemplate.0.recovery": "3 Minuten bergab + 1 Minute Erholung",
+    "name": "Lange Bergintervalle",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "HIL-004": {
+    "$src": "e93cc62f",
+    "coachingTips": [
+      "Nach oben und nach vorn abdrücken",
+      "Bodenkontaktzeit möglichst kurz halten",
+      "Mäßige Steigung von 5-8 % wählen"
+    ],
+    "commonMistakes": [
+      "Mit Sprinten verwechseln",
+      "Springen statt mit weiten Schritten zu laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Bergauflauf mit weiten Sprüngen. Entwickelt Elastizität und Laufökonomie.",
+    "mainSetStructure.0.between.0.description": "2-3 min bergab gehen",
+    "mainSetStructure.0.steps.0.description": "80m bergauf",
+    "mainSetTemplate.0.description": "6x80m bergauf mit weiten Sprüngen",
+    "mainSetTemplate.0.recovery": "2-3 min bergab gehen",
+    "name": "Bergwiederholungen mit weiten Sprüngen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC mit weiten Sprüngen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC mit weiten Sprüngen"
+  },
+  "HIL-005": {
+    "$src": "0f8bd41a",
+    "coachingTips": [
+      "Nur aktive Erholung",
+      "Format für Elite, sehr gute Fitness erforderlich",
+      "Simuliert kenianische Trainingsmethoden"
+    ],
+    "commonMistakes": [
+      "Das eigene Fitnessniveau überschätzen",
+      "Nicht aufhören, wenn die Technik nachlässt"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kenianischer Stil: kurze Bergläufe ohne Pause wiederholen. Sehr anspruchsvoll.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "Hinuntertraben",
+    "mainSetStructure.0.steps.0.steps.0.description": "100m bergauf",
+    "mainSetTemplate.0.description": "3x(5x100m bergauf mit Hinuntertraben)",
+    "mainSetTemplate.0.recovery": "45s hinuntertraben",
+    "mainSetTemplate.0.restBetweenSets": "3min traben in Z1",
+    "name": "Kenianische Bergläufe",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "HIL-006": {
+    "$src": "739da654",
+    "coachingTips": [
+      "Logische Steigerung der Intensität",
+      "Auf den eigenen Körper hören",
+      "Vollständige und abwechslungsreiche Einheit"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten",
+      "Die Intensität nicht steigern"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Bergläufe mit steigender Intensität. Von der Ausdauer bis zur VO2max.",
+    "mainSetStructure.0.between.0.description": "Locker bergab joggen",
+    "mainSetStructure.0.steps.0.description": "Lockerer Berglauf",
+    "mainSetStructure.1.between.0.description": "Locker bergab joggen",
+    "mainSetStructure.1.steps.0.description": "Tempolauf bergauf",
+    "mainSetStructure.2.between.0.description": "Locker bergab joggen",
+    "mainSetStructure.2.steps.0.description": "Berglauf an der Schwelle",
+    "mainSetStructure.3.between.0.description": "Locker bergab joggen",
+    "mainSetStructure.3.steps.0.description": "VO2max-Berglauf",
+    "mainSetTemplate.0.description": "2x langsamer Berglauf Z2",
+    "mainSetTemplate.0.recovery": "2 min bergab",
+    "mainSetTemplate.1.description": "2x Tempolauf bergauf Z3",
+    "mainSetTemplate.1.recovery": "2 min bergab",
+    "mainSetTemplate.2.description": "2x Berglauf an der Schwelle Z4",
+    "mainSetTemplate.2.recovery": "2 min bergab",
+    "mainSetTemplate.3.description": "2x VO2max-Berglauf Z5",
+    "mainSetTemplate.3.recovery": "2 min bergab",
+    "name": "Progressive Bergläufe",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "HIL-007": {
+    "$src": "9698421b",
+    "coachingTips": [
+      "Der Bergablauf gehört zur Einheit",
+      "Technik bergab: hohe Schrittfrequenz",
+      "Unverzichtbar fürs Trailrunning"
+    ],
+    "commonMistakes": [
+      "Das Training bergab vernachlässigen",
+      "Zu stark abbremsen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Training bergauf UND bergab. Eine vollständige Einheit fürs Trailrunning.",
+    "mainSetStructure.0.between.0.description": "30s am Fuß des Anstiegs",
+    "mainSetStructure.0.steps.0.description": "Schnell bergauf + technisch bergab",
+    "mainSetTemplate.0.description": "6x(schnell bergauf + technisch bergab)",
+    "mainSetTemplate.0.recovery": "30s am Fuß des Anstiegs",
+    "name": "Bergauf und bergab",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "HIL-008": {
+    "$src": "c596c0b2",
+    "coachingTips": [
+      "Eine leichte Steigung wählen (4-6 %)",
+      "Anhaltende, aber nicht maximale Belastung",
+      "Zwischen den Wiederholungen vollständig erholen"
+    ],
+    "commonMistakes": [
+      "Einen zu steilen Berg wählen",
+      "Versuchen, von Anfang an zu schnell zu laufen"
+    ],
+    "cooldownStructure.0.description": "Langsames Joggen",
+    "cooldownTemplate.0.description": "Langsames Joggen",
+    "description": "Einstieg in Bergläufe. Moderate Steigung und kontrollierte Intensität.",
+    "mainSetStructure.0.between.0.description": "1-2 min bergab gehen",
+    "mainSetStructure.0.steps.0.description": "60m mäßiger Berglauf",
+    "mainSetTemplate.0.description": "5x60m mäßiger Berglauf",
+    "mainSetTemplate.0.recovery": "1-2 min bergab gehen",
+    "name": "Bergläufe für Einsteiger",
+    "warmupStructure.0.description": "Sehr lockeres, progressives Joggen",
+    "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen"
+  },
+  "HIL-009": {
+    "$src": "cb70d6fa",
+    "coachingTips": [
+      "Eine Runde mit 3-4 Hügeln suchen",
+      "Die Anstrengung gleichmäßig halten",
+      "Ideal zur Vorbereitung auf hügelige Wettkämpfe"
+    ],
+    "commonMistakes": [
+      "Hügel zu aggressiv angehen",
+      "Bei den Abstiegen nicht erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Strecke mit mehreren aufeinanderfolgenden Hügeln. Simuliert einen hügeligen Wettkampf.",
+    "mainSetStructure.0.description": "3 Runden auf einem hügeligen Rundkurs, anhaltende Anstrengung",
+    "mainSetTemplate.0.description": "3 Runden auf einem hügeligen Rundkurs, anhaltende Anstrengung",
+    "name": "Hügelrundkurs",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "HIL-010": {
+    "$src": "b8110255",
+    "coachingTips": [
+      "Die Arten der Anstiege variieren",
+      "An der Trail-Lauftechnik arbeiten",
+      "Stöcke verwenden, wenn sie für den Wettkampf vorgesehen sind"
+    ],
+    "commonMistakes": [
+      "Die Einheit nicht an das Gelände anpassen",
+      "Die Ausrüstung nicht testen"
+    ],
+    "cooldownStructure.0.description": "Zurücktraben",
+    "cooldownTemplate.0.description": "Zurücktraben",
+    "description": "Trailspezifische Einheit mit abwechslungsreichen Anstiegen und technischem Gelände.",
+    "mainSetStructure.0.description": "Abwechslungsreiche Anstiege (3 kurze + 2 lange) auf dem Trail",
+    "mainSetTemplate.0.description": "Abwechslungsreiche Anstiege (3 kurze + 2 lange) auf dem Trail",
+    "name": "Anstiege zur Trail-Vorbereitung",
+    "warmupStructure.0.description": "Auf dem Trail traben",
+    "warmupTemplate.0.description": "Auf dem Trail traben"
+  },
+  "HIL-011": {
+    "$src": "12cd97d6",
+    "coachingTips": [
+      "Je nach Tagesform 6 bis 8 Wiederholungen, 7 ist der Richtwert",
+      "Hohe Schrittfrequenz, Überstrecken vermeiden",
+      "Nach vorn schauen, nicht auf die Füße",
+      "Den Körper leicht nach vorn neigen",
+      "Schultern und Arme locker lassen",
+      "Mit dem Mittelfuß landen, nicht mit der Ferse"
+    ],
+    "commonMistakes": [
+      "Mit den Fersen abbremsen",
+      "Sich nach hinten lehnen",
+      "Die Schultern anspannen",
+      "Auf die Füße schauen"
+    ],
+    "cooldownStructure.0.description": "Locker auf flacher Strecke auslaufen",
+    "cooldownTemplate.0.description": "Locker auf flacher Strecke auslaufen",
+    "description": "Spezifisches Bergablauftraining für Fußtechnik, Lockerheit und Schrittfrequenz. Unverzichtbar für den Trail-Lauf und zur Verletzungsprävention.",
+    "mainSetStructure.0.between.0.description": "3-4 min gehend wieder hinauf",
+    "mainSetStructure.0.steps.0.description": "200-300m kontrolliert bergab (8-12 % Gefälle)",
+    "mainSetTemplate.0.description": "7 × 200-300m kontrolliert bergab (8-12 % Gefälle)",
+    "mainSetTemplate.0.recovery": "3-4 min gehend wieder hinauf",
+    "name": "Techniktraining bergab",
+    "warmupStructure.0.description": "Progressiv auf welligem Gelände einlaufen",
+    "warmupStructure.1.description": "Lauf-ABC und Sprunggelenke mobilisieren",
+    "warmupTemplate.0.description": "Progressiv auf welligem Gelände einlaufen",
+    "warmupTemplate.1.description": "Lauf-ABC und Sprunggelenke mobilisieren"
+  },
+  "HIL-012": {
+    "$src": "5c2519d2",
+    "coachingTips": [
+      "Je nach Tagesform 6 bis 8 Wiederholungen, 8 ist der Richtwert",
+      "Jeder Sprint muss mit maximaler Anstrengung gelaufen werden; wenn du langsamer wirst, die Einheit abbrechen",
+      "Vollständige Erholung (2-3 min) ist entscheidend: Dies ist neuromuskuläre Arbeit, kein Cardio-Training",
+      "Mit 4 Sprints beginnen und jede Woche um 1 steigern, bis zu 8-10"
+    ],
+    "commonMistakes": [
+      "Zu lange Sprints (15-20s) laufen, die zu Laktatarbeit werden",
+      "Zwischen den Sprints nicht ausreichend erholen, wodurch die Belastungsqualität sinkt",
+      "Einen zu steilen Anstieg (>15 %) nutzen, der die Laufmechanik beeinträchtigt"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben auf ebener Strecke",
+    "cooldownTemplate.0.description": "Regeneratives Traben auf ebener Strecke",
+    "description": "Maximale Sprints von 8-10 Sekunden an einem steilen Anstieg (8-12 % Steigung). Reine neuromuskuläre Arbeit: Rekrutiert schnell kontrahierende Fasern und verbessert die Abdruckkraft ohne Laktatansammlung. Vollständige Erholung zwischen den Sprints. Protokoll nach Hudson/Canova.",
+    "mainSetStructure.0.between.0.description": "2-3 min bergab gehen + vollständige Erholung",
+    "mainSetStructure.0.steps.0.description": "Maximaler Bergsprint von 8-10 Sekunden. Steigung 8-12 %. 100 % Anstrengung.",
+    "mainSetTemplate.0.description": "8 × maximaler Bergsprint von 8-10 Sekunden. Steigung 8-12 %. 100 % Anstrengung.",
+    "mainSetTemplate.0.recovery": "2-3 min bergab gehen + vollständige Erholung",
+    "name": "Explosive Bergsprints",
+    "warmupStructure.0.description": "Traben mit progressiver Aktivierung einschließlich des Anstiegs",
+    "warmupStructure.1.description": "Lauf-ABC: Kniehebelauf, Anfersen, Fußgelenksarbeit, dazu 2 Anstiege mit 70 % Anstrengung",
+    "warmupTemplate.0.description": "Traben mit progressiver Aktivierung einschließlich des Anstiegs",
+    "warmupTemplate.1.description": "Lauf-ABC: Kniehebelauf, Anfersen, Fußgelenksarbeit, dazu 2 Anstiege mit 70 % Anstrengung"
+  },
+  "HIL-013": {
+    "$src": "6596aadf",
+    "coachingTips": [
+      "Die Schwierigkeit schrittweise steigern: nicht am steilsten Abschnitt beginnen",
+      "Die Technik an die Steigung anpassen: an steilen Abschnitten den Oberkörper stärker nach vorn neigen und die Schritte verkürzen",
+      "Falls kein Anstieg mit wechselnder Steigung verfügbar ist, drei verschiedene Anstiege nutzen"
+    ],
+    "commonMistakes": [
+      "Alle Wiederholungen mit gleicher Intensität laufen, ohne die Steigung zu berücksichtigen",
+      "Die Lauftechnik an steilen Anstiegen vernachlässigen (Arme, Haltung, Schrittfrequenz)",
+      "Zu schnell zwischen Sätzen an Anstiegen mit unterschiedlicher Steigung wechseln, ohne sich zu erholen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Einheit an einem Anstieg mit Abschnitten zunehmender Steigung. Am flachsten Abschnitt beginnen und bis zu den steilsten Passagen steigern. Entwickelt schrittweise die bergspezifische Kraft.",
+    "mainSetStructure.0.between.0.description": "1-2 min hinuntertraben",
+    "mainSetStructure.0.steps.0.description": "200m flacher Anstieg (4-6 % Steigung)",
+    "mainSetStructure.1.between.0.description": "1-2 min hinuntertraben",
+    "mainSetStructure.1.steps.0.description": "200m mäßiger Anstieg (6-8 % Steigung)",
+    "mainSetStructure.2.between.0.description": "2 min hinuntergehen",
+    "mainSetStructure.2.steps.0.description": "150m steiler Anstieg (8-12 % Steigung)",
+    "mainSetTemplate.0.description": "3x200m flacher Anstieg (4-6 % Steigung)",
+    "mainSetTemplate.0.recovery": "1-2 min hinuntertraben",
+    "mainSetTemplate.1.description": "3x200m mäßiger Anstieg (6-8 % Steigung)",
+    "mainSetTemplate.1.recovery": "1-2 min hinuntertraben",
+    "mainSetTemplate.2.description": "3x150m steiler Anstieg (8-12 % Steigung)",
+    "mainSetTemplate.2.recovery": "2 min hinuntergehen",
+    "name": "Treppenförmige Bergintervalle (zunehmende Steigung)",
+    "warmupStructure.0.description": "Progressiv auf ebener Strecke und am Beginn des Anstiegs traben",
+    "warmupTemplate.0.description": "Progressiv auf ebener Strecke und am Beginn des Anstiegs traben"
+  },
+  "HIL-014": {
+    "$src": "dd775b9c",
+    "coachingTips": [
+      "Die gefühlte Anstrengung sollte gleich bleiben: Das Tempo ändert sich mit dem Gelände, das Belastungsgefühl bleibt gleich",
+      "Wie Lydiard sagte: 'undulierend, undulierend, keine Hügel', suche welliges Gelände statt Gebirgspässe",
+      "Welliges Grasgelände (Park, Landschaft) ist ideal für diese Einheit"
+    ],
+    "commonMistakes": [
+      "Bei Abwärtspassagen schneller werden und die Einheit so in ein natürliches Intervalltraining verwandeln",
+      "Zu hügeliges Gelände mit zu langen und steilen Anstiegen wählen",
+      "Bei diesem Gelände auf das Tempo statt auf die gefühlte Anstrengung achten"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "40-50 Minuten durchgehender Lauf auf welligem Gelände ohne Intervallstruktur. Gleichmäßige gefühlte Anstrengung: bergauf drücken, bergab etwas lockerlassen. Methode nach Lydiard.",
+    "mainSetStructure.0.description": "35-45min durchgehender Lauf auf welligem Gelände. Gleichmäßige Anstrengung (Z2-Z3). Bergauf drücken, ohne sich zu verausgaben. Bergab lockerlassen, ohne zu sprinten.",
+    "mainSetTemplate.0.description": "35-45min durchgehender Lauf auf welligem Gelände. Gleichmäßige Anstrengung (Z2-Z3). Bergauf drücken, ohne sich zu verausgaben. Bergab lockerlassen, ohne zu sprinten.",
+    "name": "Dauerlauf auf welligem Gelände",
+    "warmupStructure.0.description": "Auf den ersten welligen Abschnitten allmählich einlaufen",
+    "warmupTemplate.0.description": "Auf den ersten welligen Abschnitten allmählich einlaufen"
+  },
+  "HIL-015": {
+    "$src": "177f0d1b",
+    "coachingTips": [
+      "Ziel ist NICHT die Geschwindigkeit, sondern die Technik: hohe Schrittfrequenz, kurze Schritte, aufrechter Körper",
+      "Mit sanften Gefällen von 4-5 % beginnen, bevor steilere Abstiege folgen",
+      "Vor der nächsten Bergablaufeinheit mindestens 72h warten: Muskelkater setzt mit 24-48h Verzögerung ein"
+    ],
+    "commonMistakes": [
+      "Beim Bergablaufen mit langen Schritten bremsen: kurze, schnelle Schritte machen",
+      "Nach hinten lehnen: den Oberkörper über den Füßen halten",
+      "Die Einheit auf hartem Untergrund wie Beton absolvieren: lieber Schotterwege wählen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben auf ebener Strecke",
+    "cooldownTemplate.0.description": "Regeneratives Traben auf ebener Strecke",
+    "description": "Einheit zur Bergablauftechnik für hügelige Wettkämpfe und die Trailvorbereitung. Wiederholte Abstiege in mäßigem Tempo mit Fokus auf Technik: hohe Schrittfrequenz, aufrechte Haltung, Landung unter dem Körperschwerpunkt ohne Bremsen. Trainiert die exzentrische Kontraktion des Quadrizeps.",
+    "mainSetStructure.0.steps.0.description": "bergauf traben, aktive Erholung",
+    "mainSetStructure.1.between.0.description": "2 min locker bergauf zurücklaufen",
+    "mainSetStructure.1.steps.0.description": "200-300m Abstieg in mäßigem Tempo, Gefälle 5-8 %. Technikfokus: hohe Schrittfrequenz (>180 spm), aufrechte Haltung, nicht bremsen, mit dem Mittelfuß landen",
+    "mainSetTemplate.0.description": "6x bergauf traben, aktive Erholung",
+    "mainSetTemplate.1.description": "6x 200-300m Abstieg in mäßigem Tempo, Gefälle 5-8 %. Technikfokus: hohe Schrittfrequenz (>180 spm), aufrechte Haltung, nicht bremsen, mit dem Mittelfuß landen",
+    "mainSetTemplate.1.recovery": "2 min locker bergauf zurücklaufen",
+    "name": "Kontrollierte Bergablauftechnik",
+    "warmupStructure.0.description": "Progressiv auf unterschiedlichem Untergrund traben",
+    "warmupStructure.1.description": "Zum Aufwärmen des Quadrizeps zweimal locker bergauf und bergab traben",
+    "warmupTemplate.0.description": "Progressiv auf unterschiedlichem Untergrund traben",
+    "warmupTemplate.1.description": "Zum Aufwärmen des Quadrizeps zweimal locker bergauf und bergab traben"
+  },
+  "HIL-016": {
+    "$src": "0f25efce",
+    "coachingTips": [
+      "Mit dem ganzen Fuß auf der Stufe landen und 3-4 Stufen vorausblicken",
+      "Die Arme einsetzen: Sie geben den Rhythmus vor",
+      "Immer hinuntergehen und eine Hand in der Nähe des Geländers lassen",
+      "Eine Treppe mit 25 bis 40 Stufen genügt: Park, Stadion oder Fußgängerbrücke"
+    ],
+    "commonMistakes": [
+      "Hinunterlaufen: Dabei sind Sturzrisiko und Stoßbelastung am größten",
+      "Die ersten Anstiege zu schnell angehen",
+      "Den nächsten Anstieg beginnen, bevor man sich vollständig erholt hat"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Erste Treppeneinheit: 8 Anstiege über etwa dreißig Stufen, Stufe für Stufe, in zügigem, aber kontrolliertem Tempo. Gehender Abstieg. Kräftigt Quadrizeps, Waden und Gesäß mit geringerer Stoßbelastung als ein Bergtraining.",
+    "mainSetStructure.0.between.0.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.0.description": "30 Stufen im Laufschritt einzeln hinaufsteigen",
+    "mainSetTemplate.0.description": "8x 30 Stufen im Laufschritt einzeln hinaufsteigen (≈20s)",
+    "mainSetTemplate.0.recovery": "Gehend hinunter (≈1 min)",
+    "name": "Einführung ins Treppenlaufen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC, dann 2 zügige Treppenanstiege im Gehen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC, dann 2 zügige Treppenanstiege im Gehen"
+  },
+  "HIL-017": {
+    "$src": "e4a07ecd",
+    "coachingTips": [
+      "Oberkörper aufrecht halten, nicht nach vorn lehnen: Die Treppe gibt bereits die Steigung vor",
+      "Explosiv abdrücken, Knie hochziehen, Arme im 90°-Winkel",
+      "12 bis 15 Stufen reichen: Bei mehr Stufen sinkt das Tempo und das Trainingsziel ändert sich",
+      "Mindestens 1 Minute erholen: Qualität vor Quantität"
+    ],
+    "commonMistakes": [
+      "Den Anstieg auf Kosten der Geschwindigkeit verlängern",
+      "Hinunterlaufen",
+      "Die Erholung verkürzen, um „mehr zu schaffen“"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "3 Sätze mit je 6 x 10-Sekunden-Sprints über 12-15 Stufen, Stufe für Stufe, mit maximaler Anstrengung. Zwischen den Anstiegen vollständig erholen. Kraft, Schrittfrequenz und Bodenkontaktzeit.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.0.steps.0.description": "10s Sprint über 12-15 Stufen, Stufe für Stufe",
+    "mainSetTemplate.0.description": "3x(6x 10s Sprint über 12-15 Stufen, Stufe für Stufe)",
+    "mainSetTemplate.0.recovery": "1 min hinuntergehen",
+    "mainSetTemplate.0.restBetweenSets": "3 min Joggen in Z1",
+    "name": "Treppensprints",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC (Kniehebelauf, Anfersen), dann 3 allmählich gesteigerte Anstiege",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC (Kniehebelauf, Anfersen), dann 3 allmählich gesteigerte Anstiege"
+  },
+  "HIL-018": {
+    "$src": "ebf97268",
+    "coachingTips": [
+      "Einzelne Stufen: hohe Schrittfrequenz, leichte Schritte",
+      "Zwei Stufen: kräftig mit dem Standbein abdrücken und die Hüfte vollständig strecken",
+      "Die Bodenkontaktzeit möglichst kurz halten",
+      "Pro Woche höchstens 10 Stufen hinzufügen"
+    ],
+    "commonMistakes": [
+      "Zu Doppelschritten übergehen, bevor die einzelnen Stufen sicher beherrscht werden",
+      "Sich nach vorn lehnen und mit der Ferse landen",
+      "Mit müden Beinen hinunterlaufen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Zwei Blöcke auf einer Treppe mit 40 Stufen: erst 6 Anstiege Stufe für Stufe mit schnellem Schrittwechsel, danach 6 Anstiege mit zwei Stufen pro Schritt und kraftvollem Abdruck. Kurzer Bodenkontakt, gehend absteigen. Gezieltes Krafttraining und Verbesserung der Schrittlänge.",
+    "mainSetStructure.0.between.0.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.0.description": "40 Stufen, Stufe für Stufe hinauflaufen, schneller Schrittwechsel",
+    "mainSetStructure.1.description": "3 min traben zwischen den beiden Blöcken",
+    "mainSetStructure.2.between.0.description": "Hinuntergehen",
+    "mainSetStructure.2.steps.0.description": "40 Stufen, zwei Stufen pro Schritt hinauflaufen, kraftvoll abdrücken",
+    "mainSetTemplate.0.description": "6x 40 Stufen, Stufe für Stufe hinauflaufen, schneller Schrittwechsel (≈25s)",
+    "mainSetTemplate.0.recovery": "1 min hinuntergehen",
+    "mainSetTemplate.1.description": "3 min traben zwischen den beiden Blöcken",
+    "mainSetTemplate.2.description": "6x 40 Stufen, zwei Stufen pro Schritt hinauflaufen, kraftvoll abdrücken (≈30s)",
+    "mainSetTemplate.2.recovery": "1min15 gehend hinunter",
+    "name": "Treppenlauf mit Doppelschritten",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC, dann 2 Anstiege Stufe für Stufe in mittlerem Tempo",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC, dann 2 Anstiege Stufe für Stufe in mittlerem Tempo"
+  },
+  "HIL-019": {
+    "$src": "ffab4974",
+    "coachingTips": [
+      "Eine Belastung von 60s umfasst etwa 150 Schritte: Auf einer kurzen Treppe abwechselnd hinauflaufen, über den Absatz laufen und die nächste Treppe nehmen",
+      "Von 15s bis 60s dieselbe Intensität halten: Das Tempo an der 60-s-Belastung ausrichten, nicht an der 15-s-Belastung",
+      "Immer hinuntergehen. Der Erholungsjog beginnt erst unten",
+      "Arme aktiv einsetzen und den Blick auf das obere Ende der Treppe richten"
+    ],
+    "commonMistakes": [
+      "Die 15-s-Belastungen sprinten und bei den 60-s-Belastungen einbrechen",
+      "Die Erholung bei der zweiten Pyramide verkürzen",
+      "Diese Einheit innerhalb von 48h nach einer anderen harten Einheit einplanen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Zwei Pyramiden mit Laufanstiegen von 15-30-45-60-45-30-15 Sekunden bei VO2max-Intensität. Die Erholung besteht aus Hinuntergehen und anschließendem Joggen, nach den längeren Belastungen dauert sie länger. Erfordert eine große Treppe (Stadion, Tribüne) oder einen Anstieg mit anschließendem Lauf über den Absatz.",
+    "mainSetStructure.0.between.0.description": "4 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "15s Laufanstieg",
+    "mainSetStructure.0.steps.1.description": "Hinuntergehen, dann joggen",
+    "mainSetStructure.0.steps.10.description": "30s Laufanstieg",
+    "mainSetStructure.0.steps.11.description": "Hinuntergehen, dann joggen",
+    "mainSetStructure.0.steps.12.description": "15s Laufanstieg",
+    "mainSetStructure.0.steps.2.description": "30s Laufanstieg",
+    "mainSetStructure.0.steps.3.description": "Hinuntergehen, dann joggen",
+    "mainSetStructure.0.steps.4.description": "45s Laufanstieg",
+    "mainSetStructure.0.steps.5.description": "Hinuntergehen, dann joggen",
+    "mainSetStructure.0.steps.6.description": "60s Laufanstieg",
+    "mainSetStructure.0.steps.7.description": "Hinuntergehen, dann joggen",
+    "mainSetStructure.0.steps.8.description": "45s Laufanstieg",
+    "mainSetStructure.0.steps.9.description": "Hinuntergehen, dann joggen",
+    "mainSetTemplate.0.description": "2x Pyramide mit Laufanstiegen von 15s-30s-45s-60s-45s-30s-15s, eine Stufe nach der anderen",
+    "mainSetTemplate.0.recovery": "1 bis 2 min hinuntergehen, dann joggen (nach den längeren Belastungen länger)",
+    "mainSetTemplate.0.restBetweenSets": "4 min Joggen in Z1",
+    "name": "Treppenpyramide",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Laufübungen und 4 progressive Beschleunigungen auf flacher Strecke",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Laufübungen und 4 progressive Beschleunigungen auf flacher Strecke"
+  },
+  "HIL-020": {
+    "$src": "1288209e",
+    "coachingTips": [
+      "Weich auf dem Vorfuß landen, Knie gerade ausrichten",
+      "Einbeinsprünge: höchstens 12 Stufen, den Satz beenden, wenn die Landungen unsauber werden",
+      "Einzelsprünge vor Doppelsprüngen: Die Sprungqualität zählt mehr als die Höhe",
+      "Höchstens einmal pro Woche, niemals am Tag vor einer Qualitätseinheit"
+    ],
+    "commonMistakes": [
+      "Zu großes Volumen: Plyometrie wird in Dutzenden, nicht Hunderten Sprüngen gezählt",
+      "Auf nassen oder unebenen Stufen springen",
+      "Mit gestrecktem Bein auf der Ferse landen"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "Plyometrischer Zirkel, 3-mal wiederholt: beidbeinige Sprünge eine und dann zwei Stufen auf einmal, Einbeinsprünge auf jedem Bein und zwei schnelle Treppenläufe. Kraft, Fußreaktivität und Sprunggelenkstabilität. Bewusst niedriges Volumen.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "15 Stufen beidbeinig springen, eine Stufe pro Sprung",
+    "mainSetStructure.0.steps.1.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.10.description": "40-stufiger Treppenlauf, schnelle Schrittfolge",
+    "mainSetStructure.0.steps.2.description": "15 Stufen beidbeinig springen, zwei Stufen pro Sprung",
+    "mainSetStructure.0.steps.3.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.4.description": "12 Stufen einbeinig springen, rechtes Bein",
+    "mainSetStructure.0.steps.5.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.6.description": "12 Stufen einbeinig springen, linkes Bein",
+    "mainSetStructure.0.steps.7.description": "Hinuntergehen",
+    "mainSetStructure.0.steps.8.description": "40-stufiger Treppenlauf, schnelle Schrittfolge",
+    "mainSetStructure.0.steps.9.description": "Hinuntergehen",
+    "mainSetTemplate.0.description": "3x(15 Stufen beidbeinig springen, eine Stufe pro Sprung + 15 Stufen beidbeinig springen, zwei Stufen pro Sprung)",
+    "mainSetTemplate.0.recovery": "45s hinuntergehen",
+    "mainSetTemplate.1.description": "3x(12 Stufen einbeinig springen, rechtes Bein + 12 Stufen linkes Bein)",
+    "mainSetTemplate.1.recovery": "30 bis 45s hinuntergehen",
+    "mainSetTemplate.2.description": "3x(2 Treppenläufe über 40 Stufen, schnelle Schrittfolge)",
+    "mainSetTemplate.2.recovery": "1 min hinuntergehen",
+    "mainSetTemplate.2.restBetweenSets": "3 min Joggen in Z1 zwischen den Zirkeln",
+    "name": "Treppensprunglauf-Zirkel",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC, Sprunggelenksmobilität und 2 Treppenläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC, Sprunggelenksmobilität und 2 Treppenläufe"
+  },
+  "HIL-021": {
+    "$src": "a9de1abd",
+    "coachingTips": [
+      "Eine lange Treppe mit 80 bis 120 Stufen oder eine Fußgängerbrücke mit Zwischenpodesten",
+      "Anstiege im Schwellentempo: ein paar Worte solltest du noch sagen können",
+      "Das Hinuntertraben gehört zur Belastung: leichtfüßig laufen und auf die Stufen schauen",
+      "Den gesamten Höhengewinn erfassen: 200 m in 30 min ergeben bereits eine richtige Traileinheit"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu schnell hinauflaufen und den dritten gehen müssen",
+      "Zu schnell hinunterlaufen: häufigste Sturzursache",
+      "Aus der Einheit Sprints machen: das ist nicht das Ziel"
+    ],
+    "cooldownStructure.0.description": "Erholungsjoggen auf flachem Gelände",
+    "cooldownTemplate.0.description": "Erholungsjoggen auf flachem Gelände",
+    "description": "3 x 9-minütige Blöcke mit abwechselnden Laufanstiegen und Hinuntertraben ohne Pause, die Anstiege im Schwellenbereich. Kraftausdauer für Trail- und Hügelläufe: Die Beine lernen, bei großem kumuliertem Höhengewinn weiterzulaufen.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.steps.0.description": "45s laufend bergauf, eine Stufe nach der anderen, im Schwellentempo",
+    "mainSetStructure.0.steps.0.steps.1.description": "45s vorsichtig hinuntertraben",
+    "mainSetTemplate.0.description": "3x(6x 45s laufend bergauf im Schwellenbereich / 45s hinuntertraben)",
+    "mainSetTemplate.0.recovery": "45s hinuntertraben",
+    "mainSetTemplate.0.restBetweenSets": "3 min Joggen in Z1",
+    "name": "Durchgehende Treppenanstiege",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "2 zügige Anstiege zu Fuß, dann 2 Anstiege im Trab",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "2 zügige Anstiege zu Fuß, dann 2 Anstiege im Trab"
+  }
+}

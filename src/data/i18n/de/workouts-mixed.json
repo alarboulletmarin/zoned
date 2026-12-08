@@ -1,0 +1,395 @@
+{
+  "MIX-001": {
+    "$src": "82550134",
+    "coachingTips": [
+      "Der Tempodauerlauf bereitet die Beine auf die Intervalle vor",
+      "Die besten Kräfte für den Schluss aufsparen",
+      "Anspruchsvolle Einheit, danach ist gute Erholung nötig"
+    ],
+    "commonMistakes": [
+      "Die Ermüdung vor den Intervallen unterschätzen",
+      "Den Tempodauerlauf zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Abschnitt im Tempodauerlauf, gefolgt von VO2max-Intervallen. Entwickelt mehrere Fähigkeiten in einer Einheit.",
+    "mainSetStructure.0.description": "Abschnitt im Tempodauerlauf",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.between.0.description": "30s traben",
+    "mainSetStructure.2.steps.0.description": "30/30-Intervalle bei VO2max",
+    "mainSetTemplate.0.description": "Abschnitt im Tempodauerlauf",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "10x30/30-Intervalle bei VO2max",
+    "mainSetTemplate.2.recovery": "30s traben",
+    "name": "Kombination aus Tempodauerlauf und VO2max",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Dynamische Laufübungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Dynamische Laufübungen"
+  },
+  "MIX-002": {
+    "$src": "64aaa32f",
+    "coachingTips": [
+      "Die Hügel in der Mitte unterbrechen die Monotonie",
+      "Kraft- und Ausdauertraining",
+      "Komplette und abwechslungsreiche Einheit"
+    ],
+    "commonMistakes": [
+      "Den Ausdauerabschnitt zu schnell laufen",
+      "Die Hügel vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Ausdauerlauf mit integrierter Hügelserie.",
+    "mainSetStructure.0.description": "Grundlagenausdauer in Z2",
+    "mainSetStructure.1.between.0.description": "1-2 min bergab",
+    "mainSetStructure.1.steps.0.description": "kurze Hügel",
+    "mainSetStructure.2.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.0.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.1.description": "6x kurze Hügel",
+    "mainSetTemplate.1.recovery": "1-2 min bergab",
+    "mainSetTemplate.2.description": "Grundlagenausdauer in Z2",
+    "name": "Ausdauerlauf mit Hügeln",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-003": {
+    "$src": "65a331ba",
+    "coachingTips": [
+      "Die 4-Minuten-Intervalle bilden den Höhepunkt der Pyramide",
+      "Für alle Intervalle dasselbe Tempo laufen",
+      "Mental fordernde Einheit"
+    ],
+    "commonMistakes": [
+      "Bei kurzen Intervallen schneller werden",
+      "Bei langen Intervallen langsamer werden"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Pyramidentraining über alle Zonen: 1-2-3-4-3-2-1 min.",
+    "mainSetStructure.0.description": "1min Z4",
+    "mainSetStructure.1.description": "1min Z2",
+    "mainSetStructure.10.description": "2min Z4",
+    "mainSetStructure.11.description": "1min Z2",
+    "mainSetStructure.12.description": "1min Z4",
+    "mainSetStructure.2.description": "2min Z4",
+    "mainSetStructure.3.description": "1min Z2",
+    "mainSetStructure.4.description": "3min Z4",
+    "mainSetStructure.5.description": "2min Z2",
+    "mainSetStructure.6.description": "4min Z4",
+    "mainSetStructure.7.description": "2min Z2",
+    "mainSetStructure.8.description": "3min Z4",
+    "mainSetStructure.9.description": "2min Z2",
+    "mainSetTemplate.0.description": "1min Z4",
+    "mainSetTemplate.0.recovery": "1min Z2",
+    "mainSetTemplate.1.description": "2min Z4",
+    "mainSetTemplate.1.recovery": "1min Z2",
+    "mainSetTemplate.2.description": "3min Z4",
+    "mainSetTemplate.2.recovery": "2min Z2",
+    "mainSetTemplate.3.description": "4min Z4",
+    "mainSetTemplate.3.recovery": "2min Z2",
+    "mainSetTemplate.4.description": "3min Z4",
+    "mainSetTemplate.4.recovery": "2min Z2",
+    "mainSetTemplate.5.description": "2min Z4",
+    "mainSetTemplate.5.recovery": "1min Z2",
+    "mainSetTemplate.6.description": "1min Z4",
+    "name": "Vollständige Pyramide",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-004": {
+    "$src": "bcafa649",
+    "coachingTips": [
+      "Den Qualitätsabschnitt an das eigene Gefühl anpassen",
+      "Vorhandene Ermüdung erschwert den Abschnitt",
+      "Flexibles und effizientes Format"
+    ],
+    "commonMistakes": [
+      "Den Dauerlauf zu schnell laufen",
+      "Den Qualitätsabschnitt zu ambitioniert ansetzen"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Dauerlauf - Qualität - Dauerlauf. Vielseitiges Format.",
+    "mainSetStructure.0.description": "Grundlagenausdauer in Z2",
+    "mainSetStructure.1.description": "Qualitätsabschnitt nach Wahl (Tempodauerlauf oder Schwelle)",
+    "mainSetStructure.2.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.0.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.1.description": "Qualitätsabschnitt nach Wahl (Tempodauerlauf oder Schwelle)",
+    "mainSetTemplate.2.description": "Grundlagenausdauer in Z2",
+    "name": "Sandwich-Einheit",
+    "warmupStructure.0.description": "Locker beginnen",
+    "warmupTemplate.0.description": "Locker beginnen"
+  },
+  "MIX-005": {
+    "$src": "45d1fb11",
+    "coachingTips": [
+      "Mit jedem Intervall etwas beschleunigen",
+      "Der Tempodauerlauf kommt mit müden Beinen",
+      "Sehr vielseitige Einheit"
+    ],
+    "commonMistakes": [
+      "Die 4 Minuten zu schnell beginnen",
+      "Beim abschließenden Tempodauerlauf einbrechen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Absteigende Intervalle mit anschließendem Tempodauerlauf-Abschnitt.",
+    "mainSetStructure.0.description": "4min Z4",
+    "mainSetStructure.1.description": "2min Z1",
+    "mainSetStructure.2.description": "3min Z4",
+    "mainSetStructure.3.description": "90s Z1",
+    "mainSetStructure.4.description": "2min Z4",
+    "mainSetStructure.5.description": "1min Z1",
+    "mainSetStructure.6.description": "1min Z4+",
+    "mainSetStructure.7.description": "Erholung",
+    "mainSetStructure.8.description": "Tempodauerlauf in Z3",
+    "mainSetTemplate.0.description": "4min Z4",
+    "mainSetTemplate.0.recovery": "2min Z1",
+    "mainSetTemplate.1.description": "3min Z4",
+    "mainSetTemplate.1.recovery": "90s Z1",
+    "mainSetTemplate.2.description": "2min Z4",
+    "mainSetTemplate.2.recovery": "1min Z1",
+    "mainSetTemplate.3.description": "1min Z4+",
+    "mainSetTemplate.4.description": "Erholung",
+    "mainSetTemplate.5.description": "Tempodauerlauf in Z3",
+    "name": "Absteigende Intervalle mit Tempodauerlauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-006": {
+    "$src": "71c36300",
+    "coachingTips": [
+      "Mindestens 6 Stunden zwischen den Einheiten",
+      "Die Morgeneinheit bereitet auf den Abend vor",
+      "Erfahrenen Läufern vorbehalten"
+    ],
+    "commonMistakes": [
+      "Einheiten zu dicht hintereinander",
+      "Am Morgen zu viel machen"
+    ],
+    "cooldownStructure.0.description": "Erholung",
+    "cooldownTemplate.0.description": "Erholung",
+    "description": "Zwei kurze Einheiten an einem Tag. Morgens Erholung, abends Qualität.",
+    "mainSetStructure.0.description": "Abendeinheit: Aufwärmen",
+    "mainSetStructure.1.description": "Abendeinheit: Qualitätsblock",
+    "mainSetTemplate.0.description": "Abendeinheit: Aufwärmen",
+    "mainSetTemplate.1.description": "Abendeinheit: Qualitätsblock",
+    "name": "Doppeleinheit",
+    "warmupStructure.0.description": "Morgeneinheit: Aufwachlauf in Z1",
+    "warmupTemplate.0.description": "Morgeneinheit: Aufwachlauf in Z1"
+  },
+  "MIX-007": {
+    "$src": "ceac35ce",
+    "coachingTips": [
+      "Das Fahrtspiel weckt die Beine",
+      "Der Tempodauerlauf kontrolliert die Belastung",
+      "Gute Mischung aus Spaß und Struktur"
+    ],
+    "commonMistakes": [
+      "Fahrtspiel zu intensiv",
+      "Nicht genug Energie für den Tempodauerlauf übrig lassen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Freies Fahrtspiel, gefolgt von einem strukturierten Tempodauerlauf-Block.",
+    "mainSetStructure.0.description": "Freies Fahrtspiel mit wechselndem Tempo",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "Durchgehender Tempodauerlauf",
+    "mainSetTemplate.0.description": "Freies Fahrtspiel mit wechselndem Tempo",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "Durchgehender Tempodauerlauf",
+    "name": "Fahrtspiel mit Tempofinale",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-008": {
+    "$src": "0957de19",
+    "coachingTips": [
+      "Der Test zeigt deine Tagesform",
+      "Das anschließende Training entsprechend anpassen",
+      "Lerne, die Signale deines Körpers zu erkennen"
+    ],
+    "commonMistakes": [
+      "Das Testergebnis ignorieren",
+      "Danach immer dasselbe machen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurzer Fitnesstest mit einer an das Ergebnis angepassten Trainingseinheit im Anschluss.",
+    "mainSetStructure.0.description": "1000-m- oder 3-min-Test zur Beurteilung der Fitness",
+    "mainSetStructure.1.description": "Erholung und Auswertung",
+    "mainSetStructure.2.description": "An das Testergebnis angepasste Einheit",
+    "mainSetTemplate.0.description": "1000-m- oder 3-min-Test zur Beurteilung der Fitness",
+    "mainSetTemplate.1.description": "Erholung und Auswertung",
+    "mainSetTemplate.2.description": "An das Testergebnis angepasste Einheit",
+    "name": "Fitnesstest mit Qualitätseinheit",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "MIX-009": {
+    "$src": "9f1ae9a6",
+    "coachingTips": [
+      "Steigerungen wecken die Beine",
+      "Nicht zu intensiv, nur Z4",
+      "Unterbricht die Monotonie langer Läufe"
+    ],
+    "commonMistakes": [
+      "Zu viele Steigerungen",
+      "Steigerungen zu lang oder zu intensiv"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Langer Lauf mit kurzen Steigerungen.",
+    "mainSetStructure.0.description": "Lauf in Z2 mit 6-8 verteilten Steigerungen von 20-30s",
+    "mainSetTemplate.0.description": "Lauf in Z2 mit 6-8 verteilten Steigerungen von 20-30s",
+    "name": "Langer Lauf mit Steigerungen",
+    "warmupStructure.0.description": "Sehr allmählich beginnen",
+    "warmupTemplate.0.description": "Sehr allmählich beginnen"
+  },
+  "MIX-010": {
+    "$src": "5a571299",
+    "coachingTips": [
+      "Nur eine Erinnerung an unterschiedliche Tempi",
+      "Keine verbleibende Ermüdung",
+      "Selbstbewusst und spritzig abschließen"
+    ],
+    "commonMistakes": [
+      "Vor dem Wettkampf zu viel trainieren",
+      "Belastungen zu hart laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kurze Erinnerung an verschiedene Tempi vor einem Wettkampf. Berührt alle Geschwindigkeiten ohne Ermüdung.",
+    "mainSetStructure.0.description": "5min im Wettkampftempo",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.between.0.description": "1min traben",
+    "mainSetStructure.2.steps.0.description": "30s schnell",
+    "mainSetTemplate.0.description": "5min im Wettkampftempo",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "3x30s schnell",
+    "mainSetTemplate.2.recovery": "1min traben",
+    "name": "Wettkampfvorbereitung",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-011": {
+    "$src": "22553694",
+    "coachingTips": [
+      "Der 10-s-Sprint muss maximal sein",
+      "Die 30 s müssen wirklich langsam sein (Z1)",
+      "Studie: +4 % VO2max in 7 Wochen bei geringerem Laufumfang",
+      "Ideale Einheit für Läufer mit wenig Zeit"
+    ],
+    "commonMistakes": [
+      "Während der 10 s nicht wirklich sprinten",
+      "Die 30 s zu schnell laufen",
+      "Die Erholung zwischen den Blöcken auslassen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Ursprüngliche Methode von Bangsbo: 30 s Z1 / 20 s Z3 / 10 s Sprint × 5 Wiederholungen × 3-4 Blöcke. Verbessert VO2max und Leistung bei geringerem Umfang (Gunnarsson & Bangsbo, 2012).",
+    "mainSetStructure.0.between.0.description": "Erholung zwischen den Blöcken",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s Z1",
+    "mainSetStructure.0.steps.0.steps.1.description": "20s Z3",
+    "mainSetStructure.0.steps.0.steps.2.description": "10 s Sprint",
+    "mainSetTemplate.0.description": "Block 1: 5x (30 s Z1 + 20 s Z3 + 10 s Sprint)",
+    "mainSetTemplate.1.description": "Erholung zwischen den Blöcken",
+    "mainSetTemplate.2.description": "Block 2: 5x (30 s Z1 + 20 s Z3 + 10 s Sprint)",
+    "mainSetTemplate.3.description": "Erholung zwischen den Blöcken",
+    "mainSetTemplate.4.description": "Block 3: 5x (30 s Z1 + 20 s Z3 + 10 s Sprint)",
+    "name": "Klassisches 10-20-30 Bangsbo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Mobilität und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Mobilität und Steigerungsläufe"
+  },
+  "MIX-012": {
+    "$src": "05a2b198",
+    "coachingTips": [
+      "80 % Sprint = schnell, aber kontrolliert",
+      "Ideal, um das Protokoll kennenzulernen",
+      "Schrittweise zur klassischen Version steigern",
+      "Geringere neuromuskuläre Belastung"
+    ],
+    "commonMistakes": [
+      "Direkt mit der maximalen Version beginnen",
+      "Die Intensität zu schnell steigern"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Moderate Version des 10-20-30-Trainings: Sprint bei 80 % statt maximaler Geschwindigkeit. Ideal als Einstieg in das Protokoll oder in Phasen mit moderater Belastung.",
+    "mainSetStructure.0.between.0.description": "Erholung zwischen den Blöcken",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s Z1",
+    "mainSetStructure.0.steps.0.steps.1.description": "20s Z3",
+    "mainSetStructure.0.steps.0.steps.2.description": "10s schnell bei 80 %",
+    "mainSetTemplate.0.description": "Block 1: 5x (30s Z1 + 20s Z3 + 10s schnell bei 80 %)",
+    "mainSetTemplate.1.description": "Erholung zwischen den Blöcken",
+    "mainSetTemplate.2.description": "Block 2: 5x (30s Z1 + 20s Z3 + 10s schnell bei 80 %)",
+    "mainSetTemplate.3.description": "Erholung zwischen den Blöcken",
+    "mainSetTemplate.4.description": "Block 3: 5x (30s Z1 + 20s Z3 + 10s schnell bei 80 %)",
+    "name": "Submaximales 10-20-30",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "MIX-013": {
+    "$src": "2a7698b0",
+    "coachingTips": [
+      "Alle 2 Wochen einen Block hinzufügen",
+      "Pro Einheit höchstens 4 Blöcke absolvieren",
+      "Höchstens 2-3 Einheiten pro Woche",
+      "Einen Teil des üblichen Trainingsumfangs damit ersetzen"
+    ],
+    "commonMistakes": [
+      "Zu schnell steigern",
+      "Zu viele Einheiten pro Woche absolvieren",
+      "Erholungsphasen nicht einhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Progressive Version: In der ersten Woche 2 Blöcke, danach 3 und anschließend 4 Blöcke. Progressionsplan über 4-6 Wochen nach Bangsbo.",
+    "mainSetStructure.0.description": "Woche 1-2: 2 Blöcke mit je 5x(30s Z1 + 20s Z3 + 10s Sprint)",
+    "mainSetStructure.1.description": "ODER Woche 3-4: 3 Blöcke",
+    "mainSetStructure.2.description": "ODER Woche 5-6: 4 Blöcke",
+    "mainSetTemplate.0.description": "Woche 1-2: 2 Blöcke mit je 5x(30s Z1 + 20s Z3 + 10s Sprint)",
+    "mainSetTemplate.1.description": "ODER Woche 3-4: 3 Blöcke",
+    "mainSetTemplate.2.description": "ODER Woche 5-6: 4 Blöcke",
+    "name": "Progressives 10-20-30",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Mobilität",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Mobilität"
+  },
+  "MIX-014": {
+    "$src": "0c9f1a0b",
+    "coachingTips": [
+      "Bodenkontaktreaktivität vor Sprunghöhe priorisieren",
+      "Auf dem Vorfuß landen und die Bodenkontaktzeit möglichst kurz halten",
+      "Die letzten 150m dienen dazu, die plyometrische Arbeit in den Laufschritt zu integrieren",
+      "Auf weichem Untergrund wie Gras beginnen, um die Gelenkbelastung zu begrenzen"
+    ],
+    "commonMistakes": [
+      "Zu hoch springen, statt auf eine schnelle Rückfederung zu achten",
+      "Die Erholung zwischen den Zirkeldurchgängen vernachlässigen",
+      "Diese Einheit mit müden Beinen oder auf hartem Untergrund absolvieren"
+    ],
+    "cooldownStructure.0.description": "Erholungstraben und dynamische Dehnungen",
+    "cooldownTemplate.0.description": "Erholungstraben und dynamische Dehnungen",
+    "description": "Zirkel mit gezielten plyometrischen Übungen (einbeinige Sprünge, weite Sprünge, Tiefsprünge) und kurzen schnellen Wiederholungen. Verbessert die Laufökonomie durch höhere Sehnensteifigkeit und effizienteren Dehnungs-Verkürzungs-Zyklus.",
+    "mainSetStructure.0.between.0.description": "2min gehen",
+    "mainSetStructure.0.steps.0.description": "10 einbeinige Sprünge pro Seite + 10 weite Sprünge + 8 Tiefsprünge + 10 A-Skips pro Seite",
+    "mainSetStructure.1.between.0.description": "150m zurückgehen",
+    "mainSetStructure.1.steps.0.description": "150m bei 85 %, Fokus auf elastische Rückfederung und Schrittfrequenz",
+    "mainSetTemplate.0.description": "3 Durchgänge: 10 einbeinige Sprünge pro Seite + 10 weite Sprünge + 8 Tiefsprünge (Bank/Stufe) + 10 A-Skips pro Seite. 2min Erholung zwischen den Durchgängen",
+    "mainSetTemplate.0.recovery": "2min gehen",
+    "mainSetTemplate.1.description": "4 × 150m bei 85 %, Fokus auf elastische Rückfederung und Schrittfrequenz",
+    "mainSetTemplate.1.recovery": "150m zurückgehen",
+    "name": "Plyometrischer Zirkel für Laufökonomie",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Lauf-ABC: Kniehebelauf, Anfersen, Seitwärtsschritte",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Lauf-ABC: Kniehebelauf, Anfersen, Seitwärtsschritte"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "beginner": {
+    "$src": "b28fbca1",
+    "value.desc": "1-2 Läufe pro Woche, weniger als 15 km pro Woche",
+    "value.label": "Anfänger"
+  },
+  "intermediate": {
+    "$src": "4b024792",
+    "value.desc": "3-4 Läufe/Woche, 20-40 km/Woche",
+    "value.label": "Fortgeschritten"
+  },
+  "advanced": {
+    "$src": "fb5c8efb",
+    "value.desc": "4-5 Läufe pro Woche, 40-70 km pro Woche",
+    "value.label": "Fortgeschritten"
+  },
+  "elite": {
+    "$src": "01b0b9a9",
+    "value.desc": "5-7 Läufe pro Woche, mehr als 70 km pro Woche",
+    "value.label": "Elite"
+  }
+}

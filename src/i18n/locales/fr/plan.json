@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Clôturer la séance",
     "asPlanned": "Comme prévu",
-    "asPlannedHint": "Tout s'est déroulé selon le plan",
     "modified": "Modifiée",
-    "modifiedHint": "Saisir la durée, distance ou ressenti réel",
     "skipped": "Sautée",
-    "skippedHint": "Cette séance n'a pas eu lieu",
-    "actualDuration": "Durée réelle",
-    "actualDistance": "Distance réelle (km)",
+    "actualDuration": "Durée",
+    "actualDistance": "Distance (km)",
+    "plannedValues": "Les valeurs du plan, reprises telles quelles.",
+    "actualValues": "Ce que tu as réellement fait.",
     "rpeLabel": "Ressenti (RPE)",
+    "why": "Pourquoi",
+    "reasons": {
+      "fatigue": "Fatigue",
+      "pain": "Douleur",
+      "time": "Pas le temps",
+      "weather": "Météo",
+      "illness": "Malade"
+    },
     "noteLabel": "Note",
     "notePlaceholder": "Facultatif, fatigue, météo, sensations…",
     "save": "Enregistrer"
@@ -396,29 +403,65 @@
     "hintClick": "Clique sur une séance pour l'ajouter à ton plan",
     "hintDrag": "Glisse une séance sur le calendrier pour l'ajouter",
     "searchPlaceholder": "Rechercher une séance...",
-    "favoritesOnly": "Favoris uniquement",
-    "noFavoriteStrength": "Aucune séance de renfo en favoris",
-    "noMatchingStrength": "Aucune séance de renfo correspondante",
     "noFavorites": "Aucune séance en favoris",
     "noMatching": "Aucune séance correspondante",
     "favoritesHint": "Ajoute d'abord des séances en favoris depuis la bibliothèque",
     "commuteProfile": "{{minutes}} min par trajet, d’après ton profil",
     "create": "Créer une séance",
-    "createHint": "Bâtis-la au millimètre, elle se pose sur {{day}}",
     "day": "Jour",
     "noMine": "Aucune séance à toi pour l’instant. Crée-la, elle apparaîtra ici.",
     "groups": {
-      "all": "Tous",
-      "easy": "Footing",
-      "quality": "Qualité",
-      "long": "Longue",
       "strength": "Renfo",
       "cycling": "Vélo",
       "swimming": "Natation",
-      "activities": "Activités",
-      "mine": "Miennes"
+      "activities": "Activités"
     },
-    "groupLabel": "Catalogue"
+    "back": "Retour",
+    "forThisDay": "Pour ce jour",
+    "byFamily": "Par famille",
+    "favorites": "Mes favoris",
+    "mine": "Mes séances",
+    "weekPart": "semaine {{n}}",
+    "phasePart": "phase {{phase}}",
+    "all": "Toutes, {{count}}",
+    "short": "Moins de {{minutes}} min",
+    "track": "Sur piste",
+    "families": {
+      "easy": {
+        "name": "Facile",
+        "hint": "Footing, récupération"
+      },
+      "threshold": {
+        "name": "Seuil et tempo",
+        "hint": "Allure soutenue"
+      },
+      "intervals": {
+        "name": "Fractionné",
+        "hint": "VMA, côtes, fartlek"
+      },
+      "long": {
+        "name": "Sortie longue",
+        "hint": "Le pilier de la semaine"
+      },
+      "race": {
+        "name": "Allure course",
+        "hint": "À l'allure visée"
+      },
+      "other": {
+        "name": "Renfo et autres",
+        "hint": "Renfo, vélo, natation"
+      }
+    },
+    "reasons": {
+      "afterHard": "Au lendemain d'une séance dure, on récupère",
+      "beforeHard": "La veille d'une séance dure, on reste facile",
+      "noLong": "Pas encore de sortie longue cette semaine",
+      "noQuality": "Pas encore de séance de qualité cette semaine",
+      "secondQuality": "Une seule qualité cette semaine, la phase en prévoit deux",
+      "noStrength": "Aucune séance de renfo cette semaine",
+      "likeEasy": "Comme les autres jours faciles de la semaine",
+      "easy": "Un footing facile ne gêne rien dans la semaine"
+    }
   },
   "plansPage": {
     "title": "Mes Plans d'Entraînement",
@@ -475,7 +518,13 @@
       },
       "share": "Partager",
       "weekLabel": "Actions de la semaine {{name}}",
-      "exportShare": "Exporter ou partager"
+      "exportShare": "Exporter ou partager",
+      "linkNote": "Le lien reprend les réglages du plan, pas tes retouches.",
+      "noLink": {
+        "free": "Pas de lien : ce plan est construit à la main.",
+        "prebuilt": "Pas de lien pour un plan prédéfini.",
+        "noRaceDate": "Pas de lien : ce plan n'a pas de date de course."
+      }
     },
     "renameLabel": "Nom du plan",
     "copySuffix": "(copie)",
@@ -1026,9 +1075,7 @@
         "beginner_start": "Mes premières semaines"
       },
       "blank": "Partir d'un calendrier vide",
-      "blankHint": "Tu poses chaque séance toi-même",
-      "assistant": "Avec un assistant IA",
-      "assistantHint": "ChatGPT, Claude ou Gemini écrivent le lien qui ouvre ton plan ici"
+      "blankHint": "Tu poses chaque séance toi-même"
     },
     "date": {
       "title": "Quand a lieu ta course ?",
@@ -1140,5 +1187,15 @@
       "empty": "La frise apparaît dès que la date est choisie."
     },
     "back": "Plans"
+  },
+  "assistant": {
+    "title": "Avec ton assistant IA",
+    "lead": "ChatGPT, Claude ou Gemini écrivent un lien, Zoned construit le plan. Copie ce message, change ce qui est entre crochets.",
+    "message": "Prépare-moi un plan Zoned pour un [semi-marathon] le [{{date}}]. Je cours [3] fois par semaine, je vise [1 h 45]. Lis https://zoned.run/llms.txt et donne-moi le lien d'import Zoned, sans décrire le plan.",
+    "copy": "Copier le message",
+    "copied": "Message copié",
+    "copyFailed": "Copie impossible, sélectionne le message à la main",
+    "how": "Comment ça marche",
+    "note": "Rien n'est enregistré avant que tu appuies sur {{add}}."
   }
 }

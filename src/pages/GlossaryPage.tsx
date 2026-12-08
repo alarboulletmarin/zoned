@@ -46,8 +46,7 @@ export function GlossaryPage() {
 
   // Helper to get the display label for a term (acronym or localized term)
   const getTermDisplayLabel = (term: GlossaryTerm): string => {
-    if (term.acronym) return term.acronym;
-    return (pickLang(term, "term") || term.term);
+    return pickLang(term, "acronym") || pickLang(term, "term") || term.term;
   };
 
   // Filter and search terms

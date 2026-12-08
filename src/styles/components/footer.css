@@ -81,6 +81,13 @@
   flex: none;
 }
 
+/* Soutenir le projet : le seul élément en couleur de la ligne. La tasse prend
+   l'accent, le mot garde l'encre : une icône n'a besoin que de 3:1, et le
+   vermillon les tient sur les deux encres de la barre. */
+.zn-footer__support svg {
+  color: var(--accent);
+}
+
 .zn-footer__chevron {
   color: currentcolor;
   transition: transform var(--dur-base) var(--ease-out);

@@ -1,0 +1,18 @@
+{
+  "cycling": {
+    "$src": "e149fc30",
+    "value.label": "Radfahren"
+  },
+  "running": {
+    "$src": "e38611a3",
+    "value.label": "Laufen"
+  },
+  "swimming": {
+    "$src": "ac4387a4",
+    "value.label": "Schwimmen"
+  },
+  "other": {
+    "$src": "5afa8745",
+    "value.label": "Sonstiges"
+  }
+}

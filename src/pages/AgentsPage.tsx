@@ -1,18 +1,12 @@
 import { DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { useLanguage, usePickLocale } from "@/lib/i18n-utils";
-import { useEffect, useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { AGENT_API_BASE, PLAN_IMPORT_PATH, SITE_URL } from "@/lib/agentApi/constants";
 import { IMPORT_PARAMS, exampleImportParams, planImportParamsUrl } from "@/lib/agentApi/importParams";
-import { isoDateOnly } from "@/lib/planDates";
-import { isServerSnapshot } from "@/prerender/snapshot";
-
-// Build day, injected by Vite in both the client and the prerender bundle
-// (vite.config.ts, vite.ssr.config.ts), so the example links in the static
-// HTML and in the first client render carry the same date.
-declare const __BUILD_DAY__: string | undefined;
-const BUILD_DAY = typeof __BUILD_DAY__ === "string" && __BUILD_DAY__.length > 0 ? __BUILD_DAY__ : undefined;
+import { useExampleToday } from "@/hooks/useExampleToday";
+import { AssistantPrompt } from "@/components/domain/plan/AssistantPrompt";
 
 const CONTRACT_URL = "https://github.com/alarboulletmarin/zoned/blob/develop/docs/agent-api.md";
 
@@ -31,12 +25,7 @@ export function AgentsPage() {
   const { t } = useTranslation(["content", "common"]);
   const lang = useLanguage();
 
-  // The examples must stay valid in a browser that keeps the page open for
-  // months: the static HTML uses the build day, the client moves to today.
-  const [today, setToday] = useState(() => (isServerSnapshot() && BUILD_DAY) || isoDateOnly(new Date()));
-  useEffect(() => {
-    setToday(isoDateOnly(new Date()));
-  }, []);
+  const today = useExampleToday();
 
   const examples = exampleImportParams(today);
   const minimal = planImportParamsUrl(examples.minimal, lang);
@@ -94,13 +83,12 @@ export function AgentsPage() {
               {t("agentsPage.title")}
             </h1>
             <p className="zn-body zn-body--lead zn-measure">{t("agentsPage.lead")}</p>
-            <p className="zn-caption">
-              {/* A plain anchor: the other language is another prerendered file. */}
-              <a className="zn-inline-link" href={pickLocale({ en: "/agents", fr: "/agents?lang=en" })}>
-                {t("agentsPage.englishLink")}
-              </a>
-            </p>
           </div>
+        </section>
+
+        {/* For people first: everything below is written for the assistant. */}
+        <section className="zn-section zn-agents__people">
+          <AssistantPrompt howLink={false} />
         </section>
 
         <section className="zn-section">

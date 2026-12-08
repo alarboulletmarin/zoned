@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Download, Loader2, Save, Share, Trash2, Watch } from "@/components/icons";
+import { Download, Loader2, Link2, Save, Trash2, Watch } from "@/components/icons";
 import { decodeSharedSimulation, sharedSimulationUrl } from "@/lib/share/raceSimShare";
 import { Button } from "@/components/ui/button";
 import { ActionsMenu } from "@/components/ui/actions-menu";
@@ -388,7 +388,7 @@ export function RaceSimulatorPage() {
         </Button>
       )}
       <Button variant="outline" onClick={() => input && shareSimulation(input, title)}>
-        <Share />
+        <Link2 />
         {t("actions.share")}
       </Button>
       <Button variant="ghost" onClick={handleSave}>
@@ -619,7 +619,7 @@ export function RaceSimulatorPage() {
                     </Button>
                     <ActionsMenu label={t("saved.actionsLabel", { name: sim.label })}>
                       <DropdownMenuItem onSelect={() => shareSimulation(sim.input, sim.label)}>
-                        <Share />
+                        <Link2 />
                         {t("actions.share")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />

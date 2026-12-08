@@ -40,9 +40,7 @@ jobs:
       # ignored and a ~190 MB Chrome is downloaded anyway (verified locally).
       #
       # VERCEL=1 short-circuits the postinstall before puppeteer is ever
-      # invoked, which is why the Lighthouse workflow already uses it. Nothing
-      # else in this job reads VERCEL: only scripts/prerender.ts does, and
-      # this workflow never runs it.
+      # invoked, which is why the Lighthouse workflow already uses it.
       PUPPETEER_SKIP_DOWNLOAD: "true"
       VERCEL: "1"
 
@@ -64,6 +62,10 @@ jobs:
 
       - name: i18n FR/EN parity
         run: bun run check:i18n
+
+      # Every optional language complete, coverage.json up to date.
+      - name: Translations complete
+        run: bun run check:translations
 
       # Ni chevrons, ni cadratin, ni demi-cadratin. Regle de la maison du
       # 13 septembre 2026. Elle a besoin d'une porte : ce depot documente en

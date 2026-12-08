@@ -1,0 +1,386 @@
+{
+  "TRL-001": {
+    "$src": "1fb88829",
+    "coachingTips": [
+      "Gleichmäßige Steigung von 8-12 %, trockener Untergrund für guten Halt",
+      "Kräftig mit den Armen arbeiten, Knie hochziehen, 10m vorausblicken",
+      "Vollständig erholen und jeden Start frisch beginnen",
+      "Höchstens 1× pro Woche"
+    ],
+    "commonMistakes": [
+      "Zu steile Steigung, die eine übertriebene Vorlage erzwingt",
+      "Zu kurze Erholung, sodass die Einheit laktazid wird"
+    ],
+    "cooldownStructure.0.description": "Erholungstraben auf ebener Strecke",
+    "cooldownTemplate.0.description": "Erholungstraben auf ebener Strecke",
+    "description": "Kurze alaktazide Sprints (15s) an einer steilen Steigung von 8-12 %. Entwickelt neuromuskuläre Kraft für Trail-Anstiege und verbessert die Laufökonomie bergauf.",
+    "mainSetStructure.0.between.0.description": "Hinuntergehen (2-3 min)",
+    "mainSetStructure.0.steps.0.description": "15s Bergsprint mit maximaler Belastung, vollständige Erholung beim Hinuntergehen",
+    "mainSetTemplate.0.description": "8×15s Bergsprint mit maximaler Belastung, vollständige Erholung beim Hinuntergehen",
+    "mainSetTemplate.0.recovery": "Hinuntergehen (2-3 min)",
+    "name": "Bergsprints",
+    "warmupStructure.0.description": "Progressiv auf ebener Strecke traben",
+    "warmupStructure.1.description": "Lauf-ABC + 2 kurze Steigerungen am Berg",
+    "warmupTemplate.0.description": "Progressiv auf ebener Strecke traben",
+    "warmupTemplate.1.description": "Lauf-ABC + 2 kurze Steigerungen am Berg"
+  },
+  "TRL-002": {
+    "$src": "7d4faf2c",
+    "coachingTips": [
+      "Einen gleichmäßigen Anstieg von 250-300m mit 6-7 % Steigung wählen",
+      "Belastung: hart, aber über alle 8 Wiederholungen durchhaltbar",
+      "Beim Hinunterjoggen wirklich locker bleiben, es ist kein zweiter Belastungsabschnitt",
+      "Bricht die letzte Wiederholung ein, beim nächsten Mal auf 6 Wiederholungen reduzieren"
+    ],
+    "commonMistakes": [
+      "Die ersten 2 Wiederholungen zu schnell angehen",
+      "Eine so steile Steigung wählen, dass man gehen muss"
+    ],
+    "cooldownStructure.0.description": "Locker joggen zum Auslaufen",
+    "cooldownTemplate.0.description": "Locker joggen zum Auslaufen",
+    "description": "Kurze VO2max-Intervalle (60s) an einer mäßigen Steigung von 5-8 %. Zielt auf trailspezifische aerobe Leistung bei einer wettkampfähnlichen muskulären Belastung ab.",
+    "mainSetStructure.0.between.0.description": "60s hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "60s am Berg bei ~95-100 % VO2max, anschließend 60s Erholung beim Hinunterjoggen",
+    "mainSetTemplate.0.description": "8×60s am Berg bei ~95-100 % VO2max, anschließend 60s Erholung beim Hinunterjoggen",
+    "mainSetTemplate.0.recovery": "60s hinunterjoggen",
+    "name": "VO2max-Bergläufe",
+    "warmupStructure.0.description": "Einlaufen",
+    "warmupStructure.1.description": "Laufübungen + 3 Beschleunigungen",
+    "warmupTemplate.0.description": "Einlaufen",
+    "warmupTemplate.1.description": "Laufübungen + 3 Beschleunigungen"
+  },
+  "TRL-003": {
+    "$src": "6164affe",
+    "coachingTips": [
+      "Hohe Schrittfrequenz beibehalten (>170 spm), nicht gehen",
+      "Anhaltend, aber unangenehm, typischerweise bei 85-90 % der maximalen Herzfrequenz",
+      "Aufrechte Haltung, Blick weit nach vorn, kurze schnelle Schritte",
+      "Beim Hinunterjoggen das Tempo kontrollieren, um den Quadrizeps zu schonen"
+    ],
+    "commonMistakes": [
+      "Die Schritte verlängern, statt die Schrittfrequenz zu erhöhen",
+      "Die Abstiege hinunterrasen und so die exzentrische Ermüdung steigern"
+    ],
+    "cooldownStructure.0.description": "Locker auslaufen",
+    "cooldownTemplate.0.description": "Locker auslaufen",
+    "description": "Lange Kraftintervalle bergauf (3 min) bei 4-7 % Steigung und an der Schwelle. Entwickelt die Kraftausdauer für anhaltende Trail-Anstiege.",
+    "mainSetStructure.0.between.0.description": "3 min hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "3min bergauf an der Schwelle, anschließend 3 min zur Erholung hinunterjoggen",
+    "mainSetTemplate.0.description": "5×3min bergauf an der Schwelle, anschließend 3 min zur Erholung hinunterjoggen",
+    "mainSetTemplate.0.recovery": "3 min hinunterjoggen",
+    "name": "Kraftvolle Bergläufe",
+    "warmupStructure.0.description": "Progressiv einlaufen",
+    "warmupTemplate.0.description": "Progressiv einlaufen"
+  },
+  "TRL-004": {
+    "$src": "666e9bd4",
+    "coachingTips": [
+      "Das Tempo soll 25-30 min am Stück durchzuhalten sein, nicht zu schnell starten",
+      "Auf technischem Singletrail auf die Fußplatzierung statt auf die Geschwindigkeit achten",
+      "Zwischen den Wiederholungen trinken, die Hitzebelastung ist hoch",
+      "Je nach Leistungsniveau 800 bis 1.100 Höhenmeter pro Stunde anstreben"
+    ],
+    "commonMistakes": [
+      "Ein hohes Tempodauerlauftempo mit maximaler Schwelle verwechseln",
+      "Das Trinken zwischen den Blöcken auslassen"
+    ],
+    "cooldownStructure.0.description": "Lockeres Auslaufen",
+    "cooldownTemplate.0.description": "Lockeres Auslaufen",
+    "description": "Achtminütige Anstiegsblöcke in hohem Tempo an einer Steigung von 6-10 %. Ahmt die Belastung langer Trail-Anstiege nach (Pässe, Anstiege über 800-1500m).",
+    "mainSetStructure.0.between.0.description": "4 min hinuntertraben",
+    "mainSetStructure.0.steps.0.description": "8min bergauf in hohem Tempo (~hohes Z3/Z4)",
+    "mainSetTemplate.0.description": "3×8min bergauf in hohem Tempo (~hohes Z3/Z4)",
+    "mainSetTemplate.0.recovery": "4 min hinuntertraben",
+    "name": "Langer Tempodauerlauf bergauf",
+    "warmupStructure.0.description": "Einlaufen + progressive Aktivierung des Herz-Kreislauf-Systems",
+    "warmupTemplate.0.description": "Einlaufen + progressive Aktivierung des Herz-Kreislauf-Systems"
+  },
+  "TRL-005": {
+    "$src": "de90b399",
+    "coachingTips": [
+      "Hohe Schrittfrequenz (>180 spm), nicht bremsen, die Beine abfedern lassen",
+      "Leicht nach vorn neigen, nicht nach hinten (schont den Quadrizeps)",
+      "Zwischen solchen Einheiten mindestens 14 Tage Abstand lassen, um den Repeated-Bout-Effekt zu nutzen",
+      "Hält der Muskelkater >48h an, beim nächsten Mal auf 3 Wiederholungen reduzieren"
+    ],
+    "commonMistakes": [
+      "Sich nach hinten lehnen und so den Quadrizeps deutlich stärker belasten",
+      "Zwei Bergablaufeinheiten in derselben Woche absolvieren"
+    ],
+    "cooldownStructure.0.description": "Gehen und Quadrizeps sowie Waden leicht dehnen",
+    "cooldownTemplate.0.description": "Gehen und Quadrizeps sowie Waden leicht dehnen",
+    "description": "8-minütige Bergab-Wiederholungen bei -8 bis -10 % Gefälle. Verbessert die exzentrische Belastbarkeit (Repeated-Bout-Effekt) und die Bergablauftechnik.",
+    "mainSetStructure.0.between.0.description": "12 min locker wieder hinauftraben",
+    "mainSetStructure.0.steps.0.description": "8min kontrolliert auf einem gut laufbaren Trail bergab, dann wieder hinauftraben",
+    "mainSetTemplate.0.description": "5×8min kontrolliert auf einem gut laufbaren Trail bergab, dann wieder hinauftraben",
+    "mainSetTemplate.0.recovery": "12 min locker wieder hinauftraben",
+    "name": "Kontrollierte Bergab-Wiederholungen",
+    "warmupStructure.0.description": "Locker bis zum Gipfel joggen",
+    "warmupTemplate.0.description": "Locker bis zum Gipfel joggen"
+  },
+  "TRL-006": {
+    "$src": "d710d46a",
+    "coachingTips": [
+      "Je nach Leistungsniveau 600 bis 900 Höhenmeter pro Stunde anstreben (Sprechen ist möglich, aber anstrengend)",
+      "Bei Steigungen über 10 % zwischen Joggen und zügigem Bergaufgehen wechseln",
+      "Alle 20 min trinken, nach 60 min Belastung Kohlenhydrate zuführen",
+      "Ideale Einheit, um die Stocktechnik zu üben (falls sie im Wettkampf verwendet werden)"
+    ],
+    "commonMistakes": [
+      "Zu schnell loslaufen und im letzten Drittel einbrechen",
+      "Bei Belastungen über 60 min auf Kohlenhydrate verzichten"
+    ],
+    "cooldownStructure.0.description": "Locker bergab joggen",
+    "cooldownTemplate.0.description": "Locker bergab joggen",
+    "description": "70 Minuten durchgehender Anstieg in Z2-Z3 bei 4-8 % Steigung. Verbessert die vertikale Aufstiegsgeschwindigkeit im aeroben Bereich und die Laufökonomie an langen Anstiegen.",
+    "mainSetStructure.0.description": "70 min durchgehend bergauf bei anhaltendem Gesprächstempo (obere Z2 bis Z3)",
+    "mainSetTemplate.0.description": "70 min durchgehend bergauf bei anhaltendem Gesprächstempo (obere Z2 bis Z3)",
+    "name": "Anhaltende Ausdauer am Berg",
+    "warmupStructure.0.description": "Zulauf auf flachem Gelände",
+    "warmupTemplate.0.description": "Zulauf auf flachem Gelände"
+  },
+  "TRL-007": {
+    "$src": "5534d54e",
+    "coachingTips": [
+      "Auch an Anstiegen in Z2 bleiben, Tempo reduzieren und den Puls nicht hochdrücken",
+      "Flüssige Übergänge zwischen Laufen, Powerhiking und Laufen üben",
+      "Zielwert für die vertikale Dichte: 15-25 m/km. Die Einheit verkürzen, wenn die Strecke steiler ist",
+      "Wettkampfernährung üben (Gel oder Riegel alle 30 min)"
+    ],
+    "commonMistakes": [
+      "Steile Anstiege nicht im Powerhiking bewältigen wollen und auf halber Strecke einbrechen",
+      "Eine zu technische Strecke für eine Grundlagenausdauer-Einheit wählen"
+    ],
+    "cooldownStructure.0.description": "Gehen + Dehnen",
+    "cooldownTemplate.0.description": "Gehen + Dehnen",
+    "description": "100 Minuten hügelige Grundlagenausdauer bei einer vertikalen Dichte von 15-25 m/km. Baut die aerobe Grundlage für kurze Trails auf und übt den Umgang mit erneuten Belastungen an Anstiegen.",
+    "mainSetStructure.0.description": "80 min auf hügeligem Gelände im Ausdauertempo, bei Abschnitten mit >12 % Steigung Powerhiking",
+    "mainSetTemplate.0.description": "80 min auf hügeligem Gelände im Ausdauertempo, bei Abschnitten mit >12 % Steigung Powerhiking",
+    "name": "Hügelige Grundlagenausdauer",
+    "warmupStructure.0.description": "Einlaufen auf dem Weg zum Start",
+    "warmupTemplate.0.description": "Einlaufen auf dem Weg zum Start"
+  },
+  "TRL-008": {
+    "$src": "4189aa56",
+    "coachingTips": [
+      "Vollständige Energieversorgung: 60-80 g Kohlenhydrate/h, 500 ml Flüssigkeit/h, Natrium nach 90 min",
+      "Ausrüstung, Rucksack und Wettkampfschuhe testen, dies ist die Generalprobe",
+      "Bei Abstiegen im letzten Drittel auf die Technik konzentrieren, nicht auf die Geschwindigkeit",
+      "Starker Muskelkater nach 48 h ist ein Signal für Überlastung, den nächsten langen Lauf reduzieren"
+    ],
+    "commonMistakes": [
+      "Zu wenig Kohlenhydrate zuführen und in den letzten 30 Minuten einbrechen",
+      "Eine anspruchsvollere Strecke als den Zielwettkampf wählen"
+    ],
+    "cooldownStructure.0.description": "Gehen + Dehnen des ganzen Körpers",
+    "cooldownTemplate.0.description": "Gehen + Dehnen des ganzen Körpers",
+    "description": "150-min-langer Lauf auf dichtem, welligem Gelände (25-35 m/km). Spezifisch für lange Trailrennen (50 km). Trainiert Ausdauer, Energieeinteilung und Bergablaufen mit müden Beinen.",
+    "mainSetStructure.0.description": "130 min auf dichtem, welligem Gelände, langsames Ausdauertempo, steilere Abschnitte über 15 % im kraftvollen Gehschritt",
+    "mainSetTemplate.0.description": "130 min auf dichtem, welligem Gelände, langsames Ausdauertempo, steilere Abschnitte über 15 % im kraftvollen Gehschritt",
+    "name": "Spezifischer langer Lauf",
+    "warmupStructure.0.description": "Locker auf flachem Gelände starten",
+    "warmupTemplate.0.description": "Locker auf flachem Gelände starten"
+  },
+  "TRL-009": {
+    "$src": "9c22c600",
+    "coachingTips": [
+      "So aufhören, dass dasselbe Tempo noch 20 min möglich wäre",
+      "Kohlenhydrate + Protein innerhalb von 30 min nach der Einheit",
+      "Abends gezielt trinken: Vor TRL-010 sollte der Urin klar sein",
+      "Mindestens 8h schlafen, der wichtigste Erholungsfaktor"
+    ],
+    "commonMistakes": [
+      "Die Beine völlig leerlaufen und TRL-010 ruinieren",
+      "Die Mahlzeit oder den Imbiss nach der Einheit auslassen"
+    ],
+    "cooldownStructure.0.description": "Innerhalb von 30 min gehen + dehnen + Erholungsernährung",
+    "cooldownTemplate.0.description": "Innerhalb von 30 min gehen + dehnen + Erholungsernährung",
+    "description": "Erster Tag eines zweitägigen Belastungsblocks: 120 min anhaltendes Laufen auf welligem Gelände, am Folgetag TRL-010. Trainiert den Körper, mit müden Beinen zu laufen.",
+    "mainSetStructure.0.description": "100 min anhaltendes Laufen auf welligem Gelände, ~30 m/km Dichte",
+    "mainSetTemplate.0.description": "100 min anhaltendes Laufen auf welligem Gelände, ~30 m/km Dichte",
+    "name": "Zweitägiger Belastungsblock, Tag 1",
+    "warmupStructure.0.description": "Locker joggen",
+    "warmupTemplate.0.description": "Locker joggen"
+  },
+  "TRL-010": {
+    "$src": "37949a28",
+    "coachingTips": [
+      "Sehr locker laufen: Steigt die Herzfrequenz über Z2, langsamer laufen oder gehen",
+      "Ziel ist NICHT die Leistung, sondern die neuromuskuläre Anpassung",
+      "Steigungen über 8 % gehend bewältigen",
+      "Gelenkschmerzen (keine Muskelschmerzen) bedeuten: aufhören und 48h erholen"
+    ],
+    "commonMistakes": [
+      "Trotz Ermüdung versuchen, das gewohnte Tempo zu halten",
+      "Eine technische Strecke wählen, die die exzentrische Ermüdung verstärkt"
+    ],
+    "cooldownStructure.0.description": "Gehen + sanft dehnen",
+    "cooldownTemplate.0.description": "Gehen + sanft dehnen",
+    "description": "Tag 2 des Doppelblocks nach TRL-009. 75 min lockere Ausdauer auf leicht welligem Gelände. Entwickelt die Anpassung ans Laufen mit müden Beinen.",
+    "mainSetStructure.0.description": "60 min locker auf leicht welligem Gelände joggen (~10 m/km)",
+    "mainSetTemplate.0.description": "60 min locker auf leicht welligem Gelände joggen (~10 m/km)",
+    "name": "Zwei aufeinanderfolgende Tage, Tag 2",
+    "warmupStructure.0.description": "5 min gehen, dann sehr langsam joggen",
+    "warmupTemplate.0.description": "5 min gehen, dann sehr langsam joggen"
+  },
+  "TRL-011": {
+    "$src": "090e661b",
+    "coachingTips": [
+      "Anstiege zu gehen ist beim Trailrunning kein Versagen, sondern ab 15 % Steigung die maßgebliche Technik",
+      "Die Herzfrequenz steigt schneller als auf der Straße, obwohl das Tempo viel langsamer ist, das ist normal",
+      "Für die ersten Läufe eine markierte, vertraute Strecke wählen",
+      "Stollenschuhe machen einen großen Unterschied, sobald der Boden nass wird"
+    ],
+    "commonMistakes": [
+      "Versuchen, das Straßentempo zu halten und am ersten Anstieg einbrechen",
+      "Auf die Füße statt drei Meter voraus auf den Trail schauen",
+      "Ohne Telefon allein auf einer unbekannten Strecke loslaufen"
+    ],
+    "cooldownStructure.0.description": "8min auf leichtem Untergrund, um die Sprunggelenke zu lockern",
+    "cooldownTemplate.0.description": "8min auf leichtem Untergrund, um die Sprunggelenke zu lockern",
+    "description": "45 bis 60 Minuten auf einem einfachen Trail ohne Leistungsziel. Ziel: die Füße anheben lernen, drei Meter vorausblicken und akzeptieren, dass das Tempo abseits des Asphalts keine Bedeutung mehr hat.",
+    "mainSetStructure.0.description": "30-40min auf dem Trail, steile Anstiege ohne schlechtes Gewissen gehen. 3 bis 4 Meter vorausblicken, Schritte verkürzen, Arme für die Balance einsetzen",
+    "mainSetTemplate.0.description": "30-40min auf dem Trail, steile Anstiege ohne schlechtes Gewissen gehen. 3 bis 4 Meter vorausblicken, Schritte verkürzen, Arme für die Balance einsetzen",
+    "name": "Erste Schritte auf dem Trail",
+    "warmupStructure.0.description": "10min auf einem breiten, leicht hügeligen Weg mit kurzen Schritten",
+    "warmupTemplate.0.description": "10min auf einem breiten, leicht hügeligen Weg mit kurzen Schritten"
+  },
+  "TRL-012": {
+    "$src": "38d03cf9",
+    "coachingTips": [
+      "Kräftiges Gehen an Anstiegen belastet das aerobe System genauso stark wie lockeres Laufen und ist keine Erholung",
+      "Bei Touren über 75 Minuten Wasser und einen Snack mitnehmen, auch wenn sie locker sind",
+      "Diese Einheit ersetzt während des Trail-Aufbaus den langen Straßenlauf",
+      "Die Höhenmeter statt der Distanz aufzeichnen: Sie messen die Belastung beim Trail-Laufen"
+    ],
+    "commonMistakes": [
+      "Jeden Anstieg um jeden Preis laufen und die Tour völlig erschöpft beenden",
+      "Die Abstiege vernachlässigen, die häufigste Ursache für Muskelkater beim Trail-Laufen",
+      "Für die erste lange Tour eine Strecke mit zu vielen Höhenmetern wählen"
+    ],
+    "cooldownStructure.0.description": "10min auf leichtem Gelände mit lockerem Schritt",
+    "cooldownTemplate.0.description": "10min auf leichtem Gelände mit lockerem Schritt",
+    "description": "Tour über 75 bis 95 Minuten im Wechsel aus Laufen auf welligen Abschnitten und kräftigem Gehen bergauf. Dieses Format baut die Ausdauer von Trail-Einsteigern auf: Zeit auf den Beinen zählt mehr als die zurückgelegte Distanz.",
+    "mainSetStructure.0.description": "50-65min freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
+    "mainSetTemplate.0.description": "50-65min freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
+    "name": "Geh-Lauf-Tour in der Natur",
+    "warmupStructure.0.description": "15min auf welligem Weg, allmählich beginnen",
+    "warmupTemplate.0.description": "15min auf welligem Weg, allmählich beginnen"
+  },
+  "TRL-015": {
+    "$src": "a82050e9",
+    "coachingTips": [
+      "Hände auf den Oberschenkeln, Oberkörper nach vorn, kurze schnelle Schritte: Bergaufgehen beim Ultra ist kraftvoller Vortrieb, kein Spaziergang",
+      "Schrittfrequenz statt Schrittlänge anstreben, 50 bis 60 Schritte pro Minute und Bein an steilem Hang",
+      "Mit Stöcken diese vor dem Fuß aufsetzen und bis zum Ende des Stockeinsatzes durchdrücken: Sie übernehmen 10 bis 15 % der Belastung",
+      "Dasselbe Teilstück gehend und laufend messen: über 15 % Steigung ist Gehen fast immer schneller"
+    ],
+    "commonMistakes": [
+      "Mit hängenden Armen bergaufgehen, sodass die Beine die ganze Arbeit leisten",
+      "Aus Prinzip den Anstieg laufen und den Gipfel mit zehn Schlägen zu hoher Herzfrequenz für den folgenden Abschnitt erreichen",
+      "Die Stöcke erst am Wettkampftag kennenlernen, wo sie eher stören als helfen"
+    ],
+    "cooldownStructure.0.description": "10min flach joggen, mit kurzen Schritten",
+    "cooldownTemplate.0.description": "10min flach joggen, mit kurzen Schritten",
+    "description": "Drei lange Anstiege zügig gehend bewältigen, Hände auf den Oberschenkeln oder an den Stöcken, locker zurück hinunterjoggen. Bei einem Bergultra wird oft die Hälfte der Wettkampfzeit bergauf gehend verbracht: Das ist eine Technik, die trainiert werden muss und fast immer vernachlässigt wird.",
+    "mainSetStructure.0.between.0.description": "10min locker bergab joggen",
+    "mainSetStructure.0.steps.0.description": "20min zügig an einem steilen Anstieg (12-20 %) bergaufgehen, Hände auf den Oberschenkeln oder an den Stöcken, dann bergab joggen",
+    "mainSetTemplate.0.description": "3×20min zügig an einem steilen Anstieg (12-20 %) bergaufgehen, Hände auf den Oberschenkeln oder an den Stöcken, dann bergab joggen",
+    "mainSetTemplate.0.recovery": "10min locker bergab joggen",
+    "name": "Kräftiges Bergaufgehen an langen Anstiegen",
+    "warmupStructure.0.description": "15min bis zum Fuß des Anstiegs joggen",
+    "warmupTemplate.0.description": "15min bis zum Fuß des Anstiegs joggen"
+  },
+  "TRL-017": {
+    "$src": "abb57726",
+    "coachingTips": [
+      "Immer zwei Lichtquellen: eine Stirnlampe und eine Ersatzlampe; vor dem Aufbruch prüfen, ob die Batterien frisch sind",
+      "Eine tief getragene Stirnlampe lässt das Gelände flach wirken; eine zusätzliche Hüftlampe hebt durch ihre Schatten die Felsen hervor",
+      "Jemandem sagen, wohin du gehst und wann du zurück bist. Das ist die eine unverzichtbare Regel dieser Einheit",
+      "Eine zusätzliche Schicht im Vergleich zum Tag mitnehmen: Dein Tempo sinkt und deine Körpertemperatur folgt"
+    ],
+    "commonMistakes": [
+      "Die Stirnlampe erst in der Wettkampfnacht ausprobieren und feststellen, dass sie Abfahrten schlecht ausleuchtet",
+      "Für nächtliche Abschnitte das Tagestempo ansetzen und einen unmöglichen Wettkampfplan erstellen",
+      "Allein auf einen technischen Trail gehen, den du noch nie bei Tageslicht gesehen hast"
+    ],
+    "cooldownStructure.0.description": "15min auf leichtem Gelände, Lampe auf niedriger Stufe",
+    "cooldownTemplate.0.description": "15min auf leichtem Gelände, Lampe auf niedriger Stufe",
+    "description": "Neunzig Minuten Trail bei Stirnlampenlicht im Ausdauertempo. Jeder lange Ultra wird teilweise nachts gelaufen, und nachts ändert sich alles: Das Tempo sinkt, die technischen Anforderungen verdoppeln sich, Müdigkeit setzt ein. Das wird im Training geübt, niemals am Wettkampftag.",
+    "mainSetStructure.0.description": "60min Trail mit Stirnlampe im Ausdauertempo: 30 bis 60s/km langsamer als bei Tageslicht, das ist normal",
+    "mainSetTemplate.0.description": "60min Trail mit Stirnlampe im Ausdauertempo: 30 bis 60s/km langsamer als bei Tageslicht, das ist normal",
+    "name": "Nachtlauf",
+    "warmupStructure.0.description": "15min auf einem breiten Weg, damit sich die Augen an den Lichtkegel gewöhnen",
+    "warmupTemplate.0.description": "15min auf einem breiten Weg, damit sich die Augen an den Lichtkegel gewöhnen"
+  },
+  "TRL-018": {
+    "$src": "85434fa9",
+    "coachingTips": [
+      "Alles notieren: was aufgenommen wurde, wann und was wieder hochkam. Nur so wird aus einem Vorhaben ein erprobter Verpflegungsplan",
+      "Schrittweise steigern: zuerst 60g Kohlenhydrate pro Stunde, 90g erst, wenn 60g problemlos vertragen werden",
+      "Das trinken, was beim Wettkampf angeboten wird. Ein unbekanntes Getränk eines Veranstalters bei Kilometer 40 ist ein Risiko",
+      "Feste und flüssige Nahrung abwechseln: Drei Stunden nur mit Gels enden selten gut"
+    ],
+    "commonMistakes": [
+      "Im Training nichts essen und im Wettkampf alles, in der Hoffnung, dass es gut geht",
+      "Beim ersten Versuch gleich die Höchstmengen testen und den Nachmittag gekrümmt verbringen",
+      "Nur Kohlenhydrate zählen und Natrium vergessen, das darüber entscheidet, was tatsächlich aufgenommen wird"
+    ],
+    "cooldownStructure.0.description": "15min locker, die letzte Verpflegung beim Gehen aufnehmen",
+    "cooldownTemplate.0.description": "15min locker, die letzte Verpflegung beim Gehen aufnehmen",
+    "description": "Zweieinhalb Stunden Grundlagenausdauer, bei denen nicht das Tempo, sondern der Magen das Trainingsziel ist: Wettkampfnahrung, in Wettkampfmengen und Wettkampfabständen. Die häufigste Ursache für einen DNF beim Ultra sind nicht die Beine, sondern der Magen. Auch der Magen lässt sich trainieren.",
+    "mainSetStructure.0.description": "2h Grundlagenausdauer mit Verpflegung alle 30 Minuten: 60 bis 90g Kohlenhydrate pro Stunde und 500ml Flüssigkeit, genau wie beim Wettkampf",
+    "mainSetTemplate.0.description": "2h Grundlagenausdauer mit Verpflegung alle 30 Minuten: 60 bis 90g Kohlenhydrate pro Stunde und 500ml Flüssigkeit, genau wie beim Wettkampf",
+    "name": "Verpflegung im Training erproben",
+    "warmupStructure.0.description": "20min locker, erste Verpflegung bei Minute 20",
+    "warmupTemplate.0.description": "20min locker, erste Verpflegung bei Minute 20"
+  },
+  "TRL-019": {
+    "$src": "9a325a14",
+    "coachingTips": [
+      "Orientiere dich an deiner Atmung, nicht an der Uhr: Du solltest einen kurzen Satz, aber kein Gespräch schaffen",
+      "Für alle vier Wiederholungen dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
+      "Der Abstieg dient der Erholung, nicht der Technikarbeit: joggen, hier kein exzentrisches Training absolvieren",
+      "Während einer Aufbauphase höchstens zweimal pro Woche und nie am Tag vor einem langen Lauf"
+    ],
+    "commonMistakes": [
+      "Den ersten Anstieg zu hart angehen und den vierten in Z5 beenden",
+      "Eine zu steile Steigung wählen und die Einheit so in getarntes Kraftwandern verwandeln",
+      "Die Abstiege abkürzen und Ermüdung anhäufen, statt die Qualität zu wiederholen"
+    ],
+    "cooldownStructure.0.description": "12min auf flacher Strecke joggen",
+    "cooldownTemplate.0.description": "12min auf flacher Strecke joggen",
+    "description": "Vier zehnminütige Anstiege als Tempodauerlauf an einer gleichmäßigen, gut laufbaren Steigung. Das ist Ultra-Intensität: weder VO2max-Training noch Joggen, sondern die Anstrengung bergauf, die du stundenlang halten kannst, ohne zu überziehen.",
+    "mainSetStructure.0.between.0.description": "6min locker hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",
+    "mainSetTemplate.0.description": "4×10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",
+    "mainSetTemplate.0.recovery": "6min locker hinunterjoggen",
+    "name": "Zehnminütige Anstiege",
+    "warmupStructure.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s",
+    "warmupTemplate.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s"
+  },
+  "TRL-020": {
+    "$src": "addac4cd",
+    "coachingTips": [
+      "Zwischen den beiden Läufen ordentlich essen: Der zweite Lauf entscheidet sich am Tisch, nicht in den Beinen",
+      "Der zweite Lauf ist immer langsamer als der erste. Ist er schneller, war der erste zu locker",
+      "Mindestens sechs Stunden Abstand, zwei Läufe im Abstand von drei Stunden sind ein geteilter langer Lauf",
+      "Das ist die sicherste Methode, den Wochenumfang zu erhöhen, wenn ein 3h-Lauf nicht in den Tag passt"
+    ],
+    "commonMistakes": [
+      "Den zweiten Lauf schneller laufen, weil es sich gut anfühlt, und damit den Zweck der Umfangssteigerung verfehlen",
+      "Zwischen den Läufen nichts essen und den zweiten Lauf unbeabsichtigt nüchtern absolvieren",
+      "Jeden Tag doppelt trainieren: Das ist ein gelegentliches Mittel, kein Lebensstil"
+    ],
+    "cooldownStructure.0.description": "Nach dem zweiten Lauf 10min gehen, dann eine richtige Mahlzeit essen",
+    "cooldownTemplate.0.description": "Nach dem zweiten Lauf 10min gehen, dann eine richtige Mahlzeit essen",
+    "description": "Zwei Läufe am selben Tag, einer am Morgen und einer am späten Nachmittag, mit sechs bis acht Stunden Abstand. Der Umfang steigt, ohne dass ein einzelner Lauf zermürbend wird; der zweite Lauf findet auf bereits beanspruchten Beinen statt, ein Back-to-back im Kleinen, über zwei Tage verarbeitet statt über zehn.",
+    "mainSetStructure.0.description": "Morgens: 60min Dauerlauf auf einem gut laufbaren Trail mit mäßigem Höhenprofil",
+    "mainSetStructure.1.description": "Später Nachmittag, 6 bis 8h später: 60min lockerer Dauerlauf, langsamer als am Morgen",
+    "mainSetTemplate.0.description": "Morgens: 60min Dauerlauf auf einem gut laufbaren Trail mit mäßigem Höhenprofil",
+    "mainSetTemplate.1.description": "Später Nachmittag, 6 bis 8h später: 60min lockerer Dauerlauf, langsamer als am Morgen",
+    "name": "Doppeltag",
+    "warmupStructure.0.description": "10min allmählich einlaufen, vor jedem der beiden Läufe wiederholen",
+    "warmupTemplate.0.description": "10min allmählich einlaufen, vor jedem der beiden Läufe wiederholen"
+  }
+}

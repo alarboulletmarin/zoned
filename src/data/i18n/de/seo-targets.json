@@ -1,0 +1,212 @@
+{
+  "/calculators/vma": {
+    "$src": "0de1ab38",
+    "anchors": [
+      "Äquivalenzzeiten von 5K bis Marathon",
+      "Marathonzeit aus einer 10K-Zeit vorhersagen"
+    ]
+  },
+  "/learn/testing-vma": {
+    "$src": "92262d01",
+    "anchors": [
+      "So testest du deine vVO2max",
+      "Geschwindigkeit bei VO2max und maximale Herzfrequenz"
+    ]
+  },
+  "/workout/ASS-008": {
+    "$src": "67f3e170",
+    "anchors": [
+      "MAF-Test, 5 km nach Herzfrequenz",
+      "Monatlicher aerober MAF-Test"
+    ]
+  },
+  "/workout/ASS-005": {
+    "$src": "22787a36",
+    "anchors": [
+      "Cooper-Test über 12 Minuten",
+      "VO2max in 12 Minuten schätzen"
+    ]
+  },
+  "/workout/ASS-007": {
+    "$src": "d309689d",
+    "anchors": [
+      "Yasso-800s als Marathonprognose",
+      "Aus 800ern die Marathonzeit vorhersagen"
+    ]
+  },
+  "/glossary/surge": {
+    "$src": "f9dd0868",
+    "anchors": [
+      "Was ein Tempowechsel ist",
+      "Ein kurzer Tempowechsel in einem gleichmäßigen Lauf"
+    ]
+  },
+  "/glossary/tempo-run": {
+    "$src": "0816eb8e",
+    "anchors": [
+      "Tempodauerlauf",
+      "Gleichmäßiger Tempodauerlauf in Zone 3"
+    ]
+  },
+  "/glossary/strides": {
+    "$src": "35770ad6",
+    "anchors": [
+      "Steigerungsläufe",
+      "Kurze Steigerungsläufe nach einem lockeren Lauf"
+    ]
+  },
+  "/glossary/zone-1": {
+    "$src": "68966245",
+    "anchors": [
+      "Zone 1, Regeneration",
+      "Herzfrequenz und Tempo in Zone 1"
+    ]
+  },
+  "/glossary/zone-4": {
+    "$src": "557654c9",
+    "anchors": [
+      "Zone 4, Schwelle",
+      "Laktatschwelle, Zone 4"
+    ]
+  },
+  "/glossary/zone-5": {
+    "$src": "3c0af69c",
+    "anchors": [
+      "Zone 5, nahe der vVO2max",
+      "VO2max-Intervalle, Zone 5"
+    ]
+  },
+  "/glossary/vitesse-critique": {
+    "$src": "5ecb4e52",
+    "anchors": [
+      "Kritische Geschwindigkeit",
+      "Kritische Schwimmgeschwindigkeit und kritische Geschwindigkeit"
+    ]
+  },
+  "/glossary/oscillation-verticale": {
+    "$src": "b177341a",
+    "anchors": [
+      "Vertikale Oszillation",
+      "Wie stark du bei jedem Schritt auf und ab wippst"
+    ]
+  },
+  "/glossary/cycle-foulee": {
+    "$src": "5c57f2ce",
+    "anchors": [
+      "Der Laufzyklus",
+      "Fußaufsatz und Laufzyklus"
+    ]
+  },
+  "/glossary/temps-contact-sol": {
+    "$src": "75b0570a",
+    "anchors": [
+      "Bodenkontaktzeit",
+      "Wie lange der Fuß am Boden bleibt"
+    ]
+  },
+  "/glossary/medio-pied": {
+    "$src": "1fe28014",
+    "anchors": [
+      "Mittelfußlaufstil",
+      "Landung unter der Hüfte"
+    ]
+  },
+  "/glossary/attaque-talon": {
+    "$src": "8c7f16c7",
+    "anchors": [
+      "Fersenlaufstil",
+      "Was sich bei einer Landung über die Ferse ändert"
+    ]
+  },
+  "/glossary/semi-marathon": {
+    "$src": "101040ad",
+    "anchors": [
+      "Halbmarathontraining",
+      "Das Tempo im Halbmarathon einteilen"
+    ]
+  },
+  "/glossary/peaking": {
+    "$src": "e9e249a2",
+    "anchors": [
+      "Für den Wettkampftag in Bestform sein",
+      "Den Formhöhepunkt zeitlich planen"
+    ]
+  },
+  "/learn/warmup": {
+    "$src": "7cab7b10",
+    "anchors": [
+      "So wärmst du dich auf",
+      "Aufwärmen vor Intervallen oder einem Wettkampf"
+    ]
+  },
+  "/learn/supercompensation": {
+    "$src": "22c41639",
+    "anchors": [
+      "Superkompensation",
+      "Warum die Fitness nach Ermüdung zunimmt"
+    ]
+  },
+  "/learn/zones": {
+    "$src": "8e8857c1",
+    "anchors": [
+      "Die 6 Trainingszonen",
+      "Wofür die einzelnen Zonen gedacht sind"
+    ]
+  },
+  "/race-simulator": {
+    "$src": "3de665db",
+    "anchors": [
+      "Marathontempo-Simulator",
+      "Zwischenzeiten, Gels und Trinkstopps planen"
+    ]
+  },
+  "/guides": {
+    "$src": "2e69ea11",
+    "anchors": [
+      "Anleitungen zu Aufwärmen, Wettkampf und Ernährung",
+      "Praktische Trainingsanleitungen"
+    ]
+  },
+  "/calculators/css": {
+    "$src": "e03e5e53",
+    "anchors": [
+      "Rechner für kritische Schwimmgeschwindigkeit",
+      "CSS-Test"
+    ]
+  },
+  "/calculators/allures": {
+    "$src": "a6c4eb13",
+    "anchors": [
+      "Tempozonen-Rechner",
+      "Aus einer Zielzeit das Tempo berechnen"
+    ]
+  },
+  "/calculators/table-allures": {
+    "$src": "55a78590",
+    "anchors": [
+      "Tempotabelle",
+      "Minuten pro Kilometer in einer Tabelle"
+    ]
+  },
+  "/workout/FAR-013": {
+    "$src": "7819540c",
+    "anchors": [
+      "Langer 2/1-Fahrtspiel",
+      "Zwei Minuten schnell, eine Minute locker"
+    ]
+  },
+  "/compare/runna": {
+    "$src": "3393457d",
+    "anchors": [
+      "Eine Runna-Alternative ohne Abo",
+      "Zoned im Vergleich zu Runna"
+    ]
+  },
+  "/compare/kiprun-pacer": {
+    "$src": "cba58871",
+    "anchors": [
+      "Runna, Kiprun Pacer und Zoned",
+      "Kiprun Pacer im Vergleich"
+    ]
+  }
+}

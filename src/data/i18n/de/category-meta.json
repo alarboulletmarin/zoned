@@ -1,0 +1,50 @@
+{
+  "recovery": {
+    "$src": "bf0b481b",
+    "value.label": "Erholung"
+  },
+  "endurance": {
+    "$src": "376656af",
+    "value.label": "Grundlagenausdauer"
+  },
+  "tempo": {
+    "$src": "05d62011",
+    "value.label": "Tempodauerlauf"
+  },
+  "threshold": {
+    "$src": "74eb9cc6",
+    "value.label": "Schwelle"
+  },
+  "vma_intervals": {
+    "$src": "1d92ac34",
+    "value.label": "VO2max"
+  },
+  "long_run": {
+    "$src": "d1c958ca",
+    "value.label": "Langer Lauf"
+  },
+  "hills": {
+    "$src": "996e6f0b",
+    "value.label": "Bergläufe"
+  },
+  "fartlek": {
+    "$src": "511cc89b",
+    "value.label": "Fahrtspiel"
+  },
+  "race_pace": {
+    "$src": "8ba87710",
+    "value.label": "Wettkampftempo"
+  },
+  "mixed": {
+    "$src": "1c9b3fb7",
+    "value.label": "Gemischt"
+  },
+  "assessment": {
+    "$src": "b7a6c4fb",
+    "value.label": "Tests"
+  },
+  "trail": {
+    "$src": "ad8dbc5c",
+    "value.label": "Trail"
+  }
+}

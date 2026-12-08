@@ -1,0 +1,98 @@
+{
+  "EX-MO-001": {
+    "$src": "7cd2e906",
+    "description": "Im Sitzen beide Beine im 90-Grad-Winkel positionieren und die Hüfte abwechselnd nach innen und außen drehen. Eine grundlegende Mobilitätsübung für die Hüftrotation, die bei Laufenden oft eingeschränkt ist. Eine gute Hüftrotation ist wichtig für einen flüssigen Laufschritt ohne Ausweichbewegungen.",
+    "formCues": [
+      "Auf dem Boden sitzen, vorderes Bein im 90-Grad-Winkel nach vorn, hinteres Bein im 90-Grad-Winkel zur Seite",
+      "Vorderes Knie und Sprunggelenk am Boden, Hüfte nach außen gedreht",
+      "Hinteres Knie und Sprunggelenk am Boden, Hüfte nach innen gedreht",
+      "Oberkörper aufrecht halten und sanft zum vorderen Knie neigen",
+      "Die Seiten wechseln, indem beide Beine gleichzeitig gedreht werden"
+    ],
+    "name": "90/90-Hüftmobilisation"
+  },
+  "EX-MO-002": {
+    "$src": "172f9914",
+    "description": "Mobilisation der Sprunggelenks-Dorsalflexion an der Wand. Eine eingeschränkte Dorsalflexion ist bei Laufenden eine häufige Verletzungsursache, etwa für Plantarfasziitis, Achillessehnen-Tendinopathie und Knieschmerzen. Diese Übung verbessert schrittweise den Bewegungsumfang des Sprunggelenks.",
+    "formCues": [
+      "Zur Wand schauen, einen Fuß nach vorn setzen, Zehen wenige Zentimeter von der Wand entfernt",
+      "Das Knie nach vorn zur Wand schieben",
+      "Die Ferse muss während der gesamten Bewegung am Boden bleiben",
+      "Den Abstand zwischen Fuß und Wand zur Steigerung vergrößern",
+      "Kleine Vor- und Rückbewegungen ausführen"
+    ],
+    "name": "Sprunggelenksmobilisation"
+  },
+  "EX-MO-003": {
+    "$src": "da5c60f4",
+    "description": "Dehnung des Psoas und des geraden Oberschenkelmuskels im knienden Ausfallschritt. Bei Läufern und Menschen mit überwiegend sitzendem Alltag sind die Hüftbeuger oft verkürzt. Ein verkürzter Psoas schränkt die Hüftstreckung ein und verringert Schrittlänge und Laufeffizienz.",
+    "formCues": [
+      "Ein Knie am Boden, den anderen Fuß flach vorn aufstellen (halbe Knieposition)",
+      "Oberkörper aufrecht halten und das Becken leicht nach hinten kippen",
+      "Hüften sanft nach vorn schieben",
+      "Die Dehnung vorn an der Hüfte des hinteren Beins spüren",
+      "Kein Hohlkreuz machen und die Rumpfmuskulatur anspannen"
+    ],
+    "name": "Hüftbeugerdehnung im Kniestand"
+  },
+  "EX-MO-004": {
+    "$src": "217e6ba3",
+    "description": "Ausfallschritt nach vorn mit Rumpfdrehung zum vorderen Bein. Verbindet Hüftmobilität, Dehnung des Hüftbeugers und Beweglichkeit der Brustwirbelsäule in einer Bewegung. Die Brustwirbelsäulenrotation ist bei Läufern oft eingeschränkt und kann den Armschwung weniger effizient machen.",
+    "formCues": [
+      "Mit einem großen Schritt nach vorn in den Ausfallschritt gehen",
+      "Das hintere Knie zum Boden absenken",
+      "Den Rumpf zum vorderen Bein drehen, Arme gestreckt oder Hände zusammen",
+      "Die Hüften zeigen nach vorn, nur der Rumpf dreht sich",
+      "Zur Mitte zurückkehren und die Seite wechseln"
+    ],
+    "name": "Ausfallschritt mit Drehung"
+  },
+  "EX-MO-005": {
+    "$src": "47e391e5",
+    "description": "Selbstmassage der hinteren Oberschenkel mit einer Faszienrolle. Verringert Muskelspannung und fasziale Verklebungen, die durch wiederholtes Training entstehen. Verbessert die Gewebequalität und Dehnungstoleranz der bei Läufern oft verspannten hinteren Oberschenkel.",
+    "formCues": [
+      "Auf dem Boden sitzen, die Rolle unter den hinteren Oberschenkeln",
+      "Die Hände zur Unterstützung hinter dem Körper auf den Boden setzen",
+      "Langsam von knapp oberhalb des Knies bis zum Gesäß rollen",
+      "Auf empfindlichen Stellen (Triggerpunkten) 20-30 Sekunden verweilen",
+      "Das Bein leicht drehen, um die innere und äußere Oberschenkelrückseite zu erreichen"
+    ],
+    "name": "Hintere Oberschenkel ausrollen"
+  },
+  "EX-MO-006": {
+    "$src": "8e309049",
+    "description": "Selbstmassage des Quadrizeps mit einer Faszienrolle. Löst Spannungen, die sich in den bei jeder Landung beanspruchten Oberschenkelmuskeln ansammeln. Zielt besonders auf den vastus lateralis und den rectus femoris, die bei Läufern oft überlastet sind.",
+    "formCues": [
+      "In Bauchlage in die Unterarmstützposition gehen, Rolle unter den Oberschenkeln",
+      "Langsam vom oberen Knie bis zur Hüfte rollen",
+      "Auf empfindlichen Stellen 20-30 Sekunden verweilen",
+      "An einer empfindlichen Stelle das Knie zusätzlich beugen und strecken",
+      "Den Körper leicht drehen, um die Innen- und Außenseite des Oberschenkels zu erreichen"
+    ],
+    "name": "Quadrizeps ausrollen"
+  },
+  "EX-MO-007": {
+    "$src": "f344d476",
+    "description": "Selbstmassage des Iliotibialbands mit einer Faszienrolle. Das IT-Band ist bei Läufern häufig eine Ursache für seitliche Knieschmerzen (IT-Band-Syndrom). Die Rolle bearbeitet Spannungen im Vastus lateralis und TFL, die am Band ziehen.",
+    "formCues": [
+      "Seitlage, Rolle unter dem äußeren Oberschenkel",
+      "Mit dem Arm am Boden abstützen, das obere Bein zur Kontrolle vorn absetzen",
+      "Langsam von der Hüfte bis knapp oberhalb des Knies rollen",
+      "An empfindlichen Stellen 20-30 Sekunden verweilen",
+      "Mittlere Intensität: Es kann schmerzhaft sein, nicht erzwingen"
+    ],
+    "name": "IT-Band mit der Faszienrolle bearbeiten"
+  },
+  "EX-MO-008": {
+    "$src": "f8fa9501",
+    "description": "Tiefe Hüftdehnung in der Taubenposition. Zielt auf den birnenförmigen Muskel und die äußeren Hüftrotatoren, die bei Läufern oft verspannt sind. Löst tiefe Hüftspannungen und kann einem Piriformis-Syndrom vorbeugen, einer häufigen Ursache für Ischiasschmerzen bei Läufern.",
+    "formCues": [
+      "Aus dem Vierfüßlerstand ein Knie nach vorn bringen",
+      "Das vordere Schienbein schräg positionieren (es muss nicht parallel zur Mattenkante sein)",
+      "Das hintere Bein gerade nach hinten strecken, Fußrücken am Boden",
+      "Den Oberkörper sanft über das vordere Bein nach vorn lehnen",
+      "Tief atmen und jede Seite 30-60 Sekunden halten"
+    ],
+    "name": "Taubendehnung"
+  }
+}

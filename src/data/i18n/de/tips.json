@@ -1,0 +1,278 @@
+{
+  "training-001": {
+    "$src": "2d475e50",
+    "text": "Die 80/20-Regel: Etwa 80 % deines Trainingsvolumens sollten in Z1-Z2 (locker) stattfinden, nur 20 % bei hoher Intensität."
+  },
+  "training-002": {
+    "$src": "d4536ecf",
+    "text": "Ein 10-15-minütiges Aufwärmen in Z1-Z2 bereitet Muskeln und Herz-Kreislauf-System allmählich auf die Belastung vor."
+  },
+  "training-003": {
+    "$src": "abff5de6",
+    "text": "VO2max-Einheiten (Z5) sind in Blöcken von 3-4 Wochen am wirksamsten, gefolgt von einer Erholungswoche."
+  },
+  "training-004": {
+    "$src": "e750c3ae",
+    "text": "Fartlek ermöglicht es dir, in einer Einheit spielerisch und dem Gelände angepasst in mehreren Zonen zu trainieren."
+  },
+  "training-005": {
+    "$src": "4a41544f",
+    "text": "Um die Schwelle (Z4) zu verbessern, sind Intervalle von 8-20 Minuten langen kontinuierlichen Belastungen vorzuziehen."
+  },
+  "training-006": {
+    "$src": "50078048",
+    "text": "Bergläufe kräftigen die Beine auf natürliche Weise und belasten die Gelenke weniger als Läufe auf flacher Strecke."
+  },
+  "training-007": {
+    "$src": "79c477c3",
+    "text": "Dein wöchentlicher langer Lauf sollte 25-30 % deines Gesamtumfangs nicht überschreiten, um Übertraining zu vermeiden."
+  },
+  "training-008": {
+    "$src": "5a8395a3",
+    "text": "Steigere deinen Trainingsumfang um höchstens 10 % pro Woche, damit sich dein Körper anpassen kann."
+  },
+  "training-009": {
+    "$src": "8917efb2",
+    "text": "Lauf-ABC vor einer VO2max-Einheit verbessert deine Laufeffizienz und senkt das Verletzungsrisiko."
+  },
+  "training-010": {
+    "$src": "2f60e0eb",
+    "text": "Zu schnelles Laufen in Z2 ist der häufigste Fehler. Wenn du dich nicht unterhalten kannst, verlangsame dein Tempo!"
+  },
+  "physio-001": {
+    "$src": "7576fae8",
+    "text": "Deine vVO2max (Maximale Aerobe Geschwindigkeit) ist die Geschwindigkeit, bei der du deine maximale Sauerstoffaufnahme (VO2max) erreichst."
+  },
+  "physio-002": {
+    "$src": "df7558b5",
+    "text": "Die Laktatschwelle (Z4) ist der Punkt, an dem sich Milchsäure schneller ansammelt, als sie abgebaut wird."
+  },
+  "physio-003": {
+    "$src": "3c2e5da6",
+    "text": "Z2-Training fördert die Entwicklung der Mitochondrien, der „Kraftwerke“ deiner Muskelzellen."
+  },
+  "physio-004": {
+    "$src": "7c4b66fa",
+    "text": "Die maximale Herzfrequenz sinkt ab dem 30. Lebensjahr um etwa einen Schlag pro Jahr. Das ist normal!"
+  },
+  "physio-005": {
+    "$src": "8569e915",
+    "text": "Die Anpassung des Herz-Kreislauf-Systems, also ein stärkeres Herz, erfolgt schneller als die Anpassung der Sehnen. Hab Geduld!"
+  },
+  "physio-006": {
+    "$src": "593cad53",
+    "text": "In Z1-Z2 nutzt dein Körper hauptsächlich Fett als Energiequelle. In Z5-Z6 sind es Kohlenhydrate."
+  },
+  "physio-007": {
+    "$src": "4827e689",
+    "text": "Langsame Muskelfasern (Typ I) werden zuerst rekrutiert. Schnelle Muskelfasern (Typ II) kommen bei hoher Intensität zum Einsatz."
+  },
+  "physio-008": {
+    "$src": "102600f3",
+    "text": "Dein Schlagvolumen (die pro Herzschlag ausgeworfene Blutmenge) steigt durch Ausdauertraining."
+  },
+  "physio-009": {
+    "$src": "1984a307",
+    "text": "Natürliches EPO aus den Nieren regt bei Höhentraining die Bildung roter Blutkörperchen an."
+  },
+  "physio-010": {
+    "$src": "75c6c16b",
+    "text": "Die Kapillarisierung, also die Bildung neuer Blutgefäße, dauert bei regelmäßigem Training 6-8 Wochen."
+  },
+  "nutrition-001": {
+    "$src": "6c493f9f",
+    "text": "Bei Trainingseinheiten von mehr als 90 Minuten solltest du 30-60 g Kohlenhydrate pro Stunde aufnehmen, um deine Leistungsfähigkeit zu erhalten."
+  },
+  "nutrition-002": {
+    "$src": "ad51c472",
+    "text": "Das optimale Regenerationsfenster zum Auffüllen der Glykogenspeicher liegt 30-60 Minuten nach dem Training."
+  },
+  "nutrition-003": {
+    "$src": "c0e0912a",
+    "text": "Die Flüssigkeitszufuhr wirkt sich direkt auf die Leistung aus: Ein Wasserverlust von 2 % des Körpergewichts senkt die Leistungsfähigkeit um 10-20 %."
+  },
+  "nutrition-004": {
+    "$src": "12256177",
+    "text": "Protein nach dem Training (20-40 g) unterstützt die Muskelreparatur und die Anpassung an die Belastung."
+  },
+  "nutrition-005": {
+    "$src": "5a8d9ac9",
+    "text": "Eisen ist für den Sauerstofftransport unverzichtbar. Läuferinnen und Läufer, besonders Frauen, sollten auf ihre Eisenzufuhr achten."
+  },
+  "nutrition-006": {
+    "$src": "b380affa",
+    "text": "Koffein kann die Leistung um 2-4 % steigern, indem es das Belastungsempfinden verringert."
+  },
+  "nutrition-007": {
+    "$src": "f8835f70",
+    "text": "Vermeide 2-3 Stunden vor einer intensiven Einheit ballaststoffreiche Mahlzeiten, um Verdauungsbeschwerden vorzubeugen."
+  },
+  "nutrition-008": {
+    "$src": "725c913c",
+    "text": "Elektrolyte (Natrium, Kalium, Magnesium), die mit dem Schweiß verloren gehen, müssen bei langen Belastungen ersetzt werden."
+  },
+  "recovery-001": {
+    "$src": "7c680afe",
+    "text": "Im Schlaf produziert dein Körper das meiste Wachstumshormon, das der Muskelreparatur dient."
+  },
+  "recovery-002": {
+    "$src": "85111b86",
+    "text": "Eine Einheit in Z1 am Tag nach einer intensiven Belastung beschleunigt die Erholung, indem sie die Durchblutung fördert."
+  },
+  "recovery-003": {
+    "$src": "51e71c54",
+    "text": "Für eine optimale Regeneration werden Sportlern 7-9 Stunden Schlaf pro Nacht empfohlen."
+  },
+  "recovery-004": {
+    "$src": "307bf156",
+    "text": "Psychischer Stress beeinträchtigt die Erholung ebenso stark wie körperlicher Stress. Achte auf dein Gleichgewicht."
+  },
+  "recovery-005": {
+    "$src": "dfc54242",
+    "text": "Statisches Dehnen ist nach dem Training wirksamer als davor, wenn die Muskeln warm sind."
+  },
+  "recovery-006": {
+    "$src": "1dadcd1c",
+    "text": "Die Herzfrequenzvariabilität (HRV) in Ruhe ist ein guter Indikator für deinen Erholungszustand."
+  },
+  "recovery-007": {
+    "$src": "bd64b860",
+    "text": "Eine Erholungswoche alle 3-4 Wochen (um 30-50 % reduzierter Umfang) optimiert die Anpassungen."
+  },
+  "recovery-008": {
+    "$src": "b1bd2437",
+    "text": "Ein Kaltwasserbad (10-15 °C für 10-15 min) kann Muskelkater nach intensiver Belastung verringern."
+  },
+  "recovery-009": {
+    "$src": "993c0a38",
+    "text": "Massage oder die Faszienrolle helfen, Muskelverspannungen zu lösen und die Durchblutung zu verbessern."
+  },
+  "recovery-010": {
+    "$src": "99052d7d",
+    "text": "Höre auf deinen Körper: Anhaltende Müdigkeit oder ein Leistungsabfall sind Warnzeichen."
+  },
+  "culture-001": {
+    "$src": "6c6d6cc2",
+    "text": "Der Marathon hat seinen Namen von der Legende des Pheidippides, eines griechischen Boten, der 490 v. Chr. angeblich von Athen nach Marathon lief."
+  },
+  "culture-002": {
+    "$src": "2d4d0890",
+    "text": "Die offizielle Marathondistanz von 42,195 km wurde bei den Olympischen Spielen 1908 in London festgelegt, damit das Rennen vor der königlichen Loge endete."
+  },
+  "culture-003": {
+    "$src": "12482316",
+    "text": "Eliud Kipchoge war der erste Mensch, der einen Marathon in weniger als 2 Stunden lief (1:59:40 in Wien, 2019)."
+  },
+  "culture-004": {
+    "$src": "aa9add40",
+    "text": "Der Marathon-Weltrekord der Männer liegt bei 2:00:35, aufgestellt von Kelvin Kiptum (Chicago 2023)."
+  },
+  "culture-005": {
+    "$src": "53cdad2d",
+    "text": "Der Weltrekord im Marathon der Frauen liegt bei 2:09:56 und wurde von Ruth Chepngetich in Chicago 2024 aufgestellt."
+  },
+  "culture-006": {
+    "$src": "9d99bd0f",
+    "text": "Fartlek ist ein schwedisches Wort für „Tempowechselspiel“ und wurde in den 1930er-Jahren von Trainer Gösta Holmér erfunden."
+  },
+  "culture-007": {
+    "$src": "dde41e8e",
+    "text": "Das Volk der Tarahumara in Mexiko ist dafür bekannt, Ultramarathons in traditionellen Sandalen (Huaraches) zu laufen."
+  },
+  "culture-008": {
+    "$src": "3f994e77",
+    "text": "Der Boston-Marathon ist der älteste jährlich stattfindende Marathon der Welt. Er wurde 1897 ins Leben gerufen."
+  },
+  "culture-009": {
+    "$src": "932b1d69",
+    "text": "Usain Bolt hält die Weltrekorde über 100 m (9,58 s) und 200 m (19,19 s), aufgestellt bei der Leichtathletik-Weltmeisterschaft 2009 in Berlin."
+  },
+  "culture-010": {
+    "$src": "46d9c0d9",
+    "text": "Roger Bannister lief als Erster eine Meile in weniger als 4 Minuten (3:59.4), am 6. Mai 1954 in Oxford."
+  },
+  "culture-011": {
+    "$src": "fc80a25d",
+    "text": "Schuhe mit Carbonplatte haben das Laufen seit 2017 revolutioniert und die Laufökonomie um 4 % verbessert."
+  },
+  "culture-012": {
+    "$src": "40fc7544",
+    "text": "Parkrun, 2004 in London gegründet, bringt inzwischen jeden Samstag weltweit Millionen Läuferinnen und Läufer zusammen."
+  },
+  "culture-013": {
+    "$src": "c494e234",
+    "text": "Der UTMB (Ultra-Trail du Mont-Blanc) gilt als inoffizielle Weltmeisterschaft im Ultra-Trailrunning."
+  },
+  "culture-014": {
+    "$src": "7544900e",
+    "text": "Emil Zátopek, die „tschechische Lokomotive“, gewann bei den Olympischen Spielen 1952 in Helsinki die Läufe über 5000m und 10000m sowie den Marathon."
+  },
+  "culture-015": {
+    "$src": "49fd77bf",
+    "text": "Kenia und Äthiopien prägen den Langstreckenlauf dank der Höhenlage (über 2000m), der Laufkultur und genetischer Faktoren."
+  },
+  "training-011": {
+    "$src": "2d9976bf",
+    "text": "Der negative Split (schnellere zweite Hälfte) ist für die meisten Wettkämpfe die optimale Strategie."
+  },
+  "training-012": {
+    "$src": "14dc124e",
+    "text": "Wechselnde Untergründe (Straße, Trail, Bahn) beanspruchen die Muskeln unterschiedlich und senken das Verletzungsrisiko."
+  },
+  "training-013": {
+    "$src": "9878110c",
+    "text": "Die optimale Schrittfrequenz liegt normalerweise bei 170-180 Schritten pro Minute, um die Gelenkbelastung zu verringern."
+  },
+  "training-014": {
+    "$src": "f558c9d2",
+    "text": "Eine Taperingphase (Reduzierung des Umfangs vor einem Wettkampf) verbessert die Leistung um 2-3 %, weil sie eine vollständige Erholung ermöglicht."
+  },
+  "training-015": {
+    "$src": "363d5700",
+    "text": "Zwei Einheiten pro Tag sind erst bei mehr als 80-100 km pro Woche sinnvoll."
+  },
+  "nutrition-009": {
+    "$src": "1ee71bfb",
+    "text": "Rote Bete oder Rote-Bete-Saft enthält Nitrate, die die Ausdauer um 1-3 % verbessern können."
+  },
+  "nutrition-010": {
+    "$src": "29e88ef9",
+    "text": "Eine Kohlenhydrataufladung 2-3 Tage vor einem Marathon kann die Glykogenspeicher um 20-40 % erhöhen."
+  },
+  "nutrition-011": {
+    "$src": "916344ac",
+    "text": "Vitamin D spielt eine wichtige Rolle für die Gesundheit von Knochen und Muskeln. Kontrolliere deinen Spiegel, besonders im Winter."
+  },
+  "nutrition-012": {
+    "$src": "0db47884",
+    "text": "Omega-3-Fettsäuren wirken entzündungshemmend und können die Muskelregeneration unterstützen."
+  },
+  "physio-011": {
+    "$src": "7023914b",
+    "text": "Das „Runner's High“ entsteht durch die Ausschüttung von Endocannabinoiden und nicht, wie früher angenommen, nur durch Endorphine."
+  },
+  "physio-012": {
+    "$src": "9f59b807",
+    "text": "Bei maximaler Belastung kann dein Herz bis zu 30-40 Liter Blut pro Minute pumpen."
+  },
+  "physio-013": {
+    "$src": "5778906f",
+    "text": "Sehnen brauchen 6-12 Monate, um sich vollständig an einen neuen Trainingsreiz anzupassen."
+  },
+  "physio-014": {
+    "$src": "9cb8d288",
+    "text": "Bei intensiver Belastung kann die Körpertemperatur 40 °C erreichen. Deshalb ist die Temperaturregulierung so wichtig."
+  },
+  "recovery-011": {
+    "$src": "3721b83c",
+    "text": "Kompressionskleidung wie Socken oder Wadenmanschetten kann die Regeneration durch verbesserten venösen Rückfluss beschleunigen."
+  },
+  "recovery-012": {
+    "$src": "6ed4d7a1",
+    "text": "Ein Nickerchen von 20-30 Minuten kann Schlafmangel teilweise ausgleichen und die Erholung verbessern."
+  },
+  "recovery-013": {
+    "$src": "13f2d049",
+    "text": "Ein finnischer Saunagang (15-20 min bei 80-100°C) kann die Regeneration verbessern und manche Höheneffekte nachahmen."
+  }
+}

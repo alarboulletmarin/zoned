@@ -32,15 +32,18 @@ afterEach(() => {
 });
 
 test("one partial language has one area list and no selector", () => {
-  measured.it = { ...complete, overall: 99, interface: 99 };
+  measured.it = { ...complete };
+  measured.de = { ...complete, overall: 99, interface: 99 };
   const html = render();
   expect(html.match(/class="zn-contrib-tr__areas"/g)).toHaveLength(1);
   expect(html).not.toContain("<select");
+  expect(html).toContain("/i18n/missing/de/interface.json");
 });
 
 test("15 languages with 12 partial languages have one selectable area list", () => {
   measured.it = { ...complete };
-  for (const code of ["de", "es", "pt", "nl", "pl", "sv", "da", "fi", "el", "ro", "cs", "uk"]) {
+  measured.de = { ...complete, overall: 80, interface: 0 };
+  for (const code of ["es", "pt", "nl", "pl", "sv", "da", "fi", "el", "ro", "cs", "uk"]) {
     registry[code] = { ...originalItalian, label: code, dateLocale: code };
     (LANGUAGE_CODES as string[]).push(code);
     measured[code] = { ...complete, overall: 80, interface: 0 };
@@ -55,6 +58,7 @@ test("15 languages with 12 partial languages have one selectable area list", () 
 
 test("complete languages have neither area list nor missing-text download", () => {
   measured.it = { ...complete };
+  measured.de = { ...complete };
   const html = render();
   expect(html).not.toContain('class="zn-contrib-tr__areas"');
   expect(html).not.toContain('/i18n/missing/');

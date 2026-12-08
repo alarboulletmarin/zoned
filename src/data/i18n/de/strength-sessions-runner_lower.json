@@ -1,0 +1,76 @@
+{
+  "STR-005": {
+    "$src": "b9ee02d1",
+    "coachingTips": [
+      "Kniebeuge und rumänisches Kreuzheben sind die wichtigsten Übungen: Die Lasten schrittweise steigern",
+      "Einbeinige Übungen (Bulgarian Split Squat, Step-up) gleichen Kraftunterschiede zwischen den Beinen aus",
+      "Waden werden bei Läufern oft vernachlässigt: Wadenheben nicht auslassen",
+      "Diese Einheit früh in der Woche und mit Abstand zu den wichtigsten Laufeinheiten planen"
+    ],
+    "commonMistakes": [
+      "Einbeinige Übungen zugunsten ausschließlich beidbeiniger Übungen vernachlässigen",
+      "Bei der Kniebeuge zu schnell und ohne exzentrische Kontrolle absenken",
+      "Die Stange am tiefsten Punkt des rumänischen Kreuzhebens abfedern, statt die Umkehr kontrolliert auszuführen"
+    ],
+    "cooldownBlocks.0.notes": "Quadrizeps langsam mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.1.notes": "Hintere Oberschenkel mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.2.notes": "Hüftbeuger dehnen, 30 Sekunden pro Seite",
+    "description": "Einheit zur Kräftigung der unteren Gliedmaßen und Verbesserung der Laufökonomie. Beansprucht Quadrizeps, hintere Oberschenkel und Gesäß mit mittleren bis hohen Lasten, entsprechend den Protokollen von Storen et al. (2008).",
+    "mainBlocks.0.notes": "Hauptübung, Last schrittweise steigern. Oberschenkel mindestens parallel zum Boden, Brust aufrecht",
+    "mainBlocks.1.notes": "Saubere Hüftbeuge, Stange oder Kurzhanteln an den Beinen entlangführen, Dehnung der hinteren Oberschenkel sollte spürbar sein",
+    "mainBlocks.2.notes": "8 Wiederholungen pro Bein, hinterer Fuß erhöht, 3 Sekunden absenken",
+    "mainBlocks.3.notes": "8 Wiederholungen pro Bein, über die Ferse drücken und nicht mit dem hinteren Bein abstoßen",
+    "mainBlocks.4.notes": "12 Wiederholungen pro Bein, vollständig auf die Zehenspitzen heben, langsam in 3 Sekunden absenken",
+    "name": "Beinkraft für Läufer",
+    "warmupBlocks.0.notes": "Gesäßaktivierung, voller Bewegungsumfang ohne Band",
+    "warmupBlocks.1.notes": "Sprunggelenksmobilität an der Wand, das Knie über die Zehen schieben"
+  },
+  "STR-006": {
+    "$src": "03a31937",
+    "coachingTips": [
+      "Ideal als ergänzende Einheit nach einem lockeren Lauf",
+      "Einbeinige Übungen verbessern Gleichgewicht und Gelenkstabilität für Laufende",
+      "Den Schwierigkeitsgrad durch ein langsameres Tempo statt durch mehr Gewicht steigern",
+      "Kann barfuß ausgeführt werden, um die Propriozeption der Füße zu stärken"
+    ],
+    "commonMistakes": [
+      "Bewegungen zu schnell ausführen und die exzentrische Kontrolle vernachlässigen",
+      "Bei Ausfallschritten und einbeinigen Kniebeugen das Knie nach innen fallen lassen",
+      "Vergessen, beide Seiten gleichmäßig zu trainieren"
+    ],
+    "cooldownBlocks.0.notes": "Hüftbeuger dehnen, 30 Sekunden pro Seite",
+    "cooldownBlocks.1.notes": "Piriformis-Dehnung, 30 Sekunden pro Seite",
+    "description": "Krafteinheit für die Beine ohne benötigte Ausrüstung. Ideal auf Reisen, als Ergänzung zum Laufen oder für Einsteiger. Schwerpunkt sind einbeinige Bewegungen für Propriozeption und Gleichgewicht.",
+    "mainBlocks.0.notes": "Mit dem eigenen Körpergewicht, kontrolliert absenken, Oberschenkel parallel. Tempo 2-0-1-0",
+    "mainBlocks.1.notes": "12 Wiederholungen pro Bein, gehende Ausfallschritte oder abwechselnd auf der Stelle",
+    "mainBlocks.2.notes": "12 Wiederholungen pro Bein, oben das Gesäß anspannen, gegenüberliegenden Fuß vom Boden heben",
+    "mainBlocks.3.notes": "15 Wiederholungen pro Bein, maximal anheben und 3 Sekunden langsam absenken",
+    "name": "Beintraining mit dem eigenen Körpergewicht",
+    "warmupBlocks.0.notes": "Gesäßaktivierung in Seitenlage",
+    "warmupBlocks.1.notes": "Ausfallschritt nach vorn mit Rumpfdrehung zum vorderen Knie, um die Hüfte zu öffnen"
+  },
+  "STR-007": {
+    "$src": "dead9d26",
+    "coachingTips": [
+      "Die Reihenfolge ist bewusst gewählt: Maximalkraft vor Explosivkraft fördert die postaktivatorische Potenzierung (PAP)",
+      "Zwischen schweren Kniebeugensätzen vollständig erholen: mindestens 2 Minuten 30 Sekunden",
+      "Plyometrische Bewegungen ausgeruht ausführen, niemals in ermüdetem Zustand",
+      "Diese Einheit ist Läufern mit mindestens 6 Monaten regelmäßigem Krafttraining vorbehalten"
+    ],
+    "commonMistakes": [
+      "Sprünge in ermüdetem Zustand ausführen: Gefahr einer Sehnenverletzung",
+      "Pausen verkürzen, um schneller fertig zu werden: Kraftentfaltung braucht vollständige Erholung",
+      "Diese Einheit ohne vorherige Krafttrainingserfahrung versuchen"
+    ],
+    "cooldownBlocks.0.notes": "Oberschenkelrückseiten mit der Faszienrolle bearbeiten und auf empfindliche Stellen achten",
+    "cooldownBlocks.1.notes": "Quadrizeps mit der Faszienrolle bearbeiten",
+    "description": "Einheit mit schweren Gewichten und explosiven Bewegungen zur Entwicklung laufspezifischer Muskelkraft. Verbessert die Kraftentwicklungsrate (RFD) und die Reaktivität am Boden.",
+    "mainBlocks.0.notes": "Schweres Gewicht, explosive Aufwärtsbewegung. So schnell wie möglich kontrolliert aufrichten",
+    "mainBlocks.1.notes": "Volle Kniebeuge mit anschließendem maximalem Sprung, weich landen und Knie beugen",
+    "mainBlocks.2.notes": "6 Wiederholungen pro Bein, explosiver Step-up, Kastenhöhe 40-50 cm",
+    "mainBlocks.3.notes": "8 Sprungläufe über 20-30 Meter, auf Schrittweite und Flugzeit achten",
+    "name": "Krafteinheit für die Beine",
+    "warmupBlocks.0.notes": "Gesäßmuskulatur schrittweise aktivieren",
+    "warmupBlocks.1.notes": "Kniebeugen mit dem eigenen Körpergewicht zum Aufwärmen der Gelenke"
+  }
+}

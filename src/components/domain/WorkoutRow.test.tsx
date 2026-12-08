@@ -67,13 +67,12 @@ function render(workout: AnyWorkoutTemplate, favorite: boolean): string {
   );
 }
 
-const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'");
 const attr = (html: string, name: string) => html.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
 
 /** Le texte de l'élément qui porte cet id (un span sans span imbriqué). */
 function textOfId(html: string, id: string): string {
-  const match = html.match(new RegExp(`<span[^>]*id="${id}"[^>]*>([\\s\\S]*?)</span>`));
-  return match ? text(match[1]) : "";
+  const match = html.match(new RegExp(`<span[^>]*id="${id}"[^>]*>([^<]*)</span>`));
+  return match?.[1] ?? "";
 }
 
 /** La ligne des faits, jusqu'à la fin du lien. */
@@ -119,12 +118,10 @@ describe("WorkoutRow", () => {
     const html = render(hills, false);
     const facts = factsOf(html);
     expect(facts).toMatch(/class="zn-zone-badge"[^>]*>Z6</);
-    const words = text(facts);
-    expect(words).toContain("25\u00a0min");
-    expect(words).toContain("Avancé");
-    expect(words).toContain("120\u00a0m");
-    expect(words).toContain("Piste");
-    expect(words.trim().endsWith("·")).toBe(false);
+    expect(facts).toContain("25\u00a0min</span>");
+    expect(facts).toContain("Avancé</span>");
+    expect(facts).toContain("120\u00a0m</span>");
+    expect(facts).toMatch(/>Piste<\/span><\/span>$/);
     // Le profil est décoratif : le lien se nomme déjà.
     expect(html).toMatch(/aria-hidden="true" class="zn-zonebar/);
   });
@@ -134,6 +131,6 @@ describe("WorkoutRow", () => {
     expect(html).not.toContain("zn-zonebar");
     expect(html).not.toContain("zn-zone-badge");
     expect(html).toMatch(/class="zn-wrow__kind">[^<]+ · [^<]+</);
-    expect(text(factsOf(html))).toContain("25\u00a0min");
+    expect(factsOf(html)).toContain("25\u00a0min</span>");
   });
 });

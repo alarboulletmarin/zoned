@@ -1,0 +1,37 @@
+/* ══ The ready message for an AI assistant ═════════════════════════════════
+   /plan/new, an empty /plans and the top of /agents. The message is selectable
+   text on the sunken paper: it stays copiable by hand if the clipboard refuses.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.zn-aiprompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--page-max-narrow);
+  padding: var(--sp-8);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+  background: var(--surface-card);
+  text-align: start;
+}
+.zn-aiprompt__title { margin: 0; font: var(--type-h3); color: var(--text-body); }
+.zn-aiprompt__lead { margin: 0; font: var(--type-body-sm); color: var(--text-muted); }
+.zn-aiprompt__message {
+  margin: 0;
+  padding: var(--sp-6) var(--sp-7);
+  border-radius: var(--r-lg);
+  background: var(--paper-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.6;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.zn-aiprompt__actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+/* Two classes: .zn-btn neither shrinks nor wraps, and its sheet comes later. */
+.zn-aiprompt__actions > .zn-btn { flex: 1 1 min(14rem, 100%); white-space: normal; text-align: center; }
+.zn-aiprompt__note { margin: 0; font: var(--type-caption); color: var(--text-muted); }
+.zn-plans__assistant { padding-block-start: var(--sp-8); }

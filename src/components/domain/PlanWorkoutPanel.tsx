@@ -1,95 +1,52 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Search, Clock, Loader2, Heart, Dumbbell, Plus } from "@/components/icons";
+import { X, Search, Loader2, ChevronLeft } from "@/components/icons";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { loadAllWorkouts, loadDisciplineWorkouts } from "@/data/workouts";
 import { loadAllStrengthSessions } from "@/data/strength";
 import { getCustomWorkouts, isCustomWorkoutId } from "@/lib/customWorkoutStorage";
 import { useFavorites } from "@/hooks";
-import { IntensityBadge } from "@/components/domain/IntensityBadge";
-import { useScrollLock } from "@/components/ui/native-dialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useSheetDrag } from "@/hooks/useSheetDrag";
-import type { AnyWorkoutTemplate, WorkoutTemplate, WorkoutCategory, SessionType } from "@/types";
+import { isStrengthWorkout, type AnyWorkoutTemplate, type WorkoutTemplate } from "@/types";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
-import { usePickLang } from "@/lib/i18n-utils";
-import { sessionColor } from "@/lib/sessionColors";
-import { PANEL_ACTIVITY_KINDS, activityWorkoutId } from "@/lib/activitySession";
+import { getDateLocale, usePickLang } from "@/lib/i18n-utils";
+import { PANEL_ACTIVITY_KINDS, activityWorkoutId, type ActivityKind } from "@/lib/activitySession";
 import { loadCommutePattern } from "@/lib/athleteProfile";
+import {
+  PICKER_FAMILIES,
+  matchesSearch,
+  measureWorkout,
+  pickerFamilies,
+  type PickerFamily,
+} from "@/lib/libraryFilters";
+import { suggestForDay, type DayContext } from "@/lib/daySuggestions";
+import { placedDurationFor } from "@/lib/sessionPrecision";
+import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
+import { normalizeSearch } from "@/lib/search-utils";
 
-// ── Category to sessionType mapping for the zone dots ─────────────
-
-const CATEGORY_SESSION_TYPE: Record<string, SessionType> = {
-  recovery: "recovery",
-  endurance: "endurance",
-  tempo: "tempo",
-  threshold: "threshold",
-  vma_intervals: "vo2max",
-  long_run: "long_run",
-  hills: "hills",
-  fartlek: "fartlek",
-  race_pace: "race_specific",
-  mixed: "endurance",
-  assessment: "endurance",
-};
-
-/** The fine-grained name printed under a session (Seuil, VMA, Côtes…). */
-const CATEGORY_LABEL_KEY: Record<string, string> = {
-  endurance: "endurance",
-  long_run: "long_run",
-  tempo: "tempo",
-  threshold: "threshold",
-  vma_intervals: "vo2max",
-  fartlek: "fartlek",
-  hills: "hills",
-  race_pace: "race_pace",
-  recovery: "recovery",
-  mixed: "mixed",
-  assessment: "mixed",
-};
-
-// ── The groups: every catalog, one chip each ──────────────────────
+// ── Views ─────────────────────────────────────────────────────────
 
 /**
- * Coarser than the categories, on purpose: someone building a week thinks
- * "a footing, a quality session, the long one", not "threshold or tempo".
- * The fine name stays printed on each item. Cycling and swimming get their
- * own chips because their catalogs could not be reached from here at all,
- * and "mine" is the door back to what the builder produced.
+ * Two levels, the families of the library (`PICKER_FAMILIES`): the home
+ * (suggestions for the day, the families, favourites, mine, create), then one
+ * family's sessions. Typing in the search skips the home and lists results.
  */
-type Group =
-  | "all"
-  | "easy"
-  | "quality"
-  | "long"
-  | "strength"
-  | "cycling"
-  | "swimming"
-  | "activities"
-  | "mine";
+type View = "home" | PickerFamily | "favorites" | "mine";
 
-const GROUPS: Group[] = [
-  "all",
-  "easy",
-  "quality",
-  "long",
-  "strength",
-  "cycling",
-  "swimming",
-  "activities",
-  "mine",
-];
+/** What Renfo et autres holds: the catalogues that are not running categories. */
+type Other = "strength" | "cycling" | "swimming" | "activities";
+const OTHERS: Other[] = ["strength", "cycling", "swimming", "activities"];
 
-const GROUP_CATEGORIES: Partial<Record<Group, WorkoutCategory[]>> = {
-  easy: ["recovery", "endurance", "mixed", "assessment"],
-  quality: ["tempo", "threshold", "vma_intervals", "fartlek", "hills", "race_pace"],
-  long: ["long_run"],
-};
+const SHORT_MAX_MIN = 45;
 
 const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 
 // ── Props ─────────────────────────────────────────────────────────
+
+/** The week the day sits in: what Pour ce jour reads, and the subtitle. */
+export interface AddSessionContext extends DayContext {
+  date?: Date;
+}
 
 interface PlanWorkoutPanelProps {
   isOpen: boolean;
@@ -109,6 +66,8 @@ interface PlanWorkoutPanelProps {
   onDayChange?: (day: number) => void;
   /** The door to the builder: a session made to the minute, placed on `day`. */
   onCreateWorkout?: () => void;
+  /** Without it, no suggestions: they are read on the week. */
+  context?: AddSessionContext;
 }
 
 // ── Component ─────────────────────────────────────────────────────
@@ -122,9 +81,9 @@ export function PlanWorkoutPanel({
   day,
   onDayChange,
   onCreateWorkout,
+  context,
 }: PlanWorkoutPanelProps) {
   const { t } = useTranslation("plan");
-  const { t: tStrength } = useTranslation("strength");
   const { t: tLibrary } = useTranslation("library");
   const pick = usePickLang();
   const [allWorkouts, setAllWorkouts] = useState<WorkoutTemplate[]>([]);
@@ -133,35 +92,25 @@ export function PlanWorkoutPanel({
   const [strengthSessions, setStrengthSessions] = useState<StrengthWorkoutTemplate[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [group, setGroup] = useState<Group>("all");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [view, setView] = useState<View>("home");
+  const [other, setOther] = useState<Other>("strength");
+  const [shortOnly, setShortOnly] = useState(false);
+  const [trackOnly, setTrackOnly] = useState(false);
   const { favorites } = useFavorites();
 
   // Le vélotaf du profil, lu à l'ouverture : c'est une habitude déclarée, et
   // la ligne sous l'entrée dit avec quelle durée elle se posera.
   const commutePattern = useMemo(() => (isOpen ? loadCommutePattern() : null), [isOpen]);
 
-  // Le calendrier derrière ne bouge plus sous le doigt. Compteur partagé avec
-  // les autres panneaux, donc un dialogue ouvert par-dessus ne le rend pas trop tôt.
-  //
-  // La requête média n'est pas un raffinement : les deux modes sont montés en
-  // même temps et c'est le CSS qui cache la sheet au-dessus de 900px
-  // (plan-calendar.css, le seuil où le rail se replie). Sans elle, ouvrir le
-  // panneau latéral sur desktop figeait le défilement de la page entière au
-  // nom d'une sheet que personne ne voyait. Le même seuil que le CSS, pas
-  // 767 : entre 768 et 900 la sheet était à l'écran et la page défilait
-  // dessous.
-  const sheetIsOnScreen = useMediaQuery("(max-width: 900px)");
-  useScrollLock(isOpen && !side && !inline && sheetIsOnScreen);
-
-  // Le glisser-pour-fermer est le même que celui des sheets de la primitive :
-  // hooks/useSheetDrag.ts. La prise est marquée data-sheet-handle ci-dessous.
-  const sheetDrag = useSheetDrag(!side && !inline, onClose);
-
   // Every catalog loads when the panel opens: running (with the sessions the
-  // builder made), strength, cycling and swimming.
+  // builder made), strength, cycling and swimming. Each opening starts from
+  // the home, with nothing typed.
   useEffect(() => {
     if (!isOpen) return;
+    setView("home");
+    setSearch("");
+    setShortOnly(false);
+    setTrackOnly(false);
     setIsLoading(true);
     Promise.all([
       loadAllWorkouts(),
@@ -177,49 +126,68 @@ export function PlanWorkoutPanel({
     });
   }, [isOpen]);
 
-  const matchesSearch = useCallback(
-    (w: { name: string; nameEn?: string; description?: string; descriptionEn?: string }) => {
-      if (!search) return true;
-      const q = search.toLowerCase();
-      const name = pick(w as WorkoutTemplate, "name");
-      const desc = pick(w as WorkoutTemplate, "description");
-      return name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
-    },
-    [search, pick],
-  );
+  const families = useMemo(() => pickerFamilies(allWorkouts), [allWorkouts]);
 
-  // The pool a group draws from, then search and favourites on top.
-  const filteredWorkouts = useMemo(() => {
-    let pool: WorkoutTemplate[];
-    if (group === "cycling") pool = cyclingWorkouts;
-    else if (group === "swimming") pool = swimmingWorkouts;
-    else if (group === "mine") pool = allWorkouts.filter((w) => isCustomWorkoutId(w.id));
-    else pool = allWorkouts;
-    const categories = GROUP_CATEGORIES[group];
-    return pool
-      .filter((w) => !categories || categories.includes(w.category))
-      .filter((w) => !favoritesOnly || favorites.includes(w.id))
-      .filter(matchesSearch)
-      .slice(0, 30);
-  }, [allWorkouts, cyclingWorkouts, swimmingWorkouts, group, favoritesOnly, favorites, matchesSearch]);
+  const suggestions = useMemo(() => {
+    if (!context || day == null || isLoading) return [];
+    return suggestForDay({
+      ...context,
+      day,
+      workouts: allWorkouts.filter((w) => !isCustomWorkoutId(w.id)),
+      strength: strengthSessions,
+    });
+  }, [context, day, isLoading, allWorkouts, strengthSessions]);
 
-  const filteredStrength = useMemo(() => {
-    if (group !== "strength") return [];
-    return strengthSessions
-      .filter((s) => !favoritesOnly || favorites.includes(s.id))
-      .filter(matchesSearch)
-      .slice(0, 20);
-  }, [strengthSessions, group, favoritesOnly, favorites, matchesSearch]);
+  const openView = (next: View) => {
+    setView(next);
+    setShortOnly(false);
+    setTrackOnly(false);
+  };
 
-  // ── Desktop drag handlers ────────────────────────────────────
+  // What the current view draws from, before search and the two filters.
+  const pool = useMemo((): AnyWorkoutTemplate[] => {
+    const everything = [...allWorkouts, ...cyclingWorkouts, ...swimmingWorkouts, ...strengthSessions];
+    if (view === "home") return everything;
+    if (view === "favorites") return everything.filter((w) => favorites.includes(w.id));
+    if (view === "mine") return allWorkouts.filter((w) => isCustomWorkoutId(w.id));
+    if (view === "other") {
+      if (other === "strength") return strengthSessions;
+      if (other === "cycling") return cyclingWorkouts;
+      if (other === "swimming") return swimmingWorkouts;
+      return [];
+    }
+    const categories = PICKER_FAMILIES.find((f) => f.id === view)?.categories ?? [];
+    return allWorkouts.filter((w) => categories.includes(w.category));
+  }, [view, other, allWorkouts, cyclingWorkouts, swimmingWorkouts, strengthSessions, favorites]);
 
-  const handleDragStart = useCallback(
-    (e: React.DragEvent, workout: WorkoutTemplate) => {
-      e.dataTransfer.effectAllowed = "copyMove";
-      e.dataTransfer.setData("workout-id", workout.id);
-    },
-    [],
-  );
+  // Spaces alone are no search; accents and case do not count, as in the library.
+  const query = normalizeSearch(search.trim());
+  const searched = useMemo(() => pool.filter((w) => matchesSearch(w, query)), [pool, query]);
+  const hasTrack = useMemo(() => searched.some((w) => measureWorkout(w).needsTrack), [searched]);
+  const hasShort = useMemo(() => searched.some((w) => placedDurationFor(w) <= SHORT_MAX_MIN), [searched]);
+
+  // By the duration a session will be placed with, the one each row shows;
+  // inside a family, first in the order of its categories, so the VMA comes
+  // before the tests in Fractionné.
+  const listed = useMemo(() => {
+    const byDuration = searched
+      .filter(
+        (w) =>
+          (!shortOnly || placedDurationFor(w) <= SHORT_MAX_MIN) &&
+          (!trackOnly || measureWorkout(w).needsTrack),
+      )
+      .sort((a, b) => placedDurationFor(a) - placedDurationFor(b) || a.id.localeCompare(b.id));
+    const order = PICKER_FAMILIES.find((f) => f.id === view)?.categories;
+    if (!order?.length) return byDuration;
+    const rank = (w: AnyWorkoutTemplate) => (isStrengthWorkout(w) ? 0 : order.indexOf(w.category));
+    return byDuration.sort((a, b) => rank(a) - rank(b));
+  }, [searched, shortOnly, trackOnly, view]);
+
+  const activityLabel = (kind: ActivityKind) => t(`crossTraining.${kind}`);
+  const showActivities = (view === "other" && other === "activities") || (view === "home" && !!query);
+  const activities = showActivities
+    ? PANEL_ACTIVITY_KINDS.filter((kind) => !query || normalizeSearch(activityLabel(kind)).includes(query))
+    : [];
 
   const select = (workoutId: string, workout?: AnyWorkoutTemplate) => {
     onSelectWorkout?.(workoutId, workout);
@@ -231,30 +199,239 @@ export function PlanWorkoutPanel({
   // personne n'a posée. Même geste que `WeekSessionSheet`.
   const bodyRef = useRef<HTMLDivElement>(null);
 
+  const subtitle = useMemo(() => {
+    const date = context?.date
+      ? context.date.toLocaleDateString(getDateLocale(), { weekday: "long", day: "numeric", month: "short" })
+      : day != null
+        ? tLibrary(`weekly.days.${day}`)
+        : "";
+    const parts = [
+      date && date.charAt(0).toUpperCase() + date.slice(1),
+      context?.weekNumber ? t("workoutPanel.weekPart", { n: context.weekNumber }) : "",
+      context?.phase ? t("workoutPanel.phasePart", { phase: t(`shared.phase.${context.phase}`) }) : "",
+    ];
+    return parts.filter(Boolean).join(", ");
+  }, [context, day, t, tLibrary]);
+
+  // The duration the session is placed with, not the template's: a loose
+  // session lands on the middle of its range (`placedDurationFor`).
+  const durationOf = useCallback((w: AnyWorkoutTemplate) => formatDurationMinutes(placedDurationFor(w)), []);
+
   // ── Don't render if closed ───────────────────────────────────
   if (!isOpen && !side) return null;
 
-  const dayName = day != null ? tLibrary(`weekly.days.${day}`) : "";
+  const Item = inline ? "div" : "button";
+  const row = (
+    id: string,
+    name: string,
+    options: { workout?: AnyWorkoutTemplate; reason?: string; sub?: string; duration?: string },
+  ) => (
+    <Item
+      type={inline ? undefined : "button"}
+      key={id}
+      data-workout-id={id}
+      draggable={!!inline}
+      onDragStart={
+        inline
+          ? (e: React.DragEvent) => {
+              e.dataTransfer.effectAllowed = "copyMove";
+              e.dataTransfer.setData("workout-id", id);
+            }
+          : undefined
+      }
+      onClick={() => select(id, options.workout)}
+      // Inline the row stays a div (a draggable button drags badly in Firefox),
+      // but when a click places it, the keyboard must reach it too.
+      {...(inline && onSelectWorkout
+        ? {
+            role: "button",
+            tabIndex: 0,
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              e.preventDefault();
+              select(id, options.workout);
+            },
+          }
+        : {})}
+      className="zn-planpanel__item"
+      data-draggable={inline ? "true" : undefined}
+    >
+      <span className="zn-planpanel__item-main">
+        <span className="zn-planpanel__item-head">
+          <span className="zn-planpanel__item-name">{name}</span>
+          {options.duration && <span className="zn-planpanel__item-dur">{options.duration}</span>}
+        </span>
+        {options.reason && <span className="zn-planpanel__item-reason">{options.reason}</span>}
+        {options.sub && <span className="zn-planpanel__item-sub">{options.sub}</span>}
+        {options.workout && <RowFacts workout={options.workout} />}
+      </span>
+      {inline && <Grab />}
+    </Item>
+  );
 
-  const Item = side ? "button" : "div";
+  const atHome = view === "home" && !query;
+  const title =
+    view === "home"
+      ? t("workoutPanel.title")
+      : view === "favorites" || view === "mine"
+        ? t(`workoutPanel.${view}`)
+        : t(`workoutPanel.families.${view}.name`);
+
+  const emptyMessage =
+    view === "mine" && !query
+      ? t("workoutPanel.noMine")
+      : view === "favorites" && !query
+        ? t("workoutPanel.noFavorites")
+        : t("workoutPanel.noMatching");
+
+  const home = (
+    <>
+      {suggestions.length > 0 && (
+        <section className="zn-planpanel__section">
+          <h3 className="zn-planpanel__kicker">{t("workoutPanel.forThisDay")}</h3>
+          {suggestions.map((s) =>
+            row(s.workout.id, pick(s.workout, "name"), {
+              workout: s.workout,
+              reason: t(`workoutPanel.reasons.${s.reason}`),
+              duration: durationOf(s.workout),
+            }),
+          )}
+        </section>
+      )}
+
+      <section className="zn-planpanel__section">
+        <h3 className="zn-planpanel__kicker">{t("workoutPanel.byFamily")}</h3>
+        <div className="zn-planpanel__tiles">
+          {families.map((family) => (
+            <button key={family} type="button" className="zn-planpanel__tile" onClick={() => openView(family)}>
+              <span className="zn-planpanel__tile-name">{t(`workoutPanel.families.${family}.name`)}</span>
+              <span className="zn-planpanel__tile-hint">{t(`workoutPanel.families.${family}.hint`)}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div className="zn-planpanel__doors">
+        <button type="button" className="zn-planpanel__chip" onClick={() => openView("favorites")}>
+          {t("workoutPanel.favorites")}
+        </button>
+        <button type="button" className="zn-planpanel__chip" onClick={() => openView("mine")}>
+          {t("workoutPanel.mine")}
+        </button>
+        {onCreateWorkout && (
+          <button type="button" className="zn-planpanel__chip" onClick={onCreateWorkout}>
+            {t("workoutPanel.create")}
+          </button>
+        )}
+      </div>
+    </>
+  );
+
+  // The few filters that matter inside a family; the sports inside Renfo et autres.
+  const filters =
+    view === "other" ? (
+      <div className="zn-planpanel__chips" role="group" aria-label={title}>
+        {OTHERS.map((o) => (
+          <button
+            key={o}
+            type="button"
+            className="zn-planpanel__chip"
+            aria-pressed={o === other}
+            onClick={() => setOther(o)}
+          >
+            {t(`workoutPanel.groups.${o}`)}
+          </button>
+        ))}
+      </div>
+    ) : view !== "home" && view !== "favorites" && view !== "mine" ? (
+      <div className="zn-planpanel__chips" role="group" aria-label={title}>
+        <button
+          type="button"
+          className="zn-planpanel__chip"
+          aria-pressed={!shortOnly && !trackOnly}
+          onClick={() => {
+            setShortOnly(false);
+            setTrackOnly(false);
+          }}
+        >
+          {t("workoutPanel.all", { count: searched.length })}
+        </button>
+        {(hasShort || shortOnly) && (
+          <button
+            type="button"
+            className="zn-planpanel__chip"
+            aria-pressed={shortOnly}
+            onClick={() => setShortOnly((v) => !v)}
+          >
+            {t("workoutPanel.short", { minutes: SHORT_MAX_MIN })}
+          </button>
+        )}
+        {(hasTrack || trackOnly) && (
+          <button
+            type="button"
+            className="zn-planpanel__chip"
+            aria-pressed={trackOnly}
+            onClick={() => setTrackOnly((v) => !v)}
+          >
+            {t("workoutPanel.track")}
+          </button>
+        )}
+      </div>
+    ) : null;
+
+  const results = (
+    <>
+      {listed.map((w) => row(w.id, pick(w, "name"), { workout: w, duration: durationOf(w) }))}
+      {activities.map((kind) =>
+        row(activityWorkoutId(kind), activityLabel(kind), {
+          sub:
+            kind === "commute" && commutePattern
+              ? t("workoutPanel.commuteProfile", { minutes: commutePattern.durationMin })
+              : undefined,
+        }),
+      )}
+      {listed.length === 0 && activities.length === 0 && (
+        <div className="zn-planpanel__state">
+          <p className="zn-body zn-body--sm zn-muted">{emptyMessage}</p>
+          {view === "favorites" && !query && (
+            <p className="zn-caption zn-faint">{t("workoutPanel.favoritesHint")}</p>
+          )}
+        </div>
+      )}
+    </>
+  );
+
   const panelContent = (
     <div className="zn-planpanel__body" ref={bodyRef} tabIndex={side ? -1 : undefined}>
       {/* Header, the sheet's drag handle on a phone. */}
       <div className="zn-planpanel__bar" data-sheet-handle={!inline || undefined}>
-        {side ? (
-          <SheetTitle className="zn-planpanel__title">{t("workoutPanel.title")}</SheetTitle>
-        ) : (
-          <>
-            <h3 className="zn-planpanel__title">{t("workoutPanel.title")}</h3>
-            <button
-              type="button"
-              onClick={onClose}
-              className="zn-planpanel__close"
-              aria-label={t("workoutPanel.close")}
-            >
-              <X />
-            </button>
-          </>
+        {view !== "home" && (
+          <button
+            type="button"
+            className="zn-planpanel__back"
+            onClick={() => openView("home")}
+            aria-label={t("workoutPanel.back")}
+          >
+            <ChevronLeft />
+          </button>
+        )}
+        <div className="zn-planpanel__heading">
+          {side ? (
+            <SheetTitle className="zn-planpanel__title">{title}</SheetTitle>
+          ) : (
+            <h2 className="zn-planpanel__title">{title}</h2>
+          )}
+          {subtitle && <p className="zn-planpanel__sub">{subtitle}</p>}
+        </div>
+        {!side && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="zn-planpanel__close"
+            aria-label={t("workoutPanel.close")}
+          >
+            <X />
+          </button>
         )}
       </div>
 
@@ -286,7 +463,6 @@ export function PlanWorkoutPanel({
         </div>
       )}
 
-      {/* Search */}
       <div className="zn-planpanel__search">
         <Search />
         <input
@@ -294,200 +470,23 @@ export function PlanWorkoutPanel({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("workoutPanel.searchPlaceholder")}
+          aria-label={t("workoutPanel.searchPlaceholder")}
           className="zn-planpanel__input"
         />
       </div>
 
-      {/* The catalogs, one chip each, and the favourites toggle. */}
-      <div className="zn-planpanel__filters">
-        <div className="zn-planpanel__chips" role="group" aria-label={t("workoutPanel.groupLabel")}>
-          {GROUPS.map((g) => (
-            <button
-              key={g}
-              type="button"
-              className="zn-planpanel__chip"
-              aria-pressed={g === group}
-              onClick={() => setGroup(g)}
-            >
-              {t(`workoutPanel.groups.${g}`)}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setFavoritesOnly(v => !v)}
-          className="zn-planpanel__toggle"
-          aria-pressed={favoritesOnly}
-          title={t("workoutPanel.favoritesOnly")}
-        >
-          <Heart filled={favoritesOnly} />
-        </button>
-      </div>
-
-      {/* Results list */}
       <div className="zn-planpanel__list">
-        {/* The door to the builder, first: a session made to the minute lands
-            on the chosen day. The accent as a stroke, never a second fill. */}
-        {onCreateWorkout && (
-          <button type="button" className="zn-planpanel__create" onClick={onCreateWorkout}>
-            <span className="zn-planpanel__create-plus"><Plus /></span>
-            <span className="zn-planpanel__item-main">
-              <span className="zn-planpanel__item-name">{t("workoutPanel.create")}</span>
-              {day != null && (
-                <span className="zn-planpanel__item-sub">
-                  {t("workoutPanel.createHint", { day: dayName })}
-                </span>
-              )}
-            </span>
-          </button>
-        )}
-
-        {group === "strength" ? (
-          isLoading ? (
-            <div className="zn-planpanel__state">
-              <Loader2 className="zn-planpanel__loader" />
-            </div>
-          ) : filteredStrength.length === 0 ? (
-            <div className="zn-planpanel__state">
-              <p className="zn-body zn-body--sm zn-muted">
-                {favoritesOnly
-                  ? t("workoutPanel.noFavoriteStrength")
-                  : t("workoutPanel.noMatchingStrength")}
-              </p>
-            </div>
-          ) : (
-            filteredStrength.map((session) => {
-              const name = pick(session, "name");
-              const muscles = session.primaryMuscleGroups
-                .slice(0, 3)
-                .map(m => tStrength(`muscles.${m}`))
-                .join(", ");
-
-              return (
-                <Item type={side ? "button" : undefined}
-                  key={session.id}
-                  data-workout-id={session.id}
-                  draggable={!!inline}
-                  onDragStart={inline ? (e) => {
-                    e.dataTransfer.effectAllowed = "copyMove";
-                    e.dataTransfer.setData("workout-id", session.id);
-                  } : undefined}
-                  onClick={() => select(session.id, session)}
-                  className="zn-planpanel__item"
-                  data-draggable={inline ? "true" : undefined}
-                >
-                  <span className="zn-planpanel__item-main">
-                    <span className="zn-planpanel__item-name">{name}</span>
-                    <span className="zn-planpanel__item-meta">
-                      <Dumbbell />
-                      <Clock />
-                      {formatDurationMinutes(session.typicalDuration.min)}
-                    </span>
-                    <span className="zn-row" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
-                      <IntensityBadge intensity={session.intensity} size="sm" />
-                      <span className="zn-planpanel__item-sub">
-                        {tStrength(`categories.${session.category}`)}
-                      </span>
-                    </span>
-                    {muscles && (
-                      <span className="zn-planpanel__item-sub">{muscles}</span>
-                    )}
-                  </span>
-                  {inline && <Grab />}
-                </Item>
-              );
-            })
-          )
-        ) : group === "activities" ? (
-          <>
-            {PANEL_ACTIVITY_KINDS.map((kind) => {
-              const workoutId = activityWorkoutId(kind);
-              return (
-                <Item type={side ? "button" : undefined}
-                  key={kind}
-                  draggable={!!inline}
-                  onDragStart={inline ? (e) => {
-                    e.dataTransfer.effectAllowed = "copyMove";
-                    e.dataTransfer.setData("workout-id", workoutId);
-                  } : undefined}
-                  onClick={() => select(workoutId)}
-                  className="zn-planpanel__item"
-                  data-draggable={inline ? "true" : undefined}
-                >
-                  {/* No aerobic zone behind a cross-training slot: the mark stays
-                      hollow rather than borrowing a colour it has no claim to. */}
-                  <span className="zn-sess__dot" />
-                  <span className="zn-planpanel__item-main">
-                    <span className="zn-planpanel__item-name">
-                      {t(`crossTraining.${kind}`)}
-                    </span>
-                    {kind === "commute" && commutePattern && (
-                      <span className="zn-planpanel__item-sub">
-                        {t("workoutPanel.commuteProfile", { minutes: commutePattern.durationMin })}
-                      </span>
-                    )}
-                  </span>
-                </Item>
-              );
-            })}
-          </>
-        ) : isLoading ? (
+        {filters}
+        {isLoading ? (
           <div className="zn-planpanel__state">
             <Loader2 className="zn-planpanel__loader" />
           </div>
-        ) : filteredWorkouts.length === 0 ? (
-          <div className="zn-planpanel__state">
-            <p className="zn-body zn-body--sm zn-muted">
-              {group === "mine" && !favoritesOnly && !search
-                ? t("workoutPanel.noMine")
-                : favoritesOnly
-                  ? t("workoutPanel.noFavorites")
-                  : t("workoutPanel.noMatching")}
-            </p>
-            {favoritesOnly && (
-              <p className="zn-caption zn-faint">
-                {t("workoutPanel.favoritesHint")}
-              </p>
-            )}
-          </div>
+        ) : atHome ? (
+          home
         ) : (
-          filteredWorkouts.map((workout) => {
-            const sessionType = CATEGORY_SESSION_TYPE[workout.category] || "endurance";
-            const name = pick(workout, "name");
-            const labelKey = CATEGORY_LABEL_KEY[workout.category];
-
-            return (
-              <Item type={side ? "button" : undefined}
-                key={workout.id}
-                data-workout-id={workout.id}
-                draggable={!!inline}
-                onDragStart={inline ? (e) => handleDragStart(e, workout) : undefined}
-                onClick={onSelectWorkout ? () => select(workout.id, workout) : undefined}
-                className="zn-planpanel__item"
-                data-draggable={inline ? "true" : undefined}
-              >
-                {/* The zone ink, straight off lib/sessionColors.ts. */}
-                <span
-                  className="zn-sess__dot"
-                  style={{ "--zn-dot": sessionColor(sessionType) } as React.CSSProperties}
-                />
-                <span className="zn-planpanel__item-main">
-                  <span className="zn-planpanel__item-name">{name}</span>
-                  <span className="zn-planpanel__item-meta">
-                    <span className="zn-planpanel__item-cat">
-                      {labelKey ? t(`workoutFilter.${labelKey}`) : workout.category}
-                    </span>
-                    <Clock />
-                    {formatDurationMinutes(workout.typicalDuration.min)}-{formatDurationMinutes(workout.typicalDuration.max)}
-                  </span>
-                </span>
-                {inline && <Grab />}
-              </Item>
-            );
-          })
+          results
         )}
       </div>
-
     </div>
   );
 
@@ -501,33 +500,47 @@ export function PlanWorkoutPanel({
     );
   }
 
-  // Inline mode: render content directly (used in desktop flex layout)
-  if (inline) {
-    return (
-      <div className="zn-planpanel" data-mode="inline">
-        {panelContent}
-      </div>
-    );
-  }
+  // Without a side: the rail of the week editor, in its desktop layout.
+  return (
+    <div className="zn-planpanel" data-mode="inline">
+      {panelContent}
+    </div>
+  );
+}
 
+/** The first sentence of a description: what the session is, in a line or two. */
+function firstSentence(text: string): string {
+  const trimmed = text.trim();
+  const end = trimmed.search(/[.!?](\s|$)/);
+  return end === -1 ? trimmed : trimmed.slice(0, end + 1);
+}
+
+/**
+ * What a session is and how it runs, under its name: the first sentence of
+ * its description, then the library's condensed zone profile. Strength has no
+ * zone, and its category shows only without a description.
+ */
+function RowFacts({ workout }: { workout: AnyWorkoutTemplate }) {
+  const pick = usePickLang();
+  const { t: tStrength } = useTranslation("strength");
+  const strength = isStrengthWorkout(workout);
+  const blocks = useMemo(
+    () => (strength ? [] : toZoneBarBlocks(workout as WorkoutTemplate)),
+    [workout, strength],
+  );
+  const description = firstSentence(pick(workout, "description") ?? "");
   return (
     <>
-      {/* ── Mobile (<md): Bottom sheet ── */}
-      <>
-        {/* Backdrop */}
-        <div className="zn-planpanel__scrim" onClick={onClose} />
-        {/* Sheet */}
-        <div
-          {...sheetDrag}
-          className="zn-planpanel"
-          data-mode="sheet"
-          data-open={isOpen}
-        >
-          {/* Drag handle */}
-          <div data-sheet-handle className="zn-planpanel__grip" />
-          {panelContent}
-        </div>
-      </>
+      {description && <span className="zn-planpanel__item-desc">{description}</span>}
+      {strength ? (
+        // Its description already says what it works on; the category only
+        // stands in when there is none.
+        !description && <span className="zn-planpanel__item-kind">{tStrength(`categories.${workout.category}`)}</span>
+      ) : (
+        blocks.length > 0 && (
+          <ZoneBar condense decorative blocks={blocks} height={24} className="zn-planpanel__item-profile" />
+        )
+      )}
     </>
   );
 }

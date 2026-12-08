@@ -6,10 +6,9 @@ import { SEOHead } from "@/components/seo";
 import { Button } from "@/components/ui/button";
 import { StatBlock } from "@/components/domain/StatBlock";
 import { useAppStats } from "@/hooks/useAppStats";
+import { GITHUB_URL, KOFI_URL } from "@/components/layout/navigation";
 
-const GITHUB_URL = "https://github.com/alarboulletmarin/zoned";
 const STRAVA_URL = "https://www.strava.com/athletes/115001213";
-const KOFI_URL = "https://ko-fi.com/T6T01WC5ZC";
 
 export function AboutPage() {
   const { t } = useTranslation(["common", "content"]);

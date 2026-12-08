@@ -24,8 +24,7 @@
  * homepage canonical.
  *
  * Deliberately string-based: no Puppeteer, no React SSR, no headless Chrome.
- * It runs in milliseconds and therefore works inside a Vercel build, unlike
- * scripts/prerender.ts (local-only, see CLAUDE.md).
+ * It runs in milliseconds and works inside a Vercel build.
  */
 
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
@@ -33,6 +32,7 @@ import { dirname, join } from "path";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath, type SupportedLanguage } from "../src/i18n/languages";
 import { pickField } from "../src/lib/i18n-utils";
 import { readSiteStats } from "./site-stats";
+import { replaceDefaultSeo } from "./default-seo";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -704,39 +704,6 @@ function buildSeoBlock(route: RouteMeta, lang: SupportedLanguage = DEFAULT_LANGU
   return tags.map((tag) => `    ${tag}`).join("\n");
 }
 
-/**
- * Strip every `data-default-seo` tag from the shell and splice the route's own
- * block in at the position the first one occupied.
- */
-const TITLE_TAG = /<title\b[^>]*\bdata-default-seo\b[^>]*>[\s\S]*?<\/title>/;
-const SCRIPT_TAG = /<script\b[^>]*\bdata-default-seo\b[^>]*>[\s\S]*?<\/script>/;
-const VOID_TAG = /<(?:meta|link)\b[^>]*\bdata-default-seo\b[^>]*\/?>/;
-
-function applyRouteMeta(shell: string, route: RouteMeta): string {
-  let out = shell;
-  let anchor = -1;
-
-  for (const pattern of [TITLE_TAG, SCRIPT_TAG, VOID_TAG]) {
-    let match = out.match(pattern);
-    while (match?.index !== undefined) {
-      if (anchor === -1 || match.index < anchor) anchor = match.index;
-      out = out.slice(0, match.index) + out.slice(match.index + match[0].length);
-      match = out.match(pattern);
-    }
-  }
-
-  if (anchor === -1) {
-    throw new Error(
-      "No [data-default-seo] tags found in dist/index.html, did index.html lose its static SEO block?"
-    );
-  }
-
-  // Drop the blank line the removals left behind, then insert the new block.
-  const before = out.slice(0, anchor).replace(/[ \t]*$/, "");
-  const after = out.slice(anchor).replace(/^\s*\n/, "\n");
-  return `${before}${buildSeoBlock(route)}\n${after.replace(/^\n/, "")}`;
-}
-
 /** dist/library.html for /library, dist/index.html for /. */
 function outputPath(routePath: string): string {
   return routePath === "/"
@@ -824,7 +791,7 @@ async function main() {
   for (const route of routes) {
     const outPath = outputPath(route.path);
     mkdirSync(dirname(outPath), { recursive: true });
-    let html = applyRouteMeta(shell, route);
+    let html = replaceDefaultSeo(shell, buildSeoBlock(route));
     if (route.noscript) html = html.replace(/<body([^>]*)>/, `<body$1>\n    <noscript>${route.noscript}</noscript>`);
     writeFileSync(outPath, html, "utf-8");
   }

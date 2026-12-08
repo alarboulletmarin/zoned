@@ -1,16 +1,8 @@
 /**
  * Ce que tout script de capture doit faire avant d'appuyer sur le déclencheur.
  *
- * Trois scripts photographient l'app, les captures du README, celles du
- * manifeste PWA, les stills des films, et chacun portait sa propre copie de la
- * même préparation. Les copies avaient divergé : celle du manifeste semait la
- * langue sous `i18nextLng`, qui n'est pas la clé que l'app lit, et aucune ne
- * fermait les toasts, d'où le carton Filter to find planté en bas des
- * captures du store. La préparation vit ici, une fois.
- *
- * Le paquet `video/` reste volontairement isolé (son propre package.json, son
- * propre Remotion) et garde donc sa copie ; c'est le prix de l'isolation, pas
- * un oubli.
+ * Les scripts de capture du README et du manifeste PWA partagent cette
+ * préparation pour régler la langue et fermer les notifications de l'app.
  */
 
 import type { Page } from "puppeteer";

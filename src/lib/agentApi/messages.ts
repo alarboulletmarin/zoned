@@ -19,6 +19,28 @@ const DAYS = {
   it: ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
 };
 
+// The preview is read by the runner: labels, not the link's keys and values.
+// The report for the assistant keeps the keys, in `at <path>`.
+const DEFAULTED: Record<string, Partial<Record<IssueLang, string>>> = {
+  level: { fr: "Niveau non précisé", en: "Level not given", it: "Livello non indicato" },
+  longrun: { fr: "Jour de la sortie longue non précisé", en: "Long run day not given", it: "Giorno del lungo non indicato" },
+};
+
+const VALUES: Record<string, Partial<Record<IssueLang, string>>> = {
+  intermediate: { fr: "intermédiaire", en: "intermediate", it: "intermedio" },
+  sun: { fr: DAYS.fr[6], en: DAYS.en[6], it: DAYS.it[6] },
+};
+
+const DISTANCES: Record<string, Partial<Record<IssueLang, string>>> = {
+  "5K": { fr: "5 km", en: "5K", it: "5 km" },
+  "10K": { fr: "10 km", en: "10K", it: "10 km" },
+  semi: { fr: "semi-marathon", en: "half marathon", it: "mezza maratona" },
+  marathon: { fr: "marathon", en: "marathon", it: "maratona" },
+  trail_short: { fr: "trail court", en: "short trail", it: "trail corto" },
+  trail: { fr: "trail", en: "trail", it: "trail" },
+  ultra: { fr: "ultra", en: "ultra", it: "ultra" },
+};
+
 /**
  * "week 3, session 1: " when the issue sits inside a week. Read from the
  * params when the validator set them, from the path otherwise, so every
@@ -69,8 +91,10 @@ export function describeIssue(issue: ImportIssue, lang: IssueLang): string {
         return pickLocaleValue({ fr: `Le plan compte ${p.count} semaines, attendu entre ${p.min} et ${p.max}.`, en: `The plan has ${p.count} weeks, expected between ${p.min} and ${p.max}.`, it: `Il piano conta ${p.count} settimane, attese tra ${p.min} e ${p.max}.` }, lang);
       }
       return pickLocaleValue({ fr: `Entre ${p.from} et ${issue.path || "raceDate"} il y a ${p.count} semaines, le générateur en accepte entre ${p.min} et ${p.max}.`, en: `There are ${p.count} weeks between ${p.from} and ${issue.path || "raceDate"}, the generator accepts ${p.min} to ${p.max}.`, it: `Tra ${p.from} e ${issue.path || "raceDate"} ci sono ${p.count} settimane, il generatore ne accetta tra ${p.min} e ${p.max}.` }, lang);
-    case "weeks_below_recommended":
-      return pickLocaleValue({ fr: `${p.count} semaines avant la course, Zoned en recommande au moins ${p.min} pour un ${p.distance}. Le plan est construit, mais court : la progression est resserrée.`, en: `${p.count} weeks before the race, Zoned recommends at least ${p.min} for a ${p.distance}. The plan is built, but short: the progression is compressed.`, it: `${p.count} settimane prima della gara, Zoned ne consiglia almeno ${p.min} per una ${p.distance}. Il piano è costruito, ma corto: la progressione è compressa.` }, lang);
+    case "weeks_below_recommended": {
+      const distance = pickLocaleValue(DISTANCES[String(p.distance)], lang, String(p.distance));
+      return pickLocaleValue({ fr: `${p.count} semaines avant la course, Zoned en recommande au moins ${p.min} pour cette distance (${distance}). Le plan est construit, mais court : la progression est resserrée.`, en: `${p.count} weeks before the race, Zoned recommends at least ${p.min} for this distance (${distance}). The plan is built, but short: the progression is compressed.`, it: `${p.count} settimane prima della gara, Zoned ne consiglia almeno ${p.min} per questa distanza (${distance}). Il piano è costruito, ma corto: la progressione è compressa.` }, lang);
+    }
     case "text_too_long":
       return pickLocaleValue({ fr: `${at}${issue.path} fait ${p.length} caractères, maximum ${p.max}.`, en: `${at}${issue.path} is ${p.length} characters long, maximum ${p.max}.`, it: `${at}${issue.path} conta ${p.length} caratteri, massimo ${p.max}.` }, lang);
     case "unknown_workout": {
@@ -88,7 +112,7 @@ export function describeIssue(issue: ImportIssue, lang: IssueLang): string {
     case "empty_plan":
       return pickLocaleValue({ fr: "Aucune semaine ne contient de séance.", en: "No week contains a session.", it: "Nessuna settimana contiene una seduta." }, lang);
     case "start_moved_to_monday":
-      return pickLocaleValue({ fr: `startDate ${p.from} n'est pas un lundi, le plan commence le lundi ${p.to}.`, en: `startDate ${p.from} is not a Monday, the plan starts on Monday ${p.to}.`, it: `startDate ${p.from} non è un lunedì, il piano inizia lunedì ${p.to}.` }, lang);
+      return pickLocaleValue({ fr: `La date de début ${p.from} n'est pas un lundi, le plan commence le lundi ${p.to}.`, en: `The start date ${p.from} is not a Monday, the plan starts on Monday ${p.to}.`, it: `La data di inizio ${p.from} non è un lunedì, il piano inizia lunedì ${p.to}.` }, lang);
     case "empty_week":
       return pickLocaleValue({ fr: `${at}aucune séance, semaine de repos.`, en: `${at}no session, a rest week.`, it: `${at}nessuna seduta, settimana di riposo.` }, lang);
     case "invalid_format":
@@ -97,8 +121,11 @@ export function describeIssue(issue: ImportIssue, lang: IssueLang): string {
       return pickLocaleValue({ fr: `${issue.path} et ${p.other} sont donnés tous les deux. Gardez l'un des deux.`, en: `Both ${issue.path} and ${p.other} are given. Keep one of them.`, it: `${issue.path} e ${p.other} sono indicati entrambi. Tienine solo uno.` }, lang);
     case "time_needs_road_distance":
       return pickLocaleValue({ fr: `${issue.path} demande une distance sur route (5K, 10K, semi, marathon), pas ${p.distance}. Utilisez pace, ou rien.`, en: `${issue.path} needs a road distance (5K, 10K, semi, marathon), not ${p.distance}. Use pace instead, or nothing.`, it: `${issue.path} richiede una distanza su strada (5K, 10K, semi, marathon), non ${p.distance}. Usa pace, oppure niente.` }, lang);
-    case "default_applied":
-      return pickLocaleValue({ fr: `${issue.path} absent, valeur par défaut : ${p.value}.`, en: `${issue.path} not given, defaulting to ${p.value}.`, it: `${issue.path} assente, valore predefinito: ${p.value}.` }, lang);
+    case "default_applied": {
+      const label = pickLocaleValue(DEFAULTED[issue.path], lang, issue.path);
+      const value = pickLocaleValue(VALUES[String(p.value)], lang, String(p.value));
+      return pickLocaleValue({ fr: `${label}, valeur par défaut : ${value}.`, en: `${label}, defaulting to ${value}.`, it: `${label}, valore predefinito: ${value}.` }, lang);
+    }
   }
 }
 

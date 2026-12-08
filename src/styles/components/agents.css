@@ -9,6 +9,11 @@
   margin-inline: calc(var(--pad-screen-x) * -1);
 }
 
+.zn-agents__people {
+  display: flex;
+  justify-content: center;
+}
+
 .zn-agents__body {
   max-inline-size: var(--page-max-narrow);
   margin-inline: auto;

@@ -1,0 +1,98 @@
+{
+  "EX-PL-001": {
+    "$src": "2fddba3d",
+    "description": "Vertikaler Sprung auf eine Box. Entwickelt explosive Kraft im Unterkörper, indem Kraft und Geschwindigkeit verbunden werden. Verbessert die Rekrutierung schnell zuckender Muskelfasern und die Laufökonomie durch eine bessere Nutzung des Dehnungs-Verkürzungs-Zyklus (Beattie 2017).",
+    "formCues": [
+      "Mit schulterbreit auseinanderstehenden Füßen vor der Box stehen",
+      "Die Arme schwingen und die Hüfte beugen, um den Sprung vorzubereiten",
+      "Dich kraftvoll abdrücken und mit beiden Füßen nach oben springen",
+      "Sanft mit beiden Füßen flach auf der Box landen",
+      "Oben ganz aufrichten und dann kontrolliert hinuntersteigen"
+    ],
+    "name": "Boxsprung"
+  },
+  "EX-PL-002": {
+    "$src": "da04015c",
+    "description": "Senkrechte Sprünge, bei denen die Knie in der Luft zur Brust gezogen werden. Eine reaktive Kraftübung, die die Schnellkraft des Dehnungs-Verkürzungs-Zyklus verbessert. Entwickelt die Fähigkeit, schnell Kraft zu erzeugen, die sich direkt auf das Lauftempo übertragen lässt.",
+    "formCues": [
+      "Mit schulterbreit auseinanderstehenden Füßen hinstellen",
+      "So hoch wie möglich senkrecht springen",
+      "Am höchsten Punkt die Knie zur Brust ziehen",
+      "Sanft auf dem Vorfuß landen, Knie gebeugt",
+      "Sofort den nächsten Sprung anschließen, mit möglichst kurzer Bodenkontaktzeit"
+    ],
+    "name": "Sprünge mit angezogenen Knien"
+  },
+  "EX-PL-003": {
+    "$src": "7f9fb5b7",
+    "description": "Laufen mit bewusst übertriebenem Schritt und verlängerter Flugphase. Die laufspezifischste plyometrische Übung: Sie entwickelt horizontale Kraft, Arm-Bein-Koordination und die elastische Energiespeicherung in den Sehnen. Sie wird zur Vorbereitung sowohl von Sprintern als auch von Langstreckenläufern eingesetzt.",
+    "formCues": [
+      "Mit leichtem Joggen beginnen, um Schwung aufzubauen",
+      "Jeden Schritt übertreiben: kräftig mit dem hinteren Bein abdrücken",
+      "Das Knie hoch und weit nach vorn führen",
+      "Die Arme synchron und betont einsetzen",
+      "Auf Schrittweite und Höhe achten, nicht auf Geschwindigkeit"
+    ],
+    "name": "Sprunglauf"
+  },
+  "EX-PL-004": {
+    "$src": "e610a7ae",
+    "description": "Wiederholte Sprünge nach vorn auf einem Bein. Die einbeinige Übung entwickelt reaktive Kraft und Sprunggelenkstabilität für den Laufstand. Jeder Schritt ist ein kleiner einbeiniger Sprung, daher lässt sich die Übung direkt aufs Laufen übertragen.",
+    "formCues": [
+      "Auf einem Bein stehen, das Knie leicht gebeugt",
+      "Durch Abdruck über Sprunggelenk und Knie nach vorn springen",
+      "Sanft auf demselben Fuß landen, das Knie gebeugt",
+      "Die Sprünge rhythmisch aneinanderreihen",
+      "Den Rumpf aufrecht und die Hüften stabil halten"
+    ],
+    "name": "Einbeinige Sprünge"
+  },
+  "EX-PL-005": {
+    "$src": "ac8dc43a",
+    "description": "Von einer Box herunterspringen und sofort senkrecht hochspringen. Eine fortgeschrittene plyometrische Übung, die die Reaktivkraft des Dehnungs-Verkürzungs-Zyklus maximiert. Für Läuferinnen und Läufer mit solider Kraft- und Plyometriegrundlage. Verbessert die Laufökonomie deutlich (Beattie 2017).",
+    "formCues": [
+      "Auf einer Box stehen (30-50 cm), anfangs nicht zu hoch",
+      "Von der Box absteigen, nicht abspringen, und auf beiden Füßen landen",
+      "Beim Bodenkontakt sofort so hoch wie möglich springen",
+      "Bodenkontaktzeit minimieren, wie ein Ball zurückfedern",
+      "Nach dem letzten Sprung weich landen und mit den Beinen abfedern"
+    ],
+    "name": "Depth Jump"
+  },
+  "EX-PL-006": {
+    "$src": "dbd5d53e",
+    "description": "Laufende Sprungbewegung mit möglichst hohem Kniehub. Eine Koordinations- und Kraftübung, die die Abdruckphase des Laufschritts mit Fokus auf den Kniehub nachbildet. Hervorragendes plyometrisches Aufwärmen und Lauf-ABC.",
+    "formCues": [
+      "Mit normalen Skippings beginnen und die Sprunghöhe dann steigern",
+      "Kräftig mit dem Standbein abdrücken, um das andere Knie nach oben zu führen",
+      "Das Knie mindestens bis auf Hüfthöhe anheben",
+      "Die Arme koordiniert einsetzen, jeweils den gegenüberliegenden Arm zum Knie",
+      "Rhythmus und flüssige Bewegung beibehalten"
+    ],
+    "name": "High Skips"
+  },
+  "EX-PL-007": {
+    "$src": "b93ada1b",
+    "description": "Seitliche Sprünge in der Frontalebene. Kräftigen Adduktoren und Abduktoren und verbessern die seitliche Stabilität von Sprunggelenk und Knie. Wichtig für Trail- und Crossläufer und zur Vorbeugung von Sprunggelenksverstauchungen auf unebenem Gelände.",
+    "formCues": [
+      "Mit geschlossenen oder leicht auseinanderstehenden Füßen stehen",
+      "Seitlich zu einer Seite springen (etwa 50-80 cm)",
+      "Sanft auf beiden Füßen landen, Knie gebeugt",
+      "Kurz stabilisieren und dann zur anderen Seite springen",
+      "Oberkörper aufrecht und Hüfte waagerecht halten"
+    ],
+    "name": "Seitliche Sprünge"
+  },
+  "EX-PL-008": {
+    "$src": "44648b99",
+    "description": "Strecksprung aus der Kniebeuge. Eine einführende plyometrische Übung, ideal für Laufanfängerinnen und Laufanfänger im Plyometrietraining. Entwickelt explosive Kraft in Quadrizeps und Gesäßmuskeln, ohne die hohe Aufprallbelastung fortgeschrittener Übungen.",
+    "formCues": [
+      "In die Kniebeuge gehen, Füße schulterbreit aufstellen",
+      "Bis in die tiefe Kniebeuge absenken, Oberschenkel parallel zum Boden",
+      "Explosiv nach oben springen und Hüfte sowie Knie vollständig strecken",
+      "Die Arme einsetzen, um den Aufwärtsimpuls zu verstärken",
+      "Sanft landen und direkt wieder in die Kniebeuge gehen"
+    ],
+    "name": "Kniebeugensprung"
+  }
+}

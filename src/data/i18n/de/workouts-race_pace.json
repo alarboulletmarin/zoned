@@ -1,0 +1,607 @@
+{
+  "RP-001": {
+    "$src": "3660c5dd",
+    "coachingTips": [
+      "Das Zieltempo genau anstreben",
+      "Die Atmung kontrolliert halten",
+      "Am besten auf flachen, vermessenen Strecken"
+    ],
+    "commonMistakes": [
+      "Im Halbmarathontempo statt im Marathontempo laufen",
+      "Kein realistisches Zieltempo berechnen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Marathonspezifische Tempoeinheit. Gewöhnt den Körper an das angestrebte Wettkampftempo.",
+    "mainSetStructure.0.description": "Abschnitt im Marathontempo",
+    "mainSetStructure.1.description": "Erholung",
+    "mainSetStructure.2.description": "Abschnitt im Marathontempo",
+    "mainSetTemplate.0.description": "Abschnitt im Marathontempo",
+    "mainSetTemplate.1.description": "Erholung",
+    "mainSetTemplate.2.description": "Abschnitt im Marathontempo",
+    "name": "Marathontempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-002": {
+    "$src": "8c8bee8d",
+    "coachingTips": [
+      "10-km-Tempo = etwa 95-100 % der Schwelle",
+      "Jeden Block im gleichen Rhythmus laufen",
+      "Ideal 3-4 Wochen vor einem 10-km-Wettkampf"
+    ],
+    "commonMistakes": [
+      "10-km-Tempo mit 5-km-Tempo verwechseln",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Einheit im spezifischen 10-km-Tempo. Training der Laktatschwelle.",
+    "mainSetStructure.0.between.0.description": "500m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "2km im 10-km-Tempo",
+    "mainSetTemplate.0.description": "3x2km im 10-km-Tempo",
+    "mainSetTemplate.0.recovery": "500m traben in Z1",
+    "name": "10-km-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Progressive Steigerungsläufe"
+  },
+  "RP-003": {
+    "$src": "2e99faa2",
+    "coachingTips": [
+      "Halbmarathontempo liegt zwischen Marathon- und Schwellentempo",
+      "Anhaltende, aber kontrollierte Anstrengung",
+      "Wichtige Einheit zur Halbmarathonvorbereitung"
+    ],
+    "commonMistakes": [
+      "Im 10K-Tempo laufen",
+      "Das Tempo im zweiten Block nicht halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Abschnitte im halbmarathonspezifischen Tempo. Zwischen Tempodauerlauf und Schwelle.",
+    "mainSetStructure.0.between.0.description": "3min traben in Z1",
+    "mainSetStructure.0.steps.0.description": "20min im Halbmarathontempo",
+    "mainSetTemplate.0.description": "2x20min im Halbmarathontempo",
+    "mainSetTemplate.0.recovery": "3min traben in Z1",
+    "name": "Halbmarathontempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-004": {
+    "$src": "a733b98c",
+    "coachingTips": [
+      "5-km-Tempo entspricht ungefähr 95-100 % des VO2max-Tempos",
+      "Wichtige Einheit für 5-km-Wettkämpfe",
+      "Gleichmäßigkeit ist entscheidend"
+    ],
+    "commonMistakes": [
+      "Mit reinem VO2max-Tempo verwechseln",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Wiederholungen im spezifischen 5-km-Tempo. Entwickelt Wettkampftempo.",
+    "mainSetStructure.0.between.0.description": "400m traben in Z1",
+    "mainSetStructure.0.steps.0.description": "1000m im 5-km-Tempo",
+    "mainSetTemplate.0.description": "5x1000m im 5-km-Tempo",
+    "mainSetTemplate.0.recovery": "400m traben in Z1",
+    "name": "5-km-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "RP-005": {
+    "$src": "84c3ffaf",
+    "coachingTips": [
+      "Gleichmäßige Anstrengung, nicht gleichmäßiges Tempo",
+      "Steile Anstiege gehend bewältigen",
+      "Ausrüstung testen"
+    ],
+    "commonMistakes": [
+      "Versuchen, ein bestimmtes Tempo zu halten",
+      "Ernährung vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Auslaufen",
+    "cooldownTemplate.0.description": "Auslaufen",
+    "description": "Trailspezifisches Belastungstraining auf geeignetem Gelände.",
+    "mainSetStructure.0.description": "Trailspezifische Belastung auf abwechslungsreichem Gelände",
+    "mainSetTemplate.0.description": "Trailspezifische Belastung auf abwechslungsreichem Gelände",
+    "name": "Trailtempo",
+    "warmupStructure.0.description": "Auf dem Trail traben",
+    "warmupTemplate.0.description": "Auf dem Trail traben"
+  },
+  "RP-006": {
+    "$src": "c5b0dba0",
+    "coachingTips": [
+      "Logische Steigerung der Intensität",
+      "Simuliert den Zieleinlauf eines Wettkampfs",
+      "Mental fordernde Einheit"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten",
+      "Nicht genug beschleunigen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Einheit, die im Marathontempo beginnt und im Halbmarathontempo endet.",
+    "mainSetStructure.0.description": "15min im Marathontempo",
+    "mainSetStructure.1.description": "10min im Halbmarathontempo",
+    "mainSetStructure.2.description": "5min im 10K-Tempo",
+    "mainSetTemplate.0.description": "15min im Marathontempo",
+    "mainSetTemplate.1.description": "10min im Halbmarathontempo",
+    "mainSetTemplate.2.description": "5min im 10K-Tempo",
+    "name": "Progressives Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-007": {
+    "$src": "932f5014",
+    "coachingTips": [
+      "45min im Marathontempo mit müden Beinen",
+      "Lange und spezifische Einheit",
+      "Ernährung und Flüssigkeitszufuhr sind entscheidend"
+    ],
+    "commonMistakes": [
+      "Den spezifischen Block zu schnell laufen",
+      "Energiezufuhr vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Erholung",
+    "cooldownTemplate.0.description": "Erholung",
+    "description": "Langer Block im Marathontempo innerhalb eines langen Laufs.",
+    "mainSetStructure.0.description": "Grundlagenausdauer in Z2",
+    "mainSetStructure.1.description": "Marathontempo",
+    "mainSetStructure.2.description": "Zurück zu Z2",
+    "mainSetTemplate.0.description": "Grundlagenausdauer in Z2",
+    "mainSetTemplate.1.description": "Marathontempo",
+    "mainSetTemplate.2.description": "Zurück zu Z2",
+    "name": "Langer Lauf im Marathontempo",
+    "warmupStructure.0.description": "Lockeres Traben",
+    "warmupTemplate.0.description": "Lockeres Traben"
+  },
+  "RP-008": {
+    "$src": "aad82fec",
+    "coachingTips": [
+      "Nur eine Erinnerung an das Belastungsgefühl",
+      "Ideal am Wettkampftag -4 oder -3",
+      "Frisch und selbstbewusst abschließen"
+    ],
+    "commonMistakes": [
+      "Vor dem Wettkampf zu viel trainieren",
+      "Schneller als das Zieltempo laufen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Erinnerung an das Tempo während der Wettkampfwoche. Kurz und gezielt.",
+    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "5min im angestrebten Wettkampftempo",
+    "mainSetTemplate.0.description": "2x5min im angestrebten Wettkampftempo",
+    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "name": "Temporückruf vor dem Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-009": {
+    "$src": "f620933e",
+    "coachingTips": [
+      "800m-Zeit (min:sec) = Marathonzeit (h:min)",
+      "Einfache, aber nicht perfekte Vorhersage",
+      "Schrittweise steigern: mit 6x800m beginnen",
+      "Erholung = gleiche Dauer wie die Belastung"
+    ],
+    "commonMistakes": [
+      "Die Vorhersage für exakt halten",
+      "Mit 10 Wiederholungen beginnen",
+      "Erholung zu kurz halten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "10x800m mit der Zielzeit als Marathon-Zielzeit. Beispiel: Marathon in 3:30 = 800m in 3:30. Methode bekannt gemacht von Bart Yasso (Runner's World).",
+    "mainSetStructure.0.between.0.description": "3min traben (= die 800m-Zeit)",
+    "mainSetStructure.0.steps.0.description": "800m",
+    "mainSetTemplate.0.description": "10x800m mit Trabpause entsprechend der 800m-Zeit",
+    "mainSetTemplate.0.recovery": "3min traben (= die 800m-Zeit)",
+    "name": "Yasso 800er",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 4x Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 4x Steigerungsläufe"
+  },
+  "RP-010": {
+    "$src": "5f12bee1",
+    "coachingTips": [
+      "Nie anhalten, den Lauf kontinuierlich fortsetzen",
+      "Die lockeren 800m müssen wirklich in Z2 gelaufen werden",
+      "Italienische Methode von Renato Canova",
+      "Hervorragend für Halbmarathon- und Marathonläufer"
+    ],
+    "commonMistakes": [
+      "Die lockeren 800m zu schnell laufen",
+      "Zwischen den Wiederholungen anhalten",
+      "Die Runden nicht mitzählen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Abwechselnd 800m schnell und 800m locker ohne anzuhalten. Entwickelt die Ausdauer im Zieltempo mit aktiver Erholung (Canova-Methode).",
+    "mainSetStructure.0.description": "8-10km im Wechsel: 800m im Halbmarathontempo / 800m in Z2",
+    "mainSetTemplate.0.description": "8-10km im Wechsel: 800m im Halbmarathontempo / 800m in Z2",
+    "name": "Rosario-800er",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC"
+  },
+  "RP-011": {
+    "$src": "7ac47c6b",
+    "coachingTips": [
+      "Kontinuierliche Abfolge ohne Pausen",
+      "Simuliert ein aggressives Finish beim Marathon",
+      "Die Übergänge müssen fließend sein",
+      "Mental sehr anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Von Anfang an zu schnell starten",
+      "Am Ende nicht ausreichend beschleunigen",
+      "Zwischen den Abschnitten anhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Absteigende Einheit: 5km im Marathontempo, 3km im Halbmarathontempo, 1,5km im 10-km-Tempo. Simuliert ein Marathonfinish mit negativem Split.",
+    "mainSetStructure.0.description": "5km im Marathontempo",
+    "mainSetStructure.1.description": "Übergang ohne anzuhalten",
+    "mainSetStructure.2.description": "3km im Halbmarathontempo",
+    "mainSetStructure.3.description": "Übergang ohne anzuhalten",
+    "mainSetStructure.4.description": "1,5km im 10-km-Tempo",
+    "mainSetTemplate.0.description": "5km im Marathontempo",
+    "mainSetTemplate.1.description": "Übergang ohne anzuhalten",
+    "mainSetTemplate.2.description": "3km im Halbmarathontempo",
+    "mainSetTemplate.3.description": "Übergang ohne anzuhalten",
+    "mainSetTemplate.4.description": "1,5km im 10-km-Tempo",
+    "name": "Marathon-Steigerungslauf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-012": {
+    "$src": "dac8c8b8",
+    "coachingTips": [
+      "Insgesamt 8km im 10-km-Tempo",
+      "Die absteigende Pyramide hilft mental",
+      "Wichtige Einheit 3-4 Wochen vor dem 10-km-Wettkampf",
+      "Jeden Block im gleichen Tempo laufen"
+    ],
+    "commonMistakes": [
+      "Die 3km zu schnell beginnen",
+      "Auf den letzten 1kms beschleunigen",
+      "Erholung zu kurz"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Spezifische 10-km-Einheit in absteigender Pyramide: 3km + 2km + 2x1km im angestrebten 10-km-Tempo. Entwickelt spezifische Ausdauer und Tempokontrolle.",
+    "mainSetStructure.0.description": "3km im angestrebten 10-km-Tempo",
+    "mainSetStructure.1.description": "2min Erholung",
+    "mainSetStructure.2.description": "2km im angestrebten 10-km-Tempo",
+    "mainSetStructure.3.description": "2min Erholung",
+    "mainSetStructure.4.between.0.description": "1min30 traben in Z1",
+    "mainSetStructure.4.steps.0.description": "1km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.0.description": "3km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.1.description": "2min Erholung",
+    "mainSetTemplate.2.description": "2km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.3.description": "2min Erholung",
+    "mainSetTemplate.4.description": "2x1km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.4.recovery": "1min30 traben in Z1",
+    "name": "Spezifische 10-km-Pyramide",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "RP-013": {
+    "$src": "bf064919",
+    "coachingTips": [
+      "Steigerung vom Halbmarathon- über das 10-km- zum 5-km-Tempo",
+      "Simuliert einen aggressiven Endspurt",
+      "Die 3-min-Erholungsphasen sind wichtig",
+      "Mental anspruchsvolle Einheit"
+    ],
+    "commonMistakes": [
+      "Die ersten 3 km im Halbmarathontempo zu schnell laufen",
+      "Im 5-km-Abschnitt nicht ausreichend beschleunigen",
+      "Die Erholungszeiten verkürzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Leitereinheit: 3 km im Halbmarathontempo, 2x1 km im angestrebten 10-km-Tempo, 2x1 km im 5-km-Tempo. 3 min Erholung zwischen den Sätzen. Entwickelt die Fähigkeit, mit müden Beinen zu beschleunigen.",
+    "mainSetStructure.0.description": "3 km im Halbmarathontempo",
+    "mainSetStructure.1.description": "3 min Erholung",
+    "mainSetStructure.2.between.0.description": "90 s Joggen in Z1",
+    "mainSetStructure.2.steps.0.description": "1km im angestrebten 10-km-Tempo",
+    "mainSetStructure.3.description": "3 min Erholung",
+    "mainSetStructure.4.between.0.description": "90 s Joggen in Z1",
+    "mainSetStructure.4.steps.0.description": "1 km im 5-km-Tempo",
+    "mainSetTemplate.0.description": "3 km im Halbmarathontempo",
+    "mainSetTemplate.1.description": "3 min Erholung",
+    "mainSetTemplate.2.description": "2x1km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.2.recovery": "90 s Joggen in Z1",
+    "mainSetTemplate.3.description": "3 min Erholung",
+    "mainSetTemplate.4.description": "2x1 km im 5-km-Tempo",
+    "mainSetTemplate.4.recovery": "90 s Joggen in Z1",
+    "name": "Progressiv über mehrere Tempi",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+  },
+  "RP-014": {
+    "$src": "c63525cf",
+    "coachingTips": [
+      "Insgesamt 9km mit wechselndem Tempo",
+      "Der 4-km-Abschnitt im 10-km-Tempo ist das Herzstück der Einheit",
+      "Zum Abschluss ins Halbmarathontempo zurückkehren, um die Kontrolle wiederzufinden",
+      "Hervorragend zur Vorbereitung auf den Halbmarathon"
+    ],
+    "commonMistakes": [
+      "Die 4km zu schnell laufen",
+      "Anschließend nicht wieder ins Halbmarathontempo zurückkehren",
+      "Zwischen den Blöcken zu kurz erholen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Kombinierte Einheit im Halbmarathon- und 10-km-Tempo: 1km im Halbmarathontempo, 4km im angestrebten 10-km-Tempo, 2x2km im Halbmarathontempo. 2min Erholung zwischen den Abschnitten. Trainiert den Tempowechsel.",
+    "mainSetStructure.0.description": "1km im Halbmarathontempo",
+    "mainSetStructure.1.description": "2min Erholung",
+    "mainSetStructure.2.description": "4km im angestrebten 10-km-Tempo",
+    "mainSetStructure.3.description": "2min Erholung",
+    "mainSetStructure.4.between.0.description": "2min Joggen in Z1",
+    "mainSetStructure.4.steps.0.description": "2km im Halbmarathontempo",
+    "mainSetTemplate.0.description": "1km im Halbmarathontempo",
+    "mainSetTemplate.1.description": "2min Erholung",
+    "mainSetTemplate.2.description": "4km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.3.description": "2min Erholung",
+    "mainSetTemplate.4.description": "2x2km im Halbmarathontempo",
+    "mainSetTemplate.4.recovery": "2min Joggen in Z1",
+    "name": "Kombination aus Halbmarathon- und 10-km-Tempo",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Progressive Steigerungsläufe"
+  },
+  "RP-015": {
+    "$src": "f4c13675",
+    "coachingTips": [
+      "Diese Einheit 10 Tage vor dem 10-km-Lauf absolvieren",
+      "Stärkt das Vertrauen für den Wettkampftag",
+      "Wer 6km halten kann, kann auch 10km halten",
+      "Nicht zu stark forcieren, nur das Tempo überprüfen",
+      "Eine Einheit, die das mentale Vertrauen stärkt"
+    ],
+    "commonMistakes": [
+      "Schneller als das Zieltempo laufen",
+      "Diese Einheit zu kurz vor dem Wettkampf absolvieren",
+      "Den vertrauensstärkenden Effekt nicht nutzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "6km-Abschnitt im angestrebten 10-km-Tempo. Vertrauensaufbauende Einheit 10 Tage vor dem Wettkampf. Überprüft, ob das Tempo über mehr als die Hälfte der Zieldistanz gehalten werden kann.",
+    "mainSetStructure.0.description": "6km im angestrebten 10-km-Tempo",
+    "mainSetTemplate.0.description": "6km im angestrebten 10-km-Tempo",
+    "name": "Vertrauenslauf für 10 km",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Einige kurze Steigerungen",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Einige kurze Steigerungen"
+  },
+  "RP-016": {
+    "$src": "a663d329",
+    "coachingTips": [
+      "Den genauen Ablauf des Wettkampftags nachstellen",
+      "Die Zeiten für den Wettkampftag notieren",
+      "Kleidung und Schuhe testen",
+      "5-10min vor dem fiktiven Start fertig sein",
+      "Sich das Gefühl einprägen, bereit zu sein"
+    ],
+    "commonMistakes": [
+      "Das Aufwärmen nicht zeitlich planen",
+      "Einen Teil des Ablaufs vergessen",
+      "Durch zu viele Steigerungen ermüden"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Vollständige Simulation des Aufwärmens am Wettkampftag. Damit lässt sich der Ablauf testen und einprägen. 1-2 Wochen vor dem Wettkampf durchführen.",
+    "mainSetStructure.0.description": "Vollständiges Lauf-ABC (Kniehebelauf, Anfersen, Seitgalopp)",
+    "mainSetStructure.1.between.0.description": "Zurückgehen",
+    "mainSetStructure.1.steps.0.description": "80m progressive Steigerungen",
+    "mainSetStructure.2.between.0.description": "2min traben",
+    "mainSetStructure.2.steps.0.description": "200m im Wettkampftempo",
+    "mainSetStructure.3.description": "5min Ruhe vor dem simulierten Start",
+    "mainSetTemplate.0.description": "Vollständiges Lauf-ABC (Kniehebelauf, Anfersen, Seitgalopp)",
+    "mainSetTemplate.1.description": "4x progressive Steigerungen über 80m",
+    "mainSetTemplate.1.recovery": "Zurückgehen",
+    "mainSetTemplate.2.description": "2x 200m im Wettkampftempo",
+    "mainSetTemplate.2.recovery": "2min traben",
+    "mainSetTemplate.3.description": "5min Ruhe vor dem simulierten Start",
+    "name": "Simulation des Aufwärmens am Wettkampftag",
+    "warmupStructure.0.description": "Sehr lockeres, progressives Joggen",
+    "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen"
+  },
+  "RP-017": {
+    "$src": "02c5f0c3",
+    "coachingTips": [
+      "5-km-Tempo bedeutet anhaltende Belastung, aber keinen Sprint",
+      "Die 3min Erholung ermöglichen eine vollständige Erholung zwischen den Belastungen",
+      "Auf einen gleichmäßigen Rhythmus konzentrieren",
+      "Ideale Einheit, um das individuelle Tempo zu finden"
+    ],
+    "commonMistakes": [
+      "Die erste Wiederholung zu schnell beginnen",
+      "5-km-Tempo mit Sprinten verwechseln",
+      "Die Erholungszeit nicht einhalten"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Einstieg ins 5-km-Tempo. Drei kurze Wiederholungen machen mit der wettkampfspezifischen Intensität vertraut, ohne zu überlasten.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen in Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "3min im 5-km-Tempo",
+    "mainSetTemplate.0.description": "3x 3min im 5-km-Tempo / 3min lockeres Erholungstraben",
+    "mainSetTemplate.0.recovery": "3 min Joggen in Z1-Z2",
+    "name": "Einführung ins 5-km-Tempo",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "RP-018": {
+    "$src": "4883fa14",
+    "coachingTips": [
+      "10-km-Tempo = ungefähr 85-90 % der maximalen Herzfrequenz",
+      "Anhaltende, aber nicht maximale Anstrengung",
+      "Die 3-min-Erholung ermöglicht eine gute Erholung zwischen den Belastungen",
+      "Erster Schritt vor längeren 10-km-spezifischen Einheiten"
+    ],
+    "commonMistakes": [
+      "Im 5-km- statt im 10-km-Tempo laufen",
+      "Zu schnell starten und die 5 Minuten nicht durchhalten",
+      "Während der Erholung gehen, statt zu joggen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Sanfter Einstieg ins 10-km-spezifische Tempo. Drei 5-min-Blöcke gewöhnen den Körper an anhaltende Belastung.",
+    "mainSetStructure.0.between.0.description": "3 min Joggen in Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "5 min im 10-km-Tempo",
+    "mainSetTemplate.0.description": "3x 5 min im 10-km-Tempo / 3 min lockeres Erholungsjoggen",
+    "mainSetTemplate.0.recovery": "3 min Joggen in Z1-Z2",
+    "name": "Einstieg ins 10-km-Tempo",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "RP-019": {
+    "$src": "3e08851a",
+    "coachingTips": [
+      "Halbmarathontempo = kontrollierte Anstrengung, regelmäßige Atmung",
+      "Zwischen den Atemzügen solltest du ein paar Worte sagen können",
+      "Die 5min Erholung ist wichtig: nicht verkürzen",
+      "Vorbereitende Einheit für lange Läufe im Wettkampftempo"
+    ],
+    "commonMistakes": [
+      "Den ersten Block zu schnell laufen",
+      "Halbmarathontempo mit 10-km-Tempo verwechseln",
+      "Vor der Belastung nicht ausreichend aufwärmen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Progressive Einführung ins Halbmarathontempo. Zwei 10-Minuten-Blöcke, um zu lernen, eine längere Belastung einzuteilen.",
+    "mainSetStructure.0.description": "10min im Halbmarathontempo",
+    "mainSetStructure.1.description": "Erholung mit lockerem Traben",
+    "mainSetStructure.2.description": "10min im Halbmarathontempo",
+    "mainSetTemplate.0.description": "10min im Halbmarathontempo",
+    "mainSetTemplate.1.description": "Erholung mit lockerem Traben",
+    "mainSetTemplate.2.description": "10min im Halbmarathontempo",
+    "name": "Einführung ins Halbmarathontempo",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "RP-020": {
+    "$src": "2e0f7e0c",
+    "coachingTips": [
+      "Marathontempo = angenehm, aber gleichmäßig anstrengend",
+      "Kurze Sätze sollte man noch sprechen können",
+      "Dieses Gefühl einprägen: das ist dein Wohlfühltempo",
+      "Grundlageneinheit zur Marathonvorbereitung"
+    ],
+    "commonMistakes": [
+      "Zu schnell und im Halbmarathontempo statt im Marathontempo laufen",
+      "Das Tempo nicht mit einer GPS-Uhr überprüfen",
+      "Die Erholung zwischen den Blöcken verkürzen"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
+    "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
+    "description": "Erste Schritte im Marathontempo. Zwei 12-minütige Blöcke, um den gleichmäßigen Marathonrhythmus kennenzulernen.",
+    "mainSetStructure.0.description": "12min im Marathontempo",
+    "mainSetStructure.1.description": "Erholung mit lockerem Traben",
+    "mainSetStructure.2.description": "12min im Marathontempo",
+    "mainSetTemplate.0.description": "12min im Marathontempo",
+    "mainSetTemplate.1.description": "Erholung mit lockerem Traben",
+    "mainSetTemplate.2.description": "12min im Marathontempo",
+    "name": "Einführung ins Marathontempo",
+    "warmupStructure.0.description": "Langsames progressives Traben",
+    "warmupStructure.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Langsames progressives Traben",
+    "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
+  },
+  "RP-021": {
+    "$src": "33b71ca2",
+    "coachingTips": [
+      "Das Tempo jedes Abschnitts muss genau dem angestrebten Wettkampftempo entsprechen",
+      "Kurze Erholungsphasen helfen, die Qualität über die gesamte Distanz zu halten",
+      "Die Distanz an dein Ziel anpassen: 10 km als 3×3,3 km, Halbmarathon als 3×7 km, 5 km als 3×1,7 km",
+      "Ideal 2-3 Wochen vor dem Zielwettkampf als weniger belastende Generalprobe"
+    ],
+    "commonMistakes": [
+      "Die Abschnitte schneller als im Zieltempo laufen und die Erholungsphasen ausnutzen",
+      "Zwischen den Abschnitten zu lange erholen (>5 Minuten)",
+      "Diese Einheit zu weit vor dem Wettkampf ansetzen, sodass sie keine spezifische Wirkung hat"
+    ],
+    "cooldownStructure.0.description": "Regeneratives Traben",
+    "cooldownTemplate.0.description": "Regeneratives Traben",
+    "description": "Die angestrebte Wettkampfdistanz (z. B. 10 km) im Wettkampftempo, aufgeteilt in 3 gleich lange Abschnitte mit jeweils 3-4 Minuten Erholungsjoggen dazwischen. So lässt sich das spezifische Tempo über die gesamte Distanz mit weniger Belastung als bei einem Zeitfahren üben.",
+    "mainSetStructure.0.between.0.description": "3-4 min Joggen in Z1",
+    "mainSetStructure.0.steps.0.description": "3,3 km im 10-km-Tempo (oder 3 × 7 km im Halbmarathontempo), zwischen den Abschnitten jeweils 3-4 min Erholungsjoggen",
+    "mainSetTemplate.0.description": "3 × 3,3 km im 10-km-Tempo (oder 3 × 7 km im Halbmarathontempo), zwischen den Abschnitten jeweils 3-4 min Erholungsjoggen",
+    "mainSetTemplate.0.recovery": "3-4 min Joggen in Z1",
+    "name": "Geteilter Wettkampf",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupStructure.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe",
+    "warmupTemplate.0.description": "Progressives Traben",
+    "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
+  },
+  "RP-022": {
+    "$src": "2d1e30da",
+    "coachingTips": [
+      "Erholungskilometer bei 85-90 % des Marathontempos laufen, das ist kein lockeres Traben",
+      "Das Gesamtvolumen (~30km einschließlich Aufwärmen und Abkühlen) macht diese Einheit zu einem zentralen Bestandteil der Marathonvorbereitung",
+      "Diese Einheit 6-10 Wochen vor dem Marathon einplanen, danach folgen 5-7 lockere Tage",
+      "Kann das Tempo im 4. Abschnitt nicht gehalten werden, ist die Einheit zu ambitioniert: auf 3 × 5km reduzieren"
+    ],
+    "commonMistakes": [
+      "Erholungskilometer locker traben, statt bei 85-90 % des Marathontempos zu bleiben",
+      "Die 5km-Abschnitte zu schnell laufen (zu Beginn über 103 % des Marathontempos)",
+      "Diese Einheit einplanen, ohne ausreichende Erholung in den folgenden Tagen vorzusehen"
+    ],
+    "cooldownStructure.0.description": "Langsamer Erholungslauf",
+    "cooldownTemplate.0.description": "Langsamer Erholungslauf",
+    "description": "4 Wiederholungen über 5km im Marathontempo (100-103 %), dazwischen jeweils 1km „Erholung“ bei 85-90 % des Marathontempos. Gesamtumfang der Qualitätsabschnitte: etwa 24km. Entwickelt Ermüdungsresistenz im marathonspezifischen Tempo mit unvollständiger Erholung.",
+    "mainSetStructure.0.between.0.description": "1km bei 85-90 % des Marathontempos (~4-5min)",
+    "mainSetStructure.0.steps.0.description": "5km bei 100-103 % des Marathontempos (Z3),",
+    "mainSetTemplate.0.description": "4 × 5km bei 100-103 % des Marathontempos (Z3), dazwischen jeweils 1km „Erholung“ bei 85-90 % des Marathontempos (nie unter der oberen Z2)",
+    "mainSetTemplate.0.recovery": "1km bei 85-90 % des Marathontempos (~4-5min)",
+    "name": "Extensive spezifische Intervalle (Canova)",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "RP-023": {
+    "$src": "5f459bd7",
+    "coachingTips": [
+      "Das Tempo sollte sich leicht anfühlen, du bist erholt",
+      "Danach aufhören, auch wenn du mehr möchtest"
+    ],
+    "commonMistakes": [
+      "Zur Beruhigung schneller als das Zieltempo laufen",
+      "Wiederholungen hinzufügen"
+    ],
+    "cooldownStructure.0.description": "Abkühlen",
+    "cooldownTemplate.0.description": "Abkühlen",
+    "description": "Ein paar Minuten im geplanten Wettkampftempo, eingebettet in einen lockeren Lauf. Es geht nicht um eine Verbesserung der Fitness, sondern nur darum, das Tempo frisch zu erleben.",
+    "mainSetStructure.0.between.0.description": "2min traben",
+    "mainSetStructure.0.steps.0.description": "3min im Wettkampftempo",
+    "mainSetTemplate.0.description": "3x3min im angestrebten Wettkampftempo, dazwischen 2min traben",
+    "mainSetTemplate.0.recovery": "2min traben",
+    "name": "Temporückblick vor dem Wettkampf",
+    "warmupStructure.0.description": "Lockeres Traben",
+    "warmupTemplate.0.description": "Lockeres Traben"
+  }
+}

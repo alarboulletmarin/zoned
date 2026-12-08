@@ -1,0 +1,148 @@
+{
+  "aerobic_base": {
+    "$src": "727daeee",
+    "value.adaptations": [
+      "Erhöhte Mitochondriendichte in Typ-I-Fasern (+40-60 % nach 6-8 Wochen)",
+      "Aufbau eines Kapillarnetzes rund um die Muskeln (Angiogenese)",
+      "Verbesserte Aktivität oxidativer Enzyme (Citrat-Synthase, Succinat-Dehydrogenase)",
+      "Erhöhte Kapazität zur Fettsäureoxidation (intramuskuläre Lipolyse)",
+      "Erhöhtes Schlagvolumen in Ruhe und bei Belastung"
+    ],
+    "value.rationale": "Grundlagenausdauertraining regt die mitochondriale Biogenese und die Entwicklung eines Kapillarnetzes rund um Typ-I-Muskelfasern an. Bei niedriger Intensität (unterhalb der ersten ventilatorischen Schwelle) optimiert der Körper die Fettsäureoxidation als Energieträger und schont Muskel- und Leberglykogen für intensivere Belastungen.",
+    "value.zoneRationale.0.why": "Z1 unterstützt die aktive Erholung und steigert die Durchblutung der Muskeln, ohne nennenswerte Ermüdung zu verursachen. So bleibt ein hohes Trainingsvolumen möglich.",
+    "value.zoneRationale.1.why": "Z2 ist die optimale Intensität, um die Fettoxidation zu maximieren und die Mitochondrienvermehrung anzuregen. Sie bildet den Kern des polarisierten Trainings und macht 75-80 % des Gesamtvolumens aus."
+  },
+  "aerobic_power": {
+    "$src": "754c8be2",
+    "value.adaptations": [
+      "Erhöhtes maximales Schlagvolumen (exzentrische Hypertrophie der linken Herzkammer)",
+      "Verbessertes maximales Herzzeitvolumen (Q = SV x HR)",
+      "Erhöhte oxidative Kapazität der Muskulatur (Aktivität mitochondrialer Enzyme)",
+      "Verbesserte VO2-Kinetik (kürzere Zeit bis zum Plateau)"
+    ],
+    "value.rationale": "Die maximale aerobe Leistung entspricht der maximalen Sauerstoffmenge, die der Körper verwerten kann (VO2max). Einheiten für dieses System bringen das Herz an sein maximales Herzzeitvolumen und erhöhen das Schlagvolumen sowie die arteriovenöse Sauerstoffdifferenz. Die angesammelte Zeit bei VO2max (tlim) ist der wichtigste Reiz für diese Anpassungen.",
+    "value.zoneRationale.0.why": "Z5 entspricht der Intensität bei VO2max (vVO2max). Intervalle von 2-5 Minuten bei dieser Intensität maximieren die Zeit am Plateau der Sauerstoffaufnahme.",
+    "value.zoneRationale.1.why": "Die Erholung in Z1 zwischen den Intervallen ermöglicht eine teilweise Wiederauffüllung des Phosphokreatins und den Abbau von Laktat, sodass sich intensive Belastungen wiederholen lassen."
+  },
+  "vo2max": {
+    "$src": "d6a29c99",
+    "value.adaptations": [
+      "Steigerung der VO2max um 5-15 %, abhängig von der Ausgangsfitness, mit größeren Fortschritten bei weniger trainierten Personen",
+      "Exzentrische Herzhypertrophie: erhöhtes enddiastolisches Volumen der linken Herzkammer",
+      "Verbesserte Kapillardichte und periphere Sauerstoffextraktion (a-vO2 diff)",
+      "Erhöhte Aktivität der Enzyme der mitochondrialen Elektronentransportkette",
+      "Verbesserte Pufferkapazität der Skelettmuskulatur"
+    ],
+    "value.rationale": "Die VO2max bildet die Obergrenze der aeroben Leistungsfähigkeit. Spezifisches Training soll die gesamte Zeit pro Einheit bei 90-100 % der VO2max maximieren. Die Anpassungen betreffen sowohl zentrale Faktoren (Herzzeitvolumen) als auch periphere Faktoren (Sauerstoffextraktion in der Muskulatur). Kurze Wechselintervalle (30/30) oder lange Intervalle (3-5 min) ermöglichen es, pro Einheit 10-15 wirksame Minuten bei VO2max zu sammeln.",
+    "value.zoneRationale.0.why": "Z5 ist die primäre Zielzone: Sie entspricht 95-100 % der maximalen Herzfrequenz und der Geschwindigkeit bei VO2max. Das Herz-Kreislauf-System arbeitet dabei am Limit.",
+    "value.zoneRationale.1.why": "Z4 wird zu Beginn von Intervallen oder bei Pyramidenformaten genutzt. Sie steigert die Sauerstoffaufnahme schrittweise in Richtung des VO2max-Plateaus.",
+    "value.zoneRationale.2.why": "Aktive Erholung in Z1 hält den Blutfluss hoch und beschleunigt den Stoffwechselabbau zwischen intensiven Wiederholungen."
+  },
+  "aerobic_threshold": {
+    "$src": "977d3129",
+    "value.adaptations": [
+      "Verbesserte Fähigkeit zum Laktatabbau (MCT1-Monocarboxylat-Transporter)",
+      "Erhöhte Nutzung von Laktat als Energieträger durch oxidative Muskelfasern",
+      "Aufbau distanzspezifischer Ausdauer für Wettkampftempi auf langen Strecken",
+      "Verbesserte Laufökonomie bei mäßiger Intensität"
+    ],
+    "value.rationale": "Die aerobe Schwelle (VT1, erste ventilatorische Schwelle) entspricht der Intensität, bei der das Blutlaktat über den Ruhewert zu steigen beginnt (~2 mmol/l). Training bei dieser Intensität verbessert den Laktatabbau und entwickelt die Ausdauer für Marathon- und Halbmarathontempi. Es ist die höchste Intensität, die sich über mehrere Stunden halten lässt.",
+    "value.zoneRationale.0.why": "Z3 entspricht genau der aeroben Schwelle: der Intensität, bei der Laktatproduktion und -abbau im Gleichgewicht sind. Sie entwickelt die Stoffwechselausdauer, ohne übermäßige Ermüdung anzusammeln.",
+    "value.zoneRationale.1.why": "Z2 kommt in Erholungsabschnitten und bei verlängertem Aufwärmen zum Einsatz und bereitet den Stoffwechsel darauf vor, an der Schwelle effizient zu arbeiten."
+  },
+  "lactate_threshold": {
+    "$src": "788030d0",
+    "value.adaptations": [
+      "Erhöhte Expression des Transporters MCT4 (Laktattransport aus den Muskelfasern)",
+      "Verbesserte Pufferkapazität der Muskulatur (Carnosin, Bikarbonat)",
+      "Anhebung der Laktatschwelle als Anteil der VO2max (bei Eliteläufern von etwa 75 % auf etwa 85 %)",
+      "Erhöhte Aktivität der Laktatdehydrogenase in ihrer oxidativen Form",
+      "Verbesserte psychische Toleranz gegenüber anhaltender Schwellenbelastung"
+    ],
+    "value.rationale": "Die Laktatschwelle (VT2, zweite ventilatorische Schwelle, etwa 4 mmol/L) ist der metabolische Kipppunkt, ab dem sich Laktat im Blut exponentiell ansammelt. Schwellentraining verschiebt die Intensität nach oben, bei der ein Läufer ein stabiles Laktatgleichgewicht halten kann. Das ist der wichtigste Leistungsfaktor von 10K bis Halbmarathon.",
+    "value.zoneRationale.0.why": "Z4 entspricht der Intensität an der Laktatschwelle. Tempodauerläufe von 20-40 Minuten bei dieser Intensität lösen schwellenbezogene Stoffwechselanpassungen aus: mehr MCT4 und eine verbesserte Pufferkapazität.",
+    "value.zoneRationale.1.why": "Z3 wird für progressive Aufwärmphasen und aktive Erholungsabschnitte zwischen Schwellenintervallen genutzt, um einen hohen Stoffwechselfluss aufrechtzuerhalten."
+  },
+  "lactate_tolerance": {
+    "$src": "4d17a35d",
+    "value.adaptations": [
+      "Verbesserte Pufferkapazität der Muskulatur (Carnosin, anorganische Phosphate)",
+      "Verbesserte Aktivität glykolytischer Enzyme (Phosphofruktokinase, Laktatdehydrogenase)",
+      "Höhere Toleranz gegenüber intramuskulärer Übersäuerung (pH-Abfall auf 6.8)",
+      "Entwicklung der anaeroben glykolytischen Leistung",
+      "Verbesserte Fähigkeit, trotz zunehmender Stoffwechselbelastung das Tempo zu halten"
+    ],
+    "value.rationale": "Laktattoleranztraining soll die Fähigkeit des Körpers verbessern, trotz hoher Konzentrationen von Laktat- und H+-Ionen zu funktionieren. Diese Trainingsform beansprucht die anaerobe Glykolyse stark und entwickelt intramuskuläre Puffersysteme. Kurze Wiederholungen mit supramaximaler Intensität (> vVO2max) und unvollständiger Erholung sind besonders wirksam.",
+    "value.zoneRationale.0.why": "Z5 erzeugt eine hohe Laktatproduktion (8-12 mmol/L), die Anpassungen der Pufferung in Muskeln und Blut anregt.",
+    "value.zoneRationale.1.why": "Z6 maximiert die glykolytische Beanspruchung und die Bildung von H+-Ionen. Kurze Sprints (20-40s) bei maximaler Intensität setzen den stärksten Reiz für die Toleranz gegenüber Übersäuerung."
+  },
+  "neuromuscular": {
+    "$src": "a3f5c95e",
+    "value.adaptations": [
+      "Verbesserte Rekrutierung hochschwelliger motorischer Einheiten (Typ-II-Fasern)",
+      "Erhöhte Rate der Kraftentwicklung",
+      "Verbesserte Muskel-Sehnen-Steifigkeit und Dehnungs-Verkürzungs-Zyklus",
+      "Um 3-5 % verbesserte Laufökonomie (geringerer Energieaufwand)",
+      "Optimierte intermuskuläre Koordination von Agonisten und Antagonisten"
+    ],
+    "value.rationale": "Neuromuskuläres Training zielt auf die Rekrutierung hochschwelliger motorischer Einheiten (Typ-IIa- und IIx-Fasern), die intermuskuläre Koordination und eine verbesserte Laufökonomie durch höhere Muskel-Sehnen-Steifigkeit ab. Kurze intensive Bergläufe und plyometrische Übungen verbessern die Fähigkeit des Nervensystems, schnell Kraft zu erzeugen (Rate der Kraftentwicklung).",
+    "value.zoneRationale.0.why": "Z5 am Berg rekrutiert schnell zuckende Typ-IIa-Fasern und begrenzt zugleich die Laufgeschwindigkeit. Dadurch sinkt das Risiko von Muskelverletzungen im Vergleich zu Sprints auf flacher Strecke.",
+    "value.zoneRationale.1.why": "Z6 aktiviert die höchstschwelligen motorischen Einheiten (Typ-IIx-Fasern), die für Beschleunigungen und den Schlusssprint nötig sind. Sehr kurze Wiederholungen (8-15 s) an steilen Anstiegen entwickeln neuromuskuläre Kraft.",
+    "value.zoneRationale.2.why": "Z2 zwischen den Wiederholungen ermöglicht eine vollständige Erholung des Nervensystems. Das ist nötig, damit die Qualität der motorischen Rekrutierung bei jeder Wiederholung erhalten bleibt."
+  },
+  "speed": {
+    "$src": "8b62eb7f",
+    "value.adaptations": [
+      "Erhöhte Kontraktionsgeschwindigkeit der Typ-IIx-Fasern",
+      "Verbesserte Entladungsfrequenz der Motoneuronen",
+      "Optimiertes Verhältnis von Schrittfrequenz und Schrittlänge bei hohem Tempo",
+      "Erhöhte intramuskuläre Phosphokreatinspeicher",
+      "Verbesserte Bodenkontaktzeit und Reaktivkraft"
+    ],
+    "value.rationale": "Maximales Schnelligkeitstraining zielt darauf ab, Schrittfrequenz und Schrittlänge bei übermaximaler Intensität zu optimieren. Es beansprucht das Phosphagensystem (ATP-PCr) und verbessert die neuromuskuläre Koordination bei hoher Geschwindigkeit. Reines Schnelligkeitstraining (6-15 Sekunden lange Sprints mit vollständiger Erholung) entwickelt die Kontraktionsgeschwindigkeit schnell zuckender Muskelfasern und die Übertragung neuronaler Impulse.",
+    "value.zoneRationale.0.why": "Z6 ist die einzige Zone, die das ATP-PCr-System vollständig beansprucht und 100 % der motorischen Einheiten rekrutiert. Belastungen von 6-15 Sekunden bei maximaler Intensität entwickeln reine Schnelligkeit, ohne dass sich nennenswert Laktat ansammelt.",
+    "value.zoneRationale.1.why": "Erholung in Z2 (3-5 min zwischen Sprints) ermöglicht eine nahezu vollständige Wiederherstellung des Phosphokreatins. Das ist entscheidend, um bei jeder Wiederholung maximale Schnelligkeit zu halten."
+  },
+  "strength": {
+    "$src": "1d57eea0",
+    "value.adaptations": [
+      "Höhere Vortriebskraft pro Schritt (vertikale und horizontale Kraft)",
+      "Kürzere Bodenkontaktzeit (-5 bis -10 %)",
+      "Verbesserte muskulotendinöse Steifigkeit der Hüft- und Sprunggelenkstrecker",
+      "Erhöhte Kraftausdauer (Widerstand gegen neuromuskuläre Ermüdung)",
+      "Verletzungsprävention durch Stärkung von Sehnen und Gelenkstrukturen"
+    ],
+    "value.rationale": "Laufspezifische Kraftausdauer verbessert die Fähigkeit der Muskulatur, Ermüdung bei längeren Anstiegen oder Läufen im Schwellentempo zu widerstehen. Bergtraining bei mittlerer bis hoher Intensität (Z4-Z5) erhöht die Vortriebskraft pro Schritt und verkürzt die Bodenkontaktzeit. So verbessert sich die Laufökonomie, weil trotz Ermüdung eine effiziente Schrittlänge erhalten bleibt.",
+    "value.zoneRationale.0.why": "Z4 an langen Anstiegen (2-6 min) entwickelt Kraftausdauer: die Fähigkeit, trotz angesammelter Stoffwechselprodukte eine hohe Vortriebskraft aufrechtzuerhalten. Das ist der wichtigste Reiz für die Laufökonomie auf hügeligem Gelände.",
+    "value.zoneRationale.1.why": "Z5 an kurzen Anstiegen (30s-2 min) zielt auf spezifische Maximalkraft: Die Muskeln müssen gegen die Schwerkraft mehr Kraft pro Schritt erzeugen und dabei eine hohe Schrittfrequenz halten.",
+    "value.zoneRationale.2.why": "Die Rückkehr in Z2 auf Abstiegen fördert die muskuläre Erholung und ermöglicht weitere Wiederholungen bei gleichbleibender Kraftqualität."
+  },
+  "race_specific": {
+    "$src": "86e0faf1",
+    "value.adaptations": [
+      "Automatisierung des Schrittmusters im Zieltempo (spezifische Laufökonomie)",
+      "Kalibrierung des empfundenen Einsatzes (RPE) bei Wettkampfintensität",
+      "Stoffwechselanpassungen an die Wettkampfdauer (Energieträger, Puffersysteme)",
+      "Entwicklung von Tempostrategie und Krafteinteilung",
+      "Stärkung des psychischen Vertrauens durch Vertrautheit mit dem Zieltempo"
+    ],
+    "value.rationale": "Das Spezifitätsprinzip (SAID, Specific Adaptation to Imposed Demands) besagt, dass Training am wirksamsten ist, wenn es die metabolischen, biomechanischen und psychischen Anforderungen des Zielwettkampfs nachbildet. Einheiten im Wettkampftempo automatisieren die Temposteuerung, kalibrieren den empfundenen Einsatz und fördern Stoffwechselanpassungen an Dauer und Intensität des Wettkampfs.",
+    "value.zoneRationale.0.why": "Beim Marathon entspricht Z3 dem Wettkampftempo. Lange Läufe mit Abschnitten im Marathontempo entwickeln die spezifische metabolische Ausdauer und das Ernährungsmanagement während des Wettkampfs.",
+    "value.zoneRationale.1.why": "Beim Halbmarathon und 10K bildet Z4 die Wettkampfintensität ab. Tempodauerläufe und lange Intervalle im Zieltempo kalibrieren den Stoffwechsel und den empfundenen Einsatz.",
+    "value.zoneRationale.2.why": "Beim 5K ist Z5 das Wettkampftempo. Wiederholungen über 800-1600m im Zieltempo entwickeln die distanzspezifische Toleranz gegenüber der Belastung."
+  },
+  "mixed": {
+    "$src": "d6c38fbf",
+    "value.adaptations": [
+      "Gleichzeitige Entwicklung mehrerer Energiebereitstellungssysteme (aerob, Schwelle, VO2max)",
+      "Verbesserte metabolische Flexibilität (Fähigkeit, zwischen Energieträgern zu wechseln)",
+      "Vorbeugung von Übertraining durch vielfältige Trainingsreize",
+      "Entwicklung der Fähigkeit zu Tempowechseln im Wettkampf (Surges)",
+      "Verbesserung der allgemeinen Fitness in der allgemeinen Vorbereitungsphase"
+    ],
+    "value.rationale": "Gemischtes Training verbindet mehrere physiologische Reize in einer Einheit oder einem Mikrozyklus und folgt den Periodisierungsprinzipien von Lydiard sowie den Konzepten polarisierten Trainings. Durch den wechselnden Einsatz verschiedener Energiesysteme entwickelt es eine vielseitige Fitness und beugt Stagnation durch monotones Training vor. Diese Einheiten eignen sich besonders für allgemeine Vorbereitungsphasen.",
+    "value.zoneRationale.0.why": "Z2 bildet die aerobe Grundlage der Einheit. So lässt sich Trainingsumfang sammeln und zwischen intensiveren Abschnitten erholen.",
+    "value.zoneRationale.1.why": "Abschnitte in Z4 setzen Reize an der Laktatschwelle und sorgen für eine moderate Stoffwechselbelastung. Sie tragen zu Anpassungen der Puffersysteme bei, ohne vollständig zu erschöpfen.",
+    "value.zoneRationale.2.why": "Einlagen in Z5, etwa Surges oder Beschleunigungen, setzen einen maximalen neuromuskulären und kardiovaskulären Reiz. Sie verbessern VO2max und die motorische Rekrutierung unter vorermüdeten Bedingungen."
+  }
+}

@@ -179,7 +179,7 @@ function renderFile(glyphs: Glyph[], brandExports: string[], version: string): s
  *     component, selected at runtime by the \`filled\` prop
  *   - the path data itself is copied verbatim, unaltered
  *
- * Brand logos (GithubIcon, StravaIcon) have no Material equivalent and are
+ * Brand logos (${brandExports.join(", ")}) have no Material equivalent and are
  * re-exported from ./brand, that file is hand-maintained.
  */
 

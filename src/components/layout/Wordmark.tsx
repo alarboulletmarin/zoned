@@ -11,7 +11,7 @@
  * Ici, dans une page, le mot reste du TEXTE : il se sélectionne, il suit le
  * thème, il ne coûte rien. `src/assets/logo.svg` est le même mot vectorisé, et
  * il ne sert que là où le CSS n'arrive pas, le favicon, les cartes de partage
- * rendues avec `skipFonts`, l'OG, la bannière du README, la vidéo.
+ * rendues avec `skipFonts`, l'OG et la bannière du README.
  *
  * Le nom n'est pas traduit et n'est pas une clé i18n : c'est un nom propre.
  */

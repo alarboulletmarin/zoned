@@ -146,6 +146,7 @@ export function missingInterface(fr: unknown, en: unknown, other: unknown): Reco
     for (const [key, child] of Object.entries(source)) {
       const path = prefix ? `${prefix}.${key}` : key;
       if (typeof child !== "string") { visit(child, eng[key], theirs[key], path); continue; }
+      if (child === "" && eng[key] === "") continue;
       const base = key.replace(PLURAL, "");
       const done = base === key ? has(theirs[key])
         : Object.entries(theirs).some(([theirKey, value]) => theirKey.replace(PLURAL, "") === base && PLURAL.test(theirKey) && has(value));

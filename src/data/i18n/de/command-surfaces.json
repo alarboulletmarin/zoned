@@ -1,0 +1,197 @@
+{
+  "calculators": {
+    "$src": "2b3b7ced",
+    "subtitle": "Alle Berechnungs- und Umrechnungstools",
+    "title": "Rechner"
+  },
+  "calc-zones": {
+    "$src": "8a853e9d",
+    "subtitle": "Berechne deine Herzfrequenz- und Tempobereiche anhand deiner vVO2max oder maximalen Herzfrequenz",
+    "title": "Trainingsbereiche"
+  },
+  "calc-vma": {
+    "$src": "9e740b9d",
+    "subtitle": "Deine vVO2max und deine Zeiten über jede Distanz, aus einem Ergebnis",
+    "title": "Aus einer Wettkampfzeit"
+  },
+  "calc-ftp": {
+    "$src": "b98fcdf4",
+    "subtitle": "Schätze deine FTP mit einem 20-Minuten- oder Rampentest",
+    "title": "FTP-Radtest"
+  },
+  "calc-css": {
+    "$src": "d5d58709",
+    "subtitle": "Schätze deine CSS mit einem Test über 400 m + 200 m",
+    "title": "CSS-Schwimmtest"
+  },
+  "calc-allures": {
+    "$src": "dcbd1f80",
+    "subtitle": "min/km, km/h, Meilen und die daraus resultierende Zeit für jede Distanz",
+    "title": "Lauftempo"
+  },
+  "calc-table-allures": {
+    "$src": "e75c8d87",
+    "subtitle": "Alle Lauftempi von 3:00 bis 10:00/km mit geschätzten Zeiten",
+    "title": "Tempotabelle"
+  },
+  "calc-tapis": {
+    "$src": "b6d5e8c4",
+    "subtitle": "Geschwindigkeit und Steigung auf dem Laufband, dein Tempo im Freien",
+    "title": "Laufband"
+  },
+  "calc-splits": {
+    "$src": "515a5def",
+    "subtitle": "Plane deine Zwischenzeiten, um deine Zielzeit zu erreichen",
+    "title": "Zwischenzeiten"
+  },
+  "calc-race-simulator": {
+    "$src": "759bb4b6",
+    "subtitle": "Dein kompletter Wettkampftag: Zeitplan, Tempoeinteilung, Ernährung und mentale Impulse",
+    "title": "Wettkampftag"
+  },
+  "guides": {
+    "$src": "b055370a",
+    "subtitle": "Praktische Ratgeber: Ernährung, Wettkampfvorbereitung, Aufwärmen",
+    "title": "Ratgeber"
+  },
+  "guide-nutrition": {
+    "$src": "48849945",
+    "subtitle": "Energiezufuhr, Flüssigkeitszufuhr und Ernährung am Wettkampftag",
+    "title": "Ernährungsratgeber"
+  },
+  "guide-race-prep": {
+    "$src": "eec731ae",
+    "subtitle": "Checkliste, Strategie und Erholung rund um den Wettkampftag",
+    "title": "Leitfaden zur Wettkampfvorbereitung"
+  },
+  "guide-warmup": {
+    "$src": "c181b6eb",
+    "subtitle": "Aufwärmroutinen und Abkühlung",
+    "title": "Aufwärmleitfaden"
+  },
+  "nutrition-hub": {
+    "$src": "e0250bb6",
+    "subtitle": "Alles über Ernährung für Läufer",
+    "title": "Ernährung"
+  },
+  "settings": {
+    "$src": "43005bdb",
+    "subtitle": "Sprache, Design, Einheiten und Einstellungen",
+    "title": "Einstellungen"
+  },
+  "contribute": {
+    "$src": "cc8d21f7",
+    "subtitle": "Inhalte vorschlagen, Fehler melden, Feedback geben",
+    "title": "Mitmachen"
+  },
+  "plans": {
+    "$src": "a73031d8",
+    "subtitle": "Deine personalisierten Trainingspläne",
+    "title": "Meine Pläne"
+  },
+  "plan-new": {
+    "$src": "7ee45987",
+    "subtitle": "Einen neuen Trainingsplan beginnen",
+    "title": "Trainingsplan erstellen"
+  },
+  "plan-methodology": {
+    "$src": "81f66e86",
+    "subtitle": "So werden unsere Trainingspläne erstellt",
+    "title": "Trainingsplan-Methodik"
+  },
+  "methodology": {
+    "$src": "38ee3eef",
+    "subtitle": "Die Wissenschaft hinter Zoned",
+    "title": "Methodik"
+  },
+  "compare": {
+    "$src": "a8c70d89",
+    "subtitle": "Vergleiche Zoned mit anderen Trainingswerkzeugen",
+    "title": "Vergleichen"
+  },
+  "profile": {
+    "$src": "6c2f82b2",
+    "subtitle": "Deine Daten, Leistungsstufen und Bestzeiten",
+    "title": "Läuferprofil"
+  },
+  "favorites": {
+    "$src": "02cf71ba",
+    "subtitle": "Deine gespeicherten Trainingseinheiten und Inhalte",
+    "title": "Favoriten"
+  },
+  "quiz": {
+    "$src": "fd433217",
+    "subtitle": "Teste dein Trainingswissen",
+    "title": "Quiz"
+  },
+  "changelog": {
+    "$src": "6076dcc0",
+    "subtitle": "Die neuesten Änderungen an Zoned",
+    "title": "Änderungsprotokoll"
+  },
+  "about": {
+    "$src": "4bad3b97",
+    "subtitle": "Erfahre mehr über Zoned",
+    "title": "Über Zoned"
+  },
+  "agents": {
+    "$src": "f5365775",
+    "subtitle": "Erstelle einen Zoned-Plan mit ChatGPT, Claude oder einem anderen Assistenten",
+    "title": "API und KI-Assistenten"
+  },
+  "today": {
+    "$src": "9bb19908",
+    "subtitle": "Die heutige Einheit und die zwei Schnellzugriffe",
+    "title": "Heute"
+  },
+  "library": {
+    "$src": "72979ea9",
+    "subtitle": "Alle Einheiten nach Disziplin",
+    "title": "Bibliothek"
+  },
+  "library-draw": {
+    "$src": "fd19c9ab",
+    "subtitle": "Lass den Zufall für dich entscheiden",
+    "title": "Lose mir eine Einheit aus"
+  },
+  "collections": {
+    "$src": "940c135e",
+    "subtitle": "Trainingseinheiten nach Ziel gruppiert",
+    "title": "Sammlungen"
+  },
+  "weeks": {
+    "$src": "c11238e3",
+    "subtitle": "Eine Woche ohne festen Trainingsplan erstellen",
+    "title": "Meine Woche"
+  },
+  "weeks-new": {
+    "$src": "19813271",
+    "subtitle": "Stelle eine Woche zusammen oder starte mit einer fertigen Woche",
+    "title": "Neue Woche"
+  },
+  "weeks-prebuilt": {
+    "$src": "a19aefa5",
+    "subtitle": "Zehn fertig geplante Wochen",
+    "title": "Fertige Wochen"
+  },
+  "workout-builder": {
+    "$src": "0772bca0",
+    "subtitle": "Erstelle deine eigene Einheit, Block für Block",
+    "title": "Eine Einheit erstellen"
+  },
+  "learn": {
+    "$src": "7b9e8ad9",
+    "subtitle": "Die ausführlichen Artikel",
+    "title": "Lernen"
+  },
+  "glossary": {
+    "$src": "d74ec03e",
+    "subtitle": "Trainingsbegriffe erklärt",
+    "title": "Glossar"
+  },
+  "activities": {
+    "$src": "6b954967",
+    "subtitle": "Deine Arbeitswege mit dem Rad und Einheiten außerhalb des Plans",
+    "title": "Ergänzende Aktivitäten"
+  }
+}

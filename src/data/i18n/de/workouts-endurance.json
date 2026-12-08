@@ -1,0 +1,512 @@
+{
+  "END-001": {
+    "$src": "69e4e95b",
+    "coachingTips": [
+      "Auf den oberen Bereich von Z2 zielen, aber nicht in Z3 wechseln",
+      "Regelmäßig und kontrolliert atmen",
+      "Die Strecken variieren, um motiviert zu bleiben"
+    ],
+    "commonMistakes": [
+      "Zu schnell starten und erschöpft ins Ziel kommen",
+      "Diese Einheit zugunsten intensiverer Trainings auslassen"
+    ],
+    "cooldownStructure.0.description": "Progressives Auslaufen",
+    "cooldownTemplate.0.description": "Progressives Auslaufen",
+    "description": "Kontinuierlicher Lauf in Zone 2 zum Aufbau der Grundlagenausdauer. Komfortables Tempo, bei dem man sich unterhalten kann.",
+    "mainSetStructure.0.description": "Kontinuierlicher Lauf in Z2",
+    "mainSetTemplate.0.description": "Kontinuierlicher Lauf in Z2",
+    "name": "Grundlagenausdauer",
+    "warmupStructure.0.description": "Zügiges Gehen oder sehr langsames Joggen",
+    "warmupTemplate.0.description": "Zügiges Gehen oder sehr langsames Joggen"
+  },
+  "END-002": {
+    "$src": "d46f2c8a",
+    "coachingTips": [
+      "Die Steigerung sollte sehr allmählich erfolgen",
+      "Auf die Atmung achten",
+      "Ideal zur Vorbereitung langer Läufe"
+    ],
+    "commonMistakes": [
+      "Zwischen den Phasen zu abrupt beschleunigen",
+      "Zu schnell beenden"
+    ],
+    "cooldownStructure.0.description": "Ausfahren",
+    "cooldownTemplate.0.description": "Ausfahren",
+    "description": "Dauerlauf mit allmählich steigender Intensität. Beginnt in Z1 und endet im oberen Bereich von Z2.",
+    "mainSetStructure.0.description": "Laufen in der unteren Z2",
+    "mainSetStructure.1.description": "Laufen in der mittleren Z2",
+    "mainSetStructure.2.description": "Laufen in der oberen Z2",
+    "mainSetTemplate.0.description": "Laufen in der unteren Z2",
+    "mainSetTemplate.1.description": "Laufen in der mittleren Z2",
+    "mainSetTemplate.2.description": "Laufen in der oberen Z2",
+    "name": "Progressiver Dauerlauf",
+    "warmupStructure.0.description": "Langsames Joggen",
+    "warmupTemplate.0.description": "Langsames Joggen"
+  },
+  "END-003": {
+    "$src": "b9ca1526",
+    "coachingTips": [
+      "Ziel ist die Dauer, nicht das Tempo",
+      "Falls nötig gehen, um die Dauer zu schaffen",
+      "Pro Woche höchstens um 5-10 % steigern"
+    ],
+    "commonMistakes": [
+      "Zu schnell laufen wollen",
+      "Die Dauer zu schnell steigern"
+    ],
+    "cooldownStructure.0.description": "Locker laufen, dann gehen",
+    "cooldownTemplate.0.description": "Locker laufen, dann gehen",
+    "description": "Verlängerte Grundlagenausdauer für Anfänger. Die Dauer wird schrittweise aufgebaut.",
+    "mainSetStructure.0.description": "Dauerlauf in niedriger Z2",
+    "mainSetTemplate.0.description": "Dauerlauf in niedriger Z2",
+    "name": "Verlängerte Grundlagenausdauer für Anfänger",
+    "warmupStructure.0.description": "5min gehen, dann langsam anlaufen",
+    "warmupTemplate.0.description": "5min gehen, dann langsam anlaufen"
+  },
+  "END-004": {
+    "$src": "63998319",
+    "coachingTips": [
+      "Gleichmäßige Anstrengung anstreben, nicht gleichmäßiges Tempo",
+      "Anstiege mit kürzeren Schritten laufen",
+      "Abstiege zur Erholung nutzen"
+    ],
+    "commonMistakes": [
+      "Anstiege zu hart angehen",
+      "Auf Abstiegen übermäßig abbremsen"
+    ],
+    "cooldownStructure.0.description": "Rückweg auf flachem Gelände",
+    "cooldownTemplate.0.description": "Rückweg auf flachem Gelände",
+    "description": "Ausdauerlauf auf hügeligem Gelände. Entwickelt Kraft und Anpassungsfähigkeit an wechselndes Gelände.",
+    "mainSetStructure.0.description": "Lauf auf hügeligem Gelände mit gleichmäßiger Anstrengung",
+    "mainSetTemplate.0.description": "Lauf auf hügeligem Gelände mit gleichmäßiger Anstrengung",
+    "name": "Ausdauerlauf im Hügelgelände",
+    "warmupStructure.0.description": "Lockerer Lauf auf flacher Strecke",
+    "warmupTemplate.0.description": "Lockerer Lauf auf flacher Strecke"
+  },
+  "END-005": {
+    "$src": "17dcfe45",
+    "coachingTips": [
+      "Die Übungen auf ebenem und stabilem Untergrund ausführen",
+      "Auf saubere Bewegungen achten",
+      "2x20m pro Übung reichen aus"
+    ],
+    "commonMistakes": [
+      "Effectuer les exercices trop vite",
+      "Die Technik zugunsten des Tempos vernachlässigen"
+    ],
+    "cooldownStructure.0.description": "Langsames Joggen",
+    "cooldownTemplate.0.description": "Langsames Joggen",
+    "description": "Lockeres Laufen mit technischen Übungen dazwischen. Verbessert die Laufeffizienz und baut zugleich Ausdauer auf.",
+    "mainSetStructure.0.description": "Jogging en Z2",
+    "mainSetStructure.1.description": "Lauftechnikübungen (Fersen zum Gesäß, Kniehebelauf, seitliche Nachstellschritte)",
+    "mainSetStructure.2.description": "Jogging en Z2",
+    "mainSetTemplate.0.description": "Jogging en Z2",
+    "mainSetTemplate.1.description": "Lauftechnikübungen (Fersen zum Gesäß, Kniehebelauf, seitliche Nachstellschritte)",
+    "mainSetTemplate.2.description": "Jogging en Z2",
+    "name": "Grundlagenausdauer mit Lauftechnikübungen",
+    "warmupStructure.0.description": "Progressives Traben",
+    "warmupTemplate.0.description": "Progressives Traben"
+  },
+  "END-006": {
+    "$src": "b74d45be",
+    "coachingTips": [
+      "Vor dem Lauf ausreichend trinken",
+      "Ein Notfallgel mitnehmen",
+      "Maximum 1 heure, rester en bas de Z1-Z2"
+    ],
+    "commonMistakes": [
+      "Nüchtern zu lange oder zu schnell laufen",
+      "Vorher nichts trinken",
+      "Nüchtern eine intensive Einheit absolvieren"
+    ],
+    "cooldownStructure.0.description": "Locker auslaufen",
+    "cooldownTemplate.0.description": "Locker auslaufen",
+    "description": "Morgenlauf im nüchternen Zustand zur Verbesserung der Fettverbrennung. Nur für erfahrene Läuferinnen und Läufer.",
+    "mainSetStructure.0.description": "Jogging en bas de Z1-Z2",
+    "mainSetTemplate.0.description": "Jogging en bas de Z1-Z2",
+    "name": "Nüchterner Grundlagenlauf",
+    "warmupStructure.0.description": "Sehr langsam starten",
+    "warmupTemplate.0.description": "Sehr langsam starten"
+  },
+  "END-007": {
+    "$src": "672a699e",
+    "coachingTips": [
+      "Dich dem Tempo der Gruppe anpassen",
+      "Der Test: sich mühelos unterhalten können",
+      "Ideal für Läufe am Wochenende"
+    ],
+    "commonMistakes": [
+      "Die Gruppe zu schnell antreiben",
+      "Sich zu früh mitreißen lassen"
+    ],
+    "cooldownStructure.0.description": "Gemeinsam zurücklaufen",
+    "cooldownTemplate.0.description": "Gemeinsam zurücklaufen",
+    "description": "Gemeinsamer lockerer Lauf im Gesprächstempo. Ideal für Motivation und Spaß.",
+    "mainSetStructure.0.description": "Gemeinsamer Dauerlauf im Tempo der langsamsten Person",
+    "mainSetTemplate.0.description": "Gemeinsamer Dauerlauf im Tempo der langsamsten Person",
+    "name": "Gemeinsamer Dauerlauf",
+    "warmupStructure.0.description": "Zusammenkommen und locker loslaufen",
+    "warmupTemplate.0.description": "Zusammenkommen und locker loslaufen"
+  },
+  "END-008": {
+    "$src": "cfcfc976",
+    "coachingTips": [
+      "Langsamer als dein übliches Tempo",
+      "Ideal am Tag nach einer vVO2max-Einheit",
+      "Auf ein angenehmes Laufgefühl achten"
+    ],
+    "commonMistakes": [
+      "Versuchen, eine misslungene Einheit wettzumachen",
+      "Im oberen statt im unteren Bereich von Z2 laufen"
+    ],
+    "cooldownStructure.0.description": "In Z1 auslaufen",
+    "cooldownTemplate.0.description": "In Z1 auslaufen",
+    "description": "Ein Grundlagenlauf, der speziell der Erholung nach einer anstrengenden Trainingswoche dient.",
+    "mainSetStructure.0.description": "Gleichmäßiges, lockeres Laufen im unteren Bereich von Z2",
+    "mainSetTemplate.0.description": "Gleichmäßiges, lockeres Laufen im unteren Bereich von Z2",
+    "name": "Regenerativer Dauerlauf",
+    "warmupStructure.0.description": "Extrem langsam starten",
+    "warmupTemplate.0.description": "Extrem langsam starten"
+  },
+  "END-009": {
+    "$src": "59cd0080",
+    "coachingTips": [
+      "Steile Anstiege gehen",
+      "Die Anstrengung steuern, nicht das Tempo",
+      "Bei mehr als 1 Stunde Wasser mitnehmen"
+    ],
+    "commonMistakes": [
+      "Auf technischem Gelände zu schnell starten",
+      "Den Höhenunterschied unterschätzen"
+    ],
+    "cooldownStructure.0.description": "Lockerer Auslauf",
+    "cooldownTemplate.0.description": "Lockerer Auslauf",
+    "description": "Lauf auf Trails mit mäßigem Höhenunterschied. Bereitet auf Trailrennen vor.",
+    "mainSetStructure.0.description": "Lauf auf abwechslungsreichen Trails, Anstrengung in Z2",
+    "mainSetTemplate.0.description": "Lauf auf abwechslungsreichen Trails, Anstrengung in Z2",
+    "name": "Trail-Ausdauerlauf",
+    "warmupStructure.0.description": "Auf einem einfachen Weg starten",
+    "warmupTemplate.0.description": "Auf einem einfachen Weg starten"
+  },
+  "END-010": {
+    "$src": "29ca9257",
+    "coachingTips": [
+      "Ideal, um den Umfang ohne Überlastung zu steigern",
+      "Radfahren und Schwimmen sind hervorragende Ergänzungen",
+      "Ideal bei leichten Beschwerden"
+    ],
+    "commonMistakes": [
+      "Die Intensität des Ausgleichstrainings vernachlässigen",
+      "Alle Läufe durch Ausgleichstraining ersetzen"
+    ],
+    "cooldownStructure.0.description": "Locker auslaufen",
+    "cooldownTemplate.0.description": "Locker auslaufen",
+    "description": "Laufen im Wechsel mit einer anderen Aktivität (Radfahren, Schwimmen, Nordic Walking). Verringert die Stoßbelastung und erhält den Umfang.",
+    "mainSetStructure.0.description": "Jogging en Z2",
+    "mainSetStructure.1.description": "Alternative Aktivität in Z2",
+    "mainSetTemplate.0.description": "Jogging en Z2",
+    "mainSetTemplate.1.description": "Alternative Aktivität in Z2",
+    "name": "Ausdauertraining im Wechsel",
+    "warmupStructure.0.description": "15 min alternative Aktivität",
+    "warmupTemplate.0.description": "15 min alternative Aktivität"
+  },
+  "END-011": {
+    "$src": "1007630d",
+    "coachingTips": [
+      "Grundlageneinheit für die Marathonvorbereitung",
+      "Bei mehr als 1 Stunde Wasser mitnehmen",
+      "Die Einheit nutzen, um Flüssigkeits- und Energiezufuhr zu testen"
+    ],
+    "commonMistakes": [
+      "Mit dem langen Lauf verwechseln, der auch Temporeize enthält",
+      "Zu schnell starten"
+    ],
+    "cooldownStructure.0.description": "In Z1 auslaufen",
+    "cooldownTemplate.0.description": "In Z1 auslaufen",
+    "description": "Verlängerte Grundlagenausdauer für erfahrene Läufer. Baut über längere Dauer die aerobe Grundlage auf.",
+    "mainSetStructure.0.description": "Dauerlauf in Z2",
+    "mainSetTemplate.0.description": "Dauerlauf in Z2",
+    "name": "Verlängerte Grundlagenausdauer",
+    "warmupStructure.0.description": "Sehr allmählich beginnen",
+    "warmupTemplate.0.description": "Sehr allmählich beginnen"
+  },
+  "END-012": {
+    "$src": "04e69d48",
+    "coachingTips": [
+      "Wettergerecht kleiden",
+      "Dir vorstellen, wie du die Ziellinie überquerst",
+      "Jeder harte Lauf macht dich stärker"
+    ],
+    "commonMistakes": [
+      "Sich gefährlichen Bedingungen aussetzen",
+      "Die Ausrüstung nicht anpassen"
+    ],
+    "cooldownStructure.0.description": "Zurückkehren und sich drinnen kurz aufwärmen",
+    "cooldownTemplate.0.description": "Zurückkehren und sich drinnen kurz aufwärmen",
+    "description": "Lauf bei anspruchsvollen Bedingungen (Regen, Kälte, Wind), um die mentale Stärke aufzubauen. Das Ziel ist gleichermaßen psychologisch wie körperlich.",
+    "mainSetStructure.0.description": "Joggen in Z2 trotz der Bedingungen",
+    "mainSetTemplate.0.description": "Joggen in Z2 trotz der Bedingungen",
+    "name": "Mentale Ausdauer",
+    "warmupStructure.0.description": "An die Bedingungen anpassen",
+    "warmupTemplate.0.description": "An die Bedingungen anpassen"
+  },
+  "END-013": {
+    "$src": "3785e03c",
+    "coachingTips": [
+      "Bewusst kurze Einheit, damit du frisch bleibst",
+      "Ideal in der Tapering-Woche oder nach einem intensiven Trainingsblock",
+      "Versuche nicht, dich zu steigern, sondern erhalte einfach deine Form"
+    ],
+    "commonMistakes": [
+      "Aus Schuldgefühl den Lauf verlängern wollen",
+      "Für eine Erhaltungseinheit zu schnell laufen"
+    ],
+    "cooldownStructure.0.description": "Locker auslaufen und leicht dehnen",
+    "cooldownTemplate.0.description": "Locker auslaufen und leicht dehnen",
+    "description": "Kurzer, lockerer Z2-Lauf in der Tapering- und Erholungsphase. Erhält die Form, ohne zusätzliche Ermüdung aufzubauen.",
+    "mainSetStructure.0.description": "Jogging continu en bas de Z2",
+    "mainSetTemplate.0.description": "Jogging continu en bas de Z2",
+    "name": "Jogging d'entretien",
+    "warmupStructure.0.description": "Zügig gehen, dann sehr langsam joggen",
+    "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam joggen"
+  },
+  "END-014": {
+    "$src": "b9af23b4",
+    "coachingTips": [
+      "Im unteren Bereich von Z2 bleiben und kardiale Drift vermeiden",
+      "Ideal, um während der Taper-Woche den Rhythmus beizubehalten",
+      "Diese Einheit nutzen, um die Erholung einzuschätzen"
+    ],
+    "commonMistakes": [
+      "Daraus eine klassische Grundlagenausdauer-Einheit machen und zu lange laufen",
+      "Aus Gewohnheit in Z3 laufen"
+    ],
+    "cooldownStructure.0.description": "In Z1 zurücklaufen und anschließend dehnen",
+    "cooldownTemplate.0.description": "In Z1 zurücklaufen und anschließend dehnen",
+    "description": "40 Minuten gleichmäßiger lockerer Lauf in Z2 für Taper- und Erholungsphasen. Erhält die bereits erworbenen aeroben Anpassungen.",
+    "mainSetStructure.0.description": "Gleichmäßiger, durchgehender Lauf in Z2",
+    "mainSetTemplate.0.description": "Gleichmäßiger, durchgehender Lauf in Z2",
+    "name": "Lockerer aerober Lauf",
+    "warmupStructure.0.description": "Langsames Joggen",
+    "warmupTemplate.0.description": "Langsames Joggen"
+  },
+  "END-015": {
+    "$src": "2087392f",
+    "coachingTips": [
+      "Bei Hitze trainieren (früher Nachmittag) oder bei gemäßigten Bedingungen zusätzliche Schichten anziehen",
+      "Die Herzfrequenz ist von Natur aus höher, nicht versuchen, das übliche Tempo zu halten",
+      "Alle 15-20 Minuten Wasser und Elektrolyte trinken",
+      "Für vollständige Hitzeakklimatisierung vor einem Wettkampf bei Hitze 5-8 Einheiten über 2 Wochen einplanen"
+    ],
+    "commonMistakes": [
+      "Trotz Hitze das übliche Tempo halten und eine Überhitzung riskieren",
+      "Trinken während und nach der Einheit vernachlässigen",
+      "Am Folgetag eine intensive Einheit ansetzen, ohne die Hitzebelastung zu berücksichtigen"
+    ],
+    "cooldownStructure.0.description": "Im Schatten gehen und trinken",
+    "cooldownTemplate.0.description": "Im Schatten gehen und trinken",
+    "description": "60-minütiger Dauerlauf in Zone 1-2 bei Hitze (>25°C) oder mit zusätzlicher Kleidung, um Hitzestress auszulösen. Fördert thermoregulatorische Anpassungen: Ausweitung des Plasmavolumens, früheren Schweißbeginn und niedrigere Herzfrequenz bei gleicher Belastung.",
+    "mainSetStructure.0.description": "60min Dauerlauf in Z1-Z2 bei Hitze. Eine natürliche kardiale Drift von 10-15 % ist zu erwarten. Regelmäßiges Trinken ist wichtig",
+    "mainSetTemplate.0.description": "60min Dauerlauf in Z1-Z2 bei Hitze. Eine natürliche kardiale Drift von 10-15 % ist zu erwarten. Regelmäßiges Trinken ist wichtig",
+    "name": "Hitzeakklimatisierungslauf",
+    "warmupStructure.0.description": "Zügig gehen, dann sehr langsam anlaufen",
+    "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam anlaufen"
+  },
+  "END-016": {
+    "$src": "2f3e1818",
+    "coachingTips": [
+      "Am Vorabend: Schwellen- oder VO2max-Einheit, um die Muskelglykogenspeicher zu leeren",
+      "Leichtes Abendessen mit Eiweiß und Fett, nach dem Abendtraining keine Kohlenhydrate mehr",
+      "Morgens sind Wasser und Kaffee erlaubt, aber vor dem Lauf keine Kohlenhydrate aufnehmen",
+      "Diese Einheit höchstens einmal pro Woche durchführen, die Stoffwechselbelastung ist erheblich"
+    ],
+    "commonMistakes": [
+      "Mit einem einfachen nüchternen Dauerlauf verwechseln, die vorherige Entleerung ist entscheidend",
+      "In Z3 oder höher laufen, statt strikt in Z2 zu bleiben",
+      "Nach der Einheit nicht richtig auftanken (Zeitfenster von 30 Minuten)"
+    ],
+    "cooldownStructure.0.description": "Auslaufen, dann innerhalb von 30 Minuten ein kohlenhydrat- und eiweißreiches Frühstück",
+    "cooldownTemplate.0.description": "Auslaufen, dann innerhalb von 30 Minuten ein kohlenhydrat- und eiweißreiches Frühstück",
+    "description": "60-75-minütiger nüchterner Dauerlauf in Zone 2 am Morgen nach einer intensiven Einheit am Vorabend und einer Nacht ohne Kohlenhydratzufuhr. Verstärkt die mitochondriale Biogenese und die Fettoxidation stärker als ein einfacher nüchterner Lauf.",
+    "mainSetStructure.0.description": "60-75min nüchterner Dauerlauf in Z2 mit teilweise entleerten Glykogenspeichern (intensive Einheit am Vorabend plus Nacht ohne Kohlenhydrate). Das Belastungsempfinden (RPE) ist höher als üblich",
+    "mainSetTemplate.0.description": "60-75min nüchterner Dauerlauf in Z2 mit teilweise entleerten Glykogenspeichern (intensive Einheit am Vorabend plus Nacht ohne Kohlenhydrate). Das Belastungsempfinden (RPE) ist höher als üblich",
+    "name": "Train Low (Glykogenentleerung)",
+    "warmupStructure.0.description": "5min zügig gehen",
+    "warmupTemplate.0.description": "5min zügig gehen"
+  },
+  "END-017": {
+    "$src": "5b021f21",
+    "coachingTips": [
+      "Benötigt einen mit HRV kompatiblen Herzfrequenzgurt (Polar H10, Garmin HRM-Pro) und eine DFA-alpha1-App (HRV Logger, RUNALYZE)",
+      "DFA alpha1 = 0.75 entspricht der aeroben Schwelle (LT1), der Grenze zwischen Z1-Z2 und Z3",
+      "Diese Einheit eignet sich ideal, um dein Z2-Tempo ohne Labortest zu bestimmen",
+      "Regelmäßig durchführen (alle 4-6 Wochen), um die Entwicklung deiner aeroben Schwelle zu verfolgen"
+    ],
+    "commonMistakes": [
+      "Statt eines Herzfrequenzgurts einen optischen Sensor am Handgelenk verwenden (HRV-Signal zu schwach)",
+      "Schwankungen von alpha1 ignorieren und ohne Anpassung in gleichbleibendem Tempo laufen",
+      "Auf einer zu hügeligen Strecke laufen, wodurch das Signal instabil wird"
+    ],
+    "cooldownStructure.0.description": "Progressives Auslaufen",
+    "cooldownTemplate.0.description": "Progressives Auslaufen",
+    "description": "45-60 Minuten ohne Unterbrechung laufen und dabei den DFA-alpha1-Wert mit einem HRV-kompatiblen Herzfrequenzgurt bei 0.75 (±0.05) halten. Ermöglicht präzises polarisiertes Training an der aeroben Schwelle (LT1) ohne Laktatmessgerät und ist wissenschaftlich durch Vergleiche mit der Laktat- und ventilatorischen Schwelle validiert.",
+    "mainSetStructure.0.description": "45-60min ohne Unterbrechung laufen und DFA alpha1 = 0.75 (±0.05) halten. Langsamer werden, wenn alpha1 < 0.70. Leicht beschleunigen, wenn alpha1 > 0.80. Das Durchschnittstempo bei alpha1 = 0.75 als LT1-Tempo notieren",
+    "mainSetTemplate.0.description": "45-60min ohne Unterbrechung laufen und DFA alpha1 = 0.75 (±0.05) halten. Langsamer werden, wenn alpha1 < 0.70. Leicht beschleunigen, wenn alpha1 > 0.80. Das Durchschnittstempo bei alpha1 = 0.75 als LT1-Tempo notieren",
+    "name": "Lauf an der aeroben Schwelle nach DFA Alpha1",
+    "warmupStructure.0.description": "Sehr langsam joggen, um das HRV-Signal zu stabilisieren",
+    "warmupTemplate.0.description": "Sehr langsam joggen, um das HRV-Signal zu stabilisieren"
+  },
+  "END-018": {
+    "$src": "b5270e95",
+    "coachingTips": [
+      "Bewerte diese Einheit danach, wie frisch du dich am nächsten Tag fühlst, nicht nach dem Tempo: Danach solltest du noch eine Qualitätseinheit absolvieren können",
+      "Bei Läufen über 75 Minuten Flüssigkeit mitnehmen, auch bei kühlem Wetter",
+      "Hügeliges Gelände ist ein Vorteil, solange die Anstrengung bergauf gleichmäßig bleibt",
+      "Zwei solcher Einheiten pro Woche reichen als Grundlage für einen Umfang von 90 bis 120 km"
+    ],
+    "commonMistakes": [
+      "Das Tempo Richtung Marathonpace steigern, weil sich die Beine gut anfühlen: Das verfehlt den Zweck",
+      "Die Einheit am Tag vor einem Schwellen- oder VO2max-Training ansetzen",
+      "Auf Verpflegung verzichten, weil ein lockerer Lauf vermeintlich nichts erfordert"
+    ],
+    "cooldownStructure.0.description": "10min locker auslaufen, mit kurzen Schritten",
+    "cooldownTemplate.0.description": "10min locker auslaufen, mit kurzen Schritten",
+    "description": "Durchgehender Lauf über 90 bis 110 Minuten in Zone 2 im unteren Bereich auf hügeligem Gelände. Diese Einheit baut den Wochenumfang für Läufer mit hohem Trainingsvolumen auf: weder Tempodauerlauf noch langer Lauf, sondern reine aerobe Arbeit zwischen zwei Qualitätseinheiten.",
+    "mainSetStructure.0.description": "70-80min in Zone 2 im unteren Bereich, durchgehend im Gesprächstempo. Das Tempo soll am Ende dem Anfangstempo entsprechen: Wird es schneller, war der Start zu schnell",
+    "mainSetTemplate.0.description": "70-80min in Zone 2 im unteren Bereich, durchgehend im Gesprächstempo. Das Tempo soll am Ende dem Anfangstempo entsprechen: Wird es schneller, war der Start zu schnell",
+    "name": "Umfangslauf für die Grundlagenausdauer",
+    "warmupStructure.0.description": "15min sehr allmählich beginnen, ohne auf das Tempo zu achten",
+    "warmupTemplate.0.description": "15min sehr allmählich beginnen, ohne auf das Tempo zu achten"
+  },
+  "END-019": {
+    "$src": "680c2e51",
+    "coachingTips": [
+      "Bei zwei Stunden Laufen ab der zweiten Stunde 30 bis 60g Kohlenhydrate pro Stunde zuführen",
+      "Wöchentlich den Untergrund wechseln, um die mechanische Belastung zu verteilen",
+      "Sinkt die Schrittfrequenz deutlich, die Einheit abkürzen: Der aerobe Nutzen gleicht einen schlechteren Laufschritt nicht aus",
+      "Diese Einheit ist ein guter Ersatz für einen zweigeteilten Trainingstag, wenn der Zeitplan das nicht zulässt"
+    ],
+    "commonMistakes": [
+      "Ohne Grundlage im Umfang damit beginnen: Zwei lockere Stunden baut man auf, sie lassen sich nicht improvisieren",
+      "Immer auf Asphalt laufen und so die Stoßbelastung anhäufen",
+      "Die Einheit mit einem langen Lauf verwechseln: Es gibt keinen Tempoblock und keine Distanzvorgabe"
+    ],
+    "cooldownStructure.0.description": "15min ganz locker",
+    "cooldownTemplate.0.description": "15min ganz locker",
+    "description": "Lauf über 110 bis 130 Minuten in Zone 2 auf welligem Gelände, bei dem es nur darum geht, Zeit auf den Beinen zu verbringen. Für Läufer mit mehr als 120 km pro Woche, deren Laufökonomie auch nach zwei Stunden ohne technische Einbußen stabil bleibt.",
+    "mainSetStructure.0.description": "85-95min in Zone 2 bei gleichmäßigem Tempo. Auf die Schrittfrequenz statt auf das Tempo achten: Ein Rückgang um mehr als 3 Schritte pro Minute signalisiert technische Ermüdung",
+    "mainSetTemplate.0.description": "85-95min in Zone 2 bei gleichmäßigem Tempo. Auf die Schrittfrequenz statt auf das Tempo achten: Ein Rückgang um mehr als 3 Schritte pro Minute signalisiert technische Ermüdung",
+    "name": "Grundlagenausdauer mit hohem Umfang",
+    "warmupStructure.0.description": "20min locker einlaufen, Tempo in Zone 1 frei wählen",
+    "warmupTemplate.0.description": "20min locker einlaufen, Tempo in Zone 1 frei wählen"
+  },
+  "END-020": {
+    "$src": "546a4cc6",
+    "coachingTips": [
+      "Den Abstand zwischen den Hälften moderat halten: 10 bis 15s/km, nicht 40",
+      "Die Atmung ist der Maßstab; Nasenatmung sollte durchgehend möglich bleiben",
+      "Gegen Ende der Basisphase sinnvoll, um auf die anschließende Schwellenarbeit vorzubereiten",
+      "Zur Wochenmitte zwischen zwei Qualitätseinheiten einplanen"
+    ],
+    "commonMistakes": [
+      "Die zweite Hälfte in einen Tempodauerlauf verwandeln und den aeroben Charakter verlieren",
+      "Zu schnell starten und nicht mehr steigern können, wodurch die Absicht ins Gegenteil verkehrt wird",
+      "Am Tag vor einer Schwellen-Einheit einplanen"
+    ],
+    "cooldownStructure.0.description": "10min locker",
+    "cooldownTemplate.0.description": "10min locker",
+    "description": "70 bis 85 Minuten Lauf in zwei Hälften: die erste in der oberen Zone 1, die zweite in der oberen Zone 2, ohne jemals die Schwelle zu überschreiten. Vermittelt, schneller zu beenden als begonnen, ein Reflex, der im Wettkampf entscheidend ist.",
+    "mainSetStructure.0.description": "30min in der oberen Zone 1, bewusst zurückhalten",
+    "mainSetStructure.1.description": "30min in der oberen Zone 2, um 10 bis 15s/km steigern, ohne jemals das Schwellentempo zu erreichen",
+    "mainSetTemplate.0.description": "30min in der oberen Zone 1, bewusst zurückhalten",
+    "mainSetTemplate.1.description": "30min in der oberen Zone 2, um 10 bis 15s/km steigern, ohne jemals das Schwellentempo zu erreichen",
+    "name": "Ausdauerlauf mit negativem Split",
+    "warmupStructure.0.description": "10min sehr langsam; das Anfangstempo sollte sich zu leicht anfühlen",
+    "warmupTemplate.0.description": "10min sehr langsam; das Anfangstempo sollte sich zu leicht anfühlen"
+  },
+  "END-021": {
+    "$src": "be1803d1",
+    "coachingTips": [
+      "In der spezifischen Phase sichern diese Läufe den Umfang, während die Qualitätseinheiten kürzer werden",
+      "Bei schweren Beinen lieber die Dauer kürzen als die Intensität, die ohnehin schon minimal ist",
+      "Eine vertraute, einfache Strecke nimmt den Anreiz, das Tempo zu steigern"
+    ],
+    "commonMistakes": [
+      "Das Tempo erhöhen, weil es sich zu leicht anfühlt, und dadurch die nächste Qualitätseinheit beeinträchtigen",
+      "Den Lauf in einer vollen Woche auslassen und damit den Umfang im ungünstigsten Moment senken",
+      "Daraus spontan einen langen Lauf machen"
+    ],
+    "cooldownStructure.0.description": "8min locker",
+    "cooldownTemplate.0.description": "8min locker",
+    "description": "55 bis 70 Minuten Lauf in Zone 2, um den Umfang in Wochen zu halten, in denen die Qualitätseinheiten im Vordergrund stehen. Lang genug, um zu zählen, und locker genug, um die nächste Einheit nicht zu beeinträchtigen.",
+    "mainSetStructure.0.description": "40-50min in Zone 2, gleichmäßig und ohne Ehrgeiz. Ziel ist, sich am Ende so zu fühlen, als könnte man gleich weiterlaufen",
+    "mainSetTemplate.0.description": "40-50min in Zone 2, gleichmäßig und ohne Ehrgeiz. Ziel ist, sich am Ende so zu fühlen, als könnte man gleich weiterlaufen",
+    "name": "Begleitlauf in der spezifischen Phase",
+    "warmupStructure.0.description": "10min allmählich einlaufen",
+    "warmupTemplate.0.description": "10min allmählich einlaufen"
+  },
+  "END-022": {
+    "$src": "f1ece021",
+    "coachingTips": [
+      "Je nach Tag 6 bis 8 Wiederholungen, 7 ist der Richtwert",
+      "Eine Steigerung ist kein Sprint: Tempo allmählich erhöhen und vor dem Ende wieder locker lassen",
+      "Es geht um Technik, nicht um Belastung. Wenn du außer Atem bist, läufst du zu schnell",
+      "Geeignet für die Grundlagen- und Aufbauphase, zweimal pro Woche ohne Bedenken",
+      "Sehnen schonen: lieber auf Gras oder der Bahn als auf Asphalt laufen"
+    ],
+    "commonMistakes": [
+      "Vollgas laufen und die Einheit in ein verkapptes Tempotraining verwandeln",
+      "Die Erholung zwischen den Steigerungen verkürzen",
+      "Die Steigerungen gleich zu Beginn des Laufs mit noch kalten Beinen machen"
+    ],
+    "cooldownStructure.0.description": "8min ganz locker",
+    "cooldownTemplate.0.description": "8min ganz locker",
+    "description": "60 bis 75 Minuten in Zone 2 laufen und zum Schluss 6 bis 8 Steigerungen über 20 Sekunden mit allmählicher Tempoerhöhung machen. Erhält die Beinschnelligkeit während umfangreicher Trainingsblöcke, ohne messbare Ermüdung zu verursachen.",
+    "mainSetStructure.0.description": "45min en zone 2, allure permettant de converser",
+    "mainSetStructure.1.between.0.description": "60s",
+    "mainSetStructure.1.steps.0.description": "20s-Steigerungen bis zum 5-km-Tempo, dazwischen 60s Erholung im Gehen oder Traben",
+    "mainSetTemplate.0.description": "45min en zone 2, allure permettant de converser",
+    "mainSetTemplate.1.description": "7 × 20s-Steigerungen bis zum 5-km-Tempo, dazwischen 60s Erholung im Gehen oder Traben",
+    "mainSetTemplate.1.recovery": "60s",
+    "name": "Grundlagenlauf mit Steigerungen",
+    "warmupStructure.0.description": "10min mit allmählicher Tempoerhöhung starten",
+    "warmupTemplate.0.description": "10min mit allmählicher Tempoerhöhung starten"
+  },
+  "END-023": {
+    "$src": "0d2e25ca",
+    "coachingTips": [
+      "Wenn du nicht mehr sprechen kannst, werde langsamer",
+      "Eine flache oder hügelige Strecke reicht aus"
+    ],
+    "commonMistakes": [
+      "An lockeren Tagen zu schnell laufen",
+      "Nicht geplante Steigerungen hinzufügen"
+    ],
+    "cooldownStructure.0.description": "In lockerem Trab erholen",
+    "cooldownTemplate.0.description": "In lockerem Trab erholen",
+    "description": "Der Lauf für jeden Tag: locker auf ebenem Gelände in einem Tempo laufen, bei dem du dich unterhalten kannst. Er macht den größten Teil des Wochenumfangs eines gut aufgebauten Trainings aus.",
+    "mainSetStructure.0.description": "Lockerer Dauerlauf",
+    "mainSetTemplate.0.description": "Lockerer Dauerlauf",
+    "name": "Lockerer aerober Lauf",
+    "warmupStructure.0.description": "Mit lockerem Traben beginnen",
+    "warmupTemplate.0.description": "Mit lockerem Traben beginnen"
+  },
+  "END-024": {
+    "$src": "d55b9af1",
+    "coachingTips": [
+      "Locker laufen, die Dauer setzt den Trainingsreiz",
+      "Ebener oder leicht welliger Untergrund genügt"
+    ],
+    "commonMistakes": [
+      "Aus Gewohnheit im Marathontempo laufen"
+    ],
+    "cooldownStructure.0.description": "In lockerem Trab erholen",
+    "cooldownTemplate.0.description": "In lockerem Trab erholen",
+    "description": "Lockerer Lauf für umfangreiche Trainingswochen: länger, aber weiterhin in lockerem Tempo, um den Umfang ohne unnötige Ermüdung zu steigern.",
+    "mainSetStructure.0.description": "Lockerer Dauerlauf",
+    "mainSetTemplate.0.description": "Lockerer Dauerlauf",
+    "name": "Gleichmäßiger aerober Lauf",
+    "warmupStructure.0.description": "Mit lockerem Traben beginnen",
+    "warmupTemplate.0.description": "Mit lockerem Traben beginnen"
+  }
+}

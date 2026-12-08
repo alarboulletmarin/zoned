@@ -8,6 +8,7 @@
  */
 
 import { unlocalizedContentLinks } from "./prerender-links";
+import { replaceDefaultSeo } from "./default-seo";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -163,13 +164,6 @@ function splitPrelude(html: string): { head: string; body: string } {
   return { head: html.slice(0, marker), body: html.slice(marker) };
 }
 
-function stripDefaultSeo(html: string): string {
-  return html
-    .replace(/<title\b[^>]*\bdata-default-seo\b[^>]*>[\s\S]*?<\/title>\s*/g, "")
-    .replace(/<script\b[^>]*\bdata-default-seo\b[^>]*>[\s\S]*?<\/script>\s*/g, "")
-    .replace(/<(?:meta|link)\b[^>]*\bdata-default-seo\b[^>]*\/?>\s*/g, "");
-}
-
 function removeLoadingShell(html: string): string {
   const start = html.indexOf('<div id="loading-shell"');
   if (start === -1) return html;
@@ -209,7 +203,7 @@ function languageGuard(lang: SupportedLanguage): string {
 function applyRender(shell: string, rendered: string, pathname: string, lang: SupportedLanguage): string {
   const { head, body } = splitPrelude(rendered);
   const hoisted = head.replace(/hrefLang=/g, "hreflang=");
-  let html = stripDefaultSeo(shell);
+  let html = replaceDefaultSeo(shell, hoisted);
   html = html.replace(
     /<html\b[^>]*>/,
     `<html lang="${lang}" data-prerender-path="${pathname}" data-prerender-lang="${lang}">`,
@@ -218,8 +212,9 @@ function applyRender(shell: string, rendered: string, pathname: string, lang: Su
     throw new Error(`Pas de #root dans la coquille de ${pathname}`);
   }
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
-  const headInsert = `${lang !== DEFAULT_LANGUAGE ? languageGuard(lang) : ""}${hoisted}`;
-  html = html.replace("</head>", `${headInsert}</head>`);
+  if (lang !== DEFAULT_LANGUAGE) {
+    html = html.replace("</head>", `${languageGuard(lang)}</head>`);
+  }
   if (!(pathname === "/" && lang === DEFAULT_LANGUAGE)) html = removeLoadingShell(html);
   return html;
 }
@@ -282,9 +277,9 @@ async function main(): Promise<void> {
   }
   // Vercel sert dist/404.html avec un statut 404 pour toute URL sans fichier ni
   // rewrite. Coquille nue en noindex : le SPA y affiche NotFoundPage.
-  const notFound = stripDefaultSeo(shells.get("/") ?? readFileSync(join(DIST, "index.html"), "utf-8")).replace(
-    "</head>",
-    `<title>Page introuvable | Zoned</title><meta name="robots" content="noindex" /></head>`,
+  const notFound = replaceDefaultSeo(
+    shells.get("/") ?? readFileSync(join(DIST, "index.html"), "utf-8"),
+    `    <title>Page introuvable | Zoned</title><meta name="robots" content="noindex" />`,
   );
   writeFileSync(join(DIST, "404.html"), notFound);
 

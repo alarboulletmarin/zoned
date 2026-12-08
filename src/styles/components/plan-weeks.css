@@ -216,6 +216,9 @@
   }
 
   .zn-pw__sess-marks {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     inline-size: 100%;
     padding-inline-start: calc(62px + var(--sp-6));
   }

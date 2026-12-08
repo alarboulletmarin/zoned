@@ -73,7 +73,7 @@ export function PlanSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side={side} className="zn-plansheet" initialFocus={selectedRef}>
+      <SheetContent side={side} className="zn-plansheet" initialFocus={selectedRef} stable>
         <div className="zn-plansheet__head">
           <SheetTitle className="zn-plansheet__title">{t("page.sheet.title")}</SheetTitle>
           <SheetDescription className="zn-plansheet__sub">

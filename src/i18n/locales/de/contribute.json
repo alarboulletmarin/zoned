@@ -1,0 +1,174 @@
+{
+  "title": "Mitmachen",
+  "subtitle": "Schlage der Community eine Trainingseinheit vor",
+  "description": "Teile deine liebsten Trainingseinheiten mit der Zoned-Community",
+  "quickIdea": {
+    "title": "Schnelle Idee",
+    "subtitle": "Beschreibe deine Trainingsidee in wenigen Worten",
+    "nameLabel": "Name der Einheit",
+    "namePlaceholder": "Zum Beispiel: Fahrtspiel in der Natur",
+    "descriptionLabel": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibe die Einheit, ihr Ziel und die Durchführung ...",
+    "categoryLabel": "Kategorie",
+    "difficultyLabel": "Niveau"
+  },
+  "fullWorkout": {
+    "title": "Vollständige Einheit",
+    "subtitle": "Erstelle eine detaillierte Einheit mit direkter Vorschau",
+    "step1Title": "Grundlagen",
+    "step2Title": "Aufwärmen und Hauptteil",
+    "step3Title": "Auslaufen",
+    "step4Title": "Vorschau",
+    "nameLabel": "Name (FR)",
+    "nameEnLabel": "Name (EN)",
+    "nameEnPlaceholder": "Englischer Name (optional)",
+    "descriptionLabel": "Beschreibung (FR)",
+    "descriptionEnLabel": "Beschreibung (EN)",
+    "descriptionEnPlaceholder": "Englische Beschreibung (optional)",
+    "sessionTypeLabel": "Art der Einheit",
+    "targetSystemLabel": "Zielsystem",
+    "durationLabel": "Übliche Dauer",
+    "durationMin": "Min.",
+    "durationMax": "Max."
+  },
+  "blocks": {
+    "warmup": "Aufwärmen",
+    "mainSet": "Hauptteil",
+    "cooldown": "Auslaufen",
+    "addBlock": "Block hinzufügen",
+    "addSegment": "Abschnitt hinzufügen",
+    "addRepeat": "Wiederholung hinzufügen",
+    "removeBlock": "Entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "segment": "Abschnitt",
+    "repeat": "Wiederholung",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Zum Beispiel: Lockerer Lauf in Z2 mit Steigerung",
+    "descriptionEn": "Beschreibung (EN)",
+    "descriptionEnPlaceholder": "Englische Beschreibung (optional)",
+    "duration": "Dauer",
+    "durationMinutes": "Minuten",
+    "durationSeconds": "Sekunden",
+    "durationClock": "Dauer",
+    "distanceM": "Distanz (m)",
+    "zone": "Zone",
+    "zonePlaceholder": "Zum Beispiel: Z2 oder Z4-Z5",
+    "repetitions": "Wiederholungen",
+    "count": "Anzahl",
+    "unit": "Einheit",
+    "steps": "Schritte innerhalb der Schleife",
+    "between": "Schritte zwischen Durchläufen",
+    "role": "Funktion",
+    "roles": {
+      "effort": "Belastung",
+      "recovery": "Erholung",
+      "transition": "Übergang"
+    },
+    "units": {
+      "reps": "Wiederholungen",
+      "sets": "Sätze",
+      "blocks": "Blöcke"
+    },
+    "recovery": "Erholung",
+    "recoveryPlaceholder": "Zum Beispiel: 2 min lockeres Laufen in Z1",
+    "emptyState": "Noch keine Blöcke. Füge einen hinzu, um loszulegen."
+  },
+  "tips": {
+    "coachingLabel": "Trainingstipps",
+    "coachingPlaceholder": "Zum Beispiel: Locker und gleichmäßig laufen",
+    "mistakesLabel": "Häufige Fehler",
+    "mistakesPlaceholder": "Zum Beispiel: Die ersten Wiederholungen zu schnell beginnen",
+    "coachingEnLabel": "Trainingstipps (EN)",
+    "mistakesEnLabel": "Häufige Fehler (EN)",
+    "addTip": "Hinzufügen",
+    "removeTip": "Entfernen"
+  },
+  "environment": {
+    "title": "Umgebung",
+    "requiresHills": "Steigungen erforderlich",
+    "requiresTrack": "Laufbahn erforderlich",
+    "prefersFlat": "Möglichst flaches Gelände",
+    "prefersSoft": "Möglichst weicher Untergrund"
+  },
+  "preview": {
+    "title": "Vorschau",
+    "show": "Vorschau anzeigen",
+    "hide": "Vorschau ausblenden",
+    "emptyState": "Fülle die Felder oben aus, um deine Einheit in der Vorschau zu sehen"
+  },
+  "submit": {
+    "generateIssue": "Auf GitHub einreichen",
+    "copyDescription": "Beschreibung kopieren",
+    "openGithub": "GitHub öffnen",
+    "urlTooLong": "Die Beschreibung ist für einen direkten Link zu lang. Sie wurde in die Zwischenablage kopiert.",
+    "copied": "In die Zwischenablage kopiert!",
+    "success": "Vielen Dank für deinen Beitrag!",
+    "thankYou": "Die Projektverantwortlichen werden deine Einheit prüfen.",
+    "required": "Dieses Feld ist erforderlich",
+    "atLeastOneBlock": "Füge dem Hauptteil mindestens einen Block hinzu"
+  },
+  "steps": {
+    "next": "Weiter",
+    "previous": "Zurück",
+    "step": "Schritt"
+  },
+  "kicker": "Trainingseinheit vorschlagen",
+  "translation": {
+    "modeLabel": "Was du beitragen möchtest",
+    "modeWorkout": "Eine Einheit",
+    "modeTranslation": "Eine Übersetzung",
+    "subtitle": "Hilf mit, Zoned in deine Sprache zu übersetzen, einen Abschnitt oder einen Bereich nach dem anderen.",
+    "progressTitle": "Stand der einzelnen Sprachen",
+    "progressHint": "Anteil der Zoned-Texte in Oberfläche und Inhalten, nach Wörtern gezählt. Wird mit jeder Veröffentlichung neu gemessen.",
+    "areasTitle": "{{language}}, Bereich für Bereich",
+    "missing": "Was fehlt",
+    "complete": "Vollständig",
+    "proposeTitle": "Deine Sprache fehlt?",
+    "proposeText": "Eröffne ein Issue: Eine Sprache kommt hinzu, sobald sich jemand bereit erklärt, sie zu übersetzen. Zuerst die Oberfläche, dann die Inhalte.",
+    "proposeButton": "Sprache vorschlagen",
+    "rulesTitle": "Die Regeln",
+    "rules": {
+      "source": "Übersetze aus dem französischen Original. Der englische Text ist bereits eine Übersetzung.",
+      "variables": "Lass Variablen wie {{count}} und Tags unverändert.",
+      "complete": "Übersetze alles. Ein medizinischer Warnhinweis im Glossar wird vollständig übersetzt und niemals zusammengefasst.",
+      "license": "Schreibe selbst und prüfe maschinelle Übersetzungen. Du behältst dein Urheberrecht. Übersetzungen unterliegen der Lizenz des Originals, bei Einheiten und Plänen CC BY 4.0. Eine CLA ist nicht erforderlich."
+    },
+    "waysTitle": "Drei Möglichkeiten zu helfen",
+    "ways": {
+      "passage": {
+        "title": "Ein Abschnitt, direkt vor Ort",
+        "text": "Öffne eine Seite in deiner Sprache: Jeder mit EN markierte Text hat eine Schaltfläche „Übersetzen“, die ein GitHub-Issue vorbereitet.",
+        "link": "Einheiten durchstöbern"
+      },
+      "batch": {
+        "title": "Mehrere Texte auf GitHub",
+        "text": "Lade die fehlenden Texte eines Bereichs herunter, übersetze sie und reiche einen Pull Request für src/data/i18n ein.",
+        "link": "Fehlende Texte, {{language}} (.json)",
+        "pull": "Pull Request für eine Übersetzung öffnen"
+      },
+      "review": {
+        "title": "Eine Durchsicht",
+        "text": "Lies eine veröffentlichte Übersetzung und melde, was unnatürlich klingt.",
+        "link": "Prüfliste"
+      }
+    },
+    "nativeReview": {
+      "title": "{{language}}, noch zu prüfen",
+      "hint": "Diese Prüfung wurde noch nicht von einer muttersprachlichen Person durchgeführt.",
+      "it": {
+        "terms": "Einheitliche Verwendung von VAM und VO2max.",
+        "address": "Die Anrede (tu oder voi): Die Texte mischen beide Formen.",
+        "warnings": "Die Warnhinweise im Glossar: Hyponatriämie als medizinischer Notfall, Nebenwirkungen von Koffein über 6 mg/kg, ärztliche Abklärung bei Verdacht auf einen Ermüdungsbruch."
+      },
+      "de": {
+        "terms": "Trainingsbegriffe auf natürliche und einheitliche Verwendung prüfen: Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max und vVO2max."
+      }
+    },
+    "thanksTitle": "Vielen Dank",
+    "kicker": "Zoned übersetzen",
+    "areaLanguage": "Zielsprache",
+    "thanksBy": ", von "
+  },
+  "workoutFormat": "Format der Einheit"
+}

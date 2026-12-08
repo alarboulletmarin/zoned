@@ -64,10 +64,10 @@ export async function loadArticleContent(
   }
 
   // Check if loader exists
-  const loader = contentLoaders[slug];
-  if (!loader) {
+  if (!Object.hasOwn(contentLoaders, slug)) {
     return null;
   }
+  const loader = contentLoaders[slug];
 
   // Create loading promise with dynamic import
   const loadPromise = (async () => {

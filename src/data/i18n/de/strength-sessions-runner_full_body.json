@@ -1,0 +1,100 @@
+{
+  "STR-001": {
+    "$src": "024d5c9c",
+    "coachingTips": [
+      "Bewegungsqualität vor Last: leicht beginnen und schrittweise steigern",
+      "Natürlich atmen und während der konzentrischen Anstrengung ausatmen",
+      "Diese Einheit mindestens 48h vor einer intensiven Laufeinheit einplanen",
+      "Ein kontrolliertes Tempo halten: 2 Sekunden hoch, 2 Sekunden runter"
+    ],
+    "commonMistakes": [
+      "Von Anfang an zu viel Gewicht nehmen und dadurch die Technik verschlechtern",
+      "Das Aufwärmen überspringen und direkt mit den Hauptübungen beginnen",
+      "Die Knie in der Gesäßbrücke in die Überstreckung drücken"
+    ],
+    "cooldownBlocks.0.notes": "30 Sekunden pro Seite, Hüftbeuger sanft dehnen",
+    "cooldownBlocks.1.notes": "30 Sekunden pro Seite, tiefe Spannung im Gesäß lösen",
+    "description": "Ganzheitliche Krafteinheit für Laufanfängerinnen und Laufanfänger. Grundübungen mit vielen Wiederholungen und leichter Last entwickeln die muskuläre Ausdauer und Propriozeption, ohne übermäßig zu ermüden.",
+    "mainBlocks.0.notes": "Kurzhantel vor der Brust halten, absenken, bis die Oberschenkel parallel zum Boden sind",
+    "mainBlocks.1.notes": "10 Wiederholungen pro Bein, hinteres Knie streift den Boden, Oberkörper aufrecht",
+    "mainBlocks.2.notes": "Körper von Kopf bis Fersen ausrichten, Bauch und Gesäß anspannen",
+    "mainBlocks.3.notes": "Volle Bewegungsamplitude, Brust streift den Boden. Bei Bedarf auf den Knien",
+    "mainBlocks.4.notes": "Füße hüftbreit aufstellen, oben das Gesäß anspannen und 1 Sekunde halten",
+    "name": "Ganzkörpertraining für Einsteiger",
+    "warmupBlocks.0.notes": "Gesäß aktivieren, kontrollierte Bewegung ohne Band",
+    "warmupBlocks.1.notes": "Gegenüberliegenden Arm und gegenüberliegendes Bein langsam strecken, Becken stabil halten"
+  },
+  "STR-002": {
+    "$src": "bdf23473",
+    "coachingTips": [
+      "Die Gewichte um 5 % erhöhen, wenn alle Wiederholungen mit guter Technik gelingen",
+      "Kniebeuge mit Langhantel und rumänisches Kreuzheben sind die Säulen dieser Einheit: dort die Kraft einsetzen",
+      "Diese Einheit möglichst mit 48-72h Abstand zu Intervalltrainings planen",
+      "Zwischen den Sätzen trinken und Wasser griffbereit halten"
+    ],
+    "commonMistakes": [
+      "Den Rücken beim rumänischen Kreuzheben runden: die Wirbelsäule neutral halten",
+      "Beim Step-up mit dem Vorfuß statt über die Ferse abzudrücken",
+      "Die Kniebeuge verkürzen, um ein zu schweres Gewicht auszugleichen"
+    ],
+    "cooldownBlocks.0.notes": "Oberschenkelrückseiten langsam ausrollen und auf empfindliche Stellen achten",
+    "cooldownBlocks.1.notes": "Quadrizeps ausrollen und nicht direkt über das Knie rollen",
+    "description": "Komplettes Krafttraining für fortgeschrittene Freizeitläufer. Mittlere Gewichte und beidbeinige sowie einbeinige Übungen helfen, muskuläre Ungleichgewichte auszugleichen und die Laufökonomie zu verbessern.",
+    "mainBlocks.0.notes": "Kontrolliert absenken, Oberschenkel mindestens parallel zum Boden. Mittleres Gewicht, Technik zuerst",
+    "mainBlocks.1.notes": "Hüfte nach hinten schieben, Kurzhanteln an den Beinen entlangführen, Dehnung der Oberschenkelrückseite spüren",
+    "mainBlocks.2.notes": "8 Wiederholungen pro Bein, über die Ferse abdrücken, Kastenhöhe 40-50 cm",
+    "mainBlocks.3.notes": "Drehung widerstehen, Arme nach vorn strecken, Band oder Kabel auf Brusthöhe",
+    "mainBlocks.4.notes": "Ellbogen nach hinten ziehen, Schulterblätter zusammenführen, Oberkörper stabil halten",
+    "name": "Ganzkörpertraining für Fortgeschrittene",
+    "warmupBlocks.0.notes": "Mit einem Widerstandsband oberhalb der Knie kontrollierte Seitwärtsschritte machen",
+    "warmupBlocks.1.notes": "Lendenwirbelsäule am Boden halten und langsam strecken"
+  },
+  "STR-003": {
+    "$src": "1cea9cda",
+    "coachingTips": [
+      "Bei Kniebeugen mit RPE 8 hast du noch etwa 2 Wiederholungen in Reserve",
+      "Progressiv aufwärmen: leere Stange, dann 50 %, 70 %, 85 % der Ziellast",
+      "Diese Einheit mindestens 72h von einer wichtigen Laufeinheit entfernt einplanen",
+      "Wenn die Technik vor Wiederholung 5 nachlässt, die Last um 5 % reduzieren"
+    ],
+    "commonMistakes": [
+      "Vor schweren Lasten nicht ausreichend aufwärmen: Verletzungsrisiko",
+      "Diese Einheit am Tag vor einem VO2max-Intervalltraining einplanen",
+      "Eingeschränkte Sprunggelenksbeweglichkeit bei Kniebeugen durch übermäßige Rumpfneigung ausgleichen"
+    ],
+    "cooldownBlocks.0.notes": "Nach hoher Belastung die hintere Oberschenkelmuskulatur mit der Faszienrolle bearbeiten",
+    "cooldownBlocks.1.notes": "Hüftbeugerdehnung, 30 Sekunden pro Seite",
+    "description": "Maximalkrafteinheit für erfahrene Läufer. Hohe Lasten und wenige Wiederholungen zur Maximierung der neuromuskulären Rekrutierung und der Laufökonomie, nach dem Protokoll von Beattie et al. (2017).",
+    "mainBlocks.0.notes": "Hohe Last, 4-5 RM. Makellose Technik, bei nachlassender Form sofort abbrechen",
+    "mainBlocks.1.notes": "Den Rücken vollständig an der Bank abstützen, Gesäß oben 2 Sekunden anspannen",
+    "mainBlocks.2.notes": "6 Wiederholungen pro Bein, hinterer Fuß auf der Bank, kontrolliertes Absenken über 3 Sekunden",
+    "mainBlocks.3.notes": "Bauchlage, Arme in Y-Form anheben, Schulterblätter zusammenziehen",
+    "mainBlocks.4.notes": "30 Sekunden pro Seite, Körper perfekt ausgerichtet, kein Verdrehen des Beckens",
+    "name": "Ganzkörpertraining für Fortgeschrittene",
+    "warmupBlocks.0.notes": "Gesäß progressiv aktivieren, voller Bewegungsumfang",
+    "warmupBlocks.1.notes": "Körpermitte vor hohen Lasten aktivieren, strikte Plank-Ausführung"
+  },
+  "STR-004": {
+    "$src": "d289a74a",
+    "coachingTips": [
+      "Ziel ist der Erhalt, nicht die Steigerung: 70-80 % der üblichen Last beibehalten",
+      "Ideal 3-5 Tage vor dem Wettkampf, um den Muskeltonus zu erhalten",
+      "Kurze Dauer, um Muskelkater während der Taperingphase zu minimieren",
+      "Auf den Körper hören: Bei anhaltender Müdigkeit die Belastung weiter reduzieren"
+    ],
+    "commonMistakes": [
+      "Die Lasten während der Taperingphase erhöhen, statt sie zu reduzieren",
+      "Krafttraining während der Taperingphase ganz auslassen und dadurch Anpassungen verlieren",
+      "Aus Gewohnheit zusätzliche Übungen hinzufügen"
+    ],
+    "cooldownBlocks.0.notes": "Leichte Piriformis-Dehnung, 30 Sekunden pro Seite",
+    "description": "Reduzierte Erhaltungseinheit, um Kraftzuwächse während der Tapering- oder Erholungsphase zu bewahren. Geringer Umfang erhält die Kraft, ohne vor dem Wettkampf zusätzliche Ermüdung zu erzeugen.",
+    "mainBlocks.0.notes": "Mittlere Last, auf saubere Ausführung achten. Nicht bis zur Ermüdung trainieren",
+    "mainBlocks.1.notes": "8 Wiederholungen pro Bein, Kurzhantel optional, Gleichgewicht und Kontrolle haben Vorrang",
+    "mainBlocks.2.notes": "Statisch halten, Körper in einer Linie",
+    "mainBlocks.3.notes": "Normale oder kniende Liegestütze, voller Bewegungsumfang",
+    "name": "Ganzkörpertraining zum Erhalt",
+    "warmupBlocks.0.notes": "Kurze 90/90-Hüftmobilisation zur Bewegungsvorbereitung",
+    "warmupBlocks.1.notes": "Sprunggelenksmobilität, das Knie nach vorn über die Zehen schieben"
+  }
+}

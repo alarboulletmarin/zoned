@@ -784,8 +784,7 @@ dessin, pas deux réglages qui dérivent.
 `scripts/generate-wordmark.mjs` les produit, avec `--check` comme portail. Dans
 une page, le mot reste du **texte** (`Wordmark.tsx`) : le SVG ne sert que là où
 le CSS n'arrive pas — le favicon, qui n'a pas de page dont hériter la police,
-les cartes de partage rendues avec `skipFonts`, l'OG, la bannière du README et
-la vidéo.
+les cartes de partage rendues avec `skipFonts`, l'OG et la bannière du README.
 
 Deux chiffres trouvés en regardant, et qui ne se devinent pas :
 

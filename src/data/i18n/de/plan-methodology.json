@@ -1,0 +1,87 @@
+{
+  "phases": {
+    "$src": "9983d1e0",
+    "details": "Die Periodisierung folgt Daniels' Modell (Phasen I-IV), angepasst an die jeweilige Distanz. Ohne Taper verbringt ein 5-km-Plan 35 % der Wochen in der Grundlage, 35 % im Aufbau und 30 % in der Spitze; bei einem Marathon sind es 45 / 33 / 22. Kurze Pläne (< 12 Wochen) kürzen die Grundlagenphase um 8 Prozentpunkte zugunsten von Aufbau und Spitze. Zuerst wird der spezifische Block festgelegt. Sobald der Plan außerhalb des Tapers 8 Wochen umfasst, bleibt ein Mindestumfang (2 Wochen für 5 km, 10 km und Halbmarathon, 3 für Marathon): Eine einzelne Woche mit Marathontempo ist keine Spitzenphase. Die Grundlagenphase ist auf 12 Wochen begrenzt; darüber hinausgehende Wochen gehen zu 60 % in den Aufbau und zu 40 % in die Spitze.",
+    "rules.0.text": "5 km: Grundlage 35 % | Aufbau 35 % | Spitze 30 % | Taper 1 Woche",
+    "rules.1.text": "10 km / Halbmarathon: Grundlage 40 % | Aufbau 35 % | Spitze 25 % | Taper 2 Wochen",
+    "rules.2.text": "Marathon: Grundlage 45 % | Aufbau 33 % | Spitze 22 % | Taper 3 Wochen",
+    "rules.3.text": "Mindestdauer der Spitze: 2 Wochen (5 km bis Halbmarathon), 3 Wochen (Marathon); Grundlagenphase höchstens 12 Wochen",
+    "summary": "Dein Plan ist in 4 aufeinander aufbauende Phasen gegliedert: Grundlage, Aufbau, Spitze und Taper. Jede Phase hat einen eigenen Zweck.",
+    "title": "Periodisierung in 4 Phasen"
+  },
+  "polarized": {
+    "$src": "92533884",
+    "details": "Seilers 80/20-Modell zählt Einheiten: Etwa 80 % sind locker, 2 bis 3 von 10 bis 14 Einheiten sind hart. Zoned setzt es mit einem Budget für harte Tage um. Ein langer Lauf mit einem Wettkampftempo-Block zählt dabei als harter Tag: einer pro Woche in der Grundlagenphase bei bis zu 5 Lauftagen (Pfitzingers Ausdauerblock enthält nur eine Schwellen-Einheit, Daniels' Phase I nur Steigerungsläufe), ab der Aufbauphase zwei. Eine Woche mit langem Lauf im Wettkampftempo behält deshalb nur eine Schlüsseleinheit. In der Grundlage und in Entlastungswochen bleibt der lange Lauf locker. In Aufbau und Spitze enthält er höchstens jede zweite Woche einen Tempoblock, bei 5 km und 10 km gar keinen, denn dort kommt die Qualität aus Intervallen. Einen dritten harten Tag gibt es nur für fortgeschrittene und Elite-Läufer mit mindestens 5 Wettkampftagen (Pfitzingers 18/55). Über einen vollständigen Plan ergibt das 25-30 % harte Einheiten und etwa 80 % der Laufzeit in Z1-Z2, mit Tempo und Schwelle dazwischen: eine pyramidenförmige Verteilung, die gut trainierte Langstreckenläufer den größten Teil des Jahres zeigen (Casado 2022, Kenneally 2021). Beim Ziel „ins Ziel kommen“ bleibt es während des ganzen Plans bei einer Schlüsseleinheit pro Woche; der lange Lauf im Wettkampftempo kommt erst in der Spitzenphase.",
+    "rules.0.text": "Grundlage: 1 harter Tag pro Woche (2 ab 6 Lauftagen); Aufbau und Spitze: 2 harte Tage",
+    "rules.1.text": "Ein langer Lauf im Wettkampftempo ist ein harter Tag: Er ersetzt eine Schlüsseleinheit, höchstens jede zweite Woche",
+    "rules.2.text": "3 Tage/Woche: 1 Schlüsseleinheit + 1 lockerer langer Lauf + 1 lockerer Lauf",
+    "rules.3.text": "5 Tage/Woche: zuerst 1, dann 2 Schlüsseleinheiten + 1 langer Lauf + 2 oder 3 lockere Läufe",
+    "rules.4.text": "Ziel „ins Ziel kommen“: während des ganzen Plans nur eine Schlüsseleinheit pro Woche",
+    "rules.5.text": "3 harte Tage nur für fortgeschrittene oder Elite-Läufer mit mindestens 5 Wettkampftagen",
+    "summary": "Ein harter Tag pro Woche in der Grundlage, zwei in Aufbau und Spitze, einschließlich eines langen Laufs im Wettkampftempo. Alles andere ist locker: etwa 80 % deiner Laufzeit in Z1-Z2.",
+    "title": "Pyramidenförmige Intensitätsverteilung"
+  },
+  "recovery-weeks": {
+    "$src": "d6814847",
+    "details": "Nach 3 aufeinanderfolgenden Belastungswochen folgt eine Entlastungswoche; vor der Spitzenphase gibt es ebenfalls eine Übergangswoche zur Entlastung. Der Umfang sinkt auf 82 % der vorherigen Belastungswoche, berechnet anhand der tatsächlich geplanten Kilometer: ähnlich tief wie bei Pfitzingers Entlastungswochen (78-85 %) und Higdons (86-92 %). Schlüsseleinheiten werden durch lockere Läufe ersetzt, der lange Lauf auf 75 % gekürzt, aber nie gestrichen. In den zwei Wochen vor dem Taper gibt es keine zusätzliche Entlastung: Das Taper übernimmt diese Funktion. Beim Ziel „ins Ziel kommen“ wird alle 3 Wochen auf 75 % reduziert.",
+    "rules.0.text": "Entlastung nach 3 aufeinanderfolgenden Belastungswochen und vor der Spitzenphase",
+    "rules.1.text": "Umfang bei 82 % der vorherigen Belastungswoche (75 % beim Ziel „ins Ziel kommen“)",
+    "rules.2.text": "Schlüsseleinheiten durch lockere Läufe ersetzen, langer Lauf bei 75 %",
+    "rules.3.text": "Keine Entlastungswoche in den 2 Wochen vor dem Taper",
+    "summary": "Nach 3 Belastungswochen folgt eine Woche mit 82 % des Umfangs und ohne harte Einheit. Nie in den zwei Wochen vor dem Taper.",
+    "title": "Entlastungswochen"
+  },
+  "volume": {
+    "$src": "c0d0b77d",
+    "details": "Der Generator berechnet konkrete Kilometerziele anhand deiner Distanz, deines Niveaus, deiner Lauftage pro Woche und des von dir angegebenen Umfangs (ein Marathonläufer auf mittlerem Niveau kommt auf bis zu 90 km pro Woche, wie bei Pfitzingers 18/55). Der Plan beginnt mit dem, was du aktuell läufst. Wenn du nichts angibst, nimmt er den üblichen Umfang deines Niveaus (15 km für Einsteiger, 30 für Fortgeschrittene, 55 für erfahrene Läufer, 85 für Elite), niemals mehr. Die wöchentliche Steigerung wird so berechnet, dass der Spitzenwert in den verfügbaren Belastungswochen erreicht wird: 2 Wochen (5 km bis Halbmarathon) oder 3 Wochen (Marathon) vor dem Taper. Danach schwankt der Umfang zwischen 93 und 100 %. Die +10 % sind eine Sicherheitsobergrenze, keine Vorgabe: Für die 10-Prozent-Regel gibt es keine experimentellen Belege (Buist 2008); die Daten zeigen ein Risiko bei Sprüngen von mehr als 20-30 %. Für jede Distanz gilt außerdem ein Mindestumfang am Spitzenwert (50 km beim Marathon, 35 beim Halbmarathon), den weder die Anzahl der Lauftage noch das Ziel „ins Ziel kommen“ unterschreiten kann.",
+    "rules.0.text": "Start: dein angegebener Umfang oder der übliche Umfang deines Niveaus",
+    "rules.1.text": "Steigung so berechnet, dass der Spitzenwert 2-3 Wochen vor dem Taper erreicht wird; +10 % pro Woche als Obergrenze",
+    "rules.2.text": "Schwankung am Spitzenwert: abwechselnd 100 % / 93 %",
+    "rules.3.text": "Ziel „ins Ziel kommen“: Umfang um 10 % reduziert | „Wettkampf“: +12 %",
+    "rules.4.text": "Mindestumfang am Spitzenwert je Distanz: 15 km (5 km), 25 (10 km), 35 (Halbmarathon), 50 (Marathon)",
+    "summary": "Die Steigung wird so berechnet, dass der Spitzenwert 2 bis 3 Wochen vor dem Taper liegt. Nie mehr als +10 % pro Woche, aber das ist nur eine Obergrenze.",
+    "title": "Berechnete Umfangssteigerung"
+  },
+  "long-run": {
+    "$src": "0e5c95b0",
+    "details": "Der lange Lauf folgt einem 3-Wochen-Rhythmus mit Entlastung: 2 Aufbauwochen, dann 1 Woche mit 85 %, anschließend geht es auf dem vorherigen Niveau weiter. Der Spitzenwert ist der größere von zwei Werten: dem Distanzziel (78 % des Marathons, 90 % des Halbmarathons, das 1,8-Fache der 10-km-Distanz) und 27 % deines höchsten Wochenumfangs (Daniels: 25-30 % der Woche). Es gelten zwei Obergrenzen: für die Distanz (36 km beim Marathon, 30 km beim Halbmarathon) und für die Dauer im lockeren Tempo (150 min auf der Straße, 3 h 15 min beim Marathon, 4 h auf dem Trail), damit langsame Läuferinnen und Läufer keinen vierstündigen Lauf absolvieren sollen. Innerhalb der Woche bleibt der lange Lauf unter 35-40 % des Umfangs, in kurzen Marathonwochen unter 45-50 % (Higdon läuft 32 km bei insgesamt 64 km). Auf dem Trail kommen Höhenmeter und eine angepasste Dauer zum Ziel hinzu. Kein lockerer Lauf der Woche dauert länger als der lange Lauf. Auf der Straße verläuft der lange Lauf auf flachem oder leicht welligem Gelände: Bergtraining gehört in die Bergeinheiten.",
+    "rules.0.text": "3-Wochen-Zyklus: Aufbau, Aufbau, Entlastung auf 85 %",
+    "rules.1.text": "Spitzenwert = Maximum aus Distanzziel und 27 % des höchsten Wochenumfangs",
+    "rules.2.text": "Obergrenzen: 36 km oder 3 h 15 min (Marathon), 30 km oder 150 min (Halbmarathon), 4 h (Trail)",
+    "rules.3.text": "Spitzenwert 2 Wochen vor dem Rennen (5 km/10 km), 3 (Halbmarathon), 4 (Marathon)",
+    "rules.4.text": "Locker in der Grundlagenphase und in Entlastungswochen; danach höchstens jede zweite Woche ein Tempoblock",
+    "summary": "Ein 3-Wochen-Zyklus: 2 Aufbauwochen und 1 Entlastungswoche mit 85 %. Der Spitzenwert wird 2 bis 4 Wochen vor dem Rennen erreicht, der Lauf richtet sich nach deinem Umfang.",
+    "title": "Progressiver langer Lauf"
+  },
+  "session-types": {
+    "$src": "1e63fd85",
+    "details": "Bei 5 km und 10 km trainiert der Aufbau VO2max und Schwelle, in der Spitzenphase bleiben VO2max und Wettkampftempo erhalten (Pfitzinger plant in jeder Woche der zweiten Hälfte VO2max-Training). Bei Halbmarathon und Marathon kommen Schwelle und Tempodauerlauf vor dem distanzspezifischen Training; VO2max folgt erst spät in der Spitzenphase (bei Pfitzinger Schwelle vor VO2max, Marathontempo als spezifisches Training). Auf dem Trail stehen Berge im Mittelpunkt. Die Einheit im Wettkampftempo stammt aus dem Katalog deiner Distanz, nie aus dem einer anderen, und ihr Tempo richtet sich nach der Distanz: VO2max-Tempo für 5 km, Schwelle für 10 km und Halbmarathon, Marathontempo für den Marathon. Keine Einheit, ob Schlüssel-, lockerer oder langer Lauf, stammt aus einer Vorlage oberhalb deines Niveaus: Einsteiger erhalten Einsteiger-Einheiten. Einsteiger und Fortgeschrittene absolvieren zwei Wochen hintereinander dieselbe Schlüsseleinheit, beim zweiten Mal etwas länger, statt jede Woche eine neue Struktur zu bekommen. Der Generator plant nie eigenständig eine Einheit, für die ein Schwimmbecken, Hitze, eine Partnerperson, ein nüchterner Morgen oder ein Herzfrequenzgurt nötig wäre. Benannte Methoden (Canova, Critical Velocity, NRRs) bleiben fortgeschrittenen Läufern vorbehalten. Sie stehen weiterhin in der Bibliothek. Schlüsseleinheiten liegen mit Abstand zum langen Lauf und zueinander.",
+    "rules.0.text": "5 km / 10 km: Grundlage mit Fahrtspiel und Bergen, Aufbau mit VO2max und Schwelle, Spitze mit VO2max und Wettkampftempo",
+    "rules.1.text": "Halbmarathon / Marathon: Grundlage mit Tempodauerlauf und Bergen, Aufbau mit Schwelle und Tempodauerlauf, Spitze erst Wettkampftempo, dann VO2max",
+    "rules.2.text": "Trail: Berge in Grundlage und Aufbau, Wettkampftempo und Berge in der Spitze",
+    "rules.3.text": "Jede Einheit entspricht deinem Niveau oder liegt darunter, nie darüber",
+    "rules.4.text": "Einsteiger und Fortgeschrittene: dieselbe Schlüsseleinheit zwei Wochen hintereinander, dann die nächste",
+    "rules.5.text": "Wiedereinstieg nach Verletzung und Neustart: in den ersten Wochen Geh-Lauf-Wechsel, keine harte Einheit vor Woche 4 oder 5",
+    "summary": "Der begrenzende Faktor ist bei 5 km ein anderer als beim Marathon: VO2max bei kurzen Distanzen, Schwelle und Wettkampftempo bei langen. Jede Schlüsseleinheit passt zu deinem Niveau.",
+    "title": "Distanz- und phasenspezifische Einheiten"
+  },
+  "taper": {
+    "$src": "a60fcb91",
+    "details": "Die Metaanalyse von Bosquet (2007) liefert das Rezept: den Gesamtumfang um 41-60 % senken, schrittweise statt auf einmal, über etwa zwei Wochen und bei gleichbleibender Intensität und Häufigkeit. Zoned folgt den Stufen der Referenzpläne: beim Marathon 78 % des Spitzenumfangs an Tag −21, 60 % an Tag −14, 40 % in der Rennwoche (Pfitzinger: 75 / 60 / 40; Higdon: 73 / 53 / 23) sowie ein diszipliniertes dreiwöchiges Taper, das bei Freizeitsportlern am besten wirkt (Smyth & Lawlor 2021). Für 10 km und Halbmarathon sind es erst 72 %, dann 45 %; bei 5 km beträgt der Umfang in der Rennwoche 55 %. Schlüsseleinheiten bleiben erhalten, werden aber verkürzt; der lange Lauf wird mit dem Umfang reduziert. In der Rennwoche richten sich die lockeren Läufe nach dem Ziel und sind begrenzt (45 Minuten vor einem Halbmarathon). Das Rennen selbst wird nicht mitgezählt. Wenn du auf eine Zeit läufst, ersetzen einige Minuten im Wettkampftempo den ersten lockeren Lauf.",
+    "rules.0.text": "Marathon: 78 % → 60 % → 40 % des Spitzenumfangs (Rennwoche)",
+    "rules.1.text": "10 km / Halbmarathon / Trail: 72 % → 45 %; 5 km: 55 % in der Rennwoche",
+    "rules.2.text": "Intensität bleibt erhalten, nur der Umfang sinkt",
+    "rules.3.text": "Am Vortag ruhen, zwei Tage vorher leichte Aktivierung",
+    "summary": "Der Umfang sinkt nach veröffentlichten Stufen (78 %, 60 %, dann 40 % in der Marathon-Rennwoche), die Intensität bleibt erhalten. Du erreichst den Start erholt, ohne Trainingsform zu verlieren.",
+    "title": "Progressives Taper"
+  },
+  "paces": {
+    "$src": "73e02264",
+    "details": "Die Tempi E, T, I und R stammen von Daniels (65-76 %, 86-90 %, 95-100 %, 104-108 % der vVO2max). Das Marathontempo ist kein fester Anteil: Eine Läuferin oder ein Läufer mit 3 Stunden hält etwa 80 % der vVO2max, bei 4 h 30 min sind es etwa 72 %. Zoned leitet es aus der vorhergesagten Marathonzeit ab. Die Prognose selbst folgt dem Modell von Péronnet und Thibault: %vVO2max = 100 − E × ln(Zeit / 7 min), mit einem Ausdauerindex E von 8 für Einsteiger, 6,5 für Fortgeschrittene und 5 für Elite-Läufer. Eine feste Tabelle je Distanz (97 % für 5 km) hätte einem Einsteiger, der 34 Minuten läuft, eine 5-km-Zeit von 31 Minuten prognostiziert. Dasselbe Modell steckt im Rechner für die vVO2max aus der Wettkampfzeit und in der Prüfung, ob dein Ziel erreichbar ist.",
+    "rules.0.text": "E 65-76 % | T 86-90 % | I 95-100 % | R 104-108 % der vVO2max",
+    "rules.1.text": "Marathontempo aus der prognostizierten Zeit abgeleitet (≈ 80 % bei 3 h, ≈ 72 % bei 4 h 30 min)",
+    "rules.2.text": "Prognose: %vVO2max = 100 − E × ln(t / 7 min), E = 8 (Einsteiger) bis 5 (Elite)",
+    "summary": "Welchen Anteil der vVO2max du halten kannst, hängt von deiner Laufdauer und deiner Ausdauer ab, nicht von der Distanz. Tempo und Prognose ergeben sich daraus.",
+    "title": "Tempi und Prognose nach Laufdauer"
+  }
+}

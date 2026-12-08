@@ -261,9 +261,8 @@ export function parsePace(value: string): number | null {
     .toLowerCase()
     .replace(/\s*(min)?\s*\/\s*km$/, "")
     .replace(/\s*min$/, "")
-    .replace(/(''|"|\u201d)$/, "")
-    .replace(/['\u2019]/, ":");
-  const clock = /^(\d{1,2}):([0-5]\d)$/.exec(v);
+    .replace(/(''|"|\u201d)$/, "");
+  const clock = /^(\d{1,2})[:'\u2019]([0-5]\d)$/.exec(v);
   if (clock) return Number(clock[1]) + Number(clock[2]) / 60;
   const decimal = /^\d{1,2}([.,]\d+)?$/.exec(v);
   return decimal ? Number(v.replace(",", ".")) : null;

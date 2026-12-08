@@ -1,0 +1,828 @@
+{
+  "vma": {
+    "$src": "984bc71f",
+    "example": "Bei einer vVO2max von 16 km/h läge eine Einheit bei 85 % vVO2max bei 13,6 km/h, also ungefähr 4:25/km.",
+    "fullDefinition": "Die maximale aerobe Geschwindigkeit (vVO2max) ist die Laufgeschwindigkeit, bei der eine Sportlerin oder ein Sportler die maximale Sauerstoffaufnahme (VO2max) erreicht. Sie ist eine wichtige Kennzahl der Ausdauerleistung, besonders beim Laufen. Sie dient als Referenz für die Festlegung von Trainingstempi und ermöglicht eine individuelle Anpassung der Trainingsintensität.",
+    "shortDefinition": "Laufgeschwindigkeit, bei der die Sauerstoffaufnahme ihren Höchstwert erreicht.",
+    "term": "Maximale aerobe Geschwindigkeit",
+    "acronym": "vVO2max",
+    "formula": "vVO2max (km/h) = gelaufene Strecke (km) / Zeit (h)",
+    "externalLinks.0.label": "Léger-Boucher-Test zur Bestimmung der vVO2max"
+  },
+  "ftp": {
+    "$src": "1d3348b7",
+    "example": "Bei einer FTP von 250W läge deine Ausdauerzone (Z2) bei 137-187W und deine Schwellenzone (Z4) bei 237-262W.",
+    "fullDefinition": "FTP bezeichnet die Leistung (in Watt), die eine Radfahrerin oder ein Radfahrer ungefähr eine Stunde lang ohne übermäßige Laktatansammlung halten kann. Sie entspricht der Laktatschwelle beim Radfahren und dient als Grundlage für die Festlegung leistungsbasierter Trainingszonen. Die FTP wird üblicherweise auf 95 % der Durchschnittsleistung eines 20-Minuten-Tests geschätzt.",
+    "shortDefinition": "Leistung, die beim Radfahren ungefähr eine Stunde lang gehalten werden kann.",
+    "term": "Functional Threshold Power",
+    "formula": "FTP ≈ Durchschnittsleistung über 20 min × 0,95"
+  },
+  "tss": {
+    "$src": "5b67a88c",
+    "example": "Eine 3-stündige Ausdauerfahrt kann 150 TSS ergeben, während eine intensive einstündige Intervalleinheit vielleicht 80 TSS erreicht.",
+    "fullDefinition": "TSS ist eine von Andrew Coggan entwickelte Kennzahl, die Dauer und Intensität einer Einheit kombiniert, um die Trainingsbelastung zu quantifizieren. Ein TSS von 100 entspricht einer Stunde Belastung an der funktionellen Schwellenleistung (FTP). Mit dieser Kennzahl lassen sich verschiedene Einheitstypen vergleichen und wöchentliche Trainingsbelastungen planen.",
+    "shortDefinition": "Kennzahl für die Trainingsbelastung einer Einheit anhand ihrer Intensität und Dauer.",
+    "term": "Training Stress Score",
+    "formula": "TSS = (Dauer in s × NP × IF) / (FTP × 3600) × 100"
+  },
+  "trimp": {
+    "$src": "214fa790",
+    "example": "Eine 60-minütige Einheit bei 75 % der Herzfrequenzreserve ergibt ungefähr 100 TRIMP-Einheiten.",
+    "fullDefinition": "TRIMP (Training Impulse) ist eine von Banister entwickelte Methode zur Quantifizierung der Trainingsbelastung. Sie verwendet die Belastungsdauer und die relative Herzfrequenzintensität, um einen Wert zu berechnen. Anders als bei TSS ist dafür kein Leistungsmesser erforderlich; TRIMP lässt sich mit einem einfachen Herzfrequenzmesser berechnen.",
+    "shortDefinition": "Methode zur Quantifizierung der Trainingsbelastung anhand der Herzfrequenz.",
+    "term": "Training Impulse",
+    "formula": "TRIMP = Dauer (min) × Verhältnis des Herzfrequenzanstiegs × Gewichtungsfaktor"
+  },
+  "if": {
+    "$src": "ea3ac658",
+    "example": "Ein intensives Kriteriumsrennen kann einen IF von 1,05-1.10 haben, während eine Ausfahrt im Ausdauerbereich bei 0,65-0.75 liegt.",
+    "fullDefinition": "Der Intensitätsfaktor (IF) misst die relative Intensität einer Einheit im Vergleich zur funktionellen Schwelle. Ein IF von 1.0 bedeutet, dass die Einheit genau auf FTP-Niveau gefahren wurde. Diese Kennzahl ermöglicht einen schnellen Vergleich der Intensität von Einheiten unterschiedlicher Dauer.",
+    "shortDefinition": "Verhältnis zwischen normalisierter Leistung und FTP.",
+    "term": "Intensity Factor"
+  },
+  "rpe": {
+    "$src": "bd39c4b7",
+    "example": "RPE 6-7 entspricht einer „anstrengenden, aber gut durchhaltbaren“ Belastung, wie bei einem Tempodauerlauf. RPE 9-10 ist kurzen maximalen Belastungen vorbehalten.",
+    "fullDefinition": "RPE ist eine subjektive Belastungsskala, typischerweise von 1 bis 10 (modifizierte Borg-Skala). Sie ermöglicht die Einschätzung der empfundenen Intensität unabhängig von physiologischen Messwerten. Sie ist ein wertvolles Hilfsmittel, weil sie alle Belastungsfaktoren einbezieht (körperliche und mentale Belastung sowie angesammelte Ermüdung).",
+    "shortDefinition": "Subjektive Skala der Belastungsempfindung von 1 bis 10.",
+    "term": "Rate of Perceived Exertion"
+  },
+  "doms": {
+    "$src": "dc6db54a",
+    "example": "Nach der ersten Hügelsession oder einem Traillauf mit vielen Abstiegen ist Muskelkater im Quadrizeps für 2-3 Tage häufig.",
+    "fullDefinition": "DOMS ist verzögert auftretender Muskelkater, der gewöhnlich 24 bis 72 Stunden nach ungewohnter Belastung auftritt, besonders nach exzentrischen Kontraktionen (Bergablaufen, Intervalle). Er entsteht durch Mikroverletzungen der Muskelfasern und ist Teil des Anpassungsprozesses. Er ist kein verlässlicher Indikator für die Trainingsqualität.",
+    "shortDefinition": "Muskelkater, der 24-72 Stunden nach dem Training auftritt.",
+    "term": "Delayed Onset Muscle Soreness"
+  },
+  "hrv": {
+    "$src": "cb0b3d79",
+    "example": "Beträgt dein durchschnittlicher HRV-Wert 65ms und fällt er mehrere Tage lang auf 45ms, ist das ein Warnsignal für einen erhöhten Erholungsbedarf.",
+    "fullDefinition": "Die HRV misst die zeitlichen Schwankungen zwischen einzelnen Herzschlägen (R-R-Intervalle). Eine hohe HRV deutet im Allgemeinen auf gute Erholung und eine Dominanz des Parasympathikus hin, während eine niedrige HRV auf Müdigkeit, Stress oder Übertraining hindeuten kann. Sie sollte unter standardisierten Bedingungen gemessen werden (beim Aufwachen im Liegen) und über mehrere Tage ausgewertet werden.",
+    "shortDefinition": "Schwankungen der Zeitabstände zwischen Herzschlägen als Indikator für den Erholungszustand.",
+    "term": "Herzfrequenzvariabilität"
+  },
+  "acwr": {
+    "$src": "fdb9831a",
+    "example": "Liegt deine durchschnittliche Belastung der vergangenen 4 Wochen bei 400 TSS und erreichst du diese Woche 600 TSS, beträgt dein ACWR 1,5 und liegt damit im Gefahrenbereich.",
+    "fullDefinition": "Der ACWR vergleicht die Trainingsbelastung der aktuellen Woche (akute Belastung) mit dem Durchschnitt der vergangenen 4 Wochen (chronische Belastung). Ein Verhältnis zwischen 0,8 und 1,3 gilt als optimal. Über 1,5 steigt das Verletzungsrisiko deutlich. Dieses Verhältnis hilft dabei, progressive Belastungssteigerungen zu planen.",
+    "shortDefinition": "Verhältnis zwischen aktueller und gewohnter Trainingsbelastung, ein Indikator für das Verletzungsrisiko.",
+    "term": "Verhältnis akuter zu chronischer Trainingsbelastung",
+    "formula": "ACWR = Belastung der aktuellen Woche / Durchschnittsbelastung über 4 Wochen"
+  },
+  "ctl": {
+    "$src": "308d2d71",
+    "example": "Eine Laufanfängerin kann einen CTL von 30-40 haben, eine ambitionierte Hobbyläuferin 60-80 und eine Spitzenathletin 100-150+.",
+    "fullDefinition": "Der CTL bildet den exponentiell gleitenden Durchschnitt der Trainingsbelastung über etwa 42 Tage ab. Er zeigt die langfristig erworbene Fitness an. Ein hoher CTL weist auf eine gute Trainingsgrundlage hin, muss aber schrittweise aufgebaut werden, um Verletzungen zu vermeiden.",
+    "shortDefinition": "Chronische Trainingsbelastung als Maß für die langfristige Fitness.",
+    "term": "Chronic Training Load"
+  },
+  "atl": {
+    "$src": "04167bf5",
+    "example": "Während eines intensiven Trainingsblocks kann dein ATL auf 80-100 TSS/Tag steigen und deutliche Ermüdung verursachen.",
+    "fullDefinition": "ATL bezeichnet den exponentiell gewichteten gleitenden Durchschnitt der Trainingsbelastung über etwa 7 Tage. Er ist ein Indikator für die zuletzt angesammelte Ermüdung. Ein hoher ATL im Verhältnis zum CTL deutet auf eine hohe Belastungsphase hin, auf die Erholung folgen muss.",
+    "shortDefinition": "Akute Trainingsbelastung, steht für die jüngste Ermüdung.",
+    "term": "Acute Training Load"
+  },
+  "tsb": {
+    "$src": "3af2f6a9",
+    "example": "Nach 3 Wochen progressiver Belastung kann dein TSB bei -20 liegen. Nach 10 Tagen Tapering steigt er auf +15, ein idealer Wert für einen Wettkampf.",
+    "fullDefinition": "Der TSB ist die Differenz zwischen CTL und ATL (TSB = CTL - ATL). Ein positiver TSB bedeutet, dass der Athlet erholt und möglicherweise leistungsbereit ist. Ein negativer TSB weist auf angesammelte Ermüdung hin. Für einen wichtigen Wettkampf wird üblicherweise ein TSB zwischen +10 und +25 angestrebt.",
+    "shortDefinition": "Differenz zwischen Fitness (CTL) und Ermüdung (ATL), zeigt den Erholungszustand an.",
+    "term": "Training Stress Balance"
+  },
+  "np": {
+    "$src": "07bdb12d",
+    "example": "Bei einer Fahrt mit vielen Belastungsspitzen beträgt deine durchschnittliche Leistung vielleicht 180W, dein NP aber 220W, was den tatsächlichen Aufwand widerspiegelt.",
+    "fullDefinition": "Die Normalized Power ist eine Schätzung der Leistung, die ein Radfahrer gleichmäßig hätte halten können, um dieselbe physiologische Belastung wie bei einer variablen Anstrengung zu erzeugen. Sie ist immer gleich hoch oder höher als die Durchschnittsleistung und bildet die tatsächliche Belastung der Einheit besser ab, besonders auf hügeligen Strecken oder bei Kriterien.",
+    "shortDefinition": "Normalisierte Leistung, die Schwankungen der Belastung berücksichtigt.",
+    "term": "Normalized Power"
+  },
+  "vi": {
+    "$src": "a732fcd4",
+    "example": "Ein gut eingeteiltes Zeitfahren hat einen VI von 1,02-1.05, während ein Rennen im Feld bei 1,15-1.25 liegen kann.",
+    "fullDefinition": "Der Variabilitätsindex misst, wie gleichmäßig die Belastung während einer Einheit war. Ein VI von 1.0 bedeutet eine vollkommen konstante Belastung. Je höher der VI, desto stärker schwankt die Belastung (Beschleunigungen, Anstiege, Tempoverschärfungen). Für ein optimales Zeitfahren wird ein VI nahe 1.05 angestrebt.",
+    "shortDefinition": "Verhältnis zwischen normalisierter und durchschnittlicher Leistung, zeigt die Gleichmäßigkeit der Renneinteilung.",
+    "term": "Variability Index",
+    "formula": "VI = NP / Durchschnittsleistung"
+  },
+  "css": {
+    "$src": "f94f31f5",
+    "example": "Bei einem CSS von 1:40/100m läge deine Ausdauerzone ungefähr bei 1:50/100m und deine Schwellenintervalle bei 1:35-1:40/100m.",
+    "fullDefinition": "CSS ist die Schwimmgeschwindigkeit, die theoretisch unbegrenzt ohne Laktatansammlung gehalten werden kann. In der Praxis entspricht sie dem Tempo, das du über 1500m-2000m halten kannst. Sie dient als Grundlage für die Festlegung von Schwimmtrainingszonen, ebenso wie die vVO2max beim Laufen oder die FTP beim Radfahren.",
+    "shortDefinition": "Critical Swim Speed, die Entsprechung der Laktatschwelle im Schwimmen.",
+    "term": "Critical Swim Speed",
+    "formula": "CSS = (400 m - 200 m) / (Zeit über 400 m - Zeit über 200 m)"
+  },
+  "fc-max": {
+    "$src": "86db50fd",
+    "example": "Bei einer HFmax von 185 bpm läge deine Zone 2 (Ausdauer) nach der Karvonen-Methode ungefähr bei 120-145 bpm.",
+    "fullDefinition": "Die HFmax ist die maximale Zahl der Herzschläge pro Minute, die das Herz bei höchster Belastung erreichen kann. Sie ist relativ stabil und sinkt mit dem Alter leicht (etwa 1 bpm/Jahr). Sie dient als Referenz für die Berechnung der Herzfrequenz-Trainingszonen. Schätzformeln (220-Alter) sind sehr ungenau; ein Feldtest ist vorzuziehen.",
+    "shortDefinition": "Maximal erreichbare Zahl der Herzschläge pro Minute.",
+    "term": "Maximale Herzfrequenz",
+    "acronym": "HFmax",
+    "formula": "Schätzung: 220 - Lebensalter (ungenau, ±10-15 bpm)"
+  },
+  "fc-repos": {
+    "$src": "cb313c33",
+    "example": "Eine Anfängerin oder ein Anfänger kann einen Ruhepuls von 70-80 bpm haben, während er bei gut trainierten Ausdauersportlerinnen und -sportlern auf 40-50 bpm sinken kann.",
+    "fullDefinition": "Der Ruhepuls wird morgens direkt nach dem Aufwachen im Liegen gemessen, bevor man aufsteht. Er spiegelt die Leistungsfähigkeit des Herzens und den Stand des Ausdauertrainings wider. Ein niedriger Ruhepuls (40-50 bpm bei trainierten Sportlerinnen und Sportlern) weist auf ein effizientes Herz hin. Mit der Karvonen-Methode lässt sich der Ruhepuls zur genaueren Berechnung von Trainingszonen verwenden.",
+    "shortDefinition": "Anzahl der Herzschläge pro Minute in vollständiger Ruhe.",
+    "term": "Ruhepuls",
+    "acronym": "Ruhepuls"
+  },
+  "vitesse-critique": {
+    "$src": "280acf8c",
+    "example": "Bei einer kritischen Geschwindigkeit von 15 km/h kannst du dieses Tempo (4:00/km) theoretisch 30-40 min halten. Training im Tempo der kritischen Geschwindigkeit entwickelt gezielt Typ-IIa-Muskelfasern.",
+    "fullDefinition": "Die kritische Geschwindigkeit (CV) bezeichnet die Grenze zwischen den Belastungsbereichen „schwer“ und „sehr schwer“. Sie ist das höchste Tempo, bei dem sich Sauerstoffaufnahme und Blutlaktat stabilisieren. Oberhalb der CV werden die anaeroben Reserven (D') schrittweise aufgebraucht, bis die Belastung abgebrochen werden muss. In der Praxis entspricht die CV ungefähr dem Renntempo über 30-40 Minuten. Sie sagt die Ausdauerleistung genauer voraus als die VO2max allein.",
+    "shortDefinition": "Höchstes Tempo ohne fortlaufende Ermüdungszunahme, Grenze zwischen den Belastungsbereichen „schwer“ und „sehr schwer“.",
+    "term": "Kritische Geschwindigkeit",
+    "formula": "CV = (lange Distanz - kurze Distanz) / (Zeit für die lange Distanz - Zeit für die kurze Distanz)"
+  },
+  "active-recovery": {
+    "$src": "90f9f89b",
+    "example": "Am Tag nach einem Halbmarathon können 20-30 Minuten sehr langsames Joggen oder lockeres Radfahren die Erholung stärker beschleunigen als vollständige Ruhe.",
+    "fullDefinition": "Aktive Erholung bedeutet, nach intensiver Belastung leichte körperliche Aktivität auszuüben (sehr langsames Joggen, lockeres Radfahren, sanftes Schwimmen), statt vollständig zu pausieren. Sie fördert die Durchblutung, beschleunigt den Abtransport von Stoffwechselprodukten und kann Muskelkater verringern. Die Intensität muss sehr niedrig bleiben (Zone 1), damit sie nützt.",
+    "shortDefinition": "Leichte Aktivität nach dem Training, die den Abtransport von Stoffwechselprodukten fördert.",
+    "term": "Aktive Erholung"
+  },
+  "foam-rolling": {
+    "$src": "2dfe8042",
+    "example": "10-15 Minuten Foam Rolling an Quadrizeps, Waden und IT-Band nach einer Hügelsession können helfen, Spannungsaufbau vorzubeugen.",
+    "fullDefinition": "Foam Rolling (oder Selbstmassage der Faszien) ist eine Technik, bei der verspannte Muskeln mit einer Schaumstoffrolle massiert werden. Sie kann die Beweglichkeit verbessern, Spannungen verringern und möglicherweise die Erholung beschleunigen. Die wissenschaftlich belegte Wirkung ist mäßig, doch viele Athleten empfinden die Methode als hilfreich.",
+    "shortDefinition": "Selbstmassage mit einer Rolle, um Muskelverspannungen zu lösen.",
+    "term": "Foam Rolling"
+  },
+  "compression": {
+    "$src": "7d59f683",
+    "example": "Trage vor einem Wettkampf auf einem Langstreckenflug Kompressionsstrümpfe oder verwende nach einer harten Einheit pneumatische Kompressionsstiefel.",
+    "fullDefinition": "Kompressionskleidung (Strümpfe, Ärmel, Tights) übt abgestuften Druck auf die Muskeln aus und soll den venösen Rückfluss verbessern und Muskelvibrationen verringern. Die wissenschaftlichen Belege für eine bessere Leistung sind uneinheitlich, für die wahrgenommene Erholung und eine Verringerung des Muskelkaters jedoch günstiger. Pneumatische Kompressionsstiefel (wie NormaTec) sind wirksamer.",
+    "shortDefinition": "Kompressionskleidung oder -geräte zur Unterstützung der Erholung.",
+    "term": "Kompression"
+  },
+  "adaptation": {
+    "$src": "5feeb568",
+    "example": "Nach mehreren Wochen mit langen Läufen passt sich dein Körper an: mehr Mitochondrien, eine bessere Kapillarisierung und größere Glykogenspeicher.",
+    "fullDefinition": "Anpassung ist der physiologische Prozess, bei dem der Körper auf Trainingsbelastung reagiert und leistungsfähiger und effizienter wird. Anpassungen können strukturell sein (Knochendichte, Mitochondrien), funktionell (Herzzeitvolumen, Pufferkapazität) oder neuromuskulär (Koordination, Rekrutierung). Anpassung erfordert den Zyklus aus Belastung, Erholung und Superkompensation.",
+    "shortDefinition": "Prozess, durch den der Körper durch Training leistungsfähiger wird.",
+    "term": "Anpassung"
+  },
+  "overtraining": {
+    "$src": "2ddcf535",
+    "example": "Wer den Umfang abrupt erhöht, Ermüdung ignoriert, schlecht schläft und trotz mehr Training einen Leistungsabfall bemerkt, könnte übertrainiert sein.",
+    "fullDefinition": "Das Übertrainingssyndrom (OTS) ist ein Zustand chronischer Ermüdung, der durch ein länger anhaltendes Ungleichgewicht zwischen Trainingsbelastung und Erholung entsteht. Zu den Symptomen gehören anhaltender Leistungsabfall, dauerhafte Müdigkeit, Schlafstörungen, Reizbarkeit und erhöhte Infektanfälligkeit. Die Erholung kann mehrere Monate dauern. Es unterscheidet sich vom funktionellen Overreaching, bei dem die normale Ermüdung nach wenigen Tagen abklingt.",
+    "shortDefinition": "Chronischer Ermüdungszustand durch ein länger anhaltendes Ungleichgewicht zwischen Belastung und Erholung.",
+    "term": "Übertrainingssyndrom"
+  },
+  "overreaching-fonctionnel": {
+    "$src": "11c657a0",
+    "example": "Während der 3 Belastungswochen vor der Entlastungswoche sammelst du Ermüdung (FOR) an. Nach der Erholungswoche tritt Superkompensation ein und du bist leistungsfähiger.",
+    "fullDefinition": "Funktionelles Overreaching (FOR) ist eine Phase bewusst angesammelter Ermüdung während einer Zeit hoher Belastung. Anders als Übertraining ist es eine normale und geplante Phase, auf die Superkompensation folgt. Nach einigen Erholungstagen (5-14 Tage) kehrt die Sportlerin oder der Sportler leistungsfähiger zurück. Dies ist das Prinzip hinter Belastungsblöcken mit anschließender Entlastung.",
+    "shortDefinition": "Geplante vorübergehende Ermüdung, die nach Erholung zur Superkompensation führt.",
+    "term": "Funktionelles Overreaching"
+  },
+  "overreaching-non-fonctionnel": {
+    "$src": "0c4c2cdd",
+    "example": "Wenn du dich nach 2 Wochen Ruhe noch nicht wieder erholt fühlst und deine Leistung nicht zurückgekehrt ist, liegt wahrscheinlich NFOR vor und du musst die Erholung verlängern.",
+    "fullDefinition": "Non-Functional Overreaching (NFOR) ist ein Zwischenzustand zwischen funktionellem Overreaching und dem Übertrainingssyndrom. Die Erschöpfung ist stärker und erfordert mehrere Wochen (2-8) Erholung, bis das Leistungsniveau wieder erreicht ist. Das ist ein Warnsignal, das ernst genommen werden muss, damit kein echtes Übertraining entsteht.",
+    "shortDefinition": "Übermäßige Erschöpfung, die mehrere Wochen Erholung erfordert.",
+    "term": "Non-Functional Overreaching"
+  },
+  "vo2max": {
+    "$src": "55ac3944",
+    "example": "Eine inaktive Person hat eine VO2max von 35-40 ml/kg/min, eine trainierte Freizeitläuferin oder ein trainierter Freizeitläufer 50-60 und eine Weltklasse-Athletin oder ein Weltklasse-Athlet 80-90+. Kipchoge wird auf ~85 ml/kg/min geschätzt.",
+    "fullDefinition": "Die VO2max (maximale Sauerstoffaufnahme) bezeichnet die maximale Sauerstoffmenge, die der Körper pro Minute bei intensiver Belastung verwerten kann. Sie wird in ml/kg/min angegeben und ist eine wichtige Kennzahl der aeroben Leistungsfähigkeit. Sie hängt von zentralen Faktoren (Herzzeitvolumen) und peripheren Faktoren (Sauerstoffentnahme durch die Muskeln) ab. Sie ist größtenteils genetisch bedingt, lässt sich durch Training aber um 15-25 % steigern.",
+    "shortDefinition": "Maximale Sauerstoffaufnahme, Kennzahl der aeroben Leistungsfähigkeit.",
+    "term": "VO2max"
+  },
+  "lactate-threshold": {
+    "$src": "88befc54",
+    "example": "Die Laktatschwelle eines Athleten kann bei 85 % seines VO2max liegen, sodass er diese Intensität 45-60 min lang halten kann. Diesen Anteil zu verbessern, ist entscheidend für die Leistung.",
+    "fullDefinition": "Die Laktatschwelle bezeichnet die Belastungsintensität, ab der sich Laktat im Blut exponentiell ansammelt. Bei dieser Intensität (etwa 4 mmol/L) übersteigt die Laktatproduktion der Muskeln die Fähigkeit des Körpers, es abzubauen. Sie sagt die Ausdauerleistung besser voraus als der VO2max, denn sie zeigt, welcher Anteil der aeroben Kapazität über längere Zeit gehalten werden kann.",
+    "shortDefinition": "Intensität, ab der sich Laktat schneller ansammelt, als es abgebaut wird.",
+    "term": "Laktatschwelle"
+  },
+  "aerobic-capacity": {
+    "$src": "d6c27600",
+    "example": "Die aerobe Kapazität wird vor allem durch Trainingsumfang in Zone 2 verbessert, der Mitochondrien und die Kapillarisierung der Muskeln entwickelt.",
+    "fullDefinition": "Die aerobe Kapazität beschreibt die gesamte Fähigkeit des Körpers, mithilfe von Sauerstoff Energie bereitzustellen. Sie hängt von mehreren Faktoren ab: dem Herz-Kreislauf-System (Sauerstofftransport), der Kapillardichte (Verteilung), den Mitochondrien (Nutzung) und der Verfügbarkeit von Energieträgern (Glykogen, Fett). Sie bildet die Grundlage jeder Ausdauerleistung.",
+    "shortDefinition": "Fähigkeit, mithilfe von Sauerstoff über das aerobe System Energie bereitzustellen.",
+    "term": "Aerobe Kapazität"
+  },
+  "running-economy": {
+    "$src": "94019032",
+    "example": "Kenianische Läufer haben oft eine ausgezeichnete Laufökonomie, dank leichter Beine, effizientem Schritt und jahrelangem Barfußlaufen in der Kindheit.",
+    "fullDefinition": "Die Laufökonomie beschreibt, wie viel Sauerstoff (und damit Energie) nötig ist, um ein bestimmtes Tempo zu halten. Zwei Läufer mit demselben VO2max können sehr unterschiedliche Leistungen erbringen, wenn einer von ihnen eine bessere Laufökonomie hat. Sie hängt von der Biomechanik, der Sehnenelastizität, dem Körpergewicht und dem Muskelfasertyp ab. Sie verbessert sich durch langjähriges Training und Technikarbeit.",
+    "shortDefinition": "Energieeffizienz bei einem bestimmten Tempo: Weniger O2 bedeutet bessere Ökonomie.",
+    "term": "Laufökonomie"
+  },
+  "cadence": {
+    "$src": "3a9c85a4",
+    "example": "Die „ideale“ Schrittfrequenz von 180 spm ist ein Mythos: Sie hängt von Tempo und Anatomie ab. Wichtig ist, sehr niedrige Schrittfrequenzen (< 160 spm) zu vermeiden, da sie die Aufprallbelastung erhöhen.",
+    "fullDefinition": "Die Schrittfrequenz bezeichnet die Häufigkeit zyklischer Bewegungen: Schritte pro Minute beim Laufen (bei effizienten Läuferinnen und Läufern typischerweise 160-190 spm) oder Umdrehungen pro Minute beim Radfahren (im Allgemeinen 80-100 rpm). Eine höhere Schrittfrequenz reduziert meist die Gelenkbelastung und verbessert die Effizienz. Die optimale Schrittfrequenz ist jedoch individuell und situationsabhängig.",
+    "shortDefinition": "Schritte pro Minute beim Laufen oder Kurbelumdrehungen pro Minute beim Radfahren.",
+    "term": "Schrittfrequenz"
+  },
+  "power-to-weight": {
+    "$src": "80e2bbdd",
+    "example": "Eine Radfahrerin oder ein Radfahrer mit 75 kg Körpergewicht und einer FTP von 300W hat ein Verhältnis von 4 W/kg. Um Alpe d'Huez in weniger als 1 Stunde zu erklimmen, braucht man etwa 5 W/kg.",
+    "fullDefinition": "Das Verhältnis von Leistung zu Körpergewicht (W/kg) ist eine wichtige Leistungskennzahl, besonders in Sportarten, bei denen das eigene Körpergewicht bewegt werden muss (Laufen, Radfahren bergauf). Bei gleicher Leistung ist eine leichtere Sportlerin oder ein leichterer Sportler bergauf schneller. Beim Radfahren entspricht eine FTP von 4 W/kg einem guten Amateurlevel, 5-6 W/kg dem Profi-Niveau.",
+    "shortDefinition": "Verhältnis zwischen Leistung und Körpergewicht, wichtig beim Klettern.",
+    "term": "Leistung pro Körpergewicht",
+    "formula": "Verhältnis = Leistung (W) / Körpergewicht (kg)"
+  },
+  "mitochondries": {
+    "$src": "a9ac5c88",
+    "example": "Nach mehreren Monaten Ausdauertraining kann die Mitochondriendichte um 50-100 % steigen. Das ist eine der wichtigsten Anpassungen an Training in Zone 2.",
+    "fullDefinition": "Mitochondrien sind Zellorganellen, die für die aerobe Energieproduktion (ATP) verantwortlich sind. Je mehr Mitochondrien in den Muskeln vorhanden und je effizienter sie sind, desto mehr aerobe Energie kann der Körper bereitstellen. Ausdauertraining, besonders in Zone 2, steigert die Mitochondriendichte und die Aktivität oxidativer Enzyme deutlich.",
+    "shortDefinition": "Kraftwerke der Zellen, die durch Oxidation ATP erzeugen.",
+    "term": "Mitochondrien"
+  },
+  "capillarisation": {
+    "$src": "8eb75846",
+    "example": "Eine Ausdauersportlerin kann pro Muskelfaser 2-3-mal so viele Kapillaren haben wie eine inaktive Person. Diese Anpassung braucht Monate.",
+    "fullDefinition": "Kapillarisierung bezeichnet die Entwicklung des Kapillarnetzes (feinste Blutgefäße) rund um die Muskelfasern. Eine bessere Kapillarisierung ermöglicht eine stärkere Versorgung der Muskeln mit Sauerstoff und Nährstoffen sowie einen besseren Abtransport von Stoffwechselprodukten. Sie verbessert sich vor allem durch Ausdauertraining mit geringer Intensität.",
+    "shortDefinition": "Dichte der kleinen Blutgefäße, die die Muskeln versorgen.",
+    "term": "Kapillarisierung"
+  },
+  "fibre-musculaire": {
+    "$src": "9030bf06",
+    "example": "Kipchoge hat in seinen Beinen vermutlich >90 % Typ-I-Fasern. Ein Sprinter wie Usain Bolt hat überwiegend Typ-II-Fasern.",
+    "fullDefinition": "Muskeln enthalten zwei Haupttypen von Fasern: Typ I (langsam, aerob, ermüdungsresistent) und Typ II (schnell, kraftvoll, ermüdbar). Das Verhältnis ist größtenteils genetisch bedingt, kann durch Training aber leicht verändert werden. Ausdauersportlerinnen und -sportler haben oft 70-90 % Typ-I-Fasern, während Sprinterinnen und Sprinter mehr Typ-II-Fasern besitzen.",
+    "shortDefinition": "Langsame (Typ I) und schnelle (Typ II) Muskelfasern, die die Leistungsfähigkeit beeinflussen.",
+    "term": "Muskelfasertypen"
+  },
+  "periostite-tibiale": {
+    "$src": "3f24f161",
+    "example": "Nachdem du deinen Laufumfang innerhalb von zwei Wochen verdoppelt hast, spürst du beim Laufen einen dumpfen Schmerz am Schienbein. Reduziere den Umfang, kühle die Stelle nach dem Sport und steigere langsam wieder.",
+    "fullDefinition": "Das mediale Schienbeinkantensyndrom (MTSS) ist eine Reizung der Knochenhaut am Schienbein. Es äußert sich als diffuser Schmerz an der Innenkante des Schienbeins, meist im mittleren oder unteren Drittel. Es gehört zu den häufigsten Verletzungen bei Laufanfängerinnen und -anfängern oder nach einer plötzlichen Steigerung des Trainingsumfangs. Zu den Ursachen gehören zu schnelle Steigerungen des Laufumfangs, Laufen auf hartem Untergrund, abgenutzte oder ungeeignete Schuhe sowie eine schwache Fuß- und Wadenmuskulatur. Vorbeugend helfen eine schrittweise Steigerung (10 %-Regel), Kräftigung der Schienbeinmuskulatur, geeignete Schuhe und wechselnder Laufuntergrund. Bei anhaltenden Schmerzen solltest du ärztlich abklären lassen, ob ein Ermüdungsbruch vorliegt.",
+    "shortDefinition": "Schmerz an der inneren Schienbeinkante durch wiederholte Belastung von Knochen und Bindegewebe.",
+    "term": "Schienbeinkantensyndrom"
+  },
+  "fasciite-plantaire": {
+    "$src": "1f93261e",
+    "example": "Jeden Morgen verursachen die ersten Schritte stechende Schmerzen unter der Ferse. Rolle 5 Minuten lang einen Tennisball unter dem Fuß und dehne deine Waden vor dem Lauf.",
+    "fullDefinition": "Eine Plantarfasziitis ist eine Entzündung der Plantarfaszie, eines dicken Bindegewebsstrangs, der Ferse und Zehen verbindet und das Fußgewölbe stützt. Typisch sind stechende Schmerzen unter der Ferse, besonders stark bei den ersten Schritten am Morgen oder nach längerer Ruhe. Zu den Risikofaktoren gehören Überlastung (hoher Laufumfang), verkürzte Wadenmuskeln und Achillessehnen, Senk- oder Hohlfüße, Übergewicht und Schuhe ohne ausreichende Stützung. Die Behandlung umfasst Dehnübungen für Faszie und Waden, eine Fußmassage mit einem Tennisball, Fußkräftigung und manchmal orthopädische Einlagen. Die Erholung kann mehrere Monate dauern. Wende dich an eine Podologin oder sportmedizinische Fachkraft, wenn die Schmerzen länger als einige Wochen anhalten.",
+    "shortDefinition": "Entzündung der Plantarfaszie mit stechenden Fersenschmerzen, besonders am Morgen.",
+    "term": "Plantarfasziitis"
+  },
+  "syndrome-essuie-glace": {
+    "$src": "63d0f2b5",
+    "example": "Bei jedem Bergablauf spürst du nach 20 Minuten einen stechenden Schmerz an der Außenseite des Knies. Kräftige deine Gesäßmuskeln mit Übungen wie Clamshells und Monster Walks.",
+    "fullDefinition": "Das Iliotibialbandsyndrom ist eine Überlastungsverletzung, bei der das Iliotibialband am äußeren Oberschenkelknochen reibt und Schmerzen an der Außenseite des Knies verursacht. Der Schmerz tritt typischerweise nach einer gewissen Laufdauer auf und verschlimmert sich bergab. Zu den Risikofaktoren gehören schwache Gesäßmuskeln (besonders der mittlere Gesäßmuskel), eine schnelle Steigerung des Laufumfangs, wiederholte Bergabläufe, abgenutzte Schuhsohlen und muskuläre Dysbalancen. Die Behandlung kombiniert relative Ruhe, Kräftigung der Hüftabduktoren und Gesäßmuskeln, Rollen des Iliotibialbands mit einer Faszienrolle und die Korrektur biomechanischer Faktoren. Eine ärztliche Beratung ist empfehlenswert, wenn Schmerzen das Laufen verhindern.",
+    "shortDefinition": "Schmerz an der Außenseite des Knies durch Reibung des Iliotibialbands.",
+    "term": "Iliotibialbandsyndrom"
+  },
+  "tendinite-achille": {
+    "$src": "85b42ba5",
+    "example": "Nachdem du pro Woche zwei Intervalleinheiten hinzugefügt hast, spürst du morgens Schmerzen an der Achillessehne. Beginne mit exzentrischem Training und verringere vorübergehend die Intensität.",
+    "fullDefinition": "Eine Achillessehnenentzündung (genauer: Achillessehnentendinopathie) ist eine Überlastungsverletzung der Achillessehne, der größten Sehne des Körpers, die die Wadenmuskeln mit dem Fersenbein verbindet. Sie äußert sich durch Schmerzen und Steifigkeit an der Rückseite der Ferse oder im unteren Wadenbereich, besonders zu Beginn einer Aktivität. Ursachen sind unter anderem eine rasche Steigerung von Intensität oder Umfang (besonders bei Schnelligkeitseinheiten), verkürzte Wadenmuskeln, eine für den Übergang zu geringe Sprengung der Schuhe und hügeliges Gelände. Als bewährteste Behandlung gilt das exzentrische Trainingsprotokoll nach Alfredson: langsames Absenken der Ferse von einer Stufe. Die Erholung kann 3 bis 6 Monate dauern. Ein Riss der Achillessehne ist ein medizinischer Notfall und muss sofort versorgt werden.",
+    "shortDefinition": "Entzündung oder Degeneration der Achillessehne mit Schmerzen an der Fersenrückseite.",
+    "term": "Achillessehnenentzündung"
+  },
+  "syndrome-rotulien": {
+    "$src": "ebe2df51",
+    "example": "Beim Treppenabsteigen und nach langem Sitzen spürst du einen dumpfen Schmerz hinter der Kniescheibe. Kräftige Quadrizeps und Gesäß mit einbeinigen Kniebeugen und Glute Bridges.",
+    "fullDefinition": "Das patellofemorale Schmerzsyndrom, auch Läuferknie genannt, ist eine der häufigsten Ursachen für Knieschmerzen bei Läuferinnen und Läufern. Es äußert sich als diffuser Schmerz um oder hinter der Kniescheibe, der sich beim Treppensteigen, bei Kniebeugen und nach langem Sitzen verschlimmert (Kinozeichen). Die Ursachen sind vielfältig: schwacher Quadrizeps (besonders der innere Anteil), schwache Gesäßmuskeln, Fehlstellung der Kniescheibe, Trainingsüberlastung sowie verkürzte hintere oder vordere Oberschenkelmuskeln. Die Behandlung umfasst vor allem gezieltes Krafttraining: Quadrizeps (zunächst isometrische, dann progressive Übungen), Gesäßmuskeln und Propriozeption. Es kann mehrere Wochen dauern, bis der Schmerz abklingt. Lass dir von einer sportmedizinischen Physiotherapeutin oder einem sportmedizinischen Physiotherapeuten ein individuelles Programm erstellen.",
+    "shortDefinition": "Dumpfer Schmerz um oder hinter der Kniescheibe, stärker bei Treppen und langem Sitzen.",
+    "term": "Läuferknie"
+  },
+  "fracture-stress": {
+    "$src": "6892a4ae",
+    "example": "Ein punktueller Schmerz am Fußrücken, der beim Laufen stärker wird und in Ruhe nicht mehr abklingt, könnte ein Ermüdungsbruch eines Mittelfußknochens sein. Laufpause einlegen und ärztlich untersuchen lassen.",
+    "fullDefinition": "Ein Ermüdungsbruch ist ein winziger Riss im Knochen, der durch wiederholte mechanische Belastung ohne ausreichende Erholung entsteht. Bei Läuferinnen und Läufern treten Ermüdungsbrüche am häufigsten im Schienbein, in den Mittelfußknochen, im Oberschenkelknochen und im Fersenbein auf. Der Schmerz ist örtlich begrenzt, nimmt bei Aktivität zu und bleibt schließlich auch in Ruhe bestehen. Zu den Risikofaktoren gehören: zu schnelle Umfangssteigerung, relativer Energiemangel (RED-S), geringe Knochendichte, Kalzium- und Vitamin-D-Mangel, Menstruationsstörungen bei Frauen und Laufen auf sehr hartem Untergrund. Für die Diagnose ist oft ein MRT erforderlich (Röntgenaufnahmen sind anfangs häufig unauffällig). Die Behandlung erfordert eine vollständige Laufpause von 6 bis 12 Wochen, abhängig von der betroffenen Stelle. Dies ist eine ernsthafte Verletzung: Bei Verdacht sofort eine sportmedizinische Ärztin oder einen sportmedizinischen Arzt aufsuchen.",
+    "shortDefinition": "Winziger Knochenriss durch wiederholte Aufprallbelastung, der mehrere Wochen vollständige Ruhe erfordert.",
+    "term": "Ermüdungsbruch"
+  },
+  "crampe": {
+    "$src": "25ec0f73",
+    "example": "Bei Kilometer 35 eines Marathons verkrampft sich deine Wade heftig. Halte an, dehne den Muskel vorsichtig, massiere ihn und nimm Elektrolyte zu dir, bevor du langsam wieder losläufst.",
+    "fullDefinition": "Belastungsbedingte Muskelkrämpfe (EAMC) sind unwillkürliche, schmerzhafte und vorübergehende Muskelkontraktionen während oder kurz nach einer Anstrengung. Bei Läuferinnen und Läufern betreffen sie am häufigsten Waden, hintere Oberschenkelmuskeln und Quadrizeps. Die genauen Mechanismen werden wissenschaftlich weiterhin diskutiert. Zwei Haupttheorien bestehen nebeneinander: die Theorie von Dehydrierung und Elektrolytungleichgewicht (Verlust von Natrium, Kalium, Magnesium) sowie die neuromuskuläre Theorie (Ermüdung stört die Nerven-Muskel-Steuerung). Muskelermüdung ist wahrscheinlich der wichtigste Faktor. Vorbeugung umfasst ein an das Wettkampfniveau angepasstes Training, ausreichende Flüssigkeitszufuhr mit Elektrolyten und ein angemessenes Aufwärmen. Bei einem Krampf helfen sofortiges vorsichtiges Dehnen und Massieren des betroffenen Muskels am besten.",
+    "shortDefinition": "Plötzliche, unwillkürliche Muskelkontraktion während oder nach dem Sport.",
+    "term": "Muskelkrampf"
+  },
+  "ampoule": {
+    "$src": "bea9de26",
+    "example": "Bei deinem ersten langen Lauf mit neuen Schuhen bildet sich eine Blase am kleinen Zeh. Trage beim nächsten Mal Vaseline auf und ziehe Merinosocken an.",
+    "fullDefinition": "Blasen sind bei Läuferinnen und Läufern sehr häufige Hautverletzungen, die durch wiederholte Reibung zwischen Haut und Schuh oder Socke entstehen. Dabei lösen sich die oberen Hautschichten voneinander und in dem entstandenen Zwischenraum sammelt sich Flüssigkeit. Besonders betroffen sind Zehen, Ferse und Fußsohle. Zu den begünstigenden Faktoren gehören schlecht sitzende Schuhe (zu groß oder zu klein), Baumwollsocken, die Feuchtigkeit speichern, lange Distanzen, Hitze und starkes Schwitzen. Vorbeugung ist die beste Strategie: Trage technische Blasenschutzsocken (aus Kunstfasern oder Merinowolle), achte auf gut sitzende Schuhe, trage Vaseline oder ein Anti-Reibungs-Gel auf empfindliche Stellen auf und teste deine Ausrüstung vor Wettkämpfen bei langen Läufen. Stich eine Blase niemals mit einem nicht sterilen Instrument auf, um eine Infektion zu vermeiden.",
+    "shortDefinition": "Mit Flüssigkeit gefüllter Hohlraum unter der Haut, verursacht durch Reibung zwischen Fuß und Schuh.",
+    "term": "Blase"
+  },
+  "ongle-noir": {
+    "$src": "e6b5ac13",
+    "example": "Nach deinem ersten Marathon ist dein großer Zehennagel völlig schwarz. Wähle für künftige Wettkämpfe Schuhe, die eine halbe Nummer größer sind, und schneide deine Nägel am Vortag.",
+    "fullDefinition": "Ein schwarzer Zehennagel bei Läufern (subunguales Hämatom) entsteht durch eine Blutansammlung unter dem Nagel, verursacht durch wiederholte Mikroverletzungen, wenn die Zehenspitze gegen die Oberseite oder Vorderseite des Schuhs stößt. Der Nagel verfärbt sich dabei charakteristisch blauschwarz. Diese Verletzung ist bei Langstreckenläufern sehr häufig, besonders bei langen Abstiegen oder Straßenläufen. Zu den wichtigsten Risikofaktoren gehören zu kleine Schuhe (zum Laufen brauchst du etwa eine halbe Nummer mehr als sonst), lockere Schnürung, durch die der Fuß nach vorn rutscht, lange Zehennägel und lange Bergabläufe. Vorbeugend helfen Schuhe mit ausreichend Platz im Zehenbereich (eine Daumenbreite zwischen längstem Zeh und Schuhspitze), regelmäßig geschnittene Nägel und angepasste Schnürung. Der Nagel fällt gewöhnlich von selbst ab und wächst innerhalb einiger Monate nach. Bei starken Schmerzen oder Anzeichen einer Infektion solltest du ärztlichen Rat einholen.",
+    "shortDefinition": "Subunguales Hämatom durch wiederholte Stöße des Zehs gegen den Schuh.",
+    "term": "Schwarzer Zehennagel"
+  },
+  "syndrome-loges": {
+    "$src": "6e2c4fad",
+    "example": "Jedes Mal, wenn du länger als 15 Minuten läufst, spürst du ein extremes Spannungsgefühl vorn im Bein mit Kribbeln, und 20 Minuten nach dem Anhalten ist alles wieder weg. Das ist typisch für ein chronisches Kompartmentsyndrom.",
+    "fullDefinition": "Ein Kompartmentsyndrom liegt vor, wenn der Druck in einer Muskelloge (einer unnachgiebigen Faszienhülle um eine Muskelgruppe) übermäßig steigt. Es gibt zwei Formen: das chronische belastungsbedingte Kompartmentsyndrom (bei Läuferinnen und Läufern am häufigsten) und das akute Kompartmentsyndrom (ein chirurgischer Notfall). Die chronische Form äußert sich während des Sports durch zunehmende Schmerzen, ein Gefühl extremer Spannung und manchmal Taubheit im Bein. In Ruhe klingt sie innerhalb von 15-30 Minuten ab. Am häufigsten ist die vordere Muskelloge des Unterschenkels betroffen. Die genauen Ursachen sind unklar, doch ein erhöhter Blutfluss während des Sports in einem begrenzten Raum scheint eine zentrale Rolle zu spielen. Die Diagnose wird durch Messung des Drucks in der Muskelloge bestätigt. Zunächst werden konservative Maßnahmen versucht (Anpassung des Trainings, Lauftechnik, Einlagen). Wenn sie nicht helfen, kann eine operative Fasziotomie angeboten werden. Bei reproduzierbaren, durch Sport ausgelösten Beinschmerzen, die in Ruhe abklingen, solltest du eine sportmedizinische Ärztin oder einen sportmedizinischen Arzt aufsuchen.",
+    "shortDefinition": "Erhöhter Druck in einer Muskelloge, der beim Sport Schmerzen und ein Spannungsgefühl verursacht.",
+    "term": "Kompartmentsyndrom"
+  },
+  "attaque-talon": {
+    "$src": "6164b852",
+    "example": "Wenn du hinten an deinen Schuhen deutliche Abnutzung bemerkst, läufst du wahrscheinlich mit Fersenaufsatz. Das ist besonders bei langsamem Tempo nicht unbedingt problematisch.",
+    "fullDefinition": "Fersenaufsatz (oder Rückfußaufsatz) bezeichnet ein Laufmuster, bei dem die Ferse zuerst den Boden berührt. Es ist der häufigste Laufstil unter Freizeitläuferinnen und -läufern (etwa 75-80 %). Der Fersenaufsatz erzeugt bei jedem Schritt eine höhere Aufprallspitze und einen Bremseffekt, weil der Fuß vor dem Körperschwerpunkt aufsetzt. Knie und Schienbeine werden dabei stärker belastet, während Waden und Achillessehne vergleichsweise geschont werden. Eine Umstellung des Laufstils sollte sehr schrittweise erfolgen, um Verletzungen zu vermeiden.",
+    "shortDefinition": "Laufstil, bei dem die Ferse zuerst den Boden berührt.",
+    "term": "Fersenaufsatz"
+  },
+  "medio-pied": {
+    "$src": "ddcef6a3",
+    "example": "Um den Mittelfußaufsatz zu üben, probiere Barfußübungen auf Gras: Der natürliche Untergrund fördert instinktiv einen flacheren Fußaufsatz.",
+    "fullDefinition": "Beim Mittelfußaufsatz landet der Fuß flach, wobei Ferse und Vorfuß fast gleichzeitig den Boden berühren. Er gilt oft als biomechanisch effizienter Kompromiss: Er verringert die Aufprallspitze gegenüber dem Fersenaufsatz und vermeidet zugleich die Überlastung von Wade und Achillessehne, die beim Vorfußaufsatz auftreten kann. Dieses Laufmuster begünstigt einen Aufsatz näher am Körperschwerpunkt und verringert so den Bremseffekt. Viele Spitzenläufer über lange Distanzen nehmen dieses Muster auf natürliche Weise an.",
+    "shortDefinition": "Flacher Fußaufsatz, bei dem weder Ferse noch Vorfuß zuerst aufkommt.",
+    "term": "Mittelfußaufsatz"
+  },
+  "avant-pied": {
+    "$src": "f1f75428",
+    "example": "Bei kurzen Intervallen (200 m, 400 m) wechselst du ganz natürlich zum Vorfußaufsatz. Das ist bei diesem hohen Tempo normal und sinnvoll.",
+    "fullDefinition": "Vorfußaufsatz bezeichnet ein Laufmuster, bei dem der vordere Teil des Fußes auf Höhe der Mittelfußknochen zuerst den Boden berührt. Dieser Laufstil ist bei Sprinterinnen und Sprintern sowie bei Spitzenläuferinnen und -läufern über Mittelstrecken verbreitet. Er verhindert die anfängliche Aufprallspitze, belastet aber Wade, Achillessehne und Mittelfußknochen stark. Bei hohem Tempo ist der Vorfußaufsatz natürlich, für die meisten Menschen lässt er sich über lange Strecken jedoch schwer beibehalten. Eine zu schnelle Umstellung auf diesen Laufstil ist eine häufige Ursache für Achillessehnentendinopathien und Ermüdungsbrüche der Mittelfußknochen.",
+    "shortDefinition": "Fußaufsatz, bei dem der Fußballen auf Höhe der Mittelfußknochen zuerst den Boden berührt.",
+    "term": "Vorfußaufsatz"
+  },
+  "pronation": {
+    "$src": "bdb91910",
+    "example": "Wenn deine Schuhe an der Innenseite deutlich stärker abgenutzt sind, hast du wahrscheinlich eine Überpronation. Lass dich vor dem Kauf korrigierender Schuhe sportpodologisch beraten.",
+    "fullDefinition": "Pronation ist das natürliche Einwärtsrollen des Fußes nach dem ersten Bodenkontakt. Sie ist ein wichtiger Stoßdämpfungsmechanismus: Der Fuß kippt leicht nach innen, das Gewölbe senkt sich und die Aufprallenergie wird verteilt. Eine mäßige (neutrale) Pronation ist völlig normal und erwünscht. Überpronation (übermäßige Pronation) wird mit bestimmten Verletzungen wie Schienbeinkantensyndrom, Plantarfasziitis und patellofemoralem Schmerzsyndrom in Verbindung gebracht, auch wenn neuere Forschung den direkten Zusammenhang zwischen Pronation und Verletzungen differenzierter bewertet.",
+    "shortDefinition": "Natürliches Einwärtsrollen des Fußes nach dem Bodenkontakt.",
+    "term": "Pronation"
+  },
+  "supination": {
+    "$src": "fef276d0",
+    "example": "Wenn sich die Abnutzung deiner Sohlen auf die Außenkante konzentriert, hast du eine Supination. Vermeide Stabilitätsschuhe, die das Problem verschlimmern könnten.",
+    "fullDefinition": "Supination (oder Unterpronation) ist das Auswärtsrollen des Fußes, bei dem das Gewicht vor allem auf die Außenkante verlagert wird. Sie ist das Gegenteil der Pronation und kommt deutlich seltener vor (bei etwa 5-10 % der Läufer). Supination verringert die natürliche Stoßdämpfung des Fußes und erhöht die auf Knochen und Gelenke übertragenen Aufprallkräfte. Bei Supinierern ist das Risiko für Ermüdungsbrüche, verstauchte Knöchel und ein Iliotibialbandsyndrom höher. Im Allgemeinen werden neutrale Schuhe mit guter Dämpfung empfohlen.",
+    "shortDefinition": "Auswärtsrollen des Fußes (Unterpronation), das seltener vorkommt.",
+    "term": "Supination"
+  },
+  "oscillation-verticale": {
+    "$src": "b1c386f2",
+    "example": "Wenn deine Uhr eine vertikale Bewegung von mehr als 10 cm anzeigt, baue Lauf-ABC (Skipping, Anfersen) und Krafttraining ein, um deinen Vortrieb nach vorn zu verbessern.",
+    "fullDefinition": "Die vertikale Bewegung misst, wie stark sich der Körperschwerpunkt der Läuferin oder des Läufers mit jedem Schritt auf und ab bewegt. Typische Werte liegen zwischen 6 und 13 cm. Eine große vertikale Bewegung bedeutet, dass viel Energie in die Aufwärts- und Abwärtsbewegung statt in den Vortrieb fließt. Spitzenläuferinnen und -läufer haben dank besserer Laufeffizienz tendenziell geringere Werte (6-8 cm). Zur Verringerung können Schrittfrequenz, Rumpfstabilität, Lauf-ABC und Hüftstreckerkraft trainiert werden. Die meisten modernen GPS-Uhren messen diese Kennzahl.",
+    "shortDefinition": "Auf- und Abbewegung bei jedem Schritt, die möglichst gering sein sollte.",
+    "term": "Vertikale Bewegung"
+  },
+  "temps-contact-sol": {
+    "$src": "9f92d603",
+    "example": "Deine Bodenkontaktzeit sinkt von 280 ms bei lockerem Tempo auf 200 ms im 10-km-Tempo. Das ist normal: Versuche nicht, bei jedem Tempo eine kurze Bodenkontaktzeit zu erreichen.",
+    "fullDefinition": "Die Bodenkontaktzeit (GCT) misst in Millisekunden, wie lange der Fuß bei jedem Schritt den Boden berührt. Spitzenläuferinnen und -läufer haben eine Bodenkontaktzeit von 160 bis 200 ms, Freizeitsportlerinnen und -sportler liegen zwischen 250 und 350 ms. Mit steigender Geschwindigkeit und Schrittfrequenz nimmt die Bodenkontaktzeit auf natürliche Weise ab. Eine kurze Bodenkontaktzeit deutet im Allgemeinen auf eine bessere muskulotendinöse Steifigkeit und eine effizientere Rückgabe elastischer Energie hin. Plyometrisches Training, Bergsprints und Lauf-ABC helfen, die Bodenkontaktzeit zu verringern.",
+    "shortDefinition": "Dauer, die der Fuß bei jedem Schritt am Boden verbringt.",
+    "term": "Bodenkontaktzeit"
+  },
+  "drop-chaussure": {
+    "$src": "8a142336",
+    "example": "Wenn du von einem Schuh mit 12 mm Sprengung zu einem Modell mit 4 mm wechselst, verteile die Umstellung über 4-6 Wochen und wechsle zwischen beiden Paaren, um eine Achillessehnentendinopathie zu vermeiden.",
+    "fullDefinition": "Die Sprengung eines Laufschuhs bezeichnet den Höhenunterschied zwischen Ferse und Vorfuß der Sohle und wird in Millimetern angegeben. Herkömmliche Schuhe haben eine Sprengung von 10 bis 12 mm, Modelle mit mittlerer Sprengung 6 bis 8 mm und minimalistische Schuhe 0 bis 4 mm. Eine hohe Sprengung begünstigt den Fersenaufsatz und entlastet die Achillessehne. Eine niedrige Sprengung fördert einen natürlicheren Fußaufsatz (Mittelfuß oder Vorfuß), beansprucht aber Wade und Achillessehne stärker. Die Sprengung sollte zur individuellen Biomechanik passen; jede wesentliche Änderung sollte schrittweise erfolgen.",
+    "shortDefinition": "Höhenunterschied in mm zwischen Ferse und Vorfuß des Schuhs.",
+    "term": "Sprengung"
+  },
+  "longueur-foulee": {
+    "$src": "46e843bd",
+    "example": "Versuche nicht, deinen Schritt durch weites Vorstrecken des Fußes zu verlängern. Konzentriere dich auf einen dynamischen Abdruck und einen kräftigen Hüftschub. Die Schrittlänge nimmt dann von selbst zu.",
+    "fullDefinition": "Die Schrittlänge ist die Strecke zwischen zwei aufeinanderfolgenden Bodenkontakten desselben Fußes. Sie wird durch Beinlänge, Hüftstreckung, Abdruckkraft und Laufgeschwindigkeit bestimmt. Da die Geschwindigkeit dem Produkt aus Schrittfrequenz und Schrittlänge entspricht, führt eine Steigerung eines der beiden Faktoren zu höherem Tempo. Ein übermäßig langer Schritt (Overstriding) setzt den Fuß jedoch zu weit vor dem Körperschwerpunkt auf, wodurch Bremskräfte und Verletzungsrisiko steigen. Die optimale Schrittlänge nimmt mit dem Tempo auf natürliche Weise zu, vor allem durch eine bessere Hüftstreckung nach hinten und nicht durch übermäßiges Vorstrecken.",
+    "shortDefinition": "Strecke pro Schritt, bestimmt durch Tempo und Körperproportionen.",
+    "term": "Schrittlänge"
+  },
+  "cycle-foulee": {
+    "$src": "0b47104c",
+    "example": "Lass deinen Laufstil auf einem Laufband in Zeitlupe filmen: Beobachte den Wechsel zwischen Bodenkontakt und Flugphase, um mögliche Asymmetrien oder Ineffizienzen zu erkennen.",
+    "fullDefinition": "Der Laufzyklus beschreibt die vollständige Bewegungsfolge zwischen dem ersten Bodenkontakt eines Fußes und dem nächsten Bodenkontakt desselben Fußes. Er besteht aus zwei Hauptphasen: der Stützphase (Bodenkontakt) und der Flugphase. Beim Laufen macht die Stützphase etwa 40 % des Zyklus aus und die Flugphase etwa 60 %, anders als beim Gehen, bei dem es keine Flugphase gibt. Das Verständnis des Laufzyklus hilft dabei, biomechanische Ineffizienzen zu erkennen und die Lauftechnik zu optimieren. Zeitlupenvideos sind das gängigste Hilfsmittel zur Untersuchung des Laufzyklus.",
+    "shortDefinition": "Vollständiger Zyklus von einem Bodenkontakt bis zum nächsten Kontakt desselben Fußes.",
+    "term": "Laufzyklus"
+  },
+  "phase-appui": {
+    "$src": "754a9730",
+    "example": "Die Kräftigung von Waden, Quadrizeps und Gesäß ist wichtig, damit du die Kräfte von 2-3x deinem Körpergewicht während jeder Stützphase bewältigen kannst.",
+    "fullDefinition": "Die Stützphase ist der Teil des Laufzyklus, in dem der Fuß den Boden berührt. Beim Laufen macht sie etwa 40 % des gesamten Zyklus aus (bei hohem Tempo weniger, bei niedrigem Tempo mehr). Sie unterteilt sich in drei Phasen: den ersten Bodenkontakt (Abfangen des Aufpralls), die mittlere Stützphase (der Körper bewegt sich über den Fuß) und den Abdruck (erzeugt Vortrieb). Die Bodenreaktionskräfte erreichen während dieser Phase das 2- bis 3-Fache des Körpergewichts. Die meisten Laufverletzungen entstehen in der Stützphase, da der Bewegungsapparat beträchtliche Kräfte aufnehmen und zurückgeben muss.",
+    "shortDefinition": "Zeitraum, in dem der Fuß den Boden berührt (~40 % des Laufzyklus).",
+    "term": "Stützphase"
+  },
+  "phase-envol": {
+    "$src": "14dd17b2",
+    "example": "Je schneller du läufst, desto länger wird die Flugphase. Deshalb scheinen Sprinterinnen und Sprinter zwischen den Bodenkontakten zu „schweben“, während der Schritt bei lockerem Tempo näher am Boden bleibt.",
+    "fullDefinition": "Die Flugphase (oder Luftphase) ist der Teil des Laufzyklus, in dem kein Fuß den Boden berührt. Sie ist das Merkmal, das Laufen grundlegend vom Gehen unterscheidet. Beim Laufen macht sie etwa 60 % des gesamten Zyklus aus und wird mit zunehmendem Tempo länger. Während dieser Phase ist die Läuferin oder der Läufer in der Luft; der Körper folgt einer ballistischen Flugbahn, die durch Kraft und Richtung des vorherigen Abdrucks bestimmt wird. In der Flugphase wird das Schwungbein nach vorn geführt und auf den nächsten Bodenkontakt vorbereitet. Ein guter Fersenhub nach hinten verbessert in dieser Phase die Laufeffizienz.",
+    "shortDefinition": "Zeitraum, in dem beide Füße den Boden nicht berühren (~60 % des Laufzyklus).",
+    "term": "Flugphase"
+  },
+  "zones-entraînement": {
+    "$src": "18f3420d",
+    "example": "Zoned verwendet 6 Zonen: Z1 (Erholung), Z2 (Ausdauer), Z3 (Tempo), Z4 (Schwelle), Z5 (VO2max), Z6 (anaerob). Deine Zonen werden automatisch anhand von HFmax, Ruhepuls und vVO2max berechnet.",
+    "fullDefinition": "Trainingszonen sind ein System zur Einteilung der Belastungsintensität in 5 bis 6 verschiedene Stufen. Jede Zone entspricht bestimmten physiologischen Anpassungen. Das verbreitetste Modell verwendet 5 Zonen, die auf der Herzfrequenz (Karvonen-Methode) oder dem Tempo (Prozent der vVO2max) beruhen. Beim polarisierten Training werden 80 % der Zeit in den Zonen 1-2 (locker) und 20 % in den Zonen 4-5 (intensiv) empfohlen; die „Grauzone“ 3 wird vermieden.",
+    "shortDefinition": "System zur Einteilung der Intensität anhand der Herzfrequenz oder des Tempos.",
+    "term": "Trainingszonen"
+  },
+  "zone-1": {
+    "$src": "80583d6b",
+    "example": "Zone 1 nach Herzfrequenz: Bei einer HFmax von 185 und einem Ruhepuls von 50 liegt Zone 1 ungefähr bei 117-131 bpm (Karvonen-Methode). Beim Laufen entspricht das einem Tempo, bei dem du fast schon zügig gehen könntest.",
+    "fullDefinition": "Zone 1 entspricht einer sehr lockeren Belastung zur aktiven Erholung. Die Herzfrequenz ist niedrig (50-60 % der HFmax oder 50-60 % der Herzfrequenzreserve). Du kannst dich mühelos unterhalten, ohne außer Atem zu kommen. Diese Zone wird für Erholungsläufe, zum Aufwärmen und zum Abkühlen genutzt.",
+    "shortDefinition": "Aktive Erholung: sehr lockere Belastung, müheloses Sprechen.",
+    "term": "Zone 1"
+  },
+  "zone-2": {
+    "$src": "31b6f217",
+    "example": "Bei einer vVO2max von 15 km/h entspricht Zone 2 ungefähr 10,5-12 km/h oder 5:00-5:45/km. Du solltest dich beim Laufen unterhalten können.",
+    "fullDefinition": "Zone 2 ist die Zone der Grundlagenausdauer und bildet das Herzstück des Ausdauertrainings (60-70 % der Herzfrequenzreserve, 70-80 % der vVO2max). In diesem Tempo kannst du dich in ganzen Sätzen unterhalten. Die Zone entwickelt die aerobe Grundlage, die Stoffwechseleffizienz und die Fähigkeit, Fett als Energiequelle zu nutzen. Sie sollte 80 % des Trainingsumfangs ausmachen.",
+    "shortDefinition": "Grundlagenausdauer: anhaltendes Tempo, bei dem du dich unterhalten kannst.",
+    "term": "Zone 2"
+  },
+  "zone-3": {
+    "$src": "c6bf2bb2",
+    "example": "Ein 30-minütiger Tempodauerlauf in Zone 3 ist eine anhaltende, aber kontrollierte Belastung. Du merkst die Anstrengung, könntest dieses Tempo aber 1-1,5 Stunden halten.",
+    "fullDefinition": "Zone 3 ist eine mittlere Zone, die oft als „Grauzone“ oder Tempobereich bezeichnet wird (70-80 % der Herzfrequenzreserve, 80-87 % vVO2max). Die Belastung ist mäßig anstrengend: Du kannst kurze Sätze sprechen. Sie eignet sich für Tempodauerläufe. Bei polarisiertem Training wird jedoch empfohlen, die Zeit in dieser Zone zugunsten der Zonen 2 und 4-5 zu begrenzen.",
+    "shortDefinition": "Tempo: mittlere „Grauzone“, mäßig anstrengend.",
+    "term": "Zone 3"
+  },
+  "zone-4": {
+    "$src": "fd00879a",
+    "example": "In Zone 4 atmest du tief und schnell und spürst die Anstrengung in den Muskeln. Bei guter Trainingsform entspricht das deinem Halbmarathontempo.",
+    "fullDefinition": "Zone 4 entspricht der Laktatschwelle (80-90 % der Herzfrequenzreserve, 87-93 % der vVO2max). Für einen trainierten Athleten ist das die höchste Intensität, die sich 45-60 Minuten halten lässt. Das produzierte Laktat wird gerade noch abgebaut. Du kannst nur einzelne Wörter sprechen. In dieser Zone liegen Schwellen-Einheiten und Wettkämpfe von 10 km bis zum Halbmarathon.",
+    "shortDefinition": "Laktatschwelle: intensive Belastung an der Grenze längerer Aufrechterhaltung.",
+    "term": "Zone 4"
+  },
+  "zone-5": {
+    "$src": "b2b71a54",
+    "example": "Intervalle von 5x1000m bei 100 % vVO2max werden in Zone 5 gelaufen. Jede Wiederholung ist anstrengend, zwischen den Sätzen ist Erholung nötig.",
+    "fullDefinition": "Zone 5 dient der Entwicklung des VO2max (90-100 % der Herzfrequenzreserve, 93-100 % der vVO2max). Die Belastung ist sehr intensiv und lässt sich nur 3-8 Minuten am Stück halten. Sprechen ist nicht möglich. Diese Zone regt maximale Anpassungen des Herz-Kreislauf-Systems an und wird vor allem mit Intervallen trainiert. Bei einem polarisierten Trainingsmodell macht sie ungefähr 10-15 % des Trainingsumfangs aus.",
+    "shortDefinition": "VO2max: sehr intensive Belastung zur Entwicklung der maximalen aeroben Leistung.",
+    "term": "Zone 5"
+  },
+  "zone-6": {
+    "$src": "5e4c805e",
+    "example": "Ein 200-m-Sprint am Ende eines Wettkampfs oder 30-sekündige maximale Beschleunigungen gehören zu Zone 6. Die Belastung ist maximal und die Erholung muss vollständig sein.",
+    "fullDefinition": "Zone 6 ist die anaerobe Zone oberhalb der VO2max (> 100 % vVO2max). Die maximale Belastung lässt sich nur wenige Sekunden bis 2 Minuten halten. Das anaerobe System dominiert und produziert viel Laktat. Diese Zone entwickelt neuromuskuläre Kraft, Sprintvermögen und Laktattoleranz. Trainiert wird sie mit kurzen Sprints und sehr kurzen Intervallen.",
+    "shortDefinition": "Anaerob: maximale Belastung, Sprints und reine Kraft.",
+    "term": "Zone 6"
+  },
+  "endurance-fondamentale": {
+    "$src": "11771510",
+    "example": "80 % deines wöchentlichen Laufumfangs sollten in der Grundlagenausdauer liegen. Wenn du 50 km pro Woche läufst, sollten 40 km in Zone 2 sein.",
+    "fullDefinition": "Die Grundlagenausdauer ist das Fundament jedes Ausdauertrainings. Sie entspricht vor allem Zone 2 und zeichnet sich durch ein lockeres Tempo aus, das sich über mehrere Stunden halten lässt. In dieser Zone entwickeln sich wichtige physiologische Anpassungen: ein erhöhtes Schlagvolumen, eine höhere Kapillar- und Mitochondriendichte sowie ein effizienterer Fettstoffwechsel.",
+    "shortDefinition": "Grundlage des aeroben Trainings: lockeres Tempo, das sich lange halten lässt.",
+    "term": "Grundlagenausdauer"
+  },
+  "seuil-aerobie": {
+    "$src": "3e9431b8",
+    "example": "Die aerobe Schwelle entspricht üblicherweise 75-80 % deiner HFmax oder 70-75 % deiner vVO2max. Bei dieser Intensität wechselst du von „locker“ zu „moderat“.",
+    "fullDefinition": "Die aerobe Schwelle (oder VT1, erste ventilatorische Schwelle) kennzeichnet den ersten deutlichen Anstieg des Blutlaktats über den Ruhewert (etwa 2 mmol/L). Sie entspricht ungefähr der Obergrenze von Zone 2. Unterhalb dieser Schwelle lässt sich die Belastung sehr lange aufrechterhalten, da der Stoffwechsel überwiegend aerob abläuft und in hohem Maß Fett als Energiequelle nutzt.",
+    "shortDefinition": "Erster Laktatanstieg über den Ruhewert.",
+    "term": "Aerobe Schwelle"
+  },
+  "seuil-lactique": {
+    "$src": "8d13bac5",
+    "example": "Bei einem durchschnittlichen Läufer liegt die Laktatschwelle wahrscheinlich ungefähr beim 10-km-Tempo, bei einem gut trainierten Läufer eher beim Halbmarathontempo.",
+    "fullDefinition": "Die Laktatschwelle (oder MLSS, maximaler Laktat-Steady-State, oder VT2) ist die höchste Intensität, bei der Laktatproduktion und -abbau im Gleichgewicht bleiben (etwa 4 mmol/L). Darüber steigt der Laktatspiegel rasch an. Sie entspricht ungefähr der Intensität einer einstündigen Belastung (je nach Leistungsniveau vom 10-km-Lauf bis zum Halbmarathon) und dient als Richtwert für Schwellen-Einheiten.",
+    "shortDefinition": "Höchste Intensität, bei der der Laktatspiegel stabil bleibt, und Grenze der längeren Ausdauer.",
+    "term": "Laktatschwelle"
+  },
+  "capacite-anaerobie": {
+    "$src": "880e9e41",
+    "example": "Die 400 m und 800 m auf der Bahn beanspruchen die anaerobe Kapazität stark. Das gilt auch für einen explosiven Endspurt über die letzten 200 Meter eines 5-km-Laufs.",
+    "fullDefinition": "Die anaerobe Kapazität bezeichnet die gesamte Energie, die über anaerobe Systeme (Phosphokreatin und anaerobe Glykolyse) bereitgestellt werden kann. Sie bestimmt die Leistung bei kurzen, intensiven Belastungen (Sprints, Endspurts). Sie ist relativ begrenzt, lässt sich aber durch spezifisches Training wie wiederholte Sprints und sehr kurze Intervalle bei maximaler Intensität verbessern.",
+    "shortDefinition": "Fähigkeit, bei kurzen maximalen Belastungen Energie ohne Sauerstoff bereitzustellen.",
+    "term": "Anaerobe Kapazität"
+  },
+  "glycogene": {
+    "$src": "6b4795a6",
+    "example": "Nach einem 2-stündigen langen Lauf in Zone 2 sind deine Glykogenspeicher in den Muskeln deutlich geleert. Eine kohlenhydratreiche Mahlzeit (Nudeln, Reis, Kartoffeln) innerhalb von 2 Stunden beschleunigt ihre Auffüllung.",
+    "fullDefinition": "Glykogen ist ein Polysaccharid aus langen Glukoseketten, das vor allem in den Muskeln (~400-500 g) und der Leber (~100 g) gespeichert wird. Es ist der wichtigste Energieträger bei Belastungen mittlerer bis hoher Intensität (Zonen 3-6). Die gesamten Speicher entsprechen etwa 2000 kcal und reichen ungefähr für 90 bis 120 Minuten anhaltender Belastung. Sind sie erschöpft, stellt der Körper auf Fettverbrennung um. Dieser langsamere Prozess zwingt zur Verringerung des Tempos. Durch Kohlenhydratzufuhr wird Glykogen wieder aufgefüllt; am schnellsten geschieht das in den Stunden nach dem Training.",
+    "shortDefinition": "Gespeicherte Form von Glukose in Muskeln und Leber, wichtigster Energieträger beim Training.",
+    "term": "Glykogen"
+  },
+  "mur-marathon": {
+    "$src": "09fa68cd",
+    "example": "Wer einen Marathon zu schnell beginnt und nicht regelmäßig Energie zuführt, riskiert bei Kilometer 32 den „Mann mit dem Hammer“: Das Tempo fällt plötzlich um 30 bis 60 Sekunden pro Kilometer.",
+    "fullDefinition": "Der „Mann mit dem Hammer“ oder Hungerast bezeichnet einen plötzlichen Leistungseinbruch, der bei einem Marathon typischerweise zwischen Kilometer 30 und 35 eintritt. Ursache ist die Erschöpfung der Glykogenspeicher in Muskeln und Leber. Der Körper muss dann fast ausschließlich auf die langsamere Energiegewinnung aus Fettverbrennung zurückgreifen, die kein hohes Tempo aufrechterhalten kann. Symptome sind schwere Beine, extreme Müdigkeit, Konzentrationsprobleme und manchmal Verwirrung. Vorbeugung beruht auf drei Säulen: ausreichende Kohlenhydratzufuhr vor dem Wettkampf, regelmäßige Kohlenhydrataufnahme während der Belastung (30-60 g/h) und eine zurückhaltende Renneinteilung, die die Glykogenspeicher schont.",
+    "shortDefinition": "Plötzlicher Leistungseinbruch durch erschöpfte Glykogenspeicher, meist um Kilometer 30.",
+    "term": "Mann mit dem Hammer (Hungerast)"
+  },
+  "fenetre-anabolique": {
+    "$src": "1f83e096",
+    "example": "Iss nach einer intensiven Intervalleinheit innerhalb einer Stunde einen Snack mit 40-50 g Kohlenhydraten und 20 g Protein (zum Beispiel Schokomilch oder Joghurt mit Banane).",
+    "fullDefinition": "Das anabole Fenster bezeichnet die Zeit unmittelbar nach dem Training (traditionell 30 bis 60 Minuten), in der die Insulinempfindlichkeit erhöht ist und Glykogen am schnellsten wieder aufgebaut wird. Neuere Forschung relativiert dieses Konzept: Das Fenster ist wahrscheinlich länger (bis zu 2h), und seine Bedeutung hängt von der Situation ab (es ist wichtiger, wenn du nüchtern trainiert hast oder am selben Tag eine zweite Einheit absolvierst). Idealerweise nimmst du innerhalb von 2 Stunden nach dem Training eine Mischung aus Kohlenhydraten (1-1,2 g/kg) und Protein (20-40 g) zu dir, um die Erholung zu maximieren.",
+    "shortDefinition": "Zeitraum nach dem Training (30-60 min), in dem der Körper Nährstoffe zur Erholung besonders gut aufnehmen kann.",
+    "term": "Anaboles Fenster"
+  },
+  "electrolytes": {
+    "$src": "c00bc08b",
+    "example": "Gib bei einem langen Lauf von mehr als 2h im Sommer eine Elektrolyttablette oder eine Prise Salz ins Wasser, um Schweißverluste auszugleichen.",
+    "fullDefinition": "Elektrolyte sind elektrisch geladene Mineralstoffe, die in Körperflüssigkeiten gelöst sind. Zu den wichtigsten zählen Natrium (Na+), Kalium (K+), Magnesium (Mg2+) und Kalzium (Ca2+). Sie spielen eine zentrale Rolle bei Muskelkontraktion, Nervenleitung, Flüssigkeitshaushalt und pH-Regulation. Schweiß enthält vor allem Natrium (durchschnittlich ~900 mg/L) und Kalium (~200 mg/L). Bei Belastungen unter 60-90 Minuten reicht Wasser in der Regel aus. Bei längeren Belastungen hilft eine Elektrolytzufuhr (Sportgetränk, Tablette, Prise Salz), die Leistung zu erhalten, Krämpfen vorzubeugen und die Wasseraufnahme zu fördern.",
+    "shortDefinition": "Mineralstoffe (Natrium, Kalium, Magnesium), die mit dem Schweiß verloren gehen und für die Muskelfunktion wichtig sind.",
+    "term": "Elektrolyte"
+  },
+  "hydratation": {
+    "$src": "d150bf35",
+    "example": "Wiege dich vor und nach einem ähnlichen Trainingslauf, um deine Schweißrate für einen Marathon bei Hitze abzuschätzen. Trinke während des Rennens nach Durst und wähle ein natriumhaltiges Getränk.",
+    "fullDefinition": "Beim Laufen bedeutet Hydrierung, den Flüssigkeitshaushalt des Körpers ausreichend aufrechtzuerhalten, damit die Temperaturregulation und das Herz-Kreislauf-System funktionieren. Schon bei einem Flüssigkeitsverlust von 2 % des Körpergewichts lässt sich ein Leistungsabfall messen (höhere Herzfrequenz, geringere Durchblutung, beeinträchtigte Temperaturregulation). Zu viel Flüssigkeit (Hyponatriämie) ist jedoch ebenfalls gefährlich: Wer zu viel Wasser ohne Elektrolyte trinkt, verdünnt das Natrium im Blut. Das kann Übelkeit, Verwirrung oder sogar Koma verursachen. Die aktuelle Empfehlung lautet, nach Durst statt nach einem starren Plan zu trinken und Temperatur, Luftfeuchtigkeit sowie Trainingsintensität zu berücksichtigen.",
+    "shortDefinition": "Flüssigkeitshaushalt vor, während und nach dem Training aufrechterhalten, um die Leistung zu erhalten.",
+    "term": "Hydrierung"
+  },
+  "gels-energetiques": {
+    "$src": "d518c11f",
+    "example": "Beginne beim Marathon bei km 5 mit einem Gel und nimm danach alle 30 min eines. Mit Gels aus zwei Kohlenhydratquellen kannst du für eine optimale Leistung 60-90 g Kohlenhydrate/Stunde anstreben.",
+    "fullDefinition": "Energiegele sind konzentrierte Kohlenhydratportionen (üblicherweise 20-25 g Kohlenhydrate pro Gel), die während des Trainings eingenommen werden. Sie liefern schnell verfügbare Energie, ohne dass man kauen muss. Die meisten enthalten Maltodextrin und/oder Fruktose. Gele aus zwei Kohlenhydratquellen (Glukose + Fruktose im Verhältnis ~2:1) ermöglichen eine maximale Aufnahme von 60-90 g Kohlenhydraten pro Stunde. Grundregel: Probiere sie vor dem Wettkampf immer im Training aus, da Verdauungsbeschwerden häufig sind. Nimm sie mit Wasser ein, im Allgemeinen alle 30-45 Minuten bei Belastungen von mehr als 60-90 Minuten.",
+    "shortDefinition": "Konzentrierte Kohlenhydratergänzung, die bei langen Belastungen eingenommen wird, um die Energieversorgung aufrechtzuerhalten.",
+    "term": "Energiegele"
+  },
+  "index-glycemique": {
+    "$src": "f4484516",
+    "example": "Wähle am Wettkampfmorgen 3h vor dem Start ein Frühstück mit niedrigem bis mittlerem glykämischem Index (Haferflocken, Banane). Während des Wettkampfs greifst du auf Kohlenhydrate mit hohem glykämischem Index zurück (Gels, Sportgetränk).",
+    "fullDefinition": "Der glykämische Index (GI) ordnet kohlenhydrathaltige Lebensmittel auf einer Skala von 0 bis 100 danach ein, wie schnell sie den Blutzucker nach dem Verzehr ansteigen lassen. Lebensmittel mit hohem GI (>70: Weißbrot, Honig, Datteln) lassen den Blutzucker rasch ansteigen und eignen sich während und direkt nach dem Sport für schnelle Energie und eine rasche Glykogenauffüllung. Lebensmittel mit niedrigem GI (<55: Haferflocken, Linsen, Süßkartoffeln) geben Energie allmählich ab und eignen sich für Mahlzeiten vor dem Lauf (2-4h vorher), damit die Energie länger anhält und die Insulinausschüttung nicht stark ansteigt. Lebensmittel mit mittlerem GI (55-70: Basmatireis, Banane) liegen dazwischen.",
+    "shortDefinition": "Skala (0-100), die angibt, wie schnell ein Lebensmittel den Blutzucker ansteigen lässt.",
+    "term": "Glykämischer Index (GI)"
+  },
+  "charge-glucidique": {
+    "$src": "dc87b430",
+    "example": "Stelle deine Ernährung in den 3 Tagen vor dem Marathon auf etwa 10 g Kohlenhydrate/kg/Tag um: Nudeln, Reis, Brot, Obst. Eine 70 kg schwere Läuferin würde etwa 700 g Kohlenhydrate pro Tag anstreben. Reduziere zum Ausgleich Ballaststoffe und Fett.",
+    "fullDefinition": "Carboloading (oder Glykogen-Superkompensation) ist eine Ernährungsstrategie, mit der die Glykogenspeicher in den Muskeln vor einem Ausdauerwettkampf maximiert werden sollen. Beim modernen Protokoll wird die Kohlenhydratzufuhr während der 2-3 Tage vor dem Wettkampf auf 8-12 g/kg/Tag erhöht und zugleich der Trainingsumfang verringert (Tapering). So können die Glykogenspeicher im Vergleich zu einer normalen Ernährung um 25-50 % steigen. Die Strategie nützt nur bei Belastungen von mehr als 90 Minuten; für kürzere Distanzen reichen die normalen Speicher aus. Wichtig: Es geht nicht darum, einfach mehr zu essen, sondern den Kohlenhydratanteil zu verändern, nicht die Kalorien zu verdoppeln.",
+    "shortDefinition": "Strategie, vor einem langen Wettkampf die Kohlenhydratzufuhr zu erhöhen, um die Glykogenspeicher zu maximieren.",
+    "term": "Carboloading"
+  },
+  "cafeine": {
+    "$src": "9d299155",
+    "example": "Nimm 45 min vor dem Wettkampf 3-4 mg/kg Koffein ein (einen doppelten Espresso oder ein koffeinhaltiges Gel). Probiere es immer zuerst im Training aus, um deine Magenverträglichkeit einzuschätzen.",
+    "fullDefinition": "Koffein ist die am besten untersuchte und wirksamste legale ergogene Substanz für die Ausdauerleistung. Es wirkt vor allem, indem es Adenosinrezeptoren im Gehirn blockiert, die wahrgenommene Anstrengung verringert und zentrale Ermüdung hinauszögert. Außerdem steigert es die Mobilisierung von Fettsäuren und kann die Muskelkontraktion verbessern. Die optimale Dosis beträgt 3-6 mg/kg Körpergewicht, 30-60 Minuten vor dem Training eingenommen. Für eine 70 kg schwere Läuferin entspricht das 210-420 mg (etwa 2-4 Espressi). Bei mehr als 6 mg/kg überwiegen Nebenwirkungen (Nervosität, Verdauungsbeschwerden, Herzrasen) den Nutzen. Die Verträglichkeit ist individuell, und bei regelmäßigem Konsum nimmt die Empfindlichkeit ab.",
+    "shortDefinition": "Legale ergogene Substanz, die die Ausdauerleistung um 2-4 % verbessert.",
+    "term": "Koffein"
+  },
+  "fer-coureur": {
+    "$src": "97ceeac8",
+    "example": "Wenn du trotz guten Trainings anhaltend müde bist und deine Leistung stagniert, lass deinen Ferritinwert bestimmen. Viele Läuferinnen entdecken einen Eisenmangel durch eine Blutuntersuchung.",
+    "fullDefinition": "Läuferinnen und Läufer benötigen aufgrund verschiedener Vorgänge mehr Eisen als die Allgemeinbevölkerung: Hämolyse durch Fußaufsatz (Zerstörung roter Blutkörperchen in den Fußkapillaren), trainingsbedingte Verluste über den Magen-Darm-Trakt, Schweißverluste und Verdünnung durch erhöhtes Plasmavolumen (Sportpseudoanämie). Eisenmangel, auch ohne ausgeprägte Anämie (Ferritin <30-50 ng/mL), verursacht Müdigkeit, Leistungsabfall, einen niedrigeren VO2max-Wert und beeinträchtigte Erholung. Frauen vor der Menopause sind besonders gefährdet (Menstruation). Regelmäßige Kontrollen (Ferritin, Hämoglobin) werden besonders bei ungeklärter Müdigkeit empfohlen. Nahrungsergänzung sollte nur unter ärztlicher Aufsicht erfolgen.",
+    "shortDefinition": "Erhöhter Eisenbedarf beim Laufen und das Risiko eines Mangels mit Folgen für die Leistung.",
+    "term": "Eisenmangel bei Läufern"
+  },
+  "proteines-recuperation": {
+    "$src": "16fbbaad",
+    "example": "Trink nach einer Hügelsession ein Glas Schokomilch (Protein + Kohlenhydrate) oder iss griechischen Joghurt mit einer Banane. Das ist einfach, wirksam und günstig.",
+    "fullDefinition": "Proteine spielen bei der Erholung von Läufern eine wichtige Rolle, weil sie die Aminosäuren für die Reparatur trainingsbedingter Mikroverletzungen der Muskeln und für strukturelle Anpassungen liefern. Empfohlen werden 20-40 g hochwertiges Protein innerhalb von 2 Stunden nach dem Training, idealerweise zusammen mit Kohlenhydraten. Die Proteinqualität ist wichtig: Leucinreiche Quellen (Molkenprotein, Eier, Soja) regen die Muskelproteinsynthese besonders wirksam an. Für Läufer, die regelmäßig trainieren, ist eine tägliche Proteinzufuhr von 1,4-1,8 g/kg/Tag optimal, verteilt auf 3-5 Mahlzeiten. Bei hohen Belastungen und Kalorienrestriktion steigt der Bedarf.",
+    "shortDefinition": "Proteinzufuhr nach dem Training zur Unterstützung der Muskelreparatur und Anpassung.",
+    "term": "Proteine zur Erholung"
+  },
+  "sodium": {
+    "$src": "69388bc8",
+    "example": "Wenn du nach dem Sport weiße Spuren auf deinem Shirt siehst, verlierst du wahrscheinlich viel Salz über den Schweiß. Ergänze dein Sportgetränk mit Natrium (500-700 mg/L) und verwende bei langen Wettkämpfen Salzkapseln.",
+    "fullDefinition": "Natrium ist der häufigste Elektrolyt im Schweiß (durchschnittliche Konzentration ~900 mg/L, je nach Person zwischen 200 und 1600 mg/L). Es spielt eine grundlegende Rolle bei der Aufrechterhaltung des Plasmavolumens, dem Flüssigkeitshaushalt, der Nervenleitung und der Muskelkontraktion. Menschen, die stark schwitzen und an ihrer Kleidung weiße Spuren erkennen, können bei intensiver Belastung 1-2 g Natrium pro Stunde verlieren. Bei längeren Belastungen (>2-3h) wird eine Natriumzufuhr (300-600 mg/h) über Sportgetränke, Tabletten oder Salzkapseln empfohlen. Ein erheblicher Natriummangel (Hyponatriämie) ist ein potenziell tödlicher medizinischer Notfall und wird häufig durch übermäßiges Trinken von reinem Wasser verursacht.",
+    "shortDefinition": "Wichtigster Elektrolyt im Schweiß, entscheidend für den Flüssigkeitshaushalt und die Muskelfunktion.",
+    "term": "Natrium"
+  },
+  "boisson-isotonique": {
+    "$src": "b9cfa8bb",
+    "example": "Mische dein isotonisches Getränk selbst: 500 ml Wasser + 30-40 g Maltodextrin + eine Prise Salz (1-2 g) + einen Spritzer Zitrone für den Geschmack. Probiere es vor dem Wettkampftag im Training aus.",
+    "fullDefinition": "Ein isotonisches Getränk hat eine ähnliche Osmolalität wie Blutplasma (~280-320 mOsm/kg) und kann dadurch schnell im Dünndarm aufgenommen werden. Es enthält üblicherweise 6-8 % Kohlenhydrate (60-80 g/L) und Elektrolyte (Natrium 400-800 mg/L). Für Einheiten über 60-90 Minuten ist es die am häufigsten empfohlene Art von Sportgetränk: Es versorgt gleichzeitig mit Flüssigkeit und Energie und ersetzt Elektrolyte. Hypotonische Getränke (<6 % Kohlenhydrate) hydrieren schneller, liefern aber weniger Energie. Hypertonische Getränke (>8 % Kohlenhydrate, etwa reiner Fruchtsaft) verlangsamen die Magenentleerung und können während des Trainings Verdauungsbeschwerden verursachen.",
+    "shortDefinition": "Getränk mit einer dem Blut ähnlichen Teilchenkonzentration, das die Flüssigkeitsaufnahme optimiert.",
+    "term": "Isotonisches Getränk"
+  },
+  "maltodextrine": {
+    "$src": "d2186750",
+    "example": "Für ein günstiges selbstgemachtes Sportgetränk: 60 g Maltodextrinpulver + 30 g Fruktose + 1 g Salz in 750 ml Wasser. Trinkst du die Flasche in 1h, nimmst du ~90 g Kohlenhydrate/Stunde auf.",
+    "fullDefinition": "Maltodextrin ist ein komplexes Kohlenhydrat, das durch partielle Hydrolyse von Stärke (Mais, Weizen oder Kartoffeln) entsteht. Obwohl es als „komplexes Kohlenhydrat“ bezeichnet wird, hat es einen sehr hohen glykämischen Index (GI 85-105) und wird fast so schnell wie reine Glukose aufgenommen. Sein Vorteil gegenüber einfacher Glukose: Bei gleicher Konzentration hat es eine deutlich niedrigere Osmolalität. So lassen sich mehr Kohlenhydrate in ein Getränk geben, ohne Verdauungsbeschwerden zu verursachen. Maltodextrin wird über den Transporter SGLT1 (Darm) aufgenommen. In Kombination mit Fruktose (Transporter GLUT5) kann die Aufnahmegrenze eines einzelnen Transporters überschritten und eine Zufuhr von 90-120 g Kohlenhydraten/Stunde erreicht werden (Verhältnis Maltodextrin:Fruktose von 1:0,8 bis 2:1).",
+    "shortDefinition": "Schnell aufnehmbares Glukosepolymer, Hauptbestandteil von Sportgetränken und Gels.",
+    "term": "Maltodextrin"
+  },
+  "ratio-glucose-fructose": {
+    "$src": "021f465f",
+    "example": "Maurten-Gels, SiS Beta Fuel und Precision Fuel verwenden dieses optimierte Glukose-Fruktose-Verhältnis. Strebe in der Marathonvorbereitung während des Rennens 80-120 g/h Kohlenhydrate aus zwei Quellen an.",
+    "fullDefinition": "Das Glukose-Fruktose-Verhältnis beschreibt den Anteil dieser beiden Zucker in Sporternährungsprodukten. Glukose (oder Maltodextrin) und Fruktose nutzen unterschiedliche Transporter im Darm (SGLT1 beziehungsweise GLUT5). Werden beide kombiniert, sind gleichzeitig zwei Aufnahmewege verfügbar. So lässt sich die Grenze von ~60 g/h für Glukose allein überschreiten und eine Zufuhr von 90-120 g/h erreichen. Das laut neuester Forschung optimale Verhältnis liegt bei etwa 1:0,8 (Maltodextrin:Fruktose), das klassische Verhältnis von 2:1 wird jedoch weiterhin oft verwendet. Dieses Prinzip ist die Grundlage moderner Gels und Getränke mit zwei Kohlenhydratquellen. Vorteile sind eine größere Energieaufnahme, bessere Verdauungsverträglichkeit und nachgewiesene Leistungssteigerungen bei Belastungen von mehr als 2h30.",
+    "shortDefinition": "Optimales Verhältnis von Glukose und Fruktose in Sportgetränken, um die Kohlenhydrataufnahme zu maximieren.",
+    "term": "Glukose-Fruktose-Verhältnis"
+  },
+  "bcaa": {
+    "$src": "27e31786",
+    "example": "Statt BCAA-Pulver zu kaufen, investiere in gutes Molkenprotein oder iss nach dem Training einfach Eier oder griechischen Joghurt. Damit erhältst du alle nötigen BCAAs und die übrigen essenziellen Aminosäuren.",
+    "fullDefinition": "BCAAs (verzweigtkettige Aminosäuren) sind drei essenzielle Aminosäuren: Leucin, Isoleucin und Valin. Sie machen etwa 35 % der Aminosäuren in den Muskeln aus. Leucin ist am wichtigsten: Es aktiviert den mTOR-Signalweg und signalisiert dem Körper, mit der Muskelproteinsynthese zu beginnen. BCAAs wurden stark als Nahrungsergänzung zur Erholung vermarktet, doch Studien zeigen, dass eine isolierte Einnahme wenig bringt, wenn die tägliche Proteinzufuhr ausreichend ist (1,4-1,8 g/kg/Tag), denn vollständige Proteinquellen (Molkenprotein, Eier, Fleisch) enthalten bereits viele BCAAs. Bei sehr langen Belastungen (Ultrawettkämpfen) oder starker Kalorienrestriktion können sie einen geringen Zusatznutzen haben.",
+    "shortDefinition": "Verzweigtkettige Aminosäuren (Leucin, Isoleucin, Valin), die oft als Nahrungsergänzung verwendet werden, bei ausreichender Proteinzufuhr aber wenig Nutzen bringen.",
+    "term": "Verzweigtkettige Aminosäuren"
+  },
+  "vitamine-d": {
+    "$src": "b659e3d1",
+    "example": "Lass deinen Vitamin-D-Wert im Herbst bestimmen. Liegt er bei <30 ng/mL, ergänze von Oktober bis April 1000-2000 IU/Tag. In gemäßigtem Klima ist das eines der nützlichsten Nahrungsergänzungsmittel für Läufer.",
+    "fullDefinition": "Vitamin D ist ein Steroidhormon, das bei UVB-Einstrahlung in der Haut gebildet wird und für die Kalziumaufnahme, Knochengesundheit, Immunfunktion und Muskelkontraktion wichtig ist. Ein Mangel (Blutwert <30 ng/mL) ist sehr häufig, besonders bei Läufern, die in Innenräumen trainieren oder in nördlichen Breitengraden leben (Nordfrankreich, Belgien, Kanada). Die Folgen für Läufer sind beträchtlich: erhöhtes Risiko für Ermüdungsbrüche, langsamere Erholung, beeinträchtigte Muskelfunktion und größere Anfälligkeit für Infektionen der oberen Atemwege. Bei zu geringer Sonneneinstrahlung (15-30 min/Tag mit unbedeckten Armen und Beinen) wird meist eine Ergänzung von 1000-2000 IU/Tag empfohlen, idealerweise nach einer Blutuntersuchung.",
+    "shortDefinition": "Wichtig für Knochen, Immunsystem und Muskelfunktion, bei Läufern oft im Mangel.",
+    "term": "Vitamin D"
+  },
+  "tempo-run": {
+    "$src": "7ed5e2d4",
+    "example": "Klassischer Tempodauerlauf: 15 min Aufwärmen, 20-40 min im Tempodauerlauf-Tempo (etwa 15-20 sec/km langsamer als dein 10-km-Tempo), 10 min Auslaufen.",
+    "fullDefinition": "Ein Tempodauerlauf ist eine kontinuierliche Einheit in einem anhaltenden, aber kontrollierten Tempo, typischerweise bei etwa 75-85 % der vVO2max oder in Zone 3. Die Belastung sollte „angenehm anstrengend“ sein: Du kannst kurze Sätze sprechen, aber keine Unterhaltung führen. Ein Tempodauerlauf eignet sich hervorragend zur Verbesserung der Schwellen-Ausdauer und der Laufeffizienz.",
+    "shortDefinition": "Anhaltender Lauf in einem „angenehm anstrengenden“ Tempo nahe der aeroben Schwelle.",
+    "term": "Tempodauerlauf"
+  },
+  "threshold": {
+    "$src": "1c7a1b41",
+    "example": "Schwelleneinheit: 3x10 min an der Schwelle mit 3 min Trabpause. Das Tempo entspricht ungefähr deinem 15-km- oder Halbmarathontempo.",
+    "fullDefinition": "Schwelleneinheiten zielen gezielt auf die Intensität der Laktatschwelle ab (etwa 85-90 % der vVO2max, Zone 4). Das ist die höchste Intensität, bei der das produzierte Laktat noch effizient abgebaut wird. Solche Einheiten verbessern die Fähigkeit, über längere Zeit ein hohes Tempo zu halten, und sind für Distanzen von 10 km bis zum Marathon wesentlich.",
+    "shortDefinition": "Training an der Laktatschwelle, dem höchsten Tempo, das sich 45-60 Minuten halten lässt.",
+    "term": "Schwelle"
+  },
+  "intervals": {
+    "$src": "3b5141e2",
+    "example": "Klassische VO2max-Einheit: 6x1000m bei 100 % vVO2max mit 2 min Trabpause. Bei einer vVO2max von 15 km/h läuft eine Sportlerin oder ein Sportler jeden 1000-m-Abschnitt in 4:00.",
+    "fullDefinition": "Intervalle wechseln Phasen intensiver Belastung (90-105 % vVO2max, Zone 5) mit aktiven oder passiven Erholungsphasen ab. Ziel ist es, Zeit bei hoher Intensität zu sammeln, um kardiovaskuläre und neuromuskuläre Anpassungen anzuregen. Die Intervalldauer richtet sich nach dem Ziel: kurz (200-400m) für Schnelligkeit, mittel (800-1000m) für VO2max, lang (1500-2000m) für die Schwelle.",
+    "shortDefinition": "Wechsel aus intensiven Belastungen und Erholungsphasen zur Entwicklung der VO2max.",
+    "term": "Intervalle"
+  },
+  "fartlek": {
+    "$src": "a0bf69de",
+    "example": "Trail-Fartlek: Beschleunige 45 min lang an jedem Anstieg, erhole dich bergab und baue nach Gefühl 30-Sekunden-Temposteigerungen ein. Lass dich bei der Intensität von deinem Körpergefühl leiten.",
+    "fullDefinition": "Fartlek (Schwedisch für „Tempowechselspiel“) ist eine freie Trainingsform, bei der die Sportlerin oder der Sportler das Tempo nach Gefühl oder Gelände variiert, ohne starre Vorgaben. Es eignet sich hervorragend, um mehrere Energiesysteme in einer Einheit zu trainieren, Tempowechsel zu üben und die Monotonie strukturierter Einheiten zu durchbrechen.",
+    "shortDefinition": "Tempowechselspiel mit freien, unstrukturierten Tempovariationen.",
+    "term": "Fartlek"
+  },
+  "brick": {
+    "$src": "bf3e4e7e",
+    "example": "Klassische Koppeleinheit: 1h30 Radfahren im Ausdauerbereich, dann direkt 20-30 min Laufen. Die ersten Kilometer fühlen sich ungewohnt an, das ist normal.",
+    "fullDefinition": "Eine Koppeltrainings-Einheit verbindet zwei Disziplinen mit wenig oder ohne Erholung dazwischen und ist typisch für Triathlon und Duathlon. Am häufigsten wird Radfahren mit Laufen gekoppelt. Ziel ist es, den Körper an den Wechsel zu gewöhnen, besonders die Beine, die vom Treten zum Laufen übergehen müssen. Der Name soll vom Gefühl „Betonbeine“ bei den ersten Wechseln stammen.",
+    "shortDefinition": "Direkt aufeinanderfolgendes Training in zwei Disziplinen ohne Pause, typisch für den Triathlon.",
+    "term": "Koppeltraining"
+  },
+  "recovery-run": {
+    "$src": "8a7ece57",
+    "example": "Am Tag nach einer intensiven Intervalleinheit: 30-40 min sehr lockeres Joggen (60-70 % der maximalen Herzfrequenz), mit Fokus auf Entspannung und Erholung.",
+    "fullDefinition": "Ein Regenerationslauf ist ein sehr lockerer Lauf in Zone 1. Er soll ausschließlich die Erholung fördern, indem er die Durchblutung leicht erhöht, ohne zusätzliche Belastung zu erzeugen. Das Tempo sollte eine mühelose Unterhaltung ermöglichen. Wenn du dich nicht unterhalten kannst, läufst du zu schnell.",
+    "shortDefinition": "Sehr lockerer Lauf zur Unterstützung der aktiven Erholung.",
+    "term": "Regenerationslauf"
+  },
+  "long-run": {
+    "$src": "bfea377b",
+    "example": "Langer Marathonlauf: 2h30-3h in Zone 2, etwa 1 min/km langsamer als dein Marathontempo. Nutze ihn, um Ernährung und Flüssigkeitszufuhr zu testen.",
+    "fullDefinition": "Der lange Lauf ist eine zentrale Einheit für die Entwicklung der Ausdauer und besonders wichtig für Halbmarathon und Marathon. Er fördert aerobe Anpassungen (Kapillarisierung, Mitochondriendichte), verbessert die Fettverbrennung als Energiequelle und bereitet mental auf längere Belastungen vor. Das Tempo liegt im Allgemeinen in Zone 2, manchmal mit einem schnelleren Abschnitt am Ende (progressiver Lauf).",
+    "shortDefinition": "Längerer Lauf zur Entwicklung von Ausdauer und aeroben Anpassungen.",
+    "term": "Langer Lauf"
+  },
+  "race-pace": {
+    "$src": "f2bdf595",
+    "example": "Marathonrenntempo: Laufe nach dem Aufwärmen 3x3 km im angestrebten Marathontempo mit 1 km Trabpause. Bei einem Ziel von 3h30 sollte jeder 3-km-Abschnitt 15:00 dauern.",
+    "fullDefinition": "Einheiten im Renntempo finden exakt im angestrebten Wettkampftempo statt. Sie helfen, den Rhythmus abzustimmen, den Körper an diese spezifische Belastung zu gewöhnen und Selbstvertrauen aufzubauen. Die Gesamtzeit im Renntempo wird im Trainingsplan schrittweise erhöht.",
+    "shortDefinition": "Training im angestrebten, wettkampfspezifischen Tempo.",
+    "term": "Renntempo"
+  },
+  "hill-repeats": {
+    "$src": "dd1c3d0d",
+    "example": "Hügelsession: 8-10 x 60-90 sec bergauf mit anhaltender Anstrengung (RPE 8-9), zur Erholung bergab traben. Suche einen Hügel mit 6-10 % Steigung.",
+    "fullDefinition": "Bei Bergwiederholungen läufst du mit hoher Intensität bergauf und erholst dich anschließend beim Bergablaufen. Sie entwickeln die laufspezifische Muskelkraft und Leistung und verbessern die Laufökonomie. Außerdem ist es ein hervorragendes Herz-Kreislauf-Training mit geringerer Gelenkbelastung als flache Intervalle.",
+    "shortDefinition": "Bergwiederholungen zur Entwicklung von Kraft und Leistung.",
+    "term": "Bergwiederholungen"
+  },
+  "strides": {
+    "$src": "da57ca48",
+    "example": "Am Ende eines Regenerationslaufs: 4-6 x 80m progressive Steigerungen mit Fokus auf einen lockeren, flüssigen Schritt. Zwischen den Wiederholungen vollständig erholen (gehen oder langsam traben).",
+    "fullDefinition": "Steigerungsläufe sind kurze Läufe (80-100m, 15-20 sec) mit submaximalem Tempo (~90-95 % des Maximums) und lockerer Technik. Sie werden üblicherweise nach dem Aufwärmen oder am Ende eines lockeren Laufs absolviert. Sie erhalten die Schnelligkeit, verbessern die Laufeffizienz und bereiten den Körper ohne nennenswerte Ermüdung auf intensive Belastungen vor.",
+    "shortDefinition": "Kurze, flüssige Beschleunigungen zur Arbeit an Technik und Schnelligkeit.",
+    "term": "Steigerungsläufe"
+  },
+  "negative-split": {
+    "$src": "260d1053",
+    "example": "Langer Lauf über 2 Stunden mit negativem Split: erste Stunde mit 5:30/km, zweite Stunde mit 5:15/km. In der zweiten Hälfte solltest du dich besser fühlen.",
+    "fullDefinition": "Ein negativer Split ist eine Wettkampfstrategie, bei der die zweite Hälfte schneller gelaufen wird als die erste. Sie gilt als optimale Strategie für Ausdauerwettkämpfe, weil sie eine bessere Einteilung der Kräfte ermöglicht und einen zu schnellen Start verhindert. Im Training ist sie außerdem eine hervorragende Übung in Disziplin und Körperwahrnehmung.",
+    "shortDefinition": "Strategie, bei der die zweite Hälfte schneller gelaufen wird als die erste.",
+    "term": "Negativer Split"
+  },
+  "progressive-run": {
+    "$src": "3b2ef4f3",
+    "example": "Progressiver Lauf über 1 Stunde: 20 min in Zone 2, 20 min in Zone 3, 20 min in Zone 4. Jeder Abschnitt ist etwas schneller als der vorherige.",
+    "fullDefinition": "Ein progressiver Lauf beginnt langsam und wird schrittweise bis zu einem anhaltenden Tempo beschleunigt. Er lehrt Geduld am Anfang, entwickelt die Fähigkeit, trotz Ermüdung zu beschleunigen, und ermöglicht es, in derselben Einheit auf natürliche Weise in mehreren Zonen zu trainieren.",
+    "shortDefinition": "Lauf, bei dem das Tempo vom Start bis zum Ende schrittweise zunimmt.",
+    "term": "Progressiver Lauf"
+  },
+  "sweet-spot": {
+    "$src": "b8428743",
+    "example": "Sweet-Spot-Radeinheit: 2x20 min bei 90 % FTP mit 5 min Erholung. Sie ist anstrengend, aber gut durchzuhalten, und nach 48 Stunden kannst du eine weitere intensive Einheit absolvieren.",
+    "fullDefinition": "Der Sweet Spot ist eine Intensitätszone zwischen 84-97 % der FTP (oder 88-93 % der Schwelle beim Laufen). Er bietet einen ausgezeichneten Kompromiss zwischen Trainingsbelastung und Erholbarkeit: Die Intensität ist hoch genug, um deutliche Anpassungen anzuregen, aber nicht so hoch, dass eine lange Erholung nötig ist. Besonders beim Radfahren ist er beliebt.",
+    "shortDefinition": "Intensitätszone knapp unter der Schwelle mit ausgezeichnetem Verhältnis zwischen Aufwand und Nutzen.",
+    "term": "Sweet Spot"
+  },
+  "over-unders": {
+    "$src": "f6ae3a41",
+    "example": "Over-Under-Einheit auf dem Rad: 3x12 min im Wechsel aus 2 min bei 105 % FTP und 1 min bei 90 % FTP, ohne Pause. Zwischen den Blöcken 5 min Erholung.",
+    "fullDefinition": "Over-Under-Intervalle wechseln Phasen knapp oberhalb der Schwelle mit Phasen knapp darunter ab, ohne echte Erholung. Diese Einheit trainiert die Fähigkeit, Laktat abzubauen und zugleich eine hohe Belastung aufrechtzuerhalten. Sie simuliert Tempowechsel im Rennen oder Antritte nach Anstiegen.",
+    "shortDefinition": "Intervalle im Wechsel knapp oberhalb und unterhalb der Schwelle.",
+    "term": "Over-Unders"
+  },
+  "surge": {
+    "$src": "573f715e",
+    "example": "Tempodauerlauf mit Temposteigerungen: Baue in einen 25-minütigen Lauf in Z3 alle 5 Minuten eine 30-Sekunden-Beschleunigung im 5-km-Tempo ein und kehre dann sofort zum Tempo des Tempodauerlaufs zurück.",
+    "fullDefinition": "Eine Temposteigerung ist eine kurze (20-40 Sekunden) Beschleunigung innerhalb einer kontinuierlichen Belastung (Tempodauerlauf, langer Lauf, Wettkampf). Anders als bei einem klassischen Intervall folgt darauf keine lockere Erholung: Die Läuferin oder der Läufer kehrt sofort zum Grundtempo zurück. Temposteigerungen trainieren unter Belastung den Wechsel zwischen Laktatproduktion und -abbau und simulieren Tempowechsel im Wettkampf (Beschleunigungen nach Kurven, taktische Antritte, Anstiege).",
+    "shortDefinition": "Kurze, deutliche Beschleunigung innerhalb einer kontinuierlichen Belastung, meist 20-40 Sekunden.",
+    "term": "Temposteigerung"
+  },
+  "sprint": {
+    "$src": "5b4cc04b",
+    "example": "Spritzeinheit: 8x100m maximal, mit 2-3 min Gehpause oder lockerem Trab. Das Tempo sollte bei jeder Wiederholung wirklich maximal sein.",
+    "fullDefinition": "Sprints sind maximale Belastungen von wenigen Sekunden bis zu 30 Sekunden in Zone 6. Sie entwickeln neuromuskuläre Kraft, anaerobe Kapazität und Explosivität. Auch wenn sie weit von klassischen Ausdaueranforderungen entfernt scheinen, verbessern sie die Laufeffizienz und die Fähigkeit zum Endspurt. Die Erholung zwischen Sprints muss vollständig sein (mindestens 2-3 min).",
+    "shortDefinition": "Sehr kurze maximale Belastung zur Entwicklung neuromuskulärer Kraft.",
+    "term": "Sprint"
+  },
+  "pyramide": {
+    "$src": "69a426aa",
+    "example": "Klassische VO2max-Pyramide: 200m-400m-600m-800m-600m-400m-200m bei 100-105 % vVO2max. Erholung = halbe Belastungszeit.",
+    "fullDefinition": "Bei einer Pyramiden-Einheit ändert sich die Intervalllänge schrittweise: erst aufsteigend (200m-400m-600m-800m), dann absteigend (600m-400m-200m) oder umgekehrt. Diese Struktur sorgt für mentale Abwechslung, ermöglicht das Training verschiedener Tempi in derselben Einheit und schult die Krafteinteilung. Je nach Ziel können Pyramiden verschiedene Zonen ansprechen.",
+    "shortDefinition": "Intervalle mit erst zunehmender und dann abnehmender Dauer oder umgekehrt.",
+    "term": "Pyramideneinheit"
+  },
+  "sortie-longue-progressive": {
+    "$src": "093fb863",
+    "example": "Progressiver langer Lauf zur Marathonvorbereitung: insgesamt 2h30, davon 1h30 in Zone 2, dann die letzten 60 Minuten im Marathontempo. Ideal 3-4 Wochen vor dem Wettkampf.",
+    "fullDefinition": "Der progressive lange Lauf kombiniert den Umfang eines klassischen langen Laufs mit spezifischem Training im Marathontempo. Er beginnt in Zone 2 und endet mit den letzten 30-60 Minuten im Marathontempo oder etwas schneller. Diese Einheit simuliert die Bedingungen am Ende eines Marathons (Ermüdung und Tempo) und stärkt das Selbstvertrauen.",
+    "shortDefinition": "Langer Lauf mit einer Beschleunigung zum Marathontempo am Ende.",
+    "term": "Progressiver langer Lauf"
+  },
+  "macrocycle": {
+    "$src": "72cd2a3f",
+    "example": "Für einen Marathon im April könnte dein 20-wöchiger Makrozyklus 8 Wochen Grundlagenaufbau, 8 Wochen Steigerung, 3 Wochen Zuspitzung und 1 Woche Tapering umfassen.",
+    "fullDefinition": "Der Makrozyklus ist die größte Einheit der Trainingsplanung und umfasst üblicherweise eine ganze Saison oder ein Jahr. Er beinhaltet alle Vorbereitungsphasen für ein oder mehrere wichtige Ziele. Ein typischer Makrozyklus umfasst Grundlagenaufbau, Steigerung, Zuspitzung und Erholung.",
+    "shortDefinition": "Langfristiger Trainingszeitraum, üblicherweise eine ganze Saison.",
+    "term": "Makrozyklus"
+  },
+  "mesocycle": {
+    "$src": "9f9bcf70",
+    "example": "Ein vierwöchiger Mesozyklus zur Entwicklung der Schwelle: 3 Wochen mit progressiver Belastung und 2 Schwellen-Einheiten pro Woche, anschließend 1 Erholungswoche.",
+    "fullDefinition": "Ein Mesozyklus ist ein 3-6-wöchiger Trainingsblock mit einem konkreten Entwicklungsziel. Jeder Mesozyklus konzentriert sich auf eine bestimmte Fähigkeit (Grundlagenausdauer, Schwelle, Kraft usw.) und folgt üblicherweise einem Steigerungsmuster mit einer Erholungswoche (3:1 oder 2:1).",
+    "shortDefinition": "3-6-wöchiger Trainingsblock mit einem konkreten Ziel.",
+    "term": "Mesozyklus"
+  },
+  "microcycle": {
+    "$src": "d35c28a1",
+    "example": "Typischer Marathon-Mikrozyklus: Montag Pause, Dienstag Intervalle, Mittwoch lockerer Lauf, Donnerstag Tempodauerlauf, Freitag Pause, Samstag lockerer Lauf, Sonntag langer Lauf.",
+    "fullDefinition": "Der Mikrozyklus ist die grundlegende Einheit der Trainingsplanung und umfasst üblicherweise eine Woche. Er legt die Anordnung, Art und Intensität der Einheiten sowie die Ruhetage fest. In einem guten Mikrozyklus wechseln sich intensive, ausdauerorientierte und regenerative Einheiten sinnvoll ab, um Anpassungen zu optimieren.",
+    "shortDefinition": "Typische Trainingswoche mit geplanten Einheiten.",
+    "term": "Mikrozyklus"
+  },
+  "taper": {
+    "$src": "7657d48c",
+    "example": "Für einen Marathon könnte ein dreiwöchiges Tapering so aussehen: Woche 1 -30 % Umfang, Woche 2 -50 % Umfang, Woche 3 -70 % Umfang, mit 2 spezifischen Einheiten pro Woche.",
+    "fullDefinition": "Tapering ist die geplante Verringerung des Trainingsumfangs während der 1-3 Wochen vor einem wichtigen Wettkampf. Ziel ist es, Ermüdung abzubauen und zugleich die erworbene Fitness zu erhalten. Der Umfang wird um 40-60 % reduziert, die Intensität der wichtigen Einheiten bleibt jedoch gleich, um neuromuskuläre Anpassungen zu bewahren.",
+    "shortDefinition": "Schrittweise Verringerung des Trainingsumfangs vor einem Wettkampf, damit du erholt an den Start gehst.",
+    "term": "Tapering"
+  },
+  "peaking": {
+    "$src": "2ed7fd80",
+    "example": "Für einen Ironman wird die Formspitze für die letzte Woche geplant: sehr kurze Einheiten im Wettkampftempo, viel Erholung und optimierte Ernährung.",
+    "fullDefinition": "Peaking bezeichnet die gezielte Planung, um bei einem bestimmten Wettkampf die Höchstform zu erreichen. Es verbindet die letzten Wochen mit spezifischem Training und das Tapering, um gleichzeitig die Fitness (CTL) und die Frische (positiver TSB) zu optimieren. Eine Formspitze lässt sich nur 1-2 Wochen halten, deshalb müssen die Ziele sorgfältig terminiert werden.",
+    "shortDefinition": "Abschließende Vorbereitungsphase mit dem Ziel, am Wettkampftag die Höchstleistung zu erreichen.",
+    "term": "Peaking"
+  },
+  "base-building": {
+    "$src": "9a293b62",
+    "example": "In einer 8-wöchigen Marathon-Grundlagenphase liegen 80 % des Umfangs in der Grundlagenausdauer, während der lange Lauf schrittweise von 1h30 auf 2h30 anwächst.",
+    "fullDefinition": "Die Grundlagenphase (oder allgemeine Vorbereitung) bildet das Fundament jedes Trainingsplans. Sie entwickelt die aerobe Leistungsfähigkeit und die Laufeffizienz und stärkt Sehnen, Muskeln und Knochen. Der Umfang ist hoch, die Intensität bleibt jedoch niedrig (80-85 % in Zone 2). Diese Phase dauert typischerweise 8-12 Wochen und bereitet die Qualitätseinheiten der folgenden Phasen vor.",
+    "shortDefinition": "Phase zum Aufbau von Grundlagenausdauer und aerober Leistungsfähigkeit.",
+    "term": "Grundlagenaufbau"
+  },
+  "surcompensation": {
+    "$src": "4c85a2e8",
+    "example": "Nach einer intensiven Intervalleinheit tritt die optimale Superkompensation gewöhnlich 48-72 Stunden später ein. Dann ist der ideale Zeitpunkt für die nächste intensive Einheit.",
+    "fullDefinition": "Superkompensation ist ein grundlegendes Trainingsprinzip: Nach einer Belastung (Training) kehrt der Körper nicht einfach zum Ausgangszustand zurück, sondern passt sich an und wird etwas leistungsfähiger. Dafür ist ausreichend Erholungszeit nötig. Aufeinanderfolgende Einheiten ohne diese Erholung verhindern Superkompensation und führen zu Überlastung.",
+    "shortDefinition": "Anpassung, durch die der Körper nach der Erholung von einer Belastung leistungsfähiger wird.",
+    "term": "Superkompensation"
+  },
+  "progressive-overload": {
+    "$src": "58aeb767",
+    "example": "Wenn du diese Woche 40 km läufst, sollte der Umfang nächste Woche 44 km (+10 %) nicht überschreiten. Die Steigerung kann auch qualitativ sein: gleicher Umfang, aber eine zusätzliche Einheit in Zone 3.",
+    "fullDefinition": "Progressive Überlastung ist das Prinzip, dass die Trainingsanforderungen schrittweise steigen müssen, damit weiterhin Anpassungen angeregt werden. Die Steigerung kann Umfang, Intensität, Häufigkeit oder Dichte betreffen. Eine verbreitete Regel lautet, die Belastung pro Woche um höchstens 10 % zu erhöhen.",
+    "shortDefinition": "Prinzip der schrittweisen Steigerung der Trainingsbelastung, um Fortschritte zu erzielen.",
+    "term": "Progressive Überlastung"
+  },
+  "deload": {
+    "$src": "5b15a40a",
+    "example": "Klassisches 3:1-Muster: 3 Wochen mit schrittweise steigender Belastung, dann 1 Entlastungswoche. Behalte in der Entlastungswoche 1-2 Qualitätseinheiten bei, reduziere aber den Gesamtumfang um 40 %.",
+    "fullDefinition": "Eine Entlastungswoche (oder Erholungswoche) ist eine geplante Verringerung der Trainingsbelastung, damit sich der Körper erholen und Anpassungen festigen kann. Typischerweise wird der Umfang um 30-50 % reduziert, während die Intensität gleich bleibt oder leicht sinkt. Solche Wochen sind wichtig, um Übertraining zu vermeiden und langfristige Fortschritte aufrechtzuerhalten.",
+    "shortDefinition": "Erholungswoche mit reduzierter Trainingsbelastung.",
+    "term": "Entlastungswoche"
+  },
+  "periodization-ondulee": {
+    "$src": "b498b6f6",
+    "example": "Undulierende Woche: Dienstag VO2max (5x1000m), Donnerstag Tempodauerlauf (20min an der Schwelle), Sonntag langer Lauf (2h in Zone 2). Alle Fähigkeiten werden jede Woche trainiert.",
+    "fullDefinition": "Undulierende (oder nichtlineare) Periodisierung variiert die Trainingsreize innerhalb desselben Mikrozyklus, statt ganze Trainingsblöcke einer einzelnen Fähigkeit zu widmen. Jede Woche umfasst verschiedene Einheitentypen (Ausdauer, Schwelle, Schnelligkeit). Dieser Ansatz kann für Freizeitsportlerinnen und -sportler mit begrenzter Zeit besser geeignet sein und sorgt für Abwechslung, die Monotonie verringert.",
+    "shortDefinition": "Variation der Intensität innerhalb derselben Woche statt in getrennten Trainingsblöcken.",
+    "term": "Undulierende Periodisierung"
+  },
+  "block-periodization": {
+    "$src": "933764e4",
+    "example": "Marathonvorbereitung: Block 1 (4 Wochen) = Ausdauerumfang, Block 2 (4 Wochen) = Schwellentraining, Block 3 (3 Wochen) = marathonspezifisches Tempo, danach Tapering.",
+    "fullDefinition": "Bei der Blockperiodisierung konzentriert sich das Training jeweils 2-4 Wochen auf die Entwicklung einer bestimmten Fähigkeit, bevor zur nächsten gewechselt wird. In jedem Block wird gezielt an einem Schwerpunkt gearbeitet (zum Beispiel zuerst Ausdauer, dann Schwelle, dann Schnelligkeit). Diese Methode kann für fortgeschrittene Athleten wirksamer sein, die einzelne Fähigkeiten maximieren möchten.",
+    "shortDefinition": "Gezielte Arbeit an bestimmten Fähigkeiten in aufeinanderfolgenden Blöcken.",
+    "term": "Blockperiodisierung"
+  },
+  "entraînement-polarise": {
+    "$src": "f33d6b71",
+    "example": "In einer polarisierten Trainingswoche mit 10 Stunden: 8h Grundlagenausdauer (Zone 2), 2h intensive Intervalle (Zonen 4-5) und fast nichts in Zone 3.",
+    "fullDefinition": "Beim polarisierten Training werden etwa 80 % des Umfangs in den Zonen 1-2 (locker) und 20 % in den Zonen 4-5 (intensiv) absolviert; Zone 3, die „Grauzone“, wird möglichst gemieden. Stephen Seiler untersuchte diesen Ansatz bei Spitzenathleten im Ausdauersport. Er maximiert aerobe Anpassungen und lässt zugleich ausreichend Erholung zu. Im Gegensatz dazu sammelt der „Schwellen“-Ansatz Zeit in Zone 3.",
+    "shortDefinition": "80/20-Verteilung: viel lockerer Umfang, wenig hohe Intensität, die Mitte wird vermieden.",
+    "term": "Polarisiertes Training"
+  },
+  "marathon": {
+    "$src": "0745bc24",
+    "example": "Bei einer Läuferin mit 16 km/h vVO2max beträgt das Marathontempo etwa 12-13 km/h (4:35-5:00/km). Ziel ist es, mit möglichst leeren Glykogenreserven ins Ziel zu kommen.",
+    "fullDefinition": "Der Marathon ist ein Lauf über 42,195 km, der mindestens 12-20 Wochen gezielte Vorbereitung erfordert. Die wichtigsten Leistungsfaktoren sind VO2max, Laktatschwelle, Laufökonomie und die Fähigkeit, Fett zu nutzen. Das Marathontempo entspricht ungefähr 75-85 % der vVO2max oder bei Spitzenläufern einer Intensität knapp unter der Laktatschwelle.",
+    "shortDefinition": "Lauf über 42,195 km, die wichtigste Ausdauerdisziplin im Laufsport.",
+    "term": "Marathon"
+  },
+  "semi-marathon": {
+    "$src": "8f458dcc",
+    "example": "Bei einer Läuferin oder einem Läufer mit 16 km/h vVO2max liegt das Halbmarathontempo ungefähr bei 13,5-14 km/h (4:15-4:30/km). Das Risiko für den „Mann mit dem Hammer“ ist geringer als beim Marathon.",
+    "fullDefinition": "Der Halbmarathon (21,0975 km) gilt oft als ideale Distanz: lang genug, um die Ausdauer zu prüfen, und kurz genug, um eine hohe Intensität zu halten. Das Halbmarathontempo entspricht ungefähr 85-90 % der vVO2max und liegt nahe an der Laktatschwelle. Die Vorbereitung dauert kürzer als für einen Marathon (8-12 Wochen) und erfordert weniger auf die Energiezufuhr während des Laufs ausgerichtetes Training.",
+    "shortDefinition": "Lauf über 21,1 km, ein guter Kompromiss zwischen Schnelligkeit und Ausdauer.",
+    "term": "Halbmarathon"
+  }
+}

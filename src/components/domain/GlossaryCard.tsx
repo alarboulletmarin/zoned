@@ -29,6 +29,7 @@ export const GlossaryCard = memo(function GlossaryCard({
   const fallbackLang = useFallbackLang();
 
   // Get localized content
+  const acronym = pickLang(term, "acronym");
   const displayTerm = (pickLang(term, "term") || term.term);
   const shortDef = (pickLang(term, "shortDefinition") || term.shortDefinition);
 
@@ -43,8 +44,8 @@ export const GlossaryCard = memo(function GlossaryCard({
         style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}
       >
         <span className="zn-fill">
-          {term.acronym && (
-            <span className="zn-ecard__acronym">{term.acronym} </span>
+          {acronym && (
+            <span className="zn-ecard__acronym">{acronym} </span>
           )}
           <span className="zn-ecard__title" lang={fallbackLang(term, "term")}>{displayTerm}</span>
         </span>

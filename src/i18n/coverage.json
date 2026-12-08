@@ -1,7 +1,15 @@
 {
   "it": {
-    "overall": 99,
-    "interface": 99,
+    "overall": 100,
+    "interface": 100,
+    "sessions": 100,
+    "plans": 100,
+    "glossary": 100,
+    "articles": 100
+  },
+  "de": {
+    "overall": 100,
+    "interface": 100,
     "sessions": 100,
     "plans": 100,
     "glossary": 100,
