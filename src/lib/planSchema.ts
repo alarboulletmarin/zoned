@@ -1,6 +1,6 @@
 import { copyLanguages } from "@/lib/i18n-utils";
 import type { PhaseRange, PlanConfig, PlanSession, PlanWeek, RaceDistance, TrainingPlan, UnavailabilityReason, WeekCategory } from "@/types/plan";
-import { WEEK_CATEGORIES } from "@/types/plan";
+import { SKIP_REASONS, WEEK_CATEGORIES, type SkipReason } from "@/types/plan";
 
 // Domain bounds, defensive guards against pathological imports.
 export const MAX_WEEKS_PER_PLAN = 104; // 2 years is more than enough for any realistic plan
@@ -68,6 +68,7 @@ function normalizeSession(raw: unknown): PlanSession | null {
     actualDistanceKm: asOptionalNumber(raw.actualDistanceKm),
     rpe: asOptionalNumber(raw.rpe),
     userNote: typeof raw.userNote === "string" ? raw.userNote : undefined,
+    skipReason: (SKIP_REASONS as readonly unknown[]).includes(raw.skipReason) ? raw.skipReason as SkipReason : undefined,
     isSuggestion: typeof raw.isSuggestion === "boolean" ? raw.isSuggestion : undefined,
     locked: typeof raw.locked === "boolean" ? raw.locked : undefined,
     intensity:

@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Clôturer la séance",
     "asPlanned": "Comme prévu",
-    "asPlannedHint": "Tout s'est déroulé selon le plan",
     "modified": "Modifiée",
-    "modifiedHint": "Saisir la durée, distance ou ressenti réel",
     "skipped": "Sautée",
-    "skippedHint": "Cette séance n'a pas eu lieu",
-    "actualDuration": "Durée réelle",
-    "actualDistance": "Distance réelle (km)",
+    "actualDuration": "Durée",
+    "actualDistance": "Distance (km)",
+    "plannedValues": "Les valeurs du plan, reprises telles quelles.",
+    "actualValues": "Ce que tu as réellement fait.",
     "rpeLabel": "Ressenti (RPE)",
+    "why": "Pourquoi",
+    "reasons": {
+      "fatigue": "Fatigue",
+      "pain": "Douleur",
+      "time": "Pas le temps",
+      "weather": "Météo",
+      "illness": "Malade"
+    },
     "noteLabel": "Note",
     "notePlaceholder": "Facultatif, fatigue, météo, sensations…",
     "save": "Enregistrer"
