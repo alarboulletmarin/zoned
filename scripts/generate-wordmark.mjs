@@ -41,7 +41,7 @@
  *   - le favicon, qui n'a pas de page dont hériter la police ;
  *   - les cartes de partage, rendues par `html-to-image` avec `skipFonts: true`
  *     (src/lib/shareImage.ts), le mot y tombait en Arial ;
- *   - l'OG, la bannière du README et la vidéo, rendus hors navigateur.
+ *   - l'OG et la bannière du README, rendus hors navigateur.
  *
  * Les contours viennent du MÊME fichier que l'app charge,
  * public/fonts/bricolage-grotesque-latin.woff2, à la graisse 800 (le défaut de

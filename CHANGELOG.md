@@ -24,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Close the session, the plan sheet and the change session sheet keep their height on a phone when an option changes, instead of moving their top edge under the finger. (#296)
 - The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters. (#304)
 
+### Removed
+
+- The unused Remotion project for marketing videos and its dependencies.
+
 ## [1.5.2] - 2026-12-04
 
 ### Added
