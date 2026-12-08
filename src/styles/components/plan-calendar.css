@@ -1464,8 +1464,14 @@
   overflow: hidden;
 }
 
-.zn-planpanel--modal[data-side="bottom"] {
-  block-size: 82dvh;
+/* A fixed height, not the primitive's fit-content: the home and a family
+   are two screens of one sheet, and its top edge must not move between them.
+   90dvh, over the primitive's 82% cap: with the week editor's day picker on
+   top, the home with two suggestions and their profiles needs it to fit
+   390x844. */
+.zn-sheet.zn-planpanel--modal[data-side="bottom"] {
+  block-size: 90dvh;
+  max-block-size: 90dvh;
   padding-block: var(--sp-4) env(safe-area-inset-bottom, 0px);
 }
 
@@ -1473,80 +1479,6 @@
   min-block-size: calc(var(--hit-min) + var(--sp-4));
   padding-inline-end: calc(var(--hit-min) + var(--sp-8));
 }
-/* As a bottom sheet it floats, which is what earns it the hard offset.
-   z-index 50 is the modal layer mobile-menu.css names: above the floating MENU
-   pill (45), which used to be painted straight through the list. 85dvh rather
-   than 60vh, and dvh rather than vh, because the mobile URL bar owns the
-   difference, at 60vh the list came to 251px of the 487, three cards out of
-   twenty. */
-.zn-planpanel[data-mode="sheet"] {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 50;
-  block-size: 85dvh;
-  padding-block-end: env(safe-area-inset-bottom, 0px);
-
-  border-radius: var(--r-4xl) var(--r-4xl) 0 0;
-  box-shadow: var(--shadow-block);
-  transform: translateY(0);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-planpanel[data-mode="sheet"][data-open="false"] {
-  transform: translateY(100%);
-}
-
-/* Gone once the rail can hold it. 901px, not 768: the rail folds away at
-   900px (plan-weeks.css), and a sheet hidden from 768 left a band where
-   "add a session" opened nothing at all. */
-@media (min-width: 901px) {
-  .zn-planpanel[data-mode="sheet"] {
-    display: none;
-  }
-}
-
-.zn-planpanel__scrim {
-  position: fixed;
-  inset: 0;
-  /* Same layer as the sheet, which follows it in the DOM and so paints over
-     it. Both had to rise together, or the scrim would have covered the sheet. */
-  z-index: 50;
-  background: var(--scrim);
-}
-
-/* Same 901px as the sheet above: at 768 the scrim left first, and between
-   768 and 900 the sheet rose over a page that was neither dimmed nor held. */
-@media (min-width: 901px) {
-  .zn-planpanel__scrim {
-    display: none;
-  }
-}
-
-.zn-planpanel__grip {
-  display: flex;
-  justify-content: center;
-  flex: none;
-  padding-block: var(--sp-4) var(--sp-2);
-  cursor: grab;
-}
-
-/* La prise du glisser-pour-fermer : la poignée ET la barre de titre, soit 67px
-   au lieu des 14,5 de la poignée seule. `touch-action: none` rend le geste au
-   composant, sans elle le navigateur peut lire le même mouvement comme un
-   défilement et voler le doigt en cours de route. */
-.zn-planpanel[data-mode="sheet"] [data-sheet-handle] {
-  touch-action: none;
-}
-
-.zn-planpanel__grip::after {
-  content: "";
-  inline-size: var(--sp-15);
-  block-size: var(--bw-heavy);
-  border-radius: var(--r-pill);
-  background: var(--line-axis);
-}
-
 .zn-planpanel__body {
   display: flex;
   flex-direction: column;
@@ -1564,8 +1496,42 @@
   border-block-end: var(--border-divider);
 }
 
+.zn-planpanel__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+}
+
 .zn-planpanel__title {
   font: var(--fw-semibold) var(--fs-body) / 1.2 var(--font-display);
+}
+
+/* The day, its week and its phase, under the title. */
+.zn-planpanel__sub {
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--text-muted);
+}
+
+/* Back to the home, from a family. */
+.zn-planpanel__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--hit-min);
+  block-size: var(--hit-min);
+  padding: 0;
+  color: var(--text-body);
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.zn-planpanel__back:hover {
+  background: var(--surface-band);
 }
 
 .zn-planpanel__close {
@@ -1636,31 +1602,13 @@
   color: var(--text-faint);
 }
 
-.zn-planpanel__filters {
+/* The few filters inside a family, and the doors under the families: a
+   handful of chips that wrap, the chosen one inverted to ink. */
+.zn-planpanel__chips,
+.zn-planpanel__doors {
   display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  flex: none;
-
-  padding: var(--sp-5) var(--sp-8);
-  border-block-end: var(--border-divider);
-}
-
-/* The catalogs, one chip each, on one row that scrolls sideways: a select
-   hid what each catalog held behind a word, and cost a tap to open. The row
-   shows them all, and the chosen one is inverted to ink. */
-.zn-planpanel__chips {
-  display: flex;
-  flex: 1;
-  min-inline-size: 0;
+  flex-wrap: wrap;
   gap: var(--sp-3);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-block: var(--sp-1);
-}
-
-.zn-planpanel__chips::-webkit-scrollbar {
-  display: none;
 }
 
 .zn-planpanel__chip {
@@ -1689,12 +1637,6 @@
   color: var(--ink-on-dark);
   background: var(--ink-1);
   border-color: var(--ink-1);
-}
-
-/* Inline, the rail is 300px wide: the chips wrap rather than scroll. */
-.zn-planpanel[data-mode="inline"] .zn-planpanel__chips {
-  flex-wrap: wrap;
-  overflow: visible;
 }
 
 /* The seven days a tapped session can land on. */
@@ -1727,84 +1669,6 @@
   color: var(--ink-on-dark);
   background: var(--ink-1);
   border-color: var(--ink-1);
-}
-
-/* The door to the builder: the same card as an item, the accent as a stroke. */
-.zn-planpanel__create {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-  inline-size: 100%;
-  padding: var(--sp-5);
-
-  text-align: start;
-  background: var(--surface-card);
-  border: var(--bw-rule) solid var(--accent);
-  border-radius: var(--r-lg);
-  cursor: pointer;
-}
-
-.zn-planpanel__create:hover {
-  background: var(--surface-band);
-}
-
-.zn-planpanel__create:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-planpanel__create-plus {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  inline-size: var(--sp-13);
-  block-size: var(--sp-13);
-  color: var(--accent-fg);
-  background: var(--accent);
-  border-radius: var(--r-pill);
-}
-
-.zn-planpanel__create-plus > svg {
-  inline-size: var(--sp-8);
-  block-size: var(--sp-8);
-}
-
-/* The favourites toggle: outlined off, fully inverted on. */
-.zn-planpanel__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-
-  inline-size: var(--hit-min);
-  block-size: var(--hit-min);
-  padding: 0;
-
-  color: var(--text-muted);
-  background: var(--surface-card);
-  border: var(--border-rule);
-  border-radius: var(--r-lg);
-  cursor: pointer;
-
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.zn-planpanel__toggle:hover {
-  background: var(--surface-band);
-  color: var(--text-body);
-}
-
-.zn-planpanel__toggle:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-planpanel__toggle[aria-pressed="true"] {
-  background: var(--surface-inverse);
-  color: var(--text-inverse);
-  border-color: var(--line-strong);
 }
 
 .zn-planpanel__list {
@@ -1855,7 +1719,7 @@
   gap: var(--sp-4);
   inline-size: 100%;
 
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   text-align: start;
 
   background: var(--surface-card);
@@ -1888,7 +1752,7 @@
 .zn-planpanel__item-main {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-1);
   flex: 1;
   min-inline-size: 0;
 }
@@ -1905,40 +1769,126 @@
   overflow: hidden;
 }
 
-/* The facts line, at the size the rest of the app states them: --fs-mono, like
-   .zn-wcard__meta. It sat at --fs-mono-xs, 10px, which is the kicker size,
-   for two things you actually read to pick a session. */
-.zn-planpanel__item-meta {
+/* The name and, on its right, the duration the session will be placed with. */
+.zn-planpanel__item-head {
   display: flex;
-  align-items: center;
-  gap: var(--sp-5);
+  align-items: baseline;
+  gap: var(--sp-4);
+}
 
+.zn-planpanel__item-head > .zn-planpanel__item-name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.zn-planpanel__item-dur {
+  flex: none;
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: var(--ls-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
-/* The category is a micro-label, so it wears the house's mono capitals and
-   stops reading as one more number next to the duration. */
-.zn-planpanel__item-cat {
+/* The home: For this day, then the families. */
+.zn-planpanel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.zn-planpanel__kicker {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: var(--fw-regular);
   letter-spacing: var(--ls-mono-label);
   text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.zn-planpanel__item-meta > svg {
-  inline-size: var(--sp-5);
-  block-size: var(--sp-5);
-  flex: none;
+.zn-planpanel__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
 }
 
-.zn-planpanel__item-sub {
+.zn-planpanel__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  padding: var(--sp-4) var(--sp-5);
+  text-align: start;
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.zn-planpanel__tile:hover {
+  background: var(--surface-band);
+}
+
+.zn-planpanel__tile:active {
+  transform: translateY(var(--press-shift));
+}
+
+.zn-planpanel__tile-name {
+  font: var(--fw-semibold) var(--fs-body-sm) / 1.25 var(--font-text);
+  color: var(--text-body);
+}
+
+.zn-planpanel__tile-hint {
   font: var(--type-caption);
   color: var(--text-faint);
+}
+
+/* Why this one, for this day: the line that matters most under a suggestion. */
+.zn-planpanel__item-reason {
+  font: var(--fw-medium) var(--fs-caption) / var(--lh-caption) var(--font-text);
+  color: var(--text-body);
+}
+
+/* What the session is: the first sentence of its description, two lines at most. */
+.zn-planpanel__item-desc {
+  font: var(--type-caption);
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+/* Under a suggestion the reason already takes a line: one for the
+   description, so Pour ce jour and the families still fit a phone. */
+.zn-planpanel__item-reason ~ .zn-planpanel__item-desc {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+/* How it runs: the library's condensed zone profile, full width. */
+.zn-planpanel__item-profile {
+  display: flex;
+  inline-size: 100%;
+  margin-block-start: var(--sp-1);
+}
+
+/* Strength has no zone: its category in the profile's place. */
+.zn-planpanel__item-kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* It wraps: a reason cut by an ellipsis would not explain anything. */
+.zn-planpanel__item-sub {
+  font: var(--type-caption);
+  color: var(--text-muted);
 }
 
 /* The six-dot grab mark. Ink at the faintest step, never an emoji. */

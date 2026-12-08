@@ -33,7 +33,7 @@ const SESSION_TO_CATEGORY: Partial<Record<SessionType, WorkoutCategory[]>> = {
 // quality that pace corresponds to for that distance. Falling back to any
 // tempo put a Hanson marathon strength run in a 5K plan as its race-specific
 // session.
-const RACE_SPECIFIC_FALLBACK: Record<DistanceProfile, WorkoutCategory[]> = {
+export const RACE_SPECIFIC_FALLBACK: Record<DistanceProfile, WorkoutCategory[]> = {
   short: ["threshold", "vma_intervals"],
   long: ["tempo", "threshold"],
   trail: ["trail", "hills"],

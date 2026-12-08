@@ -83,12 +83,6 @@ export function AgentsPage() {
               {t("agentsPage.title")}
             </h1>
             <p className="zn-body zn-body--lead zn-measure">{t("agentsPage.lead")}</p>
-            <p className="zn-caption">
-              {/* A plain anchor: the other language is another prerendered file. */}
-              <a className="zn-inline-link" href={pickLocale({ en: "/agents", fr: "/agents?lang=en" })}>
-                {t("agentsPage.englishLink")}
-              </a>
-            </p>
           </div>
         </section>
 

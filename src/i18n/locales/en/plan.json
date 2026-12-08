@@ -403,29 +403,65 @@
     "hintClick": "Click a workout to add it to your plan",
     "hintDrag": "Drag a workout onto the calendar to add it",
     "searchPlaceholder": "Search workouts...",
-    "favoritesOnly": "Favorites only",
-    "noFavoriteStrength": "No favorite strength sessions",
-    "noMatchingStrength": "No matching strength sessions",
     "noFavorites": "No favorite workouts yet",
     "noMatching": "No matching workouts",
     "favoritesHint": "Add workouts to favorites from the library first",
     "commuteProfile": "{{minutes}} min per trip, from your profile",
     "create": "Create a session",
-    "createHint": "Build it to the minute, it lands on {{day}}",
     "day": "Day",
     "noMine": "No session of yours yet. Create one, it will show up here.",
     "groups": {
-      "all": "All",
-      "easy": "Easy run",
-      "quality": "Quality",
-      "long": "Long",
       "strength": "Strength",
       "cycling": "Cycling",
       "swimming": "Swimming",
-      "activities": "Activities",
-      "mine": "Mine"
+      "activities": "Activities"
     },
-    "groupLabel": "Catalog"
+    "back": "Back",
+    "forThisDay": "For this day",
+    "byFamily": "By family",
+    "favorites": "My favourites",
+    "mine": "My workouts",
+    "weekPart": "week {{n}}",
+    "phasePart": "{{phase}} phase",
+    "all": "All, {{count}}",
+    "short": "Under {{minutes}} min",
+    "track": "On a track",
+    "families": {
+      "easy": {
+        "name": "Easy",
+        "hint": "Easy runs, recovery"
+      },
+      "threshold": {
+        "name": "Threshold and tempo",
+        "hint": "Sustained pace"
+      },
+      "intervals": {
+        "name": "Intervals",
+        "hint": "VO2max, hills, fartlek"
+      },
+      "long": {
+        "name": "Long run",
+        "hint": "The anchor of the week"
+      },
+      "race": {
+        "name": "Race pace",
+        "hint": "At your goal pace"
+      },
+      "other": {
+        "name": "Strength and more",
+        "hint": "Strength, bike, swim"
+      }
+    },
+    "reasons": {
+      "afterHard": "The day after a hard session, recover",
+      "beforeHard": "The day before a hard session, keep it easy",
+      "noLong": "No long run this week yet",
+      "noQuality": "No quality session this week yet",
+      "secondQuality": "One quality session this week, the phase plans two",
+      "noStrength": "No strength session this week",
+      "likeEasy": "Like the other easy days of the week",
+      "easy": "An easy run never gets in the way of the week"
+    }
   },
   "plansPage": {
     "title": "My Training Plans",

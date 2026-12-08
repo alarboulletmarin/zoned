@@ -377,7 +377,7 @@
       "name": "Prehab coureur",
       "nameEn": "Runner Prehab",
       "description": "Routine de prévention des blessures ciblée sur les zones à risque du coureur : chevilles, genoux et hanches. Combine mobilité articulaire et renforcement léger des stabilisateurs pour réduire le risque de blessures de surcharge.",
-      "descriptionEn": "Injury prévention routine targeting runner risk areas: ankles, knees, and hips. Combines joint mobility and light stabilizer strengthening to reduce overuse injury risk.",
+      "descriptionEn": "Injury prevention routine targeting runner risk areas: ankles, knees, and hips. Combines joint mobility and light stabilizer strengthening to reduce overuse injury risk.",
       "category": "prehab",
       "difficulty": "beginner",
       "typicalDuration": { "min": 25, "max": 30 },

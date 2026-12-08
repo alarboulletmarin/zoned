@@ -24,7 +24,7 @@ import { LastChangePanel } from "@/components/domain/LastChangePanel";
 import { PlanAuditPanel } from "@/components/domain/PlanAuditPanel";
 import { SessionCompletionPanel } from "@/components/domain/SessionCompletionPanel";
 import { WeekSessionSheet, type WeekSessionSheetTarget } from "@/components/domain/WeekSessionSheet";
-import { PlanWorkoutPanel } from "@/components/domain/PlanWorkoutPanel";
+import { PlanWorkoutPanel, type AddSessionContext } from "@/components/domain/PlanWorkoutPanel";
 import { ChangeSessionSheet, type ChangeTarget } from "@/components/domain/plan/ChangeSessionSheet";
 import { MoveSessionDialog, type MoveTarget } from "@/components/domain/plan/MoveSessionDialog";
 import { PlanDayList, type PlanDayListEditActions } from "@/components/domain/plan/PlanDayList";
@@ -492,6 +492,28 @@ export function PlanViewPage() {
   const [moveTarget, setMoveTarget] = useState<MoveTarget | null>(null);
   const [changeTarget, setChangeTarget] = useState<ChangeTarget | null>(null);
   const [addTarget, setAddTarget] = useState<{ week: number; day: number } | null>(null);
+  // La semaine du jour visé : Pour ce jour s'y lit, et le sous-titre la nomme.
+  const addContext = useMemo((): AddSessionContext | undefined => {
+    if (!plan || !addTarget) return undefined;
+    const week = plan.weeks.find((w) => w.weekNumber === addTarget.week);
+    const sessionsOf = (n: number) => plan.weeks.find((w) => w.weekNumber === n)?.sessions ?? [];
+    return {
+      week: week?.sessions ?? [],
+      around: [
+        ...sessionsOf(addTarget.week - 1).filter((s) => s.dayOfWeek === 6).map((s) => ({ ...s, dayOfWeek: -1 })),
+        ...sessionsOf(addTarget.week + 1).filter((s) => s.dayOfWeek === 0).map((s) => ({ ...s, dayOfWeek: 7 })),
+      ],
+      reference: sessionsOf(addTarget.week - 1),
+      phase: week?.phase,
+      recoveryWeek: week?.isRecoveryWeek,
+      weekNumber: addTarget.week,
+      raceDistance: plan.config.raceDistance,
+      level: plan.config.runnerLevel,
+      longRunDay: plan.config.longRunDay,
+      daysPerWeek: plan.config.daysPerWeek,
+      date: getSessionCalendarDate(getPlanMonday(plan), addTarget.week, addTarget.day),
+    };
+  }, [plan, addTarget]);
   /** Un geste du brouillon : l'état d'avant est gardé, le brouillon marqué. */
   const step = useCallback(
     (run: () => boolean) => {
@@ -1048,6 +1070,8 @@ export function PlanViewPage() {
         isOpen={addTarget !== null}
         side={wide ? "right" : "bottom"}
         onClose={() => setAddTarget(null)}
+        day={addTarget?.day}
+        context={addContext}
         onSelectWorkout={(workoutId, workout) => {
           const target = addTarget;
           if (target && step(() => actions.addWorkout(workoutId, target.week, target.day, workout))) {
