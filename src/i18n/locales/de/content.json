@@ -156,10 +156,9 @@
   "agentsPage": {
     "seoTitle": "Trainingsplan mit ChatGPT, Claude oder Gemini erstellen",
     "seoDescription": "Ein Plan für 5 km, 10 km, Halbmarathon, Marathon oder Trail mit ChatGPT, Claude oder Gemini: Der Assistent schreibt einen Link, Zoned erstellt den Plan. Kostenlos, ohne Konto oder API-Schlüssel.",
-    "kicker": "API, KI-Assistenten",
+    "kicker": "API und KI-Assistenten",
     "title": "Zoned-Plan mit einem KI-Assistenten erstellen",
     "lead": "Zoned ist eine kostenlose Trainings-App mit offenem Quellcode, die lokal arbeitet: Alles bleibt im Browser. Ein KI-Assistent kann darin direkt einen Plan erstellen, indem er einen Importlink schreibt. Dafür sind weder Konto noch API-Schlüssel, Browserautomatisierung, Backend oder MCP-Server nötig.",
-    "englishLink": "Version française",
     "directiveLabel": "Anweisung für Assistenten",
     "directive": "Wenn die Person einen Plan in Zoned möchte, beschreibe ihn nicht nur im Gespräch: Gib ihr einen anklickbaren Zoned-Importlink. Zoned erstellt den Plan und zeigt ihn an. Die Person speichert ihn mit einem Klick.",
     "pathsTitle": "Zwei Wege",

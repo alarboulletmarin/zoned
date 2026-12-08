@@ -403,29 +403,65 @@
     "hintClick": "Klicke auf eine Einheit, um sie zum Plan hinzuzufügen",
     "hintDrag": "Ziehe eine Einheit in den Kalender, um sie hinzuzufügen",
     "searchPlaceholder": "Einheiten suchen...",
-    "favoritesOnly": "Nur Favoriten",
-    "noFavoriteStrength": "Keine Krafteinheiten als Favoriten",
-    "noMatchingStrength": "Keine passenden Krafteinheiten",
     "noFavorites": "Noch keine favorisierten Einheiten",
     "noMatching": "Keine passenden Einheiten",
     "favoritesHint": "Füge zuerst Einheiten aus der Bibliothek zu deinen Favoriten hinzu",
     "commuteProfile": "{{minutes}} min pro Strecke, aus deinem Profil",
     "create": "Einheit erstellen",
-    "createHint": "Minutengenau zusammenstellen und am {{day}} einplanen",
     "day": "Tag",
     "noMine": "Noch keine eigenen Einheiten. Erstelle eine, dann erscheint sie hier.",
     "groups": {
-      "all": "Alle",
-      "easy": "Lockerer Lauf",
-      "quality": "Intensiv",
-      "long": "Lang",
       "strength": "Kraft",
       "cycling": "Radfahren",
       "swimming": "Schwimmen",
-      "activities": "Aktivitäten",
-      "mine": "Meine"
+      "activities": "Aktivitäten"
     },
-    "groupLabel": "Katalog"
+    "back": "Zurück",
+    "forThisDay": "Für diesen Tag",
+    "byFamily": "Nach Art",
+    "favorites": "Meine Favoriten",
+    "mine": "Meine Einheiten",
+    "weekPart": "Woche {{n}}",
+    "phasePart": "Phase {{phase}}",
+    "all": "Alle, {{count}}",
+    "short": "Unter {{minutes}} min",
+    "track": "Auf der Bahn",
+    "families": {
+      "easy": {
+        "name": "Locker",
+        "hint": "Lockerer Lauf, Erholung"
+      },
+      "threshold": {
+        "name": "Schwelle und Tempo",
+        "hint": "Zügiges Tempo"
+      },
+      "intervals": {
+        "name": "Intervalle",
+        "hint": "VO2max, Hügel, Fartlek"
+      },
+      "long": {
+        "name": "Langer Lauf",
+        "hint": "Die Säule der Woche"
+      },
+      "race": {
+        "name": "Wettkampftempo",
+        "hint": "Im Zieltempo"
+      },
+      "other": {
+        "name": "Kraft und mehr",
+        "hint": "Kraft, Rad, Schwimmen"
+      }
+    },
+    "reasons": {
+      "afterHard": "Am Tag nach einer harten Einheit wird erholt",
+      "beforeHard": "Am Tag vor einer harten Einheit bleibt es locker",
+      "noLong": "Noch kein langer Lauf diese Woche",
+      "noQuality": "Noch keine Qualitätseinheit diese Woche",
+      "secondQuality": "Nur eine Qualitätseinheit diese Woche, die Phase sieht zwei vor",
+      "noStrength": "Keine Krafteinheit diese Woche",
+      "likeEasy": "Wie die anderen lockeren Tage der Woche",
+      "easy": "Ein lockerer Lauf stört nichts in der Woche"
+    }
   },
   "plansPage": {
     "title": "Meine Trainingspläne",
