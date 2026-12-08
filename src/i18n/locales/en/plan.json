@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Complete session",
     "asPlanned": "As planned",
-    "asPlannedHint": "Session went as scheduled",
     "modified": "Modified",
-    "modifiedHint": "Log actual duration, distance or effort",
     "skipped": "Skipped",
-    "skippedHint": "This session did not happen",
-    "actualDuration": "Actual duration",
-    "actualDistance": "Actual distance (km)",
+    "actualDuration": "Duration",
+    "actualDistance": "Distance (km)",
+    "plannedValues": "The plan's figures, kept as they are.",
+    "actualValues": "What you actually did.",
     "rpeLabel": "Rate of Perceived Effort",
+    "why": "Why",
+    "reasons": {
+      "fatigue": "Tired",
+      "pain": "Pain",
+      "time": "No time",
+      "weather": "Weather",
+      "illness": "Sick"
+    },
     "noteLabel": "Note",
     "notePlaceholder": "Optional, fatigue, weather, sensations…",
     "save": "Save"
