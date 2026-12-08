@@ -1,3 +1,4 @@
+import { AssistantPrompt } from "@/components/domain/plan/AssistantPrompt";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -295,6 +296,9 @@ export function PlansPage() {
                 </Button>
               }
             />
+            <div className="zn-plans__assistant">
+              <AssistantPrompt variant="outline" />
+            </div>
           </section>
         )}
       </div>

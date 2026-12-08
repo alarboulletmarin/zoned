@@ -77,6 +77,7 @@ carries a comment naming its clause.
 | What | Where | Clause |
 |---|---|---|
 | The ink pill slides to the chosen segment, tab or rail session | `useSlidingIndicator`, `segmented.css`, `tabs.css`, `cockpit.css` | geste |
+| Close the session crossfades what a status shows, its fields change tone | `plan-panels.css` | geste |
 | A sheet or dialog leaves the way it came | `usePresence` and `useHeld` in `ui/native-dialog.tsx`, `sheet.css`, `dialog.css` | origine |
 | A disclosure opens and closes in height, the chevron turns | `_layout.css` | origine |
 | The switch knob and its track | `switch.css` | geste |

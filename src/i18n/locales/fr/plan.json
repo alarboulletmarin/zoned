@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Clôturer la séance",
     "asPlanned": "Comme prévu",
-    "asPlannedHint": "Tout s'est déroulé selon le plan",
     "modified": "Modifiée",
-    "modifiedHint": "Saisir la durée, distance ou ressenti réel",
     "skipped": "Sautée",
-    "skippedHint": "Cette séance n'a pas eu lieu",
-    "actualDuration": "Durée réelle",
-    "actualDistance": "Distance réelle (km)",
+    "actualDuration": "Durée",
+    "actualDistance": "Distance (km)",
+    "plannedValues": "Les valeurs du plan, reprises telles quelles.",
+    "actualValues": "Ce que tu as réellement fait.",
     "rpeLabel": "Ressenti (RPE)",
+    "why": "Pourquoi",
+    "reasons": {
+      "fatigue": "Fatigue",
+      "pain": "Douleur",
+      "time": "Pas le temps",
+      "weather": "Météo",
+      "illness": "Malade"
+    },
     "noteLabel": "Note",
     "notePlaceholder": "Facultatif, fatigue, météo, sensations…",
     "save": "Enregistrer"
@@ -1032,9 +1039,7 @@
         "beginner_start": "Mes premières semaines"
       },
       "blank": "Partir d'un calendrier vide",
-      "blankHint": "Tu poses chaque séance toi-même",
-      "assistant": "Avec un assistant IA",
-      "assistantHint": "ChatGPT, Claude ou Gemini écrivent le lien qui ouvre ton plan ici"
+      "blankHint": "Tu poses chaque séance toi-même"
     },
     "date": {
       "title": "Quand a lieu ta course ?",
@@ -1146,5 +1151,15 @@
       "empty": "La frise apparaît dès que la date est choisie."
     },
     "back": "Plans"
+  },
+  "assistant": {
+    "title": "Avec ton assistant IA",
+    "lead": "ChatGPT, Claude ou Gemini écrivent un lien, Zoned construit le plan. Copie ce message, change ce qui est entre crochets.",
+    "message": "Prépare-moi un plan Zoned pour un [semi-marathon] le [{{date}}]. Je cours [3] fois par semaine, je vise [1 h 45]. Lis https://zoned.run/llms.txt et donne-moi le lien d'import Zoned, sans décrire le plan.",
+    "copy": "Copier le message",
+    "copied": "Message copié",
+    "copyFailed": "Copie impossible, sélectionne le message à la main",
+    "how": "Comment ça marche",
+    "note": "Rien n'est enregistré avant que tu appuies sur {{add}}."
   }
 }
