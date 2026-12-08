@@ -52,7 +52,7 @@ and the full `build`, because they drive a headless Chrome and cost minutes.
 Vercel gives it preview deployments. `main` is production (Vercel deploys it to zoned.run)
 and only receives release PRs. Write each user-visible change into `## [Unreleased]` of
 `CHANGELOG.md` as it lands. To release: add the FR/EN entry for the version to
-`src/data/changelog/data.ts`, then from a clean, up-to-date develop run
+`src/data/changelog/data.ts` (and its translation in every `src/data/i18n/<code>/changelog.json`), then from a clean, up-to-date develop run
 `scripts/release.sh X.Y.Z` (`DRY_RUN=1` first). It dates the changelog, bumps
 `package.json`, runs the CI gates and opens `release/X.Y.Z` -> `main`. Merging that PR is
 the release: `release.yml` tags `vX.Y.Z`, publishes the GitHub Release from the CHANGELOG
@@ -154,6 +154,19 @@ A new `index.ts` that only re-exports goes into `PURE_BARRELS` (`vite.config.ts`
 Rolldown ships everything behind it wherever one export is asked for.
 
 ## House rules
+
+**Translations, on every change.** Every registered language ships complete, not only FR
+and EN. A change that adds or edits French text (an interface key, a catalogue entry, an
+article, a changelog entry in `src/data/changelog/data.ts`) updates every other language in
+the same change: the key in each `src/i18n/locales/<code>/`, the field in each
+`src/data/i18n/<code>/` overlay. An edited French catalogue text makes its overlay stale:
+retranslate the field and take the new `$src` from
+`bun run report:i18n --template <code> <collection>`, never compute it by hand. Before
+calling a change done, run `bun run report:i18n <code>` for each optional language: it must
+show `missing=0 stale=0 unknown=0` everywhere and 100 overall, then
+`bun run report:i18n --write` to record it in `src/i18n/coverage.json`. `check:i18n` only
+guards FR/EN parity, so nothing else catches a forgotten Italian text: Italian sat at 99%
+because five releases of changelog and one article sentence were never carried over.
 
 **Typography gate.** `«` `»` `—` `–` are banned everywhere under `src/` and `scripts/`:
 visible text, editorial data, code comments and tests included. Replacements: bare label
