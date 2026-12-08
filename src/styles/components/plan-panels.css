@@ -1038,8 +1038,17 @@ textarea.zn-pfield {
 .zn-pcomplete__stack > * {
   grid-area: 1 / 1;
 }
+/* Geste : the status just changed, so what it shows crossfades. The part
+   leaving fades out and only then turns hidden (the delayed `visibility`),
+   the part arriving is visible at once and fades in. Nothing moves on
+   arrival: the first render already has the right part shown. */
+.zn-pcomplete__stack > * {
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s;
+}
 .zn-pcomplete__stack > [data-off] {
+  opacity: 0;
   visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 
 .zn-pcomplete__done,
@@ -1067,6 +1076,11 @@ textarea.zn-pfield {
 
 /* As planned shows the plan's figures in the same fields, sunk and inert:
    the same place as Modified, nothing to type. */
+.zn-pcomplete__actual .zn-pfield {
+  transition:
+    background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
 .zn-pcomplete__actual[data-readonly] .zn-pfield {
   background: var(--surface-band);
   color: var(--text-muted);
