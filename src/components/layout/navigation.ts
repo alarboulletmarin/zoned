@@ -263,6 +263,7 @@ export interface FooterLink {
 }
 
 export const GITHUB_URL = "https://github.com/alarboulletmarin/zoned";
+export const KOFI_URL = "https://ko-fi.com/andrealarboulletmarin";
 
 export const FOOTER_LEGAL_LINK = { to: "/legal", labelKey: "homepage:home.footer.licenses" } as const;
 

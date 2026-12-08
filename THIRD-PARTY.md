@@ -94,6 +94,15 @@ The upstream copyright line carries **no Reserved Font Name**, so clause 3 impos
 
 ---
 
+## Simple Icons — Ko-fi logo
+
+- **Licence:** CC0 1.0 (public domain dedication), no attribution required; credited here anyway
+- **Upstream:** https://github.com/simple-icons/simple-icons (`kofi`, v16.40.0)
+
+`KofiIcon`, in `src/components/icons/brand.tsx`, copies the path data unaltered. The Ko-fi mark itself remains a trademark of Ko-fi Labs Limited; it is used only to link to the project's Ko-fi page.
+
+---
+
 ## Lucide — icon set (historical, plus one glyph in use)
 
 - **Copyright:** © Lucide Contributors 2022. Portions © Cole Bemis 2013-2022, as part of [Feather](https://github.com/feathericons/feather) (MIT).

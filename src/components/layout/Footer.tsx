@@ -20,13 +20,13 @@
  * site, et il se déplie dans la même encre que la ligne, sous elle.
  */
 
-import { ChevronDown, GithubIcon } from "@/components/icons";
+import { ChevronDown, GithubIcon, KofiIcon } from "@/components/icons";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
-import { FOOTER_GROUPS, FOOTER_LEGAL_LINK, GITHUB_URL } from "./navigation";
+import { FOOTER_GROUPS, FOOTER_LEGAL_LINK, GITHUB_URL, KOFI_URL } from "./navigation";
 
 // Package version is injected at build time by Vite via __APP_VERSION__.
 // Falls back to "dev" when the constant is missing (eg. unit tests).
@@ -58,6 +58,18 @@ export function Footer() {
         <span className="zn-footer__legal">
           {t("homepage:home.footer.license", { year })}
         </span>
+
+        {/* Le premier lien de la ligne, et le seul en couleur : la tasse de
+            Ko-fi prend l'accent, le mot garde l'encre de la ligne. */}
+        <a
+          className="zn-footer__item zn-footer__support"
+          href={KOFI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <KofiIcon />
+          {t("common:donate.footerLink")}
+        </a>
 
         <Link className="zn-footer__item" to={localeTo(FOOTER_LEGAL_LINK.to, lang)}>
           {t(FOOTER_LEGAL_LINK.labelKey)}

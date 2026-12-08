@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The footer of every page links to the project's Ko-fi page, and the Ko-fi links point to `ko-fi.com/andrealarboulletmarin`.
 - `/agents` no longer carries an English version link under its introduction: the language menu already switches the page.
 - Every plan and week menu offers the same four formats: PDF, calendar, JSON and link. A plan that cannot be shared shows the link disabled with the reason, and a plan link says it carries the settings, not your edits. (#303)
 - Close the session picks its status in one segmented control, always shows duration and distance (the plan's figures for As planned), and a skipped session can say why: tired, pain, no time, weather or sick. (#296)

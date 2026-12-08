@@ -64,7 +64,7 @@ The design notes behind each screen are listed in [docs/](docs/README.md), in Fr
 
 You don't need to write code. A coach or a runner can [suggest a workout](https://github.com/alarboulletmarin/zoned/issues/new?template=workout_idea.md) or [report a bug](https://github.com/alarboulletmarin/zoned/issues/new?template=bug_report.md); the form at [zoned.run/contribute](https://zoned.run/contribute) fills in the issue for you. Translations, articles and sessions come in as pull requests: read [CONTRIBUTING.md](CONTRIBUTING.md) first. For a security problem, see [SECURITY.md](SECURITY.md).
 
-If Zoned helps you train, you can [support it on Ko-fi](https://ko-fi.com/T6T01WC5ZC). It stays free either way.
+If Zoned helps you train, you can [support it on Ko-fi](https://ko-fi.com/andrealarboulletmarin). It stays free either way.
 
 ## License
 
