@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Plan creation, an empty My plans page and `/agents` show a ready message to copy into ChatGPT, Claude or Gemini to get a Zoned import link. (#304)
+
+### Fixed
+
+- The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters. (#304)
+
 ## [1.5.2] - 2026-12-04
 
 ### Added

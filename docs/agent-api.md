@@ -58,6 +58,19 @@ https://zoned.run/plan/import?lang=en#d=<payload>     English interface
 
 `/plan/import` is a public, `noindex` route. It decodes the payload, validates it against the catalogue, shows a preview (the plan's shape, then one row per week with its sessions), and saves nothing until the person presses **Add to my plans**, which calls `savePlan`.
 
+### The message shown to people
+
+`/plan/new`, an empty `/plans` and `/agents` offer this message to copy (keys
+`assistant.message` in `plan.json`; the date is the Sunday closing a 16 week
+plan started the following Monday). Brackets are the parts the runner changes.
+
+> Prépare-moi un plan Zoned pour un [semi-marathon] le [date]. Je cours [3] fois par semaine, je vise [1 h 45]. Lis https://zoned.run/llms.txt et donne-moi le lien d'import Zoned, sans décrire le plan.
+
+> Make me a Zoned plan for a [half marathon] on [date]. I run [3] times a week and I am aiming for [1 h 45]. Read https://zoned.run/llms.txt and give me the Zoned import link, without describing the plan.
+
+Not yet tested in ChatGPT, Claude and Gemini. Record the date and the result of
+each here, and rerun the test when the wording changes.
+
 ### The flat form, for a standard race plan
 
 ```
