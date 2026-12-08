@@ -120,8 +120,12 @@ describe("params to config", () => {
       ["default_applied", "longrun"],
       ["weeks_below_recommended", "date"],
     ]);
-    expect(describeIssue(result.warnings[1], "fr")).toBe("longrun absent, valeur par défaut : sun.");
-    expect(describeIssue(result.warnings[1], "it")).toBe("longrun assente, valore predefinito: sun.");
+    // The preview shows these to a runner: labels, never parameter names or values.
+    expect(describeIssue(result.warnings[0], "fr")).toBe("Niveau non précisé, valeur par défaut : intermédiaire.");
+    expect(describeIssue(result.warnings[0], "en")).toBe("Level not given, defaulting to intermediate.");
+    expect(describeIssue(result.warnings[1], "fr")).toBe("Jour de la sortie longue non précisé, valeur par défaut : dimanche.");
+    expect(describeIssue(result.warnings[1], "it")).toBe("Giorno del lungo non indicato, valore predefinito: domenica.");
+    expect(describeIssue(result.warnings[2], "fr")).toContain("pour cette distance (10 km)");
 
     const plan = await generatePlan({ ...importConfigToPlanConfig(payload), id: "t", createdAt: "2026-11-25T00:00:00Z" });
     expect(plan.weeks.length).toBeGreaterThan(0);
