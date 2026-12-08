@@ -255,23 +255,29 @@
   min-block-size: var(--hit-min);
 }
 
-/* Exports on a phone: three formats on ONE row, icon over word. Stacked,
+/* Exports on a phone: four formats on ONE row, icon over word. Stacked,
    they pushed the menu past the room under its button, it opened upward
    over the top bar and the last entry hid behind a scroll. */
 .zn-more__formats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--sp-2);
 }
 
-/* Four tiles (the three formats and the link) need a wider menu: 240px
-   leaves each one 56px, room for "JSON" in spaced mono. */
-.zn-more__list:has(.zn-more__formats[data-count="4"]) {
+/* 240px leaves each tile 56px, room for "JSON" in spaced mono. */
+.zn-more__list:has(.zn-more__formats) {
   min-inline-size: 240px;
 }
 
-.zn-more__formats[data-count="4"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Under the tiles: what the link carries, or why there is none. Its width
+   follows the menu and never stretches it. */
+.zn-more__note {
+  inline-size: 0;
+  min-inline-size: 100%;
+  padding: var(--sp-3) var(--sp-6);
+  font-size: var(--fs-mono);
+  line-height: 1.4;
+  color: var(--ink-3);
 }
 
 .zn-more__formats .zn-menu__item {

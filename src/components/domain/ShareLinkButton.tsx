@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useCopiedFlag, useShareLink } from "@/hooks/useShareLink";
-import { Check, Share } from "@/components/icons";
+import { Check, Link2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 
 interface ShareLinkButtonProps {
@@ -45,7 +45,7 @@ export function ShareLinkButton({
         className={className}
         data-copied={copied || undefined}
       >
-        {copied ? <Check /> : <Share />}
+        {copied ? <Check /> : <Link2 />}
         <span className="zn-swap">
           <span data-shown={!copied || undefined}>{idle}</span>
           <span data-shown={copied || undefined}>{t("share.copiedShort")}</span>

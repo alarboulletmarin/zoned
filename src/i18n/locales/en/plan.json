@@ -482,7 +482,13 @@
       },
       "share": "Share",
       "weekLabel": "Actions for week {{name}}",
-      "exportShare": "Export or share"
+      "exportShare": "Export or share",
+      "linkNote": "The link carries the plan's settings, not your edits.",
+      "noLink": {
+        "free": "No link: this plan is built by hand.",
+        "prebuilt": "No link for a ready-made plan.",
+        "noRaceDate": "No link: this plan has no race date."
+      }
     },
     "renameLabel": "Plan name",
     "copySuffix": "(copy)",
