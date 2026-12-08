@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Italian is complete again: the What's new entries of 1.4.0 to 1.5.2 and a sentence of the periodization article were still missing.
 - Close the session, the plan sheet and the change session sheet keep their height on a phone when an option changes, instead of moving their top edge under the finger. (#296)
 - The import preview names the assumed level, long run day and race distance in the page language instead of showing raw parameters. (#304)
 
