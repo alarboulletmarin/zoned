@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Slot } from "@/components/ui/slot";
 import { NativeDialog, usePresence, type NativeDialogProps } from "@/components/ui/native-dialog";
 import { useSheetDrag } from "@/hooks/useSheetDrag";
+import { useTallestHeight } from "@/hooks/useTallestHeight";
 
 /**
  * Sheet, the same paper and outline as a dialog, hinged on one edge.
@@ -60,9 +61,17 @@ function SheetContent({
   className,
   children,
   side = "right",
+  stable = false,
   ...props
 }: React.ComponentProps<"dialog"> & {
   side?: "top" | "bottom" | "left" | "right";
+  /**
+   * Keep the tallest height reached while open. For a sheet whose content
+   * changes with a choice made inside it: a top or bottom sheet otherwise
+   * follows its content, and its free edge, with the options under the
+   * finger, jumps at every choice (#296).
+   */
+  stable?: boolean;
   /** Where the focus lands at the opening, see `NativeDialog`. */
   initialFocus?: NativeDialogProps["initialFocus"];
 }) {
@@ -77,6 +86,8 @@ function SheetContent({
     React.useCallback(() => onOpenChange?.(false), [onOpenChange]),
   );
 
+  const measure = useTallestHeight<HTMLDialogElement>(stable);
+
   const presence = usePresence(open);
   if (!presence.present) return null;
 
@@ -86,6 +97,8 @@ function SheetContent({
       data-state={presence.closing ? "closed" : "open"}
       onAnimationEnd={presence.onAnimationEnd}
       data-side={side}
+      data-stable={stable || undefined}
+      ref={measure}
       className={cn("zn-sheet", className)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
