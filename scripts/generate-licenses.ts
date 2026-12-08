@@ -38,7 +38,7 @@ const OUTPUT_PATH = join(ROOT, "public/licenses.txt");
 const LICENSE_FILE_PATTERN = /^(LICENSE|LICENCE|COPYING|NOTICE)(-\w+)?(\.(md|txt|markdown|mit))?$/i;
 
 /** Declared in `dependencies` but only used by scripts/, never by the browser. */
-const NOT_SHIPPED = new Set(["@sparticuz/chromium", "puppeteer-core", "@types/qrcode"]);
+const NOT_SHIPPED = new Set(["@types/qrcode"]);
 
 /** devDependencies of Zoned that vite-plugin-pwa ships in sw.js and the client. */
 const SERVICE_WORKER_ROOTS = [

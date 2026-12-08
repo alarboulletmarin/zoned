@@ -27,6 +27,7 @@
          `scripts/generate-route-meta.ts` rewrites these tags per route at
          post-build time; `src/main.tsx` strips them right before React mounts
          so the client-rendered <SEOHead> tags never end up duplicated. -->
+    <!-- default-seo:start -->
     <title data-default-seo>Zoned — Séances de course scientifiques par zones</title>
     <meta
       data-default-seo
@@ -69,6 +70,8 @@
       name="twitter:image:alt"
       content="Zoned — entraînement d'endurance structuré, gratuit et open source"
     />
+
+    <!-- default-seo:end -->
 
     <!-- Self-hosted critical faces, latin subsets of the variable woff2s.
          Space Grotesk carries the interface text; Bricolage Grotesque draws the
@@ -300,10 +303,9 @@
 
       /* The shell leaves once BOTH are true: the app has mounted, and the
          figure has run its strides (src/main.tsx, SHELL_HOLD_MS). `display` is
-         untouched: scripts/prerender.ts drops the whole element from every
+         untouched: scripts/prerender-routes.ts drops the whole element from every
          prerendered file EXCEPT the root one, which is dist/index.html itself
-         — the SPA shell — and there it clears this class instead, so the
-         opening survives a prerendered build. */
+         — the SPA shell — so the opening survives a prerendered build. */
       #loading-shell.hidden {
         opacity: 0;
         visibility: hidden;

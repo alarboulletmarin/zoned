@@ -40,9 +40,7 @@ jobs:
       # ignored and a ~190 MB Chrome is downloaded anyway (verified locally).
       #
       # VERCEL=1 short-circuits the postinstall before puppeteer is ever
-      # invoked, which is why the Lighthouse workflow already uses it. Nothing
-      # else in this job reads VERCEL: only scripts/prerender.ts does, and
-      # this workflow never runs it.
+      # invoked, which is why the Lighthouse workflow already uses it.
       PUPPETEER_SKIP_DOWNLOAD: "true"
       VERCEL: "1"
 

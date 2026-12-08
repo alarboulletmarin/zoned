@@ -82,11 +82,14 @@ describe("values", () => {
     expect(parsePace("7")).toBe(7);
     expect(parsePace("6:45")).toBe(6.75);
     expect(parsePace("6'45")).toBe(6.75);
+    expect(parsePace("6'45''")).toBe(6.75);
+    expect(parsePace("6\u201945\u201d")).toBe(6.75);
     expect(parsePace("6:45/km")).toBe(6.75);
     expect(parsePace("6:45 min/km")).toBe(6.75);
     expect(parsePace("6,5")).toBe(6.5);
     expect(parsePace("fast")).toBeNull();
     expect(parsePace("6:75")).toBeNull();
+    expect(parsePace("6'4'5")).toBeNull();
   });
 
   test("durations", () => {

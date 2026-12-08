@@ -120,8 +120,7 @@ otherwise hand every URL the same `index.html` with a homepage canonical. `clean
 makes Vercel serve `dist/library.html` for `/library` before the SPA rewrite.
 `scripts/prerender-routes.ts`, last step of every `build`, then renders each sitemap URL
 in French and English with `react-dom/static` into those files, and the client hydrates
-them (`src/main.tsx`). `scripts/prerender.ts`, the older Puppeteer variant, is no longer
-wired into any script.
+them (`src/main.tsx`).
 
 Hydration rule: on a prerendered page, the first client render must equal the server
 one, so `isServerSnapshot()` (`src/prerender/snapshot.ts`) makes hooks start from neutral
