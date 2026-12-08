@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Completa seduta",
     "asPlanned": "Come pianificata",
-    "asPlannedHint": "La seduta si è svolta come previsto",
     "modified": "Modificata",
-    "modifiedHint": "Registra durata, distanza o sforzo effettivi",
     "skipped": "Saltata",
-    "skippedHint": "Questa seduta non si è svolta",
-    "actualDuration": "Durata effettiva",
-    "actualDistance": "Distanza effettiva (km)",
+    "actualDuration": "Durata",
+    "actualDistance": "Distanza (km)",
+    "plannedValues": "I valori del piano, ripresi così come sono.",
+    "actualValues": "Quello che hai fatto davvero.",
     "rpeLabel": "Scala di sforzo percepito",
+    "why": "Perché",
+    "reasons": {
+      "fatigue": "Stanchezza",
+      "pain": "Dolore",
+      "time": "Niente tempo",
+      "weather": "Meteo",
+      "illness": "Malato"
+    },
     "noteLabel": "Nota",
     "notePlaceholder": "Facoltativa, fatica, meteo, sensazioni…",
     "save": "Salva"
@@ -475,7 +482,13 @@
       },
       "share": "Condividi",
       "weekLabel": "Azioni per la settimana {{name}}",
-      "exportShare": "Esporta o condividi"
+      "exportShare": "Esporta o condividi",
+      "linkNote": "Il link riprende le impostazioni del piano, non le tue modifiche.",
+      "noLink": {
+        "free": "Nessun link: questo piano è costruito a mano.",
+        "prebuilt": "Nessun link per un piano predefinito.",
+        "noRaceDate": "Nessun link: questo piano non ha una data di gara."
+      }
     },
     "renameLabel": "Nome del piano",
     "copySuffix": "(copia)",
@@ -1036,9 +1049,7 @@
         "beginner_start": "Le mie prime settimane"
       },
       "blank": "Parti da un calendario vuoto",
-      "blankHint": "Disponi ogni seduta tu stesso",
-      "assistant": "Con un assistente IA",
-      "assistantHint": "ChatGPT, Claude o Gemini scrivono il link che apre il tuo piano qui"
+      "blankHint": "Disponi ogni seduta tu stesso"
     },
     "date": {
       "title": "Quando è la tua gara?",
@@ -1150,5 +1161,15 @@
       "empty": "La sequenza appare appena scegli la data."
     },
     "back": "Piani"
+  },
+  "assistant": {
+    "title": "Con il tuo assistente IA",
+    "lead": "ChatGPT, Claude o Gemini scrivono un link, Zoned costruisce il piano. Copia questo messaggio e cambia ciò che è tra parentesi quadre.",
+    "message": "Preparami un piano Zoned per una [mezza maratona] il [{{date}}]. Corro [3] volte a settimana e punto a [1 h 45]. Leggi https://zoned.run/llms.txt e dammi il link di importazione Zoned, senza descrivere il piano.",
+    "copy": "Copia il messaggio",
+    "copied": "Messaggio copiato",
+    "copyFailed": "Copia non riuscita, seleziona il messaggio a mano",
+    "how": "Come funziona",
+    "note": "Niente viene salvato finché non premi {{add}}."
   }
 }

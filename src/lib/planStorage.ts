@@ -1,5 +1,5 @@
 import { copyLanguages, everyLanguage } from "@/lib/i18n-utils";
-import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange } from "@/types/plan";
+import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange, SkipReason } from "@/types/plan";
 import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
 import { getWorkoutById } from "@/data/workouts";
 import { parseImportedPlanJson, preparePlanForStorage, normalizeStoredPlan } from "@/lib/planSchema";
@@ -130,6 +130,7 @@ export function duplicatePlan(id: string, newName?: string): string | null {
       delete session.actualDistanceKm;
       delete session.rpe;
       delete session.userNote;
+      delete session.skipReason;
     }
   }
 
@@ -236,6 +237,7 @@ export function duplicateSession(
     actualDistanceKm: _actualDistanceKm,
     rpe: _rpe,
     userNote: _userNote,
+    skipReason: _skipReason,
     locked: _locked,
     ...kept
   } = session;
@@ -329,6 +331,8 @@ export interface SessionCompletionData {
   actualDistanceKm?: number;
   rpe?: number; // 1-10
   userNote?: string;
+  /** Kept only on a skipped session; any other status clears it. */
+  skipReason?: SkipReason;
 }
 
 export function updateSessionCompletion(
@@ -350,6 +354,7 @@ export function updateSessionCompletion(
   session.completedAt = completion.completedAt;
   session.actualDurationMin = completion.actualDurationMin;
   session.actualDistanceKm = completion.actualDistanceKm;
+  session.skipReason = completion.status === "skipped" ? completion.skipReason : undefined;
   // Preserve existing RPE when cycling status (only overwrite if explicitly provided)
   if (completion.rpe !== undefined) {
     session.rpe = completion.rpe;
@@ -530,6 +535,7 @@ export function mergeSessionsIntoPlanWeek(
         actualDistanceKm: _actualDistanceKm,
         rpe: _rpe,
         userNote: _userNote,
+        skipReason: _skipReason,
         locked: _locked,
         ...kept
       } = session;

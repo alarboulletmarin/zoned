@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Complete session",
     "asPlanned": "As planned",
-    "asPlannedHint": "Session went as scheduled",
     "modified": "Modified",
-    "modifiedHint": "Log actual duration, distance or effort",
     "skipped": "Skipped",
-    "skippedHint": "This session did not happen",
-    "actualDuration": "Actual duration",
-    "actualDistance": "Actual distance (km)",
+    "actualDuration": "Duration",
+    "actualDistance": "Distance (km)",
+    "plannedValues": "The plan's figures, kept as they are.",
+    "actualValues": "What you actually did.",
     "rpeLabel": "Rate of Perceived Effort",
+    "why": "Why",
+    "reasons": {
+      "fatigue": "Tired",
+      "pain": "Pain",
+      "time": "No time",
+      "weather": "Weather",
+      "illness": "Sick"
+    },
     "noteLabel": "Note",
     "notePlaceholder": "Optional, fatigue, weather, sensations…",
     "save": "Save"
@@ -475,7 +482,13 @@
       },
       "share": "Share",
       "weekLabel": "Actions for week {{name}}",
-      "exportShare": "Export or share"
+      "exportShare": "Export or share",
+      "linkNote": "The link carries the plan's settings, not your edits.",
+      "noLink": {
+        "free": "No link: this plan is built by hand.",
+        "prebuilt": "No link for a ready-made plan.",
+        "noRaceDate": "No link: this plan has no race date."
+      }
     },
     "renameLabel": "Plan name",
     "copySuffix": "(copy)",
@@ -1026,9 +1039,7 @@
         "beginner_start": "My first weeks"
       },
       "blank": "Start from an empty calendar",
-      "blankHint": "You place every session yourself",
-      "assistant": "With an AI assistant",
-      "assistantHint": "ChatGPT, Claude or Gemini write the link that opens your plan here"
+      "blankHint": "You place every session yourself"
     },
     "date": {
       "title": "When is your race?",
@@ -1140,5 +1151,15 @@
       "empty": "The timeline appears once the date is chosen."
     },
     "back": "Plans"
+  },
+  "assistant": {
+    "title": "With your AI assistant",
+    "lead": "ChatGPT, Claude or Gemini write a link, Zoned builds the plan. Copy this message and change what is in brackets.",
+    "message": "Make me a Zoned plan for a [half marathon] on [{{date}}]. I run [3] times a week and I am aiming for [1 h 45]. Read https://zoned.run/llms.txt and give me the Zoned import link, without describing the plan.",
+    "copy": "Copy the message",
+    "copied": "Message copied",
+    "copyFailed": "Could not copy, select the message by hand",
+    "how": "How it works",
+    "note": "Nothing is saved until you press {{add}}."
   }
 }

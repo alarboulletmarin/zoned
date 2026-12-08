@@ -71,6 +71,15 @@
   block-size: fit-content;
   max-block-size: 82%;
 }
+
+/* A stable sheet never shrinks while open: `useTallestHeight` writes the
+   tallest height reached into `--zn-tallest`, and it becomes the floor, under
+   the same 82% cap so a viewport that got shorter still wins. Only the two
+   vertical sides follow their content, the horizontal ones are full height. */
+.zn-sheet[data-stable][data-side="bottom"],
+.zn-sheet[data-stable][data-side="top"] {
+  min-block-size: min(var(--zn-tallest, 0px), 82%);
+}
 .zn-sheet[data-side="bottom"] {
   top: auto;
   bottom: 0;

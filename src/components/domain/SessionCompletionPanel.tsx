@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { rpeColor } from "@/lib/sessionColors";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,10 +13,11 @@ import {
   PopoverContent,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
+import { Segmented } from "@/components/ui/segmented";
 import { ChronoInput } from "@/components/ui/chrono-input";
 import { durationToMinutes, minutesToDurationDigits } from "@/lib/durationFields";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import type { PlanSession } from "@/types/plan";
+import { SKIP_REASONS, type PlanSession, type SkipReason } from "@/types/plan";
 import type { SessionCompletionData } from "@/lib/planStorage";
 
 interface SessionCompletionPanelProps {
@@ -63,8 +64,13 @@ interface CompletionFormProps {
   setDurationMin: (v: string) => void;
   distanceKm: string;
   setDistanceKm: (v: string) => void;
+  /** The plan's own figures, shown read-only for As planned. */
+  plannedDuration: string;
+  plannedDistance: string;
   rpe: number;
   setRpe: (v: number) => void;
+  skipReason: SkipReason | undefined;
+  setSkipReason: (v: SkipReason | undefined) => void;
   note: string;
   setNote: (v: string) => void;
   weekNumber: number;
@@ -74,15 +80,19 @@ interface CompletionFormProps {
   compact?: boolean;
 }
 
-function CompletionForm({
+export function CompletionForm({
   choice,
   setChoice,
   durationMin,
   setDurationMin,
   distanceKm,
   setDistanceKm,
+  plannedDuration,
+  plannedDistance,
   rpe,
   setRpe,
+  skipReason,
+  setSkipReason,
   note,
   setNote,
   weekNumber,
@@ -92,6 +102,9 @@ function CompletionForm({
   compact,
 }: CompletionFormProps) {
   const { t } = useTranslation("plan");
+  const whyId = useId();
+  const planned = choice === "completed";
+  const skipped = choice === "skipped";
 
   return (
     <div className="zn-pcomplete" data-compact={compact || undefined}>
@@ -101,121 +114,125 @@ function CompletionForm({
           {t("sessionCompletion.sheetTitle")}
         </p>
         <p className="zn-pcomplete__sub">
-          {t("calendar.weekPrefix")}{weekNumber}
-          {" · "}
-          {sessionName}
+          {t("calendar.weekPrefix")}{weekNumber}, {sessionName}
         </p>
       </div>
 
       <div className="zn-pcomplete__body">
-        {/* Choice radio */}
-        <div
-          role="radiogroup"
-          aria-label={t("sessionCompletion.sheetTitle")}
-          className="zn-pcomplete__choices"
-        >
-          {(
-            [
-              { value: "completed", label: t("sessionCompletion.asPlanned"), hint: t("sessionCompletion.asPlannedHint") },
-              { value: "modified", label: t("sessionCompletion.modified"), hint: t("sessionCompletion.modifiedHint") },
-              { value: "skipped", label: t("sessionCompletion.skipped"), hint: t("sessionCompletion.skippedHint") },
-            ] as const
-          ).map((option) => {
-            const selected = choice === option.value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => setChoice(option.value)}
-                className="zn-pcomplete__choice"
-              >
-                <span className="zn-pcomplete__radio" aria-hidden="true" />
-                <span className="zn-pcomplete__label">
-                  <span className="zn-pcomplete__name">{option.label}</span>
-                  <span className="zn-pcomplete__hint">{option.hint}</span>
+        <Segmented<Choice>
+          value={choice}
+          onChange={setChoice}
+          label={t("sessionCompletion.sheetTitle")}
+          options={[
+            { value: "completed", label: t("sessionCompletion.asPlanned") },
+            { value: "modified", label: t("sessionCompletion.modified") },
+            { value: "skipped", label: t("sessionCompletion.skipped") },
+          ]}
+        />
+
+        {/* Both bodies are always laid out in the same grid cell, the one not
+            in use hidden and inert: the box is as tall as the taller of the
+            two whatever the status, so nothing under it moves (#296). */}
+        <div className="zn-pcomplete__stack">
+          <div className="zn-pcomplete__done" data-off={skipped || undefined} inert={skipped}>
+            <div className="zn-pcomplete__actual" data-readonly={planned || undefined}>
+              <label>
+                <span className="zn-kicker zn-kicker--inline zn-plabel">
+                  {t("sessionCompletion.actualDuration")}
                 </span>
-              </button>
-            );
-          })}
+                <ChronoInput
+                  format="hm"
+                  digits={planned ? plannedDuration : durationMin}
+                  onDigitsChange={setDurationMin}
+                  readOnly={planned}
+                  placeholder="h:mm"
+                  className="zn-pfield"
+                />
+              </label>
+              <label>
+                <span className="zn-kicker zn-kicker--inline zn-plabel">
+                  {t("sessionCompletion.actualDistance")}
+                </span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  step={0.1}
+                  value={planned ? plannedDistance : distanceKm}
+                  onChange={(e) => setDistanceKm(e.target.value)}
+                  readOnly={planned}
+                  className="zn-pfield"
+                />
+              </label>
+              <p className="zn-pcomplete__hint zn-pcomplete__stack">
+                <span data-off={!planned || undefined}>{t("sessionCompletion.plannedValues")}</span>
+                <span data-off={planned || undefined}>{t("sessionCompletion.actualValues")}</span>
+              </p>
+            </div>
+
+            <div className="zn-prpe">
+              <div className="zn-prpe__head">
+                <span className="zn-kicker zn-kicker--inline">
+                  {t("sessionCompletion.rpeLabel")}
+                </span>
+                <span className="zn-prpe__value">{rpe}/10</span>
+              </div>
+              <div
+                className="zn-prpe__scale"
+                role="slider"
+                aria-valuemin={1}
+                aria-valuemax={10}
+                aria-valuenow={rpe}
+                aria-label="RPE"
+              >
+                {Array.from({ length: 10 }, (_, i) => {
+                  const value = i + 1;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setRpe(value)}
+                      className="zn-prpe__step"
+                      data-selected={rpe === value}
+                    >
+                      <span className="zn-prpe__track">
+                        <span
+                          className="zn-prpe__fill"
+                          style={{
+                            "--zn-rpe-h": `${value * 10}%`,
+                            "--zn-rpe-fill": rpeColor(value),
+                          } as CSSProperties}
+                        />
+                      </span>
+                      <span className="zn-prpe__num">{value}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="zn-pcomplete__why" data-off={!skipped || undefined} inert={!skipped}>
+            <span className="zn-kicker zn-kicker--inline" id={whyId}>
+              {t("sessionCompletion.why")}
+            </span>
+            <div role="radiogroup" aria-labelledby={whyId} className="zn-pcomplete__reasons">
+              {SKIP_REASONS.map((reason) => (
+                <button
+                  key={reason}
+                  type="button"
+                  role="radio"
+                  aria-checked={skipReason === reason}
+                  // A second tap takes the reason back: it stays optional.
+                  onClick={() => setSkipReason(skipReason === reason ? undefined : reason)}
+                  className="zn-chip"
+                >
+                  {t(`sessionCompletion.reasons.${reason}`)}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-
-        {/* Modified form */}
-        {choice === "modified" && (
-          <div className="zn-pcomplete__actual">
-            <label>
-              <span className="zn-kicker zn-kicker--inline zn-plabel">
-                {t("sessionCompletion.actualDuration")}
-              </span>
-              <ChronoInput
-                format="hm"
-                digits={durationMin}
-                onDigitsChange={setDurationMin}
-                placeholder="h:mm"
-                className="zn-pfield"
-              />
-            </label>
-            <label>
-              <span className="zn-kicker zn-kicker--inline zn-plabel">
-                {t("sessionCompletion.actualDistance")}
-              </span>
-              <input
-                type="number"
-                inputMode="decimal"
-                min={0}
-                step={0.1}
-                value={distanceKm}
-                onChange={(e) => setDistanceKm(e.target.value)}
-                className="zn-pfield"
-              />
-            </label>
-          </div>
-        )}
-
-        {/* RPE -- shown for completed & modified */}
-        {choice !== "skipped" && (
-          <div className="zn-prpe">
-            <div className="zn-prpe__head">
-              <span className="zn-kicker zn-kicker--inline">
-                {t("sessionCompletion.rpeLabel")}
-              </span>
-              <span className="zn-prpe__value">{rpe}/10</span>
-            </div>
-            <div
-              className="zn-prpe__scale"
-              role="slider"
-              aria-valuemin={1}
-              aria-valuemax={10}
-              aria-valuenow={rpe}
-              aria-label="RPE"
-            >
-              {Array.from({ length: 10 }, (_, i) => {
-                const value = i + 1;
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setRpe(value)}
-                    className="zn-prpe__step"
-                    data-selected={rpe === value}
-                  >
-                    <span className="zn-prpe__track">
-                      <span
-                        className="zn-prpe__fill"
-                        style={{
-                          "--zn-rpe-h": `${value * 10}%`,
-                          "--zn-rpe-fill": rpeColor(value),
-                        } as CSSProperties}
-                      />
-                    </span>
-                    <span className="zn-prpe__num">{value}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {/* Note */}
         <label className="zn-stack" style={{ "--gap": "var(--sp-3)" } as CSSProperties}>
@@ -282,6 +299,7 @@ export function SessionCompletionPanel({
   const [distanceKm, setDistanceKm] = useState<string>("");
   const [rpe, setRpe] = useState<number>(5);
   const [note, setNote] = useState<string>("");
+  const [skipReason, setSkipReason] = useState<SkipReason | undefined>(undefined);
 
   // Reset state every time the panel is opened for a (potentially different) session
   useEffect(() => {
@@ -299,6 +317,7 @@ export function SessionCompletionPanel({
     );
     setRpe(session.rpe ?? getDefaultRpe(session.sessionType));
     setNote(session.userNote ?? "");
+    setSkipReason(session.skipReason);
   }, [open, session, initialChoice]);
 
   const anchorRef = useMemo(() => {
@@ -319,6 +338,7 @@ export function SessionCompletionPanel({
         actualDistanceKm: undefined,
         rpe: undefined,
         userNote: note,
+        skipReason,
       });
       return;
     }
@@ -356,7 +376,11 @@ export function SessionCompletionPanel({
     distanceKm,
     setDistanceKm,
     rpe,
+    plannedDuration: minutesToDurationDigits(session.estimatedDurationMin ?? 0),
+    plannedDistance: session.targetDistanceKm != null ? String(session.targetDistanceKm) : "",
     setRpe,
+    skipReason,
+    setSkipReason,
     note,
     setNote,
     weekNumber: panel.weekNumber,
@@ -368,7 +392,7 @@ export function SessionCompletionPanel({
   if (isMobile) {
     return (
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="bottom">
+        <SheetContent side="bottom" stable>
           <CompletionForm {...formProps} />
         </SheetContent>
       </Sheet>

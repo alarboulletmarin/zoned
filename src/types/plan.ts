@@ -125,6 +125,10 @@ export interface PaceNote {
 
 // ── Plan session (single scheduled workout) ────────────────────────
 
+/** Why a session did not happen, as Close the session offers it. */
+export const SKIP_REASONS = ["fatigue", "pain", "time", "weather", "illness"] as const;
+export type SkipReason = (typeof SKIP_REASONS)[number];
+
 export interface PlanSession {
   dayOfWeek: number; // 0=Mon ... 6=Sun
   workoutId: string; // Reference to WorkoutTemplate.id
@@ -149,6 +153,7 @@ export interface PlanSession {
   actualDistanceKm?: number;
   rpe?: number;                  // 1-10 Rate of Perceived Effort
   userNote?: string;             // Free-form note captured at completion (does not overwrite generated `notes`)
+  skipReason?: SkipReason;       // Why a skipped session did not happen
   isSuggestion?: boolean;          // v2: true if auto-suggested (user can dismiss)
   /** "Ma semaine" lock, a locked session survives week (re)generation. */
   locked?: boolean;

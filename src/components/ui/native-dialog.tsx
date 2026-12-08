@@ -34,6 +34,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -227,9 +228,20 @@ export function NativeDialog({
   onMouseDown,
   initialFocus,
   children,
+  ref: outerRef,
   ...props
 }: NativeDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  // The caller's ref (a sheet that measures itself) shares the element with
+  // ours. Left in `props`, it would be spread after ours and replace it.
+  const setRef = useCallback(
+    (element: HTMLDialogElement | null) => {
+      ref.current = element;
+      if (typeof outerRef === "function") outerRef(element);
+      else if (outerRef) outerRef.current = element;
+    },
+    [outerRef],
+  );
   const [container, setContainer] = useState<HTMLElement | null>(null);
 
   // Read at event time, never as a dependency: the effect below must run once
@@ -290,7 +302,7 @@ export function NativeDialog({
 
   return (
     <dialog
-      ref={ref}
+      ref={setRef}
       onMouseDown={(event: ReactMouseEvent<HTMLDialogElement>) => {
         onMouseDown?.(event);
         if (event.defaultPrevented) return;

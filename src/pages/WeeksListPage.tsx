@@ -28,7 +28,6 @@ import { planWeekToSlots } from "@/lib/weekToPlan";
 import { computeWeekStats } from "@/lib/weekStats";
 import { duplicatePlan, savePlan } from "@/lib/planStorage";
 import { parseImportedPlanJson } from "@/lib/planSchema";
-import { sharedWeekUrl } from "@/lib/weekShare";
 import { usePickLang, useLanguage, everyLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan, WeekCategory } from "@/types/plan";
@@ -54,7 +53,6 @@ function WeekCard({
   composition,
   onDelete,
   onDuplicate,
-  onShare,
   onRename,
 }: {
   week: TrainingPlan;
@@ -64,7 +62,6 @@ function WeekCard({
   composition: TodayComposition;
   onDelete: (id: string) => void;
   onDuplicate: (week: TrainingPlan) => void;
-  onShare: (week: TrainingPlan) => void;
   onRename: (week: TrainingPlan, name: string) => void;
 }) {
   const { t } = useTranslation("library");
@@ -149,7 +146,6 @@ function WeekCard({
         label={tp("plansPage.menu.weekLabel", { name })}
         workoutNames={workoutNames}
         className="zn-plancard__menu"
-        onShare={() => onShare(week)}
         onDuplicate={() => onDuplicate(week)}
         onRename={() => setEditing(true)}
         onDelete={() => onDelete(week.id)}
@@ -227,25 +223,6 @@ export function WeeksListPage() {
       return;
     }
     reload();
-  };
-
-  const handleShare = async (week: TrainingPlan) => {
-    const name = pick(week, "name");
-    const url = sharedWeekUrl(week, name);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: name, url });
-      } catch {
-        // Share sheet dismissed, nothing to do.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(t("common:share.toast.linkCopied"));
-    } catch (err) {
-      toast.failure(t("common:share.toast.linkCopyFailed"), err);
-    }
   };
 
   // Comme la page de la semaine : le nom vit dans planName, name et nameEn.
@@ -402,7 +379,6 @@ export function WeeksListPage() {
                   composition={composition}
                   onDelete={setDeleteTarget}
                   onDuplicate={handleDuplicate}
-                  onShare={handleShare}
                   onRename={handleRename}
                 />
               ))}
