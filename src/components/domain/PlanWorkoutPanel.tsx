@@ -6,10 +6,7 @@ import { loadAllWorkouts, loadDisciplineWorkouts } from "@/data/workouts";
 import { loadAllStrengthSessions } from "@/data/strength";
 import { getCustomWorkouts, isCustomWorkoutId } from "@/lib/customWorkoutStorage";
 import { useFavorites } from "@/hooks";
-import { useScrollLock } from "@/components/ui/native-dialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useSheetDrag } from "@/hooks/useSheetDrag";
 import { isStrengthWorkout, type AnyWorkoutTemplate, type WorkoutTemplate } from "@/types";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { getDateLocale, usePickLang } from "@/lib/i18n-utils";
@@ -104,23 +101,6 @@ export function PlanWorkoutPanel({
   // Le vélotaf du profil, lu à l'ouverture : c'est une habitude déclarée, et
   // la ligne sous l'entrée dit avec quelle durée elle se posera.
   const commutePattern = useMemo(() => (isOpen ? loadCommutePattern() : null), [isOpen]);
-
-  // Le calendrier derrière ne bouge plus sous le doigt. Compteur partagé avec
-  // les autres panneaux, donc un dialogue ouvert par-dessus ne le rend pas trop tôt.
-  //
-  // La requête média n'est pas un raffinement : les deux modes sont montés en
-  // même temps et c'est le CSS qui cache la sheet au-dessus de 900px
-  // (plan-calendar.css, le seuil où le rail se replie). Sans elle, ouvrir le
-  // panneau latéral sur desktop figeait le défilement de la page entière au
-  // nom d'une sheet que personne ne voyait. Le même seuil que le CSS, pas
-  // 767 : entre 768 et 900 la sheet était à l'écran et la page défilait
-  // dessous.
-  const sheetIsOnScreen = useMediaQuery("(max-width: 900px)");
-  useScrollLock(isOpen && !side && !inline && sheetIsOnScreen);
-
-  // Le glisser-pour-fermer est le même que celui des sheets de la primitive :
-  // hooks/useSheetDrag.ts. La prise est marquée data-sheet-handle ci-dessous.
-  const sheetDrag = useSheetDrag(!side && !inline, onClose);
 
   // Every catalog loads when the panel opens: running (with the sessions the
   // builder made), strength, cycling and swimming. Each opening starts from
@@ -520,30 +500,11 @@ export function PlanWorkoutPanel({
     );
   }
 
-  // Inline mode: render content directly (used in desktop flex layout)
-  if (inline) {
-    return (
-      <div className="zn-planpanel" data-mode="inline">
-        {panelContent}
-      </div>
-    );
-  }
-
+  // Without a side: the rail of the week editor, in its desktop layout.
   return (
-    <>
-      {/* Backdrop */}
-      <div className="zn-planpanel__scrim" onClick={onClose} />
-      <div
-        {...sheetDrag}
-        className="zn-planpanel"
-        data-mode="sheet"
-        data-open={isOpen}
-      >
-        {/* Drag handle */}
-        <div data-sheet-handle className="zn-planpanel__grip" />
-        {panelContent}
-      </div>
-    </>
+    <div className="zn-planpanel" data-mode="inline">
+      {panelContent}
+    </div>
   );
 }
 

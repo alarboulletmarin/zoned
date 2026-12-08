@@ -1465,9 +1465,13 @@
 }
 
 /* A fixed height, not the primitive's fit-content: the home and a family
-   are two screens of one sheet, and its top edge must not move between them. */
+   are two screens of one sheet, and its top edge must not move between them.
+   90dvh, over the primitive's 82% cap: with the week editor's day picker on
+   top, the home with two suggestions and their profiles needs it to fit
+   390x844. */
 .zn-sheet.zn-planpanel--modal[data-side="bottom"] {
-  block-size: 86dvh;
+  block-size: 90dvh;
+  max-block-size: 90dvh;
   padding-block: var(--sp-4) env(safe-area-inset-bottom, 0px);
 }
 
@@ -1475,81 +1479,6 @@
   min-block-size: calc(var(--hit-min) + var(--sp-4));
   padding-inline-end: calc(var(--hit-min) + var(--sp-8));
 }
-/* As a bottom sheet it floats, which is what earns it the hard offset.
-   z-index 50 is the modal layer mobile-menu.css names: above the floating MENU
-   pill (45), which used to be painted straight through the list. 90dvh rather
-   than 60vh, and dvh rather than vh, because the mobile URL bar owns the
-   difference, at 60vh the list came to 251px of the 487, three cards out of
-   twenty. 90 and not 85: with the day picker on top, the home with two
-   suggestions and their profiles needs it to fit 390x844. */
-.zn-planpanel[data-mode="sheet"] {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: 50;
-  block-size: 90dvh;
-  padding-block-end: env(safe-area-inset-bottom, 0px);
-
-  border-radius: var(--r-4xl) var(--r-4xl) 0 0;
-  box-shadow: var(--shadow-block);
-  transform: translateY(0);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-planpanel[data-mode="sheet"][data-open="false"] {
-  transform: translateY(100%);
-}
-
-/* Gone once the rail can hold it. 901px, not 768: the rail folds away at
-   900px (plan-weeks.css), and a sheet hidden from 768 left a band where
-   "add a session" opened nothing at all. */
-@media (min-width: 901px) {
-  .zn-planpanel[data-mode="sheet"] {
-    display: none;
-  }
-}
-
-.zn-planpanel__scrim {
-  position: fixed;
-  inset: 0;
-  /* Same layer as the sheet, which follows it in the DOM and so paints over
-     it. Both had to rise together, or the scrim would have covered the sheet. */
-  z-index: 50;
-  background: var(--scrim);
-}
-
-/* Same 901px as the sheet above: at 768 the scrim left first, and between
-   768 and 900 the sheet rose over a page that was neither dimmed nor held. */
-@media (min-width: 901px) {
-  .zn-planpanel__scrim {
-    display: none;
-  }
-}
-
-.zn-planpanel__grip {
-  display: flex;
-  justify-content: center;
-  flex: none;
-  padding-block: var(--sp-4) var(--sp-2);
-  cursor: grab;
-}
-
-/* La prise du glisser-pour-fermer : la poignée ET la barre de titre, soit 67px
-   au lieu des 14,5 de la poignée seule. `touch-action: none` rend le geste au
-   composant, sans elle le navigateur peut lire le même mouvement comme un
-   défilement et voler le doigt en cours de route. */
-.zn-planpanel[data-mode="sheet"] [data-sheet-handle] {
-  touch-action: none;
-}
-
-.zn-planpanel__grip::after {
-  content: "";
-  inline-size: var(--sp-15);
-  block-size: var(--bw-heavy);
-  border-radius: var(--r-pill);
-  background: var(--line-axis);
-}
-
 .zn-planpanel__body {
   display: flex;
   flex-direction: column;
