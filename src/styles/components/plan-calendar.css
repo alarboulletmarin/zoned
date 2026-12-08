@@ -1467,7 +1467,7 @@
 /* A fixed height, not the primitive's fit-content: the home and a family
    are two screens of one sheet, and its top edge must not move between them. */
 .zn-sheet.zn-planpanel--modal[data-side="bottom"] {
-  block-size: 82dvh;
+  block-size: 86dvh;
   padding-block: var(--sp-4) env(safe-area-inset-bottom, 0px);
 }
 
@@ -1477,16 +1477,17 @@
 }
 /* As a bottom sheet it floats, which is what earns it the hard offset.
    z-index 50 is the modal layer mobile-menu.css names: above the floating MENU
-   pill (45), which used to be painted straight through the list. 85dvh rather
+   pill (45), which used to be painted straight through the list. 90dvh rather
    than 60vh, and dvh rather than vh, because the mobile URL bar owns the
    difference, at 60vh the list came to 251px of the 487, three cards out of
-   twenty. */
+   twenty. 90 and not 85: with the day picker on top, the home with two
+   suggestions and their profiles needs it to fit 390x844. */
 .zn-planpanel[data-mode="sheet"] {
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: 50;
-  block-size: 85dvh;
+  block-size: 90dvh;
   padding-block-end: env(safe-area-inset-bottom, 0px);
 
   border-radius: var(--r-4xl) var(--r-4xl) 0 0;
