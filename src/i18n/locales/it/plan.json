@@ -271,14 +271,21 @@
   "sessionCompletion": {
     "sheetTitle": "Completa seduta",
     "asPlanned": "Come pianificata",
-    "asPlannedHint": "La seduta si è svolta come previsto",
     "modified": "Modificata",
-    "modifiedHint": "Registra durata, distanza o sforzo effettivi",
     "skipped": "Saltata",
-    "skippedHint": "Questa seduta non si è svolta",
-    "actualDuration": "Durata effettiva",
-    "actualDistance": "Distanza effettiva (km)",
+    "actualDuration": "Durata",
+    "actualDistance": "Distanza (km)",
+    "plannedValues": "I valori del piano, ripresi così come sono.",
+    "actualValues": "Quello che hai fatto davvero.",
     "rpeLabel": "Scala di sforzo percepito",
+    "why": "Perché",
+    "reasons": {
+      "fatigue": "Stanchezza",
+      "pain": "Dolore",
+      "time": "Niente tempo",
+      "weather": "Meteo",
+      "illness": "Malato"
+    },
     "noteLabel": "Nota",
     "notePlaceholder": "Facoltativa, fatica, meteo, sensazioni…",
     "save": "Salva"
