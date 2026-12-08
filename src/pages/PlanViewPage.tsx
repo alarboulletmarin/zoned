@@ -45,7 +45,6 @@ import { useActivityLog } from "@/hooks/useActivityLog";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useSettings } from "@/hooks/useSettings";
-import { useShareLink } from "@/hooks/useShareLink";
 import { activitiesBetween } from "@/lib/activityStorage";
 import { isActivitySession } from "@/lib/activitySession";
 import { loadCommutePattern } from "@/lib/athleteProfile";
@@ -60,7 +59,6 @@ import { typicalMinutes } from "@/lib/rankAlternatives";
 import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
 import { buildPlanWeekModel, defaultPlanWeek, weeksAround } from "@/lib/planWeekModel";
 import { OPEN_LAYER, weekForKey } from "@/lib/weekKeys";
-import { isShareablePlan, sharedPlanUrl } from "@/lib/share/planShare";
 import { loadTodayComposition, mondayOf, sourcePosition } from "@/lib/todayComposition";
 import { buildWeekRings, resolveRingMetric, type RingMetric } from "@/lib/weekRings";
 import { planWeekRange } from "@/lib/weekReview";
@@ -282,11 +280,6 @@ export function PlanViewPage() {
   const [activityTarget, setActivityTarget] = useState<{ week: number; index: number } | null>(null);
 
   const planName = plan ? plan.config.planName || (plan.config.planMode === "free" ? plan.name : pick(plan, "name")) : "";
-  const share = useShareLink(
-    useCallback(() => (plan ? sharedPlanUrl(plan.config) : ""), [plan]),
-    planName,
-  );
-
   const openSession = useCallback(
     (week: number, index: number, origin: HTMLElement) => {
       if (!plan) return;
@@ -877,7 +870,6 @@ export function PlanViewPage() {
                 name={planName}
                 workoutNames={workoutNames}
                 workoutTemplates={templates}
-                onShare={isShareablePlan(plan.config) ? share : undefined}
                 onEditDates={() => setDialog("dates")}
                 onUnavailability={() => setDialog("unavailability")}
                 onReschedule={() => actions.previewReschedule(currentWeek)}

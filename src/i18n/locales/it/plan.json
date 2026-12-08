@@ -475,7 +475,13 @@
       },
       "share": "Condividi",
       "weekLabel": "Azioni per la settimana {{name}}",
-      "exportShare": "Esporta o condividi"
+      "exportShare": "Esporta o condividi",
+      "linkNote": "Il link riprende le impostazioni del piano, non le tue modifiche.",
+      "noLink": {
+        "free": "Nessun link: questo piano è costruito a mano.",
+        "prebuilt": "Nessun link per un piano predefinito.",
+        "noRaceDate": "Nessun link: questo piano non ha una data di gara."
+      }
     },
     "renameLabel": "Nome del piano",
     "copySuffix": "(copia)",

@@ -1,13 +1,13 @@
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Calendar, FileText, Loader2 } from "@/components/icons";
+import { Download, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PlanFormatGrid } from "@/components/domain/PlanFormatGrid";
 import { exportPlanToICS, exportPlanToPDF } from "@/lib/export";
 import { exportWeekToPDF } from "@/lib/export/weekPdf";
 import { triggerDownload } from "@/lib/export/download";
@@ -58,8 +58,8 @@ async function resolvePlanWorkouts(plan: TrainingPlan) {
 }
 
 /**
- * The three exports of a plan (PDF, calendar, JSON), shared by this button
- * and by the plan card's "···" menu on /plans, so the two never drift.
+ * The three file exports of a plan (PDF, calendar, JSON). Every menu shows
+ * them through `PlanFormatGrid`, with the link beside them.
  */
 export function usePlanExport(
   plan: TrainingPlan,
@@ -129,11 +129,8 @@ export function PlanExportMenu({
   size = "default",
   variant = "default",
 }: PlanExportMenuProps) {
-  const { isExporting, handleExportPDF, handleExportICS, handleExportJSON } = usePlanExport(
-    plan,
-    preloadedNames,
-    preloadedTemplates,
-  );
+  const exports = usePlanExport(plan, preloadedNames, preloadedTemplates);
+  const { isExporting } = exports;
   const { t } = useTranslation("common");
 
   const isSmall = size === "sm";
@@ -150,19 +147,8 @@ export function PlanExportMenu({
           <span>{t("export.title")}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={handleExportPDF}>
-          <FileText />
-          {t("export.pdf")}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={handleExportICS}>
-          <Calendar />
-          {t("export.calendar")}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={handleExportJSON}>
-          <Download />
-          {t("export.json")}
-        </DropdownMenuItem>
+      <DropdownMenuContent align="end" collisionPadding={16} className="zn-more__list">
+        <PlanFormatGrid plan={plan} exports={exports} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
