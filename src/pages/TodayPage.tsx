@@ -39,7 +39,6 @@ import { Stamp } from "@/components/ui/stamp";
 import { useSlidingIndicator } from "@/hooks/useSlidingIndicator";
 import { useRadioRail } from "@/hooks/useRadioRail";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useSettings } from "@/hooks/useSettings";
 import {
   clampMonth,
@@ -266,9 +265,8 @@ export function TodayPage() {
      composition qui décide, pas le plan le plus récent, voir
      `lib/todayComposition.ts`. La feuille Composer l'écrit, ici on la lit. */
   const { composition, update: updateComposition } = useTodayComposition(plans, !isLoading);
-  /* Au-delà de 900 px, le sélecteur de séance du plan n'a pas de mode feuille
-     (sa feuille est masquée, il vit dans un rail) : ici il n'y a pas de rail,
-     il s'ouvre donc en panneau latéral, en mode inline dedans. */
+  /* Au-delà de 900 px, le sélecteur s'ouvre en feuille de droite, comme
+     sur le plan. */
   const wide = useMediaQuery("(min-width: 901px)");
   /* Même seuil que la carte à deux colonnes. En dessous, un seul jour est
      monté : la pile du téléphone ne pousse pas la bande, et sept séances
@@ -1277,38 +1275,19 @@ export function TodayPage() {
         </section>
       )}
 
-      {/* Le sélecteur de séance du plan : la même liste, les mêmes filtres,
-          le même bouton vers l'atelier. En feuille au doigt, où il se ferme
-          de lui-même au choix ; en panneau latéral sur un écran large, où sa
-          feuille est masquée par sa propre CSS, et où c'est le choix qui le
+      {/* Le sélecteur de séance du plan, ouvert comme le plan l'ouvre : feuille
+          de droite sur un écran large, feuille du bas au doigt. Le choix le
           referme (`handleAddWorkout` vide la cible). */}
-      {wide ? (
-        <Sheet open={addTarget !== null} onOpenChange={(open) => !open && setAddTarget(null)}>
-          <SheetContent side="right" className="zn-cockpit__picker">
-            <SheetTitle className="sr-only">{t("today:add.action")}</SheetTitle>
-            <PlanWorkoutPanel
-              isOpen={addTarget !== null}
-              onClose={() => setAddTarget(null)}
-              inline
-              day={selected.dayOfWeek}
-              context={addContext}
-              onSelectWorkout={(workoutId) => {
-                void handleAddWorkout(workoutId);
-              }}
-            />
-          </SheetContent>
-        </Sheet>
-      ) : (
-        <PlanWorkoutPanel
-          isOpen={addTarget !== null}
-          onClose={() => setAddTarget(null)}
-          day={selected.dayOfWeek}
-          context={addContext}
-          onSelectWorkout={(workoutId) => {
-            void handleAddWorkout(workoutId);
-          }}
-        />
-      )}
+      <PlanWorkoutPanel
+        isOpen={addTarget !== null}
+        side={wide ? "right" : "bottom"}
+        onClose={() => setAddTarget(null)}
+        day={selected.dayOfWeek}
+        context={addContext}
+        onSelectWorkout={(workoutId) => {
+          void handleAddWorkout(workoutId);
+        }}
+      />
 
       <TodayAddSheet
         open={addOpen}

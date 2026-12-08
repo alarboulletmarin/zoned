@@ -2685,18 +2685,3 @@
   }
 }
 
-/* Le sélecteur de séance en panneau latéral, sur un écran large : le panneau
-   porte déjà sa propre croix, celle de la feuille ferait deux fermetures au
-   même coin. */
-.zn-cockpit__picker > .zn-sheet__close {
-  display: none;
-}
-
-/* Il remplit la feuille : la hauteur de la colonne de l'éditeur de semaine
-   (100vh moins son en-tête) coupait le bas de l'accueil, Mes favoris et Mes
-   séances, au-dessus d'une bande vide. */
-.zn-cockpit__picker > .zn-planpanel[data-mode="inline"] {
-  flex: 1;
-  block-size: auto;
-  min-block-size: 0;
-}
