@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useDialogContainer } from "@/components/ui/native-dialog";
 
 function TooltipProvider({
-  delayDuration = 0,
+  delayDuration = 300,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return (

@@ -118,8 +118,8 @@
   font-size: 0.6875rem;
   font-weight: 600;
   transition:
-    background-color var(--dur-base) ease-in-out,
-    color var(--dur-base) ease-in-out,
+    background-color var(--dur-base) ease,
+    color var(--dur-base) ease,
     transform var(--dur-fast) ease-out;
 }
 

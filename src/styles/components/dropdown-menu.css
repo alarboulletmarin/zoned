@@ -41,39 +41,31 @@
 /* ── open / close, per side ───────────────────────────────────────────── */
 
 /* The menu says where it came from: it slides out of its trigger edge, 8px,
-   once. Nothing scales, nothing blinks. */
-@keyframes zn-menu-in-bottom {
-  from { opacity: 0; transform: translateY(calc(-1 * var(--sp-4))); }
-  to   { opacity: 1; transform: none; }
+   once. Nothing scales, nothing blinks. The entrance is a transition from
+   @starting-style (it can be retargeted); the exit stays a keyframe, because
+   Radix Presence only waits for an animation before unmounting. */
+.zn-menu {
+  --zn-menu-x: 0px;
+  --zn-menu-y: 0px;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
 }
-@keyframes zn-menu-in-top {
-  from { opacity: 0; transform: translateY(var(--sp-4)); }
-  to   { opacity: 1; transform: none; }
+.zn-menu[data-side="bottom"] { --zn-menu-y: calc(-1 * var(--sp-4)); }
+.zn-menu[data-side="top"] { --zn-menu-y: var(--sp-4); }
+.zn-menu[data-side="right"] { --zn-menu-x: calc(-1 * var(--sp-4)); }
+.zn-menu[data-side="left"] { --zn-menu-x: var(--sp-4); }
+
+@starting-style {
+  .zn-menu[data-state="open"] {
+    opacity: 0;
+    transform: translate(var(--zn-menu-x), var(--zn-menu-y));
+  }
 }
-@keyframes zn-menu-in-right {
-  from { opacity: 0; transform: translateX(calc(-1 * var(--sp-4))); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes zn-menu-in-left {
-  from { opacity: 0; transform: translateX(var(--sp-4)); }
-  to   { opacity: 1; transform: none; }
-}
+
 @keyframes zn-menu-out {
   from { opacity: 1; }
   to   { opacity: 0; }
-}
-
-.zn-menu[data-state="open"][data-side="bottom"] {
-  animation: zn-menu-in-bottom var(--dur-base) var(--ease-out);
-}
-.zn-menu[data-state="open"][data-side="top"] {
-  animation: zn-menu-in-top var(--dur-base) var(--ease-out);
-}
-.zn-menu[data-state="open"][data-side="right"] {
-  animation: zn-menu-in-right var(--dur-base) var(--ease-out);
-}
-.zn-menu[data-state="open"][data-side="left"] {
-  animation: zn-menu-in-left var(--dur-base) var(--ease-out);
 }
 .zn-menu[data-state="closed"] {
   animation: zn-menu-out var(--dur-base) var(--ease-out);
@@ -105,9 +97,6 @@
      this replaced did: it keeps the ring visible under forced-colors. */
   outline: var(--bw-heavy) solid transparent;
   outline-offset: 2px;
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
 }
 
 /* Icons follow the text: one size, currentColor, so they invert with it. */
