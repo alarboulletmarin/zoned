@@ -1,8 +1,8 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ChevronDown, Code, FileText, Send, Trash2 } from "@/components/icons";
+import { ChevronDown, ChevronRight, Code, Send, Trash2 } from "@/components/icons";
 import { SEOHead } from "@/components/seo";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +52,7 @@ import { needsLanguageList } from "@/i18n/language-picker";
 import { LanguageList } from "@/components/layout/LanguageList";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { getLatestVersionString } from "@/data/changelog";
+import { needsDocumentNavigation, usePendingUpdate } from "@/lib/pendingUpdate";
 import { BACKUP_STORAGE_KEYS } from "@/lib/backup";
 import type { ThemePreference } from "@/lib/theme";
 import type { OpeningAnimation, UnitSystem } from "@/types/settings";
@@ -64,7 +65,7 @@ const STORAGE_BUDGET_KB = 5 * 1024;
 interface AboutRow {
   key: string;
   label: string;
-  value: string;
+  value: ReactNode;
 }
 
 /**
@@ -79,6 +80,7 @@ interface AboutRow {
 export function SettingsPage() {
   const pickLang = usePickLang();
   const { t } = useTranslation(["common", "content"]);
+  const update = usePendingUpdate();
   const {
     settings,
     setUnitSystem,
@@ -163,8 +165,18 @@ export function SettingsPage() {
   const aboutRows: AboutRow[] = [
     {
       key: "version",
-      label: t("settingsPage.rowVersion"),
-      value: getLatestVersionString(),
+      label: t("content:changelog.title"),
+      value: (
+        <Link to="/changelog" reloadDocument={update.ready && needsDocumentNavigation()} className="zn-set__news">
+          {update.ready ? <span className="zn-pending-mark" aria-hidden="true" /> : null}
+          {update.ready && update.releases[0]
+            ? t("settingsPage.versionReady", { version: update.releases[0].version })
+            : update.ready
+              ? t("pwa.updateTitle")
+              : t("settingsPage.versionCurrent", { version: getLatestVersionString() })}
+          <ChevronRight size={14} />
+        </Link>
+      ),
     },
     { key: "licence", label: t("settingsPage.rowLicence"), value: "MIT" },
     {
@@ -523,12 +535,6 @@ export function SettingsPage() {
                       <Code />
                       {t("settingsPage.sourceCode")}
                     </a>
-                  </Button>
-                  <Button variant="ghost" size="sm" asChild>
-                    <Link to="/changelog">
-                      <FileText />
-                      {t("content:changelog.title")}
-                    </Link>
                   </Button>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/contribute">
