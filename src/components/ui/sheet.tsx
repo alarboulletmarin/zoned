@@ -106,6 +106,10 @@ function SheetContent({
       {...props}
       {...drag}
     >
+      {/* La prise du glisser-pour-fermer : un vrai élément, pas un ::before,
+          pour qu'il porte `touch-action: none` et que le navigateur ne défile
+          pas la feuille sous le doigt qui la tire (sheet.css). */}
+      {side === "bottom" && <div className="zn-sheet__grip" data-sheet-handle aria-hidden="true" />}
       {children}
       <SheetClose className="zn-sheet__close">
         <X />

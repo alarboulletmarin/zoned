@@ -260,7 +260,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side={side} className="zn-change" initialFocus={familyRef} stable>
-        <div className="zn-change__head">
+        <div className="zn-change__head" data-sheet-handle>
           <SheetTitle className="zn-change__title">{t("page.change.title")}</SheetTitle>
           {target && (
             <SheetDescription className="zn-change__when">

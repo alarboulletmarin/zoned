@@ -6,9 +6,13 @@
  * évite de faire remonter une ref à travers NativeDialog.
  *
  * La prise n'est PAS toute la surface. Un panneau défile, et si le doigt posé
- * sur la liste tirait la sheet, on ne pourrait plus la parcourir. Trois entrées
- * seulement : ce qui se déclare `data-sheet-handle`, l'en-tête d'une sheet de
- * la primitive, et la bande de tête qui porte la poignée dessinée.
+ * sur la liste tirait la sheet, on ne pourrait plus la parcourir. Deux entrées
+ * seulement, toutes deux en `touch-action: none` (sheet.css) : ce qui se
+ * déclare `data-sheet-handle` (la poignée, la tête d'une feuille sans
+ * en-tête) et l'en-tête d'une sheet de la primitive. Il y avait une troisième
+ * entrée, les 64 px du haut du panneau, qui n'étaient pas réservés au geste :
+ * sur un téléphone, le navigateur y faisait défiler ou rebondir le panneau
+ * pendant que le geste le tirait.
  *
  * Repris de dose : une zone morte de quelques pixels avant de saisir le
  * panneau (un toucher n'est pas un glisser), un premier mouvement vers le haut
@@ -22,22 +26,11 @@ import { useCallback, useEffect, useRef } from "react";
 
 import { DRAG_DEAD_ZONE, shouldCloseSheet } from "@/lib/sheetDrag";
 
-/**
- * Hauteur de la bande de tête qui vaut prise, poignée comprise. Elle existe
- * pour les sheets sans en-tête, SessionCompletionPanel est la seule, et pour
- * la poignée elle-même, qui est un ::before et qu'aucun sélecteur ne peut
- * atteindre depuis un événement.
- */
-const GRIP_BAND = 64;
-
 /** Un toucher qui commence ici tire le panneau ; ailleurs il le fait défiler. */
-function estUnePrise(cible: HTMLElement, panneau: HTMLElement, y: number): boolean {
-  if (cible.closest("[data-sheet-handle]")) return true;
-  if (cible.closest('[data-slot="sheet-header"]')) return true;
-  // Le panneau défile en entier, en-tête compris : défilé, sa bande de tête
-  // est du contenu, et le doigt qui y descend veut remonter la liste.
+function estUnePrise(cible: HTMLElement, panneau: HTMLElement): boolean {
+  // Défilé, le panneau a sorti sa tête : on ne tire que d'une feuille en haut.
   if (panneau.scrollTop > 0) return false;
-  return y - panneau.getBoundingClientRect().top < GRIP_BAND;
+  return cible.closest('[data-sheet-handle], [data-slot="sheet-header"]') !== null;
 }
 
 /** Le toucher qui porte ce numéro, ou rien s'il ne fait pas partie de la liste. */
@@ -73,7 +66,7 @@ export function useSheetDrag(actif: boolean, onClose: () => void) {
       geste.current = null;
       if (!actif || e.touches.length !== 1) return;
       const t = e.touches[0];
-      if (!estUnePrise(e.target as HTMLElement, e.currentTarget, t.clientY)) return;
+      if (!estUnePrise(e.target as HTMLElement, e.currentTarget)) return;
       panneau.current = e.currentTarget;
       geste.current = { id: t.identifier, y0: t.clientY, t0: e.timeStamp, dy: 0, enRoute: 0, saisi: false };
     },
