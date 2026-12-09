@@ -8,7 +8,7 @@
   "catalogue": "{{terms}} termini · {{categories}} categorie",
   "lede": "Il vocabolario dell'allenamento, definito una volta sola e collegato da ogni seduta che lo utilizza.",
   "noneOfTotal": "Nessuno dei {{total}} termini corrisponde",
-  "searchPlaceholder": "Cerca termini...",
+  "searchPlaceholder": "Cerca termini…",
   "categoryPlaceholder": "Categoria",
   "allCategories": "Tutte le categorie",
   "resultCount_one": "{{count}} termine",

@@ -647,7 +647,7 @@
     }
   },
   "search": {
-    "placeholder": "Search workouts, tools, guides, pages...",
+    "placeholder": "Search workouts, tools, guides, pages…",
     "shortcut": "Cmd+K",
     "noResults": "No results found",
     "viewAll": "View all in Library",
@@ -784,7 +784,7 @@
     "workoutsTitle": "workouts",
     "workoutsSubtitle": "One-click Garmin FIT export",
     "calculatorsTitle": "10 calculators",
-    "calculatorsSubtitle": "VMA, zones, splits, equivalences...",
+    "calculatorsSubtitle": "VMA, zones, splits, equivalences…",
     "simulatorTitle": "Race simulator",
     "simulatorSubtitle": "Splits, nutrition, warm-up, race day"
   },
@@ -878,7 +878,7 @@
     "chooseTrainingDays": "Choose your training days",
     "selectDays": "Select {{count}} days for your weekly sessions.",
     "longRunDay": "Long run day",
-    "select": "Select...",
+    "select": "Select…",
     "cancel": "Cancel",
     "export": "Export"
   },

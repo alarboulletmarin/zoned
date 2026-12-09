@@ -648,7 +648,7 @@
     }
   },
   "search": {
-    "placeholder": "Cerca sedute, strumenti, guide, pagine...",
+    "placeholder": "Cerca sedute, strumenti, guide, pagine…",
     "shortcut": "Cmd+K",
     "noResults": "Nessun risultato trovato",
     "viewAll": "Vedi tutto nella Libreria",
@@ -785,7 +785,7 @@
     "workoutsTitle": "sedute",
     "workoutsSubtitle": "Esportazione Garmin FIT in un clic",
     "calculatorsTitle": "10 calcolatori",
-    "calculatorsSubtitle": "VAM, zone, passaggi, equivalenze...",
+    "calculatorsSubtitle": "VAM, zone, passaggi, equivalenze…",
     "simulatorTitle": "Simulatore gara",
     "simulatorSubtitle": "Passaggi, nutrizione, riscaldamento, giorno gara"
   },
@@ -879,7 +879,7 @@
     "chooseTrainingDays": "Scegli i tuoi giorni di allenamento",
     "selectDays": "Seleziona {{count}} giorni per le tue sedute settimanali.",
     "longRunDay": "Giorno del lungo",
-    "select": "Seleziona...",
+    "select": "Seleziona…",
     "cancel": "Annulla",
     "export": "Esporta"
   },

@@ -35,33 +35,6 @@
   }
 }
 
-@keyframes slide-in-top {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right var(--dur-slow) ease-out forwards;
-}
-
-.animate-slide-in-left {
-  animation: slide-in-left var(--dur-slow) ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in var(--dur-slow) ease-out forwards;
-}
-
-.animate-slide-in-top {
-  animation: slide-in-top var(--dur-base) ease-out forwards;
-}
-
 /* ==========================================================================
    MICRO-INTERACTIONS
    ==========================================================================

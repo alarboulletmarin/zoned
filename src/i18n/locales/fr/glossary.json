@@ -8,7 +8,7 @@
   "catalogue": "{{terms}} termes · {{categories}} catégories",
   "lede": "Le vocabulaire de l'entraînement, défini une fois et relié à chaque séance qui l'emploie.",
   "noneOfTotal": "Aucun des {{total}} termes ne correspond",
-  "searchPlaceholder": "Rechercher un terme...",
+  "searchPlaceholder": "Rechercher un terme…",
   "categoryPlaceholder": "Catégorie",
   "allCategories": "Toutes les catégories",
   "resultCount_one": "{{count}} terme",
