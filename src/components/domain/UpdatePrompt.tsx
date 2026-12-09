@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useLocation } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
-import { RefreshCw, X } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { X } from "@/components/icons";
+import { getLatestVersionString } from "@/data/changelog";
+import { dismissUpdate, installUpdate, markUpdateReady, needsDocumentNavigation, usePendingUpdate } from "@/lib/pendingUpdate";
 import { applyWaitingUpdate, watchForegroundUpdates } from "@/lib/swUpdate";
 
 /**
@@ -12,9 +14,11 @@ import { applyWaitingUpdate, watchForegroundUpdates } from "@/lib/swUpdate";
  * asked. Zoned keeps everything in the browser, plans, custom workouts,
  * simulations, so a reload in the middle of an edit would cost real work.
  *
- * The button below is the only code path in the app that reloads. Everything
- * else, including the check on returning to the foreground, only ever moves the
- * moment this banner appears earlier.
+ * Reload is the only code path in the app that reloads, from this banner or
+ * from What's new (lib/pendingUpdate.ts). Everything else, including the check
+ * on returning to the foreground, only ever moves the moment this banner
+ * appears earlier. Later closes it for the session: the waiting worker stays
+ * waiting, and the browser activates it once every tab of the app is closed.
  *
  * Le rechargement est le nôtre, pas celui du plugin (`applyWaitingUpdate`,
  * lib/swUpdate.ts dit pourquoi) : le sien attend un `controllerchange` que
@@ -24,11 +28,13 @@ import { applyWaitingUpdate, watchForegroundUpdates } from "@/lib/swUpdate";
  * pas, bandeau compris. On écoute le worker lui-même : activé, on recharge.
  */
 export function UpdatePrompt() {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "content"]);
+  const { pathname } = useLocation();
   const registration = useRef<ServiceWorkerRegistration | null>(null);
+  const { ready, dismissed, releases } = usePendingUpdate();
 
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
+    needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW({
     immediate: true,
@@ -41,54 +47,51 @@ export function UpdatePrompt() {
   // runs, `onRegisteredSW` has not fired yet and the value is still null.
   useEffect(() => watchForegroundUpdates(() => registration.current), []);
 
-  if (!needRefresh) return null;
+  useEffect(() => {
+    if (!needRefresh) return;
+    markUpdateReady(() => {
+      applyWaitingUpdate(
+        registration.current?.waiting,
+        () => {
+          // Poste SKIP_WAITING au worker en attente ; l'argument n'est pas lu
+          // par le plugin, le rechargement est tenu ici.
+          void updateServiceWorker(true);
+        },
+        () => window.location.reload(),
+        (listener) => {
+          navigator.serviceWorker?.addEventListener("controllerchange", listener, { once: true });
+        },
+      );
+    }, getLatestVersionString());
+  }, [needRefresh, updateServiceWorker]);
 
-  const update = () => {
-    applyWaitingUpdate(
-      registration.current?.waiting,
-      () => {
-        // Poste SKIP_WAITING au worker en attente ; l'argument n'est pas lu
-        // par le plugin, le rechargement est tenu ici.
-        void updateServiceWorker(true);
-      },
-      () => window.location.reload(),
-      (listener) => {
-        navigator.serviceWorker?.addEventListener("controllerchange", listener, { once: true });
-      },
-    );
-  };
+  // What's new carries its own card while it is being read (/changelog, /en/changelog...).
+  if (!ready || dismissed || pathname.endsWith("/changelog")) return null;
 
-  const dismiss = () => {
-    // Hides the banner only. The waiting worker stays waiting, the app keeps
-    // running the version it started on, and the offer comes back next launch.
-    setNeedRefresh(false);
-  };
+  const version = releases[0]?.version;
 
   return (
-    <div className="zn-prompt" role="status">
-      <span aria-hidden="true" className="zn-prompt__glyph">
-        <RefreshCw />
-      </span>
-      <div className="zn-prompt__body">
-        <p className="zn-prompt__title">{t("pwa.updateTitle")}</p>
-        <p className="zn-prompt__text">{t("pwa.updateAvailable")}</p>
-        <div className="zn-prompt__actions">
-          <Button size="sm" onClick={update}>
-            {t("pwa.update")}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={dismiss}>
-            {t("pwa.dismiss")}
-          </Button>
-        </div>
+    <div className="zn-prompt zn-prompt--line" role="status">
+      <p className="zn-prompt__title">
+        {version ? t("pwa.updateReady", { version }) : t("pwa.updateTitle")}
+      </p>
+      <div className="zn-prompt__actions">
+        <button type="button" className="zn-prompt__reload" onClick={installUpdate}>
+          {t("pwa.update")}
+        </button>
+        <Link to="/changelog" reloadDocument={needsDocumentNavigation()} className="zn-prompt__link">
+          {t("content:changelog.title")}
+        </Link>
+        <button
+          type="button"
+          onClick={dismissUpdate}
+          aria-label={t("pwa.dismiss")}
+          title={t("pwa.dismiss")}
+          className="zn-prompt__dismiss"
+        >
+          <X size={15} />
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label={t("pwa.dismiss")}
-        className="zn-prompt__dismiss"
-      >
-        <X size={15} />
-      </button>
     </div>
   );
 }

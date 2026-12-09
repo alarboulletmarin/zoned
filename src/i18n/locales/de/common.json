@@ -1076,11 +1076,11 @@
     "installDesc": "Zoned auf deinem Startbildschirm, auch offline.",
     "install": "Installieren",
     "dismiss": "Später",
-    "updateTitle": "Update verfügbar",
-    "updateAvailable": "Eine neue Version ist bereit. Deine laufende Arbeit bleibt erhalten.",
-    "update": "Aktualisieren",
+    "updateTitle": "Neue Version bereit",
+    "update": "Neu laden",
     "offline": "Du bist offline. Deine Daten bleiben verfügbar.",
-    "backOnline": "Wieder online."
+    "backOnline": "Wieder online.",
+    "updateReady": "Zoned {{version}} ist bereit"
   },
   "domain": {
     "fitTransfer": {
@@ -1132,7 +1132,6 @@
     "about": "Über",
     "tableItem": "Angabe",
     "tableValue": "Wert",
-    "rowVersion": "Version",
     "rowLicence": "Lizenz des Codes",
     "rowWorkouts": "Einheiten im Katalog",
     "rowOffline": "Offline",
@@ -1159,7 +1158,9 @@
     "practices": "Deine Disziplinen",
     "practicesHint": "Standardmäßig wird alles gezeigt. Wähle ab, was du nicht machst: Bibliothek und Pläne werden schlanker.",
     "modules": "Was die App zeigt",
-    "modulesHint": "Ausblenden entfernt etwas aus der Navigation, ohne es zu löschen: Links und Seiten funktionieren weiter."
+    "modulesHint": "Ausblenden entfernt etwas aus der Navigation, ohne es zu löschen: Links und Seiten funktionieren weiter.",
+    "versionCurrent": "Version {{version}}",
+    "versionReady": "{{version}} bereit"
   },
   "mobileMenu": {
     "goTo": "Gehe zu",

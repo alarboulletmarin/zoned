@@ -95,10 +95,9 @@
   "changelog": {
     "title": "Neuigkeiten",
     "subtitle": "Verlauf der Aktualisierungen und neue Funktionen",
-    "added": "Hinzugefügt",
-    "changed": "Geändert",
+    "added": "Neu",
+    "changed": "Verbessert",
     "fixed": "Behoben",
-    "performance": "Leistung",
     "version": "Version {{version}}",
     "released": "Veröffentlicht am {{date}}"
   },
@@ -151,7 +150,11 @@
   },
   "changelogPage": {
     "releases": "{{n}} veröffentlichte Versionen",
-    "showOlder": "Die {{n}} älteren Versionen anzeigen"
+    "showOlder": "Die {{n}} älteren Versionen anzeigen",
+    "readyToInstall": "Bereit zur Installation",
+    "installedOn": "{{date}}, installiert",
+    "readyTitle": "Zoned {{version}} ist bereit.",
+    "readyText": "Lade neu, um sie zu installieren. Deine Daten bleiben, wo sie sind."
   },
   "agentsPage": {
     "seoTitle": "Trainingsplan mit ChatGPT, Claude oder Gemini erstellen",

@@ -109,6 +109,61 @@
   margin-block-start: var(--sp-4);
 }
 
+/* The update message: one line, its three answers on the right. On a phone
+   the sentence takes its own line above them, the answers never wrap. */
+.zn-prompt--line {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: var(--sp-6);
+}
+
+.zn-prompt--line .zn-prompt__title {
+  flex: 1 1 auto;
+}
+
+.zn-prompt--line .zn-prompt__actions {
+  margin-block-start: 0;
+  flex-wrap: nowrap;
+}
+
+/* Reload: the pill in the inverse colour, ink on paper turned over. */
+.zn-prompt__reload {
+  min-block-size: 32px;
+  padding-inline: var(--sp-7);
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  font: var(--fw-semibold) var(--fs-body-sm) / 1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.zn-prompt__reload:active {
+  transform: translateY(var(--press-shift));
+}
+
+.zn-prompt__link {
+  color: var(--text-body);
+  font: var(--fw-medium) var(--fs-body-sm) / 1 var(--font-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.zn-prompt__reload:focus-visible,
+.zn-prompt__link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .zn-prompt__reload {
+    min-block-size: var(--hit-min);
+  }
+}
+
 /* The corner dismiss. Same shape as the alert's, because it is the same
    gesture: make this go away without answering it. */
 .zn-prompt__dismiss {

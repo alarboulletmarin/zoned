@@ -1077,11 +1077,11 @@
     "installDesc": "Zoned sulla tua schermata Home, disponibile anche offline.",
     "install": "Installa",
     "dismiss": "Più tardi",
-    "updateTitle": "Aggiornamento disponibile",
-    "updateAvailable": "Una nuova versione è pronta. Il tuo lavoro in corso è conservato.",
-    "update": "Aggiorna",
+    "updateTitle": "Nuova versione pronta",
+    "update": "Ricarica",
     "offline": "Sei offline. I tuoi dati restano accessibili.",
-    "backOnline": "Di nuovo online."
+    "backOnline": "Di nuovo online.",
+    "updateReady": "Zoned {{version}} è pronta"
   },
   "domain": {
     "fitTransfer": {
@@ -1133,7 +1133,6 @@
     "about": "Info",
     "tableItem": "Voce",
     "tableValue": "Valore",
-    "rowVersion": "Versione",
     "rowLicence": "Licenza del codice",
     "rowWorkouts": "Sedute in catalogo",
     "rowOffline": "Offline",
@@ -1160,7 +1159,9 @@
     "practices": "Le discipline per cui ti alleni",
     "practicesHint": "Tutto è mostrato per impostazione predefinita. Deseleziona ciò che non pratichi: libreria e piani si alleggeriscono.",
     "modules": "Cosa mostra l'app",
-    "modulesHint": "Nascondere rimuove dalla navigazione senza eliminare nulla: link e pagine restano funzionanti."
+    "modulesHint": "Nascondere rimuove dalla navigazione senza eliminare nulla: link e pagine restano funzionanti.",
+    "versionCurrent": "Versione {{version}}",
+    "versionReady": "{{version}} pronta"
   },
   "mobileMenu": {
     "goTo": "Vai a",
