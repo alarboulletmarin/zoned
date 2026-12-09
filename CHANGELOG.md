@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The update message fits on one line: Reload installs the new version, What's new opens the changes and Later closes it until the next launch. What's new names the waiting version and its changes, read from a `release.json` written at build time, with a Reload card on top; releases list New, Improved and Fixed. Settings show a What's new row with the running version, or the one ready to install. (#320)
+- Bottom sheets on a phone follow the finger more naturally when dragged to close: a short dead zone before the panel moves, a pull upward first leaves the content scrolling, the close threshold is a quarter of the sheet's height or a quick flick, and opening, closing and the return to place use a softer, longer curve. A sheet caught while it opens follows the finger from where it is, a second finger no longer resets the gesture, and a scrolled sheet can only be dragged by its header. A cancelled touch puts the panel back in place.
+- Dragging a bottom sheet down on a phone no longer fights the browser: only the grab bar (now the whole top edge) and the sheet's title area pull it, the browser no longer scrolls or bounces the panel under the finger, and pulling at the top of a sheet no longer triggers the page's pull-to-refresh. The share sheet closes by drag too, and slides away instead of vanishing.
 
 ## [1.5.3] - 2026-12-08
 

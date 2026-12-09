@@ -455,7 +455,7 @@ function ActivityForm({
 
   return (
     <div className="zn-actlog">
-      <div className="zn-actlog__head">
+      <div className="zn-actlog__head" data-sheet-handle>
         <p className="zn-actlog__title">
           {t(isEdit ? "activity:form.editTitle" : "activity:form.title")}
         </p>
