@@ -29,6 +29,11 @@
   --dur-slow: 240ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* The bottom sheet's own curve and timings (taken from dose): a fast start
+     that settles softly, long enough for the eye to follow the panel home. */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-sheet-open: 380ms;
+  --dur-sheet-close: 300ms;
   --press-shift: 1px;
 }
 
@@ -37,7 +42,7 @@
 @keyframes zoned-slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --press-shift: 0px; }
+  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-sheet-open: 1ms; --dur-sheet-close: 1ms; --press-shift: 0px; }
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;

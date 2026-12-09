@@ -6,23 +6,25 @@
  * Vite résout et que bun ne connaît pas. La règle est la seule partie du geste
  * qui se teste sans navigateur ; le reste (la prise sur l'en-tête, la
  * transition coupée tant que le doigt est posé) se mesure au navigateur.
+ *
+ * Même règle que dans dose, dont le geste se sentait mieux : la course se
+ * compte en part de la hauteur (une petite sheet part plus tôt qu'une grande),
+ * et l'élan est la vitesse moyenne du geste entier, pas celle du dernier
+ * échantillon, que le doigt qui ralentit avant de se lever rendait nulle.
  */
 
-/** Ferme au-delà de cette course, quelle que soit la vitesse. */
-const CLOSE_DISTANCE = 100;
-/** …ou en deçà, si le doigt partait à cette vitesse (px/ms) au lâcher. */
-const CLOSE_SPEED = 0.5;
-/** Course minimale sous laquelle un tremblement rapide ne compte pas. */
-const FLICK_FLOOR = 24;
+/** Course, en px, en deçà de laquelle un toucher n'est pas encore un glisser. */
+export const DRAG_DEAD_ZONE = 6;
 
 /**
- * La sheet se ferme-t-elle sur ce geste ? La course, OU l'élan : un flick court
- * et vif est le geste réflexe sur mobile et ne parcourt jamais 100px.
+ * La sheet se ferme-t-elle sur ce geste ? Au-delà du quart de sa hauteur, ou
+ * sur un flick (plus de 0,6 px/ms en moyenne et plus de 40 px de course : le
+ * plancher écarte le tremblement du pouce sur la barre de titre).
  *
- * @param deltaY course verticale du doigt, en px (positive vers le bas)
- * @param speed  vitesse au lâcher, en px/ms (positive vers le bas)
+ * @param dy       course verticale, en px (positive vers le bas)
+ * @param height   hauteur du panneau, en px
+ * @param velocity vitesse moyenne du geste, en px/ms
  */
-export function shouldCloseSheet(deltaY: number, speed: number): boolean {
-  if (deltaY > CLOSE_DISTANCE) return true;
-  return speed > CLOSE_SPEED && deltaY > FLICK_FLOOR;
+export function shouldCloseSheet({ dy, height, velocity }: { dy: number; height: number; velocity: number }): boolean {
+  return dy > height * 0.25 || (velocity > 0.6 && dy > 40);
 }
