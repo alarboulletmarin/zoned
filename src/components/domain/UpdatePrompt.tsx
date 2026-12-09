@@ -4,7 +4,6 @@ import { Link, useLocation } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
 import { X } from "@/components/icons";
-import { getLatestVersionString } from "@/data/changelog";
 import { dismissUpdate, installUpdate, markUpdateReady, needsDocumentNavigation, usePendingUpdate } from "@/lib/pendingUpdate";
 import { applyWaitingUpdate, watchForegroundUpdates } from "@/lib/swUpdate";
 
@@ -49,7 +48,8 @@ export function UpdatePrompt() {
 
   useEffect(() => {
     if (!needRefresh) return;
-    markUpdateReady(() => {
+    // Loaded here, not imported: the changelog data would otherwise ship on the startup path.
+    void import("@/data/changelog").then(({ getLatestVersionString }) => markUpdateReady(() => {
       applyWaitingUpdate(
         registration.current?.waiting,
         () => {
@@ -62,7 +62,7 @@ export function UpdatePrompt() {
           navigator.serviceWorker?.addEventListener("controllerchange", listener, { once: true });
         },
       );
-    }, getLatestVersionString());
+    }, getLatestVersionString()));
   }, [needRefresh, updateServiceWorker]);
 
   // What's new carries its own card while it is being read (/changelog, /en/changelog...).
