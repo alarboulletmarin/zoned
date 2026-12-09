@@ -130,9 +130,11 @@
 
 .zn-wk-metric__fill {
   block-size: 100%;
-  border-radius: var(--r-pill);
   background: var(--ink-1);
-  transition: inline-size var(--dur-base) var(--ease-out);
+  /* Full width, clipped to --p (0..1): clip-path animates, inline-size would
+     re-lay out. The pill ends come from the clip's own rounding. */
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0 round var(--r-pill));
+  transition: clip-path var(--dur-base) var(--ease-out);
 }
 
 /* ── the 80/20 gauge ──────────────────────────────────────────────────── */
@@ -325,9 +327,20 @@
   gap: var(--sp-1);
   inline-size: 100%;
   max-inline-size: 40px;
-  overflow: hidden;
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  transition: block-size var(--dur-base) var(--ease-out);
+  /* Full height of the slot, clipped from the top down to --h (a % of the
+     slot): clip-path animates, block-size would re-lay out. */
+  block-size: 100%;
+  clip-path: inset(calc(100% - var(--h, 0%)) 0 0 0 round var(--r-md) var(--r-md) 0 0);
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+
+/* Takes the slot height above the column, so the segments keep the room (and
+   the shrink) they had when the column itself was only --h tall. */
+.zn-wk-rhythm__col::after {
+  content: "";
+  flex: none;
+  block-size: calc(100% - var(--h, 0%));
+  margin-block-end: calc(var(--sp-1) * -1);
 }
 
 .zn-wk-rhythm__seg {

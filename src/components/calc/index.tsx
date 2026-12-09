@@ -9,7 +9,7 @@
  * Une seule implémentation de chaque, la peinture est dans `calc.css`.
  */
 import { LANGUAGES, parseLanguage } from "@/i18n/languages";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight } from "@/components/icons";
@@ -394,7 +394,7 @@ export function SplitBars({
             key={i}
             className="zn-splits__bar"
             data-half={i < paces.length / 2 ? "first" : "second"}
-            style={{ height: `${height(s)}%` }}
+            style={{ "--h": `${height(s)}%` } as CSSProperties}
           />
         ))}
       </div>

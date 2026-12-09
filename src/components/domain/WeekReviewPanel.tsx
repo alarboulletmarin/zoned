@@ -192,7 +192,7 @@ export function WeekReviewPanel({ review, variant = "bare", kicker }: WeekReview
             <span
               className="zn-wreview__seg"
               data-kind="extra"
-              style={{ "--w": pct(extra) } as CSSProperties}
+              style={{ "--s": pct(review.doneMinutes), "--w": pct(extra) } as CSSProperties}
             />
           </div>
 

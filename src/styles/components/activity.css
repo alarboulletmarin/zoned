@@ -367,9 +367,17 @@
   overflow: hidden;
 }
 
+/* Both segments span the whole track and are clipped to their slice: the
+   done one from 0 to --w, the extra one from --s to --s + --w. clip-path
+   animates, inline-size would re-lay out. */
 .zn-wreview__seg {
-  inline-size: var(--w, 0%);
-  flex: none;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--w, 0%)) 0 0);
+}
+
+.zn-wreview__seg[data-kind="extra"] {
+  clip-path: inset(0 calc(100% - var(--s, 0%) - var(--w, 0%)) 0 var(--s, 0%));
 }
 
 /* Geste : une activité qu'on vient d'ajouter allonge le segment, le nombre de
@@ -377,11 +385,11 @@
    Activités le pose le temps d'un ajout) : quand les données arrivent au
    chargement, la barre se pose net. */
 [data-just-added] .zn-wreview__seg {
-  transition: inline-size var(--dur-base) var(--ease-out);
+  transition: clip-path var(--dur-base) var(--ease-out);
 }
 
 [data-just-added] .zn-wreview__tick {
-  transition: inset-inline-start var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 /* Fait : le plein. La seule teinte ajoutee de ce systeme est celle de la
@@ -417,9 +425,22 @@
      plus une graduation mais un drapeau. */
   inset-block-start: 0;
   block-size: calc(var(--sp-8) + 8px);
-  inset-inline-start: var(--x, 0%);
+  /* As wide as the track and moved by transform (a % of its own width is the
+     track's). The line is its end edge, so it only ever overflows to the
+     start side, never adds to the scroll width. */
+  inset-inline-start: 0;
+  inline-size: 100%;
+  pointer-events: none;
+  transform: translateX(calc(var(--x, 0%) - 100%));
+}
+
+.zn-wreview__tick::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
   inline-size: var(--bw-heavy);
-  margin-inline-start: calc(var(--bw-heavy) / -2);
+  margin-inline-end: calc(var(--bw-heavy) / -2);
   background: var(--line-strong);
 }
 
