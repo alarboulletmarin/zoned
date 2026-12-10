@@ -1,4 +1,15 @@
 {
+  "1.5.4": {
+    "$src": "33c0d756",
+    "changes.changed.0.category": "PWA",
+    "changes.changed.0.text": "Die Update-Meldung passt in eine Zeile: Neu laden installiert die neue Version, Neuigkeiten öffnet ihre Änderungen und Später schließt sie bis zum nächsten Start. Neuigkeiten nennt die wartende Version und ihre Änderungen, mit einer Karte Neu laden oben. Die Einstellungen haben eine Zeile Neuigkeiten mit der laufenden Version oder der, die zur Installation bereitsteht.",
+    "changes.changed.1.category": "Benutzererlebnis",
+    "changes.changed.1.text": "Auf dem Smartphone folgen Bottom Sheets dem Finger besser, wenn man sie zum Schließen zieht: eine kurze tote Zone, bevor sich das Panel bewegt, eine Bewegung nach oben lässt den Inhalt scrollen, das Sheet schließt sich ab einem Viertel seiner Höhe oder mit einem schnellen Wischen, und Öffnen, Schließen und das Zurückschnappen folgen einer weicheren Kurve.",
+    "changes.changed.2.category": "Benutzererlebnis",
+    "changes.changed.2.text": "Ein Bottom Sheet zu ziehen kämpft nicht mehr mit dem Browser: Nur der obere Rand und der Titelbereich ziehen es, das Panel scrollt und federt nicht mehr unter dem Finger, und Ziehen oben in einem Sheet lädt die Seite nicht mehr neu. Das Teilen-Sheet schließt sich ebenfalls durch Ziehen und gleitet weg, statt zu verschwinden.",
+    "changes.changed.3.category": "Design",
+    "changes.changed.3.text": "Menüs, Suche und Tooltips reagieren direkter: Die Suchpalette öffnet sich sofort, der markierte Eintrag wechselt ohne Überblendung, der Tooltip eines Diagramms wartet einen Moment, bevor er sich öffnet, danach öffnen sich seine Nachbarn sofort, und Fortschrittsbalken und Diagramme wachsen gleichmäßiger."
+  },
   "1.5.3": {
     "$src": "e16a3ffd",
     "changes.added.0.category": "Internationalisierung",

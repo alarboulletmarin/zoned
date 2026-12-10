@@ -3,6 +3,38 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.5.4",
+    date: "2026-12-10",
+    changes: {
+      changed: [
+        {
+          text: "Le message de mise à jour tient sur une ligne : Recharger installe la nouvelle version, Nouveautés ouvre ses changements et Plus tard le ferme jusqu'au prochain lancement. Nouveautés nomme la version en attente et ses changements, avec une carte Recharger en tête. Les réglages ont une ligne Nouveautés avec la version en cours, ou celle prête à installer.",
+          textEn: "The update message fits on one line: Reload installs the new version, What's new opens its changes and Later closes it until the next launch. What's new names the waiting version and its changes, with a Reload card on top. Settings have a What's new row with the running version, or the one ready to install.",
+          category: "PWA",
+          categoryEn: "PWA",
+        },
+        {
+          text: "Sur téléphone, les fenêtres du bas suivent mieux le doigt quand on les tire pour fermer : une courte zone morte avant que le panneau bouge, un geste vers le haut laisse le contenu défiler, la fermeture se fait au quart de la hauteur ou d'un geste vif, et l'ouverture, la fermeture et le retour en place suivent une courbe plus douce.",
+          textEn: "On a phone, bottom sheets follow the finger better when dragged to close: a short dead zone before the panel moves, a pull upward leaves the content scrolling, the sheet closes past a quarter of its height or with a quick flick, and opening, closing and the return to place follow a softer curve.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Tirer une fenêtre du bas ne lutte plus avec le navigateur : seuls le bord haut et la zone du titre la tirent, le panneau ne défile plus et ne rebondit plus sous le doigt, et tirer en haut d'une fenêtre ne recharge plus la page. La fenêtre de partage se ferme aussi en la tirant et glisse au lieu de disparaître.",
+          textEn: "Dragging a bottom sheet no longer fights the browser: only its top edge and title area pull it, the panel no longer scrolls or bounces under the finger, and pulling at the top of a sheet no longer reloads the page. The share sheet closes by drag too, and slides away instead of vanishing.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Menus, recherche et infobulles répondent plus directement : la palette de recherche s'ouvre aussitôt, l'entrée surlignée change sans fondu, l'infobulle d'un graphique attend un instant avant de s'ouvrir puis ses voisines s'ouvrent tout de suite, et les barres de progression et les graphiques grandissent plus doucement.",
+          textEn: "Menus, search and tooltips respond more directly: the search palette opens at once, the highlighted entry changes without a fade, a chart tooltip waits a moment before opening and its neighbours then open instantly, and progress bars and charts grow more smoothly.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.3",
     date: "2026-12-08",
     changes: {
