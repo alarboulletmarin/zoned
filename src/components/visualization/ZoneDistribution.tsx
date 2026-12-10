@@ -53,7 +53,7 @@ export function ZoneDistribution({ workout, className }: ZoneDistributionProps) 
                 className="zn-viz-bar__fill"
                 style={
                   {
-                    "--pct": `${item.percent}%`,
+                    "--pct": item.percent / 100,
                     "--fill":
                       item.zone != null ? zoneColors[item.zone] : "var(--text-faint)",
                   } as CSSProperties

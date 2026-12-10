@@ -8,7 +8,7 @@
   "catalogue": "{{terms}} terms · {{categories}} categories",
   "lede": "The training vocabulary, defined once and linked from every session that uses it.",
   "noneOfTotal": "None of the {{total}} terms match",
-  "searchPlaceholder": "Search terms...",
+  "searchPlaceholder": "Search terms…",
   "categoryPlaceholder": "Category",
   "allCategories": "All categories",
   "resultCount_one": "{{count}} term",

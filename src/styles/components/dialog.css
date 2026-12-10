@@ -96,10 +96,10 @@
 .zn-dialog[data-state="closed"] {
   visibility: hidden;
   pointer-events: none;
-  animation: zn-dialog-out var(--dur-fast) var(--ease-in-out);
+  animation: zn-dialog-out var(--dur-fast) var(--ease-out);
 }
 .zn-dialog[data-state="closed"]::backdrop {
-  animation: zn-dialog-scene-out var(--dur-fast) var(--ease-in-out);
+  animation: zn-dialog-scene-out var(--dur-fast) var(--ease-out);
 }
 
 /* ── header / footer ──────────────────────────────────────────────────── */

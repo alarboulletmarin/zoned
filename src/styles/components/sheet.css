@@ -222,7 +222,7 @@
 .zn-sheet[data-state="closed"][data-side] {
   visibility: hidden;
   pointer-events: none;
-  animation: zn-sheet-out-right var(--dur-fast) var(--ease-in-out);
+  animation: zn-sheet-out-right var(--dur-fast) var(--ease-out);
 }
 /* Le bas a sa courbe et sa durée : un panneau lâché à mi-course doit
    finir sa route, pas disparaître. Le fond suit au même rythme. */
@@ -234,7 +234,7 @@
 /* Tenu à zéro après sa sortie, quoi qu'il reste au panneau. */
 .zn-sheet[data-state="closed"]::backdrop {
   opacity: 0;
-  animation: zn-scene-out var(--dur-fast) var(--ease-in-out);
+  animation: zn-scene-out var(--dur-fast) var(--ease-out);
 }
 .zn-sheet[data-state="closed"][data-side="bottom"]::backdrop {
   animation-duration: var(--dur-sheet-close);

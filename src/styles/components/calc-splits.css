@@ -23,13 +23,16 @@
   flex: 1 1 0;
   min-inline-size: 0;
   background: var(--zone-3);
-  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  /* Full height, clipped from the top down to --h: clip-path animates, height
+     would re-lay out. */
+  block-size: 100%;
+  clip-path: inset(calc(100% - var(--h, 0%)) 0 0 0 round var(--r-sm) var(--r-sm) 0 0);
 }
 
 .zn-splits__bar[data-half="second"] { background: var(--zone-5); }
 
 .zn-splits__bars[data-animate] .zn-splits__bar {
-  transition: height var(--dur-base) var(--ease-out);
+  transition: clip-path var(--dur-base) var(--ease-out);
 }
 
 .zn-splits__axis {

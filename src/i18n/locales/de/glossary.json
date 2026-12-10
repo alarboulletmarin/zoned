@@ -8,7 +8,7 @@
   "catalogue": "{{terms}} Begriffe, {{categories}} Kategorien",
   "lede": "Das Trainingsvokabular, einmal erklärt und aus jeder Einheit verlinkt, die es verwendet.",
   "noneOfTotal": "Keiner der {{total}} Begriffe passt",
-  "searchPlaceholder": "Begriffe suchen ...",
+  "searchPlaceholder": "Begriffe suchen …",
   "categoryPlaceholder": "Kategorie",
   "allCategories": "Alle Kategorien",
   "resultCount_one": "{{count}} Begriff",

@@ -597,11 +597,11 @@
 }
 .zn-share-dialog[data-state="closed"]::backdrop {
   opacity: 0;
-  animation: zn-scene-out var(--dur-sheet-close) var(--ease-in-out);
+  animation: zn-scene-out var(--dur-sheet-close) var(--ease-out);
 }
 @media (min-width: 640px) {
   .zn-share-dialog[data-state="closed"][open] {
-    animation: zn-scene-out var(--dur-fast) var(--ease-in-out);
+    animation: zn-scene-out var(--dur-fast) var(--ease-out);
   }
   .zn-share-dialog[data-state="closed"]::backdrop {
     animation-duration: var(--dur-fast);

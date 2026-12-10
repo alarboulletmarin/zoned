@@ -647,7 +647,7 @@
     }
   },
   "search": {
-    "placeholder": "Rechercher séances, outils, guides, pages...",
+    "placeholder": "Rechercher séances, outils, guides, pages…",
     "shortcut": "Cmd+K",
     "noResults": "Aucun résultat trouvé",
     "viewAll": "Voir tout dans la bibliothèque",
@@ -784,7 +784,7 @@
     "workoutsTitle": "séances",
     "workoutsSubtitle": "Export Garmin FIT en 1 clic",
     "calculatorsTitle": "10 calculateurs",
-    "calculatorsSubtitle": "VMA, zones, splits, équivalences...",
+    "calculatorsSubtitle": "VMA, zones, splits, équivalences…",
     "simulatorTitle": "Simulateur de course",
     "simulatorSubtitle": "Splits, nutrition, échauffement, jour-J"
   },

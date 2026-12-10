@@ -647,7 +647,7 @@
     }
   },
   "search": {
-    "placeholder": "Einheiten, Tools, Leitfäden, Seiten suchen...",
+    "placeholder": "Einheiten, Tools, Leitfäden, Seiten suchen…",
     "shortcut": "Cmd+K",
     "noResults": "Keine Ergebnisse",
     "viewAll": "Alle in der Bibliothek ansehen",
@@ -784,7 +784,7 @@
     "workoutsTitle": "Einheiten",
     "workoutsSubtitle": "Garmin-FIT-Export mit einem Klick",
     "calculatorsTitle": "10 Rechner",
-    "calculatorsSubtitle": "vVO2max, Zonen, Splits, Vergleiche...",
+    "calculatorsSubtitle": "vVO2max, Zonen, Splits, Vergleiche…",
     "simulatorTitle": "Rennsimulator",
     "simulatorSubtitle": "Splits, Ernährung, Aufwärmen, Renntag"
   },
@@ -878,7 +878,7 @@
     "chooseTrainingDays": "Wähle deine Trainingstage",
     "selectDays": "Wähle {{count}} Tage für deine Einheiten pro Woche.",
     "longRunDay": "Tag des langen Laufs",
-    "select": "Auswählen...",
+    "select": "Auswählen…",
     "cancel": "Abbrechen",
     "export": "Exportieren"
   },

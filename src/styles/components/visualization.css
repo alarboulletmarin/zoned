@@ -422,9 +422,10 @@
 .zn-viz-bar__fill {
   display: block;
   block-size: 100%;
-  inline-size: var(--pct, 0%);
   background: var(--fill, var(--zone-1));
-  transition: inline-size var(--dur-slow) var(--ease-out);
+  transform: scaleX(var(--pct, 0));
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
 /* La version carte : la même répartition en un seul filet de 4px, sans

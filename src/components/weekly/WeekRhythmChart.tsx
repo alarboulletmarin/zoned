@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { weekRhythm } from "@/lib/weekRhythm";
@@ -38,7 +39,7 @@ export function WeekRhythmChart({ slots, className, compact }: WeekRhythmChartPr
                 {total > 0 ? (
                   <div
                     className="zn-wk-rhythm__col"
-                    style={{ height: `${heightPct}%` }}
+                    style={{ "--h": `${heightPct}%` } as CSSProperties}
                     title={`${t(`weekly.days.${day}`)} · ${total} min`}
                   >
                     {sessions.map((session, idx) => (
@@ -46,7 +47,7 @@ export function WeekRhythmChart({ slots, className, compact }: WeekRhythmChartPr
                         key={idx}
                         className="zn-wk-rhythm__seg"
                         style={{
-                          height: `${(session.duration / total) * 100}%`,
+                          height: `calc(var(--h) * ${session.duration / total})`,
                           // A session with no aerobic zone, strength, is
                           // unmeasured work, and this system draws anything
                           // unmeasured as a 45° hatch, never as a fake zone.
