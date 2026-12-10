@@ -26,6 +26,11 @@
   border: var(--border-rule);
   box-shadow: var(--shadow-block);
 
+  /* The sheet scrolls; its end must not hand the gesture on to the page:
+     chained to the document, a pull down at the top of the sheet started the
+     phone's pull-to-refresh or scrolled the page under the scene. */
+  overscroll-behavior: contain;
+
   /* A Radix select or menu opened inside parks `pointer-events: none` on the
      body; the panel opts back in so the sheet around it stays alive. */
   pointer-events: auto;
@@ -88,15 +93,40 @@
   /* Le retour du glisser-pour-fermer quand le geste n'aboutit pas. Le hook
      coupe cette transition tant que le doigt est posé, puis la rend : le
      panneau suit le toucher, et ne s'anime qu'en revenant à sa place. */
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-sheet-close) var(--ease-sheet);
 }
 
-/* La prise du geste, sur le bord bas seulement. `touch-action: none` la rend au
-   composant : sans elle, le panneau défile sous le doigt qui voulait le tirer.
-   La poignée est un ::before, qu'aucun événement ne peut viser, c'est la bande
-   de tête, dans useSheetDrag.ts, qui la couvre. */
-.zn-sheet[data-side="bottom"] > [data-slot="sheet-header"] {
+/* La prise du geste, sur le bord bas seulement : la poignée, l'en-tête, et
+   ce qui se déclare `data-sheet-handle` (la tête des feuilles sans en-tête).
+   `touch-action: none` la rend au composant : sans elle, le navigateur fait
+   défiler ou rebondir le panneau sous le doigt qui voulait le tirer, et sur
+   un téléphone les deux mouvements se battaient. Le reste du panneau défile,
+   il n'est jamais une prise (useSheetDrag.ts). */
+.zn-sheet[data-side="bottom"] > [data-slot="sheet-header"],
+.zn-sheet[data-side="bottom"] [data-sheet-handle] {
   touch-action: none;
+}
+
+/* La poignée couvre toute la marge du haut, bord à bord : c'est là que le
+   pouce la cherche. La barre dessinée reste où était l'ancien ::before, au
+   pied de cette bande ; une feuille à marge plus fine en rogne le haut, que
+   personne ne voit. */
+.zn-sheet__grip {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  block-size: calc(var(--pad-card) + 4px);
+  margin-block-start: calc(var(--pad-card) * -1);
+  margin-inline: calc(var(--pad-card) * -1);
+  cursor: grab;
+}
+.zn-sheet__grip::before {
+  content: "";
+  inline-size: 44px;
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: var(--line-divider);
 }
 .zn-sheet[data-side="top"] {
   top: 0;
@@ -124,7 +154,6 @@
 
 /* The grab handle a vertical sheet is dragged by, decoration, so it is a
    pseudo-element and never reaches the accessibility tree. */
-.zn-sheet[data-side="bottom"]::before,
 .zn-sheet[data-side="top"]::before {
   content: "";
   flex: none;
@@ -164,7 +193,7 @@
 }
 
 .zn-sheet[data-side="bottom"][open] {
-  animation: zn-sheet-in-bottom var(--dur-base) var(--ease-out);
+  animation: zn-sheet-in-bottom var(--dur-sheet-open) var(--ease-sheet);
 }
 .zn-sheet[data-side="top"][open] {
   animation: zn-sheet-in-top var(--dur-base) var(--ease-out);
@@ -193,9 +222,11 @@
 .zn-sheet[data-state="closed"][data-side] {
   visibility: hidden;
   pointer-events: none;
-  animation: zn-sheet-out-right var(--dur-fast) var(--ease-in-out);
+  animation: zn-sheet-out-right var(--dur-fast) var(--ease-out);
 }
-.zn-sheet[data-state="closed"][data-side="bottom"] { animation-name: zn-sheet-out-bottom; }
+/* Le bas a sa courbe et sa durée : un panneau lâché à mi-course doit
+   finir sa route, pas disparaître. Le fond suit au même rythme. */
+.zn-sheet[data-state="closed"][data-side="bottom"] { animation: zn-sheet-out-bottom var(--dur-sheet-close) var(--ease-sheet); }
 .zn-sheet[data-state="closed"][data-side="top"] { animation-name: zn-sheet-out-top; }
 .zn-sheet[data-state="closed"][data-side="left"] { animation-name: zn-sheet-out-left; }
 
@@ -203,7 +234,10 @@
 /* Tenu à zéro après sa sortie, quoi qu'il reste au panneau. */
 .zn-sheet[data-state="closed"]::backdrop {
   opacity: 0;
-  animation: zn-scene-out var(--dur-fast) var(--ease-in-out);
+  animation: zn-scene-out var(--dur-fast) var(--ease-out);
+}
+.zn-sheet[data-state="closed"][data-side="bottom"]::backdrop {
+  animation-duration: var(--dur-sheet-close);
 }
 
 /* ── header / footer ──────────────────────────────────────────────────── */

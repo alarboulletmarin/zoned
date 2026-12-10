@@ -254,7 +254,10 @@
   display: block;
   block-size: 100%;
   background: var(--ink-1);
-  transition: inline-size var(--dur-base) var(--ease-out);
+  /* Square fill: scaleX from the start edge, the track rounds it. */
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 /* One filter: its mono label, then its values. */

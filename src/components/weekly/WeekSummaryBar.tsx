@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle } from "@/components/icons";
 import { PolarizationGauge, WeekRhythmChart } from "@/components/weekly";
@@ -94,7 +95,7 @@ function Metric({
         <div className="zn-wk-metric__track">
           <div
             className="zn-wk-metric__fill"
-            style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }}
+            style={{ "--p": Math.min(1, Math.max(0, progress)) } as CSSProperties}
           />
         </div>
       )}

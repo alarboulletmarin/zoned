@@ -224,7 +224,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
   return (
     <Sheet open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <SheetContent side={side} className="zn-addto">
-        <div className="zn-addto__head">
+        <div className="zn-addto__head" data-sheet-handle>
           <SheetTitle className="zn-addto__title">{t("session:addTo.title")}</SheetTitle>
           <SheetDescription className="zn-addto__sub">
             {t("session:addTo.subtitle", { name, duration: formatDurationMinutes(durationMin) })}

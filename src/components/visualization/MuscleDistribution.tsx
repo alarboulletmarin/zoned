@@ -145,7 +145,7 @@ export function MuscleDistribution({ workout, className }: MuscleDistributionPro
                 className="zn-viz-bar__fill"
                 style={
                   {
-                    "--pct": `${item.percent}%`,
+                    "--pct": item.percent / 100,
                     "--fill": MUSCLE_COLORS[item.muscle],
                   } as CSSProperties
                 }

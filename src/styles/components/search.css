@@ -74,7 +74,6 @@
 .zn-cmdk[open] {
   display: flex;
   flex-direction: column;
-  animation: zn-cmdk-in var(--dur-base) var(--ease-out);
 }
 
 /* Below the sm step the palette is nearly the whole screen, so it sits higher
@@ -88,18 +87,6 @@
 /* The scene, flat ink, the system forbids blur. */
 .zn-cmdk::backdrop {
   background: var(--scrim);
-  animation: zn-cmdk-scene-in var(--dur-base) var(--ease-out);
-}
-
-/* The dialog's arrival, minus its centring: an 8px rise and a fade, nothing
-   scales. There is no exit, the node is unmounted the moment it closes. */
-@keyframes zn-cmdk-in {
-  from { opacity: 0; transform: translateY(var(--sp-4)); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes zn-cmdk-scene-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
 }
 
 /* ── the field ────────────────────────────────────────────────────────── */
@@ -271,7 +258,6 @@
   border-radius: var(--r-lg);
 
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-out);
 }
 
 .zn-cmdk__item:hover {

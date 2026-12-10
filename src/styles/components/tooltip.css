@@ -24,9 +24,25 @@
   --zn-tooltip-x: 0px;
   --zn-tooltip-y: 0px;
 
-  /* Radix opens a tooltip as "delayed-open" or "instant-open", never "open",
-     so the entrance is the default state and only the exit is selected for. */
-  animation: zn-tooltip-in var(--dur-fast) var(--ease-out);
+  /* Radix opens a tooltip as "delayed-open" or "instant-open", never "open".
+     The entrance is a transition from @starting-style below; the exit stays a
+     keyframe, Radix Presence waits for an animation only. */
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@starting-style {
+  .zn-tooltip:not([data-state="closed"]) {
+    opacity: 0;
+    transform: translate(var(--zn-tooltip-x), var(--zn-tooltip-y));
+  }
+}
+
+/* A sibling opening right after another one (skip delay) appears at once. */
+.zn-tooltip[data-state="instant-open"] {
+  animation: none;
+  transition: none;
 }
 
 .zn-tooltip[data-side="bottom"] { --zn-tooltip-y: calc(var(--sp-4) * -1); }
@@ -51,17 +67,6 @@
   background: var(--surface-inverse);
   border-radius: var(--r-xs);
   transform: translateY(calc(-50% - var(--sp-1))) rotate(45deg);
-}
-
-@keyframes zn-tooltip-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--zn-tooltip-x), var(--zn-tooltip-y));
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
 }
 
 @keyframes zn-tooltip-out {

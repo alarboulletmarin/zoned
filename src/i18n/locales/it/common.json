@@ -648,7 +648,7 @@
     }
   },
   "search": {
-    "placeholder": "Cerca sedute, strumenti, guide, pagine...",
+    "placeholder": "Cerca sedute, strumenti, guide, pagine…",
     "shortcut": "Cmd+K",
     "noResults": "Nessun risultato trovato",
     "viewAll": "Vedi tutto nella Libreria",
@@ -785,7 +785,7 @@
     "workoutsTitle": "sedute",
     "workoutsSubtitle": "Esportazione Garmin FIT in un clic",
     "calculatorsTitle": "10 calcolatori",
-    "calculatorsSubtitle": "VAM, zone, passaggi, equivalenze...",
+    "calculatorsSubtitle": "VAM, zone, passaggi, equivalenze…",
     "simulatorTitle": "Simulatore gara",
     "simulatorSubtitle": "Passaggi, nutrizione, riscaldamento, giorno gara"
   },
@@ -879,7 +879,7 @@
     "chooseTrainingDays": "Scegli i tuoi giorni di allenamento",
     "selectDays": "Seleziona {{count}} giorni per le tue sedute settimanali.",
     "longRunDay": "Giorno del lungo",
-    "select": "Seleziona...",
+    "select": "Seleziona…",
     "cancel": "Annulla",
     "export": "Esporta"
   },
@@ -1077,11 +1077,11 @@
     "installDesc": "Zoned sulla tua schermata Home, disponibile anche offline.",
     "install": "Installa",
     "dismiss": "Più tardi",
-    "updateTitle": "Aggiornamento disponibile",
-    "updateAvailable": "Una nuova versione è pronta. Il tuo lavoro in corso è conservato.",
-    "update": "Aggiorna",
+    "updateTitle": "Nuova versione pronta",
+    "update": "Ricarica",
     "offline": "Sei offline. I tuoi dati restano accessibili.",
-    "backOnline": "Di nuovo online."
+    "backOnline": "Di nuovo online.",
+    "updateReady": "Zoned {{version}} è pronta"
   },
   "domain": {
     "fitTransfer": {
@@ -1133,7 +1133,6 @@
     "about": "Info",
     "tableItem": "Voce",
     "tableValue": "Valore",
-    "rowVersion": "Versione",
     "rowLicence": "Licenza del codice",
     "rowWorkouts": "Sedute in catalogo",
     "rowOffline": "Offline",
@@ -1160,7 +1159,9 @@
     "practices": "Le discipline per cui ti alleni",
     "practicesHint": "Tutto è mostrato per impostazione predefinita. Deseleziona ciò che non pratichi: libreria e piani si alleggeriscono.",
     "modules": "Cosa mostra l'app",
-    "modulesHint": "Nascondere rimuove dalla navigazione senza eliminare nulla: link e pagine restano funzionanti."
+    "modulesHint": "Nascondere rimuove dalla navigazione senza eliminare nulla: link e pagine restano funzionanti.",
+    "versionCurrent": "Versione {{version}}",
+    "versionReady": "{{version}} pronta"
   },
   "mobileMenu": {
     "goTo": "Vai a",

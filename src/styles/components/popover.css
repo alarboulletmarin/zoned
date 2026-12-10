@@ -36,28 +36,28 @@
 .zn-popover[data-side="right"] { --zn-popover-x: calc(var(--sp-4) * -1); }
 .zn-popover[data-side="left"] { --zn-popover-x: var(--sp-4); }
 
-.zn-popover[data-state="open"] {
-  animation: zn-popover-in var(--dur-base) var(--ease-out);
+/* The entrance is a transition from @starting-style, so it can be retargeted;
+   the exit stays a keyframe, Radix Presence waits for an animation only. */
+.zn-popover {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+@starting-style {
+  .zn-popover[data-state="open"] {
+    opacity: 0;
+    transform: translate(var(--zn-popover-x), var(--zn-popover-y));
+  }
 }
 
 /* Radix keeps the node mounted until the animation ends, so the closing frame
    has to hold, hence forwards. */
 .zn-popover[data-state="closed"] {
-  animation: zn-popover-out var(--dur-base) var(--ease-out) forwards;
+  animation: zn-popover-out var(--dur-fast) var(--ease-out) forwards;
 }
 
 /* A slide and a fade, nothing else: the panel does not scale. */
-@keyframes zn-popover-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--zn-popover-x), var(--zn-popover-y));
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-}
-
 @keyframes zn-popover-out {
   from {
     opacity: 1;

@@ -109,7 +109,7 @@ export function CompletionForm({
   return (
     <div className="zn-pcomplete" data-compact={compact || undefined}>
       {/* Title + description */}
-      <div className="zn-pcomplete__head">
+      <div className="zn-pcomplete__head" data-sheet-handle>
         <p className="zn-pcomplete__title">
           {t("sessionCompletion.sheetTitle")}
         </p>

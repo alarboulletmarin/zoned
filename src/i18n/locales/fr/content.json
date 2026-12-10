@@ -95,10 +95,9 @@
   "changelog": {
     "title": "Nouveautés",
     "subtitle": "Historique des mises à jour et nouvelles fonctionnalités",
-    "added": "Ajouté",
-    "changed": "Modifié",
+    "added": "Nouveau",
+    "changed": "Amélioré",
     "fixed": "Corrigé",
-    "performance": "Performance",
     "version": "Version {{version}}",
     "released": "Publié le {{date}}"
   },
@@ -151,7 +150,11 @@
   },
   "changelogPage": {
     "releases": "{{n}} versions publiées",
-    "showOlder": "Voir les {{n}} versions précédentes"
+    "showOlder": "Voir les {{n}} versions précédentes",
+    "readyToInstall": "Prête à installer",
+    "installedOn": "{{date}}, installée",
+    "readyTitle": "Zoned {{version}} est prête.",
+    "readyText": "Recharge pour l'installer. Tes données ne bougent pas."
   },
   "agentsPage": {
     "seoTitle": "Un plan d'entraînement avec ChatGPT, Claude ou Gemini",

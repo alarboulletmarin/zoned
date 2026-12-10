@@ -647,7 +647,7 @@
     }
   },
   "search": {
-    "placeholder": "Rechercher séances, outils, guides, pages...",
+    "placeholder": "Rechercher séances, outils, guides, pages…",
     "shortcut": "Cmd+K",
     "noResults": "Aucun résultat trouvé",
     "viewAll": "Voir tout dans la bibliothèque",
@@ -784,7 +784,7 @@
     "workoutsTitle": "séances",
     "workoutsSubtitle": "Export Garmin FIT en 1 clic",
     "calculatorsTitle": "10 calculateurs",
-    "calculatorsSubtitle": "VMA, zones, splits, équivalences...",
+    "calculatorsSubtitle": "VMA, zones, splits, équivalences…",
     "simulatorTitle": "Simulateur de course",
     "simulatorSubtitle": "Splits, nutrition, échauffement, jour-J"
   },
@@ -1076,11 +1076,11 @@
     "installDesc": "Zoned sur ton écran d'accueil, et disponible hors ligne.",
     "install": "Installer",
     "dismiss": "Plus tard",
-    "updateTitle": "Mise à jour disponible",
-    "updateAvailable": "Une nouvelle version est prête. Ton travail en cours est conservé.",
-    "update": "Mettre à jour",
+    "updateTitle": "Nouvelle version prête",
+    "update": "Recharger",
     "offline": "Tu es hors ligne. Tes données restent accessibles.",
-    "backOnline": "Connexion rétablie."
+    "backOnline": "Connexion rétablie.",
+    "updateReady": "Zoned {{version}} est prête"
   },
   "domain": {
     "fitTransfer": {
@@ -1132,7 +1132,6 @@
     "about": "À propos",
     "tableItem": "Élément",
     "tableValue": "Valeur",
-    "rowVersion": "Version",
     "rowLicence": "Licence du code",
     "rowWorkouts": "Séances au catalogue",
     "rowOffline": "Hors connexion",
@@ -1159,7 +1158,9 @@
     "practices": "Les pratiques que tu suis",
     "practicesHint": "Tout est affiché par défaut. Décoche ce que tu ne fais pas : la bibliothèque et les plans s'allègent d'autant.",
     "modules": "Ce que l'app affiche",
-    "modulesHint": "Masquer retire de la navigation, sans rien supprimer : les liens et les pages restent valides."
+    "modulesHint": "Masquer retire de la navigation, sans rien supprimer : les liens et les pages restent valides.",
+    "versionCurrent": "Version {{version}}",
+    "versionReady": "{{version}} prête"
   },
   "mobileMenu": {
     "goTo": "Aller à",

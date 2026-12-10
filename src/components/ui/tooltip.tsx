@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useDialogContainer } from "@/components/ui/native-dialog";
 
 function TooltipProvider({
-  delayDuration = 0,
+  delayDuration = 300,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return (
@@ -20,11 +20,9 @@ function TooltipProvider({
 function Tooltip({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
-  return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-    </TooltipProvider>
-  );
+  // No provider of its own: siblings must share the caller's TooltipProvider,
+  // or the skip delay never applies and each one waits its full delay.
+  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 }
 
 function TooltipTrigger({

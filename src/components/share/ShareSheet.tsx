@@ -52,7 +52,9 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "@/components/icons";
-import { NativeDialog } from "@/components/ui/native-dialog";
+import { NativeDialog, usePresence } from "@/components/ui/native-dialog";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useSheetDrag } from "@/hooks/useSheetDrag";
 import { useCopiedFlag } from "@/hooks/useShareLink";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -108,6 +110,14 @@ export function ShareSheet<P extends object>({
   subtitle,
 }: ShareSheetProps<P>) {
   const { t } = useTranslation("common");
+  // Sur un téléphone, c'est une feuille du bas : elle se tire pour se fermer
+  // comme les autres, et repart vers le bas au lieu de disparaître d'un coup.
+  const isPhone = useMediaQuery("(max-width: 639px)");
+  const presence = usePresence(open);
+  const drag = useSheetDrag(
+    open && isPhone,
+    useCallback(() => onOpenChange(false), [onOpenChange]),
+  );
   const [selectedId, setSelectedId] = useState<string>(templates[0].id);
   const [transparent, setTransparent] = useState(false);
   const [linkCopied, flashLinkCopied] = useCopiedFlag();
@@ -354,16 +364,18 @@ export function ShareSheet<P extends object>({
     }
   }
 
-  // Mounted only while open: the carousel holds one live mount of every share
-  // template at its native 1080px width, which has no business existing on a
-  // page nobody opened the sheet on.
-  if (!open) return null;
+  // Mounted only while open (and during its exit): the carousel holds one live
+  // mount of every share template at its native 1080px width, which has no
+  // business existing on a page nobody opened the sheet on.
+  if (!presence.present) return null;
 
   return (
     <NativeDialog
       // Mobile bottom-sheet → desktop centered modal.
       className="zn-share-dialog"
-      data-state="open"
+      data-state={presence.closing ? "closed" : "open"}
+      onAnimationEnd={presence.onAnimationEnd}
+      {...drag}
       aria-labelledby={TITLE_ID}
       aria-describedby={DESCRIPTION_ID}
       onDismiss={() => onOpenChange(false)}
@@ -376,10 +388,10 @@ export function ShareSheet<P extends object>({
       </p>
 
       {/* Drag-handle (mobile only), visual cue this is a sheet. */}
-      <div aria-hidden className="zn-share-dialog__grip" />
+      <div aria-hidden className="zn-share-dialog__grip" data-sheet-handle />
 
       {/* Header */}
-      <header className="zn-share-dialog__header">
+      <header className="zn-share-dialog__header" data-sheet-handle>
         <button
           type="button"
           onClick={() => onOpenChange(false)}

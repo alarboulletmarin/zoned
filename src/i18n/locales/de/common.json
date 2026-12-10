@@ -647,7 +647,7 @@
     }
   },
   "search": {
-    "placeholder": "Einheiten, Tools, Leitfäden, Seiten suchen...",
+    "placeholder": "Einheiten, Tools, Leitfäden, Seiten suchen…",
     "shortcut": "Cmd+K",
     "noResults": "Keine Ergebnisse",
     "viewAll": "Alle in der Bibliothek ansehen",
@@ -784,7 +784,7 @@
     "workoutsTitle": "Einheiten",
     "workoutsSubtitle": "Garmin-FIT-Export mit einem Klick",
     "calculatorsTitle": "10 Rechner",
-    "calculatorsSubtitle": "vVO2max, Zonen, Splits, Vergleiche...",
+    "calculatorsSubtitle": "vVO2max, Zonen, Splits, Vergleiche…",
     "simulatorTitle": "Rennsimulator",
     "simulatorSubtitle": "Splits, Ernährung, Aufwärmen, Renntag"
   },
@@ -878,7 +878,7 @@
     "chooseTrainingDays": "Wähle deine Trainingstage",
     "selectDays": "Wähle {{count}} Tage für deine Einheiten pro Woche.",
     "longRunDay": "Tag des langen Laufs",
-    "select": "Auswählen...",
+    "select": "Auswählen…",
     "cancel": "Abbrechen",
     "export": "Exportieren"
   },
@@ -1076,11 +1076,11 @@
     "installDesc": "Zoned auf deinem Startbildschirm, auch offline.",
     "install": "Installieren",
     "dismiss": "Später",
-    "updateTitle": "Update verfügbar",
-    "updateAvailable": "Eine neue Version ist bereit. Deine laufende Arbeit bleibt erhalten.",
-    "update": "Aktualisieren",
+    "updateTitle": "Neue Version bereit",
+    "update": "Neu laden",
     "offline": "Du bist offline. Deine Daten bleiben verfügbar.",
-    "backOnline": "Wieder online."
+    "backOnline": "Wieder online.",
+    "updateReady": "Zoned {{version}} ist bereit"
   },
   "domain": {
     "fitTransfer": {
@@ -1132,7 +1132,6 @@
     "about": "Über",
     "tableItem": "Angabe",
     "tableValue": "Wert",
-    "rowVersion": "Version",
     "rowLicence": "Lizenz des Codes",
     "rowWorkouts": "Einheiten im Katalog",
     "rowOffline": "Offline",
@@ -1159,7 +1158,9 @@
     "practices": "Deine Disziplinen",
     "practicesHint": "Standardmäßig wird alles gezeigt. Wähle ab, was du nicht machst: Bibliothek und Pläne werden schlanker.",
     "modules": "Was die App zeigt",
-    "modulesHint": "Ausblenden entfernt etwas aus der Navigation, ohne es zu löschen: Links und Seiten funktionieren weiter."
+    "modulesHint": "Ausblenden entfernt etwas aus der Navigation, ohne es zu löschen: Links und Seiten funktionieren weiter.",
+    "versionCurrent": "Version {{version}}",
+    "versionReady": "{{version}} bereit"
   },
   "mobileMenu": {
     "goTo": "Gehe zu",

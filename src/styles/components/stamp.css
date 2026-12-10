@@ -31,7 +31,7 @@
 }
 
 @keyframes zn-stamp-ink {
-  0% { opacity: 1; transform: scale(0); }
+  0% { opacity: 0; transform: scale(0.9); }
   30% { opacity: 1; transform: none; }
   75% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: none; }

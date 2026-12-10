@@ -59,7 +59,7 @@
    réapparaît pas entier le temps que React le démonte. */
 .zn-favorite__glyph[data-just="off"] > .zn-favorite__fill {
   visibility: hidden;
-  animation: zn-fav-empty var(--dur-fast) var(--ease-in-out);
+  animation: zn-fav-empty var(--dur-fast) var(--ease-out);
 }
 
 @keyframes zn-fav-fill {

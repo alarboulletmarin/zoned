@@ -378,12 +378,11 @@ export function DrawSessionPage() {
                 <div className="zn-draw__ratio">
                   <span
                     className="zn-draw__ratiofill"
-                    style={{
-                      inlineSize: `${Math.max(
-                        proportion * 100,
-                        filtered.length > 0 ? 4 : 0,
-                      )}%`,
-                    }}
+                    style={
+                      {
+                        "--p": Math.max(proportion, filtered.length > 0 ? 0.04 : 0),
+                      } as CSSProperties
+                    }
                   />
                 </div>
                 <p className="zn-mono zn-faint" aria-live="polite">

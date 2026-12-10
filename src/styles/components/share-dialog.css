@@ -53,7 +53,19 @@
 .zn-share-dialog[open] {
   display: flex;
   flex-direction: column;
-  animation: zn-share-dialog-in var(--dur-base) var(--ease-out);
+  animation: zn-share-dialog-in var(--dur-sheet-open) var(--ease-sheet);
+}
+
+/* Phone: the same drag-to-close as the sheet primitive (useSheetDrag). The
+   return to place is this transition; the grip and the header are the only
+   places that pull, and they keep the gesture from the browser. */
+@media (max-width: 639px) {
+  .zn-share-dialog {
+    transition: transform var(--dur-sheet-close) var(--ease-sheet);
+  }
+  .zn-share-dialog [data-sheet-handle] {
+    touch-action: none;
+  }
 }
 
 /* The scene, flat ink, the system forbids blur. */
@@ -62,8 +74,9 @@
   animation: zn-share-dialog-scene-in var(--dur-base) var(--ease-out);
 }
 
-/* It arrives from the edge it is hinged on. There is no exit: the node is
-   unmounted the moment it closes, and an animation needs an element. */
+/* It arrives from the edge it is hinged on, and leaves by it: usePresence
+   keeps the node under data-state="closed" for the exit, which starts from
+   wherever a drag left the panel (keyframes in sheet.css). */
 @keyframes zn-share-dialog-in {
   from { transform: translateY(100%); }
   to { transform: none; }
@@ -94,7 +107,7 @@
   }
 
   .zn-share-dialog[open] {
-    animation-name: zn-share-dialog-in-centred;
+    animation: zn-share-dialog-in-centred var(--dur-base) var(--ease-out);
   }
 
   @keyframes zn-share-dialog-in-centred {
@@ -105,12 +118,21 @@
 
 /* The grab handle. Decoration, it is aria-hidden in the markup, and it is
    the same 44x4 bar a sheet draws. */
+/* The element is a full-width strip, so the thumb finds it; the bar is drawn
+   inside, where it always was. */
 .zn-share-dialog__grip {
   flex: none;
-  align-self: center;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  block-size: calc(var(--sp-4) + 4px);
+  margin-block-end: var(--sp-2);
+  cursor: grab;
+}
+.zn-share-dialog__grip::before {
+  content: "";
   inline-size: 44px;
   block-size: 4px;
-  margin-block: var(--sp-4) var(--sp-2);
   border-radius: var(--r-pill);
   background: var(--line-divider);
 }
@@ -561,5 +583,27 @@
 @media (pointer: coarse) {
   .zn-share-dialog__action {
     min-block-size: var(--hit-min);
+  }
+}
+
+/* ── exit ─────────────────────────────────────────────────────────────── */
+
+/* Back down the edge it came from, scene fading with it. Wide screen: a fade.
+   Held visible by the animation itself, as in sheet.css. */
+.zn-share-dialog[data-state="closed"][open] {
+  visibility: hidden;
+  pointer-events: none;
+  animation: zn-sheet-out-bottom var(--dur-sheet-close) var(--ease-sheet);
+}
+.zn-share-dialog[data-state="closed"]::backdrop {
+  opacity: 0;
+  animation: zn-scene-out var(--dur-sheet-close) var(--ease-out);
+}
+@media (min-width: 640px) {
+  .zn-share-dialog[data-state="closed"][open] {
+    animation: zn-scene-out var(--dur-fast) var(--ease-out);
+  }
+  .zn-share-dialog[data-state="closed"]::backdrop {
+    animation-duration: var(--dur-fast);
   }
 }

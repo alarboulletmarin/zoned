@@ -179,6 +179,50 @@
   border-block-start: none;
 }
 
+/* Square bullets in the signal colour, like the pixels of the grid. */
+.zn-log__entry {
+  position: relative;
+  padding-inline-start: var(--sp-9);
+}
+
+.zn-log__entry::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(var(--sp-6) + 0.45em);
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--accent);
+}
+
+/* A version waiting in the service worker, above the list. */
+.zn-log__ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  padding: var(--sp-8);
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+}
+
+.zn-log__ready-title {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-body) / 1.3 var(--font-text);
+}
+
+/* The mark a dismissed update leaves on the What's new row of Settings. */
+.zn-pending-mark {
+  display: inline-block;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline-end: var(--sp-3);
+  vertical-align: middle;
+  background: var(--accent);
+}
+
 /* What a partial language covers, area by area, under its select. */
 .zn-set__coverage {
   display: grid;
@@ -214,4 +258,18 @@
   font: var(--type-mono);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
+}
+
+/* The What's new row of About: the version, or the one waiting, as a link. */
+.zn-set__news {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-body);
+  text-decoration: none;
+}
+
+.zn-set__news:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
