@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-10
+
 ### Changed
 
 - The update message fits on one line: Reload installs the new version, What's new opens the changes and Later closes it until the next launch. What's new names the waiting version and its changes, read from a `release.json` written at build time, with a Reload card on top; releases list New, Improved and Fixed. Settings show a What's new row with the running version, or the one ready to install. (#320)
