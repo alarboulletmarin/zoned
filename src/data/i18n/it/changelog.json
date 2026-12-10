@@ -1,4 +1,15 @@
 {
+ "1.5.4": {
+  "$src": "33c0d756",
+  "changes.changed.0.category": "PWA",
+  "changes.changed.0.text": "Il messaggio di aggiornamento sta su una riga: Ricarica installa la nuova versione, Novità ne apre le modifiche e Più tardi lo chiude fino al prossimo avvio. Novità indica la versione in attesa e le sue modifiche, con una scheda Ricarica in cima. Le impostazioni hanno una riga Novità con la versione in uso, o quella pronta da installare.",
+  "changes.changed.1.category": "UX",
+  "changes.changed.1.text": "Sul telefono, i pannelli dal basso seguono meglio il dito quando li si trascina per chiuderli: una breve zona morta prima che il pannello si muova, un gesto verso l'alto lascia scorrere il contenuto, il pannello si chiude oltre un quarto della sua altezza o con un gesto rapido, e apertura, chiusura e ritorno in posizione seguono una curva più morbida.",
+  "changes.changed.2.category": "UX",
+  "changes.changed.2.text": "Trascinare un pannello dal basso non lotta più con il browser: solo il bordo superiore e la zona del titolo lo trascinano, il pannello non scorre e non rimbalza più sotto il dito, e tirare in cima a un pannello non ricarica più la pagina. Anche il pannello di condivisione si chiude trascinandolo e scivola via invece di sparire.",
+  "changes.changed.3.category": "Design",
+  "changes.changed.3.text": "Menu, ricerca e tooltip rispondono in modo più diretto: la palette di ricerca si apre subito, la voce evidenziata cambia senza dissolvenza, il tooltip di un grafico attende un istante prima di aprirsi e poi i vicini si aprono subito, e barre di avanzamento e grafici crescono in modo più fluido."
+ },
  "1.5.3": {
   "$src": "e16a3ffd",
   "changes.added.0.category": "Internazionalizzazione",
