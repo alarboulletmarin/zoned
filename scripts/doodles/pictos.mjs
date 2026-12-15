@@ -28,6 +28,7 @@ const P = {
   prehab: ["Prévention", `<g transform="rotate(-38 24 24)"><rect x="1" y="13" width="46" height="22" rx="11" fill="${I}"/><rect x="14.500" y="13" width="19" height="22" fill="var(--picto-paper,#F6F5F2)"/><path d="M14.500 13V35M33.500 13V35" stroke="${I}" stroke-width="2"/><path d="M14 15H34M14 33H34" stroke="${I}" stroke-width="4"/></g>` + dot(24, 24)],
   // navigation
   today: ["Aujourd'hui", s("M5 35H43") + s("M14 43H34", 5.5) + s("M24 5V10M8 12L11.500 15.500M40 12L36.500 15.500", 5) + dot(24, 24)],
+  weeks: ["Semaines", s([34, 26, 30, 22, 32, 38, 28].map((y, i) => `M${6 + 6 * i} 42V${y}`).join(""), 4) + dot(24, 8)],
   sessions: ["Séances", s("M22 11H42M7 25H42M7 39H32") + dot(11, 11)],
   plan: ["Plan", `<rect x="6" y="9" width="36" height="33" rx="7" fill="none" stroke="${I}" stroke-width="6"/>` + s("M16 4V11M32 4V11") + s("M15 22H17", 6) + dot(31, 30)],
   calculators: ["Calculateurs", s("M6 36A18 18 0 1 1 42 36") + s("M24 33L33 21", 6) + dot(24, 35)],
