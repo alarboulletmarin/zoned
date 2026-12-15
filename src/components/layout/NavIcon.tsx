@@ -4,6 +4,7 @@ import Weeks from "@/assets/pictos/weeks.svg?react";
 import Sessions from "@/assets/pictos/sessions.svg?react";
 import Calculators from "@/assets/pictos/calculators.svg?react";
 import Learn from "@/assets/pictos/learn.svg?react";
+import RacePace from "@/assets/pictos/race-pace.svg?react";
 import type { ComponentType } from "react";
 import type { IconProps } from "@/components/icons";
 import { pictogram } from "@/components/domain/pictogram";
@@ -15,6 +16,7 @@ const NAV_PICTOS: Record<string, ComponentType<IconProps>> = {
   weeks: pictogram(Weeks),
   sessions: pictogram(Sessions),
   numbers: pictogram(Calculators),
+  raceSim: pictogram(RacePace),
   understand: pictogram(Learn),
 };
 
