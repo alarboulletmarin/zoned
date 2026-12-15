@@ -20,17 +20,9 @@ import Prehab from "@/assets/pictos/prehab.svg?react";
 import type { WorkoutCategory } from "@/types";
 import type { StrengthCategory } from "@/types/strength";
 import { cn } from "@/lib/utils";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType } from "react";
+import { pictogram } from "./pictogram";
 import type { IconProps } from "@/components/icons";
-
-/** Adapt the Point SVGs to the shared icon contract; filled has no variant. */
-function pictogram(Art: ComponentType<SVGProps<SVGSVGElement>>): ComponentType<IconProps> {
-  return function PointIcon({ size = 24, className }: IconProps) {
-    return (
-      <Art width={size} height={size} className={className} aria-hidden="true" focusable="false" />
-    );
-  };
-}
 
 /**
  * Single source of truth for category glyphs. Exported so that call sites

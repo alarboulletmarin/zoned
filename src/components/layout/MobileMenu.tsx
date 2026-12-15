@@ -94,6 +94,7 @@ import { isModuleHidden } from "@/lib/settingsSchema";
 // Directement depuis la donnée, et pas via TopBar qui les réexporte : c'est
 // TopBar qui monte ce composant maintenant, et passer par lui refermerait
 // le cycle d'import.
+import { NavIcon } from "./NavIcon";
 import { MENU_FOOT_LINKS, PRIMARY_NAV, TOOLS_NAV, isNavActive } from "./navigation";
 
 export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
@@ -272,6 +273,7 @@ export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
                         pathname === section.to ? "page" : here ? "true" : undefined
                       }
                     >
+                      <NavIcon id={section.id} size={28} />
                       {t(section.labelKey)}
                     </Link>
                   </li>
@@ -304,6 +306,7 @@ export function MobileMenu({ snapshot = false }: { snapshot?: boolean }) {
                             pathname === section.to ? "page" : here ? "true" : undefined
                           }
                         >
+                          <NavIcon id={section.id} size={24} />
                           {t(section.labelKey)}
                         </Link>
                       </li>
