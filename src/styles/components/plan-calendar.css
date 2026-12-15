@@ -266,6 +266,7 @@
    block keeps its outline and its label and drops to the sunken paper, which
    is the same "not a zone" treatment a recovery block gets. */
 .zn-plancal__day[data-outside="true"] .zn-sess {
+  --picto-paper: var(--surface-card);
   background: var(--surface-band);
   color: var(--text-faint);
   border-color: var(--line-divider);
@@ -1714,6 +1715,7 @@
 /* One draggable row. Same paper and outline as any card in the app, at the
    density of a list. */
 .zn-planpanel__item {
+  --picto-paper: var(--surface-card);
   display: flex;
   align-items: flex-start;
   gap: var(--sp-4);
@@ -1814,6 +1816,7 @@
 }
 
 .zn-planpanel__tile {
+  --picto-paper: var(--surface-card);
   display: flex;
   flex-direction: column;
   gap: var(--sp-1);

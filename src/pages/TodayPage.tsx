@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import type { SupportedLanguage } from "@/i18n/languages";
 import {
   useCallback,
@@ -1551,7 +1552,7 @@ function CockpitSession({
             donc le nom de la famille est écrit à côté, invisible : une
             information portée par la seule forme n'est pas portée. */}
         <div className="zn-cockpit__title-row">
-          <KindIcon className="zn-cockpit__kind" size={22} />
+          <span className="zn-category-slot">{workout ? <CategoryIcon category={workout.category} size="lg" /> : <KindIcon size={24} />}</span>
           <span className="sr-only">{t(`library:activityToggle.${kind}`)}</span>
 
           <Heading className="zn-display zn-cockpit__headline" data-level="3">

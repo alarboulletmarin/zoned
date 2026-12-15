@@ -471,6 +471,7 @@
 }
 
 .zn-chip[aria-checked="true"] {
+  --picto-paper: var(--ink-1);
   background: var(--ink-1);
   color: var(--ink-on-dark);
 }
@@ -1178,4 +1179,14 @@
   .zn-lib__side {
     position: static;
   }
+}
+
+.zn-lib__resulttitle > .zn-cat-icon {
+  margin-inline-end: var(--sp-4);
+}
+
+.zn-wtable__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
 }

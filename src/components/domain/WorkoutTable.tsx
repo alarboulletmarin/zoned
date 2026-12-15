@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "@/components/icons";
@@ -96,6 +97,7 @@ function WorkoutTableRow({
     <tr className="zn-wtable__row">
       <th scope="row" className="zn-wtable__name">
         <Link to={to} className="zn-wtable__link" onClick={shareOrigin}>
+          <CategoryIcon category={workout.category} size="sm" />
           <span className="zn-wtable__title">{pick(workout, "name")}</span>
         </Link>
         {favorite && <FavoriteMark />}

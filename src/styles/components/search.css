@@ -27,6 +27,7 @@
 /* ── the panel ────────────────────────────────────────────────────────── */
 
 .zn-cmdk {
+  --picto-paper: var(--surface-card);
   position: fixed;
   top: 15%;
   /* Chrome's `dialog:modal` pins both block edges; the palette hangs from the

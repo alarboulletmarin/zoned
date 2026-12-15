@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
 import { Clock, Dumbbell } from "@/components/icons";
 import { ZoneBadge } from "@/components/domain/ZoneBadge";
@@ -40,12 +41,13 @@ export function SearchResultItem({ workout, isSelected, onClick }: SearchResultI
       {/* Intensity rail, zone ink when there is a zone, hollow when there is not */}
       <div className="zn-cmdk__rail" data-zone={dominantZone ?? undefined} />
 
+      <CategoryIcon category={workout.category} size="sm" />
+
       {/* Content */}
       <div className="zn-fill">
         <div className="zn-cmdk__item-title zn-truncate" lang={fallbackLang(workout, "name")}>{name}</div>
         <div className="zn-cmdk__meta">
           <span>{categoryLabel}</span>
-          <span className="zn-cmdk__dot">·</span>
           <span className="zn-cmdk__dur">
             <Clock />
             {duration}

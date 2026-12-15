@@ -69,11 +69,12 @@ export function SharedWeekPage() {
     return m;
   }, [catalog]);
 
-  // The same card line the editor prints: Z2 · 1h05 · 62 TSS.
+  // The same card line the editor prints: Z2, 1h05, 62 TSS.
   const workoutMeta = useMemo(() => {
     const meta: Record<string, WorkoutCardMeta> = {};
     for (const w of catalog) {
       meta[w.id] = {
+        category: w.category,
         zone: isStrengthWorkout(w) ? undefined : getPeakZone(w),
         tss: getAnyWorkoutTss(w),
       };
@@ -172,7 +173,7 @@ export function SharedWeekPage() {
     t("weekly.prebuilt.sessions", { count: sessions.length }),
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   return (
     <>

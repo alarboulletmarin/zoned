@@ -1,3 +1,5 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
 import { createSessionDragGhost, slotInDay } from "@/lib/sessionDrag";
 import { useState, useRef, useMemo, useCallback, memo } from "react";
@@ -46,6 +48,7 @@ function isZoned(sessionType: string): boolean {
 
 /** Per-workout badge data shown on the card (zone + session load). */
 export interface WorkoutCardMeta {
+  category?: AnyWorkoutTemplate["category"];
   zone?: number;
   tss?: number | null;
 }
@@ -604,7 +607,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
                 })()}
                 {weekData.sessions.length > 0 && (
                   <span className="zn-planweek__sub">
-                    ~{Math.round(computeWeekKm(weekData))}km ·{" "}
+                    ~{Math.round(computeWeekKm(weekData))}km,{" "}
                     {formatDurationMinutes(computeWeekDuration(weekData))}
                   </span>
                 )}
@@ -1166,7 +1169,7 @@ const DayCell = memo(function DayCell({
         const DisciplineIcon = discipline ? DISCIPLINE_ICON[discipline] : null;
         const profile = workoutProfiles?.[session.workoutId];
         // An activity carries its own zone and load, from its planned effort,
-        // so its card reads like the others: Z2 · 45 min · 33 TSS.
+        // so its card reads like the others: Z2, 45 min, 33 TSS.
         const meta: WorkoutCardMeta | undefined = isActivity
           ? {
               zone: activitySessionZone(session) ?? undefined,
@@ -1358,7 +1361,7 @@ const DayCell = memo(function DayCell({
                     {/* The sport, named the way the library names it: the dot
                         says how hard, this says what. Left of the dot, so the
                         two read as one mark, "run, zone 2". */}
-                    {discipline && DisciplineIcon && (
+                    {meta?.category ? <CategoryIcon category={meta.category} size="sm" /> : discipline && DisciplineIcon && (
                       <span
                         role="img"
                         className="zn-sess__sport"
@@ -1459,16 +1462,16 @@ const DayCell = memo(function DayCell({
                           {isLooseSession(session) && "~"}
                           {formatDurationMinutes(session.estimatedDurationMin)}
                           {session.targetDistanceKm != null && session.targetDistanceKm > 0 && (
-                            <span className="zn-sess__fact-wide"> · {session.sessionType !== "long_run" && session.precision !== "fixed" && "~"}{session.targetDistanceKm}km</span>
+                            <span className="zn-sess__fact-wide">, {session.sessionType !== "long_run" && session.precision !== "fixed" && "~"}{session.targetDistanceKm}km</span>
                           )}
                           {singleWeek && !isActivity && session.precision && (
-                            <span className="zn-sess__fact-wide"> · {t(`library:weekly.slot.${session.precision}`)}</span>
+                            <span className="zn-sess__fact-wide">, {t(`library:weekly.slot.${session.precision}`)}</span>
                           )}
                           {meta?.tss != null && meta.tss > 0 && (
-                            <span className="zn-sess__fact-wide"> · {meta.tss} TSS</span>
+                            <span className="zn-sess__fact-wide">, {meta.tss} TSS</span>
                           )}
                           {session.rpe && (
-                            <span className="zn-sess__fact-wide"> · RPE {session.rpe}</span>
+                            <span className="zn-sess__fact-wide">, RPE {session.rpe}</span>
                           )}
                         </span>
                       </span>

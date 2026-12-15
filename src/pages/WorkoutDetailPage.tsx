@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
 import { markViewReady } from "@/lib/directionalTransition";
@@ -18,7 +19,6 @@ import { getStructuredWorkoutDurationMinutes } from "@/lib/workoutStructure";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
-  Dumbbell,
   Link2,
   MoreHorizontal,
   Share,
@@ -345,7 +345,7 @@ export function WorkoutDetailPage() {
   const category = t(`library:metaLine.category.${workout.category}`);
   // Minuscule en milieu de ligne, sauf pour un sigle (VMA session).
   const kind = /^\p{Lu}\p{Ll}/u.test(category) ? category.charAt(0).toLocaleLowerCase() + category.slice(1) : category;
-  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(" · ");
+  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(", ");
   if (discipline) metaParts.push(discipline);
   if (workout.environment.requiresTrack) metaParts.push(t("library:metaLine.terrain.track"));
   if (workout.environment.requiresHills && !hasTrail) metaParts.push(t("library:metaLine.terrain.hills"));
@@ -569,7 +569,7 @@ export function WorkoutDetailPage() {
                   workout.warmupTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || "Échauffement progressif",
+                    .join(", ") || "Échauffement progressif",
               },
               {
                 "@type": "HowToStep",
@@ -579,7 +579,7 @@ export function WorkoutDetailPage() {
                   workout.mainSetTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || seoDescription,
+                    .join(", ") || seoDescription,
               },
               {
                 "@type": "HowToStep",
@@ -589,7 +589,7 @@ export function WorkoutDetailPage() {
                   workout.cooldownTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || "Retour au calme",
+                    .join(", ") || "Retour au calme",
               },
             ],
           },
@@ -620,6 +620,7 @@ export function WorkoutDetailPage() {
           <Button variant="ghost" size="icon" onClick={goBack} aria-label={t("common:pages.workoutDetail.back")}>
             <ArrowLeft />
           </Button>
+          <CategoryIcon category={workout.category} size="sm" />
           <span className="zn-session__bar-meta">{metaShort}</span>
           {isPhone && moreMenu}
         </div>
@@ -627,13 +628,13 @@ export function WorkoutDetailPage() {
         <div className="zn-session__column">
           {/* 1, what the session is, and what to do with it */}
           <header className="zn-session__header">
-            <p className="zn-session__meta">{metaParts.join(" · ")}</p>
+            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
             <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
               {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
-              {figures.map((figure) => ` · ${figure}`)}
+              {figures.map((figure) => `, ${figure}`)}
             </p>
             {workout.sourceWorkoutId && (
               <WorkoutProvenance sourceId={workout.sourceWorkoutId} />
@@ -689,7 +690,7 @@ export function WorkoutDetailPage() {
                     : null,
                 ]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(", ")}
               </p>
             </section>
           )}
@@ -698,7 +699,7 @@ export function WorkoutDetailPage() {
           <div className="zn-session__folds">
             <Section collapsible title={t("session:page.foldTitle")}>
               <div className="zn-session__more">
-                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(" · ")}</p>
+                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(", ")}</p>
                 <p className="zn-body zn-session__lede">
                   <GlossaryLinkedText text={lede.value} lang={lede.lang} after={lede.mark} />
                 </p>
@@ -1013,7 +1014,7 @@ function StrengthWorkoutDetail({
               <span className="zn-mono zn-session__code">{workout.id}</span>
               <IntensityBadge intensity={workout.intensity} size="md" />
               <Badge variant="outline">
-                <Dumbbell className="zn-cat-icon" />
+                <CategoryIcon category={workout.category} size="sm" />
                 {tStrength(`categories.${workout.category}`)}
               </Badge>
               <Badge variant="secondary">

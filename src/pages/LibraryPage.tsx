@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
   useDeferredValue,
@@ -556,7 +557,7 @@ export function LibraryPage() {
                           aria-pressed={openFamily === family.category}
                           onClick={() => selectFamily(family.category)}
                         >
-                          {t(`categories.${family.category}`)}
+                          <span className="zn-category-label"><CategoryIcon category={family.category} size="sm" />{t(`categories.${family.category}`)}</span>
                           <span className="zn-mono zn-lib__famcount">{family.count}</span>
                         </button>
                       </li>
@@ -635,6 +636,7 @@ export function LibraryPage() {
 
                 <div className="zn-lib__resulthead">
                   <h2 className="zn-lib__resulttitle">
+                    {openFamily && <CategoryIcon category={openFamily} size="sm" />}
                     {resultTitle}{" "}
                     <span className="zn-mono zn-lib__count" aria-live="polite">
                       {t("meta.results", { count: filteredWorkouts.length })}
@@ -877,7 +879,7 @@ function FamilyIndex({
                   className="zn-lib__indexrow"
                   onClick={() => onOpenFamily(family.category)}
                 >
-                  <span className="zn-lib__indexname">{t(`categories.${family.category}`)}</span>
+                  <span className="zn-lib__indexname zn-category-label"><CategoryIcon category={family.category} size="sm" />{t(`categories.${family.category}`)}</span>
                   <span className="zn-lib__indexmeta">
                     <ZoneBadge
                       zone={

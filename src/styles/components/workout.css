@@ -18,6 +18,8 @@
    class keeps the glyph from shrinking in its row or below Point's 20px minimum. */
 
 .zn-cat-icon {
+  display: inline-block;
+  vertical-align: middle;
   /* Badge SVG sizing must not shrink a Point pictogram below its minimum. */
   min-inline-size: 20px;
   min-block-size: 20px;
@@ -441,7 +443,7 @@
 
 .zn-wrow__head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--sp-4);
   min-inline-size: 0;
 }
@@ -1089,3 +1091,27 @@
 .zn-zone-edge[data-zone="4"] { --zn-edge: var(--zone-4); }
 .zn-zone-edge[data-zone="5"] { --zn-edge: var(--zone-5); }
 .zn-zone-edge[data-zone="6"] { --zn-edge: var(--zone-6); }
+
+/* Category labels keep the pictogram separate from wrapping text. */
+.zn-category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-inline-size: 0;
+}
+
+/* Async catalogue lookups keep the same box before the icon arrives. */
+.zn-category-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+}
+
+.zn-cockpit__title-row > .zn-category-slot {
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block-start: var(--sp-3);
+}

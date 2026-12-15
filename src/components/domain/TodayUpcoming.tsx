@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -236,7 +237,8 @@ function UpcomingSession({ session, state, unit }: { session: PlanSession; state
 
   return (
     <div className="zn-tup__session">
-      <p className="zn-tup__name">
+      <p className="zn-tup__name zn-category-label">
+        <span className="zn-category-slot">{workout && <CategoryIcon category={workout.category} size="sm" />}</span>
         {linked ? (
           <Link to={href} state={state} onClick={origin}>
             {name}

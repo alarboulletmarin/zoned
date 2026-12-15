@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Category pictograms accompany session names and family labels across the library, cards, search, plans, weeks and Today. (#327)
+
 ## [1.5.4] - 2026-12-10
 
 ### Changed

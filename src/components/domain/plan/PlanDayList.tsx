@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Stamp } from "@/components/ui/stamp";
@@ -13,7 +14,6 @@ import {
   Flag,
   Moon,
   MoreVertical,
-  Mountain,
   Plus,
   Pool,
   Run,
@@ -32,7 +32,7 @@ import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { IntensityMeter } from "@/components/domain/StrengthWorkoutCard";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
-import type { AnyWorkoutTemplate, WorkoutTemplate } from "@/types";
+import type { AnyWorkoutTemplate } from "@/types";
 import { isStrengthWorkout } from "@/types";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { IntermediateGoal, PlanSession } from "@/types/plan";
@@ -89,7 +89,7 @@ function formatKm(km: number, locale: string): string {
   return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(km)}${NBSP}km`;
 }
 
-/** L'icône de la discipline : course, montagne pour les côtes et le trail, haltère pour le renfo. */
+/** La catégorie de la séance, ou la discipline des activités hors catalogue. */
 export function SessionIcon({
   session,
   workout,
@@ -99,6 +99,7 @@ export function SessionIcon({
   workout?: AnyWorkoutTemplate;
   size?: number;
 }) {
+  if (workout) return <CategoryIcon category={workout.category} size="sm" />;
   if (session) {
     const kind = activityKindOf(session.workoutId);
     if (kind) {
@@ -113,13 +114,6 @@ export function SessionIcon({
     const discipline = sessionDiscipline(session);
     if (discipline === "cycling") return <Bike size={size} />;
     if (discipline === "swimming") return <Pool size={size} />;
-  }
-  if (workout) {
-    if (isStrengthWorkout(workout)) return <Dumbbell size={size} />;
-    const w = workout as WorkoutTemplate;
-    if (w.discipline === "cycling") return <Bike size={size} />;
-    if (w.discipline === "swimming") return <Pool size={size} />;
-    if (w.category === "hills" || w.category === "trail") return <Mountain size={size} />;
   }
   return <Run size={size} />;
 }
@@ -355,7 +349,7 @@ export function PlanDayList({
   };
 
   const offPlanCard = (activity: ComplementaryActivity) => {
-    const name = `${t(`activity:discipline.${activity.discipline}`)} · ${t(
+    const name = `${t(`activity:discipline.${activity.discipline}`)}, ${t(
       `activity:purpose.${purposeLabelKey(activity.discipline, activity.purpose)}`,
     )}`;
     const body = (
