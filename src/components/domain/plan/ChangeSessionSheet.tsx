@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calendar, ChevronDown, Clock, Dumbbell, Mountain, Route, Run, Search, SlidersHorizontal, Sparkles, Bike, Pool, Gauge } from "@/components/icons";
@@ -180,7 +181,6 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
   const card = (row: Row, easier: boolean) => {
     const w = row.workout;
     const name = pick(w, "name");
-    const Icon = FAMILY_ICON[familyOf(w)];
     const running = !isStrengthWorkout(w) && familyOf(w) !== "cycling" && familyOf(w) !== "swimming";
     const km = running
       ? plannedSessionKm({
@@ -210,7 +210,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
             </span>
           )}
           <span className="zn-alt__name">
-            <Icon size={18} />
+            <CategoryIcon category={w.category} size="sm" />
             <span>{name}</span>
           </span>
           <span className="zn-alt__facts">

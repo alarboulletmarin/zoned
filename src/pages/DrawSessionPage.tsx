@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
   useEffect,
@@ -386,7 +387,7 @@ export function DrawSessionPage() {
                   />
                 </div>
                 <p className="zn-mono zn-faint" aria-live="polite">
-                  {t("draw.counter.short", { count: filtered.length })} ·{" "}
+                  {t("draw.counter.short", { count: filtered.length })},{" "}
                   {t("draw.counter.ofTotal", { total: catalog.length })}
                 </p>
               </div>
@@ -586,7 +587,8 @@ export function DrawSessionPage() {
                             <span data-zone={zone} />
                           </span>
                         )}
-                        <span className="zn-truncate zn-draw__recentname">
+                        <span className="zn-truncate zn-draw__recentname zn-category-label">
+                          <CategoryIcon category={w.category} size="sm" />
                           {pick(w, "name")}
                         </span>
                       </button>
@@ -690,7 +692,7 @@ function ResultCard({
     ? tStrength(`categories.${workout.category}`)
     : t(`categories.${workout.category}`);
 
-  // Eyebrow: discipline · method · n°
+  // Eyebrow: discipline, method, n°
   const eyebrow = (
     <div
       className="zn-row zn-kicker zn-kicker--inline"
@@ -698,9 +700,7 @@ function ResultCard({
     >
       <DisciplineIcon size={14} />
       <span>{t(`activityToggle.${discipline}`)}</span>
-      <span aria-hidden="true">·</span>
-      <span>{methodLabel}</span>
-      <span aria-hidden="true">·</span>
+      <span className="zn-category-label">{isStrengthWorkout(workout) && <CategoryIcon category={workout.category} size="sm" />}{methodLabel}</span>
       <span className="zn-mono">n°{getWorkoutNumber(workout.id)}</span>
     </div>
   );

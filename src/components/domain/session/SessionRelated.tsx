@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -30,6 +31,7 @@ export function SessionRelated({ workoutId }: { workoutId: string }) {
           {workouts.map((workout) => (
             <li key={workout.id}>
               <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-srel__row">
+                <CategoryIcon category={workout.category} size="sm" />
                 <span className="zn-srel__text">
                   <span className="zn-srel__name">{pick(workout, "name")}</span>
                   <span className="zn-srel__meta">

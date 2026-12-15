@@ -103,6 +103,7 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)}>
         <div className="zn-row zn-row--start" style={HEAD_ROW}>
+          <CategoryIcon category={workout.category} size="sm" />
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>
@@ -114,7 +115,6 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
         <div className="zn-cluster">
           <IntensityBadge intensity={workout.intensity} size="sm" />
           <Badge variant="outline">
-            <CategoryIcon category={workout.category} size="sm" />
             {tStrength(`categories.${workout.category}`)}
           </Badge>
           <Badge variant="outline">
@@ -163,6 +163,7 @@ export function StrengthWorkoutCardCompact({
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)} data-size="compact">
         <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
+          <CategoryIcon category={workout.category} size="sm" />
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>

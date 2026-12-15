@@ -1,3 +1,5 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
 import { useState, useRef, useMemo, useCallback, useEffect, memo } from "react";
 import { Stamp } from "@/components/ui/stamp";
@@ -24,6 +26,7 @@ function isZoned(sessionType: string): boolean {
 interface PlanCalendarProps {
   plan: TrainingPlan;
   workoutNames: Record<string, string>;
+  workoutCategories?: Record<string, AnyWorkoutTemplate["category"]>;
   currentWeek: number;
   lang: SupportedLanguage;
   onSessionClick?: (weekNumber: number, sessionIndex: number, workoutId: string) => void;
@@ -56,6 +59,7 @@ interface PlanCalendarProps {
 export const PlanCalendar = memo(function PlanCalendar({
   plan,
   workoutNames,
+  workoutCategories,
   currentWeek,
   lang,
   onSessionClick,
@@ -495,7 +499,7 @@ export const PlanCalendar = memo(function PlanCalendar({
                     </span>
                     {week.sessions.length > 0 && (
                       <span className="zn-plancal__volume">
-                        ~{Math.round(computeWeekKm(week))}km · {formatDurationMinutes(computeWeekDuration(week))}
+                        ~{Math.round(computeWeekKm(week))}km, {formatDurationMinutes(computeWeekDuration(week))}
                       </span>
                     )}
                     {isCurrent && (
@@ -644,6 +648,7 @@ export const PlanCalendar = memo(function PlanCalendar({
                                     isIntermediateRace={isIntermediateRace}
                                     intermediateRace={week.intermediateRace}
                                     workoutName={sessionName}
+                                    category={workoutCategories?.[session.workoutId]}
                                     onClick={
                                       onSessionClick && !isSpecialSession
                                         ? () =>
@@ -769,6 +774,7 @@ const SessionCell = memo(function SessionCell({
   isIntermediateRace,
   intermediateRace,
   workoutName,
+  category,
   onClick,
   onDelete,
   onToggleComplete,
@@ -780,6 +786,7 @@ const SessionCell = memo(function SessionCell({
   isIntermediateRace?: boolean;
   intermediateRace?: IntermediateGoal;
   workoutName?: string;
+  category?: AnyWorkoutTemplate["category"];
   onClick?: () => void;
   onDelete?: () => void;
   onToggleComplete?: () => void;
@@ -911,6 +918,7 @@ const SessionCell = memo(function SessionCell({
           data-clickable={onClick ? "true" : "false"}
         >
           <div className="zn-sess__head">
+            <span className="zn-category-slot">{category && <CategoryIcon category={category} size="sm" />}</span>
             {isStrength ? (
               <Dumbbell className="zn-sess__icon" />
             ) : (
@@ -934,9 +942,9 @@ const SessionCell = memo(function SessionCell({
               <span className="zn-sess__facts-text">
                 {formatDurationMinutes(session.estimatedDurationMin)}
                 {session.targetDistanceKm != null && session.targetDistanceKm > 0 && (
-                  <> · {session.sessionType !== "long_run" && "~"}{session.targetDistanceKm}km</>
+                  <>, {session.sessionType !== "long_run" && "~"}{session.targetDistanceKm}km</>
                 )}
-                {session.rpe && <> · RPE {session.rpe}</>}
+                {session.rpe && <>, RPE {session.rpe}</>}
               </span>
             </span>
           )}

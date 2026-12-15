@@ -160,12 +160,13 @@ export function WeekViewPage() {
     return m;
   }, [catalog]);
 
-  // Zone + load per workout: gives every card a meta line (Z2 · 1h05 · 62 TSS)
+  // Zone + load per workout: gives every card a meta line (Z2, 1h05, 62 TSS)
   // instead of a bare name floating in an empty column.
   const workoutMeta = useMemo(() => {
     const meta: Record<string, WorkoutCardMeta> = {};
     for (const w of catalog) {
       meta[w.id] = {
+        category: w.category,
         zone: isStrengthWorkout(w) ? undefined : getPeakZone(w),
         tss: getAnyWorkoutTss(w),
       };

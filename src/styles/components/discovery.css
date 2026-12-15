@@ -86,6 +86,7 @@
    being shown, is a plain toggle button and says so with `aria-pressed`.
    Same paint, same full ink inversion: selected is never a tint. */
 .zn-chip[aria-pressed="true"] {
+  --picto-paper: var(--ink-1);
   background: var(--ink-1);
   color: var(--ink-on-dark);
 }

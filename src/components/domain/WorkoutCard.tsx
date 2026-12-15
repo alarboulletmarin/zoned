@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useSharedTransition } from "@/lib/sharedTransition";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -59,7 +60,7 @@ interface WorkoutCardChromeProps {
   className?: string;
   /** Hover affordance: keep on when the card is wrapped in a link. */
   interactive?: boolean;
-  /** Content rendered above the title (e.g. discipline · method · n°). */
+  /** Content rendered above the title (e.g. discipline, method, n°). */
   eyebrow?: React.ReactNode;
   /** Content rendered after the badge row (e.g. a metrics grid). */
   metrics?: React.ReactNode;
@@ -115,6 +116,7 @@ export function WorkoutCardChrome({
       {eyebrow && <div className="zn-wcard__eyebrow">{eyebrow}</div>}
 
       <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}>
+        <CategoryIcon category={workout.category} size="sm" />
         <h3 className="zn-wcard__title zn-fill" lang={fallbackLang(workout, "name")}>{name}</h3>
         {showFavorite && <FavoriteButton workoutId={workout.id} size="sm" />}
       </div>
@@ -248,7 +250,8 @@ function RunningWorkoutCardCompact({ workout, className }: { workout: WorkoutTem
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)} data-size="compact">
         <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
-          <h3 className="zn-wcard__title zn-fill" lang={fallbackLang(workout, "name")}>{name}</h3>
+          <CategoryIcon category={workout.category} size="sm" />
+        <h3 className="zn-wcard__title zn-fill" lang={fallbackLang(workout, "name")}>{name}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>
         {blocks.length > 0 && (
