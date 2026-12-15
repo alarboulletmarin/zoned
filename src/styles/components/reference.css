@@ -459,7 +459,6 @@
   inline-size: auto;
   flex: none;
   color: var(--text-body);
-  transform: scaleX(-1);
 }
 
 /* The code, as a datum: mono, bold, in faint ink, its baseline level with the

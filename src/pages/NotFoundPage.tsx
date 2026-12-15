@@ -16,9 +16,8 @@ import Lost from "@/assets/doodles/lost.svg?react";
  * The drawing is the sentence: a figure walks toward the status code, a mono
  * dimension, with no ground drawn under it. That is what the alert and its
  * pictogram used to say, with a figure competing against a glyph in a pink
- * fill, so both are gone. The figure is the existing walking-away drawing
- * turned round by CSS: a stage direction, not a correction of an approved
- * drawing.
+ * fill, so both are gone. The figure is `lost`, the Point whose colour has
+ * come off entirely (docs/doodles.md), drawn as delivered, not mirrored.
  */
 export function NotFoundPage() {
   const { t } = useTranslation("common");

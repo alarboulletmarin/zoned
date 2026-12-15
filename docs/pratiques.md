@@ -130,8 +130,7 @@ Une par pratique, dans `src/components/domain/practice-art.ts` :
 
 | | |
 |---|---|
-| route | `runners-duo`, le dessin approuvé du projet |
-| trail | `door-today`, la foulée penchée, genou haut |
+| route | `duo`, le Z du logo et le Point qui courent ensemble |
+| trail | `trail`, le Point en terrain |
 
-Deux réemplois : une figure de plus ne se juge pas sur la place disponible mais
-sur ce qu'elle retire (`docs/doodles.md`).
+Les règles des dessins sont dans `docs/doodles.md`.
