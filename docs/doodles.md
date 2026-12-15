@@ -101,6 +101,8 @@ Les sources sont dans `scripts/doodles/` :
 - `poses.mjs` compose les poses des doodles.
 - `run.mjs` produit les huit images du cycle de course.
 - `pictos.mjs` produit les pictogrammes sur la grille de 48.
+- `write.mjs` réécrit `src/assets/doodles/*.svg` et la copie du cycle dans
+  `index.html` : `bun scripts/doodles/write.mjs`.
 
 Les doodles vivent dans `src/assets/doodles/`, les pictogrammes dans
 `src/assets/pictos/`. Les noms des pictogrammes suivent les clés de
