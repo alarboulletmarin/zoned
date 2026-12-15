@@ -3,7 +3,7 @@ import { HOME_LINK_STATE } from "@/components/layout/navigation";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { Button } from "@/components/ui/button";
-import WalkingAway from "@/assets/doodles/walking-away.svg?react";
+import Lost from "@/assets/doodles/lost.svg?react";
 
 /**
  * The one screen the design kit deliberately leaves unmocked: it says a 404
@@ -32,7 +32,7 @@ export function NotFoundPage() {
       />
       <div className="zn-void">
         <div className="zn-void__scene" aria-hidden="true">
-          <WalkingAway className="zn-void__art" focusable="false" />
+          <Lost className="zn-void__art" focusable="false" />
           <span className="zn-void__code">404</span>
         </div>
         <h1 className="zn-display" data-level="3">

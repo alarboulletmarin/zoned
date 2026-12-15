@@ -7,8 +7,8 @@ import { ensureTranslations } from "./i18n";
 import { isServerSnapshot } from "./prerender/snapshot";
 
 /* The shell holds for two full strides before it hands over: --rc-start
-   (0ms, the figure runs from the first frame) plus twice --rc-dur (660ms, the
-   six-frame cycle), both declared in index.html. 1.56s on screen with the fade.
+   (0ms, the figure runs from the first frame) plus twice --rc-dur (640ms, the
+   eight-frame cycle), both declared in index.html. 1.52s on screen with the fade.
 
    It is the one number to move if the opening feels long or short, and it must
    stay a whole number of strides so the figure is never cut mid-step.
@@ -21,7 +21,7 @@ import { isServerSnapshot } from "./prerender/snapshot";
    src/assets/doodles/frames.test.ts asserts this is --rc-start plus a WHOLE
    number of --rc-dur cycles, so retuning the cadence can never leave a stride
    cut in half. */
-const SHELL_HOLD_MS = 1320;
+const SHELL_HOLD_MS = 1280;
 
 // Hide loading shell once React mounts
 const hideLoadingShell = () => {

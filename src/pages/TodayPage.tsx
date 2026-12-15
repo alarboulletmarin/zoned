@@ -130,7 +130,7 @@ import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { UnitSystem } from "@/types/settings";
-import DoorToday from "@/assets/doodles/door-today.svg?react";
+import Trail from "@/assets/doodles/trail.svg?react";
 import { shortSourceName } from "@/lib/todayComposeTimeline";
 
 /**
@@ -1324,7 +1324,7 @@ export function TodayPage() {
       {settings.cockpit.art && (isLoading || (focus.state !== "none" && !upcoming)) && (
         <IllustrationSlot
           className="zn-cockpit__art"
-          art={DoorToday}
+          art={Trail}
           brief={t("today:art.brief")}
           label={t("today:art.label")}
         />

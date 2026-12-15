@@ -175,6 +175,8 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
                     padding: "12px 0",
                     background: on ? SUNKEN : undefined,
                     color: on ? INK : INK_PALE,
+                    // shoes and headband take the ground under the figure
+                    ...(on ? { "--doodle-paper": SUNKEN } : null),
                     display: "flex",
                     flexDirection: "column",
                   }}

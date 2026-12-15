@@ -35,6 +35,10 @@
   --surface-page: var(--paper-page);
   --surface-card: var(--paper-raised);
   --surface-band: var(--paper-sunken);
+  /* What shows through a figure: shoes, headband and the gap left by the
+     offset fill are painted in the surface under the drawing. Cards reset it. */
+  --doodle-paper: var(--surface-page);
+  --picto-paper: var(--surface-page);
   --surface-inverse: var(--ink-1);
   --text-body: var(--ink-1);
   --text-muted: var(--ink-2);

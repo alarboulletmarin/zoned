@@ -29,7 +29,7 @@ import { GutTrainingTimeline } from "@/components/domain/nutrition/visuals/GutTr
 import { WomenInsightGrid } from "@/components/domain/nutrition/visuals/WomenInsightGrid";
 import { HeatGrid } from "@/components/domain/nutrition/visuals/HeatGrid";
 import { CrampsScience } from "@/components/domain/nutrition/visuals/CrampsScience";
-import EasyRun from "@/assets/doodles/easy-run.svg?react";
+import Drink from "@/assets/doodles/drink.svg?react";
 
 const CAFFEINE_CONTRAINDICATION_KEYS = [
   "hub.caffeine.contraindications.items.evening",
@@ -110,7 +110,7 @@ export function NutritionHubPage() {
               C'est le seul hub qui en porte une, comme
               l'échauffement est le seul guide, l'interdiction porte
               sur la répétition, pas sur la classe CSS. */}
-          <EasyRun
+          <Drink
             className="zn-guide__art"
             aria-hidden="true"
             focusable="false"

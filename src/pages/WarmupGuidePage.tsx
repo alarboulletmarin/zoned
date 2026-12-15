@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/seo";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { warmupSections, warmupRoutines } from "@/data/guides/warmup";
-import Stretching from "@/assets/doodles/stretching.svg?react";
+import Stretch from "@/assets/doodles/stretch.svg?react";
 import type { ContentBlock, Exercise, WarmupRoutine } from "@/data/guides/warmup";
 import { pickLang } from "@/lib/i18n-utils";
 import { useLocalize, LocalText } from "@/components/domain/translate";
@@ -288,7 +288,7 @@ export function WarmupGuidePage() {
               collection, pas une identité. La figure se tient sur le filet
               de la bande qui suit (zn-guide__head--figure) : son fichier
               n'a plus de sol, le bas de sa boîte est sa ligne d'appui. */}
-          <Stretching
+          <Stretch
             className="zn-guide__art"
             aria-hidden="true"
             focusable="false"

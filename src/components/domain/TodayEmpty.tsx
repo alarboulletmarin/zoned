@@ -11,14 +11,14 @@ import {
   weekdayIndex,
   type EmptyChoice,
 } from "@/lib/todayEmpty";
-import DoorPlan from "@/assets/doodles/door-plan.svg?react";
-import DoorSessions from "@/assets/doodles/door-sessions.svg?react";
-import DoorToday from "@/assets/doodles/door-today.svg?react";
+import ZoneTwo from "@/assets/doodles/zone-2.svg?react";
+import ZoneFour from "@/assets/doodles/zone-4.svg?react";
+import Trail from "@/assets/doodles/trail.svg?react";
 
 const CHOICES = {
-  plan: { to: "/plan/new", Art: DoorPlan },
-  draw: { to: "/library/draw", Art: DoorSessions },
-  week: { to: "/weeks/new", Art: DoorToday },
+  plan: { to: "/plan/new", Art: ZoneTwo },
+  draw: { to: "/library/draw", Art: ZoneFour },
+  week: { to: "/weeks/new", Art: Trail },
 } as const;
 
 /**

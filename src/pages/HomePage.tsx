@@ -14,7 +14,7 @@ import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
 import { DoorCard } from "@/components/domain/DoorCard";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 
 // ────────────────────────────────────────────────────────────────────────────
 
@@ -292,7 +292,7 @@ export function HomePage() {
             décision, écrit dans docs/doodles.md. */}
         <IllustrationSlot
           className="zn-home__duo"
-          art={RunnersDuo}
+          art={Duo}
           brief={t("homepage:home.hero.illustrationBrief")}
           label={t("homepage:home.hero.illustrationLabel")}
         />

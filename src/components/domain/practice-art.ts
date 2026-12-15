@@ -1,6 +1,6 @@
 import type { FunctionComponent, SVGProps } from "react";
-import DoorToday from "@/assets/doodles/door-today.svg?react";
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Trail from "@/assets/doodles/trail.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import type { Practice } from "@/types/practice";
 
 /**
@@ -33,6 +33,6 @@ export const PRACTICE_ART: Record<
   Practice,
   FunctionComponent<SVGProps<SVGElement>>
 > = {
-  road: RunnersDuo,
-  trail: DoorToday,
+  road: Duo,
+  trail: Trail,
 };

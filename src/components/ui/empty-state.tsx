@@ -1,8 +1,8 @@
 import type { ComponentType, FunctionComponent, ReactNode, SVGProps } from "react";
 import type { IconProps } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import Standing from "@/assets/doodles/standing.svg?react";
-import Wondering from "@/assets/doodles/wondering.svg?react";
+import Sleep from "@/assets/doodles/sleep.svg?react";
+import Wonder from "@/assets/doodles/wonder.svg?react";
 
 /**
  * Visual variant. Each variant is selected in CSS off the `data-variant`
@@ -29,10 +29,10 @@ type Variant = "default" | "no-results" | "not-started" | "error" | "offline";
 const VARIANT_ART: Partial<
   Record<Variant, FunctionComponent<SVGProps<SVGElement>>>
 > = {
-  "no-results": Wondering,
-  "not-started": Standing,
-  error: Wondering,
-  offline: Wondering,
+  "no-results": Wonder,
+  "not-started": Sleep,
+  error: Wonder,
+  offline: Wonder,
 };
 
 interface EmptyStateProps {

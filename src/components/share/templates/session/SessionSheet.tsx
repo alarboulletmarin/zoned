@@ -9,7 +9,7 @@
  * The chips shrink in steps as the session fills, so no block is cut.
  */
 
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import { toZoneBarBlocks } from "@/components/visualization";
 import { AccentPatch, ZoneFrieze } from "../_paper";
 import { Sheet, Head, Title, Foot, INK_PALE } from "../week/_week";
@@ -64,7 +64,7 @@ export function SessionSheet({ workout, transparent }: ShareTemplateProps) {
         {blocks <= 24 && <Tip workout={workout} size={19} labelSize={15} style={{ flex: 1, minWidth: 0, paddingBottom: 6 }} />}
         {blocks <= 24 && (
           <div data-doodle="mute" style={{ height: "100%", maxHeight: 170, flex: "none", color: INK_PALE }}>
-            <RunnersDuo style={{ height: "100%", width: "auto", display: "block" }} />
+            <Duo style={{ height: "100%", width: "auto", display: "block" }} />
           </div>
         )}
       </div>
