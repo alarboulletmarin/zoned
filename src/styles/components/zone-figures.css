@@ -7,6 +7,10 @@
    aucune ligne). */
 
 .zn-zfig {
+  container-type: inline-size;
+}
+
+.zn-zfig__grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: var(--sp-4);
@@ -65,11 +69,12 @@
   white-space: nowrap;
 }
 
-/* Sous 760 px, six cases donnent des figures de moins de 96 px de haut. Trois
-   par rangée, puis deux sous 480 px, gardent la lecture de gauche à droite,
-   ligne à ligne, et le cadre commun les met au même pied. */
-@media (max-width: 760px) {
-  .zn-zfig {
+/* La largeur qui compte est celle de la colonne, pas de la fenêtre : .zn-calc
+   plafonne à 640px, donc à 1024px de fenêtre six cases y feraient 88px de haut.
+   Six figures de 108px (96px de haut) et cinq écarts de 8px demandent 688px ;
+   trois demandent 340px ; deux se tiennent partout en dessous. */
+@container (max-width: 687px) {
+  .zn-zfig__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--sp-10);
   }
@@ -79,8 +84,8 @@
   }
 }
 
-@media (max-width: 480px) {
-  .zn-zfig {
+@container (max-width: 339px) {
+  .zn-zfig__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

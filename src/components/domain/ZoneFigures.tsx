@@ -66,6 +66,7 @@ export function ZoneFigures({ label, zones, className }: ZoneFiguresProps) {
 
   return (
     <div role="img" aria-label={label} className={cn("zn-zfig", className)}>
+      <div className="zn-zfig__grid">
       {FIGURES.map((Art, i) => {
         const zone = (i + 1) as ZoneNumber;
         const range = rangeOf(zone);
@@ -82,6 +83,7 @@ export function ZoneFigures({ label, zones, className }: ZoneFiguresProps) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

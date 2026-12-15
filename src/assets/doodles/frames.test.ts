@@ -29,20 +29,25 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
     for (const name of zones) expect(viewBox(name)).toEqual(first);
   });
 
-  /* Plancher de 96px de haut (règle 6 de INTEGRATION.md). Colonne de contenu
-     de 696px au plus petit des écrans à six par rangée (760px), de 448px à
-     trois (481px), de 320px à deux (360px). */
+  /* Plancher de 96px de haut (règle 6 de INTEGRATION.md), mesuré sur la vraie
+     colonne : .zn-calc plafonne à 640px, donc à 1024px de fenêtre la planche y
+     mesure 640px et pas 696. Les seuils sont ceux du conteneur : six cases dès
+     688px, trois dès 340px, deux en dessous. */
   test("zones : les cases tiennent dans la colonne sans descendre sous 96px de haut", () => {
     const [, , w, h] = viewBox("zone-1");
     const css = read("src/styles/components/zone-figures.css");
+    const calc = Number(read("src/styles/components/calc.css").match(/\.zn-calc \{[^}]*?max-inline-size:\s*(\d+)px/s)?.[1] ?? 640);
+    expect(calc).toBe(640);
+    expect(css).toContain("container-type: inline-size;");
     expect(css).toContain("grid-template-columns: repeat(6, minmax(0, 1fr));");
     expect(css).toContain("grid-template-columns: repeat(3, minmax(0, 1fr));");
     expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr));");
-    expect(css).toContain("@media (max-width: 760px)");
-    expect(css).toContain("@media (max-width: 480px)");
+    expect(css).toContain("@container (max-width: 687px)");
+    expect(css).toContain("@container (max-width: 339px)");
     expect(css).toMatch(/\.zn-zfig__art \{\s*inline-size: 100%;/);
     const GAP = 8; // --sp-4
-    for (const [column, n] of [[696, 6], [448, 3], [320, 2]]) {
+    // Largeurs de colonne les plus étroites de chaque régime, plus la vraie : 640.
+    for (const [column, n] of [[688, 6], [687, 3], [calc, 3], [340, 3], [339, 2], [224, 2]]) {
       expect((((column - (n - 1) * GAP) / n) * h) / w).toBeGreaterThanOrEqual(96);
     }
   });

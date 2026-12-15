@@ -35,20 +35,23 @@ export const MONO =
   "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace";
 
 /**
- * The doodles carry their ground contact as `stroke="var(--accent)"` so they
- * follow the theme inside the app. Inside a share capture there is no `:root`
- * to resolve that variable against, and the drawings are validated artwork
- * that must not be edited. So the template ships the resolution with it, in a
- * `<style>` element that html-to-image clones along with the node:
+ * The drawings paint their body and soles with `fill="var(--accent,#E8452A)"`
+ * and their shoes and headband with `var(--doodle-paper)` / `var(--picto-paper)`,
+ * so they follow the theme inside the app. Inside a share capture the node can
+ * resolve them against the app's `:root`, which in the dark theme gives
+ * ink-coloured paper and a lighter vermillon on a sheet that is always painted
+ * light. So the template ships the resolution with it, in a `<style>` element
+ * that html-to-image clones along with the node:
  *
- *   data-doodle="accent" → the vermillon contact, one per sheet
- *   data-doodle="mute"   → the contact follows the paled ink of its figure
+ *   [data-share-template]  → the sheet's own paper and vermillon
+ *   data-doodle="accent"   → the vermillon, one per sheet
+ *   data-doodle="mute"     → the figure follows the paled ink around it
  */
 export function AccentPatch() {
   return (
     <style>{
-      `[data-doodle="accent"] [stroke="var(--accent)"]{stroke:${ACCENT}}` +
-      `[data-doodle="mute"] [stroke="var(--accent)"]{stroke:currentColor}`
+      `[data-share-template]{--doodle-paper:${PAPER};--picto-paper:${PAPER};--accent:${ACCENT}}` +
+      `[data-doodle="mute"]{--accent:currentColor}`
     }</style>
   );
 }

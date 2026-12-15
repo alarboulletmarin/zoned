@@ -99,7 +99,7 @@ export function NutritionHubPage() {
           <NutritionThemeGrid themes={themes} />
 
           {/* L'allure qu'on tient des heures. Le dessin a été fait pour cette
-              surface et pour aucune autre, scripts/doodles/effort.mjs : Elle
+              surface et pour aucune autre, scripts/doodles/poses.mjs (drink) : elle
               sert les surfaces de nutrition : c'est la TENUE dans la durée qui
               parle, pas un objet (la règle 2 interdit la gourde et l'assiette).
               Une page de nutrition attrape mécaniquement une gourde ou une

@@ -1246,9 +1246,9 @@
    largeur, donc rien ne se décale. */
 .zn-tempty__choice {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 108px minmax(0, 1fr);
   align-items: center;
-  gap: var(--sp-6);
+  gap: var(--sp-5);
   min-block-size: 88px;
   padding: var(--sp-4) var(--sp-7) var(--sp-4) var(--sp-5);
   text-align: start;
@@ -1261,6 +1261,8 @@
 
 .zn-tempty__choice[aria-checked="true"] {
   background: var(--surface-card);
+  --doodle-paper: var(--surface-card);
+  --picto-paper: var(--surface-card);
   box-shadow: 0 0 0 var(--bw-rule) var(--line-strong);
 }
 
@@ -1274,8 +1276,9 @@
 }
 
 .zn-tempty__art {
-  inline-size: 56px;
-  block-size: 64px;
+  /* 108 x 96 : le plancher des figures (cadre de 360 x 320). */
+  inline-size: 108px;
+  block-size: 96px;
 }
 
 .zn-tempty__words {
