@@ -15,9 +15,12 @@
    The size travels on the icon's own `size` prop, which writes width/height
    attributes, any CSS a call site hands in still wins over them, which is
    exactly the override behaviour the Tailwind `size-*` classes had. All this
-   class owns is the promise that the glyph is never squeezed by its row. */
+   class keeps the glyph from shrinking in its row or below Point's 20px minimum. */
 
 .zn-cat-icon {
+  /* Badge SVG sizing must not shrink a Point pictogram below its minimum. */
+  min-inline-size: 20px;
+  min-block-size: 20px;
   flex: none;
 }
 

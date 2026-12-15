@@ -197,5 +197,5 @@ Some QA scripts exist only on a developer machine, so a CI step naming one would
 
 `docs/pratiques.md` (practice axis, triathlon stance), `docs/seance.md` (the session page and Add to), `docs/bibliotheque.md` (the library: one row, the families, filters and their URL parameters), `docs/aujourdhui.md` (what `/today`
 follows: plans plus placed weeks, and the roadmap for writing back), `docs/workout-format.md` (authoring
-a valid workout), `docs/icon-mapping.md`, `docs/doodles.md` (23 illustrations generated
-from `scripts/doodles/rig.mjs`), `CONTRIBUTING.md` (bilingual policy, id conventions).
+a valid workout), `docs/icon-mapping.md`, `docs/doodles.md` (19 doodles and 24 pictograms generated
+from `scripts/doodles/{rig,poses,run,pictos}.mjs`), `CONTRIBUTING.md` (bilingual policy, id conventions).

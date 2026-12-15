@@ -19,6 +19,16 @@
 
 Sur les 120 glyphes distincts, 71 ont une variante pleine réellement différente du contour ; les 51 autres ont un `-fill` identique en amont et sont émis une seule fois, avec un commentaire dans le fichier généré.
 
+## Pictogrammes Point
+
+Les glyphes de catégorie ont quitté Material pour les pictogrammes Point de
+`src/assets/pictos/`. `CATEGORY_ICONS` et `STRENGTH_CATEGORY_ICONS`, dans
+`CategoryIcon.tsx`, conservent le contrat `IconProps` avec une seule version du
+tracé. Leur taille minimale est de 20 px, y compris dans les badges.
+Les cinq pictogrammes de navigation sont livrés sans être branchés.
+Les icônes d'interface restent en Material Symbols Sharp dans
+`src/components/icons/`. La direction artistique est décrite dans [doodles.md](doodles.md).
+
 ## Contrat de composant
 
 ```ts

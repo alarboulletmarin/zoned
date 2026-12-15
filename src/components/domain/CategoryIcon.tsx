@@ -1,29 +1,36 @@
-import {
-  Leaf,
-  Activity,
-  Gauge,
-  Flame,
-  Sprint,
-  Route,
-  Mountain,
-  TreePine,
-  Intervals,
-  Flag,
-  RefreshCw,
-  ClipboardCheck,
-  Dumbbell,
-  Footprints,
-  Shield,
-  UpperBody,
-  Zap,
-  Stretching,
-  Healing,
-  type IconProps,
-} from "@/components/icons";
+import Recovery from "@/assets/pictos/recovery.svg?react";
+import Endurance from "@/assets/pictos/endurance.svg?react";
+import Tempo from "@/assets/pictos/tempo.svg?react";
+import Threshold from "@/assets/pictos/threshold.svg?react";
+import VmaIntervals from "@/assets/pictos/vma-intervals.svg?react";
+import LongRun from "@/assets/pictos/long-run.svg?react";
+import Hills from "@/assets/pictos/hills.svg?react";
+import Fartlek from "@/assets/pictos/fartlek.svg?react";
+import RacePace from "@/assets/pictos/race-pace.svg?react";
+import Mixed from "@/assets/pictos/mixed.svg?react";
+import Assessment from "@/assets/pictos/assessment.svg?react";
+import Trail from "@/assets/pictos/trail.svg?react";
+import RunnerFullBody from "@/assets/pictos/runner-full-body.svg?react";
+import RunnerLower from "@/assets/pictos/runner-lower.svg?react";
+import RunnerCore from "@/assets/pictos/runner-core.svg?react";
+import RunnerUpper from "@/assets/pictos/runner-upper.svg?react";
+import Plyometrics from "@/assets/pictos/plyometrics.svg?react";
+import Mobility from "@/assets/pictos/mobility.svg?react";
+import Prehab from "@/assets/pictos/prehab.svg?react";
 import type { WorkoutCategory } from "@/types";
 import type { StrengthCategory } from "@/types/strength";
 import { cn } from "@/lib/utils";
-import type { ComponentType } from "react";
+import type { ComponentType, SVGProps } from "react";
+import type { IconProps } from "@/components/icons";
+
+/** Adapt the Point SVGs to the shared icon contract; filled has no variant. */
+function pictogram(Art: ComponentType<SVGProps<SVGSVGElement>>): ComponentType<IconProps> {
+  return function PointIcon({ size = 24, className }: IconProps) {
+    return (
+      <Art width={size} height={size} className={className} aria-hidden="true" focusable="false" />
+    );
+  };
+}
 
 /**
  * Single source of truth for category glyphs. Exported so that call sites
@@ -31,28 +38,28 @@ import type { ComponentType } from "react";
  * mapping instead of keeping a divergent copy.
  */
 export const CATEGORY_ICONS: Record<WorkoutCategory, ComponentType<IconProps>> = {
-  recovery: Leaf,
-  endurance: Activity,
-  tempo: Gauge,
-  threshold: Flame,
-  vma_intervals: Sprint,
-  long_run: Route,
-  hills: Mountain,
-  fartlek: Intervals,
-  race_pace: Flag,
-  mixed: RefreshCw,
-  assessment: ClipboardCheck,
-  trail: TreePine,
+  recovery: pictogram(Recovery),
+  endurance: pictogram(Endurance),
+  tempo: pictogram(Tempo),
+  threshold: pictogram(Threshold),
+  vma_intervals: pictogram(VmaIntervals),
+  long_run: pictogram(LongRun),
+  hills: pictogram(Hills),
+  fartlek: pictogram(Fartlek),
+  race_pace: pictogram(RacePace),
+  mixed: pictogram(Mixed),
+  assessment: pictogram(Assessment),
+  trail: pictogram(Trail),
 };
 
 export const STRENGTH_CATEGORY_ICONS: Record<StrengthCategory, ComponentType<IconProps>> = {
-  runner_full_body: Dumbbell,
-  runner_lower: Footprints,
-  runner_core: Shield,
-  runner_upper: UpperBody,
-  plyometrics: Zap,
-  mobility: Stretching,
-  prehab: Healing,
+  runner_full_body: pictogram(RunnerFullBody),
+  runner_lower: pictogram(RunnerLower),
+  runner_core: pictogram(RunnerCore),
+  runner_upper: pictogram(RunnerUpper),
+  plyometrics: pictogram(Plyometrics),
+  mobility: pictogram(Mobility),
+  prehab: pictogram(Prehab),
 };
 
 interface CategoryIconProps {
@@ -61,9 +68,9 @@ interface CategoryIconProps {
   size?: "sm" | "md" | "lg";
 }
 
-/** The three steps the Tailwind `size-4/5/6` classes stood for. */
+/** Point pictograms stay legible from 20px. */
 const ICON_SIZES: Record<NonNullable<CategoryIconProps["size"]>, number> = {
-  sm: 16,
+  sm: 20,
   md: 20,
   lg: 24,
 };
