@@ -6,10 +6,12 @@ import "./i18n";
 import { ensureTranslations } from "./i18n";
 import { isServerSnapshot } from "./prerender/snapshot";
 
-/* The opening, played once: the figure runs two strides (--op-run, 1280ms),
+/* The opening, played once: the figure runs one stride (--op-run, 640ms),
    vanishes, its body flies to the wordmark (--op-fly, 1456ms) and lands as the
    dot, which pops (--op-pop, 336ms). All three are declared in index.html.
-   1.28 + 1.456 + 0.336 = 3.072s, then the 240ms fade.
+   0.64 + 1.456 + 0.336 = 2.432s, then the 240ms fade. It was two strides
+   (3.072s), cut to one: the opening plays on every launch, and what is seen
+   that often should be short.
 
    It is the one number to move if the opening feels long or short: keep it
    equal to --rc-start + --op-run + --op-fly + --op-pop, and --op-run a whole
@@ -22,7 +24,7 @@ import { isServerSnapshot } from "./prerender/snapshot";
    took a single step. Nobody ever saw the animation, not "barely".
 
    src/assets/doodles/frames.test.ts asserts the sum and the whole strides. */
-const SHELL_HOLD_MS = 3072;
+const SHELL_HOLD_MS = 2432;
 
 // Hide loading shell once React mounts
 const hideLoadingShell = () => {

@@ -228,7 +228,7 @@
           opacity var(--shell-fade) ease-out,
           visibility 0s linear var(--shell-fade);
       }
-      /* The opening, played ONCE: the figure runs two strides, vanishes, and its
+      /* The opening, played ONCE: the figure runs one stride, vanishes, and its
          body (a vermillon disc) flies in an arc to land as the wordmark's dot,
          which pops. Mockup: a 5.6s loop whose 44%-76% window is the jump.
          These three are the knob; src/main.tsx SHELL_HOLD_MS is their sum plus
@@ -241,7 +241,7 @@
          (138, 117), so travel is +71.8 / +231.9. Below 320px the stack shrinks
          and the landing drifts: the app does not go below 320. */
       #loading-shell {
-        --op-run: 1280ms; /* two strides, whole number of --rc-dur */
+        --op-run: 640ms; /* one stride, whole number of --rc-dur */
         --op-fly: 1456ms; /* vanish to landing */
         --op-pop: 336ms;  /* the dot's pop */
       }
@@ -279,7 +279,7 @@
            shown), same trick as .rc-f. */
         animation:
           op-dot-wait calc(var(--op-run) + var(--op-fly)) steps(1, end),
-          op-dot-pop var(--op-pop) linear calc(var(--op-run) + var(--op-fly)) backwards;
+          op-dot-pop var(--op-pop) cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--op-run) + var(--op-fly)) backwards;
       }
       .shell-fly {
         position: absolute;

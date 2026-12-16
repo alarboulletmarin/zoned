@@ -90,10 +90,10 @@ Le cycle comporte **8 images en 640 ms**, soit 80 ms par image. L'animation
 dit qu'une attente est réelle et qu'elle avance ; ailleurs, une course sans
 raison deviendrait un ornement.
 
-**L'ouverture** se joue une fois, sans boucle. Le Point court deux foulées
-(`--op-run`, 1280 ms), disparaît, puis son corps (un disque vermillon) part en
+**L'ouverture** se joue une fois, sans boucle. Le Point court une foulée
+(`--op-run`, 640 ms), disparaît, puis son corps (un disque vermillon) part en
 arc (`--op-fly`, 1456 ms) et atterrit en point du wordmark, qui fait un pop
-(`--op-pop`, 336 ms). Le point du wordmark est caché jusqu'à l'atterrissage.
+(`--op-pop`, 336 ms, amorti en sortie et non linéaire, sinon il paraît mécanique). Le point du wordmark est caché jusqu'à l'atterrissage.
 La figure est au-dessus du wordmark (écart de 44 px), colonne centrée, le
 wordmark est un SVG en ligne (`currentColor` et `var(--accent)`).
 
@@ -104,7 +104,7 @@ figure) : le disque atterrit donc sur le point à toute largeur de fenêtre
 wordmark ; à refaire si l'un des deux change de taille. Sous 320 px la pile
 rétrécit et l'atterrissage dérive.
 
-`src/main.tsx` retient la coquille pendant `SHELL_HOLD_MS` = **3072 ms** :
+`src/main.tsx` retient la coquille pendant `SHELL_HOLD_MS` = **2432 ms** :
 `--rc-start` plus les trois durées ci-dessus, puis 240 ms de fondu. C'est le
 réglage unique ; `frames.test.ts` garde la somme et le nombre entier de
 foulées. Ce minimum complète une attente déjà en cours ; il ne s'ajoute pas à
