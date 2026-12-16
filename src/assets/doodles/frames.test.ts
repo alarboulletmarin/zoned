@@ -13,6 +13,7 @@ const viewBox = (name: string) => {
   return s.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number) as [number, number, number, number];
 };
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+import { OPENING } from "../../opening";
 
 describe("les cadres recopiés suivent les fichiers SVG", () => {
   /* La frise des phases de PlanViewPage portait sept poses (POSES), leurs
@@ -91,22 +92,31 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
     const stop = Number(html.match(/(\d+\.\d+)%,\s*100% \{ opacity: 0/)![1]);
     expect(Math.abs(stop - 100 / n)).toBeLessThan(0.02);
 
-    /* Et la retenue de la coquille = l'ouverture entière : --rc-start, un nombre
-       ENTIER de foulées (--op-run, sinon la figure serait coupée en plein pas),
-       le vol du disque (--op-fly) et le pop du point (--op-pop). L'atterrissage
-       tombe donc à la fin de la retenue, et la coquille ne part jamais avant. Le
-       nombre de foulées, lui, est libre, c'est le réglage du propriétaire. */
-    const start = num(html, "start");
-    const op = (k: string) => Number(html.match(new RegExp(`--op-${k}:\\s*(\\d+)ms`))![1]);
-    const [run, fly, pop] = [op("run"), op("fly"), op("pop")];
-    const hold = Number(read("src/main.tsx").match(/SHELL_HOLD_MS = (\d+)/)![1]);
+    /* L'ouverture (src/opening.ts) : au moins une foulée ENTIÈRE avant le saut
+       (sinon la figure serait coupée en plein pas), puis l'accroupi, le vol et
+       le gonflement du point, 1,74 s en tout quand l'app est prête à temps.
+       Le saut part d'un pied posé : les images 1 et 5, toutes les 320 ms. */
+    // un groupe d'image contient des <g> (les chaussures) : il finit avant le suivant
+    const frame = (i: number) =>
+      html.match(new RegExp(`<g class="rc-f rc-f--${i}">([\\s\\S]*?)</g>(?=\\s*(?:<g class="rc-f|</svg>))`))![1];
+    const run = OPENING.run;
     expect(run % dur, "la course doit couvrir des foulées entières").toBe(0);
     expect(run).toBeGreaterThanOrEqual(dur);
-    expect(hold, "retenue = départ + foulées + vol + pop").toBe(start + run + fly + pop);
-    // les délais de la coquille s'enchaînent sur ces trois variables
-    expect(html).toContain("animation: op-fly var(--op-fly) linear var(--op-run) both;");
-    expect(html).toContain("calc(var(--op-run) + var(--op-fly))");
-    expect(html).toContain("op-dot-pop var(--op-pop)");
+    expect(OPENING.run + OPENING.crouch + OPENING.fly + OPENING.pop).toBe(1740);
+    expect(read("src/opening.ts")).toContain(`STRIKE_EVERY = ${dur / 2};`);
+    for (const strike of [1, 5]) {
+      const g = frame(strike);
+      expect(g, `image ${strike} : un pied posé, donc pas d'ombre`).not.toContain('ry="6"');
+    }
+
+    /* La pose en vol reprend l'image 4 (en l'air) : même corps, même couleur
+       décalée. Le corps en couleur seule est ce qui atterrit. */
+    const four = frame(4);
+    const air = html.match(/<svg class="shell-air"[^>]*>([\s\S]*?)<\/svg>/)![1];
+    const body = html.match(/<svg class="shell-body"[^>]*>([\s\S]*?)<\/svg>/)![1];
+    const colour = four.match(/<path d="[^"]+" fill="var\(--accent,#E8452A\)" transform="[^"]+"\/>/)![0];
+    expect(air).toContain(colour);
+    expect(body).toBe(colour);
   });
 
   /* Règle 3 : le vermillon touche le sol. La semelle est vermillon en appui,

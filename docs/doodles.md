@@ -93,32 +93,39 @@ Le cycle comporte **8 images en 640 ms**, soit 80 ms par image. L'animation
 dit qu'une attente est réelle et qu'elle avance ; ailleurs, une course sans
 raison deviendrait un ornement.
 
-**L'ouverture** se joue une fois, sans boucle. Le Point court une foulée
-(`--op-run`, 640 ms), disparaît, puis son corps (un disque vermillon) part en
-arc (`--op-fly`, 1456 ms) et atterrit en point du wordmark, qui fait un pop
-(`--op-pop`, 336 ms, amorti en sortie et non linéaire, sinon il paraît mécanique). Le point du wordmark est caché jusqu'à l'atterrissage.
-La figure est au-dessus du wordmark (écart de 44 px), colonne centrée, le
-wordmark est un SVG en ligne (`currentColor` et `var(--accent)`).
+**L'ouverture** se joue une fois, sans boucle, et un seul objet bouge du
+début à la fin (`src/opening.ts`, planche Ouverture, en mouvement du canevas) :
 
-Tout vit dans un seul repère, `.shell-stack` (280 px de large, celle de la
-figure) : le disque atterrit donc sur le point à toute largeur de fenêtre
-(mesuré à 320, 390 et 1280 px : écart de 0,03 px). Le trajet vaut
-+71,8 px en x et +231,9 px en y, calculé depuis les boîtes de la figure et du
-wordmark ; à refaire si l'un des deux change de taille. Sous 320 px la pile
-rétrécit et l'atterrissage dérive.
+1. Le Point court, seul au centre, sans logo.
+2. Il fléchit et saute, toujours depuis un pied posé (images 1 et 5 du cycle).
+3. Son trait s'efface et il ne reste que sa couleur. Pendant ce temps, le
+   papier de la coquille s'efface aussi et l'app apparaît dessous, avec
+   « zoned » sans son point.
+4. Il se pose contre le « d », gonfle un peu, et le logo est complet.
 
-`src/main.tsx` retient la coquille pendant `SHELL_HOLD_MS` = **2432 ms** :
-`--rc-start` plus les trois durées ci-dessus, puis 240 ms de fondu. C'est le
-réglage unique ; `frames.test.ts` garde la somme et le nombre entier de
-foulées. Ce minimum complète une attente déjà en cours ; il ne s'ajoute pas à
-un chargement qui a duré plus longtemps.
+Durées : au moins une foulée (640 ms), l'accroupi (120 ms), le vol (780 ms)
+et le gonflement (200 ms), soit **1,74 s** quand l'app est prête à temps.
+L'app répond aux clics dès le saut. Un chargement lent fait courir le Point
+plus longtemps : il saute au premier pied posé qui suit l'arrivée de l'app.
+
+La course est en CSS dans `index.html`, parce qu'elle commence avant le
+bundle. Le saut est en JS : sa cible est l'encre du vrai point du wordmark
+dans le header, mesurée une fois l'app affichée, donc l'atterrissage tient à
+toute largeur et sur toute route (mesuré à 320, 390 et 1280 px : écart de
+0,01 px). La trajectoire est celle de la planche, normalisée de 0 à 1 puis
+rejouée vers cette cible. La pose en vol reprend l'image 4 du cycle, jambes
+repliées. Tant que la coquille est là, le point du header est caché
+(`:has(#loading-shell:not(.hidden))`), et il réapparaît dans l'image même où
+le corps disparaît. `frames.test.ts` garde la somme, la foulée entière, les
+pieds posés et la pose en vol.
 
 Le SVG du cycle est recopié en dur dans `index.html`, avant le chargement de
 React. `src/assets/doodles/frames.test.ts` vérifie cette copie et sa cadence.
 Le cycle affiché dans l'app et celui de la coquille doivent rester identiques.
 
 Sous `prefers-reduced-motion`, la figure reste sur la première pose, en appui,
-avec le wordmark complet et son point, sans vol. La coquille garde sa retenue : réduire le mouvement ne retire pas l'ouverture.
+puis l'app s'affiche, sans saut, avec son point. La coquille garde sa retenue
+d'une foulée : réduire le mouvement ne retire pas l'ouverture.
 Le réglage `openingAnimation` propose `system`, `always` et `never`. Seul
 `never` supprime explicitement la retenue ; `always` autorise le cycle même
 si le système réduit les animations, à la demande de la personne.
