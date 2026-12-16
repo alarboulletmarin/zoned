@@ -1,3 +1,4 @@
+import { ACTIVITY_ICONS, type ActivityIconKey } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
@@ -7,7 +8,7 @@ import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
-import { Star, Flag, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dumbbell, Dices, Lock, LockOpen, Copy, Plus, Run, Bike, Pool } from "@/components/icons";
+import { Star, Flag, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dices, Lock, LockOpen, Copy, Plus} from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
@@ -63,20 +64,15 @@ export type WorkoutCardProfile =
   | { kind: "zones"; blocks: ZoneBarBlock[] }
   | { kind: "strength"; intensity: StrengthIntensity };
 
-/** The sport a card names, as an icon: the library's own vocabulary. */
-const DISCIPLINE_ICON = {
-  running: Run,
-  cycling: Bike,
-  swimming: Pool,
-  strength: Dumbbell,
-} as const;
 
 /**
  * The sport of a session, or null when it has none to name (yoga, cross
  * training, a loose rest): those keep the dot and nothing more, an icon
  * naming a sport they are not would be worse than none.
  */
-function cardDiscipline(session: PlanSession): keyof typeof DISCIPLINE_ICON | null {
+function cardDiscipline(session: PlanSession): ActivityIconKey | null {
+  const activity = activityKindOf(session.workoutId);
+  if (activity) return activity.kind;
   if (session.sessionType === "strength" || session.workoutId.startsWith("STR-")) return "strength";
   const d = sessionDiscipline(session);
   return d === "other" ? null : d;
@@ -1166,7 +1162,7 @@ const DayCell = memo(function DayCell({
         const isStrength = session.sessionType === "strength" || session.workoutId?.startsWith("STR-");
         const isActivity = isActivitySession(session.workoutId);
         const discipline = cardDiscipline(session);
-        const DisciplineIcon = discipline ? DISCIPLINE_ICON[discipline] : null;
+        const DisciplineIcon = discipline ? ACTIVITY_ICONS[discipline] : null;
         const profile = workoutProfiles?.[session.workoutId];
         // An activity carries its own zone and load, from its planned effort,
         // so its card reads like the others: Z2, 45 min, 33 TSS.
@@ -1365,8 +1361,8 @@ const DayCell = memo(function DayCell({
                       <span
                         role="img"
                         className="zn-sess__sport"
-                        aria-label={t(`library:activityToggle.${discipline}`)}
-                        title={t(`library:activityToggle.${discipline}`)}
+                        aria-label={isActivity ? t(`plan:activity.${discipline}`) : t(`library:activityToggle.${discipline}`)}
+                        title={isActivity ? t(`plan:activity.${discipline}`) : t(`library:activityToggle.${discipline}`)}
                       >
                         <DisciplineIcon className="zn-sess__icon" />
                       </span>

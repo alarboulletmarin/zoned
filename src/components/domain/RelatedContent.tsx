@@ -1,10 +1,11 @@
+import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 // src/components/domain/RelatedContent.tsx
 // Shared component showing related workouts, articles, and glossary terms.
 
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Dumbbell, Book } from "@/components/icons";
+import { BookOpen, Book } from "@/components/icons";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { WorkoutCardCompact } from "@/components/domain/WorkoutCard";
@@ -99,7 +100,7 @@ export function RelatedContent({
         {workouts.length > 0 && (
           <div className="zn-stack">
             <h3 className="zn-row zn-kicker" style={{ "--gap": "var(--sp-3)" } as React.CSSProperties}>
-              <Dumbbell className="zn-related__icon" />
+              <ActivityIcon name="strength" className="zn-related__icon" />
               {t("relatedContent.workouts")}
             </h3>
             <div className="zn-stack" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>

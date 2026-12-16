@@ -26,6 +26,11 @@ Les glyphes de catégorie ont quitté Material pour les pictogrammes Point de
 `CategoryIcon.tsx`, conservent le contrat `IconProps` avec une seule version du
 tracé. Leur taille minimale est de 20 px, y compris dans les badges.
 Les cinq pictogrammes de navigation sont livrés sans être branchés.
+Les sports et activités hors catalogue (course, vélo, vélotaf, natation,
+entraînement croisé, yoga, repos, renforcement) passent par `ACTIVITY_ICONS`
+(`ActivityIcon.tsx`) : `Run`, `Bike`, `Pool`, `Stretching` et `Dumbbell` n'y
+servent plus qu'en dessous de 20 px (rail et mois de Aujourd'hui, matériel,
+calendrier du plan), et `Moon` que pour le thème et la nutrition.
 Les icônes d'interface restent en Material Symbols Sharp dans
 `src/components/icons/`. La direction artistique est décrite dans [doodles.md](doodles.md).
 

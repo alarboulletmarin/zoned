@@ -1,7 +1,10 @@
+import type { ComponentType } from "react";
+import type { IconProps } from "@/components/icons";
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Calendar, ChevronDown, Clock, Dumbbell, Mountain, Route, Run, Search, SlidersHorizontal, Sparkles, Bike, Pool, Gauge } from "@/components/icons";
+import { Calendar, ChevronDown, Clock, Mountain, Route, Search, SlidersHorizontal, Sparkles, Gauge } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import {
   DropdownMenu,
@@ -56,12 +59,12 @@ interface ChangeSessionSheetProps {
   onPick: (workout: AnyWorkoutTemplate, discipline: Exclude<Discipline, "running"> | null) => void;
 }
 
-const FAMILY_ICON: Record<AlternativeFamily, typeof Run> = {
+const FAMILY_ICON: Record<AlternativeFamily, ComponentType<IconProps>> = {
   hills_trail: Mountain,
-  road: Run,
-  strength: Dumbbell,
-  cycling: Bike,
-  swimming: Pool,
+  road: ACTIVITY_ICONS.run,
+  strength: ACTIVITY_ICONS.strength,
+  cycling: ACTIVITY_ICONS.cycling,
+  swimming: ACTIVITY_ICONS.swimming,
 };
 
 interface Catalogues {
@@ -292,7 +295,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
                 aria-pressed={family === fam}
                 onClick={() => setFamily(fam)}
               >
-                <Icon size={16} />
+                <Icon size={20} />
                 {t(`page.change.family.${fam}`)}
               </button>
             );

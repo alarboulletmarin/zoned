@@ -1,3 +1,4 @@
+import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -6,20 +7,12 @@ import { restoredPositions, useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
 import {
-  Activity,
   ArrowRight,
-  Bike,
   Check,
-  Dumbbell,
   Flag,
-  Moon,
   MoreVertical,
   Plus,
-  Pool,
-  Run,
-  Stretching,
-  X,
-} from "@/components/icons";
+  X} from "@/components/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -102,20 +95,12 @@ export function SessionIcon({
   if (workout) return <CategoryIcon category={workout.category} size="sm" />;
   if (session) {
     const kind = activityKindOf(session.workoutId);
-    if (kind) {
-      if (kind.kind === "strength") return <Dumbbell size={size} />;
-      if (kind.kind === "cycling" || kind.kind === "commute") return <Bike size={size} />;
-      if (kind.kind === "swimming") return <Pool size={size} />;
-      if (kind.kind === "yoga") return <Stretching size={size} />;
-      if (kind.kind === "rest") return <Moon size={size} />;
-      return <Activity size={size} />;
-    }
-    if (session.sessionType === "strength") return <Dumbbell size={size} />;
+    if (kind) return <ActivityIcon name={kind.kind} size={size} />;
+    if (session.sessionType === "strength") return <ActivityIcon name="strength" size={size} />;
     const discipline = sessionDiscipline(session);
-    if (discipline === "cycling") return <Bike size={size} />;
-    if (discipline === "swimming") return <Pool size={size} />;
+    if (discipline === "cycling" || discipline === "swimming") return <ActivityIcon name={discipline} size={size} />;
   }
-  return <Run size={size} />;
+  return <ActivityIcon name="run" size={size} />;
 }
 
 function StatusGlyph({ status }: { status: PlanWeekSession["status"] }) {
@@ -355,7 +340,7 @@ export function PlanDayList({
     const body = (
       <>
         <span className="zn-plansess__icon" aria-hidden="true">
-          {activity.discipline === "cycling" ? <Bike size={18} /> : activity.discipline === "swimming" ? <Pool size={18} /> : <Run size={18} />}
+          <ActivityIcon name={activity.discipline === "cycling" || activity.discipline === "swimming" ? activity.discipline : "run"} />
         </span>
         <span className="zn-plansess__text">
           <span className="zn-plansess__name">{name}</span>
@@ -429,7 +414,7 @@ export function PlanDayList({
                     change. Un jour qui n'a qu'elles s'y lit donc en repos. */}
                 {(editing ? day.sessions.length === 0 : day.rest) && (
                   <p className="zn-planday__rest">
-                    <Moon size={20} />
+                    <ActivityIcon name="rest" />
                     {t("page.day.rest")}
                   </p>
                 )}

@@ -1,3 +1,5 @@
+import type { IconProps } from "@/components/icons";
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
@@ -13,12 +15,7 @@ import {
   Sparkles,
   RotateCcw,
   Filter,
-  Run,
-  Bike,
-  Pool,
-  Dumbbell,
-  CalendarRange,
-} from "@/components/icons";
+  CalendarRange} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -79,12 +76,12 @@ const DURATION_PRESETS: { label: string; value: number }[] = [
 
 const DISCIPLINE_ICONS: Record<
   DrawDiscipline,
-  React.ComponentType<{ className?: string; size?: number }>
+  React.ComponentType<IconProps>
 > = {
-  running: Run,
-  cycling: Bike,
-  swimming: Pool,
-  strength: Dumbbell,
+  running: ACTIVITY_ICONS.running,
+  cycling: ACTIVITY_ICONS.cycling,
+  swimming: ACTIVITY_ICONS.swimming,
+  strength: ACTIVITY_ICONS.strength,
 };
 
 const ZONE_NUMBERS: ZoneNumber[] = [1, 2, 3, 4, 5, 6];
@@ -403,7 +400,7 @@ export function DrawSessionPage() {
                         selected={filters.disciplines.includes(d)}
                         onClick={() => toggleDiscipline(d)}
                       >
-                        <Icon size={15} />
+                        <Icon size={20} />
                         {t(`activityToggle.${d}`)}
                       </Chip>
                     );
@@ -698,7 +695,7 @@ function ResultCard({
       className="zn-row zn-kicker zn-kicker--inline"
       style={{ "--gap": "var(--sp-4)" } as CSSProperties}
     >
-      <DisciplineIcon size={14} />
+      <DisciplineIcon size={20} />
       <span>{t(`activityToggle.${discipline}`)}</span>
       <span className="zn-category-label">{isStrengthWorkout(workout) && <CategoryIcon category={workout.category} size="sm" />}{methodLabel}</span>
       <span className="zn-mono">n°{getWorkoutNumber(workout.id)}</span>

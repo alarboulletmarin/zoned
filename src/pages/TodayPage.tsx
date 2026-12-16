@@ -1,3 +1,4 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import type { SupportedLanguage } from "@/i18n/languages";
 import {
@@ -141,12 +142,16 @@ import { shortSourceName } from "@/lib/todayComposeTimeline";
  * endroit (`library:activityToggle`), pour que la course ne s'appelle pas
  * Course ici et Course à pied là.
  */
+/** Material glyphs for the 9 to 13px rail and month marks, too small for a pictogram. */
 const KIND_ICONS: Record<SessionKind, FunctionComponent<IconProps>> = {
   running: Run,
   cycling: Bike,
   swimming: Pool,
   strength: Dumbbell,
 };
+
+/** The glyph of a placed session: its activity kind when it is one, else its sport. */
+const sessionGlyph = (s: PlanSession) => ACTIVITY_ICONS[activityKindOf(s.workoutId)?.kind ?? sessionKind(s)];
 
 /**
  * Le cockpit.
@@ -1398,7 +1403,7 @@ function CockpitSession({
      premier : on ne prépare pas le même sac pour un footing et pour une
      séance de natation. */
   const kind = sessionKind(session);
-  const KindIcon = KIND_ICONS[kind];
+  const KindIcon = sessionGlyph(session);
 
   const [closeOpen, setCloseOpen] = useState(false);
   const [closeAnchor, setCloseAnchor] = useState<HTMLElement | null>(null);

@@ -1,14 +1,10 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useTranslation } from "react-i18next";
 import {
-  Run,
-  Bike,
-  Pool,
-  Dumbbell,
   Sparkles,
   Loader2,
   LockOpen,
-  X,
-} from "@/components/icons";
+  X} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Segmented } from "@/components/ui/segmented";
@@ -34,7 +30,7 @@ const DAYS: DayIndex[] = [0, 1, 2, 3, 4, 5, 6];
 const DISCIPLINE_ICONS: Record<
   DrawDiscipline,
   React.ComponentType<{ className?: string }>
-> = { running: Run, cycling: Bike, swimming: Pool, strength: Dumbbell };
+> = { running: ACTIVITY_ICONS.running, cycling: ACTIVITY_ICONS.cycling, swimming: ACTIVITY_ICONS.swimming, strength: ACTIVITY_ICONS.strength };
 
 /**
  * Generator settings for "Ma semaine" (Epic #83), always expanded (no

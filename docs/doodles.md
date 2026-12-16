@@ -1,7 +1,7 @@
 # Doodles : la direction artistique du Point
 
 Le point vermillon du logo devient le personnage de l'app. La famille compte
-19 doodles et 24 pictogrammes. Ce document dit ce qui les fait tenir ensemble,
+19 doodles et 32 pictogrammes. Ce document dit ce qui les fait tenir ensemble,
 et où les placer. Les jetons du système visuel sont dans `src/styles/design/`.
 
 ## Les six règles
@@ -110,6 +110,21 @@ Les doodles vivent dans `src/assets/doodles/`, les pictogrammes dans
 soulignés. Cinq autres sont prévus pour la navigation : `today`, `sessions`,
 `plan`, `calculators`, `learn`. Leur présence dans les assets ne demande pas
 d'ajouter des icônes à la navigation.
+
+## Les pictogrammes d'activité
+
+Sept pictogrammes couvrent ce qui est hors catalogue : `run` (séance de course
+générique), `cycling`, `commute` (le vélotaf, un vélo avec son sac), `swimming`,
+`cross-training`, `yoga` et `rest` (un Z de sommeil, plus de lune). Le
+renforcement générique réutilise `runner-full-body`. `ActivityIcon.tsx`
+(`ACTIVITY_ICONS`) tient l'unique table : disciplines, types d'activité du plan
+et `other` du journal. **Dessinés depuis le générateur, à relire par la
+direction artistique** : `run` ressemble encore à une botte, `cycling` et
+`commute` ne se distinguent à 20 px que par le sac. Sous 20 px (rail et mois de
+Aujourd'hui, glyphes de matériel, bascule de thème) les glyphes restent en
+Material.
+
+`bun scripts/doodles/write.mjs` réécrit aussi `src/assets/pictos/`.
 
 ## Regarder avant de corriger
 

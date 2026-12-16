@@ -1,6 +1,7 @@
+import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
-import { Clock, Dumbbell } from "@/components/icons";
+import { Clock} from "@/components/icons";
 import { ZoneBadge } from "@/components/domain/ZoneBadge";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getPeakZone, CATEGORY_META } from "@/types";
@@ -57,7 +58,7 @@ export function SearchResultItem({ workout, isSelected, onClick }: SearchResultI
 
       {/* Badge */}
       {isStrength ? (
-        <Dumbbell />
+        <ActivityIcon name="strength" />
       ) : (
         <ZoneBadge zone={dominantZone!} size="sm" />
       )}

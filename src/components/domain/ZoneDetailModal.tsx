@@ -1,6 +1,7 @@
+import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Brain, Heart, Sparkles, Dumbbell, ArrowRight } from "@/components/icons";
+import { Brain, Heart, Sparkles, ArrowRight } from "@/components/icons";
 import {
   Dialog,
   DialogContent,
@@ -91,7 +92,7 @@ export function ZoneDetailModal({
           {/* Examples Section */}
           <section className="zn-zonedetail__section">
             <h4 className="zn-zonedetail__heading">
-              <Dumbbell />
+              <ActivityIcon name="strength" />
               {t("zones.exampleWorkouts")}
             </h4>
             <div className="zn-zonedetail__examples">

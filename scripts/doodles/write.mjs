@@ -3,11 +3,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { poses } from "./poses.mjs";
 import { frames } from "./run.mjs";
+import { pictos } from "./pictos.mjs";
 
 const OUT = new URL("../../src/assets/doodles/", import.meta.url).pathname;
+const PICTOS = new URL("../../src/assets/pictos/", import.meta.url).pathname;
 const HTML = new URL("../../index.html", import.meta.url).pathname;
 
 for (const [name, { svg }] of Object.entries(poses)) writeFileSync(`${OUT}${name}.svg`, svg + "\n");
+
+for (const [name, { svg }] of Object.entries(pictos)) writeFileSync(`${PICTOS}${name.replaceAll("_", "-")}.svg`, svg + "\n");
 
 // House contract: one <g class="rc-f rc-f--N"> per frame, no <style>, frame 1 is a contact pose.
 const VB = "40 40 280 270";

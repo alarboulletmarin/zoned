@@ -567,11 +567,11 @@
   flex: none;
 }
 
-/* A step above the dot's own 12px: the sport is the first thing to read on a
-   card, and a 12px glyph beside a 10px dot reads as one more dot. */
+/* The sport is the first thing to read on a card, and a Point pictogram
+   needs 20px: smaller, its dot and its reserves stop reading. */
 .zn-sess__sport > .zn-sess__icon {
-  inline-size: var(--sp-8);
-  block-size: var(--sp-8);
+  inline-size: var(--sp-10);
+  block-size: var(--sp-10);
   color: var(--text-body);
 }
 

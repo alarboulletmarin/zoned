@@ -1,3 +1,4 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import {
   useEffect,
   useMemo,
@@ -7,7 +8,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Activity as ActivityIcon, Bike, ChevronDown, Pool, Run } from "@/components/icons";
+import { ChevronDown} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { ChronoInput } from "@/components/ui/chrono-input";
 import { DateInput } from "@/components/ui/date-input";
@@ -120,10 +121,10 @@ interface ActivityLogPanelProps {
 }
 
 const DISCIPLINE_ICONS = {
-  cycling: Bike,
-  running: Run,
-  swimming: Pool,
-  other: ActivityIcon,
+  cycling: ACTIVITY_ICONS.cycling,
+  running: ACTIVITY_ICONS.running,
+  swimming: ACTIVITY_ICONS.swimming,
+  other: ACTIVITY_ICONS.other,
 } as const;
 
 /** Un nombre saisi, ou `undefined`. La virgule décimale française est admise. */
@@ -430,7 +431,7 @@ function ActivityForm({
         return {
           value: id,
           label: t(`activity:discipline.${id}`),
-          icon: <Icon size={16} />,
+          icon: <Icon size={20} />,
         };
       }),
     [t],

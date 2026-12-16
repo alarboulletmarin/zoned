@@ -26,6 +26,14 @@ const P = {
   plyometrics: ["Pliométrie", f("M25 28H42V42H25Z", 5) + s("M7 41C7 22 14 14 24 12", 5.5) + dot(33.5, 13)],
   mobility: ["Mobilité", s("M7 41C7 18 18 8 34 8") + s("M7 41H41", 6) + dot(38, 22)],
   prehab: ["Prévention", `<g transform="rotate(-38 24 24)"><rect x="1" y="13" width="46" height="22" rx="11" fill="${I}"/><rect x="14.500" y="13" width="19" height="22" fill="var(--picto-paper,#F6F5F2)"/><path d="M14.500 13V35M33.500 13V35" stroke="${I}" stroke-width="2"/><path d="M14 15H34M14 33H34" stroke="${I}" stroke-width="4"/></g>` + dot(24, 24)],
+  // activités hors catalogue
+  run: ["Course", f("M5 38V12H15L19 22C24 27 31 27 37 30Q43 32 43 38Z", 4) + dot(14, 29)],
+  cycling: ["Vélo", `<circle cx="11" cy="33" r="8" fill="none" stroke="${I}" stroke-width="5"/><circle cx="37" cy="33" r="8" fill="none" stroke="${I}" stroke-width="5"/>` + s("M11 33L22 19H30L37 33", 5) + dot(24, 8)],
+  commute: ["Vélotaf", `<circle cx="11" cy="35" r="8" fill="none" stroke="${I}" stroke-width="5"/><circle cx="37" cy="35" r="8" fill="none" stroke="${I}" stroke-width="5"/>` + s("M11 35L21 22H31L37 35", 5) + f("M9 6H25V20H9Z", 4) + dot(37, 11)],
+  swimming: ["Natation", s("M4 28C9 22 13 22 18 28S28 34 33 28S39 22 44 28M4 40C9 34 13 34 18 40S28 46 33 40S39 34 44 40", 5) + dot(32, 12)],
+  cross_training: ["Entraînement croisé", s("M24 24C18 12 5 12 5 24S18 36 24 24S42 36 43 24S30 12 24 24Z", 6) + dot(24, 24)],
+  yoga: ["Yoga", f("M24 17C31 25 31 35 24 43C17 35 17 25 24 17Z", 3) + s("M6 24C16 25 21 33 22 41M42 24C32 25 27 33 26 41", 5) + dot(24, 8)],
+  rest: ["Repos", s("M8 12H29L8 38H30", 6) + dot(38, 12)],
   // navigation
   today: ["Aujourd'hui", s("M5 35H43") + s("M14 43H34", 5.5) + s("M24 5V10M8 12L11.500 15.500M40 12L36.500 15.500", 5) + dot(24, 24)],
   weeks: ["Semaines", s([34, 26, 30, 22, 32, 38, 28].map((y, i) => `M${6 + 6 * i} 42V${y}`).join(""), 4) + dot(24, 8)],
