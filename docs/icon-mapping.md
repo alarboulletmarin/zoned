@@ -31,6 +31,12 @@ entraînement croisé, yoga, repos, renforcement) passent par `ACTIVITY_ICONS`
 (`ActivityIcon.tsx`) : `Run`, `Bike`, `Pool`, `Stretching` et `Dumbbell` n'y
 servent plus qu'en dessous de 20 px (rail et mois de Aujourd'hui, matériel,
 calendrier du plan), et `Moon` que pour le thème et la nutrition.
+Les concepts (jour de course, glossaire, science, conseil, caféine, hydratation,
+alimentation, objectif, intensité, montre, suggestion) ont aussi leur pictogramme,
+exporté par `ConceptIcon.ts` (voir [doodles.md](doodles.md)). `Flag`, `Book`,
+`BookOpen`, `Brain`, `FlaskConical`, `Lightbulb`, `Coffee`, `Droplets`,
+`Utensils`, `Target`, `Zap`, `Watch` et `Sparkles` ne servent plus que sous
+20 px et dans les boutons, menus et badges dont le CSS fixe la taille.
 Les icônes d'interface restent en Material Symbols Sharp dans
 `src/components/icons/`. La direction artistique est décrite dans [doodles.md](doodles.md).
 

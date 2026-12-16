@@ -41,5 +41,18 @@ const P = {
   plan: ["Plan", `<rect x="6" y="9" width="36" height="33" rx="7" fill="none" stroke="${I}" stroke-width="6"/>` + s("M16 4V11M32 4V11") + s("M15.500 21H16.500") + dot(28, 29)],
   calculators: ["Calculateurs", s("M6 36A18 18 0 1 1 42 36") + s("M24 33L33 21", 6) + dot(24, 35)],
   learn: ["Comprendre", f("M5 20C12 18 19 20 24 24C29 20 36 18 43 20V40C36 38 29 39 24 43C19 39 12 38 5 40Z", 4) + dot(24, 10)],
+  // concepts
+  finish: ["Jour de course", s("M11 6V43") + f("M14 8H40L33 18L40 28H14Z", 4) + dot(36, 38)],
+  glossary: ["Glossaire", `<rect x="8" y="5" width="30" height="38" rx="5" fill="none" stroke="${I}" stroke-width="6"/>` + s("M16 5V43", 5) + dot(28, 24)],
+  science: ["Science", s("M19 5H29M21 5V18L9 40Q8 43 11 43H37Q40 43 39 40L27 18V5", 5) + dot(24, 34)],
+  mind: ["Mécanisme", s("M24 10C20 5 10 8 11 17C5 20 6 30 12 32C12 39 21 41 24 37C27 41 36 39 36 32C42 30 43 20 37 17C38 8 28 5 24 10Z", 5) + dot(24, 23)],
+  tip: ["Conseil", s("M16 33C9 26 10 8 24 8S39 26 32 33V36H16Z", 5) + s("M18 43H30", 5) + dot(24, 21)],
+  caffeine: ["Caféine", s("M7 14H32V28Q32 40 20 40Q7 40 7 28Z", 5) + s("M32 18H35Q42 18 42 25T35 32H31", 5) + dot(20, 27)],
+  water: ["Hydratation", s("M24 6C31 16 37 23 37 30A13 13 0 0 1 11 30C11 23 17 16 24 6Z", 5) + dot(24, 31)],
+  food: ["Alimentation", f("M6 24H42C42 35 34 42 24 42S6 35 6 24Z", 4) + dot(24, 11)],
+  goal: ["Objectif", `<circle cx="24" cy="24" r="15" fill="none" stroke="${I}" stroke-width="5"/>` + s("M24 4V10M24 38V44M4 24H10M38 24H44", 5) + dot(24, 24)],
+  effort: ["Intensité", f("M27 4L9 27H22L19 44L39 20H26Z", 4) + dot(12, 38)],
+  watch: ["Montre", s("M14 13H34Q38 13 38 17V31Q38 35 34 35H14Q10 35 10 31V17Q10 13 14 13Z", 5) + s("M18 13L20 4H28L30 13M18 35L20 44H28L30 35", 5) + dot(24, 24)],
+  suggest: ["Suggestion", f("M24 4Q26 20 42 24Q26 28 24 44Q22 28 6 24Q22 20 24 4Z", 3) + dot(38, 10)],
 };
 export const pictos = Object.fromEntries(Object.entries(P).map(([k, [label, g]]) => [k, { label, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">${g}</svg>` }]));

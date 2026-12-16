@@ -1,7 +1,7 @@
 # Doodles : la direction artistique du Point
 
 Le point vermillon du logo devient le personnage de l'app. La famille compte
-19 doodles et 32 pictogrammes. Ce document dit ce qui les fait tenir ensemble,
+19 doodles et 44 pictogrammes. Ce document dit ce qui les fait tenir ensemble,
 et où les placer. Les jetons du système visuel sont dans `src/styles/design/`.
 
 ## Les six règles
@@ -170,6 +170,35 @@ point. Sous 20 px (rail et mois de Aujourd'hui, glyphes de matériel, bascule de
 thème) les glyphes restent en Material.
 
 `bun scripts/doodles/write.mjs` réécrit aussi `src/assets/pictos/`.
+
+## Les pictogrammes de concept
+
+Douze pictogrammes disent un contenu ou une idée, pas une commande :
+`finish` (jour de course, un drapeau), `glossary`, `science` (une fiole),
+`mind` (le mécanisme, ex-Brain), `tip` (conseil), `caffeine`, `water`, `food`,
+`goal` (une cible), `effort` (un éclair), `watch` et `suggest` (une étincelle).
+Ils sont réunis dans `ConceptIcon.ts`, avec les réemplois `ArticleIcon`
+(`learn`), `CalculatorIcon` (`calculators`) et `TrailIcon` (`trail`).
+Même contrat que les glyphes Material (`IconProps`), 20 px au minimum.
+
+Branchés là où la boîte fait 20 px ou plus : pastilles et cartes de la
+nutrition (le CSS passe de 15-18 px à 20 px), bande de liens de la nutrition,
+drapeau du jour de course (calendrier, semaine, liste du plan), `TipCard`,
+contenus liés, `ScienceSection`, état vide du profil.
+
+Restent en Material, parce que le site demande moins de 20 px ou que le
+bouton fixe la taille : drapeau, étincelle, ampoule, montagne, cible, éclair et
+livre dans les boutons, badges, menus et titres (WorkoutCard, WorkoutRow,
+WorkoutFilters, ZoneDetailModal, ExportMenu, RaceSimulatorPage, RaceSimForm,
+RunnerProfilePage, ExportableWorkoutCard, TopBar, WeekViewPage, DrawSessionPage,
+PathScreen, ChangeSessionSheet, PlanDialogs, ArticlePage, ContentPreview,
+PlanAuditPanel, WeekGuidancePanel), les cartes de collection et de semaine, les
+onglets des guides, la palette de commandes, et la carte d'avantages de la
+comparaison (quatre glyphes de 16 px côte à côte).
+
+**Dessinés depuis le générateur, à relire par la direction artistique** : tous
+les douze. `mind` se lit comme un nuage à 20 px, `science` a son point qui
+mord le trait de la fiole, `food` est un bol sans cuillère.
 
 ## Regarder avant de corriger
 

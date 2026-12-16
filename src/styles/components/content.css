@@ -211,8 +211,8 @@
 }
 
 .zn-tip__icon {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 20px;
+  block-size: 20px;
   flex: none;
   margin-block-start: 2px;
   color: var(--text-body);
@@ -364,8 +364,8 @@
 }
 
 .zn-related__icon {
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: 20px;
+  block-size: 20px;
   flex: none;
   margin-block-start: 2px;
   color: var(--text-faint);
@@ -400,8 +400,8 @@
 }
 
 .zn-science__glyph {
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: 20px;
+  block-size: 20px;
   flex: none;
   color: var(--text-faint);
 }

@@ -108,8 +108,8 @@
 }
 
 .zn-nut-glyph > svg {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 20px;
+  block-size: 20px;
 }
 
 .zn-nut-glyph[data-size="sm"] {
@@ -118,8 +118,8 @@
 }
 
 .zn-nut-glyph[data-size="sm"] > svg {
-  inline-size: 15px;
-  block-size: 15px;
+  inline-size: 20px;
+  block-size: 20px;
 }
 
 /* A short fact in a box: a duration, a dose, a verdict. Mono, uppercase,
@@ -413,8 +413,8 @@
 }
 
 .zn-nut-cta__head > svg {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 20px;
+  block-size: 20px;
   flex: none;
 }
 
@@ -512,8 +512,8 @@
 }
 
 .zn-nut-step__mark > svg {
-  inline-size: 15px;
-  block-size: 15px;
+  inline-size: 20px;
+  block-size: 20px;
 }
 
 .zn-nut-step__body {
@@ -649,8 +649,8 @@
 }
 
 .zn-nut-week__icon {
-  inline-size: 15px;
-  block-size: 15px;
+  inline-size: 20px;
+  block-size: 20px;
   flex: none;
   color: var(--text-faint);
 }

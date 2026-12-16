@@ -1,4 +1,5 @@
 import { ActivityIcon } from "@/components/domain/ActivityIcon";
+import { FinishIcon } from "@/components/domain/ConceptIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -9,7 +10,6 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   Check,
-  Flag,
   MoreVertical,
   Plus,
   X} from "@/components/icons";
@@ -193,7 +193,7 @@ export function PlanDayList({
         <div key={index} className="zn-plansess" data-kind={slot.kind}>
           {intermediate && <span className="zn-plansess__tag">{t("page.race.intermediate")}</span>}
           <div className="zn-plansess__race">
-            <Flag size={20} />
+            <FinishIcon size={20} />
             <span className="zn-plansess__racename">
               <span>{intermediate ? t("page.race.intermediate") : t("page.race.title")}</span>
               {sub && <span className="zn-plansess__racesub">{sub}</span>}

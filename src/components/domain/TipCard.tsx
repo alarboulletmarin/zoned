@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Lightbulb, ChevronRight } from "@/components/icons";
+import { ChevronRight } from "@/components/icons";
+import { TipIcon } from "@/components/domain/ConceptIcon";
 import { cn } from "@/lib/utils";
 import type { Tip } from "@/data/tips";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
@@ -44,7 +45,7 @@ export function TipCard({
 
   return (
     <div className={cn("zn-tip", className)} data-variant={variant}>
-      <Lightbulb className="zn-tip__icon" />
+      <TipIcon className="zn-tip__icon" />
       <div className="zn-tip__body">
         {variant === "card" && (
           <span className="zn-kicker zn-kicker--inline">{t("tips.title")}</span>

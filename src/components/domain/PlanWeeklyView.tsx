@@ -8,7 +8,8 @@ import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
-import { Star, Flag, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dices, Lock, LockOpen, Copy, Plus} from "@/components/icons";
+import { FinishIcon } from "@/components/domain/ConceptIcon";
+import { Star, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dices, Lock, LockOpen, Copy, Plus} from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
@@ -1219,12 +1220,12 @@ const DayCell = memo(function DayCell({
             >
               {isRaceDay ? (
                 <>
-                  <Flag className="zn-sess__flag" />
+                  <FinishIcon className="zn-sess__flag" />
                   <span className="zn-sess__race-label">{t("calendar.race")}</span>
                 </>
               ) : isIntermediateRace ? (
                 <>
-                  <Flag className="zn-sess__flag" />
+                  <FinishIcon className="zn-sess__flag" />
                   <span className="zn-sess__race-label">
                     {weekData?.intermediateRace?.raceDistance
                       ? pickLang(RACE_DISTANCE_META[weekData.intermediateRace.raceDistance], "label")

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Zap, Utensils, Moon } from "@/components/icons";
+import { Moon } from "@/components/icons";
+import { EffortIcon, FoodIcon } from "@/components/domain/ConceptIcon";
 import type { IconProps } from "@/components/icons";
 
 interface Phase {
@@ -8,8 +9,8 @@ interface Phase {
 }
 
 const PHASES: Phase[] = [
-  { key: "immediate", Icon: Zap },
-  { key: "short", Icon: Utensils },
+  { key: "immediate", Icon: EffortIcon },
+  { key: "short", Icon: FoodIcon },
   { key: "long", Icon: Moon },
 ];
 

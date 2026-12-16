@@ -6,7 +6,8 @@ import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
-import { Star, Flag, Clock, Trash2, Eye, Dumbbell } from "@/components/icons";
+import { FinishIcon } from "@/components/domain/ConceptIcon";
+import { Star, Clock, Trash2, Eye, Dumbbell } from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { TrainingPlan, PlanSession, IntermediateGoal } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
@@ -802,7 +803,7 @@ const SessionCell = memo(function SessionCell({
   if (isRaceDay) {
     return (
       <div className="zn-sess" data-kind="race">
-        <Flag className="zn-sess__flag" />
+        <FinishIcon className="zn-sess__flag" />
         <span className="zn-sess__race-label">{t("calendar.race")}</span>
       </div>
     );
@@ -813,7 +814,7 @@ const SessionCell = memo(function SessionCell({
     const distLabel = distMeta ? pick(distMeta, "label") : intermediateRace?.raceDistance;
     return (
       <div className="zn-sess" data-kind="intermediate">
-        <Flag className="zn-sess__flag" />
+        <FinishIcon className="zn-sess__flag" />
         <span className="zn-sess__race-label">
           {distLabel || t("intermediateGoals.raceDayLabel")}
         </span>

@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { ScienceIcon } from "@/components/domain/ConceptIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { toast } from "@/components/ui/toast";
@@ -12,7 +13,6 @@ import {
   Trash2,
   Plus,
   Target,
-  FlaskConical,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -777,7 +777,7 @@ function BenchmarkHistorySection({
       {benchmarks.length === 0 ? (
         <EmptyState
           variant="not-started"
-          icon={FlaskConical}
+          icon={ScienceIcon}
           title={t("benchmarks.emptyTitle")}
           description={t("benchmarks.empty")}
           action={
