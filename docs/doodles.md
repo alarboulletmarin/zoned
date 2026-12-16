@@ -174,9 +174,10 @@ thème) les glyphes restent en Material.
 ## Les pictogrammes de concept
 
 Douze pictogrammes disent un contenu ou une idée, pas une commande :
-`finish` (jour de course, un drapeau), `glossary`, `science` (une fiole),
-`mind` (le mécanisme, ex-Brain), `tip` (conseil), `caffeine`, `water`, `food`,
-`goal` (une cible), `effort` (un éclair), `watch` et `suggest` (une étincelle).
+`finish` (jour de course, un drapeau), `glossary` (un A. qui reprend le logo),
+`science` (une fiole), `mind` (une tête, ex-Brain), `tip` (conseil), `caffeine`,
+`water`, `food`, `goal` (une cible et sa flèche), `effort` (un éclair), `watch`
+et `suggest` (une bulle : l'étincelle évoquait trop l'IA).
 Ils sont réunis dans `ConceptIcon.ts`, avec les réemplois `ArticleIcon`
 (`learn`), `CalculatorIcon` (`calculators`) et `TrailIcon` (`trail`).
 Même contrat que les glyphes Material (`IconProps`), 20 px au minimum.
