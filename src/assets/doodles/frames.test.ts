@@ -91,15 +91,22 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
     const stop = Number(html.match(/(\d+\.\d+)%,\s*100% \{ opacity: 0/)![1]);
     expect(Math.abs(stop - 100 / n)).toBeLessThan(0.02);
 
-    /* Et la retenue de la coquille couvre un nombre ENTIER de foulées, à partir
-       du moment où la figure part (--rc-start). C'est la propriété qui compte :
-       une retenue arrondie à la seconde couperait la figure en plein pas, et
-       rien d'autre ne s'en apercevrait. Le nombre de foulées, lui, est libre,
-       c'est le réglage du propriétaire. */
+    /* Et la retenue de la coquille = l'ouverture entière : --rc-start, un nombre
+       ENTIER de foulées (--op-run, sinon la figure serait coupée en plein pas),
+       le vol du disque (--op-fly) et le pop du point (--op-pop). L'atterrissage
+       tombe donc à la fin de la retenue, et la coquille ne part jamais avant. Le
+       nombre de foulées, lui, est libre, c'est le réglage du propriétaire. */
     const start = num(html, "start");
+    const op = (k: string) => Number(html.match(new RegExp(`--op-${k}:\\s*(\\d+)ms`))![1]);
+    const [run, fly, pop] = [op("run"), op("fly"), op("pop")];
     const hold = Number(read("src/main.tsx").match(/SHELL_HOLD_MS = (\d+)/)![1]);
-    expect(hold, "SHELL_HOLD_MS doit dépasser --rc-start").toBeGreaterThan(start);
-    expect((hold - start) % dur, "la retenue doit couvrir des foulées entières").toBe(0);
+    expect(run % dur, "la course doit couvrir des foulées entières").toBe(0);
+    expect(run).toBeGreaterThanOrEqual(dur);
+    expect(hold, "retenue = départ + foulées + vol + pop").toBe(start + run + fly + pop);
+    // les délais de la coquille s'enchaînent sur ces trois variables
+    expect(html).toContain("animation: op-fly var(--op-fly) linear var(--op-run) both;");
+    expect(html).toContain("calc(var(--op-run) + var(--op-fly))");
+    expect(html).toContain("op-dot-pop var(--op-pop)");
   });
 
   /* Règle 3 : le vermillon touche le sol. La semelle est vermillon en appui,

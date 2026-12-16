@@ -228,35 +228,89 @@
           opacity var(--shell-fade) ease-out,
           visibility 0s linear var(--shell-fade);
       }
-      .shell-wordmark {
-        font-family: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
-        font-weight: 800;
-        font-size: 40px;
-        line-height: 1;
-        letter-spacing: -0.04em;
-        white-space: nowrap;
-      }
-      .shell-wordmark span { color: var(--primary); }
+      /* The opening, played ONCE: the figure runs two strides, vanishes, and its
+         body (a vermillon disc) flies in an arc to land as the wordmark's dot,
+         which pops. Mockup: a 5.6s loop whose 44%-76% window is the jump.
+         These three are the knob; src/main.tsx SHELL_HOLD_MS is their sum plus
+         --rc-start (frames.test.ts asserts it). Delays chain on them.
 
-      /* The figure alone, centred. No ground is drawn under it
-         (docs/doodles.md, Plus aucune ligne). */
-      .shell-scene {
-        width: 100%;
-        display: flex;
-        justify-content: center;
+         ONE coordinate frame: .shell-stack is 280px wide, the figure's width, and
+         everything is placed inside it, so the disc lands on the dot at any
+         viewport. Stack coordinates: figure 0-270, gap 44, wordmark 314-354 (153.4
+         wide, centred at 63.3), dot centre (209.8, 348.9), disc start centre
+         (138, 117), so travel is +71.8 / +231.9. Below 320px the stack shrinks
+         and the landing drifts: the app does not go below 320. */
+      #loading-shell {
+        --op-run: 1280ms; /* two strides, whole number of --rc-dur */
+        --op-fly: 1456ms; /* vanish to landing */
+        --op-pop: 336ms;  /* the dot's pop */
       }
-      /* 174px wide is 240px tall through the viewBox — the top of the range
-         docs/doodles.md sanctions for a figure, which is right here: it is
-         alone, and the shell is the largest surface in the app. It still fits
-         at a 320px viewport without shrinking. */
+      .shell-stack {
+        position: relative;
+        inline-size: 280px;
+        max-inline-size: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+      }
+      /* 280px wide is 270px tall through the viewBox. */
       .shell-run {
         display: block;
-        inline-size: 174px;
+        inline-size: 280px;
         max-inline-size: 100%;
         block-size: auto;
-        aspect-ratio: 280 / 270; /* the viewBox — an svg with no size collapses */
+        aspect-ratio: 280 / 270; /* the viewBox, an svg with no size collapses */
+        color: var(--fg);
+        animation: op-run 336ms linear var(--op-run) forwards;
+      }
+      .shell-wordmark {
+        display: block;
+        block-size: 40px;
+        inline-size: auto;
+        overflow: visible; /* the pop scales the dot past the viewBox */
         color: var(--fg);
       }
+      .shell-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        /* hidden until the landing, then the pop. Neither keeps a fill-mode
+           that outlives it: the base style is the reduced-motion state (dot
+           shown), same trick as .rc-f. */
+        animation:
+          op-dot-wait calc(var(--op-run) + var(--op-fly)) steps(1, end),
+          op-dot-pop var(--op-pop) linear calc(var(--op-run) + var(--op-fly)) backwards;
+      }
+      .shell-fly {
+        position: absolute;
+        left: 54px;
+        top: 44px;
+        inline-size: 168px;
+        block-size: 146px;
+        opacity: 0;
+        pointer-events: none;
+        animation: op-fly var(--op-fly) linear var(--op-run) both;
+      }
+      .shell-disc {
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: op-arc var(--op-fly) linear var(--op-run) both;
+      }
+      @keyframes op-run { to { opacity: 0; } }
+      @keyframes op-fly {
+        0% { opacity: 1; transform: translateX(0); }
+        99.9% { opacity: 1; transform: translateX(71.8px); }
+        100% { opacity: 0; transform: translateX(71.8px); }
+      }
+      @keyframes op-arc {
+        0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
+        46.15% { transform: translateY(-70px) scale(.45); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+        100% { transform: translateY(231.9px) scale(.0685); }
+      }
+      @keyframes op-dot-wait { from { opacity: 0; } }
+      @keyframes op-dot-pop { from { transform: scale(1.6); } to { transform: scale(1); } }
 
       /* The run cycle. A copy of src/styles/components/run-cycle.css, which
          explains the missing fill-mode: with none, each frame falls back to
@@ -302,6 +356,9 @@
            frame 1, the front-foot strike, holds. It is the only frozen pose
            with a real ground contact, so its vermillon stays honest. */
         html:not([data-opening="always"]) .rc-f { animation: none; }
+        /* Static end state: runner on pose 1, full wordmark with its dot, no
+           disc. Every base style above is exactly that. */
+        html:not([data-opening="always"]) :is(.shell-run, .shell-fly, .shell-disc, .shell-dot) { animation: none; }
       }
 
       /* The shell leaves once BOTH are true: the app has mounted, and the
@@ -321,12 +378,13 @@
 
     <!-- Loading Shell - displayed instantly, hidden when React mounts -->
     <div id="loading-shell">
-      <span class="shell-wordmark">zoned<span>.</span></span>
-      <!-- src/assets/doodles/run-cycle.svg, eight frames of one figure, inlined
+            <!-- src/assets/doodles/run-cycle.svg, eight frames of one figure, inlined
            byte for byte (the app's bundle is not here yet). Regenerate by
            pasting the file; src/assets/doodles/frames.test.ts fails if it
            drifts, and if its cadence stops matching run-cycle.css. -->
-      <div class="shell-scene" role="status" aria-label="Chargement">
+      <div class="shell-stack" role="status" aria-label="Chargement">
+        <!-- The Point's body, flown to the wordmark dot: see the opening block above. -->
+        <div class="shell-fly" aria-hidden="true"><div class="shell-disc"></div></div>
         <svg class="shell-run rc" aria-hidden="true" viewBox="40 40 280 270" xmlns="http://www.w3.org/2000/svg" fill="none">
           <g class="rc-f rc-f--1"><path d="M247.6 180Q246.4 141.6 284.9 142.6" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="284.9" cy="142.6" r="10.5" fill="currentColor"/><path d="M170.8 217.8Q142.3 195.8 135.3 231.2" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(135.3 231.2) rotate(46.6)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M175.8 218.4Q200.1 256 242 271.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(242 271.8)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--accent,#E8452A)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M261.6 167.2C260.4 176.7 258 187.7 255 195.3C251.9 202.9 248.1 208 243.3 212.9C238.6 217.7 232.9 221.6 226.4 224.4C219.8 227.3 213.2 229.3 204 230C194.9 230.7 182.3 230.1 171.2 228.8C160.1 227.4 146.6 224.8 137.4 221.8C128.2 218.8 122 215.3 116.1 210.9C110.1 206.5 105.3 201.3 101.6 195.5C98 189.6 95.3 183.7 94.1 175.6C92.9 167.5 93.1 156.2 94.3 146.7C95.5 137.2 98 126.2 101.1 118.6C104.3 111 108.2 106 113.2 101.1C118.2 96.3 124.1 92.5 131 89.7C137.8 86.9 144.7 84.9 154.3 84.2C164 83.6 177.7 84.3 188.8 85.7C199.9 87 212.2 89.5 220.9 92.4C229.7 95.4 235.6 98.9 241.2 103.2C246.9 107.6 251.5 112.7 254.9 118.5C258.4 124.4 260.8 130.3 262 138.4C263.1 146.5 262.8 157.7 261.6 167.2Z" fill="var(--doodle-paper,#F6F5F2)"/><path d="M261.6 167.2C260.4 176.7 258 187.7 255 195.3C251.9 202.9 248.1 208 243.3 212.9C238.6 217.7 232.9 221.6 226.4 224.4C219.8 227.3 213.2 229.3 204 230C194.9 230.7 182.3 230.1 171.2 228.8C160.1 227.4 146.6 224.8 137.4 221.8C128.2 218.8 122 215.3 116.1 210.9C110.1 206.5 105.3 201.3 101.6 195.5C98 189.6 95.3 183.7 94.1 175.6C92.9 167.5 93.1 156.2 94.3 146.7C95.5 137.2 98 126.2 101.1 118.6C104.3 111 108.2 106 113.2 101.1C118.2 96.3 124.1 92.5 131 89.7C137.8 86.9 144.7 84.9 154.3 84.2C164 83.6 177.7 84.3 188.8 85.7C199.9 87 212.2 89.5 220.9 92.4C229.7 95.4 235.6 98.9 241.2 103.2C246.9 107.6 251.5 112.7 254.9 118.5C258.4 124.4 260.8 130.3 262 138.4C263.1 146.5 262.8 157.7 261.6 167.2Z" fill="var(--accent,#E8452A)" transform="translate(-12 7.854101966249683)"/><path d="M261.6 167.2C260.4 176.7 258 187.7 255 195.3C251.9 202.9 248.1 208 243.3 212.9C238.6 217.7 232.9 221.6 226.4 224.4C219.8 227.3 213.2 229.3 204 230C194.9 230.7 182.3 230.1 171.2 228.8C160.1 227.4 146.6 224.8 137.4 221.8C128.2 218.8 122 215.3 116.1 210.9C110.1 206.5 105.3 201.3 101.6 195.5C98 189.6 95.3 183.7 94.1 175.6C92.9 167.5 93.1 156.2 94.3 146.7C95.5 137.2 98 126.2 101.1 118.6C104.3 111 108.2 106 113.2 101.1C118.2 96.3 124.1 92.5 131 89.7C137.8 86.9 144.7 84.9 154.3 84.2C164 83.6 177.7 84.3 188.8 85.7C199.9 87 212.2 89.5 220.9 92.4C229.7 95.4 235.6 98.9 241.2 103.2C246.9 107.6 251.5 112.7 254.9 118.5C258.4 124.4 260.8 130.3 262 138.4C263.1 146.5 262.8 157.7 261.6 167.2Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#171614" transform="translate(198.7 153.7) rotate(7) scale(1)"><ellipse cx="-17" cy="0" rx="7" ry="11"/><ellipse cx="17" cy="0" rx="7" ry="11"/><path d="M-11 21Q1 33 13 21" fill="none" stroke="#171614" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M143.1 174.5Q107.6 157.3 90.8 192.9" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90.8" cy="192.9" r="10.5" fill="currentColor"/></g>
           <g class="rc-f rc-f--2"><path d="M250.4 190.8Q247.3 157.5 279.1 167.9" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="279.1" cy="167.9" r="10.5" fill="currentColor"/><path d="M171.2 225.4Q178 197.3 162.7 221.9" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(162.7 221.9) rotate(30.9)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176.4 226.1Q174.8 255 198.5 271.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(198.5 271.8)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--accent,#E8452A)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M264.7 179C263.6 187.9 261.3 198.2 258.2 205.3C255.1 212.4 251.2 217.1 246.3 221.6C241.4 226.1 235.6 229.7 228.9 232.3C222.1 234.9 215.3 236.7 205.8 237.3C196.3 237.8 183.3 237.1 171.8 235.7C160.2 234.3 146.2 231.7 136.6 228.8C127.1 225.9 120.6 222.4 114.4 218.2C108.1 214 103.1 209.2 99.2 203.6C95.3 198 92.5 192.5 91.2 184.8C89.8 177.1 89.9 166.5 91 157.6C92.1 148.7 94.6 138.4 97.7 131.3C100.9 124.2 105 119.5 110.1 115C115.2 110.6 121.3 107 128.3 104.5C135.4 101.9 142.5 100.1 152.5 99.6C162.5 99.1 176.7 100 188.2 101.4C199.8 102.8 212.6 105.3 221.7 108.1C230.8 111 236.9 114.4 242.8 118.5C248.8 122.7 253.5 127.5 257.2 133.1C260.9 138.6 263.5 144.2 264.8 151.8C266 159.5 265.8 170.1 264.7 179Z" fill="var(--doodle-paper,#F6F5F2)"/><path d="M264.7 179C263.6 187.9 261.3 198.2 258.2 205.3C255.1 212.4 251.2 217.1 246.3 221.6C241.4 226.1 235.6 229.7 228.9 232.3C222.1 234.9 215.3 236.7 205.8 237.3C196.3 237.8 183.3 237.1 171.8 235.7C160.2 234.3 146.2 231.7 136.6 228.8C127.1 225.9 120.6 222.4 114.4 218.2C108.1 214 103.1 209.2 99.2 203.6C95.3 198 92.5 192.5 91.2 184.8C89.8 177.1 89.9 166.5 91 157.6C92.1 148.7 94.6 138.4 97.7 131.3C100.9 124.2 105 119.5 110.1 115C115.2 110.6 121.3 107 128.3 104.5C135.4 101.9 142.5 100.1 152.5 99.6C162.5 99.1 176.7 100 188.2 101.4C199.8 102.8 212.6 105.3 221.7 108.1C230.8 111 236.9 114.4 242.8 118.5C248.8 122.7 253.5 127.5 257.2 133.1C260.9 138.6 263.5 144.2 264.8 151.8C266 159.5 265.8 170.1 264.7 179Z" fill="var(--accent,#E8452A)" transform="translate(-12 0.29366090222907903)"/><path d="M264.7 179C263.6 187.9 261.3 198.2 258.2 205.3C255.1 212.4 251.2 217.1 246.3 221.6C241.4 226.1 235.6 229.7 228.9 232.3C222.1 234.9 215.3 236.7 205.8 237.3C196.3 237.8 183.3 237.1 171.8 235.7C160.2 234.3 146.2 231.7 136.6 228.8C127.1 225.9 120.6 222.4 114.4 218.2C108.1 214 103.1 209.2 99.2 203.6C95.3 198 92.5 192.5 91.2 184.8C89.8 177.1 89.9 166.5 91 157.6C92.1 148.7 94.6 138.4 97.7 131.3C100.9 124.2 105 119.5 110.1 115C115.2 110.6 121.3 107 128.3 104.5C135.4 101.9 142.5 100.1 152.5 99.6C162.5 99.1 176.7 100 188.2 101.4C199.8 102.8 212.6 105.3 221.7 108.1C230.8 111 236.9 114.4 242.8 118.5C248.8 122.7 253.5 127.5 257.2 133.1C260.9 138.6 263.5 144.2 264.8 151.8C266 159.5 265.8 170.1 264.7 179Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#171614" transform="translate(199.3 165.5) rotate(7) scale(1)"><ellipse cx="-17" cy="0" rx="7" ry="11"/><ellipse cx="17" cy="0" rx="7" ry="11"/><path d="M-11 21Q1 33 13 21" fill="none" stroke="#171614" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M141.9 184.3Q114.6 163.4 103.6 196.1" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="103.6" cy="196.1" r="10.5" fill="currentColor"/></g>
@@ -337,6 +395,7 @@
           <g class="rc-f rc-f--7"><path d="M249 185.3Q250.5 135.3 297.5 118" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="297.5" cy="118" r="10.5" fill="currentColor"/><path d="M171 221.6Q149.6 242.4 154.9 271.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(154.9 271.8)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--accent,#E8452A)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M176.1 222.2Q180.1 250.7 198.6 228.6" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(198.6 228.6) rotate(15.3)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M263.1 173C262 182.2 259.6 192.9 256.5 200.2C253.5 207.6 249.6 212.5 244.8 217.2C240 221.8 234.2 225.5 227.6 228.3C220.9 231 214.3 232.9 204.9 233.6C195.6 234.2 182.8 233.6 171.5 232.2C160.2 230.8 146.4 228.2 137.1 225.2C127.7 222.3 121.3 218.8 115.2 214.5C109.1 210.2 104.2 205.2 100.4 199.4C96.7 193.7 94 188 92.7 180.1C91.4 172.2 91.6 161.3 92.7 152.1C93.8 142.9 96.3 132.2 99.5 124.8C102.6 117.5 106.6 112.6 111.7 108C116.7 103.3 122.7 99.6 129.7 96.9C136.6 94.3 143.6 92.4 153.4 91.8C163.2 91.2 177.2 92 188.5 93.4C199.8 94.8 212.4 97.2 221.3 100.1C230.2 103 236.2 106.5 242 110.7C247.8 115 252.5 120 256 125.7C259.6 131.4 262.1 137.1 263.3 145C264.5 152.9 264.3 163.8 263.1 173Z" fill="var(--doodle-paper,#F6F5F2)"/><path d="M263.1 173C262 182.2 259.6 192.9 256.5 200.2C253.5 207.6 249.6 212.5 244.8 217.2C240 221.8 234.2 225.5 227.6 228.3C220.9 231 214.3 232.9 204.9 233.6C195.6 234.2 182.8 233.6 171.5 232.2C160.2 230.8 146.4 228.2 137.1 225.2C127.7 222.3 121.3 218.8 115.2 214.5C109.1 210.2 104.2 205.2 100.4 199.4C96.7 193.7 94 188 92.7 180.1C91.4 172.2 91.6 161.3 92.7 152.1C93.8 142.9 96.3 132.2 99.5 124.8C102.6 117.5 106.6 112.6 111.7 108C116.7 103.3 122.7 99.6 129.7 96.9C136.6 94.3 143.6 92.4 153.4 91.8C163.2 91.2 177.2 92 188.5 93.4C199.8 94.8 212.4 97.2 221.3 100.1C230.2 103 236.2 106.5 242 110.7C247.8 115 252.5 120 256 125.7C259.6 131.4 262.1 137.1 263.3 145C264.5 152.9 264.3 163.8 263.1 173Z" fill="var(--accent,#E8452A)" transform="translate(-12 4.145898033750314)"/><path d="M263.1 173C262 182.2 259.6 192.9 256.5 200.2C253.5 207.6 249.6 212.5 244.8 217.2C240 221.8 234.2 225.5 227.6 228.3C220.9 231 214.3 232.9 204.9 233.6C195.6 234.2 182.8 233.6 171.5 232.2C160.2 230.8 146.4 228.2 137.1 225.2C127.7 222.3 121.3 218.8 115.2 214.5C109.1 210.2 104.2 205.2 100.4 199.4C96.7 193.7 94 188 92.7 180.1C91.4 172.2 91.6 161.3 92.7 152.1C93.8 142.9 96.3 132.2 99.5 124.8C102.6 117.5 106.6 112.6 111.7 108C116.7 103.3 122.7 99.6 129.7 96.9C136.6 94.3 143.6 92.4 153.4 91.8C163.2 91.2 177.2 92 188.5 93.4C199.8 94.8 212.4 97.2 221.3 100.1C230.2 103 236.2 106.5 242 110.7C247.8 115 252.5 120 256 125.7C259.6 131.4 262.1 137.1 263.3 145C264.5 152.9 264.3 163.8 263.1 173Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#171614" transform="translate(199 159.5) rotate(7) scale(1)"><ellipse cx="-17" cy="0" rx="7" ry="11"/><ellipse cx="17" cy="0" rx="7" ry="11"/><path d="M-11 21Q1 33 13 21" fill="none" stroke="#171614" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M142.5 179.3Q99.2 156.6 63.1 189.5" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.1" cy="189.5" r="10.5" fill="currentColor"/></g>
           <g class="rc-f rc-f--8"><ellipse cx="180" cy="295" rx="56" ry="6" fill="currentColor"/><path d="M246.2 174.5Q247.8 128.7 292.5 118.5" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="292.5" cy="118.5" r="10.5" fill="currentColor"/><path d="M170.6 213.9Q126.6 210.3 127.7 254.4" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(127.7 254.4) rotate(51.4)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M175.5 214.5Q189.2 252.4 229.3 249.7" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(229.3 249.7) rotate(-0.4)"><path d="M-14-9C-19 0-20 8-18 15H39C40 6 33 2 24 0C16-2 12-5 10-10Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-19 14H38Q43 14 43 19.5T37 25H-16Q-22 25-22 19.5T-19 14Z" fill="var(--doodle-paper,#F6F5F2)" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15-1L10 5M23 1L18 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M260 161.3C258.8 171.1 256.4 182.4 253.3 190.3C250.3 198.1 246.5 203.4 241.8 208.4C237.1 213.4 231.5 217.4 225.1 220.4C218.6 223.4 212.2 225.5 203.1 226.3C194.1 227.1 181.8 226.6 170.9 225.2C160.1 223.9 146.8 221.3 137.8 218.3C128.8 215.2 122.8 211.6 116.9 207.1C111.1 202.6 106.4 197.4 102.9 191.3C99.3 185.3 96.8 179.3 95.6 170.9C94.5 162.5 94.8 150.9 96 141.1C97.2 131.3 99.7 120 102.8 112.2C106 104.3 109.9 99.1 114.8 94.1C119.7 89.1 125.5 85.1 132.3 82.2C139 79.2 145.8 77.2 155.3 76.4C164.7 75.7 178.2 76.3 189.1 77.7C199.9 79 212 81.5 220.6 84.4C229.1 87.4 234.9 91 240.4 95.4C245.9 99.9 250.4 105.1 253.7 111.1C257.1 117.1 259.5 123.2 260.5 131.5C261.6 139.9 261.2 151.5 260 161.3Z" fill="var(--doodle-paper,#F6F5F2)"/><path d="M260 161.3C258.8 171.1 256.4 182.4 253.3 190.3C250.3 198.1 246.5 203.4 241.8 208.4C237.1 213.4 231.5 217.4 225.1 220.4C218.6 223.4 212.2 225.5 203.1 226.3C194.1 227.1 181.8 226.6 170.9 225.2C160.1 223.9 146.8 221.3 137.8 218.3C128.8 215.2 122.8 211.6 116.9 207.1C111.1 202.6 106.4 197.4 102.9 191.3C99.3 185.3 96.8 179.3 95.6 170.9C94.5 162.5 94.8 150.9 96 141.1C97.2 131.3 99.7 120 102.8 112.2C106 104.3 109.9 99.1 114.8 94.1C119.7 89.1 125.5 85.1 132.3 82.2C139 79.2 145.8 77.2 155.3 76.4C164.7 75.7 178.2 76.3 189.1 77.7C199.9 79 212 81.5 220.6 84.4C229.1 87.4 234.9 91 240.4 95.4C245.9 99.9 250.4 105.1 253.7 111.1C257.1 117.1 259.5 123.2 260.5 131.5C261.6 139.9 261.2 151.5 260 161.3Z" fill="var(--accent,#E8452A)" transform="translate(-12 11.706339097770922)"/><path d="M260 161.3C258.8 171.1 256.4 182.4 253.3 190.3C250.3 198.1 246.5 203.4 241.8 208.4C237.1 213.4 231.5 217.4 225.1 220.4C218.6 223.4 212.2 225.5 203.1 226.3C194.1 227.1 181.8 226.6 170.9 225.2C160.1 223.9 146.8 221.3 137.8 218.3C128.8 215.2 122.8 211.6 116.9 207.1C111.1 202.6 106.4 197.4 102.9 191.3C99.3 185.3 96.8 179.3 95.6 170.9C94.5 162.5 94.8 150.9 96 141.1C97.2 131.3 99.7 120 102.8 112.2C106 104.3 109.9 99.1 114.8 94.1C119.7 89.1 125.5 85.1 132.3 82.2C139 79.2 145.8 77.2 155.3 76.4C164.7 75.7 178.2 76.3 189.1 77.7C199.9 79 212 81.5 220.6 84.4C229.1 87.4 234.9 91 240.4 95.4C245.9 99.9 250.4 105.1 253.7 111.1C257.1 117.1 259.5 123.2 260.5 131.5C261.6 139.9 261.2 151.5 260 161.3Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#171614" transform="translate(198.3 147.7) rotate(7) scale(1)"><ellipse cx="-17" cy="0" rx="7" ry="11"/><ellipse cx="17" cy="0" rx="7" ry="11"/><path d="M-11 21Q1 33 13 21" fill="none" stroke="#171614" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M143.7 169.4Q102.7 149.9 74 185.1" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="185.1" r="10.5" fill="currentColor"/></g>
         </svg>
+        <svg viewBox="20 -700 2738 714" class="shell-wordmark" aria-hidden="true"><path d="M20 0L20 -136L271 -392L271 -398L25 -398L25 -528L460 -528L460 -391L209 -134L209 -130L463 -130L463 0Z M709 14Q633 14 574 -16.5Q515 -47 482 -108.5Q449 -170 449 -263Q449 -360 483.5 -421.5Q518 -483 577.5 -512.5Q637 -542 712 -542Q790 -542 848.5 -511.5Q907 -481 939.5 -419.5Q972 -358 972 -264Q972 -167 937.5 -105.5Q903 -44 843.5 -15Q784 14 709 14ZM713 -105Q744 -105 765 -122.5Q786 -140 797 -174Q808 -208 808 -255Q808 -307 796 -342.5Q784 -378 761.5 -397Q739 -416 707 -416Q677 -416 656 -398.5Q635 -381 624 -347Q613 -313 613 -265Q613 -189 639.5 -147Q666 -105 713 -105Z M990 0L990 -299L990 -528L1127 -528L1127 -313L1135 -313Q1141 -391 1161 -441.5Q1181 -492 1218 -517Q1255 -542 1312 -542Q1398 -542 1441.5 -485Q1485 -428 1485 -315L1485 0L1323 0L1323 -294Q1323 -348 1306.5 -375Q1290 -402 1254 -402Q1224 -402 1201 -381Q1178 -360 1165 -313Q1152 -266 1152 -187L1152 0Z M1763 14Q1688 14 1637.5 -7.5Q1587 -29 1556 -66.5Q1525 -104 1511.5 -152Q1498 -200 1498 -253Q1498 -310 1512.5 -362Q1527 -414 1557.5 -454.5Q1588 -495 1636.5 -518.5Q1685 -542 1753 -542Q1821 -542 1869.5 -518.5Q1918 -495 1947 -453Q1976 -411 1984.5 -356Q1993 -301 1982 -237L1599 -231L1599 -319L1858 -324L1837 -273Q1843 -319 1835.5 -350.5Q1828 -382 1808 -398.5Q1788 -415 1753 -415Q1716 -415 1694 -396Q1672 -377 1663 -342.5Q1654 -308 1654 -261Q1654 -180 1681 -143Q1708 -106 1764 -106Q1788 -106 1804 -112Q1820 -118 1830 -129.5Q1840 -141 1844 -157.5Q1848 -174 1847 -195L1995 -187Q1998 -154 1988.5 -119Q1979 -84 1953 -54Q1927 -24 1880.5 -5Q1834 14 1763 14Z M2201 14Q2144 14 2098.5 -17Q2053 -48 2026.5 -111Q2000 -174 2000 -270Q2000 -361 2024 -421.5Q2048 -482 2092 -512Q2136 -542 2195 -542Q2241 -542 2276.5 -523Q2312 -504 2335 -463Q2358 -422 2367 -356L2376 -356Q2371 -390 2366 -423Q2361 -456 2358.5 -487Q2356 -518 2356 -545L2356 -700L2518 -700L2518 -186L2518 0L2377 0L2377 -163L2370 -163Q2359 -105 2336.5 -65.5Q2314 -26 2280.5 -6Q2247 14 2201 14ZM2258 -115Q2277 -115 2295 -123.5Q2313 -132 2327 -150Q2341 -168 2349.5 -195Q2358 -222 2358 -259L2358 -266Q2358 -296 2352 -319.5Q2346 -343 2336 -359.5Q2326 -376 2313 -386.5Q2300 -397 2285.5 -402Q2271 -407 2257 -407Q2226 -407 2205 -386Q2184 -365 2174 -331.5Q2164 -298 2164 -259Q2164 -220 2175 -187Q2186 -154 2207 -134.5Q2228 -115 2258 -115Z" fill="currentColor"/><path d="M2634 13Q2583 13 2557.5 -9Q2532 -31 2532 -77Q2532 -124 2557.5 -146Q2583 -168 2634 -168Q2686 -168 2712 -146Q2738 -124 2738 -77Q2738 13 2634 13Z" fill="var(--accent)" class="shell-dot"/></svg>
       </div>
     </div>
 
