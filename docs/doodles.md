@@ -71,17 +71,32 @@ Le cycle comporte **8 images en 640 ms**, soit 80 ms par image. L'animation
 dit qu'une attente est réelle et qu'elle avance ; ailleurs, une course sans
 raison deviendrait un ornement.
 
-`src/main.tsx` retient la coquille pendant un minimum de **1280 ms**, deux
-cycles entiers, puis la laisse disparaître. Ce minimum complète une attente
-déjà en cours ; il ne s'ajoute pas à un chargement qui a duré plus longtemps.
-La retenue reste un nombre entier de cycles, pour ne pas couper la foulée.
+**L'ouverture** se joue une fois, sans boucle. Le Point court deux foulées
+(`--op-run`, 1280 ms), disparaît, puis son corps (un disque vermillon) part en
+arc (`--op-fly`, 1456 ms) et atterrit en point du wordmark, qui fait un pop
+(`--op-pop`, 336 ms). Le point du wordmark est caché jusqu'à l'atterrissage.
+La figure est au-dessus du wordmark (écart de 44 px), colonne centrée, le
+wordmark est un SVG en ligne (`currentColor` et `var(--accent)`).
+
+Tout vit dans un seul repère, `.shell-stack` (280 px de large, celle de la
+figure) : le disque atterrit donc sur le point à toute largeur de fenêtre
+(mesuré à 320, 390 et 1280 px : écart de 0,03 px). Le trajet vaut
++71,8 px en x et +231,9 px en y, calculé depuis les boîtes de la figure et du
+wordmark ; à refaire si l'un des deux change de taille. Sous 320 px la pile
+rétrécit et l'atterrissage dérive.
+
+`src/main.tsx` retient la coquille pendant `SHELL_HOLD_MS` = **3072 ms** :
+`--rc-start` plus les trois durées ci-dessus, puis 240 ms de fondu. C'est le
+réglage unique ; `frames.test.ts` garde la somme et le nombre entier de
+foulées. Ce minimum complète une attente déjà en cours ; il ne s'ajoute pas à
+un chargement qui a duré plus longtemps.
 
 Le SVG du cycle est recopié en dur dans `index.html`, avant le chargement de
 React. `src/assets/doodles/frames.test.ts` vérifie cette copie et sa cadence.
 Le cycle affiché dans l'app et celui de la coquille doivent rester identiques.
 
-Sous `prefers-reduced-motion`, la figure reste sur la première pose, en appui.
-La coquille garde sa retenue : réduire le mouvement ne retire pas l'ouverture.
+Sous `prefers-reduced-motion`, la figure reste sur la première pose, en appui,
+avec le wordmark complet et son point, sans vol. La coquille garde sa retenue : réduire le mouvement ne retire pas l'ouverture.
 Le réglage `openingAnimation` propose `system`, `always` et `never`. Seul
 `never` supprime explicitement la retenue ; `always` autorise le cycle même
 si le système réduit les animations, à la demande de la personne.

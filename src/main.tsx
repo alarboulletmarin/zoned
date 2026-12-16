@@ -6,22 +6,23 @@ import "./i18n";
 import { ensureTranslations } from "./i18n";
 import { isServerSnapshot } from "./prerender/snapshot";
 
-/* The shell holds for two full strides before it hands over: --rc-start
-   (0ms, the figure runs from the first frame) plus twice --rc-dur (640ms, the
-   eight-frame cycle), both declared in index.html. 1.52s on screen with the fade.
+/* The opening, played once: the figure runs two strides (--op-run, 1280ms),
+   vanishes, its body flies to the wordmark (--op-fly, 1456ms) and lands as the
+   dot, which pops (--op-pop, 336ms). All three are declared in index.html.
+   1.28 + 1.456 + 0.336 = 3.072s, then the 240ms fade.
 
-   It is the one number to move if the opening feels long or short, and it must
-   stay a whole number of strides so the figure is never cut mid-step.
+   It is the one number to move if the opening feels long or short: keep it
+   equal to --rc-start + --op-run + --op-fly + --op-pop, and --op-run a whole
+   number of strides so the figure is never cut mid-step. The shell must not
+   leave before the dot has popped.
 
    The hold is not a preference, it fixes a defect. The shell used to be
    dismissed on the first frame after the bundle ran, and a warm
    service-worker load executes that bundle in under 200ms, the figure never
    took a single step. Nobody ever saw the animation, not "barely".
 
-   src/assets/doodles/frames.test.ts asserts this is --rc-start plus a WHOLE
-   number of --rc-dur cycles, so retuning the cadence can never leave a stride
-   cut in half. */
-const SHELL_HOLD_MS = 1280;
+   src/assets/doodles/frames.test.ts asserts the sum and the whole strides. */
+const SHELL_HOLD_MS = 3072;
 
 // Hide loading shell once React mounts
 const hideLoadingShell = () => {
@@ -56,7 +57,7 @@ if (rootEl && isServerSnapshot()) {
   createRoot(rootEl).render(app);
 }
 
-/* Hide the shell once the app has mounted AND the strides are over.
+/* Hide the shell once the app has mounted AND the opening is over.
    How much is left is measured against the RUN CYCLE'S OWN CLOCK, not against
    navigation. A CSS animation starts when its element is first rendered, and
    that is a long way after navigationStart, measured at 250ms on a cold
@@ -64,7 +65,7 @@ if (rootEl && isServerSnapshot()) {
    Holding `SHELL_HOLD_MS` from navigation therefore cut a quarter of a stride
    off the end, which is exactly what the whole-stride arithmetic exists to
    avoid. `currentTime` on the frame's animation is the elapsed animation time,
-   so the figure really does finish its last step.
+   so the figure really does finish its last step and the dot lands.
 
    `performance.now()` remains the fallback for a browser without
    getAnimations, or for the frame where the animation has not started yet.
