@@ -31,7 +31,7 @@ export function NotFoundPage() {
       />
       <div className="zn-void">
         <div className="zn-void__scene" aria-hidden="true">
-          <Lost className="zn-void__art" focusable="false" />
+          <Lost className="zn-figure zn-void__art" focusable="false" />
           <span className="zn-void__code">404</span>
         </div>
         <h1 className="zn-display" data-level="3">

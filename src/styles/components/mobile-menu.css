@@ -301,14 +301,6 @@
   background: var(--accent);
 }
 
-/* Dans le panneau, le point des pictogrammes passe à l'encre : le seul
-   vermillon est le marqueur de la page courante, sinon la porte courante en
-   porterait deux et les autres un chacun. */
-.zn-menu__door .zn-navicon,
-.zn-menu__tool .zn-navicon {
-  --accent: currentColor;
-}
-
 /* Les liens de service portent un point plus petit : à 8px il est à
    l'échelle de leur corps, à 10 il pesait plus que le mot. */
 .zn-menu__foot-link[data-current]::after {

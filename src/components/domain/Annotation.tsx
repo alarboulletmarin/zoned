@@ -67,7 +67,7 @@ export function Annotation({
       data-align={align}
     >
       {figure && (
-        <Point className="zn-note__figure" aria-hidden="true" focusable="false" />
+        <Point className="zn-figure zn-note__figure" aria-hidden="true" focusable="false" />
       )}
       <span className="zn-note__text">{text}</span>
       <Arrow className="zn-note__arrow" aria-hidden="true" focusable="false" />

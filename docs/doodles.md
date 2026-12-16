@@ -19,16 +19,35 @@ pas un effet à distribuer partout.
 en l'air. L'ombre n'existe que si les deux pieds ont décollé. Aucune ligne ne
 passe sous une figure posée : c'est son appui qui la fait tenir.
 
-**4. Un pictogramme, un point.** Une masse d'encre et le même point vermillon,
-toujours à la même taille sur la grille de 48. Les objets ont leur place dans
-cette famille : c'est cette écriture commune qui les rattache au personnage.
-Les commandes d'interface, fermer, chercher, flèches et réglages, restent en
-Material Symbols Sharp.
+**4. Un pictogramme, un point.** Une masse d'encre et le même point, toujours
+à la même taille sur la grille de 48. Les objets ont leur place dans cette
+famille : c'est cette écriture commune qui les rattache au personnage. Les
+commandes d'interface, fermer, chercher, flèches et réglages, restent en
+Material Symbols Sharp. Le vermillon reste rare : `pictogram()`
+(`src/components/domain/pictogram.tsx`) pose la classe `zn-picto`, et
+`src/styles/components/picto.css` met le point à l'encre (`--accent:
+currentColor`). Il ne passe au vermillon que dans l'élément sélectionné d'une
+liste ou d'une navigation (`aria-current="page"`, `aria-pressed="true"`,
+`aria-checked="true"`, `aria-selected="true"`, la porte active de la barre du
+haut), qui porte déjà un autre signe que la couleur : fond d'encre, graisse,
+cadre. Le menu mobile garde son propre marqueur de page courante, ses
+pictogrammes restent à l'encre. Aucun pictogramme n'est aujourd'hui seul et
+grand hors liste : si un cas se présente (48 px et plus), il pourra garder son
+point vermillon en le décidant à cet endroit.
 
 **5. Une figure par écran.** Le personnage occupe la place de l'accent. Sur
-un écran qui en porte un, l'action principale passe en encre. Un dessin
-remplace un autre dessin, il ne s'ajoute pas parce qu'il reste de la place.
-Le duo est une seule illustration composée, pas deux figures à disperser.
+un écran qui en porte un, l'action principale passe en encre (fond `--ink-1`,
+texte `--surface-page`, même forme). Un dessin remplace un autre dessin, il ne
+s'ajoute pas parce qu'il reste de la place. Le duo est une seule illustration
+composée, pas deux figures à disperser. Dans le code : tout usage d'un doodle
+porte la classe `zn-figure` (états vides, 404, guides, emplacements
+d'illustration, planche des zones, annotation), et une seule règle
+`.zn-main:has(.zn-figure) .zn-btn[data-variant="default"]` de `picto.css`
+fait le reste, sans réglage par page. Elle ne couvre que le contenu de
+`<main>` : barre du haut, dialogues et toasts gardent leur bouton. L'écran
+Aujourd'hui sans plan n'a aucune figure : ses trois choix portent les
+pictogrammes plan, séances et semaines (56 px), il garde donc son bouton
+vermillon.
 
 **6. Les tailles font partie du dessin.** Une figure se montre à partir de
 96 px de haut. Un pictogramme mesure de 20 à 96 px. Le petit calibre de

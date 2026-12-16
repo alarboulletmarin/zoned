@@ -73,7 +73,7 @@ export function ZoneFigures({ label, zones, className }: ZoneFiguresProps) {
         return (
           <div key={zone} className="zn-zfig__cell">
             <div className="zn-zfig__stage">
-              <Art className="zn-zfig__art" aria-hidden="true" focusable="false" />
+              <Art className="zn-figure zn-zfig__art" aria-hidden="true" focusable="false" />
             </div>
             <div className="zn-zfig__tick" aria-hidden="true">
               <span className="zn-zfig__code">Z{zone}</span>

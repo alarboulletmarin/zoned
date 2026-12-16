@@ -1246,7 +1246,7 @@
    largeur, donc rien ne se décale. */
 .zn-tempty__choice {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
   gap: var(--sp-5);
   min-block-size: 88px;
@@ -1276,9 +1276,11 @@
 }
 
 .zn-tempty__art {
-  /* 108 x 96 : le plancher des figures (cadre de 360 x 320). */
-  inline-size: 108px;
-  block-size: 96px;
+  /* Un pictogramme, pas une figure : l'écran n'a aucune figure et garde son
+     bouton vermillon. 56 px, au-dessus des 48 de la grille. */
+  display: flex;
+  inline-size: 56px;
+  block-size: 56px;
 }
 
 .zn-tempty__words {
@@ -1399,11 +1401,6 @@
     justify-items: start;
     min-block-size: 220px;
     padding: var(--sp-9);
-  }
-
-  .zn-tempty__art {
-    inline-size: 92px;
-    block-size: 104px;
   }
 
   .zn-tempty__name {

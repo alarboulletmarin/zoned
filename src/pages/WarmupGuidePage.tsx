@@ -289,7 +289,7 @@ export function WarmupGuidePage() {
               de la bande qui suit (zn-guide__head--figure) : son fichier
               n'a plus de sol, le bas de sa boîte est sa ligne d'appui. */}
           <Stretch
-            className="zn-guide__art"
+            className="zn-figure zn-guide__art"
             aria-hidden="true"
             focusable="false"
           />

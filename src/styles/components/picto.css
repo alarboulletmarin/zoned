@@ -1,0 +1,33 @@
+/* Rule 4 and 5 of docs/doodles.md, in one place.
+
+   A Point pictogram carries a vermillon dot by drawing. Vermillon is rare, so
+   the dot is ink (currentColor) by default and turns vermillon only on the
+   selected item of a list or nav, which also has a non-colour cue (ink fill,
+   weight, aria state). The selected item sets --picto-dot, the pictogram reads
+   it: the pictogram cannot read --accent itself, it redefines it.
+   The mobile menu keeps its own current-page marker, so its pictograms stay
+   ink. */
+.zn-picto {
+  --accent: var(--picto-dot, currentColor);
+}
+
+:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-checked="true"],
+    [aria-selected="true"],
+    .zn-topbar__door[data-active="true"]
+  ):not(.zn-menu *) {
+  --picto-dot: var(--accent);
+}
+
+/* Rule 5: a screen that shows a figure (.zn-figure, every doodle usage) has no
+   vermillon primary button, it goes to ink. Inside <main> only: the top bar,
+   dialogs and toasts keep their own. */
+.zn-main:has(.zn-figure) .zn-btn[data-variant="default"] {
+  background: var(--ink-1);
+  color: var(--surface-page);
+}
+.zn-main:has(.zn-figure) .zn-btn[data-variant="default"]:hover:not(:disabled) {
+  background: var(--ink-2);
+}

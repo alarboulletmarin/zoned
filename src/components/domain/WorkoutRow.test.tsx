@@ -94,7 +94,7 @@ describe("WorkoutRow", () => {
       const html = render(workout, true);
       expect(html.match(/<a[\s>]/g)?.length).toBe(1);
       expect(html.startsWith("<a ")).toBe(true);
-      expect(html).toMatch(/<svg[^>]*width="20"[^>]*height="20"[^>]*class="zn-cat-icon"[^>]*aria-hidden="true"/);
+      expect(html).toMatch(/<svg[^>]*width="20"[^>]*height="20"[^>]*class="zn-picto zn-cat-icon"[^>]*aria-hidden="true"/);
       expect(html.trimEnd().endsWith("</a>")).toBe(true);
       expect(html).not.toMatch(/<(button|input|select|textarea)[\s>]/);
       expect(html).not.toMatch(/tabindex=/i);

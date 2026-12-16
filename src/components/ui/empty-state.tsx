@@ -80,7 +80,7 @@ export function EmptyState({
     >
       <div className="zn-empty__scene">
         {Drawing ? (
-          <Drawing className="zn-empty__art" aria-hidden="true" focusable="false" />
+          <Drawing className="zn-figure zn-empty__art" aria-hidden="true" focusable="false" />
         ) : (
           <span className="zn-empty__icon" aria-hidden="true">
             <Icon size={22} />

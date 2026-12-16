@@ -111,7 +111,7 @@ export function NutritionHubPage() {
               l'échauffement est le seul guide, l'interdiction porte
               sur la répétition, pas sur la classe CSS. */}
           <Drink
-            className="zn-guide__art"
+            className="zn-figure zn-guide__art"
             aria-hidden="true"
             focusable="false"
           />

@@ -11,14 +11,12 @@ import {
   weekdayIndex,
   type EmptyChoice,
 } from "@/lib/todayEmpty";
-import ZoneTwo from "@/assets/doodles/zone-2.svg?react";
-import ZoneFour from "@/assets/doodles/zone-4.svg?react";
-import Trail from "@/assets/doodles/trail.svg?react";
+import { NavIcon } from "@/components/layout/NavIcon";
 
 const CHOICES = {
-  plan: { to: "/plan/new", Art: ZoneTwo },
-  draw: { to: "/library/draw", Art: ZoneFour },
-  week: { to: "/weeks/new", Art: Trail },
+  plan: { to: "/plan/new", picto: "plan" },
+  draw: { to: "/library/draw", picto: "sessions" },
+  week: { to: "/weeks/new", picto: "weeks" },
 } as const;
 
 /**
@@ -55,7 +53,7 @@ export function TodayEmpty({ today }: { today: Date }) {
         onKeyDown={rail.onKeyDown}
       >
         {EMPTY_CHOICES.map((id) => {
-          const { Art } = CHOICES[id];
+          const { picto } = CHOICES[id];
           return (
             <button
               key={id}
@@ -66,7 +64,9 @@ export function TodayEmpty({ today }: { today: Date }) {
               className="zn-tempty__choice"
               onClick={() => setChoice(id)}
             >
-              <Art className="zn-tempty__art" aria-hidden="true" focusable="false" />
+              <span className="zn-tempty__art">
+                <NavIcon id={picto} size={56} />
+              </span>
               <span className="zn-tempty__words">
                 <span className="zn-tempty__name">{t(`empty.${id}.title`)}</span>
                 <span className="zn-tempty__text">{t(`empty.${id}.text`)}</span>
