@@ -20,7 +20,10 @@ en l'air. L'ombre n'existe que si les deux pieds ont décollé. Aucune ligne ne
 passe sous une figure posée : c'est son appui qui la fait tenir.
 
 **4. Un pictogramme, un point.** Une masse d'encre et le même point, toujours
-à la même taille sur la grille de 48. Les objets ont leur place dans cette
+à la même taille sur la grille de 48. Le point ne touche jamais le dessin :
+il garde au moins 2 unités de vide autour de lui, sinon, à l'encre, il se fond
+dans la masse. Seule exception, `calculators`, où il sert d'axe à l'aiguille.
+Les objets ont leur place dans cette
 famille : c'est cette écriture commune qui les rattache au personnage. Les
 commandes d'interface, fermer, chercher, flèches et réglages, restent en
 Material Symbols Sharp. Le vermillon reste rare : `pictogram()`
@@ -148,15 +151,16 @@ d'ajouter des icônes à la navigation.
 ## Les pictogrammes d'activité
 
 Sept pictogrammes couvrent ce qui est hors catalogue : `run` (séance de course
-générique), `cycling`, `commute` (le vélotaf, un vélo avec son sac), `swimming`,
-`cross-training`, `yoga` et `rest` (un Z de sommeil, plus de lune). Le
-renforcement générique réutilise `runner-full-body`. `ActivityIcon.tsx`
-(`ACTIVITY_ICONS`) tient l'unique table : disciplines, types d'activité du plan
-et `other` du journal. **Dessinés depuis le générateur, à relire par la
-direction artistique** : `run` ressemble encore à une botte, `cycling` et
-`commute` ne se distinguent à 20 px que par le sac. Sous 20 px (rail et mois de
-Aujourd'hui, glyphes de matériel, bascule de thème) les glyphes restent en
-Material.
+générique), `cycling`, `commute`, `swimming`, `cross-training`, `yoga` et
+`rest`. Le renforcement générique réutilise `runner-full-body`.
+`ActivityIcon.tsx` (`ACTIVITY_ICONS`) tient l'unique table : disciplines, types
+d'activité du plan et `other` du journal. Pour `run`, `cycling` et `yoga`, le
+point est la tête du personnage. `commute` est une sacoche, le point en son
+centre : le trajet boulot ne se fait pas forcément à vélo, et un vélo chargé se
+confondait avec `cycling` à 20 px. `cross-training` met quatre branches autour
+du point, `rest` couche le point sous son Z, `weeks` aligne sept jours dont le
+point. Sous 20 px (rail et mois de Aujourd'hui, glyphes de matériel, bascule de
+thème) les glyphes restent en Material.
 
 `bun scripts/doodles/write.mjs` réécrit aussi `src/assets/pictos/`.
 
