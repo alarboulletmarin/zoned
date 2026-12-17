@@ -4,13 +4,13 @@ import type { ArticleContent } from "../types";
 const content: ArticleContent = {
   content: `## Le paradoxe de l'entraînement
 
-Voici une vérité contre-intuitive : vous ne progressez pas pendant que vous courez. Vous progressez pendant que vous récupérez.
+Voici une vérité contre-intuitive : tu ne progresses pas pendant que tu cours. Tu progresses pendant que tu récupères.
 
-L'entraînement est un stress. Chaque séance inflige à votre corps des micro-traumatismes : fibres musculaires endommagées, réserves de glycogène vidées, système nerveux sollicité. C'est pendant le repos qui suit que la magie opère. Votre corps ne se contente pas de réparer les dégâts - il surcompense, devenant un peu plus fort, un peu plus endurant qu'avant.
+L'entraînement est un stress. Chaque séance inflige à ton corps des micro-traumatismes : fibres musculaires endommagées, réserves de glycogène vidées, système nerveux sollicité. C'est pendant le repos qui suit que la magie opère. Ton corps ne se contente pas de réparer les dégâts - il surcompense, devenant un peu plus fort, un peu plus endurant qu'avant.
 
 Ce phénomène s'appelle la supercompensation. Mais il ne fonctionne qu'à une condition : laisser au corps le temps de compléter son travail de reconstruction. Couper ce processus par une nouvelle séance trop précoce, c'est construire sur des fondations inachevées.
 
-> 📌 Vous ne progressez pas pendant l'effort, mais pendant la récupération qui suit. Sans repos adéquat, pas de supercompensation.
+> 📌 Tu ne progresses pas pendant l'effort, mais pendant la récupération qui suit. Sans repos adéquat, pas de supercompensation.
 
 ---
 
@@ -22,23 +22,23 @@ Après un effort intense, le sang est chargé de déchets métaboliques : lactat
 
 Un mouvement léger - footing très lent, vélo à faible intensité, marche - accélère leur élimination. Le flux sanguin augmenté "nettoie" les tissus, apporte oxygène et nutriments frais. C'est pourquoi une sortie de 20-30 minutes en Zone 1 le lendemain d'une grosse séance récupère souvent mieux que le repos total.
 
-L'astuce : résister à la tentation d'accélérer. Si vous transformez votre récupération active en vraie séance, vous ajoutez du stress au lieu d'en éliminer.
+L'astuce : résister à la tentation d'accélérer. Si tu transformes ta récupération active en vraie séance, tu ajoutes du stress au lieu d'en éliminer.
 
 ### La récupération passive
 
 Parfois, le corps a besoin de ne rien faire. Après un effort particulièrement violent - compétition, séance de seuil éprouvante, sortie très longue - ou en cas d'accumulation de fatigue, le repos complet prime.
 
-Cela signifie : pas de course, pas de cross-training intense, juste des activités quotidiennes normales. Le sommeil, les étirements doux, peut-être une marche tranquille. Votre corps dispose alors de toute son énergie pour la reconstruction.
+Cela signifie : pas de course, pas de cross-training intense, juste des activités quotidiennes normales. Le sommeil, les étirements doux, peut-être une marche tranquille. Ton corps dispose alors de toute son énergie pour la reconstruction.
 
 ---
 
-## Le sommeil : votre arme secrète
+## Le sommeil : ton arme secrète
 
-Si vous ne deviez retenir qu'une chose de cet article, ce serait celle-ci : le sommeil est le facteur de récupération le plus puissant et le plus sous-estimé.
+Si tu ne devais retenir qu'une chose de cet article, ce serait celle-ci : le sommeil est le facteur de récupération le plus puissant et le plus sous-estimé.
 
 ### Ce qui se passe la nuit
 
-Pendant le sommeil profond, votre corps libère massivement l'hormone de croissance (GH). Cette hormone est le chef d'orchestre de la reconstruction : elle stimule la synthèse protéique, répare les fibres musculaires, renforce les tendons, consolide les adaptations de l'entraînement.
+Pendant le sommeil profond, ton corps libère massivement l'hormone de croissance (GH). Cette hormone est le chef d'orchestre de la reconstruction : elle stimule la synthèse protéique, répare les fibres musculaires, renforce les tendons, consolide les adaptations de l'entraînement.
 
 Le système immunitaire aussi travaille la nuit. Les cellules de défense se multiplient, les inflammations se résorbent, les micro-blessures se soignent. Un coureur qui dort mal compromet ces processus essentiels.
 
@@ -46,31 +46,31 @@ Le système immunitaire aussi travaille la nuit. Les cellules de défense se mul
 
 La recommandation standard de 7-8 heures s'applique aux sédentaires. Un coureur qui s'entraîne régulièrement a besoin de davantage : 8-9 heures pour récupérer de manière optimale. Les athlètes d'élite dorment souvent 9-10 heures, siestes comprises.
 
-> 💡 Visez 8 à 9 heures de sommeil par nuit. Ajoutez une sieste de 20 minutes après une séance intense pour accélérer la récupération.
+> 💡 Vise 8 à 9 heures de sommeil par nuit. Ajoute une sieste de 20 minutes après une séance intense pour accélérer la récupération.
 
-Au-delà de la durée, la régularité compte. Se coucher et se lever à heures fixes synchronise votre horloge biologique, améliorant la qualité du sommeil même à durée égale.
+Au-delà de la durée, la régularité compte. Se coucher et se lever à heures fixes synchronise ton horloge biologique, améliorant la qualité du sommeil même à durée égale.
 
-### Optimiser votre sommeil
+### Optimiser ton sommeil
 
 **L'environnement** : chambre fraîche (18-20°C), obscure (stores ou masque), silencieuse. La température corporelle doit baisser pour s'endormir - une pièce surchauffée l'empêche.
 
-**Les écrans** : leur lumière bleue inhibe la mélatonine, l'hormone du sommeil. Évitez-les au moins 30 minutes avant de vous coucher, idéalement une heure.
+**Les écrans** : leur lumière bleue inhibe la mélatonine, l'hormone du sommeil. Évite-les au moins 30 minutes avant de te coucher, idéalement une heure.
 
 **L'alimentation** : un repas trop copieux ou trop tardif perturbe l'endormissement. Mais se coucher le ventre vide aussi - une légère collation glucidique peut aider.
 
-**La caféine** : sa demi-vie est de 5-6 heures. Un café à 16h signifie encore de la caféine dans le sang à 22h. Fixez-vous une limite en début d'après-midi.
+**La caféine** : sa demi-vie est de 5-6 heures. Un café à 16h signifie encore de la caféine dans le sang à 22h. Fixe-toi une limite en début d'après-midi.
 
 ### Les signaux d'alerte
 
 Un manque de sommeil chronique se manifeste par des symptômes identifiables :
 
 - Fréquence cardiaque au repos plus élevée que d'habitude
-- Difficulté à atteindre vos allures habituelles
+- Difficulté à atteindre tes allures habituelles
 - Moral en berne, motivation absente
 - Récupération plus lente entre les séances
 - Sensibilité accrue aux infections
 
-Si ces signes apparaissent, avant de modifier votre entraînement, examinez d'abord votre sommeil.
+Si ces signes apparaissent, avant de modifier ton entraînement, examine d'abord ton sommeil.
 
 ---
 
@@ -78,13 +78,13 @@ Si ces signes apparaissent, avant de modifier votre entraînement, examinez d'ab
 
 ### La fenêtre métabolique
 
-Dans les 30 à 60 minutes suivant un effort, votre corps est dans un état de réceptivité particulière. Les enzymes qui stockent le glycogène sont suractivées. Les transporteurs de glucose dans les muscles sont à leur maximum. C'est le moment idéal pour reconstituer vos réserves.
+Dans les 30 à 60 minutes suivant un effort, ton corps est dans un état de réceptivité particulière. Les enzymes qui stockent le glycogène sont suractivées. Les transporteurs de glucose dans les muscles sont à leur maximum. C'est le moment idéal pour reconstituer tes réserves.
 
-Cette "fenêtre anabolique" n'est pas un mythe - les études la confirment. Manquer ce créneau ne vous empêchera pas de récupérer, mais vous récupérerez moins vite.
+Cette "fenêtre anabolique" n'est pas un mythe - les études la confirment. Manquer ce créneau ne t'empêchera pas de récupérer, mais tu récupéreras moins vite.
 
-### Ce dont votre corps a besoin
+### Ce dont ton corps a besoin
 
-**Des glucides** pour reconstituer le glycogène musculaire. Après une séance longue ou intense, vos réserves sont partiellement ou totalement vidées. Les glucides à index glycémique moyen-élevé (fruits, pain, riz) sont bien absorbés.
+**Des glucides** pour reconstituer le glycogène musculaire. Après une séance longue ou intense, tes réserves sont partiellement ou totalement vidées. Les glucides à index glycémique moyen-élevé (fruits, pain, riz) sont bien absorbés.
 
 **Des protéines** pour réparer les fibres musculaires endommagées. 20-30 grammes suffisent ; davantage n'apporte pas de bénéfice supplémentaire immédiat.
 
@@ -108,19 +108,19 @@ Le repas principal, 2-3 heures après, peut être plus complet : pâtes ou riz, 
 
 Un plan d'entraînement bien conçu intègre la récupération. Sur 5-6 sorties hebdomadaires, seules 2-3 doivent être vraiment sollicitantes. Les autres sont des séances faciles en Zone 1-2 ou des jours de repos complet.
 
-Le piège classique : enchaîner deux séances de haute intensité. Votre corps n'a pas le temps de s'adapter entre les deux. Une règle simple : toujours séparer les séances VMA ou seuil d'au moins 48-72 heures.
+Le piège classique : enchaîner deux séances de haute intensité. Ton corps n'a pas le temps de s'adapter entre les deux. Une règle simple : toujours séparer les séances VMA ou seuil d'au moins 48-72 heures.
 
 ### À l'échelle du mois
 
 Accumuler de la fatigue semaine après semaine mène au surentraînement. La solution : la semaine de décharge.
 
-Toutes les 3-4 semaines, réduisez votre volume d'entraînement de 30-40%. Gardez une ou deux séances qualitatives mais raccourcies. Cette pause contrôlée permet au corps de "digérer" les adaptations accumulées.
+Toutes les 3-4 semaines, réduis ton volume d'entraînement de 30-40%. Garde une ou deux séances qualitatives mais raccourcies. Cette pause contrôlée permet au corps de "digérer" les adaptations accumulées.
 
 Les coureurs qui négligent les semaines de décharge stagnent ou régressent - tout le contraire de ce qu'ils recherchent en s'entraînant plus.
 
 ### À l'échelle de l'année
 
-Même les meilleurs ont besoin de coupures. Après un objectif majeur (marathon, compétition importante), prévoyez 2-4 semaines de repos actif : pas de plan, pas d'objectif, juste bouger pour le plaisir.
+Même les meilleurs ont besoin de coupures. Après un objectif majeur (marathon, compétition importante), prévois 2-4 semaines de repos actif : pas de plan, pas d'objectif, juste bouger pour le plaisir.
 
 Cette coupure régénère le mental autant que le physique. Elle prévient l'usure psychologique qui accompagne les années d'entraînement continu.
 
@@ -128,9 +128,9 @@ Cette coupure régénère le mental autant que le physique. Elle prévient l'usu
 
 ## Reconnaître le surentraînement
 
-Le surentraînement n'est pas de la simple fatigue. C'est un état pathologique où votre corps n'arrive plus à récupérer, même avec du repos. En arriver là demande des mois d'erreurs - et en sortir peut prendre des mois également.
+Le surentraînement n'est pas de la simple fatigue. C'est un état pathologique où ton corps n'arrive plus à récupérer, même avec du repos. En arriver là demande des mois d'erreurs - et en sortir peut prendre des mois également.
 
-> ⚠️ Si votre fréquence cardiaque au repos augmente de 5+ battements et que vos performances chutent malgré l'entraînement, arrêtez-vous. Ce sont des signaux sérieux de surentraînement.
+> ⚠️ Si ta fréquence cardiaque au repos augmente de 5+ battements et que tes performances chutent malgré l'entraînement, arrête-toi. Ce sont des signaux sérieux de surentraînement.
 
 ### Les signes physiques
 
@@ -150,11 +150,11 @@ Le surentraînement n'est pas de la simple fatigue. C'est un état pathologique 
 - Anxiété liée à l'entraînement
 - Perte du plaisir de courir
 
-### Que faire si vous vous reconnaissez
+### Que faire si tu te reconnais
 
-Si vous présentez plusieurs de ces symptômes, la première réponse est contre-intuitive : arrêtez. Pas une semaine facile - un arrêt complet de la course pendant 1-2 semaines minimum.
+Si tu présentes plusieurs de ces symptômes, la première réponse est contre-intuitive : arrête. Pas une semaine facile - un arrêt complet de la course pendant 1-2 semaines minimum.
 
-Consultez un médecin du sport si les symptômes persistent. Le surentraînement peut masquer d'autres problèmes (anémie, déficits nutritionnels, troubles thyroïdiens).
+Consulte un médecin du sport si les symptômes persistent. Le surentraînement peut masquer d'autres problèmes (anémie, déficits nutritionnels, troubles thyroïdiens).
 
 La prévention reste la meilleure stratégie : respecter les semaines de décharge, ne pas augmenter le volume trop vite, et surtout écouter son corps quand il réclame du repos.
 
@@ -164,7 +164,7 @@ La prévention reste la meilleure stratégie : respecter les semaines de déchar
 
 La récupération n'est pas une faiblesse, c'est une intelligence. Les coureurs qui progressent le plus ne sont pas ceux qui s'entraînent le plus dur - ce sont ceux qui maîtrisent l'équilibre entre stress et repos.
 
-Intégrez la récupération comme une partie de votre entraînement, pas comme une absence d'entraînement. Dormez suffisamment, mangez correctement après l'effort, respectez les jours faciles. Votre corps vous le rendra en performances.`,
+Intègre la récupération comme une partie de ton entraînement, pas comme une absence d'entraînement. Dors suffisamment, mange correctement après l'effort, respecte les jours faciles. Ton corps te le rendra en performances.`,
   contentEn: `## The training paradox
 
 Here's a counterintuitive truth: you don't improve while running. You improve while recovering.

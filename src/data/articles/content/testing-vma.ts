@@ -4,29 +4,29 @@ import type { ArticleContent } from "../types";
 const content: ArticleContent = {
   content: `## Connaître ses chiffres pour mieux s'entraîner
 
-Deux valeurs dominent la planification de l'entraînement en course à pied : la VMA (Vitesse Maximale Aérobie) et la FCmax (Fréquence Cardiaque Maximale). La première détermine vos allures de travail, la seconde définit vos zones d'intensité. Sans ces références, vous courez à l'aveugle - trop vite certains jours, pas assez d'autres.
+Deux valeurs dominent la planification de l'entraînement en course à pied : la VMA (Vitesse Maximale Aérobie) et la FCmax (Fréquence Cardiaque Maximale). La première détermine tes allures de travail, la seconde définit tes zones d'intensité. Sans ces références, tu cours à l'aveugle - trop vite certains jours, pas assez d'autres.
 
-Mais attention : ces valeurs sont personnelles. La VMA de votre voisin de peloton ne vous dit rien sur la vôtre, et les formules générales masquent des variations individuelles importantes. Seule une mesure directe vous donnera des données fiables.
+Mais attention : ces valeurs sont personnelles. La VMA de ton voisin de peloton ne te dit rien sur la tienne, et les formules générales masquent des variations individuelles importantes. Seule une mesure directe te donnera des données fiables.
 
 ---
 
-## La VMA : votre plafond aérobie
+## La VMA : ton plafond aérobie
 
 ### Ce que mesure vraiment la VMA
 
-La Vitesse Maximale Aérobie correspond à la vitesse de course à laquelle votre consommation d'oxygène atteint son maximum. C'est le point où votre système aérobie tourne à plein régime - au-delà, seuls les systèmes anaérobies peuvent fournir plus d'énergie, mais pour une durée très limitée.
+La Vitesse Maximale Aérobie correspond à la vitesse de course à laquelle ta consommation d'oxygène atteint son maximum. C'est le point où ton système aérobie tourne à plein régime - au-delà, seuls les systèmes anaérobies peuvent fournir plus d'énergie, mais pour une durée très limitée.
 
-En laboratoire, on mesure directement le VO2max (volume d'oxygène consommé par minute) avec un masque et un tapis roulant. Sur le terrain, on estime plutôt la VMA : la vitesse à laquelle vous atteignez ce VO2max. Pour les coureurs, c'est une donnée plus pratique car elle se traduit directement en allures d'entraînement.
+En laboratoire, on mesure directement le VO2max (volume d'oxygène consommé par minute) avec un masque et un tapis roulant. Sur le terrain, on estime plutôt la VMA : la vitesse à laquelle tu atteins ce VO2max. Pour les coureurs, c'est une donnée plus pratique car elle se traduit directement en allures d'entraînement.
 
-Concrètement, la VMA est la vitesse maximale que vous pouvez maintenir environ 4 à 7 minutes. Un coureur avec une VMA de 15 km/h court donc à 15 km/h sur un test de 5-6 minutes à fond, mais ne tiendra cette allure qu'une poignée de minutes avant de devoir ralentir.
+Concrètement, la VMA est la vitesse maximale que tu peux maintenir environ 4 à 7 minutes. Un coureur avec une VMA de 15 km/h court donc à 15 km/h sur un test de 5-6 minutes à fond, mais ne tiendra cette allure qu'une poignée de minutes avant de devoir ralentir.
 
 ### Pourquoi c'est fondamental
 
-> 📌 Connaître sa VMA est indispensable : toutes vos allures d'entraînement en découlent, du footing de récupération au fractionné à haute intensité.
+> 📌 Connaître sa VMA est indispensable : toutes tes allures d'entraînement en découlent, du footing de récupération au fractionné à haute intensité.
 
-Toutes les allures d'entraînement découlent de la VMA. Une séance de seuil se court autour de 85% de VMA. Un 30/30 se fait à 100-105% de VMA. Votre allure marathon tourne autour de 75-80% de VMA.
+Toutes les allures d'entraînement découlent de la VMA. Une séance de seuil se court autour de 85% de VMA. Un 30/30 se fait à 100-105% de VMA. Ton allure marathon tourne autour de 75-80% de VMA.
 
-Sans connaître votre VMA, vous ne pouvez que deviner ces allures. Et les estimations sont souvent fausses : soit vous vous sous-estimez et stagnez, soit vous vous surestimez et accumulez la fatigue.
+Sans connaître ta VMA, tu ne peux que deviner ces allures. Et les estimations sont souvent fausses : soit tu te sous-estimes et stagnes, soit tu te surestimes et accumules la fatigue.
 
 ---
 
@@ -34,32 +34,32 @@ Sans connaître votre VMA, vous ne pouvez que deviner ces allures. Et les estima
 
 ### Le test demi-Cooper (6 minutes)
 
-C'est le test le plus simple et le plus répandu. Le protocole est élémentaire : après un échauffement complet, courez le plus loin possible en exactement 6 minutes.
+C'est le test le plus simple et le plus répandu. Le protocole est élémentaire : après un échauffement complet, cours le plus loin possible en exactement 6 minutes.
 
 **Préparation :**
-Échauffez-vous pendant 15 à 20 minutes avec un footing progressif, quelques gammes (montées de genoux, talons-fesses), et 2-3 accélérations progressives. Vous devez arriver au départ du test avec les muscles chauds et le cardio activé, mais sans fatigue.
+Échauffe-toi pendant 15 à 20 minutes avec un footing progressif, quelques gammes (montées de genoux, talons-fesses), et 2-3 accélérations progressives. Tu dois arriver au départ du test avec les muscles chauds et le cardio activé, mais sans fatigue.
 
-> 💡 Prévoyez 48 heures de repos avant le test, mangez léger 2-3 heures avant, et choisissez un jour tempéré sans vent pour des résultats fiables.
+> 💡 Prévois 48 heures de repos avant le test, mange léger 2-3 heures avant, et choisis un jour tempéré sans vent pour des résultats fiables.
 
 **Exécution :**
-Lancez votre chronomètre et partez. Le piège classique est de partir trop vite - les premières minutes semblent faciles, puis la dette d'oxygène se paie cash. Visez un effort régulier, difficile dès le départ mais soutenable. Les deux dernières minutes doivent être une lutte.
+Lance ton chronomètre et pars. Le piège classique est de partir trop vite - les premières minutes semblent faciles, puis la dette d'oxygène se paie cash. Vise un effort régulier, difficile dès le départ mais soutenable. Les deux dernières minutes doivent être une lutte.
 
 **Calcul :**
 VMA (km/h) = distance parcourue (en mètres) / 100
 
-Si vous avez parcouru 1 620 mètres, votre VMA est de 16,2 km/h.
+Si tu as parcouru 1 620 mètres, ta VMA est de 16,2 km/h.
 
 ### Le test VAMEVAL
 
 Ce test progressif par paliers est plus précis mais demande une piste de 400m avec des plots tous les 20 mètres, ainsi qu'un enregistrement audio pour les signaux.
 
-Le principe : vous démarrez à 8 km/h et la vitesse augmente de 0,5 km/h chaque minute. Des bips réguliers vous indiquent quand passer chaque plot. Quand vous ne parvenez plus à suivre le rythme, le test est terminé.
+Le principe : tu démarres à 8 km/h et la vitesse augmente de 0,5 km/h chaque minute. Des bips réguliers t'indiquent quand passer chaque plot. Quand tu ne parviens plus à suivre le rythme, le test est terminé.
 
-Votre VMA correspond au dernier palier complété entièrement. Ce test a l'avantage d'imposer une allure progressive, évitant le problème du départ trop rapide.
+Ta VMA correspond au dernier palier complété entièrement. Ce test a l'avantage d'imposer une allure progressive, évitant le problème du départ trop rapide.
 
 ### Le test des 5 minutes
 
-Similaire au demi-Cooper, mais sur 5 minutes. Après échauffement, courez au maximum de vos capacités pendant exactement 5 minutes.
+Similaire au demi-Cooper, mais sur 5 minutes. Après échauffement, cours au maximum de tes capacités pendant exactement 5 minutes.
 
 **Calcul :**
 VMA (km/h) = distance (m) x 12 / 1000
@@ -68,7 +68,7 @@ Ce test est légèrement plus court et donc plus intense. Certains coureurs le p
 
 ### Tests de distance (1500m ou 2000m)
 
-Si vous préférez raisonner en distance plutôt qu'en temps, ces tests sont une alternative. L'idée : courir 1500m ou 2000m le plus vite possible.
+Si tu préfères raisonner en distance plutôt qu'en temps, ces tests sont une alternative. L'idée : courir 1500m ou 2000m le plus vite possible.
 
 **Calcul :**
 VMA (km/h) = distance (m) / temps (s) x 3,6
@@ -83,35 +83,35 @@ Pour 1500m en 5:30 (330 secondes) : VMA = 1500 / 330 x 3,6 = 16,4 km/h
 
 La formule "220 - âge" a été établie dans les années 1970 sur une population limitée. Son écart-type est de 10-12 battements par minute. Autrement dit, pour une personne de 40 ans, la FCmax "théorique" de 180 bpm peut en réalité être n'importe où entre 168 et 192 bpm.
 
-La formule de Tanaka (208 - 0,7 x âge) est légèrement meilleure mais reste une approximation. Si vous basez vos zones sur une FCmax erronée de 10 battements, toutes vos plages seront décalées.
+La formule de Tanaka (208 - 0,7 x âge) est légèrement meilleure mais reste une approximation. Si tu bases tes zones sur une FCmax erronée de 10 battements, toutes tes plages seront décalées.
 
 ### Le test de terrain pour la FCmax
 
 Le protocole le plus fiable combine progressivité et effort maximal final.
 
 **Échauffement (20 minutes) :**
-Commencez par 10 minutes de footing très facile, puis 5 minutes à allure modérée. Ajoutez quelques gammes et 2-3 accélérations progressives sur 50m.
+Commence par 10 minutes de footing très facile, puis 5 minutes à allure modérée. Ajoute quelques gammes et 2-3 accélérations progressives sur 50m.
 
 **Phase de montée (10-15 minutes) :**
-Trouvez une côte de 200-400 mètres avec une pente de 5-8%. Enchaînez 3 à 4 montées de 2-3 minutes en augmentant progressivement l'intensité :
+Trouve une côte de 200-400 mètres avec une pente de 5-8%. Enchaîne 3 à 4 montées de 2-3 minutes en augmentant progressivement l'intensité :
 - 1re montée : allure tempo, respiration contrôlée
 - 2e montée : allure seuil, respiration plus soutenue
 - 3e montée : allure VMA, respiration maximale
-- 4e montée : tout ce qu'il vous reste, sprint final dans les 100 derniers mètres
+- 4e montée : tout ce qu'il te reste, sprint final dans les 100 derniers mètres
 
 **Lecture :**
-Consultez le pic de fréquence cardiaque sur votre montre juste après la dernière montée. Ce pic sera très proche de votre FCmax réelle.
+Consulte le pic de fréquence cardiaque sur ta montre juste après la dernière montée. Ce pic sera très proche de ta FCmax réelle.
 
 **Précautions :**
-Ce test est physiologiquement exigeant. Ne le faites que si vous êtes en bonne santé, sans antécédent cardiaque, et habitué aux efforts intenses. En cas de doute, optez pour un test d'effort médicalisé.
+Ce test est physiologiquement exigeant. Ne le fais que si tu es en bonne santé, sans antécédent cardiaque, et habitué aux efforts intenses. En cas de doute, opte pour un test d'effort médicalisé.
 
 ---
 
-## Interpréter et utiliser vos résultats
+## Interpréter et utiliser tes résultats
 
-### Calculer vos zones cardiaques
+### Calculer tes zones cardiaques
 
-Une fois votre FCmax connue, vos zones se calculent simplement :
+Une fois ta FCmax connue, tes zones se calculent simplement :
 
 | Zone | Plage |
 |------|-------|
@@ -124,9 +124,9 @@ Une fois votre FCmax connue, vos zones se calculent simplement :
 
 Pour une FCmax de 185 bpm, la Zone 2 (endurance fondamentale) se situe entre 111 et 130 bpm.
 
-### Calculer vos allures d'entraînement
+### Calculer tes allures d'entraînement
 
-À partir de votre VMA, vous pouvez définir vos allures cibles :
+À partir de ta VMA, tu peux définir tes allures cibles :
 
 | Type de séance | % VMA | Exemple (VMA 15 km/h) |
 |----------------|-------|----------------------|
@@ -138,12 +138,12 @@ Pour une FCmax de 185 bpm, la Zone 2 (endurance fondamentale) se situe entre 111
 
 ### Quand refaire les tests
 
-Vos valeurs évoluent avec l'entraînement. Prévoyez un nouveau test :
+Tes valeurs évoluent avec l'entraînement. Prévois un nouveau test :
 - Tous les 2-3 mois en période de progression active
 - Après une coupure de plus de 2 semaines
 - Avant de préparer un nouvel objectif
 
-Attention : testez-vous dans de bonnes conditions (reposé, pas trop chaud, surface adaptée) pour obtenir des résultats comparables.
+Attention : teste-toi dans de bonnes conditions (reposé, pas trop chaud, surface adaptée) pour obtenir des résultats comparables.
 
 ---
 
@@ -153,17 +153,17 @@ Attention : testez-vous dans de bonnes conditions (reposé, pas trop chaud, surf
 
 **Partir trop vite.** C'est l'erreur numéro un sur les tests chronométrés. Les premières secondes semblent faciles, mais le départ rapide se paie toujours dans les dernières minutes.
 
-**Tester fatigué.** Un test après une semaine chargée sous-estimera vos capacités réelles. Prévoyez 48 heures de repos relatif avant.
+**Tester fatigué.** Un test après une semaine chargée sous-estimera tes capacités réelles. Prévois 48 heures de repos relatif avant.
 
-**Ignorer les conditions.** Chaleur, vent de face, ou terrain vallonné fausseront vos résultats. Choisissez une surface plane, un jour tempéré, et si possible sans vent.
+**Ignorer les conditions.** Chaleur, vent de face, ou terrain vallonné fausseront tes résultats. Choisis une surface plane, un jour tempéré, et si possible sans vent.
 
-**Se comparer aux autres.** Votre VMA est personnelle. Une VMA de 14 km/h chez quelqu'un qui court depuis 3 mois est excellente. La même valeur chez un coureur de 10 ans d'expérience indique une marge de progression.
+**Se comparer aux autres.** Ta VMA est personnelle. Une VMA de 14 km/h chez quelqu'un qui court depuis 3 mois est excellente. La même valeur chez un coureur de 10 ans d'expérience indique une marge de progression.
 
 ---
 
-## Passez à l'action
+## Passe à l'action
 
-Les tests sont un moment de vérité : 6 minutes de lucidité sur votre condition physique actuelle. L'important n'est pas le chiffre absolu, mais ce que vous en faites. Avec votre VMA et votre FCmax en poche, vous pouvez maintenant configurer vos zones et commencer un entraînement véritablement personnalisé.`,
+Les tests sont un moment de vérité : 6 minutes de lucidité sur ta condition physique actuelle. L'important n'est pas le chiffre absolu, mais ce que tu en fais. Avec ta VMA et ta FCmax en poche, tu peux maintenant configurer tes zones et commencer un entraînement véritablement personnalisé.`,
   contentEn: `## Know your numbers to train better
 
 Two values dominate running training planning: VO2max speed (Maximal Aerobic Speed, or MAS) and HRmax (Maximum Heart Rate). The first determines your training paces, the second defines your intensity zones. Without these benchmarks, you're running blind - too fast some days, not enough on others.

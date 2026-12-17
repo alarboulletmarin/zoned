@@ -4,35 +4,35 @@ import type { ArticleContent } from "../types";
 const content: ArticleContent = {
   content: `## Un rituel souvent bâclé
 
-Regardez les coureurs au départ d'une course populaire. Certains arrivent en trottinant depuis 20 minutes, font quelques accélérations, paraissent détendus. D'autres débarquent de leur voiture, enfilent leurs chaussures, et se placent directement sur la ligne. Les premiers termineront probablement mieux que les seconds - non pas parce qu'ils sont plus forts, mais parce qu'ils ont préparé leur corps à l'effort.
+Regarde les coureurs au départ d'une course populaire. Certains arrivent en trottinant depuis 20 minutes, font quelques accélérations, paraissent détendus. D'autres débarquent de leur voiture, enfilent leurs chaussures, et se placent directement sur la ligne. Les premiers termineront probablement mieux que les seconds - non pas parce qu'ils sont plus forts, mais parce qu'ils ont préparé leur corps à l'effort.
 
-L'échauffement n'est pas une formalité. C'est une séquence physiologique qui prépare chaque système de votre corps : muscles, articulations, système cardiovasculaire, métabolisme. Bien exécuté, il améliore votre performance et réduit le risque de blessure. Négligé ou mal fait, il vous place dans les pires conditions pour courir.
+L'échauffement n'est pas une formalité. C'est une séquence physiologique qui prépare chaque système de ton corps : muscles, articulations, système cardiovasculaire, métabolisme. Bien exécuté, il améliore ta performance et réduit le risque de blessure. Négligé ou mal fait, il te place dans les pires conditions pour courir.
 
 ---
 
-## Ce qui se passe dans votre corps
+## Ce qui se passe dans ton corps
 
 ### L'élévation de température
 
-Vos muscles fonctionnent mieux chauds. Littéralement. Une augmentation de 1°C de la température musculaire améliore leur capacité de contraction de 2 à 5%. Les enzymes qui produisent l'énergie travaillent plus efficacement, la viscosité musculaire diminue, les fibres glissent mieux les unes sur les autres.
+Tes muscles fonctionnent mieux chauds. Littéralement. Une augmentation de 1°C de la température musculaire améliore leur capacité de contraction de 2 à 5%. Les enzymes qui produisent l'énergie travaillent plus efficacement, la viscosité musculaire diminue, les fibres glissent mieux les unes sur les autres.
 
-C'est pourquoi le mot "échauffement" est approprié : vous cherchez vraiment à élever la température de vos tissus. Un footing de 10-15 minutes augmente la température centrale d'environ 1°C et celle des muscles actifs de 2 à 3°C.
+C'est pourquoi le mot "échauffement" est approprié : tu cherches vraiment à élever la température de tes tissus. Un footing de 10-15 minutes augmente la température centrale d'environ 1°C et celle des muscles actifs de 2 à 3°C.
 
 ### L'activation cardiovasculaire
 
-Au repos, votre cœur bat doucement et le sang circule lentement dans vos muscles. Passer brutalement à l'effort intense crée un décalage : vos muscles réclament de l'oxygène que le système cardiovasculaire n'est pas encore prêt à fournir. Résultat : vous accumulez une dette d'oxygène dès les premières minutes, et la sensation d'essoufflement arrive trop tôt.
+Au repos, ton cœur bat doucement et le sang circule lentement dans tes muscles. Passer brutalement à l'effort intense crée un décalage : tes muscles réclament de l'oxygène que le système cardiovasculaire n'est pas encore prêt à fournir. Résultat : tu accumules une dette d'oxygène dès les premières minutes, et la sensation d'essoufflement arrive trop tôt.
 
 L'échauffement progressif permet au cœur d'accélérer graduellement, aux vaisseaux sanguins de se dilater, au flux sanguin vers les muscles de s'amplifier. Quand l'effort réel commence, le système est déjà en régime.
 
 ### La lubrification articulaire
 
-Vos articulations sont entourées de liquide synovial, un lubrifiant naturel qui réduit la friction entre les surfaces osseuses. Ce liquide s'épaissit au repos et se fluidifie avec le mouvement. Les premières minutes de footing léger "réveillent" vos articulations : chevilles, genoux, hanches gagnent en amplitude et en fluidité.
+Tes articulations sont entourées de liquide synovial, un lubrifiant naturel qui réduit la friction entre les surfaces osseuses. Ce liquide s'épaissit au repos et se fluidifie avec le mouvement. Les premières minutes de footing léger "réveillent" tes articulations : chevilles, genoux, hanches gagnent en amplitude et en fluidité.
 
 ### L'activation neuromusculaire
 
-Courir n'est pas qu'une affaire de muscles. C'est une coordination complexe entre votre cerveau et des dizaines de groupes musculaires qui doivent se contracter et se relâcher au bon moment, dans le bon ordre, avec la bonne intensité.
+Courir n'est pas qu'une affaire de muscles. C'est une coordination complexe entre ton cerveau et des dizaines de groupes musculaires qui doivent se contracter et se relâcher au bon moment, dans le bon ordre, avec la bonne intensité.
 
-Les gammes athlétiques - montées de genoux, talons-fesses, pas chassés - "réveillent" ces circuits nerveux. Elles préparent votre système neuromusculaire aux mouvements spécifiques de la course.
+Les gammes athlétiques - montées de genoux, talons-fesses, pas chassés - "réveillent" ces circuits nerveux. Elles préparent ton système neuromusculaire aux mouvements spécifiques de la course.
 
 ---
 
@@ -40,35 +40,35 @@ Les gammes athlétiques - montées de genoux, talons-fesses, pas chassés - "ré
 
 ### Phase 1 : Footing léger (10-15 minutes)
 
-Commencez par un trot très lent, en Zone 1. Les premières minutes doivent sembler ridiculement faciles. Si vous avez une montre cardio, visez 50-60% de votre FCmax.
+Commence par un trot très lent, en Zone 1. Les premières minutes doivent sembler ridiculement faciles. Si tu as une montre cardio, vise 50-60% de ta FCmax.
 
-Augmentez progressivement l'allure au fil des minutes, sans jamais dépasser la Zone 2. À la fin de cette phase, vous devez sentir une légère chaleur, une respiration un peu plus marquée, mais aucune fatigue.
+Augmente progressivement l'allure au fil des minutes, sans jamais dépasser la Zone 2. À la fin de cette phase, tu dois sentir une légère chaleur, une respiration un peu plus marquée, mais aucune fatigue.
 
 L'objectif n'est pas de "se préparer à être fatigué". C'est de préparer tous les systèmes à fonctionner ensemble efficacement.
 
-> 💡 Commencez toujours ridiculement lent. Si les premières minutes ne vous semblent pas "trop faciles", vous allez probablement trop vite.
+> 💡 Commence toujours ridiculement lent. Si les premières minutes ne te semblent pas "trop faciles", tu vas probablement trop vite.
 
 ### Phase 2 : Gammes athlétiques (5-8 minutes)
 
-Sur une ligne droite de 30-40 mètres, enchaînez ces exercices avec retour en trottinant :
+Sur une ligne droite de 30-40 mètres, enchaîne ces exercices avec retour en trottinant :
 
-**Montées de genoux** : levez les genoux haut devant vous, un pas après l'autre, comme si vous montiez un escalier exagérément. Gardez le buste droit, les bras actifs. Deux passages de 30m.
+**Montées de genoux** : lève les genoux haut devant toi, un pas après l'autre, comme si tu montais un escalier exagérément. Garde le buste droit, les bras actifs. Deux passages de 30m.
 
-**Talons-fesses** : ramenez vos talons vers vos fessiers à chaque foulée. Le mouvement doit être vif, le contact au sol bref. Deux passages de 30m.
+**Talons-fesses** : ramène tes talons vers tes fessiers à chaque foulée. Le mouvement doit être vif, le contact au sol bref. Deux passages de 30m.
 
-**Pas chassés** : déplacez-vous latéralement, pieds parallèles, sans croiser les jambes. Un passage de chaque côté.
+**Pas chassés** : déplace-toi latéralement, pieds parallèles, sans croiser les jambes. Un passage de chaque côté.
 
-**Jambes tendues** : avancez en gardant les jambes presque tendues, comme une marche de soldat exagérée. Cet exercice étire les ischio-jambiers tout en activant les fléchisseurs de hanche. Deux passages de 20m.
+**Jambes tendues** : avance en gardant les jambes presque tendues, comme une marche de soldat exagérée. Cet exercice étire les ischio-jambiers tout en activant les fléchisseurs de hanche. Deux passages de 20m.
 
-**Foulées bondissantes** : exagérez chaque foulée avec une poussée verticale marquée. L'idée est de "rebondir" d'un pied sur l'autre. Deux passages de 20m.
+**Foulées bondissantes** : exagère chaque foulée avec une poussée verticale marquée. L'idée est de "rebondir" d'un pied sur l'autre. Deux passages de 20m.
 
 ### Phase 3 : Accelerations progressives (3-5 minutes)
 
-Avant les exercices de vitesse ou une compétition, ajoutez 3 à 4 accélérations progressives de 60-80 mètres.
+Avant les exercices de vitesse ou une compétition, ajoute 3 à 4 accélérations progressives de 60-80 mètres.
 
-Le principe : partez à allure modérée et accélérez progressivement jusqu'à 85-90% de votre vitesse maximale. Ne sprintez pas à fond - le but est de préparer vos muscles aux vitesses élevées, pas de vous épuiser.
+Le principe : pars à allure modérée et accélère progressivement jusqu'à 85-90% de ta vitesse maximale. Ne sprinte pas à fond - le but est de préparer tes muscles aux vitesses élevées, pas de t'épuiser.
 
-Récupération complète entre chaque accélération : revenez en marchant ou en trottinant très léger.
+Récupération complète entre chaque accélération : reviens en marchant ou en trottinant très léger.
 
 ---
 
@@ -76,79 +76,79 @@ Récupération complète entre chaque accélération : revenez en marchant ou en
 
 ### Avant un footing facile
 
-Un long échauffement serait contre-productif. Partez simplement très lentement, et les 10 premières minutes de votre sortie feront office d'échauffement naturel. Aucune gamme nécessaire.
+Un long échauffement serait contre-productif. Pars simplement très lentement, et les 10 premières minutes de ta sortie feront office d'échauffement naturel. Aucune gamme nécessaire.
 
 ### Avant une sortie longue
 
-Même logique que le footing, mais avec 5-10 minutes de trot vraiment lent avant de vous installer dans votre rythme de croisière. Votre corps a besoin de temps pour mobiliser ses réserves énergétiques.
+Même logique que le footing, mais avec 5-10 minutes de trot vraiment lent avant de t'installer dans ton rythme de croisière. Ton corps a besoin de temps pour mobiliser ses réserves énergétiques.
 
 ### Avant une séance de seuil ou tempo
 
-L'échauffement complet devient important. Comptez 15-20 minutes : footing progressif, quelques gammes simplifiées, et 2-3 accélérations à l'allure cible de la séance. Vous devez arriver au premier bloc de travail avec le cardio "prêt à monter".
+L'échauffement complet devient important. Compte 15-20 minutes : footing progressif, quelques gammes simplifiées, et 2-3 accélérations à l'allure cible de la séance. Tu dois arriver au premier bloc de travail avec le cardio "prêt à monter".
 
 ### Avant du fractionné VMA
 
 C'est là que l'échauffement est le plus crucial. Les efforts très intenses sollicitent brutalement les muscles et les tendons - un démarrage à froid multiplie le risque de blessure.
 
-Prévoyez 20-25 minutes : footing progressif de 15 minutes, gammes complètes, et 3-4 accélérations dont la dernière proche de votre allure VMA.
+Prévois 20-25 minutes : footing progressif de 15 minutes, gammes complètes, et 3-4 accélérations dont la dernière proche de ton allure VMA.
 
-> 📌 Plus la séance est intense, plus l'échauffement doit être long et complet. Pour du fractionné VMA, prévoyez au minimum 20 minutes de préparation.
+> 📌 Plus la séance est intense, plus l'échauffement doit être long et complet. Pour du fractionné VMA, prévois au minimum 20 minutes de préparation.
 
 ### Avant une compétition
 
 L'échauffement pré-course est un art en soi. Il doit être complet sans être fatigant, et se terminer juste avant le départ (5-10 minutes maximum).
 
-Sur un 10 km ou moins, l'échauffement est déterminant : vous serez dans le dur dès les premières minutes. Comptez 25-30 minutes avec le protocole complet.
+Sur un 10 km ou moins, l'échauffement est déterminant : tu seras dans le dur dès les premières minutes. Compte 25-30 minutes avec le protocole complet.
 
 Sur un marathon, l'échauffement peut être plus léger : 10-15 minutes de trot et quelques gammes suffisent. Les premiers kilomètres de course serviront de fin d'échauffement.
 
 ---
 
-## Les erreurs qui sabotent votre échauffement
+## Les erreurs qui sabotent ton échauffement
 
 ### Les étirements statiques avant l'effort
 
 Pendant des décennies, on a conseillé de s'étirer avant de courir. Les études récentes montrent l'inverse : les étirements statiques (maintenir une position 20-30 secondes) réduisent temporairement la force et la puissance musculaire de 5 à 10%.
 
-> ⚠️ Les étirements statiques avant l'effort réduisent votre force musculaire de 5 à 10%. Gardez-les pour après la séance et privilégiez les gammes dynamiques avant de courir.
+> ⚠️ Les étirements statiques avant l'effort réduisent ta force musculaire de 5 à 10%. Garde-les pour après la séance et privilégie les gammes dynamiques avant de courir.
 
-Réservez les étirements statiques pour après la séance, quand les muscles sont chauds et que la récupération commence. Avant l'effort, préférez les mouvements dynamiques des gammes athlétiques.
+Réserve les étirements statiques pour après la séance, quand les muscles sont chauds et que la récupération commence. Avant l'effort, préfère les mouvements dynamiques des gammes athlétiques.
 
 ### L'échauffement trop court
 
 "Je n'ai pas le temps" est l'excuse classique. Mais courir 5 km de plus dans de mauvaises conditions est moins efficace que courir 3 km bien préparé.
 
-Un échauffement bâclé vous fait partir en dette d'oxygène, avec des muscles raides et des articulations mal lubrifiées. Les premières minutes de la séance servent alors d'échauffement forcé - mais le mal est fait.
+Un échauffement bâclé te fait partir en dette d'oxygène, avec des muscles raides et des articulations mal lubrifiées. Les premières minutes de la séance servent alors d'échauffement forcé - mais le mal est fait.
 
 ### L'échauffement trop intense
 
-À l'inverse, certains coureurs transforment l'échauffement en pré-fatigue. Si vous êtes déjà essoufflé avant de commencer la vraie séance, c'est raté. L'échauffement doit activer, pas épuiser.
+À l'inverse, certains coureurs transforment l'échauffement en pré-fatigue. Si tu es déjà essoufflé avant de commencer la vraie séance, c'est raté. L'échauffement doit activer, pas épuiser.
 
-Restez en Zone 1-2, sauf pour les accélérations finales qui restent brèves.
+Reste en Zone 1-2, sauf pour les accélérations finales qui restent brèves.
 
 ### Le timing mal calculé
 
 En compétition, terminer son échauffement 30 minutes avant le départ annule tous les bénéfices. La température musculaire redescend, le système cardiovasculaire se "rendort".
 
-Idéalement, les dernières accélérations doivent se faire 5-10 minutes avant le départ. Pas toujours facile avec les sas et les consignes organisateurs, mais visez ce timing.
+Idéalement, les dernières accélérations doivent se faire 5-10 minutes avant le départ. Pas toujours facile avec les sas et les consignes organisateurs, mais vise ce timing.
 
 ---
 
 ## Conditions particulières
 
-**Par temps froid** : les muscles mettent plus longtemps à chauffer. Ajoutez 5-10 minutes de footing, et portez des vêtements chauds que vous retirerez juste avant le départ.
+**Par temps froid** : les muscles mettent plus longtemps à chauffer. Ajoute 5-10 minutes de footing, et porte des vêtements chauds que tu retireras juste avant le départ.
 
-**Par temps chaud** : le risque n'est plus le froid mais la surchauffe. Réduisez l'intensité de l'échauffement, restez à l'ombre si possible, et hydratez-vous.
+**Par temps chaud** : le risque n'est plus le froid mais la surchauffe. Réduis l'intensité de l'échauffement, reste à l'ombre si possible, et hydrate-toi.
 
-**Le matin tôt** : votre corps sort de plusieurs heures d'immobilité. Les disques vertébraux sont gorgés de liquide, les muscles raides. Prévoyez quelques minutes supplémentaires et démarrez encore plus progressivement.
+**Le matin tôt** : ton corps sort de plusieurs heures d'immobilité. Les disques vertébraux sont gorgés de liquide, les muscles raides. Prévois quelques minutes supplémentaires et démarre encore plus progressivement.
 
 ---
 
 ## En résumé
 
-L'échauffement n'est pas du temps perdu - c'est du temps investi. Quinze à vingt minutes de préparation peuvent faire la différence entre une séance réussie et une blessure, entre une course où vous vous sentez léger et une autre où vous luttez dès le premier kilomètre.
+L'échauffement n'est pas du temps perdu - c'est du temps investi. Quinze à vingt minutes de préparation peuvent faire la différence entre une séance réussie et une blessure, entre une course où tu te sens léger et une autre où tu luttes dès le premier kilomètre.
 
-Transformez-le en rituel. Avec l'habitude, vous sentirez la différence : un corps prêt à l'effort répond différemment qu'un corps lancé à froid.`,
+Transforme-le en rituel. Avec l'habitude, tu sentiras la différence : un corps prêt à l'effort répond différemment qu'un corps lancé à froid.`,
   contentEn: `## An often rushed ritual
 
 Watch the runners at the start of a popular race. Some arrive jogging for 20 minutes, do a few accelerations, look relaxed. Others jump out of their car, put on their shoes, and head straight to the line. The former will probably finish better than the latter - not because they're stronger, but because they've prepared their body for effort.

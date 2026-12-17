@@ -112,26 +112,26 @@ Ce seuil vient de l'observation que des augmentations plus importantes sont corr
 
 La surcharge progressive ne signifie pas une augmentation linéaire infinie. Ton corps a besoin de pauses pour consolider les adaptations.
 
-### Le pattern de charge classique
+### Le schéma de charge classique
 
-La plupart des plans suivent un pattern 3:1 ou 2:1 :
+La plupart des plans suivent un schéma 3:1 ou 2:1 :
 
-**Pattern 3:1 :**
+**Schéma 3:1 :**
 - Semaine 1 : charge de base (100%)
 - Semaine 2 : charge augmentée (+5-10%)
 - Semaine 3 : charge maximale (+10-15%)
 - Semaine 4 : [[deload]] (-30-40%)
 
-**Pattern 2:1 :**
+**Schéma 2:1 :**
 - Semaine 1 : charge augmentee
 - Semaine 2 : charge maximale
 - Semaine 3 : décharge
 
-Le pattern 2:1 convient mieux aux coureurs plus âgés ou sujets aux blessures.
+Le schéma 2:1 convient mieux aux coureurs plus âgés ou sujets aux blessures.
 
-### L'importance du deload
+### L'importance de la décharge
 
-> 💡 Programme tes semaines de deload à l'avance (toutes les 3-4 semaines). Elles ne sont pas négociables : c'est pendant le repos que les adaptations se consolident.
+> 💡 Programme tes semaines de décharge à l'avance (toutes les 3-4 semaines). Elles ne sont pas négociables : c'est pendant le repos que les adaptations se consolident.
 
 La semaine de [[deload]] n'est pas une perte de temps. C'est pendant cette phase que :
 - Les tissus se réparent complètement
@@ -139,7 +139,7 @@ La semaine de [[deload]] n'est pas une perte de temps. C'est pendant cette phase
 - Les adaptations se consolident
 - Le système nerveux récupère
 
-Sans deload, tu accumules une dette de fatigue qui finit par te rattraper.
+Sans décharge, tu accumules une dette de fatigue qui finit par te rattraper.
 
 ---
 
@@ -198,15 +198,15 @@ Voici un exemple de surcharge progressive pour un coureur intermédiaire visant 
 | 1 | 35 km | 4 | Base de départ |
 | 2 | 38 km | 4 | +8% |
 | 3 | 42 km | 4 | +10% |
-| 4 | 35 km | 4 | Deload |
+| 4 | 35 km | 4 | Décharge |
 | 5 | 40 km | 4-5 | Nouveau palier |
 | 6 | 44 km | 5 | +10% |
 | 7 | 48 km | 5 | +9% |
-| 8 | 40 km | 4 | Deload |
+| 8 | 40 km | 4 | Décharge |
 | 9 | 45 km | 5 | Consolidation |
 | 10 | 48 km | 5 | +7% |
 | 11 | 52 km | 5 | +8% |
-| 12 | 42 km | 4 | Deload |
+| 12 | 42 km | 4 | Décharge |
 
 Remarque : les progressions ne sont pas parfaitement lineaires. On avance par paliers avec des phases de consolidation.
 
@@ -238,7 +238,7 @@ Tu veux plus de volume ET plus d'intensité ET plus de fréquence. Trop de stres
 
 Semaine après semaine, tu augmentes sans jamais souffler.
 
-**Solution :** Programme tes semaines de deload à l'avance. Elles ne sont pas négociables.
+**Solution :** Programme tes semaines de décharge à l'avance. Elles ne sont pas négociables.
 
 ---
 

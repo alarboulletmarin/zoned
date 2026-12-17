@@ -32,13 +32,13 @@ La durée typique d'un macrocycle varie selon l'objectif :
 
 Le [[mésocycle]] est un bloc de 3 à 6 semaines ayant un objectif de développement spécifique. Chaque mésocycle se concentre sur une qualité particulière : endurance de base, travail au seuil, vitesse spécifique...
 
-La structure classique d'un mésocycle suit un pattern de charge progressive :
-- **Pattern 3:1** : 3 semaines de charge croissante + 1 semaine de décharge
-- **Pattern 2:1** : 2 semaines de charge + 1 semaine de décharge (pour coureurs plus âgés ou sujets aux blessures)
+La structure classique d'un mésocycle suit un schéma de charge progressive :
+- **Schéma 3:1** : 3 semaines de charge croissante + 1 semaine de décharge
+- **Schéma 2:1** : 2 semaines de charge + 1 semaine de décharge (pour coureurs plus âgés ou sujets aux blessures)
 
 Cette alternance charge/récupération est essentielle. C'est pendant les semaines de [[deload]] que ton corps consolide les adaptations.
 
-> 💡 Adopte le pattern 3:1 pour commencer : 3 semaines de charge progressive suivies d'1 semaine de décharge. C'est le format le plus éprouvé et le plus simple à suivre.
+> 💡 Adopte le schéma 3:1 pour commencer : 3 semaines de charge progressive suivies d'1 semaine de décharge. C'est le format le plus éprouvé et le plus simple à suivre.
 
 ### Le microcycle : la semaine type
 
@@ -57,7 +57,7 @@ L'enjeu est de placer les séances dures quand tu es frais, et de permettre suff
 
 Un macrocycle complet se décompose en phases successives, chacune avec ses priorités.
 
-### Phase 1 : Préparation générale (base building)
+### Phase 1 : Préparation générale (construction de la base)
 
 C'est la fondation. Tu construis ta [[endurance-fondamentale]], tu renforces tes structures (tendons, muscles, os), et tu développes ta capacité aérobie.
 
@@ -85,7 +85,7 @@ Tu commences à introduire du travail à des intensités plus élevées, spécif
 
 C'est la phase où tu "affûtes tes armes". Le volume reste important, mais l'intensité augmente.
 
-### Phase 3 : Compétition (peak)
+### Phase 3 : Compétition (pic)
 
 Tu vises le pic de forme pour ta course objectif. L'entraînement devient très spécifique.
 
@@ -95,9 +95,9 @@ Tu vises le pic de forme pour ta course objectif. L'entraînement devient très 
 - Intensité maintenue ou légèrement augmentée
 - Focus mental et confiance
 
-**Durée typique :** 3-4 semaines avant le taper
+**Durée typique :** 3-4 semaines avant l'affûtage
 
-### Phase 4 : Affûtage (taper)
+### Phase 4 : Affûtage
 
 Réduction contrôlée de la charge pour arriver frais le jour J. On en parle en détail dans l'article dédié au [[taper]].
 
@@ -119,10 +119,10 @@ Voici comment pourrait s'articuler la périodisation d'une préparation marathon
 | 1-4 | Préparation générale | Endurance, volume | 70% -> 85% |
 | 5-8 | Préparation spécifique 1 | Seuil, tempo | 85% -> 95% |
 | 9-12 | Préparation spécifique 2 | Allure marathon, VO2max | 95% -> 100% |
-| 13-14 | Peak | Séances spécifiques | 90% -> 80% |
-| 15-16 | Taper | Récupération, fraîcheur | 60% -> 40% |
+| 13-14 | Pic | Séances spécifiques | 90% -> 80% |
+| 15-16 | Affûtage | Récupération, fraîcheur | 60% -> 40% |
 
-Chaque bloc de 4 semaines suit un pattern 3:1 avec une semaine de décharge.
+Chaque bloc de 4 semaines suit un schéma 3:1 avec une semaine de décharge.
 
 **Semaine type en préparation spécifique :**
 - Lundi : Repos
