@@ -1,8 +1,8 @@
 {
   "title": "Bibliothèque de séances",
   "catalogueIndex": "Index de toutes les séances",
-  "catalogue": "{{workouts}} séances · {{categories}} catégories · {{disciplines}} disciplines",
-  "catalogueFamilies": "{{workouts}} séances · {{families}} familles",
+  "catalogue": "{{workouts}} séances, {{categories}} catégories, {{disciplines}} disciplines",
+  "catalogueFamilies": "{{workouts}} séances, {{families}} familles",
   "results": {
     "all": "Séances",
     "forQuery": "Résultats pour {{query}}",
@@ -19,8 +19,8 @@
   "index": {
     "title": "Par famille",
     "otherSports": "Autres sports",
-    "meta_one": "{{count}} séance · {{duration}}",
-    "meta_other": "{{count}} séances · {{duration}}",
+    "meta_one": "{{count}} séance, {{duration}}",
+    "meta_other": "{{count}} séances, {{duration}}",
     "durationRange": "{{min}} à {{max}}"
   },
   "durationBucket": {
@@ -45,7 +45,7 @@
     "running": "Course",
     "cycling": "Vélo",
     "swimming": "Natation",
-    "strength": "Renfo"
+    "strength": "Renforcement"
   },
   "meta": {
     "results_one": "{{count}} séance",
@@ -95,7 +95,7 @@
     "elevationGain": "D+ {{value}} m",
     "elevationLoss": "D− {{value}} m",
     "verticalDensity": "{{value}} m/km",
-    "gradientAvg": "pente moy. {{value}} %",
+    "gradientAvg": "pente moyenne {{value}} %",
     "terrainType": {
       "road": "Route",
       "trail_runnable": "Sentier roulant",
@@ -153,18 +153,18 @@
     "filters": {
       "title": "Filtres",
       "discipline": "Discipline",
-      "zone": "Objectif · zone visée",
+      "zone": "Objectif, zone visée",
       "maxDuration": "Durée maximale",
       "level": "Niveau",
       "reset": "Réinitialiser"
     },
     "zoneChips": {
-      "1": "Z1 · Récup",
-      "2": "Z2 · Endurance",
-      "3": "Z3 · Tempo",
-      "4": "Z4 · Seuil",
-      "5": "Z5 · VO₂max / VMA",
-      "6": "Z6 · Sprint"
+      "1": "Z1, Récup",
+      "2": "Z2, Endurance",
+      "3": "Z3, Tempo",
+      "4": "Z4, Seuil",
+      "5": "Z5, VO₂max / VMA",
+      "6": "Z6, Sprint"
     },
     "counter": {
       "match_one": "séance correspond",
@@ -235,11 +235,11 @@
     "cockpit": {
       "label": "Suivi",
       "place": "Suivre cette semaine",
-      "placed": "Suivie · semaine du {{date}}",
+      "placed": "Suivie, semaine du {{date}}",
       "thisWeek": "Cette semaine",
       "nextWeek": "Semaine prochaine",
       "remove": "Ne plus suivre",
-      "listPlaced": "suivie · semaine du {{date}}",
+      "listPlaced": "suivie, semaine du {{date}}",
       "toastPlaced": "Suivie sur la semaine du {{date}}",
       "toastRemoved": "Plus suivie"
     },
@@ -320,7 +320,7 @@
         "random": "Au hasard",
         "tempo": "Tempo",
         "threshold": "Seuil",
-        "vo2vma": "VO₂ · VMA"
+        "vo2vma": "VO₂, VMA"
       },
       "disciplines": "Disciplines",
       "levels": "Niveau",
@@ -354,12 +354,12 @@
       "volume": "Volume",
       "load": "Charge",
       "hard": "Séances dures",
-      "polarisation": "Facile {{low}} % · Tempo {{mid}} % · Intense {{high}} %",
+      "polarisation": "Facile {{low}} %, Tempo {{mid}} %, Intense {{high}} %",
       "balanced": "Équilibre 80/20",
       "overBudget": "Au-dessus du budget de {{target}} h",
       "details": "Détails",
-      "strip": "{{sessions}} séances · {{hours}} h · {{tss}} TSS",
-      "stripBudget": "{{sessions}} séances · {{hours}}/{{target}} h · {{tss}} TSS"
+      "strip": "{{sessions}} séances, {{hours}} h, {{tss}} TSS",
+      "stripBudget": "{{sessions}} séances, {{hours}}/{{target}} h, {{tss}} TSS"
     },
     "gauge": {
       "title": "Polarisation",
@@ -428,7 +428,7 @@
       "copySuffix": "(copie)"
     },
     "toast": {
-      "sessionDuplicated": "Séance dupliquée · glisse la copie où tu veux",
+      "sessionDuplicated": "Séance dupliquée, glisse la copie où tu veux",
       "saved": "Semaine enregistrée",
       "exported": "Export généré",
       "exportError": "L'export a échoué",
@@ -438,8 +438,8 @@
       "importNotWeek": "Ce fichier contient un plan complet, pas une semaine",
       "rerollEmpty": "Aucune autre séance disponible avec ces réglages"
     },
-    "boardHint": "Cliquez une séance pour la modifier · glissez-la pour la déplacer ou la retirer",
-    "boardHintTouch": "Appuie sur une séance pour la régler · glisse-la pour la déplacer",
+    "boardHint": "Cliquez une séance pour la modifier, glissez-la pour la déplacer ou la retirer",
+    "boardHintTouch": "Appuie sur une séance pour la régler, glisse-la pour la déplacer",
     "card": {
       "zone": "Zone {{zone}}"
     },

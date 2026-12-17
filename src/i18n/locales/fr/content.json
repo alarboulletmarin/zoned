@@ -121,7 +121,7 @@
     "backToHub": "Retour aux articles",
     "zonesCtaText": "Ces six zones deviennent les tiennes dès que tu saisis ta VMA.",
     "zonesCtaButton": "Régler mes zones",
-    "catalogue": "{{count}} articles · {{minutes}} min de lecture",
+    "catalogue": "{{count}} articles, {{minutes}} min de lecture",
     "lede": "Pourquoi une séance marche, pas seulement comment la faire. Chaque affirmation porte sa source.",
     "categoriesLabel": "Catégorie d'article",
     "articleCount_one": "{{count}} article",
@@ -137,7 +137,7 @@
     "footerNote": "Pas de cookie. Pas de profil."
   },
   "aboutPage": {
-    "kicker": "Open source · sans compte",
+    "kicker": "Open source, sans compte",
     "statsPlans": "Plans",
     "statsCollections": "Collections",
     "statsArticles": "Articles",

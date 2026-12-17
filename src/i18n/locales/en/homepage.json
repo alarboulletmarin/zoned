@@ -137,7 +137,7 @@
       }
     },
     "s05": {
-      "kicker": "Plans · 5K → Marathon",
+      "kicker": "Plans, 5K → Marathon",
       "title": "One trajectory per distance",
       "body": "{{count}} plans, {{min}} to {{max}} weeks. Progressive load, recovery every 21 days, taper.",
       "quick": "An active plan in 2 clicks, exportable to PDF or calendar.",
@@ -151,7 +151,7 @@
         "peak": "Specific",
         "taper": "Taper"
       },
-      "fig": "Fig. 03, Standard macrocycle phases: base · build · specific · taper",
+      "fig": "Fig. 03, Standard macrocycle phases: base, build, specific, taper",
       "distance": {
         "5K": "5K",
         "10K": "10K",

@@ -181,7 +181,7 @@ export function PlanImportPage() {
     t("shared.weeks", { count: plan.totalWeeks }),
     t("shared.sessions", { count: stats.totalSessions }),
     `${Math.round(stats.totalEstimatedKm)} km`,
-  ].join(" · ");
+  ];
 
   const handleAdd = () => {
     const saved = savePlan(plan);
@@ -199,14 +199,14 @@ export function PlanImportPage() {
         const w = lookup.get(s.workoutId);
         return w ? pick(w, "name") : t("import.raceDay");
       })
-      .join(" · ");
+      .join(", ");
 
   return (
     <>
       {head(planName)}
       <div className="zn-planshared">
         <section className="zn-planshared__head">
-          <span className="zn-kicker">{shape}</span>
+          <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
           <h1 className="zn-display" data-level="2">
             {planName}
           </h1>
@@ -238,7 +238,7 @@ export function PlanImportPage() {
               </span>
               <span className="zn-kicker zn-kicker--inline">
                 {t(`shared.phase.${week.phase}`)}
-                {week.isRecoveryWeek && week.phase !== "recovery" ? ` · ${t("import.recoveryWeek")}` : ""}
+                {week.isRecoveryWeek && week.phase !== "recovery" ? `, ${t("import.recoveryWeek")}` : ""}
               </span>
               <span className="zn-mono zn-planshared__count">
                 {t("shared.sessions", { count: week.sessions.length })}

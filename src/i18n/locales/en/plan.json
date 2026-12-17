@@ -98,7 +98,7 @@
     "title": "How long?",
     "subtitle": "Choose the duration of your plan",
     "weeks": "weeks",
-    "weeksShort": "wks"
+    "weeksShort": "weeks"
   },
   "schedule": {
     "sessionsPerWeek": "Sessions per week",
@@ -129,7 +129,7 @@
     "label": "Race name"
   },
   "level": {
-    "vmaSuggestion": "VMA {{vma}} km/h · suggested level: ",
+    "vmaSuggestion": "VMA {{vma}} km/h, suggested level: ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14.5",
     "vmaHint": "Optional. Without it, the plan's paces are estimated from your level.",
@@ -147,7 +147,7 @@
     "trailHint": "On trail, pace does not mean much: effort and time are what count. You can skip this step.",
     "linkedHint": "Fill one, the other follows. Type the digits, they fall into place: 430 reads 4:30, 33000 reads 3:30:00.",
     "targetPaceLabel": "Target pace",
-    "targetFinishTimeLabel": "Target time · {{distance}}",
+    "targetFinishTimeLabel": "Target time, {{distance}}",
     "speedReading": "That is {{speed}} km/h",
     "timeReading": "That is {{time}}"
   },
@@ -248,7 +248,7 @@
     "save": "Save",
     "placedWeeks": {
       "label": "Placed alongside in the cockpit",
-      "item": "{{name}} · week {{n}}"
+      "item": "{{name}}, week {{n}}"
     }
   },
   "completion": {
@@ -292,7 +292,7 @@
     "save": "Save"
   },
   "rpe": {
-    "title": "RPE · Rate of Perceived Effort",
+    "title": "RPE, Rate of Perceived Effort",
     "subtitle": "How hard was it?",
     "easy": "Easy",
     "moderate": "Moderate",
@@ -338,7 +338,7 @@
     "peakVolume": "Peak volume",
     "peakLongRun": "Peak long run",
     "longRun": "Long run",
-    "wk": "wk",
+    "wk": "weeks",
     "sessionsLower": "sessions",
     "analysisFailed": "Detailed analysis unavailable",
     "analysisFailedBody": "The zone breakdown could not be computed. The plan and its sessions are intact. Reload the page to run the analysis again."
@@ -484,13 +484,15 @@
     "headCount_one": "{{count}} plan",
     "headCount_other": "{{count}} plans",
     "headActive": "{{count}} active",
-    "activeSection": "Active · {{count}}",
-    "doneSection": "Completed · {{count}}",
-    "week": "Week {{current}}/{{total}}",
+    "activeSection": "Active, {{count}}",
+    "doneSection": "Completed, {{count}}",
+    "week": "Week {{current}} of {{total}}",
     "weekLabel": "Week",
     "startsOn": "Starts {{date}}",
     "countdown": {
-      "days": "D-{{count}}",
+      "days": "In {{count}} days",
+      "days_one": "In {{count}} day",
+      "days_other": "In {{count}} days",
       "today_race": "Race day",
       "today_end": "Last day",
       "race": "Race",
@@ -543,7 +545,7 @@
       "build": "Build",
       "peak": "Peak",
       "taper": "Taper",
-      "recovery": "Rec."
+      "recovery": "Recovery"
     },
     "history": {
       "plan": "Plan",
@@ -570,8 +572,8 @@
     "seoDescription": "Free {{name}} training plan: {{weeks}} weeks, {{sessions}} sessions/week. {{desc}}",
     "seoTitle": "{{name}} Training Plan",
     "weeksCount": "{{count}} weeks",
-    "weeksShort": "wk",
-    "sessionsPerWeek": "sessions/wk",
+    "weeksShort": "weeks",
+    "sessionsPerWeek": "sessions per week",
     "sessionsCount": "{{count}} sessions",
     "difficulty": {
       "beginner": "Beginner",
@@ -891,7 +893,9 @@
       "editShort": "Edit"
     },
     "countdown": {
-      "days": "D-{{count}}",
+      "days": "{{count}} days until the race",
+      "days_one": "{{count}} day until the race",
+      "days_other": "{{count}} days until the race",
       "end": "to the end of the plan, {{date}}",
       "endDay": "Last day of the plan"
     },
@@ -980,8 +984,8 @@
       "changeLabel": "Plan edited",
       "saved": "Plan saved",
       "undoSaved": "Undo the last edit",
-      "sessionAdded": "{{name}} · session added",
-      "sessionRemoved": "{{name}} · session removed",
+      "sessionAdded": "{{name}}, session added",
+      "sessionRemoved": "{{name}}, session removed",
       "saveFailed": "The changes could not be saved.",
       "discarded": "Changes discarded",
       "grip": "Drag to move {{name}}",

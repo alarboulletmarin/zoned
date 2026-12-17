@@ -82,7 +82,7 @@
     "totalExercises": "Übungen",
     "estimatedDuration": "~{{minutes}} min",
     "recovery": "Erholung",
-    "weeklyMax": "Max. {{count}}-mal / Woche",
+    "weeklyMax": "Höchstens {{count}} Mal pro Woche",
     "minRecovery": "Mind. {{days}} Tage Erholung",
     "references": "Wissenschaftliche Quellen",
     "viewStudy": "Studie ansehen",
@@ -111,7 +111,7 @@
     "includeStrengthDescription": "Füge Krafteinheiten hinzu, die zu jeder Phase deines Plans passen",
     "strengthFrequency": "Krafteinheiten pro Woche",
     "strengthFrequencyDescription": "Anzahl der Krafteinheiten pro Woche",
-    "perWeek": "{{count}}-mal / Woche",
+    "perWeek": "{{count}} Mal pro Woche",
     "suggested": "Vorgeschlagen",
     "suggestedTooltip": "Vom Generator vorgeschlagene Einheit. Zum Übernehmen oder Entfernen anklicken."
   },

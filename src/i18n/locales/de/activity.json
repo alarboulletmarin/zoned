@@ -85,6 +85,7 @@
     "keySessions": "Schlüsseleinheiten",
     "km": "km",
     "kmRun": "Laufkilometer",
+    "runDistance": "{{done}} km gelaufen von {{planned}} geplanten",
     "sport": "Sport",
     "colTime": "Zeit",
     "colDistance": "Distanz",

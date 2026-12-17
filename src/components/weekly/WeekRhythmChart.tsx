@@ -40,7 +40,7 @@ export function WeekRhythmChart({ slots, className, compact }: WeekRhythmChartPr
                   <div
                     className="zn-wk-rhythm__col"
                     style={{ "--h": `${heightPct}%` } as CSSProperties}
-                    title={`${t(`weekly.days.${day}`)} · ${total} min`}
+                    title={`${t(`weekly.days.${day}`)}, ${total} min`}
                   >
                     {sessions.map((session, idx) => (
                       <div

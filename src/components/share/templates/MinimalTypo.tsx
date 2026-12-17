@@ -81,7 +81,7 @@ export function MinimalTypo({ workout, transparent }: ShareTemplateProps) {
             textTransform: "uppercase",
           }}
         >
-          {word("zone")} {hero.dominantZone} · {zoneLabel}
+          {word("zone")} {hero.dominantZone}, {zoneLabel}
         </div>
 
         {/* Stats inline */}

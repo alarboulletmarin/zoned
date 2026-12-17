@@ -24,11 +24,11 @@
     "power": "Power"
   },
   "intensityDescription": {
-    "mobility": "RPE 2-3 · Gentle movements, joint preparation",
-    "endurance": "RPE 4-5 · Long sets, light load (12-15 reps)",
-    "hypertrophy": "RPE 6-7 · Moderate volume, medium load (8-12 reps)",
-    "strength": "RPE 8-9 · Short sets, heavy load (3-6 reps)",
-    "power": "RPE 7-8 · Explosive movements (4-6 reps)"
+    "mobility": "RPE 2-3, Gentle movements, joint preparation",
+    "endurance": "RPE 4-5, Long sets, light load (12-15 reps)",
+    "hypertrophy": "RPE 6-7, Moderate volume, medium load (8-12 reps)",
+    "strength": "RPE 8-9, Short sets, heavy load (3-6 reps)",
+    "power": "RPE 7-8, Explosive movements (4-6 reps)"
   },
   "muscles": {
     "quadriceps": "Quadriceps",
@@ -82,8 +82,8 @@
     "totalExercises": "exercises",
     "estimatedDuration": "~{{minutes}} min",
     "recovery": "Recovery",
-    "weeklyMax": "Max {{count}}x / week",
-    "minRecovery": "{{days}}d min. recovery",
+    "weeklyMax": "At most {{count}} times per week",
+    "minRecovery": "At least {{days}} days of recovery",
     "references": "Scientific References",
     "viewStudy": "View study",
     "loadingExercises": "Loading exercises…",
@@ -111,7 +111,7 @@
     "includeStrengthDescription": "Add strength training sessions adapted to each phase of your plan",
     "strengthFrequency": "Strength Frequency",
     "strengthFrequencyDescription": "Number of strength sessions per week",
-    "perWeek": "{{count}}x / week",
+    "perWeek": "{{count}} times per week",
     "suggested": "Suggested",
     "suggestedTooltip": "Session suggested by the generator. Click to accept or remove."
   },

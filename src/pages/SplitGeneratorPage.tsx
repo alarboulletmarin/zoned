@@ -160,7 +160,7 @@ export function SplitGeneratorPage() {
             <Button variant="outline" onClick={printWristband}>{t("tools.splits.wristband")}</Button>
             <ShareLinkButton title={t("tools.splits.title")} buildUrl={() => buildParamsUrl("/calculators/splits", { d: selectedDistance, km: selectedDistance === "custom" ? distanceKm : undefined, ...hms, strat: strategy, start: startValue })} />
           </div>
-          <Wristband title={`${t("tools.splits.title")} · ${number(distanceKm)} km · ${formatTime(goal!)}`} rows={rows} />
+          <Wristband title={`${t("tools.splits.title")}, ${number(distanceKm)} km, ${formatTime(goal!)}`} rows={rows} />
         </>}
         <Provenance><p>{t("tools.splits.provenance")}</p></Provenance>
         {valid && <NextSteps links={[{ to: simulatorUrl, label: t("tools.splits.prepare") }]} />}

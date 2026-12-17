@@ -1,6 +1,6 @@
 {
   "nutritionSections": {
-    "$src": "0c1da682",
+    "$src": "01791a98",
     "items.0.content.0.text": "Die tägliche Ernährung von Läuferinnen und Läufern sollte auf Trainingsumfang und -intensität abgestimmt sein. Die folgenden Empfehlungen basieren auf dem IOC-Konsens, Burke et al. (2011) und dem Update von Witard et al. (Sports Medicine) aus dem Jahr 2025, das den Proteinbedarf von Läuferinnen und Läufern nach oben korrigiert.",
     "items.0.content.1.rows.0.label": "Leichtes Training (30-60 Min./Tag)",
     "items.0.content.1.rows.0.value": "3-5 g Kohlenhydrate/kg, 1,4-1,6 g Protein/kg, 1 g Fett/kg",
@@ -23,7 +23,7 @@
     "items.0.content.6.text": "Vermeide Relative Energy Deficiency in Sport (RED-S). Eine unzureichende Kalorienzufuhr beeinträchtigt Leistung, Knochengesundheit, Immunsystem und Hormone. Wenn du unbeabsichtigt Gewicht verlierst, wende dich an eine sportmedizinisch qualifizierte Ernährungsfachkraft.",
     "items.0.title": "Ernährung im täglichen Training",
     "items.1.content.0.text": "Carboloading maximiert die Glykogenspeicher in den Muskeln vor Wettkämpfen, die länger als 90 Minuten dauern. Das moderne Protokoll (Bussau et al. 2002) ist einfacher als die frühere Trennkost-Methode.",
-    "items.1.content.1.rows.0.label": "D-3 bis D-1",
+    "items.1.content.1.rows.0.label": "Drei Tage vor dem Rennen bis zum Vortag",
     "items.1.content.1.rows.0.value": "8-12 g Kohlenhydrate/kg/Tag",
     "items.1.content.1.rows.1.label": "Trainingsumfang",
     "items.1.content.1.rows.1.value": "Auf 30-50 % des normalen Umfangs reduzieren",
@@ -35,7 +35,7 @@
     "items.1.content.2.items.1.text": "Reduziere 24-48 Std. vorher die Ballaststoffe: Vermeide Hülsenfrüchte, Vollkornprodukte und große Mengen rohes Gemüse.",
     "items.1.content.2.items.2.text": "Reduziere den Fettanteil: Fett verlangsamt die Magenentleerung und verdrängt Kalorien aus Kohlenhydraten.",
     "items.1.content.2.items.3.text": "Trinke regelmäßig: Jedes Gramm gespeichertes Glykogen bindet 3 g Wasser.",
-    "items.1.content.3.text": "Beispiel für eine 70-kg-laufende Person: Von D-3 bis D-1 täglich 560-840 g Kohlenhydrate anstreben. Das entspricht ungefähr 700 g gekochter Pasta + 4 Bananen + Brot + kohlenhydrathaltigen Getränken pro Tag.",
+    "items.1.content.3.text": "Beispiel für eine 70-kg-laufende Person: Von Drei Tage vor dem Rennen bis zum Vortag täglich 560-840 g Kohlenhydrate anstreben. Das entspricht ungefähr 700 g gekochter Pasta + 4 Bananen + Brot + kohlenhydrathaltigen Getränken pro Tag.",
     "items.1.content.4.text": "Carboloading ist nur bei Belastungen über 90 Minuten sinnvoll (Halbmarathon, Marathon, Trail). Für einen 10-km-Lauf oder kürzere Distanzen reicht deine normale Ernährung mit einer üblichen Mahlzeit vor dem Wettkampf aus.",
     "items.1.content.5.text": "Während der Ladephase sind 1-2 kg Gewichtszunahme normal. Das ist kein Fett, sondern Glykogen und Wasser, das während des Wettkampfs verbraucht wird.",
     "items.1.title": "Carboloading",

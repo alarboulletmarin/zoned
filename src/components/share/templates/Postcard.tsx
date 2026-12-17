@@ -160,7 +160,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: "0.22em" }}>
-              ZONED · POST
+              ZONED, POST
             </div>
             <div style={{ fontSize: 32, fontWeight: 800, marginTop: 4 }}>
               {dd} {mm}
@@ -206,8 +206,8 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
                   letterSpacing: "0.02em",
                 }}
               >
-                {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10<br />
-                {t(`library:difficulty.${workout.difficulty}`)} · {hero.blockCount} {word("blocksLower")}
+                <span className="zn-facts"><span>{formatDurationMinutes(hero.durationMin)}</span><span>RPE {hero.rpe}/10</span></span><br />
+                {t(`library:difficulty.${workout.difficulty}`)}, {hero.blockCount} {word("blocksLower")}
               </div>
             </div>
             <div
@@ -245,7 +245,7 @@ export function Postcard({ workout, transparent }: ShareTemplateProps) {
                   color: "#9c6f3b",
                 }}
               >
-                zoned.run · {workout.id}
+                zoned.run, {workout.id}
               </div>
             </div>
           </div>

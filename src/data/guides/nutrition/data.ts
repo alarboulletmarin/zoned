@@ -117,8 +117,8 @@ export const nutritionSections: NutritionSection[] = [
         type: "table",
         rows: [
           {
-            label: "J-3 à J-1",
-            labelEn: "D-3 to D-1",
+            label: "De trois jours avant la course à la veille",
+            labelEn: "From three days before the race to the day before",
             value: "8-12g glucides/kg/jour",
             valueEn: "8-12g carbs/kg/day",
           },
@@ -129,8 +129,8 @@ export const nutritionSections: NutritionSection[] = [
             valueEn: "Réduce to 30-50% of normal volume",
           },
           {
-            label: "J-1 soir",
-            labelEn: "D-1 evening",
+            label: "La veille au soir",
+            labelEn: "The evening before",
             value: "Repas riche en féculents, faible en fibres et graisses",
             valueEn: "Starch-rich meal, low fiber and fat",
           },
@@ -165,8 +165,8 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "tip",
-        text: "Exemple pour un coureur de 70kg : J-3 à J-1, viser 560-840g de glucides/jour. Cela représente environ 700g de pâtes cuites + 4 bananes + pain + boissons glucidiques par jour.",
-        textEn: "Example for a 70kg runner: D-3 to D-1, aim for 560-840g carbs/day. That's roughly 700g cooked pasta + 4 bananas + bread + carb drinks per day.",
+        text: "Exemple pour un coureur de 70kg : De trois jours avant la course à la veille, viser 560-840g de glucides/jour. Cela représente environ 700g de pâtes cuites + 4 bananes + pain + boissons glucidiques par jour.",
+        textEn: "Example for a 70kg runner: From three days before the race to the day before, aim for 560-840g carbs/day. That's roughly 700g cooked pasta + 4 bananas + bread + carb drinks per day.",
       },
       {
         type: "warning",

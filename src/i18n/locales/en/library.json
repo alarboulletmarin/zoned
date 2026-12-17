@@ -1,8 +1,8 @@
 {
   "title": "Workout Library",
   "catalogueIndex": "Index of all sessions",
-  "catalogue": "{{workouts}} sessions · {{categories}} categories · {{disciplines}} disciplines",
-  "catalogueFamilies": "{{workouts}} sessions · {{families}} families",
+  "catalogue": "{{workouts}} sessions, {{categories}} categories, {{disciplines}} disciplines",
+  "catalogueFamilies": "{{workouts}} sessions, {{families}} families",
   "results": {
     "all": "Sessions",
     "forQuery": "Results for {{query}}",
@@ -19,8 +19,8 @@
   "index": {
     "title": "By family",
     "otherSports": "Other sports",
-    "meta_one": "{{count}} session · {{duration}}",
-    "meta_other": "{{count}} sessions · {{duration}}",
+    "meta_one": "{{count}} session, {{duration}}",
+    "meta_other": "{{count}} sessions, {{duration}}",
     "durationRange": "{{min}} to {{max}}"
   },
   "durationBucket": {
@@ -95,7 +95,7 @@
     "elevationGain": "+{{value}} m gain",
     "elevationLoss": "-{{value}} m loss",
     "verticalDensity": "{{value}} m/km",
-    "gradientAvg": "avg grade {{value}}%",
+    "gradientAvg": "average grade {{value}}%",
     "terrainType": {
       "road": "Road",
       "trail_runnable": "Runnable trail",
@@ -153,18 +153,18 @@
     "filters": {
       "title": "Filters",
       "discipline": "Discipline",
-      "zone": "Goal · target zone",
+      "zone": "Goal, target zone",
       "maxDuration": "Maximum duration",
       "level": "Level",
       "reset": "Reset"
     },
     "zoneChips": {
-      "1": "Z1 · Recovery",
-      "2": "Z2 · Endurance",
-      "3": "Z3 · Tempo",
-      "4": "Z4 · Threshold",
-      "5": "Z5 · VO₂max",
-      "6": "Z6 · Sprint"
+      "1": "Z1, Recovery",
+      "2": "Z2, Endurance",
+      "3": "Z3, Tempo",
+      "4": "Z4, Threshold",
+      "5": "Z5, VO₂max",
+      "6": "Z6, Sprint"
     },
     "counter": {
       "match_one": "session matches",
@@ -235,11 +235,11 @@
     "cockpit": {
       "label": "Followed",
       "place": "Follow this week",
-      "placed": "Followed · week of {{date}}",
+      "placed": "Followed, week of {{date}}",
       "thisWeek": "This week",
       "nextWeek": "Next week",
       "remove": "Stop following",
-      "listPlaced": "followed · week of {{date}}",
+      "listPlaced": "followed, week of {{date}}",
       "toastPlaced": "Followed on the week of {{date}}",
       "toastRemoved": "No longer followed"
     },
@@ -320,7 +320,7 @@
         "random": "Random",
         "tempo": "Tempo",
         "threshold": "Threshold",
-        "vo2vma": "VO₂ · VMA"
+        "vo2vma": "VO₂, VMA"
       },
       "disciplines": "Disciplines",
       "levels": "Level",
@@ -354,12 +354,12 @@
       "volume": "Volume",
       "load": "Load",
       "hard": "Hard sessions",
-      "polarisation": "Easy {{low}} % · Tempo {{mid}} % · Intense {{high}} %",
+      "polarisation": "Easy {{low}} %, Tempo {{mid}} %, Intense {{high}} %",
       "balanced": "80/20 balance",
       "overBudget": "Over the {{target}} h budget",
       "details": "Details",
-      "strip": "{{sessions}} sessions · {{hours}} h · {{tss}} TSS",
-      "stripBudget": "{{sessions}} sessions · {{hours}}/{{target}} h · {{tss}} TSS"
+      "strip": "{{sessions}} sessions, {{hours}} h, {{tss}} TSS",
+      "stripBudget": "{{sessions}} sessions, {{hours}}/{{target}} h, {{tss}} TSS"
     },
     "gauge": {
       "title": "Polarisation",
@@ -428,7 +428,7 @@
       "copySuffix": "(copy)"
     },
     "toast": {
-      "sessionDuplicated": "Session duplicated · drag the copy where you want it",
+      "sessionDuplicated": "Session duplicated, drag the copy where you want it",
       "saved": "Week saved",
       "exported": "Export ready",
       "exportError": "Export failed",
@@ -438,8 +438,8 @@
       "importNotWeek": "This file contains a full plan, not a week",
       "rerollEmpty": "No other session available with these settings"
     },
-    "boardHint": "Click a session to edit it · drag it to move or remove it",
-    "boardHintTouch": "Tap a session to adjust it · drag it to move it",
+    "boardHint": "Click a session to edit it, drag it to move or remove it",
+    "boardHintTouch": "Tap a session to adjust it, drag it to move it",
     "card": {
       "zone": "Zone {{zone}}"
     },

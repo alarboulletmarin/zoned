@@ -481,7 +481,7 @@ function ReferenceRow({
             variant="ghost"
             size="icon-sm"
             onClick={() => onClear(distance)}
-            aria-label={`${t("references.clear")} · ${distanceLabel}`}
+            aria-label={`${t("references.clear")}, ${distanceLabel}`}
           >
             <Trash2 />
           </Button>
@@ -494,7 +494,7 @@ function ReferenceRow({
           digits={timeDigitsValue}
           onDigitsChange={setTimeDigitsValue}
           distanceKm={meta.distanceKm}
-          label={`${t("references.time")} · ${distanceLabel}`}
+          label={`${t("references.time")}, ${distanceLabel}`}
         />
       </div>
 
@@ -743,7 +743,7 @@ function BenchmarkHistorySection({
           variant="ghost"
           size="icon-sm"
           onClick={() => handleDelete(bm.id)}
-          aria-label={`${t("benchmarks.delete")} · ${bm.date}`}
+          aria-label={`${t("benchmarks.delete")}, ${bm.date}`}
         >
           <Trash2 />
         </Button>
@@ -1025,7 +1025,7 @@ function PersonalRecordsSection({
           variant="ghost"
           size="icon-sm"
           onClick={() => handleDelete(originalIndex)}
-          aria-label={`${t("records.delete")} · ${getDistanceLabel(record.distance)}`}
+          aria-label={`${t("records.delete")}, ${getDistanceLabel(record.distance)}`}
         >
           <Trash2 />
         </Button>

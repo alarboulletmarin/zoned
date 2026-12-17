@@ -1,8 +1,8 @@
 {
   "title": "Libreria delle sedute",
   "catalogueIndex": "Indice di tutte le sedute",
-  "catalogue": "{{workouts}} sedute · {{categories}} categorie · {{disciplines}} discipline",
-  "catalogueFamilies": "{{workouts}} sedute · {{families}} famiglie",
+  "catalogue": "{{workouts}} sedute, {{categories}} categorie, {{disciplines}} discipline",
+  "catalogueFamilies": "{{workouts}} sedute, {{families}} famiglie",
   "results": {
     "all": "Sedute",
     "forQuery": "Risultati per {{query}}",
@@ -19,8 +19,8 @@
   "index": {
     "title": "Per famiglia",
     "otherSports": "Altri sport",
-    "meta_one": "{{count}} seduta · {{duration}}",
-    "meta_other": "{{count}} sedute · {{duration}}",
+    "meta_one": "{{count}} seduta, {{duration}}",
+    "meta_other": "{{count}} sedute, {{duration}}",
     "durationRange": "da {{min}} a {{max}}"
   },
   "durationBucket": {
@@ -153,18 +153,18 @@
     "filters": {
       "title": "Filtri",
       "discipline": "Disciplina",
-      "zone": "Obiettivo · zona target",
+      "zone": "Obiettivo, zona target",
       "maxDuration": "Durata massima",
       "level": "Livello",
       "reset": "Reimposta"
     },
     "zoneChips": {
-      "1": "Z1 · Recupero",
-      "2": "Z2 · Resistenza",
-      "3": "Z3 · Tempo",
-      "4": "Z4 · Soglia",
-      "5": "Z5 · VO₂max",
-      "6": "Z6 · Sprint"
+      "1": "Z1, Recupero",
+      "2": "Z2, Resistenza",
+      "3": "Z3, Tempo",
+      "4": "Z4, Soglia",
+      "5": "Z5, VO₂max",
+      "6": "Z6, Sprint"
     },
     "counter": {
       "match_one": "seduta corrispondente",
@@ -235,11 +235,11 @@
     "cockpit": {
       "label": "Seguita",
       "place": "Segui questa settimana",
-      "placed": "Seguita · settimana del {{date}}",
+      "placed": "Seguita, settimana del {{date}}",
       "thisWeek": "Questa settimana",
       "nextWeek": "Prossima settimana",
       "remove": "Smetti di seguire",
-      "listPlaced": "seguita · settimana del {{date}}",
+      "listPlaced": "seguita, settimana del {{date}}",
       "toastPlaced": "Seguita nella settimana del {{date}}",
       "toastRemoved": "Non più seguita"
     },
@@ -320,7 +320,7 @@
         "random": "Casuale",
         "tempo": "Tempo",
         "threshold": "Soglia",
-        "vo2vma": "VO₂ · VAM"
+        "vo2vma": "VO₂, VAM"
       },
       "disciplines": "Discipline",
       "levels": "Livello",
@@ -354,12 +354,12 @@
       "volume": "Volume",
       "load": "Carico",
       "hard": "Sedute intense",
-      "polarisation": "Facile {{low}} % · Tempo {{mid}} % · Intenso {{high}} %",
+      "polarisation": "Facile {{low}} %, Tempo {{mid}} %, Intenso {{high}} %",
       "balanced": "Equilibrio 80/20",
       "overBudget": "Oltre il budget di {{target}} h",
       "details": "Dettagli",
-      "strip": "{{sessions}} sedute · {{hours}} h · {{tss}} TSS",
-      "stripBudget": "{{sessions}} sedute · {{hours}}/{{target}} h · {{tss}} TSS"
+      "strip": "{{sessions}} sedute, {{hours}} h, {{tss}} TSS",
+      "stripBudget": "{{sessions}} sedute, {{hours}}/{{target}} h, {{tss}} TSS"
     },
     "gauge": {
       "title": "Polarizzazione",
@@ -428,7 +428,7 @@
       "copySuffix": "(copia)"
     },
     "toast": {
-      "sessionDuplicated": "Seduta duplicata · trascina la copia dove preferisci",
+      "sessionDuplicated": "Seduta duplicata, trascina la copia dove preferisci",
       "saved": "Settimana salvata",
       "exported": "Esportazione pronta",
       "exportError": "Esportazione non riuscita",
@@ -438,8 +438,8 @@
       "importNotWeek": "Questo file contiene un piano completo, non una settimana",
       "rerollEmpty": "Nessun'altra seduta disponibile con questi parametri"
     },
-    "boardHint": "Clicca una seduta per modificarla · trascinala per spostarla o rimuoverla",
-    "boardHintTouch": "Tocca una seduta per adattarla · trascinala per spostarla",
+    "boardHint": "Clicca una seduta per modificarla, trascinala per spostarla o rimuoverla",
+    "boardHintTouch": "Tocca una seduta per adattarla, trascinala per spostarla",
     "card": {
       "zone": "Zona {{zone}}"
     },

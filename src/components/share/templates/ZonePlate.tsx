@@ -130,7 +130,7 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
               color: INK_2,
             }}
           >
-            {formatDurationMinutes(hero.durationMin)} · {tss} TSS ·{" "}
+            {formatDurationMinutes(hero.durationMin)}, {tss} TSS, {" "}
             {t("common:languageText.dominant")} Z{hero.dominantZone}
           </div>
 

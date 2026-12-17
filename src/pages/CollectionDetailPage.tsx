@@ -157,7 +157,7 @@ export function CollectionDetailPage() {
               <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
             </p>
             <p className="zn-mono zn-faint">
-              {t("collections.workoutCount", { count: workoutCount })} · {kind}
+              {t("collections.workoutCount", { count: workoutCount })}, {kind}
             </p>
           </div>
         </section>

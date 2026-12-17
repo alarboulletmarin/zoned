@@ -24,11 +24,11 @@
     "power": "Puissance"
   },
   "intensityDescription": {
-    "mobility": "RPE 2-3 · Mouvements doux, préparation articulaire",
-    "endurance": "RPE 4-5 · Séries longues, charge légère (12-15 reps)",
-    "hypertrophy": "RPE 6-7 · Volume modéré, charge moyenne (8-12 reps)",
-    "strength": "RPE 8-9 · Séries courtes, charge lourde (3-6 reps)",
-    "power": "RPE 7-8 · Mouvements explosifs (4-6 reps)"
+    "mobility": "RPE 2-3, Mouvements doux, préparation articulaire",
+    "endurance": "RPE 4-5, Séries longues, charge légère (12-15 reps)",
+    "hypertrophy": "RPE 6-7, Volume modéré, charge moyenne (8-12 reps)",
+    "strength": "RPE 8-9, Séries courtes, charge lourde (3-6 reps)",
+    "power": "RPE 7-8, Mouvements explosifs (4-6 reps)"
   },
   "muscles": {
     "quadriceps": "Quadriceps",
@@ -82,8 +82,8 @@
     "totalExercises": "exercices",
     "estimatedDuration": "~{{minutes}} min",
     "recovery": "Récupération",
-    "weeklyMax": "Max {{count}}x / semaine",
-    "minRecovery": "{{days}}j de repos min.",
+    "weeklyMax": "Au maximum {{count}} fois par semaine",
+    "minRecovery": "Au moins {{days}} jours de repos",
     "references": "Références scientifiques",
     "viewStudy": "Voir l'étude",
     "loadingExercises": "Chargement des exercices…",
@@ -111,7 +111,7 @@
     "includeStrengthDescription": "Ajouter des séances de renforcement musculaire adaptées à chaque phase de ton plan",
     "strengthFrequency": "Fréquence renforcement",
     "strengthFrequencyDescription": "Nombre de séances de renforcement par semaine",
-    "perWeek": "{{count}}x / semaine",
+    "perWeek": "{{count}} fois par semaine",
     "suggested": "Suggéré",
     "suggestedTooltip": "Séance suggérée par le générateur. Cliquez pour l'accepter ou la supprimer."
   },

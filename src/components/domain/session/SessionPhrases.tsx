@@ -17,7 +17,7 @@ export function SessionPhrases({ workout, userZones }: { workout: WorkoutTemplat
           <h3 className="zn-sphrases__title">
             {t(`structure.${phase.key}`)}
             {phase.seconds > 0 && (
-              <span className="zn-sphrases__dur"> · {formatDurationMinutes(phase.seconds / 60)}</span>
+              <span className="zn-sphrases__dur">, {formatDurationMinutes(phase.seconds / 60)}</span>
             )}
           </h3>
           {phase.sentences.map((sentence, index) => (

@@ -239,7 +239,7 @@ export function BoxingPoster({ workout }: ShareTemplateProps) {
           textTransform: "uppercase",
         }}
       >
-        {zoneLabel} · {fighter}
+        {zoneLabel}, {fighter}
       </div>
 
       {/* Footer */}
@@ -264,7 +264,7 @@ export function BoxingPoster({ workout }: ShareTemplateProps) {
             color: "rgba(254,242,242,0.7)",
           }}
         >
-          zoned.run · {workout.id}
+          zoned.run, {workout.id}
         </span>
       </div>
     </div>

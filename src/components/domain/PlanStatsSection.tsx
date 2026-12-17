@@ -345,7 +345,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 pct: (week.km / maxWeeklyKm) * 100,
                 phase: week.phase,
                 recovery: week.isRecovery,
-                title: `S${week.weekNumber} · ${Math.round(week.km)} km`,
+                title: `S${week.weekNumber}, ${Math.round(week.km)} km`,
                 tick: week.km > 0 ? String(Math.round(week.km)) : "",
               }))}
             />
@@ -364,7 +364,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               pct: maxVolume > 0 ? (week.durationMin / maxVolume) * 100 : 0,
               phase: week.phase,
               recovery: week.isRecovery,
-              title: `S${week.weekNumber} · ${formatMinutes(week.durationMin)}`,
+              title: `S${week.weekNumber}, ${formatMinutes(week.durationMin)}`,
               tick: String(week.weekNumber),
             }))}
           />
@@ -497,7 +497,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                   <span
                     className="zn-psplit__col"
                     style={{ "--zn-hard-h": `${week.hardPct}%` } as CSSProperties}
-                    title={`S${week.weekNumber} · ${week.easyPct}% / ${week.hardPct}%`}
+                    title={`S${week.weekNumber}, ${week.easyPct}% / ${week.hardPct}%`}
                   >
                     <span className="zn-psplit__hard" />
                     <span className="zn-psplit__easy" />
@@ -539,7 +539,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 key: week.weekNumber,
                 pct: (week.load / maxLoad) * 100,
                 phase: week.phase,
-                title: `S${week.weekNumber} · ${week.load}`,
+                title: `S${week.weekNumber}, ${week.load}`,
               }))}
             />
           </div>
@@ -555,7 +555,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 key: week.weekNumber,
                 pct: (week.km / maxLongRun) * 100,
                 phase: week.phase,
-                title: `S${week.weekNumber} · ${week.km} km`,
+                title: `S${week.weekNumber}, ${week.km} km`,
                 tick: String(week.km),
               }))}
             />

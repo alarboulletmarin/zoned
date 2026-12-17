@@ -85,6 +85,7 @@
     "keySessions": "key",
     "km": "km",
     "kmRun": "run km",
+    "runDistance": "{{done}} km run of {{planned}} planned",
     "sport": "Sport",
     "colTime": "Time",
     "colDistance": "Distance",

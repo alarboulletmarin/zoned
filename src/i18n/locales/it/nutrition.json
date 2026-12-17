@@ -82,9 +82,9 @@
       "title": "Il caffè prima di una gara",
       "lede": "Il caffè (o la caffeina) è uno dei pochi prodotti che funziona davvero per correre meglio. Calcola da 3 a 6 mg per chilo di peso, presi 60 minuti prima del via. Per 70 kg sono 210-420 mg, cioè 2-4 tazzine. In capsula il dosaggio è più preciso. Una cosa da sapere: alcune persone metabolizzano il caffè lentamente (genetica) e sentono l'effetto opposto: tachicardia, mal di stomaco. Se è il tuo caso, scendi a 1-2 mg/kg o evita.",
       "steps": {
-        "t90": { "label": "T-90 min", "action": "Caffè o capsula. Se non lo bevi tutti i giorni: 3 mg/kg. Se sei abituato: 6 mg/kg." },
-        "t60": { "label": "T-60 min", "action": "La caffeina raggiunge il picco nel sangue. Usa questo tempo per finire di idratarti e andare in bagno." },
-        "t30": { "label": "T-30 min", "action": "Inizi il riscaldamento. Niente più caffè ora, farebbe effetto troppo tardi." },
+        "t90": { "label": "90 min prima della partenza", "action": "Caffè o capsula. Se non lo bevi tutti i giorni: 3 mg/kg. Se sei abituato: 6 mg/kg." },
+        "t60": { "label": "60 min prima della partenza", "action": "La caffeina raggiunge il picco nel sangue. Usa questo tempo per finire di idratarti e andare in bagno." },
+        "t30": { "label": "30 min prima della partenza", "action": "Inizi il riscaldamento. Niente più caffè ora, farebbe effetto troppo tardi." },
         "t0":  { "label": "Partenza", "action": "Effetto pieno per 3-4 ore. In un'ultra puoi prendere una piccola dose a metà gara." }
       },
       "contraindications": {
@@ -114,8 +114,8 @@
       "timelineLabel": "Sequenza settimana di gara",
       "stepLabel": "Tappa {{current}} di {{total}}",
       "dayLabels": {
-        "j7": "G-7", "j6": "G-6", "j5": "G-5", "j4": "G-4",
-        "j3": "G-3", "j2": "G-2", "j1": "G-1", "j0": "Giorno G"
+        "j7": "7 giorni prima", "j6": "6 giorni prima", "j5": "5 giorni prima", "j4": "4 giorni prima",
+        "j3": "3 giorni prima", "j2": "2 giorni prima", "j1": "La vigilia", "j0": "Giorno G"
       },
       "j7": { "title": "Taglia il volume",       "detail": "Volume diviso per 5. Mantieni brevi richiami di ritmo. Pasti regolari ed equilibrati." },
       "j6": { "title": "Taglia gli eccessi",     "detail": "Niente alcol (ostacola la riparazione muscolare). Niente fritti o pasti pesanti." },
@@ -131,9 +131,9 @@
       "title": "Prima dello sforzo",
       "lede": "Più ti avvicini alla partenza, più servono zuccheri rapidi in piccole quantità. Lo stomaco deve restare tranquillo al via. Regola d'oro: nulla di nuovo il giorno della gara. Ciò che mangi quel giorno l'hai già testato nei lunghi, più volte.",
       "chips": {
-        "t3h":    { "label": "T-3 h",    "value": "1-3 g/kg di carboidrati", "helper": "Pasto familiare, poche fibre e grassi. Es: pasta in bianco + pollo + banana matura" },
-        "t1h":    { "label": "T-1 h",    "value": "30-60 g di carboidrati",  "helper": "Spuntino leggero: banana matura, composta di mele, pane bianco con miele" },
-        "t15min": { "label": "T-15 min", "value": "Gel o bevanda",           "helper": "Facoltativo. Utile soprattutto se la gara dura più di 1 h 30" }
+        "t3h":    { "label": "3 h prima della partenza",    "value": "1-3 g/kg di carboidrati", "helper": "Pasto familiare, poche fibre e grassi. Es: pasta in bianco + pollo + banana matura" },
+        "t1h":    { "label": "1 h prima della partenza",    "value": "30-60 g di carboidrati",  "helper": "Spuntino leggero: banana matura, composta di mele, pane bianco con miele" },
+        "t15min": { "label": "15 min prima della partenza", "value": "Gel o bevanda",           "helper": "Facoltativo. Utile soprattutto se la gara dura più di 1 h 30" }
       }
     },
 

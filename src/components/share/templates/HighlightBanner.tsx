@@ -85,7 +85,7 @@ export function HighlightBanner({ workout, transparent }: ShareTemplateProps) {
                 textTransform: "uppercase",
               }}
             >
-              Z{hero.dominantZone} · {zoneLabel}
+              Z{hero.dominantZone}, {zoneLabel}
             </span>
           </div>
           <h1
@@ -139,7 +139,7 @@ export function HighlightBanner({ workout, transparent }: ShareTemplateProps) {
           zIndex: 2,
         }}
       >
-        zoned.run · {workout.id}
+        zoned.run, {workout.id}
       </div>
     </div>
   );

@@ -288,7 +288,7 @@ export function CalculateursPage() {
         </div>
 
         <p className="zn-calc-hub__other">
-          {t("hub.other")} <Link to="/calculators/ftp">{t("hub.ftp")}</Link> ·{" "}
+          {t("hub.other")} <Link to="/calculators/ftp">{t("hub.ftp")}</Link>, {" "}
           <Link to="/calculators/css">{t("hub.css")}</Link>
         </p>
       </div>

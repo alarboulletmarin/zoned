@@ -39,7 +39,7 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
       x: 540,
       y: 540,
       label: zoneLabel,
-      sub: `${word("main")} · Z${hero.dominantZone}`,
+      sub: `${word("main")}, Z${hero.dominantZone}`,
       big: true,
     },
     { x: 720, y: 380, label: word("descent"), sub: word("transition") },
@@ -130,7 +130,7 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
             textTransform: "uppercase",
           }}
         >
-          {word("direction")} · {zoneLabel}
+          {word("direction")}, {zoneLabel}
         </div>
         <div
           style={{
@@ -257,9 +257,9 @@ export function SubwayMap({ workout }: ShareTemplateProps) {
           letterSpacing: "0.16em",
         }}
       >
-        <span>{word("nextTrain")} · {formatDurationMinutes(hero.durationMin)}</span>
+        <span>{word("nextTrain")}, {formatDurationMinutes(hero.durationMin)}</span>
         <span style={{ color: zoneHex }}>RPE {hero.rpe}/10</span>
-        <span>zoned.run · {workout.id}</span>
+        <span>zoned.run, {workout.id}</span>
       </div>
     </div>
   );

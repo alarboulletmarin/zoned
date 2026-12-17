@@ -135,7 +135,7 @@ function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; 
     step.elevationGainM != null && step.elevationGainM > 0 ? `+${step.elevationGainM} m D+` : null;
   const sub = [target ?? (ctx.hint && step.zone ? t("page.paceNeeded") : null), extra]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
   const size = stepSize(step);
 
   return (

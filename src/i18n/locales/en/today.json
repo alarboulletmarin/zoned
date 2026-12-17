@@ -238,7 +238,7 @@
     },
     "endurance": {
       "label": "Endurance",
-      "short": "Endur.",
+      "short": "Endurance",
       "code": "Z1-Z2",
       "spoken": "Z1 to Z2"
     },
@@ -254,12 +254,12 @@
       "code": "sessions",
       "planned_one": "{{count}} planned",
       "planned_other": "{{count}} planned",
-      "average_one": "avg {{count}} session",
-      "average_other": "avg {{count}} sessions",
+      "average_one": "average {{count}} session",
+      "average_other": "average {{count}} sessions",
       "none": "none planned"
     },
     "of": "of {{value}}",
-    "avg": "avg {{value}}",
+    "avg": "average {{value}}",
     "over": "+{{value}}",
     "aria": {
       "zone": "{{label}} {{code}}: {{done}} of {{target}}",

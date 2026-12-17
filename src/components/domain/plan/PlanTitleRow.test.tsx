@@ -25,12 +25,12 @@ describe("PlanTitleRow", () => {
     expect(html).toContain(`title="${long}"`);
     expect(html).toContain(`>${long}</h1>`);
   });
-  test.each([[1, "J-1"], [9, "J-9"], [54, "J-54"], [100, "J-100"]] as const)("à %d jours : %s", (days, label) => {
+  test.each([[1, "1 jour avant la course"], [9, "9 jours avant la course"], [54, "54 jours avant la course"], [100, "100 jours avant la course"]] as const)("à %d jours : %s", (days, label) => {
     expect(render(race(days))).toContain(`>${label}<`);
   });
   test("le jour même se dit Jour J, sans la date ni la phrase", () => {
     expect(render(race(0))).toContain(">Jour J<");
-    expect(render(race(54))).not.toContain("avant la course");
+    expect(render(race(54))).toContain("54 jours avant la course");
   });
   test("sans course, ou terminé : pas de J-N", () => {
     expect(render({ kind: "end", days: 12, date: "2027-01-24" })).not.toContain("zn-plantitle__days");
