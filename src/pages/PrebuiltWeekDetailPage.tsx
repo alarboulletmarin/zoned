@@ -201,6 +201,7 @@ export function PrebuiltWeekDetailPage() {
               stats={stats}
               slots={slots}
               targetVolumeH={week.settings.targetVolumeH}
+              recovery={week.category === "recovery"}
             />
           </div>
         </section>

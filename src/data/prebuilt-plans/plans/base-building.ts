@@ -9,7 +9,6 @@ export const planBaseBuilding: PrebuiltPlan = {
   "descriptionEn": "12-week plan to build a solid aerobic base. No race target.",
   "icon": "TrendingUp",
   "difficulty": "intermediate",
-  "raceDistance": "10K",
   "sessionsPerWeek": 4,
   "totalWeeks": 12,
   "phases": [

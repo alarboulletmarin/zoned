@@ -9,7 +9,6 @@ export const planRepriseLonguePause: PrebuiltPlan = {
   "descriptionEn": "10-week plan to resume running after months off. Progressive rebuilding of endurance and running habits.",
   "icon": "RotateCcw",
   "difficulty": "beginner",
-  "raceDistance": "10K",
   "sessionsPerWeek": 3,
   "totalWeeks": 10,
   "phases": [

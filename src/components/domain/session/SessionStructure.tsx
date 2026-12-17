@@ -144,7 +144,7 @@ export function SessionStructure({
           />
           <div className="zn-session__starts" aria-hidden="true">
             {phaseStarts.map((s) => (
-              <span key={s.key} style={{ flexGrow: s.seconds }}>
+              <span key={s.key} style={{ insetInlineStart: `${s.start / elapsed * 100}%` }}>
                 {s.start === 0 ? "0" : formatDurationMinutes(s.start / 60)}
               </span>
             ))}

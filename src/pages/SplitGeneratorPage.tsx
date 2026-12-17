@@ -134,7 +134,7 @@ export function SplitGeneratorPage() {
           <SplitBars
             paces={splits.map((split) => split.paceMinPerKm)}
             label={t("tools.splits.chart", { distance: number(distanceKm), summary })}
-            axis={["km 1", t("tools.splits.halfway"), `km ${number(Math.ceil(distanceKm))}`]}
+            axis={["km 1", t("tools.splits.halfway"), `km ${number(distanceKm)}`]}
           />
         </>}
         <div className="zn-splits__start" data-midnight={start === 0 || undefined} onChange={(event) => {

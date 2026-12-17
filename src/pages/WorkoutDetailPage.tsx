@@ -1,3 +1,4 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
@@ -326,7 +327,13 @@ export function WorkoutDetailPage() {
   const seoTitle = pick(workout, "name");
   const seoDescription = pick(workout, "description").slice(0, 155);
 
-  const trailMetrics = computeTrailMetrics(workout);
+  const estimatedKm =
+    planTargetDistanceKm != null && planTargetDistanceKm > 0
+      ? planTargetDistanceKm
+      : zonePrefs?.vma != null
+        ? estimateDistanceKm(session, zonePrefs.vma)
+        : null;
+  const trailMetrics = computeTrailMetrics(session, estimatedKm);
   const hasTrail =
     trailMetrics.totalElevationGainM > 0 ||
     trailMetrics.totalElevationLossM > 0 ||
@@ -355,12 +362,6 @@ export function WorkoutDetailPage() {
   if (workout.environment.prefersFlat) metaParts.push(t("library:metaLine.terrain.flat"));
 
   // The one line of figures: duration, distance, peak.
-  const estimatedKm =
-    planTargetDistanceKm != null && planTargetDistanceKm > 0
-      ? planTargetDistanceKm
-      : zonePrefs?.vma != null
-        ? estimateDistanceKm(session, zonePrefs.vma)
-        : null;
   const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
   });
@@ -904,10 +905,8 @@ function StrengthWorkoutDetail({
   const lede = localize.text(workout, "description");
   const description = lede.value;
 
-  // Estimate total duration from typical range
-  const duration = Math.round(
-    (workout.typicalDuration.min + workout.typicalDuration.max) / 2,
-  );
+  // Header, structure and timeline read the same blocks.
+  const duration = strengthDurationMinutes(workout);
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: tCommon("nav.home"), to: "/", state: HOME_LINK_STATE },
@@ -946,7 +945,7 @@ function StrengthWorkoutDetail({
   const facts: Fact[] = [
     {
       label: tSession("stats.duration"),
-      value: `${formatDurationMinutes(workout.typicalDuration.min)}-${formatDurationMinutes(workout.typicalDuration.max)}`,
+      value: formatDurationMinutes(duration),
     },
     {
       label: tSession("stats.difficulty"),

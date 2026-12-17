@@ -1,3 +1,4 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { useSharedTransition } from "@/lib/sharedTransition";
 /**
  * The strength session in the catalogue: the grid card and the dense card.
@@ -93,7 +94,7 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
   const { t: tStrength } = useTranslation("strength");
   const { t: tLib } = useTranslation("library");
   const pick = usePickLang();
-  const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+  const avgDuration = strengthDurationMinutes(workout);
   const equipment = useEquipmentLabel(workout);
   const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.
@@ -153,7 +154,7 @@ export function StrengthWorkoutCardCompact({
 }: StrengthWorkoutCardCompactProps) {
   const { t } = useTranslation("strength");
   const pick = usePickLang();
-  const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+  const avgDuration = strengthDurationMinutes(workout);
   const needsEquipment = workout.equipment.some((e) => e !== "none");
   const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.

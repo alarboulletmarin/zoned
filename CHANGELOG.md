@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Align ready-made week budgets and recovery guidance, gel counts and schedules, race-free plan metadata, strength duration and muscle bars, trail density, session time axes and marathon finish labels.
+
 ### Changed
 
 - The glossary merges duplicate lactate threshold entries, keeps old links working, uses consistent term casing and displays repeated acronyms once. Its search field matches the 44px controls.
