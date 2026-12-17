@@ -1110,8 +1110,9 @@
   flex: none;
 }
 
+/* As tall as the headline's first line, so the glyph sits on that line
+   whatever the title's size or number of lines. */
 .zn-cockpit__title-row > .zn-category-slot {
   inline-size: 24px;
-  block-size: 24px;
-  margin-block-start: var(--sp-3);
+  block-size: calc(var(--lh-display-3) * var(--fs-display-3));
 }

@@ -12,6 +12,7 @@ import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
 import { getISOWeek, pickRandomWorkouts } from "@/lib/landing-stats";
 import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { DoorCard } from "@/components/domain/DoorCard";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
 import duoRaw from "@/assets/doodles/duo.svg?raw";
@@ -119,7 +120,9 @@ export function HomePage() {
       running && { sport: "running" as const, workout: running },
       cycling && { sport: "cycling" as const, workout: cycling },
       swimming && { sport: "swimming" as const, workout: swimming },
-    ].filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+    ]
+      .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+      .map((entry) => ({ ...entry, Icon: ACTIVITY_ICONS[entry.sport] }));
   }, [runWorkouts, cyclingWorkouts, swimWorkouts]);
 
   // ── Plans by distance, ordered race-progression. Filter to distances that
@@ -374,7 +377,7 @@ export function HomePage() {
         {/* --gap is re-stated here: the section sets one for its own two
             columns, and custom properties inherit. */}
         <div className="zn-grid" style={{ "--gap": "var(--gap-grid)" } as CSSProperties}>
-          {suggested.map(({ sport, workout }) => (
+          {suggested.map(({ sport, workout, Icon }) => (
             <div
               key={workout.id}
               className="zn-stack"
@@ -383,7 +386,11 @@ export function HomePage() {
               {/* Le sport au-dessus de la carte : la carte, elle, ne le dit
                   que par le préfixe de son identifiant, CYC ou SWM, ce que
                   personne ne lit. */}
-              <span className="zn-kicker zn-kicker--inline">
+              <span
+                className="zn-row zn-kicker zn-kicker--inline"
+                style={{ "--gap": "var(--sp-4)" } as CSSProperties}
+              >
+                <Icon size={20} />
                 {t(`homepage:home.s02.sport.${sport}`)}
               </span>
               <WorkoutCard workout={workout} />

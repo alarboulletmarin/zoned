@@ -197,7 +197,6 @@
 }
 
 .zn-tip[data-variant="banner"] {
-  align-items: center;
   gap: var(--sp-6);
 }
 
@@ -214,7 +213,10 @@
   inline-size: 20px;
   block-size: 20px;
   flex: none;
-  margin-block-start: 2px;
+  /* Centred on the first line of the text beside it: the font is the
+     text's, so 1lh is that line's height, whatever its size. */
+  font: var(--type-body-sm);
+  margin-block-start: calc((1lh - 20px) / 2);
   color: var(--text-body);
 }
 
@@ -367,7 +369,10 @@
   inline-size: 20px;
   block-size: 20px;
   flex: none;
-  margin-block-start: 2px;
+  /* Centred on the first line of the text beside it: the font is the
+     text's, so 1lh is that line's height, whatever its size. */
+  font: var(--type-label);
+  margin-block-start: calc((1lh - 20px) / 2);
   color: var(--text-faint);
 }
 

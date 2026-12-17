@@ -103,7 +103,7 @@ export function Bike({ className, size = 24 }: Omit<IconProps, "filled">) {
     <Svg size={size} className={className}>
       {<>
         <g className="zn-picto__lg"><circle cx="10.5" cy="36" r="7" fill="none" stroke="currentColor" strokeWidth="5"/><circle cx="37.5" cy="36" r="7" fill="none" stroke="currentColor" strokeWidth="5"/><path d="M24 36L27 28.500L18 24.500L25 16L32 23.500H37" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/><path transform="translate(36 8.5)" d="M0-6.500C5-6.500 7.500-4.500 7.500 0S5 6.500 0 6.500S-7.500 4.500-7.500 0S-5-6.500 0-6.500Z" fill="var(--accent,#E8452A)"/></g>
-        <g className="zn-picto__sm"><circle cx="10.5" cy="35" r="7" fill="none" stroke="currentColor" strokeWidth="6"/><circle cx="37.5" cy="35" r="7" fill="none" stroke="currentColor" strokeWidth="6"/><path d="M24 35L27 28L18 24L25 15L32 23H37" fill="none" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/></g>
+        <g className="zn-picto__sm"><circle cx="36" cy="8.5" r="5.5" fill="currentColor"/><circle cx="10.5" cy="35" r="7" fill="none" stroke="currentColor" strokeWidth="6"/><circle cx="37.5" cy="35" r="7" fill="none" stroke="currentColor" strokeWidth="6"/><path d="M24 35L27 28L18 24L25 15L32 23H37" fill="none" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/></g>
       </>}
     </Svg>
   );

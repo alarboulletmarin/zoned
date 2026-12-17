@@ -1396,7 +1396,7 @@
 .zn-srel__row {
   --picto-paper: var(--surface-card);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--sp-6);
   block-size: 100%;
@@ -1433,7 +1433,16 @@
   color: var(--text-faint);
 }
 
+.zn-srel__row > .zn-cat-icon {
+  /* Centred on the first line of the text beside it: the font is the
+     text's, so 1lh is that line's height, whatever its size. */
+  font: var(--fw-medium) var(--fs-body) / 1.3 var(--font-text);
+  margin-block-start: calc((1lh - 20px) / 2);
+}
+
+/* The arrow points at the whole row, so it stays in its middle. */
 .zn-srel__arrow {
+  align-self: center;
   flex: none;
   inline-size: 18px;
   block-size: 18px;
