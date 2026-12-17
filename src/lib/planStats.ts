@@ -255,6 +255,8 @@ export interface TargetSystemBreakdown {
 export interface EnhancedPlanAnalysis {
   zoneDistribution: ZoneDistribution[];
   targetSystemBreakdown: TargetSystemBreakdown[];
+  /** Part du temps en Z3 et plus, par semaine : la même minute que `zoneDistribution`. */
+  hardPercentPerWeek: { weekNumber: number; hardPct: number }[];
 }
 
 /** Ajoute des minutes à une zone écrite comme dans le catalogue, plage comprise. */
@@ -359,8 +361,10 @@ export async function computeEnhancedPlanAnalysis(plan: TrainingPlan): Promise<E
 
   // ── 2. Zone distribution ─────────────────────────────────────────
   const zoneMinutes: Record<string, number> = {};
+  const hardPercentPerWeek: EnhancedPlanAnalysis["hardPercentPerWeek"] = [];
 
   for (const week of plan.weeks) {
+    const weekMinutes: Record<string, number> = {};
     for (const session of week.sessions) {
       if (session.workoutId === "__race_day__" || session.workoutId === "__intermediate_race__") continue;
       // Skip non-running sessions (strength, cross-training, etc.)
@@ -372,8 +376,19 @@ export async function computeEnhancedPlanAnalysis(plan: TrainingPlan): Promise<E
       // Safety guard: skip if this workout lacks running block arrays
       if (!workout.warmupTemplate || !workout.mainSetTemplate || !workout.cooldownTemplate) continue;
 
-      addSessionZoneMinutes(workout, session.estimatedDurationMin, zoneMinutes);
+      addSessionZoneMinutes(workout, session.estimatedDurationMin, weekMinutes);
     }
+    let weekTotal = 0;
+    let weekHard = 0;
+    for (const [zone, minutes] of Object.entries(weekMinutes)) {
+      zoneMinutes[zone] = (zoneMinutes[zone] || 0) + minutes;
+      weekTotal += minutes;
+      if (Number(zone.slice(1)) >= 3) weekHard += minutes;
+    }
+    hardPercentPerWeek.push({
+      weekNumber: week.weekNumber,
+      hardPct: weekTotal > 0 ? Math.round((weekHard / weekTotal) * 100) : 0,
+    });
   }
 
   const totalZoneMinutes = Object.values(zoneMinutes).reduce((a, b) => a + b, 0);
@@ -410,5 +425,5 @@ export async function computeEnhancedPlanAnalysis(plan: TrainingPlan): Promise<E
     }))
     .sort((a, b) => b.count - a.count);
 
-  return { zoneDistribution, targetSystemBreakdown };
+  return { zoneDistribution, targetSystemBreakdown, hardPercentPerWeek };
 }
