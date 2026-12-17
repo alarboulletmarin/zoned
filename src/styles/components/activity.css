@@ -116,7 +116,7 @@
 }
 
 .zn-acts__row:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .zn-acts__row:active {

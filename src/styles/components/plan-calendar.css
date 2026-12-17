@@ -1438,7 +1438,7 @@
 }
 
 .zn-plan-menu .zn-menu__item[data-variant="destructive"]:hover {
-  background: var(--state-danger);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 

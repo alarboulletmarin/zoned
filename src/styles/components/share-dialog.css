@@ -540,7 +540,7 @@
 
 /* The screen's one vermillon fill: sharing is what this sheet is for. */
 .zn-share-dialog__action-icon--primary {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 
@@ -550,7 +550,7 @@
 
 .zn-share-dialog__action:hover:not(:disabled)
   .zn-share-dialog__action-icon--primary {
-  background: var(--accent-press);
+  background: var(--accent-solid-press);
 }
 
 .zn-share-dialog__action:active:not(:disabled) .zn-share-dialog__action-icon {

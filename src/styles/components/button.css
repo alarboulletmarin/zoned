@@ -16,7 +16,7 @@
   font: var(--fw-semibold) var(--fs-body) / 1.1 var(--font-text);
   border-radius: var(--r-pill);
   border: var(--border-rule);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 
   cursor: pointer;
@@ -48,21 +48,21 @@
 
 /* The one vermillon fill. One per screen: the second cancels the first. */
 .zn-btn[data-variant="default"] {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 .zn-btn[data-variant="default"]:hover:not(:disabled) {
-  background: var(--accent-press);
+  background: var(--accent-solid-press);
 }
 
 /* Danger wears the same vermillon, in this system danger and the primary
    action are the same colour, told apart by their words and their placement. */
 .zn-btn[data-variant="destructive"] {
-  background: var(--state-danger);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 .zn-btn[data-variant="destructive"]:hover:not(:disabled) {
-  background: var(--accent-press);
+  background: var(--accent-solid-press);
 }
 
 .zn-btn[data-variant="outline"],
@@ -79,11 +79,11 @@
    already spends its single vermillon fill elsewhere. */
 .zn-btn[data-variant="outline-primary"] {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .zn-btn[data-variant="outline-primary"]:hover:not(:disabled) {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 
