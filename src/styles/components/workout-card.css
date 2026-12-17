@@ -103,10 +103,14 @@
 
 /* ── facts ────────────────────────────────────────────────────────────── */
 
+/* The facts wrap rather than cut: a narrow card printed 1 ... and
+   Interme... for a duration and a level. The id keeps the right edge of
+   whichever line it lands on. */
 .zn-wcard__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-7);
+  gap: var(--sp-1) var(--sp-7);
   margin-block-start: auto;
   padding-block-start: var(--sp-2);
   border-block-start: var(--border-divider);
@@ -124,8 +128,6 @@
 
 .zn-wcard__fact {
   color: var(--text-faint);
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
