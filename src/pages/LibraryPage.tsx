@@ -50,7 +50,6 @@ import { PRACTICE_META, type Practice } from "@/types/practice";
 import { PRACTICE_ART } from "@/components/domain/practice-art";
 import { isServerSnapshot } from "@/prerender/snapshot";
 import {
-  DURATION_OPEN,
   LIBRARY_SORTS,
   countActiveFilters,
   defaultFilters,
@@ -58,10 +57,8 @@ import {
   filterWorkouts,
   isLibraryAtRest,
   parseLibraryParams,
-  rangeOfBucket,
   serializeLibraryParams,
   sortWorkouts,
-  toggleTerrain,
   type ActivityType,
   type FamilyEntry,
   type LibrarySort,
@@ -373,47 +370,27 @@ export function LibraryPage() {
   const nextSort = LIBRARY_SORTS[(LIBRARY_SORTS.indexOf(sort) + 1) % LIBRARY_SORTS.length];
   const showLegend = activityType !== "strength";
 
-  /** Les raccourcis : quatre puces qui miroitent l'état du panneau. */
-  const shortcuts: { id: string; label: string; checked: boolean; toggle: () => void; heart?: boolean }[] = [
-    {
-      id: "le30",
-      label: t("durationBucket.le30"),
-      checked: filters.durationRange[0] === 0 && filters.durationRange[1] === 30,
-      toggle: () =>
-        setFilters((prev) => ({
-          ...prev,
-          durationRange:
-            prev.durationRange[0] === 0 && prev.durationRange[1] === 30
-              ? [0, DURATION_OPEN]
-              : rangeOfBucket("le30"),
-        })),
-    },
-    {
-      id: "beginner",
-      label: t("difficulty.beginner"),
-      checked: filters.difficulty.includes("beginner"),
-      toggle: () =>
-        setFilters((prev) => ({
-          ...prev,
-          difficulty: prev.difficulty.includes("beginner")
-            ? prev.difficulty.filter((d) => d !== "beginner")
-            : [...prev.difficulty, "beginner"],
-        })),
-    },
-    {
-      id: "no_track",
-      label: t("terrain.no_track"),
-      checked: filters.terrain.includes("no_track"),
-      toggle: () => setFilters((prev) => ({ ...prev, terrain: toggleTerrain(prev.terrain, "no_track") })),
-    },
-    {
-      id: "favorites",
-      label: t("shortcuts.favorites"),
-      checked: filters.favoritesOnly,
-      heart: true,
-      toggle: () => setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly })),
-    },
-  ];
+  /* Favoris, seul raccourci gardé : les autres (30 min ou moins, Débutant,
+     Sans piste) doublaient le panneau Filtres à un geste au-dessus, et
+     poussaient Favoris hors de l'écran dans une rangée qui défilait. Favoris
+     n'est pas un critère de séance mais un point de départ, comme la
+     pratique : sur téléphone il rejoint sa rangée, sur bureau il reste sous
+     la recherche. Les deux sont rendus, la CSS choisit (pas de saut à
+     l'hydratation). */
+  const toggleFavorites = () => setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly }));
+  const favoritesChip = (where: "row" | "tools") => (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={filters.favoritesOnly}
+      aria-label={t("shortcuts.favorites")}
+      className={`zn-chip zn-lib__fav zn-lib__fav--${where}`}
+      onClick={toggleFavorites}
+    >
+      <Heart filled size={14} className="zn-lib__heart" />
+      <span className="zn-lib__favtext">{t("shortcuts.favorites")}</span>
+    </button>
+  );
 
   const showMobile = wide !== true;
   const showDesktop = wide !== false;
@@ -501,6 +478,7 @@ export function LibraryPage() {
           {/* `role="radiogroup"` est déclaré, donc son contrat clavier est dû :
               un seul arrêt de tabulation, les flèches déplacent et cochent
               (`useRadioRail`). */}
+          <div className="zn-lib__practice-row">
           <div
             ref={practiceRailRef}
             className="zn-lib__practice-rail"
@@ -527,6 +505,8 @@ export function LibraryPage() {
                 </button>
               );
             })}
+          </div>
+          {favoritesChip("row")}
           </div>
 
           {/* Bureau : la colonne est l'index. Toutes en tête, puis les familles
@@ -574,27 +554,8 @@ export function LibraryPage() {
           )}
         </div>
 
-        {/* Les raccourcis. Sur téléphone, sous le rail des pratiques ; sur
-            bureau, juste sous la recherche, en tête des résultats. */}
-        <div className="zn-lib__tools">
-          <div className="zn-lib__shortcuts" role="group" aria-label={t("shortcuts.label")}>
-            <div className="zn-lib__shortcut-rail">
-              {shortcuts.map((chip) => (
-                <button
-                  key={chip.id}
-                  type="button"
-                  role="checkbox"
-                  aria-checked={chip.checked}
-                  className="zn-chip zn-lib__shortcut"
-                  onClick={chip.toggle}
-                >
-                  {chip.heart && <Heart filled size={14} className="zn-lib__heart" />}
-                  {chip.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Bureau : Favoris sous la recherche, en tête des résultats. */}
+        <div className="zn-lib__tools">{favoritesChip("tools")}</div>
 
         {/* 4, l'index des familles (téléphone, au repos) ou les résultats */}
         <section

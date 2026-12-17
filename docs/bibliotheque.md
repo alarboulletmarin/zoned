@@ -117,7 +117,8 @@ bonne est montée.
   trouvent une séance, qui tiennent le haut de l'écran pendant tout le
   défilement (sous 480 px, Filtres n'a plus que son icône et son compteur).
   Dessous, Toutes / Route / Trail, qui se choisit une fois et se retient,
-  puis les raccourcis qui défilent (`.zn-lib__tools`), puis l'index des
+  avec Favoris au bout de la même rangée, collé à droite (sous 374 px il
+  ne garde que son cœur, son nom reste dans `aria-label`), puis l'index des
   familles au repos ou les résultats. `.zn-lib__side` y est en
   `display: contents`. La bande portait avant la pratique et Filtres : avec
   cinq pratiques le rail défilait sous le bouton et coupait la dernière
@@ -128,7 +129,7 @@ bonne est montée.
   rangée de puces. Elle tient dans l'écran d'un coup d'œil et ne défile
   jamais à elle seule : seule la liste des séances défile (sous 800 px de
   haut, elle défile avec la page plutôt que de cacher son bas). À droite :
-  la recherche et Filtres sur une rangée, les raccourcis juste dessous,
+  la recherche et Filtres sur une rangée, Favoris juste dessous,
   l'en-tête des résultats, la légende, le tableau. Les raccourcis
   étaient au bas de la colonne et obligeaient à la faire défiler. Pas
   d'index de repos : la colonne est l'index, et sans famille le tableau
@@ -151,9 +152,15 @@ sur la page.
 
 Le compteur du bouton Filtres compte ce qui se pose dans le panneau, sport
 compris ; ni la famille (le titre des résultats la nomme) ni la recherche.
-Les quatre raccourcis (30 min ou moins, Débutant, Sans piste, Favoris)
-écrivent dans le même état : les cocher coche le panneau, et le compteur
-suit.
+Favoris compte aussi, bien qu'il ne soit pas dans le panneau.
+
+Il y avait quatre raccourcis sous la pratique : 30 min ou moins, Débutant,
+Sans piste et Favoris. Les trois premiers doublaient le panneau, à un geste
+au-dessus, et leur rangée défilait sur téléphone, ce qui poussait Favoris
+hors de l'écran. Seul Favoris est resté : ce n'est pas un critère de
+séance mais un point de départ, comme la pratique. Les liens
+`?maxDuration=30` et `?terrain=no_track` marchent toujours, puisque l'état
+n'a pas changé.
 
 ## L'URL
 

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The glossary merges duplicate lactate threshold entries, keeps old links working, uses consistent term casing and displays repeated acronyms once. Its search field matches the 44px controls.
 - Replace middle-dot separators and abbreviated screen labels with phrases or spaced measures in all four languages. (#240)
+- The library's shortcut row is gone: 30 min or less, Beginner and No track stay in Filters, and Favorites joins the All, Road, Trail row on phones, so nothing scrolls sideways any more.
 
 - Every icon is now drawn in the Point's line instead of Material Symbols: commands without a dot, notions with it from 20px and a simpler drawing below. The sparkle is gone, replaced by a drawing for each meaning (generate, new, free, women runners). (#327)
 - Clicking the Point plays a short animation of its scene, one to three seconds, then it takes its pose back; nothing moves with reduced motion. (#327)
