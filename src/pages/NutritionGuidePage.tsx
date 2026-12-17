@@ -261,7 +261,7 @@ function FuelingCalculator() {
                 tone="card"
                 value={`${result.carbsPerHourG} g`}
                 label={t("nutrition.carbsPerHour")}
-                footnote={t("nutrition.totalLabel", { value: result.totalCarbsG })}
+                footnote={t("nutrition.totalLabel", { value: result.totalCarbsG, drink: result.carbsFromDrinkG })}
               />
               <StatBlock
                 tone="card"

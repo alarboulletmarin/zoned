@@ -13,6 +13,8 @@ export interface FuelingResult {
   totalFluidMl: number;
   sodiumMgPerHour: number;
   gelCount: number;
+  /** Carbohydrates left to the sports drink once the gels are counted. */
+  carbsFromDrinkG: number;
   gelFrequencyMin: number;
   electrolyteDrink: boolean;
   timeline: FuelingCheckpoint[];
@@ -84,6 +86,8 @@ const STRATEGIES: FuelingStrategy[] = [
 ];
 
 const CARBS_PER_GEL = 25; // grams, typical gel
+/** Realistic split: gels cover ~60% of carbs, sports drink the rest (~40%). */
+const CARBS_FROM_GELS_RATIO = 0.6;
 
 function findStrategy(durationMin: number): FuelingStrategy {
   if (durationMin <= 60) return STRATEGIES[0];
@@ -146,9 +150,12 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
   );
 
   // --- Gel calculation ---
-  // Every gram of the target has a scheduled source. Electrolytes and
-  // water carry no assumed carbohydrates.
-  const gelCount = Math.ceil(totalCarbsG / CARBS_PER_GEL);
+  // Realistic: gels provide ~60% of carbs, the rest comes from sports drink.
+  // Without this, a 3h30 marathon at 80 g/h would compute as 14 gels,
+  // unrealistic. The drink's share is returned and shown beside the total,
+  // so the gels and the total no longer seem to disagree.
+  const gelCount = Math.ceil((totalCarbsG * CARBS_FROM_GELS_RATIO) / CARBS_PER_GEL);
+  const carbsFromDrinkG = Math.max(0, totalCarbsG - gelCount * CARBS_PER_GEL);
   const gelFrequencyMin = gelCount > 0
     ? Math.max(1, Math.floor((durationMin - 10) / gelCount))
     : 0;
@@ -337,6 +344,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     totalFluidMl,
     sodiumMgPerHour,
     gelCount,
+    carbsFromDrinkG,
     gelFrequencyMin,
     electrolyteDrink,
     timeline,

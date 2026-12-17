@@ -22,7 +22,7 @@
     "durationLabel": "Dauer",
     "weightLabel": "Gewicht (optional)",
     "carbsPerHour": "Kohlenhydrate/h",
-    "totalLabel": "{{value}}g insgesamt",
+    "totalLabel": "{{value}} g insgesamt, davon {{drink}} g aus dem Getränk",
     "gelsNeeded": "Benötigte Gels",
     "gelFrequency": "alle {{min}} min",
     "gelNotNeeded": "nicht nötig",

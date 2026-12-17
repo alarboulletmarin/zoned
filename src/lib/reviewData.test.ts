@@ -10,8 +10,10 @@ import type { WorkoutTemplate } from "@/types";
 test("gels and scheduled intake cover the carbohydrate target", () => {
   for (const durationMin of [60, 75, 120, 215, 360]) {
     const result = calculateFueling({ durationMin, distanceKm: durationMin / 5 });
-    expect(result.gelCount * 25).toBeGreaterThanOrEqual(result.totalCarbsG);
-    expect(result.gelCount * 25).toBeLessThan(result.totalCarbsG + 25);
+    // Gels carry about 60% of the target, the drink the rest, and the two add up.
+    expect(result.gelCount * 25).toBeGreaterThanOrEqual(result.totalCarbsG * 0.6);
+    expect(result.gelCount * 25).toBeLessThan(result.totalCarbsG * 0.6 + 25);
+    expect(result.gelCount * 25 + result.carbsFromDrinkG).toBeGreaterThanOrEqual(result.totalCarbsG);
     const gels = result.timeline.filter((c) => c.timeMin >= 0 && c.timeMin < durationMin && c.actionEn.startsWith("Gel #"));
     expect(gels).toHaveLength(result.gelCount);
     expect(gels.every((c) => c.timeMin <= durationMin - 10)).toBe(true);

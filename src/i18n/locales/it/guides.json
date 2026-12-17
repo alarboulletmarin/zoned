@@ -22,7 +22,7 @@
     "durationLabel": "Durata",
     "weightLabel": "Peso (facoltativo)",
     "carbsPerHour": "Carboidrati / ora",
-    "totalLabel": "{{value}}g totali",
+    "totalLabel": "{{value}} g in totale, di cui {{drink}} g dalla bevanda",
     "gelsNeeded": "Gel necessari",
     "gelFrequency": "ogni {{min}} min",
     "gelNotNeeded": "non necessario",
