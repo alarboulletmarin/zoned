@@ -1,4 +1,4 @@
-import { estimateExerciseDuration, strengthDurationMinutes } from "@/lib/strengthMetrics";
+import { estimateExerciseDuration, strengthWorkMinutes } from "@/lib/strengthMetrics";
 /**
  * StrengthSessionTimeline - Horizontal bar visualization for strength sessions
  *
@@ -119,7 +119,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
 
     return {
       segments: segs,
-      totalMinutes: strengthDurationMinutes(workout),
+      totalMinutes: strengthWorkMinutes(workout),
       totalSets: sets,
       totalExercises: segs.length,
     };
@@ -236,7 +236,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
         {/* Phase labels */}
         <div className="zn-timeline__phases">
           <span>{t("detail.warmup")}</span>
-          <strong>~{totalMinutes} min</strong>
+          <strong>{t("detail.estimatedDuration", { minutes: totalMinutes })}</strong>
           <span>{t("detail.cooldown")}</span>
         </div>
       </div>

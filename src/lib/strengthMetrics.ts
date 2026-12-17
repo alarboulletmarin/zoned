@@ -37,7 +37,19 @@ function parseTimeString(time: string): number {
   return 30; // default 30s
 }
 
+/**
+ * The session's duration, as its author wrote it: the middle of
+ * `typicalDuration`. It is what cards, search, filters and the header show.
+ * The block estimate below leaves out moving between exercises and setting
+ * up, so it fell under the written minimum for every strength session
+ * (8 min for a 25-35 min one).
+ */
 export function strengthDurationMinutes(workout: StrengthWorkoutTemplate): number {
+  return Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+}
+
+/** Time under exercise and rest between sets, transitions left out. */
+export function strengthWorkMinutes(workout: StrengthWorkoutTemplate): number {
   return Math.round([...workout.warmupBlocks, ...workout.mainBlocks, ...workout.cooldownBlocks]
     .reduce((sum, block) => sum + estimateExerciseDuration(block), 0));
 }

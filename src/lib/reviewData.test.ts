@@ -41,7 +41,7 @@ test("aerobic base fits its advertised budget", () => {
 });
 
 import { polarisationStatus } from "@/components/weekly/PolarizationGauge";
-import { estimateExerciseDuration, muscleSetBreakdown, strengthDurationMinutes } from "./strengthMetrics";
+import { estimateExerciseDuration, muscleSetBreakdown, strengthDurationMinutes, strengthWorkMinutes } from "./strengthMetrics";
 import { getStrengthDuration } from "./workoutFilters";
 import { loadAllExercises, loadAllStrengthSessions } from "@/data/strength";
 
@@ -52,14 +52,17 @@ test("recovery is balanced without intensity, other weeks retain their threshold
   expect(polarisationStatus(0.2)).toBe("balanced");
 });
 
-test("strength duration and muscle bars read the same blocks and sets", async () => {
+test("strength duration is the written one, the timeline its exercise time", async () => {
   const workouts = await loadAllStrengthSessions();
   const workout = workouts.find((w) => w.id === "STR-007")!;
   const blocks = [...workout.warmupBlocks, ...workout.mainBlocks, ...workout.cooldownBlocks];
   const total = Math.round(blocks.reduce((sum, block) => sum + estimateExerciseDuration(block), 0));
   expect(total).toBeGreaterThan(0);
-  expect(strengthDurationMinutes(workout)).toBe(total);
-  expect(getStrengthDuration(workout)).toBe(total);
+  expect(strengthWorkMinutes(workout)).toBe(total);
+  // Header, cards, search and filters all show the written duration.
+  const written = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+  expect(strengthDurationMinutes(workout)).toBe(written);
+  expect(getStrengthDuration(workout)).toBe(written);
   const exercises = new Map((await loadAllExercises()).map((e) => [e.id, e]));
   const breakdown = muscleSetBreakdown(workout, exercises);
   const quads = breakdown.find((m) => m.muscle === "quadriceps")!;

@@ -84,7 +84,7 @@
     "exerciseDetail": "Exercise Detail",
     "totalSets": "total sets",
     "totalExercises": "exercises",
-    "estimatedDuration": "~{{minutes}} min",
+    "estimatedDuration": "~{{minutes}} min of exercise",
     "recovery": "Recovery",
     "weeklyMax": "At most {{count}} times per week",
     "weeklyMax_one": "At most {{count}} time per week",
