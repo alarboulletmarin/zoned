@@ -10,7 +10,7 @@
  * go, so no session is ever cut off the sheet.
  */
 
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import { AccentPatch } from "../_paper";
 import { Sheet, Head, Title, FactsLine, Foot, SessionRows, SplitBar, weekLines, weekDensity, INK_PALE } from "./_week";
 import type { WeekShareProps } from "./_week";
@@ -65,7 +65,7 @@ export function WeekSheet(p: WeekShareProps) {
           color: INK_PALE,
         }}
       >
-        <RunnersDuo style={{ height: "100%", maxHeight: 180, width: "auto", display: "block" }} />
+        <Duo style={{ height: "100%", maxHeight: 180, width: "auto", display: "block" }} />
       </div>
       <Foot style={{ marginTop: 18 }} />
     </Sheet>

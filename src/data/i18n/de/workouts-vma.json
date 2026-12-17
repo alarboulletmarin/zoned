@@ -1,6 +1,6 @@
 {
   "VMA-001": {
-    "$src": "fe3e2e1a",
+    "$src": "1a24fc80",
     "coachingTips": [
       "Im VO2max-Tempo oder etwas schneller laufen",
       "Bei der Erholung nicht gehen, weitertraben",
@@ -26,7 +26,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe"
   },
   "VMA-002": {
-    "$src": "71c489d9",
+    "$src": "e3c6206f",
     "coachingTips": [
       "Jede 400m-Zeit für gleichmäßige Wiederholungen messen",
       "Die Erholungszeit sollte ungefähr der Zeit für 400m entsprechen",
@@ -74,7 +74,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "VMA-004": {
-    "$src": "432ff993",
+    "$src": "2cb7c082",
     "coachingTips": [
       "Schneller als das übliche VO2max-Tempo",
       "Vollständige Erholung ist wichtig",
@@ -148,7 +148,7 @@
     "warmupTemplate.1.description": "Lauf-ABC"
   },
   "VMA-007": {
-    "$src": "df8ecc9a",
+    "$src": "6835ef10",
     "coachingTips": [
       "Erster Einstieg in hohe Intensität",
       "Nicht auf Leistung aus sein",
@@ -258,7 +258,7 @@
     "warmupTemplate.1.description": "Lauf-ABC"
   },
   "VMA-011": {
-    "$src": "297cb6c3",
+    "$src": "724ab07c",
     "coachingTips": [
       "Nach Belastungsgefühl laufen, nicht nach Tempo",
       "Abwechslungsreiches Gelände sorgt für einen zusätzlichen Trainingsreiz",
@@ -282,7 +282,7 @@
     "warmupTemplate.1.description": "Progressive Steigerungsläufe"
   },
   "VMA-012": {
-    "$src": "c7b0c595",
+    "$src": "239b09f5",
     "coachingTips": [
       "Eine Intensität leicht über VO2max ist möglich",
       "Sehr dynamische Einheit",
@@ -356,7 +356,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "VMA-015": {
-    "$src": "cab74bfe",
+    "$src": "5413f9de",
     "coachingTips": [
       "Orientierungspunkte im Gelände nutzen",
       "In Z2 erholen, nicht in Z1",
@@ -466,7 +466,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "VMA-019": {
-    "$src": "252085cd",
+    "$src": "eb0b62a3",
     "coachingTips": [
       "Der Partner erholt sich, während die andere Person läuft",
       "Gegenseitige Motivation",
@@ -490,7 +490,7 @@
     "warmupTemplate.1.description": "Lauf-ABC"
   },
   "VMA-020": {
-    "$src": "e053be0e",
+    "$src": "2e1f3d9c",
     "coachingTips": [
       "Nur eine Aktivierung, keine harte Einheit",
       "Ideal 3-4 Tage vor dem Wettkampf",
@@ -512,7 +512,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "VMA-021": {
-    "$src": "16d17baf",
+    "$src": "039c0ddd",
     "coachingTips": [
       "Erholung bei 50 % vVO2max ist für das Protokoll entscheidend",
       "Nicht gehen, sondern tatsächlich bei 50 % vVO2max traben",
@@ -594,7 +594,7 @@
     "warmupTemplate.1.description": "Dynamisches Lauf-ABC und Übungen zur Sprinttechnik"
   },
   "VMA-024": {
-    "$src": "9270c526",
+    "$src": "56d3f32d",
     "coachingTips": [
       "Aktive Erholung bei 50-55 % VO2max ist Pflicht",
       "Nicht gehen, tatsächlich traben",
@@ -622,7 +622,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 4x progressive Steigerungsläufe"
   },
   "VMA-025": {
-    "$src": "3add8f66",
+    "$src": "413283ea",
     "coachingTips": [
       "Die aktive Erholung erfolgt in Z3, nicht langsam",
       "Hält die Stoffwechselbelastung hoch",
@@ -641,7 +641,7 @@
     "mainSetStructure.0.steps.0.description": "2min im VO2max-Tempo",
     "mainSetTemplate.0.description": "6x(2min im VO2max-Tempo / 2min aktive Erholung in Z3)",
     "mainSetTemplate.0.recovery": "2min in Z3 (nicht Z1)",
-    "name": "Intervalle mit aktiver Erholung",
+    "name": "Zügige aktive Erholung",
     "warmupStructure.0.description": "Progressives Traben",
     "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
     "warmupTemplate.0.description": "Progressives Traben",
@@ -758,7 +758,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "VMA-030": {
-    "$src": "6feb24c3",
+    "$src": "92b7b903",
     "coachingTips": [
       "Nur 8 statt 12 Wiederholungen: reduzierter Umfang für Anfänger",
       "VO2max-Tempo = sehr intensiv, aber 30 Sekunden lang haltbar",
@@ -784,7 +784,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "VMA-031": {
-    "$src": "aa510106",
+    "$src": "85c4228e",
     "coachingTips": [
       "Ab der zweiten Minute jedes Intervalls 90-95 % der maximalen Herzfrequenz anstreben",
       "Die aktive Erholung muss bei 70 % der maximalen Herzfrequenz bleiben, nicht darunter",
@@ -836,7 +836,7 @@
     "warmupTemplate.1.description": "Laufübungen, Techniktraining und 4× kurze Steigerungsläufe"
   },
   "VMA-033": {
-    "$src": "49f870d3",
+    "$src": "b533abb8",
     "coachingTips": [
       "Vollständige Erholung ist entscheidend: Jede Wiederholung muss technisch sauber ausgeführt werden",
       "Das R-Tempo entspricht ungefähr dem Meilentempo (1,609m)",

@@ -84,6 +84,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-009",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 25
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-005",
           "sessionType": "endurance",
@@ -124,15 +133,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-009",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 25
         }
       ],
       "weekLabel": "S1",
@@ -190,6 +190,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 8
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-008",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-005",
           "sessionType": "endurance",
@@ -230,15 +239,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 11
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-008",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S2",
@@ -296,6 +296,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 8.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -336,15 +345,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "S3",
@@ -379,6 +379,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 6.5
+        },
+        {
+          "dayOfWeek": 1,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
         },
         {
           "dayOfWeek": 2,
@@ -442,15 +451,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 10
-        },
-        {
-          "dayOfWeek": 1,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -508,6 +508,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 7
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-010",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 12
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -548,15 +557,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 14.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-010",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 12
         }
       ],
       "weekLabel": "S5",
@@ -614,6 +614,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 7
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-005",
           "sessionType": "endurance",
@@ -654,15 +663,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 12
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "S6",
@@ -720,6 +720,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-002",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 45,
+          "loadScore": 31
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -760,15 +769,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 16
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-002",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 31
         }
       ],
       "weekLabel": "S7",
@@ -803,6 +803,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 1,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
         },
         {
           "dayOfWeek": 2,
@@ -866,15 +875,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13
-        },
-        {
-          "dayOfWeek": 1,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -932,6 +932,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-013",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 24
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-005",
           "sessionType": "endurance",
@@ -972,15 +981,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 15
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-013",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
         }
       ],
       "weekLabel": "S9",
@@ -1045,6 +1045,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 10
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-003",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 50,
+          "loadScore": 45
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-005",
           "sessionType": "endurance",
@@ -1085,15 +1094,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 19.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-003",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 50,
-          "loadScore": 45
         }
       ],
       "weekLabel": "S10",
@@ -1158,6 +1158,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 11
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-012",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 38,
+          "loadScore": 32
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-014",
           "sessionType": "endurance",
@@ -1198,15 +1207,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 21
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-012",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 38,
-          "loadScore": 32
         }
       ],
       "weekLabel": "S11",
@@ -1265,6 +1265,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 13.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -1312,15 +1321,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 18
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S12",
@@ -1378,6 +1378,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "REC-001",
           "sessionType": "recovery",
@@ -1418,15 +1427,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 14
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "S13",
@@ -1464,6 +1464,15 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "loadScore": 31.5
         },
         {
+          "dayOfWeek": 2,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "REC-011",
           "sessionType": "recovery",
@@ -1482,15 +1491,6 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "estimatedDurationMin": 0,
           "notes": "Jour de course - Trail court",
           "notesEn": "Race day - Short Trail"
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "Semaine de course",

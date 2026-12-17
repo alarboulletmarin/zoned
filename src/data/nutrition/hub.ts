@@ -16,7 +16,7 @@ import type {
 export const themes: ThemeCard[] = [
   { id: "daily",        iconName: "Utensils",   accent: "primary", titleKey: "hub.themes.daily.title",       taglineKey: "hub.themes.daily.tagline" },
   { id: "carbs",        iconName: "Wheat",      accent: "amber",   titleKey: "hub.themes.carbs.title",       taglineKey: "hub.themes.carbs.tagline" },
-  { id: "protein",      iconName: "Activity",   accent: "rose",    titleKey: "hub.themes.protein.title",     taglineKey: "hub.themes.protein.tagline" },
+  { id: "protein",      iconName: "Protein",    accent: "rose",    titleKey: "hub.themes.protein.title",     taglineKey: "hub.themes.protein.tagline" },
   { id: "caffeine",     iconName: "Coffee",     accent: "amber",   titleKey: "hub.themes.caffeine.title",    taglineKey: "hub.themes.caffeine.tagline" },
   { id: "hydration",    iconName: "Droplets",   accent: "blue",    titleKey: "hub.themes.hydration.title",   taglineKey: "hub.themes.hydration.tagline" },
   { id: "race-week",    iconName: "Flag",       accent: "rose",    titleKey: "hub.themes.raceWeek.title",    taglineKey: "hub.themes.raceWeek.tagline" },
@@ -26,7 +26,7 @@ export const themes: ThemeCard[] = [
   { id: "supplements",  iconName: "Pill",       accent: "violet",  titleKey: "hub.themes.supplements.title", taglineKey: "hub.themes.supplements.tagline" },
   { id: "cramps",       iconName: "Zap",        accent: "orange",  titleKey: "hub.themes.cramps.title",      taglineKey: "hub.themes.cramps.tagline" },
   { id: "heat",         iconName: "Flame",      accent: "rose",    titleKey: "hub.themes.heat.title",        taglineKey: "hub.themes.heat.tagline" },
-  { id: "women",        iconName: "Sparkles",   accent: "violet",  titleKey: "hub.themes.women.title",       taglineKey: "hub.themes.women.tagline" },
+  { id: "women",        iconName: "Women",      accent: "violet",  titleKey: "hub.themes.women.title",       taglineKey: "hub.themes.women.tagline" },
   { id: "myths",        iconName: "AlertTriangle", accent: "slate", titleKey: "hub.themes.myths.title",      taglineKey: "hub.themes.myths.tagline" },
 ];
 
@@ -73,7 +73,7 @@ export const supplements: SupplementEntry[] = [
   // Group B, preuves modérées
   { id: "collagen",    iconName: "Shield", aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.collagen.name",    doseKey: "hub.supplements.collagen.dose",    whenKey: "hub.supplements.collagen.when",    rationaleKey: "hub.supplements.collagen.rationale" },
   { id: "tartcherry",  iconName: "Leaf",   aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.tartcherry.name",  doseKey: "hub.supplements.tartcherry.dose",  whenKey: "hub.supplements.tartcherry.when",  rationaleKey: "hub.supplements.tartcherry.rationale" },
-  { id: "curcumin",    iconName: "Sparkles", aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.curcumin.name",  doseKey: "hub.supplements.curcumin.dose",    whenKey: "hub.supplements.curcumin.when",    rationaleKey: "hub.supplements.curcumin.rationale" },
+  { id: "curcumin",    iconName: "Leaf",     aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.curcumin.name",  doseKey: "hub.supplements.curcumin.dose",    whenKey: "hub.supplements.curcumin.when",    rationaleKey: "hub.supplements.curcumin.rationale" },
   { id: "probiotics",  iconName: "Shield", aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.probiotics.name",  doseKey: "hub.supplements.probiotics.dose",  whenKey: "hub.supplements.probiotics.when",  rationaleKey: "hub.supplements.probiotics.rationale" },
   { id: "omega3",      iconName: "Leaf",   aisCategory: "B", verdict: "conditional", nameKey: "hub.supplements.omega3.name",      doseKey: "hub.supplements.omega3.dose",      whenKey: "hub.supplements.omega3.when",      rationaleKey: "hub.supplements.omega3.rationale" },
 
@@ -148,7 +148,7 @@ export const myths: MythCard[] = [
 /** Coureuse, besoins spécifiques (RED-S, Sims 2024, IOC 2023). */
 export const womenInsights: WomenInsight[] = [
   { iconName: "Pill",      titleKey: "hub.women.iron.title",     detailKey: "hub.women.iron.detail" },
-  { iconName: "Activity",  titleKey: "hub.women.protein.title",  detailKey: "hub.women.protein.detail" },
+  { iconName: "Protein",   titleKey: "hub.women.protein.title",  detailKey: "hub.women.protein.detail" },
   { iconName: "Shield",    titleKey: "hub.women.calcium.title",  detailKey: "hub.women.calcium.detail" },
   { iconName: "AlertTriangle", titleKey: "hub.women.reds.title", detailKey: "hub.women.reds.detail" },
 ];

@@ -43,6 +43,19 @@ export function Segmented<T extends string>({
   const tabStop = selected === -1 ? 0 : selected;
   const placed = useSlidingIndicator(groupRef, '[role="radio"][aria-checked="true"]', value);
 
+  // When the labels outrun the track it scrolls (segmented.css): bring the
+  // chosen segment into view, without scrolling the page the way
+  // scrollIntoView would.
+  React.useEffect(() => {
+    const group = groupRef.current;
+    const item = group?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (!group || !item || group.scrollWidth <= group.clientWidth) return;
+    const start = item.offsetLeft;
+    const end = start + item.offsetWidth;
+    if (start < group.scrollLeft) group.scrollLeft = start - 8;
+    else if (end > group.scrollLeft + group.clientWidth) group.scrollLeft = end - group.clientWidth + 8;
+  }, [value]);
+
   const move = (index: number) => {
     const next = options[index];
     if (!next) return;

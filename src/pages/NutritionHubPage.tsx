@@ -29,7 +29,10 @@ import { GutTrainingTimeline } from "@/components/domain/nutrition/visuals/GutTr
 import { WomenInsightGrid } from "@/components/domain/nutrition/visuals/WomenInsightGrid";
 import { HeatGrid } from "@/components/domain/nutrition/visuals/HeatGrid";
 import { CrampsScience } from "@/components/domain/nutrition/visuals/CrampsScience";
-import EasyRun from "@/assets/doodles/easy-run.svg?react";
+import drinkRaw from "@/assets/doodles/drink.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Drink = pointScene("drink", drinkRaw);
 
 const CAFFEINE_CONTRAINDICATION_KEYS = [
   "hub.caffeine.contraindications.items.evening",
@@ -99,7 +102,7 @@ export function NutritionHubPage() {
           <NutritionThemeGrid themes={themes} />
 
           {/* L'allure qu'on tient des heures. Le dessin a été fait pour cette
-              surface et pour aucune autre, scripts/doodles/effort.mjs : Elle
+              surface et pour aucune autre, scripts/doodles/poses.mjs (drink) : elle
               sert les surfaces de nutrition : c'est la TENUE dans la durée qui
               parle, pas un objet (la règle 2 interdit la gourde et l'assiette).
               Une page de nutrition attrape mécaniquement une gourde ou une
@@ -110,8 +113,8 @@ export function NutritionHubPage() {
               C'est le seul hub qui en porte une, comme
               l'échauffement est le seul guide, l'interdiction porte
               sur la répétition, pas sur la classe CSS. */}
-          <EasyRun
-            className="zn-guide__art"
+          <Drink
+            className="zn-figure zn-guide__art"
             aria-hidden="true"
             focusable="false"
           />
@@ -160,7 +163,7 @@ export function NutritionHubPage() {
 
             <NutritionThemeSection
               id="protein"
-              iconName="Activity"
+              iconName="Protein"
               accent="rose"
               titleKey="hub.protein.title"
               ledeKey="hub.protein.lede"
@@ -281,7 +284,7 @@ export function NutritionHubPage() {
 
             <NutritionThemeSection
               id="women"
-              iconName="Sparkles"
+              iconName="Women"
               accent="violet"
               titleKey="hub.women.title"
               ledeKey="hub.women.lede"

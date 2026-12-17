@@ -165,21 +165,6 @@
   }
 }
 
-.zn-planpage__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  min-block-size: var(--hit-min);
-  font: var(--type-label);
-  color: var(--text-body);
-  text-decoration: none;
-}
-
-.zn-planpage__back:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--sp-2);
-}
-
 .zn-planpage__tools {
   flex: none;
   display: flex;
@@ -530,6 +515,7 @@
 /* La cible de 44 px mord sur les écarts voisins : la ligne reste serrée. */
 .zn-plantitle {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-5);
   min-block-size: var(--hit-min);
@@ -537,13 +523,14 @@
   min-inline-size: 0;
 }
 
+/* The name wraps: on a phone one line kept Marathon - Marath... and lost
+   the race, the one word that tells two plans apart. */
 .zn-plantitle__name {
-  flex: 0 1 auto;
+  flex: 1 1 100%;
   min-inline-size: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font: var(--fw-bold) 20px / 1.3 var(--font-display);
   letter-spacing: var(--ls-h4);
 }
@@ -566,6 +553,7 @@
   }
 
   .zn-plantitle__name {
+    flex-basis: auto;
     font-size: 28px;
   }
 
@@ -722,6 +710,7 @@
 /* Tout s'aligne en haut, sur la première ligne du nom : centrée, la tuile
    tombait sous le titre dès qu'il passait sur deux lignes. */
 .zn-plansess__card {
+  --picto-paper: var(--surface-card);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -840,6 +829,7 @@ span.zn-plansess__state {
 }
 
 .zn-plansess__icon {
+  inline-size: 20px;
   flex: none;
   display: grid;
   place-items: center;
@@ -861,13 +851,6 @@ span.zn-plansess__state {
   /* Un mot long (fondamentale) se coupe, il ne sort pas de sa carte. */
   overflow-wrap: anywhere;
   hyphens: auto;
-}
-
-/* Téléphone, en édition : la poignée et le menu prennent la place du pictogramme. */
-@media (max-width: 480px) {
-  .zn-plansess__card[data-edit] .zn-plansess__icon {
-    display: none;
-  }
 }
 
 .zn-plansess[data-status="skipped"] .zn-plansess__name {
@@ -1262,7 +1245,7 @@ span.zn-plansess__state {
 /* Le seul vermillon de l'écran. */
 .zn-sidetools__btn.zn-edittools__save,
 .zn-sidetools__btn.zn-edittools__save:hover {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 
@@ -1445,6 +1428,7 @@ span.zn-plansess__state {
 }
 
 .zn-alt {
+  --picto-paper: var(--surface-card);
   inline-size: 100%;
   display: flex;
   flex-direction: column;

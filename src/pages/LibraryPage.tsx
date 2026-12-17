@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
   useDeferredValue,
@@ -9,6 +10,7 @@ import {
 import { Link, useNavigationType, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  ArrowUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -49,18 +51,16 @@ import { PRACTICE_META, type Practice } from "@/types/practice";
 import { PRACTICE_ART } from "@/components/domain/practice-art";
 import { isServerSnapshot } from "@/prerender/snapshot";
 import {
-  DURATION_OPEN,
   LIBRARY_SORTS,
+  type SortDir,
   countActiveFilters,
   defaultFilters,
   familyIndex,
   filterWorkouts,
   isLibraryAtRest,
   parseLibraryParams,
-  rangeOfBucket,
   serializeLibraryParams,
   sortWorkouts,
-  toggleTerrain,
   type ActivityType,
   type FamilyEntry,
   type LibrarySort,
@@ -146,6 +146,7 @@ export function LibraryPage() {
   );
   const [filters, setFilters] = useState<WorkoutFiltersState>(initial.filters);
   const [sort, setSort] = useState<LibrarySort>(initial.sort);
+  const [dir, setDir] = useState<SortDir>(initial.dir);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -155,7 +156,7 @@ export function LibraryPage() {
      chemin qu'on voudrait remonter un par un. */
   const historyMode = useRef<"push" | "replace">("replace");
 
-  const serialized = serializeLibraryParams({ activityType, practice, filters, sort }).toString();
+  const serialized = serializeLibraryParams({ activityType, practice, filters, sort, dir }).toString();
 
   useEffect(() => {
     if (serialized === searchParams.toString()) return;
@@ -178,12 +179,14 @@ export function LibraryPage() {
       practice: nextPractice,
       filters: parsed.filters,
       sort: parsed.sort,
+      dir: parsed.dir,
     }).toString();
     if (canonical === serialized) return;
     setActivityType(parsed.activityType);
     setPractice(nextPractice);
     setFilters(parsed.filters);
     setSort(parsed.sort);
+    setDir(parsed.dir);
   }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const allWorkouts: AnyWorkoutTemplate[] = useMemo(() => {
@@ -233,9 +236,9 @@ export function LibraryPage() {
   );
 
   const filteredWorkouts = useMemo(
-    () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort),
+    () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort, dir),
     // Overlays translate the sessions in place: search again after a switch.
-    [allWorkouts, deferredFilters, filterCtx, sort, lang],
+    [allWorkouts, deferredFilters, filterCtx, sort, dir, lang],
   );
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
@@ -323,7 +326,7 @@ export function LibraryPage() {
       return;
     }
     pendingScroll.current = true;
-  }, [filters, activityType, practice, sort]);
+  }, [filters, activityType, practice, sort, dir]);
 
   useEffect(() => {
     if (!pendingScroll.current || filtersOpen) return;
@@ -346,6 +349,18 @@ export function LibraryPage() {
   const cycleSort = () => {
     const index = LIBRARY_SORTS.indexOf(sort);
     setSort(LIBRARY_SORTS[(index + 1) % LIBRARY_SORTS.length]);
+    setDir("asc");
+  };
+
+  /* Un en-tête de colonne : la colonne déjà triée change de sens, une autre
+     se trie dans l'ordre croissant. */
+  const sortBy = (key: LibrarySort) => {
+    if (key === sort) {
+      setDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSort(key);
+      setDir("asc");
+    }
   };
 
   // ── les textes ─────────────────────────────────────────────────────────
@@ -372,47 +387,27 @@ export function LibraryPage() {
   const nextSort = LIBRARY_SORTS[(LIBRARY_SORTS.indexOf(sort) + 1) % LIBRARY_SORTS.length];
   const showLegend = activityType !== "strength";
 
-  /** Les raccourcis : quatre puces qui miroitent l'état du panneau. */
-  const shortcuts: { id: string; label: string; checked: boolean; toggle: () => void; heart?: boolean }[] = [
-    {
-      id: "le30",
-      label: t("durationBucket.le30"),
-      checked: filters.durationRange[0] === 0 && filters.durationRange[1] === 30,
-      toggle: () =>
-        setFilters((prev) => ({
-          ...prev,
-          durationRange:
-            prev.durationRange[0] === 0 && prev.durationRange[1] === 30
-              ? [0, DURATION_OPEN]
-              : rangeOfBucket("le30"),
-        })),
-    },
-    {
-      id: "beginner",
-      label: t("difficulty.beginner"),
-      checked: filters.difficulty.includes("beginner"),
-      toggle: () =>
-        setFilters((prev) => ({
-          ...prev,
-          difficulty: prev.difficulty.includes("beginner")
-            ? prev.difficulty.filter((d) => d !== "beginner")
-            : [...prev.difficulty, "beginner"],
-        })),
-    },
-    {
-      id: "no_track",
-      label: t("terrain.no_track"),
-      checked: filters.terrain.includes("no_track"),
-      toggle: () => setFilters((prev) => ({ ...prev, terrain: toggleTerrain(prev.terrain, "no_track") })),
-    },
-    {
-      id: "favorites",
-      label: t("shortcuts.favorites"),
-      checked: filters.favoritesOnly,
-      heart: true,
-      toggle: () => setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly })),
-    },
-  ];
+  /* Favoris, seul raccourci gardé : les autres (30 min ou moins, Débutant,
+     Sans piste) doublaient le panneau Filtres à un geste au-dessus, et
+     poussaient Favoris hors de l'écran dans une rangée qui défilait. Favoris
+     n'est pas un critère de séance mais un point de départ, comme la
+     pratique : sur téléphone il rejoint sa rangée, sur bureau il reste sous
+     la recherche. Les deux sont rendus, la CSS choisit (pas de saut à
+     l'hydratation). */
+  const toggleFavorites = () => setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly }));
+  const favoritesChip = (where: "row" | "tools") => (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={filters.favoritesOnly}
+      aria-label={t("shortcuts.favorites")}
+      className={`zn-chip zn-lib__fav zn-lib__fav--${where}`}
+      onClick={toggleFavorites}
+    >
+      <Heart filled size={14} className="zn-lib__heart" />
+      <span className="zn-lib__favtext">{t("shortcuts.favorites")}</span>
+    </button>
+  );
 
   const showMobile = wide !== true;
   const showDesktop = wide !== false;
@@ -500,6 +495,7 @@ export function LibraryPage() {
           {/* `role="radiogroup"` est déclaré, donc son contrat clavier est dû :
               un seul arrêt de tabulation, les flèches déplacent et cochent
               (`useRadioRail`). */}
+          <div className="zn-lib__practice-row">
           <div
             ref={practiceRailRef}
             className="zn-lib__practice-rail"
@@ -526,6 +522,8 @@ export function LibraryPage() {
                 </button>
               );
             })}
+          </div>
+          {favoritesChip("row")}
           </div>
 
           {/* Bureau : la colonne est l'index. Toutes en tête, puis les familles
@@ -556,7 +554,7 @@ export function LibraryPage() {
                           aria-pressed={openFamily === family.category}
                           onClick={() => selectFamily(family.category)}
                         >
-                          {t(`categories.${family.category}`)}
+                          <span className="zn-category-label"><CategoryIcon category={family.category} size="sm" />{t(`categories.${family.category}`)}</span>
                           <span className="zn-mono zn-lib__famcount">{family.count}</span>
                         </button>
                       </li>
@@ -573,27 +571,8 @@ export function LibraryPage() {
           )}
         </div>
 
-        {/* Les raccourcis. Sur téléphone, sous le rail des pratiques ; sur
-            bureau, juste sous la recherche, en tête des résultats. */}
-        <div className="zn-lib__tools">
-          <div className="zn-lib__shortcuts" role="group" aria-label={t("shortcuts.label")}>
-            <div className="zn-lib__shortcut-rail">
-              {shortcuts.map((chip) => (
-                <button
-                  key={chip.id}
-                  type="button"
-                  role="checkbox"
-                  aria-checked={chip.checked}
-                  className="zn-chip zn-lib__shortcut"
-                  onClick={chip.toggle}
-                >
-                  {chip.heart && <Heart filled size={14} className="zn-lib__heart" />}
-                  {chip.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Bureau : Favoris sous la recherche, en tête des résultats. */}
+        <div className="zn-lib__tools">{favoritesChip("tools")}</div>
 
         {/* 4, l'index des familles (téléphone, au repos) ou les résultats */}
         <section
@@ -635,6 +614,7 @@ export function LibraryPage() {
 
                 <div className="zn-lib__resulthead">
                   <h2 className="zn-lib__resulttitle">
+                    {openFamily && <CategoryIcon category={openFamily} size="sm" />}
                     {resultTitle}{" "}
                     <span className="zn-mono zn-lib__count" aria-live="polite">
                       {t("meta.results", { count: filteredWorkouts.length })}
@@ -653,6 +633,17 @@ export function LibraryPage() {
                     >
                       {t(`sort.by.${sort}`)}
                       <ChevronDown size={16} />
+                    </button>
+                  )}
+                  {filteredWorkouts.length > 1 && (
+                    <button
+                      type="button"
+                      className="zn-lib__sortdir"
+                      data-dir={dir}
+                      aria-label={t("sort.reverse", { current: t(`sort.dir.${dir}`) })}
+                      onClick={() => setDir((d) => (d === "asc" ? "desc" : "asc"))}
+                    >
+                      <ArrowUp size={16} />
                     </button>
                   )}
                 </div>
@@ -686,7 +677,8 @@ export function LibraryPage() {
                         workouts={visibleWorkouts}
                         favorites={favoriteSet}
                         sort={sort}
-                        onSort={setSort}
+                        dir={dir}
+                        onSort={sortBy}
                         caption={resultTitle}
                       />
                     )}
@@ -877,7 +869,7 @@ function FamilyIndex({
                   className="zn-lib__indexrow"
                   onClick={() => onOpenFamily(family.category)}
                 >
-                  <span className="zn-lib__indexname">{t(`categories.${family.category}`)}</span>
+                  <span className="zn-lib__indexname zn-category-label"><CategoryIcon category={family.category} size="sm" />{t(`categories.${family.category}`)}</span>
                   <span className="zn-lib__indexmeta">
                     <ZoneBadge
                       zone={

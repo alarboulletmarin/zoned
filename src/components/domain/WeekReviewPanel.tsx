@@ -264,7 +264,7 @@ export function WeekReviewPanel({ review, variant = "bare", kicker }: WeekReview
           <div className="zn-wreview__fact">
             <dt>{t("review.kmRun")}</dt>
             <dd>
-              {review.doneKm}/{review.plannedKm}
+              {t("review.runDistance", { done: review.doneKm, planned: review.plannedKm })}
             </dd>
           </div>
         )}

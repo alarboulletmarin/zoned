@@ -1,6 +1,6 @@
 {
  "ASS-001": {
-  "$src": "d3254ab4",
+  "$src": "16ec8aab",
   "coachingTips": [
    "Parti forte ma non in sprint",
    "Mantieni uno sforzo costante per tutti i 6 minuti",
@@ -52,7 +52,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "ASS-003": {
-  "$src": "038ae257",
+  "$src": "9b1e8d7e",
   "coachingTips": [
    "Gestisci il ritmo: il primo km non deve essere il più veloce",
    "Punta a parziali regolari",
@@ -100,7 +100,7 @@
   "warmupTemplate.1.description": "Mobilità e brevi allunghi"
  },
  "ASS-005": {
-  "$src": "0af02183",
+  "$src": "da2a3ef6",
   "coachingTips": [
    "Dosa lo sforzo: parti a un ritmo sostenibile per 12 minuti, non in sprint",
    "Il ritmo ideale è tra il tuo ritmo dei 3000m e quello dei 5000m",
@@ -123,7 +123,7 @@
   "warmupTemplate.1.description": "Andature atletiche e 3x allunghi progressivi"
  },
  "ASS-006": {
-  "$src": "1ede0b40",
+  "$src": "2b574d7a",
   "coachingTips": [
    "Un cardiofrequenzimetro preciso è indispensabile per questo test",
    "Il punto di deflessione è il momento in cui la FC smette di aumentare linearmente con la velocità",
@@ -146,7 +146,7 @@
   "warmupTemplate.1.description": "Mobilità e 2x allunghi dolci"
  },
  "ASS-007": {
-  "$src": "a4dccf46",
+  "$src": "095be785",
   "coachingTips": [
    "Costruisci progressivamente: inizia con 4x800m e aggiungi una ripetuta a settimana",
    "Il recupero deve durare esattamente quanto lo sforzo degli 800m",
@@ -171,7 +171,7 @@
   "warmupTemplate.1.description": "Andature e 4x allunghi"
  },
  "ASS-008": {
-  "$src": "275a9f1f",
+  "$src": "ccb0d6ad",
   "coachingTips": [
    "La FC MAF deve restare costante: se sale, rallenta subito",
    "Il primo chilometro è normalmente il più veloce e l'ultimo il più lento, è normale",
@@ -192,7 +192,7 @@
   "warmupTemplate.0.description": "Riscaldamento progressivo: camminata poi accelerazione molto graduale per 12-15 min fino a raggiungere la FC MAF"
  },
  "ASS-009": {
-  "$src": "03c27606",
+  "$src": "93e94cec",
   "coachingTips": [
    "Parti forte fin dall'inizio: l'obiettivo è esaurire la riserva anaerobica (D') nei primi 150 secondi",
    "Velocità critica (CS) = ritmo medio degli ultimi 30 secondi",
@@ -216,7 +216,7 @@
   "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
  },
  "ASS-010": {
-  "$src": "40d7f5d5",
+  "$src": "c1b8fb23",
   "coachingTips": [
    "LT1 (soglia aerobica) ≈ livello in cui la FC aumenta oltre il trend lineare (~2 mmol/L)",
    "LT2 (soglia anaerobica) ≈ livello in cui lo sforzo diventa molto difficile da mantenere (~4 mmol/L)",

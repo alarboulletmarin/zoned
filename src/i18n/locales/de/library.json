@@ -9,7 +9,6 @@
     "backToFamilies": "Alle Gruppen"
   },
   "shortcuts": {
-    "label": "Schnellzugriff",
     "favorites": "Favoriten"
   },
   "families": {
@@ -95,7 +94,7 @@
     "elevationGain": "+{{value}} m Anstieg",
     "elevationLoss": "-{{value}} m Abstieg",
     "verticalDensity": "{{value}} m/km",
-    "gradientAvg": "Ø Steigung {{value}} %",
+    "gradientAvg": "Durchschnittliche Steigung {{value}} %",
     "terrainType": {
       "road": "Straße",
       "trail_runnable": "Gut laufbarer Trail",
@@ -133,7 +132,12 @@
       "intensity": "Intensität",
       "level": "Niveau"
     },
-    "cycle": "Nach {{current}} sortiert. Tippe, um nach {{next}} zu sortieren"
+    "cycle": "Nach {{current}} sortiert. Tippe, um nach {{next}} zu sortieren",
+    "reverse": "Reihenfolge {{current}}. Tippe zum Umkehren",
+    "dir": {
+      "asc": "aufsteigend",
+      "desc": "absteigend"
+    }
   },
   "noResults": "Keine Einheiten passen zu deinen Kriterien",
   "clearFilters": "Filter zurücksetzen",
@@ -185,7 +189,7 @@
     },
     "placeholder": {
       "title": "Bereit zum Auslosen?",
-      "description": "Stelle links deine Filter ein und lose eine Einheit aus, oder lass den Zufall entscheiden."
+      "description": "Stelle deine Filter ein und lose eine Einheit aus, oder lass den Zufall entscheiden."
     },
     "empty": {
       "title": "Keine passende Einheit",

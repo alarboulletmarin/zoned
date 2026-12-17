@@ -4,7 +4,7 @@
     {
       "id": "STR-001",
       "kind": "strength",
-      "name": "Renfo full body débutant",
+      "name": "Renforcement full body débutant",
       "nameEn": "Beginner Full Body",
       "description": "Séance de renforcement musculaire complète adaptée aux coureurs débutants. Exercices fondamentaux à haute répétition et charge légère pour développer l'endurance musculaire et la proprioception sans fatigue excessive.",
       "descriptionEn": "Complete strength training session designed for beginner runners. Foundational exercises at high répétitions and light load to develop muscular endurance and proprioception without excessive fatigue.",
@@ -111,10 +111,10 @@
       ],
       "intensity": "endurance",
       "coachingTips": [
-        "Privilégiez la qualité du mouvement à la charge : commencez léger et augmentez progressivement",
-        "Respirez naturellement, expirez pendant l'effort concentrique",
-        "Réalisez cette séance au moins 48h avant une séance de course intense",
-        "Gardez un rythme contrôlé : 2 secondes pour monter, 2 secondes pour descendre"
+        "Privilégie la qualité du mouvement à la charge : commence léger et augmente progressivement",
+        "Respire naturellement, expire pendant l'effort concentrique",
+        "Réalise cette séance au moins 48h avant une séance de course intense",
+        "Garde un rythme contrôlé : 2 secondes pour monter, 2 secondes pour descendre"
       ],
       "coachingTipsEn": [
         "Prioritize movement quality over load: start light and increase progressively",
@@ -144,7 +144,7 @@
     {
       "id": "STR-002",
       "kind": "strength",
-      "name": "Renfo full body intermédiaire",
+      "name": "Renforcement full body intermédiaire",
       "nameEn": "Intermediate Full Body",
       "description": "Séance de renforcement complet pour coureurs intermédiaires. Charges modérées et exercices bilatéraux et unilatéraux pour corriger les déséquilibres musculaires et améliorer l'économie de course.",
       "descriptionEn": "Complete strength session for intermediate runners. Moderate loads with bilateral and unilateral exercises to correct muscle imbalances and improve running economy.",
@@ -251,10 +251,10 @@
       ],
       "intensity": "hypertrophy",
       "coachingTips": [
-        "Augmentez les charges de 5% quand vous complétez toutes les répétitions avec une bonne technique",
-        "Le back squat et le RDL sont les piliers de cette séance : concentrez votre énergie dessus",
-        "Planifiez cette séance à distance d'une séance de fractionné (48-72h idéalement)",
-        "Hydratez-vous entre les séries, gardez de l'eau à portée"
+        "Augmente les charges de 5% quand tu complètes toutes les répétitions avec une bonne technique",
+        "Le back squat et le RDL sont les piliers de cette séance : concentre ton énergie dessus",
+        "Planifie cette séance à distance d'une séance de fractionné (48-72h idéalement)",
+        "Hydrate-toi entre les séries, garde de l'eau à portée"
       ],
       "coachingTipsEn": [
         "Increase loads by 5% when you complete all reps with good technique",
@@ -284,7 +284,7 @@
     {
       "id": "STR-003",
       "kind": "strength",
-      "name": "Renfo full body avancé",
+      "name": "Renforcement full body avancé",
       "nameEn": "Advanced Full Body",
       "description": "Séance de force maximale pour coureurs expérimentés. Charges lourdes et faibles répétitions pour maximiser le recrutement neuromusculaire et l'économie de course, selon le protocole de Beattie et al. (2017).",
       "descriptionEn": "Maximal strength session for experienced runners. Heavy loads and low répétitions to maximize neuromuscular recruitment and running economy, following the Beattie et al. (2017) protocol.",
@@ -393,10 +393,10 @@
       ],
       "intensity": "strength",
       "coachingTips": [
-        "Les séries de squats à RPE 8 signifient qu'il vous reste environ 2 répétitions en réserve",
-        "Échauffez-vous progressivement : barre à vide, puis 50%, 70%, 85% de votre charge cible",
+        "Les séries de squats à RPE 8 signifient qu'il te reste environ 2 répétitions en réserve",
+        "Échauffe-toi progressivement : barre à vide, puis 50%, 70%, 85% de ta charge cible",
         "Cette séance doit être placée à 72h minimum d'une séance de course clé",
-        "Si la technique se dégrade avant la 5e rep, réduisez la charge de 5%"
+        "Si la technique se dégrade avant la 5e rep, réduis la charge de 5%"
       ],
       "coachingTipsEn": [
         "Squat sets at RPE 8 mean you have about 2 reps in reserve",
@@ -427,7 +427,7 @@
     {
       "id": "STR-004",
       "kind": "strength",
-      "name": "Renfo maintenance",
+      "name": "Renforcement maintenance",
       "nameEn": "Maintenance Full Body",
       "description": "Séance réduite de maintien des acquis pour les périodes d'affûtage ou de récupération. Volume minimal pour conserver la force sans générer de fatigue supplémentaire avant une compétition.",
       "descriptionEn": "Reduced maintenance session to preserve strength gains during taper or recovery periods. Minimal volume to retain strength without generating additional fatigue before competition.",
@@ -514,10 +514,10 @@
       ],
       "intensity": "endurance",
       "coachingTips": [
-        "L'objectif est le maintien, pas la progression : gardez 70-80% de votre charge habituelle",
+        "L'objectif est le maintien, pas la progression : garde 70-80% de ta charge habituelle",
         "Idéale 3-5 jours avant une compétition pour entretenir le tonus musculaire",
         "Durée courte pour minimiser les courbatures pendant l'affûtage",
-        "Écoutez votre corps : réduisez encore si vous sentez de la fatigue résiduelle"
+        "Écoute ton corps : réduis encore si tu sens de la fatigue résiduelle"
       ],
       "coachingTipsEn": [
         "The goal is maintenance, not progression: keep 70-80% of your usual load",
@@ -527,7 +527,7 @@
       ],
       "commonMistakes": [
         "Augmenter les charges pendant l'affûtage au lieu de les réduire",
-        "Supprimer complètement le renforcement en période de taper, perdant ainsi les adaptations",
+        "Supprimer complètement le renforcement en période d’affûtage, perdant ainsi les adaptations",
         "Ajouter des exercices supplémentaires par habitude"
       ],
       "commonMistakesEn": [

@@ -13,7 +13,7 @@
     "weightHint": "Used to calibrate nutrition and hydration.",
     "timeHint": "Type the digits, they fall into place: 4500 reads 45:00, 33000 reads 3:30:00.",
     "timeInvalid": "That time does not read. Try 4500 for 45:00.",
-    "timeReading": "That is {{time}} · {{pace}}",
+    "timeReading": "That is {{time}}, {{pace}}",
     "startInvalid": "A start time runs from 0:00 to 23:59, for instance 830 for 8:30.",
     "generate": "Generate my race plan",
     "regenerate": "Regenerate plan",
@@ -50,7 +50,7 @@
     "recovery": "After"
   },
   "sections": {
-    "dayBefore": "Day Before (D-1)",
+    "dayBefore": "Day Before",
     "packing": "Kit bag and logistics",
     "morning": "Morning",
     "warmup": "Warm-up",
@@ -228,7 +228,7 @@
       "passage": "Elapsed",
       "clock": "Clock"
     },
-    "passagesTitle": "Splits · {{strategy}}",
+    "passagesTitle": "Splits, {{strategy}}",
     "passagesHint": "Clock time at each split, start at {{time}}."
   },
   "day": {
@@ -244,7 +244,7 @@
     "left_one": "{{count}} min left",
     "left_other": "{{count}} min left",
     "over": "it's over, well done",
-    "kmNow": "km {{km}} · aim for {{pace}}",
+    "kmNow": "km {{km}}, aim for {{pace}}",
     "passage": "km {{km}} split at {{time}}",
     "done": "Mark done",
     "doneDone": "Done",

@@ -258,6 +258,17 @@ describe("sortWorkouts", () => {
   test("niveau : débutant à élite, puis la durée", () => {
     expect(order("level")).toEqual(["LIBT-END", "LIBT-STR", "LIBT-CYC", "LIBT-THR", "LIBT-HIL", "LIBT-TRL"]);
   });
+  // Le second clic sur un en-tête inverse l'ordre (il ne faisait rien).
+  const desc = (sort: Parameters<typeof sortWorkouts>[1]) => sortWorkouts(ALL, sort, "desc").map((w) => w.id);
+  test("durée décroissante, la plus longue d'abord", () => {
+    expect(desc("duration")).toEqual(["LIBT-TRL", "LIBT-THR", "LIBT-HIL", "LIBT-CYC", "LIBT-STR", "LIBT-END"]);
+  });
+  test("intensité décroissante : le pic le plus haut d'abord, le renfo toujours en dernier", () => {
+    expect(desc("intensity")).toEqual(["LIBT-HIL", "LIBT-THR", "LIBT-TRL", "LIBT-END", "LIBT-CYC", "LIBT-STR"]);
+  });
+  test("niveau décroissant : élite à débutant, à égalité la plus courte d'abord", () => {
+    expect(desc("level")).toEqual(["LIBT-TRL", "LIBT-HIL", "LIBT-THR", "LIBT-END", "LIBT-STR", "LIBT-CYC"]);
+  });
   test("ne modifie pas la liste reçue", () => {
     const copy = ALL.slice();
     sortWorkouts(ALL, "level");
@@ -350,6 +361,7 @@ describe("parseLibraryParams et serializeLibraryParams", () => {
       activityType: "running" as const,
       practice: "trail" as const,
       sort: "level" as const,
+      dir: "asc" as const,
       filters: {
         ...defaultFilters,
         category: ["hills" as const],
@@ -368,8 +380,22 @@ describe("parseLibraryParams et serializeLibraryParams", () => {
     const back = parseLibraryParams(params);
     expect(back.filters).toEqual({ ...state.filters, peak: [4, 5] });
     expect(back.sort).toBe("level");
+    expect(back.dir).toBe("asc");
     expect(back.activityType).toBe("running");
     expect(back.practice).toBe("trail");
+  });
+
+  test("l'ordre décroissant s'écrit dir=desc et se relit", () => {
+    const params = serializeLibraryParams({
+      activityType: "all",
+      practice: null,
+      sort: "duration",
+      dir: "desc",
+      filters: defaultFilters,
+    });
+    expect(params.toString()).toBe("dir=desc");
+    expect(parseLibraryParams(params).dir).toBe("desc");
+    expect(parseLibraryParams(new URLSearchParams("dir=up")).dir).toBe("asc");
   });
 
   test("rien d'écrit pour le défaut, le tri par durée compris", () => {
@@ -377,6 +403,7 @@ describe("parseLibraryParams et serializeLibraryParams", () => {
       activityType: "all",
       practice: null,
       sort: "duration",
+      dir: "asc",
       filters: defaultFilters,
     });
     expect(params.toString()).toBe("");

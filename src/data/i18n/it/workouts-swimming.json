@@ -1,6 +1,6 @@
 {
  "SWM-001": {
-  "$src": "f013d33a",
+  "$src": "3c5b0a6c",
   "coachingTips": [
    "Conta le bracciate per vasca, cerca di ridurle progressivamente",
    "Respirazione bilaterale se possibile per equilibrare la nuotata",
@@ -14,7 +14,7 @@
   "cooldownTemplate.0.description": "200m nuotata completa molto facile",
   "description": "Seduta a bassa intensità incentrata sulla tecnica. Alterna esercizi classici (catch-up, pugni chiusi, 6 gambate-3 bracciate) a nuotata completa facile per fissare le sensazioni.",
   "mainSetStructure.0.between.0.description": "20s riposo",
-  "mainSetStructure.0.steps.0.description": "100m esercizi (catch-up / pugni chiusi",
+  "mainSetStructure.0.steps.0.description": "100m esercizi (catch-up / pugni chiusi / 6-3)",
   "mainSetStructure.1.between.0.description": "15s riposo",
   "mainSetStructure.1.steps.0.description": "50m sensazione di scivolamento (poche bracciate, lungo e lento)",
   "mainSetTemplate.0.description": "6×100m esercizi (catch-up / pugni chiusi / 6-3), 20\" riposo",
@@ -26,7 +26,7 @@
   "warmupTemplate.0.description": "400m alternati: 100m completo, 100m esercizio, 100m completo, 100m dorso"
  },
  "SWM-002": {
-  "$src": "97a6ba79",
+  "$src": "6e71c8d9",
   "coachingTips": [
    "Ritmo regolare, stesso parziale ai 100m su tutti e 3 i blocchi",
    "Non partire troppo forte: vince la regolarità",
@@ -48,7 +48,7 @@
   "warmupTemplate.0.description": "300m progressivi in Z1"
  },
  "SWM-003": {
-  "$src": "61c31d2f",
+  "$src": "1c60a4e1",
   "coachingTips": [
    "Tempo obiettivo = CSS (secondi/100m) × 2",
    "Se il parziale peggiora di oltre 3s tra la 1ª e l'8ª ripetuta, la CSS è troppo ambiziosa",
@@ -92,7 +92,7 @@
   "warmupTemplate.0.description": "400m + 4×50m in progressione"
  },
  "SWM-005": {
-  "$src": "97aa6ff8",
+  "$src": "85566975",
   "coachingTips": [
    "Pull-buoy alto tra le cosce, nessun movimento delle gambe",
    "Concentrati sull'ampiezza della bracciata e sulla trazione subacquea",
@@ -158,7 +158,7 @@
   "warmupTemplate.0.description": "400m progressivi"
  },
  "SWM-008": {
-  "$src": "53a87aab",
+  "$src": "4f65d643",
   "coachingTips": [
    "Se uno stile non è padroneggiato, usa un esercizio (gambe dorso, rana subacquea)",
    "Respirazione adatta a ogni stile, niente panico a delfino",
@@ -180,7 +180,7 @@
   "warmupTemplate.0.description": "300m stile libero progressivo + 100m esercizi sui 4 stili"
  },
  "SWM-009": {
-  "$src": "0cdf2a1d",
+  "$src": "dc3383a3",
   "coachingTips": [
    "Recupero COMPLETO, niente sprint a metà",
    "Tuffo o spinta dal muro: sfrutta lo slancio iniziale",
@@ -202,7 +202,7 @@
   "warmupTemplate.0.description": "400m + 4×25m in progressione"
  },
  "SWM-010": {
-  "$src": "5d3416e1",
+  "$src": "14b989a9",
   "coachingTips": [
    "Mantieni lo stesso parziale ai 100m su tutti i blocchi (entro ±2s)",
    "Il 400m è il più duro mentalmente, resta sul ritmo",

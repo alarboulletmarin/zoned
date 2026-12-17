@@ -41,11 +41,11 @@ export function ZoneDistribution({ workout, className }: ZoneDistributionProps) 
             <div className="zn-viz-bar__head">
               <span className="zn-viz-bar__label">
                 {item.zone != null && <span className="zn-viz-bar__code">Z{item.zone}</span>}
-                {item.zone != null && " · "}
+                {item.zone != null && ", "}
                 {item.label}
               </span>
               <span className="zn-viz-bar__value">
-                {Math.round(item.percent)}% · {formatDurationMinutes(item.durationMin)}
+                {Math.round(item.percent)}%, {formatDurationMinutes(item.durationMin)}
               </span>
             </div>
             <div className="zn-viz-bar__track">

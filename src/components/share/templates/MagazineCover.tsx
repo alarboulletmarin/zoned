@@ -123,7 +123,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            {word("zone")} {hero.dominantZone} · {zoneLabel}
+            {word("zone")} {hero.dominantZone}, {zoneLabel}
           </span>
         </div>
 
@@ -157,17 +157,17 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
           <CoverLine
             kicker="01"
             title={word("structure")}
-            detail={`${hero.blockCount} ${word("blocksLower")} · ${formatDurationMinutes(hero.durationMin)}`}
+            detail={`${hero.blockCount} ${word("blocksLower")}, ${formatDurationMinutes(hero.durationMin)}`}
           />
           <CoverLine
             kicker="02"
             title={word("effort")}
-            detail={`RPE ${hero.rpe} / 10 · ${t(`library:difficulty.${workout.difficulty}`)}`}
+            detail={`RPE ${hero.rpe} / 10, ${t(`library:difficulty.${workout.difficulty}`)}`}
           />
           <CoverLine
             kicker="03"
             title={word("method")}
-            detail={`Z${hero.dominantZone} ${zoneLabel} · ${word("protocol")}`}
+            detail={`Z${hero.dominantZone} ${zoneLabel}, ${word("protocol")}`}
           />
         </div>
 
@@ -219,7 +219,7 @@ export function MagazineCover({ workout, transparent }: ShareTemplateProps) {
               {word("free")}
             </div>
             <div style={{ fontSize: 22, fontWeight: 700, color: "#0f172a", marginTop: 4 }}>
-              zoned.run · {workout.id}
+              zoned.run, {workout.id}
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@
     "title": "Données de base",
     "description": "Ton volume d'entraînement actuel et ton niveau.",
     "weeklyKm": "Volume hebdomadaire",
-    "weeklyKmUnit": "km/semaine",
+    "weeklyKmUnit": "km par semaine",
     "weeklyKmPlaceholder": "Ex : 40",
     "weeklyKmError": "Le volume doit être entre 0 et 500 km",
     "longRunKm": "Sortie longue actuelle",
@@ -63,7 +63,7 @@
     "noVmaAction": "Estimer ma VMA",
     "sourceTitle": "D'où viennent ces chiffres",
     "sourceBody": "Zones en pourcentage de VMA, fréquences cibles par la méthode Karvonen, temps prédits par le modèle de Péronnet et Thibault, le même qui donne ta VMA depuis un chrono.",
-    "sourceCitation": "Billat, Med Sci Sports Exerc, 1999 · Karvonen, Ann Med Exp Biol Fenn, 1957 · Péronnet et Thibault, J Appl Physiol, 1989"
+    "sourceCitation": "Billat, Med Sci Sports Exerc, 1999, Karvonen, Ann Med Exp Biol Fenn, 1957, Péronnet et Thibault, J Appl Physiol, 1989"
   },
   "references": {
     "title": "Temps de référence",

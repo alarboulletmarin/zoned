@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useId, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -70,6 +71,7 @@ export function WorkoutRow({
       aria-describedby={favorite ? `${favId} ${factsId}` : factsId}
     >
       <span className="zn-wrow__head">
+        <CategoryIcon category={workout.category} size="sm" />
         <span id={nameId} className="zn-wrow__name">
           {name}
         </span>
@@ -120,7 +122,7 @@ function StrengthLine({ workout }: { workout: StrengthWorkoutTemplate }) {
   const equipment = useEquipmentLabel(workout);
   return (
     <span className="zn-wrow__kind">
-      {t(`categories.${workout.category}`)} · {equipment.label}
+      {t(`categories.${workout.category}`)}, {equipment.label}
     </span>
   );
 }

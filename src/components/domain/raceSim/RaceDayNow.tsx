@@ -149,7 +149,7 @@ export function RaceDayNow({
         {leaving && (
           <div className="zn-rs-now__card" data-leaving aria-hidden="true" onAnimationEnd={() => setLeaving(null)}>
             <p className="zn-kicker">
-              {t("day.now")} · {leaving.window}
+              {t("day.now")}, {leaving.window}
             </p>
             <p className="zn-rs-now__title">{leaving.title}</p>
           </div>
@@ -163,7 +163,7 @@ export function RaceDayNow({
         >
           <p className="zn-kicker">
             {t("day.now")}
-            {windowLabel && ` · ${windowLabel}`}
+            {windowLabel && `, ${windowLabel}`}
           </p>
           <h2 className="zn-rs-now__title">{nowTitle}</h2>
           {nowDetail && <p className="zn-rs-now__detail">{nowDetail}</p>}
@@ -195,7 +195,7 @@ export function RaceDayNow({
 
       <section className="zn-rs-now__next" aria-label={t("day.next")}>
         <p className="zn-kicker">
-          {t("day.next")} · {nextStep ? minutesToHm(nextStep.at) : "-"}
+          {t("day.next")}, {nextStep ? minutesToHm(nextStep.at) : "-"}
         </p>
         <p className="zn-rs-now__nexttitle">{nextStep ? text(nextStep).title : t("day.nothingElse")}</p>
         {nextStep && <p className="zn-mono zn-muted">{t("day.inMin", { count: state.minutesToNext })}</p>}

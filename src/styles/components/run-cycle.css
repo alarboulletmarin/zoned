@@ -1,15 +1,15 @@
-/* RunCycle, the figure that runs in place, six poses of 110ms each.
+/* RunCycle, the figure that runs in place, eight poses of 80ms each.
 
-   660ms per cycle, i.e. 182 steps per minute, an easy pace, at 9 frames per
+   640ms per cycle, i.e. 188 steps per minute, an easy pace, at 12.5 frames per
    second. The hard cut is deliberate: this is frame-by-frame animation, not
-   interpolation. At 24 frames per second it would read as poor 3D; at 9, as a
+   interpolation. At 24 frames per second it would read as poor 3D; at 12, as a
    drawing.
 
    The RESTING state, the one that holds when nothing moves, is pose 1, the
    front-foot strike. It is also the only state under prefers-reduced-motion,
    and that is why the animation has NO fill-mode: motion.css clamps it to 1ms
    and one iteration, every group then reverts to its base declaration, and
-   pose 1 holds. A `forwards` here would leave all six groups on their last
+   pose 1 holds. A `forwards` here would leave all eight groups on their last
    keyframe, opacity 0, and THE FIGURE WOULD VANISH. It is the one thing in
    this file that would fail silently.
 
@@ -35,8 +35,8 @@
 }
 
 .rc {
-  --rc-step: 110ms;
-  --rc-dur: 660ms;
+  --rc-step: 80ms;
+  --rc-dur: 640ms;
   --rc-start: 0ms;
 }
 
@@ -60,10 +60,12 @@
 .rc-f--4 { animation-delay: calc(var(--rc-start) + 3 * var(--rc-step)); }
 .rc-f--5 { animation-delay: calc(var(--rc-start) + 4 * var(--rc-step)); }
 .rc-f--6 { animation-delay: calc(var(--rc-start) + 5 * var(--rc-step)); }
+.rc-f--7 { animation-delay: calc(var(--rc-start) + 6 * var(--rc-step)); }
+.rc-f--8 { animation-delay: calc(var(--rc-start) + 7 * var(--rc-step)); }
 
 @keyframes rc-frame {
-  0%, 16.66% { opacity: 1; }
-  16.67%, 100% { opacity: 0; }
+  0%, 12.5% { opacity: 1; }
+  12.51%, 100% { opacity: 0; }
 }
 
 /* Says outright what motion.css's global clamp achieves through the missing

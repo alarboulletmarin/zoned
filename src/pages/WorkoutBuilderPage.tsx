@@ -525,7 +525,7 @@ function WorkoutEditorView({ initialWorkout }: { initialWorkout: WorkoutTemplate
 
           <div className="zn-row" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
             <span className="zn-mono zn-faint">
-              ~{totalMin} min · {blockCount} {t("calculators:workoutBuilder.blocks")}
+              ~{totalMin} min, {blockCount} {t("calculators:workoutBuilder.blocks")}
             </span>
             {isSaved && <FavoriteButton workoutId={workout.id} />}
           </div>

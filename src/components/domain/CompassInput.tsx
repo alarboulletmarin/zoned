@@ -85,7 +85,7 @@ export function CompassInput({
         aria-valuemin={0}
         aria-valuemax={359}
         aria-valuenow={value}
-        aria-valuetext={`${cardinalLabel} · ${value}°`}
+        aria-valuetext={`${cardinalLabel}, ${value}°`}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={(e) => {
@@ -160,7 +160,7 @@ export function CompassInput({
 
       <div className="zn-compass__value">
         <span className="zn-compass__value-cardinal">{cardinalLabel}</span>
-        <span> · {value}°</span>
+        <span>, {value}°</span>
       </div>
     </div>
   );

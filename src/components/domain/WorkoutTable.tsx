@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "@/components/icons";
@@ -8,7 +9,7 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useSharedTransition } from "@/lib/sharedTransition";
-import { measureWorkout, type LibrarySort } from "@/lib/libraryFilters";
+import { measureWorkout, type LibrarySort, type SortDir } from "@/lib/libraryFilters";
 
 /**
  * La bibliothèque sur bureau : un vrai tableau, parce que c'en est un. Six
@@ -26,23 +27,30 @@ export function WorkoutTable({
   workouts,
   favorites,
   sort,
+  dir,
   onSort,
   caption,
 }: {
   workouts: AnyWorkoutTemplate[];
   favorites: ReadonlySet<string>;
   sort: LibrarySort;
+  dir: SortDir;
+  /** Sur la colonne déjà triée, la page inverse le sens. */
   onSort: (sort: LibrarySort) => void;
   caption: string;
 }) {
   const { t } = useTranslation("library");
 
   const sortable = (key: LibrarySort, label: string) => (
-    <th scope="col" aria-sort={sort === key ? "ascending" : undefined}>
+    <th
+      scope="col"
+      aria-sort={sort === key ? (dir === "desc" ? "descending" : "ascending") : undefined}
+    >
       <button
         type="button"
         className="zn-wtable__sort"
         data-active={sort === key || undefined}
+        data-dir={sort === key ? dir : undefined}
         onClick={() => onSort(key)}
       >
         {label}
@@ -96,6 +104,7 @@ function WorkoutTableRow({
     <tr className="zn-wtable__row">
       <th scope="row" className="zn-wtable__name">
         <Link to={to} className="zn-wtable__link" onClick={shareOrigin}>
+          <CategoryIcon category={workout.category} size="sm" />
           <span className="zn-wtable__title">{pick(workout, "name")}</span>
         </Link>
         {favorite && <FavoriteMark />}

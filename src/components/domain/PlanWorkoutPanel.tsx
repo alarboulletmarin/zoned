@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { X, Search, Loader2, ChevronLeft } from "@/components/icons";
@@ -258,6 +259,7 @@ export function PlanWorkoutPanel({
     >
       <span className="zn-planpanel__item-main">
         <span className="zn-planpanel__item-head">
+          {options.workout && <CategoryIcon category={options.workout.category} size="sm" />}
           <span className="zn-planpanel__item-name">{name}</span>
           {options.duration && <span className="zn-planpanel__item-dur">{options.duration}</span>}
         </span>
@@ -304,7 +306,7 @@ export function PlanWorkoutPanel({
         <div className="zn-planpanel__tiles">
           {families.map((family) => (
             <button key={family} type="button" className="zn-planpanel__tile" onClick={() => openView(family)}>
-              <span className="zn-planpanel__tile-name">{t(`workoutPanel.families.${family}.name`)}</span>
+              <span className="zn-planpanel__tile-name zn-category-label"><CategoryIcon category={PICKER_FAMILIES.find((f) => f.id === family)?.categories[0] ?? "runner_full_body"} size="sm" />{t(`workoutPanel.families.${family}.name`)}</span>
               <span className="zn-planpanel__tile-hint">{t(`workoutPanel.families.${family}.hint`)}</span>
             </button>
           ))}

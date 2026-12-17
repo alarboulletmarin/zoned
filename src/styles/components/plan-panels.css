@@ -282,7 +282,8 @@ textarea.zn-pfield {
 
 .zn-pbars__value {
   flex: none;
-  min-inline-size: 10ch;
+  /* One width per group, set by the group: every track ends on the same edge. */
+  inline-size: var(--zn-value-w, 12ch);
   text-align: end;
 
   font-family: var(--font-mono);
@@ -414,6 +415,16 @@ textarea.zn-pfield {
     hyphens: auto;
     overflow-wrap: anywhere;
   }
+
+  /* Two tiles side by side on a phone: the card's padding left a label
+     seven monospace letters, SEMAINES then broke in the middle. */
+  .zn-pstats__grid .zn-stat[data-tone="card"] {
+    padding: var(--sp-8);
+  }
+
+  .zn-pstats__grid .zn-stat__label {
+    letter-spacing: 0.04em;
+  }
 }
 
 .zn-pstats__week {
@@ -453,20 +464,6 @@ textarea.zn-pfield {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-}
-
-/* The session-type mix, one band per type, widths summing to the plan. */
-.zn-pstats__mix {
-  display: flex;
-  block-size: var(--sp-7);
-  border: var(--border-rule);
-  border-radius: var(--r-pill);
-  overflow: hidden;
-}
-
-.zn-pstats__mix-part {
-  inline-size: var(--zn-part-w, 0%);
-  background: var(--zn-part-fill, var(--ink-2));
 }
 
 .zn-pstats__progress {

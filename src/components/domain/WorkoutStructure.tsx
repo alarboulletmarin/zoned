@@ -294,7 +294,7 @@ function formatPersonalizedZone(span: ZoneSpan, userZones: ZoneRange[]): string 
     parts.push(`${formatPace(high.paceMinPerKm)}-${formatPace(low.paceMaxPerKm)}/km`);
   }
 
-  return parts.length > 0 ? parts.join(" · ") : null;
+  return parts.length > 0 ? parts.join(", ") : null;
 }
 
 function hasNestedRepeat(steps: WorkoutStep[]): boolean {
@@ -549,7 +549,7 @@ function StepRow({
         )}
       </div>
       {metaParts.length > 0 && (
-        <span className="zn-step__meta">{metaParts.join(" · ")}</span>
+        <span className="zn-step__meta zn-facts">{metaParts.map((part) => <span key={part}>{part}</span>)}</span>
       )}
     </div>
   );

@@ -161,7 +161,7 @@ export function EnamelPin({ workout, transparent }: ShareTemplateProps) {
             color: GOLD_LIGHT,
           }}
         >
-          {formatDurationMinutes(hero.durationMin)} · {workout.id}
+          {formatDurationMinutes(hero.durationMin)}, {workout.id}
         </div>
       </div>
     </div>

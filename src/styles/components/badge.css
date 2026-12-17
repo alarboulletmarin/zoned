@@ -99,7 +99,7 @@
    words and its placement, as everywhere else in this system. */
 .zn-badge[data-variant="destructive"],
 .zn-badge--destructive {
-  background: var(--state-danger);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 
@@ -131,7 +131,7 @@ a.zn-badge[data-variant="destructive"]:hover,
 button.zn-badge[data-variant="destructive"]:hover,
 a.zn-badge--destructive:hover,
 button.zn-badge--destructive:hover {
-  background: var(--accent-press);
+  background: var(--accent-solid-press);
   color: var(--accent-fg);
 }
 

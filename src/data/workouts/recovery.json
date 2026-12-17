@@ -43,9 +43,9 @@
       ],
       "cooldownTemplate": [],
       "coachingTips": [
-        "Courez suffisamment lentement pour pouvoir tenir une conversation complète",
-        "Si vous ne pouvez pas respirer par le nez, ralentissez",
-        "Privilégiez un terrain plat et souple"
+        "Cours suffisamment lentement pour pouvoir tenir une conversation complète",
+        "Si tu ne peux pas respirer par le nez, ralentis",
+        "Privilégie un terrain plat et souple"
       ],
       "coachingTipsEn": [
         "Run slowly enough to hold a full conversation",
@@ -157,9 +157,9 @@
         }
       ],
       "coachingTips": [
-        "Ne culpabilisez pas de marcher, c'est le but",
+        "Ne culpabilise pas de marcher, c'est le but",
         "Idéal le surlendemain d'une compétition",
-        "Écoutez votre corps"
+        "Écoute ton corps"
       ],
       "coachingTipsEn": [
         "Don't feel guilty about walking, that's the point",
@@ -258,7 +258,7 @@
       "coachingTips": [
         "À faire 24-48h après la course, pas le jour même",
         "Allure encore plus lente que d'habitude",
-        "Hydratez-vous bien avant et après"
+        "Hydrate-toi bien avant et après"
       ],
       "coachingTipsEn": [
         "Do this 24-48h after the race, not on race day",
@@ -336,9 +336,9 @@
       ],
       "cooldownTemplate": [],
       "coachingTips": [
-        "Choisissez un parcours agréable plutôt qu'efficace",
-        "Profitez du paysage, déconnectez",
-        "Marchez dans les montées si nécessaire"
+        "Choisis un parcours agréable plutôt qu'efficace",
+        "Profite du paysage, déconnecte",
+        "Marche dans les montées si nécessaire"
       ],
       "coachingTipsEn": [
         "Choose a pleasant route rather than an efficient one",
@@ -449,8 +449,8 @@
       ],
       "coachingTips": [
         "Les étirements post-course sont importants ici",
-        "Utilisez un rouleau de massage si disponible",
-        "Hydratez-vous abondamment"
+        "Utilise un rouleau de massage si disponible",
+        "Hydrate-toi abondamment"
       ],
       "coachingTipsEn": [
         "Post-run stretching is important here",
@@ -530,9 +530,9 @@
       ],
       "cooldownTemplate": [],
       "coachingTips": [
-        "Courez à jeun ou après une collation légère",
+        "Cours à jeun ou après une collation légère",
         "Objectif : activation, pas entraînement",
-        "Laissez au moins 6h avant la séance suivante"
+        "Laisse au moins 6h avant la séance suivante"
       ],
       "coachingTipsEn": [
         "Run fasted or after a light snack",
@@ -649,7 +649,7 @@
       ],
       "coachingTips": [
         "Les accélérations activent les fibres rapides sans fatiguer",
-        "Terminez en vous sentant frais et réactif",
+        "Termine en te sentant frais et réactif",
         "Idéal J-2 ou J-1 selon la distance de course"
       ],
       "coachingTipsEn": [
@@ -689,7 +689,7 @@
     },
     {
       "id": "REC-008",
-      "name": "Shakeout run",
+      "name": "Footing de déblocage",
       "nameEn": "Race Morning Shakeout",
       "description": "Footing très court le matin de la course pour réveiller le corps. Uniquement pour les coureurs expérimentés.",
       "descriptionEn": "Very short jog on race morning to wake up the body. Only for experienced runners.",
@@ -744,7 +744,7 @@
       "cooldownTemplate": [],
       "coachingTips": [
         "À faire 3-4h avant le départ de la course",
-        "Uniquement si vous avez l'habitude de ce rituel",
+        "Uniquement si tu as l'habitude de ce rituel",
         "Maximum 15 minutes, pas plus"
       ],
       "coachingTipsEn": [
@@ -753,7 +753,7 @@
         "Maximum 15 minutes, no more"
       ],
       "commonMistakes": [
-        "Faire ce shakeout sans l'avoir testé avant",
+        "Faire ce footing de déblocage sans l'avoir testé avant",
         "Le faire trop près du départ de la course"
       ],
       "commonMistakesEn": [
@@ -841,7 +841,7 @@
       "coachingTips": [
         "Inspirée de l'approche kenyane : volume élevé, intensité très basse",
         "FC ne doit jamais dépasser 70% FCmax",
-        "Privilégiez un terrain souple (herbe, terre)",
+        "Privilégie un terrain souple (herbe, terre)",
         "Favorise les adaptations mitochondriales sans fatigue"
       ],
       "coachingTipsEn": [
@@ -955,8 +955,8 @@
       ],
       "coachingTips": [
         "Le yoga après la course améliore la flexibilité et la récupération",
-        "Focalisez sur les postures qui ciblent hanches, ischio-jambiers, mollets",
-        "Respirez profondément pendant les étirements",
+        "Focalise sur les postures qui ciblent hanches, ischio-jambiers, mollets",
+        "Respire profondément pendant les étirements",
         "Approche recommandée par des coaches comme Jay Johnson"
       ],
       "coachingTipsEn": [
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "REC-011",
-      "name": "Shakeout run",
+      "name": "Footing de déblocage",
       "nameEn": "Shakeout Run",
       "description": "Footing très facile de 20 minutes en Z1 la veille de course. Routine pré-course pour garder les jambes légères.",
       "descriptionEn": "Very easy 20-minute Z1 jog the day before a race. Pre-race routine to keep legs feeling light.",
@@ -1076,8 +1076,8 @@
       "coachingTips": [
         "Aucun effort, juste bouger les jambes",
         "Idéal la veille ou l'avant-veille de course",
-        "Terminez en vous sentant frais et détendu",
-        "Testez vos chaussures et tenue de course"
+        "Termine en te sentant frais et détendu",
+        "Teste tes chaussures et tenue de course"
       ],
       "coachingTipsEn": [
         "No effort, just move the legs",
@@ -1227,9 +1227,9 @@
       ],
       "coachingTips": [
         "Les accélérations réveillent les fibres rapides sans fatiguer",
-        "Terminez en vous sentant réactif et prêt",
+        "Termine en te sentant réactif et prêt",
         "Idéal J-1 ou J-2 selon la distance de course",
-        "Ne forcez pas : ce sont des ouvertures, pas des sprints"
+        "Ne force pas : ce sont des ouvertures, pas des sprints"
       ],
       "coachingTipsEn": [
         "The strides wake up fast-twitch fibers without causing fatigue",
@@ -1363,8 +1363,8 @@
         }
       ],
       "coachingTips": [
-        "Commencez par 10-15 minutes si vous n'avez jamais couru pieds nus, augmentez progressivement",
-        "Choisissez une pelouse entretenue et vérifiez qu'il n'y a pas d'objets coupants",
+        "Commence par 10-15 minutes si tu n'as jamais couru pieds nus, augmente progressivement",
+        "Choisis une pelouse entretenue et vérifie qu'il n'y a pas d'objets coupants",
         "Le grounding (contact pied-terre) favorise la circulation et réduit l'inflammation"
       ],
       "coachingTipsEn": [
@@ -1487,7 +1487,7 @@
         }
       ],
       "coachingTips": [
-        "Utilisez une ceinture de flottaison pour maintenir une posture verticale correcte",
+        "Utilise une ceinture de flottaison pour maintenir une posture verticale correcte",
         "La cadence optimale est d'environ 70-80 pas par minute, plus lente qu'en course terrestre",
         "La FC en eau est généralement 10-15 bpm plus basse qu'en course à pied à même effort"
       ],
@@ -1695,7 +1695,7 @@
       ],
       "coachingTips": [
         "Le footing doit rester très lent : l'objectif principal est la mobilité, pas le cardio",
-        "Concentrez-vous sur les zones de tension spécifiques à votre morphologie",
+        "Concentre-toi sur les zones de tension spécifiques à ta morphologie",
         "Séance idéale le lendemain d'une séance intense ou d'une compétition"
       ],
       "coachingTipsEn": [
@@ -1762,7 +1762,7 @@
       "warmupTemplate": [],
       "mainSetTemplate": [
         {
-          "description": "45-60min footing très lent en nature (forêt, parc, sentier). Z1 stricte. Aucun objectif d'allure. Marchez dans les côtes si nécessaire.",
+          "description": "45-60min footing très lent en nature (forêt, parc, sentier). Z1 stricte. Aucun objectif d'allure. Marche dans les côtes si nécessaire.",
           "descriptionEn": "45-60min very slow jog in nature (forest, park, trail). Strict Z1. No pace objective. Walk uphills if needed.",
           "durationMin": 50,
           "zone": "Z1",
@@ -1772,7 +1772,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "45-60min footing très lent en nature (forêt, parc, sentier). Z1 stricte. Aucun objectif d'allure. Marchez dans les côtes si nécessaire.",
+          "description": "45-60min footing très lent en nature (forêt, parc, sentier). Z1 stricte. Aucun objectif d'allure. Marche dans les côtes si nécessaire.",
           "descriptionEn": "45-60min very slow jog in nature (forest, park, trail). Strict Z1. No pace objective. Walk uphills if needed.",
           "durationSec": 3000,
           "zone": "Z1",
@@ -1801,9 +1801,9 @@
         }
       ],
       "coachingTips": [
-        "Laissez votre montre à la maison ou cachez l'écran : courez sans aucune donnée",
-        "Si vous pouvez respirer par le nez tout du long, vous êtes à la bonne allure",
-        "Privilégiez les sentiers en terre, l'herbe ou le sous-bois pour réduire l'impact"
+        "Laisse ta montre à la maison ou cache l'écran : cours sans aucune donnée",
+        "Si tu peux respirer par le nez tout du long, tu es à la bonne allure",
+        "Privilégie les sentiers en terre, l'herbe ou le sous-bois pour réduire l'impact"
       ],
       "coachingTipsEn": [
         "Leave your watch at home or hide the screen: run with no data",

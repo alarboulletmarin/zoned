@@ -1,6 +1,6 @@
 {
   "ASS-001": {
-    "$src": "d3254ab4",
+    "$src": "16ec8aab",
     "coachingTips": [
       "Schnell anlaufen, aber nicht sprinten",
       "6 Minuten lang eine gleichmäßige Belastung halten",
@@ -52,7 +52,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "ASS-003": {
-    "$src": "038ae257",
+    "$src": "9b1e8d7e",
     "coachingTips": [
       "Das Tempo einteilen: Der erste km sollte nicht der schnellste sein",
       "Ein gleichmäßiges Tempo anstreben",
@@ -100,7 +100,7 @@
     "warmupTemplate.1.description": "Mobilitätsübungen und kurze Beschleunigungen"
   },
   "ASS-005": {
-    "$src": "0af02183",
+    "$src": "da2a3ef6",
     "coachingTips": [
       "Kräfte einteilen: mit einem Tempo starten, das sich 12 Minuten halten lässt, nicht mit einem Sprint",
       "Das ideale Tempo liegt zwischen dem 3000-m- und dem 5000-m-Tempo",
@@ -123,7 +123,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 3x progressive Steigerungsläufe"
   },
   "ASS-006": {
-    "$src": "1ede0b40",
+    "$src": "2b574d7a",
     "coachingTips": [
       "Für diesen Test ist ein genauer Herzfrequenzmesser unerlässlich",
       "Der Abknickpunkt ist erreicht, wenn die Herzfrequenz nicht mehr linear mit der Geschwindigkeit steigt",
@@ -146,7 +146,7 @@
     "warmupTemplate.1.description": "Mobilisation und 2x lockere Steigerungen"
   },
   "ASS-007": {
-    "$src": "a4dccf46",
+    "$src": "095be785",
     "coachingTips": [
       "Schrittweise steigern: mit 4x800m beginnen und pro Woche eine Wiederholung hinzufügen",
       "Die Erholung muss genau so lange dauern wie die 800m-Belastung",
@@ -171,7 +171,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 4x Steigerungsläufe"
   },
   "ASS-008": {
-    "$src": "275a9f1f",
+    "$src": "ccb0d6ad",
     "coachingTips": [
       "Die MAF-HF muss konstant bleiben: steigt sie, sofort langsamer laufen",
       "Der erste Kilometer ist meist der schnellste und der letzte der langsamste, das ist normal",
@@ -192,7 +192,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen: erst gehen, dann über 12-15 min sehr allmählich beschleunigen, bis die MAF-HF erreicht ist"
   },
   "ASS-009": {
-    "$src": "03c27606",
+    "$src": "93e94cec",
     "coachingTips": [
       "Von Anfang an schnell anlaufen. Ziel ist es, die anaerobe Reserve (D') innerhalb der ersten 150 Sekunden aufzubrauchen",
       "Kritische Geschwindigkeit (CS) = Durchschnittstempo der letzten 30 Sekunden",
@@ -216,7 +216,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
   },
   "ASS-010": {
-    "$src": "40d7f5d5",
+    "$src": "c1b8fb23",
     "coachingTips": [
       "LT1 (aerobe Schwelle) ≈ Stufe, ab der die Herzfrequenz vom linearen Verlauf abweicht (~2 mmol/L)",
       "LT2 (anaerobe Schwelle) ≈ Stufe, ab der die Belastung nur noch sehr schwer aufrechtzuerhalten ist (~4 mmol/L)",

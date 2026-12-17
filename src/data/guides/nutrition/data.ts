@@ -83,7 +83,7 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "tip",
-        text: "Hydratation de base : visez 30-35ml/kg/jour hors entraînement. Vérifiez la couleur de vos urines : jaune pâle = bien hydraté.",
+        text: "Hydratation de base : vise 30-35ml/kg/jour hors entraînement. Vérifie la couleur de tes urines : jaune pâle = bien hydraté.",
         textEn: "Baseline hydration: aim for 30-35ml/kg/day outside training. Check urine color: pale yellow = well hydrated.",
       },
       {
@@ -93,7 +93,7 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "Évitez le déficit énergétique relatif (RED-S). Un apport calorique insuffisant dégrade la performance, la santé osseuse, l'immunité et les hormones. Si vous perdez du poids involontairement, consultez un diététicien du sport.",
+        text: "Évite le déficit énergétique relatif (RED-S). Un apport calorique insuffisant dégrade la performance, la santé osseuse, l'immunité et les hormones. Si tu perds du poids involontairement, consulte un diététicien du sport.",
         textEn: "Avoid Relative Energy Deficiency in Sport (RED-S). Insufficient caloric intake impairs performance, bone health, immunity, and hormones. If you are losing weight unintentionally, consult a sports dietitian.",
       },
     ],
@@ -117,8 +117,8 @@ export const nutritionSections: NutritionSection[] = [
         type: "table",
         rows: [
           {
-            label: "J-3 à J-1",
-            labelEn: "D-3 to D-1",
+            label: "De trois jours avant la course à la veille",
+            labelEn: "From three days before the race to the day before",
             value: "8-12g glucides/kg/jour",
             valueEn: "8-12g carbs/kg/day",
           },
@@ -129,8 +129,8 @@ export const nutritionSections: NutritionSection[] = [
             valueEn: "Réduce to 30-50% of normal volume",
           },
           {
-            label: "J-1 soir",
-            labelEn: "D-1 evening",
+            label: "La veille au soir",
+            labelEn: "The evening before",
             value: "Repas riche en féculents, faible en fibres et graisses",
             valueEn: "Starch-rich meal, low fiber and fat",
           },
@@ -165,12 +165,12 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "tip",
-        text: "Exemple pour un coureur de 70kg : J-3 à J-1, viser 560-840g de glucides/jour. Cela représente environ 700g de pâtes cuites + 4 bananes + pain + boissons glucidiques par jour.",
-        textEn: "Example for a 70kg runner: D-3 to D-1, aim for 560-840g carbs/day. That's roughly 700g cooked pasta + 4 bananas + bread + carb drinks per day.",
+        text: "Exemple pour un coureur de 70kg : De trois jours avant la course à la veille, viser 560-840g de glucides/jour. Cela représente environ 700g de pâtes cuites + 4 bananes + pain + boissons glucidiques par jour.",
+        textEn: "Example for a 70kg runner: From three days before the race to the day before, aim for 560-840g carbs/day. That's roughly 700g cooked pasta + 4 bananas + bread + carb drinks per day.",
       },
       {
         type: "warning",
-        text: "La surcharge glucidique n'est utile que pour des efforts de plus de 90 minutes (semi-marathon, marathon, trail). Pour un 10km ou moins, votre alimentation normale avec un repas pré-course classique suffit.",
+        text: "La surcharge glucidique n'est utile que pour des efforts de plus de 90 minutes (semi-marathon, marathon, trail). Pour un 10km ou moins, ton alimentation normale avec un repas pré-course classique suffit.",
         textEn: "Carbohydrate loading is only useful for efforts over 90 minutes (half-marathon, marathon, trail). For a 10K or shorter, your normal diet with a standard pre-race meal is sufficient.",
       },
       {
@@ -253,17 +253,17 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "À éviter le matin de la course : produits laitiers lourds (fromage, lait entier), aliments épicés, excès de caféine (> 3mg/kg), aliments riches en fibres (muesli complet, fruits secs en quantité), aliments que vous n'avez jamais testés.",
+        text: "À éviter le matin de la course : produits laitiers lourds (fromage, lait entier), aliments épicés, excès de caféine (> 3mg/kg), aliments riches en fibres (muesli complet, fruits secs en quantité), aliments que tu n'as jamais testés.",
         textEn: "Avoid on race morning: heavy dairy (cheese, whole milk), spicy foods, excess caffeine (> 3mg/kg), high-fiber foods (whole muesli, large amounts of dried fruit), any food you have never tested.",
       },
       {
         type: "tip",
-        text: "La caféine (3-6mg/kg, 60-90 min avant) est l'un des rares suppléments avec des preuves solides d'amélioration de la performance en endurance. Mais testez-la à l'entraînement d'abord.",
+        text: "La caféine (3-6mg/kg, 60-90 min avant) est l'un des rares suppléments avec des preuves solides d'amélioration de la performance en endurance. Mais teste-la à l'entraînement d'abord.",
         textEn: "Caffeine (3-6mg/kg, 60-90 min before) is one of the few supplements with strong evidence for endurance performance improvement. But test it in training first.",
       },
       {
         type: "paragraph",
-        text: "Si vous courez tôt le matin et ne pouvez pas manger 3-4h avant, optez pour un petit déjeuner liquide (smoothie, boisson glucidique) 1-2h avant, avec 0.5-1g glucides/kg.",
+        text: "Si tu cours tôt le matin et ne peux pas manger 3-4h avant, opte pour un petit déjeuner liquide (smoothie, boisson glucidique) 1-2h avant, avec 0.5-1g glucides/kg.",
         textEn: "If you run early morning and cannot eat 3-4h before, opt for a liquid breakfast (smoothie, carb drink) 1-2h before, with 0.5-1g carbs/kg.",
       },
     ],
@@ -328,7 +328,7 @@ export const nutritionSections: NutritionSection[] = [
             textEn: "Bars and solid food: useful for ultra and trail. Chew slowly, favor tested foods.",
           },
           {
-            text: "Commencer le ravitaillement tôt (20-25 min) : n'attendez pas la faim ou la baisse d'énergie.",
+            text: "Commencer le ravitaillement tôt (20-25 min) : n'attends pas la faim ou la baisse d'énergie.",
             textEn: "Start fueling early (20-25 min): do not wait for hunger or energy dip.",
           },
         ],
@@ -340,12 +340,12 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "Les troubles gastro-intestinaux sont la première cause d'abandon en marathon et ultra. Les facteurs de risque : AINS (ibuprofène), fibres, fructose en excès, déshydratation, et aliments non testés. Évitez les AINS pendant l'effort.",
+        text: "Les troubles gastro-intestinaux sont la première cause d'abandon en marathon et ultra. Les facteurs de risque : AINS (ibuprofène), fibres, fructose en excès, déshydratation, et aliments non testés. Évite les AINS pendant l'effort.",
         textEn: "Gastrointestinal issues are the leading cause of DNF in marathons and ultras. Risk factors: NSAIDs (ibuprofen), fiber, excess fructose, dehydration, and untested foods. Avoid NSAIDs during exercise.",
       },
       {
         type: "paragraph",
-        text: "Pour les trails et ultras (> 4h), intégrez des aliments salés (bretzels, bouillon, chips) pour maintenir l'appétit et l'apport en sodium. Alternez sucré et salé pour éviter la saturation gustative.",
+        text: "Pour les trails et ultras (> 4h), intègre des aliments salés (bretzels, bouillon, chips) pour maintenir l'appétit et l'apport en sodium. Alterne sucré et salé pour éviter la saturation gustative.",
         textEn: "For trails and ultras (> 4h), include salty foods (pretzels, broth, chips) to maintain appetite and sodium intake. Alternate sweet and salty to avoid palate fatigue.",
       },
     ],
@@ -398,15 +398,15 @@ export const nutritionSections: NutritionSection[] = [
         type: "list",
         items: [
           {
-            text: "Estimez votre taux de sudation : pesez-vous avant et après 1h de course. Chaque kg perdu = 1L de sueur.",
+            text: "Estime ton taux de sudation : pèse-toi avant et après 1h de course. Chaque kg perdu = 1L de sueur.",
             textEn: "Estimate your sweat rate: weigh yourself before and after 1h of running. Each kg lost = 1L of sweat.",
           },
           {
-            text: "Buvez selon la soif ET le plan : la soif est un bon guide mais peut être retardée par le froid ou l'intensité.",
+            text: "Bois selon la soif ET le plan : la soif est un bon guide mais peut être retardée par le froid ou l'intensité.",
             textEn: "Drink to thirst AND to plan: thirst is a good guide but can be delayed by cold or intensity.",
           },
           {
-            text: "En conditions chaudes (> 25°C), augmentez de 25-50% votre apport hydrique et commencez à boire plus tôt.",
+            text: "En conditions chaudes (> 25°C), augmente de 25-50% ton apport hydrique et commence à boire plus tôt.",
             textEn: "In hot conditions (> 25°C/77°F), increase fluid intake by 25-50% and start drinking earlier.",
           },
           {
@@ -417,7 +417,7 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "L'hyponatrémie (sodium sanguin trop bas par surhydratation) est plus dangereuse que la déshydratation modérée. Symptômes : nausées, confusion, maux de tête, prise de poids pendant l'effort. Ne buvez JAMAIS plus que votre taux de sudation.",
+        text: "L'hyponatrémie (sodium sanguin trop bas par surhydratation) est plus dangereuse que la déshydratation modérée. Symptômes : nausées, confusion, maux de tête, prise de poids pendant l'effort. Ne bois JAMAIS plus que ton taux de sudation.",
         textEn: "Hyponatremia (low blood sodium from overhydration) is more dangerous than moderate dehydration. Symptoms: nausea, confusion, headache, weight gain during exercise. NEVER drink more than your sweat rate.",
       },
       {
@@ -427,7 +427,7 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "paragraph",
-        text: "Réhydratation post-effort : buvez 1.5 fois le volume de poids perdu dans les 2-4 heures suivant l'effort. Incluez du sodium (bouillon, eau salée, boisson de récupération) pour favoriser la rétention hydrique.",
+        text: "Réhydratation post-effort : bois 1.5 fois le volume de poids perdu dans les 2-4 heures suivant l'effort. Inclus du sodium (bouillon, eau salée, boisson de récupération) pour favoriser la rétention hydrique.",
         textEn: "Post-exercise rehydration: drink 1.5 times the volume of weight lost within 2-4 hours after exercise. Include sodium (broth, salted water, recovery drink) to promote fluid retention.",
       },
     ],
@@ -510,12 +510,12 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "Évitez l'alcool dans les 4-6h post-course : il inhibe la synthèse protéique musculaire, aggrave la déshydratation et perturbe le sommeil réparateur. Si vous célébrez, mangez d'abord et hydratez-vous bien.",
+        text: "Évite l'alcool dans les 4-6h post-course : il inhibe la synthèse protéique musculaire, aggrave la déshydratation et perturbe le sommeil réparateur. Si tu célèbres, mange d'abord et hydrate-toi bien.",
         textEn: "Avoid alcohol within 4-6h post-race: it inhibits muscle protein synthesis, worsens dehydration, and disrupts restorative sleep. If celebrating, eat first and hydrate well.",
       },
       {
         type: "paragraph",
-        text: "Pour les efforts très longs (marathon, ultra), la récupération digestive prend 24-48h. Les premiers repas post-course doivent être faciles à digérer : soupes, purées, riz, bananes. Réintroduisez progressivement les fibres et les graisses.",
+        text: "Pour les efforts très longs (marathon, ultra), la récupération digestive prend 24-48h. Les premiers repas post-course doivent être faciles à digérer : soupes, purées, riz, bananes. Réintroduis progressivement les fibres et les graisses.",
         textEn: "For very long efforts (marathon, ultra), digestive recovery takes 24-48h. First post-race meals should be easy to digest: soups, purees, rice, bananas. Gradually reintroduce fiber and fats.",
       },
     ],
@@ -532,7 +532,7 @@ export const nutritionSections: NutritionSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "Les semaines de récupération (deload) nécessitent un ajustement nutritionnel. L'objectif est de soutenir la réparation tissulaire tout en adaptant l'apport énergétique au volume réduit. Trop restreindre compromet l'adaptation ; trop manger sans le volume n'est pas nécessaire.",
+        text: "Les semaines allégées nécessitent un ajustement nutritionnel. L'objectif est de soutenir la réparation tissulaire tout en adaptant l'apport énergétique au volume réduit. Trop restreindre compromet l'adaptation ; trop manger sans le volume n'est pas nécessaire.",
         textEn: "Recovery weeks (deload) require nutritional adjustment. The goal is to support tissue repair while matching energy intake to reduced volume. Too much restriction compromises adaptation; overeating without the volume is unnecessary.",
       },
       {
@@ -587,7 +587,7 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "tip",
-        text: "Profitez de la semaine de récupération pour varier votre alimentation et réintroduire des aliments riches en fibres et micronutriments que vous avez peut-être négligés pendant les semaines intenses : légumes colorés, fruits entiers, noix, graines.",
+        text: "Profite de la semaine de récupération pour varier ton alimentation et réintroduire des aliments riches en fibres et micronutriments que tu as peut-être négligés pendant les semaines intenses : légumes colorés, fruits entiers, noix, graines.",
         textEn: "Use recovery week to diversify your diet and reintroduce fiber-rich and micronutrient-dense foods you may have neglected during hard weeks: colorful vegetables, whole fruits, nuts, seeds.",
       },
       {
@@ -597,12 +597,12 @@ export const nutritionSections: NutritionSection[] = [
       },
       {
         type: "warning",
-        text: "Ne coupez pas drastiquement les calories en semaine de récupération. Le corps répare les tissus, reconstruit le glycogène et adapte les systèmes cardiovasculaire et musculaire. Un déficit trop important compromet ces adaptations.",
+        text: "Ne coupe pas drastiquement les calories en semaine de récupération. Le corps répare les tissus, reconstruit le glycogène et adapte les systèmes cardiovasculaire et musculaire. Un déficit trop important compromet ces adaptations.",
         textEn: "Do not drastically cut calories during recovery week. The body is repairing tissues, rebuilding glycogen, and adapting cardiovascular and muscular systems. Too large a déficit compromises these adaptations.",
       },
       {
         type: "paragraph",
-        text: "Si vous ressentez des fringales inhabituelles pendant la récupération, écoutez votre corps : c'est souvent le signe que la réparation est active et que vos besoins énergétiques sont plus élevés que prévu.",
+        text: "Si tu ressens des fringales inhabituelles pendant la récupération, écoute ton corps : c'est souvent le signe que la réparation est active et que tes besoins énergétiques sont plus élevés que prévu.",
         textEn: "If you expérience unusual cravings during recovery, listen to your body: it is often a sign that repair is active and your energy needs are higher than expected.",
       },
     ],

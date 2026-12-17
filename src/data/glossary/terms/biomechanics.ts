@@ -7,7 +7,7 @@ import type { GlossaryTerm } from "../types";
 export const biomechanicsTerms: GlossaryTerm[] = [
   {
     id: "attaque-talon",
-    term: "Attaque Talon",
+    term: "Attaque talon",
     termEn: "Heel Strike",
     category: "biomechanics",
     shortDefinition:
@@ -27,7 +27,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "medio-pied",
-    term: "Attaque M\u00e9dio-Pied",
+    term: "Attaque médio-pied",
     termEn: "Midfoot Strike",
     category: "biomechanics",
     shortDefinition:
@@ -47,7 +47,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "avant-pied",
-    term: "Attaque Avant-Pied",
+    term: "Attaque avant-pied",
     termEn: "Forefoot Strike",
     category: "biomechanics",
     shortDefinition:
@@ -107,7 +107,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "oscillation-verticale",
-    term: "Oscillation Verticale",
+    term: "Oscillation verticale",
     termEn: "Vertical Oscillation",
     category: "biomechanics",
     shortDefinition:
@@ -127,7 +127,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "temps-contact-sol",
-    term: "Temps de Contact au Sol",
+    term: "Temps de contact au sol",
     termEn: "Ground Contact Time",
     category: "biomechanics",
     shortDefinition:
@@ -147,7 +147,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "drop-chaussure",
-    term: "Drop de Chaussure",
+    term: "Drop de chaussure",
     termEn: "Shoe Drop",
     category: "biomechanics",
     shortDefinition:
@@ -167,7 +167,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "longueur-foulee",
-    term: "Longueur de Foul\u00e9e",
+    term: "Longueur de foulée",
     termEn: "Stride Length",
     category: "biomechanics",
     shortDefinition:
@@ -187,7 +187,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "cycle-foulee",
-    term: "Cycle de Foul\u00e9e",
+    term: "Cycle de foulée",
     termEn: "Running Gait Cycle",
     category: "biomechanics",
     shortDefinition:
@@ -207,7 +207,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "phase-appui",
-    term: "Phase d'Appui",
+    term: "Phase d'appui",
     termEn: "Stance Phase",
     category: "biomechanics",
     shortDefinition:
@@ -227,7 +227,7 @@ export const biomechanicsTerms: GlossaryTerm[] = [
   },
   {
     id: "phase-envol",
-    term: "Phase d'Envol",
+    term: "Phase d'envol",
     termEn: "Flight Phase",
     category: "biomechanics",
     shortDefinition:

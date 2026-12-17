@@ -1,6 +1,6 @@
 {
  "SL-001": {
-  "$src": "0ddd62ad",
+  "$src": "91450c9f",
   "coachingTips": [
    "Porta acqua e gel se > 90 min",
    "L'accelerazione finale deve essere graduale",
@@ -22,7 +22,7 @@
   "warmupTemplate.0.description": "Inizio molto lento"
  },
  "SL-002": {
-  "$src": "c0e28106",
+  "$src": "989c868f",
   "coachingTips": [
    "Il blocco a ritmo gara deve restare controllato",
    "Prova la tua strategia di integrazione",
@@ -46,7 +46,7 @@
   "warmupTemplate.0.description": "Corsa lenta tranquilla"
  },
  "SL-003": {
-  "$src": "675963c4",
+  "$src": "b92497a3",
   "coachingTips": [
    "Nessun vincolo di ritmo, solo durata",
    "Cammina se necessario per completare",
@@ -90,7 +90,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "SL-005": {
-  "$src": "b447687f",
+  "$src": "5de06252",
   "coachingTips": [
    "Gestisci lo sforzo, non il ritmo",
    "Cammina nelle salite ripide",
@@ -110,7 +110,7 @@
   "warmupTemplate.0.description": "Inizio su terreno facile"
  },
  "SL-006": {
-  "$src": "f841dafa",
+  "$src": "cc460260",
   "coachingTips": [
    "Cammina nelle salite tecniche",
    "Porta acqua e rifornimenti",
@@ -152,7 +152,7 @@
   "warmupTemplate.0.description": "Inizio molto progressivo"
  },
  "SL-008": {
-  "$src": "c2eacb7a",
+  "$src": "6937085c",
   "coachingTips": [
    "L'obiettivo è la durata, non la velocità",
    "Cammina quando ne hai bisogno",
@@ -172,7 +172,7 @@
   "warmupTemplate.0.description": "Camminata poi corsa lenta"
  },
  "SL-009": {
-  "$src": "edcdf477",
+  "$src": "7c0bae6c",
   "coachingTips": [
    "Massimo 90 min a digiuno",
    "Porta un gel di emergenza",
@@ -192,7 +192,7 @@
   "warmupTemplate.0.description": "Partenza molto lenta"
  },
  "SL-010": {
-  "$src": "2b7b9359",
+  "$src": "bec74a94",
   "coachingTips": [
    "Testa la tua attrezzatura da gara",
    "Esercitati a rifornirti correndo",
@@ -232,7 +232,7 @@
   "warmupTemplate.0.description": "Inizio molto lento"
  },
  "SL-012": {
-  "$src": "06338f70",
+  "$src": "8e4a7bea",
   "coachingTips": [
    "Circa 2 settimane prima della gara",
    "Più corto dei lunghi precedenti",
@@ -252,7 +252,7 @@
   "warmupTemplate.0.description": "Inizio progressivo"
  },
  "LR-013": {
-  "$src": "16538200",
+  "$src": "e8046e4e",
   "coachingTips": [
    "L'obiettivo è la durata, non la velocità",
    "Cammina se ne hai bisogno, è normale",
@@ -273,7 +273,7 @@
   "warmupTemplate.0.description": "Camminata veloce poi corsa molto lenta"
  },
  "LR-014": {
-  "$src": "bb96971e",
+  "$src": "fdb9f81d",
   "coachingTips": [
    "Lungo alleggerito per mantenere il ritmo",
    "Perfetto per le settimane a carico ridotto",
@@ -294,7 +294,7 @@
   "warmupTemplate.0.description": "Partenza molto progressiva"
  },
  "LR-015": {
-  "$src": "dab39619",
+  "$src": "e43881d7",
   "coachingTips": [
    "Corri a ritmo o potenza COSTANTE, NON adattarti alla frequenza cardiaca",
    "La deriva cardiaca è normale: +5-10% su 2 ore è un buon indice di durabilità",
@@ -316,7 +316,7 @@
   "warmupTemplate.0.description": "Corsa molto lenta"
  },
  "LR-016": {
-  "$src": "faa9c0aa",
+  "$src": "bcbd0e5a",
   "coachingTips": [
    "L'obiettivo è il tempo sulle gambe, NON la distanza né il ritmo",
    "La camminata attiva (power hike) è un'abilità di gara nell'ultra, allenala seriamente",
@@ -338,7 +338,7 @@
   "warmupTemplate.0.description": "Camminata progressiva 10min"
  },
  "LR-017": {
-  "$src": "70ac2017",
+  "$src": "898e50ac",
   "coachingTips": [
    "Parti più piano di quanto pensi, il finale deve restare facile",
    "Porta acqua oltre l'ora di corsa",
@@ -358,7 +358,7 @@
   "warmupTemplate.0.description": "Inizio molto tranquillo"
  },
  "LR-018": {
-  "$src": "9c275d68",
+  "$src": "b2f0492b",
   "coachingTips": [
    "Il finale sostenuto deve restare controllato, potresti continuare",
    "Se senti la fatica, resta in resistenza fino alla fine"
@@ -379,7 +379,7 @@
   "warmupTemplate.0.description": "Inizio molto tranquillo"
  },
  "LR-019": {
-  "$src": "d96fc2bf",
+  "$src": "fcb513b1",
   "coachingTips": [
    "I blocchi si corrono in scioltezza, non al limite",
    "Tieni lo stesso ritmo nei due blocchi"
@@ -404,7 +404,7 @@
   "warmupTemplate.0.description": "Inizio molto tranquillo"
  },
  "LR-020": {
-  "$src": "3d1664e5",
+  "$src": "1f663d94",
   "coachingTips": [
    "Rifornisciti ogni 30-40 minuti",
    "Resta in resistenza anche se le gambe stanno bene"

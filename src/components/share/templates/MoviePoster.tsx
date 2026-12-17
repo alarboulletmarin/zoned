@@ -199,7 +199,7 @@ export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
             <br />
             <span style={{ color: "#94a3b8" }}>{word("starring")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
-              {word("zone")} {hero.dominantZone} · {zoneLabel}
+              {word("zone")} {hero.dominantZone}, {zoneLabel}
             </span>
             <br />
             <span style={{ color: "#94a3b8" }}>{word("runtime")}</span>{" "}
@@ -210,7 +210,7 @@ export function MoviePoster({ workout, transparent }: ShareTemplateProps) {
           <div style={{ textAlign: "right" }}>
             <span style={{ color: "#94a3b8" }}>{word("rated")}</span>{" "}
             <span style={{ color: "#ffffff", fontWeight: 700 }}>
-              {t(`library:difficulty.${workout.difficulty}`)} · RPE {hero.rpe}
+              {t(`library:difficulty.${workout.difficulty}`)}, RPE {hero.rpe}
             </span>
             <br />
             <span style={{ color: "#94a3b8" }}>{word("nowPlaying")}</span>{" "}

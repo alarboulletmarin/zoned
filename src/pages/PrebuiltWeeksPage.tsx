@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "@/components/icons";
-import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
 import { PrebuiltWeekCard } from "@/components/domain/PrebuiltWeekCard";
 import { getAllPrebuiltWeeks } from "@/data/prebuilt-weeks";
@@ -38,12 +37,10 @@ export function PrebuiltWeeksPage() {
       />
 
       <div className="zn-pw">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to="/weeks/new">
-            <ArrowLeft size={16} />
-            {t("weekly.prebuilt.back")}
-          </Link>
-        </Button>
+        <Link to="/weeks/new" className="zn-back zn-pw__back">
+          <ArrowLeft size={16} />
+          {t("weekly.prebuilt.back")}
+        </Link>
 
         <section className="zn-pw__band">
           <div

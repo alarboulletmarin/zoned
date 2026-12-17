@@ -22,6 +22,7 @@
   },
   "import": {
     "title": "Plan importé",
+    "failedTitle": "Import impossible",
     "loading": "Lecture du plan…",
     "subtitleConfig": "Un assistant a préparé les réglages de ce plan, Zoned l'a construit avec son propre générateur. Rien n'est enregistré tant que tu ne l'ajoutes pas.",
     "subtitlePlan": "Un assistant a écrit ce plan avec des séances Zoned. Rien n'est enregistré tant que tu ne l'ajoutes pas.",
@@ -97,7 +98,7 @@
     "title": "Combien de temps ?",
     "subtitle": "Choisis la durée de ton plan",
     "weeks": "semaines",
-    "weeksShort": "sem"
+    "weeksShort": "semaines"
   },
   "schedule": {
     "sessionsPerWeek": "Séances par semaine",
@@ -128,7 +129,7 @@
     "label": "Nom de la course"
   },
   "level": {
-    "vmaSuggestion": "VMA {{vma}} km/h · niveau suggéré : ",
+    "vmaSuggestion": "VMA {{vma}} km/h, niveau suggéré : ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14,5",
     "vmaHint": "Facultatif. Sans elle, les allures du plan sont estimées depuis ton niveau.",
@@ -146,7 +147,7 @@
     "trailHint": "En trail, l'allure ne veut pas dire grand-chose : c'est l'effort et le temps qui comptent. Tu peux passer cette étape.",
     "linkedHint": "Remplis l'un, l'autre suit. Tape les chiffres, ils se rangent tout seuls : 430 donne 4:30, 33000 donne 3:30:00.",
     "targetPaceLabel": "Allure cible",
-    "targetFinishTimeLabel": "Temps visé · {{distance}}",
+    "targetFinishTimeLabel": "Temps visé, {{distance}}",
     "speedReading": "Soit {{speed}} km/h",
     "timeReading": "Soit {{time}}"
   },
@@ -171,14 +172,14 @@
     "generating": "Génération…",
     "duration": "Durée",
     "durationValue": "{{weeks}} semaines",
-    "currentVolume": "{{km}} km/sem",
+    "currentVolume": "{{km}} km par semaine",
     "strengthTraining": "Renforcement",
     "planLimitReached": "Limite de 5 plans atteinte. ",
     "deletePlanLink": "Supprimer un plan existant",
     "purposeBaseBuilding": "Construction de base",
     "purposeReturnFromInjury": "Retour de blessure",
     "purposeBeginnerStart": "Débuter",
-    "weeksShort": "sem.",
+    "weeksShort": "semaines",
     "noVmaTitle": "Allures estimées",
     "noVmaBody": "Tu n'as pas donné ta VMA : les allures du plan seront déduites de ton niveau. Reviens à l'étape Niveau pour la renseigner, ou fais-le plus tard dans Mes zones."
   },
@@ -247,7 +248,7 @@
     "save": "Enregistrer",
     "placedWeeks": {
       "label": "Posée à côté dans le cockpit",
-      "item": "{{name}} · semaine {{n}}"
+      "item": "{{name}}, semaine {{n}}"
     }
   },
   "completion": {
@@ -291,7 +292,7 @@
     "save": "Enregistrer"
   },
   "rpe": {
-    "title": "RPE · Effort ressenti",
+    "title": "RPE, Effort ressenti",
     "subtitle": "Rate of Perceived Effort",
     "easy": "Facile",
     "moderate": "Modéré",
@@ -306,10 +307,10 @@
     "total": "Total",
     "estKm": "Km estimés",
     "keySessions": "Séances clés",
-    "avgWeek": "Moy./semaine",
+    "avgWeek": "Par semaine",
     "peakWeek": "Semaine pic",
-    "longestSession": "Session max",
-    "recoveryWeeks": "Sem. récup",
+    "longestSession": "Séance la plus longue",
+    "recoveryWeeks": "Semaines allégées",
     "weeklyVolume": "Temps d'entraînement hebdomadaire (min)",
     "weeklyVolumeDesc": "Durée totale estimée par semaine (échauffement + séance + retour au calme)",
     "weeklyKm": "Kilométrage hebdomadaire (km)",
@@ -333,11 +334,11 @@
     "done": "faites",
     "skipped": "passées",
     "remaining": "restantes",
-    "rpeAvg": "RPE moy",
+    "rpeAvg": "RPE moyen",
     "peakVolume": "Volume pic",
     "peakLongRun": "Pic sortie longue",
-    "longRun": "SL",
-    "wk": "sem",
+    "longRun": "Sortie longue",
+    "wk": "semaines",
     "sessionsLower": "séances",
     "analysisFailed": "Analyse détaillée indisponible",
     "analysisFailedBody": "Le calcul par zone n'a pas abouti. Le plan et ses séances restent intacts. Recharge la page pour relancer l'analyse."
@@ -346,7 +347,7 @@
     "now": "ACTUEL",
     "race": "Course",
     "raceWeek": "Course",
-    "recoveryWeek": "Récup",
+    "recoveryWeek": "Récupération",
     "week": "Sem.",
     "weekPrefix": "S",
     "viewSession": "Voir la séance",
@@ -411,7 +412,7 @@
     "day": "Jour",
     "noMine": "Aucune séance à toi pour l’instant. Crée-la, elle apparaîtra ici.",
     "groups": {
-      "strength": "Renfo",
+      "strength": "Renforcement",
       "cycling": "Vélo",
       "swimming": "Natation",
       "activities": "Activités"
@@ -448,8 +449,8 @@
         "hint": "À l'allure visée"
       },
       "other": {
-        "name": "Renfo et autres",
-        "hint": "Renfo, vélo, natation"
+        "name": "Renforcement et autres",
+        "hint": "Renforcement, vélo, natation"
       }
     },
     "reasons": {
@@ -483,13 +484,15 @@
     "headCount_one": "{{count}} plan",
     "headCount_other": "{{count}} plans",
     "headActive": "{{count}} en cours",
-    "activeSection": "En cours · {{count}}",
-    "doneSection": "Terminés · {{count}}",
-    "week": "Semaine {{current}}/{{total}}",
+    "activeSection": "En cours, {{count}}",
+    "doneSection": "Terminés, {{count}}",
+    "week": "Semaine {{current}} sur {{total}}",
     "weekLabel": "Semaine",
     "startsOn": "Commence {{date}}",
     "countdown": {
-      "days": "J-{{count}}",
+      "days": "Dans {{count}} jours",
+      "days_one": "Dans {{count}} jour",
+      "days_other": "Dans {{count}} jours",
       "today_race": "Jour J",
       "today_end": "Jour J",
       "race": "Course",
@@ -539,10 +542,10 @@
     },
     "phaseShort": {
       "base": "Base",
-      "build": "Constr.",
+      "build": "Construction",
       "peak": "Pic",
-      "taper": "Aff.",
-      "recovery": "Récup."
+      "taper": "Affûtage",
+      "recovery": "Récupération"
     },
     "history": {
       "plan": "Plan",
@@ -561,7 +564,7 @@
     "planAdded": "Plan ajouté !",
     "trainingPhases": "Phases d'entraînement",
     "weekByWeek": "Programme semaine par semaine",
-    "recovery": "Récup",
+    "recovery": "Récupération",
     "noSessions": "Aucune séance cette semaine",
     "raceDay": "Jour de course !",
     "seoFr": "Plan d'entraînement {{name}} gratuit : {{weeks}} semaines, {{sessions}} séances/semaine. {{desc}}",
@@ -569,8 +572,8 @@
     "seoDescription": "Plan d'entraînement {{name}} gratuit : {{weeks}} semaines, {{sessions}} séances/semaine. {{desc}}",
     "seoTitle": "Plan {{name}}",
     "weeksCount": "{{count}} semaines",
-    "weeksShort": "sem.",
-    "sessionsPerWeek": "séances/sem.",
+    "weeksShort": "semaines",
+    "sessionsPerWeek": "séances par semaine",
     "sessionsCount": "{{count}} séances",
     "difficulty": {
       "beginner": "Débutant",
@@ -589,7 +592,7 @@
     }
   },
   "prebuiltList": {
-    "title": "Plans prêt-à-l'emploi",
+    "title": "Plans prêts à l'emploi",
     "description": "Des plans structurés, prêts à utiliser immédiatement.",
     "subtitle": "Des plans structurés, prêts à utiliser immédiatement",
     "back": "Retour",
@@ -801,7 +804,7 @@
     "freeKicker": "4 à 52 semaines",
     "freeTitle": "Plan libre",
     "freeBody": "Un calendrier vide, à la durée que tu choisis. Tu poses chaque séance à la main.",
-    "prebuiltTitle": "Plans prêt-à-l'emploi",
+    "prebuiltTitle": "Plans prêts à l'emploi",
     "prebuiltBody": "Des plans déjà construits, du 5 km au marathon et un trail court. À prendre tel quel, puis à ajuster."
   },
   "freePlan": {
@@ -815,7 +818,7 @@
     "namePlaceholder": "ex. Prépa marathon de printemps",
     "nameRequired": "Donne un nom au plan pour pouvoir le retrouver.",
     "numberOfWeeks": "Durée du plan",
-    "weeksValue": "{{n}} sem.",
+    "weeksValue": "{{n}} semaines",
     "weeksHint": "Entre {{min}} et {{max}} semaines.",
     "daysPerWeek": "Séances par semaine",
     "daysPerWeekHint": "Le nombre de jours où tu comptes courir.",
@@ -890,7 +893,9 @@
       "editShort": "Modifier"
     },
     "countdown": {
-      "days": "J-{{count}}",
+      "days": "{{count}} jours avant la course",
+      "days_one": "{{count}} jour avant la course",
+      "days_other": "{{count}} jours avant la course",
       "end": "avant la fin du plan, {{date}}",
       "endDay": "Dernier jour du plan"
     },
@@ -979,8 +984,8 @@
       "changeLabel": "Plan modifié",
       "saved": "Plan enregistré",
       "undoSaved": "Annuler la dernière modification",
-      "sessionAdded": "{{name}} · séance ajoutée",
-      "sessionRemoved": "{{name}} · séance retirée",
+      "sessionAdded": "{{name}}, séance ajoutée",
+      "sessionRemoved": "{{name}}, séance retirée",
       "saveFailed": "Les changements n'ont pas pu être enregistrés.",
       "discarded": "Changements annulés",
       "grip": "Glisser pour déplacer {{name}}",
@@ -1009,7 +1014,7 @@
       "family": {
         "hills_trail": "Côtes et trail",
         "road": "Route",
-        "strength": "Renfo",
+        "strength": "Renforcement",
         "cycling": "Vélo",
         "swimming": "Natation"
       },

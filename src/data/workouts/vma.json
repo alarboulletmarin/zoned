@@ -132,8 +132,8 @@
       ],
       "coachingTips": [
         "Allure VMA ou légèrement au-dessus",
-        "Ne marchez pas pendant la récup, trottinez",
-        "Gardez une foulée fluide"
+        "Ne marche pas pendant la récup, trottine",
+        "Garde une foulée fluide"
       ],
       "coachingTipsEn": [
         "Run at VO2max pace or slightly above",
@@ -290,9 +290,9 @@
         }
       ],
       "coachingTips": [
-        "Chronométrez chaque 400m pour la régularité",
+        "Chronomètre chaque 400m pour la régularité",
         "Récup = temps du 400m environ",
-        "Visualisez votre allure avant de partir"
+        "Visualise ton allure avant de partir"
       ],
       "coachingTipsEn": [
         "Time each 400m for consistency",
@@ -606,7 +606,7 @@
       "coachingTips": [
         "Plus rapide que l'allure VMA standard",
         "Récupération complète importante",
-        "Concentrez-vous sur la technique"
+        "Concentre-toi sur la technique"
       ],
       "coachingTipsEn": [
         "Faster than standard VO2max pace",
@@ -1089,7 +1089,7 @@
       ],
       "coachingTips": [
         "Première découverte de l'intensité",
-        "Ne cherchez pas la performance",
+        "Ne cherche pas la performance",
         "Récupération longue pour bien encaisser"
       ],
       "coachingTipsEn": [
@@ -1722,9 +1722,9 @@
         }
       ],
       "coachingTips": [
-        "Basez-vous sur l'effort, pas l'allure",
+        "Base-toi sur l'effort, pas l'allure",
         "Le terrain varié sollicite davantage",
-        "Changez de la monotonie de la piste"
+        "Change de la monotonie de la piste"
       ],
       "coachingTipsEn": [
         "Base it on effort, not pace",
@@ -1897,7 +1897,7 @@
       "coachingTips": [
         "Intensité légèrement au-dessus de VMA possible",
         "Séance très dynamique",
-        "Comptez bien les répétitions"
+        "Compte bien les répétitions"
       ],
       "coachingTipsEn": [
         "Intensity slightly above VO2max is possible",
@@ -2353,7 +2353,7 @@
         }
       ],
       "coachingTips": [
-        "Utilisez les repères du terrain",
+        "Utilise les repères du terrain",
         "Récup en Z2, pas en Z1",
         "Séance variée et agréable"
       ],
@@ -3005,7 +3005,7 @@
       "coachingTips": [
         "Le partenaire récupère pendant que l'autre court",
         "Motivation mutuelle",
-        "Trouvez un partenaire de niveau proche"
+        "Trouve un partenaire de niveau proche"
       ],
       "coachingTipsEn": [
         "Partner recovers while the other runs",
@@ -3148,7 +3148,7 @@
       "coachingTips": [
         "Juste un rappel, pas une séance difficile",
         "Idéal J-3 ou J-4 avant la course",
-        "Terminez frais et vif"
+        "Termine frais et vif"
       ],
       "coachingTipsEn": [
         "Just a tune-up, not a hard session",
@@ -3321,7 +3321,7 @@
       ],
       "coachingTips": [
         "La récup à 50% VMA est essentielle au protocole",
-        "Ne marchez pas, trottinez vraiment à 50% VMA",
+        "Ne marche pas, trottine vraiment à 50% VMA",
         "Référence scientifique : Billat et al., 2000",
         "15 minutes totales à VMA par séance"
       ],
@@ -3828,8 +3828,8 @@
       ],
       "coachingTips": [
         "Récupération active obligatoire à 50-55% VMA",
-        "Ne marchez pas, trottinez vraiment",
-        "Plus exigeant que le 30/30, préparez-vous mentalement",
+        "Ne marche pas, trottine vraiment",
+        "Plus exigeant que le 30/30, prépare-toi mentalement",
         "15min totales à VMA par séance"
       ],
       "coachingTipsEn": [
@@ -3881,7 +3881,7 @@
     },
     {
       "id": "VMA-025",
-      "name": "Float Recovery",
+      "name": "Récupération active soutenue",
       "nameEn": "Float Recovery Intervals",
       "description": "Intervalles VMA avec récupération 'flottante' en Z3 au lieu de Z1. Maintient le métabolisme élevé tout au long de la séance. Méthode moderne d'entraînement.",
       "descriptionEn": "VO2max intervals with 'float' recovery in Z3 instead of Z1. Maintains elevated metabolism throughout the session. Modern training method.",
@@ -4812,7 +4812,7 @@
       "coachingTips": [
         "Seulement 8 répétitions au lieu de 12 : volume réduit pour les débutants",
         "Allure VMA = effort très intense mais tenable 30 secondes",
-        "La récupération de 30s est courte : restez en mouvement",
+        "La récupération de 30s est courte : reste en mouvement",
         "Séance passerelle avant le 30/30 classique"
       ],
       "coachingTipsEn": [
@@ -4973,10 +4973,10 @@
         }
       ],
       "coachingTips": [
-        "Ciblez 90-95% FCmax dès la deuxième minute de chaque intervalle",
+        "Cible 90-95% FCmax dès la deuxième minute de chaque intervalle",
         "La récupération active doit rester à 70% FCmax, pas plus bas",
-        "Utilisez un cardiofréquencemètre pour respecter les intensités",
-        "Augmentez progressivement l'allure au fil des semaines, pas des répétitions"
+        "Utilise un cardiofréquencemètre pour respecter les intensités",
+        "Augmente progressivement l'allure au fil des semaines, pas des répétitions"
       ],
       "coachingTipsEn": [
         "Target 90-95% HRmax from the second minute of each interval",
@@ -5353,9 +5353,9 @@
       ],
       "coachingTips": [
         "La récupération complète est essentielle : chaque répétition doit être exécutée avec une foulée parfaite",
-        "L'allure R correspond environ à votre rythme de course sur 1 mile (1 609 m)",
-        "Concentrez-vous sur la fluidité et le relâchement, pas sur la puissance brute",
-        "Si votre forme se dégrade, la récupération est trop courte"
+        "L'allure R correspond environ à ton rythme de course sur 1 mile (1 609 m)",
+        "Concentre-toi sur la fluidité et le relâchement, pas sur la puissance brute",
+        "Si ta forme se dégrade, la récupération est trop courte"
       ],
       "coachingTipsEn": [
         "Full recovery is essential: each repetition must be executed with perfect form",

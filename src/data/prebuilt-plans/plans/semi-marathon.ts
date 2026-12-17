@@ -84,6 +84,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 6
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-014",
           "sessionType": "endurance",
@@ -124,15 +133,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "S1",
@@ -190,6 +190,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-001",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-014",
           "sessionType": "endurance",
@@ -230,15 +239,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 11
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-001",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 18
         }
       ],
       "weekLabel": "S2",
@@ -296,6 +296,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 6.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-009",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 25
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-014",
           "sessionType": "endurance",
@@ -336,15 +345,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-009",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 25
         }
       ],
       "weekLabel": "S3",
@@ -379,6 +379,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 1,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
         },
         {
           "dayOfWeek": 2,
@@ -442,15 +451,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9
-        },
-        {
-          "dayOfWeek": 1,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -508,6 +508,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 7.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-002",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 45,
+          "loadScore": 31
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -548,15 +557,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-002",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 31
         }
       ],
       "weekLabel": "S5",
@@ -591,6 +591,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 10
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-010",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 12
         },
         {
           "dayOfWeek": 2,
@@ -655,15 +664,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 11.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-010",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 12
         }
       ],
       "weekLabel": "S6",
@@ -722,6 +722,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 10
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-003",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 50,
+          "loadScore": 45
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-014",
           "sessionType": "endurance",
@@ -769,15 +778,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 15
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-003",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 50,
-          "loadScore": 45
         }
       ],
       "weekLabel": "S7",
@@ -812,6 +812,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 8.5
+        },
+        {
+          "dayOfWeek": 1,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
         },
         {
           "dayOfWeek": 2,
@@ -875,15 +884,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 12.5
-        },
-        {
-          "dayOfWeek": 1,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -918,6 +918,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 10
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-008",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
         },
         {
           "dayOfWeek": 2,
@@ -981,15 +990,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 14
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-008",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S9",
@@ -1047,6 +1047,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 11
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-012",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 38,
+          "loadScore": 32
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -1094,15 +1103,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 17.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-012",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 38,
-          "loadScore": 32
         }
       ],
       "weekLabel": "S10",
@@ -1137,6 +1137,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
         },
         {
           "dayOfWeek": 2,
@@ -1201,15 +1210,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 19
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S11",
@@ -1268,6 +1268,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "targetDistanceKm": 13.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-013",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 24
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -1315,15 +1324,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 16
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-013",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
         }
       ],
       "weekLabel": "S12",
@@ -1358,6 +1358,15 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 7
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
         },
         {
           "dayOfWeek": 2,
@@ -1428,15 +1437,6 @@ export const planSemiMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 12.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "S13",
@@ -1474,6 +1474,15 @@ export const planSemiMarathon: PrebuiltPlan = {
           "loadScore": 31.5
         },
         {
+          "dayOfWeek": 2,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "REC-011",
           "sessionType": "recovery",
@@ -1492,15 +1501,6 @@ export const planSemiMarathon: PrebuiltPlan = {
           "estimatedDurationMin": 0,
           "notes": "Jour de course - Semi-marathon",
           "notesEn": "Race day - Half Marathon"
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "Semaine de course",

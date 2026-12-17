@@ -1,9 +1,10 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ArrowLeft, Clock, Sparkles, Star } from "@/components/icons";
+import { ArrowLeft, Clock, Generate, Star } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
@@ -129,7 +130,7 @@ export function PrebuiltWeekDetailPage() {
     t("weekly.prebuilt.sessions", { count: week.sessions.length }),
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   // Sessions ordered Mon→Sun for the list.
   const orderedSessions = [...week.sessions].sort((a, b) => a.dayOfWeek - b.dayOfWeek);
@@ -176,7 +177,7 @@ export function PrebuiltWeekDetailPage() {
             {/* The one call. Below 900px the dock carries it instead, so only
                 ever one of the two is on screen. */}
             <Button size="lg" onClick={handleUse} className="zn-pw__call">
-              <Sparkles size={17} />
+              <Generate size={17} />
               {t("weekly.prebuilt.useThisWeek")}
             </Button>
           </div>
@@ -200,6 +201,7 @@ export function PrebuiltWeekDetailPage() {
               stats={stats}
               slots={slots}
               targetVolumeH={week.settings.targetVolumeH}
+              recovery={week.category === "recovery"}
             />
           </div>
         </section>
@@ -243,14 +245,14 @@ export function PrebuiltWeekDetailPage() {
                     </span>
 
                     <div className="zn-pw__sess-main">
-                      <span className="zn-pw__sess-name">{workoutName}</span>
+                      <span className="zn-pw__sess-name zn-category-label">{workout && <CategoryIcon category={workout.category} size="sm" />}{workoutName}</span>
                       {why && <p className="zn-pw__sess-why" lang={whyText.lang}>{why}{whyText.mark}</p>}
                     </div>
 
                     <span className="zn-mono zn-pw__sess-marks">
                       {session.isKeySession && (
                         <span className="zn-sess__key">
-                          <Star filled size={15} aria-hidden="true" />
+                          <Star size={15} aria-hidden="true" />
                           <span className="sr-only">
                             {t("weekly.keySession")}
                           </span>
@@ -279,7 +281,7 @@ export function PrebuiltWeekDetailPage() {
 
       <div className="zn-pw__dock">
         <Button size="lg" onClick={handleUse}>
-          <Sparkles size={17} />
+          <Generate size={17} />
           {t("weekly.prebuilt.useThisWeek")}
         </Button>
       </div>

@@ -1,6 +1,6 @@
 {
   "SWM-001": {
-    "$src": "f013d33a",
+    "$src": "3c5b0a6c",
     "coachingTips": [
       "Die Züge pro Bahn zählen und versuchen, sie im Satz zu verringern",
       "Wenn möglich beidseitig atmen, um den Zug auszugleichen",
@@ -26,7 +26,7 @@
     "warmupTemplate.0.description": "400m gemischt: 100m vollständige Technik, 100m Übung, 100m vollständige Technik, 100m Rückenschwimmen"
   },
   "SWM-002": {
-    "$src": "97a6ba79",
+    "$src": "6e71c8d9",
     "coachingTips": [
       "Gleichmäßiges Tempo, dieselbe 100-m-Zwischenzeit in allen drei Blöcken",
       "Nicht zu schnell starten: Konstanz zahlt sich aus",
@@ -48,7 +48,7 @@
     "warmupTemplate.0.description": "300m progressiv in Z1"
   },
   "SWM-003": {
-    "$src": "61c31d2f",
+    "$src": "1c60a4e1",
     "coachingTips": [
       "Zielzeit = CSS (Sekunden/100 m) × 2",
       "Weicht die Zwischenzeit zwischen der 1. und 8. Wiederholung um mehr als 3 s ab, war die CSS zu ambitioniert",
@@ -92,7 +92,7 @@
     "warmupTemplate.0.description": "400m + 4×50m mit progressiver Steigerung"
   },
   "SWM-005": {
-    "$src": "97aa6ff8",
+    "$src": "85566975",
     "coachingTips": [
       "Pullbuoy hoch zwischen den Oberschenkeln halten, Beine nicht bewegen",
       "Auf Zuglänge und Unterwasserzug konzentrieren",
@@ -158,7 +158,7 @@
     "warmupTemplate.0.description": "400m progressiv schwimmen"
   },
   "SWM-008": {
-    "$src": "53a87aab",
+    "$src": "4f65d643",
     "coachingTips": [
       "Wenn ein Schwimmstil unsicher ist, eine Übung dazu machen (Rückenkraul-Beinschlag, Brustarmzug)",
       "Die Atmung an jeden Schwimmstil anpassen, beim Schmetterling ruhig bleiben",
@@ -180,7 +180,7 @@
     "warmupTemplate.0.description": "300 m progressives Kraulen + 100 m Übungen zu den 4 Schwimmstilen"
   },
   "SWM-009": {
-    "$src": "0cdf2a1d",
+    "$src": "dc3383a3",
     "coachingTips": [
       "VOLLSTÄNDIGE Erholung, keine halben Sprints",
       "Mit Startsprung oder Abstoß starten: den Anfangsimpuls nutzen",
@@ -202,7 +202,7 @@
     "warmupTemplate.0.description": "400m + 4×25m Steigerungen"
   },
   "SWM-010": {
-    "$src": "5d3416e1",
+    "$src": "14b989a9",
     "coachingTips": [
       "In allen Blöcken dieselbe 100-m-Zwischenzeit halten (innerhalb von ±2s)",
       "Die 400m sind mental am anspruchsvollsten, das Tempo halten",

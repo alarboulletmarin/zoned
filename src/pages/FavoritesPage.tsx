@@ -10,6 +10,7 @@ import { WorkoutCard } from "@/components/domain";
 import { ZoneScale } from "@/components/visualization";
 import { useFavorites, useWorkouts } from "@/hooks";
 import { useStrengthWorkouts } from "@/hooks/useStrengthWorkouts";
+import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
 import { useAppStats } from "@/hooks/useAppStats";
 import type { AnyWorkoutTemplate } from "@/types";
 
@@ -18,17 +19,20 @@ export function FavoritesPage() {
   const { favorites } = useFavorites();
   const { workouts, isLoading: isLoadingRunning } = useWorkouts();
   const { workouts: strengthWorkouts, isLoading: isLoadingStrength } = useStrengthWorkouts();
+  // Cycling and swimming live in their own chunks: a favourite of theirs
+  // vanished from this page while settings still counted it.
+  const { workouts: cycling, isLoading: isLoadingCycling } = useCrossDisciplineWorkouts("cycling");
+  const { workouts: swimming, isLoading: isLoadingSwimming } = useCrossDisciplineWorkouts("swimming");
   const stats = useAppStats();
-  const isLoading = isLoadingRunning || isLoadingStrength;
+  const isLoading = isLoadingRunning || isLoadingStrength || isLoadingCycling || isLoadingSwimming;
 
-  // Get workout objects for all favorites (running + strength)
   const favoriteWorkouts = useMemo(() => {
     if (isLoading) return [];
-    const allWorkouts: AnyWorkoutTemplate[] = [...workouts, ...strengthWorkouts];
+    const allWorkouts: AnyWorkoutTemplate[] = [...workouts, ...strengthWorkouts, ...cycling, ...swimming];
     return favorites
       .map((id) => allWorkouts.find((w) => w.id === id))
       .filter((w) => w !== undefined);
-  }, [favorites, workouts, strengthWorkouts, isLoading]);
+  }, [favorites, workouts, strengthWorkouts, cycling, swimming, isLoading]);
 
   return (
     <>

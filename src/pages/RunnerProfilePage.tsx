@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { ScienceIcon } from "@/components/domain/ConceptIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { toast } from "@/components/ui/toast";
@@ -12,7 +13,6 @@ import {
   Trash2,
   Plus,
   Target,
-  FlaskConical,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -481,7 +481,7 @@ function ReferenceRow({
             variant="ghost"
             size="icon-sm"
             onClick={() => onClear(distance)}
-            aria-label={`${t("references.clear")} · ${distanceLabel}`}
+            aria-label={`${t("references.clear")}, ${distanceLabel}`}
           >
             <Trash2 />
           </Button>
@@ -494,7 +494,7 @@ function ReferenceRow({
           digits={timeDigitsValue}
           onDigitsChange={setTimeDigitsValue}
           distanceKm={meta.distanceKm}
-          label={`${t("references.time")} · ${distanceLabel}`}
+          label={`${t("references.time")}, ${distanceLabel}`}
         />
       </div>
 
@@ -743,7 +743,7 @@ function BenchmarkHistorySection({
           variant="ghost"
           size="icon-sm"
           onClick={() => handleDelete(bm.id)}
-          aria-label={`${t("benchmarks.delete")} · ${bm.date}`}
+          aria-label={`${t("benchmarks.delete")}, ${bm.date}`}
         >
           <Trash2 />
         </Button>
@@ -777,7 +777,7 @@ function BenchmarkHistorySection({
       {benchmarks.length === 0 ? (
         <EmptyState
           variant="not-started"
-          icon={FlaskConical}
+          icon={ScienceIcon}
           title={t("benchmarks.emptyTitle")}
           description={t("benchmarks.empty")}
           action={
@@ -1025,7 +1025,7 @@ function PersonalRecordsSection({
           variant="ghost"
           size="icon-sm"
           onClick={() => handleDelete(originalIndex)}
-          aria-label={`${t("records.delete")} · ${getDistanceLabel(record.distance)}`}
+          aria-label={`${t("records.delete")}, ${getDistanceLabel(record.distance)}`}
         >
           <Trash2 />
         </Button>

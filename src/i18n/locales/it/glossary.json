@@ -5,7 +5,7 @@
   "seoTermTitle": "{{term}} nella corsa: definizione",
   "seoDefinedTermSetDescription": "Glossario completo dei termini dell'allenamento nella corsa",
   "subtitle": "{{count}} termini di allenamento spiegati",
-  "catalogue": "{{terms}} termini · {{categories}} categorie",
+  "catalogue": "{{terms}} termini, {{categories}} categorie",
   "lede": "Il vocabolario dell'allenamento, definito una volta sola e collegato da ogni seduta che lo utilizza.",
   "noneOfTotal": "Nessuno dei {{total}} termini corrisponde",
   "searchPlaceholder": "Cerca termini…",

@@ -175,7 +175,7 @@ export function SessionTimeline({ workout, className }: SessionTimelineProps) {
                     {/* Hover label */}
                     {isHovered && segment.zoneNumber && segment.widthPercent > 3 && (
                       <div className="zn-timeline__flag">
-                        Z{segment.zoneNumber} · {formatDurationMinutes(segment.durationMin)}
+                        Z{segment.zoneNumber}, {formatDurationMinutes(segment.durationMin)}
                       </div>
                     )}
                   </div>
@@ -213,7 +213,7 @@ export function SessionTimeline({ workout, className }: SessionTimelineProps) {
           </div>
         </div>
         <span className="sr-only">
-          {t("visualization.start")} · {formatDurationMinutes(totalDurationMin)} · {t("visualization.end")}
+          {t("visualization.start")}, {formatDurationMinutes(totalDurationMin)}, {t("visualization.end")}
         </span>
       </div>
     </TooltipProvider>

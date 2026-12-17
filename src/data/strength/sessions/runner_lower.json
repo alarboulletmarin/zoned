@@ -123,10 +123,10 @@
       ],
       "intensity": "strength",
       "coachingTips": [
-        "Le squat et le RDL sont les exercices clés : montez en charge progressivement sur ceux-ci",
+        "Le squat et le RDL sont les exercices clés : monte en charge progressivement sur ceux-ci",
         "Le travail unilatéral (Bulgarian, step-up) corrige les asymetries de force entre les jambes",
-        "Les mollets sont souvent negliges chez les coureurs : ne sautez pas les calf raises",
-        "Planifiez cette séance en début de semaine, loin de vos séances de course clés"
+        "Les mollets sont souvent negliges chez les coureurs : ne saute pas les calf raises",
+        "Planifie cette séance en début de semaine, loin de tes séances de course clés"
       ],
       "coachingTipsEn": [
         "Squat and RDL are the key exercises: progressively increase load on these",
@@ -157,7 +157,7 @@
     {
       "id": "STR-006",
       "kind": "strength",
-      "name": "Jambes sans materiel",
+      "name": "Jambes sans matériel",
       "nameEn": "Bodyweight Leg Session",
       "description": "Séance de renforcement des jambes sans aucun équipement. Idéale en déplacement, en complément de la course ou pour les débutants. Focus sur les mouvements unilatéraux pour la proprioception et l'équilibre.",
       "descriptionEn": "Leg strengthening session with no equipment needed. Ideal while traveling, as a complement to running, or for beginners. Focus on unilateral movements for proprioception and balance.",
@@ -256,7 +256,7 @@
       "coachingTips": [
         "Parfaite comme séance de complément après un footing facile",
         "Le travail unilatéral améliore l'équilibre et la stabilité articulaire du coureur",
-        "Augmentez la difficulté en ralentissant le tempo plutôt qu'en ajoutant de la charge",
+        "Augmente la difficulté en ralentissant le tempo plutôt qu'en ajoutant de la charge",
         "Peut être faite pieds nus pour renforcer la proprioception du pied"
       ],
       "coachingTipsEn": [

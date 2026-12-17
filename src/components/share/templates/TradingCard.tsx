@@ -295,7 +295,7 @@ export function TradingCard({ workout, transparent }: ShareTemplateProps) {
                     marginTop: 2,
                   }}
                 >
-                  {word("authenticated")} · zoned.run
+                  {word("authenticated")}, zoned.run
                 </div>
               </div>
             </div>

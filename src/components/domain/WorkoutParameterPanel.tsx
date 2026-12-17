@@ -106,7 +106,7 @@ function ParameterRow({
   const printedValue = formatParamValue(param, lang);
   // Several rows share a kind, so the prose is what tells them apart, without
   // it, a screen reader hears "Effort" four times over.
-  const fullLabel = context ? `${kindLabel} · ${context}` : kindLabel;
+  const fullLabel = context ? `${kindLabel}, ${context}` : kindLabel;
   const offRecommendation =
     param.value < param.recommendedMin || param.value > param.recommendedMax;
   // Up to three controls move the same number, so no single `htmlFor` is
@@ -119,7 +119,7 @@ function ParameterRow({
       <div className="zn-params__head">
         <p id={headingId} className="zn-params__label">
           <span>{kindLabel}</span>
-          {context && <span className="zn-params__context"> · {context}</span>}
+          {context && <span className="zn-params__context">, {context}</span>}
         </p>
         <ParameterFields param={param} label={fullLabel} onCommit={onCommit} />
       </div>

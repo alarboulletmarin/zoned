@@ -91,7 +91,7 @@ export function SessionStructure({
     const target = stepTarget(read.zone, userZones, {
       paces: (workout.discipline ?? "running") === "running",
     });
-    info = [...ranks, target ?? stepSize(read)].filter(Boolean).join(" · ");
+    info = [...ranks, target ?? stepSize(read)].filter(Boolean).join(", ");
   } else if (read) {
     name = t(`page.repeatName.${read.unit ?? "reps"}`, { count: read.count });
     const seconds = segments.reduce((sum, s, i) => (lit.has(i) ? sum + s.durationSec : sum), 0);
@@ -144,7 +144,7 @@ export function SessionStructure({
           />
           <div className="zn-session__starts" aria-hidden="true">
             {phaseStarts.map((s) => (
-              <span key={s.key} style={{ flexGrow: s.seconds }}>
+              <span key={s.key} style={{ insetInlineStart: `${s.start / elapsed * 100}%` }}>
                 {s.start === 0 ? "0" : formatDurationMinutes(s.start / 60)}
               </span>
             ))}

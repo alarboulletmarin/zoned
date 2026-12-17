@@ -4,7 +4,7 @@
  * et à 120 px avant de le valider : un trait qui tient à 340 px peut se fermer
  * en tache à la taille d'une carte. Ce script est l'outil de ce regard.
  *
- *   bun scripts/doodles/render.mjs vu.png "src/assets/doodles/runner.svg" 340,120
+ *   bun scripts/doodles/render.mjs vu.png "src/assets/doodles/trail.svg" 340,120
  *   bun scripts/doodles/render.mjs vu.png "a.svg,b.svg" 200 --dark
  */
 import puppeteer from "puppeteer";

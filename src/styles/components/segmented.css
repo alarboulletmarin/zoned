@@ -7,12 +7,21 @@
 
 .zn-segmented {
   /* Equal columns for any number of options, without the component having to
-     count them: auto-flow lays one track per segment. minmax(0, 1fr) is what
-     lets a seven-day row ellipsis instead of overflowing. */
+     count them: auto-flow lays one track per segment. A column is never
+     narrower than its label: equal columns cut Fondamentaux, Intermediaire,
+     Commencer maintenant to their first letters on a phone. When the labels
+     do not fit, the track scrolls inside its pill instead (measured at 320
+     and 390px: no equal or content-sized split kept them whole). */
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-columns: minmax(max-content, 1fr);
   gap: var(--sp-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 
   position: relative;
   padding: var(--sp-1);
@@ -56,6 +65,15 @@
   }
 }
 
+.zn-segmented::-webkit-scrollbar {
+  display: none;
+}
+
+/* Inside the scrolling track an outer ring would be clipped: it goes in. */
+.zn-segmented__item:focus-visible {
+  outline-offset: -4px;
+}
+
 .zn-segmented__item > svg {
   inline-size: 15px;
   block-size: 15px;
@@ -67,6 +85,10 @@
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* The item sets a line-height of 1: inside an overflow box that clipped
+     the tail of every g (Regulier, Negatif read with a q). */
+  line-height: 1.25;
+  margin-block: -0.125em;
 }
 
 .zn-segmented__item:hover:not([aria-checked="true"]) {

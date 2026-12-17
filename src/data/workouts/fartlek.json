@@ -5,7 +5,7 @@
       "id": "FAR-001",
       "name": "Fartlek libre",
       "nameEn": "Free Fartlek",
-      "description": "Jeu de vitesse non structuré basé sur les sensations. Alternez librement entre efforts et récup.",
+      "description": "Jeu de vitesse non structuré basé sur les sensations. Alterne librement entre efforts et récup.",
       "descriptionEn": "Unstructured speed play based on feel. Freely alternate between efforts and recovery.",
       "category": "fartlek",
       "sessionType": "fartlek",
@@ -79,8 +79,8 @@
         }
       ],
       "coachingTips": [
-        "Utilisez les repères du parcours",
-        "Variez les durées selon l'humeur",
+        "Utilise les repères du parcours",
+        "Varie les durées selon l'humeur",
         "Séance pour retrouver le plaisir"
       ],
       "coachingTipsEn": [
@@ -199,9 +199,9 @@
         }
       ],
       "coachingTips": [
-        "Utilisez le relief du terrain",
-        "Poussez dans les montées",
-        "Récupérez dans les descentes"
+        "Utilise le relief du terrain",
+        "Pousse dans les montées",
+        "Récupère dans les descentes"
       ],
       "coachingTipsEn": [
         "Use the terrain features",
@@ -716,9 +716,9 @@
         }
       ],
       "coachingTips": [
-        "Laissez le terrain dicter les efforts",
-        "Poussez sur les parties roulantes",
-        "Profitez du décor"
+        "Laisse le terrain dicter les efforts",
+        "Pousse sur les parties roulantes",
+        "Profite du décor"
       ],
       "coachingTipsEn": [
         "Let the terrain dictate the efforts",
@@ -971,8 +971,8 @@
         }
       ],
       "coachingTips": [
-        "Adaptez-vous au niveau du groupe",
-        "Variez qui mène les efforts",
+        "Adapte-toi au niveau du groupe",
+        "Varie qui mène les efforts",
         "Séance sociale et motivante"
       ],
       "coachingTipsEn": [
@@ -1484,7 +1484,7 @@
       ],
       "coachingTips": [
         "Les accélérations sont modérées, pas des sprints",
-        "Utilisez des repères visuels (lampadaires, arbres)",
+        "Utilise des repères visuels (lampadaires, arbres)",
         "La récupération de 90s permet de bien récupérer",
         "Séance amusante pour découvrir le changement de rythme"
       ],
@@ -1624,9 +1624,9 @@
         }
       ],
       "coachingTips": [
-        "L'effort est basé sur les sensations, pas sur l'allure GPS, courez à l'instinct comme les Kényans",
+        "L'effort est basé sur les sensations, pas sur l'allure GPS, cours à l'instinct comme les Kényans",
         "La récupération est un footing soutenu (float), pas de la marche ni du jogging très lent",
-        "Variante : utilisez 2/1 ou 3/1 pour varier le stimulus"
+        "Variante : utilise 2/1 ou 3/1 pour varier le stimulus"
       ],
       "coachingTipsEn": [
         "Effort is based on feel, not GPS pace, run by instinct like the Kenyans",
@@ -1891,7 +1891,7 @@
         }
       ],
       "coachingTips": [
-        "L'effort doit augmenter de façon progressive, ne sprintez pas dès le départ",
+        "L'effort doit augmenter de façon progressive, ne sprinte pas dès le départ",
         "Le dernier effort d'1 minute doit être le plus rapide de toute la séance",
         "90 secondes de récupération suffisent pour maintenir l'enchaînement sans récupérer totalement"
       ],
@@ -2031,7 +2031,7 @@
         }
       ],
       "coachingTips": [
-        "L'allure de seuil correspond à votre allure semi-marathon ou légèrement plus rapide",
+        "L'allure de seuil correspond à ton allure semi-marathon ou légèrement plus rapide",
         "La minute de récupération est un footing soutenu, pas de la marche",
         "Séance clé pour le demi-marathon et marathon : développe l'endurance au seuil"
       ],
@@ -2283,9 +2283,9 @@
         }
       ],
       "coachingTips": [
-        "L'effort doit rester constant malgré la durée croissante, ne ralentissez pas sur le 5min",
+        "L'effort doit rester constant malgré la durée croissante, ne ralentis pas sur le 5min",
         "La récupération courte (moitié du temps d'effort) maintient le stress métabolique",
-        "Pensez à votre respiration : contrôlée sur les efforts longs"
+        "Pense à ta respiration : contrôlée sur les efforts longs"
       ],
       "coachingTipsEn": [
         "Effort should remain constant despite increasing duration, don't slow down on the 5min",
@@ -2367,7 +2367,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "25 minutes de fartlek à intervalles aléatoires : au signal, alternez effort rapide (Z4-Z5) et footing (Z2). Efforts de 15s à 3min, décidés par un partenaire ou une application.",
+          "description": "25 minutes de fartlek à intervalles aléatoires : au signal, alterne effort rapide (Z4-Z5) et footing (Z2). Efforts de 15s à 3min, décidés par un partenaire ou une application.",
           "descriptionEn": "25 minutes of random interval fartlek: on the signal, alternate between fast effort (Z4-Z5) and jog (Z2). Efforts from 15s to 3min, decided by a partner or app.",
           "durationMin": 25,
           "zone": "Z4",
@@ -2377,7 +2377,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "25 minutes de fartlek à intervalles aléatoires : au signal, alternez effort rapide (Z4-Z5) et footing (Z2). Efforts de 15s à 3min, décidés par un partenaire ou une application.",
+          "description": "25 minutes de fartlek à intervalles aléatoires : au signal, alterne effort rapide (Z4-Z5) et footing (Z2). Efforts de 15s à 3min, décidés par un partenaire ou une application.",
           "descriptionEn": "25 minutes of random interval fartlek: on the signal, alternate between fast effort (Z4-Z5) and jog (Z2). Efforts from 15s to 3min, decided by a partner or app.",
           "durationSec": 1500,
           "zone": "Z4",
@@ -2406,9 +2406,9 @@
         }
       ],
       "coachingTips": [
-        "Utilisez une application de timer aléatoire ou un partenaire avec un sifflet",
-        "L'imprévisibilité est la clé : ne planifiez pas les intervalles à l'avance",
-        "Réagissez au signal immédiatement, comme un changement d'allure en course"
+        "Utilise une application de timer aléatoire ou un partenaire avec un sifflet",
+        "L'imprévisibilité est la clé : ne planifie pas les intervalles à l'avance",
+        "Réagis au signal immédiatement, comme un changement d'allure en course"
       ],
       "coachingTipsEn": [
         "Use a random timer app or a partner with a whistle",
@@ -2416,7 +2416,7 @@
         "React to the signal immediately, like a pace change in a race"
       ],
       "commonMistakes": [
-        "Rendre les intervalles prévisibles en utilisant un pattern régulier",
+        "Rendre les intervalles prévisibles en utilisant un schéma régulier",
         "Ne pas réagir au signal assez rapidement, la transition doit être immédiate",
         "Faire uniquement des efforts courts au détriment des efforts de 2-3 minutes"
       ],
@@ -2692,8 +2692,8 @@
       "coachingTips": [
         "Chaque palier doit être couru à une allure de course SPÉCIFIQUE, pas simplement rapide ou modéré",
         "Le passage d'une allure à l'autre entraîne le système nerveux à changer de vitesse rapidement",
-        "Restez relâché sur les portions 5K, la vitesse vient de la fluidité, pas de la crispation",
-        "Utilisez les portions à allure semi comme récupération active relative"
+        "Reste relâché sur les portions 5K, la vitesse vient de la fluidité, pas de la crispation",
+        "Utilise les portions à allure semi comme récupération active relative"
       ],
       "coachingTipsEn": [
         "Each level must be run at a SPECIFIC race pace, not simply 'fast' or 'moderate'",

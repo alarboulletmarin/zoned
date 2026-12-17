@@ -33,7 +33,7 @@ import {
   applyActivityDraft,
 } from "@/lib/activitySession";
 import { durationToMinutes, minutesToDurationDigits } from "@/lib/durationFields";
-import { usePickLocale } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLocale } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { sessionColor } from "@/lib/sessionColors";
 import {
@@ -151,7 +151,7 @@ export function WeekSessionSheet({
     setDuration(minutesToDurationDigits(session.estimatedDurationMin));
     setDistance(
       session.targetDistanceKm && session.targetDistanceKm > 0
-        ? String(session.targetDistanceKm).replace(".", ",")
+        ? formatDecimal(session.targetDistanceKm)
         : "",
     );
     setIntensity(session.intensity ?? "easy");
@@ -232,12 +232,12 @@ export function WeekSessionSheet({
               style={{ "--zn-dot": sessionColor(session.sessionType) } as CSSProperties}
             />
             <span className="zn-mono">
-              {zone !== null && `Z${zone} · `}
+              {zone !== null && `Z${zone}, `}
               {typeLabel ? pickLocale(typeLabel) : session.sessionType}
             </span>
             {session.isKeySession && (
               <span className="zn-sess__key" title={t("library:weekly.keySession")}>
-                <Star filled />
+                <Star />
               </span>
             )}
           </span>
@@ -276,7 +276,7 @@ export function WeekSessionSheet({
                     {looseKm !== null
                       ? t("library:weekly.sheet.looseCountsKm", {
                           minutes: looseMinutes,
-                          km: String(looseKm).replace(".", ","),
+                          km: formatDecimal(looseKm),
                         })
                       : t("library:weekly.sheet.looseCounts", { minutes: looseMinutes })}
                   </span>
@@ -315,7 +315,7 @@ export function WeekSessionSheet({
                 <label className="zn-wksheet__field">
                   <span className="zn-kicker zn-kicker--inline zn-plabel">
                     {t("library:weekly.sheet.distance")}
-                    <span className="zn-faint"> · {t("library:weekly.sheet.distanceOptional")}</span>
+                    <span className="zn-faint">, {t("library:weekly.sheet.distanceOptional")}</span>
                   </span>
                   <span className="zn-wksheet__unitfield">
                     <input

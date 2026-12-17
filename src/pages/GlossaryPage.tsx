@@ -198,7 +198,7 @@ export function GlossaryPage() {
                     setSelectedCategory(v as typeof selectedCategory)
                   }
                 >
-                  <SelectTrigger className="zn-ref__filter">
+                  <SelectTrigger className="zn-ref__filter" aria-label={t("categoryPlaceholder")}>
                     <Filter size={15} />
                     <SelectValue placeholder={t("categoryPlaceholder")} />
                   </SelectTrigger>

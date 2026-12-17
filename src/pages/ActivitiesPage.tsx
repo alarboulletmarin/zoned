@@ -1,17 +1,13 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useMemo, type CSSProperties } from "react";
 import { useJustAdded } from "@/hooks/useJustChanged";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
-  Activity as ActivityIcon,
   ArrowLeft,
-  Bike,
   Pencil,
-  Plus,
-  Pool,
-  Run,
-} from "@/components/icons";
+  Plus} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Alert } from "@/components/ui/alert";
@@ -54,10 +50,10 @@ import {
  */
 
 const DISCIPLINE_ICONS = {
-  cycling: Bike,
-  running: Run,
-  swimming: Pool,
-  other: ActivityIcon,
+  cycling: ACTIVITY_ICONS.cycling,
+  running: ACTIVITY_ICONS.running,
+  swimming: ACTIVITY_ICONS.swimming,
+  other: ACTIVITY_ICONS.other,
 } as const;
 
 export function ActivitiesPage() {
@@ -194,7 +190,7 @@ export function ActivitiesPage() {
         <section className="zn-acts__band">
           {activities.length === 0 ? (
             <EmptyState
-              icon={Bike}
+              icon={ACTIVITY_ICONS.cycling}
               variant="not-started"
               title={t("activity:empty.title")}
               description={t("activity:empty.description")}
@@ -243,7 +239,7 @@ export function ActivitiesPage() {
                           <span className="zn-acts__date zn-mono">
                             {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}` })}
                           </span>
-                          <Icon size={17} className="zn-acts__icon" />
+                          <Icon size={20} className="zn-acts__icon" />
                           <span className="zn-acts__what">
                             <span className="zn-acts__kind">
                               {t(
@@ -254,7 +250,7 @@ export function ActivitiesPage() {
                               <span className="zn-acts__note">{activity.note}</span>
                             )}
                           </span>
-                          <span className="zn-acts__facts zn-mono">{facts.join(" · ")}</span>
+                          <span className="zn-acts__facts zn-mono zn-facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</span>
                           <Pencil size={15} className="zn-acts__edit" aria-hidden="true" />
                           <span className="sr-only">{t("activity:page.edit")}</span>
                         </button>

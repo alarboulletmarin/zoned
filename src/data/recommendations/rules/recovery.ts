@@ -93,12 +93,12 @@ function getAfterRules(profile: WorkoutProfile): RecommendationItem[] {
 
 const recommendationTexts: RecommendationItem[] = [
   {
-    text: "Hydratez-vous bien et faites quelques étirements légers (5 min). C'est suffisant après une séance de récupération.",
+    text: "Hydrate-toi bien et fais quelques étirements légers (5 min). C'est suffisant après une séance de récupération.",
     textEn: "Hydrate well and do a few light stretches (5 min). That is enough after a recovery session.",
     priority: 3,
   },
   {
-    text: "Surélever les jambes 5 à 10 min peut aider la circulation si vous le souhaitez.",
+    text: "Surélever les jambes 5 à 10 min peut aider la circulation si tu le souhaites.",
     textEn: "Elevating your legs for 5 to 10 min can help circulation if you wish.",
     priority: 3,
   },
@@ -123,7 +123,7 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 2,
   },
   {
-    text: "Assurez-vous de bien vous hydrater dans l'heure qui suit.",
+    text: "Assure-toi de bien t'hydrater dans l'heure qui suit.",
     textEn: "Make sure to hydrate well in the hour after.",
     priority: 2,
   },
@@ -138,22 +138,22 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 1,
   },
   {
-    text: "Portez des chaussettes ou manchons de compression dans les heures suivant la séance.",
+    text: "Porte des chaussettes ou manchons de compression dans les heures suivant la séance.",
     textEn: "Wear compression socks or sleeves in the hours after the session.",
     priority: 2,
   },
   {
-    text: "Priorisez le sommeil : visez 8h minimum la nuit suivante pour optimiser la réparation musculaire.",
+    text: "Priorise le sommeil : vise 8h minimum la nuit suivante pour optimiser la réparation musculaire.",
     textEn: "Prioritize sleep: aim for at least 8 hours the following night for optimal muscle repair.",
     priority: 1,
   },
   {
-    text: "Attendez 48h avant la prochaine séance intense pour permettre une récupération complète.",
+    text: "Attends 48h avant la prochaine séance intense pour permettre une récupération complète.",
     textEn: "Wait 48 hours before your next intense session to allow full recovery.",
     priority: 1,
   },
   {
-    text: "Le foam rolling est essentiel après les sorties longues : insistez sur les quadriceps et les mollets.",
+    text: "Le foam rolling est essentiel après les sorties longues : insiste sur les quadriceps et les mollets.",
     textEn: "Foam rolling is essential after long runs: focus on quads and calves.",
     priority: 1,
   },
@@ -168,12 +168,12 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 2,
   },
   {
-    text: "Le lendemain, privilégiez une sortie en récupération active en Z1 (20-30 min).",
+    text: "Le lendemain, privilégie une sortie en récupération active en Z1 (20-30 min).",
     textEn: "The next day, opt for an active recovery run in Z1 (20-30 min).",
     priority: 2,
   },
   {
-    text: "Insistez sur les étirements des quadriceps et des mollets, très sollicités en côtes.",
+    text: "Insiste sur les étirements des quadriceps et des mollets, très sollicités en côtes.",
     textEn: "Focus on stretching quads and calves, which are heavily used on hills.",
     priority: 1,
   },
@@ -193,12 +193,12 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 3,
   },
   {
-    text: "Le travail au seuil fatigue les jambes en profondeur : n'oubliez pas le foam roller sur les ischio-jambiers.",
+    text: "Le travail au seuil fatigue les jambes en profondeur : n'oublie pas le foam roller sur les ischio-jambiers.",
     textEn: "Threshold work deeply fatigues the legs: don't skip foam rolling your hamstrings.",
     priority: 2,
   },
   {
-    text: "Les changements de rythme sollicitent différents groupes musculaires : étirez largement.",
+    text: "Les changements de rythme sollicitent différents groupes musculaires : étire largement.",
     textEn: "Pace changes engage different muscle groups: stretch broadly.",
     priority: 2,
   },

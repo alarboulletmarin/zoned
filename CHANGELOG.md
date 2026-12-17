@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-17
+
+### Added
+
+- New art direction, the Point: the vermillion dot of the wordmark becomes the app's character in every drawing, including the zones and the share cards. On opening, the Point runs alone, then jumps into the header and lands as the wordmark's dot while the app appears underneath: 1.74s instead of 2.67s, and the app answers clicks from the jump on. (#327)
+- Clicking the Point plays a short animation of its scene, one to three seconds, then it takes its pose back; nothing moves with reduced motion. (#327)
+- Category pictograms accompany session names and family labels across the library, cards, session page, search, plans, weeks and Today, and the phone menu gets its own; plan activities (cycling, commute, swimming, yoga, rest) too. Content gets its own pictograms where it is at least 20px: nutrition, race day, tips, the science of a session, related reading. (#327)
+
+### Changed
+
+- Every icon is now drawn in the Point's line instead of Material Symbols: commands without a dot, notions with it from 20px and a simpler drawing below. The sparkle is gone, replaced by a drawing for each meaning (generate, new, free, women runners). (#327)
+- French addresses the reader with tu everywhere (articles, catalogue, interface, guides), and the last English terms give way to the French the app uses (affûtage, décharge, schéma). Decimals follow the reader's language, 4,5 km in French, German and Italian; exports keep the point.
+- Replace middle-dot separators and abbreviated screen labels with phrases or spaced measures in all four languages. (#240)
+- The week total counts every session's minutes, cycling, commute and swimming included, and a bike-only week keeps its total; distance stays running-only. Plan statistics are reworked: bars on equal tracks, labelled session types, and the easy and hard split measured from minutes per zone, intermediate races counting as hard.
+- The library's shortcut row is gone: 30 min or less, Beginner and No track stay in Filters, and Favorites joins the All, Road, Trail row on phones, so nothing scrolls sideways any more.
+- The glossary merges duplicate lactate threshold entries, keeps old links working, uses consistent term casing and displays repeated acronyms once. Its search field matches the 44px controls.
+
+### Fixed
+
+- Accent text and accent-filled buttons pass WCAG AA contrast in both themes, and the last automated accessibility failures are cleared: glossary links nested in disclosures, the race week strip out of keyboard reach, links told apart by colour alone, tap targets under 24px.
+- The library sorts both ways: a second click on a column header (or the arrow beside the sort on phones) reverses duration, level or peak, and the order is kept in the URL.
+- Empty states, the 404 page and the error screen are centred at every width, with balanced lines instead of a sentence cut at a narrow column.
+- Ready-made plans keep strength on its intended day instead of pushing it to the end of every week. Align ready-made week budgets and recovery guidance, race-free plan metadata, strength duration and muscle bars, trail density, session time axes and marathon finish labels.
+- Race nutrition: gels cover about 60% of the carbohydrates and the drink the rest, now said beside the total, with gel counts and times recomputed.
+- Cycling and swimming favourites appear on the Favourites page, and the VMA line no longer shows under bike and swim sessions.
+- Back links share one style, side margins line up, wide tables show they scroll, card facts wrap instead of being cut and plan names wrap.
+
 ## [1.5.4] - 2026-12-10
 
 ### Changed

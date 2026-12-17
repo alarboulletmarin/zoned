@@ -22,7 +22,7 @@
     "durationLabel": "Duration",
     "weightLabel": "Weight (optional)",
     "carbsPerHour": "Carbs / hour",
-    "totalLabel": "{{value}}g total",
+    "totalLabel": "{{value}} g total, {{drink}} g of it from the drink",
     "gelsNeeded": "Gels needed",
     "gelFrequency": "every {{min}} min",
     "gelNotNeeded": "not needed",
@@ -33,6 +33,8 @@
     "waterSufficient": "water sufficient",
     "fuelingTimeline": "Fueling Timeline",
     "timeStart": "Start",
+    "timeBefore": "{{time}} before the start",
+    "timeAfter": "{{time}} after the start",
     "tips": "Tips",
     "faq": {
       "carbsPerDay": "How many carbs should a runner eat per day?",

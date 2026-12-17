@@ -13,7 +13,7 @@
     "weightHint": "Usato per calibrare nutrizione e idratazione.",
     "timeHint": "Digita le cifre, si sistemano da sole: 4500 vale 45:00, 33000 vale 3:30:00.",
     "timeInvalid": "Questo tempo non si legge. Prova 4500 per 45:00.",
-    "timeReading": "Cioè {{time}} · {{pace}}",
+    "timeReading": "Cioè {{time}}, {{pace}}",
     "startInvalid": "Un orario di partenza va da 0:00 a 23:59, ad esempio 830 per le 8:30.",
     "generate": "Genera il mio piano gara",
     "regenerate": "Rigenera piano",
@@ -50,7 +50,7 @@
     "recovery": "Dopo"
   },
   "sections": {
-    "dayBefore": "Vigilia (G-1)",
+    "dayBefore": "Vigilia",
     "packing": "Borsa e logistica",
     "morning": "Mattino",
     "warmup": "Riscaldamento",
@@ -228,7 +228,7 @@
       "passage": "Trascorso",
       "clock": "Ora"
     },
-    "passagesTitle": "Passaggi · {{strategy}}",
+    "passagesTitle": "Passaggi, {{strategy}}",
     "passagesHint": "Ora all'orologio a ogni passaggio, partenza alle {{time}}."
   },
   "day": {
@@ -244,7 +244,7 @@
     "left_one": "{{count}} min restante",
     "left_other": "{{count}} min restanti",
     "over": "è finita, bravo!",
-    "kmNow": "km {{km}} · punta a {{pace}}",
+    "kmNow": "km {{km}}, punta a {{pace}}",
     "passage": "passaggio km {{km}} alle {{time}}",
     "done": "Segna fatto",
     "doneDone": "Fatto",

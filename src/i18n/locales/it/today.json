@@ -238,7 +238,7 @@
     },
     "endurance": {
       "label": "Resistenza",
-      "short": "Resist.",
+      "short": "Resistenza",
       "code": "Z1-Z2",
       "spoken": "Da Z1 a Z2"
     },

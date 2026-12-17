@@ -1,3 +1,5 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import type { SupportedLanguage } from "@/i18n/languages";
 import {
   useCallback,
@@ -124,14 +126,17 @@ import {
 } from "@/lib/units";
 import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
-import { useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { UnitSystem } from "@/types/settings";
-import DoorToday from "@/assets/doodles/door-today.svg?react";
+import trailRaw from "@/assets/doodles/trail.svg?raw";
 import { shortSourceName } from "@/lib/todayComposeTimeline";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Trail = pointScene("trail", trailRaw);
 
 /**
  * Un glyphe par famille de séance, et ce sont ceux de la bibliothèque : le
@@ -140,12 +145,16 @@ import { shortSourceName } from "@/lib/todayComposeTimeline";
  * endroit (`library:activityToggle`), pour que la course ne s'appelle pas
  * Course ici et Course à pied là.
  */
+/** Material glyphs for the 9 to 13px rail and month marks, too small for a pictogram. */
 const KIND_ICONS: Record<SessionKind, FunctionComponent<IconProps>> = {
   running: Run,
   cycling: Bike,
   swimming: Pool,
   strength: Dumbbell,
 };
+
+/** The glyph of a placed session: its activity kind when it is one, else its sport. */
+const sessionGlyph = (s: PlanSession) => ACTIVITY_ICONS[activityKindOf(s.workoutId)?.kind ?? sessionKind(s)];
 
 /**
  * Le cockpit.
@@ -1093,7 +1102,7 @@ export function TodayPage() {
                 className="zn-mono"
                 items={[
                   formatDurationMinutes(activity.durationMin),
-                  activity.distanceKm ? `${activity.distanceKm} km` : null,
+                  activity.distanceKm ? `${formatDecimal(activity.distanceKm)} km` : null,
                   activity.elevationGainM ? `+${activity.elevationGainM} m` : null,
                 ]}
               />
@@ -1324,7 +1333,7 @@ export function TodayPage() {
       {settings.cockpit.art && (isLoading || (focus.state !== "none" && !upcoming)) && (
         <IllustrationSlot
           className="zn-cockpit__art"
-          art={DoorToday}
+          art={Trail}
           brief={t("today:art.brief")}
           label={t("today:art.label")}
         />
@@ -1397,7 +1406,7 @@ function CockpitSession({
      premier : on ne prépare pas le même sac pour un footing et pour une
      séance de natation. */
   const kind = sessionKind(session);
-  const KindIcon = KIND_ICONS[kind];
+  const KindIcon = sessionGlyph(session);
 
   const [closeOpen, setCloseOpen] = useState(false);
   const [closeAnchor, setCloseAnchor] = useState<HTMLElement | null>(null);
@@ -1551,7 +1560,7 @@ function CockpitSession({
             donc le nom de la famille est écrit à côté, invisible : une
             information portée par la seule forme n'est pas portée. */}
         <div className="zn-cockpit__title-row">
-          <KindIcon className="zn-cockpit__kind" size={22} />
+          <span className="zn-category-slot">{workout ? <CategoryIcon category={workout.category} size="lg" /> : <KindIcon size={24} />}</span>
           <span className="sr-only">{t(`library:activityToggle.${kind}`)}</span>
 
           <Heading className="zn-display zn-cockpit__headline" data-level="3">

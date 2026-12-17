@@ -82,9 +82,9 @@
       "title": "Coffee before a race",
       "lede": "Coffee (or caffeine) is one of the few products that really works to run better. Count 3 to 6 mg per kilo of your weight, taken 60 minutes before the start. For 70 kg, that's 210 to 420 mg, or 2 to 4 cups. In capsule form, the dosing is more precise. One thing to know: some people metabolize coffee slowly (genetics). They feel the opposite, palpitations, stomach aches. If that's you, drop to 1-2 mg/kg or skip it.",
       "steps": {
-        "t90": { "label": "T-90 min", "action": "Coffee or capsule. If you don't drink it daily: 3 mg/kg. If you do: 6 mg/kg." },
-        "t60": { "label": "T-60 min", "action": "Caffeine peaks in your blood now. Use this time to finish hydrating and hit the bathroom." },
-        "t30": { "label": "T-30 min", "action": "You start warming up. No more coffee now, it would kick in too late." },
+        "t90": { "label": "90 min before the start", "action": "Coffee or capsule. If you don't drink it daily: 3 mg/kg. If you do: 6 mg/kg." },
+        "t60": { "label": "60 min before the start", "action": "Caffeine peaks in your blood now. Use this time to finish hydrating and hit the bathroom." },
+        "t30": { "label": "30 min before the start", "action": "You start warming up. No more coffee now, it would kick in too late." },
         "t0":  { "label": "Race start", "action": "Full effect for 3-4 hours. On an ultra, you can take a small dose again mid-race." }
       },
       "contraindications": {
@@ -114,8 +114,8 @@
       "timelineLabel": "Race week timeline",
       "stepLabel": "Step {{current}} of {{total}}",
       "dayLabels": {
-        "j7": "D-7", "j6": "D-6", "j5": "D-5", "j4": "D-4",
-        "j3": "D-3", "j2": "D-2", "j1": "D-1", "j0": "Race day"
+        "j7": "7 days before", "j6": "6 days before", "j5": "5 days before", "j4": "4 days before",
+        "j3": "3 days before", "j2": "2 days before", "j1": "The day before", "j0": "Race day"
       },
       "j7": { "title": "Cut volume",         "detail": "Volume divided by 5. Keep short intensity. Regular balanced meals." },
       "j6": { "title": "Cut excesses",       "detail": "No alcohol (it harms muscle repair). No fried foods or heavy meals." },
@@ -131,9 +131,9 @@
       "title": "Before the effort",
       "lede": "The closer you get to the start, the more you want quick sugar in small amounts. Your stomach should be quiet at the start. Golden rule: nothing new on race day. What you eat that day, you've already tested on long runs, several times.",
       "chips": {
-        "t3h":    { "label": "T-3 h",    "value": "1 to 3 g/kg of carbs",  "helper": "Familiar meal, low fiber and fat. Ex: white pasta + chicken breast + ripe banana" },
-        "t1h":    { "label": "T-1 h",    "value": "30 to 60 g of carbs",   "helper": "Light snack: ripe banana, applesauce, white bread with honey" },
-        "t15min": { "label": "T-15 min", "value": "Gel or drink",          "helper": "Optional. Useful mainly if the race lasts more than 1 h 30" }
+        "t3h":    { "label": "3 h before the start",    "value": "1 to 3 g/kg of carbs",  "helper": "Familiar meal, low fiber and fat. Ex: white pasta + chicken breast + ripe banana" },
+        "t1h":    { "label": "1 h before the start",    "value": "30 to 60 g of carbs",   "helper": "Light snack: ripe banana, applesauce, white bread with honey" },
+        "t15min": { "label": "15 min before the start", "value": "Gel or drink",          "helper": "Optional. Useful mainly if the race lasts more than 1 h 30" }
       }
     },
 

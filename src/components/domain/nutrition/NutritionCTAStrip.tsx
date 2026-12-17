@@ -4,11 +4,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
-  Calculator,
-  Book,
-  GraduationCap,
-  Flag,
 } from "@/components/icons";
+import { CalculatorIcon, GlossaryIcon, ArticleIcon, FinishIcon } from "@/components/domain/ConceptIcon";
 import type { IconProps } from "@/components/icons";
 
 interface CtaItem {
@@ -19,10 +16,10 @@ interface CtaItem {
 }
 
 const CTAS: CtaItem[] = [
-  { to: "/guides/nutrition", Icon: Calculator, titleKey: "hub.ctaStrip.guide.title", subtitleKey: "hub.ctaStrip.guide.subtitle" },
-  { to: "/glossary", Icon: Book, titleKey: "hub.ctaStrip.glossary.title", subtitleKey: "hub.ctaStrip.glossary.subtitle" },
-  { to: "/learn/nutrition", Icon: GraduationCap, titleKey: "hub.ctaStrip.article.title", subtitleKey: "hub.ctaStrip.article.subtitle" },
-  { to: "/race-simulator", Icon: Flag, titleKey: "hub.ctaStrip.simulator.title", subtitleKey: "hub.ctaStrip.simulator.subtitle" },
+  { to: "/guides/nutrition", Icon: CalculatorIcon, titleKey: "hub.ctaStrip.guide.title", subtitleKey: "hub.ctaStrip.guide.subtitle" },
+  { to: "/glossary", Icon: GlossaryIcon, titleKey: "hub.ctaStrip.glossary.title", subtitleKey: "hub.ctaStrip.glossary.subtitle" },
+  { to: "/learn/nutrition", Icon: ArticleIcon, titleKey: "hub.ctaStrip.article.title", subtitleKey: "hub.ctaStrip.article.subtitle" },
+  { to: "/race-simulator", Icon: FinishIcon, titleKey: "hub.ctaStrip.simulator.title", subtitleKey: "hub.ctaStrip.simulator.subtitle" },
 ];
 
 export function NutritionCTAStrip() {

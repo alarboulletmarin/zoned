@@ -44,7 +44,7 @@ import { secondsToTimeDigits, hmsParamsToSeconds } from "@/lib/paceFields";
 import { minutesToDurationDigits } from "@/lib/durationFields";
 import { toast } from "@/components/ui/toast";
 import { exportRaceSimToPDF } from "@/lib/export/raceSimPdf";
-import { useLanguage, formatDate, getLanguage, getDateLocale, usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, useLanguage, formatDate, getLanguage, getDateLocale, usePickLang } from "@/lib/i18n-utils";
 import { failureReason } from "@/lib/failure";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { minutesToHm } from "@/lib/raceDay";
@@ -55,11 +55,11 @@ function settingsFromInput(input: RaceSimInput): RaceSimSettings {
   const match = RACE_OPTIONS.find((opt) => Math.abs(opt.distanceKm - input.distanceKm) < 0.01);
   return {
     distance: match ? match.value : "custom",
-    customDistance: match ? "" : String(input.distanceKm).replace(".", ","),
+    customDistance: match ? "" : formatDecimal(input.distanceKm),
     targetTime: secondsToTimeDigits(input.targetTimeSeconds, input.distanceKm),
     startTime: minutesToDurationDigits(timeToMinutes(input.startTime)),
     strategy: input.strategy,
-    weight: input.bodyWeightKg?.toString().replace(".", ",") ?? "",
+    weight: input.bodyWeightKg == null ? "" : formatDecimal(input.bodyWeightKg),
   };
 }
 
@@ -100,7 +100,7 @@ function settingsFromSplitsLink(params: URLSearchParams): RaceSimSettings | null
   return {
     ...DEFAULT_SETTINGS,
     distance: match ? match.value : "custom",
-    customDistance: match ? "" : String(km).replace(".", ","),
+    customDistance: match ? "" : formatDecimal(km),
     targetTime: seconds > 0 ? secondsToTimeDigits(seconds, km) : "",
     startTime: /^\d{3,4}$/.test(start) ? String(Number(start)) : "",
     strategy: strat === "negative" || strat === "positive" ? strat : "even",
@@ -230,7 +230,7 @@ export function RaceSimulatorPage() {
         t("pick.fromPlan"),
       ]
         .filter(Boolean)
-        .join(" · ")
+        .join(", ")
     : null;
 
   const handleSave = useCallback(() => {
@@ -368,7 +368,7 @@ export function RaceSimulatorPage() {
 
   const wristRows = plan
     ? plan.splits.map((s, i) => ({
-        km: String(i === plan.splits.length - 1 ? plan.distanceKm : s.index),
+        km: formatDecimal(i === plan.splits.length - 1 ? plan.distanceKm : s.index),
         split: formatSplitTime(s.splitTimeSeconds),
         passage: formatSplitTime(s.cumulativeTimeSeconds),
       }))
@@ -597,7 +597,7 @@ export function RaceSimulatorPage() {
               )}
               {actions}
             </aside>
-            {hasSplits && <Wristband title={`${title} · ${formatSplitTime(plan.targetTimeSeconds)}`} rows={wristRows} />}
+            {hasSplits && <Wristband title={`${title}, ${formatSplitTime(plan.targetTimeSeconds)}`} rows={wristRows} />}
           </>
         )}
 

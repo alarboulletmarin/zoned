@@ -13,10 +13,10 @@
 .zn-crash {
   display: flex;
   flex-direction: column;
-  /* Left-aligned like the 404, and for the same reason: the screen reads as one
-     sentence from top to bottom, and a centred block over a button row that
-     starts at the left edge breaks that axis. */
-  align-items: flex-start;
+  /* Centred like the 404 and the empty states. */
+  align-items: center;
+  text-align: center;
+  text-wrap: balance;
   gap: var(--sp-10);
 
   inline-size: 100%;

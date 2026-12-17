@@ -44,7 +44,7 @@ export function AboutPage() {
     {
       key: "credits",
       term: t("content:about.credits.title"),
-      text: `${t("content:about.credits.framework")} · ${t("content:about.credits.ui")}`,
+      text: `${t("content:about.credits.framework")}, ${t("content:about.credits.ui")}`,
     },
   ];
 
@@ -120,7 +120,7 @@ export function AboutPage() {
           </div>
 
           <div
-            className="zn-cluster"
+            className="zn-cluster zn-about__links"
             style={{ "--gap": "var(--sp-5)" } as CSSProperties}
           >
             <Button variant="outline" size="sm" asChild>
@@ -143,9 +143,9 @@ export function AboutPage() {
           <p className="zn-caption zn-muted">
             {t("content:aboutPage.agentsLead")}{" "}
             <Link className="zn-inline-link" to="/agents">{t("content:aboutPage.agentsPage")}</Link>
-            {" · "}
+            {", "}
             <a className="zn-inline-link" href="/llms.txt">llms.txt</a>
-            {" · "}
+            {", "}
             <a className="zn-inline-link" href="/api/v1/index.json">{t("content:aboutPage.agentsApi")}</a>
           </p>
         </section>

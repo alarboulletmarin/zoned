@@ -7,7 +7,7 @@ import type { GlossaryTerm } from "../types";
 export const injuriesTerms: GlossaryTerm[] = [
   {
     id: "periostite-tibiale",
-    term: "Périostite Tibiale",
+    term: "Périostite tibiale",
     termEn: "Shin Splints",
     category: "injuries",
     shortDefinition:
@@ -27,7 +27,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "fasciite-plantaire",
-    term: "Fasciite Plantaire",
+    term: "Fasciite plantaire",
     termEn: "Plantar Fasciitis",
     category: "injuries",
     shortDefinition:
@@ -47,7 +47,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "syndrome-essuie-glace",
-    term: "Syndrome de l'Essuie-Glace",
+    term: "Syndrome de l'essuie-glace",
     termEn: "Iliotibial Band Syndrome",
     category: "injuries",
     shortDefinition:
@@ -87,7 +87,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "syndrome-rotulien",
-    term: "Syndrome Rotulien",
+    term: "Syndrome rotulien",
     termEn: "Runner's Knee",
     category: "injuries",
     shortDefinition:
@@ -107,7 +107,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "fracture-stress",
-    term: "Fracture de Stress",
+    term: "Fracture de stress",
     termEn: "Stress Fracture",
     category: "injuries",
     shortDefinition:
@@ -134,7 +134,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "crampe",
-    term: "Crampe Musculaire",
+    term: "Crampe musculaire",
     termEn: "Muscle Cramp",
     category: "injuries",
     shortDefinition:
@@ -174,7 +174,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "ongle-noir",
-    term: "Ongle Noir",
+    term: "Ongle noir",
     termEn: "Black Toenail",
     category: "injuries",
     shortDefinition:
@@ -194,7 +194,7 @@ export const injuriesTerms: GlossaryTerm[] = [
   },
   {
     id: "syndrome-loges",
-    term: "Syndrome des Loges",
+    term: "Syndrome des loges",
     termEn: "Compartment Syndrome",
     category: "injuries",
     shortDefinition:

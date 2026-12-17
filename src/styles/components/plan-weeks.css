@@ -127,6 +127,7 @@
 /* One outline around the week, hairlines between the days: seven separately
    outlined cards read as seven unrelated objects. */
 .zn-pw__list {
+  --picto-paper: var(--surface-card);
   overflow: hidden;
   background: var(--surface-card);
   border: var(--border-rule);

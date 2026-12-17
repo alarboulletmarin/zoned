@@ -81,42 +81,6 @@
   border-radius: var(--r-3xl);
 }
 
-/* ── back link ────────────────────────────────────────────────────────── */
-
-/* The way out, on the line above everything else. Ink, not vermillon: the
-   accent belongs to the screen's forward action. Written to fit both an <a>
-   and a <button>, the glossary term offers history-back as well as the index, so the button's own chrome is cleared here. */
-.zn-ref__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-4);
-  min-block-size: var(--hit-min);
-
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-
-  font: var(--type-body-sm);
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-ref__back:hover {
-  color: var(--ink-1);
-}
-
-.zn-ref__back:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-ref__back > svg {
-  inline-size: 15px;
-  block-size: 15px;
-  flex: none;
-}
-
 /* ── glossary: search and filter ──────────────────────────────────────── */
 
 /* The search pill and the category select share one line on desktop and stack
@@ -132,8 +96,7 @@
   }
 }
 
-/* The drawn pill IS the control: 12/16 and a 44px floor, the geometry the
-   design's Input states. */
+/* The pill contains the input within the shared 44px control height. */
 .zn-ref__search {
   display: flex;
   align-items: center;
@@ -141,7 +104,8 @@
   flex: 1;
   min-inline-size: 0;
 
-  padding: 12px 16px;
+  padding: 0 16px;
+  block-size: var(--hit-min);
   min-block-size: var(--hit-min);
 
   background: var(--surface-card);
@@ -164,20 +128,12 @@
 
 .zn-ref__search-input {
   flex: 1;
+  align-self: stretch;
   min-inline-size: 0;
   border: none;
   background: transparent;
   font: var(--type-body);
   color: inherit;
-}
-
-/* Le champ mesurait 25 px de haut : c'est le seul contrôle de saisie de l'app
-   qui passait sous le plancher tactile, parce que sa capsule le portait et pas
-   lui. Sur un doigt, la cible est le champ, pas la capsule. */
-@media (pointer: coarse) {
-  .zn-ref__search-input {
-    min-block-size: var(--hit-min);
-  }
 }
 
 .zn-ref__search-input:focus-visible {
@@ -224,8 +180,11 @@
 /* Composed onto .zn-select-trigger, which deliberately declares no width,
    both classes are named so the width holds whatever order the two files are
    imported in. */
+/* As wide as its longest category in every language (Verletzungen &
+   Pravention needs 301px with the icons, measured): at 224px the French
+   Toutes les categories lost its s, cut without even an ellipsis. */
 .zn-select-trigger.zn-ref__filter {
-  inline-size: 224px;
+  inline-size: 19rem;
   flex: none;
 }
 
@@ -431,14 +390,15 @@
 /* ── 404 ──────────────────────────────────────────────────────────────── */
 
 /* A figure walks towards the status code, a mono dimension; then the title,
-   the sentence and the button, left-aligned like the rest of the column: the
-   screen reads as one sentence from top to bottom. No alert, no glyph, the
-   drawing is the sentence. No rule under it, so nothing bleeds out of the
-   column (docs/doodles.md, Plus aucune ligne). */
+   the sentence and the button, centred like the empty states: on a page with
+   nothing else on it, a block on the left reads as forgotten in a corner. No
+   alert, no glyph, the drawing is the sentence. No rule under it, so nothing
+   bleeds out of the column (docs/doodles.md, Plus aucune ligne). */
 .zn-void {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: var(--sp-10);
   padding-block: var(--sp-20);
 }
@@ -459,7 +419,6 @@
   inline-size: auto;
   flex: none;
   color: var(--text-body);
-  transform: scaleX(-1);
 }
 
 /* The code, as a datum: mono, bold, in faint ink, its baseline level with the
@@ -477,8 +436,10 @@
   color: var(--text-faint);
 }
 
+/* Balanced: the two sentences break into even lines, not one word alone. */
 .zn-void__body {
-  max-inline-size: 46ch;
+  max-inline-size: 56ch;
+  text-wrap: balance;
 }
 
 @media (max-width: 640px) {

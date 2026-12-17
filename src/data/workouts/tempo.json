@@ -94,8 +94,8 @@
       ],
       "coachingTips": [
         "L'allure tempo = allure marathon + 10-20 sec/km",
-        "Vous devez pouvoir prononcer des phrases courtes",
-        "Maintenez un effort constant"
+        "Tu dois pouvoir prononcer des phrases courtes",
+        "Maintiens un effort constant"
       ],
       "coachingTipsEn": [
         "Tempo pace = marathon pace + 10-20 sec/km",
@@ -214,8 +214,8 @@
       ],
       "coachingTips": [
         "Parfait pour s'initier au tempo",
-        "Concentrez-vous sur les sensations",
-        "Progressez de 2-3 min par semaine"
+        "Concentre-toi sur les sensations",
+        "Progresse de 2-3 min par semaine"
       ],
       "coachingTipsEn": [
         "Perfect for getting started with tempo",
@@ -343,8 +343,8 @@
         }
       ],
       "coachingTips": [
-        "Séance exigeante, réservez-la pour les semaines normales",
-        "Hydratez-vous avant et après",
+        "Séance exigeante, réserve-la pour les semaines normales",
+        "Hydrate-toi avant et après",
         "Excellente préparation marathon"
       ],
       "coachingTipsEn": [
@@ -483,7 +483,7 @@
       ],
       "coachingTips": [
         "Chaque bloc au même rythme",
-        "La récupération est courte, restez actif",
+        "La récupération est courte, reste actif",
         "Parfait pour progresser vers le tempo continu"
       ],
       "coachingTipsEn": [
@@ -634,7 +634,7 @@
       "coachingTips": [
         "Progression très douce, quelques secondes/km",
         "Le dernier bloc doit rester contrôlable",
-        "Excellente préparation pour les négative splits"
+        "Excellente préparation pour la course en négatif (negative split)"
       ],
       "coachingTipsEn": [
         "Very gradual progression, just a few seconds/km",
@@ -1101,8 +1101,8 @@
         }
       ],
       "coachingTips": [
-        "Utilisez votre montre GPS pour calibrer l'allure",
-        "Ressentez cette allure, mémorisez-la",
+        "Utilise ta montre GPS pour calibrer l'allure",
+        "Ressens cette allure, mémorise-la",
         "Idéal sur parcours plat et mesuré"
       ],
       "coachingTipsEn": [
@@ -1223,7 +1223,7 @@
       ],
       "coachingTips": [
         "Allure semi = entre marathon et seuil",
-        "Respirez de manière contrôlée",
+        "Respire de manière contrôlée",
         "Séance clé pour prépa semi-marathon"
       ],
       "coachingTipsEn": [
@@ -1348,9 +1348,9 @@
         }
       ],
       "coachingTips": [
-        "Maintenez l'effort, pas l'allure",
-        "Poussez légèrement en montée",
-        "Récupérez dans les descentes"
+        "Maintiens l'effort, pas l'allure",
+        "Pousse légèrement en montée",
+        "Récupère dans les descentes"
       ],
       "coachingTipsEn": [
         "Maintain effort, not pace",
@@ -1742,8 +1742,8 @@
         }
       ],
       "coachingTips": [
-        "Laissez le GPS à la maison",
-        "Courez à la sensation",
+        "Laisse le GPS à la maison",
+        "Cours à la sensation",
         "L'effort doit être soutenu mais tenable"
       ],
       "coachingTipsEn": [
@@ -1861,8 +1861,8 @@
         }
       ],
       "coachingTips": [
-        "Trouvez des partenaires de niveau similaire",
-        "Alternez qui mène toutes les 5min",
+        "Trouve des partenaires de niveau similaire",
+        "Alterne qui mène toutes les 5min",
         "Le draft aide à maintenir l'allure"
       ],
       "coachingTipsEn": [
@@ -2285,9 +2285,9 @@
       ],
       "coachingTips": [
         "Z3 = effort soutenu mais contrôlable",
-        "Vous devez pouvoir prononcer des phrases courtes",
+        "Tu dois pouvoir prononcer des phrases courtes",
         "Séance passerelle vers le tempo classique de 20-25min",
-        "Progressez de 2min par semaine sur chaque bloc"
+        "Progresse de 2min par semaine sur chaque bloc"
       ],
       "coachingTipsEn": [
         "Z3 = sustained but manageable effort",
@@ -2456,9 +2456,9 @@
       ],
       "coachingTips": [
         "Chaque fraction est à allure constante, pas de variation au sein d'une fraction",
-        "Ne dépassez jamais l'allure marathon, même en fin de séance",
+        "Ne dépasse jamais l'allure marathon, même en fin de séance",
         "Les transitions entre fractions doivent être fluides, sans accélération brutale",
-        "Adaptez la durée totale à votre niveau : 60min pour les intermédiaires, 90min pour les avancés"
+        "Adapte la durée totale à ton niveau : 60min pour les intermédiaires, 90min pour les avancés"
       ],
       "coachingTipsEn": [
         "Each fraction is at constant pace, no variation within a fraction",
@@ -2581,9 +2581,9 @@
         }
       ],
       "coachingTips": [
-        "Cette séance prend tout son sens sur jambes fatiguées, programmez-la le lendemain d'un entraînement de qualité",
+        "Cette séance prend tout son sens sur jambes fatiguées, programme-la le lendemain d'un entraînement de qualité",
         "L'allure cible se situe entre le tempo marathon et le seuil lactique : un effort soutenu mais contrôlable",
-        "Commencez à 10 km et progressez vers 13 km au fil des semaines",
+        "Commence à 10 km et progresse vers 13 km au fil des semaines",
         "La fatigue cumulée simule les sensations des km 30-42 en marathon"
       ],
       "coachingTipsEn": [
@@ -2709,10 +2709,10 @@
         }
       ],
       "coachingTips": [
-        "Le retour au tempo après chaque surge est le moment clé : maintenez l'allure Z3 immédiatement",
+        "Le retour au tempo après chaque surge est le moment clé : maintiens l'allure Z3 immédiatement",
         "Les surges doivent être francs mais contrôlés, allure 5K, pas sprint maximal",
-        "Surveillez votre capacité à retrouver une respiration de tempo entre les surges",
-        "Si vous ne parvenez plus à revenir au tempo, arrêtez les surges et terminez en tempo continu"
+        "Surveille ta capacité à retrouver une respiration de tempo entre les surges",
+        "Si tu ne parviens plus à revenir au tempo, arrête les surges et termine en tempo continu"
       ],
       "coachingTipsEn": [
         "Returning to tempo after each surge is the key moment: maintain Z3 pace immediately",

@@ -321,5 +321,18 @@ describe("addSessionZoneMinutes", () => {
     for (const row of analysis.zoneDistribution) {
       expect(row.minutes).toBe(Math.round((expected[row.zone] || 0) * 10) / 10);
     }
+
+    // Une course intermediaire compte en dur, comme dans les anneaux de la semaine.
+    const raceOnly = {
+      ...plan,
+      weeks: [{ weekNumber: 1, phase: "base", isRecoveryWeek: false, volumePercent: 100, sessions: [
+        { dayOfWeek: 6, workoutId: "__intermediate_race__", sessionType: "race", isKeySession: true, estimatedDurationMin: 45 },
+      ] }],
+    } as unknown as TrainingPlan;
+    expect((await computeEnhancedPlanAnalysis(raceOnly)).hardPercentPerWeek).toEqual([{ weekNumber: 1, hardPct: 100 }]);
+    // Le dur par semaine compte les mêmes minutes : Z3 et plus sur le total.
+    const hard = Object.entries(expected).filter(([z]) => Number(z.slice(1)) >= 3).reduce((n, [, m]) => n + m, 0);
+    const total = Object.values(expected).reduce((n, m) => n + m, 0);
+    expect(analysis.hardPercentPerWeek).toEqual([{ weekNumber: 1, hardPct: Math.round((hard / total) * 100) }]);
   });
 });

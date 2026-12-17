@@ -106,7 +106,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
     {
       value: "today",
       label: t("session:addTo.today"),
-      sub: `${dateFormat.format(world.today)} · ${destinationName(world.today)}`,
+      sub: `${dateFormat.format(world.today)}, ${destinationName(world.today)}`,
     },
     {
       value: "day",

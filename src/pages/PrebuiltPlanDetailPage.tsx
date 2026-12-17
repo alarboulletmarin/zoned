@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -9,7 +10,7 @@ import {
   Clock,
   Flag,
   List,
-  Sparkles,
+  Generate,
   Star,
 } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
@@ -51,6 +52,7 @@ export function PrebuiltPlanDetailPage() {
   const localize = useLocalize();
 
   const prebuilt = slug ? getPrebuiltBySlug(slug) : undefined;
+  const [workoutCategories, setWorkoutCategories] = useState<Record<string, AnyWorkoutTemplate["category"]>>({});
   const [workoutNames, setWorkoutNames] = useState<Record<string, string>>({});
   const [expandedWeeks, setExpandedWeeks] = useState<Set<number>>(new Set());
   const [preferredView, setPreferredView] = useState<"calendar" | "list">(
@@ -106,11 +108,14 @@ export function PrebuiltPlanDetailPage() {
       }),
     ).then((results) => {
       const names: Record<string, string> = {};
+      const categories: Record<string, AnyWorkoutTemplate["category"]> = {};
       for (const [wid, workout] of results) {
         if (workout) {
+          categories[wid] = workout.category;
           names[wid] = pick(workout, "name");
         }
       }
+      setWorkoutCategories(categories);
       setWorkoutNames(names);
     });
   }, [prebuilt, lang]);
@@ -186,7 +191,7 @@ export function PrebuiltPlanDetailPage() {
     raceMeta ? pick(raceMeta, "label") : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   const seoDescription = t("prebuilt.seoDescription", {
     name,
@@ -232,12 +237,10 @@ export function PrebuiltPlanDetailPage() {
       />
 
       <div className="zn-pw">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to={localeTo("/plan/new/prebuilt", lang)}>
-            <ArrowLeft size={16} />
-            {t("prebuilt.backToPlans")}
-          </Link>
-        </Button>
+        <Link to={localeTo("/plan/new/prebuilt", lang)} className="zn-back zn-pw__back">
+          <ArrowLeft size={16} />
+          {t("prebuilt.backToPlans")}
+        </Link>
 
         <section className="zn-pw__band">
           <div className="zn-pw__head">
@@ -256,7 +259,7 @@ export function PrebuiltPlanDetailPage() {
 
             {/* The screen's one vermillon fill. */}
             <Button size="lg" onClick={handleUse}>
-              <Sparkles size={17} />
+              <Generate size={17} />
               {t("prebuilt.useThisPlan")}
             </Button>
           </div>
@@ -306,7 +309,7 @@ export function PrebuiltPlanDetailPage() {
                       aria-hidden="true"
                     />
                     <span>
-                      {pick(PHASE_META[segment.phase], "label")} · {segment.weeks}{" "}
+                      {pick(PHASE_META[segment.phase], "label")}, {segment.weeks}{" "}
                       {t("prebuilt.weeksShort")}
                     </span>
                   </li>
@@ -365,6 +368,7 @@ export function PrebuiltPlanDetailPage() {
               <PlanCalendar
                 plan={previewPlan}
                 workoutNames={workoutNames}
+                workoutCategories={workoutCategories}
                 currentWeek={0}
                 lang={lang}
               />
@@ -394,7 +398,7 @@ export function PrebuiltPlanDetailPage() {
                           aria-hidden="true"
                         />
                         <span className="zn-pw__wk-name">
-                          {weekLabel} · {pick(PHASE_META[week.phase], "label")}
+                          {weekLabel}, {pick(PHASE_META[week.phase], "label")}
                         </span>
                         {week.isRecoveryWeek && (
                           <Badge variant="secondary">
@@ -451,7 +455,8 @@ export function PrebuiltPlanDetailPage() {
                                           : t("intermediateGoals.raceDayLabel")}
                                       </span>
                                     ) : (
-                                      <span className="zn-pw__sess-name">
+                                      <span className="zn-pw__sess-name zn-category-label">
+                                        <span className="zn-category-slot">{workoutCategories[session.workoutId] && <CategoryIcon category={workoutCategories[session.workoutId]} size="sm" />}</span>
                                         {workoutNames[session.workoutId] ||
                                           session.workoutId}
                                       </span>
@@ -462,7 +467,6 @@ export function PrebuiltPlanDetailPage() {
                                     {session.isKeySession && (
                                       <span className="zn-sess__key">
                                         <Star
-                                          filled
                                           size={15}
                                           aria-hidden="true"
                                         />

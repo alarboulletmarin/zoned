@@ -1,16 +1,19 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
 import { useState, useRef, useMemo, useCallback, useEffect, memo } from "react";
 import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
-import { Star, Flag, Clock, Trash2, Eye, Dumbbell } from "@/components/icons";
+import { FinishIcon } from "@/components/domain/ConceptIcon";
+import { Star, Clock, Trash2, Eye, Dumbbell } from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { TrainingPlan, PlanSession, IntermediateGoal } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { ZoneScale } from "@/components/visualization";
-import { usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLang } from "@/lib/i18n-utils";
 import { toast } from "@/components/ui/toast";
 import { SESSION_ZONE, sessionColor } from "@/lib/sessionColors";
 
@@ -24,6 +27,7 @@ function isZoned(sessionType: string): boolean {
 interface PlanCalendarProps {
   plan: TrainingPlan;
   workoutNames: Record<string, string>;
+  workoutCategories?: Record<string, AnyWorkoutTemplate["category"]>;
   currentWeek: number;
   lang: SupportedLanguage;
   onSessionClick?: (weekNumber: number, sessionIndex: number, workoutId: string) => void;
@@ -56,6 +60,7 @@ interface PlanCalendarProps {
 export const PlanCalendar = memo(function PlanCalendar({
   plan,
   workoutNames,
+  workoutCategories,
   currentWeek,
   lang,
   onSessionClick,
@@ -495,7 +500,7 @@ export const PlanCalendar = memo(function PlanCalendar({
                     </span>
                     {week.sessions.length > 0 && (
                       <span className="zn-plancal__volume">
-                        ~{Math.round(computeWeekKm(week))}km · {formatDurationMinutes(computeWeekDuration(week))}
+                        ~{Math.round(computeWeekKm(week))}km, {formatDurationMinutes(computeWeekDuration(week))}
                       </span>
                     )}
                     {isCurrent && (
@@ -644,6 +649,7 @@ export const PlanCalendar = memo(function PlanCalendar({
                                     isIntermediateRace={isIntermediateRace}
                                     intermediateRace={week.intermediateRace}
                                     workoutName={sessionName}
+                                    category={workoutCategories?.[session.workoutId]}
                                     onClick={
                                       onSessionClick && !isSpecialSession
                                         ? () =>
@@ -769,6 +775,7 @@ const SessionCell = memo(function SessionCell({
   isIntermediateRace,
   intermediateRace,
   workoutName,
+  category,
   onClick,
   onDelete,
   onToggleComplete,
@@ -780,6 +787,7 @@ const SessionCell = memo(function SessionCell({
   isIntermediateRace?: boolean;
   intermediateRace?: IntermediateGoal;
   workoutName?: string;
+  category?: AnyWorkoutTemplate["category"];
   onClick?: () => void;
   onDelete?: () => void;
   onToggleComplete?: () => void;
@@ -795,7 +803,7 @@ const SessionCell = memo(function SessionCell({
   if (isRaceDay) {
     return (
       <div className="zn-sess" data-kind="race">
-        <Flag className="zn-sess__flag" />
+        <FinishIcon className="zn-sess__flag" />
         <span className="zn-sess__race-label">{t("calendar.race")}</span>
       </div>
     );
@@ -806,7 +814,7 @@ const SessionCell = memo(function SessionCell({
     const distLabel = distMeta ? pick(distMeta, "label") : intermediateRace?.raceDistance;
     return (
       <div className="zn-sess" data-kind="intermediate">
-        <Flag className="zn-sess__flag" />
+        <FinishIcon className="zn-sess__flag" />
         <span className="zn-sess__race-label">
           {distLabel || t("intermediateGoals.raceDayLabel")}
         </span>
@@ -911,6 +919,7 @@ const SessionCell = memo(function SessionCell({
           data-clickable={onClick ? "true" : "false"}
         >
           <div className="zn-sess__head">
+            <span className="zn-category-slot">{category && <CategoryIcon category={category} size="sm" />}</span>
             {isStrength ? (
               <Dumbbell className="zn-sess__icon" />
             ) : (
@@ -921,7 +930,7 @@ const SessionCell = memo(function SessionCell({
             )}
             {session.isKeySession && (
               <span className="zn-sess__key">
-                <Star filled />
+                <Star />
               </span>
             )}
           </div>
@@ -934,9 +943,9 @@ const SessionCell = memo(function SessionCell({
               <span className="zn-sess__facts-text">
                 {formatDurationMinutes(session.estimatedDurationMin)}
                 {session.targetDistanceKm != null && session.targetDistanceKm > 0 && (
-                  <> · {session.sessionType !== "long_run" && "~"}{session.targetDistanceKm}km</>
+                  <>, {session.sessionType !== "long_run" && "~"}{formatDecimal(session.targetDistanceKm)}km</>
                 )}
-                {session.rpe && <> · RPE {session.rpe}</>}
+                {session.rpe && <>, RPE {session.rpe}</>}
               </span>
             </span>
           )}

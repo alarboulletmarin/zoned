@@ -197,7 +197,7 @@ export function PlansPage() {
           <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}>
             {planCount > 0 && (
               <span className="zn-kicker">
-                {t("plansPage.headCount", { count: planCount })} ·{" "}
+                {t("plansPage.headCount", { count: planCount })}, {" "}
                 {t("plansPage.headActive", { count: activePlans.length })}
               </span>
             )}

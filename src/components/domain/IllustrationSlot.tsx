@@ -59,7 +59,7 @@ export function IllustrationSlot({
       style={{ "--slot-h": `${height}px` } as CSSProperties}
     >
       {Art ? (
-        <Art className="zn-slot__art" />
+        <Art className="zn-figure zn-slot__art" />
       ) : (
         <span className="zn-slot__brief">{brief}</span>
       )}

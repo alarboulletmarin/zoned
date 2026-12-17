@@ -256,7 +256,7 @@ export function PlanDialogs({
                 return (
                   <li key={i}>
                     <span className="zn-body zn-body--sm zn-truncate">
-                      {t(`daysShort.${s.dayOfWeek}`)} · {label ? pickLocale(label) : s.sessionType}
+                      {t(`daysShort.${s.dayOfWeek}`)}, {label ? pickLocale(label) : s.sessionType}
                     </span>
                     <span className="zn-mono zn-faint zn-fixed">{s.estimatedDurationMin}{" "}min</span>
                   </li>

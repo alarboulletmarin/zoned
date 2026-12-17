@@ -3,6 +3,114 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.6.0",
+    date: "2026-12-17",
+    changes: {
+      added: [
+        {
+          text: "Nouvelle direction artistique, le Point : le point vermillon du logo devient le personnage de l'app, dans chaque dessin, les zones et les cartes de partage compris. À l'ouverture, le Point court seul, puis saute dans l'en-tête et se pose comme le point du logo pendant que l'app apparaît dessous : 1,74 s au lieu de 2,67 s, et l'app répond aux clics dès le saut.",
+          textEn: "New art direction, the Point: the vermillion dot of the wordmark becomes the app's character in every drawing, including the zones and the share cards. On opening, the Point runs alone, then jumps into the header and lands as the wordmark's dot while the app appears underneath: 1.74s instead of 2.67s, and the app answers clicks from the jump on.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Un clic sur le Point joue une courte animation de sa scène, d'une à trois secondes, puis il reprend sa pose. Rien ne bouge quand le système demande moins d'animations.",
+          textEn: "Clicking the Point plays a short animation of its scene, one to three seconds, then it takes its pose back. Nothing moves when the system asks for reduced motion.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Des pictogrammes du Point accompagnent les noms de séance et les familles dans la bibliothèque, les cartes, la page séance, la recherche, les plans, les semaines et Aujourd'hui, ainsi que le menu du téléphone et les activités du plan : vélo, vélotaf, natation, yoga, repos. Le contenu a les siens dès 20 px : nutrition, jour de course, conseils, science d'une séance, lectures liées.",
+          textEn: "Point pictograms accompany session names and families across the library, cards, session page, search, plans, weeks and Today, as well as the phone menu and plan activities: cycling, commute, swimming, yoga, rest. Content gets its own from 20px: nutrition, race day, tips, the science of a session, related reading.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+      ],
+      changed: [
+        {
+          text: "Toutes les icônes sont dessinées dans le trait du Point au lieu de Material Symbols : les commandes sans point, les notions avec leur point à partir de 20 px et un dessin plus simple en dessous. L'étincelle disparaît, remplacée par un dessin pour chaque sens : générer, nouveau, gratuit, coureuses.",
+          textEn: "Every icon is drawn in the Point's line instead of Material Symbols: commands without a dot, notions with it from 20px and a simpler drawing below. The sparkle is gone, replaced by a drawing for each meaning: generate, new, free, women runners.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Le français tutoie le lecteur partout : articles, catalogue, interface, guides. Les derniers termes anglais laissent la place au français de l'app, comme affûtage, décharge ou schéma. Les nombres décimaux suivent la langue, 4,5 km en français, en allemand et en italien, et les exports gardent le point.",
+          textEn: "French addresses the reader with tu everywhere: articles, catalogue, interface, guides. The last English terms give way to the French the app uses, such as affûtage, décharge or schéma. Decimals follow the reader's language, 4,5 km in French, German and Italian, and exports keep the point.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Les points médians qui collaient des libellés et les abréviations d'écran laissent la place à des phrases ou à des mesures espacées, dans les quatre langues.",
+          textEn: "Middle dots gluing labels together and abbreviated screen labels give way to phrases or spaced measures, in all four languages.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Le total de la semaine compte les minutes de toutes les séances, vélo, vélotaf et natation compris, et une semaine de vélo seul garde son total ; la distance reste celle de la course à pied. Les statistiques du plan sont refaites : barres sur des pistes égales, types de séance nommés, et partage facile et dur mesuré sur les minutes par zone, les courses intermédiaires comptant comme dures.",
+          textEn: "The week total counts every session's minutes, cycling, commute and swimming included, and a bike-only week keeps its total; distance stays running-only. Plan statistics are reworked: bars on equal tracks, named session types, and the easy and hard split measured from minutes per zone, intermediate races counting as hard.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "La rangée de raccourcis de la bibliothèque disparaît : 30 min ou moins, Débutant et Sans piste restent dans Filtres, et Favoris rejoint la rangée Toutes, Route, Trail sur téléphone. Plus rien ne défile sur le côté.",
+          textEn: "The library's shortcut row is gone: 30 min or less, Beginner and No track stay in Filters, and Favorites joins the All, Road, Trail row on phones. Nothing scrolls sideways any more.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Le glossaire fusionne ses deux entrées du seuil lactique, garde les anciens liens, écrit ses termes avec la même casse et n'affiche plus deux fois un sigle. Son champ de recherche a la taille des autres commandes.",
+          textEn: "The glossary merges its two lactate threshold entries, keeps old links working, writes its terms with consistent casing and no longer shows an acronym twice. Its search field matches the other controls.",
+          category: "Glossaire",
+          categoryEn: "Glossary",
+        },
+      ],
+      fixed: [
+        {
+          text: "Le texte en vermillon et les boutons remplis de vermillon passent le contraste WCAG AA dans les deux thèmes, et les derniers défauts relevés par les tests automatiques sont corrigés : liens du glossaire dans un volet repliable, frise de la semaine de course hors de portée du clavier, liens distingués par la seule couleur, cibles tactiles de moins de 24 px.",
+          textEn: "Vermillion text and vermillion-filled buttons pass WCAG AA contrast in both themes, and the last failures found by automated checks are fixed: glossary links inside a collapsible section, the race week strip out of keyboard reach, links told apart by colour alone, tap targets under 24px.",
+          category: "Accessibilité",
+          categoryEn: "Accessibility",
+        },
+        {
+          text: "La bibliothèque trie dans les deux sens : un second clic sur un en-tête de colonne, ou la flèche à côté du tri sur téléphone, inverse la durée, le niveau ou le pic, et l'ordre est gardé dans l'adresse.",
+          textEn: "The library sorts both ways: a second click on a column header, or the arrow beside the sort on phones, reverses duration, level or peak, and the order is kept in the address.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Les écrans vides, la page 404 et l'écran d'erreur sont centrés à toutes les largeurs, avec des lignes équilibrées au lieu d'une phrase coupée dans une colonne étroite.",
+          textEn: "Empty screens, the 404 page and the error screen are centred at every width, with balanced lines instead of a sentence cut in a narrow column.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Les plans tout faits gardent le renfo à son jour au lieu de le pousser en fin de semaine. Les chiffres sont réalignés : budgets et conseils de récupération des semaines toutes prêtes, plans sans course, durée et muscles du renfo, densité de dénivelé du trail, axe de temps des séances, arrivée du marathon à 42,195 km.",
+          textEn: "Ready-made plans keep strength on its day instead of pushing it to the end of the week. The figures are realigned: budgets and recovery advice of ready-made weeks, race-free plans, strength duration and muscles, trail climbing density, session time axes, the marathon finish at 42.195 km.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Nutrition de course : les gels couvrent environ 60 % des glucides et la boisson le reste, ce que la tuile dit maintenant à côté du total, avec le nombre de gels et leurs horaires recalculés.",
+          textEn: "Race nutrition: gels cover about 60% of the carbohydrates and the drink the rest, which the tile now says beside the total, with gel counts and times recomputed.",
+          category: "Nutrition",
+          categoryEn: "Nutrition",
+        },
+        {
+          text: "Les favoris vélo et natation apparaissent dans Mes favoris, et la ligne VMA ne s'affiche plus sous les séances de vélo et de natation.",
+          textEn: "Cycling and swimming favourites appear in My favourites, and the VMA line no longer shows under cycling and swimming sessions.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Finitions relevées en revue : un seul style de lien retour, des marges latérales alignées, les tableaux larges montrent qu'ils défilent, les faits des cartes passent à la ligne au lieu d'être coupés, et les noms de plan aussi.",
+          textEn: "Polish found in review: one back link style, aligned side margins, wide tables show they scroll, card facts wrap instead of being cut, and so do plan names.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.4",
     date: "2026-12-10",
     changes: {
@@ -922,8 +1030,8 @@ export const changelogVersions: ChangelogVersion[] = [
           categoryEn: "UX",
         },
         {
-          text: "Une journée à plusieurs séances dans le cockpit en montre une à la fois, avec un rail d'onglets aussi larges que la durée de chaque séance, chacun dessinant son profil de zones, et un résumé de la journée (`DEUX SÉANCES · 1 H 31`, puis `JOURNÉE BOUCLÉE · 1 H 31`).",
-          textEn: "A day with several sessions in the cockpit shows one at a time, with a rail of tabs as wide as each session's duration, each drawing its zone profile, and a day summary (`TWO SESSIONS · 1 H 31`, then `DAY WRAPPED · 1 H 31`).",
+          text: "Une journée à plusieurs séances dans le cockpit en montre une à la fois, avec un rail d'onglets aussi larges que la durée de chaque séance, chacun dessinant son profil de zones, et un résumé de la journée (`DEUX SÉANCES, 1 H 31`, puis `JOURNÉE BOUCLÉE, 1 H 31`).",
+          textEn: "A day with several sessions in the cockpit shows one at a time, with a rail of tabs as wide as each session's duration, each drawing its zone profile, and a day summary (`TWO SESSIONS, 1 H 31`, then `DAY WRAPPED, 1 H 31`).",
           category: "UX",
           categoryEn: "UX",
         },
@@ -1108,8 +1216,8 @@ export const changelogVersions: ChangelogVersion[] = [
           categoryEn: "UX",
         },
         {
-          text: "Le cockpit (`/today`) gagne un MOIS, à côté de la semaine, sans rien changer d'autre. Un sélecteur `Week / Month` se pose au-dessus de la bande des sept jours ; le mois est le même instrument un cran plus loin, une grille de dates dont le choix recharge la pile en dessous exactement comme la bande le fait, donc une séance de n'importe quelle semaine du plan se lit et se clôture d'ici. Chaque case porte ce que la colonne de la bande porte déjà, en plus petit : les glyphes de sport, une marque par séance dont la FORME dit le statut (contour prévue, pleine faite, hachurée sautée, un trait pour le repos) et le tiret des compléments sous le filet de sol, avec les deux mêmes marques pour le jour choisi (encre sur le numéro) et aujourd'hui (un point rond). La grille réserve toujours six rangées, donc feuilleter d'un mois à cinq rangées vers un mois à six ne déplace rien sous le pouce ; les flèches sont bornées aux mois du plan, et les cases hors du plan sont inertes. Sous la grille, le bilan du mois reprend mot pour mot le bilan de la semaine, borné à AUJOURD'HUI pour le mois en cours : un mois en cours porte des séances qui n'ont pas encore eu lieu, et les compter comme non clôturées accuserait à tort (douze non clôturées le 17, onze simplement à venir) ; ce que le mois prévoit en entier, l'en-tête de la grille le dit (`22 sessions · 20h48`), ce qu'il a vécu jusqu'ici, le bilan le dit. Les kilomètres restent par sport, comme partout. Le mode n'est pas retenu : l'écran d'arrivée est la semaine, tous les matins, et y revenir ramène à aujourd'hui. À partir de 900 px le mois se pose en DEUX COLONNES, la grille et son bilan à gauche et le jour choisi à droite, pour que le mois et la séance se lisent sans défilement : le cockpit est une colonne de 620 px dessinée pour le téléphone et gardée telle quelle sur ordinateur, ce qui est juste pour un écran de dix secondes et faux pour une consultation qui y empilait une grille de six rangées, un bilan et une jauge, 2 100 px de haut avec la moitié de la largeur vide. Sous 900 px la grille garde la colonne unique et l'ordre validé sur téléphone ; le mode semaine ne change pas de forme",
-          textEn: "The cockpit (`/today`) gains a MONTH, beside the week, with nothing else changed. A `Week / Month` switch sits above the seven-day strip; the month is the same instrument one step further, a grid of dates whose pick reloads the stack below it exactly as the strip does, so a session of any week of the plan can be read and closed from here. Each cell carries what the strip's column already carries, scaled down: the sport glyphs, one mark per session whose SHAPE says its status (outline planned, filled done, hatched skipped, a rule for rest) and the complement tick under the ground rule, with the same two marks for the picked day (ink on the number) and today (a round dot). The grid always reserves six rows, so leafing from a five-row month to a six-row one moves nothing under the thumb; the arrows are bounded to the plan's months, and cells outside the plan are inert. Under the grid, the month's review reuses the week review verbatim, bounded to TODAY for the month being lived: a month in progress carries sessions that have not happened yet, and counting them as unclosed would accuse wrongly (twelve unclosed on the 17th, eleven of them simply ahead); what the month plans in full, the grid header says (`22 sessions · 20h48`), what it lived so far, the review says. Kilometres stay per sport, as everywhere. The mode is not remembered: the arrival screen is the week, every morning, and switching back to it returns to today. From 900px the month lays out in TWO COLUMNS, the grid and its review on the left and the picked day on the right, so the month and the session read without scrolling: the cockpit is a 620px column drawn for the phone and kept as such on desktop, which is right for a ten-second screen and wrong for a consultation that stacked a six-row grid, a review and a gauge in it, 2100px tall with half the width empty. Under 900px the grid keeps the single column and the order validated on the phone; the week mode does not change shape",
+          text: "Le cockpit (`/today`) gagne un MOIS, à côté de la semaine, sans rien changer d'autre. Un sélecteur `Week / Month` se pose au-dessus de la bande des sept jours ; le mois est le même instrument un cran plus loin, une grille de dates dont le choix recharge la pile en dessous exactement comme la bande le fait, donc une séance de n'importe quelle semaine du plan se lit et se clôture d'ici. Chaque case porte ce que la colonne de la bande porte déjà, en plus petit : les glyphes de sport, une marque par séance dont la FORME dit le statut (contour prévue, pleine faite, hachurée sautée, un trait pour le repos) et le tiret des compléments sous le filet de sol, avec les deux mêmes marques pour le jour choisi (encre sur le numéro) et aujourd'hui (un point rond). La grille réserve toujours six rangées, donc feuilleter d'un mois à cinq rangées vers un mois à six ne déplace rien sous le pouce ; les flèches sont bornées aux mois du plan, et les cases hors du plan sont inertes. Sous la grille, le bilan du mois reprend mot pour mot le bilan de la semaine, borné à AUJOURD'HUI pour le mois en cours : un mois en cours porte des séances qui n'ont pas encore eu lieu, et les compter comme non clôturées accuserait à tort (douze non clôturées le 17, onze simplement à venir) ; ce que le mois prévoit en entier, l'en-tête de la grille le dit (`22 sessions, 20h48`), ce qu'il a vécu jusqu'ici, le bilan le dit. Les kilomètres restent par sport, comme partout. Le mode n'est pas retenu : l'écran d'arrivée est la semaine, tous les matins, et y revenir ramène à aujourd'hui. À partir de 900 px le mois se pose en DEUX COLONNES, la grille et son bilan à gauche et le jour choisi à droite, pour que le mois et la séance se lisent sans défilement : le cockpit est une colonne de 620 px dessinée pour le téléphone et gardée telle quelle sur ordinateur, ce qui est juste pour un écran de dix secondes et faux pour une consultation qui y empilait une grille de six rangées, un bilan et une jauge, 2 100 px de haut avec la moitié de la largeur vide. Sous 900 px la grille garde la colonne unique et l'ordre validé sur téléphone ; le mode semaine ne change pas de forme",
+          textEn: "The cockpit (`/today`) gains a MONTH, beside the week, with nothing else changed. A `Week / Month` switch sits above the seven-day strip; the month is the same instrument one step further, a grid of dates whose pick reloads the stack below it exactly as the strip does, so a session of any week of the plan can be read and closed from here. Each cell carries what the strip's column already carries, scaled down: the sport glyphs, one mark per session whose SHAPE says its status (outline planned, filled done, hatched skipped, a rule for rest) and the complement tick under the ground rule, with the same two marks for the picked day (ink on the number) and today (a round dot). The grid always reserves six rows, so leafing from a five-row month to a six-row one moves nothing under the thumb; the arrows are bounded to the plan's months, and cells outside the plan are inert. Under the grid, the month's review reuses the week review verbatim, bounded to TODAY for the month being lived: a month in progress carries sessions that have not happened yet, and counting them as unclosed would accuse wrongly (twelve unclosed on the 17th, eleven of them simply ahead); what the month plans in full, the grid header says (`22 sessions, 20h48`), what it lived so far, the review says. Kilometres stay per sport, as everywhere. The mode is not remembered: the arrival screen is the week, every morning, and switching back to it returns to today. From 900px the month lays out in TWO COLUMNS, the grid and its review on the left and the picked day on the right, so the month and the session read without scrolling: the cockpit is a 620px column drawn for the phone and kept as such on desktop, which is right for a ten-second screen and wrong for a consultation that stacked a six-row grid, a review and a gauge in it, 2100px tall with half the width empty. Under 900px the grid keeps the single column and the order validated on the phone; the week mode does not change shape",
           category: "UX",
           categoryEn: "UX",
         },
@@ -1260,8 +1368,8 @@ export const changelogVersions: ChangelogVersion[] = [
       ],
       changed: [
         {
-          text: "Chaque PDF que l'app écrit est composé dans le style de la maison, sur un seul kit. La feuille de séance, le plan de course et le plan d'entraînement étaient trois documents Roboto avec des en-têtes de table noirs, un bandeau ardoise, des tuiles de stats bleues et une ligne de course rouge, chacun avec ses propres fontes, son pied et sa géométrie de page ; le PDF de la semaine venait d'être redessiné en papier et encre et les trois autres se lisaient comme un autre produit. Ils partagent maintenant `pdfHouse` : les caractères de l'app (Bricolage Grotesque et JetBrains Mono, embarquées depuis `public/fonts/pdf` et chargées seulement quand un PDF est demandé, Roboto en repli), le logo et un kicker mono en tête de chaque page, le titre en caractères d'affiche avec une ligne de faits dessous, des tables filetées à en-têtes mono et des filets entre les rangées, les zones sur la rampe d'encre, et un pied avec le compte des pages. La feuille de séance dessine son profil comme la frise que l'app montre, ses trois phases en tables filetées et ses astuces et erreurs en lignes filetées. Le plan de course imprime la distance en titre et l'allure cible, le départ et l'arrivée en faits, puis la chronologie, les splits, la nutrition, le petit-déjeuner, les repères et les listes de contrôle. Les phases du plan tiennent en une table, chaque semaine une table filetée sous une ligne mono (`S1 · Base · 2h24 · 11 km · SL 5 km`) avec le jour, la séance, son type, sa zone, sa durée et son résumé, une marque `key` sur les séances clés et la note d'allure sous sa rangée ; le lexique de fin imprime la structure de chaque séance comme le PDF de la semaine le fait, course et renforcement compris, et les exposants qui y renvoyaient ont disparu. Une semaine autonome garde son propre document",
-          textEn: "Every PDF the app writes is set in the house style, on one kit. The session sheet, the race-day plan and the training plan were three Roboto documents with black table heads, a slate banner, blue stat tiles and a red race row, each with its own fonts, footer and page geometry; the week's PDF had just been redrawn as paper and ink and the other three read like another product. They now share `pdfHouse`: the app's own type (Bricolage Grotesque and JetBrains Mono, embedded from `public/fonts/pdf` and fetched only when a PDF is asked for, Roboto as the fallback), the wordmark and a mono kicker at the head of every page, the title in display type with a facts line under it, ruled tables with mono heads and hairlines between rows, the zones on the ink ramp, and a footer with the page count. The session sheet draws its profile as the same frieze the app shows, its three phases as ruled tables and its tips and mistakes as ruled lines. The race plan prints the distance as its title and the target pace, start and finish as its facts, then the timeline, splits, fuelling, breakfast, cues and checklists. The plan's phases are one table, each week a ruled table under a mono line (`S1 · Base · 2h24 · 11 km · SL 5 km`) with the day, the session, its type, zone, duration and summary, a `key` mark on the key sessions and the pace note under its row; the lexicon at the end prints every session's structure the way the week's PDF does, running and strength alike, and the superscripts that pointed to it are gone. A standalone week keeps its own document",
+          text: "Chaque PDF que l'app écrit est composé dans le style de la maison, sur un seul kit. La feuille de séance, le plan de course et le plan d'entraînement étaient trois documents Roboto avec des en-têtes de table noirs, un bandeau ardoise, des tuiles de stats bleues et une ligne de course rouge, chacun avec ses propres fontes, son pied et sa géométrie de page ; le PDF de la semaine venait d'être redessiné en papier et encre et les trois autres se lisaient comme un autre produit. Ils partagent maintenant `pdfHouse` : les caractères de l'app (Bricolage Grotesque et JetBrains Mono, embarquées depuis `public/fonts/pdf` et chargées seulement quand un PDF est demandé, Roboto en repli), le logo et un kicker mono en tête de chaque page, le titre en caractères d'affiche avec une ligne de faits dessous, des tables filetées à en-têtes mono et des filets entre les rangées, les zones sur la rampe d'encre, et un pied avec le compte des pages. La feuille de séance dessine son profil comme la frise que l'app montre, ses trois phases en tables filetées et ses astuces et erreurs en lignes filetées. Le plan de course imprime la distance en titre et l'allure cible, le départ et l'arrivée en faits, puis la chronologie, les splits, la nutrition, le petit-déjeuner, les repères et les listes de contrôle. Les phases du plan tiennent en une table, chaque semaine une table filetée sous une ligne mono (`S1, Base, 2h24, 11 km, SL 5 km`) avec le jour, la séance, son type, sa zone, sa durée et son résumé, une marque `key` sur les séances clés et la note d'allure sous sa rangée ; le lexique de fin imprime la structure de chaque séance comme le PDF de la semaine le fait, course et renforcement compris, et les exposants qui y renvoyaient ont disparu. Une semaine autonome garde son propre document",
+          textEn: "Every PDF the app writes is set in the house style, on one kit. The session sheet, the race-day plan and the training plan were three Roboto documents with black table heads, a slate banner, blue stat tiles and a red race row, each with its own fonts, footer and page geometry; the week's PDF had just been redrawn as paper and ink and the other three read like another product. They now share `pdfHouse`: the app's own type (Bricolage Grotesque and JetBrains Mono, embedded from `public/fonts/pdf` and fetched only when a PDF is asked for, Roboto as the fallback), the wordmark and a mono kicker at the head of every page, the title in display type with a facts line under it, ruled tables with mono heads and hairlines between rows, the zones on the ink ramp, and a footer with the page count. The session sheet draws its profile as the same frieze the app shows, its three phases as ruled tables and its tips and mistakes as ruled lines. The race plan prints the distance as its title and the target pace, start and finish as its facts, then the timeline, splits, fuelling, breakfast, cues and checklists. The plan's phases are one table, each week a ruled table under a mono line (`S1, Base, 2h24, 11 km, SL 5 km`) with the day, the session, its type, zone, duration and summary, a `key` mark on the key sessions and the pace note under its row; the lexicon at the end prints every session's structure the way the week's PDF does, running and strength alike, and the superscripts that pointed to it are gone. A standalone week keeps its own document",
           category: "Export",
           categoryEn: "Export",
         },

@@ -1,6 +1,10 @@
+import type { ComponentType } from "react";
+import type { IconProps } from "@/components/icons";
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Calendar, ChevronDown, Clock, Dumbbell, Mountain, Route, Run, Search, SlidersHorizontal, Sparkles, Bike, Pool, Gauge } from "@/components/icons";
+import { Calendar, ChevronDown, Clock, Mountain, Route, Search, SlidersHorizontal, Leaf, Gauge } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import {
   DropdownMenu,
@@ -55,12 +59,12 @@ interface ChangeSessionSheetProps {
   onPick: (workout: AnyWorkoutTemplate, discipline: Exclude<Discipline, "running"> | null) => void;
 }
 
-const FAMILY_ICON: Record<AlternativeFamily, typeof Run> = {
+const FAMILY_ICON: Record<AlternativeFamily, ComponentType<IconProps>> = {
   hills_trail: Mountain,
-  road: Run,
-  strength: Dumbbell,
-  cycling: Bike,
-  swimming: Pool,
+  road: ACTIVITY_ICONS.run,
+  strength: ACTIVITY_ICONS.strength,
+  cycling: ACTIVITY_ICONS.cycling,
+  swimming: ACTIVITY_ICONS.swimming,
 };
 
 interface Catalogues {
@@ -180,7 +184,6 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
   const card = (row: Row, easier: boolean) => {
     const w = row.workout;
     const name = pick(w, "name");
-    const Icon = FAMILY_ICON[familyOf(w)];
     const running = !isStrengthWorkout(w) && familyOf(w) !== "cycling" && familyOf(w) !== "swimming";
     const km = running
       ? plannedSessionKm({
@@ -205,12 +208,12 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
         >
           {easier && (
             <span className="zn-alt__easier">
-              <Sparkles size={14} />
+              <Leaf size={14} />
               {t("page.change.easier")}
             </span>
           )}
           <span className="zn-alt__name">
-            <Icon size={18} />
+            <CategoryIcon category={w.category} size="sm" />
             <span>{name}</span>
           </span>
           <span className="zn-alt__facts">
@@ -292,7 +295,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
                 aria-pressed={family === fam}
                 onClick={() => setFamily(fam)}
               >
-                <Icon size={16} />
+                <Icon size={20} />
                 {t(`page.change.family.${fam}`)}
               </button>
             );

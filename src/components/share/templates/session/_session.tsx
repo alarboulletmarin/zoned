@@ -67,13 +67,16 @@ export function SessionFacts({
       style={{
         fontFamily: MONO,
         fontSize: size,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "0.75em",
         fontWeight: 500,
         letterSpacing: "0.06em",
         color: INK_2,
         ...style,
       }}
     >
-      {parts.join("  ·  ")}
+      {parts.map((part) => <span key={part}>{part}</span>)}
     </div>
   );
 }

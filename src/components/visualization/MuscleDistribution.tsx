@@ -1,8 +1,9 @@
+import { muscleSetBreakdown } from "@/lib/strengthMetrics";
 /**
  * MuscleDistribution - Shows which muscles are targeted and how much
  *
  * Similar to ZoneDistribution but for strength workouts.
- * Calculates approximate time per muscle group across all blocks.
+ * Counts sets per muscle group across all blocks.
  */
 
 import { useMemo, useEffect, useState, type CSSProperties } from "react";
@@ -13,14 +14,6 @@ import { loadAllExercises } from "@/data/strength";
 interface MuscleDistributionProps {
   workout: StrengthWorkoutTemplate;
   className?: string;
-}
-
-interface MuscleBreakdown {
-  muscle: MuscleGroup;
-  label: string;
-  sets: number;
-  percent: number;
-  isPrimary: boolean;
 }
 
 const MUSCLE_COLORS: Record<MuscleGroup, string> = {
@@ -53,61 +46,9 @@ export function MuscleDistribution({ workout, className }: MuscleDistributionPro
   const breakdown = useMemo(() => {
     if (exerciseMap.size === 0) return [];
 
-    // Count sets per muscle group (primary muscles count full, secondary half)
-    const muscleSets = new Map<MuscleGroup, { primary: number; secondary: number }>();
-    const allBlocks = [
-      ...workout.warmupBlocks,
-      ...workout.mainBlocks,
-      ...workout.cooldownBlocks,
-    ];
-
-    for (const block of allBlocks) {
-      const exercise = exerciseMap.get(block.exerciseId);
-      if (!exercise) continue;
-
-      for (const muscle of exercise.primaryMuscles) {
-        const existing = muscleSets.get(muscle) || { primary: 0, secondary: 0 };
-        existing.primary += block.sets;
-        muscleSets.set(muscle, existing);
-      }
-      for (const muscle of exercise.secondaryMuscles) {
-        const existing = muscleSets.get(muscle) || { primary: 0, secondary: 0 };
-        existing.secondary += block.sets;
-        muscleSets.set(muscle, existing);
-      }
-    }
-
-    // Calculate weighted score (primary sets count 1x, secondary 0.5x)
-    const entries: MuscleBreakdown[] = [];
-    let maxScore = 0;
-
-    for (const [muscle, { primary, secondary }] of muscleSets) {
-      const score = primary + secondary * 0.5;
-      if (score > maxScore) maxScore = score;
-      entries.push({
-        muscle,
-        label: t(`muscles.${muscle}`),
-        sets: primary + secondary,
-        percent: 0, // computed below
-        isPrimary: primary > 0,
-      });
-    }
-
-    // Normalize to percentages relative to the most targeted muscle
-    for (const entry of entries) {
-      const score =
-        (muscleSets.get(entry.muscle)?.primary || 0) +
-        (muscleSets.get(entry.muscle)?.secondary || 0) * 0.5;
-      entry.percent = maxScore > 0 ? (score / maxScore) * 100 : 0;
-    }
-
-    // Sort: primary muscles first, then by percent descending
-    entries.sort((a, b) => {
-      if (a.isPrimary !== b.isPrimary) return a.isPrimary ? -1 : 1;
-      return b.percent - a.percent;
-    });
-
-    return entries;
+    return muscleSetBreakdown(workout, exerciseMap).map((entry) => ({
+      ...entry, label: t(`muscles.${entry.muscle}`),
+    }));
   }, [workout, exerciseMap, t]);
 
   if (breakdown.length === 0) {

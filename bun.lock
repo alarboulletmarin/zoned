@@ -28,7 +28,6 @@
         "sonner": "^2.0.8",
       },
       "devDependencies": {
-        "@material-symbols/svg-600": "^0.49.0",
         "@types/pdfmake": "^0.3.5",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
@@ -306,8 +305,6 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.5.5", "", {}, "sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
-
-    "@material-symbols/svg-600": ["@material-symbols/svg-600@0.49.0", "", {}, "sha512-PVZUPJRJjQhQFqux6VaEaDf/DLSZcIMVKOqAyejnUccAszDVSXRkH4KIbkK+YeR2AnR12faRBTmRlBYJY0VpWQ=="],
 
     "@noble/ciphers": ["@noble/ciphers@2.4.0", "", {}, "sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw=="],
 

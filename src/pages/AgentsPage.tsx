@@ -144,9 +144,9 @@ export function AgentsPage() {
                       <td>
                         <span className="zn-agents__term">{p.format}</span>
                         {p.required
-                          ? ` · ${t("agentsPage.required")}`
+                          ? `, ${t("agentsPage.required")}`
                           : p.default
-                            ? ` · ${t("agentsPage.defaultValue", { value: p.default })}`
+                            ? `, ${t("agentsPage.defaultValue", { value: p.default })}`
                             : ""}
                       </td>
                       <td>{pickLocale({ fr: p.noteFr, en: p.note })}</td>

@@ -130,7 +130,7 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
               color: INK_2,
             }}
           >
-            {formatDurationMinutes(hero.durationMin)} · {tss} TSS ·{" "}
+            {formatDurationMinutes(hero.durationMin)}, {tss} TSS, {" "}
             {t("common:languageText.dominant")} Z{hero.dominantZone}
           </div>
 
@@ -175,6 +175,8 @@ export function ZonePlate({ workout, transparent }: ShareTemplateProps) {
                     padding: "12px 0",
                     background: on ? SUNKEN : undefined,
                     color: on ? INK : INK_PALE,
+                    // shoes and headband take the ground under the figure
+                    ...(on ? { "--doodle-paper": SUNKEN } : null),
                     display: "flex",
                     flexDirection: "column",
                   }}

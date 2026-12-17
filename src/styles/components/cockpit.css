@@ -32,7 +32,8 @@
   inline-size: 100%;
   max-inline-size: 620px;
   margin-inline: auto;
-  padding-inline: var(--pad-screen-x);
+  /* .zn-page already pays the side margin once. */
+  padding-inline: 0;
   padding-block: var(--sp-14) var(--sp-16);
 }
 
@@ -892,7 +893,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .zn-cockpit__plan:hover .zn-cockpit__plan-name {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration-color: currentColor;
   }
 }
@@ -931,7 +932,7 @@
 .zn-cockpit__conflict {
   margin: 0;
   font: var(--type-mono);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Composer : un lien d'action, en mono, pas un bouton de plus à côté du
@@ -956,7 +957,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .zn-cockpit__compose:hover {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration-color: currentColor;
   }
 }
@@ -1248,7 +1249,7 @@
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
-  gap: var(--sp-6);
+  gap: var(--sp-5);
   min-block-size: 88px;
   padding: var(--sp-4) var(--sp-7) var(--sp-4) var(--sp-5);
   text-align: start;
@@ -1261,6 +1262,8 @@
 
 .zn-tempty__choice[aria-checked="true"] {
   background: var(--surface-card);
+  --doodle-paper: var(--surface-card);
+  --picto-paper: var(--surface-card);
   box-shadow: 0 0 0 var(--bw-rule) var(--line-strong);
 }
 
@@ -1274,8 +1277,11 @@
 }
 
 .zn-tempty__art {
+  /* Un pictogramme, pas une figure : l'écran n'a aucune figure et garde son
+     bouton vermillon. 56 px, au-dessus des 48 de la grille. */
+  display: flex;
   inline-size: 56px;
-  block-size: 64px;
+  block-size: 56px;
 }
 
 .zn-tempty__words {
@@ -1396,11 +1402,6 @@
     justify-items: start;
     min-block-size: 220px;
     padding: var(--sp-9);
-  }
-
-  .zn-tempty__art {
-    inline-size: 92px;
-    block-size: 104px;
   }
 
   .zn-tempty__name {
@@ -1749,7 +1750,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .zn-cockpit__journal:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -2203,7 +2204,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .zn-cockpit__back:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 

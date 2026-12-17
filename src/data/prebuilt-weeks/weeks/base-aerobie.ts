@@ -74,7 +74,7 @@ export const baseAerobie: PrebuiltWeek = {
       workoutId: "REC-004",
       sessionType: "recovery",
       isKeySession: false,
-      estimatedDurationMin: 40,
+      estimatedDurationMin: 30,
       why: "Récupération nature pour clore la semaine : sang qui circule, jambes qui s'allègent.",
       whyEn: "Nature recovery to close the week: blood flowing, legs getting lighter.",
     },

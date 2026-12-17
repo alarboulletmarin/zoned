@@ -42,7 +42,7 @@
 }
 
 .zn-note__figure {
-  block-size: 84px;
+  block-size: 96px;
   inline-size: auto;
   flex: none;
   color: var(--ink-1);

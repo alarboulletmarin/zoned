@@ -13,7 +13,6 @@ import {
   Library,
   Calculator,
   Compass,
-  Sparkles,
 } from "@/components/icons";
 import { NativeDialog } from "@/components/ui/native-dialog";
 import { useCommandPalette } from "./CommandPaletteProvider";
@@ -41,7 +40,7 @@ const TYPE_ICON: Record<SearchResultType, IconComponent> = {
   guide: Compass,
   article: BookOpen,
   glossary: Book,
-  page: Sparkles,
+  page: ArrowRight,
 };
 
 /** Maps a static surface section to a result type (for the quick-access list). */
@@ -132,7 +131,7 @@ export function CommandPalette() {
 
     // Empty state: surface a few featured destinations for quick access.
     if (!query.trim()) {
-      items.push({ kind: "header", label: t("search.sections.quickAccess"), icon: Sparkles });
+      items.push({ kind: "header", label: t("search.sections.quickAccess"), icon: ArrowRight });
       for (const s of FEATURED_SURFACES) {
         items.push({
           kind: "generic",
@@ -169,7 +168,7 @@ export function CommandPalette() {
     addGeneric(searchResults.guides, t("search.sections.guides"), Compass);
     addGeneric(searchResults.articles, t("search.sections.articles"), BookOpen);
     addGeneric(searchResults.glossary, t("search.sections.glossary"), Book);
-    addGeneric(searchResults.pages, t("search.sections.pages"), Sparkles);
+    addGeneric(searchResults.pages, t("search.sections.pages"), ArrowRight);
 
     const selectable = items.filter((i) => i.kind !== "header");
     return { flatItems: items, selectableItems: selectable };

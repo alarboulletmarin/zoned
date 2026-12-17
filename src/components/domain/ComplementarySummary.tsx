@@ -94,7 +94,7 @@ export function ComplementarySummary({ summary, share, title }: ComplementarySum
                   {t("summary.activities", { count: volume.count })}
                 </span>
               </span>
-              <span className="zn-actsum__how zn-mono">{parts.join(" · ")}</span>
+              <span className="zn-actsum__how zn-mono zn-facts">{parts.map((fact) => <span key={fact}>{fact}</span>)}</span>
             </li>
           );
         })}

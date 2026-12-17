@@ -6,28 +6,28 @@ const content: ArticleContent = {
 
 ### Ma montre indique Zone 4 mais je me sens en Zone 2. Qui croire ?
 
-Faites confiance à vos sensations. La fréquence cardiaque peut être faussée par de nombreux facteurs : chaleur, stress, fatigue, caféine, position du capteur. Un capteur optique de poignet est particulièrement sujet aux erreurs lors des mouvements répétitifs de la course.
+Fais confiance à tes sensations. La fréquence cardiaque peut être faussée par de nombreux facteurs : chaleur, stress, fatigue, caféine, position du capteur. Un capteur optique de poignet est particulièrement sujet aux erreurs lors des mouvements répétitifs de la course.
 
-> 💡 La règle d'or pour la Zone 2 : si vous pouvez tenir une conversation normale sans effort, vous êtes dans la bonne zone, peu importe ce qu'affiche votre montre.
+> 💡 La règle d'or pour la Zone 2 : si tu peux tenir une conversation normale sans effort, tu es dans la bonne zone, peu importe ce qu'affiche ta montre.
 
-La règle d'or pour la Zone 2 : vous devez pouvoir tenir une conversation normale. Si vous pouvez parler sans effort, vous êtes dans la bonne zone - peu importe ce qu'affiche votre montre.
+La règle d'or pour la Zone 2 : tu dois pouvoir tenir une conversation normale. Si tu peux parler sans effort, tu es dans la bonne zone - peu importe ce qu'affiche ta montre.
 
-Avec l'expérience, vous apprendrez à calibrer vos sensations avec vos données. Mais en cas de doute, l'intention de la séance prime sur le chiffre affiché.
+Avec l'expérience, tu apprendras à calibrer tes sensations avec tes données. Mais en cas de doute, l'intention de la séance prime sur le chiffre affiché.
 
 ### Dois-je rester exactement dans ma zone ?
 
 Non, les zones sont des plages indicatives, pas des cibles au battement près. Être a 3-5 bpm au-dessus ou en-dessous de la limite n'a aucune importance physiologique significative.
 
-Ce qui compte, c'est de respecter l'objectif de la séance. Une sortie "facile" doit vraiment être facile - si vous terminez essoufflé, vous avez raté la cible même si votre montre affichait Z2 tout du long. Une séance "intense" doit vraiment vous solliciter - si vous finissez frais comme une rose, vous n'avez pas assez poussé.
+Ce qui compte, c'est de respecter l'objectif de la séance. Une sortie "facile" doit vraiment être facile - si tu termines essoufflé, tu as raté la cible même si ta montre affichait Z2 tout du long. Une séance "intense" doit vraiment te solliciter - si tu finis frais comme une rose, tu n'as pas assez poussé.
 
 ### Comment savoir si mes zones sont bien calibrées ?
 
-Vos zones sont correctes si :
-- La Zone 2 vous permet de parler normalement
-- La Zone 4 (seuil) vous laisse dire quelques mots, mais pas tenir une conversation
+Tes zones sont correctes si :
+- La Zone 2 te permet de parler normalement
+- La Zone 4 (seuil) te laisse dire quelques mots, mais pas tenir une conversation
 - La Zone 5 (VMA) est tenable 3-6 minutes à fond, pas plus
 
-Si ces correspondances ne collent pas, vos valeurs de référence (FCmax ou VMA) sont probablement inexactes. Refaites un test.
+Si ces correspondances ne collent pas, tes valeurs de référence (FCmax ou VMA) sont probablement inexactes. Refais un test.
 
 ---
 
@@ -35,27 +35,27 @@ Si ces correspondances ne collent pas, vos valeurs de référence (FCmax ou VMA)
 
 ### Combien de fois par semaine dois-je courir ?
 
-Il n'y a pas de réponse universelle - cela dépend de votre niveau, vos objectifs, et votre récupération.
+Il n'y a pas de réponse universelle - cela dépend de ton niveau, tes objectifs et ta récupération.
 
-**Débutants (< 1 an de pratique)** : 2-3 sorties par semaine suffisent. Votre corps n'est pas encore adapté aux contraintes de la course ; lui laisser des jours de récupération entre chaque sortie prévient les blessures.
+**Débutants (< 1 an de pratique)** : 2-3 sorties par semaine suffisent. Ton corps n'est pas encore adapté aux contraintes de la course ; lui laisser des jours de récupération entre chaque sortie prévient les blessures.
 
-**Coureurs réguliers** : 3-5 sorties couvrent la plupart des objectifs, du 10 km au marathon. L'important n'est pas le nombre de sorties mais leur distribution : alternez jours durs et jours faciles.
+**Coureurs réguliers** : 3-5 sorties couvrent la plupart des objectifs, du 10 km au marathon. L'important n'est pas le nombre de sorties mais leur distribution : alterne jours durs et jours faciles.
 
 **Coureurs avancés** : 5-7 sorties, parfois avec du biquotidien, permettent d'accumuler du volume sans épuiser le corps. Mais ce niveau demande des années de progression graduelle.
 
 ### La règle des 10%, c'est un mythe ou une réalité ?
 
-La règle (n'augmentez pas votre volume hebdomadaire de plus de 10%) est un garde-fou utile, pas une loi physiologique absolue.
+La règle (n'augmente pas ton volume hebdomadaire de plus de 10%) est un garde-fou utile, pas une loi physiologique absolue.
 
 Son mérite : elle force la progressivité. Le corps s'adapte aux contraintes, mais il lui faut du temps. Passer de 20 km a 40 km par semaine en deux semaines est une recette pour la blessure.
 
-Sa limite : elle ne tient pas compte de votre historique. Un coureur qui reprend après une blessure, avec 10 ans d'expérience, peut probablement remonter plus vite qu'un débutant absolu.
+Sa limite : elle ne tient pas compte de ton historique. Un coureur qui reprend après une blessure, avec 10 ans d'expérience, peut probablement remonter plus vite qu'un débutant absolu.
 
-Utilisez-la comme principe directeur, pas comme règle rigide.
+Utilise-la comme principe directeur, pas comme règle rigide.
 
 ### Quand vais-je voir des progrès ?
 
-Les premiers changements cardiovasculaires apparaissent dès 2-3 semaines d'entraînement régulier. Vous ne le verrez pas forcément sur vos chronos, mais vous sentirez que l'effort devient plus facile.
+Les premiers changements cardiovasculaires apparaissent dès 2-3 semaines d'entraînement régulier. Tu ne le verras pas forcément sur tes chronos, mais tu sentiras que l'effort devient plus facile.
 
 Les progrès mesurables sur un test ou une course arrivent généralement après 6-12 semaines de travail cohérent. C'est le temps nécessaire aux adaptations musculaires, métaboliques et neuromusculaires.
 
@@ -69,26 +69,26 @@ La patience est cruciale. Les coureurs qui changent de programme toutes les 3 se
 
 ### J'ai mal pendant la course. Je continue ou j'arrête ?
 
-Distinguez l'inconfort de la douleur :
+Distingue l'inconfort de la douleur :
 
-**Inconfort** (lourdeur, légère raideur, courbatures) : souvent normal, surtout en début de séance. Continuez en surveillant - ça passe généralement après 10-15 minutes.
+**Inconfort** (lourdeur, légère raideur, courbatures) : souvent normal, surtout en début de séance. Continue en surveillant - ça passe généralement après 10-15 minutes.
 
-> 💡 Dans le doute entre inconfort et douleur, arrêtez-vous. Une séance manquée par prudence vaut mieux que des semaines d'arrêt forcé.
+> 💡 Dans le doute entre inconfort et douleur, arrête-toi. Une séance manquée par prudence vaut mieux que des semaines d'arrêt forcé.
 
-**Douleur** (aiguë, localisée, qui augmente ou qui fait boiter) : arrêtez immédiatement. Forcer sur une vraie douleur transforme une blessure légère en blessure grave.
+**Douleur** (aiguë, localisée, qui augmente ou qui fait boiter) : arrête immédiatement. Forcer sur une vraie douleur transforme une blessure légère en blessure grave.
 
-Dans le doute, écoutez votre corps. Une séance manquée par prudence est toujours préférable à des semaines d'arrêt forcé.
+Dans le doute, écoute ton corps. Une séance manquée par prudence est toujours préférable à des semaines d'arrêt forcé.
 
 ### Quand dois-je consulter ?
 
-Consultez un professionnel de santé si :
+Consulte un professionnel de santé si :
 - La douleur persiste plus de 3-4 jours au repos
 - Il y a gonflement, rougeur, chaleur locale
-- Vous ne pouvez pas marcher normalement
+- Tu ne peux pas marcher normalement
 - La douleur revient systématiquement à la course
-- Vous soupçonnez une fracture de fatigue (douleur osseuse localisée)
+- Tu soupçonnes une fracture de fatigue (douleur osseuse localisée)
 
-N'attendez pas que ça s'aggrave. Plus une blessure est prise tôt, plus vite elle guérit.
+N'attends pas que ça s'aggrave. Plus une blessure est prise tôt, plus vite elle guérit.
 
 ### Comment éviter les blessures ?
 
@@ -110,43 +110,43 @@ La prévention repose sur quelques principes simples :
 
 Physiologiquement, le soir a un léger avantage : température corporelle plus élevée, articulations plus mobiles, temps de réaction meilleur. Certaines études montrent des performances légèrement supérieures en fin de journée.
 
-Mais la vraie réponse est : le meilleur moment est celui où vous courez réellement. Si vous êtes du matin et que les sorties du soir se transforment en canapé, courez le matin. La constance bat l'optimisation théorique.
+Mais la vraie réponse est : le meilleur moment est celui où tu cours réellement. Si tu es du matin et que les sorties du soir se transforment en canapé, cours le matin. La constance bat l'optimisation théorique.
 
 ### Puis-je courir tous les jours ?
 
 C'est possible, mais avec des précautions :
 
-- Alternez impérativement jours faciles et jours durs
+- Alterne impérativement jours faciles et jours durs
 - Au moins 1-2 jours par semaine doivent être très légers ou en cross-training (vélo, natation)
-- Écoutez votre corps - la fatigue accumulée se manifeste tôt ou tard
+- Écoute ton corps - la fatigue accumulée se manifeste tôt ou tard
 
 Beaucoup de coureurs prospèrent avec 5-6 jours par semaine et 1-2 jours de repos complet. Le repos fait partie de l'entraînement.
 
 ### Comment gérer la chaleur ?
 
-La chaleur est l'ennemie du coureur. Votre corps doit à la fois produire l'énergie pour courir et évacuer la chaleur générée - en été, ces deux besoins entrent en compétition.
+La chaleur est l'ennemie du coureur. Ton corps doit à la fois produire l'énergie pour courir et évacuer la chaleur générée - en été, ces deux besoins entrent en compétition.
 
-**Adaptez vos horaires.** Courez tôt le matin ou tard le soir, quand le soleil est bas et la température plus clémente.
+**Adapte tes horaires.** Cours tôt le matin ou tard le soir, quand le soleil est bas et la température plus clémente.
 
-**Réduisez vos attentes.** Vos zones cardiaques montent naturellement de 5-15 bpm par temps chaud. Courir en Z2 l'été peut donner l'allure de Z1 l'hiver - acceptez-le.
+**Réduis tes attentes.** Tes zones cardiaques montent naturellement de 5-15 bpm par temps chaud. Courir en Z2 l'été peut donner l'allure de Z1 l'hiver - accepte-le.
 
-**Hydratez-vous plus.** Commencez hydraté, buvez pendant si l'effort dépasse 45 minutes, compensez après.
+**Hydrate-toi plus.** Commence hydraté, bois pendant si l'effort dépasse 45 minutes, compense après.
 
-**Protégez-vous.** Casquette, vêtements clairs et légers, crème solaire sur les zones exposées.
+**Protège-toi.** Casquette, vêtements clairs et légers, crème solaire sur les zones exposées.
 
-**Soyez patient.** L'acclimatation prend 10-14 jours d'exposition régulière. Les premières sorties par grosse chaleur sont difficiles - ça s'améliore.
+**Sois patient.** L'acclimatation prend 10-14 jours d'exposition régulière. Les premières sorties par grosse chaleur sont difficiles - ça s'améliore.
 
 ### Comment gérer le froid ?
 
 Le froid est moins problématique que la chaleur, mais demande une adaptation vestimentaire.
 
-**Superposez les couches.** Une couche technique près du corps pour évacuer la transpiration, une couche intermédiaire isolante, une couche extérieure coupe-vent si nécessaire. Vous devez avoir légèrement froid au départ - vous vous réchaufferez vite.
+**Superpose les couches.** Une couche technique près du corps pour évacuer la transpiration, une couche intermédiaire isolante, une couche extérieure coupe-vent si nécessaire. Tu dois avoir légèrement froid au départ - tu te réchaufferas vite.
 
-**Protégez les extrémités.** Gants, bonnet ou bandeau, chaussettes plus épaisses si besoin. Les mains et les oreilles se refroidissent vite.
+**Protège les extrémités.** Gants, bonnet ou bandeau, chaussettes plus épaisses si besoin. Les mains et les oreilles se refroidissent vite.
 
-**Allongez l'échauffement.** Les muscles froids sont moins souples. Prévoyez quelques minutes supplémentaires avant d'accélérer.
+**Allonge l'échauffement.** Les muscles froids sont moins souples. Prévois quelques minutes supplémentaires avant d'accélérer.
 
-**Gardez le mouvement.** Évitez les longues pauses à l'arrêt pendant les séances. Le refroidissement est rapide quand la transpiration mouille les vêtements.`,
+**Garde le mouvement.** Évite les longues pauses à l'arrêt pendant les séances. Le refroidissement est rapide quand la transpiration mouille les vêtements.`,
   contentEn: `## On training zones
 
 ### My watch shows Zone 4 but I feel like I'm in Zone 2. Who should I trust?

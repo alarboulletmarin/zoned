@@ -1,6 +1,6 @@
 {
   "name": "zoned",
-  "version": "1.5.4",
+  "version": "1.6.0",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -43,7 +43,6 @@
     "generate:pwa-screenshots": "bun run scripts/generate-pwa-screenshots.ts"
   },
   "devDependencies": {
-    "@material-symbols/svg-600": "^0.49.0",
     "@types/pdfmake": "^0.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

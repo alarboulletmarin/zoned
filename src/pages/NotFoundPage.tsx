@@ -3,7 +3,10 @@ import { HOME_LINK_STATE } from "@/components/layout/navigation";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { Button } from "@/components/ui/button";
-import WalkingAway from "@/assets/doodles/walking-away.svg?react";
+import lostRaw from "@/assets/doodles/lost.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Lost = pointScene("lost", lostRaw);
 
 /**
  * The one screen the design kit deliberately leaves unmocked: it says a 404
@@ -16,9 +19,8 @@ import WalkingAway from "@/assets/doodles/walking-away.svg?react";
  * The drawing is the sentence: a figure walks toward the status code, a mono
  * dimension, with no ground drawn under it. That is what the alert and its
  * pictogram used to say, with a figure competing against a glyph in a pink
- * fill, so both are gone. The figure is the existing walking-away drawing
- * turned round by CSS: a stage direction, not a correction of an approved
- * drawing.
+ * fill, so both are gone. The figure is `lost`, the Point whose colour has
+ * come off entirely (docs/doodles.md), drawn as delivered, not mirrored.
  */
 export function NotFoundPage() {
   const { t } = useTranslation("common");
@@ -32,7 +34,7 @@ export function NotFoundPage() {
       />
       <div className="zn-void">
         <div className="zn-void__scene" aria-hidden="true">
-          <WalkingAway className="zn-void__art" focusable="false" />
+          <Lost className="zn-figure zn-void__art" focusable="false" />
           <span className="zn-void__code">404</span>
         </div>
         <h1 className="zn-display" data-level="3">

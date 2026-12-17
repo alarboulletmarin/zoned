@@ -704,3 +704,14 @@ html {
     padding-inline: 14px;
   }
 }
+
+/* A navigation pictogram: a fixed box (the size is set by NavIcon), never shrunk. */
+.zn-navicon {
+  display: inline-flex;
+  flex: none;
+}
+
+.zn-navicon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}

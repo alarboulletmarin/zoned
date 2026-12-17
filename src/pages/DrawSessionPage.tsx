@@ -1,3 +1,6 @@
+import type { IconProps } from "@/components/icons";
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
   useEffect,
@@ -9,13 +12,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Dices,
-  Sparkles,
   RotateCcw,
   Filter,
-  Run,
-  Bike,
-  Pool,
-  Dumbbell,
   CalendarRange,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -78,12 +76,12 @@ const DURATION_PRESETS: { label: string; value: number }[] = [
 
 const DISCIPLINE_ICONS: Record<
   DrawDiscipline,
-  React.ComponentType<{ className?: string; size?: number }>
+  React.ComponentType<IconProps>
 > = {
-  running: Run,
-  cycling: Bike,
-  swimming: Pool,
-  strength: Dumbbell,
+  running: ACTIVITY_ICONS.running,
+  cycling: ACTIVITY_ICONS.cycling,
+  swimming: ACTIVITY_ICONS.swimming,
+  strength: ACTIVITY_ICONS.strength,
 };
 
 const ZONE_NUMBERS: ZoneNumber[] = [1, 2, 3, 4, 5, 6];
@@ -386,7 +384,7 @@ export function DrawSessionPage() {
                   />
                 </div>
                 <p className="zn-mono zn-faint" aria-live="polite">
-                  {t("draw.counter.short", { count: filtered.length })} ·{" "}
+                  {t("draw.counter.short", { count: filtered.length })},{" "}
                   {t("draw.counter.ofTotal", { total: catalog.length })}
                 </p>
               </div>
@@ -402,7 +400,7 @@ export function DrawSessionPage() {
                         selected={filters.disciplines.includes(d)}
                         onClick={() => toggleDiscipline(d)}
                       >
-                        <Icon size={15} />
+                        <Icon size={20} />
                         {t(`activityToggle.${d}`)}
                       </Chip>
                     );
@@ -513,7 +511,7 @@ export function DrawSessionPage() {
                     className="zn-chip zn-chip--more"
                     onClick={handleSurprise}
                   >
-                    <Sparkles size={14} />
+                    <Dices size={14} />
                     {t("draw.surprise")}
                   </button>
                 )}
@@ -586,7 +584,8 @@ export function DrawSessionPage() {
                             <span data-zone={zone} />
                           </span>
                         )}
-                        <span className="zn-truncate zn-draw__recentname">
+                        <span className="zn-truncate zn-draw__recentname zn-category-label">
+                          <CategoryIcon category={w.category} size="sm" />
                           {pick(w, "name")}
                         </span>
                       </button>
@@ -690,17 +689,15 @@ function ResultCard({
     ? tStrength(`categories.${workout.category}`)
     : t(`categories.${workout.category}`);
 
-  // Eyebrow: discipline · method · n°
+  // Eyebrow: discipline, method, n°
   const eyebrow = (
     <div
       className="zn-row zn-kicker zn-kicker--inline"
       style={{ "--gap": "var(--sp-4)" } as CSSProperties}
     >
-      <DisciplineIcon size={14} />
+      <DisciplineIcon size={20} />
       <span>{t(`activityToggle.${discipline}`)}</span>
-      <span aria-hidden="true">·</span>
-      <span>{methodLabel}</span>
-      <span aria-hidden="true">·</span>
+      <span className="zn-category-label">{isStrengthWorkout(workout) && <CategoryIcon category={workout.category} size="sm" />}{methodLabel}</span>
       <span className="zn-mono">n°{getWorkoutNumber(workout.id)}</span>
     </div>
   );

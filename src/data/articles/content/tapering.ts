@@ -2,27 +2,27 @@
 import type { ArticleContent } from "../types";
 
 const content: ArticleContent = {
-  content: `## Qu'est-ce que le taper ?
+  content: `## Qu'est-ce que l'affûtage ?
 
 Les semaines de préparation sont derrière toi. Tu as accumulé les kilomètres, les séances de seuil, les fractionnées. Maintenant vient la phase la plus contre-intuitive de l'entraînement : en faire moins pour performer plus.
 
-Le [[taper]] (ou affutage) est une réduction contrôlée et progressive de la charge d'entraînement dans les semaines précédant une compétition majeure. L'objectif ? Dissiper la fatigue accumulée tout en maintenant - et même optimisant - ta forme.
+Le [[taper]] (ou affûtage) est une réduction contrôlée et progressive de la charge d'entraînement dans les semaines précédant une compétition majeure. L'objectif ? Dissiper la fatigue accumulée tout en maintenant - et même optimisant - ta forme.
 
 ---
 
-## La science derrière le taper
+## La science derrière l'affûtage
 
 ### Pourquoi ça marche
 
 Ton corps fonctionne sur deux composantes antagonistes : la forme (fitness) et la fatigue. Pendant l'entraînement, les deux augmentent. Ta forme progresse, mais la fatigue masque une partie de cette progression.
 
-Le taper réduit la fatigue plus rapidement que la forme ne décline. Résultat : ta performance "nette" - forme moins fatigue - atteint un pic.
+L'affûtage réduit la fatigue plus rapidement que la forme ne décline. Résultat : ta performance "nette" - forme moins fatigue - atteint un pic.
 
-> 📊 Un taper bien exécuté peut améliorer la performance de 0.5% à 6%. Sur un marathon de 3h30, cela représente jusqu'à 12 minutes gagnées.
+> 📊 Un affûtage bien exécuté peut améliorer la performance de 0.5% à 6%. Sur un marathon de 3h30, cela représente jusqu'à 12 minutes gagnées.
 
-Les études de Mujika et Padilla (2003) montrent qu'un taper bien exécuté peut améliorer la performance de 0.5% à 6% selon les athlètes. Sur un marathon de 3h30, ça représente jusqu'à 12 minutes.
+Les études de Mujika et Padilla (2003) montrent qu'un affûtage bien exécuté peut améliorer la performance de 0.5% à 6% selon les athlètes. Sur un marathon de 3h30, ça représente jusqu'à 12 minutes.
 
-### Les adaptations pendant le taper
+### Les adaptations pendant l'affûtage
 
 Contrairement à ce qu'on pourrait croire, le corps ne fait pas que se reposer. Il continue de s'adapter :
 
@@ -34,15 +34,15 @@ Contrairement à ce qu'on pourrait croire, le corps ne fait pas que se reposer. 
 
 ---
 
-## Les règles d'or du taper
+## Les règles d'or de l'affûtage
 
 ### Règle 1 : Réduire le volume, maintenir l'intensité
 
-> 📌 Le principe clé du taper : réduire le volume de 40 à 60% tout en maintenant l'intensité des séances. C'est le volume qui génère la fatigue, pas l'intensité.
+> 📌 Le principe clé de l'affûtage : réduire le volume de 40 à 60% tout en maintenant l'intensité des séances. C'est le volume qui génère la fatigue, pas l'intensité.
 
 C'est le principe fondamental. Tu cours moins, mais tu gardes des séances avec de l'intensité.
 
-**Le volume** peut être réduit de 40% à 60% selon la durée du taper.
+**Le volume** peut être réduit de 40% à 60% selon la durée de l'affûtage.
 
 **L'intensité** des séances clés est maintenue. Tu continues à faire des fractions à allure course ou des tempos au seuil - juste en quantité réduite.
 
@@ -50,7 +50,7 @@ Pourquoi ? L'intensité maintient les adaptations neuromusculaires et la "sensat
 
 **Exemple concret :**
 - Semaine normale : 6x1000m a allure 10km
-- Semaine de taper : 3x1000m a la même allure
+- Semaine d'affûtage : 3x1000m a la même allure
 
 ### Règle 2 : Réduire la fréquence avec modération
 
@@ -61,19 +61,19 @@ La fréquence (nombre de séances) peut baisser légèrement, mais moins que le 
 
 Maintenir une fréquence raisonnable préserve le rythme et les sensations.
 
-### Règle 3 : Taper progressif, pas brutal
+### Règle 3 : Affûtage progressif, pas brutal
 
 La réduction doit être graduelle. Une coupure brutale ("je ne fais plus rien") est contre-productive.
 
-Le modèle le plus efficace est le taper exponentiel : réduction rapide au début, puis plateau.
+Le modèle le plus efficace est l'affûtage exponentiel : réduction rapide au début, puis plateau.
 
 ---
 
-## Durée du taper selon la distance
+## Durée de l'affûtage selon la distance
 
-La durée optimale du taper varie selon ta course cible :
+La durée optimale de l'affûtage varie selon ta course cible :
 
-| Distance | Durée du taper | Réduction volume totale |
+| Distance | Durée de l'affûtage | Réduction volume totale |
 |----------|----------------|-------------------------|
 | 5 km | 5-7 jours | 30-40% |
 | 10 km | 7-10 jours | 40-50% |
@@ -81,11 +81,11 @@ La durée optimale du taper varie selon ta course cible :
 | Marathon | 14-21 jours | 50-60% |
 | Ultra (>50 km) | 21-28 jours | 50-70% |
 
-Ces durées sont des moyennes. Les coureurs très entraînés peuvent avoir besoin d'un taper plus long pour éliminer toute la fatigue accumulée.
+Ces durées sont des moyennes. Les coureurs très entraînés peuvent avoir besoin d'un affûtage plus long pour éliminer toute la fatigue accumulée.
 
 ---
 
-## Exemple : taper marathon 3 semaines
+## Exemple : affûtage marathon 3 semaines
 
 Supposons que ta semaine normale de pic soit a 70 km.
 
@@ -127,15 +127,15 @@ Supposons que ta semaine normale de pic soit a 70 km.
 
 ---
 
-## Les pièges du taper
+## Les pièges de l'affûtage
 
-> 💡 Les sensations "bizarres" pendant le taper sont normales : jambes lourdes, impression de perte de forme. Fais confiance au processus, ça disparaît après les premiers kilomètres de course.
+> 💡 Les sensations "bizarres" pendant l'affûtage sont normales : jambes lourdes, impression de perte de forme. Fais confiance au processus, ça disparaît après les premiers kilomètres de course.
 
 ### Piège 1 : La panique de dernière minute
 
 Tu te sens soudain "lourd" ou "plat". Tes jambes sont bizarres. Tu paniques : "Je perds ma forme !" et tu rajoutes une séance.
 
-**La réalité :** Ces sensations sont normales. Ton corps n'est plus habitué à autant de repos. La "panique du taper" est quasi universelle et ne prédit rien de ta performance.
+**La réalité :** Ces sensations sont normales. Ton corps n'est plus habitué à autant de repos. La "panique de l'affûtage" est quasi universelle et ne prédit rien de ta performance.
 
 **Solution :** Fais confiance au processus. Ces sensations disparaissent généralement après les premiers kilomètres de course.
 
@@ -143,13 +143,13 @@ Tu te sens soudain "lourd" ou "plat". Tes jambes sont bizarres. Tu paniques : "J
 
 Tu cours moins, alors tu remplis le vide : plus de musculation, du vélo intensif, des randonnées...
 
-**La réalité :** Toute cette activité ajoute de la fatigue. Le taper, c'est aussi mental : accepter de "ne rien faire".
+**La réalité :** Toute cette activité ajoute de la fatigue. L'affûtage, c'est aussi mental : accepter de "ne rien faire".
 
 **Solution :** Activités légères autorisées (marche, natation douce), mais rien qui génère de la fatigue.
 
 ### Piège 3 : Trop couper
 
-> ⚠️ Couper totalement l'entraînement est aussi néfaste que ne pas taper du tout. Sans stimulus, tu perds les adaptations neuromusculaires et la "sensation" de tes allures.
+> ⚠️ Couper totalement l'entraînement est aussi néfaste que ne pas t'affûter du tout. Sans stimulus, tu perds les adaptations neuromusculaires et la "sensation" de tes allures.
 
 À l'inverse, certains coupent totalement et passent une semaine sur le canapé.
 
@@ -167,9 +167,9 @@ Moins de kilomètres = moins de dépenses caloriques. Si tu manges autant, tu ri
 
 ---
 
-## Le taper mental
+## L'affûtage mental
 
-Le taper n'est pas seulement physique. C'est aussi le moment de préparer ta course mentalement.
+L'affûtage n'est pas seulement physique. C'est aussi le moment de préparer ta course mentalement.
 
 ### Ce que tu peux faire
 
@@ -187,7 +187,7 @@ Le taper n'est pas seulement physique. C'est aussi le moment de préparer ta cou
 
 ---
 
-## Signes que ton taper fonctionne
+## Signes que ton affûtage fonctionne
 
 Dans les derniers jours avant la course :
 
@@ -203,9 +203,9 @@ Si tu ressens tout ça, félicitations : ton affûtage est réussi. Il ne reste 
 
 ## L'art de l'affutage
 
-Le taper est peut-être la phase la plus difficile psychologiquement. Après des semaines à te battre contre toi-même, on te demande de lâcher prise. De faire confiance à tout le travail accompli.
+L'affûtage est peut-être la phase la plus difficile psychologiquement. Après des semaines à te battre contre toi-même, on te demande de lâcher prise. De faire confiance à tout le travail accompli.
 
-Mais c'est aussi là où se joue une part importante de la performance. Les études sont claires : un taper bien exécuté peut faire la différence entre un bon résultat et un résultat exceptionnel.
+Mais c'est aussi là où se joue une part importante de la performance. Les études sont claires : un affûtage bien exécuté peut faire la différence entre un bon résultat et un résultat exceptionnel.
 
 Alors résiste à la tentation d'en faire plus. Accepte l'inconfort du repos. Et présente-toi sur la ligne de départ avec des jambes fraîches et un esprit affûté.`,
   contentEn: `## What is tapering?

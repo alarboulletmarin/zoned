@@ -1,9 +1,9 @@
 /**
  * Brand logos, hand-maintained, NOT generated.
  *
- * Material Symbols does not publish third-party brand logos, so these
- * glyphs stay on their original geometry (viewBox 24) and are re-exported
- * from `index.tsx` alongside the generated Material set.
+ * Brand marks are not redrawn in the Point's line: they stay on their
+ * original geometry (viewBox 24) and are re-exported from the generated
+ * `index.tsx` alongside the icons.
  *
  * - StravaIcon: Strava brand mark. Already a filled path.
  * - GithubIcon: GitHub brand mark, drawn from Lucide's `github` outline

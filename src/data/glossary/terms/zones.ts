@@ -182,7 +182,7 @@ export const zonesTerms: GlossaryTerm[] = [
   },
   {
     id: "endurance-fondamentale",
-    term: "Endurance Fondamentale",
+    term: "Endurance fondamentale",
     termEn: "Fundamental Endurance",
     category: "zones",
     shortDefinition:
@@ -203,7 +203,7 @@ export const zonesTerms: GlossaryTerm[] = [
   },
   {
     id: "seuil-aerobie",
-    term: "Seuil Aérobie",
+    term: "Seuil aérobie",
     termEn: "Aerobic Threshold",
     category: "zones",
     shortDefinition:
@@ -223,7 +223,7 @@ export const zonesTerms: GlossaryTerm[] = [
   },
   {
     id: "seuil-lactique",
-    term: "Seuil Lactique",
+    term: "Seuil lactique",
     termEn: "Lactate Threshold",
     category: "zones",
     shortDefinition:
@@ -240,11 +240,18 @@ export const zonesTerms: GlossaryTerm[] = [
       "Your lactate threshold is probably your 10K pace for an average runner, or half-marathon pace for a well-trained runner.",
     relatedTerms: ["threshold", "zone-4", "ftp", "seuil-aerobie"],
     zone: 4,
-    keywords: ["seuil", "lactate", "MLSS", "VT2"],
+    keywords: ["seuil", "lactate", "MLSS", "VT2", "accumulation", "endurance"],
+    externalLinks: [
+      {
+        label: "Lactate Threshold Concepts: How Valid Are They?",
+        url: "https://pubmed.ncbi.nlm.nih.gov/19453206/",
+        author: "Faude et al.",
+      },
+    ],
   },
   {
     id: "capacite-anaerobie",
-    term: "Capacité Anaérobie",
+    term: "Capacité anaérobie",
     termEn: "Anaerobic Capacity",
     category: "zones",
     shortDefinition:

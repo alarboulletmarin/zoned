@@ -110,7 +110,7 @@ interface ShareFooterProps {
   inverted?: boolean;
 }
 
-/** Discreet "zoned.run · WORKOUT-ID" footer common to every template. */
+/** Discreet "zoned.run, WORKOUT-ID" footer common to every template. */
 export function ShareFooter({ workout, size = 18, inverted = false }: ShareFooterProps) {
   const color = inverted ? "rgba(255,255,255,0.85)" : "#64748b";
   return (
