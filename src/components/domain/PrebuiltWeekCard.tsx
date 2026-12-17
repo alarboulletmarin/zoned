@@ -12,7 +12,7 @@ import {
 import type { IconProps } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import type { PrebuiltWeek } from "@/data/prebuilt-weeks/types";
-import { useLanguage, usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 
 const ICON_MAP: Record<string, React.ComponentType<IconProps>> = {
@@ -27,7 +27,7 @@ const ICON_MAP: Record<string, React.ComponentType<IconProps>> = {
 /** Total session minutes → hours, one decimal. */
 function weekHours(week: PrebuiltWeek): string {
   const min = week.sessions.reduce((acc, s) => acc + s.estimatedDurationMin, 0);
-  return (min / 60).toFixed(1);
+  return formatDecimal((min / 60).toFixed(1));
 }
 
 interface PrebuiltWeekCardProps {

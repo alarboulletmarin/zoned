@@ -21,7 +21,7 @@ import { complementaryShare, summarizeActivities } from "@/lib/activityStats";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { ChevronDown, Plus } from "@/components/icons";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
-import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 
 // ── Helpers ──────────────────────────────────────────────────────────
@@ -449,7 +449,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                         />
                       </span>
                       <span className="zn-pbars__value">
-                        {percent}% ({formatMinutes(minutes)})
+                        {formatDecimal(percent)}% ({formatMinutes(minutes)})
                       </span>
                     </div>
                   ))}
@@ -473,7 +473,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                         />
                       </span>
                       <span className="zn-pbars__value">
-                        {percent}% ({count})
+                        {formatDecimal(percent)}% ({count})
                       </span>
                     </div>
                   ))}
@@ -555,13 +555,13 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 key: week.weekNumber,
                 pct: (week.km / maxLongRun) * 100,
                 phase: week.phase,
-                title: `S${week.weekNumber} · ${week.km} km`,
-                tick: String(week.km),
+                title: `S${week.weekNumber}, ${formatDecimal(week.km)} km`,
+                tick: formatDecimal(week.km),
               }))}
             />
             {plan.peakLongRunKm && (
               <p className="zn-pstats__note">
-                {t("stats.peak")}: {plan.peakLongRunKm} km
+                {t("stats.peak")}: {formatDecimal(plan.peakLongRunKm)} km
               </p>
             )}
           </div>
@@ -595,7 +595,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               <span>{completion.skipped} {t("stats.skipped")}</span>
               <span>{completion.planned} {t("stats.remaining")}</span>
               {completion.avgRpe !== null && (
-                <span>{t("stats.rpeAvg")} {completion.avgRpe.toFixed(1)}</span>
+                <span>{t("stats.rpeAvg")} {formatDecimal(completion.avgRpe.toFixed(1))}</span>
               )}
             </div>
           </div>
@@ -642,10 +642,10 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
         {(plan.peakWeeklyKm || plan.version) && (
           <div className="zn-pstats__meta">
             {plan.peakWeeklyKm && (
-              <span>{t("stats.peakVolume")} <b>{plan.peakWeeklyKm} km/{t("stats.wk")}</b></span>
+              <span>{t("stats.peakVolume")} <b>{formatDecimal(plan.peakWeeklyKm)} km/{t("stats.wk")}</b></span>
             )}
             {plan.peakLongRunKm && (
-              <span>{t("stats.peakLongRun")} <b>{plan.peakLongRunKm} km</b></span>
+              <span>{t("stats.peakLongRun")} <b>{formatDecimal(plan.peakLongRunKm)} km</b></span>
             )}
             {plan.version && <span>v{plan.version}</span>}
           </div>

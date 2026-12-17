@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n-utils";
 /**
  * Unit conversion utilities for metric/imperial support
  */
@@ -71,7 +72,7 @@ export function formatPaceWithUnit(minPerKm: number, unit: UnitSystem): string {
 export function formatSpeedWithUnit(kmh: number, unit: UnitSystem): string {
   const speed = convertSpeed(kmh, unit);
   const suffix = unit === "imperial" ? "mph" : "km/h";
-  return `${speed.toFixed(1)} ${suffix}`;
+  return `${formatDecimal(speed.toFixed(1))} ${suffix}`;
 }
 
 /**
@@ -117,7 +118,7 @@ export function convertDistanceText(text: string, unit: UnitSystem): string {
   if (kMatch) {
     const km = parseFloat(kMatch[1]);
     const miles = km * KM_TO_MILES;
-    return `${miles.toFixed(1)}mi`;
+    return `${formatDecimal(miles.toFixed(1))}mi`;
   }
 
   // Match patterns like "5km", "10km", "21.1km"
@@ -125,7 +126,7 @@ export function convertDistanceText(text: string, unit: UnitSystem): string {
   if (kmMatch) {
     const km = parseFloat(kmMatch[1]);
     const miles = km * KM_TO_MILES;
-    return `${miles.toFixed(1)}mi`;
+    return `${formatDecimal(miles.toFixed(1))}mi`;
   }
 
   // No conversion needed
@@ -141,5 +142,5 @@ export function convertDistanceText(text: string, unit: UnitSystem): string {
 export function formatDistanceWithUnit(km: number, unit: UnitSystem): string {
   const distance = convertDistance(km, unit);
   const suffix = unit === "imperial" ? "mi" : "km";
-  return `${distance.toFixed(1)} ${suffix}`;
+  return `${formatDecimal(distance.toFixed(1))} ${suffix}`;
 }

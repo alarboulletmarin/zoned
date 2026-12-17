@@ -28,3 +28,14 @@ test("locale and array pickers preserve intentional empty values", () => {
   expect(getDateLocale()).toBe("fr-FR");
   expect(formatDecimal(1.5)).toBe("1,5");
 });
+
+test("decimal displays preserve precision and respect explicit languages", () => {
+  for (const lang of ["fr", "de", "it", "de-DE"]) {
+    expect(formatDecimal(48.3, lang)).toBe("48,3");
+    expect(formatDecimal("4.20", lang)).toBe("4,20");
+    expect(formatDecimal(-45.5, lang)).toBe("-45,5");
+    expect(formatDecimal(0, lang)).toBe("0");
+  }
+  expect(formatDecimal("4.20", "en-US")).toBe("4.20");
+  expect(formatDecimal(45.5, "en")).toBe("45.5");
+});

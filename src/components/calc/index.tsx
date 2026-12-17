@@ -8,7 +8,7 @@
  * 6. l'outil suivant de la chaîne (`NextSteps`).
  * Une seule implémentation de chaque, la peinture est dans `calc.css`.
  */
-import { LANGUAGES, parseLanguage } from "@/i18n/languages";
+import { formatDecimal as localizeDecimal } from "@/lib/i18n-utils";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -36,7 +36,7 @@ export function ToolHeader({ kicker, title, lede }: { kicker: string; title: str
 /** Locale decimal: 16,0 in French, 16.0 in English. */
 export function formatDecimal(value: number, decimals: number, lang: string): string {
   const s = value.toFixed(decimals);
-  return LANGUAGES[parseLanguage(lang)].decimalComma ? s.replace(".", ",") : s;
+  return localizeDecimal(s, lang);
 }
 
 function parseDecimal(raw: string): number | undefined {

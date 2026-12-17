@@ -28,7 +28,7 @@ import { planWeekToSlots } from "@/lib/weekToPlan";
 import { computeWeekStats } from "@/lib/weekStats";
 import { duplicatePlan, savePlan } from "@/lib/planStorage";
 import { parseImportedPlanJson } from "@/lib/planSchema";
-import { usePickLang, useLanguage, everyLanguage } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLang, useLanguage, everyLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan, WeekCategory } from "@/types/plan";
 import { WEEK_CATEGORIES } from "@/types/plan";
@@ -80,7 +80,7 @@ function WeekCard({
   // Segments, so a narrow card breaks between two facts, never inside one.
   const facts = [
     t("weekly.list.sessionsCount", { count: stats.sessions }),
-    `${stats.totalHours.toFixed(1)} h`,
+    `${formatDecimal(stats.totalHours.toFixed(1))} h`,
     `${stats.totalTss} TSS`,
     new Date(week.config.createdAt).toLocaleDateString(locale),
   ];

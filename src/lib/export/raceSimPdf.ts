@@ -15,7 +15,7 @@ import type { RacePlan } from "@/lib/raceSimulator";
 import { distanceName } from "@/lib/raceSimulator";
 import { formatSplitTime, formatPaceDisplay } from "@/lib/splits";
 import i18n from "@/i18n";
-import { pickField } from "@/lib/i18n-utils";
+import { formatDecimal, pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { HAIR, INK, INK_2, createHouse, preparePdfMake, type House } from "./pdfHouse";
 import type { TOptions } from "i18next";
@@ -107,7 +107,7 @@ export async function exportRaceSimToPDF(plan: RacePlan, lang: SupportedLanguage
       ],
       plan.splits.map((split) => [
         h.mono(`${split.index}`, { color: INK_2 }) as TableCell,
-        h.mono(split.distance < 1 ? `${Math.round(split.distance * 1000)} m` : `${split.distance} km`, {
+        h.mono(split.distance < 1 ? `${Math.round(split.distance * 1000)} m` : `${formatDecimal(split.distance, lang)} km`, {
           alignment: "right",
           color: INK,
         }) as TableCell,
@@ -163,7 +163,7 @@ export async function exportRaceSimToPDF(plan: RacePlan, lang: SupportedLanguage
       [64, "*"],
       [h.headCell(t("segment")), h.headCell(t("cue"))],
       plan.mentalCues.map((cue) => [
-        h.mono(`km ${cue.fromKm}-${cue.toKm}`, { bold: true, color: INK }) as TableCell,
+        h.mono(`km ${formatDecimal(cue.fromKm, lang)}-${formatDecimal(cue.toKm, lang)}`, { bold: true, color: INK }) as TableCell,
         { text: (pickField(cue, "text", lang) as string), fontSize: 9, color: INK },
       ]),
     ),

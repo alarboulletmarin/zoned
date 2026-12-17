@@ -126,7 +126,7 @@ import {
 } from "@/lib/units";
 import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { ZoneBar, formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
-import { useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, useLanguage, getLanguage, getDateLocale, pickLang, pickLocale, usePickLang } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
@@ -1102,7 +1102,7 @@ export function TodayPage() {
                 className="zn-mono"
                 items={[
                   formatDurationMinutes(activity.durationMin),
-                  activity.distanceKm ? `${activity.distanceKm} km` : null,
+                  activity.distanceKm ? `${formatDecimal(activity.distanceKm)} km` : null,
                   activity.elevationGainM ? `+${activity.elevationGainM} m` : null,
                 ]}
               />

@@ -13,7 +13,7 @@ import type { TrainingPlan, PlanSession, IntermediateGoal } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { ZoneScale } from "@/components/visualization";
-import { usePickLang } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLang } from "@/lib/i18n-utils";
 import { toast } from "@/components/ui/toast";
 import { SESSION_ZONE, sessionColor } from "@/lib/sessionColors";
 
@@ -943,7 +943,7 @@ const SessionCell = memo(function SessionCell({
               <span className="zn-sess__facts-text">
                 {formatDurationMinutes(session.estimatedDurationMin)}
                 {session.targetDistanceKm != null && session.targetDistanceKm > 0 && (
-                  <>, {session.sessionType !== "long_run" && "~"}{session.targetDistanceKm}km</>
+                  <>, {session.sessionType !== "long_run" && "~"}{formatDecimal(session.targetDistanceKm)}km</>
                 )}
                 {session.rpe && <>, RPE {session.rpe}</>}
               </span>

@@ -26,7 +26,7 @@ import { computePlanStats, computeWeekKm, computeWeekDuration } from "@/lib/plan
 import { calculatePaceZones, formatPace } from "@/lib/zones";
 import { getExerciseById } from "@/data/strength";
 import i18n from "@/i18n";
-import { formatDateMedium, pickLang, getLanguage, pickLocale, pickLocaleValue, extraLanguages, pickField } from "@/lib/i18n-utils";
+import { formatDecimal, formatDateMedium, pickLang, getLanguage, pickLocale, pickLocaleValue, extraLanguages, pickField } from "@/lib/i18n-utils";
 import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
@@ -302,8 +302,8 @@ export async function exportPlanToPDF(
       plan.config.raceName ? plan.config.raceName : null,
       plan.config.raceDate ? `${t("race")} ${formatDateMedium(plan.config.raceDate)}` : null,
       plan.raceTimePrediction ? `${t("target")} ${plan.raceTimePrediction}` : null,
-      plan.peakWeeklyKm ? `${t("peakVolume")} ${plan.peakWeeklyKm} km/${t("wk")}` : null,
-      plan.peakLongRunKm ? `${t("peakLongRun")} ${plan.peakLongRunKm} km` : null,
+      plan.peakWeeklyKm ? `${t("peakVolume")} ${formatDecimal(plan.peakWeeklyKm)} km/${t("wk")}` : null,
+      plan.peakLongRunKm ? `${t("peakLongRun")} ${formatDecimal(plan.peakLongRunKm)} km` : null,
     ].filter(Boolean);
     const factsC = [
       `${stats.totalSessions} ${t("sessions")}`,
@@ -419,7 +419,7 @@ export async function exportPlanToPDF(
       const weekKm = Math.round(computeWeekKm(week));
       const weekLabel = pickLang(week, "weekLabel") || pickLocale({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}`, it: `Settimana ${week.weekNumber}` });
       const actualKm = week.targetKm ?? weekKm;
-      const longRunInfo = week.targetLongRunKm ? ` · ${pickLocale({ fr: "SL", en: "SL", it: "Lungo" })} ${week.targetLongRunKm} km` : "";
+      const longRunInfo = week.targetLongRunKm ? `, ${pickLocale({ fr: "SL", en: "SL", it: "Lungo" })} ${formatDecimal(week.targetLongRunKm)} km` : "";
 
       const weekSessionCount = week.sessions.length;
       const estimatedNoteRows = week.sessions.filter(
@@ -431,7 +431,7 @@ export async function exportPlanToPDF(
       content.push({
         columns: [
           h.kicker(
-            `${weekLabel} · ${pickLang(phaseMeta, "label")} · ${formatDuration(weekDuration)} · ~${actualKm} km${longRunInfo}`,
+            `${weekLabel}, ${pickLang(phaseMeta, "label")}, ${formatDuration(weekDuration)}, ~${formatDecimal(actualKm)} km${longRunInfo}`,
           ) as unknown as Content,
           h.mono(week.isRecoveryWeek ? t("recovery").toUpperCase() : "", { alignment: "right" }) as unknown as Content,
         ],
