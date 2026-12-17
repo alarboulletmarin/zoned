@@ -183,7 +183,7 @@ function ExerciseItem({ block, exercise, t }: ExerciseItemProps) {
             </div>
             <div className="zn-fixed">
               <span className="zn-exercise__dose">
-                {block.sets} {t("detail.sets")} {repsDisplay}{typeof block.reps === "number" ? ` ${t("detail.reps")}` : ""}
+                {block.sets} {t("detail.sets", { count: block.sets })} {repsDisplay}{typeof block.reps === "number" ? ` ${t("detail.reps", { count: block.reps })}` : ""}
               </span>
               <span className="zn-exercise__rest">
                 {t("detail.rest")}: {block.restBetweenSets}

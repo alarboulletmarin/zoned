@@ -322,7 +322,7 @@ function FuelingCalculator() {
                         style={{ "--gap": "var(--sp-3)" } as CSSProperties}
                       >
                         <span className="zn-mono zn-faint">
-                          {formatTimeMin(cp.timeMin, t("nutrition.timeStart"))}
+                          {cp.timeMin === 0 ? t("nutrition.timeStart") : t(cp.timeMin < 0 ? "nutrition.timeBefore" : "nutrition.timeAfter", { time: formatTimeMin(cp.timeMin) })}
                         </span>
                         <span className="zn-body zn-body--sm zn-muted">
                           <LocalText of={cp} field="action" />
@@ -359,23 +359,13 @@ function FuelingCalculator() {
 }
 
 // ---------------------------------------------------------------------------
-// Format timeline minutes (e.g. -180 -> "T-3h", 25 -> "T+25min", 0 -> "Start")
+// Format a duration relative to the start, whose position is translated by the caller.
 // ---------------------------------------------------------------------------
-function formatTimeMin(min: number, startLabel: string): string {
-  if (min === 0) return startLabel;
-
+function formatTimeMin(min: number): string {
   const abs = Math.abs(min);
-  const sign = min < 0 ? "-" : "+";
-
-  if (abs >= 60 && abs % 60 === 0) {
-    return `T${sign}${abs / 60}h`;
-  }
-  if (abs >= 60) {
-    const h = Math.floor(abs / 60);
-    const m = abs % 60;
-    return `T${sign}${h}h${String(m).padStart(2, "0")}`;
-  }
-  return `T${sign}${abs}min`;
+  if (abs >= 60 && abs % 60 === 0) return `${abs / 60} h`;
+  if (abs >= 60) return `${Math.floor(abs / 60)} h ${abs % 60} min`;
+  return `${abs} min`;
 }
 
 // ---------------------------------------------------------------------------

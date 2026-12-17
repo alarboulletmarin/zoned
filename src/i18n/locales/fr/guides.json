@@ -33,6 +33,8 @@
     "waterSufficient": "eau suffisante",
     "fuelingTimeline": "Timeline de ravitaillement",
     "timeStart": "Départ",
+    "timeBefore": "{{time}} avant le départ",
+    "timeAfter": "{{time}} après le départ",
     "tips": "Conseils",
     "faq": {
       "carbsPerDay": "Combien de glucides un coureur doit-il consommer par jour ?",
