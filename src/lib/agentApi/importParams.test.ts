@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setSystemTime, test } from "bun:test";
 
 import { generatePlan } from "@/lib/planGenerator";
 import {
@@ -130,8 +130,15 @@ describe("params to config", () => {
     expect(describeIssue(result.warnings[1], "it")).toBe("Giorno del lungo non indicato, valore predefinito: domenica.");
     expect(describeIssue(result.warnings[2], "fr")).toContain("pour cette distance (10 km)");
 
-    const plan = await generatePlan({ ...importConfigToPlanConfig(payload), id: "t", createdAt: "2026-11-25T00:00:00Z" });
-    expect(plan.weeks.length).toBeGreaterThan(0);
+    // generatePlan counts the weeks from the real clock: pin it to opts.today,
+    // or the test breaks once the race date is under four weeks away.
+    setSystemTime(new Date(`${opts.today}T09:00:00`));
+    try {
+      const plan = await generatePlan({ ...importConfigToPlanConfig(payload), id: "t", createdAt: "2026-11-25T00:00:00Z" });
+      expect(plan.weeks.length).toBeGreaterThan(0);
+    } finally {
+      setSystemTime();
+    }
   });
 
   test("lenient spellings", () => {
