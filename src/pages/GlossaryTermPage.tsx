@@ -45,7 +45,7 @@ export function GlossaryTermPage() {
 
   if (!term) {
     return (
-      <div className="zn-ref__head zn-ref__column">
+      <div className="zn-ref__head">
         <EmptyState
           variant="no-results"
           icon={Search}

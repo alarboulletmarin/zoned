@@ -390,14 +390,15 @@
 /* ── 404 ──────────────────────────────────────────────────────────────── */
 
 /* A figure walks towards the status code, a mono dimension; then the title,
-   the sentence and the button, left-aligned like the rest of the column: the
-   screen reads as one sentence from top to bottom. No alert, no glyph, the
-   drawing is the sentence. No rule under it, so nothing bleeds out of the
-   column (docs/doodles.md, Plus aucune ligne). */
+   the sentence and the button, centred like the empty states: on a page with
+   nothing else on it, a block on the left reads as forgotten in a corner. No
+   alert, no glyph, the drawing is the sentence. No rule under it, so nothing
+   bleeds out of the column (docs/doodles.md, Plus aucune ligne). */
 .zn-void {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: var(--sp-10);
   padding-block: var(--sp-20);
 }
@@ -435,8 +436,10 @@
   color: var(--text-faint);
 }
 
+/* Balanced: the two sentences break into even lines, not one word alone. */
 .zn-void__body {
-  max-inline-size: 46ch;
+  max-inline-size: 56ch;
+  text-wrap: balance;
 }
 
 @media (max-width: 640px) {
