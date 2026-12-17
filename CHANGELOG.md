@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- The library sorts both ways: a second click on a column header (or the arrow beside the sort on phones) reverses duration, level or peak, and the order is kept in the URL.
 - Align ready-made week budgets and recovery guidance, gel counts and schedules, race-free plan metadata, strength duration and muscle bars, trail density, session time axes and marathon finish labels.
 
 ### Changed

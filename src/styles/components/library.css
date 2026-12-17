@@ -673,7 +673,6 @@
 
 .zn-lib__resulthead {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-6);
   padding-block-end: var(--sp-5);
@@ -701,8 +700,29 @@
 }
 
 /* Un seul bouton qui fait défiler durée, intensité, niveau. */
+/* Le sens, à côté du tri : la flèche monte en croissant, descend en
+   décroissant. */
+.zn-lib__sortdir {
+  flex: none;
+  align-self: center;
+  margin-inline-start: calc(-1 * var(--sp-5));
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.zn-lib__sortdir[data-dir="desc"] > svg {
+  transform: rotate(180deg);
+}
+
 .zn-lib__sort {
   flex: none;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -754,7 +774,9 @@
 
 @media (pointer: coarse) {
   .zn-lib__back,
-  .zn-lib__sort {
+  .zn-lib__sort,
+  .zn-lib__sortdir {
+    min-inline-size: var(--hit-min);
     min-block-size: var(--hit-min);
   }
 }
@@ -1036,6 +1058,12 @@
   visibility: visible;
 }
 
+/* Croissant pointe vers le haut, comme la flèche du téléphone ; décroissant
+   vers le bas. */
+.zn-wtable__sort[data-dir="asc"] .zn-wtable__sortmark {
+  transform: rotate(180deg);
+}
+
 .zn-wtable__sort[data-active] {
   font-weight: var(--fw-bold);
 }
@@ -1121,7 +1149,8 @@
   }
 
   .zn-lib__rows,
-  .zn-lib__sort {
+  .zn-lib__sort,
+  .zn-lib__sortdir {
     display: none;
   }
 }

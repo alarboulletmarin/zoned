@@ -132,7 +132,12 @@
       "intensity": "intensité",
       "level": "niveau"
     },
-    "cycle": "Trié par {{current}}. Toucher pour trier par {{next}}"
+    "cycle": "Trié par {{current}}. Toucher pour trier par {{next}}",
+    "reverse": "Ordre {{current}}. Toucher pour inverser",
+    "dir": {
+      "asc": "croissant",
+      "desc": "décroissant"
+    }
   },
   "noResults": "Aucune séance ne correspond à tes critères",
   "clearFilters": "Effacer les filtres",

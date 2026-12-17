@@ -132,7 +132,12 @@
       "intensity": "intensità",
       "level": "livello"
     },
-    "cycle": "Ordinato per {{current}}. Tocca per ordinare per {{next}}"
+    "cycle": "Ordinato per {{current}}. Tocca per ordinare per {{next}}",
+    "reverse": "Ordine {{current}}. Tocca per invertire",
+    "dir": {
+      "asc": "crescente",
+      "desc": "decrescente"
+    }
   },
   "noResults": "Nessuna seduta corrisponde ai tuoi criteri",
   "clearFilters": "Cancella filtri",

@@ -132,7 +132,12 @@
       "intensity": "intensity",
       "level": "level"
     },
-    "cycle": "Sorted by {{current}}. Tap to sort by {{next}}"
+    "cycle": "Sorted by {{current}}. Tap to sort by {{next}}",
+    "reverse": "Order {{current}}. Tap to reverse",
+    "dir": {
+      "asc": "ascending",
+      "desc": "descending"
+    }
   },
   "noResults": "No workouts match your criteria",
   "clearFilters": "Clear filters",

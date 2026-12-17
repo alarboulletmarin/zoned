@@ -10,6 +10,7 @@ import {
 import { Link, useNavigationType, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  ArrowUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -51,6 +52,7 @@ import { PRACTICE_ART } from "@/components/domain/practice-art";
 import { isServerSnapshot } from "@/prerender/snapshot";
 import {
   LIBRARY_SORTS,
+  type SortDir,
   countActiveFilters,
   defaultFilters,
   familyIndex,
@@ -144,6 +146,7 @@ export function LibraryPage() {
   );
   const [filters, setFilters] = useState<WorkoutFiltersState>(initial.filters);
   const [sort, setSort] = useState<LibrarySort>(initial.sort);
+  const [dir, setDir] = useState<SortDir>(initial.dir);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -153,7 +156,7 @@ export function LibraryPage() {
      chemin qu'on voudrait remonter un par un. */
   const historyMode = useRef<"push" | "replace">("replace");
 
-  const serialized = serializeLibraryParams({ activityType, practice, filters, sort }).toString();
+  const serialized = serializeLibraryParams({ activityType, practice, filters, sort, dir }).toString();
 
   useEffect(() => {
     if (serialized === searchParams.toString()) return;
@@ -176,12 +179,14 @@ export function LibraryPage() {
       practice: nextPractice,
       filters: parsed.filters,
       sort: parsed.sort,
+      dir: parsed.dir,
     }).toString();
     if (canonical === serialized) return;
     setActivityType(parsed.activityType);
     setPractice(nextPractice);
     setFilters(parsed.filters);
     setSort(parsed.sort);
+    setDir(parsed.dir);
   }, [searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const allWorkouts: AnyWorkoutTemplate[] = useMemo(() => {
@@ -231,9 +236,9 @@ export function LibraryPage() {
   );
 
   const filteredWorkouts = useMemo(
-    () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort),
+    () => sortWorkouts(filterWorkouts(allWorkouts, deferredFilters, filterCtx), sort, dir),
     // Overlays translate the sessions in place: search again after a switch.
-    [allWorkouts, deferredFilters, filterCtx, sort, lang],
+    [allWorkouts, deferredFilters, filterCtx, sort, dir, lang],
   );
   const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
@@ -321,7 +326,7 @@ export function LibraryPage() {
       return;
     }
     pendingScroll.current = true;
-  }, [filters, activityType, practice, sort]);
+  }, [filters, activityType, practice, sort, dir]);
 
   useEffect(() => {
     if (!pendingScroll.current || filtersOpen) return;
@@ -344,6 +349,18 @@ export function LibraryPage() {
   const cycleSort = () => {
     const index = LIBRARY_SORTS.indexOf(sort);
     setSort(LIBRARY_SORTS[(index + 1) % LIBRARY_SORTS.length]);
+    setDir("asc");
+  };
+
+  /* Un en-tête de colonne : la colonne déjà triée change de sens, une autre
+     se trie dans l'ordre croissant. */
+  const sortBy = (key: LibrarySort) => {
+    if (key === sort) {
+      setDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSort(key);
+      setDir("asc");
+    }
   };
 
   // ── les textes ─────────────────────────────────────────────────────────
@@ -618,6 +635,17 @@ export function LibraryPage() {
                       <ChevronDown size={16} />
                     </button>
                   )}
+                  {filteredWorkouts.length > 1 && (
+                    <button
+                      type="button"
+                      className="zn-lib__sortdir"
+                      data-dir={dir}
+                      aria-label={t("sort.reverse", { current: t(`sort.dir.${dir}`) })}
+                      onClick={() => setDir((d) => (d === "asc" ? "desc" : "asc"))}
+                    >
+                      <ArrowUp size={16} />
+                    </button>
+                  )}
                 </div>
 
                 {/* La légende EST le filtre de pic : toucher Z2 garde les séances
@@ -649,7 +677,8 @@ export function LibraryPage() {
                         workouts={visibleWorkouts}
                         favorites={favoriteSet}
                         sort={sort}
-                        onSort={setSort}
+                        dir={dir}
+                        onSort={sortBy}
                         caption={resultTitle}
                       />
                     )}

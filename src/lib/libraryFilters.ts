@@ -68,6 +68,9 @@ export const LIBRARY_SORTS: readonly LibrarySort[] = ["duration", "intensity", "
 
 export const DEFAULT_SORT: LibrarySort = "duration";
 
+/** Le sens du tri : un second clic sur la colonne triée l'inverse. */
+export type SortDir = "asc" | "desc";
+
 export const DIFFICULTIES: readonly Difficulty[] = [
   "beginner",
   "intermediate",
@@ -315,19 +318,29 @@ function byId(a: AnyWorkoutTemplate, b: AnyWorkoutTemplate): number {
  * le renfo en dernier puisqu'il n'a pas de pic. Niveau : débutant à élite,
  * puis la durée. L'identifiant départage, pour qu'un même tri rende toujours
  * le même ordre.
+ *
+ * `desc` inverse la clé choisie seulement : à égalité, la durée reste
+ * croissante, et le renfo reste en dernier dans l'intensité, dans les deux
+ * sens (il n'a pas de pic, il n'est ni en haut ni en bas de l'échelle).
  */
-export function sortWorkouts(list: readonly AnyWorkoutTemplate[], sort: LibrarySort): AnyWorkoutTemplate[] {
+export function sortWorkouts(
+  list: readonly AnyWorkoutTemplate[],
+  sort: LibrarySort,
+  dir: SortDir = "asc",
+): AnyWorkoutTemplate[] {
+  const sign = dir === "desc" ? -1 : 1;
   const out = list.slice();
   out.sort((a, b) => {
     const ma = measureWorkout(a);
     const mb = measureWorkout(b);
     let diff = 0;
     if (sort === "intensity") {
-      const pa = ma.peak ?? 7;
-      const pb = mb.peak ?? 7;
-      diff = pa - pb;
+      if ((ma.peak === null) !== (mb.peak === null)) return ma.peak === null ? 1 : -1;
+      diff = sign * ((ma.peak ?? 0) - (mb.peak ?? 0));
     } else if (sort === "level") {
-      diff = DIFFICULTIES.indexOf(a.difficulty) - DIFFICULTIES.indexOf(b.difficulty);
+      diff = sign * (DIFFICULTIES.indexOf(a.difficulty) - DIFFICULTIES.indexOf(b.difficulty));
+    } else {
+      diff = sign * (ma.duration - mb.duration);
     }
     return diff || ma.duration - mb.duration || byId(a, b);
   });
@@ -420,6 +433,7 @@ export interface LibraryParams {
   practice: string | null;
   filters: WorkoutFiltersState;
   sort: LibrarySort;
+  dir: SortDir;
 }
 
 function listParam<T extends string>(params: URLSearchParams, key: string, allowed: readonly T[]): T[] {
@@ -493,6 +507,7 @@ export function parseLibraryParams(params: URLSearchParams): LibraryParams {
     activityType,
     practice: params.get("practice"),
     sort,
+    dir: params.get("dir") === "desc" ? "desc" : "asc",
     filters: {
       category: listParam(params, "category", categories),
       difficulty: listParam(params, "difficulty", DIFFICULTIES),
@@ -516,8 +531,9 @@ export function serializeLibraryParams(state: {
   practice: Practice | null;
   filters: WorkoutFiltersState;
   sort: LibrarySort;
+  dir: SortDir;
 }): URLSearchParams {
-  const { activityType, practice, filters: f, sort } = state;
+  const { activityType, practice, filters: f, sort, dir } = state;
   const params = new URLSearchParams();
   if (activityType !== "all") params.set("type", activityType);
   if (practice !== null) params.set("practice", practice);
@@ -532,6 +548,7 @@ export function serializeLibraryParams(state: {
   if (f.equipment.length > 0) params.set("equipment", f.equipment.join(","));
   if (f.muscleGroup.length > 0) params.set("muscleGroup", f.muscleGroup.join(","));
   if (sort !== DEFAULT_SORT) params.set("sort", sort);
+  if (dir === "desc") params.set("dir", "desc");
   if (f.searchQuery) params.set("search", f.searchQuery);
   return params;
 }

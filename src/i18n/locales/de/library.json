@@ -132,7 +132,12 @@
       "intensity": "Intensität",
       "level": "Niveau"
     },
-    "cycle": "Nach {{current}} sortiert. Tippe, um nach {{next}} zu sortieren"
+    "cycle": "Nach {{current}} sortiert. Tippe, um nach {{next}} zu sortieren",
+    "reverse": "Reihenfolge {{current}}. Tippe zum Umkehren",
+    "dir": {
+      "asc": "aufsteigend",
+      "desc": "absteigend"
+    }
   },
   "noResults": "Keine Einheiten passen zu deinen Kriterien",
   "clearFilters": "Filter zurücksetzen",
