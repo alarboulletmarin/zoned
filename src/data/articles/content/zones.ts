@@ -4,21 +4,21 @@ import type { ArticleContent } from "../types";
 const content: ArticleContent = {
   content: `> 📌 En bref : Zoned découpe l'effort en six zones définies en pourcentage de la FCmax : 1 Récupération (50-60%), 2 Endurance fondamentale (60-70%), 3 Tempo (70-80%), 4 Seuil (80-90%), 5 VMA (90-95%) et 6 Sprint (95-100%). En course à pied, la [zone 6](/glossary/zone-6) est le sprint à fond : des efforts maximaux d'environ 10 à 30 secondes, à dominante alactique et neuromusculaire.
 
-## Votre corps est une machine à plusieurs vitesses
+## Ton corps est une machine à plusieurs vitesses
 
-Imaginez votre corps comme une voiture hybride dotée de plusieurs moteurs. À basse vitesse, vous roulez à l'électrique : c'est économique, silencieux, vous pouvez tenir des heures. Quand vous accélérez, le moteur thermique prend le relais : plus puissant, mais la consommation grimpe et l'autonomie chute. Poussez à fond, et vous passez en mode boost : des performances maximales, mais impossibles à maintenir plus de quelques secondes.
+Imagine ton corps comme une voiture hybride dotée de plusieurs moteurs. À basse vitesse, tu roules à l'électrique : c'est économique, silencieux, tu peux tenir des heures. Quand tu accélères, le moteur thermique prend le relais : plus puissant, mais la consommation grimpe et l'autonomie chute. Pousse à fond, et tu passes en mode boost : des performances maximales, mais impossibles à maintenir plus de quelques secondes.
 
-Votre métabolisme fonctionne exactement de la même façon. Selon l'intensité de l'effort, votre corps recrute différents systèmes énergétiques, chacun avec ses avantages et ses limites. Comprendre ces mécanismes, c'est la clé pour progresser efficacement sans vous épuiser.
+Ton métabolisme fonctionne exactement de la même façon. Selon l'intensité de l'effort, ton corps recrute différents systèmes énergétiques, chacun avec ses avantages et ses limites. Comprendre ces mécanismes, c'est la clé pour progresser efficacement sans t'épuiser.
 
 ---
 
 ## Les trois filières énergétiques
 
-Avant de parler de zones, il faut comprendre comment votre corps produit l'énergie nécessaire à la course. Trois systèmes cohabitent, se relayant selon l'intensité et la durée de l'effort.
+Avant de parler de zones, il faut comprendre comment ton corps produit l'énergie nécessaire à la course. Trois systèmes cohabitent, se relayant selon l'intensité et la durée de l'effort.
 
-### La filière aérobie : votre moteur d'endurance
+### La filière aérobie : ton moteur d'endurance
 
-C'est le système principal pour les efforts prolongés. Il utilise l'oxygène pour transformer les graisses et les glucides en énergie. Le processus est lent mais extrêmement efficace : vous pouvez courir des heures tant que l'oxygène arrive en quantité suffisante aux muscles.
+C'est le système principal pour les efforts prolongés. Il utilise l'oxygène pour transformer les graisses et les glucides en énergie. Le processus est lent mais extrêmement efficace : tu peux courir des heures tant que l'oxygène arrive en quantité suffisante aux muscles.
 
 La filière aérobie se développe en Zone 1 et Zone 2, là où l'intensité reste modérée. C'est pourquoi les marathoniens passent 80% de leur temps d'entraînement à ces allures "faciles". Ils construisent leur moteur d'endurance.
 
@@ -26,9 +26,9 @@ La filière aérobie se développe en Zone 1 et Zone 2, là où l'intensité res
 
 ### La filière anaérobie lactique : le turbo
 
-Quand l'intensité augmente, le système aérobie ne suffit plus. Votre corps active alors la filière anaérobie lactique, capable de produire de l'énergie sans oxygène. C'est rapide et puissant, mais il y a un prix : la production d'acide lactique.
+Quand l'intensité augmente, le système aérobie ne suffit plus. Ton corps active alors la filière anaérobie lactique, capable de produire de l'énergie sans oxygène. C'est rapide et puissant, mais il y a un prix : la production d'acide lactique.
 
-Cet acide s'accumule dans les muscles et provoque cette sensation de brûlure caractéristique. Vous connaissez bien ce moment où vos jambes deviennent lourdes et où chaque foulée devient un combat. C'est le système lactique à l'œuvre, principalement sollicité en Zone 4 et Zone 5.
+Cet acide s'accumule dans les muscles et provoque cette sensation de brûlure caractéristique. Tu connais bien ce moment où tes jambes deviennent lourdes et où chaque foulée devient un combat. C'est le système lactique à l'œuvre, principalement sollicité en Zone 4 et Zone 5.
 
 ### La filière anaérobie alactique : l'explosion
 
@@ -42,29 +42,29 @@ Cette filière s'épuise en 8 à 10 secondes, mais elle n'a besoin que de 2 à 3
 
 ### Zone 1 - Récupération (50-60% FCmax)
 
-La Zone 1, c'est le footing de récupération au sens strict. Vous devez pouvoir tenir une conversation complète sans aucun essoufflement. Si vous ne pouvez pas raconter votre week-end à votre partenaire d'entraînement, vous allez trop vite.
+La Zone 1, c'est le footing de récupération au sens strict. Tu dois pouvoir tenir une conversation complète sans aucun essoufflement. Si tu ne peux pas raconter ton week-end à ton partenaire d'entraînement, tu vas trop vite.
 
-À cette intensité, votre corps brûle essentiellement des graisses. Le flux sanguin augmenté accélère l'élimination des déchets métaboliques accumulés lors des séances intenses. C'est pourquoi un footing lent le lendemain d'une grosse séance récupère mieux que le repos complet.
+À cette intensité, ton corps brûle essentiellement des graisses. Le flux sanguin augmenté accélère l'élimination des déchets métaboliques accumulés lors des séances intenses. C'est pourquoi un footing lent le lendemain d'une grosse séance récupère mieux que le repos complet.
 
-**Sensation typique** : effort quasi imperceptible, vous pourriez continuer indéfiniment.
+**Sensation typique** : effort quasi imperceptible, tu pourrais continuer indéfiniment.
 
 ### Zone 2 - Endurance fondamentale (60-70% FCmax)
 
-La Zone 2 est le cœur de l'entraînement de tout coureur sérieux. C'est ici que se construit votre base aérobie, cette fondation sur laquelle repose toute performance durable.
+La Zone 2 est le cœur de l'entraînement de tout coureur sérieux. C'est ici que se construit ta base aérobie, cette fondation sur laquelle repose toute performance durable.
 
-À cette intensité, vos cellules musculaires développent davantage de mitochondries - les centrales énergétiques qui transforment l'oxygène en mouvement. Votre réseau capillaire s'étend, améliorant l'irrigation des muscles. Votre cœur devient plus efficace, pompant plus de sang à chaque battement.
+À cette intensité, tes cellules musculaires développent davantage de mitochondries - les centrales énergétiques qui transforment l'oxygène en mouvement. Ton réseau capillaire s'étend, améliorant l'irrigation des muscles. Ton cœur devient plus efficace, pompant plus de sang à chaque battement.
 
-La conversation reste aisée, même si vous préférez peut-être des phrases plus courtes. Vous transpirez, la respiration est présente mais contrôlée. Beaucoup de coureurs commettent l'erreur de négliger cette zone, la jugeant "trop facile". C'est pourtant là que se forge l'endurance qui vous portera sur vos plus longues distances.
+La conversation reste aisée, même si tu préfères peut-être des phrases plus courtes. Tu transpires, la respiration est présente mais contrôlée. Beaucoup de coureurs commettent l'erreur de négliger cette zone, la jugeant "trop facile". C'est pourtant là que se forge l'endurance qui te portera sur tes plus longues distances.
 
-> 📌 La Zone 2 est la zone la plus importante pour progresser à long terme. Ne la négligez jamais sous prétexte qu'elle semble "trop facile".
+> 📌 La Zone 2 est la zone la plus importante pour progresser à long terme. Ne la néglige jamais sous prétexte qu'elle semble "trop facile".
 
-**Sensation typique** : effort confortable mais réel, vous sentez que vous courez.
+**Sensation typique** : effort confortable mais réel, tu sens que tu cours.
 
 ### Zone 3 - Tempo (70-80% FCmax)
 
-La Zone 3 est une zone de transition, parfois appelée "zone grise" car elle ne développe pas aussi efficacement une filière spécifique. Elle correspond à une allure soutenue mais tenable sur une longue durée - typiquement votre allure marathon ou semi-marathon.
+La Zone 3 est une zone de transition, parfois appelée "zone grise" car elle ne développe pas aussi efficacement une filière spécifique. Elle correspond à une allure soutenue mais tenable sur une longue durée - typiquement ton allure marathon ou semi-marathon.
 
-Ici, vous commencez à produire de l'acide lactique, mais votre corps parvient encore à l'éliminer au fur et à mesure. C'est l'équilibre : vous pouvez parler par phrases courtes, mais la discussion devient moins naturelle.
+Ici, tu commences à produire de l'acide lactique, mais ton corps parvient encore à l'éliminer au fur et à mesure. C'est l'équilibre : tu peux parler par phrases courtes, mais la discussion devient moins naturelle.
 
 Cette zone est utile pour les sorties longues rythmées et pour apprendre à "gérer" un effort prolongé. Elle prépare le mental autant que le physique.
 
@@ -72,23 +72,23 @@ Cette zone est utile pour les sorties longues rythmées et pour apprendre à "g�
 
 ### Zone 4 - Seuil (80-90% FCmax)
 
-Le seuil lactique est un concept clé en physiologie de l'effort. C'est l'intensité à laquelle l'acide lactique commence à s'accumuler plus vite que votre corps ne peut l'éliminer. Passé ce point, la fatigue devient exponentielle.
+Le seuil lactique est un concept clé en physiologie de l'effort. C'est l'intensité à laquelle l'acide lactique commence à s'accumuler plus vite que ton corps ne peut l'éliminer. Passé ce point, la fatigue devient exponentielle.
 
-Travailler en Zone 4, c'est repousser ce seuil. Plus il est élevé, plus vous pouvez courir vite longtemps. Les séances de seuil sont exigeantes : 20 à 40 minutes à une allure où vous ne pouvez dire que quelques mots entre deux respirations.
+Travailler en Zone 4, c'est repousser ce seuil. Plus il est élevé, plus tu peux courir vite longtemps. Les séances de seuil sont exigeantes : 20 à 40 minutes à une allure où tu ne peux dire que quelques mots entre deux respirations.
 
-C'est l'allure de votre 10 km, peut-être un peu plus rapide. Inconfortable mais gérable sur une durée limitée.
+C'est l'allure de ton 10 km, peut-être un peu plus rapide. Inconfortable mais gérable sur une durée limitée.
 
-**Sensation typique** : effort difficile, vous comptez les minutes.
+**Sensation typique** : effort difficile, tu comptes les minutes.
 
 ### Zone 5 - VMA (90-95% FCmax)
 
-La Vitesse Maximale Aérobie représente la vitesse à laquelle vous atteignez votre consommation maximale d'oxygène (VO2max). C'est le sommet de votre capacité aérobie, la frontière entre ce que vos poumons peuvent fournir et ce que vos muscles réclament.
+La Vitesse Maximale Aérobie représente la vitesse à laquelle tu atteins ta consommation maximale d'oxygène (VO2max). C'est le sommet de ta capacité aérobie, la frontière entre ce que tes poumons peuvent fournir et ce que tes muscles réclament.
 
-Le travail en Zone 5 se fait par intervalles : 30 secondes à 3 minutes d'effort intense, suivies de récupération. Ces séances de fractionné - les fameux "30/30" ou "1000m" - sont celles qui font le plus progresser votre vitesse pure.
+Le travail en Zone 5 se fait par intervalles : 30 secondes à 3 minutes d'effort intense, suivies de récupération. Ces séances de fractionné - les fameux "30/30" ou "1000m" - sont celles qui font le plus progresser ta vitesse pure.
 
 Mais attention : ce type d'entraînement est très sollicitant. Deux séances par semaine maximum, avec au moins 48 heures de récupération entre chaque.
 
-> ⚠️ Ne dépassez jamais deux séances de VMA par semaine. Le risque de blessure et de surentraînement augmente fortement au-delà.
+> ⚠️ Ne dépasse jamais deux séances de VMA par semaine. Le risque de blessure et de surentraînement augmente fortement au-delà.
 
 **Sensation typique** : respiration maximale, impossible de parler, durée limitée.
 
@@ -96,7 +96,7 @@ Mais attention : ce type d'entraînement est très sollicitant. Deux séances pa
 
 La Zone 6 est le domaine de l'effort maximal, celui où toutes les fibres musculaires sont recrutées. On ne parle plus de minutes mais de secondes : 10, 20, 30 secondes de sprint pur.
 
-Ce travail développe la coordination neuromusculaire - la capacité de votre cerveau à activer efficacement les muscles - et la puissance pure. Il est particulièrement utile pour améliorer votre finish de course ou votre capacité d'accélération.
+Ce travail développe la coordination neuromusculaire - la capacité de ton cerveau à activer efficacement les muscles - et la puissance pure. Il est particulièrement utile pour améliorer ton finish de course ou ta capacité d'accélération.
 
 Les séances de côtes courtes et les sprints en fin de footing sollicitent cette zone.
 
@@ -106,7 +106,7 @@ Les séances de côtes courtes et les sprints en fin de footing sollicitent cett
 
 ## Qu'est-ce que la zone 6 en course à pied ?
 
-La zone 6 est la zone du [sprint](/glossary/sprint) : un effort à fond, entre 95 et 100% de la [FCmax](/glossary/fc-max), tenu environ 10 à 30 secondes. Sur un effort aussi court, la fréquence cardiaque n'a pas le temps de suivre : pilotez à la sensation (10 sur l'échelle RPE) plutôt qu'à la montre.
+La zone 6 est la zone du [sprint](/glossary/sprint) : un effort à fond, entre 95 et 100% de la [FCmax](/glossary/fc-max), tenu environ 10 à 30 secondes. Sur un effort aussi court, la fréquence cardiaque n'a pas le temps de suivre : pilote à la sensation (10 sur l'échelle RPE) plutôt qu'à la montre.
 
 ### Quand l'utiliser
 
@@ -122,23 +122,23 @@ La zone 5 (VMA, 90-95% FCmax) se travaille en intervalles de 30 secondes à 3 mi
 
 ---
 
-## Déterminer vos zones personnelles
+## Déterminer tes zones personnelles
 
-Les pourcentages de fréquence cardiaque maximale (FCmax) donnés ci-dessus sont des moyennes. Pour un entraînement précis, vous devez connaître votre propre FCmax.
+Les pourcentages de fréquence cardiaque maximale (FCmax) donnés ci-dessus sont des moyennes. Pour un entraînement précis, tu dois connaître ta propre FCmax.
 
 ### Le test de terrain
 
-La méthode la plus fiable reste le test. Après un échauffement complet de 15-20 minutes, enchaînez 3 à 4 côtes de 2-3 minutes en accélérant progressivement. Sur la dernière, donnez tout ce que vous avez. Le pic affiché sur votre montre sera proche de votre FCmax réelle.
+La méthode la plus fiable reste le test. Après un échauffement complet de 15-20 minutes, enchaîne 3 à 4 côtes de 2-3 minutes en accélérant progressivement. Sur la dernière, donne tout ce que tu as. Le pic affiché sur ta montre sera proche de ta FCmax réelle.
 
 ### Les formules
 
-La formule classique "220 - âge" est simple mais imprécise, avec un écart-type de 10-12 battements. La formule de Tanaka (208 - 0.7 x âge) est légèrement plus fiable. Mais gardez en tête qu'aucune formule ne remplace une mesure directe.
+La formule classique "220 - âge" est simple mais imprécise, avec un écart-type de 10-12 battements. La formule de Tanaka (208 - 0.7 x âge) est légèrement plus fiable. Mais garde en tête qu'aucune formule ne remplace une mesure directe.
 
-> 💡 Si vous n'avez pas de cardiofréquencemètre, utilisez le "test de la parole" : en Zone 2, vous devez pouvoir parler en phrases complètes sans essoufflement.
+> 💡 Si tu n'as pas de cardiofréquencemètre, utilise le "test de la parole" : en Zone 2, tu dois pouvoir parler en phrases complètes sans essoufflement.
 
 ### L'échelle de perception
 
-En complément du cardio, l'échelle de Borg (RPE de 1 à 10) vous aide à calibrer vos sensations :
+En complément du cardio, l'échelle de Borg (RPE de 1 à 10) t'aide à calibrer tes sensations :
 
 | Zone | RPE | Description |
 |------|-----|-------------|
@@ -149,11 +149,11 @@ En complément du cardio, l'échelle de Borg (RPE de 1 à 10) vous aide à calib
 | Z5 | 8-9 | Très difficile, respiration maximale |
 | Z6 | 10 | Effort maximal, quelques secondes |
 
-Avec l'expérience, vous apprendrez à corréler vos sensations avec les données de votre montre.
+Avec l'expérience, tu apprendras à corréler tes sensations avec les données de ta montre.
 
 ---
 
-## Appliquer les zones à votre entraînement
+## Appliquer les zones à ton entraînement
 
 La répartition classique chez les coureurs de fond suit la règle du 80/20 : 80% du volume d'entraînement en Zone 1-2, 20% en Zone 4 et au-dessus. Cette polarisation, validée par des décennies de recherche, maximise les adaptations tout en limitant la fatigue.
 
@@ -161,13 +161,13 @@ Concrètement, sur 4 sorties hebdomadaires :
 - 3 sorties en Zone 1-2 (footings, sortie longue)
 - 1 séance avec de l'intensité (seuil, fractionné, ou tempo)
 
-Le piège classique est de courir trop vite les jours faciles et trop lentement les jours durs. Résultat : vous êtes constamment dans la Zone 3, ni assez léger pour récupérer, ni assez intense pour progresser. C'est ce qu'on appelle l'entraînement en "zone grise" - beaucoup d'efforts pour peu de résultats.
+Le piège classique est de courir trop vite les jours faciles et trop lentement les jours durs. Résultat : tu es constamment dans la Zone 3, ni assez léger pour récupérer, ni assez intense pour progresser. C'est ce qu'on appelle l'entraînement en "zone grise" - beaucoup d'efforts pour peu de résultats.
 
 ---
 
-## Passez à la pratique
+## Passe à la pratique
 
-Vous connaissez maintenant la théorie. L'étape suivante est de calculer vos zones personnelles et de les appliquer à vos séances. Notre calculateur vous permet d'obtenir vos plages précises basées sur votre FCmax et votre VMA.`,
+Tu connais maintenant la théorie. L'étape suivante est de calculer tes zones personnelles et de les appliquer à tes séances. Notre calculateur te permet d'obtenir tes plages précises basées sur ta FCmax et ta VMA.`,
   contentEn: `> 📌 In short: Zoned splits effort into six zones defined as a percentage of HRmax: 1 Recovery (50-60%), 2 Fundamental endurance (60-70%), 3 Tempo (70-80%), 4 Threshold (80-90%), 5 VO2max (90-95%) and 6 Sprint (95-100%). In running, [Zone 6](/glossary/zone-6) is the all-out sprint: maximal efforts of about 10 to 30 seconds, mainly alactic and neuromuscular.
 
 ## Your body is a multi-speed machine

@@ -6,7 +6,7 @@ const content: ArticleContent = {
 
 La course à pied est l'une des activités les plus énergivores qui soient. Un coureur de 70 kg brûle environ 700 calories par heure à allure modérée - bien plus que la natation, le vélo ou la musculation. Cette dépense énergétique considérable fait de la nutrition un levier de performance majeur, souvent sous-exploité.
 
-Mal vous alimenter, c'est comme partir en roadtrip avec un réservoir à moitié vide : vous n'irez pas très loin, et l'expérience sera pénible. Bien vous alimenter, c'est disposer du carburant optimal au bon moment - et faire la différence entre une séance subie et une séance maîtrisée.
+Mal t'alimenter, c'est comme partir en roadtrip avec un réservoir à moitié vide : tu n'iras pas très loin, et l'expérience sera pénible. Bien t'alimenter, c'est disposer du carburant optimal au bon moment - et faire la différence entre une séance subie et une séance maîtrisée.
 
 ---
 
@@ -14,29 +14,29 @@ Mal vous alimenter, c'est comme partir en roadtrip avec un réservoir à moitié
 
 ### Le timing est crucial
 
-> 📌 Le timing nutritionnel autour de l'entraînement est aussi important que le contenu de l'assiette : mangez trop tôt et l'énergie n'est pas disponible, trop tard et la digestion gêne l'effort.
+> 📌 Le timing nutritionnel autour de l'entraînement est aussi important que le contenu de l'assiette : mange trop tôt et l'énergie n'est pas disponible, trop tard et la digestion gêne l'effort.
 
-Votre système digestif et votre système musculaire sont en compétition pour le flux sanguin. Pendant la digestion, le sang afflue vers l'estomac et les intestins. Pendant l'effort, il file vers les muscles. Manger trop près d'une séance crée un conflit : crampes, nausées, inconfort.
+Ton système digestif et ton système musculaire sont en compétition pour le flux sanguin. Pendant la digestion, le sang afflue vers l'estomac et les intestins. Pendant l'effort, il file vers les muscles. Manger trop près d'une séance crée un conflit : crampes, nausées, inconfort.
 
 La règle générale : plus le repas est copieux, plus il doit être éloigné de l'effort.
 
-**3-4 heures avant** : repas complet normal. C'est votre dernier "vrai" repas avant une séance importante ou une compétition. Privilégiez les glucides complexes (pâtes, riz, pain complet), une source de protéines maigres (poulet, poisson, œufs), des légumes cuits plutôt que crus. Évitez les graisses en excès qui ralentissent la vidange gastrique.
+**3-4 heures avant** : repas complet normal. C'est ton dernier "vrai" repas avant une séance importante ou une compétition. Privilégie les glucides complexes (pâtes, riz, pain complet), une source de protéines maigres (poulet, poisson, œufs), des légumes cuits plutôt que crus. Évite les graisses en excès qui ralentissent la vidange gastrique.
 
-**2-3 heures avant** : repas léger si vous n'avez pas eu le temps de manger plus tôt. Un bol de riz avec un peu de poulet, un sandwich simple, des pâtes avec une sauce légère.
+**2-3 heures avant** : repas léger si tu n'as pas eu le temps de manger plus tôt. Un bol de riz avec un peu de poulet, un sandwich simple, des pâtes avec une sauce légère.
 
 **1-2 heures avant** : collation légère uniquement. Une banane, une compote, quelques biscuits secs. L'estomac doit être pratiquement vide au départ.
 
-**30 minutes - 1 heure avant** : juste de l'eau, ou une petite poignée de fruits secs si vous sentez une légère faim. Rien qui demande une vraie digestion.
+**30 minutes - 1 heure avant** : juste de l'eau, ou une petite poignée de fruits secs si tu sens une légère faim. Rien qui demande une vraie digestion.
 
 ### Ce qu'il faut éviter
 
 **Les fibres en excès.** Salades, légumes crus, céréales complètes riches en son - excellents pour la santé au quotidien, problématiques avant l'effort. Ils fermentent dans l'intestin et peuvent provoquer ballonnements, gaz, urgences fâcheuses.
 
-**Les graisses lourdes.** Fromage, friture, viande grasse - leur digestion prend des heures. Elles restent sur l'estomac pendant que vous essayez de courir.
+**Les graisses lourdes.** Fromage, friture, viande grasse - leur digestion prend des heures. Elles restent sur l'estomac pendant que tu essaies de courir.
 
 **Les aliments non testés.** Ce n'est pas le matin de la compétition qu'il faut essayer un nouveau gel ou une nouvelle barre. Chaque changement doit être validé à l'entraînement d'abord.
 
-**L'excès de café.** Un café 1-2 heures avant peut améliorer la vigilance et la performance. Trois cafés juste avant le départ risquent de vous rendre nerveux et d'accélérer le transit intestinal.
+**L'excès de café.** Un café 1-2 heures avant peut améliorer la vigilance et la performance. Trois cafés juste avant le départ risquent de te rendre nerveux et d'accélérer le transit intestinal.
 
 ---
 
@@ -44,33 +44,33 @@ La règle générale : plus le repas est copieux, plus il doit être éloigné d
 
 ### Efforts courts (moins d'une heure)
 
-Pour une sortie de moins de 60 minutes, votre corps dispose de suffisamment de réserves. L'eau suffit - et encore, par temps frais et pour une sortie facile, même l'eau n'est pas indispensable.
+Pour une sortie de moins de 60 minutes, ton corps dispose de suffisamment de réserves. L'eau suffit - et encore, par temps frais et pour une sortie facile, même l'eau n'est pas indispensable.
 
 ### Efforts modérés (1-2 heures)
 
-L'hydratation devient importante. Buvez régulièrement : 150-200 ml toutes les 15-20 minutes, sans attendre d'avoir soif (la soif indique déjà un début de déshydratation).
+L'hydratation devient importante. Bois régulièrement : 150-200 ml toutes les 15-20 minutes, sans attendre d'avoir soif (la soif indique déjà un début de déshydratation).
 
 L'eau pure suffit généralement. Si l'effort est intense ou par forte chaleur, une boisson sportive avec des électrolytes (sodium principalement) aide à maintenir l'équilibre hydrique.
 
-Manger pendant un effort de cette durée est optionnel. Un gel ou quelques fruits secs vers 1h15-1h30 peuvent vous donner un coup de boost, mais ne sont pas indispensables si vous avez correctement mangé avant.
+Manger pendant un effort de cette durée est optionnel. Un gel ou quelques fruits secs vers 1h15-1h30 peuvent te donner un coup de boost, mais ne sont pas indispensables si tu as correctement mangé avant.
 
 ### Efforts longs (plus de 2 heures)
 
-Au-delà de 90 minutes d'effort, vos réserves de glycogène musculaire commencent à s'épuiser. Si vous ne les rechargez pas, vous allez "frapper le mur" - cette sensation brutale où les jambes deviennent du plomb et chaque foulée demande un effort démesuré.
+Au-delà de 90 minutes d'effort, tes réserves de glycogène musculaire commencent à s'épuiser. Si tu ne les recharges pas, tu vas "frapper le mur" - cette sensation brutale où les jambes deviennent du plomb et chaque foulée demande un effort démesuré.
 
-**Glucides à prévoir :** 30-60 grammes par heure d'effort, selon l'intensité et votre tolérance digestive. Cela représente 1-2 gels énergétiques, ou l'équivalent en barres, pâtes de fruits, fruits secs.
+**Glucides à prévoir :** 30-60 grammes par heure d'effort, selon l'intensité et ta tolérance digestive. Cela représente 1-2 gels énergétiques, ou l'équivalent en barres, pâtes de fruits, fruits secs.
 
-**Stratégie de ravitaillement :** commencez à manger tôt, vers 45 minutes d'effort, quand vous vous sentez encore bien. N'attendez pas d'avoir faim - à ce stade, vous êtes déjà en déficit.
+**Stratégie de ravitaillement :** commence à manger tôt, vers 45 minutes d'effort, quand tu te sens encore bien. N'attends pas d'avoir faim - à ce stade, tu es déjà en déficit.
 
-**Variez les formats :** certains estomacs supportent mal les gels après plusieurs heures. Alterner gels, barres, bananes, permet de soutenir l'effort sans lasser les papilles.
+**Varie les formats :** certains estomacs supportent mal les gels après plusieurs heures. Alterner gels, barres, bananes, permet de soutenir l'effort sans lasser les papilles.
 
-**Hydratation renforcée :** par temps chaud ou effort très long, passez à une boisson sportive avec électrolytes pour compenser les pertes en sel. Une déshydratation de 2% du poids corporel diminue les performances de 10-20%.
+**Hydratation renforcée :** par temps chaud ou effort très long, passe à une boisson sportive avec électrolytes pour compenser les pertes en sel. Une déshydratation de 2% du poids corporel diminue les performances de 10-20%.
 
 ### Le piège du test le jour J
 
-Chaque organisme réagit différemment. Un gel qui passe très bien chez votre partenaire d'entraînement peut vous donner des crampes d'estomac. La seule façon de savoir, c'est de tester à l'entraînement.
+Chaque organisme réagit différemment. Un gel qui passe très bien chez ton partenaire d'entraînement peut te donner des crampes d'estomac. La seule façon de savoir, c'est de tester à l'entraînement.
 
-Avant une compétition importante, reproduisez exactement votre stratégie de ravitaillement lors d'une sortie longue. Mêmes marques, mêmes quantités, mêmes timings. Pas de mauvaises surprises le jour J.
+Avant une compétition importante, reproduis exactement ta stratégie de ravitaillement lors d'une sortie longue. Mêmes marques, mêmes quantités, mêmes timings. Pas de mauvaises surprises le jour J.
 
 ---
 
@@ -78,21 +78,21 @@ Avant une compétition importante, reproduisez exactement votre stratégie de ra
 
 ### La fenêtre métabolique existe
 
-Dans les 30-60 minutes suivant l'effort, votre corps est en mode reconstruction. Les transporteurs de glucose dans les muscles sont à leur maximum d'activité. Les enzymes de synthèse du glycogène tournent à plein régime. C'est le moment optimal pour ravitailler.
+Dans les 30-60 minutes suivant l'effort, ton corps est en mode reconstruction. Les transporteurs de glucose dans les muscles sont à leur maximum d'activité. Les enzymes de synthèse du glycogène tournent à plein régime. C'est le moment optimal pour ravitailler.
 
-Cette "fenêtre anabolique" n'est pas un mythe commercial - les études le confirment. Manger dans ce créneau n'est pas indispensable (vous récupérerez quand même), mais c'est plus efficace.
+Cette "fenêtre anabolique" n'est pas un mythe commercial - les études le confirment. Manger dans ce créneau n'est pas indispensable (tu récupéreras quand même), mais c'est plus efficace.
 
 ### Le ratio idéal
 
 Les études pointent vers un ratio 3:1 ou 4:1 entre glucides et protéines pour une récupération optimale.
 
-**Les glucides** reconstituent le glycogène musculaire. Après une sortie longue ou intense, vos réserves sont vidées - vous partez pour votre prochaine séance avec un réservoir à moitié plein si vous ne les rechargez pas.
+**Les glucides** reconstituent le glycogène musculaire. Après une sortie longue ou intense, tes réserves sont vidées - tu pars pour ta prochaine séance avec un réservoir à moitié plein si tu ne les recharges pas.
 
 **Les protéines** fournissent les briques pour réparer les fibres musculaires endommagées. 20-30 grammes suffisent ; au-delà, l'excès n'apporte pas de bénéfice supplémentaire immédiat.
 
 ### Exemples concrets
 
-**Le champion inattendu : le lait chocolaté.** Ce classique des vestiaires n'est pas qu'une tradition - c'est un rapport qualité-prix imbattable. Un grand verre de lait chocolaté apporte ~30g de glucides et ~10g de protéines dans un format liquide facile à absorber. Ajoutez une banane et vous avez une collation de récupération quasi parfaite.
+**Le champion inattendu : le lait chocolaté.** Ce classique des vestiaires n'est pas qu'une tradition - c'est un rapport qualité-prix imbattable. Un grand verre de lait chocolaté apporte ~30g de glucides et ~10g de protéines dans un format liquide facile à absorber. Ajoute une banane et tu as une collation de récupération quasi parfaite.
 
 **Autres options efficaces :**
 - Yaourt grec + fruits + miel
@@ -102,22 +102,22 @@ Les études pointent vers un ratio 3:1 ou 4:1 entre glucides et protéines pour 
 
 ### Le repas principal (2-3 heures après)
 
-La collation de récupération ne remplace pas un vrai repas. Quelques heures après l'effort, prenez un repas complet et équilibré :
+La collation de récupération ne remplace pas un vrai repas. Quelques heures après l'effort, prends un repas complet et équilibré :
 
 - **Glucides complexes** : pâtes, riz, pommes de terre, quinoa
 - **Protéines de qualité** : poulet, poisson, œufs, légumineuses
 - **Légumes** : pour les vitamines, minéraux et fibres
 - **Bonnes graisses** : huile d'olive, avocat, oléagineux
 
-Après un effort très long (marathon, sortie de 3h+), ce repas est particulièrement important. Vos réserves sont profondément entamées - il faut plusieurs repas pour les reconstituer complètement.
+Après un effort très long (marathon, sortie de 3h+), ce repas est particulièrement important. Tes réserves sont profondément entamées - il faut plusieurs repas pour les reconstituer complètement.
 
 ---
 
 ## L'hydratation au quotidien
 
-### Vos besoins de base
+### Tes besoins de base
 
-Avant même de penser à l'effort, assurez-vous d'être correctement hydraté au quotidien. Un coureur devrait viser :
+Avant même de penser à l'effort, assure-toi d'être correctement hydraté au quotidien. Un coureur devrait viser :
 
 - **1,5-2 litres d'eau par jour** en temps normal
 - **+500 ml à 1 litre** par heure d'entraînement
@@ -125,24 +125,24 @@ Avant même de penser à l'effort, assurez-vous d'être correctement hydraté au
 
 ### L'indicateur le plus fiable
 
-> 💡 Vérifiez la couleur de vos urines avant chaque séance : jaune pâle = bien hydraté, jaune foncé = buvez avant de partir.
+> 💡 Vérifie la couleur de tes urines avant chaque séance : jaune pâle = bien hydraté, jaune foncé = bois avant de partir.
 
-Oubliez les calculs complexes. La couleur de vos urines vous dit tout ce que vous avez besoin de savoir :
+Oublie les calculs complexes. La couleur de tes urines te dit tout ce dont tu as besoin de savoir :
 
 | Couleur | Interprétation |
 |---------|----------------|
 | Transparente | Légère surhydratation possible |
 | Jaune pâle | Parfait |
-| Jaune foncé | Commencez à boire |
+| Jaune foncé | Commence à boire |
 | Ambre/orange | Déshydratation significative |
 
-Le premier réflexe au réveil et avant chaque séance : vérifier votre urine. Partir s'entraîner avec une urine foncée, c'est partir avec un handicap.
+Le premier réflexe au réveil et avant chaque séance : vérifier ton urine. Partir s'entraîner avec une urine foncée, c'est partir avec un handicap.
 
 ### Les électrolytes
 
 L'eau seule ne suffit pas toujours. La sueur emporte des sels minéraux - principalement du sodium, mais aussi du potassium et du magnésium. Lors d'efforts longs (>2h) ou par forte chaleur, ces pertes peuvent devenir significatives.
 
-Une boisson sportive, un comprimé d'électrolytes dans votre gourde, ou simplement des aliments légèrement salés après l'effort permettent de compenser.
+Une boisson sportive, un comprimé d'électrolytes dans ta gourde, ou simplement des aliments légèrement salés après l'effort permettent de compenser.
 
 ---
 
@@ -150,23 +150,23 @@ Une boisson sportive, un comprimé d'électrolytes dans votre gourde, ou simplem
 
 ### Manger trop juste avant
 
-> ⚠️ Ce que vous mangez 30 minutes avant la course ne sera pas digéré à temps pour fournir de l'énergie - ça ne fera que créer de l'inconfort.
+> ⚠️ Ce que tu manges 30 minutes avant la course ne sera pas digéré à temps pour fournir de l'énergie - ça ne fera que créer de l'inconfort.
 
-L'estomac plein qui fait "splash" à chaque foulée, c'est non seulement inconfortable mais aussi inefficace. Ce que vous mangez 30 minutes avant ne sera pas digéré à temps pour fournir de l'énergie.
+L'estomac plein qui fait "splash" à chaque foulée, c'est non seulement inconfortable mais aussi inefficace. Ce que tu manges 30 minutes avant ne sera pas digéré à temps pour fournir de l'énergie.
 
 ### Tester en compétition
 
-Nouveau gel, nouvelle marque, nouvelle stratégie - testez toujours à l'entraînement d'abord. Les troubles digestifs en course transforment une belle journée en calvaire.
+Nouveau gel, nouvelle marque, nouvelle stratégie - teste toujours à l'entraînement d'abord. Les troubles digestifs en course transforment une belle journée en calvaire.
 
 ### Sous-estimer l'hydratation
 
 > 📊 Une déshydratation de seulement 2% du poids corporel diminue les performances de 10 à 20%. Sur un semi-marathon, c'est 5 à 10 minutes de perdues.
 
-Une perte hydrique de seulement 2% du poids corporel diminue les performances de 10-20%. Sur un semi-marathon par temps chaud, c'est la différence entre votre objectif et dix minutes de plus.
+Une perte hydrique de seulement 2% du poids corporel diminue les performances de 10-20%. Sur un semi-marathon par temps chaud, c'est la différence entre ton objectif et dix minutes de plus.
 
 ### Oublier la fenêtre de récupération
 
-Vous rentrez de votre sortie, prenez une douche, faites deux-trois trucs, et soudain il est 14h. Vous avez raté la fenêtre optimale. Gardez toujours une collation prête pour les minutes qui suivent l'effort.
+Tu rentres de ta sortie, tu prends une douche, tu fais deux-trois trucs, et soudain il est 14h. Tu as raté la fenêtre optimale. Garde toujours une collation prête pour les minutes qui suivent l'effort.
 
 ### Les régimes restrictifs
 
@@ -180,13 +180,13 @@ Si la perte de poids est un objectif, le déficit calorique doit être modéré 
 
 La nutrition n'est pas accessoire - c'est une variable de performance au même titre que l'entraînement. Bien manger, c'est :
 
-- Planifier vos repas autour de vos séances
-- Tester votre stratégie de ravitaillement avant les compétitions
-- Ne jamais partir à l'effort sans avoir vérifié votre hydratation
+- Planifier tes repas autour de tes séances
+- Tester ta stratégie de ravitaillement avant les compétitions
+- Ne jamais partir à l'effort sans avoir vérifié ton hydratation
 - Profiter de la fenêtre de récupération pour reconstruire
-- Écouter votre corps et ajuster en fonction de vos sensations
+- Écouter ton corps et ajuster en fonction de tes sensations
 
-Chaque coureur est différent. Ces principes sont des bases - à vous de les adapter à votre métabolisme, vos goûts, et vos réactions individuelles.`,
+Chaque coureur est différent. Ces principes sont des bases - à toi de les adapter à ton métabolisme, tes goûts et tes réactions individuelles.`,
   contentEn: `## Running is burning
 
 Running is one of the most energy-demanding activities there is. A 70 kg runner burns about 700 calories per hour at moderate pace - far more than swimming, cycling, or weight training. This considerable energy expenditure makes nutrition a major performance lever, often underutilized.

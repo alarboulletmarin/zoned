@@ -14,7 +14,7 @@ L'[[entraînement-polarise]] propose une approche radicalement différente : 80%
 
 Au début des années 2000, le chercheur norvégien Stephen Seiler s'est posé une question simple : comment s'entraînent vraiment les meilleurs athlètes d'endurance au monde ?
 
-En analysant les carnets d'entraînement de skieurs de fond, cyclistes, et rameurs olympiques, il a découvert un pattern surprenant. Ces athlètes, qu'on imagine souffrir en permanence, passent en réalité la grande majorité de leur temps à intensité très faible.
+En analysant les carnets d'entraînement de skieurs de fond, cyclistes, et rameurs olympiques, il a découvert un schéma surprenant. Ces athlètes, qu'on imagine souffrir en permanence, passent en réalité la grande majorité de leur temps à intensité très faible.
 
 ### Les chiffres
 

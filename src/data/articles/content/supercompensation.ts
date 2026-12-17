@@ -130,7 +130,7 @@ Quand tu ne laisses jamais le temps à la surcompensation de se produire, tu acc
 
 1. **Alterner dur et facile :** Chaque séance de qualité doit être suivie de 1-2 jours de récupération ou d'endurance facile.
 
-2. **Respecter les patterns de charge :** Pattern 3:1 (3 semaines de charge, 1 de décharge) ou 2:1 pour coureurs fragiles.
+2. **Respecter les schémas de charge :** Schéma 3:1 (3 semaines de charge, 1 de décharge) ou 2:1 pour coureurs fragiles.
 
 3. **Ajuster selon les signaux :** Ton corps ne ment pas. FC élevée, fatigue, perte de motivation = besoin de récupérer.
 

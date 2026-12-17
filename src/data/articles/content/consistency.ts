@@ -177,7 +177,7 @@ Toujours le même parcours, la même séance ? Normal que tu t'ennuies. Explore 
 
 ### 4. Tiens un journal
 
-Note tes séances, tes sensations, tes progrès. Voir l'accumulation écrite renforce la motivation. Et ça aide à repérer les patterns.
+Note tes séances, tes sensations, tes progrès. Voir l'accumulation écrite renforce la motivation. Et ça aide à repérer les schémas.
 
 ### 5. Planifie des récupérations
 
