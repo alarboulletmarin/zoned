@@ -167,7 +167,7 @@ export const periodizationTerms: GlossaryTerm[] = [
   },
   {
     id: "progressive-overload",
-    term: "Progressive Overload",
+    term: "Progressive overload",
     termEn: "Progressive Overload",
     category: "periodization",
     shortDefinition:
@@ -187,7 +187,7 @@ export const periodizationTerms: GlossaryTerm[] = [
   },
   {
     id: "deload",
-    term: "Deload Week",
+    term: "Deload week",
     termEn: "Deload Week",
     category: "periodization",
     shortDefinition:
@@ -207,7 +207,7 @@ export const periodizationTerms: GlossaryTerm[] = [
   },
   {
     id: "periodization-ondulee",
-    term: "Périodisation Ondulée",
+    term: "Périodisation ondulée",
     termEn: "Undulating Periodization",
     category: "periodization",
     shortDefinition:
@@ -227,7 +227,7 @@ export const periodizationTerms: GlossaryTerm[] = [
   },
   {
     id: "block-periodization",
-    term: "Block Periodization",
+    term: "Block periodization",
     termEn: "Block Periodization",
     category: "periodization",
     shortDefinition:
@@ -254,7 +254,7 @@ export const periodizationTerms: GlossaryTerm[] = [
   },
   {
     id: "entraînement-polarise",
-    term: "Entraînement Polarisé",
+    term: "Entraînement polarisé",
     termEn: "Polarized Training",
     category: "periodization",
     shortDefinition:

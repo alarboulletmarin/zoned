@@ -4,7 +4,7 @@ import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 // Detail page for a single glossary term
 
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Book, Search, ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,10 @@ export function GlossaryTermPage() {
   }, []);
 
   const { term, isLoading } = useGlossaryTerm(id);
+
+  if (id === "lactate-threshold") {
+    return <Navigate to={localeTo("/glossary/seuil-lactique", lang)} replace />;
+  }
 
   // Loading state
   if (isLoading) {

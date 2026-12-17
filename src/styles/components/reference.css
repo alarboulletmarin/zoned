@@ -132,8 +132,7 @@
   }
 }
 
-/* The drawn pill IS the control: 12/16 and a 44px floor, the geometry the
-   design's Input states. */
+/* The pill contains the input within the shared 44px control height. */
 .zn-ref__search {
   display: flex;
   align-items: center;
@@ -141,7 +140,8 @@
   flex: 1;
   min-inline-size: 0;
 
-  padding: 12px 16px;
+  padding: 0 16px;
+  block-size: var(--hit-min);
   min-block-size: var(--hit-min);
 
   background: var(--surface-card);
@@ -164,20 +164,12 @@
 
 .zn-ref__search-input {
   flex: 1;
+  align-self: stretch;
   min-inline-size: 0;
   border: none;
   background: transparent;
   font: var(--type-body);
   color: inherit;
-}
-
-/* Le champ mesurait 25 px de haut : c'est le seul contrôle de saisie de l'app
-   qui passait sous le plancher tactile, parce que sa capsule le portait et pas
-   lui. Sur un doigt, la cible est le champ, pas la capsule. */
-@media (pointer: coarse) {
-  .zn-ref__search-input {
-    min-block-size: var(--hit-min);
-  }
 }
 
 .zn-ref__search-input:focus-visible {

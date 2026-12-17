@@ -7,7 +7,7 @@ import type { GlossaryTerm } from "../types";
 export const metricsTerms: GlossaryTerm[] = [
   {
     id: "vma",
-    term: "Vitesse Maximale Aérobie",
+    term: "Vitesse maximale aérobie",
     termEn: "Maximal Aerobic Speed",
     acronym: "VMA",
     category: "metrics",
@@ -382,7 +382,7 @@ export const metricsTerms: GlossaryTerm[] = [
   },
   {
     id: "fc-max",
-    term: "Fréquence Cardiaque Maximale",
+    term: "Fréquence cardiaque maximale",
     termEn: "Maximum Heart Rate",
     acronym: "FC Max",
     category: "metrics",
@@ -404,7 +404,7 @@ export const metricsTerms: GlossaryTerm[] = [
   },
   {
     id: "fc-repos",
-    term: "Fréquence Cardiaque de Repos",
+    term: "Fréquence cardiaque de repos",
     termEn: "Resting Heart Rate",
     acronym: "FC Repos",
     category: "metrics",
@@ -424,7 +424,7 @@ export const metricsTerms: GlossaryTerm[] = [
   },
   {
     id: "vitesse-critique",
-    term: "Vitesse Critique",
+    term: "Vitesse critique",
     termEn: "Critical Velocity",
     acronym: "CV",
     category: "metrics",
@@ -441,7 +441,7 @@ export const metricsTerms: GlossaryTerm[] = [
     exampleEn:
       "If your CV is 15 km/h, you can theoretically sustain this pace (4:00/km) for 30-40 min. Training at CV pace specifically develops Type IIa muscle fibers.",
     formula: "CV = (Distance longue - Distance courte) / (Temps long - Temps court)",
-    relatedTerms: ["vma", "lactate-threshold", "vo2max"],
+    relatedTerms: ["vma", "seuil-lactique", "vo2max"],
     zone: 4,
     keywords: ["vitesse", "critique", "CV", "seuil", "domaine", "sévère", "Tinman", "D'"],
     externalLinks: [

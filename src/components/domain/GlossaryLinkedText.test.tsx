@@ -55,6 +55,12 @@ async function render(lang: string, element: ReactElement) {
 }
 
 describe("glossary links", () => {
+  test("a term matching its acronym is printed once", async () => {
+    const term = { ...glycogen, id: "bcaa", term: "BCAA", acronym: "BCAA" };
+    const html = await render("fr", createElement(GlossaryCard, { term }));
+    expect(html.match(/BCAA/g)).toHaveLength(1);
+  });
+
   for (const lang of ["fr", "en", "it"]) {
     test(`a card that is a link holds no other link (${lang})`, async () => {
       for (const card of [createElement(GlossaryCard, { term: atl }), createElement(ArticleCard, { article })]) {
