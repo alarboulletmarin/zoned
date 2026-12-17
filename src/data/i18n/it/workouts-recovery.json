@@ -1,6 +1,6 @@
 {
  "REC-001": {
-  "$src": "872b1241",
+  "$src": "ba106bce",
   "coachingTips": [
    "Corri abbastanza piano da riuscire a sostenere una conversazione completa",
    "Se non riesci a respirare dal naso, rallenta",
@@ -16,7 +16,7 @@
   "name": "Corsa di recupero"
  },
  "REC-002": {
-  "$src": "ac0003be",
+  "$src": "485e317f",
   "coachingTips": [
    "Non sentirti in colpa nel camminare, è proprio lo scopo",
    "Ideale due giorni dopo una gara",
@@ -36,7 +36,7 @@
   "warmupTemplate.0.description": "Camminata veloce"
  },
  "REC-003": {
-  "$src": "32c5389e",
+  "$src": "5ae28b59",
   "coachingTips": [
    "Da fare 24-48h dopo la gara, non il giorno stesso",
    "Ritmo ancora più lento del solito",
@@ -54,7 +54,7 @@
   "name": "Corsa di scarico post-gara"
  },
  "REC-004": {
-  "$src": "3497d6f9",
+  "$src": "487c5915",
   "coachingTips": [
    "Scegli un percorso piacevole anziché uno veloce",
    "Goditi il paesaggio, stacca la spina",
@@ -70,7 +70,7 @@
   "name": "Recupero nella natura"
  },
  "REC-005": {
-  "$src": "eb59b06e",
+  "$src": "4379ecc5",
   "coachingTips": [
    "Lo stretching post-corsa è importante qui",
    "Usa un foam roller se disponibile",
@@ -90,7 +90,7 @@
   "warmupTemplate.0.description": "Mobilità articolare"
  },
  "REC-006": {
-  "$src": "b423bb22",
+  "$src": "b873fc80",
   "coachingTips": [
    "Corri a digiuno o dopo uno spuntino leggero",
    "Obiettivo: attivazione, non allenamento",
@@ -106,7 +106,7 @@
   "name": "Doppio recupero (mattina)"
  },
  "REC-007": {
-  "$src": "496cc800",
+  "$src": "3dbbd972",
   "coachingTips": [
    "Gli allunghi attivano le fibre veloci senza affaticare",
    "Termina sentendoti fresco e reattivo",
@@ -126,7 +126,7 @@
   "name": "Sgambata pre-gara"
  },
  "REC-008": {
-  "$src": "b714c49c",
+  "$src": "6e58267d",
   "coachingTips": [
    "Da fare 3-4 ore prima della partenza della gara",
    "Solo se sei abituato a questa routine",
@@ -144,7 +144,7 @@
   "name": "Sgambata del mattino gara"
  },
  "REC-009": {
-  "$src": "da25e5da",
+  "$src": "847be9cc",
   "coachingTips": [
    "Ispirata all'approccio keniano: volume elevato, intensità molto bassa",
    "La FC non deve mai superare il 70% della FCmax",
@@ -164,7 +164,7 @@
   "name": "Rigenerazione lunga"
  },
  "REC-010": {
-  "$src": "73ac7cb3",
+  "$src": "34d2da4f",
   "coachingTips": [
    "Lo yoga dopo la corsa migliora flessibilità e recupero",
    "Concentrati sulle posizioni per anche, ischiocrurali e polpacci",
@@ -186,7 +186,7 @@
   "name": "Seduta Yoga-Running"
  },
  "REC-011": {
-  "$src": "56f3a474",
+  "$src": "ca461674",
   "coachingTips": [
    "Nessuno sforzo, solo muovere le gambe",
    "Ideale la vigilia o due giorni prima della gara",
@@ -207,7 +207,7 @@
   "warmupTemplate.0.description": "Camminata veloce 2-3 minuti"
  },
  "REC-012": {
-  "$src": "19771bfb",
+  "$src": "e80b1e19",
   "coachingTips": [
    "Gli allunghi risvegliano le fibre veloci senza affaticare",
    "Termina sentendoti reattivo e pronto",
@@ -233,7 +233,7 @@
   "warmupTemplate.0.description": "Camminata veloce 2 minuti"
  },
  "REC-013": {
-  "$src": "b5fe354d",
+  "$src": "40449ea7",
   "coachingTips": [
    "Inizia con 10-15 minuti se non hai mai corso a piedi nudi, aumenta gradualmente",
    "Scegli un prato curato e controlla che non ci siano oggetti taglienti",
@@ -256,7 +256,7 @@
   "name": "Recupero a piedi nudi sull'erba"
  },
  "REC-014": {
-  "$src": "eed9eb3a",
+  "$src": "e79113da",
   "coachingTips": [
    "Usa una cintura galleggiante per mantenere una postura verticale corretta",
    "La cadenza ottimale è di circa 70-80 passi al minuto, più lenta rispetto alla corsa su terra",
@@ -277,7 +277,7 @@
   "warmupTemplate.0.description": "5min aqua jogging molto lento per adattarsi all'acqua"
  },
  "REC-015": {
-  "$src": "ae5ba76e",
+  "$src": "0ee2db46",
   "coachingTips": [
    "La corsa deve restare molto lenta: l'obiettivo principale è la mobilità, non il cardio",
    "Concentrati sulle zone di tensione specifiche del tuo corpo",
@@ -308,7 +308,7 @@
   "warmupTemplate.0.description": "Camminata con rotazioni di braccia e busto"
  },
  "REC-016": {
-  "$src": "920a32ed",
+  "$src": "31dc5bf3",
   "coachingTips": [
    "Lascia l'orologio a casa o nascondi lo schermo: corri senza dati",
    "Se riesci a respirare dal naso per tutto il tempo, sei al ritmo giusto",

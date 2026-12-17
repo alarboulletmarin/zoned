@@ -1,6 +1,6 @@
 {
  "TMP-001": {
-  "$src": "fce9b18b",
+  "$src": "69f7e719",
   "coachingTips": [
    "Ritmo tempo = ritmo maratona + 10-20 sec/km",
    "Devi riuscire a pronunciare frasi brevi",
@@ -22,7 +22,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "TMP-002": {
-  "$src": "1a6d7330",
+  "$src": "601e1eaf",
   "coachingTips": [
    "Perfetto per iniziare con il tempo",
    "Concentrati sulle sensazioni",
@@ -42,7 +42,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-003": {
-  "$src": "53704402",
+  "$src": "dde5fe21",
   "coachingTips": [
    "Seduta impegnativa, riservala alle settimane di carico normale",
    "Idratati prima e dopo",
@@ -64,7 +64,7 @@
   "warmupTemplate.1.description": "Accelerazioni"
  },
  "TMP-004": {
-  "$src": "c0846b1e",
+  "$src": "9b80e50c",
   "coachingTips": [
    "Ogni blocco allo stesso ritmo",
    "Il recupero è breve, resta attivo",
@@ -86,7 +86,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-005": {
-  "$src": "a2ed53b3",
+  "$src": "aabe72fa",
   "coachingTips": [
    "Progressione molto dolce, pochi secondi/km",
    "L'ultimo blocco deve restare gestibile",
@@ -164,7 +164,7 @@
   "warmupTemplate.1.description": "Accelerazioni"
  },
  "TMP-008": {
-  "$src": "9461e183",
+  "$src": "209e10bc",
   "coachingTips": [
    "Usa il tuo orologio GPS per calibrare il ritmo",
    "Senti questo ritmo, memorizzalo",
@@ -184,7 +184,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-009": {
-  "$src": "1b0796ec",
+  "$src": "fbe7e4ec",
   "coachingTips": [
    "Ritmo mezza = tra maratona e soglia",
    "Respira in modo controllato",
@@ -204,7 +204,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-010": {
-  "$src": "3e2c29fc",
+  "$src": "c1fbc6dc",
   "coachingTips": [
    "Mantieni lo sforzo, non il ritmo",
    "Spingi leggermente in salita",
@@ -268,7 +268,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-013": {
-  "$src": "db16df63",
+  "$src": "09f5fcdf",
   "coachingTips": [
    "Lascia il GPS a casa",
    "Corri a sensazione",
@@ -288,7 +288,7 @@
   "warmupTemplate.0.description": "Corsa lenta facile"
  },
  "TMP-014": {
-  "$src": "cf9a611e",
+  "$src": "0f71f028",
   "coachingTips": [
    "Trova compagni di livello simile",
    "Alternatevi a tirare ogni 5 minuti",
@@ -353,7 +353,7 @@
   "warmupTemplate.1.description": "Qualche allungo"
  },
  "TMP-017": {
-  "$src": "7e68d891",
+  "$src": "95e8b35a",
   "coachingTips": [
    "Z3 = sforzo sostenuto ma gestibile",
    "Devi riuscire a pronunciare frasi brevi",
@@ -381,7 +381,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "TMP-018": {
-  "$src": "0305c467",
+  "$src": "16e5aee2",
   "coachingTips": [
    "Ogni frazione è a ritmo costante, nessuna variazione all'interno della frazione",
    "Non superare mai il ritmo maratona, nemmeno a fine seduta",
@@ -409,7 +409,7 @@
   "warmupTemplate.0.description": "Corsa lenta"
  },
  "TMP-019": {
-  "$src": "7d13e7cf",
+  "$src": "43aa8073",
   "coachingTips": [
    "Questa seduta dà il massimo su gambe stanche: programmala il giorno dopo un allenamento di qualità",
    "Il ritmo obiettivo si colloca tra ritmo maratona e soglia lattacida: uno sforzo sostenuto ma controllabile",
@@ -431,7 +431,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "TMP-020": {
-  "$src": "20522ad3",
+  "$src": "5ea3b45e",
   "coachingTips": [
    "Il ritorno al ritmo tempo dopo ogni variazione è il momento chiave: mantieni subito il passo Z3",
    "Le variazioni devono essere decise ma controllate, a ritmo 5K, non sprint massimali",

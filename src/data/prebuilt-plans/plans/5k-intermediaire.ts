@@ -5,7 +5,7 @@ export const plan5kIntermediaire: PrebuiltPlan = {
   "slug": "5k-intermediaire",
   "name": "5K intermédiaire",
   "nameEn": "5K Intermediate",
-  "description": "Plan de 10 semaines pour améliorer votre temps sur 5K. Séances de qualité incluses.",
+  "description": "Plan de 10 semaines pour améliorer ton temps sur 5K. Séances de qualité incluses.",
   "descriptionEn": "10-week plan to improve your 5K time. Quality sessions included.",
   "icon": "Zap",
   "difficulty": "intermediate",

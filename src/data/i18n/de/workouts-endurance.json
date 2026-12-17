@@ -1,6 +1,6 @@
 {
   "END-001": {
-    "$src": "69e4e95b",
+    "$src": "6119719b",
     "coachingTips": [
       "Auf den oberen Bereich von Z2 zielen, aber nicht in Z3 wechseln",
       "Regelmäßig und kontrolliert atmen",
@@ -20,7 +20,7 @@
     "warmupTemplate.0.description": "Zügiges Gehen oder sehr langsames Joggen"
   },
   "END-002": {
-    "$src": "d46f2c8a",
+    "$src": "9eab3c6b",
     "coachingTips": [
       "Die Steigerung sollte sehr allmählich erfolgen",
       "Auf die Atmung achten",
@@ -44,7 +44,7 @@
     "warmupTemplate.0.description": "Langsames Joggen"
   },
   "END-003": {
-    "$src": "b9ca1526",
+    "$src": "adc4dbae",
     "coachingTips": [
       "Ziel ist die Dauer, nicht das Tempo",
       "Falls nötig gehen, um die Dauer zu schaffen",
@@ -64,7 +64,7 @@
     "warmupTemplate.0.description": "5min gehen, dann langsam anlaufen"
   },
   "END-004": {
-    "$src": "63998319",
+    "$src": "8285a802",
     "coachingTips": [
       "Gleichmäßige Anstrengung anstreben, nicht gleichmäßiges Tempo",
       "Anstiege mit kürzeren Schritten laufen",
@@ -84,7 +84,7 @@
     "warmupTemplate.0.description": "Lockerer Lauf auf flacher Strecke"
   },
   "END-005": {
-    "$src": "17dcfe45",
+    "$src": "60662220",
     "coachingTips": [
       "Die Übungen auf ebenem und stabilem Untergrund ausführen",
       "Auf saubere Bewegungen achten",
@@ -108,7 +108,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "END-006": {
-    "$src": "b74d45be",
+    "$src": "94ea3b4d",
     "coachingTips": [
       "Vor dem Lauf ausreichend trinken",
       "Ein Notfallgel mitnehmen",
@@ -129,7 +129,7 @@
     "warmupTemplate.0.description": "Sehr langsam starten"
   },
   "END-007": {
-    "$src": "672a699e",
+    "$src": "6891d787",
     "coachingTips": [
       "Dich dem Tempo der Gruppe anpassen",
       "Der Test: sich mühelos unterhalten können",
@@ -149,7 +149,7 @@
     "warmupTemplate.0.description": "Zusammenkommen und locker loslaufen"
   },
   "END-008": {
-    "$src": "cfcfc976",
+    "$src": "7b7e9e23",
     "coachingTips": [
       "Langsamer als dein übliches Tempo",
       "Ideal am Tag nach einer vVO2max-Einheit",
@@ -169,7 +169,7 @@
     "warmupTemplate.0.description": "Extrem langsam starten"
   },
   "END-009": {
-    "$src": "59cd0080",
+    "$src": "b6df8ab5",
     "coachingTips": [
       "Steile Anstiege gehen",
       "Die Anstrengung steuern, nicht das Tempo",
@@ -211,7 +211,7 @@
     "warmupTemplate.0.description": "15 min alternative Aktivität"
   },
   "END-011": {
-    "$src": "1007630d",
+    "$src": "9baa6a52",
     "coachingTips": [
       "Grundlageneinheit für die Marathonvorbereitung",
       "Bei mehr als 1 Stunde Wasser mitnehmen",
@@ -231,7 +231,7 @@
     "warmupTemplate.0.description": "Sehr allmählich beginnen"
   },
   "END-012": {
-    "$src": "04e69d48",
+    "$src": "d19067b3",
     "coachingTips": [
       "Wettergerecht kleiden",
       "Dir vorstellen, wie du die Ziellinie überquerst",
@@ -251,7 +251,7 @@
     "warmupTemplate.0.description": "An die Bedingungen anpassen"
   },
   "END-013": {
-    "$src": "3785e03c",
+    "$src": "75cec394",
     "coachingTips": [
       "Bewusst kurze Einheit, damit du frisch bleibst",
       "Ideal in der Tapering-Woche oder nach einem intensiven Trainingsblock",
@@ -271,7 +271,7 @@
     "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam joggen"
   },
   "END-014": {
-    "$src": "b9af23b4",
+    "$src": "f562be43",
     "coachingTips": [
       "Im unteren Bereich von Z2 bleiben und kardiale Drift vermeiden",
       "Ideal, um während der Taper-Woche den Rhythmus beizubehalten",
@@ -291,7 +291,7 @@
     "warmupTemplate.0.description": "Langsames Joggen"
   },
   "END-015": {
-    "$src": "2087392f",
+    "$src": "a5bb77e9",
     "coachingTips": [
       "Bei Hitze trainieren (früher Nachmittag) oder bei gemäßigten Bedingungen zusätzliche Schichten anziehen",
       "Die Herzfrequenz ist von Natur aus höher, nicht versuchen, das übliche Tempo zu halten",
@@ -313,7 +313,7 @@
     "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam anlaufen"
   },
   "END-016": {
-    "$src": "2f3e1818",
+    "$src": "fb63d610",
     "coachingTips": [
       "Am Vorabend: Schwellen- oder VO2max-Einheit, um die Muskelglykogenspeicher zu leeren",
       "Leichtes Abendessen mit Eiweiß und Fett, nach dem Abendtraining keine Kohlenhydrate mehr",
@@ -335,7 +335,7 @@
     "warmupTemplate.0.description": "5min zügig gehen"
   },
   "END-017": {
-    "$src": "5b021f21",
+    "$src": "95aea8dd",
     "coachingTips": [
       "Benötigt einen mit HRV kompatiblen Herzfrequenzgurt (Polar H10, Garmin HRM-Pro) und eine DFA-alpha1-App (HRV Logger, RUNALYZE)",
       "DFA alpha1 = 0.75 entspricht der aeroben Schwelle (LT1), der Grenze zwischen Z1-Z2 und Z3",
@@ -357,7 +357,7 @@
     "warmupTemplate.0.description": "Sehr langsam joggen, um das HRV-Signal zu stabilisieren"
   },
   "END-018": {
-    "$src": "b5270e95",
+    "$src": "ba30a658",
     "coachingTips": [
       "Bewerte diese Einheit danach, wie frisch du dich am nächsten Tag fühlst, nicht nach dem Tempo: Danach solltest du noch eine Qualitätseinheit absolvieren können",
       "Bei Läufen über 75 Minuten Flüssigkeit mitnehmen, auch bei kühlem Wetter",
@@ -379,7 +379,7 @@
     "warmupTemplate.0.description": "15min sehr allmählich beginnen, ohne auf das Tempo zu achten"
   },
   "END-019": {
-    "$src": "680c2e51",
+    "$src": "f8d6728b",
     "coachingTips": [
       "Bei zwei Stunden Laufen ab der zweiten Stunde 30 bis 60g Kohlenhydrate pro Stunde zuführen",
       "Wöchentlich den Untergrund wechseln, um die mechanische Belastung zu verteilen",
@@ -425,7 +425,7 @@
     "warmupTemplate.0.description": "10min sehr langsam; das Anfangstempo sollte sich zu leicht anfühlen"
   },
   "END-021": {
-    "$src": "be1803d1",
+    "$src": "6a42377c",
     "coachingTips": [
       "In der spezifischen Phase sichern diese Läufe den Umfang, während die Qualitätseinheiten kürzer werden",
       "Bei schweren Beinen lieber die Dauer kürzen als die Intensität, die ohnehin schon minimal ist",
@@ -446,7 +446,7 @@
     "warmupTemplate.0.description": "10min allmählich einlaufen"
   },
   "END-022": {
-    "$src": "f1ece021",
+    "$src": "1c97ac8f",
     "coachingTips": [
       "Je nach Tag 6 bis 8 Wiederholungen, 7 ist der Richtwert",
       "Eine Steigerung ist kein Sprint: Tempo allmählich erhöhen und vor dem Ende wieder locker lassen",
@@ -473,7 +473,7 @@
     "warmupTemplate.0.description": "10min mit allmählicher Tempoerhöhung starten"
   },
   "END-023": {
-    "$src": "0d2e25ca",
+    "$src": "d1e95825",
     "coachingTips": [
       "Wenn du nicht mehr sprechen kannst, werde langsamer",
       "Eine flache oder hügelige Strecke reicht aus"

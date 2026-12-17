@@ -1,6 +1,6 @@
 {
   "SL-001": {
-    "$src": "0ddd62ad",
+    "$src": "91450c9f",
     "coachingTips": [
       "Bei > 90 min Wasser und Gels mitnehmen",
       "Die abschließende Beschleunigung allmählich steigern",
@@ -22,7 +22,7 @@
     "warmupTemplate.0.description": "Sehr langsam beginnen"
   },
   "SL-002": {
-    "$src": "c0e28106",
+    "$src": "989c868f",
     "coachingTips": [
       "Der Abschnitt im Wettkampftempo sollte kontrolliert bleiben",
       "Die Verpflegungsstrategie üben",
@@ -46,7 +46,7 @@
     "warmupTemplate.0.description": "Lockeres Traben"
   },
   "SL-003": {
-    "$src": "675963c4",
+    "$src": "b92497a3",
     "coachingTips": [
       "Kein Tempovorgabe, nur die Dauer zählt",
       "Bei Bedarf gehen, um die Einheit zu beenden",
@@ -90,7 +90,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "SL-005": {
-    "$src": "b447687f",
+    "$src": "5de06252",
     "coachingTips": [
       "Die Anstrengung steuern, nicht das Tempo",
       "Steile Anstiege gehend bewältigen",
@@ -110,7 +110,7 @@
     "warmupTemplate.0.description": "Auf leichtem Gelände beginnen"
   },
   "SL-006": {
-    "$src": "f841dafa",
+    "$src": "cc460260",
     "coachingTips": [
       "Technische Anstiege gehend bewältigen",
       "Wasser und Verpflegung mitnehmen",
@@ -152,7 +152,7 @@
     "warmupTemplate.0.description": "Sehr allmählich beginnen"
   },
   "SL-008": {
-    "$src": "c2eacb7a",
+    "$src": "6937085c",
     "coachingTips": [
       "Ziel ist die Dauer, nicht die Geschwindigkeit",
       "Bei Bedarf gehen",
@@ -172,7 +172,7 @@
     "warmupTemplate.0.description": "Gehen, dann langsam traben"
   },
   "SL-009": {
-    "$src": "edcdf477",
+    "$src": "7c0bae6c",
     "coachingTips": [
       "Nüchtern höchstens 90 min laufen",
       "Ein Notfallgel mitnehmen",
@@ -192,7 +192,7 @@
     "warmupTemplate.0.description": "Sehr langsam beginnen"
   },
   "SL-010": {
-    "$src": "2b7b9359",
+    "$src": "bec74a94",
     "coachingTips": [
       "Wettkampfausrüstung testen",
       "Verpflegung während des Laufens üben",
@@ -232,7 +232,7 @@
     "warmupTemplate.0.description": "Sehr langsam beginnen"
   },
   "SL-012": {
-    "$src": "06338f70",
+    "$src": "8e4a7bea",
     "coachingTips": [
       "Etwa 2 Wochen vor dem Wettkampf",
       "Kürzer als die vorherigen langen Läufe",
@@ -252,7 +252,7 @@
     "warmupTemplate.0.description": "Allmählich beginnen"
   },
   "LR-013": {
-    "$src": "16538200",
+    "$src": "e8046e4e",
     "coachingTips": [
       "Das Ziel ist die Dauer, nicht die Geschwindigkeit",
       "Geh, wenn nötig, das ist normal",
@@ -273,7 +273,7 @@
     "warmupTemplate.0.description": "Zügig gehen, dann sehr langsam anlaufen"
   },
   "LR-014": {
-    "$src": "bb96971e",
+    "$src": "fdb9f81d",
     "coachingTips": [
       "Leichterer langer Lauf, um den Rhythmus zu halten",
       "Ideal für Wochen mit reduzierter Belastung",
@@ -294,7 +294,7 @@
     "warmupTemplate.0.description": "Sehr allmählich beginnen"
   },
   "LR-015": {
-    "$src": "dab39619",
+    "$src": "e43881d7",
     "coachingTips": [
       "Mit KONSTANTEM Tempo oder konstanter Leistung laufen, die Herzfrequenz NICHT als Steuerung verwenden",
       "Herzfrequenzdrift ist normal: +5-10 % über 2 Stunden ist ein guter Wert für die Ermüdungsresistenz",
@@ -316,7 +316,7 @@
     "warmupTemplate.0.description": "Sehr langsames Traben"
   },
   "LR-016": {
-    "$src": "faa9c0aa",
+    "$src": "bcbd0e5a",
     "coachingTips": [
       "Ziel ist die Zeit auf den Beinen, NICHT die Distanz oder das Tempo",
       "Aktives Gehen bergauf ist eine Fähigkeit für Ultraläufe: ernsthaft trainieren",
@@ -338,7 +338,7 @@
     "warmupTemplate.0.description": "10min progressiv gehen"
   },
   "LR-017": {
-    "$src": "70ac2017",
+    "$src": "898e50ac",
     "coachingTips": [
       "Langsamer anfangen als gedacht, am Ende soll es sich noch leicht anfühlen",
       "Bei Läufen über eine Stunde Wasser mitnehmen",
@@ -358,7 +358,7 @@
     "warmupTemplate.0.description": "Sehr locker beginnen"
   },
   "LR-018": {
-    "$src": "9c275d68",
+    "$src": "b2f0492b",
     "coachingTips": [
       "Der gleichmäßige Abschluss bleibt kontrolliert, du könntest weiterlaufen",
       "Wenn du dich müde fühlst, bleib die ganze Zeit locker"
@@ -379,7 +379,7 @@
     "warmupTemplate.0.description": "Sehr locker beginnen"
   },
   "LR-019": {
-    "$src": "d96fc2bf",
+    "$src": "fcb513b1",
     "coachingTips": [
       "Die Blöcke locker und nicht am Limit laufen",
       "Beide Blöcke im gleichen Tempo laufen"
@@ -404,7 +404,7 @@
     "warmupTemplate.0.description": "Sehr locker beginnen"
   },
   "LR-020": {
-    "$src": "3d1664e5",
+    "$src": "1f663d94",
     "coachingTips": [
       "Alle 30 bis 40 Minuten verpflegen",
       "Locker bleiben, auch wenn sich die Beine gut anfühlen"

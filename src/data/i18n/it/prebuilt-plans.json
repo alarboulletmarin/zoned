@@ -1,6 +1,6 @@
 {
  "5k-debutant": {
-  "$src": "15bc5a54",
+  "$src": "be307a43",
   "description": "Piano di 8 settimane per preparare il tuo primo 5K. Progressione graduale verso il traguardo.",
   "name": "5K principianti",
   "weeks.0.sessions.0.notes": "Ritmo facile: 7:31 - 8:47/km",
@@ -59,7 +59,7 @@
   "weeks.7.weekLabel": "Settimana gara"
  },
  "5k-intermediaire": {
-  "$src": "3819e793",
+  "$src": "f3395ce2",
   "description": "Piano di 10 settimane per migliorare il tuo tempo sui 5K. Sedute di qualità incluse.",
   "name": "5K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo facile: 6:04 - 7:06/km",
@@ -154,7 +154,7 @@
   "weeks.9.weekLabel": "Settimana gara"
  },
  "10k-debutant": {
-  "$src": "54dbd65a",
+  "$src": "af80817b",
   "description": "Piano di 10 settimane per il tuo primo 10K. Costruzione progressiva della resistenza.",
   "name": "10K principianti",
   "weeks.0.sessions.0.notes": "Ritmo facile: 7:31 - 8:47/km",

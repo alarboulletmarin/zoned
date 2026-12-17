@@ -1,6 +1,6 @@
 {
  "CYC-001": {
-  "$src": "65a7e9ce",
+  "$src": "819bb418",
   "coachingTips": [
    "Rapporto agile, cadenza alta, nessuna pressione sulle gambe",
    "Respira dal naso per mantenere l'intensità minima",
@@ -16,7 +16,7 @@
   "name": "Uscita di recupero"
  },
  "CYC-002": {
-  "$src": "1fc5151f",
+  "$src": "58a2c9fa",
   "coachingTips": [
    "Resta nella parte bassa della zona, non sconfinare in Z3",
    "Cadenza stabile, sforzo regolare, devi poter sostenere una conversazione",
@@ -36,7 +36,7 @@
   "warmupTemplate.0.description": "Avvio progressivo"
  },
  "CYC-003": {
-  "$src": "0686b3dd",
+  "$src": "6a3bbbdb",
   "coachingTips": [
    "Punta a un'intensità \"comodamente impegnativa\", non Z4 piena",
    "Cadenza 85-95 rpm, mantieni una respirazione controllata",
@@ -58,7 +58,7 @@
   "warmupTemplate.0.description": "Riscaldamento progressivo + 3×1' in Z3 per attivare"
  },
  "CYC-004": {
-  "$src": "43553d7f",
+  "$src": "b840fb63",
   "coachingTips": [
    "Primo minuto a soglia bassa, ultimo minuto a soglia alta",
    "Se l'ultima ripetuta cala di oltre il 5% di potenza, il carico è troppo alto",
@@ -102,7 +102,7 @@
   "warmupTemplate.0.description": "Riscaldamento progressivo + 2×1' Z4 + 2×30\" Z5"
  },
  "CYC-006": {
-  "$src": "0a21db8d",
+  "$src": "51ce6667",
   "coachingTips": [
    "Mangia ogni 45 minuti, almeno 60 g di carboidrati all'ora",
    "Idratati con 500-750 ml/ora in base al caldo",
@@ -122,7 +122,7 @@
   "warmupTemplate.0.description": "Avvio progressivo in Z1"
  },
  "CYC-007": {
-  "$src": "39fc1368",
+  "$src": "77d729d0",
   "coachingTips": [
    "Se la potenza cala di oltre il 5% nell'ultimo blocco, la seduta è stata eccessiva",
    "Cadenza stabile attorno ai 90 rpm",
@@ -144,7 +144,7 @@
   "warmupTemplate.0.description": "Riscaldamento progressivo + 2×1' in Z3 per attivare"
  },
  "CYC-008": {
-  "$src": "e96e2fce",
+  "$src": "542e97d4",
   "coachingTips": [
    "Recupero COMPLETO tra gli sforzi: è qualità, non volume",
    "Partenza fuorisella per la massima coppia",
@@ -190,7 +190,7 @@
   "warmupTemplate.0.description": "Riscaldamento progressivo + 2×30\" Z5"
  },
  "CYC-010": {
-  "$src": "3e9f18a1",
+  "$src": "1f27b5c7",
   "coachingTips": [
    "Cadenza bassa rigorosa, l'obiettivo è la forza",
    "Busto dritto, resta seduto senza tirare fuorisella salvo rilanci",

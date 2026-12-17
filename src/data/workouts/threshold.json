@@ -251,7 +251,7 @@
         }
       ],
       "coachingTips": [
-        "Maintenez la même allure sur chaque intervalle",
+        "Maintiens la même allure sur chaque intervalle",
         "Récupération active mais très lente",
         "Progression vers le seuil continu"
       ],
@@ -398,7 +398,7 @@
       "coachingTips": [
         "Première approche du seuil",
         "Les blocs courts aident à trouver le bon rythme",
-        "Progressez vers des blocs plus longs"
+        "Progresse vers des blocs plus longs"
       ],
       "coachingTipsEn": [
         "First approach to threshold",
@@ -930,7 +930,7 @@
         }
       ],
       "coachingTips": [
-        "Commencez en bas de Z4, finissez en haut",
+        "Commence en bas de Z4, finis en haut",
         "Progression très douce",
         "Prépare aux fins de course rapides"
       ],
@@ -1086,7 +1086,7 @@
         }
       ],
       "coachingTips": [
-        "Visez un temps précis au tour",
+        "Vise un temps précis au tour",
         "Chaque 2000m au même chrono",
         "Parfait pour calibrer l'allure"
       ],
@@ -1670,9 +1670,9 @@
         }
       ],
       "coachingTips": [
-        "Maintenez l'effort, pas l'allure",
+        "Maintiens l'effort, pas l'allure",
         "Légèrement plus dur en montée",
-        "Récupérez en descente sans ralentir trop"
+        "Récupère en descente sans ralentir trop"
       ],
       "coachingTipsEn": [
         "Maintain effort, not pace",
@@ -2162,8 +2162,8 @@
       ],
       "coachingTips": [
         "Le draft aide à maintenir l'allure",
-        "Trouvez un partenaire de niveau similaire",
-        "Communiquez pour les transitions"
+        "Trouve un partenaire de niveau similaire",
+        "Communique pour les transitions"
       ],
       "coachingTipsEn": [
         "Drafting helps maintain pace",
@@ -2303,7 +2303,7 @@
       "coachingTips": [
         "Juste un rappel, pas une séance difficile",
         "Idéal J-4 ou J-5 avant la course",
-        "Terminez frais et confiant"
+        "Termine frais et confiant"
       ],
       "coachingTipsEn": [
         "Just a reminder, not a hard session",
@@ -2756,7 +2756,7 @@
           "intensityType": "T"
         },
         {
-          "description": "Ajustez l'allure selon les mesures",
+          "description": "Ajuste l'allure selon les mesures",
           "descriptionEn": "Adjust pace based on readings",
           "zone": "Z4"
         }
@@ -2790,7 +2790,7 @@
         },
         {
           "kind": "segment",
-          "description": "Ajustez l'allure selon les mesures",
+          "description": "Ajuste l'allure selon les mesures",
           "descriptionEn": "Adjust pace based on readings",
           "zone": "Z4",
           "role": "effort"
@@ -2818,7 +2818,7 @@
       ],
       "coachingTips": [
         "Cible: lactate entre 2 et 4 mmol/L",
-        "Ajustez l'allure en temps réel",
+        "Ajuste l'allure en temps réel",
         "Les norvégiens visent souvent 3-4 mmol/L",
         "Nécessite équipement spécifique (Lactate Pro, etc.)"
       ],
@@ -2978,7 +2978,7 @@
         "Z4 = effort intense mais tenable sur 5 minutes",
         "La récupération de 3min permet de bien récupérer entre les efforts",
         "Séance passerelle vers le seuil continu",
-        "Commencez par 3 répétitions puis ajoutez-en une par semaine"
+        "Commence par 3 répétitions puis ajoute-en une par semaine"
       ],
       "coachingTipsEn": [
         "Z4 = intense effort but sustainable for 5 minutes",
@@ -3130,10 +3130,10 @@
         }
       ],
       "coachingTips": [
-        "L'allure CV se situe entre le seuil et la VMA, approximativement votre allure de course sur 30 minutes",
+        "L'allure CV se situe entre le seuil et la VMA, approximativement ton allure de course sur 30 minutes",
         "La récupération courte (60-90s) est volontairement insuffisante pour accumuler la déplétion de D'",
         "Toutes les répétitions doivent être au même rythme, pas de progression d'allure",
-        "Si vous ne connaissez pas votre CV, utilisez votre allure 8-10 km comme approximation"
+        "Si tu ne connais pas ton CV, utilise ton allure 8-10 km comme approximation"
       ],
       "coachingTipsEn": [
         "CV pace sits between threshold and VO2max, approximately your 30-minute race pace",
@@ -3289,9 +3289,9 @@
         }
       ],
       "coachingTips": [
-        "Les phases sous à 95% du seuil ne sont PAS de la récupération, vous restez en charge",
+        "Les phases sous à 95% du seuil ne sont PAS de la récupération, tu restes en charge",
         "Les phases sur à 105% du seuil doivent inonder le système de lactate que les phases sous résorberont",
-        "Utilisez un GPS ou une montre pour contrôler précisément les allures ±5%",
+        "Utilise un GPS ou une montre pour contrôler précisément les allures ±5%",
         "La difficulté augmente bloc après bloc, c'est normal et voulu"
       ],
       "coachingTipsEn": [
