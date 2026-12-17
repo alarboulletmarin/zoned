@@ -186,6 +186,10 @@ Branchés là où la boîte fait 20 px ou plus : pastilles et cartes de la
 nutrition (le CSS passe de 15-18 px à 20 px), bande de liens de la nutrition,
 drapeau du jour de course (calendrier, semaine, liste du plan), `TipCard`,
 contenus liés, `ScienceSection`, état vide du profil.
+Dans `ScienceSection`, les zones sollicitées prennent l'éclair et les
+adaptations attendues la cible. La bulle ne sert qu'à une vraie suggestion :
+elle n'en a pas encore, pas plus que `watch`. Le thème Femmes et la curcumine
+de la nutrition gardent l'étincelle Material, qu'aucun picto ne dit.
 
 Restent en Material, parce que le site demande moins de 20 px ou que le
 bouton fixe la taille : drapeau, étincelle, ampoule, montagne, cible, éclair et
