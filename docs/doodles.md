@@ -197,9 +197,8 @@ PlanAuditPanel, WeekGuidancePanel), les cartes de collection et de semaine, les
 onglets des guides, la palette de commandes, et la carte d'avantages de la
 comparaison (quatre glyphes de 16 px côte à côte).
 
-**Dessinés depuis le générateur, à relire par la direction artistique** : tous
-les douze. `mind` se lit comme un nuage à 20 px, `science` a son point qui
-mord le trait de la fiole, `food` est un bol sans cuillère.
+Les douze ont été relus par la direction artistique (planche Avant, après du
+canevas), avec la règle des 2 unités de vide autour du point.
 
 ## Regarder avant de corriger
 
