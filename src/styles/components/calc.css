@@ -472,7 +472,7 @@
 
 .zn-calc-band__zone[data-zone="1"] { background: var(--zone-1); }
 .zn-calc-band__zone[data-zone="2"] { background: var(--zone-2); }
-.zn-calc-band__zone[data-zone="3"] { background: var(--zone-3); }
+.zn-calc-band__zone[data-zone="3"] { background: var(--zone-3); color: var(--zone-3-label); }
 .zn-calc-band__zone[data-zone="4"] { background: var(--zone-4); color: var(--text-inverse); }
 .zn-calc-band__zone[data-zone="5"] { background: var(--zone-5); color: var(--text-inverse); }
 .zn-calc-band__zone[data-zone="6"] { background: var(--zone-6); color: var(--text-inverse); }

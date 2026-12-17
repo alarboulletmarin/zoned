@@ -314,7 +314,7 @@
   block-size: 20px;
   padding-inline: var(--sp-3);
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);

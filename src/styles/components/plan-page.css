@@ -1258,7 +1258,7 @@ span.zn-plansess__state {
 /* Le seul vermillon de l'écran. */
 .zn-sidetools__btn.zn-edittools__save,
 .zn-sidetools__btn.zn-edittools__save:hover {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 

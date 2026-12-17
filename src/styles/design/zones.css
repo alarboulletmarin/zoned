@@ -25,6 +25,7 @@
   --zone-1-text: var(--ink-1);
   --zone-2-text: var(--ink-1);
   --zone-3-text: var(--ink-1);
+  --zone-3-label: var(--ink-1);
   --zone-4-text: var(--ink-on-dark);
   --zone-5-text: var(--ink-on-dark);
   --zone-6-text: var(--ink-on-dark);
@@ -58,6 +59,8 @@
   --zone-1-bg: rgba(237, 235, 231, 0.07);
   --zone-2-bg: rgba(237, 235, 231, 0.12);
   --zone-3-bg: rgba(237, 235, 231, 0.18);
+  /* ink on the 46% fill is 3.7:1 here, black reaches 4.8:1 */
+  --zone-3-label: #000000;
   --zone-4-bg: rgba(237, 235, 231, 0.62);
   --zone-5-bg: rgba(237, 235, 231, 0.80);
   --zone-6-bg: #EDEBE7;

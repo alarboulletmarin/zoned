@@ -125,7 +125,7 @@
   color: var(--state-danger);
 }
 .zn-menu__item[data-variant="destructive"][data-highlighted] {
-  background: var(--state-danger);
+  background: var(--accent-solid);
   color: var(--accent-fg);
 }
 

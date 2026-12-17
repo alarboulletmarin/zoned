@@ -1666,14 +1666,14 @@
   padding-inline: var(--sp-10);
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
   font: var(--fw-medium) var(--fs-body) / 1.2 var(--font-text);
   cursor: pointer;
 }
 
 .zn-addto__confirm:hover {
-  background: var(--accent-press);
+  background: var(--accent-solid-press);
 }
 
 .zn-addto__confirm:disabled {
