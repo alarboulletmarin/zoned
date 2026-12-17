@@ -137,7 +137,7 @@
       }
     },
     "s05": {
-      "kicker": "Piani · 5K → Maratona",
+      "kicker": "Piani, 5K → Maratona",
       "title": "Una traiettoria per distanza",
       "body": "{{count}} piani, da {{min}} a {{max}} settimane. Carico progressivo, scarico ogni 21 giorni, tapering.",
       "quick": "Un piano attivo in 2 clic, esportabile in PDF o calendario.",
@@ -151,7 +151,7 @@
         "peak": "Specifica",
         "taper": "Scarico"
       },
-      "fig": "Fig. 03, Fasi standard di un macrociclo: base · costruzione · specifica · scarico",
+      "fig": "Fig. 03, Fasi standard di un macrociclo: base, costruzione, specifica, scarico",
       "distance": {
         "5K": "5K",
         "10K": "10K",

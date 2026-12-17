@@ -22,6 +22,7 @@
   },
   "import": {
     "title": "Piano importato",
+    "failedTitle": "Importazione non riuscita",
     "loading": "Lettura del piano…",
     "subtitleConfig": "Un assistente ha preparato i parametri di questo piano e Zoned lo ha costruito con il proprio generatore. Nulla viene salvato finché non lo aggiungi.",
     "subtitlePlan": "Un assistente ha scritto questo piano con sedute di Zoned. Nulla viene salvato finché non lo aggiungi.",
@@ -97,7 +98,7 @@
     "title": "Per quanto tempo?",
     "subtitle": "Scegli la durata del tuo piano",
     "weeks": "settimane",
-    "weeksShort": "sett"
+    "weeksShort": "settimane"
   },
   "schedule": {
     "sessionsPerWeek": "Sedute a settimana",
@@ -128,7 +129,7 @@
     "label": "Nome gara"
   },
   "level": {
-    "vmaSuggestion": "VAM {{vma}} km/h · livello consigliato: ",
+    "vmaSuggestion": "VAM {{vma}} km/h, livello consigliato: ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14.5",
     "vmaHint": "Facoltativo. Senza, i ritmi del piano sono stimati dal tuo livello.",
@@ -146,7 +147,7 @@
     "trailHint": "Nel trail il ritmo conta poco: contano sforzo e tempo. Puoi saltare questo passaggio.",
     "linkedHint": "Compila uno, l'altro segue. Digita le cifre, si sistemano da sole: 430 vale 4:30, 33000 vale 3:30:00.",
     "targetPaceLabel": "Ritmo obiettivo",
-    "targetFinishTimeLabel": "Tempo obiettivo · {{distance}}",
+    "targetFinishTimeLabel": "Tempo obiettivo, {{distance}}",
     "speedReading": "Cioè {{speed}} km/h",
     "timeReading": "Cioè {{time}}"
   },
@@ -178,7 +179,7 @@
     "purposeBaseBuilding": "Costruzione base",
     "purposeReturnFromInjury": "Rientro da infortunio",
     "purposeBeginnerStart": "Inizio principiante",
-    "weeksShort": "sett",
+    "weeksShort": "settimane",
     "noVmaTitle": "Ritmi stimati",
     "noVmaBody": "Non hai inserito la tua VAM: i ritmi del piano verranno ricavati dal tuo livello. Torna al passaggio Livello per inserirla, oppure fallo più tardi in Le mie zone."
   },
@@ -247,7 +248,7 @@
     "save": "Salva",
     "placedWeeks": {
       "label": "Affiancata nella schermata Oggi",
-      "item": "{{name}} · settimana {{n}}"
+      "item": "{{name}}, settimana {{n}}"
     }
   },
   "completion": {
@@ -291,7 +292,7 @@
     "save": "Salva"
   },
   "rpe": {
-    "title": "RPE · Sforzo Percepito",
+    "title": "RPE, Sforzo Percepito",
     "subtitle": "Quanto è stata impegnativa?",
     "easy": "Facile",
     "moderate": "Moderato",
@@ -306,10 +307,10 @@
     "total": "Totale",
     "estKm": "Km stim.",
     "keySessions": "Sedute chiave",
-    "avgWeek": "Media/sett.",
+    "avgWeek": "A settimana",
     "peakWeek": "Settimana di picco",
     "longestSession": "Più lunga",
-    "recoveryWeeks": "Sett. recupero",
+    "recoveryWeeks": "Settimane di recupero",
     "weeklyVolume": "Tempo settimanale di allenamento (min)",
     "weeklyVolumeDesc": "Durata totale stimata per settimana (riscaldamento + seduta + defaticamento)",
     "weeklyKm": "Chilometraggio settimanale (km)",
@@ -337,7 +338,7 @@
     "peakVolume": "Volume di picco",
     "peakLongRun": "Lungo massimo",
     "longRun": "Lungo",
-    "wk": "sett",
+    "wk": "settimane",
     "sessionsLower": "sedute",
     "analysisFailed": "Analisi dettagliata non disponibile",
     "analysisFailedBody": "Impossibile calcolare la ripartizione per zona. Il piano e le sue sedute sono intatti. Ricarica la pagina per ripetere l'analisi."
@@ -483,13 +484,15 @@
     "headCount_one": "{{count}} piano",
     "headCount_other": "{{count}} piani",
     "headActive": "{{count}} attivo",
-    "activeSection": "Attivi · {{count}}",
-    "doneSection": "Completati · {{count}}",
-    "week": "Settimana {{current}}/{{total}}",
+    "activeSection": "Attivi, {{count}}",
+    "doneSection": "Completati, {{count}}",
+    "week": "Settimana {{current}} di {{total}}",
     "weekLabel": "Settimana",
     "startsOn": "Inizia il {{date}}",
     "countdown": {
-      "days": "G-{{count}}",
+      "days": "Tra {{count}} giorni",
+      "days_one": "Tra {{count}} giorno",
+      "days_other": "Tra {{count}} giorni",
       "today_race": "Giorno gara",
       "today_end": "Ultimo giorno",
       "race": "Gara",
@@ -539,10 +542,10 @@
     },
     "phaseShort": {
       "base": "Base",
-      "build": "Costr.",
+      "build": "Costruzione",
       "peak": "Picco",
-      "taper": "Scar.",
-      "recovery": "Rec."
+      "taper": "Scarico",
+      "recovery": "Recupero"
     },
     "history": {
       "plan": "Piano",
@@ -569,7 +572,7 @@
     "seoDescription": "Piano di allenamento {{name}} gratuito: {{weeks}} settimane, {{sessions}} sedute/settimana. {{desc}}",
     "seoTitle": "Piano di Allenamento {{name}}",
     "weeksCount": "{{count}} settimane",
-    "weeksShort": "sett",
+    "weeksShort": "settimane",
     "sessionsPerWeek": "sedute/sett",
     "sessionsCount": "{{count}} sedute",
     "difficulty": {
@@ -890,7 +893,9 @@
       "editShort": "Modifica"
     },
     "countdown": {
-      "days": "G-{{count}}",
+      "days": "{{count}} giorni alla gara",
+      "days_one": "{{count}} giorno alla gara",
+      "days_other": "{{count}} giorni alla gara",
       "race": "al giorno della gara, {{date}}",
       "end": "alla fine del piano, {{date}}",
       "raceDay": "Giorno gara",
@@ -984,8 +989,8 @@
       "changeLabel": "Piano modificato",
       "saved": "Piano salvato",
       "undoSaved": "Annulla l'ultima modifica",
-      "sessionAdded": "{{name}} · seduta aggiunta",
-      "sessionRemoved": "{{name}} · seduta rimossa",
+      "sessionAdded": "{{name}}, seduta aggiunta",
+      "sessionRemoved": "{{name}}, seduta rimossa",
       "saveFailed": "Impossibile salvare le modifiche.",
       "discarded": "Modifiche scartate",
       "grip": "Trascina per spostare {{name}}",

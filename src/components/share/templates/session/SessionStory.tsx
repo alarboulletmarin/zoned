@@ -8,7 +8,7 @@
  * and the runners give way first.
  */
 
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import { toZoneBarBlocks } from "@/components/visualization";
 import { AccentPatch, ZoneFrieze } from "../_paper";
 import { Sheet, Head, Title, Foot, INK_PALE } from "../week/_week";
@@ -62,7 +62,7 @@ export function SessionStory({ workout, transparent }: ShareTemplateProps) {
           color: INK_PALE,
         }}
       >
-        <RunnersDuo style={{ height: "100%", maxHeight: 220, width: "auto", display: "block" }} />
+        <Duo style={{ height: "100%", maxHeight: 220, width: "auto", display: "block" }} />
       </div>
       <Foot right={workout.id} size={21} style={{ paddingTop: 24 }} />
     </Sheet>

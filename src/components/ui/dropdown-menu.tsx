@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { CheckIcon, ChevronRight, CircleIcon } from "@/components/icons";
+import { Check, ChevronRight, CircleIcon } from "@/components/icons";
 
 import { cn } from "@/lib/utils";
 import { useDialogContainer } from "@/components/ui/native-dialog";
@@ -144,7 +144,7 @@ function DropdownMenuCheckboxItem({
     >
       <span className="zn-menu__indicator">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon />
+          <Check />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -165,7 +165,7 @@ function DropdownMenuRadioItem({
     >
       <span className="zn-menu__indicator">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CircleIcon filled />
+          <CircleIcon />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

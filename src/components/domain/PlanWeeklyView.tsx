@@ -1,3 +1,6 @@
+import { ACTIVITY_ICONS, type ActivityIconKey } from "@/components/domain/ActivityIcon";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
 import { createSessionDragGhost, slotInDay } from "@/lib/sessionDrag";
 import { useState, useRef, useMemo, useCallback, memo } from "react";
@@ -5,7 +8,8 @@ import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
-import { Star, Flag, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dumbbell, Dices, Lock, LockOpen, Copy, Plus, Run, Bike, Pool } from "@/components/icons";
+import { FinishIcon } from "@/components/domain/ConceptIcon";
+import { Star, Clock, Trash2, Eye, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Dices, Lock, LockOpen, Copy, Plus} from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
@@ -46,6 +50,7 @@ function isZoned(sessionType: string): boolean {
 
 /** Per-workout badge data shown on the card (zone + session load). */
 export interface WorkoutCardMeta {
+  category?: AnyWorkoutTemplate["category"];
   zone?: number;
   tss?: number | null;
 }
@@ -60,20 +65,15 @@ export type WorkoutCardProfile =
   | { kind: "zones"; blocks: ZoneBarBlock[] }
   | { kind: "strength"; intensity: StrengthIntensity };
 
-/** The sport a card names, as an icon: the library's own vocabulary. */
-const DISCIPLINE_ICON = {
-  running: Run,
-  cycling: Bike,
-  swimming: Pool,
-  strength: Dumbbell,
-} as const;
 
 /**
  * The sport of a session, or null when it has none to name (yoga, cross
  * training, a loose rest): those keep the dot and nothing more, an icon
  * naming a sport they are not would be worse than none.
  */
-function cardDiscipline(session: PlanSession): keyof typeof DISCIPLINE_ICON | null {
+function cardDiscipline(session: PlanSession): ActivityIconKey | null {
+  const activity = activityKindOf(session.workoutId);
+  if (activity) return activity.kind;
   if (session.sessionType === "strength" || session.workoutId.startsWith("STR-")) return "strength";
   const d = sessionDiscipline(session);
   return d === "other" ? null : d;
@@ -604,7 +604,7 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
                 })()}
                 {weekData.sessions.length > 0 && (
                   <span className="zn-planweek__sub">
-                    ~{Math.round(computeWeekKm(weekData))}km ·{" "}
+                    ~{Math.round(computeWeekKm(weekData))}km,{" "}
                     {formatDurationMinutes(computeWeekDuration(weekData))}
                   </span>
                 )}
@@ -1163,10 +1163,10 @@ const DayCell = memo(function DayCell({
         const isStrength = session.sessionType === "strength" || session.workoutId?.startsWith("STR-");
         const isActivity = isActivitySession(session.workoutId);
         const discipline = cardDiscipline(session);
-        const DisciplineIcon = discipline ? DISCIPLINE_ICON[discipline] : null;
+        const DisciplineIcon = discipline ? ACTIVITY_ICONS[discipline] : null;
         const profile = workoutProfiles?.[session.workoutId];
         // An activity carries its own zone and load, from its planned effort,
-        // so its card reads like the others: Z2 · 45 min · 33 TSS.
+        // so its card reads like the others: Z2, 45 min, 33 TSS.
         const meta: WorkoutCardMeta | undefined = isActivity
           ? {
               zone: activitySessionZone(session) ?? undefined,
@@ -1220,12 +1220,12 @@ const DayCell = memo(function DayCell({
             >
               {isRaceDay ? (
                 <>
-                  <Flag className="zn-sess__flag" />
+                  <FinishIcon className="zn-sess__flag" />
                   <span className="zn-sess__race-label">{t("calendar.race")}</span>
                 </>
               ) : isIntermediateRace ? (
                 <>
-                  <Flag className="zn-sess__flag" />
+                  <FinishIcon className="zn-sess__flag" />
                   <span className="zn-sess__race-label">
                     {weekData?.intermediateRace?.raceDistance
                       ? pickLang(RACE_DISTANCE_META[weekData.intermediateRace.raceDistance], "label")
@@ -1358,12 +1358,12 @@ const DayCell = memo(function DayCell({
                     {/* The sport, named the way the library names it: the dot
                         says how hard, this says what. Left of the dot, so the
                         two read as one mark, "run, zone 2". */}
-                    {discipline && DisciplineIcon && (
+                    {meta?.category ? <CategoryIcon category={meta.category} size="sm" /> : discipline && DisciplineIcon && (
                       <span
                         role="img"
                         className="zn-sess__sport"
-                        aria-label={t(`library:activityToggle.${discipline}`)}
-                        title={t(`library:activityToggle.${discipline}`)}
+                        aria-label={isActivity ? t(`plan:activity.${discipline}`) : t(`library:activityToggle.${discipline}`)}
+                        title={isActivity ? t(`plan:activity.${discipline}`) : t(`library:activityToggle.${discipline}`)}
                       >
                         <DisciplineIcon className="zn-sess__icon" />
                       </span>
@@ -1390,7 +1390,7 @@ const DayCell = memo(function DayCell({
                     )}
                     {session.isKeySession && (
                       <span className="zn-sess__key" title={t("view.keySession")}>
-                        <Star filled />
+                        <Star />
                       </span>
                     )}
                   </div>
@@ -1459,16 +1459,16 @@ const DayCell = memo(function DayCell({
                           {isLooseSession(session) && "~"}
                           {formatDurationMinutes(session.estimatedDurationMin)}
                           {session.targetDistanceKm != null && session.targetDistanceKm > 0 && (
-                            <span className="zn-sess__fact-wide"> · {session.sessionType !== "long_run" && session.precision !== "fixed" && "~"}{session.targetDistanceKm}km</span>
+                            <span className="zn-sess__fact-wide">, {session.sessionType !== "long_run" && session.precision !== "fixed" && "~"}{session.targetDistanceKm}km</span>
                           )}
                           {singleWeek && !isActivity && session.precision && (
-                            <span className="zn-sess__fact-wide"> · {t(`library:weekly.slot.${session.precision}`)}</span>
+                            <span className="zn-sess__fact-wide">, {t(`library:weekly.slot.${session.precision}`)}</span>
                           )}
                           {meta?.tss != null && meta.tss > 0 && (
-                            <span className="zn-sess__fact-wide"> · {meta.tss} TSS</span>
+                            <span className="zn-sess__fact-wide">, {meta.tss} TSS</span>
                           )}
                           {session.rpe && (
-                            <span className="zn-sess__fact-wide"> · RPE {session.rpe}</span>
+                            <span className="zn-sess__fact-wide">, RPE {session.rpe}</span>
                           )}
                         </span>
                       </span>

@@ -9,7 +9,7 @@ import {
   Heart,
   RotateCcw,
   ArrowLeft,
-  CheckIcon,
+  Check,
 } from "@/components/icons";
 import type { IconProps } from "@/components/icons";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -118,7 +118,7 @@ export function RacePrepGuidePage() {
                       onClick={() => toggleCheck(key)}
                       className="zn-guide__check"
                     >
-                      <CheckIcon aria-hidden="true" />
+                      <Check aria-hidden="true" />
                     </button>
                     <span className="zn-guide__checktext">
                       <LocalText of={item} field="text" />
@@ -317,11 +317,7 @@ export function RacePrepGuidePage() {
           className="zn-stack zn-guide__head"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <Link
-            to="/guides"
-            className="zn-row zn-mono zn-guide__back"
-            style={{ "--gap": "var(--sp-3)" } as CSSProperties}
-          >
+          <Link to="/guides" className="zn-back">
             <ArrowLeft />
             {t("backToGuides")}
           </Link>

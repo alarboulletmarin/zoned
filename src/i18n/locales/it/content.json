@@ -35,7 +35,7 @@
     "credits": {
       "title": "Stack tecnico",
       "framework": "React + Vite",
-      "ui": "Tailwind + Radix UI"
+      "ui": "CSS scritto a mano, Radix UI"
     }
   },
   "methodology": {
@@ -121,7 +121,7 @@
     "backToHub": "Torna agli articoli",
     "zonesCtaText": "Queste sei zone diventano tue appena inserisci la tua VAM.",
     "zonesCtaButton": "Imposta le mie zone",
-    "catalogue": "{{count}} articoli · {{minutes}} min di lettura",
+    "catalogue": "{{count}} articoli, {{minutes}} min di lettura",
     "lede": "Perché una seduta funziona, non solo come correrla. Ogni affermazione cita la sua fonte.",
     "categoriesLabel": "Categoria articolo",
     "articleCount_one": "{{count}} articolo",
@@ -137,7 +137,7 @@
     "footerNote": "Nessun cookie. Nessun profilo."
   },
   "aboutPage": {
-    "kicker": "Open source · senza account",
+    "kicker": "Open source, senza account",
     "statsPlans": "Piani",
     "statsCollections": "Collezioni",
     "statsArticles": "Articoli",

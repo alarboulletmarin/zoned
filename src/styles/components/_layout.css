@@ -175,6 +175,19 @@
   overscroll-behavior-x: contain;
 }
 
+/* A table wider than the screen says so: a shadow on the edge that still
+   scrolls. The page-coloured covers travel with the content (local) and hide
+   the shadows (scroll) once that edge is reached. On a phone the columns
+   past the edge were cut clean, with nothing telling that they were there. */
+.zn-scroll-x:has(> table),
+.zn-calc-tablebox {
+  background:
+    linear-gradient(to right, var(--surface-page), var(--surface-page)) left / 16px 100% no-repeat local,
+    linear-gradient(to left, var(--surface-page), var(--surface-page)) right / 16px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink-1) 22%, transparent), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink-1) 22%, transparent), transparent) right / 12px 100% no-repeat scroll;
+}
+
 /* ── visibility ───────────────────────────────────────────────────────── */
 
 /* `.sr-only` moved to base.css, into `@layer utilities`. It was declared twice, here and by Tailwind, and Tailwind's copy, sitting in the utilities layer,

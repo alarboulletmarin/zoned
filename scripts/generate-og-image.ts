@@ -14,7 +14,7 @@
  * Composition (docs/doodles.md, Plus aucune ligne): the
  * wordmark, one lede, three numbers with their labels, and the approved duo of
  * runners, aligned on one bottom edge, with no rule drawn. The duo is the drawing itself,
- * src/assets/doodles/runners-duo.svg, injected untouched; the tokens are the
+ * src/assets/doodles/duo.svg, injected untouched; the tokens are the
  * paper, ink and vermillon of src/styles/design/colors.css; the fonts are the
  * self-hosted woff2s of public/fonts, embedded so the headless page needs no
  * server. Every card is 1200×630 or larger, so every card has room for the duo.
@@ -27,7 +27,7 @@ import { readSiteStats } from "./site-stats";
 
 const ROOT = join(import.meta.dirname, "..");
 const TEMPLATE_PATH = join(import.meta.dirname, "og-wordmark-template.html");
-const DUO_PATH = join(ROOT, "src/assets/doodles/runners-duo.svg");
+const DUO_PATH = join(ROOT, "src/assets/doodles/duo.svg");
 
 // --- Format configs ---------------------------------------------------------
 

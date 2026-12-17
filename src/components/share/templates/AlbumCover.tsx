@@ -147,7 +147,7 @@ export function AlbumCover({ workout }: ShareTemplateProps) {
             color: accent,
           }}
         >
-          {word("side")} A · Z{zone}
+          {word("side")} A, Z{zone}
         </div>
         <div
           style={{
@@ -221,7 +221,7 @@ export function AlbumCover({ workout }: ShareTemplateProps) {
           color: accent,
         }}
       >
-        {word("total")} {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10
+        {word("total")} <span className="zn-facts"><span>{formatDurationMinutes(hero.durationMin)}</span><span>RPE {hero.rpe}/10</span></span>
       </div>
     </div>
   );

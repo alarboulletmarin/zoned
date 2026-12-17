@@ -128,9 +128,11 @@ function paceKmhForZone(zone: string | undefined): number {
 export function computeVerticalDensity(
   template: WorkoutTemplate,
   totalElevationM?: number,
+  distanceKm?: number | null,
 ): number {
   const elevation = totalElevationM ?? computeTotalElevationGain(template);
   if (elevation <= 0) return 0;
+  if (distanceKm != null) return distanceKm > 0 ? Math.round(elevation / distanceKm) : 0;
 
   let totalKm = 0;
   for (const block of allBlocks(template)) {
@@ -156,7 +158,7 @@ export interface TrailMetrics {
   verticalDensityMPerKm: number;
 }
 
-export function computeTrailMetrics(template: WorkoutTemplate): TrailMetrics {
+export function computeTrailMetrics(template: WorkoutTemplate, distanceKm?: number | null): TrailMetrics {
   const totalElevationGainM = computeTotalElevationGain(template);
   const totalElevationLossM = computeTotalElevationLoss(template);
   return {
@@ -164,7 +166,7 @@ export function computeTrailMetrics(template: WorkoutTemplate): TrailMetrics {
     totalElevationLossM,
     avgGradientPercent: computeAvgGradient(template),
     dominantTerrain: computeDominantTerrain(template),
-    verticalDensityMPerKm: computeVerticalDensity(template, totalElevationGainM),
+    verticalDensityMPerKm: computeVerticalDensity(template, totalElevationGainM, distanceKm),
   };
 }
 

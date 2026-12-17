@@ -1,10 +1,10 @@
 {
  "training-001": {
-  "$src": "2d475e50",
+  "$src": "31f68055",
   "text": "La regola 80/20: circa l'80% del volume di allenamento dovrebbe essere in Z1-Z2 (facile) e solo il 20% ad alta intensità."
  },
  "training-002": {
-  "$src": "d4536ecf",
+  "$src": "38261abe",
   "text": "Un riscaldamento di 10-15 minuti in Z1-Z2 prepara gradualmente i muscoli e il sistema cardiovascolare allo sforzo."
  },
  "training-003": {
@@ -16,31 +16,31 @@
   "text": "Il fartlek permette di allenare più zone nella stessa seduta rimanendo divertente e adattabile al terreno."
  },
  "training-005": {
-  "$src": "4a41544f",
+  "$src": "c60241d7",
   "text": "Per migliorare la soglia (Z4), prediligi intervalli di 8-20 minuti piuttosto che sforzi continui troppo lunghi."
  },
  "training-006": {
-  "$src": "50078048",
+  "$src": "99a664a8",
   "text": "Le salite rinforzano naturalmente le gambe riducendo l'impatto articolare rispetto alla corsa in pianura."
  },
  "training-007": {
-  "$src": "79c477c3",
+  "$src": "8b8a839e",
   "text": "Il lungo settimanale non dovrebbe superare il 25-30% del volume totale per evitare il sovrallenamento."
  },
  "training-008": {
-  "$src": "5a8395a3",
+  "$src": "c932c025",
   "text": "Aumenta il volume di allenamento al massimo del 10% a settimana per permettere al corpo di adattarsi."
  },
  "training-009": {
-  "$src": "8917efb2",
+  "$src": "6d3a3bd5",
   "text": "Gli esercizi di tecnica di corsa prima di una seduta di VO2max migliorano l'efficienza della falcata e riducono il rischio di infortuni."
  },
  "training-010": {
-  "$src": "2f60e0eb",
+  "$src": "af905ff6",
   "text": "Correre troppo forte in Z2 è l'errore più comune. Se non riesci a sostenere una conversazione, rallenta!"
  },
  "physio-001": {
-  "$src": "7576fae8",
+  "$src": "c8fc2f3b",
   "text": "La tua VAM (Velocità Aerobica Massima) rappresenta la velocità alla quale raggiungi il massimo consumo di ossigeno (VO2max)."
  },
  "physio-002": {
@@ -48,7 +48,7 @@
   "text": "La soglia del lattato (Z4) corrisponde al punto in cui l'acido lattico si accumula più velocemente di quanto venga smaltito."
  },
  "physio-003": {
-  "$src": "3c2e5da6",
+  "$src": "845fa502",
   "text": "L'allenamento in Z2 sviluppa i mitocondri, le 'centrali energetiche' delle cellule muscolari."
  },
  "physio-004": {
@@ -60,7 +60,7 @@
   "text": "L'adattamento cardiovascolare (cuore più forte) avviene più rapidamente rispetto a quello dei tendini. Sii paziente!"
  },
  "physio-006": {
-  "$src": "593cad53",
+  "$src": "fdd2c38a",
   "text": "In Z1-Z2 il corpo utilizza principalmente i grassi come carburante. In Z5-Z6 usa i carboidrati."
  },
  "physio-007": {
@@ -68,11 +68,11 @@
   "text": "Le fibre muscolari lente (tipo I) vengono reclutate per prime. Le fibre rapide (tipo II) intervengono ad alta intensità."
  },
  "physio-008": {
-  "$src": "102600f3",
+  "$src": "e3ba820a",
   "text": "La gittata sistolica (sangue pompato per battito) aumenta con l'allenamento di resistenza."
  },
  "physio-009": {
-  "$src": "1984a307",
+  "$src": "ab0bf213",
   "text": "L'EPO naturale prodotta dai reni stimola la produzione di globuli rossi durante l'allenamento in altura."
  },
  "physio-010": {
@@ -80,7 +80,7 @@
   "text": "La capillarizzazione (creazione di nuovi vasi sanguigni) richiede 6-8 settimane di allenamento regolare."
  },
  "nutrition-001": {
-  "$src": "6c493f9f",
+  "$src": "f19c7290",
   "text": "Per sedute oltre i 90 minuti, punta a 30-60 g di carboidrati all'ora per mantenere la prestazione."
  },
  "nutrition-002": {
@@ -104,7 +104,7 @@
   "text": "La caffeina può migliorare le prestazioni del 2-4% riducendo la percezione dello sforzo."
  },
  "nutrition-007": {
-  "$src": "f8835f70",
+  "$src": "295048c8",
   "text": "Evita pasti ricchi di fibre 2-3 ore prima di una seduta intensa per prevenire disturbi digestivi."
  },
  "nutrition-008": {
@@ -112,7 +112,7 @@
   "text": "Gli elettroliti (sodio, potassio, magnesio) persi con il sudore devono essere reintegrati durante gli sforzi lunghi."
  },
  "recovery-001": {
-  "$src": "7c680afe",
+  "$src": "e3c31ecd",
   "text": "Il sonno è il momento in cui il corpo produce la maggior quantità di ormone della crescita per riparare i muscoli."
  },
  "recovery-002": {
@@ -124,7 +124,7 @@
   "text": "Per un recupero ottimale negli atleti si raccomandano 7-9 ore di sonno per notte."
  },
  "recovery-004": {
-  "$src": "307bf156",
+  "$src": "70b0fe51",
   "text": "Lo stress mentale influisce sul recupero quanto lo stress fisico. Prenditi cura del tuo equilibrio."
  },
  "recovery-005": {
@@ -132,7 +132,7 @@
   "text": "Lo stretching statico è più efficace dopo l'allenamento che prima, quando i muscoli sono caldi."
  },
  "recovery-006": {
-  "$src": "1dadcd1c",
+  "$src": "8025472f",
   "text": "La variabilità della frequenza cardiaca (HRV) a riposo è un buon indicatore del tuo stato di recupero."
  },
  "recovery-007": {
@@ -148,7 +148,7 @@
   "text": "I massaggi o il foam rolling aiutano a sciogliere le tensioni muscolari e a migliorare la circolazione."
  },
  "recovery-010": {
-  "$src": "99052d7d",
+  "$src": "d76476d6",
   "text": "Ascolta il tuo corpo: stanchezza persistente o calo delle prestazioni sono segnali d'allarme."
  },
  "culture-001": {
@@ -212,11 +212,11 @@
   "text": "Kenya ed Etiopia dominano la corsa di fondo grazie all'altitudine (2000 m+), alla cultura della corsa e alla genetica."
  },
  "training-011": {
-  "$src": "2d9976bf",
+  "$src": "01478461",
   "text": "Il 'negative split' (seconda metà più veloce) è la strategia ottimale per la maggior parte delle gare."
  },
  "training-012": {
-  "$src": "14dc124e",
+  "$src": "436ed26a",
   "text": "Variare le superfici (strada, trail, pista) sollecita diversamente i muscoli e riduce il rischio di infortuni."
  },
  "training-013": {
@@ -224,7 +224,7 @@
   "text": "La cadenza ottimale si colloca generalmente tra 170 e 180 passi/minuto per ridurre l'impatto sulle articolazioni."
  },
  "training-014": {
-  "$src": "f558c9d2",
+  "$src": "65c86b9b",
   "text": "Il tapering (riduzione del volume prima di una gara) migliora le prestazioni del 2-3% consentendo un recupero completo."
  },
  "training-015": {
@@ -236,11 +236,11 @@
   "text": "Le barbabietole (o il succo di barbabietola) contengono nitrati che possono migliorare la resistenza dell'1-3%."
  },
  "nutrition-010": {
-  "$src": "29e88ef9",
+  "$src": "678b7088",
   "text": "Il 'carb loading' (carico di carboidrati) 2-3 giorni prima di una maratona può aumentare le scorte di glicogeno del 20-40%."
  },
  "nutrition-011": {
-  "$src": "916344ac",
+  "$src": "e7465d4c",
   "text": "La vitamina D svolge un ruolo cruciale per la salute ossea e muscolare. Controllane i livelli, soprattutto in inverno."
  },
  "nutrition-012": {
@@ -252,7 +252,7 @@
   "text": "Il 'runner's high' è causato dal rilascio di endocannabinoidi, non solo di endorfine come si pensava in passato."
  },
  "physio-012": {
-  "$src": "9f59b807",
+  "$src": "ef38d360",
   "text": "Il cuore può pompare fino a 30-40 litri di sangue al minuto durante uno sforzo massimale."
  },
  "physio-013": {

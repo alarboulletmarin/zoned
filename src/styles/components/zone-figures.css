@@ -1,26 +1,19 @@
 /* ZoneFigures, la planche des six zones.
 
    Six cases d'égale largeur. Les six SVG partagent un même cadre
-   (scripts/doodles/zones.mjs) : chaque figure prend la largeur de sa case,
+   (scripts/doodles/poses.mjs) : chaque figure prend la largeur de sa case,
    donc la même échelle, la même ligne de semelles, et aucun débordement, quelle
    que soit la colonne. Aucune règle sous les figures (docs/doodles.md, Plus
    aucune ligne). */
 
 .zn-zfig {
-  /* Plancher d'encre. La rampe est faite pour des aplats ; sur un trait fin,
-     Z1 à 14 % disparaît. Le mélange remonte le pâle sans toucher la rampe, qui
-     reste la source de vérité pour les fonds. */
-  --zfig-floor: 18%;
+  container-type: inline-size;
+}
 
+.zn-zfig__grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: var(--sp-4);
-}
-
-/* En sombre, la semelle vermillon domine une figure à 30 % d'encre : le
-   plancher monte pour que Z1 ne descende pas sous 55 % (0.48 + 0.52 × 0.14). */
-.dark .zn-zfig {
-  --zfig-floor: 48%;
 }
 
 .zn-zfig__cell {
@@ -33,16 +26,15 @@
 .zn-zfig__stage {
   display: flex;
   justify-content: center;
-  color: color-mix(in srgb, var(--ink-1) var(--zfig-floor), var(--zfig-ink));
+  color: var(--ink-1);
 }
 
-/* 180px de large font 242px de haut, le haut de la fourchette d'une figure.
-   Le trait est épaissi : à six par colonne, 2 unités rendaient sous le pixel. */
+/* 180px de large font 160px de haut. Plancher des figures : 96px de haut, soit
+   108px de large (cadre de 360 x 320). */
 .zn-zfig__art {
   inline-size: 100%;
   max-inline-size: 180px;
   block-size: auto;
-  stroke-width: 2.6;
 }
 
 /* Les graduations : code, nom, et la plage du lecteur quand elle est connue. */
@@ -77,16 +69,23 @@
   white-space: nowrap;
 }
 
-/* Sous 640 px, six cases côte à côte donnent des figures de moins de 80 px de
-   haut. Deux rangées de trois gardent la lecture de gauche à droite, ligne à
-   ligne, et le cadre commun les met au même pied. */
-@media (max-width: 640px) {
-  .zn-zfig {
+/* La largeur qui compte est celle de la colonne, pas de la fenêtre : .zn-calc
+   plafonne à 640px, donc à 1024px de fenêtre six cases y feraient 88px de haut.
+   Six figures de 108px (96px de haut) et cinq écarts de 8px demandent 688px ;
+   trois demandent 340px ; deux se tiennent partout en dessous. */
+@container (max-width: 687px) {
+  .zn-zfig__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--sp-10);
   }
 
   .zn-zfig__name {
     font-size: var(--fs-mono);
+  }
+}
+
+@container (max-width: 339px) {
+  .zn-zfig__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

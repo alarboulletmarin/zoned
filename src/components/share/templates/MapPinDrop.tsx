@@ -152,7 +152,7 @@ export function MapPinDrop({ workout, transparent }: ShareTemplateProps) {
             color: "#475569",
           }}
         >
-          {formatDurationMinutes(hero.durationMin)} · {workout.id}
+          {formatDurationMinutes(hero.durationMin)}, {workout.id}
         </div>
       </div>
     </div>

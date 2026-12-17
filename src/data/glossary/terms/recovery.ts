@@ -7,7 +7,7 @@ import type { GlossaryTerm } from "../types";
 export const recoveryTerms: GlossaryTerm[] = [
   {
     id: "active-recovery",
-    term: "Récupération Active",
+    term: "Récupération active",
     termEn: "Active Recovery",
     category: "recovery",
     shortDefinition:
@@ -28,7 +28,7 @@ export const recoveryTerms: GlossaryTerm[] = [
   },
   {
     id: "foam-rolling",
-    term: "Foam Rolling",
+    term: "Foam rolling",
     termEn: "Foam Rolling",
     category: "recovery",
     shortDefinition:
@@ -115,7 +115,7 @@ export const recoveryTerms: GlossaryTerm[] = [
   },
   {
     id: "overreaching-fonctionnel",
-    term: "Surmenage Fonctionnel",
+    term: "Surmenage fonctionnel",
     termEn: "Functional Overreaching",
     category: "recovery",
     shortDefinition:
@@ -135,7 +135,7 @@ export const recoveryTerms: GlossaryTerm[] = [
   },
   {
     id: "overreaching-non-fonctionnel",
-    term: "Surmenage Non-Fonctionnel",
+    term: "Surmenage non-fonctionnel",
     termEn: "Non-Functional Overreaching",
     category: "recovery",
     shortDefinition:

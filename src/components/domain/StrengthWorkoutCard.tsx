@@ -1,3 +1,4 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { useSharedTransition } from "@/lib/sharedTransition";
 /**
  * The strength session in the catalogue: the grid card and the dense card.
@@ -93,7 +94,7 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
   const { t: tStrength } = useTranslation("strength");
   const { t: tLib } = useTranslation("library");
   const pick = usePickLang();
-  const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+  const avgDuration = strengthDurationMinutes(workout);
   const equipment = useEquipmentLabel(workout);
   const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.
@@ -103,6 +104,7 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)}>
         <div className="zn-row zn-row--start" style={HEAD_ROW}>
+          <CategoryIcon category={workout.category} size="sm" />
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>
@@ -114,7 +116,6 @@ export function StrengthWorkoutCard({ workout, className }: StrengthWorkoutCardP
         <div className="zn-cluster">
           <IntensityBadge intensity={workout.intensity} size="sm" />
           <Badge variant="outline">
-            <CategoryIcon category={workout.category} size="sm" />
             {tStrength(`categories.${workout.category}`)}
           </Badge>
           <Badge variant="outline">
@@ -153,7 +154,7 @@ export function StrengthWorkoutCardCompact({
 }: StrengthWorkoutCardCompactProps) {
   const { t } = useTranslation("strength");
   const pick = usePickLang();
-  const avgDuration = Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2);
+  const avgDuration = strengthDurationMinutes(workout);
   const needsEquipment = workout.equipment.some((e) => e !== "none");
   const lang = useLanguage();
   // Origine : le titre de la carte activée rejoint celui de la séance.
@@ -163,6 +164,7 @@ export function StrengthWorkoutCardCompact({
     <Link to={localeTo(`/workout/${workout.id}`, lang)} className="zn-wcard-link" onClick={shareOrigin}>
       <article className={cn("zn-wcard", className)} data-size="compact">
         <div className="zn-row zn-row--start" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
+          <CategoryIcon category={workout.category} size="sm" />
           <h3 className="zn-wcard__title zn-fill">{pick(workout, "name")}</h3>
           <FavoriteButton workoutId={workout.id} size="sm" />
         </div>

@@ -32,183 +32,183 @@
     "template": {
       "sessionSheet": {
         "label": "Scheda",
-        "format": "La seduta in righe, il profilo a fregio · 1080 × 1350"
+        "format": "La seduta in righe, il profilo a fregio, 1080 × 1350"
       },
       "sessionSquare": {
         "label": "Quadrato",
-        "format": "Profilo, blocchi e tempo nelle zone · 1080 × 1080"
+        "format": "Profilo, blocchi e tempo nelle zone, 1080 × 1080"
       },
       "sessionLandscape": {
         "label": "Orizzontale",
-        "format": "Profilo e blocchi, formato ampio · 1200 × 675"
+        "format": "Profilo e blocchi, formato ampio, 1200 × 675"
       },
       "sessionStory": {
         "label": "Storia",
-        "format": "Il profilo in grande, poi i blocchi · 1080 × 1920"
+        "format": "Il profilo in grande, poi i blocchi, 1080 × 1920"
       },
       "storyHero": {
         "label": "Story",
-        "format": "Insta · 1080 × 1920"
+        "format": "Insta, 1080 × 1920"
       },
       "squareStats": {
         "label": "Stats quadrate",
-        "format": "Feed Insta · 1080 × 1080"
+        "format": "Feed Insta, 1080 × 1080"
       },
       "landscapeWide": {
         "label": "Orizzontale",
-        "format": "Twitter · 1200 × 675"
+        "format": "Twitter, 1200 × 675"
       },
       "minimalTypo": {
         "label": "Minimal",
-        "format": "Editoriale · 1080 × 1080"
+        "format": "Editoriale, 1080 × 1080"
       },
       "zoneHero": {
         "label": "Zone Hero",
-        "format": "Story colorata · 1080 × 1920"
+        "format": "Story colorata, 1080 × 1920"
       },
       "heartbeatEcg": {
         "label": "Battito ECG",
-        "format": "Tracciato cardiaco · 1080 × 1920"
+        "format": "Tracciato cardiaco, 1080 × 1920"
       },
       "magazineCover": {
         "label": "Rivista",
-        "format": "Copertina editoriale · 1080 × 1920"
+        "format": "Copertina editoriale, 1080 × 1920"
       },
       "diagonalSplit": {
         "label": "Diagonale",
-        "format": "Geometrico · 1080 × 1080"
+        "format": "Geometrico, 1080 × 1080"
       },
       "receiptTicket": {
         "label": "Scontrino",
-        "format": "Ricevuta / pettorale · 1080 × 1920"
+        "format": "Ricevuta / pettorale, 1080 × 1920"
       },
       "qrCard": {
         "label": "Codice QR",
-        "format": "Scansione diretta alla seduta · 1080 × 1080"
+        "format": "Scansione diretta alla seduta, 1080 × 1080"
       },
       "bibCard": {
         "label": "Pettorale",
-        "format": "Stile pettorale gara · 1080 × 1080"
+        "format": "Stile pettorale gara, 1080 × 1080"
       },
       "spotifyWrap": {
         "label": "Recap",
-        "format": "Sfumatura decisa e testo XL · 1080 × 1920"
+        "format": "Sfumatura decisa e testo XL, 1080 × 1920"
       },
       "boardingPass": {
         "label": "Carta d'imbarco",
-        "format": "Biglietto aereo · 1080 × 1920"
+        "format": "Biglietto aereo, 1080 × 1920"
       },
       "postcard": {
         "label": "Cartolina",
-        "format": "Vintage con francobollo · 1080 × 1920"
+        "format": "Vintage con francobollo, 1080 × 1920"
       },
       "moviePoster": {
         "label": "Locandina",
-        "format": "Cinema stile A24 · 1080 × 1920"
+        "format": "Cinema stile A24, 1080 × 1920"
       },
       "sneakerDrop": {
         "label": "SNKRS Drop",
-        "format": "Scheda uscita sneaker · 1080 × 1920"
+        "format": "Scheda uscita sneaker, 1080 × 1920"
       },
       "highlightBanner": {
         "label": "Banner",
-        "format": "Adesivo per fondo foto orizzontale · 1080 × 360"
+        "format": "Adesivo per fondo foto orizzontale, 1080 × 360"
       },
       "cornerStamp": {
         "label": "Timbro",
-        "format": "Piccolo adesivo d'angolo · 480 × 480"
+        "format": "Piccolo adesivo d'angolo, 480 × 480"
       },
       "spotifyWrapSquare": {
         "label": "Recap quadrato",
-        "format": "Versione Feed Insta · 1080 × 1080"
+        "format": "Versione Feed Insta, 1080 × 1080"
       },
       "badgeChip": {
         "label": "Badge",
-        "format": "Distintivo neo-brutalista · 480 × 480"
+        "format": "Distintivo neo-brutalista, 480 × 480"
       },
       "holographicCard": {
         "label": "Olo",
-        "format": "Carta cromo iridescente · 480 × 480"
+        "format": "Carta cromo iridescente, 480 × 480"
       },
       "waxSeal": {
         "label": "Sigillo",
-        "format": "Sigillo in ceralacca · 480 × 480"
+        "format": "Sigillo in ceralacca, 480 × 480"
       },
       "casinoChip": {
         "label": "Fiche",
-        "format": "Fiche da casinò · 480 × 480"
+        "format": "Fiche da casinò, 480 × 480"
       },
       "vinylDieCut": {
         "label": "Sticker",
-        "format": "Adesivo fustellato · 480 × 480"
+        "format": "Adesivo fustellato, 480 × 480"
       },
       "mapPinDrop": {
         "label": "Segnaposto",
-        "format": "Segnaposto mappa · 480 × 480"
+        "format": "Segnaposto mappa, 480 × 480"
       },
       "coffeeStamp": {
         "label": "Fedeltà",
-        "format": "Tessera punti · 480 × 480"
+        "format": "Tessera punti, 480 × 480"
       },
       "enamelPin": {
         "label": "Spilla",
-        "format": "Spilla smaltata · 480 × 480"
+        "format": "Spilla smaltata, 480 × 480"
       },
       "polaroidSquare": {
         "label": "Polaroid",
-        "format": "Polaroid scritta a mano · 1080 × 1080"
+        "format": "Polaroid scritta a mano, 1080 × 1080"
       },
       "periodicElement": {
         "label": "Elemento",
-        "format": "Casella tavola periodica · 1080 × 1080"
+        "format": "Casella tavola periodica, 1080 × 1080"
       },
       "albumCover": {
         "label": "Vinile",
-        "format": "Copertina album duotone · 1080 × 1080"
+        "format": "Copertina album duotone, 1080 × 1080"
       },
       "tradingCard": {
         "label": "Figurina",
-        "format": "Carta collezionabile · 1080 × 1080"
+        "format": "Carta collezionabile, 1080 × 1080"
       },
       "subwayMap": {
         "label": "Metro",
-        "format": "Linea metro stilizzata · 1080 × 1080"
+        "format": "Linea metro stilizzata, 1080 × 1080"
       },
       "cassetteTape": {
         "label": "Cassetta",
-        "format": "Musicassetta rétro · 1080 × 1080"
+        "format": "Musicassetta rétro, 1080 × 1080"
       },
       "y2kChrome": {
         "label": "Y2K",
-        "format": "Cromo Frutiger Aero · 1080 × 1080"
+        "format": "Cromo Frutiger Aero, 1080 × 1080"
       },
       "boxingPoster": {
         "label": "Match",
-        "format": "Locandina pugilato · 1080 × 1080"
+        "format": "Locandina pugilato, 1080 × 1080"
       },
       "paperSheet": {
         "label": "Carta",
-        "format": "Carta, inchiostro, un disegno · 1080 × 1350"
+        "format": "Carta, inchiostro, un disegno, 1080 × 1350"
       },
       "zonePlate": {
         "label": "Tavola zone",
-        "format": "Le sei zone disegnate · 1080 × 1080"
+        "format": "Le sei zone disegnate, 1080 × 1080"
       },
       "weekSheet": {
         "label": "Scheda",
-        "format": "La settimana in righe, il ritmo a barre · 1080 × 1350"
+        "format": "La settimana in righe, il ritmo a barre, 1080 × 1350"
       },
       "weekSquare": {
         "label": "Quadrato",
-        "format": "Ritmo e griglia dei sette giorni · 1080 × 1080"
+        "format": "Ritmo e griglia dei sette giorni, 1080 × 1080"
       },
       "weekLandscape": {
         "label": "Orizzontale",
-        "format": "Ritmo e griglia, formato ampio · 1200 × 675"
+        "format": "Ritmo e griglia, formato ampio, 1200 × 675"
       },
       "weekStory": {
         "label": "Storia",
-        "format": "Il ritmo in grande, poi le sedute · 1080 × 1920"
+        "format": "Il ritmo in grande, poi le sedute, 1080 × 1920"
       }
     },
     "previous": "Modello precedente",
@@ -242,7 +242,7 @@
       "session": "Seduta",
       "airlines": "AIRLINES",
       "boardingPass": "Carta d'imbarco",
-      "passenger": "Passeggero · seduta",
+      "passenger": "Passeggero, seduta",
       "origin": "Partenza",
       "repUnit": "RIP",
       "destination": "Destinazione",
@@ -258,7 +258,7 @@
       "fighter4": "Il Finisseur",
       "fighter5": "Bomber VO2",
       "fighter6": "Fenomeno Sprint",
-      "mainEvent": "STASERA · CLOU",
+      "mainEvent": "STASERA, CLOU",
       "you": "TU",
       "rounds": "RIPRESE",
       "bell": "GONG",
@@ -267,7 +267,7 @@
       "warmup": "Riscaldamento",
       "cooldown": "Defaticamento",
       "loyalty": "Fedeltà Zoned",
-      "motto": "Allenati · Recupera · Ripeti",
+      "motto": "Allenati, Recupera, Ripeti",
       "estToday": "Dal giorno 1",
       "ecg": "Tracciato ECG",
       "issue": "Numero",
@@ -276,7 +276,7 @@
       "protocol": "protocollo mirato",
       "scanTo": "Scansiona per",
       "openSession": "aprire la seduta",
-      "free": "Gratis · Senza abbonamento",
+      "free": "Gratis, Senza abbonamento",
       "scanOpen": "Scansiona per aprire la seduta",
       "pictures": "Workout Pictures",
       "story": "Una storia {{method}}",
@@ -298,8 +298,8 @@
       "description": "Descrizione",
       "min": "Min",
       "scanUpper": "SCANSIONA",
-      "drop": "Drop · Disponibile ora",
-      "series": "Serie Zoned · N.",
+      "drop": "Drop, Disponibile ora",
+      "series": "Serie Zoned, N.",
       "colorway": "Colori",
       "effortEn": "Sforzo",
       "levelEn": "Livello",
@@ -325,7 +325,7 @@
       "role4": "Finisseur di soglia",
       "role5": "Bomber VO2",
       "role6": "Fenomeno Sprint",
-      "team": "Team Zoned · Serie 26",
+      "team": "Team Zoned, Serie 26",
       "featured": "Seduta in evidenza",
       "dur": "DUR",
       "blocksUpper": "BLOCCHI",
@@ -833,7 +833,7 @@
       "intermediate": "Intermedio",
       "advanced": "Avanzato"
     },
-    "kicker": "{{collections}} collezioni · {{groups}} temi",
+    "kicker": "{{collections}} collezioni, {{groups}} temi",
     "groupCount_one": "{{count}} collezione",
     "groupCount_other": "{{count}} collezioni",
     "workoutCount_one": "{{count}} seduta",
@@ -931,7 +931,7 @@
     "notFoundDescription": "Questo indirizzo non corrisponde a nessuno dei {{count}} percorsi. L'indice li elenca tutti.",
     "noWorkoutsTitle": "Nessuna seduta caricata",
     "noWorkoutsDescription": "Non è stato possibile leggere le {{count}} sedute di questo percorso. Ricarica la pagina per riprovare.",
-    "kicker": "{{count}} sedute · {{kind}}"
+    "kicker": "{{count}} sedute, {{kind}}"
   },
   "favorites": {
     "title": "I miei preferiti",
@@ -940,8 +940,8 @@
     "noFavoritesYet": "Ancora nessun preferito",
     "noFavoritesDesc": "Sfoglia la libreria e tocca l'icona del cuore per salvare qui le tue sedute preferite.",
     "subtitle": "Le sedute che hai salvato, pronte da correre di nuovo.",
-    "kicker_one": "{{count}} preferito · {{total}} nel catalogo",
-    "kicker_other": "{{count}} preferiti · {{total}} nel catalogo",
+    "kicker_one": "{{count}} preferito, {{total}} nel catalogo",
+    "kicker_other": "{{count}} preferiti, {{total}} nel catalogo",
     "emptyDescription": "Il cuore su una seduta la conserva qui, per rifarla senza reimpostare i filtri. La libreria ne contiene {{total}}.",
     "emptyAction": "Esplora la libreria"
   },
@@ -1113,7 +1113,7 @@
     "loading": "Caricamento"
   },
   "settingsPage": {
-    "kicker": "Profilo locale · senza account",
+    "kicker": "Profilo locale, senza account",
     "display": "Aspetto",
     "displayHint": "Lingua, tema e unità. Tutto resta in questo browser.",
     "language": "Lingua dell'interfaccia",
@@ -1128,8 +1128,8 @@
       "articles": "Articoli"
     },
     "unitsHint": "Cambia ritmi, distanze e dislivello.",
-    "unitsMetric": "km · min/km",
-    "unitsImperial": "mi · min/mi",
+    "unitsMetric": "km, min/km",
+    "unitsImperial": "mi, min/mi",
     "about": "Info",
     "tableItem": "Voce",
     "tableValue": "Valore",
@@ -1148,10 +1148,10 @@
     "storageFoot": "su {{n}} MB disponibili",
     "wipeTitle": "Cancella tutto",
     "wipeBadge": "irreversibile",
-    "wipeBody": "Elimina il profilo, {{favorites}} preferiti, {{plans}} piani e lo storico dei test. Esporta prima un backup: senza di esso nulla può essere recuperato.",
+    "wipeBody": "Elimina il profilo, i preferiti ({{favorites}}), i piani ({{plans}}) e lo storico dei test. Esporta prima un backup: senza di esso nulla può essere recuperato.",
     "wipeButton": "Cancella i miei dati",
     "wipeConfirmTitle": "Cancellare tutti i tuoi dati?",
-    "wipeConfirmBody": "Profilo, {{favorites}} preferiti, {{plans}} piani e storico test. Questa azione non può essere annullata.",
+    "wipeConfirmBody": "Profilo, preferiti ({{favorites}}), piani ({{plans}}) e storico test. Questa azione non può essere annullata.",
     "wipeConfirmButton": "Elimina definitivamente",
     "wipeDone": "Dati cancellati. Nulla da annullare.",
     "tailored": "Su misura",
@@ -1279,11 +1279,11 @@
       "provenance": "Fonte",
       "article": "Articolo"
     },
-    "kicker": "Traduci · {{id}} · {{position}} / {{total}}",
+    "kicker": "Traduci, {{id}}, {{position}} / {{total}}",
     "description": "Il testo originale francese, il testo mostrato adesso e un campo per la tua traduzione.",
-    "french": "Francese · originale",
+    "french": "Francese, originale",
     "englishPlain": "Inglese",
-    "englishShown": "Inglese · mostrato adesso",
+    "englishShown": "Inglese, mostrato adesso",
     "placeholder": "La tua traduzione",
     "hint": "Traduci dal francese se puoi: l'inglese è già una traduzione.",
     "hintList": "Un elemento per riga. Traduci dal francese se puoi: l'inglese è già una traduzione.",

@@ -259,7 +259,7 @@ const TAG_TERMS: Record<string, string> = {
   "half-marathon": "semi-marathon",
   pyramid: "pyramide",
   vo2max: "vo2max",
-  lactate: "lactate-threshold",
+  lactate: "seuil-lactique",
   economy: "running-economy",
   sprint: "sprint",
   intervals: "intervals",

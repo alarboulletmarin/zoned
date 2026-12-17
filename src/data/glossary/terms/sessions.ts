@@ -89,7 +89,7 @@ export const sessionsTerms: GlossaryTerm[] = [
   },
   {
     id: "brick",
-    term: "Brick Workout",
+    term: "Brick workout",
     termEn: "Brick Workout",
     category: "sessions",
     shortDefinition:
@@ -249,7 +249,7 @@ export const sessionsTerms: GlossaryTerm[] = [
   },
   {
     id: "sweet-spot",
-    term: "Sweet Spot",
+    term: "Sweet spot",
     termEn: "Sweet Spot",
     category: "sessions",
     shortDefinition:
@@ -270,7 +270,7 @@ export const sessionsTerms: GlossaryTerm[] = [
   },
   {
     id: "over-unders",
-    term: "Over-Unders",
+    term: "Over-unders",
     termEn: "Over-Unders",
     category: "sessions",
     shortDefinition:
@@ -354,7 +354,7 @@ export const sessionsTerms: GlossaryTerm[] = [
   },
   {
     id: "sortie-longue-progressive",
-    term: "Sortie Longue Progressive",
+    term: "Sortie longue progressive",
     termEn: "Progressive Long Run",
     category: "sessions",
     shortDefinition:

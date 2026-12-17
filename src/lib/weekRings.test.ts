@@ -206,6 +206,28 @@ describe("les états des anneaux", () => {
   });
 });
 
+describe("le total en temps", () => {
+  test("compte vélo, natation et activité posée, mais pas leurs km", () => {
+    const rings = build([
+      session({ estimatedDurationMin: 40, targetDistanceKm: 8 }),
+      session({ workoutId: "BIKE-001", sessionType: "cycling", discipline: "cycling", estimatedDurationMin: 60 }),
+      session({ workoutId: "SWM-001", sessionType: "swimming", discipline: "swimming", estimatedDurationMin: 30 }),
+    ] as PlanSession[])!;
+    expect(rings.endurance.target.time).toBe(40);
+    expect(rings.total.target.time).toBe(130);
+    expect(rings.total.target.km).toBe(8);
+  });
+
+  test("une semaine de vélo seul garde son total", () => {
+    const rings = build([
+      session({ workoutId: "BIKE-001", sessionType: "cycling", discipline: "cycling", estimatedDurationMin: 60 }),
+    ] as PlanSession[]);
+    expect(rings).not.toBeNull();
+    expect(rings!.total.target.time).toBe(60);
+    expect(rings!.endurance.target.time).toBe(0);
+  });
+});
+
 describe("le hors plan", () => {
   test("absent des anneaux, présent dans offPlan avec son motif pour libellé", () => {
     const rings = build([session()], {

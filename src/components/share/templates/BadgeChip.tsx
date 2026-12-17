@@ -93,7 +93,7 @@ export function BadgeChip({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            {word("trained")} · {word("zone")} {hero.dominantZone}
+            {word("trained")}, {word("zone")} {hero.dominantZone}
           </div>
           <div
             style={{

@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n-utils";
 /**
  * The standalone week as a PDF, in the house style.
  *
@@ -257,7 +258,7 @@ export async function exportWeekToPDF(
     plan.config.weekCategory ? tLib(`prebuilt.category.${plan.config.weekCategory}`) : null,
     tLib("prebuilt.sessions", { count: stats.sessions }),
     plan.config.targetVolumeH != null
-      ? `${formatHours(stats.totalHours)} / ${plan.config.targetVolumeH} h`
+      ? `${formatHours(stats.totalHours)} / ${formatDecimal(plan.config.targetVolumeH)} h`
       : `${formatHours(stats.totalHours)} h`,
     `${stats.totalTss} TSS`,
   ]

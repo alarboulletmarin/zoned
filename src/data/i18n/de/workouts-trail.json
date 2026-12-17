@@ -224,7 +224,7 @@
     "warmupTemplate.0.description": "5 min gehen, dann sehr langsam joggen"
   },
   "TRL-011": {
-    "$src": "090e661b",
+    "$src": "46c26d39",
     "coachingTips": [
       "Anstiege zu gehen ist beim Trailrunning kein Versagen, sondern ab 15 % Steigung die maßgebliche Technik",
       "Die Herzfrequenz steigt schneller als auf der Straße, obwohl das Tempo viel langsamer ist, das ist normal",
@@ -246,7 +246,7 @@
     "warmupTemplate.0.description": "10min auf einem breiten, leicht hügeligen Weg mit kurzen Schritten"
   },
   "TRL-012": {
-    "$src": "38d03cf9",
+    "$src": "17c0000d",
     "coachingTips": [
       "Kräftiges Gehen an Anstiegen belastet das aerobe System genauso stark wie lockeres Laufen und ist keine Erholung",
       "Bei Touren über 75 Minuten Wasser und einen Snack mitnehmen, auch wenn sie locker sind",
@@ -268,7 +268,7 @@
     "warmupTemplate.0.description": "15min auf welligem Weg, allmählich beginnen"
   },
   "TRL-015": {
-    "$src": "a82050e9",
+    "$src": "3b4a9f1f",
     "coachingTips": [
       "Hände auf den Oberschenkeln, Oberkörper nach vorn, kurze schnelle Schritte: Bergaufgehen beim Ultra ist kraftvoller Vortrieb, kein Spaziergang",
       "Schrittfrequenz statt Schrittlänge anstreben, 50 bis 60 Schritte pro Minute und Bein an steilem Hang",
@@ -292,7 +292,7 @@
     "warmupTemplate.0.description": "15min bis zum Fuß des Anstiegs joggen"
   },
   "TRL-017": {
-    "$src": "abb57726",
+    "$src": "1c630f8e",
     "coachingTips": [
       "Immer zwei Lichtquellen: eine Stirnlampe und eine Ersatzlampe; vor dem Aufbruch prüfen, ob die Batterien frisch sind",
       "Eine tief getragene Stirnlampe lässt das Gelände flach wirken; eine zusätzliche Hüftlampe hebt durch ihre Schatten die Felsen hervor",
@@ -314,7 +314,7 @@
     "warmupTemplate.0.description": "15min auf einem breiten Weg, damit sich die Augen an den Lichtkegel gewöhnen"
   },
   "TRL-018": {
-    "$src": "85434fa9",
+    "$src": "cea9dcfe",
     "coachingTips": [
       "Alles notieren: was aufgenommen wurde, wann und was wieder hochkam. Nur so wird aus einem Vorhaben ein erprobter Verpflegungsplan",
       "Schrittweise steigern: zuerst 60g Kohlenhydrate pro Stunde, 90g erst, wenn 60g problemlos vertragen werden",
@@ -336,7 +336,7 @@
     "warmupTemplate.0.description": "20min locker, erste Verpflegung bei Minute 20"
   },
   "TRL-019": {
-    "$src": "9a325a14",
+    "$src": "c6bfe9e2",
     "coachingTips": [
       "Orientiere dich an deiner Atmung, nicht an der Uhr: Du solltest einen kurzen Satz, aber kein Gespräch schaffen",
       "Für alle vier Wiederholungen dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
@@ -360,7 +360,7 @@
     "warmupTemplate.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s"
   },
   "TRL-020": {
-    "$src": "addac4cd",
+    "$src": "1083bddf",
     "coachingTips": [
       "Zwischen den beiden Läufen ordentlich essen: Der zweite Lauf entscheidet sich am Tisch, nicht in den Beinen",
       "Der zweite Lauf ist immer langsamer als der erste. Ist er schneller, war der erste zu locker",

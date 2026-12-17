@@ -20,3 +20,8 @@ describe("race simulator: Italian", () => {
     }
   });
 });
+
+ test("custom race distances follow the requested language", () => {
+   for (const lang of ["fr", "de", "it"]) expect(distanceName(12.5, lang)).toBe("12,5 km");
+   expect(distanceName(12.5, "en")).toBe("12.5 km");
+ });

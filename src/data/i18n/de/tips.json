@@ -1,10 +1,10 @@
 {
   "training-001": {
-    "$src": "2d475e50",
+    "$src": "31f68055",
     "text": "Die 80/20-Regel: Etwa 80 % deines Trainingsvolumens sollten in Z1-Z2 (locker) stattfinden, nur 20 % bei hoher Intensität."
   },
   "training-002": {
-    "$src": "d4536ecf",
+    "$src": "38261abe",
     "text": "Ein 10-15-minütiges Aufwärmen in Z1-Z2 bereitet Muskeln und Herz-Kreislauf-System allmählich auf die Belastung vor."
   },
   "training-003": {
@@ -16,31 +16,31 @@
     "text": "Fartlek ermöglicht es dir, in einer Einheit spielerisch und dem Gelände angepasst in mehreren Zonen zu trainieren."
   },
   "training-005": {
-    "$src": "4a41544f",
+    "$src": "c60241d7",
     "text": "Um die Schwelle (Z4) zu verbessern, sind Intervalle von 8-20 Minuten langen kontinuierlichen Belastungen vorzuziehen."
   },
   "training-006": {
-    "$src": "50078048",
+    "$src": "99a664a8",
     "text": "Bergläufe kräftigen die Beine auf natürliche Weise und belasten die Gelenke weniger als Läufe auf flacher Strecke."
   },
   "training-007": {
-    "$src": "79c477c3",
+    "$src": "8b8a839e",
     "text": "Dein wöchentlicher langer Lauf sollte 25-30 % deines Gesamtumfangs nicht überschreiten, um Übertraining zu vermeiden."
   },
   "training-008": {
-    "$src": "5a8395a3",
+    "$src": "c932c025",
     "text": "Steigere deinen Trainingsumfang um höchstens 10 % pro Woche, damit sich dein Körper anpassen kann."
   },
   "training-009": {
-    "$src": "8917efb2",
+    "$src": "6d3a3bd5",
     "text": "Lauf-ABC vor einer VO2max-Einheit verbessert deine Laufeffizienz und senkt das Verletzungsrisiko."
   },
   "training-010": {
-    "$src": "2f60e0eb",
+    "$src": "af905ff6",
     "text": "Zu schnelles Laufen in Z2 ist der häufigste Fehler. Wenn du dich nicht unterhalten kannst, verlangsame dein Tempo!"
   },
   "physio-001": {
-    "$src": "7576fae8",
+    "$src": "c8fc2f3b",
     "text": "Deine vVO2max (Maximale Aerobe Geschwindigkeit) ist die Geschwindigkeit, bei der du deine maximale Sauerstoffaufnahme (VO2max) erreichst."
   },
   "physio-002": {
@@ -48,7 +48,7 @@
     "text": "Die Laktatschwelle (Z4) ist der Punkt, an dem sich Milchsäure schneller ansammelt, als sie abgebaut wird."
   },
   "physio-003": {
-    "$src": "3c2e5da6",
+    "$src": "845fa502",
     "text": "Z2-Training fördert die Entwicklung der Mitochondrien, der „Kraftwerke“ deiner Muskelzellen."
   },
   "physio-004": {
@@ -60,7 +60,7 @@
     "text": "Die Anpassung des Herz-Kreislauf-Systems, also ein stärkeres Herz, erfolgt schneller als die Anpassung der Sehnen. Hab Geduld!"
   },
   "physio-006": {
-    "$src": "593cad53",
+    "$src": "fdd2c38a",
     "text": "In Z1-Z2 nutzt dein Körper hauptsächlich Fett als Energiequelle. In Z5-Z6 sind es Kohlenhydrate."
   },
   "physio-007": {
@@ -68,11 +68,11 @@
     "text": "Langsame Muskelfasern (Typ I) werden zuerst rekrutiert. Schnelle Muskelfasern (Typ II) kommen bei hoher Intensität zum Einsatz."
   },
   "physio-008": {
-    "$src": "102600f3",
+    "$src": "e3ba820a",
     "text": "Dein Schlagvolumen (die pro Herzschlag ausgeworfene Blutmenge) steigt durch Ausdauertraining."
   },
   "physio-009": {
-    "$src": "1984a307",
+    "$src": "ab0bf213",
     "text": "Natürliches EPO aus den Nieren regt bei Höhentraining die Bildung roter Blutkörperchen an."
   },
   "physio-010": {
@@ -80,7 +80,7 @@
     "text": "Die Kapillarisierung, also die Bildung neuer Blutgefäße, dauert bei regelmäßigem Training 6-8 Wochen."
   },
   "nutrition-001": {
-    "$src": "6c493f9f",
+    "$src": "f19c7290",
     "text": "Bei Trainingseinheiten von mehr als 90 Minuten solltest du 30-60 g Kohlenhydrate pro Stunde aufnehmen, um deine Leistungsfähigkeit zu erhalten."
   },
   "nutrition-002": {
@@ -104,7 +104,7 @@
     "text": "Koffein kann die Leistung um 2-4 % steigern, indem es das Belastungsempfinden verringert."
   },
   "nutrition-007": {
-    "$src": "f8835f70",
+    "$src": "295048c8",
     "text": "Vermeide 2-3 Stunden vor einer intensiven Einheit ballaststoffreiche Mahlzeiten, um Verdauungsbeschwerden vorzubeugen."
   },
   "nutrition-008": {
@@ -112,7 +112,7 @@
     "text": "Elektrolyte (Natrium, Kalium, Magnesium), die mit dem Schweiß verloren gehen, müssen bei langen Belastungen ersetzt werden."
   },
   "recovery-001": {
-    "$src": "7c680afe",
+    "$src": "e3c31ecd",
     "text": "Im Schlaf produziert dein Körper das meiste Wachstumshormon, das der Muskelreparatur dient."
   },
   "recovery-002": {
@@ -124,7 +124,7 @@
     "text": "Für eine optimale Regeneration werden Sportlern 7-9 Stunden Schlaf pro Nacht empfohlen."
   },
   "recovery-004": {
-    "$src": "307bf156",
+    "$src": "70b0fe51",
     "text": "Psychischer Stress beeinträchtigt die Erholung ebenso stark wie körperlicher Stress. Achte auf dein Gleichgewicht."
   },
   "recovery-005": {
@@ -132,7 +132,7 @@
     "text": "Statisches Dehnen ist nach dem Training wirksamer als davor, wenn die Muskeln warm sind."
   },
   "recovery-006": {
-    "$src": "1dadcd1c",
+    "$src": "8025472f",
     "text": "Die Herzfrequenzvariabilität (HRV) in Ruhe ist ein guter Indikator für deinen Erholungszustand."
   },
   "recovery-007": {
@@ -148,7 +148,7 @@
     "text": "Massage oder die Faszienrolle helfen, Muskelverspannungen zu lösen und die Durchblutung zu verbessern."
   },
   "recovery-010": {
-    "$src": "99052d7d",
+    "$src": "d76476d6",
     "text": "Höre auf deinen Körper: Anhaltende Müdigkeit oder ein Leistungsabfall sind Warnzeichen."
   },
   "culture-001": {
@@ -212,11 +212,11 @@
     "text": "Kenia und Äthiopien prägen den Langstreckenlauf dank der Höhenlage (über 2000m), der Laufkultur und genetischer Faktoren."
   },
   "training-011": {
-    "$src": "2d9976bf",
+    "$src": "01478461",
     "text": "Der negative Split (schnellere zweite Hälfte) ist für die meisten Wettkämpfe die optimale Strategie."
   },
   "training-012": {
-    "$src": "14dc124e",
+    "$src": "436ed26a",
     "text": "Wechselnde Untergründe (Straße, Trail, Bahn) beanspruchen die Muskeln unterschiedlich und senken das Verletzungsrisiko."
   },
   "training-013": {
@@ -224,7 +224,7 @@
     "text": "Die optimale Schrittfrequenz liegt normalerweise bei 170-180 Schritten pro Minute, um die Gelenkbelastung zu verringern."
   },
   "training-014": {
-    "$src": "f558c9d2",
+    "$src": "65c86b9b",
     "text": "Eine Taperingphase (Reduzierung des Umfangs vor einem Wettkampf) verbessert die Leistung um 2-3 %, weil sie eine vollständige Erholung ermöglicht."
   },
   "training-015": {
@@ -236,11 +236,11 @@
     "text": "Rote Bete oder Rote-Bete-Saft enthält Nitrate, die die Ausdauer um 1-3 % verbessern können."
   },
   "nutrition-010": {
-    "$src": "29e88ef9",
+    "$src": "678b7088",
     "text": "Eine Kohlenhydrataufladung 2-3 Tage vor einem Marathon kann die Glykogenspeicher um 20-40 % erhöhen."
   },
   "nutrition-011": {
-    "$src": "916344ac",
+    "$src": "e7465d4c",
     "text": "Vitamin D spielt eine wichtige Rolle für die Gesundheit von Knochen und Muskeln. Kontrolliere deinen Spiegel, besonders im Winter."
   },
   "nutrition-012": {
@@ -252,7 +252,7 @@
     "text": "Das „Runner's High“ entsteht durch die Ausschüttung von Endocannabinoiden und nicht, wie früher angenommen, nur durch Endorphine."
   },
   "physio-012": {
-    "$src": "9f59b807",
+    "$src": "ef38d360",
     "text": "Bei maximaler Belastung kann dein Herz bis zu 30-40 Liter Blut pro Minute pumpen."
   },
   "physio-013": {

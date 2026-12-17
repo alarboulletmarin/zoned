@@ -1,7 +1,7 @@
 import Art from "@/assets/doodles/run-cycle.svg?react";
 
 /**
- * RunCycle, the figure that runs in place, six poses of 110ms each.
+ * RunCycle, the figure that runs in place, eight poses of 80ms each.
  *
  * The only animated doodle in the app, and it says one thing: that a wait is
  * real and that it is ADVANCING. That is the second half of the rule in

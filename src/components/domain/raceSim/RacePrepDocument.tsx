@@ -135,7 +135,7 @@ export function RacePrepDocument({
     <>
       <span className="zn-rs-doc__dot" aria-hidden="true" />
       <p className="zn-rs-doc__when">
-        {by[id].when} · {by[id].name}
+        {by[id].when}, {by[id].name}
       </p>
       <h2 className="zn-rs-doc__title">{title}</h2>
     </>

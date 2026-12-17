@@ -69,11 +69,12 @@ export function SharedWeekPage() {
     return m;
   }, [catalog]);
 
-  // The same card line the editor prints: Z2 · 1h05 · 62 TSS.
+  // The same card line the editor prints: Z2, 1h05, 62 TSS.
   const workoutMeta = useMemo(() => {
     const meta: Record<string, WorkoutCardMeta> = {};
     for (const w of catalog) {
       meta[w.id] = {
+        category: w.category,
         zone: isStrengthWorkout(w) ? undefined : getPeakZone(w),
         tss: getAnyWorkoutTss(w),
       };
@@ -172,7 +173,7 @@ export function SharedWeekPage() {
     t("weekly.prebuilt.sessions", { count: sessions.length }),
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   return (
     <>
@@ -218,7 +219,7 @@ export function SharedWeekPage() {
               <h2 id="pw-preview" className="zn-title" data-level="3">
                 {t("weekly.prebuilt.preview")}
               </h2>
-              <WeekSummaryStrip stats={stats} slots={slots} />
+              <WeekSummaryStrip stats={stats} slots={slots} recovery={payload.c === "recovery"} />
               {/* The editor's board, with no gesture handed to it: nothing
                   drags, nothing adds. A card opens the workout it names; an
                   activity has no page of its own. The board carries the

@@ -80,7 +80,7 @@ export function PlanSheet({
             {subtitle}
             {plan.raceTimePrediction && (
               <>
-                {" · "}
+                {", "}
                 {t("page.sheet.prediction", { time: plan.raceTimePrediction })}
               </>
             )}

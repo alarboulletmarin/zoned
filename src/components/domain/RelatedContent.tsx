@@ -1,10 +1,11 @@
+import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 // src/components/domain/RelatedContent.tsx
 // Shared component showing related workouts, articles, and glossary terms.
 
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Dumbbell, Book } from "@/components/icons";
+import { ArticleIcon, GlossaryIcon } from "@/components/domain/ConceptIcon";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { WorkoutCardCompact } from "@/components/domain/WorkoutCard";
@@ -20,6 +21,8 @@ interface RelatedContentProps {
   className?: string;
   /** Set false when an enclosing Section already provides the heading. */
   showTitle?: boolean;
+  /** A heading drawn only when there is something under it. */
+  heading?: React.ReactNode;
   /**
    * Les groupes à rendre, tous par défaut. La page de séance dessine elle-même
    * ses séances liées et son glossaire, et ne garde ici que les articles.
@@ -36,7 +39,7 @@ function ArticleCardCompact({ article }: { article: ArticleMeta }) {
 
   return (
     <Link to={localeTo(`/learn/${article.slug}`, lang)} className="zn-related__row">
-      <BookOpen className="zn-related__icon" />
+      <ArticleIcon className="zn-related__icon" />
       <div className="zn-fill">
         <p className="zn-related__name">{pick(article, "title")}</p>
         <span className="zn-kicker">
@@ -63,6 +66,7 @@ export function RelatedContent({
   source,
   className,
   showTitle = true,
+  heading,
   include = ALL_GROUPS,
 }: RelatedContentProps) {
   const { t } = useTranslation("common");
@@ -84,7 +88,7 @@ export function RelatedContent({
         {articles.length > 0 && (
           <div className="zn-stack">
             <h3 className="zn-row zn-kicker" style={{ "--gap": "var(--sp-3)" } as React.CSSProperties}>
-              <BookOpen className="zn-related__icon" />
+              <ArticleIcon className="zn-related__icon" />
               {t("relatedContent.articles")}
             </h3>
             <div className="zn-stack" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
@@ -99,7 +103,7 @@ export function RelatedContent({
         {workouts.length > 0 && (
           <div className="zn-stack">
             <h3 className="zn-row zn-kicker" style={{ "--gap": "var(--sp-3)" } as React.CSSProperties}>
-              <Dumbbell className="zn-related__icon" />
+              <ActivityIcon name="strength" className="zn-related__icon" />
               {t("relatedContent.workouts")}
             </h3>
             <div className="zn-stack" style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}>
@@ -114,7 +118,7 @@ export function RelatedContent({
         {glossaryTerms.length > 0 && (
           <div className="zn-stack">
             <h3 className="zn-row zn-kicker" style={{ "--gap": "var(--sp-3)" } as React.CSSProperties}>
-              <Book className="zn-related__icon" />
+              <GlossaryIcon className="zn-related__icon" />
               {t("relatedContent.glossary")}
             </h3>
             <div className="zn-cluster">
@@ -132,12 +136,15 @@ export function RelatedContent({
   // the caller turns them off and the groups render bare.
   if (!showTitle) {
     return (
-      <div
-        className={cn("zn-stack", className)}
-        style={{ "--gap": "var(--sp-11)" } as React.CSSProperties}
-      >
-        {renderGroups()}
-      </div>
+      <>
+        {heading}
+        <div
+          className={cn("zn-stack", className)}
+          style={{ "--gap": "var(--sp-11)" } as React.CSSProperties}
+        >
+          {renderGroups()}
+        </div>
+      </>
     );
   }
 

@@ -1,3 +1,4 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 /**
  * Shared workout filtering helpers.
  *
@@ -37,7 +38,7 @@ export function getDrawDiscipline(w: AnyWorkoutTemplate): DrawDiscipline {
 }
 
 export function getStrengthDuration(w: StrengthWorkoutTemplate): number {
-  return Math.round((w.typicalDuration.min + w.typicalDuration.max) / 2);
+  return strengthDurationMinutes(w);
 }
 
 export function getAnyWorkoutDuration(w: AnyWorkoutTemplate): number {

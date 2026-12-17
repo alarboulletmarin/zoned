@@ -15,7 +15,7 @@ export const articleMetadata: ArticleMeta[] = [
     title: "Comprendre les 6 zones d'entraînement",
     titleEn: "The 6 Training Zones in Running: What Is Zone 6?",
     description:
-      "La science derrière l'entraînement par zones et comment l'appliquer à votre pratique",
+      "La science derrière l'entraînement par zones et comment l'appliquer à ta pratique",
     descriptionEn:
       "The 6 running training zones explained: what Zone 6 is (all-out sprint, 95-100% HRmax) and how to use each one",
     category: "fundamentals",
@@ -29,7 +29,7 @@ export const articleMetadata: ArticleMeta[] = [
     title: "Mesurer sa VMA et sa FCmax",
     titleEn: "Measuring Your VO2max Speed and HRmax",
     description:
-      "Protocoles de tests et méthodes pour établir vos références d'entraînement",
+      "Protocoles de tests et méthodes pour établir tes références d'entraînement",
     descriptionEn:
       "Test protocols and methods to establish your training benchmarks",
     category: "fundamentals",
@@ -57,7 +57,7 @@ export const articleMetadata: ArticleMeta[] = [
     title: "La récupération : là où tout se joue",
     titleEn: "Recovery: Where It All Comes Together",
     description:
-      "Comprendre pourquoi la progression se fait au repos et comment optimiser votre récupération",
+      "Comprendre pourquoi la progression se fait au repos et comment optimiser ta récupération",
     descriptionEn:
       "Understanding why progression happens at rest and how to optimize your recovery",
     category: "lifestyle",

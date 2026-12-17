@@ -14,6 +14,13 @@ import type { StrengthWorkoutTemplate } from "@/types/strength";
 // runner de Bun n'a pas : les composants lisent la langue de cette instance.
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
 
+// Bun imports SVGs as paths; Vite turns these decorative assets into components.
+for (const asset of ["hills", "runner-core"]) {
+  mock.module(`@/assets/pictos/${asset}.svg?react`, () => ({
+    default: (props: Record<string, unknown>) => createElement("svg", props),
+  }));
+}
+
 const { WorkoutRow } = await import("./WorkoutRow");
 
 const i18n = i18next.createInstance();
@@ -87,6 +94,7 @@ describe("WorkoutRow", () => {
       const html = render(workout, true);
       expect(html.match(/<a[\s>]/g)?.length).toBe(1);
       expect(html.startsWith("<a ")).toBe(true);
+      expect(html).toMatch(/<svg[^>]*width="20"[^>]*height="20"[^>]*class="zn-picto zn-cat-icon"[^>]*aria-hidden="true"/);
       expect(html.trimEnd().endsWith("</a>")).toBe(true);
       expect(html).not.toMatch(/<(button|input|select|textarea)[\s>]/);
       expect(html).not.toMatch(/tabindex=/i);
@@ -130,7 +138,7 @@ describe("WorkoutRow", () => {
     const html = render(core, false);
     expect(html).not.toContain("zn-zonebar");
     expect(html).not.toContain("zn-zone-badge");
-    expect(html).toMatch(/class="zn-wrow__kind">[^<]+ · [^<]+</);
+    expect(html).toMatch(/class="zn-wrow__kind">[^<]+, [^<]+</);
     expect(factsOf(html)).toContain("25\u00a0min</span>");
   });
 });

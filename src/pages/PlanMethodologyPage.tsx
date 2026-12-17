@@ -161,8 +161,10 @@ export function PlanMethodologyPage() {
               collapsible
               as="h3"
               title={title.lang ? <span lang={title.lang}>{title.value}</span> : title.value}
+              // Plain text: the description sits inside the <summary>, and a
+              // glossary link there nested a control in a control.
               description={
-                <GlossaryLinkedText text={summary.value} lang={summary.lang} />
+                summary.lang ? <span lang={summary.lang}>{summary.value}</span> : summary.value
               }
             >
               <div
@@ -260,7 +262,7 @@ export function PlanMethodologyPage() {
                   <p className="zn-guide__reftitle">{ref.title}</p>
                   <p className="zn-source">
                     {ref.author}
-                    {ref.journal && <> &middot; {ref.journal}</>}
+                    {ref.journal && <>, {ref.journal}</>}
                   </p>
                   {ref.link && (
                     <a

@@ -1,6 +1,6 @@
 {
  "phases": {
-  "$src": "9983d1e0",
+  "$src": "a1e71c9c",
   "details": "La periodizzazione segue il modello di Daniels (Fasi I-IV) adattato a ogni distanza. Escluso il tapering, un piano 5K dedica il 35% delle settimane alla Base, il 35% al Build e il 30% al Peak; una maratona 45 / 33 / 22. I piani brevi (< 12 settimane) comprimono la Base di 8 punti a favore di Build e Peak. Il blocco specifico viene dimensionato per primo e mantiene un minimo (2 settimane per 5K, 10K e mezza maratona, 3 per maratona) quando il piano conta almeno 8 settimane escluso il tapering: una sola settimana a ritmo maratona non è una fase di Peak. La Base ha un tetto di 12 settimane; l'eccedenza va al Build (60%) e al Peak (40%).",
   "rules.0.text": "5K: Base 35% | Build 35% | Peak 30% | Taper 1 sett.",
   "rules.1.text": "10K / Mezza: Base 40% | Build 35% | Peak 25% | Taper 2 sett.",
@@ -10,7 +10,7 @@
   "title": "Periodizzazione in 4 fasi"
  },
  "polarized": {
-  "$src": "92533884",
+  "$src": "316e17af",
   "details": "L'80/20 di Seiler conta le sedute: circa l'80% delle sedute è facile, 2 o 3 sedute dure ogni 10-14. Zoned lo applica con un budget di giorni duri, in cui un lungo con un blocco a ritmo gara conta come un giorno duro: uno solo in fase di Base fino a 5 giorni a settimana (Pfitzinger ha una sola seduta di soglia nel suo blocco di resistenza, Daniels solo allunghi in fase I), due a partire dal Build. Una settimana che contiene un lungo a ritmo conserva quindi una sola seduta chiave. Il lungo resta facile in Base e nello scarico; in Build e in Peak prende un blocco a ritmo al massimo una settimana su due, mai su 5K e 10K, dove la qualità viene dalle ripetute. Un terzo giorno duro esiste solo per i runner avanzati ed élite che puntano alla prestazione su 5 giorni o più (il 18/55 di Pfitzinger). Su un piano completo si ottiene il 25-30% di sedute dure e circa l'80% del tempo di corsa in Z1-Z2, con tempo e soglia nel mezzo: una distribuzione piramidale, quella che si osserva per gran parte dell'anno nei fondisti ben allenati (Casado 2022, Kenneally 2021). L'obiettivo \"finire\" si limita a una seduta chiave a settimana per tutto il piano, e il lungo a ritmo arriva solo in Peak.",
   "rules.0.text": "Base: 1 giorno duro a settimana (2 a partire da 6 giorni); Build e Peak: 2 giorni duri",
   "rules.1.text": "Un lungo a ritmo è un giorno duro: prende il posto di una seduta chiave, al massimo una settimana su due",
@@ -22,7 +22,7 @@
   "title": "Distribuzione d'intensità piramidale"
  },
  "recovery-weeks": {
-  "$src": "d6814847",
+  "$src": "6a829700",
   "details": "Lo scarico si attiva dopo 3 settimane di carico consecutive, e uno scarico di transizione precede la fase di Peak. Il volume scende all'82% della settimana di carico precedente, calcolato sui chilometri effettivamente programmati: è l'entità delle settimane di scarico di Pfitzinger (78-85%) e di Higdon (86-92%). Le sedute chiave vengono sostituite da corsa facile, il lungo viene ridotto al 75%, mai eliminato. Nessuno scarico viene inserito nelle due settimane precedenti il tapering: il tapering è già lo scarico. L'obiettivo \"finire\" scarica ogni 3 settimane al 75%.",
   "rules.0.text": "Scarico dopo 3 settimane di carico consecutive e prima della fase di Peak",
   "rules.1.text": "Volume all'82% della settimana di carico precedente (75% per l'obiettivo \"finire\")",
@@ -43,7 +43,7 @@
   "title": "Progressione calcolata del volume"
  },
  "long-run": {
-  "$src": "0e5c95b0",
+  "$src": "1db2b9eb",
   "details": "Il lungo segue uno schema di step-back ogni 3 settimane: 2 settimane di costruzione poi 1 settimana all'85%, con ripresa al livello precedente. Il suo picco è il maggiore di due riferimenti: l'obiettivo per distanza (78% della maratona, 90% della mezza, 1,8 volte il 10K) e il 27% del tuo volume settimanale di picco (Daniels: 25-30% della settimana). Si applicano due tetti: in km (36 km per la maratona, 30 per la mezza) e in durata a ritmo facile (150 min su strada, 3 h 15 per la maratona, 4 h nel trail), perché a un runner lento non vengano prescritte quattro ore di corsa. Nella settimana, il lungo non supera il 35-40% del volume, il 45-50% nelle settimane piccole di maratona (Higdon fa correre 32 km su 64). Nel trail, l'obiettivo aggiunge un dislivello e una durata adattata. Nessuna corsa facile della settimana dura più del lungo, e su strada il lungo resta su terreno piatto o ondulato: il lavoro in salita sta nelle sedute di salite.",
   "rules.0.text": "Ciclo di 3 settimane: crescita, crescita, scarico all'85%",
   "rules.1.text": "Picco = max(obiettivo per distanza, 27% del volume settimanale di picco)",
@@ -54,7 +54,7 @@
   "title": "Lungo progressivo"
  },
  "session-types": {
-  "$src": "1e63fd85",
+  "$src": "78d9acdc",
   "details": "Su 5K e 10K, il Build lavora VO2max e soglia, il Peak mantiene VO2max e ritmo gara (Pfitzinger programma del VO2max ogni settimana della seconda metà). Su mezza e maratona, soglia e tempo precedono il ritmo specifico, e il VO2max arriva solo a fine Peak (Pfitzinger: soglia prima del VO2max, ritmo maratona come lavoro specifico). Nel trail dominano le salite. La seduta a ritmo specifico è presa dal catalogo della tua distanza, mai da quello di un'altra, e il suo ritmo dipende dalla distanza: ritmo VAM sui 5K, soglia su 10K e mezza, ritmo maratona sulla maratona. Nessuna seduta, chiave, facile o lungo, viene da un modello di livello superiore al tuo: un principiante riceve sedute da principiante. Principianti e intermedi ritrovano la stessa seduta chiave per due settimane di fila, un po' più lunga la seconda, invece di una struttura nuova ogni settimana. Il generatore non programma mai di sua iniziativa una seduta che richiede una piscina, il caldo, un partner, una sveglia a digiuno o una fascia cardio; i metodi che portano un nome (Canova, velocità critica, NRR) sono riservati agli avanzati. Restano nella libreria. Le sedute chiave sono distanziate dal lungo e tra loro.",
   "rules.0.text": "5K / 10K: Base fartlek e salite, Build VO2max e soglia, Peak VO2max e ritmo gara",
   "rules.1.text": "Mezza / Maratona: Base tempo e salite, Build soglia e tempo, Peak ritmo specifico poi VO2max",

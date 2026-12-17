@@ -13,6 +13,8 @@ export interface FuelingResult {
   totalFluidMl: number;
   sodiumMgPerHour: number;
   gelCount: number;
+  /** Carbohydrates left to the sports drink once the gels are counted. */
+  carbsFromDrinkG: number;
   gelFrequencyMin: number;
   electrolyteDrink: boolean;
   timeline: FuelingCheckpoint[];
@@ -88,6 +90,7 @@ const CARBS_PER_GEL = 25; // grams, typical gel
 const CARBS_FROM_GELS_RATIO = 0.6;
 
 function findStrategy(durationMin: number): FuelingStrategy {
+  if (durationMin <= 60) return STRATEGIES[0];
   for (const s of STRATEGIES) {
     if (durationMin >= s.durationRange[0] && durationMin < s.durationRange[1]) {
       return s;
@@ -148,14 +151,14 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
 
   // --- Gel calculation ---
   // Realistic: gels provide ~60% of carbs, the rest comes from sports drink.
-  // Without this, a 3h30 marathon at 80 g/h would compute as 14 gels, unrealistic.
-  const gelFrequencyMin =
-    carbsPerHourG > 0 ? strategy.gelFrequencyMin : 0;
-  const carbsFromGelsG = totalCarbsG * CARBS_FROM_GELS_RATIO;
-  const gelCount =
-    gelFrequencyMin > 0
-      ? Math.ceil(carbsFromGelsG / CARBS_PER_GEL)
-      : 0;
+  // Without this, a 3h30 marathon at 80 g/h would compute as 14 gels,
+  // unrealistic. The drink's share is returned and shown beside the total,
+  // so the gels and the total no longer seem to disagree.
+  const gelCount = Math.ceil((totalCarbsG * CARBS_FROM_GELS_RATIO) / CARBS_PER_GEL);
+  const carbsFromDrinkG = Math.max(0, totalCarbsG - gelCount * CARBS_PER_GEL);
+  const gelFrequencyMin = gelCount > 0
+    ? Math.max(1, Math.floor((durationMin - 10) / gelCount))
+    : 0;
 
   // Electrolyte drink recommended for > 90 min or significant sodium need
   const electrolyteDrink = durationMin > 90 || sodiumMgPerHour > 0;
@@ -214,7 +217,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     });
 
     if (gelFrequencyMin > 0) {
-      let gelTime = Math.min(gelFrequencyMin, 25); // first gel at 20-25min
+      let gelTime = gelFrequencyMin;
       let gelNumber = 1;
       const maxTime = durationMin - 10; // stop 10min before finish
 
@@ -341,6 +344,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     totalFluidMl,
     sodiumMgPerHour,
     gelCount,
+    carbsFromDrinkG,
     gelFrequencyMin,
     electrolyteDrink,
     timeline,

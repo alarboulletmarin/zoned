@@ -4,7 +4,7 @@
     "findWorkout": "Trouve ta séance",
     "findWorkoutDesc": "5 questions pour trouver la séance parfaite",
     "raceSimulator": "Simulateur",
-    "raceSimulatorSplits": "Splits, nutrition, jour-J",
+    "raceSimulatorSplits": "Allures par tranche, nutrition, jour-J",
     "planYourRace": "Planifier ta course",
     "random": "Aléatoire",
     "surpriseMe": "Surprends-moi !",
@@ -44,7 +44,7 @@
       "illustrationBrief": "Duo de coureurs, trait continu 2 px, sans remplissage, encre currentColor, appui au sol en vermillon",
       "illustrationLabel": "Deux coureurs dessinés d'un trait",
       "fig": {
-        "kicker": "Fig. 01 · modèle polarisé",
+        "kicker": "Fig. 01, modèle polarisé",
         "source": "Seiler, Scand J Med Sci Sports, 2006",
         "title": "À quoi ressemble une semaine bien dosée",
         "body": "Répartition du temps par zone d'effort. La règle : 80 % facile, 20 % difficile, presque rien au milieu.",
@@ -137,12 +137,12 @@
       }
     },
     "s05": {
-      "kicker": "Plans · 5K → Marathon",
+      "kicker": "Plans, 5K → Marathon",
       "title": "Une trajectoire pour chaque distance",
       "body": "{{count}} plans, {{min}} à {{max}} semaines. Charge progressive, récupération tous les 21 jours, affûtage.",
       "quick": "Plan actif en 2 clics, exportable en PDF ou calendrier.",
       "weeks": "semaines",
-      "sessionsPerWeek": "séances / sem",
+      "sessionsPerWeek": "séances / semaine",
       "choose": "choisir",
       "legend": "Phases d'un macrocycle",
       "phases": {
@@ -151,7 +151,7 @@
         "peak": "Spécifique",
         "taper": "Affûtage"
       },
-      "fig": "Fig. 03 · Phases-types d'un macrocycle : base · construction · spécifique · affûtage",
+      "fig": "Fig. 03, Phases-types d'un macrocycle : base, construction, spécifique, affûtage",
       "distance": {
         "5K": "5K",
         "10K": "10K",
@@ -167,7 +167,7 @@
       "body": "Tous les calculs tournent dans ton navigateur. Les formules sont documentées.",
       "tools": {
         "zones": "Calcule tes zones FC et allures depuis ta VMA ou ta FCmax.",
-        "treadmill": "Convertissez vitesse et inclinaison en allure équivalente.",
+        "treadmill": "Convertis vitesse et inclinaison en allure équivalente.",
         "splits": "Planifie tes passages pour atteindre ton objectif chrono.",
         "vma": "Ta VMA et tes temps sur toutes les distances, depuis un seul résultat.",
         "raceSimulator": {

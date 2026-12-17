@@ -1,6 +1,6 @@
 # Cartographie des icônes — Lucide → Material Symbols (Sharp)
 
-État **final** de la migration. Ce document et `scripts/data/icon-mapping.csv` sont la source de vérité : le CSV est lu par `scripts/generate-icons.ts`, qui émet `src/components/icons/index.tsx`.
+**Historique.** Ce document décrit la migration de Lucide vers Material Symbols. Depuis #327, les icônes sont celles du Point (section Passage des icônes au Point ci-dessous) ; le CSV cité plus bas n'existe plus.
 
 - **Cible :** `@material-symbols/svg-600` v0.45.9, dossier `sharp/`, poids 600.
 - **Licence :** Apache 2.0 (© Google), tracés modifiés, voir [THIRD-PARTY.md](../THIRD-PARTY.md). Le paquet ne fournit aucun fichier NOTICE.
@@ -18,6 +18,38 @@
 | Variante `-fill` disponible | 122 / 122 icônes mappées |
 
 Sur les 120 glyphes distincts, 71 ont une variante pleine réellement différente du contour ; les 51 autres ont un `-fill` identique en amont et sont émis une seule fois, avec un commentaire dans le fichier généré.
+
+## Pictogrammes Point
+
+Les glyphes de catégorie ont quitté Material pour les pictogrammes Point de
+`src/assets/pictos/`. `CATEGORY_ICONS` et `STRENGTH_CATEGORY_ICONS`, dans
+`CategoryIcon.tsx`, conservent le contrat `IconProps` avec une seule version du
+tracé. Leur taille minimale est de 20 px, y compris dans les badges.
+Les cinq pictogrammes de navigation sont livrés sans être branchés.
+Les sports et activités hors catalogue (course, vélo, vélotaf, natation,
+entraînement croisé, yoga, repos, renforcement) passent par `ACTIVITY_ICONS`
+(`ActivityIcon.tsx`) : `Run`, `Bike`, `Pool` et `Dumbbell` n'y
+servent plus qu'en dessous de 20 px (rail et mois de Aujourd'hui, matériel,
+calendrier du plan), et `Moon` que pour le thème et la nutrition.
+Les concepts (jour de course, glossaire, science, conseil, caféine, hydratation,
+alimentation, objectif, intensité, montre, suggestion) ont aussi leur pictogramme,
+exporté par `ConceptIcon.ts` (voir [doodles.md](doodles.md)). `Flag`, `Book`,
+`BookOpen`, `Brain`, `FlaskConical`, `Lightbulb`, `Coffee`, `Droplets`,
+`Utensils`, `Target`, `Zap`, `Watch` et `Sparkles` ne servent plus que sous
+20 px et dans les boutons, menus et badges dont le CSS fixe la taille.
+Les icônes d'interface restent en Material Symbols Sharp dans
+`src/components/icons/`. La direction artistique est décrite dans [doodles.md](doodles.md).
+
+## Passage des icônes au Point (#327)
+
+Les 104 icônes sont redessinées au trait du Point et générées depuis
+`src/assets/icons/` : voir la section Les icônes de [doodles.md](doodles.md).
+`@material-symbols/svg-600` et `scripts/data/icon-mapping.csv` sont retirés ;
+la notice Apache 2.0 reste, au titre de l'historique git, comme celle de Lucide.
+Les 22 exports jamais affichés (`Bell`, `Crosshair`, `Grid3x3`, `GraduationCap`,
+`Healing`, `HeartRate`, `Intervals`, `Mail`, `MapPin`, `Maximize2`, `Minimize2`,
+`Minus`, `PanelLeftClose`, `PanelLeftOpen`, `Rows3`, `Scale`, `Sprint`,
+`Stretching`, `TreePine`, `UpperBody`, `Users`, `Waves`) n'ont pas été redessinés.
 
 ## Contrat de composant
 

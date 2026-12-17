@@ -18,6 +18,8 @@
   padding: var(--sp-12);
 
   background: var(--surface-card);
+  --doodle-paper: var(--surface-card);
+  --picto-paper: var(--surface-card);
   color: var(--text-body);
   border: var(--border-rule);
   border-radius: var(--r-3xl);
@@ -88,6 +90,19 @@
   color: var(--text-faint);
 }
 
+/* The heart sits on the title's first line, not on the middle of its own 32px
+   (44px on touch) box: the negative margin trims the box to the line. */
+.zn-wcard > .zn-row > .zn-favorite {
+  --zn-fav-box: 32px;
+  margin-block: calc((var(--fs-h3) * 1.05 - var(--zn-fav-box)) / 2);
+}
+
+@media (pointer: coarse) {
+  .zn-wcard > .zn-row > .zn-favorite {
+    --zn-fav-box: var(--hit-min);
+  }
+}
+
 .zn-wcard__title {
   margin: 0;
   font: var(--fw-semibold) var(--fs-h3) / 1.05 var(--font-display);
@@ -101,10 +116,14 @@
 
 /* ── facts ────────────────────────────────────────────────────────────── */
 
+/* The facts wrap rather than cut: a narrow card printed 1 ... and
+   Interme... for a duration and a level. */
 .zn-wcard__meta {
+  container-type: inline-size;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-7);
+  gap: var(--sp-1) var(--sp-7);
   margin-block-start: auto;
   padding-block-start: var(--sp-2);
   border-block-start: var(--border-divider);
@@ -122,8 +141,6 @@
 
 .zn-wcard__fact {
   color: var(--text-faint);
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -134,6 +151,17 @@
   flex: none;
   font-weight: var(--fw-bold);
   color: var(--text-link);
+}
+
+/* Under the width the longest facts need with the id (257px in French,
+   about 272px in German, measured), the id always takes the next line. Every
+   card of a grid row has the same width, so their facts lines stay level
+   instead of depending on how long each card's level reads. */
+@container (inline-size < 290px) {
+  .zn-wcard__code {
+    flex-basis: 100%;
+    text-align: end;
+  }
 }
 
 /* ── extras ───────────────────────────────────────────────────────────── */

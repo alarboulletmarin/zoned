@@ -81,9 +81,9 @@
         }
       ],
       "coachingTips": [
-        "Visez le haut de Z2 mais sans dépasser en Z3",
-        "Respirez de manière régulière et contrôlée",
-        "Variez les parcours pour rester motivé"
+        "Vise le haut de Z2 mais sans dépasser en Z3",
+        "Respire de manière régulière et contrôlée",
+        "Varie les parcours pour rester motivé"
       ],
       "coachingTipsEn": [
         "Aim for upper Z2 but don't cross into Z3",
@@ -235,7 +235,7 @@
       ],
       "coachingTips": [
         "L'augmentation doit être très progressive",
-        "Surveillez votre respiration",
+        "Surveille ta respiration",
         "Idéal pour préparer les sorties longues"
       ],
       "coachingTipsEn": [
@@ -354,8 +354,8 @@
       ],
       "coachingTips": [
         "L'objectif est la durée, pas la vitesse",
-        "Marchez si nécessaire pour tenir la durée",
-        "Augmentez de 5-10% par semaine maximum"
+        "Marche si nécessaire pour tenir la durée",
+        "Augmente de 5-10% par semaine maximum"
       ],
       "coachingTipsEn": [
         "The goal is duration, not speed",
@@ -480,9 +480,9 @@
         }
       ],
       "coachingTips": [
-        "Maintenez un effort constant, pas une allure constante",
-        "Raccourcissez la foulée en montée",
-        "Profitez des descentes pour récupérer"
+        "Maintiens un effort constant, pas une allure constante",
+        "Raccourcis la foulée en montée",
+        "Profite des descentes pour récupérer"
       ],
       "coachingTipsEn": [
         "Maintain constant effort, not constant pace",
@@ -630,8 +630,8 @@
         }
       ],
       "coachingTips": [
-        "Effectuez les gammes sur terrain plat et stable",
-        "Concentrez-vous sur la qualité du geste",
+        "Effectue les gammes sur terrain plat et stable",
+        "Concentre-toi sur la qualité du geste",
         "2x20m par exercice suffisent"
       ],
       "coachingTipsEn": [
@@ -749,9 +749,9 @@
         }
       ],
       "coachingTips": [
-        "Hydratez-vous avant de partir",
-        "Emportez un gel de secours",
-        "Maximum 1h, restez en Z1-Z2 bas"
+        "Hydrate-toi avant de partir",
+        "Emporte un gel de secours",
+        "Maximum 1h, reste en Z1-Z2 bas"
       ],
       "coachingTipsEn": [
         "Hydrate before leaving",
@@ -870,7 +870,7 @@
         }
       ],
       "coachingTips": [
-        "Adaptez-vous au rythme du groupe",
+        "Adapte-toi au rythme du groupe",
         "Le test : pouvoir discuter facilement",
         "Parfait pour les sorties du week-end"
       ],
@@ -989,9 +989,9 @@
         }
       ],
       "coachingTips": [
-        "Plus lent que votre allure habituelle",
+        "Plus lent que ton allure habituelle",
         "Idéal le lendemain d'une séance VMA",
-        "Privilégiez le confort"
+        "Privilégie le confort"
       ],
       "coachingTipsEn": [
         "Slower than your usual pace",
@@ -1114,9 +1114,9 @@
         }
       ],
       "coachingTips": [
-        "Marchez dans les montées raides",
-        "Gérez l'effort, pas l'allure",
-        "Prévoyez de l'eau si > 1h"
+        "Marche dans les montées raides",
+        "Gère l'effort, pas l'allure",
+        "Prévois de l'eau si > 1h"
       ],
       "coachingTipsEn": [
         "Walk on steep uphills",
@@ -1370,8 +1370,8 @@
       ],
       "coachingTips": [
         "Séance fondatrice de l'entraînement marathon",
-        "Emportez de l'eau si > 1h",
-        "Profitez pour tester votre hydratation/nutrition"
+        "Emporte de l'eau si > 1h",
+        "Profite pour tester ton hydratation/nutrition"
       ],
       "coachingTipsEn": [
         "Foundation session for marathon training",
@@ -1489,8 +1489,8 @@
       ],
       "coachingTips": [
         "S'équiper correctement pour la météo",
-        "Visualisez-vous franchir la ligne d'arrivée",
-        "Chaque sortie difficile vous rend plus fort"
+        "Visualise-toi franchir la ligne d'arrivée",
+        "Chaque sortie difficile te rend plus fort"
       ],
       "coachingTipsEn": [
         "Dress properly for the weather",
@@ -1533,7 +1533,7 @@
       "id": "END-013",
       "name": "Footing de maintien",
       "nameEn": "Maintenance Jog",
-      "description": "Footing court et facile en Z2 pour les phases de taper et récupération. Maintient la forme sans accumuler de fatigue.",
+      "description": "Footing court et facile en Z2 pour les phases de affûtage et récupération. Maintient la forme sans accumuler de fatigue.",
       "descriptionEn": "Short and easy Z2 jog for taper and recovery phases. Maintains fitness without accumulating fatigue.",
       "category": "endurance",
       "sessionType": "endurance",
@@ -1610,8 +1610,8 @@
       ],
       "coachingTips": [
         "Séance volontairement courte pour préserver la fraîcheur",
-        "Idéal en semaine de taper ou après un bloc intense",
-        "Ne cherchez pas à progresser, juste à maintenir"
+        "Idéal en semaine d’affûtage ou après un bloc intense",
+        "Ne cherche pas à progresser, juste à maintenir"
       ],
       "coachingTipsEn": [
         "Deliberately short session to preserve freshness",
@@ -1656,7 +1656,7 @@
       "id": "END-014",
       "name": "Sortie aérobie légère",
       "nameEn": "Light Aerobic Run",
-      "description": "Footing de 40 minutes en Z2 stable pour les périodes de taper et récupération. Maintient les adaptations aérobies acquises.",
+      "description": "Footing de 40 minutes en Z2 stable pour les périodes de affûtage et récupération. Maintient les adaptations aérobies acquises.",
       "descriptionEn": "40-minute steady Z2 jog for taper and recovery periods. Maintains acquired aerobic adaptations.",
       "category": "endurance",
       "sessionType": "endurance",
@@ -1732,9 +1732,9 @@
         }
       ],
       "coachingTips": [
-        "Restez dans le bas de Z2, pas de dérive cardiaque",
-        "Parfait pour garder le rythme en semaine de taper",
-        "Profitez de cette séance pour tester votre récupération"
+        "Reste dans le bas de Z2, pas de dérive cardiaque",
+        "Parfait pour garder le rythme en semaine d’affûtage",
+        "Profite de cette séance pour tester ta récupération"
       ],
       "coachingTipsEn": [
         "Stay in low Z2, avoid cardiac drift",
@@ -1853,10 +1853,10 @@
         }
       ],
       "coachingTips": [
-        "Courez aux heures chaudes (début d'après-midi) ou ajoutez des couches si les conditions sont tempérées",
-        "La fréquence cardiaque sera naturellement plus élevée, ne forcez pas pour maintenir votre allure habituelle",
-        "Hydratez-vous toutes les 15-20 minutes avec de l'eau et des électrolytes",
-        "Planifiez 5-8 sessions sur 2 semaines pour une acclimatation complète avant une course en chaleur"
+        "Cours aux heures chaudes (début d'après-midi) ou ajoute des couches si les conditions sont tempérées",
+        "La fréquence cardiaque sera naturellement plus élevée, ne force pas pour maintenir ton allure habituelle",
+        "Hydrate-toi toutes les 15-20 minutes avec de l'eau et des électrolytes",
+        "Planifie 5-8 sessions sur 2 semaines pour une acclimatation complète avant une course en chaleur"
       ],
       "coachingTipsEn": [
         "Run during hot hours (early afternoon) or add layers if conditions are temperate",
@@ -1983,7 +1983,7 @@
         "La veille au soir : séance de seuil ou VMA pour dépléter le glycogène musculaire",
         "Dîner léger en protéines et lipides, sans glucides après l'entraînement du soir",
         "Le matin : eau et café sont autorisés, mais aucun apport glucidique avant la course",
-        "Limitez cette séance à 1 fois par semaine maximum, le stress métabolique est important"
+        "Limite cette séance à 1 fois par semaine maximum, le stress métabolique est important"
       ],
       "coachingTipsEn": [
         "Previous evening: threshold or VO2max session to deplete muscle glycogen",
@@ -2109,8 +2109,8 @@
       "coachingTips": [
         "Nécessite une ceinture cardio HRV compatible (Polar H10, Garmin HRM-Pro) et une application DFA alpha1 (HRV Logger, RUNALYZE)",
         "DFA alpha1 = 0,75 correspond au seuil aérobie (LT1), la frontière entre Z1-Z2 et Z3",
-        "Cette séance est idéale pour calibrer votre allure Z2 sans test en laboratoire",
-        "Effectuez-la régulièrement (toutes les 4-6 semaines) pour suivre la progression de votre seuil aérobie"
+        "Cette séance est idéale pour calibrer ton allure Z2 sans test en laboratoire",
+        "Effectue-la régulièrement (toutes les 4-6 semaines) pour suivre la progression de ton seuil aérobie"
       ],
       "coachingTipsEn": [
         "Requires an HRV-compatible chest strap (Polar H10, Garmin HRM-Pro) and a DFA alpha1 app (HRV Logger, RUNALYZE)",
@@ -2236,8 +2236,8 @@
         }
       ],
       "coachingTips": [
-        "Cette séance ne se juge pas à l'allure mais à la fraîcheur du lendemain : vous devez pouvoir enchaîner une séance de qualité",
-        "Emportez de quoi boire au-delà de 75 minutes, même par temps frais",
+        "Cette séance ne se juge pas à l'allure mais à la fraîcheur du lendemain : tu dois pouvoir enchaîner une séance de qualité",
+        "Emporte de quoi boire au-delà de 75 minutes, même par temps frais",
         "Le terrain vallonné est un plus tant que l'effort reste régulier en montée",
         "Deux séances de ce type par semaine suffisent à ancrer un volume de 90 à 120 km"
       ],
@@ -2326,7 +2326,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "85-95min en zone 2, allure stable. Surveillez la fréquence de foulée plutôt que l'allure : une cadence qui chute de plus de 3 pas par minute signale la fatigue technique",
+          "description": "85-95min en zone 2, allure stable. Surveille la fréquence de foulée plutôt que l'allure : une cadence qui chute de plus de 3 pas par minute signale la fatigue technique",
           "descriptionEn": "85-95min in zone 2 at a steady pace. Watch cadence rather than pace: a drop of more than 3 steps per minute signals technical fatigue",
           "durationMin": 90,
           "zone": "Z2",
@@ -2336,7 +2336,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "85-95min en zone 2, allure stable. Surveillez la fréquence de foulée plutôt que l'allure : une cadence qui chute de plus de 3 pas par minute signale la fatigue technique",
+          "description": "85-95min en zone 2, allure stable. Surveille la fréquence de foulée plutôt que l'allure : une cadence qui chute de plus de 3 pas par minute signale la fatigue technique",
           "descriptionEn": "85-95min in zone 2 at a steady pace. Watch cadence rather than pace: a drop of more than 3 steps per minute signals technical fatigue",
           "durationSec": 5400,
           "zone": "Z2",
@@ -2366,8 +2366,8 @@
       ],
       "coachingTips": [
         "Deux heures de course demandent 30 à 60g de glucides par heure au-delà de la première heure",
-        "Alternez les surfaces d'une semaine sur l'autre pour répartir la contrainte mécanique",
-        "Si la cadence chute nettement, écourtez : le bénéfice aérobie ne compense pas une foulée dégradée",
+        "Alterne les surfaces d'une semaine sur l'autre pour répartir la contrainte mécanique",
+        "Si la cadence chute nettement, écourte : le bénéfice aérobie ne compense pas une foulée dégradée",
         "Cette séance remplace avantageusement une double séance quand le planning ne le permet pas"
       ],
       "coachingTipsEn": [
@@ -2640,7 +2640,7 @@
       ],
       "coachingTips": [
         "En phase spécifique, ce sont ces footings qui portent le volume : les séances de qualité, elles, raccourcissent",
-        "Si les jambes sont lourdes, réduisez la durée plutôt que l'intensité, déjà minimale",
+        "Si les jambes sont lourdes, réduis la durée plutôt que l'intensité, déjà minimale",
         "Un parcours connu et sans difficulté évite la tentation d'accélérer"
       ],
       "coachingTipsEn": [
@@ -2804,7 +2804,7 @@
       "coachingTips": [
         "6 à 8 répétitions selon la forme du jour, 7 est la référence",
         "Une ligne droite n'est pas un sprint : on accélère progressivement et on relâche avant la fin",
-        "L'objectif est technique, pas énergétique. Si vous êtes essoufflé, elles sont trop rapides",
+        "L'objectif est technique, pas énergétique. Si tu es essoufflé, elles sont trop rapides",
         "À placer en phase de base et de développement, deux fois par semaine sans risque",
         "Sur herbe ou piste plutôt que sur bitume pour préserver les tendons"
       ],
@@ -2932,7 +2932,7 @@
         }
       ],
       "coachingTips": [
-        "Si vous ne pouvez plus parler, ralentissez",
+        "Si tu ne peux plus parler, ralentis",
         "Le plat ou le roulant suffit"
       ],
       "coachingTipsEn": [

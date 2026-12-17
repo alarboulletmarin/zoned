@@ -1,8 +1,12 @@
 import type { ComponentType, FunctionComponent, ReactNode, SVGProps } from "react";
 import type { IconProps } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import Standing from "@/assets/doodles/standing.svg?react";
-import Wondering from "@/assets/doodles/wondering.svg?react";
+import sleepRaw from "@/assets/doodles/sleep.svg?raw";
+import wonderRaw from "@/assets/doodles/wonder.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Sleep = pointScene("sleep", sleepRaw);
+const Wonder = pointScene("wonder", wonderRaw);
 
 /**
  * Visual variant. Each variant is selected in CSS off the `data-variant`
@@ -29,10 +33,10 @@ type Variant = "default" | "no-results" | "not-started" | "error" | "offline";
 const VARIANT_ART: Partial<
   Record<Variant, FunctionComponent<SVGProps<SVGElement>>>
 > = {
-  "no-results": Wondering,
-  "not-started": Standing,
-  error: Wondering,
-  offline: Wondering,
+  "no-results": Wonder,
+  "not-started": Sleep,
+  error: Wonder,
+  offline: Wonder,
 };
 
 interface EmptyStateProps {
@@ -57,9 +61,7 @@ interface EmptyStateProps {
 /**
  * The starting line. No dashed card any more, that texture belongs to the
  * reserved hole, and an empty shelf is not a hole. The figure stands alone, with
- * no rule under it, and the words sit under it on a phone, beside it on a wider
- * screen. Everything is left-aligned: nothing in the centre, nothing under the
- * MENU pill on a phone.
+ * no rule under it, and the words sit under it, centred, at every width.
  */
 export function EmptyState({
   icon: Icon,
@@ -80,7 +82,7 @@ export function EmptyState({
     >
       <div className="zn-empty__scene">
         {Drawing ? (
-          <Drawing className="zn-empty__art" aria-hidden="true" focusable="false" />
+          <Drawing className="zn-figure zn-empty__art" aria-hidden="true" focusable="false" />
         ) : (
           <span className="zn-empty__icon" aria-hidden="true">
             <Icon size={22} />

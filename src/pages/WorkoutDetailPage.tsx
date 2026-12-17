@@ -1,3 +1,5 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
 import { markViewReady } from "@/lib/directionalTransition";
@@ -18,7 +20,6 @@ import { getStructuredWorkoutDurationMinutes } from "@/lib/workoutStructure";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
-  Dumbbell,
   Link2,
   MoreHorizontal,
   Share,
@@ -49,7 +50,7 @@ import { SessionStructure } from "@/components/domain/session/SessionStructure";
 import { ZoneSplit } from "@/components/domain/session/ZoneSplit";
 import { ExportMenu } from "@/components/domain/ExportMenu";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
-import Plank from "@/assets/doodles/plank.svg?react";
+import plankRaw from "@/assets/doodles/plank.svg?raw";
 import { ShareDialog } from "@/components/share/ShareDialog";
 import { toast } from "@/components/ui/toast";
 import { copyToClipboard } from "@/lib/issueBuilder";
@@ -89,6 +90,9 @@ import {
   isCustomWorkoutId,
 } from "@/lib/customWorkoutStorage";
 import { publicWorkoutUrl } from "@/lib/share/workoutShare";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Plank = pointScene("plank", plankRaw);
 
 type BreadcrumbItem = {
   label: string;
@@ -323,7 +327,13 @@ export function WorkoutDetailPage() {
   const seoTitle = pick(workout, "name");
   const seoDescription = pick(workout, "description").slice(0, 155);
 
-  const trailMetrics = computeTrailMetrics(workout);
+  const estimatedKm =
+    planTargetDistanceKm != null && planTargetDistanceKm > 0
+      ? planTargetDistanceKm
+      : zonePrefs?.vma != null
+        ? estimateDistanceKm(session, zonePrefs.vma)
+        : null;
+  const trailMetrics = computeTrailMetrics(session, estimatedKm);
   const hasTrail =
     trailMetrics.totalElevationGainM > 0 ||
     trailMetrics.totalElevationLossM > 0 ||
@@ -345,19 +355,13 @@ export function WorkoutDetailPage() {
   const category = t(`library:metaLine.category.${workout.category}`);
   // Minuscule en milieu de ligne, sauf pour un sigle (VMA session).
   const kind = /^\p{Lu}\p{Ll}/u.test(category) ? category.charAt(0).toLocaleLowerCase() + category.slice(1) : category;
-  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(" · ");
+  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(", ");
   if (discipline) metaParts.push(discipline);
   if (workout.environment.requiresTrack) metaParts.push(t("library:metaLine.terrain.track"));
   if (workout.environment.requiresHills && !hasTrail) metaParts.push(t("library:metaLine.terrain.hills"));
   if (workout.environment.prefersFlat) metaParts.push(t("library:metaLine.terrain.flat"));
 
   // The one line of figures: duration, distance, peak.
-  const estimatedKm =
-    planTargetDistanceKm != null && planTargetDistanceKm > 0
-      ? planTargetDistanceKm
-      : zonePrefs?.vma != null
-        ? estimateDistanceKm(session, zonePrefs.vma)
-        : null;
   const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
   });
@@ -569,7 +573,7 @@ export function WorkoutDetailPage() {
                   workout.warmupTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || "Échauffement progressif",
+                    .join(", ") || "Échauffement progressif",
               },
               {
                 "@type": "HowToStep",
@@ -579,7 +583,7 @@ export function WorkoutDetailPage() {
                   workout.mainSetTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || seoDescription,
+                    .join(", ") || seoDescription,
               },
               {
                 "@type": "HowToStep",
@@ -589,7 +593,7 @@ export function WorkoutDetailPage() {
                   workout.cooldownTemplate
                     .map((b) => pick(b, "description"))
                     .filter(Boolean)
-                    .join(" · ") || "Retour au calme",
+                    .join(", ") || "Retour au calme",
               },
             ],
           },
@@ -620,6 +624,7 @@ export function WorkoutDetailPage() {
           <Button variant="ghost" size="icon" onClick={goBack} aria-label={t("common:pages.workoutDetail.back")}>
             <ArrowLeft />
           </Button>
+          <CategoryIcon category={workout.category} size="sm" />
           <span className="zn-session__bar-meta">{metaShort}</span>
           {isPhone && moreMenu}
         </div>
@@ -627,13 +632,13 @@ export function WorkoutDetailPage() {
         <div className="zn-session__column">
           {/* 1, what the session is, and what to do with it */}
           <header className="zn-session__header">
-            <p className="zn-session__meta">{metaParts.join(" · ")}</p>
+            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
             <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
               {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
-              {figures.map((figure) => ` · ${figure}`)}
+              {figures.map((figure) => `, ${figure}`)}
             </p>
             {workout.sourceWorkoutId && (
               <WorkoutProvenance sourceId={workout.sourceWorkoutId} />
@@ -657,11 +662,14 @@ export function WorkoutDetailPage() {
             userZones={userZones.length > 0 ? userZones : undefined}
             duration={duration}
           >
-            <ZonePersonalizationCTA
-              className="zn-session__zone-cta"
-              current={zonePrefs}
-              onSaved={refreshUserZones}
-            />
+            {/* A running VMA sets no pace on a bike or in the water. */}
+            {workoutDiscipline === "running" && (
+              <ZonePersonalizationCTA
+                className="zn-session__zone-cta"
+                current={zonePrefs}
+                onSaved={refreshUserZones}
+              />
+            )}
           </SessionStructure>
 
           {/* 3, the ground, when the session has one */}
@@ -689,7 +697,7 @@ export function WorkoutDetailPage() {
                     : null,
                 ]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(", ")}
               </p>
             </section>
           )}
@@ -698,7 +706,7 @@ export function WorkoutDetailPage() {
           <div className="zn-session__folds">
             <Section collapsible title={t("session:page.foldTitle")}>
               <div className="zn-session__more">
-                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(" · ")}</p>
+                <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(", ")}</p>
                 <p className="zn-body zn-session__lede">
                   <GlossaryLinkedText text={lede.value} lang={lede.lang} after={lede.mark} />
                 </p>
@@ -788,10 +796,10 @@ function SessionTrail({
 
   return (
     <div className="zn-session__trail">
-      <Button variant="ghost" size="sm" onClick={onBack}>
+      <button type="button" className="zn-back" onClick={onBack}>
         <ArrowLeft />
         {t("pages.workoutDetail.back")}
-      </Button>
+      </button>
 
       <nav aria-label="Breadcrumb" className="zn-fill">
         <ol className="zn-session__crumbs zn-mono">
@@ -897,10 +905,8 @@ function StrengthWorkoutDetail({
   const lede = localize.text(workout, "description");
   const description = lede.value;
 
-  // Estimate total duration from typical range
-  const duration = Math.round(
-    (workout.typicalDuration.min + workout.typicalDuration.max) / 2,
-  );
+  // Header, structure and timeline read the same blocks.
+  const duration = strengthDurationMinutes(workout);
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: tCommon("nav.home"), to: "/", state: HOME_LINK_STATE },
@@ -939,7 +945,7 @@ function StrengthWorkoutDetail({
   const facts: Fact[] = [
     {
       label: tSession("stats.duration"),
-      value: `${formatDurationMinutes(workout.typicalDuration.min)}-${formatDurationMinutes(workout.typicalDuration.max)}`,
+      value: formatDurationMinutes(duration),
     },
     {
       label: tSession("stats.difficulty"),
@@ -954,6 +960,7 @@ function StrengthWorkoutDetail({
     {
       label: tSession("stats.recovery"),
       value: tStrength("detail.minRecovery", {
+        count: workout.minimumRecoveryDays,
         days: workout.minimumRecoveryDays,
       }),
     },
@@ -1013,7 +1020,7 @@ function StrengthWorkoutDetail({
               <span className="zn-mono zn-session__code">{workout.id}</span>
               <IntensityBadge intensity={workout.intensity} size="md" />
               <Badge variant="outline">
-                <Dumbbell className="zn-cat-icon" />
+                <CategoryIcon category={workout.category} size="sm" />
                 {tStrength(`categories.${workout.category}`)}
               </Badge>
               <Badge variant="secondary">
@@ -1196,12 +1203,15 @@ function StrengthWorkoutDetail({
           style={{ "--gap": "var(--sp-13)" } as CSSProperties}
           aria-labelledby="strength-next"
         >
-          <h2 id="strength-next" className="zn-title" data-level="1">
-            {tSession("titles.continueExploring")}
-          </h2>
+          {/* The heading comes with the links: alone it read as a broken section. */}
           <RelatedContent
             source={{ type: "workout", id: workout.id }}
             showTitle={false}
+            heading={
+              <h2 id="strength-next" className="zn-title" data-level="1">
+                {tSession("titles.continueExploring")}
+              </h2>
+            }
           />
           <p className="zn-source">
             {tCommon("pages.workoutDetail.exerciseCredits")}

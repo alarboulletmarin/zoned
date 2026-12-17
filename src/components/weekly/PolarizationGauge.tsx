@@ -12,7 +12,8 @@ const HARD_MAX = 0.3;
 export type PolarisationStatus = "tooEasy" | "tooHard" | "balanced";
 
 /** The verdict on the hard share (Tempo + Intense), the one rule for the gauge and the folded strip. */
-export function polarisationStatus(hardShare: number): PolarisationStatus {
+export function polarisationStatus(hardShare: number, recovery = false): PolarisationStatus {
+  if (recovery) return hardShare > 0 ? "tooHard" : "balanced";
   return hardShare < HARD_MIN ? "tooEasy" : hardShare > HARD_MAX ? "tooHard" : "balanced";
 }
 
@@ -26,6 +27,7 @@ interface PolarizationGaugeProps {
    * parlerait d'une semaine à ajuster qui est déjà passée.
    */
   hints?: boolean;
+  recovery?: boolean;
   /**
    * Le verdict en tête, équilibre ou trop, avec son triangle. Vrai par
    * défaut. Faux là où l'écran ne juge pas : le cockpit montre la répartition
@@ -46,6 +48,7 @@ export function PolarizationGauge({
   className,
   hints = true,
   verdict = true,
+  recovery = false,
 }: PolarizationGaugeProps) {
   const { t } = useTranslation("library");
   const { lowShare, midShare, highShare, zonedMinutes } = polarised;
@@ -53,7 +56,7 @@ export function PolarizationGauge({
   if (zonedMinutes <= 0) return null;
 
   const hardShare = midShare + highShare;
-  const status = polarisationStatus(hardShare);
+  const status = polarisationStatus(hardShare, recovery);
   const balanced = status === "balanced";
   const pct = (n: number) => Math.round(n * 100);
 
@@ -78,7 +81,7 @@ export function PolarizationGauge({
             "zn-wk-gauge__verdict",
             balanced && "zn-wk-gauge__verdict--ok",
           )}
-          title={t("weekly.gauge.tolerance", {
+          title={recovery ? undefined : t("weekly.gauge.tolerance", {
             min: Math.round(HARD_MIN * 100),
             max: Math.round(HARD_MAX * 100),
           })}
@@ -97,12 +100,12 @@ export function PolarizationGauge({
 
       {/* Target caption sits above the bar, never on top of a segment. */}
       <div className="zn-wk-gauge__scale">
-        <span
+        {!recovery && <span
           className="zn-kicker zn-kicker--xs zn-wk-gauge__target"
           style={{ left: `${TARGET_LOW * 100}%` }}
         >
           {t("weekly.gauge.target")}
-        </span>
+        </span>}
       </div>
 
       {/* Stacked bar + 80 % marker */}
@@ -117,16 +120,16 @@ export function PolarizationGauge({
                   flex: s.share,
                   backgroundColor: `var(--zone-${s.zone})`,
                 }}
-                title={`${t(`weekly.gauge.${s.key}`)} · ${pct(s.share)} %`}
+                title={`${t(`weekly.gauge.${s.key}`)}, ${pct(s.share)} %`}
               />
             ) : null,
           )}
         </div>
-        <div
+        {!recovery && <div
           className="zn-wk-gauge__mark"
           style={{ left: `${TARGET_LOW * 100}%` }}
           aria-hidden
-        />
+        />}
       </div>
 
       {/* Verdict caption */}

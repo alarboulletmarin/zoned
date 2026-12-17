@@ -45,19 +45,7 @@
 }
 
 .zn-calc-head__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  align-self: flex-start;
-  min-block-size: var(--hit-min);
   margin-block: calc(var(--sp-6) * -1) 0;
-  font-size: var(--fs-body-sm);
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.zn-calc-head__back:hover {
-  color: var(--text-body);
 }
 
 .zn-calc-head__kicker {
@@ -377,11 +365,29 @@
   min-block-size: var(--hit-min);
   display: flex;
   align-items: center;
+  gap: var(--sp-4);
+  list-style: none;
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
   letter-spacing: var(--ls-mono-label);
   text-transform: uppercase;
   color: var(--text-body);
+}
+
+/* The summary drew nothing that said it opens: it read as an empty
+   heading. The same chevron as every other fold of the site. */
+.zn-calc-why > summary::-webkit-details-marker {
+  display: none;
+}
+
+.zn-calc-why__chevron {
+  flex: none;
+  color: var(--text-faint);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.zn-calc-why[open] .zn-calc-why__chevron {
+  transform: rotate(180deg);
 }
 
 .zn-calc-why__body p {
@@ -454,7 +460,7 @@
 
 .zn-calc-band__zone[data-zone="1"] { background: var(--zone-1); }
 .zn-calc-band__zone[data-zone="2"] { background: var(--zone-2); }
-.zn-calc-band__zone[data-zone="3"] { background: var(--zone-3); }
+.zn-calc-band__zone[data-zone="3"] { background: var(--zone-3); color: var(--zone-3-label); }
 .zn-calc-band__zone[data-zone="4"] { background: var(--zone-4); color: var(--text-inverse); }
 .zn-calc-band__zone[data-zone="5"] { background: var(--zone-5); color: var(--text-inverse); }
 .zn-calc-band__zone[data-zone="6"] { background: var(--zone-6); color: var(--text-inverse); }
@@ -552,6 +558,14 @@
   color: var(--text-muted);
 }
 
+/* Label and arrow stay on one line, whatever the tile's width. */
+.zn-calc-tile__set {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  white-space: nowrap;
+}
+
 .zn-calc-tile[data-empty] {
   border: var(--border-dashed);
   background: transparent;
@@ -642,6 +656,7 @@ a.zn-calc-tile:hover {
 /* ── la page des calculateurs ─────────────────────────────────────────── */
 
 .zn-calc-hub {
+  max-inline-size: none;
   gap: var(--sp-15);
 }
 
@@ -740,6 +755,9 @@ a.zn-calc-tile:hover {
   color: var(--text-muted);
 }
 
+/* Inside a sentence a link needs more than a darker grey: underlined. */
 .zn-calc-hub__other a {
   color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

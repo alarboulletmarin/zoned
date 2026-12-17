@@ -15,7 +15,7 @@ import {
 } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ArrowLeft, ChevronDown, Plus, Share, Sparkles } from "@/components/icons";
+import { ArrowLeft, ChevronDown, Plus, Share, Generate } from "@/components/icons";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -160,12 +160,13 @@ export function WeekViewPage() {
     return m;
   }, [catalog]);
 
-  // Zone + load per workout: gives every card a meta line (Z2 · 1h05 · 62 TSS)
+  // Zone + load per workout: gives every card a meta line (Z2, 1h05, 62 TSS)
   // instead of a bare name floating in an empty column.
   const workoutMeta = useMemo(() => {
     const meta: Record<string, WorkoutCardMeta> = {};
     for (const w of catalog) {
       meta[w.id] = {
+        category: w.category,
         zone: isStrengthWorkout(w) ? undefined : getPeakZone(w),
         tss: getAnyWorkoutTss(w),
       };
@@ -797,12 +798,10 @@ export function WeekViewPage() {
       <SEOHead noindex title={displayName} canonical={`/weeks/${plan.id}`} />
 
       <div className="zn-pw" data-dock="true">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to="/weeks">
-            <ArrowLeft size={16} />
-            {t("library:weekly.list.title")}
-          </Link>
-        </Button>
+        <Link to="/weeks" className="zn-back zn-pw__back">
+          <ArrowLeft size={16} />
+          {t("library:weekly.list.title")}
+        </Link>
 
         <section className="zn-pw__band">
           {/* The board takes the whole column. A tool, the generator or the
@@ -1023,7 +1022,7 @@ export function WeekViewPage() {
                           railTool === "generate" ? closePanel() : setRailTool("generate")
                         }
                       >
-                        <Sparkles size={15} />
+                        <Generate size={15} />
                         {t("library:weekly.generate.actionShort")}
                       </Button>
                       <Button
@@ -1051,6 +1050,7 @@ export function WeekViewPage() {
                 stats={stats}
                 slots={slots}
                 targetVolumeH={plan.config.targetVolumeH}
+                recovery={plan.config.weekCategory === "recovery"}
               />
 
               <div>
@@ -1131,7 +1131,7 @@ export function WeekViewPage() {
           aria-label={t("library:weekly.generate.actionShort")}
           title={t("library:weekly.generate.actionShort")}
         >
-          <Sparkles size={17} />
+          <Generate size={17} />
         </Button>
       </div>
 

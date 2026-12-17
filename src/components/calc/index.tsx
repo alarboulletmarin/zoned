@@ -8,11 +8,11 @@
  * 6. l'outil suivant de la chaîne (`NextSteps`).
  * Une seule implémentation de chaque, la peinture est dans `calc.css`.
  */
-import { LANGUAGES, parseLanguage } from "@/i18n/languages";
+import { formatDecimal as localizeDecimal } from "@/lib/i18n-utils";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ChevronDown } from "@/components/icons";
 import { ChronoValueInput, type ChronoFormat } from "@/components/ui/chrono-input";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ export function ToolHeader({ kicker, title, lede }: { kicker: string; title: str
   const { t } = useTranslation("calculators");
   return (
     <header className="zn-calc-head">
-      <Link to="/calculators" className="zn-calc-head__back">
+      <Link to="/calculators" className="zn-back zn-calc-head__back">
         <ArrowLeft size={14} />
         {t("kit.back")}
       </Link>
@@ -36,7 +36,7 @@ export function ToolHeader({ kicker, title, lede }: { kicker: string; title: str
 /** Locale decimal: 16,0 in French, 16.0 in English. */
 export function formatDecimal(value: number, decimals: number, lang: string): string {
   const s = value.toFixed(decimals);
-  return LANGUAGES[parseLanguage(lang)].decimalComma ? s.replace(".", ",") : s;
+  return localizeDecimal(s, lang);
 }
 
 function parseDecimal(raw: string): number | undefined {
@@ -239,7 +239,10 @@ export function Provenance({ children, title }: { children: ReactNode; title?: s
   const { t } = useTranslation("calculators");
   return (
     <details className="zn-calc-why">
-      <summary>{title ?? t("kit.why")}</summary>
+      <summary>
+        {title ?? t("kit.why")}
+        <ChevronDown size={16} className="zn-calc-why__chevron" />
+      </summary>
       <div className="zn-calc-why__body">{children}</div>
     </details>
   );

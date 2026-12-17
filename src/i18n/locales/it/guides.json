@@ -22,7 +22,7 @@
     "durationLabel": "Durata",
     "weightLabel": "Peso (facoltativo)",
     "carbsPerHour": "Carboidrati / ora",
-    "totalLabel": "{{value}}g totali",
+    "totalLabel": "{{value}} g in totale, di cui {{drink}} g dalla bevanda",
     "gelsNeeded": "Gel necessari",
     "gelFrequency": "ogni {{min}} min",
     "gelNotNeeded": "non necessario",
@@ -33,6 +33,8 @@
     "waterSufficient": "acqua sufficiente",
     "fuelingTimeline": "Sequenza di rifornimento",
     "timeStart": "Partenza",
+    "timeBefore": "{{time}} prima della partenza",
+    "timeAfter": "{{time}} dopo la partenza",
     "tips": "Consigli",
     "faq": {
       "carbsPerDay": "Quanti carboidrati dovrebbe mangiare un runner al giorno?",

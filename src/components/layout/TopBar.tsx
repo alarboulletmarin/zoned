@@ -13,7 +13,7 @@ import {
   Heart,
   Settings,
   Send,
-  Sparkles,
+  New,
   Info,
   Plus,
   ChevronDown,
@@ -412,7 +412,7 @@ function AccountMenu({ themeLabel, onThemeCycle, themePreference }: {
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/changelog">
-            <Sparkles />
+            <New />
             {t("nav.changelog")}
           </Link>
         </DropdownMenuItem>

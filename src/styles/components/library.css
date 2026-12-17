@@ -4,16 +4,15 @@
    prerendered HTML is already right before hydration (LibraryPage renders
    both until its first effect, then keeps one):
 
-   - on a phone, one column: the count and title, the search, the sticky band
-     (practice + Filtres), the shortcuts, then the family index at rest or the
-     results;
-   - on a desktop, two: a sticky 280px column on the left (practice, the
-     families, the shortcuts, all the filters), the search and the results
-     table on the right.
+   - on a phone, one column: the count and title, the sticky band (search +
+     Filtres), the practices with Favoris at the end of their row, then the
+     family index at rest or the results;
+   - on a desktop, two: a sticky 280px column on the left (practices, the
+     families, the other sports), and on the right the search, Favoris and
+     the results table.
 
    The screen lives inside the shell's centred column, which already pays the
-   side margin, so nothing bleeds out of it except the shortcut rail below
-   1024px, whose bleed equals that margin exactly. The page must never scroll
+   side margin, so nothing bleeds out of it. The page must never scroll
    sideways. */
 
 .zn-lib {
@@ -216,13 +215,46 @@
   block-size: 0;
 }
 
+/* Sur téléphone, Favoris finit la rangée des pratiques, collé à droite :
+   c'est un point de départ comme elles, pas un critère de séance. */
+.zn-lib__practice-row {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-8);
+}
+
 .zn-lib__practice-rail {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-2);
   min-inline-size: 0;
-  margin-block-start: var(--sp-8);
+}
+
+.zn-lib__fav {
+  flex: none;
+  white-space: nowrap;
+}
+
+.zn-lib__fav--row {
+  margin-inline-start: auto;
+  padding-inline: 12px;
+}
+
+/* Bureau seulement : sur téléphone, Favoris est dans la rangée. */
+.zn-lib__tools {
+  display: none;
+}
+
+/* Quand la rangée ne tient plus sur une ligne, Favoris garde son coeur, et
+   son nom reste dans aria-label. Le seuil est la rangée la plus longue des
+   langues livrées, mesurée. */
+@container (max-width: 333px) {
+  .zn-lib__fav--row .zn-lib__favtext {
+    display: none;
+  }
 }
 
 .zn-lib__practice {
@@ -314,7 +346,7 @@
   block-size: 20px;
   padding-inline: var(--sp-3);
   border-radius: var(--r-pill);
-  background: var(--accent);
+  background: var(--accent-solid);
   color: var(--accent-fg);
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
@@ -471,6 +503,7 @@
 }
 
 .zn-chip[aria-checked="true"] {
+  --picto-paper: var(--ink-1);
   background: var(--ink-1);
   color: var(--ink-on-dark);
 }
@@ -517,49 +550,11 @@
   display: none;
 }
 
-/* ── les raccourcis ───────────────────────────────────────────────────── */
-
-/* Quatre puces qui miroitent le panneau : cocher ici coche là-bas, et le
-   compteur du bouton Filtres suit. Sur téléphone elles défilent sur une
-   ligne, du bord au bord de l'écran. */
-.zn-lib__shortcuts {
-  margin-block-start: var(--sp-5);
-}
-
-.zn-lib__shortcut-rail {
-  display: flex;
-  gap: var(--sp-3);
-}
-
-.zn-lib__shortcut {
-  flex: none;
-  white-space: nowrap;
-}
-
-/* Le coeur garde son vermillon, cochée ou non : c'est le même signe que
-   celui des rangées. */
+/* Le coeur de Favoris : à l'encre au repos, vermillon une fois coché (règle
+   du vermillon rare, picto.css). */
 .zn-lib__heart {
   color: var(--accent);
   flex: none;
-}
-
-@media (max-width: 1023px) {
-  .zn-lib__shortcut-rail {
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--pad-screen-x));
-    padding-inline: var(--pad-screen-x);
-    /* Le même jeu que le rail des pratiques : l'anneau de focus tient dans
-       la zone de défilement au lieu d'être coupé par elle. */
-    padding-block: var(--sp-3);
-    margin-block: calc(-1 * var(--sp-3));
-  }
-
-  .zn-lib__shortcut-rail::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 /* ── l'index des familles, sur téléphone au repos ─────────────────────── */
@@ -678,7 +673,6 @@
 
 .zn-lib__resulthead {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-6);
   padding-block-end: var(--sp-5);
@@ -706,8 +700,29 @@
 }
 
 /* Un seul bouton qui fait défiler durée, intensité, niveau. */
+/* Le sens, à côté du tri : la flèche monte en croissant, descend en
+   décroissant. */
+.zn-lib__sortdir {
+  flex: none;
+  align-self: center;
+  margin-inline-start: calc(-1 * var(--sp-5));
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+.zn-lib__sortdir[data-dir="desc"] > svg {
+  transform: rotate(180deg);
+}
+
 .zn-lib__sort {
   flex: none;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
@@ -759,7 +774,9 @@
 
 @media (pointer: coarse) {
   .zn-lib__back,
-  .zn-lib__sort {
+  .zn-lib__sort,
+  .zn-lib__sortdir {
+    min-inline-size: var(--hit-min);
     min-block-size: var(--hit-min);
   }
 }
@@ -860,8 +877,12 @@
      Seule la liste des séances défile. C'est ce qui a fait sortir les
      raccourcis et Filtres de la colonne (ils sont avec la recherche) et
      passer les autres sports en une rangée de puces. */
-  .zn-lib__side .zn-lib__practice-rail {
+  .zn-lib__side .zn-lib__practice-row {
     margin-block-start: 0;
+  }
+
+  .zn-lib__fav--row {
+    display: none;
   }
 
   .zn-lib__side {
@@ -875,7 +896,7 @@
     margin: calc(-1 * var(--sp-3));
   }
 
-  /* Les raccourcis, sous la recherche. */
+  /* Favoris, sous la recherche. */
   .zn-lib__tools {
     grid-area: tools;
     display: flex;
@@ -902,14 +923,6 @@
 
   .zn-lib__families .zn-lib__sidelabel:not(:first-child) {
     margin-block-start: var(--sp-10);
-  }
-
-  .zn-lib__shortcuts {
-    margin-block-start: 0;
-  }
-
-  .zn-lib__shortcut-rail {
-    flex-wrap: wrap;
   }
 
   .zn-lib__index {
@@ -1045,6 +1058,12 @@
   visibility: visible;
 }
 
+/* Croissant pointe vers le haut, comme la flèche du téléphone ; décroissant
+   vers le bas. */
+.zn-wtable__sort[data-dir="asc"] .zn-wtable__sortmark {
+  transform: rotate(180deg);
+}
+
 .zn-wtable__sort[data-active] {
   font-weight: var(--fw-bold);
 }
@@ -1130,7 +1149,8 @@
   }
 
   .zn-lib__rows,
-  .zn-lib__sort {
+  .zn-lib__sort,
+  .zn-lib__sortdir {
     display: none;
   }
 }
@@ -1178,4 +1198,14 @@
   .zn-lib__side {
     position: static;
   }
+}
+
+.zn-lib__resulttitle > .zn-cat-icon {
+  margin-inline-end: var(--sp-4);
+}
+
+.zn-wtable__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
 }

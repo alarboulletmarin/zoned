@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n-utils";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle } from "@/components/icons";
@@ -22,12 +23,14 @@ export function WeekSummaryBar({
   stats,
   slots,
   targetVolumeH,
+  recovery = false,
   className,
 }: {
   stats: WeekStats;
   slots: WeekSlot[];
   /** Volume budget in hours, omit to show the raw volume without a budget. */
   targetVolumeH?: number;
+  recovery?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation("library");
@@ -42,8 +45,8 @@ export function WeekSummaryBar({
             label={t("weekly.summary.volume")}
             value={
               targetVolumeH != null
-                ? `${stats.totalHours.toFixed(1)} / ${targetVolumeH} h`
-                : `${stats.totalHours.toFixed(1)} h`
+                ? `${formatDecimal(stats.totalHours.toFixed(1))} / ${formatDecimal(targetVolumeH)} h`
+                : `${formatDecimal(stats.totalHours.toFixed(1))} h`
             }
             alert={overBudget}
             // Volume vs budget is an achieved-vs-target reading, like the
@@ -61,12 +64,12 @@ export function WeekSummaryBar({
         {overBudget && (
           <p className="zn-wk-summary__warn">
             <AlertTriangle />
-            {t("weekly.summary.overBudget", { target: targetVolumeH })}
+            {t("weekly.summary.overBudget", { target: formatDecimal(targetVolumeH!) })}
           </p>
         )}
 
         {stats.polarised.zonedMinutes > 0 && (
-          <PolarizationGauge polarised={stats.polarised} />
+          <PolarizationGauge polarised={stats.polarised} recovery={recovery} />
         )}
       </div>
 

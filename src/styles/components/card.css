@@ -13,6 +13,8 @@
   padding-block: var(--pad-card);
 
   background: var(--surface-card);
+  --doodle-paper: var(--surface-card);
+  --picto-paper: var(--surface-card);
   color: var(--text-body);
   border: var(--border-rule);
   border-radius: var(--r-3xl);

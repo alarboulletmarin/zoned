@@ -1,3 +1,4 @@
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
 import { useRef, useState, type ReactNode } from "react";
 import { Mountain } from "@/components/icons";
@@ -340,10 +341,12 @@ export function WorkoutFilters({
           {strengthCategories.map((cat) => (
             <Chip
               key={cat}
-              label={tStrength(`categories.${cat}`)}
               selected={filters.strengthCategory.includes(cat as StrengthCategory)}
               onClick={() => toggleFilter("strengthCategory", cat as StrengthCategory)}
-            />
+            >
+              <CategoryIcon category={cat as StrengthCategory} size="sm" />
+              {tStrength(`categories.${cat}`)}
+            </Chip>
           ))}
         </FilterRow>
       )}

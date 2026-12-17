@@ -62,7 +62,7 @@ export function FitTransferGuide({ open, onOpenChange, workout }: FitTransferGui
       lines.push(`${section.label} :`);
       for (const block of section.blocks) {
         const desc = pickLang(block, "description");
-        const rep = block.repetitions ? `${block.repetitions}x ` : "";
+        const rep = block.repetitions ? `${block.repetitions} × ` : "";
         lines.push(`  ${rep}${desc} (${block.durationMin}min, ${block.zone})`);
       }
       lines.push("");

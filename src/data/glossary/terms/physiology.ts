@@ -34,36 +34,8 @@ export const physiologyTerms: GlossaryTerm[] = [
     ],
   },
   {
-    id: "lactate-threshold",
-    term: "Seuil Lactique",
-    termEn: "Lactate Threshold",
-    category: "physiology",
-    shortDefinition:
-      "Intensité où le lactate commence à s'accumuler plus vite qu'il n'est éliminé.",
-    shortDefinitionEn:
-      "Intensity where lactate starts accumulating faster than it is cleared.",
-    fullDefinition:
-      "Le seuil lactique représente l'intensité d'exercice au-delà de laquelle le lactate sanguin s'accumule de manière exponentielle. À cette intensité (environ 4 mmol/L), la production de lactate par les muscles dépasse la capacité d'élimination. C'est un meilleur prédicteur de performance en endurance que la VO2max car il indique la fraction de la capacité aérobie soutenable longtemps.",
-    fullDefinitionEn:
-      "Lactate threshold represents the exercise intensity beyond which blood lactate accumulates exponentially. At this intensity (approximately 4 mmol/L), lactate production by muscles exceeds clearance capacity. It is a better predictor of endurance performance than VO2max as it indicates the fraction of aerobic capacity sustainable for long periods.",
-    example:
-      "Un athlète peut avoir un seuil lactique à 85% de sa VO2max, lui permettant de maintenir cette intensité 45-60 min. Améliorer ce pourcentage est clé pour la performance.",
-    exampleEn:
-      "An athlete may have a lactate threshold at 85% of their VO2max, allowing them to maintain this intensity for 45-60 min. Improving this percentage is key to performance.",
-    relatedTerms: ["threshold", "zone-4", "seuil-lactique"],
-    zone: 4,
-    keywords: ["lactate", "seuil", "accumulation", "endurance"],
-    externalLinks: [
-      {
-        label: "Lactate Threshold Concepts: How Valid Are They?",
-        url: "https://pubmed.ncbi.nlm.nih.gov/19453206/",
-        author: "Faude et al.",
-      },
-    ],
-  },
-  {
     id: "aerobic-capacity",
-    term: "Capacité Aérobie",
+    term: "Capacité aérobie",
     termEn: "Aerobic Capacity",
     category: "physiology",
     shortDefinition:
@@ -84,7 +56,7 @@ export const physiologyTerms: GlossaryTerm[] = [
   },
   {
     id: "running-economy",
-    term: "Économie de Course",
+    term: "Économie de course",
     termEn: "Running Economy",
     category: "physiology",
     shortDefinition:
@@ -131,7 +103,7 @@ export const physiologyTerms: GlossaryTerm[] = [
   },
   {
     id: "power-to-weight",
-    term: "Rapport Puissance/Poids",
+    term: "Rapport puissance/poids",
     termEn: "Power-to-Weight Ratio",
     category: "physiology",
     shortDefinition:
@@ -192,7 +164,7 @@ export const physiologyTerms: GlossaryTerm[] = [
   },
   {
     id: "fibre-musculaire",
-    term: "Types de Fibres Musculaires",
+    term: "Types de fibres musculaires",
     termEn: "Muscle Fiber Types",
     category: "physiology",
     shortDefinition:

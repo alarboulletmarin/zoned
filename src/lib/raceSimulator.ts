@@ -1,4 +1,4 @@
-import { copyLanguages, pickLocaleValue } from "@/lib/i18n-utils";
+import { formatDecimal, copyLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 import { calculateFueling } from "@/data/guides/nutrition/calculator";
 import type { FuelingResult } from "@/data/guides/nutrition/calculator";
 import { warmupRoutines } from "@/data/guides/warmup";
@@ -113,7 +113,7 @@ function getDistanceLabelIt(km: number): string {
 
 /** The distance's name, as the page title and the PDF print it. */
 export function distanceName(km: number, lang: string): string {
-  return pickLocaleValue({ fr: getDistanceLabel(km), en: getDistanceLabelEn(km), it: getDistanceLabelIt(km) }, lang);
+  return pickLocaleValue({ fr: getDistanceLabel(km), en: getDistanceLabelEn(km), it: getDistanceLabelIt(km) }, lang).replace(`${km} km`, `${formatDecimal(km, lang)} km`);
 }
 
 // ---------------------------------------------------------------------------

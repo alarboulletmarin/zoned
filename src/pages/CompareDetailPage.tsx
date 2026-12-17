@@ -14,12 +14,12 @@ import {
   type ComparisonValue,
 } from "@/data/competitors";
 import {
-  CheckIcon,
+  Check,
   X,
   Shield,
   EyeOff,
   GithubIcon,
-  Sparkles,
+  Gift,
   ArrowLeft,
   ArrowRight,
 } from "@/components/icons";
@@ -57,7 +57,7 @@ function ComparisonBadge({
     case "yes":
       return (
         <span className="zn-ref__val" data-value="yes">
-          <CheckIcon />
+          <Check />
           {t("compare.values.yes")}
         </span>
       );
@@ -114,7 +114,7 @@ function cachedWorkoutCount(): number {
 
 /** The four reasons, each an outlined block with an ink glyph. */
 const advantageCards: ReadonlyArray<{ key: string; icon: ReactNode }> = [
-  { key: "free", icon: <Sparkles /> },
+  { key: "free", icon: <Gift /> },
   { key: "noAccount", icon: <Shield /> },
   { key: "noData", icon: <EyeOff /> },
   { key: "openSource", icon: <GithubIcon /> },
@@ -194,7 +194,7 @@ export function CompareDetailPage() {
       <div className="zn-ref">
         {/* 1, the way out, then what this page compares */}
         <section className="zn-ref__head zn-stack" style={HEAD_GAP}>
-          <Link to="/compare" className="zn-ref__back">
+          <Link to="/compare" className="zn-back">
             <ArrowLeft />
             {t("compare.backToCompare")}
           </Link>

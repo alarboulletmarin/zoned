@@ -94,7 +94,7 @@ function useRowAnswers(n: MyNumbers): Record<CalculateurEntry["id"], string> {
       : t("hub.rows.splits"),
     "race-simulator":
       races.length > 0
-        ? races.map((r) => `${raceLabel(r, getLanguage())} · ${t("hub.daysLeft", { count: r.daysLeft })}`).join(" · ")
+        ? races.map((r) => `${raceLabel(r, getLanguage())}, ${t("hub.daysLeft", { count: r.daysLeft })}`).join("; ")
         : t("hub.rows.raceSim"),
   };
 }
@@ -134,11 +134,14 @@ export function CalculateursPage() {
   const { numbers } = useMyNumbers();
   const answers = useRowAnswers(numbers);
   const race = numbers.races[0];
-  const setIt = (
-    <>
-      {t("hub.setIt")} <ArrowRight size={14} />
-    </>
+  // The label agrees with the metric it asks for: la VMA, le seuil.
+  const setItLabel = (key: "hub.setIt" | "hub.setItM") => (
+    <span className="zn-calc-tile__set">
+      {t(key)}
+      <ArrowRight size={14} />
+    </span>
   );
+  const setIt = setItLabel("hub.setIt");
   const raceDate = race
     ? new Date(`${race.date}T12:00:00`).toLocaleDateString(getDateLocale(), {
         weekday: "short",
@@ -228,7 +231,7 @@ export function CalculateursPage() {
               value={
                 numbers.threshold ? `${formatPace(numbers.threshold.fast)}-${formatPace(numbers.threshold.slow)}` : "-"
               }
-              foot={numbers.threshold ? t("hub.tiles.thresholdFoot") : setIt}
+              foot={numbers.threshold ? t("hub.tiles.thresholdFoot") : setItLabel("hub.setItM")}
             />
             {race ? (
               <Tile
@@ -248,7 +251,9 @@ export function CalculateursPage() {
                 }
                 foot={
                   <span className="zn-mono">
-                    {raceDate.toLocaleUpperCase(getDateLocale())} · {t("hub.daysLeft", { count: race.daysLeft })}
+                    {raceDate.toLocaleUpperCase(getDateLocale())}
+                    <br />
+                    {t("hub.daysLeft", { count: race.daysLeft }).toLocaleUpperCase(getDateLocale())}
                   </span>
                 }
               />
@@ -286,7 +291,7 @@ export function CalculateursPage() {
         </div>
 
         <p className="zn-calc-hub__other">
-          {t("hub.other")} <Link to="/calculators/ftp">{t("hub.ftp")}</Link> ·{" "}
+          {t("hub.other")} <Link to="/calculators/ftp">{t("hub.ftp")}</Link>, {" "}
           <Link to="/calculators/css">{t("hub.css")}</Link>
         </p>
       </div>

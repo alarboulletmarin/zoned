@@ -54,8 +54,8 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
         </div>
         <FallbackRow mark={title.mark} below>
           <h1 className="zn-title" data-level="1">
-            {acronym && <span className="zn-accent">{acronym}</span>}
-            {acronym && ", "}
+            {acronym && acronym !== displayTerm && <span className="zn-accent">{acronym}</span>}
+            {acronym && acronym !== displayTerm && ", "}
             {title.lang ? <span lang={title.lang}>{displayTerm}</span> : displayTerm}
           </h1>
         </FallbackRow>

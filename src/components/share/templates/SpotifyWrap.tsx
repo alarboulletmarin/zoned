@@ -102,8 +102,8 @@ export function SpotifyWrap({ workout }: ShareTemplateProps) {
           }}
         >
           <BigStat number={formatDurationMinutes(hero.durationMin)} label={word("totalDuration")} rotate={-1} />
-          <BigStat number={`Z${hero.dominantZone}`} label={`${word("zoneLower")} · ${zoneLabel}`} rotate={1.2} accent={zoneTop} />
-          <BigStat number={`${hero.rpe}/10`} label={`RPE · ${t(`library:difficulty.${workout.difficulty}`)}`} rotate={-1.5} />
+          <BigStat number={`Z${hero.dominantZone}`} label={`${word("zoneLower")}, ${zoneLabel}`} rotate={1.2} accent={zoneTop} />
+          <BigStat number={`${hero.rpe}/10`} label={`RPE, ${t(`library:difficulty.${workout.difficulty}`)}`} rotate={-1.5} />
         </div>
 
         {/* Footer flair */}

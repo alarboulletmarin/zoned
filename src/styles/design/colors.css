@@ -19,6 +19,11 @@
   --accent-press: #A32B12;
   --accent-soft: #FBE3DA;
   --accent-fg: #FFFFFF;
+  /* Under white text, and for accent text: --accent itself stays for decoration
+     (the Point, rules, marks). 4.9:1 on white, 4.5:1 on the page paper. */
+  --accent-solid: #CC3D25;
+  --accent-solid-press: #A32B12;
+  --accent-text: #BE3922;
 
   /* the single added hue: success. Never used for anything else.
      Chosen darker than the accent so the two stay separable in greyscale. */
@@ -35,16 +40,20 @@
   --surface-page: var(--paper-page);
   --surface-card: var(--paper-raised);
   --surface-band: var(--paper-sunken);
+  /* What shows through a figure: shoes, headband and the gap left by the
+     offset fill are painted in the surface under the drawing. Cards reset it. */
+  --doodle-paper: var(--surface-page);
+  --picto-paper: var(--surface-page);
   --surface-inverse: var(--ink-1);
   --text-body: var(--ink-1);
   --text-muted: var(--ink-2);
   --text-faint: var(--ink-3);
   --text-inverse: var(--ink-on-dark);
-  --text-link: var(--accent);
+  --text-link: var(--accent-text);
   --border-default: var(--line-strong);
   --focus-ring: var(--accent);
 
-  --state-danger: var(--accent);
+  --state-danger: var(--accent-text);
   --state-danger-soft: var(--accent-soft);
   --state-warning-soft: var(--accent-soft);
   --state-success: var(--ok);
@@ -104,6 +113,11 @@
   --accent-press: #F2694F;
   --accent-soft: #3A1A12;
   --accent-fg: #FFFFFF;
+  /* Fill under white text stays the light value (4.9:1); accent text lightens,
+     4.2:1 would be all #E8452A reaches on a raised card. */
+  --accent-solid: #CC3D25;
+  --accent-solid-press: #A32B12;
+  --accent-text: #F2694F;
 
   /* Success lightens so it stays legible on ink, and stays darker in hue than
      the accent so the two remain separable in greyscale. */

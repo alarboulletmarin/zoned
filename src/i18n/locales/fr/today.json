@@ -165,7 +165,7 @@
     "mergeLabel": "{{week}} ajoutée à la semaine {{n}}",
     "follow": "Suivre",
     "weekOf": "semaine du {{date}}",
-    "week": "semaine",
+    "week": "semaines",
     "sessions_one": "{{count}} séance",
     "sessions_other": "{{count}} séances",
     "planStarts_one": "Une semaine, à partir du {{date}}",
@@ -238,7 +238,7 @@
     },
     "endurance": {
       "label": "Endurance",
-      "short": "Endur.",
+      "short": "Endurance",
       "code": "Z1-Z2",
       "spoken": "Z1 à Z2"
     },
@@ -249,26 +249,26 @@
       "spoken": "Z3 et plus"
     },
     "strength": {
-      "label": "Renfo",
-      "short": "Renfo",
+      "label": "Renforcement",
+      "short": "Renforcement",
       "code": "séances",
       "planned_one": "{{count}} prévue",
       "planned_other": "{{count}} prévues",
-      "average_one": "moy. {{count}} séance",
-      "average_other": "moy. {{count}} séances",
+      "average_one": "moyenne de {{count}} séance",
+      "average_other": "moyenne de {{count}} séances",
       "none": "aucune prévue"
     },
     "of": "sur {{value}}",
-    "avg": "moy. {{value}}",
+    "avg": "moyenne {{value}}",
     "over": "+{{value}}",
     "aria": {
       "zone": "{{label}} {{code}} : {{done}} sur {{target}}",
       "zoneAvg": "{{label}} {{code}} : {{done}}, moyenne {{target}}",
       "over": ", {{value}} au-delà du prévu",
-      "strength_one": "Renfo : {{done}} séance faite sur {{count}} prévue",
-      "strength_other": "Renfo : {{done}} séances faites sur {{count}} prévues",
-      "strengthAvg_one": "Renfo : {{done}} séance, moyenne {{count}}",
-      "strengthAvg_other": "Renfo : {{done}} séances, moyenne {{count}}"
+      "strength_one": "Renforcement : {{done}} séance faite sur {{count}} prévue",
+      "strength_other": "Renforcement : {{done}} séances faites sur {{count}} prévues",
+      "strengthAvg_one": "Renforcement : {{done}} séance, moyenne {{count}}",
+      "strengthAvg_other": "Renforcement : {{done}} séances, moyenne {{count}}"
     },
     "total": "Total semaine",
     "load": "Charge (TSS)",

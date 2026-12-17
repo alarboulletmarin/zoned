@@ -4,7 +4,7 @@ import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 // Detail page for a single glossary term
 
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Book, Search, ArrowLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,10 @@ export function GlossaryTermPage() {
 
   const { term, isLoading } = useGlossaryTerm(id);
 
+  if (id === "lactate-threshold") {
+    return <Navigate to={localeTo("/glossary/seuil-lactique", lang)} replace />;
+  }
+
   // Loading state
   if (isLoading) {
     return (
@@ -41,7 +45,7 @@ export function GlossaryTermPage() {
 
   if (!term) {
     return (
-      <div className="zn-ref__head zn-ref__column">
+      <div className="zn-ref__head">
         <EmptyState
           variant="no-results"
           icon={Search}
@@ -102,14 +106,14 @@ export function GlossaryTermPage() {
           {canGoBack && (
             <button
               type="button"
-              className="zn-ref__back"
+              className="zn-back"
               onClick={() => navigate(-1)}
             >
               <ArrowLeft />
               {t("back")}
             </button>
           )}
-          <Link to={localeTo("/glossary", lang)} className="zn-ref__back">
+          <Link to={localeTo("/glossary", lang)} className="zn-back">
             <Book />
             {t("backToGlossary")}
           </Link>

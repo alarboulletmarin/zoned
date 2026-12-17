@@ -10,7 +10,7 @@
  * steps, and the runners are the first to give way.
  */
 
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import { AccentPatch } from "../_paper";
 import { Sheet, Head, Title, FactsLine, Foot, RhythmColumns, SessionRows, SplitBar, weekLines, weekDensity, INK_PALE } from "./_week";
 import type { WeekShareProps } from "./_week";
@@ -67,7 +67,7 @@ export function WeekStory(p: WeekShareProps) {
           color: INK_PALE,
         }}
       >
-        <RunnersDuo style={{ height: "100%", maxHeight: 220, width: "auto", display: "block" }} />
+        <Duo style={{ height: "100%", maxHeight: 220, width: "auto", display: "block" }} />
       </div>
       <Foot size={21} style={{ paddingTop: 24 }} />
     </Sheet>

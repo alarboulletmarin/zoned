@@ -5,14 +5,17 @@
    either (docs/doodles.md, Plus aucune ligne): its vermillon sole says the
    contact on its own.
 
-   Everything is left-aligned. Nothing in the centre, nothing under the MENU
-   pill. */
+   Centred, at every width: the figure, then the title, the cause and the
+   action under it. It was left-aligned, the words beside the figure on a wide
+   screen, and read as a block forgotten in the corner of an empty page. The
+   lines are balanced, so a sentence breaks into even lines instead of leaving
+   two words alone on the last one. */
 
 .zn-empty {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: start;
+  align-items: center;
+  text-align: center;
 }
 
 /* The scene: the figure, aligned on its sole. */
@@ -21,10 +24,8 @@
   align-items: flex-end;
 }
 
-/* The size is the drawing's own, now a portrait frame cut at the sole: 144px
-   tall on a phone, 208 on a wide screen. The brief said 128 to 150 then 200
-   to 260 "wide" in the old landscape frame, which carried the ground; the
-   height is what is left of that.
+/* The size is the drawing's own, a portrait frame cut at the sole: 144px tall
+   on a phone, 208 on a wide screen.
 
    `inline-size: auto` on an SVG imported with ?react is the trap the project
    has already paid for once, but only when the height is free as well. Here
@@ -59,7 +60,7 @@
 .zn-empty__body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--sp-4);
   min-inline-size: 0;
   padding-block-start: var(--sp-10);
@@ -70,14 +71,20 @@
   font: var(--fw-semibold) var(--fs-h3) / var(--lh-h3) var(--font-display);
   letter-spacing: var(--ls-h3);
   color: var(--text-body);
-  max-inline-size: 28ch;
+  max-inline-size: 32ch;
+  text-wrap: balance;
+}
+
+.zn-empty__description,
+.zn-empty__hint {
+  margin: 0;
+  max-inline-size: 56ch;
+  text-wrap: balance;
 }
 
 .zn-empty__description {
-  margin: 0;
   font: var(--type-body-sm);
   color: var(--text-muted);
-  max-inline-size: 44ch;
 }
 
 .zn-empty__action {
@@ -85,46 +92,14 @@
 }
 
 .zn-empty__hint {
-  margin: 0;
   margin-block-start: var(--sp-6);
   font: var(--type-caption);
   color: var(--text-faint);
-  max-inline-size: 44ch;
 }
 
-/* ── wide screen ──────────────────────────────────────────────────────────
-   The figure on the left, the words to its right, the button's base level with
-   the sole. 768 is the tablet breakpoint the rest of the app switches at. */
 @media (min-width: 768px) {
-  .zn-empty {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-end;
-  }
-
-  .zn-empty__scene {
-    align-self: auto;
-    flex: none;
-  }
-
   .zn-empty__art {
     block-size: 208px;
-  }
-
-  .zn-empty__body {
-    flex: 1 1 0;
-    padding-block-start: 0;
-    padding-inline-start: var(--sp-12);
-  }
-
-  /* Sa propre ligne, sous la rangée. `flex-basis: 100%` ne suffisait pas : le
-     plafond de 44ch de la règle de base le ramenait à 44ch, assez étroit pour
-     tenir sur la rangée du bouton, et le texte flottait à droite. La mesure passe en marge intérieure, relative à la largeur du
-     conteneur, et non en plafond. */
-  .zn-empty__hint {
-    flex-basis: 100%;
-    max-inline-size: none;
-    padding-inline-end: max(0px, calc(100% - 44ch));
   }
 }
 

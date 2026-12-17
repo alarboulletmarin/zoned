@@ -11,9 +11,9 @@ export interface IconProps {
   /**
    * Switch to the solid variant of the glyph.
    *
-   * Material Symbols ships a `-fill` counterpart for every icon we use, so
-   * this is honoured across the whole set. The brand logos in `brand.tsx`
-   * have a single form and ignore it.
+   * Only drawings with a `.filled.svg` variant accept it (the favourite heart);
+   * the others type it out, so tsc flags a call site asking for one. The brand
+   * logos in `brand.tsx` have a single form and ignore it.
    */
   filled?: boolean;
 }

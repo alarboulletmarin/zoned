@@ -97,9 +97,9 @@
         }
       ],
       "coachingTips": [
-        "Emportez de l'eau et gel si > 90 min",
+        "Emporte de l'eau et gel si > 90 min",
         "L'accélération finale doit être progressive",
-        "Privilégiez un parcours connu"
+        "Privilégie un parcours connu"
       ],
       "coachingTipsEn": [
         "Bring water and gels if > 90 min",
@@ -252,8 +252,8 @@
       ],
       "coachingTips": [
         "Le bloc à allure spécifique doit rester contrôlé",
-        "Pratiquez votre stratégie de ravitaillement",
-        "Terminez fatigué mais pas détruit"
+        "Pratique ta stratégie de ravitaillement",
+        "Termine fatigué mais pas détruit"
       ],
       "coachingTipsEn": [
         "The race-pace block should stay controlled",
@@ -372,8 +372,8 @@
       ],
       "coachingTips": [
         "Pas de contrainte d'allure, juste la durée",
-        "Marchez si nécessaire pour tenir",
-        "Hydratez-vous régulièrement"
+        "Marche si nécessaire pour tenir",
+        "Hydrate-toi régulièrement"
       ],
       "coachingTipsEn": [
         "No pace constraint, just duration",
@@ -649,9 +649,9 @@
         }
       ],
       "coachingTips": [
-        "Gérez l'effort, pas l'allure",
-        "Marchez les montées raides",
-        "Prévoyez plus de temps que d'habitude"
+        "Gère l'effort, pas l'allure",
+        "Marche les montées raides",
+        "Prévois plus de temps que d'habitude"
       ],
       "coachingTipsEn": [
         "Manage effort, not pace",
@@ -775,9 +775,9 @@
         }
       ],
       "coachingTips": [
-        "Marchez dans les montées techniques",
-        "Emportez eau et ravitaillement",
-        "Prévoyez une marge pour les imprévus"
+        "Marche dans les montées techniques",
+        "Emporte eau et ravitaillement",
+        "Prévois une marge pour les imprévus"
       ],
       "coachingTipsEn": [
         "Walk technical climbs",
@@ -1027,8 +1027,8 @@
       ],
       "coachingTips": [
         "L'objectif est la durée, pas la vitesse",
-        "Marchez quand vous en avez besoin",
-        "Augmentez de 5-10min chaque semaine"
+        "Marche quand tu en as besoin",
+        "Augmente de 5-10min chaque semaine"
       ],
       "coachingTipsEn": [
         "The goal is duration, not speed",
@@ -1144,8 +1144,8 @@
       ],
       "coachingTips": [
         "Maximum 90 min à jeun",
-        "Emportez un gel de secours",
-        "Hydratez-vous avant de partir"
+        "Emporte un gel de secours",
+        "Hydrate-toi avant de partir"
       ],
       "coachingTipsEn": [
         "Maximum 90 min fasted",
@@ -1263,8 +1263,8 @@
         }
       ],
       "coachingTips": [
-        "Testez votre équipement de course",
-        "Pratiquez le ravitaillement en courant",
+        "Teste ton équipement de course",
+        "Pratique le ravitaillement en courant",
         "Dernière répétition générale avant la course"
       ],
       "coachingTipsEn": [
@@ -1501,7 +1501,7 @@
       "coachingTips": [
         "2 semaines avant la course environ",
         "Plus courte que les sorties précédentes",
-        "Terminez confiant et frais"
+        "Termine confiant et frais"
       ],
       "coachingTipsEn": [
         "About 2 weeks before the race",
@@ -1618,9 +1618,9 @@
       ],
       "coachingTips": [
         "L'objectif est la durée, pas la vitesse",
-        "Marchez si vous en avez besoin, c'est normal",
-        "Augmentez de 5 à 10 minutes par semaine",
-        "Emportez de l'eau si > 45 minutes"
+        "Marche si tu en as besoin, c'est normal",
+        "Augmente de 5 à 10 minutes par semaine",
+        "Emporte de l'eau si > 45 minutes"
       ],
       "coachingTipsEn": [
         "The goal is duration, not speed",
@@ -1663,7 +1663,7 @@
       "id": "LR-014",
       "name": "Sortie longue courte",
       "nameEn": "Short Long Run",
-      "description": "Version réduite de la sortie longue pour les semaines de taper ou de récupération. 40 à 50 minutes en Z2.",
+      "description": "Version réduite de la sortie longue pour les semaines de affûtage ou de récupération. 40 à 50 minutes en Z2.",
       "descriptionEn": "Reduced version of the long run for taper or recovery weeks. 40 to 50 minutes in Z2.",
       "category": "long_run",
       "sessionType": "long_run",
@@ -1741,8 +1741,8 @@
       "coachingTips": [
         "Sortie longue allégée pour garder le rythme",
         "Parfait pour les semaines de charge réduite",
-        "Ne compensez pas en courant plus vite",
-        "Terminez en vous sentant frais"
+        "Ne compense pas en courant plus vite",
+        "Termine en te sentant frais"
       ],
       "coachingTipsEn": [
         "Lighter long run to maintain rhythm",
@@ -1822,7 +1822,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "90-120min à allure Z2 constante (guidé par la pace ou la puissance, PAS par la FC). Relevez la FC à 30min, 60min, 90min et 120min. Score de durabilité = % de dérive cardiaque. Objectif : dérive < 10%. Arrêter si > 15%",
+          "description": "90-120min à allure Z2 constante (guidé par la pace ou la puissance, PAS par la FC). Relève la FC à 30min, 60min, 90min et 120min. Score de durabilité = % de dérive cardiaque. Objectif : dérive < 10%. Arrêter si > 15%",
           "descriptionEn": "90-120min at constant Z2 pace (guided by pace or power, NOT by HR). Record HR at 30min, 60min, 90min and 120min. Durability score = % cardiac drift. Target: drift < 10%. Stop if > 15%",
           "durationMin": 105,
           "zone": "Z2",
@@ -1832,7 +1832,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "90-120min à allure Z2 constante (guidé par la pace ou la puissance, PAS par la FC). Relevez la FC à 30min, 60min, 90min et 120min. Score de durabilité = % de dérive cardiaque. Objectif : dérive < 10%. Arrêter si > 15%",
+          "description": "90-120min à allure Z2 constante (guidé par la pace ou la puissance, PAS par la FC). Relève la FC à 30min, 60min, 90min et 120min. Score de durabilité = % de dérive cardiaque. Objectif : dérive < 10%. Arrêter si > 15%",
           "descriptionEn": "90-120min at constant Z2 pace (guided by pace or power, NOT by HR). Record HR at 30min, 60min, 90min and 120min. Durability score = % cardiac drift. Target: drift < 10%. Stop if > 15%",
           "durationSec": 6300,
           "zone": "Z2",
@@ -1861,10 +1861,10 @@
         }
       ],
       "coachingTips": [
-        "Courez à allure ou puissance CONSTANTE, ne vous ajustez PAS à la fréquence cardiaque",
+        "Cours à allure ou puissance CONSTANTE, ne t'ajuste PAS à la fréquence cardiaque",
         "La dérive cardiaque est normale : +5-10% sur 2 heures est un bon score de durabilité",
-        "Notez les conditions (chaleur, vent, terrain) qui influencent la dérive",
-        "Répétez ce test toutes les 4-6 semaines pour mesurer la progression de votre durabilité"
+        "Note les conditions (chaleur, vent, terrain) qui influencent la dérive",
+        "Répète ce test toutes les 4-6 semaines pour mesurer la progression de ta durabilité"
       ],
       "coachingTipsEn": [
         "Run at CONSTANT pace or power, do NOT adjust to heart rate",
@@ -1993,9 +1993,9 @@
       ],
       "coachingTips": [
         "L'objectif est le temps sur les pieds, PAS la distance ni l'allure",
-        "La marche active (power hike) est une compétence de course en ultra, entraînez-la sérieusement",
-        "Testez votre stratégie nutritionnelle de course : trouvez ce que votre estomac tolère sur la durée",
-        "Restez strictement en Z1, toute dérive en Z2 sur cette durée entraîne une fatigue disproportionnée"
+        "La marche active (power hike) est une compétence de course en ultra, entraîne-la sérieusement",
+        "Teste ta stratégie nutritionnelle de course : trouve ce que ton estomac tolère sur la durée",
+        "Reste strictement en Z1, toute dérive en Z2 sur cette durée entraîne une fatigue disproportionnée"
       ],
       "coachingTipsEn": [
         "The goal is time on feet, NOT distance or pace",
@@ -2118,8 +2118,8 @@
         }
       ],
       "coachingTips": [
-        "Partez plus lentement que vous ne le pensez, la fin doit rester facile",
-        "Emportez de l'eau au-delà d'une heure",
+        "Pars plus lentement que tu ne le penses, la fin doit rester facile",
+        "Emporte de l'eau au-delà d'une heure",
         "Un terrain plat ou roulant suffit"
       ],
       "coachingTipsEn": [
@@ -2256,8 +2256,8 @@
         }
       ],
       "coachingTips": [
-        "La fin soutenue doit rester contrôlée, vous pourriez continuer",
-        "Si la fatigue est là, restez en endurance jusqu'au bout"
+        "La fin soutenue doit rester contrôlée, tu pourrais continuer",
+        "Si la fatigue est là, reste en endurance jusqu'au bout"
       ],
       "coachingTipsEn": [
         "The steady finish stays controlled, you could keep going",
@@ -2427,7 +2427,7 @@
       ],
       "coachingTips": [
         "Les blocs se courent à l'aisance, pas à la limite",
-        "Gardez la même allure sur les deux blocs"
+        "Garde la même allure sur les deux blocs"
       ],
       "coachingTipsEn": [
         "Run the blocks with ease, not at the limit",
@@ -2544,8 +2544,8 @@
         }
       ],
       "coachingTips": [
-        "Ravitaillez-vous toutes les 30 à 40 minutes",
-        "Restez en endurance même si les jambes vont bien"
+        "Ravitaille-toi toutes les 30 à 40 minutes",
+        "Reste en endurance même si les jambes vont bien"
       ],
       "coachingTipsEn": [
         "Fuel every 30 to 40 minutes",

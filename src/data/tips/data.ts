@@ -5,7 +5,7 @@ export const tips: Tip[] = [
   // === TRAINING ===
   {
     id: "training-001",
-    text: "La règle 80/20 : environ 80% de votre volume d'entraînement devrait être en Z1-Z2 (facile), et seulement 20% en haute intensité.",
+    text: "La règle 80/20 : environ 80% de ton volume d'entraînement devrait être en Z1-Z2 (facile), et seulement 20% en haute intensité.",
     textEn:
       "The 80/20 rule: about 80% of your training volume should be in Z1-Z2 (easy), and only 20% at high intensity.",
     category: "training",
@@ -14,7 +14,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-002",
-    text: "Un échauffement de 10-15 minutes en Z1-Z2 prépare progressivement vos muscles et votre système cardiovasculaire à l'effort.",
+    text: "Un échauffement de 10-15 minutes en Z1-Z2 prépare progressivement tes muscles et ton système cardiovasculaire à l'effort.",
     textEn:
       "A 10-15 minute warm-up in Z1-Z2 gradually prepares your muscles and cardiovascular system for effort.",
     category: "training",
@@ -39,7 +39,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-005",
-    text: "Pour progresser au seuil (Z4), privilégiez des intervalles de 8-20 minutes plutôt que des efforts continus trop longs.",
+    text: "Pour progresser au seuil (Z4), privilégie des intervalles de 8-20 minutes plutôt que des efforts continus trop longs.",
     textEn:
       "To improve threshold (Z4), favor 8-20 minute intervals rather than overly long continuous efforts.",
     category: "training",
@@ -48,7 +48,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-006",
-    text: "Les côtes renforcent naturellement vos jambes tout en limitant l'impact articulaire par rapport à la course sur plat.",
+    text: "Les côtes renforcent naturellement tes jambes tout en limitant l'impact articulaire par rapport à la course sur plat.",
     textEn:
       "Hills naturally strengthen your legs while reducing joint impact compared to flat running.",
     category: "training",
@@ -56,7 +56,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-007",
-    text: "La sortie longue hebdomadaire ne devrait pas dépasser 25-30% de votre volume total pour éviter le surentraînement.",
+    text: "La sortie longue hebdomadaire ne devrait pas dépasser 25-30% de ton volume total pour éviter le surentraînement.",
     textEn:
       "Your weekly long run should not exceed 25-30% of your total volume to avoid overtraining.",
     category: "training",
@@ -64,14 +64,14 @@ export const tips: Tip[] = [
   },
   {
     id: "training-008",
-    text: "Augmentez votre volume d'entraînement de maximum 10% par semaine pour permettre à votre corps de s'adapter.",
+    text: "Augmente ton volume d'entraînement de maximum 10% par semaine pour permettre à ton corps de s'adapter.",
     textEn:
       "Increase your training volume by a maximum of 10% per week to allow your body to adapt.",
     category: "training",
   },
   {
     id: "training-009",
-    text: "Les gammes et éducatifs avant une séance de VMA améliorent l'efficacité de votre foulée et réduisent le risque de blessure.",
+    text: "Les gammes et éducatifs avant une séance de VMA améliorent l'efficacité de ta foulée et réduisent le risque de blessure.",
     textEn:
       "Running drills before a VO2max session improve your stride efficiency and reduce injury risk.",
     category: "training",
@@ -80,7 +80,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-010",
-    text: "Courir trop vite en Z2 est l'erreur la plus courante. Si vous ne pouvez pas tenir une conversation, ralentissez !",
+    text: "Courir trop vite en Z2 est l'erreur la plus courante. Si tu ne peux pas tenir une conversation, ralentis !",
     textEn:
       "Running too fast in Z2 is the most common mistake. If you can't hold a conversation, slow down!",
     category: "training",
@@ -91,7 +91,7 @@ export const tips: Tip[] = [
   // === PHYSIOLOGY ===
   {
     id: "physio-001",
-    text: "Votre VMA représente la vitesse à laquelle vous atteignez votre consommation maximale d'oxygène (VO2max).",
+    text: "Ta VMA représente la vitesse à laquelle tu atteins ta consommation maximale d'oxygène (VO2max).",
     textEn:
       "Your MAS (Maximal Aerobic Speed) represents the speed at which you reach your maximal oxygen consumption (VO2max).",
     category: "physiology",
@@ -109,7 +109,7 @@ export const tips: Tip[] = [
   },
   {
     id: "physio-003",
-    text: "L'entraînement en Z2 développe les mitochondries, les 'centrales énergétiques' de vos cellules musculaires.",
+    text: "L'entraînement en Z2 développe les mitochondries, les 'centrales énergétiques' de tes cellules musculaires.",
     textEn:
       "Z2 training develops mitochondria, the 'power plants' of your muscle cells.",
     category: "physiology",
@@ -133,7 +133,7 @@ export const tips: Tip[] = [
   },
   {
     id: "physio-006",
-    text: "En Z1-Z2, votre corps utilise principalement les graisses comme carburant. En Z5-Z6, ce sont les glucides.",
+    text: "En Z1-Z2, ton corps utilise principalement les graisses comme carburant. En Z5-Z6, ce sont les glucides.",
     textEn:
       "In Z1-Z2, your body primarily uses fat as fuel. In Z5-Z6, it's carbohydrates.",
     category: "physiology",
@@ -149,7 +149,7 @@ export const tips: Tip[] = [
   },
   {
     id: "physio-008",
-    text: "Votre volume d'éjection systolique (sang pompé par battement) augmente avec l'entraînement en endurance.",
+    text: "Ton volume d'éjection systolique (sang pompé par battement) augmente avec l'entraînement en endurance.",
     textEn:
       "Your stroke volume (blood pumped per beat) increases with endurance training.",
     category: "physiology",
@@ -157,7 +157,7 @@ export const tips: Tip[] = [
   },
   {
     id: "physio-009",
-    text: "L'EPO naturelle produite par vos reins stimule la production de globules rouges lors de l'entraînement en altitude.",
+    text: "L'EPO naturelle produite par tes reins stimule la production de globules rouges lors de l'entraînement en altitude.",
     textEn:
       "Natural EPO produced by your kidneys stimulates red blood cell production during altitude training.",
     category: "physiology",
@@ -174,7 +174,7 @@ export const tips: Tip[] = [
   // === NUTRITION ===
   {
     id: "nutrition-001",
-    text: "Pour une séance de plus de 90 minutes, visez 30-60g de glucides par heure pour maintenir votre performance.",
+    text: "Pour une séance de plus de 90 minutes, vise 30-60g de glucides par heure pour maintenir ta performance.",
     textEn:
       "For sessions over 90 minutes, aim for 30-60g of carbs per hour to maintain performance.",
     category: "nutrition",
@@ -217,7 +217,7 @@ export const tips: Tip[] = [
   },
   {
     id: "nutrition-007",
-    text: "Évitez les repas riches en fibres 2-3 heures avant une séance intense pour prévenir les troubles digestifs.",
+    text: "Évite les repas riches en fibres 2-3 heures avant une séance intense pour prévenir les troubles digestifs.",
     textEn:
       "Avoid high-fiber meals 2-3 hours before an intense session to prevent digestive issues.",
     category: "nutrition",
@@ -235,7 +235,7 @@ export const tips: Tip[] = [
   // === RECOVERY ===
   {
     id: "recovery-001",
-    text: "Le sommeil est la période où votre corps produit le plus d'hormone de croissance pour réparer les muscles.",
+    text: "Le sommeil est la période où ton corps produit le plus d'hormone de croissance pour réparer les muscles.",
     textEn:
       "Sleep is when your body produces the most growth hormone to repair muscles.",
     category: "recovery",
@@ -258,7 +258,7 @@ export const tips: Tip[] = [
   },
   {
     id: "recovery-004",
-    text: "Le stress mental impacte la récupération autant que le stress physique. Prenez soin de votre équilibre.",
+    text: "Le stress mental impacte la récupération autant que le stress physique. Prends soin de ton équilibre.",
     textEn:
       "Mental stress impacts recovery as much as physical stress. Take care of your balance.",
     category: "recovery",
@@ -272,7 +272,7 @@ export const tips: Tip[] = [
   },
   {
     id: "recovery-006",
-    text: "La variabilité de la fréquence cardiaque (VFC) au repos est un bon indicateur de votre état de récupération.",
+    text: "La variabilité de la fréquence cardiaque (VFC) au repos est un bon indicateur de ton état de récupération.",
     textEn:
       "Heart rate variability (HRV) at rest is a good indicator of your recovery state.",
     category: "recovery",
@@ -301,7 +301,7 @@ export const tips: Tip[] = [
   },
   {
     id: "recovery-010",
-    text: "Écoutez votre corps : une fatigue persistante ou une baisse de performance sont des signaux d'alarme.",
+    text: "Écoute ton corps : une fatigue persistante ou une baisse de performance sont des signaux d'alarme.",
     textEn:
       "Listen to your body: persistent fatigue or performance decline are warning signs.",
     category: "recovery",
@@ -420,7 +420,7 @@ export const tips: Tip[] = [
   // === MORE TRAINING ===
   {
     id: "training-011",
-    text: "Le 'negative split' (seconde moitié plus rapide) est la stratégie optimale pour la plupart des courses.",
+    text: "La course en négatif (negative split, seconde moitié plus rapide) est la stratégie optimale pour la plupart des courses.",
     textEn:
       "The 'negative split' (faster second half) is the optimal strategy for most races.",
     category: "training",
@@ -428,7 +428,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-012",
-    text: "Varier les surfaces (route, trail, piste) sollicite différemment vos muscles et réduit le risque de blessure.",
+    text: "Varier les surfaces (route, trail, piste) sollicite différemment tes muscles et réduit le risque de blessure.",
     textEn:
       "Varying surfaces (road, trail, track) works your muscles differently and reduces injury risk.",
     category: "training",
@@ -442,7 +442,7 @@ export const tips: Tip[] = [
   },
   {
     id: "training-014",
-    text: "Le taper (réduction du volume avant une course) améliore les performances de 2-3% en permettant une récupération complète.",
+    text: "L'affûtage (réduction du volume avant une course) améliore les performances de 2-3% en permettant une récupération complète.",
     textEn:
       "Tapering (reducing volume before a race) improves performance by 2-3% by allowing complete recovery.",
     category: "training",
@@ -467,7 +467,7 @@ export const tips: Tip[] = [
   },
   {
     id: "nutrition-010",
-    text: "Le 'carb loading' (surcharge glucidique) 2-3 jours avant un marathon peut augmenter vos réserves de glycogène de 20-40%.",
+    text: "La surcharge glucidique 2-3 jours avant un marathon peut augmenter tes réserves de glycogène de 20-40%.",
     textEn:
       "Carb loading 2-3 days before a marathon can increase your glycogen stores by 20-40%.",
     category: "nutrition",
@@ -475,7 +475,7 @@ export const tips: Tip[] = [
   },
   {
     id: "nutrition-011",
-    text: "La vitamine D joue un rôle crucial dans la santé osseuse et musculaire. Surveillez vos niveaux, surtout en hiver.",
+    text: "La vitamine D joue un rôle crucial dans la santé osseuse et musculaire. Surveille tes niveaux, surtout en hiver.",
     textEn:
       "Vitamin D plays a crucial role in bone and muscle health. Monitor your levels, especially in winter.",
     category: "nutrition",
@@ -498,7 +498,7 @@ export const tips: Tip[] = [
   },
   {
     id: "physio-012",
-    text: "Votre cœur peut pomper jusqu'à 30-40 litres de sang par minute pendant un effort maximal.",
+    text: "Ton cœur peut pomper jusqu'à 30-40 litres de sang par minute pendant un effort maximal.",
     textEn:
       "Your heart can pump up to 30-40 liters of blood per minute during maximal effort.",
     category: "physiology",

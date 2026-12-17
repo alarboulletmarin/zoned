@@ -9,6 +9,13 @@ import type { PlanDayListEditActions } from "./PlanDayList";
 
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
 
+// Bun imports SVGs as paths; Vite turns these decorative assets into components.
+for (const asset of ["run", "cycling", "commute", "swimming", "cross-training", "yoga", "rest", "runner-full-body"]) {
+  mock.module(`@/assets/pictos/${asset}.svg?react`, () => ({
+    default: (props: Record<string, unknown>) => createElement("svg", props),
+  }));
+}
+
 const { PlanDayList } = await import("./PlanDayList");
 const { buildPlanWeekModel } = await import("@/lib/planWeekModel");
 

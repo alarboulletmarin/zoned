@@ -36,7 +36,7 @@
       "cooldownTemplate": [],
       "coachingTips": [
         "Petit braquet, cadence haute, aucune pression dans les jambes",
-        "Respirez par le nez pour garder l'intensité minimale",
+        "Respire par le nez pour garder l'intensité minimale",
         "Route plate, pas de relances"
       ],
       "coachingTipsEn": [
@@ -131,8 +131,8 @@
         }
       ],
       "coachingTips": [
-        "Restez bas dans la zone, ne pas déborder en Z3",
-        "Cadence stable, allure régulière, vous pouvez tenir une conversation",
+        "Reste bas dans la zone, ne pas déborder en Z3",
+        "Cadence stable, allure régulière, tu peux tenir une conversation",
         "Hydratation dès 45 minutes, ravitaillement après 90 minutes"
       ],
       "coachingTipsEn": [
@@ -248,9 +248,9 @@
         }
       ],
       "coachingTips": [
-        "Visez une intensité \"confortablement difficile\", pas Z4 pur",
+        "Vise une intensité \"confortablement difficile\", pas Z4 pur",
         "Cadence 85-95 rpm, garder une respiration contrôlée",
-        "Si le deuxième bloc se délite, baissez la puissance plutôt que d'abandonner"
+        "Si le deuxième bloc se délite, baisse la puissance plutôt que d'abandonner"
       ],
       "coachingTipsEn": [
         "Aim for \"comfortably hard\", not full Z4",
@@ -366,7 +366,7 @@
       "coachingTips": [
         "Première minute au seuil bas, dernière minute au seuil haut",
         "Si le dernier intervalle chute de plus de 5 % de puissance, la charge est trop haute",
-        "Pédalez rond : évitez de basculer en force sur les fins d'intervalles"
+        "Pédale rond : évite de basculer en force sur les fins d'intervalles"
       ],
       "coachingTipsEn": [
         "First minute at lower threshold, last minute at upper threshold",
@@ -576,8 +576,8 @@
         }
       ],
       "coachingTips": [
-        "Mangez toutes les 45 minutes, au moins 60 g de glucides par heure",
-        "Hydratez 500-750 ml/heure selon chaleur",
+        "Mange toutes les 45 minutes, au moins 60 g de glucides par heure",
+        "Hydrate 500-750 ml/heure selon chaleur",
         "Cadence stable 85-90 rpm en moyenne, pas plus bas en plat"
       ],
       "coachingTipsEn": [
@@ -695,7 +695,7 @@
       "coachingTips": [
         "Si la puissance dérive de plus de 5 % sur le dernier bloc, la séance est passée",
         "Cadence stable autour de 90 rpm",
-        "Mangez quelque chose entre les blocs si la séance dépasse 75 minutes"
+        "Mange quelque chose entre les blocs si la séance dépasse 75 minutes"
       ],
       "coachingTipsEn": [
         "If power drifts more than 5 % on the last block, the session is overcooked",
@@ -811,7 +811,7 @@
       "coachingTips": [
         "Récupération COMPLÈTE entre les efforts, c'est de la qualité, pas du volume",
         "Démarrage en danseuse pour le couple maximal",
-        "Si la puissance pic chute de plus de 10 % entre la 1re et la 8e, arrêtez à 6 reps"
+        "Si la puissance pic chute de plus de 10 % entre la 1re et la 8e, arrête à 6 reps"
       ],
       "coachingTipsEn": [
         "FULL recovery between efforts, this is quality, not volume",
@@ -1063,7 +1063,7 @@
       "coachingTips": [
         "Cadence basse stricte, c'est l'objectif force",
         "Buste droit, pas de tirage en danseuse sauf relance",
-        "Si la cadence remonte au-dessus de 80 rpm, montez de braquet"
+        "Si la cadence remonte au-dessus de 80 rpm, monte de braquet"
       ],
       "coachingTipsEn": [
         "Strict low cadence, strength is the focus",

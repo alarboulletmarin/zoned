@@ -44,7 +44,7 @@ export function PlanAuditPanel({ findings, onGoToWeek, onFix }: PlanAuditPanelPr
     infos.length > 0 ? t("audit.infos", { count: infos.length }) : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 
   return (
     <div className="zn-paudit">

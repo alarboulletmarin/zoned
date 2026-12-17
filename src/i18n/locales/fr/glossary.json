@@ -5,7 +5,7 @@
   "seoTermTitle": "{{term}} : définition en course à pied",
   "seoDefinedTermSetDescription": "Glossaire complet des termes d'entraînement running",
   "subtitle": "{{count}} termes techniques de l'entraînement",
-  "catalogue": "{{terms}} termes · {{categories}} catégories",
+  "catalogue": "{{terms}} termes, {{categories}} catégories",
   "lede": "Le vocabulaire de l'entraînement, défini une fois et relié à chaque séance qui l'emploie.",
   "noneOfTotal": "Aucun des {{total}} termes ne correspond",
   "searchPlaceholder": "Rechercher un terme…",

@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { StatBlock } from "@/components/domain/StatBlock";
-import { ZoneScale } from "@/components/visualization/ZoneScale";
 import { computePlanStats, computeEnhancedPlanAnalysis, computeWeekKm } from "@/lib/planStats";
 import { PHASE_META } from "@/types/plan";
 import type { TrainingPhase } from "@/types";
@@ -21,7 +20,7 @@ import { complementaryShare, summarizeActivities } from "@/lib/activityStats";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { ChevronDown, Plus } from "@/components/icons";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
-import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 
 // ── Helpers ──────────────────────────────────────────────────────────
@@ -175,24 +174,16 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
   }, [plan.weeks]);
   const maxWeeklyKm = Math.max(...weeklyKmData.map(w => w.km), 1);
 
-  // 80/20 per week (running sessions only)
-  const NON_RUNNING_TYPES = new Set(["strength", "cycling", "swimming", "yoga", "rest", "rest_day", "cross_training"]);
-  const easyHardPerWeek = useMemo(() => {
-    const easyTypes = new Set(["endurance", "recovery", "long_run"]);
-    return plan.weeks.map(w => {
-      const runningSessions = w.sessions.filter(
-        s => !NON_RUNNING_TYPES.has(s.sessionType) && !s.workoutId.startsWith("STR-") && !s.workoutId.startsWith("__activity_")
-      );
-      const total = runningSessions.length;
-      if (total === 0) return { weekNumber: w.weekNumber, easyPct: 100, hardPct: 0 };
-      const easy = runningSessions.filter(s => easyTypes.has(s.sessionType)).length;
-      return {
-        weekNumber: w.weekNumber,
-        easyPct: Math.round((easy / total) * 100),
-        hardPct: Math.round(((total - easy) / total) * 100),
-      };
-    });
-  }, [plan.weeks]);
+  // 80/20 per week, in minutes by zone (same minutes as the zone bars above)
+  const easyHardPerWeek = useMemo(
+    () =>
+      (analysis?.hardPercentPerWeek ?? []).map(({ weekNumber, hardPct }) => ({
+        weekNumber,
+        hardPct,
+        easyPct: 100 - hardPct,
+      })),
+    [analysis],
+  );
 
   // Weekly load scores
   const weeklyLoads = useMemo(() => {
@@ -345,7 +336,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 pct: (week.km / maxWeeklyKm) * 100,
                 phase: week.phase,
                 recovery: week.isRecovery,
-                title: `S${week.weekNumber} · ${Math.round(week.km)} km`,
+                title: `S${week.weekNumber}, ${Math.round(week.km)} km`,
                 tick: week.km > 0 ? String(Math.round(week.km)) : "",
               }))}
             />
@@ -364,7 +355,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               pct: maxVolume > 0 ? (week.durationMin / maxVolume) * 100 : 0,
               phase: week.phase,
               recovery: week.isRecovery,
-              title: `S${week.weekNumber} · ${formatMinutes(week.durationMin)}`,
+              title: `S${week.weekNumber}, ${formatMinutes(week.durationMin)}`,
               tick: String(week.weekNumber),
             }))}
           />
@@ -391,32 +382,23 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
           <div className="zn-pstats__block">
             <span className="zn-pstats__title">{t("stats.sessionTypes")}</span>
 
-            {/* Stacked bar */}
-            <div className="zn-pstats__mix">
+            <div className="zn-pbars" style={{ "--zn-value-w": "4ch" } as CSSProperties}>
               {sortedTypes.map(([type, count]) => (
-                <span
-                  key={type}
-                  className="zn-pstats__mix-part"
-                  style={{
-                    "--zn-part-w": `${(count / stats.totalSessions) * 100}%`,
-                    "--zn-part-fill": sessionColor(type),
-                  } as CSSProperties}
-                  title={`${pickLocale(SESSION_TYPE_LABELS[type], type)}: ${count}`}
-                />
-              ))}
-            </div>
-
-            {/* Legend */}
-            <div className="zn-pstats__legend">
-              {sortedTypes.map(([type, count]) => (
-                <span key={type} className="zn-pstats__legend-item">
-                  <span
-                    className="zn-pswatch"
-                    aria-hidden="true"
-                    style={{ "--zn-swatch": sessionColor(type) } as CSSProperties}
-                  />
-                  {pickLocale(SESSION_TYPE_LABELS[type], type)} ({count})
-                </span>
+                <div key={type} className="zn-pbars__row">
+                  <span className="zn-pbars__name zn-truncate">
+                    {pickLocale(SESSION_TYPE_LABELS[type], type)}
+                  </span>
+                  <span className="zn-pbars__track">
+                    <span
+                      className="zn-pbars__fill"
+                      style={{
+                        "--zn-fill-w": `${(count / stats.totalSessions) * 100}%`,
+                        "--zn-fill": sessionColor(type),
+                      } as CSSProperties}
+                    />
+                  </span>
+                  <span className="zn-pbars__value">{count}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -437,7 +419,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               {/* Zone distribution */}
               <div className="zn-pstats__block">
                 <span className="zn-pstats__title">{t("stats.zoneDistribution")}</span>
-                <div className="zn-pbars">
+                <div className="zn-pbars" style={{ "--zn-value-w": "17ch" } as CSSProperties}>
                   {analysis.zoneDistribution.map(({ zone, minutes, percent }) => (
                     <div key={zone} className="zn-pbars__row">
                       <span className="zn-pbars__code">{zone}</span>
@@ -449,18 +431,17 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                         />
                       </span>
                       <span className="zn-pbars__value">
-                        {percent}% ({formatMinutes(minutes)})
+                        {formatDecimal(percent)}% ({formatMinutes(minutes)})
                       </span>
                     </div>
                   ))}
                 </div>
-                <ZoneScale layout="column" showTitle={false} />
               </div>
 
               {/* Target system */}
               <div className="zn-pstats__block">
                 <span className="zn-pstats__title">{t("stats.targetSystems")}</span>
-                <div className="zn-pbars">
+                <div className="zn-pbars" style={{ "--zn-value-w": "11ch" } as CSSProperties}>
                   {analysis.targetSystemBreakdown.map(({ system, count, percent }) => (
                     <div key={system} className="zn-pbars__row">
                       <span className="zn-pbars__name zn-truncate">
@@ -473,7 +454,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                         />
                       </span>
                       <span className="zn-pbars__value">
-                        {percent}% ({count})
+                        {formatDecimal(percent)}% ({count})
                       </span>
                     </div>
                   ))}
@@ -484,6 +465,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
         )}
 
         {/* ── 80/20 Intensity Distribution per week ──────────────── */}
+        {easyHardPerWeek.length > 0 && (
         <div className="zn-pstats__block">
           <span className="zn-pstats__title">{t("stats.easyHardSplit")}</span>
           <div className="zn-pchart" data-h="sm">
@@ -497,7 +479,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                   <span
                     className="zn-psplit__col"
                     style={{ "--zn-hard-h": `${week.hardPct}%` } as CSSProperties}
-                    title={`S${week.weekNumber} · ${week.easyPct}% / ${week.hardPct}%`}
+                    title={`S${week.weekNumber}, ${week.easyPct}% / ${week.hardPct}%`}
                   >
                     <span className="zn-psplit__hard" />
                     <span className="zn-psplit__easy" />
@@ -526,6 +508,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
             <span className="zn-faint">{t("stats.target8020")}</span>
           </div>
         </div>
+        )}
 
         {/* ── Training load per week ──────────────────────────────── */}
         {weeklyLoads.some(w => w.load > 0) && (
@@ -539,7 +522,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 key: week.weekNumber,
                 pct: (week.load / maxLoad) * 100,
                 phase: week.phase,
-                title: `S${week.weekNumber} · ${week.load}`,
+                title: `S${week.weekNumber}, ${week.load}`,
               }))}
             />
           </div>
@@ -555,13 +538,13 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
                 key: week.weekNumber,
                 pct: (week.km / maxLongRun) * 100,
                 phase: week.phase,
-                title: `S${week.weekNumber} · ${week.km} km`,
-                tick: String(week.km),
+                title: `S${week.weekNumber}, ${formatDecimal(week.km)} km`,
+                tick: formatDecimal(week.km),
               }))}
             />
             {plan.peakLongRunKm && (
               <p className="zn-pstats__note">
-                {t("stats.peak")}: {plan.peakLongRunKm} km
+                {t("stats.peak")}: {formatDecimal(plan.peakLongRunKm)} km
               </p>
             )}
           </div>
@@ -595,7 +578,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               <span>{completion.skipped} {t("stats.skipped")}</span>
               <span>{completion.planned} {t("stats.remaining")}</span>
               {completion.avgRpe !== null && (
-                <span>{t("stats.rpeAvg")} {completion.avgRpe.toFixed(1)}</span>
+                <span>{t("stats.rpeAvg")} {formatDecimal(completion.avgRpe.toFixed(1))}</span>
               )}
             </div>
           </div>
@@ -642,10 +625,10 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
         {(plan.peakWeeklyKm || plan.version) && (
           <div className="zn-pstats__meta">
             {plan.peakWeeklyKm && (
-              <span>{t("stats.peakVolume")} <b>{plan.peakWeeklyKm} km/{t("stats.wk")}</b></span>
+              <span>{t("stats.peakVolume")} <b>{formatDecimal(plan.peakWeeklyKm)} km/{t("stats.wk")}</b></span>
             )}
             {plan.peakLongRunKm && (
-              <span>{t("stats.peakLongRun")} <b>{plan.peakLongRunKm} km</b></span>
+              <span>{t("stats.peakLongRun")} <b>{formatDecimal(plan.peakLongRunKm)} km</b></span>
             )}
             {plan.version && <span>v{plan.version}</span>}
           </div>

@@ -61,7 +61,7 @@ export const warmupSections: WarmupSection[] = [
       },
       {
         type: "tip",
-        text: "Un bon indicateur que l'échauffement est suffisant : vous commencez à transpirer légèrement. C'est le signe que la température corporelle est montée.",
+        text: "Un bon indicateur que l'échauffement est suffisant : tu commences à transpirer légèrement. C'est le signe que la température corporelle est montée.",
         textEn: "A good indicator that the warm-up is sufficient: you start to sweat lightly. This signals that body temperature has risen.",
       },
     ],
@@ -121,7 +121,7 @@ export const warmupSections: WarmupSection[] = [
       },
       {
         type: "tip",
-        text: "Utilisez l'échauffement comme moment de préparation mentale. Visualisez votre course, répétez votre plan d'allure, et connectez-vous avec votre mantra.",
+        text: "Utilise l'échauffement comme moment de préparation mentale. Visualise ta course, répète ton plan d'allure, et connecte-toi avec ton mantra.",
         textEn: "Use the warm-up as a mental preparation moment. Visualize your race, review your pacing plan, and connect with your mantra.",
       },
     ],
@@ -134,12 +134,12 @@ export const warmupSections: WarmupSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "Le retour au calme (cool-down) facilite la transition de l'effort vers le repos. Il aide à éliminer les déchets métaboliques, réduit les courbatures et ramène progressivement la fréquence cardiaque au repos.",
+        text: "Le retour au calme facilite la transition de l'effort vers le repos. Il aide à éliminer les déchets métaboliques, réduit les courbatures et ramène progressivement la fréquence cardiaque au repos.",
         textEn: "The cool-down facilitates the transition from effort to rest. It helps clear metabolic waste, reduces soreness, and gradually brings heart rate back to resting levels.",
       },
       {
         type: "list",
-        text: "Composantes du cool-down",
+        text: "Composantes du retour au calme",
         textEn: "Cool-down components",
         items: [
           {
@@ -162,12 +162,12 @@ export const warmupSections: WarmupSection[] = [
       },
       {
         type: "warning",
-        text: "Ne sautez jamais le cool-down après une séance intense (fractionné, seuil, compétition). L'arrêt brutal de l'effort peut provoquer des vertiges et augmente significativement les courbatures du lendemain.",
+        text: "Ne saute jamais le retour au calme après une séance intense (fractionné, seuil, compétition). L'arrêt brutal de l'effort peut provoquer des vertiges et augmente significativement les courbatures du lendemain.",
         textEn: "Never skip the cool-down after an intense session (intervals, threshold, race). Abruptly stopping exercise can cause dizziness and significantly increases next-day soreness.",
       },
       {
         type: "tip",
-        text: "Le cool-down est aussi un excellent moment pour faire le bilan de la séance : notez vos sensations, allures, et points d'amélioration pendant que c'est frais.",
+        text: "Le retour au calme est aussi un excellent moment pour faire le bilan de la séance : note tes sensations, allures, et points d'amélioration pendant que c'est frais.",
         textEn: "The cool-down is also an excellent time to review the session: note your feelings, paces, and areas for improvement while it's fresh.",
       },
     ],
@@ -350,7 +350,7 @@ export const warmupSections: WarmupSection[] = [
       },
       {
         type: "tip",
-        text: "Les éducatifs améliorent l'économie de course de 2 à 8% selon les études. Intégrez 5 minutes de gammes après votre footing d'échauffement, 2 à 3 fois par semaine.",
+        text: "Les éducatifs améliorent l'économie de course de 2 à 8% selon les études. Intègre 5 minutes de gammes après ton footing d'échauffement, 2 à 3 fois par semaine.",
         textEn: "Drills improve running economy by 2-8% according to studies. Include 5 minutes of drills after your warm-up jog, 2-3 times per week.",
       },
     ],

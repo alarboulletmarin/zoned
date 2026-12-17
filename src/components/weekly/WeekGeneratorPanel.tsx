@@ -1,10 +1,7 @@
+import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useTranslation } from "react-i18next";
 import {
-  Run,
-  Bike,
-  Pool,
-  Dumbbell,
-  Sparkles,
+  Generate,
   Loader2,
   LockOpen,
   X,
@@ -34,7 +31,7 @@ const DAYS: DayIndex[] = [0, 1, 2, 3, 4, 5, 6];
 const DISCIPLINE_ICONS: Record<
   DrawDiscipline,
   React.ComponentType<{ className?: string }>
-> = { running: Run, cycling: Bike, swimming: Pool, strength: Dumbbell };
+> = { running: ACTIVITY_ICONS.running, cycling: ACTIVITY_ICONS.cycling, swimming: ACTIVITY_ICONS.swimming, strength: ACTIVITY_ICONS.strength };
 
 /**
  * Generator settings for "Ma semaine" (Epic #83), always expanded (no
@@ -233,7 +230,7 @@ export function WeekGeneratorPanel({
           whatever the settings above are worth reading. */}
       <div className="zn-wk-gen__actions">
         <Button onClick={() => onGenerate(settings)} disabled={busy}>
-          {busy ? <Loader2 className="zn-spin" /> : <Sparkles />}
+          {busy ? <Loader2 className="zn-spin" /> : <Generate />}
           {busy ? t("weekly.generate.busy") : t("weekly.generate.action")}
         </Button>
         {lockedCount > 0 && onUnlockAll && (

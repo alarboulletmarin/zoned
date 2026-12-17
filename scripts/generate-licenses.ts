@@ -68,12 +68,11 @@ const COMMITTED_NOTICES: Array<[title: string, file: string, credit?: string]> =
   ["Space Grotesk (web font)", "space-grotesk-OFL.txt"],
   ["Roboto (PDF fallback font, shipped by pdfmake)", "roboto-OFL.txt"],
   [
-    "Material Symbols (icons, modified)",
+    "Material Symbols (icons, historical)",
     "APACHE-2.0.txt",
     "Material Symbols © Google, https://github.com/google/material-design-icons\n" +
-      "Modified by Zoned: each glyph is wrapped in a React component, the <svg>\n" +
-      "attributes are rewritten (size, currentColor, accessibility) and the outline\n" +
-      "and filled variants are merged. The path data is not altered.",
+      "Zoned's icons were generated from Material Symbols until #327 redrew them;\n" +
+      "the modified glyphs remain in the repository history.",
   ],
   ["Lucide (icons)", "lucide-ISC.txt"],
   ["Feather (icons Lucide derives from)", "feather-MIT.txt"],

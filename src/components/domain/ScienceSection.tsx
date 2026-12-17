@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { ZoneBadge } from "@/components/domain";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { FlaskConical, Brain, Sparkles, BookOpen, ChevronDown } from "@/components/icons";
+import { ChevronDown } from "@/components/icons";
+import { ScienceIcon, EffortIcon, GoalIcon, ArticleIcon } from "@/components/domain/ConceptIcon";
 import { TARGET_SYSTEM_SCIENCE } from "@/data/science";
 import type { TargetSystemScience, ScientificReference } from "@/data/science";
 import { getWorkoutDiscipline, ZONE_META } from "@/types";
@@ -51,7 +52,7 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
       {/* Rationale */}
       <div className="zn-stack" style={GROUP_GAP}>
         <h3 className="zn-row zn-kicker" style={HEAD_GAP}>
-          <FlaskConical className="zn-science__glyph" />
+          <ScienceIcon className="zn-science__glyph" />
           {t("science.rationale")}
         </h3>
         <p className="zn-body zn-body--sm zn-muted">
@@ -62,7 +63,7 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
       {/* Zones solicited */}
       <div className="zn-stack" style={GROUP_GAP}>
         <h3 className="zn-row zn-kicker" style={HEAD_GAP}>
-          <Brain className="zn-science__glyph" />
+          <EffortIcon className="zn-science__glyph" />
           {t("science.zonesSolicited")}
         </h3>
         <div className="zn-stack">
@@ -83,7 +84,7 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
       {/* Adaptations */}
       <div className="zn-stack" style={GROUP_GAP}>
         <h3 className="zn-row zn-kicker" style={HEAD_GAP}>
-          <Sparkles className="zn-science__glyph" />
+          <GoalIcon className="zn-science__glyph" />
           {t("science.adaptations")}
         </h3>
         <ul className="zn-science__list">
@@ -103,7 +104,7 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
       {science.references.length > 0 && (
         <details className="zn-science__refs">
           <summary className="zn-science__summary">
-            <BookOpen className="zn-science__glyph" />
+            <ArticleIcon className="zn-science__glyph" />
             <span className="zn-fill">
               {t("science.referencesCount", { count: science.references.length })}
             </span>

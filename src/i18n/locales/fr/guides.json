@@ -22,7 +22,7 @@
     "durationLabel": "Durée",
     "weightLabel": "Poids (optionnel)",
     "carbsPerHour": "Glucides / heure",
-    "totalLabel": "{{value}}g total",
+    "totalLabel": "{{value}} g au total, dont {{drink}} g par la boisson",
     "gelsNeeded": "Gels nécessaires",
     "gelFrequency": "toutes les {{min}} min",
     "gelNotNeeded": "non nécessaire",
@@ -31,8 +31,10 @@
     "sodiumPerHour": "Sodium / heure",
     "electrolyteDrinkRecommended": "boisson électrolytes recommandée",
     "waterSufficient": "eau suffisante",
-    "fuelingTimeline": "Timeline de ravitaillement",
+    "fuelingTimeline": "Chronologie du ravitaillement",
     "timeStart": "Départ",
+    "timeBefore": "{{time}} avant le départ",
+    "timeAfter": "{{time}} après le départ",
     "tips": "Conseils",
     "faq": {
       "carbsPerDay": "Combien de glucides un coureur doit-il consommer par jour ?",
@@ -55,7 +57,7 @@
     "title": "Préparation de course",
     "subtitle": "Tout ce qu'il faut pour performer le jour J",
     "description": "Checklist, stratégie, récupération",
-    "seoDescription": "Guide complet de préparation course : checklists, stratégie, échauffement, allure et timelines de récupération.",
+    "seoDescription": "Guide complet de préparation course : checklists, stratégie, échauffement, allure et calendriers de récupération.",
     "seoArticleName": "Guide de Préparation Course",
     "seoArticleDescription": "Guide complet de préparation course pour coureurs.",
     "seoHowToName": "Comment se préparer pour une course à pied",
@@ -72,9 +74,9 @@
       "warmup": "S'échauffer le jour de la course",
       "warmupText": "Adapter l'échauffement à la distance : 5 km nécessite 15-20 min de footing + lignes droites + gammes complètes ; 10 km nécessite 10-15 min de footing + quelques lignes droites ; semi/marathon nécessite seulement 5-10 min de footing facile + 2-3 courtes lignes droites. Terminer 5-10 min avant le départ.",
       "pacing": "Exécuter la stratégie d'allure",
-      "pacingText": "Le premier kilomètre TOUJOURS plus lent que l'allure cible pour éviter le piège de l'adrénaline. Viser une allure régulière ou des negative splits. Diviser la course en trois tiers : s'installer, travailler, pousser. Lever le pied dans les côtes (effort constant, pas allure constante), et préparer un mantra pour les moments difficiles."
+      "pacingText": "Le premier kilomètre TOUJOURS plus lent que l'allure cible pour éviter le piège de l'adrénaline. Viser une allure régulière ou une course en négatif (negative split). Diviser la course en trois tiers : s'installer, travailler, pousser. Lever le pied dans les côtes (effort constant, pas allure constante), et préparer un mantra pour les moments difficiles."
     },
-    "recoveryTimelines": "Timelines de récupération",
+    "recoveryTimelines": "Calendriers de récupération",
     "recoveryTimelinesDescription": "Périodes de récupération recommandées par distance de course",
     "days": "jours",
     "kicker": "{{n}} étapes"

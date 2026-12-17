@@ -61,7 +61,7 @@ export function MiniSessionTimeline({
         </p>
         {dominantZone && !isMobile && (
           <p className="zn-minitl__meta">
-            Z{dominantZone.zone} · {formatDurationMinutes(data.totalDurationMin)}
+            Z{dominantZone.zone}, {formatDurationMinutes(data.totalDurationMin)}
           </p>
         )}
       </div>

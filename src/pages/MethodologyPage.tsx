@@ -476,7 +476,7 @@ export function MethodologyPage() {
                 >
                   <p className="zn-guide__reftitle">{pickLang(s, "title")}</p>
                   <p className="zn-source">
-                    {s.authors} &middot; {s.journal}
+                    {s.authors}, {s.journal}
                   </p>
                   {s.link && (
                     <a

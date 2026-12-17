@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Droplets, Sun, Moon } from "@/components/icons";
+import { Sun, Moon } from "@/components/icons";
+import { WaterIcon } from "@/components/domain/ConceptIcon";
 import type { IconProps } from "@/components/icons";
 
 const MOMENTS: Array<{
@@ -7,7 +8,7 @@ const MOMENTS: Array<{
   Icon: React.ComponentType<IconProps>;
 }> = [
   { key: "morning", Icon: Sun },
-  { key: "day", Icon: Droplets },
+  { key: "day", Icon: WaterIcon },
   { key: "evening", Icon: Moon },
 ];
 

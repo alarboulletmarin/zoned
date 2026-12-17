@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FunctionComponent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Activity, ArrowRight, CalendarDays, ChevronLeft, Dices, type IconProps } from "@/components/icons";
+import { Activity, ArrowRight, Calendar, ChevronLeft, Dices, type IconProps } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useDateLocale } from "@/lib/i18n-utils";
@@ -101,7 +101,7 @@ function AddSteps({
       ) : (
         <ul className="zn-addsheet__list">
           <li>
-            <Row icon={CalendarDays} title={t("add.session.title")} help={t("add.session.help")} onClick={() => setPicking(true)} />
+            <Row icon={Calendar} title={t("add.session.title")} help={t("add.session.help")} onClick={() => setPicking(true)} />
           </li>
           <li>
             <Row icon={Activity} title={t("add.activity.title")} help={t("add.activity.help")} onClick={() => then(onLog)} />

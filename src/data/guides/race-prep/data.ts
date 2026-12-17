@@ -10,7 +10,7 @@ export const racePrepSections: RacePrepSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "Une préparation méticuleuse la veille et le jour J élimine le stress inutile et vous permet de vous concentrer sur votre performance. Ne laissez rien au hasard.",
+        text: "Une préparation méticuleuse la veille et le jour J élimine le stress inutile et te permet de te concentrer sur ta performance. Ne laisse rien au hasard.",
         textEn: "Meticulous preparation the day before and on race day eliminates unnecessary stress and lets you focus on your performance. Leave nothing to chance.",
       },
       {
@@ -146,7 +146,7 @@ export const racePrepSections: RacePrepSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "La semaine précédant la course est une phase d'affûtage (taper). L'objectif est d'arriver frais et reposé sans perdre la forme acquise. La confiance vient de l'entraînement déjà effectué, pas du travail de dernière minute.",
+        text: "La semaine précédant la course est une phase d'affûtage. L'objectif est d'arriver frais et reposé sans perdre la forme acquise. La confiance vient de l'entraînement déjà effectué, pas du travail de dernière minute.",
         textEn: "The week before the race is a taper phase. The goal is to arrive fresh and rested without losing the fitness you've built. Confidence comes from training already done, not last-minute work.",
       },
       {
@@ -182,12 +182,12 @@ export const racePrepSections: RacePrepSection[] = [
       },
       {
         type: "tip",
-        text: "Il est normal de se sentir lourd ou lent pendant l'affûtage. C'est le corps qui stocke de l'énergie. Le jour J, vous serez un ressort comprimé prêt à se libérer.",
+        text: "Il est normal de se sentir lourd ou lent pendant l'affûtage. C'est le corps qui stocke de l'énergie. Le jour J, tu seras un ressort comprimé prêt à se libérer.",
         textEn: "It's normal to feel 'heavy' or 'sluggish' during the taper. Your body is storing energy. On race day, you'll be a compressed spring ready to release.",
       },
       {
         type: "warning",
-        text: "Ne compensez pas l'anxiété par du volume supplémentaire. Beaucoup de coureurs sabotent leur course en s'entraînant trop fort la dernière semaine.",
+        text: "Ne compense pas l'anxiété par du volume supplémentaire. Beaucoup de coureurs sabotent leur course en s'entraînant trop fort la dernière semaine.",
         textEn: "Don't compensate for anxiety with extra volume. Many runners sabotage their race by training too hard in the final week.",
       },
     ],
@@ -236,7 +236,7 @@ export const racePrepSections: RacePrepSection[] = [
       },
       {
         type: "tip",
-        text: "Terminez votre échauffement 5-10 minutes avant le départ. Profitez de ce temps pour vous positionner dans le sas, vous hydrater une dernière fois et vous concentrer mentalement.",
+        text: "Termine ton échauffement 5-10 minutes avant le départ. Profite de ce temps pour te positionner dans le sas, t'hydrater une dernière fois et te concentrer mentalement.",
         textEn: "Finish your warm-up 5-10 minutes before the start. Use this time to position yourself in the corral, hydrate one last time, and mentally focus.",
       },
     ],
@@ -249,7 +249,7 @@ export const racePrepSections: RacePrepSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "La gestion de l'allure est le facteur numéro un de réussite en course. Les études montrent qu'un rythme régulier ou en negative split produit de meilleurs temps qu'un départ rapide suivi d'un ralentissement.",
+        text: "La gestion de l'allure est le facteur numéro un de réussite en course. Les études montrent qu'un rythme régulier ou une course en négatif produit de meilleurs temps qu'un départ rapide suivi d'un ralentissement.",
         textEn: "Pacing is the number one factor in race success. Studies show that even pacing or negative splits produce better times than a fast start followed by a slowdown.",
       },
       {
@@ -258,15 +258,15 @@ export const racePrepSections: RacePrepSection[] = [
         textEn: "Pacing strategies",
         items: [
           {
-            text: "Allure régulière (even pacing) : idéal du 10 km au marathon, viser des splits constants. La stratégie la plus fiable.",
+            text: "Allure régulière : idéal du 10 km au marathon, viser des allures constantes par tranche. La stratégie la plus fiable.",
             textEn: "Even pacing: ideal for 10K to marathon, aim for consistent splits. The most reliable strategy.",
           },
           {
-            text: "Negative splits : démarrer 5-10 s/km plus lent que l'objectif, finir plus fort. Optimal en théorie mais exigeant mentalement.",
+            text: "Course en négatif (negative split) : démarrer 5-10 s/km plus lent que l'objectif, finir plus fort. Optimal en théorie mais exigeant mentalement.",
             textEn: "Negative splits: start 5-10 s/km slower than target, finish strong. Optimal in theory but mentally demanding.",
           },
           {
-            text: "Premier kilomètre : TOUJOURS plus lent que l'allure cible. L'adrénaline du départ est un piège, résistez.",
+            text: "Premier kilomètre : TOUJOURS plus lent que l'allure cible. L'adrénaline du départ est un piège, résiste.",
             textEn: "First kilometer: ALWAYS slower than target pace. The adrenaline at the start is a trap, resist it.",
           },
           {
@@ -285,12 +285,12 @@ export const racePrepSections: RacePrepSection[] = [
       },
       {
         type: "warning",
-        text: "Le mur du marathon (km 30-35) est souvent causé par un départ trop rapide et un épuisement du glycogène. Un départ contrôlé et une nutrition régulière sont votre meilleure protection.",
+        text: "Le mur du marathon (km 30-35) est souvent causé par un départ trop rapide et un épuisement du glycogène. Un départ contrôlé et une nutrition régulière sont ta meilleure protection.",
         textEn: "The marathon 'wall' (km 30-35) is often caused by starting too fast and glycogen depletion. A controlled start and regular nutrition are your best protection.",
       },
       {
         type: "tip",
-        text: "Utilisez votre montre pour surveiller l'allure, mais ne soyez pas esclave du chiffre. En côte ou par vent fort, fiez-vous à l'effort perçu plutôt qu'au rythme affiché.",
+        text: "Utilise ta montre pour surveiller l'allure, mais ne sois pas esclave du chiffre. En côte ou par vent fort, fie-toi à l'effort perçu plutôt qu'au rythme affiché.",
         textEn: "Use your watch to monitor pace, but don't be a slave to the number. On hills or in strong wind, rely on perceived effort rather than displayed pace.",
       },
     ],
@@ -303,7 +303,7 @@ export const racePrepSections: RacePrepSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "La récupération commence dès la ligne d'arrivée. Les premières heures sont critiques pour minimiser les dommages musculaires et accélérer la réparation. Ne négligez pas cette phase, elle conditionne votre retour à l'entraînement.",
+        text: "La récupération commence dès la ligne d'arrivée. Les premières heures sont critiques pour minimiser les dommages musculaires et accélérer la réparation. Ne néglige pas cette phase, elle conditionne ton retour à l'entraînement.",
         textEn: "Recovery starts at the finish line. The first hours are critical to minimize muscle damage and accelerate repair. Don't neglect this phase, it determines how quickly you return to training.",
       },
       {
@@ -367,7 +367,7 @@ export const racePrepSections: RacePrepSection[] = [
     content: [
       {
         type: "paragraph",
-        text: "La reprise après une course est un affûtage inversé (reverse taper). Le volume et l'intensité sont réintroduits progressivement. Forcer le retour est le meilleur moyen de se blesser ou de tomber en surentraînement.",
+        text: "La reprise après une course est un affûtage inversé. Le volume et l'intensité sont réintroduits progressivement. Forcer le retour est le meilleur moyen de se blesser ou de tomber en surentraînement.",
         textEn: "Returning after a race is a reverse taper. Volume and intensity are reintroduced gradually. Forcing the return is the best way to get injured or fall into overtraining.",
       },
       {
@@ -376,11 +376,11 @@ export const racePrepSections: RacePrepSection[] = [
         textEn: "Return principles",
         items: [
           {
-            text: "Première sortie après la course : très courte (20-30 min) et très facile (Z1 uniquement). Si ça ne va pas, rentrez.",
+            text: "Première sortie après la course : très courte (20-30 min) et très facile (Z1 uniquement). Si ça ne va pas, rentre.",
             textEn: "First run after the race: very short (20-30 min) and very easy (Z1 only). If it doesn't feel right, head back.",
           },
           {
-            text: "Reverse taper : augmenter le volume de 10-15% par semaine sur 2 à 4 semaines.",
+            text: "Affûtage inversé : augmenter le volume de 10-15% par semaine sur 2 à 4 semaines.",
             textEn: "Reverse taper: increase volume by 10-15% per week over 2-4 weeks.",
           },
           {
@@ -395,12 +395,12 @@ export const racePrepSections: RacePrepSection[] = [
       },
       {
         type: "warning",
-        text: "Signaux d'alerte pour arrêter : douleur aiguë (pas de courbature, une vraie douleur), gonflement articulaire, fatigue persistante malgré le repos, fréquence cardiaque au repos élevée. Consultez un professionnel si ces symptômes persistent.",
+        text: "Signaux d'alerte pour arrêter : douleur aiguë (pas de courbature, une vraie douleur), gonflement articulaire, fatigue persistante malgré le repos, fréquence cardiaque au repos élevée. Consulte un professionnel si ces symptômes persistent.",
         textEn: "Warning signs to stop: sharp pain (not soreness, real pain), joint swelling, persistent fatigue despite rest, elevated resting heart rate. Consult a professional if these symptoms persist.",
       },
       {
         type: "tip",
-        text: "Profitez de la période post-course pour travailler vos faiblesses : mobilité, renforcement musculaire, technique de course. C'est le moment idéal car le volume de course est réduit.",
+        text: "Profite de la période post-course pour travailler tes faiblesses : mobilité, renforcement musculaire, technique de course. C'est le moment idéal car le volume de course est réduit.",
         textEn: "Use the post-race period to work on weaknesses: mobility, strength training, running form. It's the ideal time since running volume is reduced.",
       },
     ],

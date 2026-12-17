@@ -15,10 +15,13 @@ import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/seo";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { warmupSections, warmupRoutines } from "@/data/guides/warmup";
-import Stretching from "@/assets/doodles/stretching.svg?react";
+import stretchRaw from "@/assets/doodles/stretch.svg?raw";
 import type { ContentBlock, Exercise, WarmupRoutine } from "@/data/guides/warmup";
 import { pickLang } from "@/lib/i18n-utils";
 import { useLocalize, LocalText } from "@/components/domain/translate";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Stretch = pointScene("stretch", stretchRaw);
 
 const SECTION_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Zap,
@@ -265,11 +268,7 @@ export function WarmupGuidePage() {
           className="zn-stack zn-guide__head zn-guide__head--figure"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <Link
-            to="/guides"
-            className="zn-row zn-mono zn-guide__back"
-            style={{ "--gap": "var(--sp-3)" } as CSSProperties}
-          >
+          <Link to="/guides" className="zn-back">
             <ArrowLeft />
             {t("backToGuides")}
           </Link>
@@ -288,8 +287,8 @@ export function WarmupGuidePage() {
               collection, pas une identité. La figure se tient sur le filet
               de la bande qui suit (zn-guide__head--figure) : son fichier
               n'a plus de sol, le bas de sa boîte est sa ligne d'appui. */}
-          <Stretching
-            className="zn-guide__art"
+          <Stretch
+            className="zn-figure zn-guide__art"
             aria-hidden="true"
             focusable="false"
           />

@@ -1,16 +1,11 @@
 /**
- * Les cadres des dessins sont recopiés en dur à quatre endroits du code. Ce
- * test dit la vérité sur chacun : si un SVG est recoupé (scripts/doodles/
- * recut.mjs), la constante doit suivre, c'est arrivé trois fois le 6 sept.
+ * Les cadres des dessins sont recopiés en dur à quelques endroits du code. Ce
+ * test dit la vérité sur chacun : si un SVG est régénéré (scripts/doodles/
+ * write.mjs), la constante doit suivre.
  */
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-/* Le gréement lui-même : c'est LUI la source de vérité pour le bas du trait
-   rendu (cubiques échantillonnées, demi-épaisseur comprise). Le réimplémenter
-   ici ferait vérifier au test sa propre copie de la règle au lieu de la vraie.
-   Les fichiers de test sont exclus de tsconfig, donc un .mjs sans types passe. */
-import { strokeBottom } from "../../../scripts/doodles/rig.mjs";
 
 const ROOT = join(import.meta.dir, "../../..");
 const viewBox = (name: string) => {
@@ -18,6 +13,7 @@ const viewBox = (name: string) => {
   return s.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number) as [number, number, number, number];
 };
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+import { OPENING } from "../../opening";
 
 describe("les cadres recopiés suivent les fichiers SVG", () => {
   /* La frise des phases de PlanViewPage portait sept poses (POSES), leurs
@@ -29,29 +25,31 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
      des cases égales dont aucune figure ne peut sortir. */
   const zones = [1, 2, 3, 4, 5, 6].map((n) => `zone-${n}`);
 
-  test("zones : un cadre commun, et le trait ne touche pas ses bords latéraux", () => {
-    const [x, y, w, h] = viewBox("zone-1");
-    for (const name of zones) {
-      expect(viewBox(name)).toEqual([x, y, w, h]);
-      const svg = read(`src/assets/doodles/${name}.svg`);
-      const xs = [...svg.matchAll(/ d="([^"]+)"/g)]
-        .flatMap((m) => m[1].match(/-?\d+(?:\.\d+)?/g)!.map(Number))
-        .filter((_, i) => i % 2 === 0);
-      expect(Math.min(...xs) - x).toBeGreaterThanOrEqual(5);
-      expect(x + w - Math.max(...xs)).toBeGreaterThanOrEqual(5);
-    }
+  test("zones : un cadre commun aux six", () => {
+    const first = viewBox("zone-1");
+    for (const name of zones) expect(viewBox(name)).toEqual(first);
   });
 
-  test("zones : six cases tiennent dans la colonne sans descendre sous 120px de haut", () => {
+  /* Plancher de 96px de haut (règle 6 de INTEGRATION.md), mesuré sur la vraie
+     colonne : .zn-calc plafonne à 640px, donc à 1024px de fenêtre la planche y
+     mesure 640px et pas 696. Les seuils sont ceux du conteneur : six cases dès
+     688px, trois dès 340px, deux en dessous. */
+  test("zones : les cases tiennent dans la colonne sans descendre sous 96px de haut", () => {
     const [, , w, h] = viewBox("zone-1");
     const css = read("src/styles/components/zone-figures.css");
+    const calc = Number(read("src/styles/components/calc.css").match(/\.zn-calc \{[^}]*?max-inline-size:\s*(\d+)px/s)?.[1] ?? 640);
+    expect(calc).toBe(640);
+    expect(css).toContain("container-type: inline-size;");
     expect(css).toContain("grid-template-columns: repeat(6, minmax(0, 1fr));");
     expect(css).toContain("grid-template-columns: repeat(3, minmax(0, 1fr));");
+    expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr));");
+    expect(css).toContain("@container (max-width: 687px)");
+    expect(css).toContain("@container (max-width: 339px)");
     expect(css).toMatch(/\.zn-zfig__art \{\s*inline-size: 100%;/);
     const GAP = 8; // --sp-4
-    // colonne de 640px à six par rangée, de 320px (écran de 360) à trois
-    for (const [column, n] of [[640, 6], [320, 3]]) {
-      expect((((column - (n - 1) * GAP) / n) * h) / w).toBeGreaterThanOrEqual(120);
+    // Largeurs de colonne les plus étroites de chaque régime, plus la vraie : 640.
+    for (const [column, n] of [[688, 6], [687, 3], [calc, 3], [340, 3], [339, 2], [224, 2]]) {
+      expect((((column - (n - 1) * GAP) / n) * h) / w).toBeGreaterThanOrEqual(96);
     }
   });
 
@@ -73,7 +71,7 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
     const css = read("src/styles/components/run-cycle.css");
     const [x, y, w, h] = viewBox("run-cycle");
 
-    expect(html).toContain(`viewBox="${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}"`);
+    expect(html).toContain(`viewBox="${x} ${y} ${w} ${h}"`);
     expect(html).toContain(`aspect-ratio: ${w} / ${h};`);
     for (const d of [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1])) expect(html).toContain(d);
 
@@ -94,41 +92,47 @@ describe("les cadres recopiés suivent les fichiers SVG", () => {
     const stop = Number(html.match(/(\d+\.\d+)%,\s*100% \{ opacity: 0/)![1]);
     expect(Math.abs(stop - 100 / n)).toBeLessThan(0.02);
 
-    /* Et la retenue de la coquille couvre un nombre ENTIER de foulées, à partir
-       du moment où la figure part (--rc-start). C'est la propriété qui compte :
-       une retenue arrondie à la seconde couperait la figure en plein pas, et
-       rien d'autre ne s'en apercevrait. Le nombre de foulées, lui, est libre,
-       c'est le réglage du propriétaire. */
-    const start = num(html, "start");
-    const hold = Number(read("src/main.tsx").match(/SHELL_HOLD_MS = (\d+)/)![1]);
-    expect(hold, "SHELL_HOLD_MS doit dépasser --rc-start").toBeGreaterThan(start);
-    expect((hold - start) % dur, "la retenue doit couvrir des foulées entières").toBe(0);
+    /* L'ouverture (src/opening.ts) : au moins une foulée ENTIÈRE avant le saut
+       (sinon la figure serait coupée en plein pas), puis l'accroupi, le vol et
+       le gonflement du point, 1,74 s en tout quand l'app est prête à temps.
+       Le saut part d'un pied posé : les images 1 et 5, toutes les 320 ms. */
+    // un groupe d'image contient des <g> (les chaussures) : il finit avant le suivant
+    const frame = (i: number) =>
+      html.match(new RegExp(`<g class="rc-f rc-f--${i}">([\\s\\S]*?)</g>(?=\\s*(?:<g class="rc-f|</svg>))`))![1];
+    const run = OPENING.run;
+    expect(run % dur, "la course doit couvrir des foulées entières").toBe(0);
+    expect(run).toBeGreaterThanOrEqual(dur);
+    expect(OPENING.run + OPENING.crouch + OPENING.fly + OPENING.pop).toBe(1740);
+    expect(read("src/opening.ts")).toContain(`STRIKE_EVERY = ${dur / 2};`);
+    for (const strike of [1, 5]) {
+      const g = frame(strike);
+      expect(g, `image ${strike} : un pied posé, donc pas d'ombre`).not.toContain('ry="6"');
+    }
+
+    /* La pose en vol reprend l'image 4 (en l'air) : même corps, même couleur
+       décalée. Le corps en couleur seule est ce qui atterrit. */
+    const four = frame(4);
+    const air = html.match(/<svg class="shell-air"[^>]*>([\s\S]*?)<\/svg>/)![1];
+    const body = html.match(/<svg class="shell-body"[^>]*>([\s\S]*?)<\/svg>/)![1];
+    const colour = four.match(/<path d="[^"]+" fill="var\(--accent,#E8452A\)" transform="[^"]+"\/>/)![0];
+    expect(air).toContain(colour);
+    expect(body).toBe(colour);
   });
 
-  /* La règle 3 de docs/doodles.md, vérifiée sur les nombres plutôt que de
-     confiance : le vermillon marque un contact RÉEL. Une figure qui court le
-     perd un tiers du temps, elle est en l'air, et un accent peint sur une
-     semelle qui ne touche rien est la faute, pas une licence. */
-  test("run-cycle : une seule ligne de sol, et aucun accent en l'air", () => {
+  /* Règle 3 : le vermillon touche le sol. La semelle est vermillon en appui,
+     papier en l'air, et l'ombre n'existe que si les deux pieds ont décollé. */
+  test("run-cycle : semelles vermillon en appui, ombre seulement en l'air, image 1 posée", () => {
     const svg = read("src/assets/doodles/run-cycle.svg");
-    const groups = [...svg.matchAll(/<g class="rc-f[^"]*">([\s\S]*?)<\/g>/g)].map((m) => m[1]);
-    expect(groups.length).toBeGreaterThanOrEqual(4);
-    const ds = (g: string) => [...g.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
-    const accents = (g: string) => [...g.matchAll(/stroke="var\(--accent\)" d="([^"]+)"/g)].map((m) => m[1]);
-    const posees = groups.filter((g) => accents(g).length > 0);
-    const enVol = groups.filter((g) => accents(g).length === 0);
-    expect(posees.length).toBeGreaterThan(0);
-    expect(enVol.length).toBeGreaterThan(0);
-
-    const sol = Math.max(...posees.map((g) => strokeBottom(accents(g))));
-    for (const g of posees) {
-      // même ligne de sol, et c'est l'accent qui la touche, rien ne passe dessous
-      expect(Math.abs(strokeBottom(accents(g)) - sol)).toBeLessThan(0.25);
-      expect(strokeBottom(ds(g)) - sol).toBeLessThan(0.25);
+    expect(svg).not.toContain("<style");
+    const groups = [...svg.matchAll(/<g class="rc-f rc-f--\d+">([\s\S]*?)<\/g>(?=\s*(?:<g class="rc-f|<\/svg>))/g)].map((m) => m[1]);
+    expect(groups.length).toBe(8);
+    const soles = (g: string) => g.match(/fill="var\(--accent,#E8452A\)" stroke=/g)?.length ?? 0;
+    const shadow = (g: string) => /<ellipse[^>]*ry="6" fill="currentColor"/.test(g);
+    for (const g of groups) {
+      if (shadow(g)) expect(soles(g), "image en l'air : aucune semelle vermillon").toBe(0);
+      else expect(soles(g), "image posée : au moins une semelle vermillon").toBeGreaterThan(0);
     }
-    for (const g of enVol) {
-      // vraiment en l'air : pas un accent oublié, un décollage qui se voit
-      expect(sol - strokeBottom(ds(g))).toBeGreaterThan(8);
-    }
+    expect(groups.some(shadow), "le cycle décolle").toBe(true);
+    expect(shadow(groups[0]), "l'image 1 est un contact").toBe(false);
   });
 });

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Coffee } from "@/components/icons";
+import { AlertTriangle } from "@/components/icons";
+import { CaffeineIcon } from "@/components/domain/ConceptIcon";
 import type { CaffeineStep } from "@/data/nutrition/types";
 
 interface Props {
@@ -30,7 +31,7 @@ export function CaffeineTimeline({ steps, contraindicationsKeys = [] }: Props) {
                 className="zn-nut-step__mark zn-nut-ramp"
                 data-step={Math.min(idx + 1, 6)}
               >
-                <Coffee aria-hidden="true" />
+                <CaffeineIcon aria-hidden="true" />
               </span>
               <div className="zn-nut-step__body">
                 <p className="zn-nut-step__time">{t(step.timeLabelKey)}</p>

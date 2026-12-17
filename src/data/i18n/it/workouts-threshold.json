@@ -22,7 +22,7 @@
   "warmupTemplate.1.description": "3x30s accelerazioni progressive"
  },
  "THR-002": {
-  "$src": "5d3c53db",
+  "$src": "21d4593e",
   "coachingTips": [
    "Mantieni lo stesso ritmo in ogni ripetuta",
    "Recupero attivo ma molto lento",
@@ -46,7 +46,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "THR-003": {
-  "$src": "faf44e63",
+  "$src": "7fa11c83",
   "coachingTips": [
    "Primo approccio alla soglia",
    "I blocchi brevi aiutano a trovare il ritmo giusto",
@@ -130,7 +130,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "THR-006": {
-  "$src": "5d4bc497",
+  "$src": "d3f3a0b5",
   "coachingTips": [
    "Inizia in Z4 bassa, finisci in Z4 alta",
    "Progressione molto graduale",
@@ -150,7 +150,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "THR-007": {
-  "$src": "6a5a2969",
+  "$src": "04f95a91",
   "coachingTips": [
    "Punta a un tempo preciso al giro",
    "Ogni 2000m allo stesso crono",
@@ -244,7 +244,7 @@
   "warmupTemplate.1.description": "Accelerazioni"
  },
  "THR-011": {
-  "$src": "5d08d9c9",
+  "$src": "4e33d485",
   "coachingTips": [
    "Mantieni lo sforzo, non il ritmo",
    "Leggermente più duro in salita",
@@ -320,7 +320,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "THR-014": {
-  "$src": "09e853b7",
+  "$src": "cd1ef7fd",
   "coachingTips": [
    "Stare in scia aiuta a mantenere il ritmo",
    "Trova un compagno di livello simile",
@@ -340,7 +340,7 @@
   "warmupTemplate.0.description": "Corsa lenta insieme"
  },
  "THR-015": {
-  "$src": "521a5ff4",
+  "$src": "930a6482",
   "coachingTips": [
    "Solo un richiamo, non una seduta dura",
    "Ideale a -4 o -5 giorni dalla gara",
@@ -418,7 +418,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "THR-018": {
-  "$src": "8c237ba0",
+  "$src": "e1c1a040",
   "coachingTips": [
    "Obiettivo: lattato tra 2 e 4 mmol/L",
    "Regola il ritmo in tempo reale",
@@ -446,7 +446,7 @@
   "warmupTemplate.1.description": "Test del lattato basale"
  },
  "THR-019": {
-  "$src": "d90a2ba4",
+  "$src": "a243766e",
   "coachingTips": [
    "Z4 = sforzo intenso ma sostenibile per 5 minuti",
    "Il recupero di 3min permette di recuperare bene tra gli sforzi",
@@ -472,7 +472,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "THR-020": {
-  "$src": "d0271ba7",
+  "$src": "51d45b24",
   "coachingTips": [
    "Il ritmo CV si colloca tra soglia e VO2max, circa il tuo ritmo gara sui 30 minuti",
    "Il recupero breve (60-90s) è volutamente insufficiente per evitare l'esaurimento di D'",
@@ -498,7 +498,7 @@
   "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
  },
  "THR-021": {
-  "$src": "9fe76948",
+  "$src": "1bed17ad",
   "coachingTips": [
    "Le fasi 'under' al 95% della soglia NON sono recupero, resti sotto carico",
    "Le fasi 'over' al 105% della soglia devono inondare il sistema di lattato che le fasi 'under' smaltiranno",

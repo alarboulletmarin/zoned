@@ -5,7 +5,7 @@
       "id": "EX-LB-001",
       "name": "Squat goblet",
       "nameEn": "Goblet Squat",
-      "description": "Squat avec charge tenue devant la poitrine. Excellent pour apprendre le pattern de squat et renforcer quadriceps, fessiers et core. La position de la charge favorise un buste droit, ce qui en fait un exercice idéal pour les coureurs débutants en musculation.",
+      "description": "Squat avec charge tenue devant la poitrine. Excellent pour apprendre le schéma de squat et renforcer quadriceps, fessiers et core. La position de la charge favorise un buste droit, ce qui en fait un exercice idéal pour les coureurs débutants en musculation.",
       "descriptionEn": "Squat with weight held at chest level. Excellent for learning the squat pattern and strengthening quads, glutes and core. The front-loaded position encourages an upright torso, making it ideal for runners new to strength training.",
       "primaryMuscles": ["quadriceps", "glutes"],
       "secondaryMuscles": ["core_anterior", "hamstrings"],
@@ -334,8 +334,7 @@
         "Feel the work on the side of the glute"
       ],
       "regressionId": null,
-      "progressionId": "EX-LB-013",
-      "imageSlug": "clamshell"
+      "progressionId": "EX-LB-013"
     },
     {
       "id": "EX-LB-013",

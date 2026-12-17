@@ -27,7 +27,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "mur-marathon",
-    term: "Mur du Marathon",
+    term: "Mur du marathon",
     termEn: "Hitting the Wall (Bonking)",
     category: "nutrition",
     shortDefinition:
@@ -47,7 +47,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "fenetre-anabolique",
-    term: "Fenêtre Anabolique",
+    term: "Fenêtre anabolique",
     termEn: "Anabolic Window",
     category: "nutrition",
     shortDefinition:
@@ -107,7 +107,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "gels-energetiques",
-    term: "Gels Énergétiques",
+    term: "Gels énergétiques",
     termEn: "Energy Gels",
     category: "nutrition",
     shortDefinition:
@@ -127,7 +127,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "index-glycemique",
-    term: "Index Glycémique",
+    term: "Index glycémique",
     termEn: "Glycemic Index (GI)",
     category: "nutrition",
     shortDefinition:
@@ -147,7 +147,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "charge-glucidique",
-    term: "Charge Glucidique",
+    term: "Charge glucidique",
     termEn: "Carbo-Loading",
     category: "nutrition",
     shortDefinition:
@@ -187,7 +187,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "fer-coureur",
-    term: "Fer du Coureur",
+    term: "Fer du coureur",
     termEn: "Runner's Iron (Iron Deficiency)",
     category: "nutrition",
     shortDefinition:
@@ -214,7 +214,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "proteines-recuperation",
-    term: "Protéines de Récupération",
+    term: "Protéines de récupération",
     termEn: "Recovery Proteins",
     category: "nutrition",
     shortDefinition:
@@ -254,7 +254,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "boisson-isotonique",
-    term: "Boisson Isotonique",
+    term: "Boisson isotonique",
     termEn: "Isotonic Drink",
     category: "nutrition",
     shortDefinition:
@@ -294,7 +294,7 @@ export const nutritionTerms: GlossaryTerm[] = [
   },
   {
     id: "ratio-glucose-fructose",
-    term: "Ratio Glucose-Fructose",
+    term: "Ratio glucose-fructose",
     termEn: "Glucose-Fructose Ratio",
     category: "nutrition",
     shortDefinition:

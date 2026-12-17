@@ -44,7 +44,7 @@ export const GlossaryCard = memo(function GlossaryCard({
         style={{ "--gap": "var(--sp-4)" } as React.CSSProperties}
       >
         <span className="zn-fill">
-          {acronym && (
+          {acronym && acronym !== displayTerm && (
             <span className="zn-ecard__acronym">{acronym} </span>
           )}
           <span className="zn-ecard__title" lang={fallbackLang(term, "term")}>{displayTerm}</span>

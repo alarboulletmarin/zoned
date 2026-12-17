@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes, toZoneBarBlocks } from "@/components/visualization";
 import { getWorkoutHero } from "@/lib/export/workoutHero";
-import RunnersDuo from "@/assets/doodles/runners-duo.svg?react";
+import Duo from "@/assets/doodles/duo.svg?react";
 import { BgLayer, useCardWord } from "./_shared";
 import {
   PAPER,
@@ -152,7 +152,7 @@ export function PaperSheet({ workout, transparent }: ShareTemplateProps) {
           >
             {/* height 100% + the viewBox aspect: the drawing fits the space
                 left over instead of overflowing a long title. */}
-            <RunnersDuo
+            <Duo
               style={{ width: "100%", height: "100%", display: "block" }}
             />
           </div>

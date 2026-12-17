@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { Sun, Utensils, Coffee, HeartPulse, Moon } from "@/components/icons";
+import { Sun, HeartPulse, Moon } from "@/components/icons";
+import { FoodIcon, CaffeineIcon } from "@/components/domain/ConceptIcon";
 import type { IconProps } from "@/components/icons";
 import { proteinTimeline } from "@/data/nutrition";
 
-const ICONS: Array<React.ComponentType<IconProps>> = [Sun, Utensils, Coffee, HeartPulse, Moon];
+const ICONS: Array<React.ComponentType<IconProps>> = [Sun, FoodIcon, CaffeineIcon, HeartPulse, Moon];
 
 /**
  * Five protein doses across the day. Ordered by the clock, so the glyphs climb
@@ -22,7 +23,7 @@ export function ProteinTimingChart() {
         style={{ "--cols": 5, "--cols-md": 2 } as React.CSSProperties}
       >
         {proteinTimeline.map((step, i) => {
-          const Icon = ICONS[i] ?? Utensils;
+          const Icon = ICONS[i] ?? FoodIcon;
           return (
             <li key={step.labelKey} className="zn-nut-card">
               <div

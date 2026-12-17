@@ -1,6 +1,6 @@
 {
   "RP-001": {
-    "$src": "3660c5dd",
+    "$src": "1bfb7164",
     "coachingTips": [
       "Das Zieltempo genau anstreben",
       "Die Atmung kontrolliert halten",
@@ -94,7 +94,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "RP-005": {
-    "$src": "84c3ffaf",
+    "$src": "16df348a",
     "coachingTips": [
       "Gleichmäßige Anstrengung, nicht gleichmäßiges Tempo",
       "Steile Anstiege gehend bewältigen",
@@ -162,7 +162,7 @@
     "warmupTemplate.0.description": "Lockeres Traben"
   },
   "RP-008": {
-    "$src": "aad82fec",
+    "$src": "c583596c",
     "coachingTips": [
       "Nur eine Erinnerung an das Belastungsgefühl",
       "Ideal am Wettkampftag -4 oder -3",
@@ -184,7 +184,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "RP-009": {
-    "$src": "f620933e",
+    "$src": "b8ed0678",
     "coachingTips": [
       "800m-Zeit (min:sec) = Marathonzeit (h:min)",
       "Einfache, aber nicht perfekte Vorhersage",
@@ -234,7 +234,7 @@
     "warmupTemplate.1.description": "Lauf-ABC"
   },
   "RP-011": {
-    "$src": "7ac47c6b",
+    "$src": "ff6919b4",
     "coachingTips": [
       "Kontinuierliche Abfolge ohne Pausen",
       "Simuliert ein aggressives Finish beim Marathon",
@@ -368,7 +368,7 @@
     "warmupTemplate.1.description": "Progressive Steigerungsläufe"
   },
   "RP-015": {
-    "$src": "f4c13675",
+    "$src": "8f3c2cc1",
     "coachingTips": [
       "Diese Einheit 10 Tage vor dem 10-km-Lauf absolvieren",
       "Stärkt das Vertrauen für den Wettkampftag",
@@ -393,7 +393,7 @@
     "warmupTemplate.1.description": "Einige kurze Steigerungen"
   },
   "RP-016": {
-    "$src": "a663d329",
+    "$src": "34e1cfa4",
     "coachingTips": [
       "Den genauen Ablauf des Wettkampftags nachstellen",
       "Die Zeiten für den Wettkampftag notieren",
@@ -426,7 +426,7 @@
     "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen"
   },
   "RP-017": {
-    "$src": "02c5f0c3",
+    "$src": "d835cd32",
     "coachingTips": [
       "5-km-Tempo bedeutet anhaltende Belastung, aber keinen Sprint",
       "Die 3min Erholung ermöglichen eine vollständige Erholung zwischen den Belastungen",
@@ -478,7 +478,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "RP-019": {
-    "$src": "3e08851a",
+    "$src": "0c1fb2eb",
     "coachingTips": [
       "Halbmarathontempo = kontrollierte Anstrengung, regelmäßige Atmung",
       "Zwischen den Atemzügen solltest du ein paar Worte sagen können",
@@ -506,7 +506,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "RP-020": {
-    "$src": "2e0f7e0c",
+    "$src": "f0204082",
     "coachingTips": [
       "Marathontempo = angenehm, aber gleichmäßig anstrengend",
       "Kurze Sätze sollte man noch sprechen können",
@@ -534,7 +534,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "RP-021": {
-    "$src": "33b71ca2",
+    "$src": "bf5b5a54",
     "coachingTips": [
       "Das Tempo jedes Abschnitts muss genau dem angestrebten Wettkampftempo entsprechen",
       "Kurze Erholungsphasen helfen, die Qualität über die gesamte Distanz zu halten",
@@ -560,7 +560,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
   },
   "RP-022": {
-    "$src": "2d1e30da",
+    "$src": "b457c8e8",
     "coachingTips": [
       "Erholungskilometer bei 85-90 % des Marathontempos laufen, das ist kein lockeres Traben",
       "Das Gesamtvolumen (~30km einschließlich Aufwärmen und Abkühlen) macht diese Einheit zu einem zentralen Bestandteil der Marathonvorbereitung",
@@ -584,7 +584,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "RP-023": {
-    "$src": "5f459bd7",
+    "$src": "ed898c13",
     "coachingTips": [
       "Das Tempo sollte sich leicht anfühlen, du bist erholt",
       "Danach aufhören, auch wenn du mehr möchtest"

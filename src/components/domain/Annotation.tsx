@@ -29,8 +29,11 @@ import ArrowDownRight from "@/assets/doodles/arrow-down-right.svg?react";
 import ArrowDownLeft from "@/assets/doodles/arrow-down-left.svg?react";
 import ArrowUpRight from "@/assets/doodles/arrow-up-right.svg?react";
 import ArrowHook from "@/assets/doodles/arrow-hook.svg?react";
-import Pointing from "@/assets/doodles/pointing.svg?react";
+import pointRaw from "@/assets/doodles/point.svg?raw";
 import { cn } from "@/lib/utils";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Point = pointScene("point", pointRaw);
 
 const ARROWS: Record<string, FunctionComponent<SVGProps<SVGElement>>> = {
   "down-right": ArrowDownRight,
@@ -67,7 +70,7 @@ export function Annotation({
       data-align={align}
     >
       {figure && (
-        <Pointing className="zn-note__figure" aria-hidden="true" focusable="false" />
+        <Point className="zn-figure zn-note__figure" aria-hidden="true" focusable="false" />
       )}
       <span className="zn-note__text">{text}</span>
       <Arrow className="zn-note__arrow" aria-hidden="true" focusable="false" />

@@ -126,7 +126,7 @@ export function QRCard({ workout, transparent }: ShareTemplateProps) {
               color: zoneHex,
             }}
           >
-            Z{hero.dominantZone} · {zoneLabel}
+            Z{hero.dominantZone}, {zoneLabel}
           </div>
           <h1
             style={{
@@ -152,8 +152,8 @@ export function QRCard({ workout, transparent }: ShareTemplateProps) {
               marginTop: 6,
             }}
           >
-            {formatDurationMinutes(hero.durationMin)} ·{" "}
-            {t(`library:difficulty.${workout.difficulty}`)} · RPE {hero.rpe}/10
+            {formatDurationMinutes(hero.durationMin)}, {" "}
+            {t(`library:difficulty.${workout.difficulty}`)}, RPE {hero.rpe}/10
           </div>
         </div>
       </div>
