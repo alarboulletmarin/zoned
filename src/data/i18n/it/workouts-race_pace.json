@@ -1,6 +1,6 @@
 {
  "RP-001": {
-  "$src": "3660c5dd",
+  "$src": "1bfb7164",
   "coachingTips": [
    "Punta con precisione al tuo ritmo target",
    "Mantieni una respirazione controllata",
@@ -94,7 +94,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "RP-005": {
-  "$src": "84c3ffaf",
+  "$src": "16df348a",
   "coachingTips": [
    "Sforzo costante, non passo costante",
    "Cammina sulle salite ripide",
@@ -162,7 +162,7 @@
   "warmupTemplate.0.description": "Corsa lenta tranquilla"
  },
  "RP-008": {
-  "$src": "aad82fec",
+  "$src": "c583596c",
   "coachingTips": [
    "Solo un richiamo delle sensazioni",
    "Ideale a -4 o -3 giorni dalla gara",
@@ -184,7 +184,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "RP-009": {
-  "$src": "f620933e",
+  "$src": "b8ed0678",
   "coachingTips": [
    "Tempo sugli 800m (min:sec) = tempo maratona (h:min)",
    "Predittore semplice ma non perfetto",
@@ -234,7 +234,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "RP-011": {
-  "$src": "7ac47c6b",
+  "$src": "ff6919b4",
   "coachingTips": [
    "Sequenza continua senza pause",
    "Simula un finale di maratona aggressivo",
@@ -368,7 +368,7 @@
   "warmupTemplate.1.description": "Allunghi progressivi"
  },
  "RP-015": {
-  "$src": "f4c13675",
+  "$src": "8f3c2cc1",
   "coachingTips": [
    "Da fare 10 giorni prima della tua 10K",
    "Dà fiducia per il giorno della gara",
@@ -393,7 +393,7 @@
   "warmupTemplate.1.description": "Qualche breve accelerazione"
  },
  "RP-016": {
-  "$src": "a663d329",
+  "$src": "34e1cfa4",
   "coachingTips": [
    "Riproduci esattamente la tua routine di gara",
    "Annota i tempi per il giorno della gara",
@@ -426,7 +426,7 @@
   "warmupTemplate.0.description": "Corsa lenta molto progressiva"
  },
  "RP-017": {
-  "$src": "02c5f0c3",
+  "$src": "d835cd32",
   "coachingTips": [
    "Ritmo 5K = sforzo sostenuto ma non uno sprint",
    "Il recupero di 3min permette di recuperare bene tra gli sforzi",
@@ -478,7 +478,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "RP-019": {
-  "$src": "3e08851a",
+  "$src": "0c1fb2eb",
   "coachingTips": [
    "Ritmo mezza = sforzo controllato, respirazione regolare",
    "Dovresti riuscire a dire qualche parola tra un respiro e l'altro",
@@ -506,7 +506,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "RP-020": {
-  "$src": "2e0f7e0c",
+  "$src": "f0204082",
   "coachingTips": [
    "Ritmo maratona = confortevole ma sostenuto",
    "Dovresti riuscire a sostenere una conversazione con frasi brevi",
@@ -534,7 +534,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "RP-021": {
-  "$src": "33b71ca2",
+  "$src": "bf5b5a54",
   "coachingTips": [
    "Il ritmo di ogni segmento deve corrispondere esattamente al tuo ritmo gara obiettivo",
    "I recuperi brevi permettono di mantenere la qualità sulla distanza totale",
@@ -560,7 +560,7 @@
   "warmupTemplate.1.description": "Andature e 3× allunghi progressivi"
  },
  "RP-022": {
-  "$src": "2d1e30da",
+  "$src": "b457c8e8",
   "coachingTips": [
    "I chilometri di recupero restano all'85-90% del ritmo maratona, non è corsa lenta facile",
    "Il volume totale (~30km inclusi riscaldamento e defaticamento) la rende una seduta chiave della preparazione maratona",
@@ -584,7 +584,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "RP-023": {
-  "$src": "5f459bd7",
+  "$src": "ed898c13",
   "coachingTips": [
    "Il ritmo deve sembrarti facile, sei riposato",
    "Fermati lì anche se ne vorresti ancora"

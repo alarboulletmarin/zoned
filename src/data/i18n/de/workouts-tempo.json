@@ -1,6 +1,6 @@
 {
   "TMP-001": {
-    "$src": "fce9b18b",
+    "$src": "69f7e719",
     "coachingTips": [
       "Tempodauerlauf-Tempo = Marathon-Tempo + 10-20 s/km",
       "Du solltest kurze Sätze sprechen können",
@@ -22,7 +22,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "TMP-002": {
-    "$src": "1a6d7330",
+    "$src": "601e1eaf",
     "coachingTips": [
       "Perfekt für den Einstieg in den Tempodauerlauf",
       "Auf das Körpergefühl achten",
@@ -42,7 +42,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-003": {
-    "$src": "53704402",
+    "$src": "dde5fe21",
     "coachingTips": [
       "Anspruchsvolle Einheit, für normale Trainingswochen einplanen",
       "Vorher und nachher trinken",
@@ -64,7 +64,7 @@
     "warmupTemplate.1.description": "Steigerungsläufe"
   },
   "TMP-004": {
-    "$src": "c0846b1e",
+    "$src": "9b80e50c",
     "coachingTips": [
       "Jeden Abschnitt im gleichen Tempo laufen",
       "Die Erholung ist kurz, in Bewegung bleiben",
@@ -86,7 +86,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-005": {
-    "$src": "a2ed53b3",
+    "$src": "aabe72fa",
     "coachingTips": [
       "Sehr allmählich steigern, nur um wenige Sekunden/km",
       "Der letzte Block sollte gut zu bewältigen sein",
@@ -164,7 +164,7 @@
     "warmupTemplate.1.description": "Steigerungsläufe"
   },
   "TMP-008": {
-    "$src": "9461e183",
+    "$src": "209e10bc",
     "coachingTips": [
       "Mit der GPS-Uhr das Tempo einstellen",
       "Das Tempo bewusst wahrnehmen und verinnerlichen",
@@ -184,7 +184,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-009": {
-    "$src": "1b0796ec",
+    "$src": "fbe7e4ec",
     "coachingTips": [
       "Halbmarathontempo liegt zwischen Marathon- und Schwellentempo",
       "Kontrolliert atmen",
@@ -204,7 +204,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-010": {
-    "$src": "3e2c29fc",
+    "$src": "c1fbc6dc",
     "coachingTips": [
       "Die Anstrengung halten, nicht das Tempo",
       "Bergauf etwas mehr Druck geben",
@@ -268,7 +268,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-013": {
-    "$src": "db16df63",
+    "$src": "09f5fcdf",
     "coachingTips": [
       "GPS zu Hause lassen",
       "Nach Gefühl laufen",
@@ -288,7 +288,7 @@
     "warmupTemplate.0.description": "Locker joggen"
   },
   "TMP-014": {
-    "$src": "cf9a611e",
+    "$src": "0f71f028",
     "coachingTips": [
       "Trainingspartner auf ähnlichem Niveau finden",
       "Alle 5 Minuten wechseln, wer führt",
@@ -353,7 +353,7 @@
     "warmupTemplate.1.description": "Einige Steigerungen"
   },
   "TMP-017": {
-    "$src": "7e68d891",
+    "$src": "95e8b35a",
     "coachingTips": [
       "Z3 = anhaltende, aber gut zu bewältigende Anstrengung",
       "Kurze Sätze solltest du noch sprechen können",
@@ -381,7 +381,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "TMP-018": {
-    "$src": "0305c467",
+    "$src": "16e5aee2",
     "coachingTips": [
       "Jeder Abschnitt wird in gleichmäßigem Tempo gelaufen, ohne Tempowechsel innerhalb des Abschnitts",
       "Nie schneller als im Marathon-Tempo laufen, auch nicht am Ende der Einheit",
@@ -409,7 +409,7 @@
     "warmupTemplate.0.description": "Langsames Joggen"
   },
   "TMP-019": {
-    "$src": "7d13e7cf",
+    "$src": "43aa8073",
     "coachingTips": [
       "Diese Einheit wirkt am besten mit müden Beinen. Am Tag nach einem Qualitätstraining einplanen",
       "Das Zieltempo liegt zwischen Marathontempo und Laktatschwelle: gleichmäßig anstrengend, aber kontrollierbar",
@@ -431,7 +431,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "TMP-020": {
-    "$src": "20522ad3",
+    "$src": "5ea3b45e",
     "coachingTips": [
       "Der entscheidende Moment ist die Rückkehr zum Tempodauerlauf nach jedem Antritt: sofort das Tempo in Z3 halten",
       "Die Antritte sollten knackig, aber kontrolliert sein: 5K-Tempo, kein maximaler Sprint",

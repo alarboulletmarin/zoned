@@ -1,6 +1,6 @@
 {
  "HIL-001": {
-  "$src": "c09c73d4",
+  "$src": "b78e2c77",
   "coachingTips": [
    "Idealmente pendenza 8-12%",
    "Spingi con le braccia, ginocchia alte",
@@ -24,7 +24,7 @@
   "warmupTemplate.1.description": "Andature e 2-3 salite di riscaldamento"
  },
  "HIL-002": {
-  "$src": "913286c4",
+  "$src": "6ef309bd",
   "coachingTips": [
    "Ritmo sostenuto ma non sprint",
    "Mantieni la tecnica fino in cima",
@@ -72,7 +72,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "HIL-004": {
-  "$src": "e93cc62f",
+  "$src": "c0b5f647",
   "coachingTips": [
    "Spingi verso l'alto e in avanti",
    "Tempo di contatto al suolo minimo",
@@ -122,7 +122,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "HIL-006": {
-  "$src": "739da654",
+  "$src": "b972ab86",
   "coachingTips": [
    "Progressione logica dell'intensità",
    "Ascolta le tue sensazioni",
@@ -178,7 +178,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "HIL-008": {
-  "$src": "c596c0b2",
+  "$src": "ce449fc8",
   "coachingTips": [
    "Scegli una pendenza dolce (4-6%)",
    "Sforzo sostenuto ma non massimale",
@@ -200,7 +200,7 @@
   "warmupTemplate.0.description": "Corsa lenta molto progressiva"
  },
  "HIL-009": {
-  "$src": "cb70d6fa",
+  "$src": "18ba950f",
   "coachingTips": [
    "Trova un circuito con 3-4 salite",
    "Mantieni uno sforzo regolare",
@@ -220,7 +220,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "HIL-010": {
-  "$src": "b8110255",
+  "$src": "a1d2f76d",
   "coachingTips": [
    "Varia i tipi di salita",
    "Lavora sulla tecnica di trail running",
@@ -269,7 +269,7 @@
   "warmupTemplate.1.description": "Andature e mobilità delle caviglie"
  },
  "HIL-012": {
-  "$src": "5c2519d2",
+  "$src": "774ce960",
   "coachingTips": [
    "Da 6 a 8 ripetizioni a seconda della forma del giorno, 8 è il riferimento",
    "Ogni sprint deve essere a sforzo massimale; se rallenti, interrompi la seduta",
@@ -295,7 +295,7 @@
   "warmupTemplate.1.description": "Andature: skip alto, calciata dietro, rullata, più 2 salite al 70% dello sforzo"
  },
  "HIL-013": {
-  "$src": "6596aadf",
+  "$src": "99cabe84",
   "coachingTips": [
    "L'idea è progredire nella difficoltà: non partire dal tratto più ripido",
    "Adatta la tecnica alla pendenza: inclinati di più in avanti e accorcia la falcata nei tratti ripidi",
@@ -326,7 +326,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva in piano e inizio salita"
  },
  "HIL-014": {
-  "$src": "dd775b9c",
+  "$src": "b6d47ed4",
   "coachingTips": [
    "Lo sforzo percepito deve restare costante: il passo cambierà col terreno ma la sensazione resta la stessa",
    "Come diceva Lydiard: 'undulating, undulating, not hills', cerca terreno ondulato, non passi montani",
@@ -347,7 +347,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva sui primi saliscendi"
  },
  "HIL-015": {
-  "$src": "177f0d1b",
+  "$src": "75abf14b",
   "coachingTips": [
    "L'obiettivo NON è la velocità ma la tecnica: cadenza alta, passi brevi, busto dritto",
    "Inizia con pendenze dolci (4-5%) prima di passare a discese più ripide",
@@ -374,7 +374,7 @@
   "warmupTemplate.1.description": "Salita e discesa dolce in corsetta x2 per riscaldare i quadricipiti"
  },
  "HIL-016": {
-  "$src": "0f25efce",
+  "$src": "186cd410",
   "coachingTips": [
    "Appoggia tutto il piede sul gradino, sguardo 3-4 gradini avanti",
    "Usa le braccia: danno il ritmo",
@@ -400,7 +400,7 @@
   "warmupTemplate.1.description": "Andature poi 2 salite camminando a passo svelto"
  },
  "HIL-017": {
-  "$src": "e4a07ecd",
+  "$src": "284dd166",
   "coachingTips": [
    "Busto dritto, non inclinato in avanti: il gradino fornisce già la pendenza",
    "Spinta esplosiva, ginocchia alte, braccia a 90°",
@@ -428,7 +428,7 @@
   "warmupTemplate.1.description": "Andature (skip alto, calciata dietro) poi 3 salite progressive"
  },
  "HIL-018": {
-  "$src": "ebf97268",
+  "$src": "7bf5303c",
   "coachingTips": [
    "Un gradino alla volta: cadenza elevata, piedi leggeri",
    "Due gradini alla volta: spingi forte sulla gamba d'appoggio, estensione completa dell'anca",
@@ -460,7 +460,7 @@
   "warmupTemplate.1.description": "Andature poi 2 salite un gradino alla volta a ritmo moderato"
  },
  "HIL-019": {
-  "$src": "ffab4974",
+  "$src": "1e96f13d",
   "coachingTips": [
    "Lo sforzo di 60s richiede circa 150 gradini: su una scala corta, concatena salita, pianerottolo corso e rampa successiva",
    "Stessa intensità dai 15s ai 60s: regola il ritmo sui 60s, non sui 15s",
@@ -499,7 +499,7 @@
   "warmupTemplate.1.description": "Andature e 4 allunghi progressivi in piano"
  },
  "HIL-020": {
-  "$src": "1288209e",
+  "$src": "ab05c4de",
   "coachingTips": [
    "Atterraggio morbido sull'avampiede, ginocchia in asse",
    "Saltelli su una gamba: massimo 12 gradini, interrompi la serie se l'atterraggio si degrada",
@@ -540,7 +540,7 @@
   "warmupTemplate.1.description": "Andature, mobilità delle caviglie e 2 salite di scale correndo"
  },
  "HIL-021": {
-  "$src": "a9de1abd",
+  "$src": "77c452e4",
   "coachingTips": [
    "Una scalinata lunga (80-120 gradini) o una passerella con pianerottoli",
    "Ritmo soglia in salita: dovresti riuscire a dire qualche parola",

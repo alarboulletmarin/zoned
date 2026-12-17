@@ -16,7 +16,7 @@ export const recuperation: PrebuiltWeek = {
   icon: "Leaf",
   difficulty: "beginner",
   category: "recovery",
-  provenance: "Périodisation, semaine de décharge (deload)",
+  provenance: "Périodisation, semaine de décharge",
   provenanceEn: "Periodization, deload week",
   whyItWorks:
     "La progression ne vient pas de l'entraînement seul mais de la récupération qui le suit. En coupant volume et intensité une semaine, on dissipe la fatigue accumulée et on laisse la supercompensation s'exprimer, on revient plus fort, pas plus fatigué.",

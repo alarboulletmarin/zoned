@@ -1,6 +1,6 @@
 {
  "MIX-001": {
-  "$src": "82550134",
+  "$src": "824654ec",
   "coachingTips": [
    "Il blocco tempo prepara le gambe agli intervalli",
    "Tieni il meglio per la fine",
@@ -98,7 +98,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "MIX-004": {
-  "$src": "bcafa649",
+  "$src": "99bf8701",
   "coachingTips": [
    "Adatta il blocco di qualità in base alla forma",
    "La fatica pregressa rende il blocco più duro",
@@ -122,7 +122,7 @@
   "warmupTemplate.0.description": "Inizio tranquillo"
  },
  "MIX-005": {
-  "$src": "45d1fb11",
+  "$src": "f5e6062e",
   "coachingTips": [
    "Accelera leggermente a ogni intervallo",
    "Il tempo arriva su gambe già affaticate",
@@ -204,7 +204,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "MIX-008": {
-  "$src": "0957de19",
+  "$src": "f72d46c9",
   "coachingTips": [
    "Il test indica la forma del giorno",
    "Adatta il seguito di conseguenza",
@@ -250,7 +250,7 @@
   "warmupTemplate.0.description": "Inizio molto progressivo"
  },
  "MIX-010": {
-  "$src": "5a571299",
+  "$src": "8c7992c1",
   "coachingTips": [
    "Solo un richiamo dei diversi ritmi",
    "Nessuna fatica residua",
@@ -307,7 +307,7 @@
   "warmupTemplate.1.description": "Mobilità e allunghi"
  },
  "MIX-012": {
-  "$src": "05a2b198",
+  "$src": "8ea89b10",
   "coachingTips": [
    "80% dello sprint = veloce ma controllato",
    "Perfetto per scoprire il protocollo",
@@ -335,7 +335,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "MIX-013": {
-  "$src": "2a7698b0",
+  "$src": "85bdea2a",
   "coachingTips": [
    "Aggiungi un blocco ogni 2 settimane",
    "Non superare i 4 blocchi per seduta",
@@ -363,7 +363,7 @@
   "warmupTemplate.1.description": "Mobilità"
  },
  "MIX-014": {
-  "$src": "0c9f1a0b",
+  "$src": "881229e1",
   "coachingTips": [
    "Privilegia la reattività a terra rispetto all'altezza dei salti",
    "Atterra sull'avampiede con un tempo di contatto minimo",

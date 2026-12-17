@@ -1,6 +1,6 @@
 {
   "FAR-001": {
-    "$src": "9453f868",
+    "$src": "82057368",
     "coachingTips": [
       "Orientierungspunkte auf der Strecke nutzen",
       "Dauer je nach Gefühl variieren",
@@ -20,7 +20,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-002": {
-    "$src": "6b5b7c0c",
+    "$src": "94d31c8d",
     "coachingTips": [
       "Geländemerkmale nutzen",
       "Anstiege zügig laufen",
@@ -100,7 +100,7 @@
     "warmupTemplate.1.description": "Steigerungsläufe"
   },
   "FAR-005": {
-    "$src": "1d9f16de",
+    "$src": "2e1bea42",
     "coachingTips": [
       "Das Gelände bestimmt die Belastungen",
       "Auf gut laufbaren Abschnitten Druck machen",
@@ -142,7 +142,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-007": {
-    "$src": "522641ca",
+    "$src": "f5a6740b",
     "coachingTips": [
       "An das Niveau der Gruppe anpassen",
       "Die Führung bei den Belastungen abwechseln",
@@ -218,7 +218,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-010": {
-    "$src": "09e39aaa",
+    "$src": "35ea4012",
     "coachingTips": [
       "Die Steigerungen sind moderat, keine Sprints",
       "Sichtbare Orientierungspunkte wie Laternen oder Bäume nutzen",
@@ -244,7 +244,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen"
   },
   "FAR-011": {
-    "$src": "83da659c",
+    "$src": "2a8752d6",
     "coachingTips": [
       "Die Belastung nach Gefühl und nicht nach GPS-Tempo steuern, instinktiv wie die Kenianer laufen",
       "Die Erholung ist ein anhaltender, lockerer Dauerlauf und kein Gehen oder sehr langsames Traben",
@@ -267,7 +267,7 @@
     "warmupTemplate.0.description": "Progressives Traben auf einem Weg"
   },
   "FAR-012": {
-    "$src": "4551dbeb",
+    "$src": "1f8345f1",
     "coachingTips": [
       "Die Belastung soll allmählich steigen, nicht von Anfang an sprinten",
       "Die letzte Belastung von 1 Minute sollte die schnellste der gesamten Einheit sein",
@@ -306,7 +306,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 3 Steigerungsläufe"
   },
   "FAR-013": {
-    "$src": "25b2b8a0",
+    "$src": "cbb63605",
     "coachingTips": [
       "Das Schwellentempo entspricht deinem Halbmarathontempo oder ist etwas schneller",
       "Die Erholungsminute wird in zügigem Trab gelaufen, nicht gehend",
@@ -329,7 +329,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-014": {
-    "$src": "004613c8",
+    "$src": "6a7e98c5",
     "coachingTips": [
       "Die Anstrengung trotz zunehmender Dauer gleich halten, bei 5 min nicht langsamer werden",
       "Eine kurze Erholung, halb so lang wie die Belastung, hält die Stoffwechselbelastung aufrecht",
@@ -366,7 +366,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-015": {
-    "$src": "5c0be9ec",
+    "$src": "4a5ea329",
     "coachingTips": [
       "Eine Zufallstimer-App oder einen Partner mit Pfeife verwenden",
       "Unvorhersehbarkeit ist entscheidend: Intervalle nicht im Voraus planen",
@@ -387,7 +387,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-016": {
-    "$src": "39be1537",
+    "$src": "48bd7c8b",
     "coachingTips": [
       "Jedes Niveau muss in einem KONKRETEN Wettkampftempo gelaufen werden, nicht einfach „schnell“ oder „moderat“",
       "Der Wechsel zwischen Tempi trainiert das Nervensystem darin, schnell die „Gänge“ zu wechseln",

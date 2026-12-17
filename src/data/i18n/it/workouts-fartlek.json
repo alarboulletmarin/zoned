@@ -1,6 +1,6 @@
 {
  "FAR-001": {
-  "$src": "9453f868",
+  "$src": "82057368",
   "coachingTips": [
    "Usa i punti di riferimento del percorso",
    "Varia le durate in base a come ti senti",
@@ -20,7 +20,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-002": {
-  "$src": "6b5b7c0c",
+  "$src": "94d31c8d",
   "coachingTips": [
    "Sfrutta il profilo del terreno",
    "Spingi in salita",
@@ -100,7 +100,7 @@
   "warmupTemplate.1.description": "Accelerazioni"
  },
  "FAR-005": {
-  "$src": "1d9f16de",
+  "$src": "2e1bea42",
   "coachingTips": [
    "Lascia che il terreno detti gli sforzi",
    "Spingi nei tratti corribili",
@@ -142,7 +142,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-007": {
-  "$src": "522641ca",
+  "$src": "f5a6740b",
   "coachingTips": [
    "Adattati al livello del gruppo",
    "Alternate chi guida gli sforzi",
@@ -218,7 +218,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-010": {
-  "$src": "09e39aaa",
+  "$src": "35ea4012",
   "coachingTips": [
    "Le accelerazioni sono moderate, non sprint",
    "Usa riferimenti visivi (lampioni, alberi)",
@@ -244,7 +244,7 @@
   "warmupTemplate.1.description": "Stretching dinamico"
  },
  "FAR-011": {
-  "$src": "83da659c",
+  "$src": "2a8752d6",
   "coachingTips": [
    "Lo sforzo si basa sulle sensazioni, non sul ritmo GPS: corri d'istinto come i kenioti",
    "Il recupero è una corsa fluida sostenuta (float), non camminata né corsa lentissima",
@@ -267,7 +267,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva su sentiero"
  },
  "FAR-012": {
-  "$src": "4551dbeb",
+  "$src": "1f8345f1",
   "coachingTips": [
    "Lo sforzo deve aumentare progressivamente, non sprintare dall'inizio",
    "L'ultimo sforzo da 1 minuto deve essere il più veloce dell'intera seduta",
@@ -306,7 +306,7 @@
   "warmupTemplate.1.description": "Andature e 3x accelerazioni"
  },
  "FAR-013": {
-  "$src": "25b2b8a0",
+  "$src": "cbb63605",
   "coachingTips": [
    "Il ritmo soglia corrisponde al tuo ritmo mezza maratona o leggermente più veloce",
    "Il minuto di recupero è una corsa sostenuta, non camminata",
@@ -329,7 +329,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-014": {
-  "$src": "004613c8",
+  "$src": "6a7e98c5",
   "coachingTips": [
    "Lo sforzo deve restare costante nonostante l'aumento di durata, non rallentare sui 5min",
    "Il recupero breve (metà del tempo di sforzo) mantiene lo stress metabolico",
@@ -366,7 +366,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-015": {
-  "$src": "5c0be9ec",
+  "$src": "4a5ea329",
   "coachingTips": [
    "Usa un'app timer casuale o un compagno con un fischietto",
    "L'imprevedibilità è la chiave: non pianificare gli intervalli in anticipo",
@@ -387,7 +387,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-016": {
-  "$src": "39be1537",
+  "$src": "48bd7c8b",
   "coachingTips": [
    "Ogni gradino va corso a un ritmo gara SPECIFICO, non semplicemente 'veloce' o 'moderato'",
    "Passare da un ritmo all'altro allena il sistema nervoso a cambiare 'marcia' rapidamente",

@@ -115,7 +115,7 @@
         }
       ],
       "coachingTips": [
-        "Visez précisément votre allure cible",
+        "Vise précisément ton allure cible",
         "Respiration contrôlée",
         "Parfait sur parcours plat et mesuré"
       ],
@@ -687,8 +687,8 @@
       ],
       "coachingTips": [
         "Effort constant, pas allure constante",
-        "Marchez les montées raides",
-        "Testez votre équipement"
+        "Marche les montées raides",
+        "Teste ton équipement"
       ],
       "coachingTipsEn": [
         "Constant effort, not constant pace",
@@ -1133,7 +1133,7 @@
       "coachingTips": [
         "Juste un rappel des sensations",
         "Idéal J-4 ou J-3",
-        "Terminez frais et confiant"
+        "Termine frais et confiant"
       ],
       "coachingTipsEn": [
         "Just a reminder of the sensations",
@@ -1282,7 +1282,7 @@
       "coachingTips": [
         "Temps 800m (min:sec) = temps marathon (h:min)",
         "Prédicteur simple mais pas parfait",
-        "Construction progressive : commencez par 6x800m",
+        "Construction progressive : commence par 6x800m",
         "Récup = même durée que l'effort"
       ],
       "coachingTipsEn": [
@@ -1467,7 +1467,7 @@
       "id": "RP-011",
       "name": "Cutdown marathon",
       "nameEn": "Marathon Cutdown",
-      "description": "Seance en decroissance: 5km allure marathon, 3km allure semi, 1.5km allure 10K. Simule le finish de marathon avec negative split.",
+      "description": "Seance en decroissance: 5km allure marathon, 3km allure semi, 1.5km allure 10K. Simule le finish de marathon avec une course en négatif (negative split).",
       "descriptionEn": "Descending session: 5km at marathon pace, 3km at half pace, 1.5km at 10K pace. Simulates marathon finish with negative split.",
       "category": "race_pace",
       "sessionType": "tempo",
@@ -2428,7 +2428,7 @@
       "coachingTips": [
         "À faire 10 jours avant le 10K",
         "Met en confiance pour le jour J",
-        "Si vous tenez 6km, vous tiendrez 10km",
+        "Si tu tiens 6km, tu tiendras 10km",
         "Ne pas forcer, juste valider l'allure",
         "Séance qui booste le mental"
       ],
@@ -2638,11 +2638,11 @@
         }
       ],
       "coachingTips": [
-        "Reproduisez exactement votre routine course",
-        "Notez les timings pour le jour J",
-        "Testez votre tenue et chaussures",
-        "Terminez 5-10min avant le départ fictif",
-        "Mémorisez les sensations d'être prêt"
+        "Reproduis exactement ta routine course",
+        "Note les timings pour le jour J",
+        "Teste ta tenue et chaussures",
+        "Termine 5-10min avant le départ fictif",
+        "Mémorise les sensations d'être prêt"
       ],
       "coachingTipsEn": [
         "Reproduce your exact race routine",
@@ -2798,7 +2798,7 @@
       "coachingTips": [
         "Allure 5K = effort soutenu mais pas un sprint",
         "La récupération de 3min permet de bien récupérer entre les efforts",
-        "Concentrez-vous sur un rythme régulier",
+        "Concentre-toi sur un rythme régulier",
         "Séance idéale pour découvrir sa vitesse spécifique"
       ],
       "coachingTipsEn": [
@@ -3122,8 +3122,8 @@
       ],
       "coachingTips": [
         "Allure semi = effort contrôlé, respiration régulière",
-        "Vous devez pouvoir dire quelques mots entre les respirations",
-        "La récupération de 5min est importante : ne la raccourcissez pas",
+        "Tu dois pouvoir dire quelques mots entre les respirations",
+        "La récupération de 5min est importante : ne la raccourcis pas",
         "Séance passerelle vers les sorties longues à allure spécifique"
       ],
       "coachingTipsEn": [
@@ -3291,8 +3291,8 @@
       ],
       "coachingTips": [
         "Allure marathon = confortable mais soutenue",
-        "Vous devez pouvoir tenir une conversation en phrases courtes",
-        "Mémorisez cette sensation : c'est votre vitesse de croisière",
+        "Tu dois pouvoir tenir une conversation en phrases courtes",
+        "Mémorise cette sensation : c'est ta vitesse de croisière",
         "Séance fondatrice pour la préparation marathon"
       ],
       "coachingTipsEn": [
@@ -3448,9 +3448,9 @@
         }
       ],
       "coachingTips": [
-        "L'allure de chaque segment doit correspondre exactement à votre allure cible de course",
+        "L'allure de chaque segment doit correspondre exactement à ton allure cible de course",
         "Les courtes récupérations permettent de maintenir la qualité sur la distance totale",
-        "Adaptez la distance à votre objectif : 10 km en 3×3,3 km, semi en 3×7 km, 5 km en 3×1,7 km",
+        "Adapte la distance à ton objectif : 10 km en 3×3,3 km, semi en 3×7 km, 5 km en 3×1,7 km",
         "Idéale 2-3 semaines avant la course cible comme répétition générale à moindre stress"
       ],
       "coachingTipsEn": [
@@ -3598,8 +3598,8 @@
       "coachingTips": [
         "Les kilomètres de récupération restent à 85-90% allure marathon, ce n'est pas du footing facile",
         "Le volume total (~30 km avec échauffement et retour au calme) en fait une séance clé de la préparation marathon",
-        "Programmez cette séance 6-10 semaines avant le marathon, suivie de 5-7 jours faciles",
-        "Si vous ne pouvez pas maintenir l'allure sur le 4e bloc, la séance est trop ambitieuse : réduisez à 3 × 5 km"
+        "Programme cette séance 6-10 semaines avant le marathon, suivie de 5-7 jours faciles",
+        "Si tu ne peux pas maintenir l'allure sur le 4e bloc, la séance est trop ambitieuse : réduis à 3 × 5 km"
       ],
       "coachingTipsEn": [
         "Recovery kilometers stay at 85-90% marathon pace, this is not easy jogging",
@@ -3742,8 +3742,8 @@
         }
       ],
       "coachingTips": [
-        "L'allure doit sembler facile, vous êtes reposé",
-        "Arrêtez-vous là même si vous en voulez plus"
+        "L'allure doit sembler facile, tu es reposé",
+        "Arrête-toi là même si tu en veux plus"
       ],
       "coachingTipsEn": [
         "The pace should feel easy, you are rested",

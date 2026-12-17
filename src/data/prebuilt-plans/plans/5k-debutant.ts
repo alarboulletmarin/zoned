@@ -5,7 +5,7 @@ export const plan5kDebutant: PrebuiltPlan = {
   "slug": "5k-debutant",
   "name": "5K débutant",
   "nameEn": "5K Beginner",
-  "description": "Plan de 8 semaines pour préparer votre premier 5K. Progression douce vers la ligne d'arrivée.",
+  "description": "Plan de 8 semaines pour préparer ton premier 5K. Progression douce vers la ligne d'arrivée.",
   "descriptionEn": "8-week plan to prepare your first 5K. Gentle progression toward the finish line.",
   "icon": "Zap",
   "difficulty": "beginner",

@@ -1,6 +1,6 @@
 {
   "REC-001": {
-    "$src": "872b1241",
+    "$src": "ba106bce",
     "coachingTips": [
       "Langsam genug laufen, um sich problemlos zu unterhalten",
       "Wenn du nicht durch die Nase atmen kannst, langsamer werden",
@@ -16,7 +16,7 @@
     "name": "Regenerationstrab"
   },
   "REC-002": {
-    "$src": "ac0003be",
+    "$src": "485e317f",
     "coachingTips": [
       "Du musst dich nicht schlecht fühlen, wenn du gehst, genau darum geht es",
       "Ideal zwei Tage nach einem Wettkampf",
@@ -36,7 +36,7 @@
     "warmupTemplate.0.description": "Zügiges Gehen"
   },
   "REC-003": {
-    "$src": "32c5389e",
+    "$src": "5ae28b59",
     "coachingTips": [
       "24-48h nach dem Wettkampf absolvieren, nicht am Wettkampftag",
       "Noch langsamer laufen als sonst",
@@ -54,7 +54,7 @@
     "name": "Regenerationslauf nach dem Wettkampf"
   },
   "REC-004": {
-    "$src": "3497d6f9",
+    "$src": "487c5915",
     "coachingTips": [
       "Eine angenehme statt einer möglichst effizienten Strecke wählen",
       "Die Landschaft genießen und abschalten",
@@ -70,7 +70,7 @@
     "name": "Erholungslauf in der Natur"
   },
   "REC-005": {
-    "$src": "eb59b06e",
+    "$src": "4379ecc5",
     "coachingTips": [
       "Dehnen nach dem Lauf ist hier wichtig",
       "Bei Verfügbarkeit eine Faszienrolle verwenden",
@@ -90,7 +90,7 @@
     "warmupTemplate.0.description": "Gelenkmobilität"
   },
   "REC-006": {
-    "$src": "b423bb22",
+    "$src": "b873fc80",
     "coachingTips": [
       "Nüchtern oder nach einem kleinen Snack laufen",
       "Ziel ist die Aktivierung, nicht das Training",
@@ -106,7 +106,7 @@
     "name": "Erholung am Doppeltag (morgens)"
   },
   "REC-007": {
-    "$src": "496cc800",
+    "$src": "3dbbd972",
     "coachingTips": [
       "Beschleunigungen aktivieren schnell zuckende Muskelfasern, ohne Ermüdung zu verursachen",
       "Am Ende frisch und reaktionsfähig fühlen",
@@ -126,7 +126,7 @@
     "name": "Lockerung vor dem Wettkampf"
   },
   "REC-008": {
-    "$src": "b714c49c",
+    "$src": "6e58267d",
     "coachingTips": [
       "3-4 Stunden vor dem Wettkampfstart absolvieren",
       "Nur, wenn du diese Routine gewohnt bist",
@@ -144,7 +144,7 @@
     "name": "Lockerer Lauf am Wettkampfmorgen"
   },
   "REC-009": {
-    "$src": "da25e5da",
+    "$src": "847be9cc",
     "coachingTips": [
       "Inspiriert vom kenianischen Ansatz: hoher Umfang, sehr niedrige Intensität",
       "Die Herzfrequenz sollte 70 % der maximalen Herzfrequenz nie überschreiten",
@@ -164,7 +164,7 @@
     "name": "Langer Regenerationslauf"
   },
   "REC-010": {
-    "$src": "73ac7cb3",
+    "$src": "34d2da4f",
     "coachingTips": [
       "Yoga nach dem Lauf verbessert Beweglichkeit und Erholung",
       "Auf Positionen für Hüfte, hintere Oberschenkelmuskulatur und Waden konzentrieren",
@@ -186,7 +186,7 @@
     "name": "Yoga-Laufeinheit"
   },
   "REC-011": {
-    "$src": "56f3a474",
+    "$src": "ca461674",
     "coachingTips": [
       "Keine Belastung, nur die Beine bewegen",
       "Ideal am Tag vor oder zwei Tage vor einem Wettkampf",
@@ -207,7 +207,7 @@
     "warmupTemplate.0.description": "2-3 Minuten zügig gehen"
   },
   "REC-012": {
-    "$src": "19771bfb",
+    "$src": "e80b1e19",
     "coachingTips": [
       "Die Steigerungsläufe aktivieren schnell zuckende Muskelfasern, ohne zu ermüden",
       "Sich am Ende reaktionsbereit und startklar fühlen",
@@ -233,7 +233,7 @@
     "warmupTemplate.0.description": "2 Minuten zügig gehen"
   },
   "REC-013": {
-    "$src": "b5fe354d",
+    "$src": "40449ea7",
     "coachingTips": [
       "Mit 10-15 Minuten beginnen, wenn du noch nie barfuß gelaufen bist, und allmählich steigern",
       "Eine gepflegte Rasenfläche wählen und auf spitze Gegenstände prüfen",
@@ -256,7 +256,7 @@
     "name": "Barfuß-Regeneration auf Gras"
   },
   "REC-014": {
-    "$src": "eed9eb3a",
+    "$src": "e79113da",
     "coachingTips": [
       "Einen Auftriebsgürtel nutzen, um eine aufrechte Haltung beizubehalten",
       "Die optimale Schrittfrequenz liegt bei etwa 70-80 Schritten pro Minute und ist damit niedriger als beim Laufen an Land",
@@ -277,7 +277,7 @@
     "warmupTemplate.0.description": "5min sehr langsames Aqua-Jogging, um sich an das Wasser zu gewöhnen"
   },
   "REC-015": {
-    "$src": "ae5ba76e",
+    "$src": "0ee2db46",
     "coachingTips": [
       "Der Lauf sollte sehr langsam bleiben: Hauptziel ist Mobilität, nicht Ausdauertraining",
       "Auf die für den eigenen Körper typischen Spannungsbereiche konzentrieren",
@@ -308,7 +308,7 @@
     "warmupTemplate.0.description": "Gehen mit Arm- und Rumpfdrehungen"
   },
   "REC-016": {
-    "$src": "920a32ed",
+    "$src": "31dc5bf3",
     "coachingTips": [
       "Die Uhr zu Hause lassen oder das Display verdecken: ohne Daten laufen",
       "Wenn du die ganze Zeit durch die Nase atmen kannst, ist das Tempo richtig",

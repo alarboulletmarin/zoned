@@ -1,6 +1,6 @@
 {
   "CYC-001": {
-    "$src": "65a7e9ce",
+    "$src": "819bb418",
     "coachingTips": [
       "Kleiner Gang, hohe Trittfrequenz, keine Belastung der Beine",
       "Durch die Nase atmen, um die Intensität niedrig zu halten",
@@ -16,7 +16,7 @@
     "name": "Regeneratives Radfahren"
   },
   "CYC-002": {
-    "$src": "1fc5151f",
+    "$src": "58a2c9fa",
     "coachingTips": [
       "Im unteren Bereich der Zone bleiben und nicht in Z3 abdriften",
       "Gleichmäßige Trittfrequenz und gleichmäßige Belastung, ein Gespräch sollte möglich sein",
@@ -36,7 +36,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen"
   },
   "CYC-003": {
-    "$src": "0686b3dd",
+    "$src": "6a3bbbdb",
     "coachingTips": [
       "Auf „angenehm anstrengend“ zielen, nicht auf volles Z4",
       "Trittfrequenz 85-95 rpm, Atmung kontrolliert halten",
@@ -58,7 +58,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen + 3×1' in Z3 zur Aktivierung"
   },
   "CYC-004": {
-    "$src": "43553d7f",
+    "$src": "b840fb63",
     "coachingTips": [
       "Erste Minute an der unteren Schwelle, letzte Minute an der oberen Schwelle",
       "Fällt die Leistung in der letzten Wiederholung um mehr als 5 %, war die Belastung zu hoch",
@@ -102,7 +102,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen + 2×1' Z4 + 2×30\" Z5"
   },
   "CYC-006": {
-    "$src": "0a21db8d",
+    "$src": "51ce6667",
     "coachingTips": [
       "Alle 45 min essen, mindestens 60g Kohlenhydrate pro Stunde",
       "Je nach Hitze 500-750 ml pro Stunde trinken",
@@ -122,7 +122,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen in Z1"
   },
   "CYC-007": {
-    "$src": "39fc1368",
+    "$src": "77d729d0",
     "coachingTips": [
       "Wenn die Leistung im letzten Block um mehr als 5 % abfällt, war die Einheit zu hart",
       "Gleichmäßige Trittfrequenz um 90 rpm",
@@ -144,7 +144,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen + 2×1' in Z3 zur Aktivierung"
   },
   "CYC-008": {
-    "$src": "e96e2fce",
+    "$src": "542e97d4",
     "coachingTips": [
       "Zwischen den Belastungen vollständig erholen, hier zählen Qualität und nicht Umfang",
       "Für maximales Drehmoment im Wiegetritt starten",
@@ -190,7 +190,7 @@
     "warmupTemplate.0.description": "Progressives Aufwärmen + 2×30 s Z5"
   },
   "CYC-010": {
-    "$src": "3e9f18a1",
+    "$src": "1f27b5c7",
     "coachingTips": [
       "Strikt niedrige Trittfrequenz, der Fokus liegt auf Kraft",
       "Sitzen bleiben, nur bei Antritten im Stehen ziehen",

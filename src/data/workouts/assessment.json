@@ -87,9 +87,9 @@
         }
       ],
       "coachingTips": [
-        "Partez vite mais pas en sprint",
-        "Maintenez un effort constant sur les 6 minutes",
-        "Notez la distance au mètre près",
+        "Pars vite mais pas en sprint",
+        "Maintiens un effort constant sur les 6 minutes",
+        "Note la distance au mètre près",
         "VMA (km/h) = distance (m) / 100"
       ],
       "coachingTipsEn": [
@@ -377,8 +377,8 @@
         }
       ],
       "coachingTips": [
-        "Gérez votre allure : le premier km ne doit pas être le plus rapide",
-        "Visez des splits réguliers",
+        "Gère ton allure : le premier km ne doit pas être le plus rapide",
+        "Vise des temps de passage réguliers",
         "Ce temps permet d'estimer VMA, seuil et allures marathon",
         "Idéalement sur piste ou parcours certifié"
       ],
@@ -555,7 +555,7 @@
       "id": "ASS-005",
       "name": "Test de Cooper (12 minutes)",
       "nameEn": "Cooper Test (12 Minutes)",
-      "description": "Test d'endurance de 12 minutes créé par le Dr Kenneth Cooper en 1968. Courez la plus grande distance possible en 12 minutes. Formule : VO2max = (distance en mètres - 504.9) / 44.73. Corrélation de 0.90 avec le VO2max mesuré en laboratoire.",
+      "description": "Test d'endurance de 12 minutes créé par le Dr Kenneth Cooper en 1968. Cours la plus grande distance possible en 12 minutes. Formule : VO2max = (distance en mètres - 504.9) / 44.73. Corrélation de 0.90 avec le VO2max mesuré en laboratoire.",
       "descriptionEn": "12-minute endurance test created by Dr. Kenneth Cooper in 1968. Run the greatest distance possible in 12 minutes. Formula: VO2max = (distance in meters - 504.9) / 44.73. Correlation of 0.90 with laboratory-measured VO2max.",
       "category": "assessment",
       "sessionType": "vo2max",
@@ -604,7 +604,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "Test 12 minutes : courez la plus grande distance possible à effort soutenu",
+          "description": "Test 12 minutes : cours la plus grande distance possible à effort soutenu",
           "descriptionEn": "12-minute test: run the greatest distance possible at sustained effort",
           "durationMin": 12,
           "zone": "Z5"
@@ -613,7 +613,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "Test 12 minutes : courez la plus grande distance possible à effort soutenu",
+          "description": "Test 12 minutes : cours la plus grande distance possible à effort soutenu",
           "descriptionEn": "12-minute test: run the greatest distance possible at sustained effort",
           "durationSec": 720,
           "zone": "Z5",
@@ -639,9 +639,9 @@
         }
       ],
       "coachingTips": [
-        "Dosez votre effort : partez à une allure que vous pouvez tenir 12 minutes, pas en sprint",
-        "L'allure idéale est entre votre allure 3000m et 5000m",
-        "Notez la distance totale au mètre près pour le calcul du VO2max"
+        "Dose ton effort : pars à une allure que tu peux tenir 12 minutes, pas en sprint",
+        "L'allure idéale est entre ton allure 3000m et 5000m",
+        "Note la distance totale au mètre près pour le calcul du VO2max"
       ],
       "coachingTipsEn": [
         "Pace yourself: start at a pace you can hold for 12 minutes, not a sprint",
@@ -770,7 +770,7 @@
       "coachingTips": [
         "Un cardiofréquencemètre précis est indispensable pour ce test",
         "Le point de déflexion est le moment où la FC cesse d'augmenter linéairement avec la vitesse",
-        "Réalisez le test sur piste pour un contrôle précis de la vitesse"
+        "Réalise le test sur piste pour un contrôle précis de la vitesse"
       ],
       "coachingTipsEn": [
         "An accurate heart rate monitor is essential for this test",
@@ -918,7 +918,7 @@
         }
       ],
       "coachingTips": [
-        "Construisez progressivement : commencez par 4x800m et ajoutez une répétition par semaine",
+        "Construis progressivement : commence par 4x800m et ajoute une répétition par semaine",
         "La récupération doit durer exactement le même temps que l'effort du 800m",
         "Ce n'est pas un test scientifique précis mais un excellent repère de forme"
       ],
@@ -964,7 +964,7 @@
       "id": "ASS-008",
       "name": "Test MAF (Fonction Aérobie Maximale)",
       "nameEn": "MAF Test (Maximum Aerobic Function)",
-      "description": "Test mensuel de suivi aérobie du Dr Phil Maffetone. Courez 5 km à fréquence cardiaque MAF (180 - âge, ajustée). Mesurez le temps par kilomètre : l'amélioration des temps reflète le progrès aérobie.",
+      "description": "Test mensuel de suivi aérobie du Dr Phil Maffetone. Cours 5 km à fréquence cardiaque MAF (180 - âge, ajustée). Mesure le temps par kilomètre : l'amélioration des temps reflète le progrès aérobie.",
       "descriptionEn": "Monthly aerobic tracking test by Dr. Phil Maffetone. Run 5 km at MAF heart rate (180 - age, adjusted). Measure time per kilometer: improving times reflect aerobic progress.",
       "category": "assessment",
       "sessionType": "endurance",
@@ -999,7 +999,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "5 km à FC MAF constante (180 - âge). Notez le temps de chaque kilomètre.",
+          "description": "5 km à FC MAF constante (180 - âge). Note le temps de chaque kilomètre.",
           "descriptionEn": "5 km at constant MAF HR (180 - age). Record time for each kilometer.",
           "distanceM": 5000,
           "zone": "Z2"
@@ -1008,7 +1008,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "5 km à FC MAF constante (180 - âge). Notez le temps de chaque kilomètre.",
+          "description": "5 km à FC MAF constante (180 - âge). Note le temps de chaque kilomètre.",
           "descriptionEn": "5 km at constant MAF HR (180 - age). Record time for each kilometer.",
           "distanceM": 5000,
           "zone": "Z2",
@@ -1034,9 +1034,9 @@
         }
       ],
       "coachingTips": [
-        "La FC MAF doit rester constante : si elle monte, ralentissez immédiatement",
+        "La FC MAF doit rester constante : si elle monte, ralentis immédiatement",
         "Le premier kilomètre est normalement le plus rapide et le dernier le plus lent, c'est normal",
-        "Répétez ce test chaque mois dans les mêmes conditions pour suivre votre progression aérobie"
+        "Répète ce test chaque mois dans les mêmes conditions pour suivre ta progression aérobie"
       ],
       "coachingTipsEn": [
         "MAF HR must stay constant: if it rises, slow down immediately",
@@ -1127,7 +1127,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "3 minutes d'effort maximal soutenu sur piste. Notez la distance totale et l'allure des 30 dernières secondes",
+          "description": "3 minutes d'effort maximal soutenu sur piste. Note la distance totale et l'allure des 30 dernières secondes",
           "descriptionEn": "3 minutes of sustained maximal effort on track. Record total distance and pace of the last 30 seconds",
           "durationMin": 3,
           "zone": "Z5"
@@ -1136,7 +1136,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "3 minutes d'effort maximal soutenu sur piste. Notez la distance totale et l'allure des 30 dernières secondes",
+          "description": "3 minutes d'effort maximal soutenu sur piste. Note la distance totale et l'allure des 30 dernières secondes",
           "descriptionEn": "3 minutes of sustained maximal effort on track. Record total distance and pace of the last 30 seconds",
           "durationSec": 180,
           "zone": "Z5",
@@ -1162,10 +1162,10 @@
         }
       ],
       "coachingTips": [
-        "Partez vite dès le départ, l'objectif est d'épuiser la réserve anaérobie (D') dans les 150 premières secondes",
+        "Pars vite dès le départ, l'objectif est d'épuiser la réserve anaérobie (D') dans les 150 premières secondes",
         "Vitesse critique (CS) = allure moyenne des 30 dernières secondes",
         "D' = distance totale − (CS en m/s × 180 secondes)",
-        "Utilisez un GPS ou des repères sur piste pour mesurer précisément"
+        "Utilise un GPS ou des repères sur piste pour mesurer précisément"
       ],
       "coachingTipsEn": [
         "Start fast from the beginning, the goal is to deplete the anaerobic reserve (D') within the first 150 seconds",
@@ -1283,7 +1283,7 @@
         "LT1 (seuil aérobie) ≈ palier où la FC augmente plus que la tendance linéaire (~2 mmol/L)",
         "LT2 (seuil anaérobie) ≈ palier où l'effort devient très difficile à maintenir (~4 mmol/L)",
         "Même sans lactomètre, la combinaison FC + RPE par palier permet d'estimer les seuils",
-        "Réalisez ce test en début de cycle pour calibrer vos zones d'entraînement"
+        "Réalise ce test en début de cycle pour calibrer tes zones d'entraînement"
       ],
       "coachingTipsEn": [
         "LT1 (aerobic threshold) ≈ stage where HR increases beyond linear trend (~2 mmol/L)",

@@ -1313,7 +1313,7 @@
       "coachingTips": [
         "Marcher en côte n'est pas un échec en trail, c'est la technique de référence dès que la pente dépasse 15 %",
         "La fréquence cardiaque monte plus vite qu'en plaine pour une allure bien plus lente : c'est normal",
-        "Choisissez un sentier balisé et connu pour vos premières sorties",
+        "Choisis un sentier balisé et connu pour tes premières sorties",
         "Des chaussures à crampons changent tout dès que le terrain devient humide"
       ],
       "coachingTipsEn": [
@@ -1400,7 +1400,7 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherchez pas la régularité d'allure, cherchez la régularité d'effort",
+          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
           "descriptionEn": "50-65min freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
           "durationMin": 57,
           "zone": "Z2",
@@ -1410,7 +1410,7 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherchez pas la régularité d'allure, cherchez la régularité d'effort",
+          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
           "descriptionEn": "50-65min freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
           "durationSec": 3420,
           "zone": "Z2",
@@ -1440,9 +1440,9 @@
       ],
       "coachingTips": [
         "La marche soutenue en côte sollicite l'aérobie autant qu'un footing : ce n'est pas du repos",
-        "Emportez eau et un en-cas au-delà de 75 minutes, même en sortie facile",
+        "Emporte eau et un en-cas au-delà de 75 minutes, même en sortie facile",
         "Cette séance remplace la sortie longue route pendant une préparation trail",
-        "Notez le dénivelé plutôt que la distance : c'est lui qui mesure la charge en trail"
+        "Note le dénivelé plutôt que la distance : c'est lui qui mesure la charge en trail"
       ],
       "coachingTipsEn": [
         "Strong hiking on climbs taxes the aerobic system as much as jogging; it is not rest",
@@ -1589,9 +1589,9 @@
       ],
       "coachingTips": [
         "Mains sur les cuisses, buste penché, petits pas rapides : la marche d'ultra est une poussée, pas une promenade",
-        "Visez la cadence, pas la longueur de pas, 50 à 60 pas par minute et par jambe en pente raide",
-        "Avec des bâtons, plantez-les devant le pied et poussez en fin de geste : ils portent 10 à 15 % de l'effort",
-        "Comparez vos temps de montée en marchant et en courant sur le même segment : au-dessus de 15 % de pente, la marche gagne presque toujours"
+        "Vise la cadence, pas la longueur de pas, 50 à 60 pas par minute et par jambe en pente raide",
+        "Avec des bâtons, plante-les devant le pied et pousse en fin de geste : ils portent 10 à 15 % de l'effort",
+        "Compare tes temps de montée en marchant et en courant sur le même segment : au-dessus de 15 % de pente, la marche gagne presque toujours"
       ],
       "coachingTipsEn": [
         "Hands on thighs, torso forward, short fast steps: ultra hiking is a push, not a stroll",
@@ -1716,8 +1716,8 @@
       "coachingTips": [
         "Deux sources de lumière, toujours : une frontale et une lampe de secours, et des piles neuves vérifiées avant de partir",
         "Une frontale bas sur le front écrase les reliefs ; une lampe de ceinture en plus dessine les pierres par leur ombre",
-        "Dites où vous allez et à quelle heure vous rentrez. C'est la seule règle de cette séance qui n'est pas négociable",
-        "Prévoyez une couche de plus qu'en journée : l'allure baisse et la température avec elle"
+        "Dis où tu vas et à quelle heure tu rentres. C'est la seule règle de cette séance qui n'est pas négociable",
+        "Prévois une couche de plus qu'en journée : l'allure baisse et la température avec elle"
       ],
       "coachingTipsEn": [
         "Two light sources, always: a headlamp and a backup, with fresh batteries checked before you leave",
@@ -1841,9 +1841,9 @@
         }
       ],
       "coachingTips": [
-        "Notez tout : ce qui est passé, à quelle heure, et ce qui est remonté. C'est le seul moyen d'avoir un plan de ravitaillement plutôt qu'une intention",
-        "Montez progressivement : 60 g de glucides par heure d'abord, 90 g seulement quand 60 passent sans un mot",
-        "Buvez ce que la course servira, une boisson d'organisateur inconnue au 40ᵉ kilomètre est un pari",
+        "Note tout : ce qui est passé, à quelle heure, et ce qui est remonté. C'est le seul moyen d'avoir un plan de ravitaillement plutôt qu'une intention",
+        "Monte progressivement : 60 g de glucides par heure d'abord, 90 g seulement quand 60 passent sans un mot",
+        "Bois ce que la course servira, une boisson d'organisateur inconnue au 40ᵉ kilomètre est un pari",
         "Solide et liquide alternés : trois heures de gels seuls finissent rarement bien"
       ],
       "coachingTipsEn": [
@@ -1993,7 +1993,7 @@
       "coachingTips": [
         "Le repère n'est pas le chrono mais la respiration : on doit pouvoir dire une phrase courte, pas tenir une conversation",
         "La même pente pour les quatre répétitions : changer de pente change la séance et rend la comparaison inutile",
-        "La redescente est de la récupération, pas une descente technique : trottez, ne travaillez pas l'excentrique ici",
+        "La redescente est de la récupération, pas une descente technique : trotte, ne travaille pas l'excentrique ici",
         "Deux fois par semaine au maximum en phase de développement, et jamais la veille d'une sortie longue"
       ],
       "coachingTipsEn": [
@@ -2140,7 +2140,7 @@
         }
       ],
       "coachingTips": [
-        "Mangez entre les deux, vraiment : la seconde sortie se joue à table, pas dans les jambes",
+        "Mange entre les deux, vraiment : la seconde sortie se joue à table, pas dans les jambes",
         "La seconde est plus lente que la première, toujours. Si elle est plus rapide, la première était trop facile",
         "Six heures d'écart au minimum, deux sorties à trois heures d'intervalle sont une seule longue sortie coupée en deux",
         "C'est la façon la plus sûre de monter le volume hebdomadaire quand une sortie de 3 h ne rentre pas dans la journée"

@@ -22,7 +22,7 @@
     "warmupTemplate.1.description": "3x30s progressive Steigerungsläufe"
   },
   "THR-002": {
-    "$src": "5d3c53db",
+    "$src": "21d4593e",
     "coachingTips": [
       "Jedes Intervall im gleichen Tempo laufen",
       "Aktive, aber sehr langsame Erholung",
@@ -46,7 +46,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "THR-003": {
-    "$src": "faf44e63",
+    "$src": "7fa11c83",
     "coachingTips": [
       "Erste Annäherung an das Schwellentempo",
       "Kurze Blöcke helfen, den richtigen Rhythmus zu finden",
@@ -130,7 +130,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "THR-006": {
-    "$src": "5d4bc497",
+    "$src": "d3f3a0b5",
     "coachingTips": [
       "In Z4 im unteren Bereich beginnen und in Z4 im oberen Bereich abschließen",
       "Sehr allmählich steigern",
@@ -150,7 +150,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "THR-007": {
-    "$src": "6a5a2969",
+    "$src": "04f95a91",
     "coachingTips": [
       "Eine genaue Zeit pro Runde anstreben",
       "Jede 2000-m-Wiederholung in derselben Zeit laufen",
@@ -244,7 +244,7 @@
     "warmupTemplate.1.description": "Steigerungsläufe"
   },
   "THR-011": {
-    "$src": "5d08d9c9",
+    "$src": "4e33d485",
     "coachingTips": [
       "Die Belastung halten, nicht das Tempo",
       "An Anstiegen etwas stärker belasten",
@@ -320,7 +320,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "THR-014": {
-    "$src": "09e853b7",
+    "$src": "cd1ef7fd",
     "coachingTips": [
       "Windschatten hilft, das Tempo zu halten",
       "Trainingspartner auf ähnlichem Niveau finden",
@@ -340,7 +340,7 @@
     "warmupTemplate.0.description": "Gemeinsam locker auslaufen"
   },
   "THR-015": {
-    "$src": "521a5ff4",
+    "$src": "930a6482",
     "coachingTips": [
       "Nur eine Erinnerung, keine harte Einheit",
       "Ideal 4 oder 5 Tage vor dem Wettkampf",
@@ -418,7 +418,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "THR-018": {
-    "$src": "8c237ba0",
+    "$src": "e1c1a040",
     "coachingTips": [
       "Ziel: Laktat zwischen 2 und 4 mmol/L",
       "Tempo in Echtzeit anpassen",
@@ -446,7 +446,7 @@
     "warmupTemplate.1.description": "Laktatmessung zu Beginn"
   },
   "THR-019": {
-    "$src": "d90a2ba4",
+    "$src": "a243766e",
     "coachingTips": [
       "Z4 = intensive, aber 5 Minuten lang durchhaltbare Anstrengung",
       "Die 3min Erholung ermöglichen eine vollständige Erholung zwischen den Belastungen",
@@ -472,7 +472,7 @@
     "warmupTemplate.1.description": "Dynamisches Dehnen und 3x progressive Steigerungsläufe"
   },
   "THR-020": {
-    "$src": "d0271ba7",
+    "$src": "51d45b24",
     "coachingTips": [
       "Das CV-Tempo liegt zwischen Schwelle und VO2max, ungefähr beim Wettkampftempo über 30 Minuten",
       "Die kurze Erholung (60-90s) reicht absichtlich nicht aus, damit sich D' erschöpft",
@@ -498,7 +498,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 3× progressive Steigerungsläufe"
   },
   "THR-021": {
-    "$src": "9fe76948",
+    "$src": "1bed17ad",
     "coachingTips": [
       "Die „Unter“-Phasen bei 95 % des Schwellentempos sind KEINE Erholung: Die Belastung bleibt bestehen",
       "Die „Über“-Phasen bei 105 % des Schwellentempos sollen das System mit Laktat fluten, das in den „Unter“-Phasen abgebaut wird",

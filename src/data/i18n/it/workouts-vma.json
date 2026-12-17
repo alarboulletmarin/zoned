@@ -1,6 +1,6 @@
 {
  "VMA-001": {
-  "$src": "fe3e2e1a",
+  "$src": "1a24fc80",
   "coachingTips": [
    "Correte a ritmo VAM o leggermente superiore",
    "Non camminate durante il recupero, continuate a corricchiare",
@@ -26,7 +26,7 @@
   "warmupTemplate.1.description": "Andature e 4x allunghi progressivi"
  },
  "VMA-002": {
-  "$src": "71c489d9",
+  "$src": "e3c6206f",
   "coachingTips": [
    "Cronometrate ogni 400m per la regolarità",
    "Il tempo di recupero deve equivalere circa al tempo del 400m",
@@ -74,7 +74,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "VMA-004": {
-  "$src": "432ff993",
+  "$src": "2cb7c082",
   "coachingTips": [
    "Più veloce del ritmo VAM standard",
    "Il recupero completo è importante",
@@ -148,7 +148,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "VMA-007": {
-  "$src": "df8ecc9a",
+  "$src": "6835ef10",
   "coachingTips": [
    "Prima scoperta dell'alta intensità",
    "Non cercate la prestazione",
@@ -258,7 +258,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "VMA-011": {
-  "$src": "297cb6c3",
+  "$src": "724ab07c",
   "coachingTips": [
    "Basatevi sullo sforzo, non sul passo",
    "Il terreno vario fornisce uno stimolo aggiuntivo",
@@ -282,7 +282,7 @@
   "warmupTemplate.1.description": "Allunghi progressivi"
  },
  "VMA-012": {
-  "$src": "c7b0c595",
+  "$src": "239b09f5",
   "coachingTips": [
    "È possibile un'intensità leggermente superiore alla VAM",
    "Seduta molto dinamica",
@@ -356,7 +356,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "VMA-015": {
-  "$src": "cab74bfe",
+  "$src": "5413f9de",
   "coachingTips": [
    "Usate i riferimenti del terreno",
    "Recuperate in Z2, non in Z1",
@@ -466,7 +466,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "VMA-019": {
-  "$src": "252085cd",
+  "$src": "eb0b62a3",
   "coachingTips": [
    "Il compagno recupera mentre l'altro corre",
    "Motivazione reciproca",
@@ -490,7 +490,7 @@
   "warmupTemplate.1.description": "Andature"
  },
  "VMA-020": {
-  "$src": "e053be0e",
+  "$src": "2e1f3d9c",
   "coachingTips": [
    "Solo un richiamo, non una seduta dura",
    "Ideale 3-4 giorni prima della gara",
@@ -512,7 +512,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "VMA-021": {
-  "$src": "16d17baf",
+  "$src": "039c0ddd",
   "coachingTips": [
    "Il recupero al 50% VAM è essenziale per il protocollo",
    "Non camminate, corricchiate davvero al 50% VAM",
@@ -594,7 +594,7 @@
   "warmupTemplate.1.description": "Andature dinamiche ed esercizi tecnici di sprint"
  },
  "VMA-024": {
-  "$src": "9270c526",
+  "$src": "56d3f32d",
   "coachingTips": [
    "Recupero attivo obbligatorio al 50-55% VAM",
    "Non camminate, corricchiate davvero",
@@ -622,7 +622,7 @@
   "warmupTemplate.1.description": "Andature e 4x allunghi progressivi"
  },
  "VMA-025": {
-  "$src": "3add8f66",
+  "$src": "413283ea",
   "coachingTips": [
    "Il recupero float è in Z3, non lento",
    "Mantiene alto lo stress metabolico",
@@ -641,7 +641,7 @@
   "mainSetStructure.0.steps.0.description": "2min VAM",
   "mainSetTemplate.0.description": "6x(2min VAM / 2min float Z3)",
   "mainSetTemplate.0.recovery": "2min in Z3 (non Z1)",
-  "name": "Intervalli Float Recovery",
+  "name": "Recupero attivo sostenuto",
   "warmupStructure.0.description": "Corsa lenta progressiva",
   "warmupStructure.1.description": "Andature e allunghi",
   "warmupTemplate.0.description": "Corsa lenta progressiva",
@@ -758,7 +758,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "VMA-030": {
-  "$src": "6feb24c3",
+  "$src": "92b7b903",
   "coachingTips": [
    "Solo 8 ripetute invece di 12: volume ridotto per principianti",
    "Ritmo VAM = sforzo molto intenso ma sostenibile per 30 secondi",
@@ -784,7 +784,7 @@
   "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
  },
  "VMA-031": {
-  "$src": "aa510106",
+  "$src": "85c4228e",
   "coachingTips": [
    "Puntate al 90-95% FCmax dal secondo minuto di ogni intervallo",
    "Il recupero attivo deve restare al 70% FCmax, non più basso",
@@ -836,7 +836,7 @@
   "warmupTemplate.1.description": "Andature, esercizi tecnici e 4× accelerazioni brevi"
  },
  "VMA-033": {
-  "$src": "49f870d3",
+  "$src": "b533abb8",
   "coachingTips": [
    "Il recupero completo è essenziale: ogni ripetuta deve essere eseguita con una tecnica perfetta",
    "Il ritmo R corrisponde circa al vostro ritmo gara sul miglio (1.609m)",
