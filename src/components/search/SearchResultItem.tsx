@@ -1,3 +1,4 @@
+import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
@@ -30,7 +31,7 @@ export function SearchResultItem({ workout, isSelected, onClick }: SearchResultI
     : pick(CATEGORY_META[workout.category], "label");
   const dominantZone = isRunningWorkout(workout) ? getPeakZone(workout) : null;
   const duration = isStrengthWorkout(workout)
-    ? formatDurationMinutes(Math.round((workout.typicalDuration.min + workout.typicalDuration.max) / 2))
+    ? formatDurationMinutes(strengthDurationMinutes(workout))
     : formatDurationMinutes(getWorkoutDuration(workout));
 
   return (

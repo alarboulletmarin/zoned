@@ -18,11 +18,13 @@ export function WeekSummaryStrip({
   stats,
   slots,
   targetVolumeH,
+  recovery = false,
   className,
 }: {
   stats: WeekStats;
   slots: WeekSlot[];
   targetVolumeH?: number;
+  recovery?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation("library");
@@ -36,7 +38,7 @@ export function WeekSummaryStrip({
       ? t("weekly.summary.stripBudget", { sessions: stats.sessions, hours, target, tss: stats.totalTss })
       : t("weekly.summary.strip", { sessions: stats.sessions, hours, tss: stats.totalTss });
   const { lowShare, midShare, highShare, zonedMinutes } = stats.polarised;
-  const status = zonedMinutes > 0 ? polarisationStatus(midShare + highShare) : null;
+  const status = zonedMinutes > 0 ? polarisationStatus(midShare + highShare, recovery) : null;
   const pct = (n: number) => Math.round(n * 100);
 
   return (
@@ -68,7 +70,7 @@ export function WeekSummaryStrip({
         </span>
       </summary>
       <div className="zn-disclosure__panel">
-        <WeekSummaryBar stats={stats} slots={slots} targetVolumeH={targetVolumeH} />
+        <WeekSummaryBar stats={stats} slots={slots} targetVolumeH={targetVolumeH} recovery={recovery} />
       </div>
     </details>
   );

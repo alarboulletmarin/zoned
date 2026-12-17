@@ -219,7 +219,7 @@ export function SharedWeekPage() {
               <h2 id="pw-preview" className="zn-title" data-level="3">
                 {t("weekly.prebuilt.preview")}
               </h2>
-              <WeekSummaryStrip stats={stats} slots={slots} />
+              <WeekSummaryStrip stats={stats} slots={slots} recovery={payload.c === "recovery"} />
               {/* The editor's board, with no gesture handed to it: nothing
                   drags, nothing adds. A card opens the workout it names; an
                   activity has no page of its own. The board carries the

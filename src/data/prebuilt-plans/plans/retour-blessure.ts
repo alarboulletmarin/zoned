@@ -9,7 +9,6 @@ export const planRetourBlessure: PrebuiltPlan = {
   "descriptionEn": "8-week plan for progressive return after injury or extended break.",
   "icon": "Heart",
   "difficulty": "beginner",
-  "raceDistance": "5K",
   "sessionsPerWeek": 3,
   "totalWeeks": 8,
   "phases": [

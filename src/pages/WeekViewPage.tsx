@@ -1052,6 +1052,7 @@ export function WeekViewPage() {
                 stats={stats}
                 slots={slots}
                 targetVolumeH={plan.config.targetVolumeH}
+                recovery={plan.config.weekCategory === "recovery"}
               />
 
               <div>

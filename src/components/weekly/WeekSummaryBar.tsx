@@ -22,12 +22,14 @@ export function WeekSummaryBar({
   stats,
   slots,
   targetVolumeH,
+  recovery = false,
   className,
 }: {
   stats: WeekStats;
   slots: WeekSlot[];
   /** Volume budget in hours, omit to show the raw volume without a budget. */
   targetVolumeH?: number;
+  recovery?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation("library");
@@ -66,7 +68,7 @@ export function WeekSummaryBar({
         )}
 
         {stats.polarised.zonedMinutes > 0 && (
-          <PolarizationGauge polarised={stats.polarised} />
+          <PolarizationGauge polarised={stats.polarised} recovery={recovery} />
         )}
       </div>
 

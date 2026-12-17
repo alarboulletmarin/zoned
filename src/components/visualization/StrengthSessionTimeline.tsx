@@ -1,3 +1,4 @@
+import { estimateExerciseDuration, strengthDurationMinutes } from "@/lib/strengthMetrics";
 /**
  * StrengthSessionTimeline - Horizontal bar visualization for strength sessions
  *
@@ -39,43 +40,6 @@ interface TimelineExerciseSegment {
   widthPercent: number;
   color: string;
   supersetGroup?: string;
-}
-
-/**
- * Estimate exercise duration in minutes.
- * - Numeric reps: sets x reps x 3s (tempo) + rest between sets
- * - String reps like "30s": sets x parsed seconds + rest
- */
-function estimateExerciseDuration(block: StrengthBlock): number {
-  const restSeconds = parseRestToSeconds(block.restBetweenSets);
-
-  let repDurationSeconds: number;
-  if (typeof block.reps === "number") {
-    repDurationSeconds = block.reps * 3; // ~3s per rep
-  } else {
-    // Parse strings like "30s", "45s", "1min"
-    repDurationSeconds = parseTimeString(block.reps);
-  }
-
-  const totalWorkSeconds = block.sets * repDurationSeconds;
-  const totalRestSeconds = (block.sets - 1) * restSeconds;
-  return (totalWorkSeconds + totalRestSeconds) / 60;
-}
-
-function parseRestToSeconds(rest: string): number {
-  const minMatch = rest.match(/(\d+)\s*min/);
-  if (minMatch) return parseInt(minMatch[1]) * 60;
-  const secMatch = rest.match(/(\d+)\s*s/);
-  if (secMatch) return parseInt(secMatch[1]);
-  return 60; // default 60s
-}
-
-function parseTimeString(time: string): number {
-  const minMatch = time.match(/(\d+)\s*min/);
-  if (minMatch) return parseInt(minMatch[1]) * 60;
-  const secMatch = time.match(/(\d+)\s*s/);
-  if (secMatch) return parseInt(secMatch[1]);
-  return 30; // default 30s
 }
 
 /**
@@ -155,7 +119,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
 
     return {
       segments: segs,
-      totalMinutes: Math.round(total),
+      totalMinutes: strengthDurationMinutes(workout),
       totalSets: sets,
       totalExercises: segs.length,
     };
