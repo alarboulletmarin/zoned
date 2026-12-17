@@ -3,6 +3,114 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.6.0",
+    date: "2026-12-17",
+    changes: {
+      added: [
+        {
+          text: "Nouvelle direction artistique, le Point : le point vermillon du logo devient le personnage de l'app, dans chaque dessin, les zones et les cartes de partage compris. À l'ouverture, le Point court seul, puis saute dans l'en-tête et se pose comme le point du logo pendant que l'app apparaît dessous : 1,74 s au lieu de 2,67 s, et l'app répond aux clics dès le saut.",
+          textEn: "New art direction, the Point: the vermillion dot of the wordmark becomes the app's character in every drawing, including the zones and the share cards. On opening, the Point runs alone, then jumps into the header and lands as the wordmark's dot while the app appears underneath: 1.74s instead of 2.67s, and the app answers clicks from the jump on.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Un clic sur le Point joue une courte animation de sa scène, d'une à trois secondes, puis il reprend sa pose. Rien ne bouge quand le système demande moins d'animations.",
+          textEn: "Clicking the Point plays a short animation of its scene, one to three seconds, then it takes its pose back. Nothing moves when the system asks for reduced motion.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Des pictogrammes du Point accompagnent les noms de séance et les familles dans la bibliothèque, les cartes, la page séance, la recherche, les plans, les semaines et Aujourd'hui, ainsi que le menu du téléphone et les activités du plan : vélo, vélotaf, natation, yoga, repos. Le contenu a les siens dès 20 px : nutrition, jour de course, conseils, science d'une séance, lectures liées.",
+          textEn: "Point pictograms accompany session names and families across the library, cards, session page, search, plans, weeks and Today, as well as the phone menu and plan activities: cycling, commute, swimming, yoga, rest. Content gets its own from 20px: nutrition, race day, tips, the science of a session, related reading.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+      ],
+      changed: [
+        {
+          text: "Toutes les icônes sont dessinées dans le trait du Point au lieu de Material Symbols : les commandes sans point, les notions avec leur point à partir de 20 px et un dessin plus simple en dessous. L'étincelle disparaît, remplacée par un dessin pour chaque sens : générer, nouveau, gratuit, coureuses.",
+          textEn: "Every icon is drawn in the Point's line instead of Material Symbols: commands without a dot, notions with it from 20px and a simpler drawing below. The sparkle is gone, replaced by a drawing for each meaning: generate, new, free, women runners.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Le français tutoie le lecteur partout : articles, catalogue, interface, guides. Les derniers termes anglais laissent la place au français de l'app, comme affûtage, décharge ou schéma. Les nombres décimaux suivent la langue, 4,5 km en français, en allemand et en italien, et les exports gardent le point.",
+          textEn: "French addresses the reader with tu everywhere: articles, catalogue, interface, guides. The last English terms give way to the French the app uses, such as affûtage, décharge or schéma. Decimals follow the reader's language, 4,5 km in French, German and Italian, and exports keep the point.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Les points médians qui collaient des libellés et les abréviations d'écran laissent la place à des phrases ou à des mesures espacées, dans les quatre langues.",
+          textEn: "Middle dots gluing labels together and abbreviated screen labels give way to phrases or spaced measures, in all four languages.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Le total de la semaine compte les minutes de toutes les séances, vélo, vélotaf et natation compris, et une semaine de vélo seul garde son total ; la distance reste celle de la course à pied. Les statistiques du plan sont refaites : barres sur des pistes égales, types de séance nommés, et partage facile et dur mesuré sur les minutes par zone, les courses intermédiaires comptant comme dures.",
+          textEn: "The week total counts every session's minutes, cycling, commute and swimming included, and a bike-only week keeps its total; distance stays running-only. Plan statistics are reworked: bars on equal tracks, named session types, and the easy and hard split measured from minutes per zone, intermediate races counting as hard.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "La rangée de raccourcis de la bibliothèque disparaît : 30 min ou moins, Débutant et Sans piste restent dans Filtres, et Favoris rejoint la rangée Toutes, Route, Trail sur téléphone. Plus rien ne défile sur le côté.",
+          textEn: "The library's shortcut row is gone: 30 min or less, Beginner and No track stay in Filters, and Favorites joins the All, Road, Trail row on phones. Nothing scrolls sideways any more.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Le glossaire fusionne ses deux entrées du seuil lactique, garde les anciens liens, écrit ses termes avec la même casse et n'affiche plus deux fois un sigle. Son champ de recherche a la taille des autres commandes.",
+          textEn: "The glossary merges its two lactate threshold entries, keeps old links working, writes its terms with consistent casing and no longer shows an acronym twice. Its search field matches the other controls.",
+          category: "Glossaire",
+          categoryEn: "Glossary",
+        },
+      ],
+      fixed: [
+        {
+          text: "Le texte en vermillon et les boutons remplis de vermillon passent le contraste WCAG AA dans les deux thèmes, et les derniers défauts relevés par les tests automatiques sont corrigés : liens du glossaire dans un volet repliable, frise de la semaine de course hors de portée du clavier, liens distingués par la seule couleur, cibles tactiles de moins de 24 px.",
+          textEn: "Vermillion text and vermillion-filled buttons pass WCAG AA contrast in both themes, and the last failures found by automated checks are fixed: glossary links inside a collapsible section, the race week strip out of keyboard reach, links told apart by colour alone, tap targets under 24px.",
+          category: "Accessibilité",
+          categoryEn: "Accessibility",
+        },
+        {
+          text: "La bibliothèque trie dans les deux sens : un second clic sur un en-tête de colonne, ou la flèche à côté du tri sur téléphone, inverse la durée, le niveau ou le pic, et l'ordre est gardé dans l'adresse.",
+          textEn: "The library sorts both ways: a second click on a column header, or the arrow beside the sort on phones, reverses duration, level or peak, and the order is kept in the address.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Les écrans vides, la page 404 et l'écran d'erreur sont centrés à toutes les largeurs, avec des lignes équilibrées au lieu d'une phrase coupée dans une colonne étroite.",
+          textEn: "Empty screens, the 404 page and the error screen are centred at every width, with balanced lines instead of a sentence cut in a narrow column.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Les plans tout faits gardent le renfo à son jour au lieu de le pousser en fin de semaine. Les chiffres sont réalignés : budgets et conseils de récupération des semaines toutes prêtes, plans sans course, durée et muscles du renfo, densité de dénivelé du trail, axe de temps des séances, arrivée du marathon à 42,195 km.",
+          textEn: "Ready-made plans keep strength on its day instead of pushing it to the end of the week. The figures are realigned: budgets and recovery advice of ready-made weeks, race-free plans, strength duration and muscles, trail climbing density, session time axes, the marathon finish at 42.195 km.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Nutrition de course : les gels couvrent environ 60 % des glucides et la boisson le reste, ce que la tuile dit maintenant à côté du total, avec le nombre de gels et leurs horaires recalculés.",
+          textEn: "Race nutrition: gels cover about 60% of the carbohydrates and the drink the rest, which the tile now says beside the total, with gel counts and times recomputed.",
+          category: "Nutrition",
+          categoryEn: "Nutrition",
+        },
+        {
+          text: "Les favoris vélo et natation apparaissent dans Mes favoris, et la ligne VMA ne s'affiche plus sous les séances de vélo et de natation.",
+          textEn: "Cycling and swimming favourites appear in My favourites, and the VMA line no longer shows under cycling and swimming sessions.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Finitions relevées en revue : un seul style de lien retour, des marges latérales alignées, les tableaux larges montrent qu'ils défilent, les faits des cartes passent à la ligne au lieu d'être coupés, et les noms de plan aussi.",
+          textEn: "Polish found in review: one back link style, aligned side margins, wide tables show they scroll, card facts wrap instead of being cut, and so do plan names.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+    },
+  },
+  {
     version: "1.5.4",
     date: "2026-12-10",
     changes: {
