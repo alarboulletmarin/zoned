@@ -393,12 +393,12 @@ export function PlanCreatePage() {
       <div className="zn-pc" data-step={step}>
         <div className="zn-pc__bar">
           {at > 0 ? (
-            <button type="button" className="zn-pc__back" onClick={back}>
+            <button type="button" className="zn-back" onClick={back}>
               <ArrowLeft size={18} />
               {t("nav.back")}
             </button>
           ) : (
-            <Link to="/plans" className="zn-pc__back">
+            <Link to="/plans" className="zn-back">
               <ArrowLeft size={18} />
               {t("parcours.back")}
             </Link>

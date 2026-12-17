@@ -32,7 +32,8 @@
   inline-size: 100%;
   max-inline-size: 620px;
   margin-inline: auto;
-  padding-inline: var(--pad-screen-x);
+  /* .zn-page already pays the side margin once. */
+  padding-inline: 0;
   padding-block: var(--sp-14) var(--sp-16);
 }
 

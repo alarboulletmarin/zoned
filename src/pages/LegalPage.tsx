@@ -5,7 +5,7 @@ import { CODE_LICENSE, CONTENT_LICENSE } from "@/lib/agentApi/constants";
 export function LegalPage() {
   const { t } = useTranslation("content");
   return (
-    <>
+    <div className="zn-legal">
       <SEOHead title={t("legal.title")} description={t("legal.description")} canonical="/legal" />
       <section className="zn-section zn-stack">
         <h1 className="zn-display" data-level="2">{t("legal.title")}</h1>
@@ -29,6 +29,6 @@ export function LegalPage() {
           <Trans t={t} i18nKey="legal.thirdParty" components={{ notices: <a className="zn-inline-link" href="/licenses.txt" /> }} />
         </p>
       </section>
-    </>
+    </div>
   );
 }

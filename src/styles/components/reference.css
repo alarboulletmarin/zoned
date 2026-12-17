@@ -81,42 +81,6 @@
   border-radius: var(--r-3xl);
 }
 
-/* ── back link ────────────────────────────────────────────────────────── */
-
-/* The way out, on the line above everything else. Ink, not vermillon: the
-   accent belongs to the screen's forward action. Written to fit both an <a>
-   and a <button>, the glossary term offers history-back as well as the index, so the button's own chrome is cleared here. */
-.zn-ref__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-4);
-  min-block-size: var(--hit-min);
-
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-
-  font: var(--type-body-sm);
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-ref__back:hover {
-  color: var(--ink-1);
-}
-
-.zn-ref__back:active {
-  transform: translateY(var(--press-shift));
-}
-
-.zn-ref__back > svg {
-  inline-size: 15px;
-  block-size: 15px;
-  flex: none;
-}
-
 /* ── glossary: search and filter ──────────────────────────────────────── */
 
 /* The search pill and the category select share one line on desktop and stack

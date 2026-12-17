@@ -225,6 +225,7 @@
     "lede": "Zuerst deine Werte. Jedes Tool geht von ihnen aus und antwortet, bevor du tippst.",
     "mine": "Deine Werte",
     "setIt": "Eintragen",
+    "setItM": "Eintragen",
     "daysLeft_one": "noch {{count}} Tag",
     "daysLeft_other": "noch {{count}} Tage",
     "tiles": {

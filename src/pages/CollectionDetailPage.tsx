@@ -130,12 +130,10 @@ export function CollectionDetailPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <Button variant="link" asChild>
-            <Link to={localeTo("/collections", lang)}>
-              <ArrowLeft size={16} />
-              {t("collections.backToCollections")}
-            </Link>
-          </Button>
+          <Link to={localeTo("/collections", lang)} className="zn-back">
+            <ArrowLeft size={16} />
+            {t("collections.backToCollections")}
+          </Link>
 
           <span className="zn-kicker">
             {t("collectionsDetail.kicker", { count: workoutCount, kind })}
@@ -155,9 +153,6 @@ export function CollectionDetailPage() {
             </div>
             <p className="zn-body zn-body--lead zn-coll__heroinner">
               <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
-            </p>
-            <p className="zn-mono zn-faint">
-              {t("collections.workoutCount", { count: workoutCount })} · {kind}
             </p>
           </div>
         </section>

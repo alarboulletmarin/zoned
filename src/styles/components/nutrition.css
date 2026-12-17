@@ -468,9 +468,9 @@
   }
 }
 
-/* A vertical protocol. The connector is a hairline drawn behind the marks,
-   which is why it is a pseudo-element and not the absolutely positioned span
-   the Tailwind version carried. */
+/* A vertical protocol. The connector is a hairline between two marks, a
+   pseudo-element of each step and not the absolutely positioned span the
+   Tailwind version carried. */
 .zn-nut-steps {
   position: relative;
   display: flex;
@@ -481,12 +481,12 @@
   list-style: none;
 }
 
-.zn-nut-steps::before {
+/* One hairline per step, from the foot of its mark to the head of the next
+   one: it never crosses a mark and stops at the last. */
+.zn-nut-step:not(:last-child)::before {
   content: "";
   position: absolute;
-  inset-block: 16px;
-  /* half of the 32px mark, minus half the rule: the line runs through the
-     centre of the discs. */
+  inset-block: 32px calc(var(--sp-10) * -1);
   inset-inline-start: calc(16px - (var(--bw-rule) / 2));
   inline-size: var(--bw-rule);
   background: var(--line-divider);
@@ -612,18 +612,19 @@
 .zn-nut-note__list {
   margin: 0;
   padding-inline-start: var(--sp-9);
+  list-style: disc;
   font: var(--type-body-sm);
   color: var(--text-muted);
 }
 
 .zn-nut-note__list > li {
-  margin-block-start: var(--sp-1);
+  margin-block-start: var(--sp-3);
 }
 
 /* ── race week ────────────────────────────────────────────────────────── */
 
-/* Eight days scroll sideways on a phone and become a row of eight on a wide
-   screen. The page itself never moves: the scroll lives in this box. */
+/* Eight days scroll sideways on a phone and become two rows of four on a wide
+   screen: a row of eight left 112px a card, too narrow for a chip. The page itself never moves: the scroll lives in this box. */
 .zn-nut-week {
   padding-block-end: var(--sp-2);
   scroll-snap-type: x mandatory;
@@ -661,6 +662,7 @@
 /* The day chip: a countdown position on the ramp, J-7 faint through J0 solid. */
 .zn-nut-week__chip {
   padding: 3px 8px;
+  white-space: nowrap;
 
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
@@ -680,7 +682,7 @@
   }
   .zn-nut-week__track {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--sp-4);
     inline-size: auto;
   }

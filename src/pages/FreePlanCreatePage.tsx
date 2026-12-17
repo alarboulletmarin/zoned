@@ -140,12 +140,10 @@ export function FreePlanCreatePage() {
 
       <div className="zn-wiz">
         <div className="zn-stack" style={{ "--gap": "var(--sp-11)" } as CSSProperties}>
-          <Button variant="ghost" size="sm" asChild className="zn-wiz__lone">
-            <Link to="/plan/new">
-              <ArrowLeft />
-              {t("freePlan.back")}
-            </Link>
-          </Button>
+          <Link to="/plan/new" className="zn-back zn-wiz__lone">
+            <ArrowLeft />
+            {t("freePlan.back")}
+          </Link>
 
           <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
             <span className="zn-kicker">

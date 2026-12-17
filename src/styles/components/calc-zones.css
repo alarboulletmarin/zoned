@@ -3,7 +3,7 @@
 /* La ligne s'ouvre par un vrai bouton dans son en-tête de ligne. */
 .zn-zonerow__btn {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-3);
   min-block-size: 44px;
   padding: 0;

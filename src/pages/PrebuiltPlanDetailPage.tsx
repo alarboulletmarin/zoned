@@ -237,12 +237,10 @@ export function PrebuiltPlanDetailPage() {
       />
 
       <div className="zn-pw">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to={localeTo("/plan/new/prebuilt", lang)}>
-            <ArrowLeft size={16} />
-            {t("prebuilt.backToPlans")}
-          </Link>
-        </Button>
+        <Link to={localeTo("/plan/new/prebuilt", lang)} className="zn-back zn-pw__back">
+          <ArrowLeft size={16} />
+          {t("prebuilt.backToPlans")}
+        </Link>
 
         <section className="zn-pw__band">
           <div className="zn-pw__head">

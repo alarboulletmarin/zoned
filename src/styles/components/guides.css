@@ -44,33 +44,6 @@
   max-inline-size: 56ch;
 }
 
-/* The way back to the hub, above the title. Faint until the pointer says
-   otherwise; colour only, nothing moves. */
-.zn-guide__back {
-  align-self: flex-start;
-  color: var(--text-faint);
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-guide__back:hover {
-  color: var(--text-link);
-}
-
-.zn-guide__back > svg {
-  inline-size: var(--sp-7);
-  block-size: var(--sp-7);
-  flex: none;
-}
-
-@media (pointer: coarse) {
-  .zn-guide__back {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--hit-min);
-  }
-}
-
 /* ── bands ────────────────────────────────────────────────────────────── */
 
 /* Un mouvement de la page, séparé du suivant par l'espace seul. Pas
@@ -97,6 +70,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
+  min-block-size: 24px;
   font-size: var(--fs-body-sm);
 }
 

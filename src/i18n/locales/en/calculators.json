@@ -225,6 +225,7 @@
     "lede": "Your numbers first. Every tool starts from them and answers before you type.",
     "mine": "Your numbers",
     "setIt": "Set it",
+    "setItM": "Set it",
     "daysLeft_one": "{{count}} day to go",
     "daysLeft_other": "{{count}} days to go",
     "tiles": {

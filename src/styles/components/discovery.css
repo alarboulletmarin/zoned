@@ -68,7 +68,6 @@
    s'impriment en 3 px : le problème disparaît avec les filets. */
 .zn-disc__legend {
   padding-block: var(--sp-10);
-  background: var(--surface-band);
 }
 
 /* A wait with no shape yet, centred in the band it will fill. */
