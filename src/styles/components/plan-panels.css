@@ -414,6 +414,16 @@ textarea.zn-pfield {
     hyphens: auto;
     overflow-wrap: anywhere;
   }
+
+  /* Two tiles side by side on a phone: the card's padding left a label
+     seven monospace letters, SEMAINES then broke in the middle. */
+  .zn-pstats__grid .zn-stat[data-tone="card"] {
+    padding: var(--sp-8);
+  }
+
+  .zn-pstats__grid .zn-stat__label {
+    letter-spacing: 0.04em;
+  }
 }
 
 .zn-pstats__week {

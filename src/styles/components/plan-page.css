@@ -537,13 +537,14 @@
   min-inline-size: 0;
 }
 
+/* The name wraps: on a phone one line kept Marathon - Marath... and lost
+   the race, the one word that tells two plans apart. */
 .zn-plantitle__name {
   flex: 0 1 auto;
   min-inline-size: 0;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font: var(--fw-bold) 20px / 1.3 var(--font-display);
   letter-spacing: var(--ls-h4);
 }

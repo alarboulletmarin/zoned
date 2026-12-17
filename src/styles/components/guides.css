@@ -223,6 +223,15 @@
   white-space: nowrap;
 }
 
+/* On a phone the label wraps: kept on one line it took the whole width and
+   pushed the figures out of the screen. */
+@media (max-width: 640px) {
+  .zn-guide .zn-prose__table td:first-child {
+    white-space: normal;
+    min-inline-size: 9ch;
+  }
+}
+
 /* ── exercises ────────────────────────────────────────────────────────── */
 
 /* One drill of a routine: its rank in mono, its name, its dose as outlined

@@ -21,6 +21,8 @@ interface RelatedContentProps {
   className?: string;
   /** Set false when an enclosing Section already provides the heading. */
   showTitle?: boolean;
+  /** A heading drawn only when there is something under it. */
+  heading?: React.ReactNode;
   /**
    * Les groupes à rendre, tous par défaut. La page de séance dessine elle-même
    * ses séances liées et son glossaire, et ne garde ici que les articles.
@@ -64,6 +66,7 @@ export function RelatedContent({
   source,
   className,
   showTitle = true,
+  heading,
   include = ALL_GROUPS,
 }: RelatedContentProps) {
   const { t } = useTranslation("common");
@@ -133,12 +136,15 @@ export function RelatedContent({
   // the caller turns them off and the groups render bare.
   if (!showTitle) {
     return (
-      <div
-        className={cn("zn-stack", className)}
-        style={{ "--gap": "var(--sp-11)" } as React.CSSProperties}
-      >
-        {renderGroups()}
-      </div>
+      <>
+        {heading}
+        <div
+          className={cn("zn-stack", className)}
+          style={{ "--gap": "var(--sp-11)" } as React.CSSProperties}
+        >
+          {renderGroups()}
+        </div>
+      </>
     );
   }
 

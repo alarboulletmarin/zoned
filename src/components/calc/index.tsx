@@ -12,7 +12,7 @@ import { LANGUAGES, parseLanguage } from "@/i18n/languages";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ChevronDown } from "@/components/icons";
 import { ChronoValueInput, type ChronoFormat } from "@/components/ui/chrono-input";
 import { cn } from "@/lib/utils";
 
@@ -239,7 +239,10 @@ export function Provenance({ children, title }: { children: ReactNode; title?: s
   const { t } = useTranslation("calculators");
   return (
     <details className="zn-calc-why">
-      <summary>{title ?? t("kit.why")}</summary>
+      <summary>
+        {title ?? t("kit.why")}
+        <ChevronDown size={16} className="zn-calc-why__chevron" />
+      </summary>
       <div className="zn-calc-why__body">{children}</div>
     </details>
   );

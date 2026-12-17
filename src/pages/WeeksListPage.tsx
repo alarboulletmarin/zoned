@@ -292,7 +292,7 @@ export function WeeksListPage() {
                 ref={fileInputRef}
                 type="file"
                 accept=".json,application/json"
-                className="sr-only"
+                hidden
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) handleImportFile(file);

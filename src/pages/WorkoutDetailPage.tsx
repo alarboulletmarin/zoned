@@ -661,11 +661,14 @@ export function WorkoutDetailPage() {
             userZones={userZones.length > 0 ? userZones : undefined}
             duration={duration}
           >
-            <ZonePersonalizationCTA
-              className="zn-session__zone-cta"
-              current={zonePrefs}
-              onSaved={refreshUserZones}
-            />
+            {/* A running VMA sets no pace on a bike or in the water. */}
+            {workoutDiscipline === "running" && (
+              <ZonePersonalizationCTA
+                className="zn-session__zone-cta"
+                current={zonePrefs}
+                onSaved={refreshUserZones}
+              />
+            )}
           </SessionStructure>
 
           {/* 3, the ground, when the session has one */}
@@ -1200,12 +1203,15 @@ function StrengthWorkoutDetail({
           style={{ "--gap": "var(--sp-13)" } as CSSProperties}
           aria-labelledby="strength-next"
         >
-          <h2 id="strength-next" className="zn-title" data-level="1">
-            {tSession("titles.continueExploring")}
-          </h2>
+          {/* The heading comes with the links: alone it read as a broken section. */}
           <RelatedContent
             source={{ type: "workout", id: workout.id }}
             showTitle={false}
+            heading={
+              <h2 id="strength-next" className="zn-title" data-level="1">
+                {tSession("titles.continueExploring")}
+              </h2>
+            }
           />
           <p className="zn-source">
             {tCommon("pages.workoutDetail.exerciseCredits")}

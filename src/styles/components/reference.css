@@ -224,8 +224,11 @@
 /* Composed onto .zn-select-trigger, which deliberately declares no width,
    both classes are named so the width holds whatever order the two files are
    imported in. */
+/* As wide as its longest category in every language (Verletzungen &
+   Pravention needs 301px with the icons, measured): at 224px the French
+   Toutes les categories lost its s, cut without even an ellipsis. */
 .zn-select-trigger.zn-ref__filter {
-  inline-size: 224px;
+  inline-size: 19rem;
   flex: none;
 }
 
