@@ -113,7 +113,7 @@
     "strengthFrequencyDescription": "Nombre de séances de renforcement par semaine",
     "perWeek": "{{count}}x / semaine",
     "suggested": "Suggéré",
-    "suggestedTooltip": "Séance suggérée par le générateur. Cliquez pour l'accepter ou la supprimer."
+    "suggestedTooltip": "Séance suggérée par le générateur. Clique pour l'accepter ou la supprimer."
   },
   "science": {
     "title": "Pourquoi le renforcement pour les coureurs ?",

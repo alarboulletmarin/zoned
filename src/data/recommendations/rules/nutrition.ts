@@ -144,17 +144,17 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 2,
   },
   {
-    text: "Testez votre stratégie nutritionnelle de compétition pour identifier ce qui fonctionne.",
+    text: "Teste ta stratégie nutritionnelle de compétition pour identifier ce qui fonctionne.",
     textEn: "Test your race-day nutrition strategy to find what works for you.",
     priority: 2,
   },
   {
-    text: "Évitez les aliments riches en fibres et en graisses avant la séance (légumineuses, fritures).",
+    text: "Évite les aliments riches en fibres et en graisses avant la séance (légumineuses, fritures).",
     textEn: "Avoid high-fiber and high-fat foods before the session (legumes, fried foods).",
     priority: 3,
   },
   {
-    text: "Une petite collation facile à digérer 1h30 avant peut améliorer votre énergie (pain blanc, compote).",
+    text: "Une petite collation facile à digérer 1h30 avant peut améliorer ton énergie (pain blanc, compote).",
     textEn: "A small, easy-to-digest snack 1.5 hours before can boost your energy (white bread, applesauce).",
     priority: 3,
   },
@@ -169,22 +169,22 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 2,
   },
   {
-    text: "Visez 30 à 60 g de glucides par heure : gels, pâtes de fruits, ou barres énergétiques.",
+    text: "Vise 30 à 60 g de glucides par heure : gels, pâtes de fruits, ou barres énergétiques.",
     textEn: "Aim for 30 to 60 g of carbs per hour: gels, fruit jellies, or energy bars.",
     priority: 1,
   },
   {
-    text: "Prenez un gel énergétique toutes les 30 à 45 minutes avec de l'eau.",
+    text: "Prends un gel énergétique toutes les 30 à 45 minutes avec de l'eau.",
     textEn: "Take an energy gel every 30 to 45 minutes with water.",
     priority: 1,
   },
   {
-    text: "Utilisez une boisson isotonique pour combiner hydratation et apport glucidique.",
+    text: "Utilise une boisson isotonique pour combiner hydratation et apport glucidique.",
     textEn: "Use an isotonic drink to combine hydration and carb intake.",
     priority: 2,
   },
   {
-    text: "Fenêtre de récupération : consommez glucides + protéines dans les 30 à 60 min après l'effort.",
+    text: "Fenêtre de récupération : consomme glucides + protéines dans les 30 à 60 min après l'effort.",
     textEn: "Recovery window: consume carbs + protein within 30 to 60 minutes after exercise.",
     priority: 1,
   },
@@ -199,7 +199,7 @@ const recommendationTexts: RecommendationItem[] = [
     priority: 1,
   },
   {
-    text: "Privilégiez les glucides complexes pour restaurer les réserves de glycogène (riz, pâtes, quinoa).",
+    text: "Privilégie les glucides complexes pour restaurer les réserves de glycogène (riz, pâtes, quinoa).",
     textEn: "Prioritize complex carbs to restore glycogen reserves (rice, pasta, quinoa).",
     priority: 2,
   },

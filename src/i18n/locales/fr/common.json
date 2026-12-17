@@ -319,7 +319,7 @@
       "line": "LINE",
       "direction": "Direction",
       "nextTrain": "NEXT TRAIN",
-      "role1": "Recovery Specialist",
+      "role1": "Spécialiste de la récupération",
       "role2": "Endurance Anchor",
       "role3": "Tempo Operator",
       "role4": "Threshold Closer",
@@ -440,9 +440,9 @@
       "timeline": "Planning de la journee",
       "timeCol": "Heure",
       "eventCol": "Action",
-      "splitTable": "Tableau des splits",
+      "splitTable": "Tableau des allures par tranche",
       "dist": "Dist",
-      "split": "Split",
+      "split": "Allure par tranche",
       "paceCol": "Allure",
       "cumul": "Cumul",
       "nutrition": "Nutrition",
@@ -496,7 +496,7 @@
   },
   "randomWorkout": {
     "title": "Séance Aléatoire",
-    "description": "Pas d'inspiration ? Laissez le hasard choisir.",
+    "description": "Pas d'inspiration ? Laisse le hasard choisir.",
     "button": "Tenter sa chance"
   },
   "nav": {
@@ -546,7 +546,7 @@
     "plansNew": "Nouveau plan",
     "plansNewDesc": "Une course, une date, tes jours",
     "raceSim": "Simulateur jour J",
-    "raceSimDesc": "Splits, nutrition et pacing pour ta course",
+    "raceSimDesc": "Allures par tranche, nutrition et gestion de l'allure pour ta course",
     "calculatorsAll": "Tous les calculateurs",
     "calculatorsAllDesc": "10 outils, calcul local instantané",
     "calcZones": "Zones d'entraînement",
@@ -778,15 +778,15 @@
   "simulator": {
     "title": "Simulateur course",
     "ctaTitle": "Simule ta course",
-    "ctaSubtitle": "Splits, nutrition, jour-J"
+    "ctaSubtitle": "Allures par tranche, nutrition, jour-J"
   },
   "stats": {
     "workoutsTitle": "séances",
     "workoutsSubtitle": "Export Garmin FIT en 1 clic",
     "calculatorsTitle": "10 calculateurs",
-    "calculatorsSubtitle": "VMA, zones, splits, équivalences…",
+    "calculatorsSubtitle": "VMA, zones, allures par tranche, équivalences…",
     "simulatorTitle": "Simulateur de course",
-    "simulatorSubtitle": "Splits, nutrition, échauffement, jour-J"
+    "simulatorSubtitle": "Allures par tranche, nutrition, échauffement, jour-J"
   },
   "workoutDetail": {
     "back": "Retour",
@@ -852,7 +852,7 @@
     "myPlans": "Mes plans",
     "createMyPlan": "Créer mon plan",
     "assistedPlan": "Plan assisté",
-    "assistedPlanDesc": "Répondez à quelques questions et obtenez un plan généré automatiquement",
+    "assistedPlanDesc": "Réponds à quelques questions et obtiens un plan généré automatiquement",
     "freePlan": "Plan libre",
     "freePlanDesc": "Crée un plan vierge et place tes séances à la main",
     "prebuiltPlans": "Plans prêts à l'emploi",
@@ -872,7 +872,7 @@
     "exampleWorkouts": "Exemples de séances",
     "seeAllWorkouts": "Voir toutes les séances",
     "trainingZones": "Zones d'entraînement",
-    "clickZoneToLearn": "Cliquez sur une zone pour en savoir plus"
+    "clickZoneToLearn": "Clique sur une zone pour en savoir plus"
   },
   "icsExport": {
     "chooseTrainingDays": "Choisis tes jours d'entraînement",
@@ -964,7 +964,7 @@
     "favorites": "Mes Favoris",
     "planNew": "Nouveau plan d'entraînement",
     "planNewDesc": "Une course, une date, tes jours disponibles : le plan se construit en sept écrans.",
-    "collectionsDesc": "Des parcours thématiques pour chaque objectif. Parcourez les collections de course à pied.",
+    "collectionsDesc": "Des parcours thématiques pour chaque objectif. Parcours les collections de course à pied.",
     "libraryTitle": "Bibliothèque",
     "aboutSeoTitle": "À propos"
   },
@@ -1058,11 +1058,11 @@
       "q3": "Combien de fois par semaine dois-je courir ?",
       "a3": "Débutants (< 1 an) : 2-3 sorties par semaine. Coureurs réguliers : 3-5 sorties couvrent la plupart des objectifs du 10 km au marathon, en alternant jours durs et faciles. Coureurs avancés : 5-7 sorties, parfois en biquotidien, nécessitant des années de progression graduelle.",
       "q4": "La règle des 10%, c'est un mythe ou une réalité ?",
-      "a4": "La règle des 10% (ne pas augmenter le volume hebdomadaire de plus de 10%) est un garde-fou utile, pas une loi physiologique absolue. Elle force la progressivité mais ne tient pas compte de l'historique. Utilisez-la comme principe directeur, pas comme règle rigide.",
+      "a4": "La règle des 10% (ne pas augmenter le volume hebdomadaire de plus de 10%) est un garde-fou utile, pas une loi physiologique absolue. Elle force la progressivité mais ne tient pas compte de l'historique. Utilise-la comme principe directeur, pas comme règle rigide.",
       "q5": "Quand vais-je voir des progrès ?",
       "a5": "Les premiers changements cardiovasculaires apparaissent dès 2-3 semaines d'entraînement régulier. Les progrès mesurables sur un test ou une course arrivent généralement après 6-12 semaines de travail cohérent. La patience est cruciale - changer de programme toutes les 3 semaines ne laisse jamais le temps aux adaptations de s'installer.",
       "q6": "J'ai mal pendant la course. Je continue ou j'arrête ?",
-      "a6": "Distinguez l'inconfort de la douleur. L'inconfort (lourdeur, légère raideur, courbatures) est souvent normal et passe généralement après 10-15 minutes. La douleur (aiguë, localisée, qui augmente ou fait boiter) : arrêtez immédiatement. Dans le doute, une séance manquée par prudence est toujours préférable à des semaines d'arrêt forcé.",
+      "a6": "Distingue l'inconfort de la douleur. L'inconfort (lourdeur, légère raideur, courbatures) est souvent normal et passe généralement après 10-15 minutes. La douleur (aiguë, localisée, qui augmente ou fait boiter) : arrête immédiatement. Dans le doute, une séance manquée par prudence est toujours préférable à des semaines d'arrêt forcé.",
       "q7": "Comment éviter les blessures ?",
       "a7": "Progresser graduellement (la majorité des blessures viennent d'un volume ou intensité augmentés trop vite). Varier les stimuli (terrains, chaussures en rotation, allures différentes). Faire du renforcement musculaire 15-20 min 2 fois par semaine pour ischio-jambiers, quadriceps, mollets et fessiers. Écouter les signaux d'alerte tôt.",
       "q8": "Matin ou soir, qu'est-ce qui est mieux ?",
