@@ -120,7 +120,7 @@ export function PolarizationGauge({
                   flex: s.share,
                   backgroundColor: `var(--zone-${s.zone})`,
                 }}
-                title={`${t(`weekly.gauge.${s.key}`)} · ${pct(s.share)} %`}
+                title={`${t(`weekly.gauge.${s.key}`)}, ${pct(s.share)} %`}
               />
             ) : null,
           )}

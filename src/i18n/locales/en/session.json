@@ -72,7 +72,7 @@
   },
   "captions": {
     "viz": "Visualisation",
-    "nutrition": "Before · during · after",
+    "nutrition": "Before, during, after",
     "science": "The science behind the session",
     "mistakes": "What to avoid",
     "equipment": "Setup",
@@ -144,9 +144,9 @@
     "crossDisciplineNote": "Recommendations written for running. Aerobic principles transfer to cycling and swimming, with sport-specific add-ons (long-ride fueling, pool hydration) still to come."
   },
   "planContext": {
-    "banner": "Week {{week}} · Adapted to volume ({{volume}}%): ~{{duration}} min",
+    "banner": "Week {{week}}, Adapted to volume ({{volume}}%): ~{{duration}} min",
     "fullSession": "(full version: {{duration}} min)",
-    "longRunBanner": "Week {{week}} · Long run target: {{distance}} km (~{{duration}} min at your pace)",
+    "longRunBanner": "Week {{week}}, Long run target: {{distance}} km (~{{duration}} min at your pace)",
     "longRunStructure": "The structure below is the base guide ({{duration}} min)"
   },
   "science": {
@@ -171,13 +171,13 @@
   },
   "screen": {
     "structureTitle": "Session structure",
-    "structureKicker": "{{duration}} · {{phases}} phases",
+    "structureKicker": "{{duration}}, {{phases}} phases",
     "structureDownload": "Download the structure",
     "structureDownloadAll": "The whole block",
-    "axisStart": "0 min · start",
-    "axisEnd": "{{duration}} · end",
+    "axisStart": "0 min, start",
+    "axisEnd": "{{duration}}, end",
     "total": "Total {{duration}}",
-    "exportFormats": ".fit · .ics · .pdf · .png",
+    "exportFormats": ".fit, .ics, .pdf, .png",
     "notFoundTitle": "This session left the catalogue",
     "notFoundBody": "The link points to an id the catalogue no longer knows. Your favourites, plans and saved sessions are untouched."
   },
@@ -189,7 +189,7 @@
     "structureTitle": "Structure",
     "distanceNeedsVma": "distance with your VMA",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Pace · VMA needed",
+    "paceNeeded": "Pace, VMA needed",
     "vmaPrompt": "Show your paces on every block",
     "vmaSubmit": "Show",
     "zonesForVma": "Paces for a VMA of {{vma}} km/h",
@@ -232,13 +232,13 @@
   "addTo": {
     "action": "Add to…",
     "title": "Add the session",
-    "subtitle": "{{name}} · {{duration}}",
+    "subtitle": "{{name}}, {{duration}}",
     "legend": "Where to add the session",
     "today": "Today",
     "day": "Another day this week",
     "daySub": "Week {{week}}",
     "plan": "In my plan",
-    "planSub": "{{name}} · week {{week}}",
+    "planSub": "{{name}}, week {{week}}",
     "planPick": "Plan",
     "weekPick": "Week",
     "weekOption": "Week {{week}}",

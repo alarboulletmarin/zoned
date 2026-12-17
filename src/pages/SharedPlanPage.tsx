@@ -99,7 +99,7 @@ export function SharedPlanPage() {
     t("shared.weeks", { count: plan.totalWeeks }),
     t("shared.sessions", { count: stats.totalSessions }),
     `${Math.round(stats.totalEstimatedKm)} km`,
-  ].join(" · ");
+  ];
 
   const handleAdd = () => {
     const saved = savePlan(plan);
@@ -117,7 +117,7 @@ export function SharedPlanPage() {
       <div className="zn-planshared">
         {/* 1, what was shared, counted, and the one call */}
         <section className="zn-planshared__head">
-          <span className="zn-kicker">{shape}</span>
+          <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
           <h1 className="zn-display" data-level="2">
             {planName}
           </h1>

@@ -82,7 +82,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
               textTransform: "uppercase",
             }}
           >
-            <span>{word("zone")} {hero.dominantZone} · {zoneLabel}</span>
+            <span>{word("zone")} {hero.dominantZone}, {zoneLabel}</span>
             <span>{t(`library:difficulty.${workout.difficulty}`)}</span>
           </div>
 
@@ -114,7 +114,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
                 color: "#64748b",
               }}
             >
-              {word("workoutBib")} · {workout.id}
+              {word("workoutBib")}, {workout.id}
             </div>
           </div>
 
@@ -170,7 +170,7 @@ export function BibCard({ workout, transparent }: ShareTemplateProps) {
                 textTransform: "uppercase",
               }}
             >
-              Z{hero.dominantZone} · {zoneLabel}
+              Z{hero.dominantZone}, {zoneLabel}
             </div>
           </div>
 

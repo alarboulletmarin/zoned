@@ -230,13 +230,9 @@ a.zn-plancard__open:hover .zn-plancard__name {
   color: var(--text-faint);
 }
 
-/* Des segments séparés par un point médian, qui ne passent à la ligne
-   qu'entre deux segments. Le point est dessiné dans l'écart, côté segment
-   suivant (ou précédent, aligné à droite) ; quand le segment ouvre une
-   ligne, son point tombe hors de la boîte et le débordement le rogne. Il ne
-   reste donc jamais seul en bout de ligne. */
+/* Short phrases wrap between their parts. */
 .zn-segs {
-  --zn-seg-gap: 1.3em;
+  --zn-seg-gap: 0.5em;
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--zn-seg-gap);
@@ -257,30 +253,6 @@ a.zn-plancard__open:hover .zn-plancard__name {
   max-inline-size: 100%;
   overflow: visible;
   white-space: nowrap;
-}
-
-/* Le point occupe tout l'écart et s'y centre. Le chasse des capitales
-   ajoute une espace après la dernière lettre du segment précédent : la
-   moitié de ce chasse décale le point d'autant, pour qu'il tombe au milieu
-   du blanc VISIBLE et pas de la boîte. */
-.zn-segs[data-align="start"] .zn-segs__part + .zn-segs__part::before,
-.zn-segs[data-align="end"] .zn-segs__part:not(:last-child)::after {
-  content: "\00B7";
-  position: absolute;
-  inset-block-start: 0;
-  inline-size: var(--zn-seg-gap);
-  letter-spacing: 0;
-  text-align: center;
-}
-
-.zn-segs[data-align="start"] .zn-segs__part + .zn-segs__part::before {
-  inset-inline-end: 100%;
-  translate: -0.07em 0;
-}
-
-.zn-segs[data-align="end"] .zn-segs__part:not(:last-child)::after {
-  inset-inline-start: 100%;
-  translate: -0.07em 0;
 }
 
 .zn-plancard__of {
@@ -668,10 +640,10 @@ a.zn-plancard__open:hover .zn-plancard__name {
   font-family: var(--font-mono);
   font-size: var(--fs-mono-xs);
   line-height: 1.3;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  letter-spacing: 0;
   color: var(--text-faint);
 }
 

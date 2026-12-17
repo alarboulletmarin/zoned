@@ -219,6 +219,9 @@ export function Title({
       style={{
         margin: 0,
         fontSize: size,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "0.75em",
         fontWeight: 800,
         lineHeight: 1.02,
         letterSpacing: "-0.035em",
@@ -268,7 +271,7 @@ export function FactsLine({
         ...style,
       }}
     >
-      {parts.join("  ·  ")}
+      {parts.map((part) => <span key={part}>{part}</span>)}
     </div>
   );
 }
@@ -722,7 +725,7 @@ export function SessionRows({
                           color: INK,
                         }}
                       >
-                        {l.zone ? `Z${l.zone} · ` : ""}
+                        {l.zone ? `Z${l.zone}, ` : ""}
                         {l.durationMin > 0 ? formatDurationMinutes(l.durationMin) : ""}
                       </span>
                     </div>

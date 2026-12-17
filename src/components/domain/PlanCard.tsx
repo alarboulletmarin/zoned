@@ -167,9 +167,9 @@ export function PlanCard({
           <span className="zn-plancard__next-text">
             <span className="zn-plancard__label">{t("plansPage.next")}</span>
             <span className="zn-plancard__next-what">
-              {dayLabel(model.next.date)} · {nextName ?? t("plansPage.nextFallback")}
+              {dayLabel(model.next.date)}, {nextName ?? t("plansPage.nextFallback")}
               {model.next.durationMin > 0 && (
-                <span className="zn-plancard__of"> · {formatDurationMinutes(model.next.durationMin)}</span>
+                <span className="zn-plancard__of">, {formatDurationMinutes(model.next.durationMin)}</span>
               )}
             </span>
           </span>
@@ -214,12 +214,7 @@ function Countdown({ countdown: c }: { countdown: NonNullable<PlanCardModel["cou
   );
 }
 
-/**
- * Des libellés séparés par un point médian, qui passent à la ligne ENTRE deux
- * segments et jamais dans l'un d'eux. Le point est dessiné en CSS, dans
- * l'écart, et rogné quand le segment suivant ouvre une ligne : il ne reste
- * jamais seul en bout de ligne. `align="end"` pour un bloc aligné à droite.
- */
+/** Short phrases, wrapping between parts. */
 export function Segs({
   parts,
   className,
@@ -234,7 +229,7 @@ export function Segs({
     <span className={cn("zn-segs", className)} data-align={align}>
       {shown.map((part, i) => (
         <span key={i} className="zn-segs__part">
-          {part}
+          {part}{i < shown.length - 1 ? "," : ""}
         </span>
       ))}
     </span>

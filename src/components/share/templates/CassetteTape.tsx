@@ -120,7 +120,7 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
                   color: "#1c1917",
                 }}
               >
-                {word("tapes")} · C{hero.durationMin}
+                {word("tapes")}, C{hero.durationMin}
               </div>
               <div
                 style={{
@@ -224,13 +224,13 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <span>
-              01 · {word("warmup")} · {workout.warmupTemplate?.length ?? 0}
+              01, {word("warmup")}, {workout.warmupTemplate?.length ?? 0}
             </span>
             <span>
-              02 · {zoneLabel} · {workout.mainSetTemplate.length}
+              02, {zoneLabel}, {workout.mainSetTemplate.length}
             </span>
             <span>
-              03 · {word("cooldown")} · {workout.cooldownTemplate?.length ?? 0}
+              03, {word("cooldown")}, {workout.cooldownTemplate?.length ?? 0}
             </span>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function CassetteTape({ workout, transparent }: ShareTemplateProps) {
       >
         <span>zoned.run</span>
         <span>
-          {formatDurationMinutes(hero.durationMin)} · RPE {hero.rpe}/10
+          <span className="zn-facts"><span>{formatDurationMinutes(hero.durationMin)}</span><span>RPE {hero.rpe}/10</span></span>
         </span>
         <span>{workout.id}</span>
       </div>

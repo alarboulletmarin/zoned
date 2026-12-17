@@ -94,7 +94,7 @@ export function VinylDieCut({ workout, transparent }: ShareTemplateProps) {
               color: "#64748b",
             }}
           >
-            STK · {workout.id}
+            STK, {workout.id}
           </span>
         </div>
 

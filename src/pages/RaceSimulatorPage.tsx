@@ -230,7 +230,7 @@ export function RaceSimulatorPage() {
         t("pick.fromPlan"),
       ]
         .filter(Boolean)
-        .join(" · ")
+        .join(", ")
     : null;
 
   const handleSave = useCallback(() => {
@@ -597,7 +597,7 @@ export function RaceSimulatorPage() {
               )}
               {actions}
             </aside>
-            {hasSplits && <Wristband title={`${title} · ${formatSplitTime(plan.targetTimeSeconds)}`} rows={wristRows} />}
+            {hasSplits && <Wristband title={`${title}, ${formatSplitTime(plan.targetTimeSeconds)}`} rows={wristRows} />}
           </>
         )}
 

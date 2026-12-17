@@ -97,7 +97,7 @@ export function Y2KChrome({ workout }: ShareTemplateProps) {
             backdropFilter: "blur(4px)",
           }}
         >
-          {word("energy")} · Z{hero.dominantZone}
+          {word("energy")}, Z{hero.dominantZone}
         </span>
       </div>
 
@@ -126,7 +126,7 @@ export function Y2KChrome({ workout }: ShareTemplateProps) {
             color: accent,
           }}
         >
-          {word("nowLoading")} · {workout.id}
+          {word("nowLoading")}, {workout.id}
         </div>
         <div
           style={{

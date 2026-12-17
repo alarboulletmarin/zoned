@@ -72,7 +72,7 @@
   },
   "captions": {
     "viz": "Visualizzazione",
-    "nutrition": "Prima · durante · dopo",
+    "nutrition": "Prima, durante, dopo",
     "science": "La scienza dietro la seduta",
     "mistakes": "Cosa evitare",
     "equipment": "Equipaggiamento",
@@ -145,9 +145,9 @@
     "crossDisciplineNote": "Raccomandazioni scritte per la corsa. I principi aerobici si trasferiscono a ciclismo e nuoto; i dettagli specifici (rifornimento uscite lunghe in bici, idratazione in piscina) arriveranno."
   },
   "planContext": {
-    "banner": "Settimana {{week}} · Adattata al volume ({{volume}}%): ~{{duration}} min",
+    "banner": "Settimana {{week}}, Adattata al volume ({{volume}}%): ~{{duration}} min",
     "fullSession": "(versione completa: {{duration}} min)",
-    "longRunBanner": "Settimana {{week}} · Lungo target: {{distance}} km (~{{duration}} min al tuo ritmo)",
+    "longRunBanner": "Settimana {{week}}, Lungo target: {{distance}} km (~{{duration}} min al tuo ritmo)",
     "longRunStructure": "La struttura qui sotto è la traccia di base ({{duration}} min)"
   },
   "science": {
@@ -172,13 +172,13 @@
   },
   "screen": {
     "structureTitle": "Struttura della seduta",
-    "structureKicker": "{{duration}} · {{phases}} fasi",
+    "structureKicker": "{{duration}}, {{phases}} fasi",
     "structureDownload": "Scarica la struttura",
     "structureDownloadAll": "L'intero blocco",
-    "axisStart": "0 min · partenza",
-    "axisEnd": "{{duration}} · fine",
+    "axisStart": "0 min, partenza",
+    "axisEnd": "{{duration}}, fine",
     "total": "Totale {{duration}}",
-    "exportFormats": ".fit · .ics · .pdf · .png",
+    "exportFormats": ".fit, .ics, .pdf, .png",
     "notFoundTitle": "Questa seduta ha lasciato il catalogo",
     "notFoundBody": "Il link punta a un id che il catalogo non conosce più. I tuoi preferiti, piani e sedute salvate restano intatti."
   },
@@ -188,15 +188,15 @@
   },
   "page": {
     "structureTitle": "Struttura",
-    "structureKicker_one": "{{count}} fase · {{duration}}",
-    "structureKicker_other": "{{count}} fasi · {{duration}}",
+    "structureKicker_one": "{{count}} fase, {{duration}}",
+    "structureKicker_other": "{{count}} fasi, {{duration}}",
     "endurance": "Resistenza",
     "quality": "Qualità",
     "intensityLabel": "Intensità: resistenza {{endurance}}, qualità {{quality}}",
     "intensityPeak": ", picco in zona {{zone}}",
     "distanceNeedsVma": "distanza con la tua VAM",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Ritmo · VAM necessaria",
+    "paceNeeded": "Ritmo, VAM necessaria",
     "vmaPrompt": "Mostra i tuoi ritmi su ogni blocco",
     "vmaSubmit": "Mostra",
     "zonesForVma": "Ritmi per una VAM di {{vma}} km/h",
@@ -239,13 +239,13 @@
   "addTo": {
     "action": "Aggiungi a…",
     "title": "Aggiungi la seduta",
-    "subtitle": "{{name}} · {{duration}}",
+    "subtitle": "{{name}}, {{duration}}",
     "legend": "Dove aggiungere la seduta",
     "today": "Oggi",
     "day": "Un altro giorno questa settimana",
     "daySub": "Settimana {{week}}",
     "plan": "Nel mio piano",
-    "planSub": "{{name}} · settimana {{week}}",
+    "planSub": "{{name}}, settimana {{week}}",
     "planPick": "Piano",
     "weekPick": "Settimana",
     "weekOption": "Settimana {{week}}",

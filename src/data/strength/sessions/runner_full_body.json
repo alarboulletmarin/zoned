@@ -4,7 +4,7 @@
     {
       "id": "STR-001",
       "kind": "strength",
-      "name": "Renfo full body débutant",
+      "name": "Renforcement full body débutant",
       "nameEn": "Beginner Full Body",
       "description": "Séance de renforcement musculaire complète adaptée aux coureurs débutants. Exercices fondamentaux à haute répétition et charge légère pour développer l'endurance musculaire et la proprioception sans fatigue excessive.",
       "descriptionEn": "Complete strength training session designed for beginner runners. Foundational exercises at high répétitions and light load to develop muscular endurance and proprioception without excessive fatigue.",
@@ -144,7 +144,7 @@
     {
       "id": "STR-002",
       "kind": "strength",
-      "name": "Renfo full body intermédiaire",
+      "name": "Renforcement full body intermédiaire",
       "nameEn": "Intermediate Full Body",
       "description": "Séance de renforcement complet pour coureurs intermédiaires. Charges modérées et exercices bilatéraux et unilatéraux pour corriger les déséquilibres musculaires et améliorer l'économie de course.",
       "descriptionEn": "Complete strength session for intermediate runners. Moderate loads with bilateral and unilateral exercises to correct muscle imbalances and improve running economy.",
@@ -284,7 +284,7 @@
     {
       "id": "STR-003",
       "kind": "strength",
-      "name": "Renfo full body avancé",
+      "name": "Renforcement full body avancé",
       "nameEn": "Advanced Full Body",
       "description": "Séance de force maximale pour coureurs expérimentés. Charges lourdes et faibles répétitions pour maximiser le recrutement neuromusculaire et l'économie de course, selon le protocole de Beattie et al. (2017).",
       "descriptionEn": "Maximal strength session for experienced runners. Heavy loads and low répétitions to maximize neuromuscular recruitment and running economy, following the Beattie et al. (2017) protocol.",
@@ -427,7 +427,7 @@
     {
       "id": "STR-004",
       "kind": "strength",
-      "name": "Renfo maintenance",
+      "name": "Renforcement maintenance",
       "nameEn": "Maintenance Full Body",
       "description": "Séance réduite de maintien des acquis pour les périodes d'affûtage ou de récupération. Volume minimal pour conserver la force sans générer de fatigue supplémentaire avant une compétition.",
       "descriptionEn": "Reduced maintenance session to preserve strength gains during taper or recovery periods. Minimal volume to retain strength without generating additional fatigue before competition.",

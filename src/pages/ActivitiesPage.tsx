@@ -250,7 +250,7 @@ export function ActivitiesPage() {
                               <span className="zn-acts__note">{activity.note}</span>
                             )}
                           </span>
-                          <span className="zn-acts__facts zn-mono">{facts.join(" · ")}</span>
+                          <span className="zn-acts__facts zn-mono zn-facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</span>
                           <Pencil size={15} className="zn-acts__edit" aria-hidden="true" />
                           <span className="sr-only">{t("activity:page.edit")}</span>
                         </button>

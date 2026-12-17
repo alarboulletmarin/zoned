@@ -75,7 +75,7 @@ export function LandscapeWide({ workout, transparent }: ShareTemplateProps) {
               letterSpacing: "0.06em",
             }}
           >
-            Z{hero.dominantZone} · {zoneLabel}
+            Z{hero.dominantZone}, {zoneLabel}
           </span>
         </div>
 

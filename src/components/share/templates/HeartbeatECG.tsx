@@ -154,7 +154,7 @@ export function HeartbeatECG({ workout, transparent }: ShareTemplateProps) {
             marginTop: 16,
           }}
         >
-          {word("ecg")} · Z{hero.dominantZone} {zoneLabel}
+          {word("ecg")}, Z{hero.dominantZone} {zoneLabel}
         </div>
 
         {/* Workout name */}

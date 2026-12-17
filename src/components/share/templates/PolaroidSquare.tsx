@@ -121,7 +121,7 @@ export function PolaroidSquare({ workout, transparent }: ShareTemplateProps) {
               letterSpacing: "0.22em",
             }}
           >
-            Z{hero.dominantZone} · {zoneLabel}
+            Z{hero.dominantZone}, {zoneLabel}
           </div>
           {/* Id corner */}
           <div
@@ -165,11 +165,11 @@ export function PolaroidSquare({ workout, transparent }: ShareTemplateProps) {
             }}
           >
             <span style={{ color: zoneBot, fontWeight: 700 }}>
-              ● Z{hero.dominantZone} · {zoneLabel}
+              ● Z{hero.dominantZone}, {zoneLabel}
             </span>
-            <span style={{ color: "#a8a29e" }}>·</span>
+            <span style={{ color: "#a8a29e" }}>, </span>
             <span>{formatDurationMinutes(hero.durationMin)}</span>
-            <span style={{ color: "#a8a29e" }}>·</span>
+            <span style={{ color: "#a8a29e" }}>, </span>
             <span>RPE {hero.rpe}/10</span>
           </div>
         </div>

@@ -142,7 +142,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               marginBottom: 28,
             }}
           >
-            {word("receipt")} · {workout.id}
+            {word("receipt")}, {workout.id}
           </div>
 
           {/* Workout name */}
@@ -168,7 +168,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               marginBottom: 32,
             }}
           >
-            Z{hero.dominantZone} · {zoneLabel} · {t(`library:difficulty.${workout.difficulty}`)}
+            Z{hero.dominantZone}, {zoneLabel}, {t(`library:difficulty.${workout.difficulty}`)}
           </div>
 
           {/* Dashed top */}
@@ -266,7 +266,7 @@ export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
               color: "#64748b",
             }}
           >
-            {word("scanUpper")} · ZONED.RUN · {workout.id}
+            {word("scanUpper")}, ZONED.RUN, {workout.id}
           </div>
 
           {/* Bottom perforation */}

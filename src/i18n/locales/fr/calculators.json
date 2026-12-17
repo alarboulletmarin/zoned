@@ -2,7 +2,7 @@
   "calculateurs": {
     "title": "Calculateurs",
     "hub": {
-      "seoTitle": "Calculateurs · Outils de Course",
+      "seoTitle": "Calculateurs, Outils de Course",
       "seoDescription": "Calculateurs de course à pied : zones d'entraînement, allures, convertisseur tapis roulant, allures par tranche, estimation VMA.",
       "seoCollectionName": "Calculateurs Course à Pied"
     },
@@ -44,13 +44,13 @@
       "zonesPreview": "Zones Coggan",
       "zone": "Zone",
       "power": "Puissance",
-      "zoneLabelZ1": "Z1 · Récupération",
-      "zoneLabelZ2": "Z2 · Endurance",
-      "zoneLabelZ3": "Z3 · Tempo",
-      "zoneLabelZ4": "Z4 · Seuil",
-      "zoneLabelZ5": "Z5 · VO2max",
-      "zoneLabelZ6": "Z6 · Anaérobie",
-      "zoneLabelZ7": "Z7 · Neuromusculaire",
+      "zoneLabelZ1": "Z1, Récupération",
+      "zoneLabelZ2": "Z2, Endurance",
+      "zoneLabelZ3": "Z3, Tempo",
+      "zoneLabelZ4": "Z4, Seuil",
+      "zoneLabelZ5": "Z5, VO2max",
+      "zoneLabelZ6": "Z6, Anaérobie",
+      "zoneLabelZ7": "Z7, Neuromusculaire",
       "powerField": "Puissance moyenne",
       "yourFtp": "Ta FTP",
       "fromSaved": "Celle de tes repères. Refais un test pour la mettre à jour.",
@@ -78,12 +78,12 @@
       "zonesPreview": "Zones d'allure",
       "zone": "Zone",
       "pace": "Allure",
-      "zoneLabelZ1": "Z1 · Récupération",
-      "zoneLabelZ2": "Z2 · Endurance",
-      "zoneLabelZ3": "Z3 · Tempo",
-      "zoneLabelZ4": "Z4 · Seuil / CSS",
-      "zoneLabelZ5": "Z5 · VO2max",
-      "zoneLabelZ6": "Z6 · Sprint",
+      "zoneLabelZ1": "Z1, Récupération",
+      "zoneLabelZ2": "Z2, Endurance",
+      "zoneLabelZ3": "Z3, Tempo",
+      "zoneLabelZ4": "Z4, Seuil / CSS",
+      "zoneLabelZ5": "Z5, VO2max",
+      "zoneLabelZ6": "Z6, Sprint",
       "yourCss": "Ta CSS",
       "fromSaved": "Celle de tes repères. Refais un test pour la mettre à jour.",
       "noSaved": "Aucune CSS dans tes repères pour l'instant.",
@@ -221,7 +221,7 @@
     "passage": "passage"
   },
   "hub": {
-    "kicker": "Mes chiffres · {{count}} outils",
+    "kicker": "Mes chiffres, {{count}} outils",
     "lede": "Tes repères d'abord. Chaque outil part d'eux et répond avant que tu tapes.",
     "mine": "Tes repères",
     "setIt": "La poser",
@@ -233,7 +233,7 @@
       "vmaFoot": "soit {{pace}}/km",
       "fcMax": "FC max",
       "fcMaxFoot": "battements par minute",
-      "threshold": "Seuil · Z4",
+      "threshold": "Seuil, Z4",
       "thresholdFoot": "/km, depuis ta VMA",
       "race": "Prochaine course"
     },
@@ -252,7 +252,7 @@
     },
     "rows": {
       "zones": "VMA et FC max → 6 zones",
-      "zonesAnswer": "Z2 endurance · {{range}}/km",
+      "zonesAnswer": "Z2 endurance, {{range}}/km",
       "vma": "un résultat → ta VMA et tes temps",
       "allures": "min/km, km/h, mile et temps",
       "tapis": "vitesse et pente → allure dehors",
@@ -266,7 +266,7 @@
   },
   "tools": {
     "zones": {
-      "kicker": "VMA · FC max → 6 zones",
+      "kicker": "VMA, FC max → 6 zones",
       "title": "Calculateur de zones",
       "vma": "VMA",
       "fcMax": "FC max",
@@ -303,7 +303,7 @@
       "nextZones": "Voir mes zones"
     },
     "allures": {
-      "kicker": "min/km · km/h · temps",
+      "kicker": "min/km, km/h, temps",
       "title": "Allures",
       "label": "Allure",
       "slider": "Allure, de 3:00 à 7:00 par kilomètre",

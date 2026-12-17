@@ -33,6 +33,8 @@
     "waterSufficient": "Wasser reicht",
     "fuelingTimeline": "Verpflegungsablauf",
     "timeStart": "Start",
+    "timeBefore": "{{time}} vor dem Start",
+    "timeAfter": "{{time}} nach dem Start",
     "tips": "Tipps",
     "faq": {
       "carbsPerDay": "Wie viele Kohlenhydrate sollten Läufer pro Tag essen?",

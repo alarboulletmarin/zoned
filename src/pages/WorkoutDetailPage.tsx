@@ -960,6 +960,7 @@ function StrengthWorkoutDetail({
     {
       label: tSession("stats.recovery"),
       value: tStrength("detail.minRecovery", {
+        count: workout.minimumRecoveryDays,
         days: workout.minimumRecoveryDays,
       }),
     },

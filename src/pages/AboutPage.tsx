@@ -143,9 +143,9 @@ export function AboutPage() {
           <p className="zn-caption zn-muted">
             {t("content:aboutPage.agentsLead")}{" "}
             <Link className="zn-inline-link" to="/agents">{t("content:aboutPage.agentsPage")}</Link>
-            {" · "}
+            {", "}
             <a className="zn-inline-link" href="/llms.txt">llms.txt</a>
-            {" · "}
+            {", "}
             <a className="zn-inline-link" href="/api/v1/index.json">{t("content:aboutPage.agentsApi")}</a>
           </p>
         </section>

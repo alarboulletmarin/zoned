@@ -232,7 +232,7 @@ export function WeekSessionSheet({
               style={{ "--zn-dot": sessionColor(session.sessionType) } as CSSProperties}
             />
             <span className="zn-mono">
-              {zone !== null && `Z${zone} · `}
+              {zone !== null && `Z${zone}, `}
               {typeLabel ? pickLocale(typeLabel) : session.sessionType}
             </span>
             {session.isKeySession && (
@@ -315,7 +315,7 @@ export function WeekSessionSheet({
                 <label className="zn-wksheet__field">
                   <span className="zn-kicker zn-kicker--inline zn-plabel">
                     {t("library:weekly.sheet.distance")}
-                    <span className="zn-faint"> · {t("library:weekly.sheet.distanceOptional")}</span>
+                    <span className="zn-faint">, {t("library:weekly.sheet.distanceOptional")}</span>
                   </span>
                   <span className="zn-wksheet__unitfield">
                     <input

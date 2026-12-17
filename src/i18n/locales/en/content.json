@@ -121,7 +121,7 @@
     "backToHub": "Back to articles",
     "zonesCtaText": "These six zones become yours the moment you enter your VMA.",
     "zonesCtaButton": "Set my zones",
-    "catalogue": "{{count}} articles · {{minutes}} min of reading",
+    "catalogue": "{{count}} articles, {{minutes}} min of reading",
     "lede": "Why a session works, not just how to run it. Every claim carries its source.",
     "categoriesLabel": "Article category",
     "articleCount_one": "{{count}} article",
@@ -137,7 +137,7 @@
     "footerNote": "No cookie. No profile."
   },
   "aboutPage": {
-    "kicker": "Open source · no account",
+    "kicker": "Open source, no account",
     "statsPlans": "Plans",
     "statsCollections": "Collections",
     "statsArticles": "Articles",

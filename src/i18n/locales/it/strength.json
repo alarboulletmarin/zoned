@@ -24,11 +24,11 @@
     "power": "Potenza"
   },
   "intensityDescription": {
-    "mobility": "RPE 2-3 · Movimenti dolci, preparazione articolare",
-    "endurance": "RPE 4-5 · Serie lunghe, carico leggero (12-15 rip)",
-    "hypertrophy": "RPE 6-7 · Volume moderato, carico medio (8-12 rip)",
-    "strength": "RPE 8-9 · Serie brevi, carico pesante (3-6 rip)",
-    "power": "RPE 7-8 · Movimenti esplosivi (4-6 rip)"
+    "mobility": "RPE 2-3, Movimenti dolci, preparazione articolare",
+    "endurance": "RPE 4-5, Serie lunghe, carico leggero (12-15 rip)",
+    "hypertrophy": "RPE 6-7, Volume moderato, carico medio (8-12 rip)",
+    "strength": "RPE 8-9, Serie brevi, carico pesante (3-6 rip)",
+    "power": "RPE 7-8, Movimenti esplosivi (4-6 rip)"
   },
   "muscles": {
     "quadriceps": "Quadricipiti",
@@ -58,7 +58,11 @@
   "detail": {
     "exercises": "Esercizi",
     "sets": "serie",
+    "sets_one": "serie",
+    "sets_other": "serie",
     "reps": "rip",
+    "reps_one": "ripetizione",
+    "reps_other": "rip",
     "rest": "Recupero",
     "formCues": "Punti tecnici",
     "targetMuscles": "Muscoli coinvolti",
@@ -82,8 +86,12 @@
     "totalExercises": "esercizi",
     "estimatedDuration": "~{{minutes}} min",
     "recovery": "Recupero",
-    "weeklyMax": "Max {{count}}x / settimana",
-    "minRecovery": "{{days}}g rec. min.",
+    "weeklyMax": "Al massimo {{count}} volte a settimana",
+    "weeklyMax_one": "Al massimo {{count}} volta a settimana",
+    "weeklyMax_other": "Al massimo {{count}} volte a settimana",
+    "minRecovery": "Almeno {{days}} giorni di recupero",
+    "minRecovery_one": "Almeno {{days}} giorno di recupero",
+    "minRecovery_other": "Almeno {{days}} giorni di recupero",
     "references": "Riferimenti scientifici",
     "viewStudy": "Vedi studio",
     "loadingExercises": "Caricamento esercizi…",
@@ -111,7 +119,9 @@
     "includeStrengthDescription": "Aggiungi sedute di potenziamento adatte a ogni fase del piano",
     "strengthFrequency": "Frequenza potenziamento",
     "strengthFrequencyDescription": "Numero di sedute di potenziamento a settimana",
-    "perWeek": "{{count}}x / settimana",
+    "perWeek": "{{count}} volte a settimana",
+    "perWeek_one": "{{count}} volta a settimana",
+    "perWeek_other": "{{count}} volte a settimana",
     "suggested": "Consigliata",
     "suggestedTooltip": "Seduta suggerita dal generatore. Clicca per accettare o rimuovere."
   },

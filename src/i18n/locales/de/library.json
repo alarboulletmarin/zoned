@@ -95,7 +95,7 @@
     "elevationGain": "+{{value}} m Anstieg",
     "elevationLoss": "-{{value}} m Abstieg",
     "verticalDensity": "{{value}} m/km",
-    "gradientAvg": "Ø Steigung {{value}} %",
+    "gradientAvg": "Durchschnittliche Steigung {{value}} %",
     "terrainType": {
       "road": "Straße",
       "trail_runnable": "Gut laufbarer Trail",

@@ -416,7 +416,7 @@ function CardBody({
       : t("today:rings.offPlan.count", { count: off.count });
     return [lead, formatDurationMinutes(Math.round(off.minutes)), off.km != null ? formats.full("km", off.km) : null]
       .filter(Boolean)
-      .join(" · ");
+      .join(", ");
   }, [off, formats, t]);
 
   return (

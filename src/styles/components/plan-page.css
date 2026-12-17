@@ -515,6 +515,7 @@
 /* La cible de 44 px mord sur les écarts voisins : la ligne reste serrée. */
 .zn-plantitle {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-5);
   min-block-size: var(--hit-min);
@@ -525,7 +526,7 @@
 /* The name wraps: on a phone one line kept Marathon - Marath... and lost
    the race, the one word that tells two plans apart. */
 .zn-plantitle__name {
-  flex: 0 1 auto;
+  flex: 1 1 100%;
   min-inline-size: 0;
   margin: 0;
   overflow-wrap: anywhere;
@@ -552,6 +553,7 @@
   }
 
   .zn-plantitle__name {
+    flex-basis: auto;
     font-size: 28px;
   }
 

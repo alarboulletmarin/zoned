@@ -486,11 +486,13 @@
     "headActive": "{{count}} aktiv",
     "activeSection": "Aktiv, {{count}}",
     "doneSection": "Abgeschlossen, {{count}}",
-    "week": "Woche {{current}}/{{total}}",
+    "week": "Woche {{current}} von {{total}}",
     "weekLabel": "Woche",
     "startsOn": "Beginnt am {{date}}",
     "countdown": {
-      "days": "Noch {{count}} Tage",
+      "days": "In {{count}} Tagen",
+      "days_one": "In {{count}} Tag",
+      "days_other": "In {{count}} Tagen",
       "today_race": "Wettkampftag",
       "today_end": "Letzter Tag",
       "race": "Wettkampf",
@@ -891,7 +893,9 @@
       "editShort": "Bearbeiten"
     },
     "countdown": {
-      "days": "Noch {{count}} Tage",
+      "days": "Noch {{count}} Tage bis zum Rennen",
+      "days_one": "Noch {{count}} Tag bis zum Rennen",
+      "days_other": "Noch {{count}} Tage bis zum Rennen",
       "end": "bis zum Planende am {{date}}",
       "endDay": "Letzter Tag des Plans"
     },

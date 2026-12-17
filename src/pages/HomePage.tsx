@@ -141,7 +141,7 @@ export function HomePage() {
         weekday: "long",
         day: "numeric",
         month: "long",
-      })} · ${t("homepage:home.hero.week", { n: getISOWeek(today) })}`,
+      })}, ${t("homepage:home.hero.week", { n: getISOWeek(today) })}`,
     );
   }, [lang, t]);
 
@@ -350,8 +350,8 @@ export function HomePage() {
 
       {/* Fig. 01, the polarised week, and the four-number strip both lived
           here. The figure restated in six bars what the zone atlas below says
-          with six drawings, and the strip printed "256 séances · 9 plans · 12
-          calculateurs · 0 compte" one screen under a lede that already says
+          with six drawings, and the strip printed "256 séances, 9 plans, 12
+          calculateurs, 0 compte" one screen under a lede that already says
           exactly that. On a phone the strip's four labels also collided into
           each other. Both are gone; /methodology keeps the 80/20 argument and
           its sources. */}

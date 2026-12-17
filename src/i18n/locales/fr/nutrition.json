@@ -63,9 +63,9 @@
           "volume": "Heures par semaine",
           "target": "Cible quotidienne"
         },
-        "amateur": { "profile": "Amateur",        "hours": "3-5 h/sem",  "target": "1,4-1,6 g/kg",   "helper": "Sortie facile, pas de prépa course" },
-        "serious": { "profile": "Confirmé",       "hours": "6-10 h/sem", "target": "1,6-1,8 g/kg",   "helper": "Préparation course longue ou doubles séances" },
-        "elite":   { "profile": "Très entraîné",  "hours": "15+ h/sem",  "target": "1,8-2,2 g/kg",   "helper": "Charge lourde, plusieurs séances par jour" },
+        "amateur": { "profile": "Amateur",        "hours": "3-5 h par semaine",  "target": "1,4-1,6 g/kg",   "helper": "Sortie facile, pas de prépa course" },
+        "serious": { "profile": "Confirmé",       "hours": "6-10 h par semaine", "target": "1,6-1,8 g/kg",   "helper": "Préparation course longue ou doubles séances" },
+        "elite":   { "profile": "Très entraîné",  "hours": "15+ h par semaine",  "target": "1,8-2,2 g/kg",   "helper": "Charge lourde, plusieurs séances par jour" },
         "ultra":   { "profile": "Après un ultra", "hours": "Récupération", "target": "Jusqu'à 2,5 g/kg", "helper": "Pendant 5 à 7 jours après une course de 50 km et plus" }
       },
       "timeline": {
@@ -82,9 +82,9 @@
       "title": "Le café avant la course",
       "lede": "Le café (ou la caféine) est l'un des rares produits qui marchent vraiment pour mieux courir. Compte 3 à 6 mg par kilo de ton poids, à prendre 60 minutes avant le départ. Pour 70 kg, ça fait 210 à 420 mg, soit 2 à 4 cafés. En capsules, le dosage est plus précis. À noter : certaines personnes métabolisent le café lentement (génétique). Elles ressentent l'inverse, palpitations, mal au ventre. Si c'est ton cas, descends à 1-2 mg/kg ou abstiens-toi.",
       "steps": {
-        "t90": { "label": "T-90 min", "action": "Café ou capsule. Si tu n'as pas l'habitude : 3 mg/kg. Si tu en bois tous les jours : 6 mg/kg." },
-        "t60": { "label": "T-60 min", "action": "C'est ici que la caféine atteint son maximum dans ton sang. Profite-en pour finir d'hydrater et passer aux toilettes." },
-        "t30": { "label": "T-30 min", "action": "Tu commences l'échauffement. Plus de café maintenant, il arriverait trop tard." },
+        "t90": { "label": "90 min avant le départ", "action": "Café ou capsule. Si tu n'as pas l'habitude : 3 mg/kg. Si tu en bois tous les jours : 6 mg/kg." },
+        "t60": { "label": "60 min avant le départ", "action": "C'est ici que la caféine atteint son maximum dans ton sang. Profite-en pour finir d'hydrater et passer aux toilettes." },
+        "t30": { "label": "30 min avant le départ", "action": "Tu commences l'échauffement. Plus de café maintenant, il arriverait trop tard." },
         "t0":  { "label": "Top départ", "action": "Effets pleins pendant 3 à 4 heures. Sur un ultra, tu peux reprendre une petite dose à mi-course." }
       },
       "contraindications": {
@@ -114,8 +114,8 @@
       "timelineLabel": "Chronologie de la semaine de course",
       "stepLabel": "Étape {{current}} sur {{total}}",
       "dayLabels": {
-        "j7": "J-7", "j6": "J-6", "j5": "J-5", "j4": "J-4",
-        "j3": "J-3", "j2": "J-2", "j1": "J-1", "j0": "Jour J"
+        "j7": "7 jours avant", "j6": "6 jours avant", "j5": "5 jours avant", "j4": "4 jours avant",
+        "j3": "3 jours avant", "j2": "2 jours avant", "j1": "La veille", "j0": "Jour J"
       },
       "j7": { "title": "Réduire le volume", "detail": "Volume divisé par 5. On garde l'intensité courte. Repas habituels équilibrés." },
       "j6": { "title": "Sortir des excès",  "detail": "Pas d'alcool (ça abîme la réparation musculaire). Pas de fritures ni de gros plats lourds." },
@@ -131,9 +131,9 @@
       "title": "Avant l'effort",
       "lede": "Plus on s'approche du départ, plus on cherche du sucre rapide en petite quantité. Ton estomac doit être tranquille au départ. Règle d'or : rien de nouveau le jour de la course. Ce que tu manges ce jour-là, tu l'as déjà testé en sortie longue, plusieurs fois.",
       "chips": {
-        "t3h":    { "label": "T-3 h",    "value": "1 à 3 g/kg de glucides", "helper": "Repas habituel, peu de fibres et de gras. Ex : pâtes blanches + filet de poulet + banane mûre" },
-        "t1h":    { "label": "T-1 h",    "value": "30 à 60 g de glucides",  "helper": "Snack léger : banane mûre, compote, pain blanc avec du miel" },
-        "t15min": { "label": "T-15 min", "value": "Gel ou boisson",         "helper": "Optionnel. Surtout utile si la course dure plus d'1 h 30" }
+        "t3h":    { "label": "3 h avant le départ",    "value": "1 à 3 g/kg de glucides", "helper": "Repas habituel, peu de fibres et de gras. Ex : pâtes blanches + filet de poulet + banane mûre" },
+        "t1h":    { "label": "1 h avant le départ",    "value": "30 à 60 g de glucides",  "helper": "Snack léger : banane mûre, compote, pain blanc avec du miel" },
+        "t15min": { "label": "15 min avant le départ", "value": "Gel ou boisson",         "helper": "Optionnel. Surtout utile si la course dure plus d'1 h 30" }
       }
     },
 
@@ -178,10 +178,10 @@
       "lede": "L'Institut Australien du Sport a classé tous les compléments populaires en 4 niveaux selon les preuves scientifiques. Sur 28 produits courants chez les coureurs, seuls 5 ont des preuves solides. Les autres vont de \"intéressant dans certains cas\" à \"argument commercial pur\". Voici les 17 que tu dois connaître.",
       "aisFootnote": "Classification A : preuves multiples et solides. B : preuves correctes mais dans des cas précis. C : preuves limitées, à voir au cas par cas. D : pas ou peu de preuves.",
       "aisLabel": {
-        "A": "Niveau A · Preuves solides",
-        "B": "Niveau B · Preuves correctes",
-        "C": "Niveau C · Preuves limitées",
-        "D": "Niveau D · Pas de preuves"
+        "A": "Niveau A, Preuves solides",
+        "B": "Niveau B, Preuves correctes",
+        "C": "Niveau C, Preuves limitées",
+        "D": "Niveau D, Pas de preuves"
       },
       "doseLabel": "Dose",
       "whenLabel": "Quand",
@@ -193,15 +193,15 @@
       "caffeine":    { "name": "Caféine",         "dose": "3-6 mg/kg",       "when": "60 min avant",     "rationale": "Le complément le plus prouvé pour courir. Améliore la performance de 2 à 7 % sur les efforts longs. En capsule, le dosage est précis." },
       "creatine":    { "name": "Créatine",        "dose": "3-5 g/jour",      "when": "Toute l'année",    "rationale": "Le +1 kg, c'est de l'eau retenue dans les muscles, pas du muscle de culturiste. Utile en ultra, en trail et après 40 ans." },
       "bicarbonate": { "name": "Bicarbonate",     "dose": "0,2-0,3 g/kg",    "when": "1 500 m à 10 km",  "rationale": "Aide à neutraliser l'acidité musculaire sur efforts courts et intenses. La forme Maurten Bicarb System évite les troubles digestifs. Inutile au-delà du marathon." },
-      "betaalanine": { "name": "Bêta-alanine",    "dose": "4-6 g/jour ×4-12 sem", "when": "800 m à 5 km", "rationale": "Aide les muscles à mieux gérer la fatigue sur efforts de 1 à 10 minutes. Picotements possibles si on prend une grosse dose d'un coup." },
+      "betaalanine": { "name": "Bêta-alanine",    "dose": "4-6 g/jour ×4-12 semaine", "when": "800 m à 5 km", "rationale": "Aide les muscles à mieux gérer la fatigue sur efforts de 1 à 10 minutes. Picotements possibles si on prend une grosse dose d'un coup." },
       "beetroot":    { "name": "Jus de betterave","dose": "5-15 mmol nitrates", "when": "2-3 h avant",   "rationale": "Améliore l'économie de course (+1-3 %) chez les amateurs. Pas de bain de bouche antiseptique le jour J : il tue les bactéries qui l'activent." },
       "collagen":    { "name": "Collagène + vitamine C", "dose": "15 g + 50 mg", "when": "30-60 min avant la séance", "rationale": "Double la production de collagène par les tendons. Utile en cas de tendinite chronique ou de séances avec sauts/plyométrie." },
       "tartcherry":  { "name": "Cerise Montmorency", "dose": "30 ml × 2/jour", "when": "5-7 j avant + après la course", "rationale": "Réduit les courbatures et l'inflammation. Utile après un marathon ou un ultra. Ne pas en prendre toute l'année (ça pourrait freiner les progrès à l'entraînement)." },
       "curcumin":    { "name": "Curcuma",         "dose": "200-1500 mg/jour", "when": "Autour de la course", "rationale": "Anti-inflammatoire naturel. Pour qu'il soit absorbé, il faut une forme spéciale (avec poivre noir ou phytosome). Pas en utilisation continue." },
-      "probiotics":  { "name": "Probiotiques",    "dose": "10-30 milliards de bactéries/jour", "when": "4 sem avant la course", "rationale": "Réduit les rhumes et les troubles digestifs en marathon/ultra. Mélange de bactéries Lactobacillus + Bifidobacterium." },
+      "probiotics":  { "name": "Probiotiques",    "dose": "10-30 milliards de bactéries/jour", "when": "4 semaine avant la course", "rationale": "Réduit les rhumes et les troubles digestifs en marathon/ultra. Mélange de bactéries Lactobacillus + Bifidobacterium." },
       "omega3":      { "name": "Oméga-3",         "dose": "2 g/jour",        "when": "Toute l'année",    "rationale": "Anti-inflammatoire naturel. Réduit les blessures et accélère la récupération. Si tu manges du poisson gras 2 fois par semaine, tu peux t'en passer." },
       "vitD":        { "name": "Vitamine D",      "dose": "2000-4000 UI",    "when": "Hiver",            "rationale": "1 sportif sur 2 est en manque l'hiver dans le nord de l'Europe. Faire un dosage sanguin. Cible : 30 ng/mL minimum, idéalement 40-50." },
-      "iron":        { "name": "Fer",             "dose": "60-120 mg ×3/sem", "when": "Si ferritine < 35", "rationale": "1 coureuse sur 3 manque de fer. Jamais de supplémentation sans dosage sanguin. Le matin avec de la vitamine C, loin du café." },
+      "iron":        { "name": "Fer",             "dose": "60-120 mg ×3/semaine", "when": "Si ferritine < 35", "rationale": "1 coureuse sur 3 manque de fer. Jamais de supplémentation sans dosage sanguin. Le matin avec de la vitamine C, loin du café." },
       "magnesium":   { "name": "Magnésium",       "dose": "200-400 mg",      "when": "Le soir",          "rationale": "Forme bisglycinate (mieux absorbée, douce pour le ventre). Aide le sommeil et la récupération. Inefficace contre les crampes (étude Cochrane 2020)." },
       "bcaa":        { "name": "BCAA (acides aminés ramifiés)", "dose": "-",  "when": "À éviter",        "rationale": "Inutiles si tu manges assez de protéines. Un yaourt grec en contient autant, en mieux. Argument commercial pour 99 % des coureurs." },
       "lcarnitine":  { "name": "L-carnitine",     "dose": "-",               "when": "À éviter",         "rationale": "Pas absorbée correctement par voie orale. Les études concluent à un effet nul en course. Garde ton argent pour des compléments qui marchent vraiment." },
@@ -235,7 +235,7 @@
       "sauna":     { "title": "Sauna après l'entraînement", "duration": "12-15 séances", "detail": "30 min à environ 87°C juste après l'entraînement, sur 3 semaines. Études : +7 % de volume sanguin, +1,9 % sur 5 km." },
       "bath":      { "title": "Bain chaud",                 "duration": "6 jours d'affilée", "detail": "40°C pendant 40 minutes après l'entraînement. Effets comparables au sauna. Plus accessible." },
       "icySlush":  { "title": "Glace pilée avant la course","duration": "30 min avant", "detail": "Manger 7 à 14 g de glace pilée par kilo de poids. Ça baisse la température interne de 0,3 à 0,5°C. Permet de tenir 19 % plus longtemps en chaleur." },
-      "altitude":  { "title": "Altitude",                   "duration": "Stage de 2-4 sem", "detail": "Dormir haut, s'entraîner bas, vers 2200-2500 m. Avant : faire un dosage sanguin de la ferritine. Si elle est sous 50 ng/mL, le stage altitude ne servira à rien." }
+      "altitude":  { "title": "Altitude",                   "duration": "Stage de 2-4 semaine", "detail": "Dormir haut, s'entraîner bas, vers 2200-2500 m. Avant : faire un dosage sanguin de la ferritine. Si elle est sous 50 ng/mL, le stage altitude ne servira à rien." }
     },
 
     "women": {

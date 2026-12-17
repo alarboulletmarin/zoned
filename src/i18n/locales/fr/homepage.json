@@ -44,7 +44,7 @@
       "illustrationBrief": "Duo de coureurs, trait continu 2 px, sans remplissage, encre currentColor, appui au sol en vermillon",
       "illustrationLabel": "Deux coureurs dessinés d'un trait",
       "fig": {
-        "kicker": "Fig. 01 · modèle polarisé",
+        "kicker": "Fig. 01, modèle polarisé",
         "source": "Seiler, Scand J Med Sci Sports, 2006",
         "title": "À quoi ressemble une semaine bien dosée",
         "body": "Répartition du temps par zone d'effort. La règle : 80 % facile, 20 % difficile, presque rien au milieu.",
@@ -137,12 +137,12 @@
       }
     },
     "s05": {
-      "kicker": "Plans · 5K → Marathon",
+      "kicker": "Plans, 5K → Marathon",
       "title": "Une trajectoire pour chaque distance",
       "body": "{{count}} plans, {{min}} à {{max}} semaines. Charge progressive, récupération tous les 21 jours, affûtage.",
       "quick": "Plan actif en 2 clics, exportable en PDF ou calendrier.",
       "weeks": "semaines",
-      "sessionsPerWeek": "séances / sem",
+      "sessionsPerWeek": "séances / semaine",
       "choose": "choisir",
       "legend": "Phases d'un macrocycle",
       "phases": {
@@ -151,7 +151,7 @@
         "peak": "Spécifique",
         "taper": "Affûtage"
       },
-      "fig": "Fig. 03 · Phases-types d'un macrocycle : base · construction · spécifique · affûtage",
+      "fig": "Fig. 03, Phases-types d'un macrocycle : base, construction, spécifique, affûtage",
       "distance": {
         "5K": "5K",
         "10K": "10K",
