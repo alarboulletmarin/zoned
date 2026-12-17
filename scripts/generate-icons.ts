@@ -1,8 +1,12 @@
 /**
  * USAGE: bun run scripts/generate-icons.ts [--check]
  *
- * Generates src/components/icons/index.tsx from Material Symbols (Sharp,
- * weight 600) SVGs shipped by the @material-symbols/svg-600 dev dependency.
+ * Generates src/components/icons/index.tsx. Each icon comes from its Point
+ * drawing when src/assets/icons/<Export>.svg exists, otherwise from Material
+ * Symbols (Sharp, weight 600) shipped by the @material-symbols/svg-600 dev
+ * dependency. Point drawings replace Material one by one (#327): dropping a
+ * file in and regenerating is the whole change, the export names and the
+ * IconProps contract stay, so call sites never move.
  *
  * Why a generator instead of a runtime dependency:
  *   The output is committed, so the app keeps zero icon dependencies at
@@ -13,6 +17,8 @@
  *   - scripts/data/icon-mapping.csv          export|material|status|note
  *   - node_modules/@material-symbols/svg-600/sharp/<name>.svg
  *   - node_modules/@material-symbols/svg-600/sharp/<name>-fill.svg (optional)
+ *   - src/assets/icons/<Export>.svg, a Point drawing on the 48 grid (optional)
+ *   - src/assets/icons/<Export>.filled.svg, its solid variant (optional)
  *
  * Rows whose material name is "-" are brand logos with no Material
  * equivalent; they live in src/components/icons/brand.tsx and are only
@@ -30,6 +36,7 @@ const MAPPING_PATH = join(ROOT, "scripts/data/icon-mapping.csv");
 const SVG_DIR = join(ROOT, "node_modules/@material-symbols/svg-600/sharp");
 const PKG_PATH = join(ROOT, "node_modules/@material-symbols/svg-600/package.json");
 const OUTPUT_PATH = join(ROOT, "src/components/icons/index.tsx");
+const POINT_DIR = join(ROOT, "src/assets/icons");
 
 /** Rows in icon-mapping.csv. */
 interface MappingRow {
@@ -53,6 +60,7 @@ interface Glyph {
   filledPath: string | null;
   /** Distinguishes "no -fill upstream" from "-fill identical to the outline". */
   fillState: "distinct" | "identical" | "absent";
+  source: "point" | "material";
 }
 
 function readMapping(): MappingRow[] {
@@ -92,7 +100,51 @@ function parseSvg(filePath: string): { viewBox: string; inner: string } {
   return { viewBox, inner };
 }
 
+/**
+ * Reads a Point drawing: the inner markup of an <svg viewBox="0 0 48 48">, as
+ * scripts/doodles/write.mjs writes the pictograms. The wrapper fills with
+ * currentColor, so every drawn element must say its own fill (`none` for a
+ * stroke), or it would silently turn into a solid blob.
+ */
+function parsePointSvg(filePath: string): { viewBox: string; inner: string } {
+  const raw = readFileSync(filePath, "utf-8").trim();
+  const viewBox = raw.match(/^<svg[^>]*viewBox="([^"]+)"/)?.[1];
+  if (viewBox !== "0 0 48 48") throw new Error(`${filePath}: expected viewBox="0 0 48 48", got ${viewBox}`);
+  const inner = raw.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").trim();
+  const elements = inner.match(/<\w+[^>]*>/g) ?? [];
+  if (elements.length === 0) throw new Error(`Empty <svg> in ${filePath}`);
+  for (const el of elements) {
+    if (!/^<(path|circle|rect|ellipse|line|polyline|polygon|g)\s/.test(el)) {
+      throw new Error(`${filePath}: unsupported element ${el.slice(0, 40)}`);
+    }
+    if (!/\sfill="/.test(el) && !el.startsWith("<g")) {
+      throw new Error(`${filePath}: every element needs an explicit fill: ${el.slice(0, 60)}`);
+    }
+  }
+  // SVG attribute names to their JSX spelling (stroke-width -> strokeWidth).
+  const jsx = inner.replace(/\s([a-z]+(?:-[a-z]+)+)=/g, (_, name: string) =>
+    " " + name.replace(/-([a-z])/g, (__, c: string) => c.toUpperCase()) + "=",
+  );
+  return { viewBox, inner: jsx };
+}
+
 function resolveGlyph(row: MappingRow): Glyph {
+  const pointFile = join(POINT_DIR, `${row.exportName}.svg`);
+  if (existsSync(pointFile)) {
+    const outline = parsePointSvg(pointFile);
+    const filledFile = join(POINT_DIR, `${row.exportName}.filled.svg`);
+    const filled = existsSync(filledFile) ? parsePointSvg(filledFile) : null;
+    return {
+      exportName: row.exportName,
+      materialName: row.materialName,
+      viewBox: outline.viewBox,
+      outlinePath: outline.inner,
+      filledPath: filled?.inner ?? null,
+      fillState: filled ? "distinct" : "absent",
+      source: "point",
+    };
+  }
+
   const outlineFile = join(SVG_DIR, `${row.materialName}.svg`);
   if (!existsSync(outlineFile)) {
     throw new Error(
@@ -124,26 +176,30 @@ function resolveGlyph(row: MappingRow): Glyph {
     outlinePath: outline.inner,
     filledPath: fillState === "distinct" ? filled!.inner : null,
     fillState,
+    source: "material",
   };
 }
 
 function renderComponent(glyph: Glyph): string {
-  // `filled` is only destructured when there is something to switch to,
-  // otherwise noUnusedLocals would reject the generated file.
+  // Without a solid variant the component does not accept `filled`, so a call
+  // site asking for one (a favourite heart, say) fails tsc instead of drawing
+  // the outline silently when a Point drawing replaces the Material glyph.
   const signature = glyph.filledPath
     ? "{ className, size = 24, filled = false }: IconProps"
-    : "{ className, size = 24 }: IconProps";
+    : "{ className, size = 24 }: Omit<IconProps, \"filled\">";
 
   const body = glyph.filledPath
     ? `      {filled ? (\n        ${glyph.filledPath}\n      ) : (\n        ${glyph.outlinePath}\n      )}`
     : `      ${glyph.outlinePath}`;
 
   const fallbackNote =
-    glyph.fillState === "absent"
-      ? `// No \`${glyph.materialName}-fill\` upstream: \`filled\` silently falls back to the outline.\n`
-      : glyph.fillState === "identical"
-        ? `// \`${glyph.materialName}-fill\` is identical to the outline upstream: \`filled\` is a no-op.\n`
-        : "";
+    glyph.source === "point"
+      ? `// Point drawing: src/assets/icons/${glyph.exportName}.svg\n`
+      : glyph.fillState === "absent"
+        ? `// No \`${glyph.materialName}-fill\` upstream: no solid variant.\n`
+        : glyph.fillState === "identical"
+          ? `// \`${glyph.materialName}-fill\` is identical to the outline upstream: no solid variant.\n`
+          : "";
 
   return (
     `${fallbackNote}export function ${glyph.exportName}(${signature}) {\n` +
@@ -157,12 +213,10 @@ function renderComponent(glyph: Glyph): string {
 }
 
 function renderFile(glyphs: Glyph[], brandExports: string[], version: string): string {
-  const header = `/**
- * Material Symbols icons, GENERATED FILE, DO NOT EDIT BY HAND.
- *
- * Regenerate with: bun run generate:icons
- * Generator:       scripts/generate-icons.ts
- * Mapping table:   scripts/data/icon-mapping.csv (rationale in docs/icon-mapping.md)
+  const point = glyphs.filter((g) => g.source === "point").length;
+  const material = glyphs.length - point;
+  const materialNote = material === 0 ? "" : `
+ * The other ${material} come from Material Symbols, until their Point drawing lands:
  *
  * Source:  Material Symbols, Sharp style, weight 600
  *          https://github.com/google/material-design-icons
@@ -178,7 +232,16 @@ function renderFile(glyphs: Glyph[], brandExports: string[], version: string): s
  *   - the outline and \`-fill\` path data of a glyph are merged into one
  *     component, selected at runtime by the \`filled\` prop
  *   - the path data itself is copied verbatim, unaltered
+ *`;
+  const header = `/**
+ * Zoned icons, GENERATED FILE, DO NOT EDIT BY HAND.
  *
+ * Regenerate with: bun run generate:icons
+ * Generator:       scripts/generate-icons.ts
+ * Mapping table:   scripts/data/icon-mapping.csv (rationale in docs/icon-mapping.md)
+ *
+ * ${point} icons are Point drawings from src/assets/icons/ (48 grid, see docs/doodles.md).
+ *${materialNote}
  * Brand logos (${brandExports.join(", ")}) have no Material equivalent and are
  * re-exported from ./brand, that file is hand-maintained.
  */
@@ -246,18 +309,12 @@ function main() {
 
   writeFileSync(OUTPUT_PATH, output);
 
-  const absent = glyphs.filter((g) => g.fillState === "absent");
-  const identical = glyphs.filter((g) => g.fillState === "identical");
+  const left = glyphs.filter((g) => g.source === "material");
   console.log(
-    `✓ ${glyphs.length} Material icons + ${brandExports.length} brand re-exports → src/components/icons/index.tsx`,
+    `✓ ${glyphs.length - left.length} Point + ${left.length} Material icons + ` +
+      `${brandExports.length} brand re-exports → src/components/icons/index.tsx`,
   );
-  console.log(
-    `  ${glyphs.length - absent.length - identical.length} with a distinct solid variant, ` +
-      `${identical.length} whose -fill is identical upstream, ${absent.length} without any -fill`,
-  );
-  if (absent.length > 0) {
-    console.log(`  filled falls back to the outline for: ${absent.map((g) => g.exportName).join(", ")}`);
-  }
+  if (left.length > 0) console.log(`  still Material: ${left.map((g) => g.exportName).join(", ")}`);
 }
 
 main();

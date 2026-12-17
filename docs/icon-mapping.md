@@ -28,7 +28,7 @@ tracé. Leur taille minimale est de 20 px, y compris dans les badges.
 Les cinq pictogrammes de navigation sont livrés sans être branchés.
 Les sports et activités hors catalogue (course, vélo, vélotaf, natation,
 entraînement croisé, yoga, repos, renforcement) passent par `ACTIVITY_ICONS`
-(`ActivityIcon.tsx`) : `Run`, `Bike`, `Pool`, `Stretching` et `Dumbbell` n'y
+(`ActivityIcon.tsx`) : `Run`, `Bike`, `Pool` et `Dumbbell` n'y
 servent plus qu'en dessous de 20 px (rail et mois de Aujourd'hui, matériel,
 calendrier du plan), et `Moon` que pour le thème et la nutrition.
 Les concepts (jour de course, glossaire, science, conseil, caféine, hydratation,
@@ -39,6 +39,32 @@ exporté par `ConceptIcon.ts` (voir [doodles.md](doodles.md)). `Flag`, `Book`,
 20 px et dans les boutons, menus et badges dont le CSS fixe la taille.
 Les icônes d'interface restent en Material Symbols Sharp dans
 `src/components/icons/`. La direction artistique est décrite dans [doodles.md](doodles.md).
+
+## Passage des icônes au Point (#327)
+
+Les icônes Material sont redessinées au trait du Point, une par une. La liste
+de commande est la planche « Icônes à redessiner » du canevas de direction
+artistique : 52 commandes au trait sans point, 26 notions avec le point,
+24 déjà couvertes par un pictogramme (correspondance à valider).
+
+- **Déposer un dessin :** `src/assets/icons/<Export>.svg`, du nom de l'export
+  (`Plus.svg`, `ChevronDown.svg`), `viewBox="0 0 48 48"`, tracé comme les
+  pictogrammes de `write.mjs`. Chaque élément porte son `fill` (`none` pour un
+  trait), sinon le générateur refuse : l'enveloppe peint en `currentColor`.
+- **Variante pleine :** `<Export>.filled.svg`. Sans elle, le composant n'accepte
+  plus `filled` et `tsc` signale les appels qui le demandent (cœur des favoris,
+  étoile de séance clé, puce des menus à choix unique).
+- **Régénérer :** `bun run generate:icons`, qui liste les icônes encore en
+  Material. Les noms d'export et `IconProps` ne changent pas, aucun appel ne bouge.
+- Quand la liste est vide, retirer `@material-symbols/svg-600`, la colonne
+  `material` du CSV et la mention Apache 2.0.
+
+Les 22 exports jamais affichés (`Bell`, `Crosshair`, `Grid3x3`, `GraduationCap`,
+`Healing`, `HeartRate`, `Intervals`, `Mail`, `MapPin`, `Maximize2`, `Minimize2`,
+`Minus`, `PanelLeftClose`, `PanelLeftOpen`, `Rows3`, `Scale`, `Sprint`,
+`Stretching`, `TreePine`, `UpperBody`, `Users`, `Waves`) ont été retirés du CSV :
+il en reste 102. Les tables ci-dessous gardent l'historique de la migration
+depuis Lucide.
 
 ## Contrat de composant
 

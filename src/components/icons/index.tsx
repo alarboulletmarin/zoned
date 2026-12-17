@@ -1,9 +1,13 @@
 /**
- * Material Symbols icons, GENERATED FILE, DO NOT EDIT BY HAND.
+ * Zoned icons, GENERATED FILE, DO NOT EDIT BY HAND.
  *
  * Regenerate with: bun run generate:icons
  * Generator:       scripts/generate-icons.ts
  * Mapping table:   scripts/data/icon-mapping.csv (rationale in docs/icon-mapping.md)
+ *
+ * 0 icons are Point drawings from src/assets/icons/ (48 grid, see docs/doodles.md).
+ *
+ * The other 102 come from Material Symbols, until their Point drawing lands:
  *
  * Source:  Material Symbols, Sharp style, weight 600
  *          https://github.com/google/material-design-icons
@@ -61,8 +65,8 @@ function Svg({
   );
 }
 
-// `menu-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Menu({ className, size = 24 }: IconProps) {
+// `menu-fill` is identical to the outline upstream: no solid variant.
+export function Menu({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M105.87-219.09v-79.78H854.7v79.78H105.87Zm0-221.3v-79.22H854.7v79.22H105.87Zm0-220.74v-79.78H854.7v79.78H105.87Z"/>
@@ -70,8 +74,8 @@ export function Menu({ className, size = 24 }: IconProps) {
   );
 }
 
-// `close-fill` is identical to the outline upstream: `filled` is a no-op.
-export function X({ className, size = 24 }: IconProps) {
+// `close-fill` is identical to the outline upstream: no solid variant.
+export function X({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M249-193.43 193.43-249l231-231-231-231L249-766.57l231 231 231-231L766.57-711l-231 231 231 231L711-193.43l-231-231-231 231Z"/>
@@ -115,8 +119,8 @@ export function Home({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `arrow_forward-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ArrowRight({ className, size = 24 }: IconProps) {
+// `arrow_forward-fill` is identical to the outline upstream: no solid variant.
+export function ArrowRight({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M662.82-440.39H145.87v-79.22h516.95L423.87-758.57 480-814.7 814.7-480 480-145.87l-56.13-55.56 238.95-238.96Z"/>
@@ -124,8 +128,8 @@ export function ArrowRight({ className, size = 24 }: IconProps) {
   );
 }
 
-// `arrow_back-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ArrowLeft({ className, size = 24 }: IconProps) {
+// `arrow_back-fill` is identical to the outline upstream: no solid variant.
+export function ArrowLeft({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="m297.18-440.39 238.95 238.96L480-145.87 145.87-480 480-814.7l56.13 56.13-238.95 238.96H814.7v79.22H297.18Z"/>
@@ -133,8 +137,8 @@ export function ArrowLeft({ className, size = 24 }: IconProps) {
   );
 }
 
-// `arrow_upward-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ArrowUp({ className, size = 24 }: IconProps) {
+// `arrow_upward-fill` is identical to the outline upstream: no solid variant.
+export function ArrowUp({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M440.39-145.87v-516.95L201.43-423.87 145.87-480 480-814.7 814.7-480l-56.13 56.13-238.96-238.95v516.95h-79.22Z"/>
@@ -142,8 +146,8 @@ export function ArrowUp({ className, size = 24 }: IconProps) {
   );
 }
 
-// `chevron_left-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ChevronLeft({ className, size = 24 }: IconProps) {
+// `chevron_left-fill` is identical to the outline upstream: no solid variant.
+export function ChevronLeft({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M561-226.43 306.43-481 561-735.57 617.57-679l-198 198 198 198L561-226.43Z"/>
@@ -151,8 +155,8 @@ export function ChevronLeft({ className, size = 24 }: IconProps) {
   );
 }
 
-// `chevron_right-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ChevronRight({ className, size = 24 }: IconProps) {
+// `chevron_right-fill` is identical to the outline upstream: no solid variant.
+export function ChevronRight({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="m516.43-481-198-198L375-735.57 629.57-481 375-226.43 318.43-283l198-198Z"/>
@@ -160,8 +164,8 @@ export function ChevronRight({ className, size = 24 }: IconProps) {
   );
 }
 
-// `keyboard_arrow_down-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ChevronDown({ className, size = 24 }: IconProps) {
+// `keyboard_arrow_down-fill` is identical to the outline upstream: no solid variant.
+export function ChevronDown({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M480-330.43 226.43-584 283-640.57l197 197 197-197L733.57-584 480-330.43Z"/>
@@ -169,8 +173,8 @@ export function ChevronDown({ className, size = 24 }: IconProps) {
   );
 }
 
-// `keyboard_arrow_up-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ChevronUp({ className, size = 24 }: IconProps) {
+// `keyboard_arrow_up-fill` is identical to the outline upstream: no solid variant.
+export function ChevronUp({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="m480-540.43-197 197L226.43-400 480-653.57 733.57-400 677-343.43l-197-197Z"/>
@@ -178,35 +182,11 @@ export function ChevronUp({ className, size = 24 }: IconProps) {
   );
 }
 
-// `open_in_new-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ExternalLink({ className, size = 24 }: IconProps) {
+// `open_in_new-fill` is identical to the outline upstream: no solid variant.
+export function ExternalLink({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M105.87-105.87V-854.7H459v79.79H185.09v589.82h589.82V-459h79.79v353.13H105.87ZM395-339l-55-56 379.91-379.91H519v-79.79h335.7V-519h-79.79v-199.91L395-339Z"/>
-    </Svg>
-  );
-}
-
-export function PanelLeftClose({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M675.44-331v-298L525.87-480l149.57 149ZM403.39-185.09h371.52v-589.82H403.39v589.82Zm-297.52 79.22V-854.7H854.7v748.83H105.87Z"/>
-      ) : (
-        <path d="M675.44-331v-298L525.87-480l149.57 149ZM185.09-185.09h138.52v-589.82H185.09v589.82Zm218.3 0h371.52v-589.82H403.39v589.82Zm-79.78 0H185.09h138.52Zm-217.74 79.22V-854.7H854.7v748.83H105.87Z"/>
-      )}
-    </Svg>
-  );
-}
-
-export function PanelLeftOpen({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M525.87-629v298l149.57-149-149.57-149ZM403.39-185.09h371.52v-589.82H403.39v589.82Zm-297.52 79.22V-854.7H854.7v748.83H105.87Z"/>
-      ) : (
-        <path d="M525.87-629v298l149.57-149-149.57-149ZM185.09-185.09h138.52v-589.82H185.09v589.82Zm218.3 0h371.52v-589.82H403.39v589.82Zm-79.78 0H185.09h138.52Zm-217.74 79.22V-854.7H854.7v748.83H105.87Z"/>
-      )}
     </Svg>
   );
 }
@@ -223,32 +203,8 @@ export function LayoutGrid({ className, size = 24, filled = false }: IconProps) 
   );
 }
 
-export function Rows3({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M105.87-185.87v-254.52H854.7v254.52H105.87Zm0-333.74V-774.7H854.7v255.09H105.87Z"/>
-      ) : (
-        <path d="M774.91-265.09v-175.3H185.09v175.3h589.82Zm0-254.52v-175.3H185.09v175.3h589.82ZM185.09-185.87q-32.51 0-55.87-23.35-23.35-23.36-23.35-55.87v-429.82q0-32.74 23.35-56.26 23.36-23.53 55.87-23.53h589.82q32.74 0 56.26 23.53 23.53 23.52 23.53 56.26v429.82q0 32.51-23.53 55.87-23.52 23.35-56.26 23.35H185.09Z"/>
-      )}
-    </Svg>
-  );
-}
-
-export function Grid3x3({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M105.87-105.87h209.04v-209.61H105.87v209.61Zm269.04 0h210.18v-209.61H374.91v209.61Zm270.18 0H854.7v-209.61H645.09v209.61ZM105.87-375.48h209.04v-209.04H105.87v209.04Zm269.04 0h210.18v-209.04H374.91v209.04Zm270.18 0H854.7v-209.04H645.09v209.04ZM105.87-644.52h209.04V-854.7H105.87v210.18Zm269.04 0h210.18V-854.7H374.91v210.18Zm270.18 0H854.7V-854.7H645.09v210.18Z"/>
-      ) : (
-        <path d="M105.87-105.87V-854.7H854.7v748.83H105.87Zm79.22-79.22h144.17v-144.17H185.09v144.17Zm223.39 0h143.04v-144.17H408.48v144.17Zm222.82 0h143.61v-144.17H631.3v144.17ZM185.09-408.48h144.17v-143.04H185.09v143.04Zm223.39 0h143.04v-143.04H408.48v143.04Zm222.82 0h143.61v-143.04H631.3v143.04ZM185.09-631.3h144.17v-143.61H185.09v143.61Zm223.39 0h143.04v-143.61H408.48v143.61Zm222.82 0h143.61v-143.61H631.3v143.61Z"/>
-      )}
-    </Svg>
-  );
-}
-
-// `format_list_bulleted-fill` is identical to the outline upstream: `filled` is a no-op.
-export function List({ className, size = 24 }: IconProps) {
+// `format_list_bulleted-fill` is identical to the outline upstream: no solid variant.
+export function List({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M379.83-188.39v-79.22H854.7v79.22H379.83Zm0-252v-79.22H854.7v79.22H379.83Zm0-253v-79.22H854.7v79.22H379.83ZM183.02-151.96q-31.68 0-54.2-21.69-22.52-21.7-22.52-53.99 0-31.75 22.18-54.08 22.18-22.32 54.31-22.32t53.59 22.67q21.45 22.68 21.45 54.53 0 31.02-21.98 52.95-21.97 21.93-52.83 21.93Zm0-252q-31.68 0-54.2-22.2-22.52-22.2-22.52-54T128.96-534q22.65-22.04 54.33-22.04 30.86 0 52.7 22.2 21.84 22.2 21.84 54T235.85-426q-21.97 22.04-52.83 22.04Zm-54.67-275.2q-22.05-22.2-22.05-54T128.39-787q22.09-22.04 53.72-22.04t53.67 22.2q22.05 22.2 22.05 54T235.74-679q-22.09 22.04-53.72 22.04t-53.67-22.2Z"/>
@@ -256,8 +212,8 @@ export function List({ className, size = 24 }: IconProps) {
   );
 }
 
-// `search-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Search({ className, size = 24 }: IconProps) {
+// `search-fill` is identical to the outline upstream: no solid variant.
+export function Search({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M795.43-105.17 529.04-371q-29.43 24.3-69.15 37.96-39.72 13.65-85.28 13.65-111.96 0-189.78-77.83Q107-475.04 107-585q0-109.96 77.83-187.78 77.82-77.83 188.78-77.83 109.96 0 187.28 77.83 77.33 77.82 77.33 187.78 0 44.13-13.15 83.28-13.16 39.15-39.46 73.59L853-162.74l-57.57 57.57ZM373.61-398.61q77.61 0 131.5-54.39T559-585q0-77.61-53.89-132t-131.5-54.39q-78.04 0-132.72 54.39-54.67 54.39-54.67 132t54.67 132q54.68 54.39 132.72 54.39Z"/>
@@ -277,8 +233,8 @@ export function Filter({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `download-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Download({ className, size = 24 }: IconProps) {
+// `download-fill` is identical to the outline upstream: no solid variant.
+export function Download({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M480-318.09 266.65-531.44l57.13-56 116.61 116.61V-814.7h79.22v343.87l116.61-116.61 57.13 56L480-318.09ZM145.87-145.87v-222.22h79.22v143h509.82v-143h79.79v222.22H145.87Z"/>
@@ -286,8 +242,8 @@ export function Download({ className, size = 24 }: IconProps) {
   );
 }
 
-// `upload-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Upload({ className, size = 24 }: IconProps) {
+// `upload-fill` is identical to the outline upstream: no solid variant.
+export function Upload({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M440.39-318.09v-343.87L323.78-544.78l-57.13-56.57L480-814.7l213.35 213.35-57.13 56.57-116.61-117.18v343.87h-79.22ZM145.87-145.87v-222.22h79.22v143h509.82v-143h79.79v222.22H145.87Z"/>
@@ -319,8 +275,8 @@ export function Trash2({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `rotate_left-fill` is identical to the outline upstream: `filled` is a no-op.
-export function RotateCcw({ className, size = 24 }: IconProps) {
+// `rotate_left-fill` is identical to the outline upstream: no solid variant.
+export function RotateCcw({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M435-61.35q-51.96-7-100.07-25.84-48.1-18.85-88.67-51.68l57.7-57.56q31.43 24 64.3 36.93T435-141.13v79.78Zm90 0v-79.78q108.3-21.57 179.11-102.09 70.8-80.52 70.8-195.26 0-120.78-80.84-207.28-80.85-86.5-202.2-86.5H474.7L542.96-664l-57.57 57.57L318.82-773l166.57-166.57 57.57 56.44-70.52 71.09h18.3q76.13 0 142.48 29.69 66.35 29.7 115.63 80.68 49.28 50.97 77.56 118.74 28.29 67.76 28.29 144.45 0 145.65-93.24 250.61Q668.22-82.91 525-61.35ZM183.26-201.3Q153-241 133.65-290.04q-19.35-49.05-25.78-103.44h79.65q5 37.44 18.22 71.02 13.22 33.59 35.65 63.03l-58.13 58.13Zm-75.39-282.18q5.87-51.69 25-99.74 19.13-48.04 50.39-90.87l58.7 55.44q-22.44 33-35.66 66.87-13.21 33.87-18.78 68.3h-79.65Z"/>
@@ -340,8 +296,8 @@ export function Settings({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `tune-fill` is identical to the outline upstream: `filled` is a no-op.
-export function SlidersHorizontal({ className, size = 24 }: IconProps) {
+// `tune-fill` is identical to the outline upstream: no solid variant.
+export function SlidersHorizontal({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M423.61-107v-238h73v83h353v73h-353v82h-73Zm-313.22-82v-73h260v73h-260Zm187-172.78v-82h-187v-72.44h187v-84h73v238.44h-73Zm126.22-82v-72.44h426v72.44h-426Zm166-171.22v-238h73v82h187v73h-187v83h-73Zm-479.22-83v-73h426v73h-426Z"/>
@@ -373,20 +329,11 @@ export function Pencil({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `add-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Plus({ className, size = 24 }: IconProps) {
+// `add-fill` is identical to the outline upstream: no solid variant.
+export function Plus({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M440.39-440.39H185.87v-79.22h254.52V-774.7h79.22v255.09H774.7v79.22H519.61v254.52h-79.22v-254.52Z"/>
-    </Svg>
-  );
-}
-
-// `remove-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Minus({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M185.87-440.39v-79.22H774.7v79.22H185.87Z"/>
     </Svg>
   );
 }
@@ -439,8 +386,8 @@ export function EyeOff({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `check-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Check({ className, size = 24 }: IconProps) {
+// `check-fill` is identical to the outline upstream: no solid variant.
+export function Check({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M378-232.43 140.43-470l57.14-57.13L378-346.7l383.43-383.43L818.57-673 378-232.43Z"/>
@@ -448,8 +395,8 @@ export function Check({ className, size = 24 }: IconProps) {
   );
 }
 
-// `check-fill` is identical to the outline upstream: `filled` is a no-op.
-export function CheckIcon({ className, size = 24 }: IconProps) {
+// `check-fill` is identical to the outline upstream: no solid variant.
+export function CheckIcon({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M378-232.43 140.43-470l57.14-57.13L378-346.7l383.43-383.43L818.57-673 378-232.43Z"/>
@@ -481,8 +428,8 @@ export function CircleIcon({ className, size = 24, filled = false }: IconProps) 
   );
 }
 
-// `more_horiz-fill` is identical to the outline upstream: `filled` is a no-op.
-export function MoreHorizontal({ className, size = 24 }: IconProps) {
+// `more_horiz-fill` is identical to the outline upstream: no solid variant.
+export function MoreHorizontal({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M194.82-425.78q-22.08 0-38.06-15.93-15.98-15.93-15.98-38.29 0-22.83 15.97-38.52 15.97-15.7 38.39-15.7 21.89 0 38.27 15.7 16.37 15.7 16.37 38.24 0 22.54-16.44 38.52-16.45 15.98-38.52 15.98Zm285.46 0q-22.54 0-38.52-15.93-15.98-15.93-15.98-38.29 0-22.83 15.93-38.52 15.93-15.7 38.29-15.7 22.83 0 38.52 15.7 15.7 15.7 15.7 38.24 0 22.54-15.7 38.52-15.7 15.98-38.24 15.98Zm284.6 0q-22.67 0-38.66-15.93-16-15.93-16-38.29 0-22.83 16.14-38.52 16.14-15.7 38.8-15.7 22.67 0 38.65 15.7 15.97 15.7 15.97 38.24 0 22.54-16.12 38.52-16.12 15.98-38.78 15.98Z"/>
@@ -490,8 +437,8 @@ export function MoreHorizontal({ className, size = 24 }: IconProps) {
   );
 }
 
-// `more_vert-fill` is identical to the outline upstream: `filled` is a no-op.
-export function MoreVertical({ className, size = 24 }: IconProps) {
+// `more_vert-fill` is identical to the outline upstream: no solid variant.
+export function MoreVertical({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M480.28-140.78q-22.54 0-38.52-15.97-15.98-15.97-15.98-38.39 0-21.89 15.93-38.27 15.93-16.37 38.29-16.37 22.83 0 38.52 16.44 15.7 16.45 15.7 38.52 0 22.08-15.7 38.06-15.7 15.98-38.24 15.98Zm0-285q-22.54 0-38.52-15.93-15.98-15.93-15.98-38.29 0-22.83 15.93-38.52 15.93-15.7 38.29-15.7 22.83 0 38.52 15.7 15.7 15.7 15.7 38.24 0 22.54-15.7 38.52-15.7 15.98-38.24 15.98Zm0-284.44q-22.54 0-38.52-16.14-15.98-16.14-15.98-38.8 0-22.67 15.93-38.65 15.93-15.97 38.29-15.97 22.83 0 38.52 16.12 15.7 16.12 15.7 38.78 0 22.67-15.7 38.66-15.7 16-38.24 16Z"/>
@@ -499,26 +446,8 @@ export function MoreVertical({ className, size = 24 }: IconProps) {
   );
 }
 
-// `open_in_full-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Maximize2({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M105.87-105.87v-319.22h79.22v183.87l533.69-533.69H534.91v-79.79H854.7v319.79h-79.79v-183.87L241.22-185.09h183.87v79.22H105.87Z"/>
-    </Svg>
-  );
-}
-
-// `close_fullscreen-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Minimize2({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="m121.43-65.87-55.56-55.56 279.35-279.35H145.87V-480H480v334.13h-79.22v-199.35L121.43-65.87ZM480-480v-334.7h79.78v199.35L839.13-894.7l55.57 55.57-279.35 279.35H814.7V-480H480Z"/>
-    </Svg>
-  );
-}
-
-// `swap_horiz-fill` is identical to the outline upstream: `filled` is a no-op.
-export function ArrowLeftRight({ className, size = 24 }: IconProps) {
+// `swap_horiz-fill` is identical to the outline upstream: no solid variant.
+export function ArrowLeftRight({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M272.43-145.87 65.87-352.43 272.43-559 328-503.43 217.18-392.04h293.95v79.78H217.18L328-201.43l-55.57 55.56Zm415.14-255.69L632-457.13l111.39-110.83H449.43v-79.78h293.96L632-759.13l55.57-55.57L894.7-608.13 687.57-401.56Z"/>
@@ -526,8 +455,8 @@ export function ArrowLeftRight({ className, size = 24 }: IconProps) {
   );
 }
 
-// `undo-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Undo2({ className, size = 24 }: IconProps) {
+// `undo-fill` is identical to the outline upstream: no solid variant.
+export function Undo2({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M264.09-185.87v-79.22h313.95q64.92 0 110.89-44.8 45.98-44.81 45.98-109.57 0-64.76-45.98-109.84-45.97-45.09-110.89-45.09H297.18l104.95 104.96-55.56 55.56L145.87-614l200.7-200.7 55.56 55.57-104.95 105.52h279.86q97.83 0 167.74 67.96 69.92 67.95 69.92 165.63 0 97.67-69.92 165.91-69.91 68.24-167.74 68.24H264.09Z"/>
@@ -535,8 +464,8 @@ export function Undo2({ className, size = 24 }: IconProps) {
   );
 }
 
-// `redo-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Redo2({ className, size = 24 }: IconProps) {
+// `redo-fill` is identical to the outline upstream: no solid variant.
+export function Redo2({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M382.96-185.87q-97.83 0-167.46-67.96-69.63-67.95-69.63-165.63 0-97.67 69.63-165.91t167.46-68.24h280.43L557.87-759.13l55.56-55.57L814.7-614 613.43-413.87l-55.56-55.56 105.52-104.96H381.96q-64.92 0-110.89 44.8-45.98 44.81-45.98 109.85 0 65.04 45.98 109.85 45.97 44.8 110.89 44.8h313.95v79.22H382.96Z"/>
@@ -544,8 +473,8 @@ export function Redo2({ className, size = 24 }: IconProps) {
   );
 }
 
-// `refresh-fill` is identical to the outline upstream: `filled` is a no-op.
-export function RefreshCw({ className, size = 24 }: IconProps) {
+// `refresh-fill` is identical to the outline upstream: no solid variant.
+export function RefreshCw({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M478.3-145.87q-138.65 0-236.39-97.74-97.74-97.74-97.74-236.25t97.74-236.68q97.74-98.16 236.39-98.16 88.4 0 155.45 35.76 67.04 35.76 115.86 98.9V-814.7h66.78v274.92H540.91V-606h165.74q-38.56-57.74-95.3-93.33-56.74-35.58-133.05-35.58-106.88 0-180.89 73.98-74.02 73.99-74.02 180.83 0 106.84 74.02 180.93 74.02 74.08 180.91 74.08 80.16 0 147.74-46.08 67.59-46.09 95.16-121.83H803q-29.56 110.65-119.67 178.89-90.1 68.24-205.03 68.24Z"/>
@@ -553,8 +482,8 @@ export function RefreshCw({ className, size = 24 }: IconProps) {
   );
 }
 
-// `progress_activity-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Loader2({ className, size = 24 }: IconProps) {
+// `progress_activity-fill` is identical to the outline upstream: no solid variant.
+export function Loader2({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M317.13-97.76q-75.57-31.89-131.53-87.84-55.95-55.96-87.84-131.53-31.89-75.58-31.89-162.89 0-87.32 31.85-162.89 31.84-75.57 87.74-131.54 55.9-55.97 131.44-88.11Q392.44-894.7 480-894.7v79.79q-139.31 0-237.11 97.8-97.8 97.8-97.8 237.1 0 139.31 97.8 237.12 97.8 97.8 237.1 97.8 139.31 0 237.12-97.8 97.8-97.8 97.8-237.11h79.79q0 87.56-32.14 163.1-32.14 75.54-88.11 131.44-55.97 55.9-131.54 87.74-75.57 31.85-162.89 31.85-87.31 0-162.89-31.89Z"/>
@@ -562,8 +491,8 @@ export function Loader2({ className, size = 24 }: IconProps) {
   );
 }
 
-// `shuffle-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Shuffle({ className, size = 24 }: IconProps) {
+// `shuffle-fill` is identical to the outline upstream: no solid variant.
+export function Shuffle({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M573.74-145.87v-72.43h113.78L520.3-384.52l51.61-52.05 169.22 166.66V-384.7h73.57v238.83H573.74Zm-377.39 0-50.48-52.61 543.65-542.65H573.74v-73.57H814.7v239.96h-73.57v-114.35L196.35-145.87Zm193-374.3L145.87-762.09l51.48-52.61 244.61 242.48-52.61 52.05Z"/>
@@ -583,8 +512,8 @@ export function Send({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `link-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Link2({ className, size = 24 }: IconProps) {
+// `link-fill` is identical to the outline upstream: no solid variant.
+export function Link2({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M443.78-265.87H280q-89.28 0-151.71-62.41-62.42-62.41-62.42-151.68 0-89.26 62.42-152Q190.72-694.7 280-694.7h163.78v79.79H280.24q-56.74 0-95.94 39.07-39.21 39.07-39.21 95.6 0 56.54 39.21 95.85 39.2 39.3 95.94 39.3h163.54v79.22ZM315.39-446.61v-66.78h329.22v66.78H315.39Zm200.83 180.74v-79.22h163.54q56.74 0 95.94-39.07 39.21-39.07 39.21-95.6 0-56.54-39.21-95.85-39.2-39.3-95.94-39.3H516.22v-79.79H680q89.28 0 151.99 62.7 62.71 62.69 62.71 151.96 0 89.26-62.71 151.71-62.71 62.46-151.99 62.46H516.22Z"/>
@@ -628,8 +557,8 @@ export function Shield({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `code-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Code({ className, size = 24 }: IconProps) {
+// `code-fill` is identical to the outline upstream: no solid variant.
+export function Code({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M313.78-228.43 59.65-482l256.13-256.13 57.13 56.56-199 199 197 197-57.13 57.14Zm330.44 2.56-56.57-56.56 199-199-197-197 56.57-57.14L900.35-482 644.22-225.87Z"/>
@@ -649,42 +578,6 @@ export function Star({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-export function Bell({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M145.87-185.87v-79.22h74.91v-289.87q0-88.91 51.48-160.58 51.48-71.68 138.13-90.56v-88.6h139.22v88.64q86.65 18.28 138.41 90.15 51.76 71.87 51.76 160.95v289.87h74.92v79.22H145.87ZM480.28-60.78q-34.95 0-59.87-25-24.93-24.99-24.93-60.09h169.61q0 35.26-25.05 60.18Q515-60.78 480.28-60.78Z"/>
-      ) : (
-        <path d="M145.87-185.87v-79.22h74.91v-289.87q0-88.91 51.48-160.58 51.48-71.68 138.13-90.56v-88.6h139.22v88.64q86.65 18.28 138.41 90.15 51.76 71.87 51.76 160.95v289.87h74.92v79.22H145.87ZM480-499.74Zm.28 438.96q-34.95 0-59.87-25-24.93-24.99-24.93-60.09h169.61q0 35.26-25.05 60.18Q515-60.78 480.28-60.78ZM300-265.09h360v-289.87q0-74.43-52.5-127.21Q555-734.96 480-734.96t-127.5 52.79Q300-629.39 300-554.96v289.87Z"/>
-      )}
-    </Svg>
-  );
-}
-
-export function Mail({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M65.87-145.87V-814.7H894.7v668.83H65.87ZM480-443.91l334.91-223v-68L480-516.91l-334.91-218v68l334.91 223Z"/>
-      ) : (
-        <path d="M65.87-145.87V-814.7H894.7v668.83H65.87ZM480-443.91l-334.91-223v441.82h669.82v-441.82L480-443.91Zm0-73 330.91-218H150.09l329.91 218Zm-334.91-150v-68 509.82-441.82Z"/>
-      )}
-    </Svg>
-  );
-}
-
-export function Users({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M25-138.52v-109.26q0-38.96 19.98-70.57 19.98-31.61 55.93-47.87 74.13-32 134.33-46.56 60.19-14.57 123.89-14.57 64.83 0 124.24 14.28 59.41 14.29 133.54 46.85 35.96 15.7 56.44 47.31 20.48 31.61 20.48 71.13v109.26H25Zm735.04 0v-108.13q0-64.13-31.71-106.89-31.72-42.76-84.85-73.98 64.48 8.56 121.8 23.5 57.33 14.93 94.2 33.8 34.69 19 55.11 51.52Q935-286.17 935-244.96v106.44H760.04Zm-514-393.52q-43.69-43.7-43.69-113.37 0-69.68 43.69-113.37 43.7-43.7 113.09-43.7t113.37 43.7q43.98 43.69 43.98 113.37 0 69.67-43.98 113.37-43.98 43.69-113.37 43.69-69.39 0-113.09-43.69Zm450.03-.29q-43.98 43.98-113.37 43.98-11.57 0-24.5-1.78-12.94-1.78-25.63-6.35 25.13-26.13 37.63-64.04 12.5-37.92 12.5-85.18 0-46.69-12.5-82.89-12.5-36.19-37.63-65.76 11.56-3.56 24.78-5.85 13.22-2.28 25.35-2.28 69.39 0 113.37 43.98 43.97 43.98 43.97 113.09 0 69.11-43.97 113.08Z"/>
-      ) : (
-        <path d="M25-138.52v-109.26q0-39.13 20.09-70.62 20.09-31.5 55.82-47.82 74.13-32 134.31-46.56 60.19-14.57 123.92-14.57 64.82 0 124.23 14.28 59.41 14.29 133.54 46.85 35.59 15.6 56.25 47.14 20.67 31.53 20.67 71.27v109.29H25Zm735.04 0v-108.13q0-64.13-31.71-106.89-31.72-42.76-84.85-73.98 64.48 8.56 121.8 23.5 57.33 14.93 94.2 33.8 34.69 19 55.11 51.42Q935-286.39 935-244.93v106.41H760.04Zm-514-393.52q-43.69-43.7-43.69-113.37 0-69.68 43.72-113.37 43.72-43.7 113.09-43.7 69.36 0 113.34 43.7 43.98 43.69 43.98 113.37 0 69.67-43.84 113.37-43.84 43.69-113.37 43.69t-113.23-43.69Zm450.06-.29q-43.95 43.98-113.54 43.98-11.6 0-24.45-1.78t-25.54-6.35q25.13-26.13 37.63-63.96 12.5-37.83 12.5-84.89t-12.59-83.25q-12.59-36.18-37.54-65.84 11.56-3.49 24.91-5.78 13.36-2.28 25.08-2.28 69.38 0 113.43 43.97 44.05 43.98 44.05 113.09 0 69.12-43.94 113.09ZM104.22-217.74h509.82v-27.78q0-15.64-9.5-30.34t-23.5-20.53Q511.3-326.7 464-337.13q-47.3-10.43-104.87-10.43-56.43 0-105.09 10.43-48.65 10.43-117.82 40.74-13.44 5.75-22.72 20.48-9.28 14.72-9.28 30.39v27.78Zm315.45-367.35q23.81-23.73 23.81-60.26 0-36.52-23.74-60.32-23.74-23.81-60.26-23.81-36.52 0-60.33 23.74-23.8 23.73-23.8 60.26 0 36.52 23.73 60.33 23.74 23.8 60.27 23.8 36.52 0 60.32-23.74Zm-60.54 367.35Zm0-427.96Z"/>
-      )}
-    </Svg>
-  );
-}
-
 export function UserRound({ className, size = 24, filled = false }: IconProps) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
@@ -697,8 +590,8 @@ export function UserRound({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `translate-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Languages({ className, size = 24 }: IconProps) {
+// `translate-fill` is identical to the outline upstream: no solid variant.
+export function Languages({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M459.17-65.87 645.3-565.09h108.4L939.26-65.87h-86.48l-38.21-98.91H582.3l-38.21 98.91h-84.92ZM155.22-182.91l-56.13-56.13 198.73-198.18q-54.95-57.52-90.58-112.58-35.63-55.07-51.94-105.11h89.31q12.61 36.21 39.82 75.95 27.22 39.74 70.53 84.61 44.87-48 82.17-114.39 37.3-66.39 52.61-126.17H23.04v-79.79h290v-80h79.79v80h290v79.79H575.48q-17.57 75.74-62.91 156.95-45.35 81.22-102.61 141.18l81.65 83.08-31.35 85.05-107.43-111.44-197.61 197.18Zm454.3-56.65h177.83l-88.92-236.7-88.91 236.7Z"/>
@@ -826,18 +719,6 @@ export function BookOpen({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-export function GraduationCap({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M859.43-276.78v-280.87L479-353.22 27.56-600 479-846.22 932.44-600v323.22h-73.01ZM479-114.35 183.35-275.61v-203.78L479-317l296.22-162.39v203.78L479-114.35Z"/>
-      ) : (
-        <path d="M479-114.35 183.35-275.61v-240L27.56-600 479-846.22 932.44-600v323.22h-73.01v-280.87l-84.21 42.04v240L479-114.35Zm0-322.13L778.17-600 479-760.52 181.83-600 479-436.48Zm0 239.44 222.65-123.05v-152.17L479-353.78 256.35-474.26v154.17L479-197.04Zm1-239.44Zm-1 79.65Zm0 0Z"/>
-      )}
-    </Svg>
-  );
-}
-
 export function Library({ className, size = 24, filled = false }: IconProps) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
@@ -946,23 +827,11 @@ export function Gauge({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `target-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Target({ className, size = 24 }: IconProps) {
+// `target-fill` is identical to the outline upstream: no solid variant.
+export function Target({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M314.11-87.19q-77.81-33.2-135.48-90.87-57.67-57.68-91.15-135.61Q54-391.61 54-479.85q0-88.24 33.48-165.76t91.07-135.49q57.59-57.97 135.56-91.44Q392.09-906 480.09-906q88 0 165.92 33.46 77.92 33.47 135.48 91.44 57.55 57.97 91.03 135.62Q906-567.83 906-479.59q0 88.24-33.48 166.05-33.48 77.8-91.15 135.48-57.67 57.67-135.61 90.87Q567.83-54 479.87-54q-87.96 0-165.76-33.19Zm415.93-142.48Q833-332.35 833-479.72T730.04-730.04Q627.09-833 480-833q-147.09 0-250.04 102.96Q127-627.09 127-479.72t102.96 250.05Q332.91-127 480-127q147.09 0 250.04-102.67ZM296.15-295.8q-75.37-75.59-75.37-183.85 0-108.26 75.3-183.92 75.31-75.65 183.85-75.65 108.55 0 184.2 75.59 75.65 75.58 75.65 183.85 0 108.26-75.58 183.91-75.59 75.65-184.13 75.65-108.55 0-183.92-75.58Zm315.87-51.54q54.2-54.12 54.2-132.02T612.1-611.74q-54.12-54.48-132.02-54.48-77.91 0-132.1 54.48-54.2 54.48-54.2 132.38t54.12 132.02q54.12 54.12 132.02 54.12 77.91 0 132.1-54.12Zm-197.85-66.55Q387-440.78 387-479.35q0-38.57 27.26-66.11T480.09-573q38.56 0 65.74 27.54Q573-517.92 573-479.35t-27.26 65.46Q518.48-387 479.91-387q-38.56 0-65.74-26.89Z"/>
-    </Svg>
-  );
-}
-
-export function Crosshair({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M443.78-28.43v-75Q305.65-118 211.54-212.11q-94.11-94.11-108.11-231.67h-75v-72.44h75Q118-654.35 212.11-748.46q94.11-94.11 231.67-108.11v-75h72.44v75q137.56 14 231.67 108.11Q842-654.35 856.57-516.22h75v72.44h-75q-14 137.56-108.11 231.67Q654.35-118 516.22-103.43v75h-72.44Zm247.33-240.36q87.8-87.71 87.8-211.11 0-123.4-87.7-211.21-87.71-87.8-211.11-87.8-123.4 0-211.21 87.7-87.8 87.71-87.8 211.11 0 123.4 87.7 211.21 87.71 87.8 211.11 87.8 123.4 0 211.21-87.7ZM373.5-373.5Q330-417 330-480t43.5-106.5Q417-630 480-630t106.5 43.5Q630-543 630-480t-43.5 106.5Q543-330 480-330t-106.5-43.5Z"/>
-      ) : (
-        <path d="M443.78-28.43v-75Q305.65-118 211.54-212.11q-94.11-94.11-108.11-231.67h-75v-72.44h75Q118-654.35 212.11-748.46q94.11-94.11 231.67-108.11v-75h72.44v75q137.56 14 231.67 108.11Q842-654.35 856.57-516.22h75v72.44h-75q-14 137.56-108.11 231.67Q654.35-118 516.22-103.43v75h-72.44Zm247.33-240.36q87.8-87.71 87.8-211.11 0-123.4-87.7-211.21-87.71-87.8-211.11-87.8-123.4 0-211.21 87.7-87.8 87.71-87.8 211.11 0 123.4 87.7 211.21 87.71 87.8 211.11 87.8 123.4 0 211.21-87.7ZM373.5-373.5Q330-417 330-480t43.5-106.5Q417-630 480-630t106.5 43.5Q630-543 630-480t-43.5 106.5Q543-330 480-330t-106.5-43.5Zm161.17-51.62Q557-447.24 557-479.79q0-32.56-22.12-54.88Q512.76-557 480.21-557q-32.56 0-54.88 22.12Q403-512.76 403-480.21q0 32.56 22.12 54.88Q447.24-403 479.79-403q32.56 0 54.88-22.12ZM480-480Z"/>
-      )}
     </Svg>
   );
 }
@@ -974,18 +843,6 @@ export function Compass({ className, size = 24, filled = false }: IconProps) {
         <path d="m306.39-306.39 271.13-75.09 75.09-271.13-271.13 75.09-75.09 271.13Zm173.48-142.09q-12.91 0-22.15-9.37-9.24-9.37-9.24-22.28 0-12.91 9.37-22.15 9.37-9.24 22.28-9.24 12.91 0 22.15 9.37 9.24 9.37 9.24 22.28 0 12.91-9.37 22.15-9.37 9.24-22.28 9.24Zm.21 382.61q-85.47 0-161.01-32.39-75.53-32.4-131.97-88.84-56.44-56.44-88.84-131.89-32.39-75.46-32.39-160.93 0-86.47 32.39-162.01 32.4-75.53 88.75-131.5t131.85-88.62q75.5-32.65 161.01-32.65 86.52 0 162.12 32.61 75.61 32.6 131.53 88.5 55.93 55.89 88.55 131.45Q894.7-566.58 894.7-480q0 85.55-32.65 161.07-32.65 75.53-88.62 131.9-55.97 56.37-131.42 88.77-75.46 32.39-161.93 32.39Z"/>
       ) : (
         <path d="m306.39-306.39 271.13-75.09 75.09-271.13-271.13 75.09-75.09 271.13Zm173.24-142.09q-12.67 0-21.91-9.61-9.24-9.6-9.24-22.28 0-12.67 9.61-21.91 9.6-9.24 22.28-9.24 12.67 0 21.91 9.61 9.24 9.6 9.24 22.28 0 12.67-9.61 21.91-9.6 9.24-22.28 9.24Zm.71 382.61q-86.2 0-161.5-32.39-75.3-32.4-131.74-88.84-56.44-56.44-88.84-131.73-32.39-75.3-32.39-161.59t32.39-161.67q32.4-75.37 88.75-131.34t131.69-88.62q75.34-32.65 161.67-32.65 86.34 0 161.78 32.61 75.45 32.6 131.37 88.5 55.93 55.89 88.55 131.45 32.63 75.56 32.63 161.87 0 86.29-32.65 161.58t-88.62 131.48q-55.97 56.18-131.42 88.76-75.46 32.58-161.67 32.58Zm.05-79.22q140.48 0 237.5-97.41 97.02-97.4 97.02-237.89 0-140.48-96.92-237.5-96.92-97.02-237.41-97.02-140.48 0-237.99 96.92-97.5 96.92-97.5 237.41 0 140.48 97.41 237.99 97.4 97.5 237.89 97.5ZM480-480Z"/>
-      )}
-    </Svg>
-  );
-}
-
-export function MapPin({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M532.89-507.48q21.63-21.44 21.63-52.61 0-31.17-21.72-52.8-21.72-21.63-52.89-21.63t-52.52 21.72q-21.35 21.72-21.35 52.89t21.44 52.52q21.44 21.35 52.61 21.35 31.17 0 52.8-21.44ZM480-65.87Q312.22-206.83 229.04-325.46q-83.17-118.63-83.17-228.24 0-155.65 101.02-248.32Q347.91-894.7 480-894.7q132.09 0 233.39 92.68Q814.7-709.35 814.7-553.7q0 109.61-83.46 228.24Q647.78-206.83 480-65.87Z"/>
-      ) : (
-        <path d="M532.89-507.39q21.63-21.35 21.63-52.61 0-31.26-21.63-52.89T480-634.52q-31.26 0-52.61 21.63-21.35 21.63-21.35 52.89t21.35 52.61q21.35 21.35 52.61 21.35 31.26 0 52.89-21.35ZM480-170.3q130.17-117.61 192.54-210.74 62.37-93.13 62.37-172.66 0-115.17-74.08-188.19-74.09-73.02-180.83-73.02-106.74 0-180.83 73.02-74.08 73.02-74.08 188.19 0 79.53 63.87 172.37Q352.83-288.48 480-170.3Zm0 104.43Q312.22-206.83 229.04-325.46q-83.17-118.63-83.17-228.24 0-155.65 101.02-248.32Q347.91-894.7 480-894.7q132.09 0 233.39 92.68Q814.7-709.35 814.7-553.7q0 109.61-83.46 228.24Q647.78-206.83 480-65.87ZM480-560Z"/>
       )}
     </Svg>
   );
@@ -1027,18 +884,6 @@ export function Mountain({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-export function TreePine({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M543-65.87v-112.22h128v112.22H543Zm-253 0v-149H-32.78l190.69-274H60.09l293.69-416 293.13 416h-96.82l191.26 274H418v149H290Zm496.26-149L620.52-452.09h95.83L502.96-758.48l103.26-146.39 293.69 416h-96.26l189.7 274H786.26Z"/>
-      ) : (
-        <path d="M290-65.87v-149H-32.78l190.69-274H60.09l293.69-416L480-725.83l126.22-179.04 293.69 416h-96.26l189.7 274H671v149H543v-149H418v149H290Zm396.22-228.22h154.26l-190.7-274h91.83L606.22-759.96l-74.35 107.09 115.04 164h-96.82l136.13 194.78Zm-565.7 0h466.96l-190.7-274h92.39L353.78-759.96 218.39-568.09h92.83l-190.7 274Zm0 0h190.7-92.83 270.78-92.39 190.7-466.96Zm565.7 0H550.09h96.82-115.04 209.74-91.83 190.7-154.26ZM543-214.87h128-128Zm198.35 0Z"/>
-      )}
-    </Svg>
-  );
-}
-
 export function Footprints({ className, size = 24, filled = false }: IconProps) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
@@ -1051,8 +896,8 @@ export function Footprints({ className, size = 24, filled = false }: IconProps) 
   );
 }
 
-// `fitness_center-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Dumbbell({ className, size = 24 }: IconProps) {
+// `fitness_center-fill` is identical to the outline upstream: no solid variant.
+export function Dumbbell({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="m543.78-76.65-51.61-52.18 142-142-363.34-363.34-142 142-52.18-51.61 56-56.87-56-56 86.13-86.13-42-40.87 55.57-55.57 41.87 41 85.13-85.13 56 56 56.87-56 52.17 51.61-142 142 363.35 363.35 142-142 51.61 52.17-56 56.87 56 56-87.13 87.13 42 40.87-55.57 55.57-40.87-42-85.13 85.13-56-56-56.87 56Z"/>
@@ -1060,8 +905,8 @@ export function Dumbbell({ className, size = 24 }: IconProps) {
   );
 }
 
-// `vital_signs-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Activity({ className, size = 24 }: IconProps) {
+// `vital_signs-fill` is identical to the outline upstream: no solid variant.
+export function Activity({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M38.39-440.39v-79.22h228.83L363-296.7l232-579 152.22 356.09h174.39v79.22H692.78L597-661.3l-233 579-151.22-358.09H38.39Z"/>
@@ -1117,8 +962,8 @@ export function Zap({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `trending_up-fill` is identical to the outline upstream: `filled` is a no-op.
-export function TrendingUp({ className, size = 24 }: IconProps) {
+// `trending_up-fill` is identical to the outline upstream: no solid variant.
+export function TrendingUp({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="m122.43-227.56-56.56-56.57 308.39-306.83 167 167 219.52-220.65H638.87v-79.78H894.7v255.83h-78.79v-118.48L540.26-310.83l-167-167-250.83 250.27Z"/>
@@ -1150,8 +995,8 @@ export function Droplets({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `restaurant-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Utensils({ className, size = 24 }: IconProps) {
+// `restaurant-fill` is identical to the outline upstream: no solid variant.
+export function Utensils({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M278.78-73.78v-366.87q-54.82-10.44-96.41-56.18-41.59-45.74-41.59-109.39v-280h73v280h65v-280h72.44v280h65v-280h73.56v280q0 63.65-41.87 109.39t-96.69 56.12v366.93h-72.44Zm434.22 0v-320H598V-705q0-82.58 51.96-131.9 51.95-49.32 136.04-49.32v812.44h-73Z"/>
@@ -1183,8 +1028,8 @@ export function Pill({ className, size = 24, filled = false }: IconProps) {
   );
 }
 
-// `ac_unit-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Snowflake({ className, size = 24 }: IconProps) {
+// `ac_unit-fill` is identical to the outline upstream: no solid variant.
+export function Snowflake({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M443.78-73.78v-185.39L301-116.96 248.96-168l194.82-194.83v-80.95h-80.95L172-252.96 118.96-303l140.21-140.78H73.78v-72.44h185.39L115.96-660 168-712.04l194.83 195.82h80.95v-82.52L252.96-789 304-842.04l139.78 140.21v-184.39h72.44v184.39L660-845.04 711.04-793 516.22-598.74v82.52h82.52L790-708.04 842.04-657 701.83-516.22h184.39v72.44H701.83L843.04-301 793-248.96 598.74-443.78h-82.52v80.95L711.04-167 661-114.96 516.22-259.17v185.39h-72.44Z"/>
@@ -1200,15 +1045,6 @@ export function Wheat({ className, size = 24, filled = false }: IconProps) {
       ) : (
         <path d="M121.43-65.87 65.3-122.43l122.57-122.7q-27.74-30-42.61-66.85-14.87-36.86-14.87-74.87 0-40.41 14.59-76.54 14.58-36.13 42.67-63.39L245-582.57l30.35 29.35q2.69-32.48 16.41-62.15t36.89-52.41L386-723.57l30.35 29.35q2.69-32.68 16.91-62.25t36.39-52.31l117.92-116.35 55.56 55.56L583-808.43l7 7q21.48 21.04 33.78 49.23 12.31 28.2 13.31 58.98l199.48-198.91L892.13-836 695.22-637.65q30.35 2.13 57.76 14.37 27.41 12.24 49.45 34.28l8 7L870-643.13 926.13-587 810.78-470.65q-23.74 23.74-54.13 37.67-30.39 13.94-63.43 16.07L723.57-386l-55.79 56.35q-23.74 23.74-53.31 37.67-29.58 13.94-62.25 16.63L582.57-245l-56.79 57.35q-27.69 28.13-64.34 42.69-36.64 14.57-76.44 14.57-34.91 0-68.82-15.17T248.13-191L121.43-65.87Zm123-237.96q18.05-18.17 27-39.45 8.96-21.28 8.96-42.57 0-21.06-8.98-41.77-8.98-20.7-26.98-41.55-17.91 20.74-26.86 41.49-8.96 20.75-8.96 42.06 0 21.1 8.96 42.36 8.95 21.26 26.86 39.43Zm141.29 95.22q20.63 0 41.61-9.12 20.97-9.11 41.84-27.27-20.17-16.91-41.28-25.87t-42.24-8.96q-21.13 0-42.17 8.96-21.04 8.96-40.65 26.3 19.17 17.48 40.48 26.72 21.31 9.24 42.41 9.24Zm-.29-235.22q18.05-20.17 27-41.13 8.96-20.95 8.96-42.34 0-21.18-8.98-42.17-8.98-20.99-26.98-39.7-17.91 18.74-26.86 39.82-8.96 21.09-8.96 42.28 0 20.98 8.96 42.03 8.95 21.04 26.86 41.21Zm142.38 94.22q21.21 0 41.92-9.24 20.7-9.24 39.44-27.15-18.76-16.86-39.48-26.13-20.72-9.26-41.95-9.26-21.22 0-42.2 9.24-20.97 9.24-40.71 26.58 19.62 17.43 40.79 26.7 21.16 9.26 42.19 9.26Zm-1.38-235.78q17.48-19.18 26.72-40.14 9.24-20.97 9.24-42.03 0-21.92-8.74-42.9-8.74-20.97-26.22-41.15-17.91 20.18-26.86 40.94-8.96 20.76-8.96 42.49 0 20.86 8.96 41.74 8.95 20.87 25.86 41.05Zm142.22 94.61q21.13 0 41.9-9.13 20.77-9.14 41.62-27.52-20.74-17.48-41.75-26.44T668-562.83q-21.12-.38-41.56 8.77T585.83-527q20.17 17.91 40.93 26.87 20.76 8.96 41.89 9.35Z"/>
       )}
-    </Svg>
-  );
-}
-
-// `balance-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Scale({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M65.87-105.87v-79.22h374.52v-476.65q-24.87-9.56-43.96-28.93-19.08-19.37-28.65-44.24H225.17l119.92 290.69q-1 50.23-41.4 84.77t-98 34.54q-58.17 0-98.78-34.54t-41.04-84.77l119.91-290.69h-79.91v-79.79h261.91q14.26-35.56 44.45-57.78 30.19-22.22 67.83-22.22t67.77 22.22q30.13 22.22 44.39 57.78H854.7v79.79h-80.48L894.7-444.22q-1 50.23-41.68 84.77t-98.29 34.54q-57.6 0-98.21-34.54-40.61-34.54-41.61-84.77l119.92-290.69H592.22q-9.57 24.87-28.65 44.24-19.09 19.37-43.96 28.93v476.65H894.7v79.22H65.87ZM686.3-451.3h137l-68.78-168.74L686.3-451.3Zm-549.04 0h137l-68.78-168.74-68.22 168.74Zm342.9-276.61q19.71 0 33.08-14.16 13.37-14.15 13.37-32.69 0-19.54-13.42-32.96-13.41-13.41-32.95-13.41-19.11 0-32.98 13.41-13.87 13.42-13.87 32.96 0 18.54 13.75 32.69 13.74 14.16 33.02 14.16Z"/>
     </Svg>
   );
 }
@@ -1261,8 +1097,8 @@ export function ClipboardCheck({ className, size = 24, filled = false }: IconPro
   );
 }
 
-// `directions_bike-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Bike({ className, size = 24 }: IconProps) {
+// `directions_bike-fill` is identical to the outline upstream: no solid variant.
+export function Bike({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M618.68-752.87q-31.05 0-52.71-21.7-21.67-21.71-21.67-52.59 0-30.88 21.59-52.42 21.59-21.55 52.63-21.55 31.05 0 52.83 21.47 21.78 21.47 21.78 52.35 0 30.88-21.7 52.66-21.71 21.78-52.75 21.78ZM423.7-548l89 93.72v249.41h-63.4v-200.56l-188-165.15 172.13-171.55q7.44-7.44 21.37-14.22 13.94-6.78 30.6-6.78 16.66 0 31.63 5.93 14.97 5.94 24.1 15.07l78 78q27 27 64.54 45.93 37.54 18.94 84.46 18.94v63.39q-60.69 0-108.91-22.78t-86.79-60.78l-39.71-38.31L423.7-548Zm-220.85 80.26q81.16 0 136.94 55.87 55.78 55.86 55.78 137.02 0 81.15-55.87 136.59-55.86 55.43-137.02 55.43-81.16 0-136.59-55.52-55.44-55.52-55.44-136.68t55.52-136.93q55.53-55.78 136.68-55.78Zm95.78 287.98q38.33-38.33 38.33-95.24t-38.33-95.24q-38.33-38.32-95.52-38.32-57.2 0-95.52 38.32Q69.26-331.91 69.26-275t38.33 95.24q38.32 38.32 95.52 38.32 57.19 0 95.52-38.32Zm595.28-232.11q55.44 55.86 55.44 137.02 0 81.15-55.52 136.59-55.53 55.43-136.68 55.43-81.16 0-136.94-55.52t-55.78-136.68q0-81.16 55.87-136.93 55.86-55.78 137.02-55.78 81.16 0 136.59 55.87Zm-41.5 232.11q38.33-38.33 38.33-95.24t-38.33-95.24q-38.32-38.32-95.58-38.32-57.25 0-95.24 38.32-37.98 38.33-37.98 95.24t37.98 95.24q37.99 38.32 95.24 38.32 57.26 0 95.58-38.32Z"/>
@@ -1270,17 +1106,8 @@ export function Bike({ className, size = 24 }: IconProps) {
   );
 }
 
-// `waves-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Waves({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M67-114.35v-79.78q28.66-3 49.17-16.39 20.5-13.39 41.65-28.07 21.14-14.67 46.94-26.24 25.8-11.56 63.98-11.56 38.17 0 65.02 12.78 26.85 12.78 48.78 28.35 21.94 15.56 44.65 28.35 22.7 12.78 52.68 12.78 30.52 0 52.95-12.89 22.44-12.89 44.38-28.35 21.93-15.46 49.02-28.24 27.09-12.78 65.28-12.78t63.65 11.56q25.46 11.57 46.52 26.35 21.07 14.78 41.63 28.07 20.57 13.28 49.7 16.28v79.78q-35.65-2-59.91-14.76-24.26-12.76-45.65-27.56-21.4-14.81-43.24-27.09-21.85-12.28-52.98-12.28-30.57 0-53.63 12.78-23.07 12.78-45.33 28.09-22.26 15.3-48.7 28.06-26.45 12.76-63.62 12.76-37.18 0-63.44-12.76-26.26-12.76-48.64-28.06-22.38-15.31-45.46-28.09-23.09-12.78-53.92-12.78-30.83 0-52.89 12.28-22.07 12.28-43.17 27.09-21.09 14.8-45.59 27.56-24.49 12.76-59.83 14.76Zm0-189.56v-80.35q28.66-3 49.17-16.26 20.5-13.26 41.65-27.78 21.14-14.53 46.94-26.09 25.8-11.57 63.98-11.57 38.17 0 65.02 12.79 26.85 12.78 48.78 28.06 21.94 15.28 44.65 28.07 22.7 12.78 52.68 12.78 30.52 0 52.95-12.76 22.44-12.76 44.38-28.07 21.93-15.3 49.02-28.08 27.09-12.79 64.8-12.79 38.89 0 64.24 11.57 25.35 11.56 46.41 26.06 21.07 14.5 41.63 27.79 20.57 13.28 49.7 16.28v80.35q-35.65-4-59.91-17.39-24.26-13.39-45.65-27.57-21.4-14.17-43.24-25.74-21.85-11.56-52.74-11.56t-53.54 12.92q-22.65 12.92-45.3 28.44-22.66 15.51-49.05 28.21-26.39 12.69-63.54 12.69-37.16 0-63.54-12.8-26.38-12.8-48.58-28.15-22.21-15.35-45.47-28.33-23.26-12.98-53.93-12.98-30.67 0-52.83 12.28-22.16 12.28-43.26 27.24-21.09 14.96-45.59 27.85-24.49 12.89-59.83 14.89Zm0-189.57v-80.35q28.56-1.43 49.12-14.48 20.55-13.04 41.7-27.84 21.14-14.81 46.94-27.09 25.8-12.28 63.98-12.28 38.17 0 65.02 12.78 26.85 12.78 48.78 28.07 21.94 15.28 44.65 28.06 22.7 12.78 52.68 12.78 30.52 0 52.95-12.76 22.44-12.76 44.38-28.06 21.93-15.31 49.02-28.09 27.09-12.78 64.8-12.78 38.89 0 64.24 12.28 25.35 12.28 46.41 27.07 21.07 14.78 41.63 27.84 20.57 13.07 49.7 14.5v80.35q-35.65-2-59.91-14.89-24.26-12.89-45.65-27.85-21.4-14.95-43.24-27.24-21.85-12.28-52.98-12.28-30.57 0-53.63 12.94-23.07 12.94-45.45 28.24-22.39 15.3-48.66 28.19-26.26 12.89-63.44 12.89-37.17 0-63.55-12.8-26.38-12.8-48.58-28.15-22.21-15.35-45.47-28.33-23.26-12.98-53.93-12.98-30.67 0-52.83 12.28-22.16 12.29-43.26 27.24-21.09 14.96-45.59 27.85-24.49 12.89-59.83 14.89Zm0-189.56v-80.35q28.66-3 49.17-16.39 20.5-13.4 41.65-28.07 21.14-14.67 46.9-26.24 25.76-11.56 63.89-11.56 38.12 0 65.06 13.06 26.94 13.07 48.87 28.35 21.94 15.28 44.65 28.06 22.7 12.79 52.68 12.79 30.52 0 52.95-12.89 22.44-12.9 44.51-28.07 22.06-15.17 49.02-28.24 26.96-13.06 64.67-13.06 38.89 0 64.24 11.56 25.35 11.57 46.41 26.35 21.07 14.78 41.63 28.06 20.57 13.29 49.7 16.29v80.35q-35.65-2-59.91-14.9-24.26-12.89-45.65-27.84-21.4-14.96-43.24-27.24-21.85-12.28-52.98-12.28-30.57 0-53.63 12.93-23.07 12.94-45.45 28.24-22.39 15.3-48.66 28.19-26.26 12.9-63.44 12.9-37.17 0-63.55-12.8-26.38-12.8-48.58-28.16-22.21-15.35-45.47-28.33-23.26-12.97-53.93-12.97-30.67 0-52.83 12.28-22.16 12.28-43.26 27.24-21.09 14.95-45.59 27.84-24.49 12.9-59.83 14.9Z"/>
-    </Svg>
-  );
-}
-
-// `directions_run-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Run({ className, size = 24 }: IconProps) {
+// `directions_run-fill` is identical to the outline upstream: no solid variant.
+export function Run({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M528.78-33.78v-241.83L430.96-365l-40.87 182.35-277.44-57.26 13.26-68.44 199 40 69.61-352.04-88.69 42.48v136.26h-73.57v-186.31l172.48-70.13q32.56-14 46.63-18.06 14.06-4.07 28.63-4.07 21.7 0 38.61 9.92 16.91 9.91 28.48 28.04l43.13 67q25.43 40.87 70.15 70.46 44.72 29.58 105.85 29.58v73.57q-68.13 0-120.92-29.31-52.78-29.3-98.34-88.47l-35.61 143.3 89.87 82.87v299.48h-72.44ZM484.54-783.7q-23.19-23.47-23.19-56.58t23.19-56.31q23.2-23.19 56.31-23.19t56.3 23.19q23.2 23.2 23.2 56.31t-23.2 56.58q-23.19 23.48-56.3 23.48t-56.31-23.48Z"/>
@@ -1288,8 +1115,8 @@ export function Run({ className, size = 24 }: IconProps) {
   );
 }
 
-// `pool-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Pool({ className, size = 24 }: IconProps) {
+// `pool-fill` is identical to the outline upstream: no solid variant.
+export function Pool({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M73.78-100.78v-77q40.52-3 62.87-21 22.35-18 68.35-18 46 0 76.41 21.5 30.42 21.5 65.59 21.5t61.09-21.5q25.91-21.5 71.91-21.5t76.41 21.5q30.42 21.5 65.59 21.5t61.59-21.5q26.41-21.5 72.41-21.5t67.85 18q21.85 18 62.37 21v77q-38.39-3-66.72-22.5t-63.5-19.5q-35.17 0-63.59 21-28.41 21-70.41 21t-74.41-21q-32.42-21-67.59-21t-65.09 21q-29.91 21-71.91 21t-72.41-21q-30.42-21-65.59-21t-64 19.5q-28.83 19.5-67.22 22.5Zm0-194.22v-73q40.52-3 62.87-20.5Q159-406 205-406q46 0 74.13 19 28.13 19 63.87 19 35.17 0 63.09-19Q434-406 480-406t74.7 19q28.69 19 63.3 19 35.17 0 63.59-19Q710-406 756-406t67.85 17.5Q845.7-371 886.22-368v73q-38.39-3-66.72-22.5T756-337q-35.17 0-64.15 21-28.98 21-69.85 21-40.87 0-73.85-21T480-337q-35.17 0-63.65 21-28.48 21-69.35 21-40.87 0-73.85-21T205-337q-35.17 0-64 19.5T73.78-295Zm672.46-526.09q29.2 29.48 29.2 71.74 0 42.83-29.2 72.02-29.2 29.2-72.3 29.2-43.11 0-72.31-29.2-29.2-29.19-29.2-72.02 0-42.26 29.2-71.74 29.2-29.48 72.31-29.48 43.1 0 72.3 29.48ZM343-484.78q-19.13 0-37.59-8.7-18.45-8.69-28.15-21.39l135.57-135.56-49.48-48.92-158.57-55.3v-91.44L429.04-761l254.7 254.13q-12.7 11.26-31.15 16.67-18.46 5.42-34.59 5.42-38.57 0-67.2-21-28.63-21-70.8-21t-70.3 21q-28.13 21-66.7 21Z"/>
@@ -1297,50 +1124,8 @@ export function Pool({ className, size = 24 }: IconProps) {
   );
 }
 
-export function HeartRate({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M65.87-510v-304.7H894.7V-510H659l-72.78-144h-52.44L400-388l-61-122H65.87Zm0 364.13V-450H301l72.78 145h52.44L560-572l61 122h273.7v304.13H65.87Z"/>
-      ) : (
-        <path d="M65.87-570v-244.7H894.7V-570h-79.79v-164.91H145.09V-570H65.87Zm0 424.13V-390h79.22v164.91h669.82V-390h79.79v244.13H65.87ZM301-450l72.78 145h52.44L560-572l61 122h273.7v-60H659l-72.78-144h-52.44L400-388l-61-122H65.87v60H301Zm179-30Z"/>
-      )}
-    </Svg>
-  );
-}
-
-// `sports_gymnastics-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Stretching({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="m483.22-60.78-20-403.09-155.79-59.91H27v-72.44h253.74L577.78-813l47.48 55.61-156.91 117.17 74.95 34L886.13-827.7l42.91 51.61L580.22-494l-24 433.22h-73ZM240.15-653.22q-32.98 0-56.17-23.68-23.2-23.68-23.2-56.1 0-32.98 23.04-56.38 23.04-23.4 56.03-23.4 32.98 0 56.17 23.32 23.2 23.32 23.2 56.3 0 32.42-23.04 56.18-23.04 23.76-56.03 23.76Z"/>
-    </Svg>
-  );
-}
-
-export function Healing({ className, size = 24, filled = false }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      {filled ? (
-        <path d="M259.43-34.65 34.65-259.43l670.92-670.92 224.78 224.78L259.43-34.65Zm244.57-201L729.35-461l201 201.57L705.57-34.65 504-235.65Zm9.26-132.63q12.13-11.85 12.13-29.98 0-18.7-12.13-30.54-12.13-11.85-30.26-11.85-18.13 0-30.26 11.85-12.13 11.84-12.13 30.54 0 18.13 12.13 29.98 12.13 11.85 30.26 11.85 18.13 0 30.26-11.85Zm-115-72.33q18.7 0 30.54-12.13 11.85-12.13 11.85-30.26 0-18.13-11.85-30.26-11.84-12.13-30.54-12.13-18.13 0-29.98 12.13-11.85 12.13-11.85 30.26 0 18.13 11.85 30.26 11.85 12.13 29.98 12.13Zm168.48 0q18.13 0 29.98-12.13 11.85-12.13 11.85-30.26 0-18.13-11.85-30.26-11.85-12.13-29.98-12.13-18.7 0-30.54 12.13-11.85 12.13-11.85 30.26 0 18.13 11.85 30.26 11.84 12.13 30.54 12.13Zm-329.52-60.82L34.65-705.57l224.78-224.78 201.57 201-223.78 227.92Zm276.04-34.77q12.13-11.84 12.13-30.54 0-18.13-12.13-29.98-12.13-11.85-30.26-11.85-18.13 0-30.26 11.85-12.13 11.85-12.13 29.98 0 18.7 12.13 30.54 12.13 11.85 30.26 11.85 18.13 0 30.26-11.85Z"/>
-      ) : (
-        <path d="m483-256.65-223.57 222L34.65-259.43l221-222.57-221-223.57 224.78-224.78 223.57 223 222.57-223 224.78 224.78-222 223.57 222 222.57L705.57-34.65 483-256.65Zm30.26-279.65q12.13-11.94 12.13-30.16 0-17.97-12.07-30.04t-30.26-12.07q-18.19 0-30.32 12.03-12.13 12.03-12.13 29.81 0 18.26 12.07 30.32 12.07 12.06 30.26 12.06t30.32-11.95Zm-204.48 1.73 119.65-118.65L262-818.65 145.35-702l163.43 167.43Zm89.49 93.96q18.26 0 30.32-12.07 12.06-12.07 12.06-30.26t-11.95-30.32q-11.94-12.13-30.16-12.13-17.97 0-30.04 12.07t-12.07 30.26q0 18.19 12.03 30.32 12.03 12.13 29.81 12.13Zm114.99 72.15q12.13-12.03 12.13-29.81 0-18.26-12.07-30.32-12.07-12.06-30.26-12.06t-30.32 11.95q-12.13 11.94-12.13 30.16 0 17.97 12.07 30.04t30.26 12.07q18.19 0 30.32-12.03Zm53.2-72.15q17.97 0 30.04-12.07t12.07-30.26q0-18.19-12.03-30.32-12.03-12.13-29.81-12.13-18.26 0-30.32 12.07-12.06 12.07-12.06 30.26t11.95 30.32q11.94 12.13 30.16 12.13Zm-30.89 128.83L702-145.35 818.65-262 653.22-427.43 535.57-311.78ZM348.39-616.17Zm267.78 267.78Z"/>
-      )}
-    </Svg>
-  );
-}
-
-// `sprint-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Sprint({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M226.74-150.96 175.7-202l401.21-401.78H448.48v76.04h-72.44v-148.48h237.7q15.13 0 29.26 5.57 14.13 5.56 25.26 16.13l119.44 119q30.69 30.69 69.54 44 38.85 13.3 79.72 15.3v72.44q-52.57-1.44-104.52-18.65-51.96-17.22-90.22-57.61l-41.48-40.92L595.78-416l87.13 87.13-256.43 148.91-36.22-63.3L564-344.13l-71.26-71.83-266 265ZM103.04-425.3v-72.44h213v72.44h-213Zm-80-142.44v-73h213v73h-213Zm782.79-81.13q-32.39 0-54.31-21.91-21.91-21.92-21.91-54.31t21.91-54.3q21.92-21.91 54.31-21.91 31.82 0 53.74 22.19 21.91 22.2 21.91 54.02 0 31.83-21.91 54.02-21.92 22.2-53.74 22.2Zm-702.79-61.87v-72.44h213v72.44h-213Z"/>
-    </Svg>
-  );
-}
-
-// `signal_cellular_1_bar-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Level1({ className, size = 24 }: IconProps) {
+// `signal_cellular_1_bar-fill` is identical to the outline upstream: no solid variant.
+export function Level1({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M65.87-65.87 894.7-894.7v828.83H65.87Zm363.31-79.22h385.73v-558.69L429.18-318.15v173.06Z"/>
@@ -1348,8 +1133,8 @@ export function Level1({ className, size = 24 }: IconProps) {
   );
 }
 
-// `signal_cellular_2_bar-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Level2({ className, size = 24 }: IconProps) {
+// `signal_cellular_2_bar-fill` is identical to the outline upstream: no solid variant.
+export function Level2({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M65.87-65.87 894.7-894.7v828.83H65.87Zm453.35-79.22h295.69v-558.69L519.22-408.09v263Z"/>
@@ -1357,8 +1142,8 @@ export function Level2({ className, size = 24 }: IconProps) {
   );
 }
 
-// `signal_cellular_3_bar-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Level3({ className, size = 24 }: IconProps) {
+// `signal_cellular_3_bar-fill` is identical to the outline upstream: no solid variant.
+export function Level3({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M65.87-65.87 894.7-894.7v828.83H65.87Zm533.35-79.22h215.69v-558.69L599.22-488.09v343Z"/>
@@ -1366,29 +1151,11 @@ export function Level3({ className, size = 24 }: IconProps) {
   );
 }
 
-// `signal_cellular_4_bar-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Level4({ className, size = 24 }: IconProps) {
+// `signal_cellular_4_bar-fill` is identical to the outline upstream: no solid variant.
+export function Level4({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg viewBox="0 -960 960 960" size={size} className={className}>
       <path d="M65.87-65.87 894.7-894.7v828.83H65.87Z"/>
-    </Svg>
-  );
-}
-
-// `graphic_eq-fill` is identical to the outline upstream: `filled` is a no-op.
-export function Intervals({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M274.26-229.26v-501.48h73.57v501.48h-73.57ZM443.78-65.87V-894.7h72.44v828.83h-72.44ZM105.87-393.78v-172.44h73v172.44h-73Zm506.3 164.52v-501.48h73v501.48h-73Zm168.96-164.52v-172.44h73.57v172.44h-73.57Z"/>
-    </Svg>
-  );
-}
-
-// `rowing-fill` is identical to the outline upstream: `filled` is a no-op.
-export function UpperBody({ className, size = 24 }: IconProps) {
-  return (
-    <Svg viewBox="0 -960 960 960" size={size} className={className}>
-      <path d="M735.13 0 619.74-115.39v-62L301-496.13q-6.57 1.43-13.35 2.72-6.78 1.28-12.91 1.28v-59.78q49.56-2.57 111.28-27.59t93.85-60.72l58-63q12.56-13.56 28.63-22.13 16.07-8.56 33.63-8.56 33.7 0 57.54 23.84 23.85 23.85 23.85 57.55v248q0 29.43-12.65 60.15t-33.78 42.85L513.74-423.44v-157.6q-28.31 24.3-62.48 42.61-34.17 18.3-64.35 29.17l282.92 282.35h62l115.39 115.39L735.13 0Zm-529-144-49.52-49.52 207.13-204.57 108.39 108.96h-119.3L206.13-144Zm343.83-658.57q-22.35-22.34-22.35-54.04 0-31.69 22.35-54.04Q572.3-933 604-933t54.04 22.35q22.35 22.35 22.35 54.04 0 31.7-22.35 54.04-22.34 22.35-54.04 22.35t-54.04-22.35Z"/>
     </Svg>
   );
 }

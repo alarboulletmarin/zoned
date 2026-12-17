@@ -15,11 +15,7 @@ ChevronRight|chevron_right|exact|
 ChevronDown|keyboard_arrow_down|exact|`expand_more` absent du paquet
 ChevronUp|keyboard_arrow_up|exact|`expand_less` absent du paquet
 ExternalLink|open_in_new|exact|
-PanelLeftClose|left_panel_close|exact|export jamais importé
-PanelLeftOpen|left_panel_open|exact|export jamais importé
 LayoutGrid|grid_view|exact|
-Rows3|view_stream|approchant|trois bandes horizontales au lieu de trois rangées pleine largeur
-Grid3x3|grid_on|approchant|grille 4×4 au lieu de 3×3
 List|format_list_bulleted|exact|
 Search|search|exact|
 Filter|filter_alt|exact|
@@ -33,7 +29,6 @@ SlidersHorizontal|tune|exact|
 Heart|favorite|exact|
 Pencil|edit|exact|
 Plus|add|exact|
-Minus|remove|exact|export jamais importé
 Copy|content_copy|exact|
 Share|share|approchant|Lucide = flèche hors boîte (proche de `ios_share`), Material = nœuds reliés
 Eye|visibility|exact|
@@ -44,8 +39,6 @@ Circle|circle|exact|
 CircleIcon|circle|exact|doublon de `Circle` dans le fichier actuel
 MoreHorizontal|more_horiz|exact|
 MoreVertical|more_vert|exact|
-Maximize2|open_in_full|exact|
-Minimize2|close_fullscreen|exact|
 ArrowLeftRight|swap_horiz|exact|
 Undo2|undo|exact|
 Redo2|redo|exact|
@@ -59,9 +52,6 @@ AlertTriangle|warning|exact|
 Shield|shield|exact|
 Code|code|exact|
 Star|star|exact|
-Bell|notifications|exact|export jamais importé
-Mail|mail|exact|export jamais importé
-Users|group|exact|export jamais importé
 UserRound|person|exact|
 Languages|translate|exact|export jamais importé
 Moon|dark_mode|exact|
@@ -74,7 +64,6 @@ Sparkles|star_shine|approchant|`auto_awesome` absent de ce paquet, `star_shine` 
 Lightbulb|lightbulb|exact|
 Book|book|exact|
 BookOpen|menu_book|exact|
-GraduationCap|school|exact|
 Library|library_books|approchant|rayonnage de livres au lieu de colonnes de temple
 Calculator|calculate|exact|
 Calendar|calendar_today|exact|
@@ -85,13 +74,10 @@ Clock|schedule|exact|
 Timer|timer|exact|
 Gauge|speed|exact|
 Target|target|exact|
-Crosshair|my_location|approchant|réticule avec point central
 Compass|explore|exact|
-MapPin|location_on|exact|
 Flag|flag|exact|
 Route|route|exact|
 Mountain|landscape|approchant|paysage montagneux au lieu du triangle seul
-TreePine|forest|approchant|bosquet au lieu d'un sapin isolé
 Footprints|footprint|exact|
 Dumbbell|fitness_center|exact|
 Activity|vital_signs|exact|
@@ -107,25 +93,17 @@ Coffee|coffee|exact|
 Pill|pill|exact|
 Snowflake|ac_unit|exact|
 Wheat|wheat|exact|
-Scale|balance|exact|
 FlaskConical|science|exact|
 Brain|psychology|approchant|profil de tête avec cerveau, alternatives : `neurology`, `cognition`
 Dices|casino|exact|
 ClipboardCheck|assignment_turned_in|exact|
 Bike|directions_bike|exact|
-Waves|waves|exact|
 Run|directions_run|exact|discipline « course à pied », remplace Footprints sur les sélecteurs de discipline
 Pool|pool|exact|discipline « natation », remplace Waves sur les sélecteurs de discipline
-HeartRate|monitor_heart|exact|fréquence cardiaque (FC max, zones) — à distinguer de `Heart`, qui est l’icône « favoris »
-Stretching|sports_gymnastics|exact|catégorie renforcement « mobilité »
-Healing|healing|exact|catégorie renforcement « prévention blessures »
-Sprint|sprint|exact|catégorie VMA / VO2max — coureur en action, remplace Rocket qui reste sur le changelog
 Level1|signal_cellular_1_bar|exact|échelle de difficulté : 1 barre sur 4 (débutant)
 Level2|signal_cellular_2_bar|exact|échelle de difficulté : 2 barres sur 4 (intermédiaire)
 Level3|signal_cellular_3_bar|exact|échelle de difficulté : 3 barres sur 4 (avancé)
 Level4|signal_cellular_4_bar|exact|échelle de difficulté : 4 barres sur 4 (élite)
-Intervals|graphic_eq|exact|catégorie « fartlek » — barres alternées haut/bas, l'alternance rapide/lent du jeu d'allures
-UpperBody|rowing|exact|catégorie renforcement « haut du corps » — mouvement de tirage
 GithubIcon|-|manquant|logo de marque, hors périmètre Material Symbols
 StravaIcon|-|manquant|logo de marque, hors périmètre Material Symbols
 KofiIcon|-|manquant|logo de marque, hors périmètre Material Symbols
