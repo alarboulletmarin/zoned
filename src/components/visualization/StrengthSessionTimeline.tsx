@@ -236,7 +236,7 @@ export function StrengthSessionTimeline({ workout, className }: StrengthSessionT
         {/* Phase labels */}
         <div className="zn-timeline__phases">
           <span>{t("detail.warmup")}</span>
-          <strong>{t("detail.estimatedDuration", { minutes: totalMinutes })}</strong>
+          <strong>~{totalMinutes} min</strong>
           <span>{t("detail.cooldown")}</span>
         </div>
       </div>
