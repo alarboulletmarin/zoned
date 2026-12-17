@@ -1,3 +1,4 @@
+import { formatDecimal } from "@/lib/i18n-utils";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Check, ChevronDown } from "@/components/icons";
 import { polarisationStatus } from "@/components/weekly/PolarizationGauge";
@@ -28,9 +29,9 @@ export function WeekSummaryStrip({
   className?: string;
 }) {
   const { t } = useTranslation("library");
-  const hours = stats.totalHours.toFixed(1).replace(".", ",");
+  const hours = formatDecimal(stats.totalHours.toFixed(1));
   // The budget in the same notation as the hours: "6,1/4,5 h", not "6,1/4.5 h".
-  const target = targetVolumeH != null ? String(targetVolumeH).replace(".", ",") : undefined;
+  const target = targetVolumeH != null ? formatDecimal(targetVolumeH) : undefined;
   // "5,4/6 h", not "5,4 / 6 h": the strip has one line on a phone and the
   // spaces around the slash were what pushed the load onto a second.
   const figures =

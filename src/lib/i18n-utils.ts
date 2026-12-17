@@ -114,9 +114,9 @@ export function usePickLocale() {
 
 export function getDateLocale(): string { return LANGUAGES[getLanguage()].dateLocale; }
 export function useDateLocale(): string { return LANGUAGES[useLanguage()].dateLocale; }
-export function formatDecimal(value: number | string): string {
+export function formatDecimal(value: number | string, lang: string = getLanguage()): string {
   const text = String(value);
-  return LANGUAGES[getLanguage()].decimalComma ? text.replace(".", ",") : text;
+  return LANGUAGES[parseLanguage(lang)].decimalComma ? text.replace(".", ",") : text;
 }
 
 export function formatDate(

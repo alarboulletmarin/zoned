@@ -33,7 +33,7 @@ import {
   applyActivityDraft,
 } from "@/lib/activitySession";
 import { durationToMinutes, minutesToDurationDigits } from "@/lib/durationFields";
-import { usePickLocale } from "@/lib/i18n-utils";
+import { formatDecimal, usePickLocale } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { sessionColor } from "@/lib/sessionColors";
 import {
@@ -151,7 +151,7 @@ export function WeekSessionSheet({
     setDuration(minutesToDurationDigits(session.estimatedDurationMin));
     setDistance(
       session.targetDistanceKm && session.targetDistanceKm > 0
-        ? String(session.targetDistanceKm).replace(".", ",")
+        ? formatDecimal(session.targetDistanceKm)
         : "",
     );
     setIntensity(session.intensity ?? "easy");
@@ -276,7 +276,7 @@ export function WeekSessionSheet({
                     {looseKm !== null
                       ? t("library:weekly.sheet.looseCountsKm", {
                           minutes: looseMinutes,
-                          km: String(looseKm).replace(".", ","),
+                          km: formatDecimal(looseKm),
                         })
                       : t("library:weekly.sheet.looseCounts", { minutes: looseMinutes })}
                   </span>
