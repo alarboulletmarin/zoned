@@ -217,6 +217,15 @@ describe("le total en temps", () => {
     expect(rings.total.target.time).toBe(130);
     expect(rings.total.target.km).toBe(8);
   });
+
+  test("une semaine de vélo seul garde son total", () => {
+    const rings = build([
+      session({ workoutId: "BIKE-001", sessionType: "cycling", discipline: "cycling", estimatedDurationMin: 60 }),
+    ] as PlanSession[]);
+    expect(rings).not.toBeNull();
+    expect(rings!.total.target.time).toBe(60);
+    expect(rings!.endurance.target.time).toBe(0);
+  });
 });
 
 describe("le hors plan", () => {

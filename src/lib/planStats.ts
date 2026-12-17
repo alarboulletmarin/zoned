@@ -365,8 +365,15 @@ export async function computeEnhancedPlanAnalysis(plan: TrainingPlan): Promise<E
 
   for (const week of plan.weeks) {
     const weekMinutes: Record<string, number> = {};
+    // An intermediate race is hard effort, as the week rings count it, but it
+    // has no zone blocks to spread over the zone distribution.
+    let raceMinutes = 0;
     for (const session of week.sessions) {
-      if (session.workoutId === "__race_day__" || session.workoutId === "__intermediate_race__") continue;
+      if (session.workoutId === "__intermediate_race__") {
+        raceMinutes += session.estimatedDurationMin;
+        continue;
+      }
+      if (session.workoutId === "__race_day__") continue;
       // Skip non-running sessions (strength, cross-training, etc.)
       if (isNonRunningSession(session)) continue;
 
@@ -378,8 +385,8 @@ export async function computeEnhancedPlanAnalysis(plan: TrainingPlan): Promise<E
 
       addSessionZoneMinutes(workout, session.estimatedDurationMin, weekMinutes);
     }
-    let weekTotal = 0;
-    let weekHard = 0;
+    let weekTotal = raceMinutes;
+    let weekHard = raceMinutes;
     for (const [zone, minutes] of Object.entries(weekMinutes)) {
       zoneMinutes[zone] = (zoneMinutes[zone] || 0) + minutes;
       weekTotal += minutes;

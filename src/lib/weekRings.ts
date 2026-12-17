@@ -426,8 +426,10 @@ function averageOf(tallies: readonly Tally[]): Tally {
   return out;
 }
 
+// Cycling, swimming and placed activities count too: their minutes are in
+// the week total, and a week of them alone still has a total to show.
 function hasVolume(t: Tally): boolean {
-  return t.endurance.time + t.quality.time + t.strengthMinutes > 0 || t.strengthSessions > 0;
+  return t.endurance.time + t.quality.time + t.strengthMinutes + t.otherMinutes > 0 || t.strengthSessions > 0;
 }
 
 function totalOf(t: Tally): Measure {
@@ -462,8 +464,6 @@ export function buildWeekRings(input: {
   if (week.countable > 0) {
     reference = "plan";
     target = week.planned;
-    // Un plan qui ne porte que du vélo ou de la natation cette semaine n'a
-    // rien à mettre dans des anneaux de course et de renfo.
     if (!hasVolume(target)) return null;
   } else {
     const past = (input.history ?? []).map((sessions) => tallySessions(sessions, input.workoutOf).done);
