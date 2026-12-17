@@ -43,6 +43,8 @@ export const leg = (hip, foot, k = 18, o = {}) => line(hose(hip, foot, k), 13) +
 export const arm = (a, b, k = 14) => line(hose(a, b, k), 11) + `<circle cx="${r(b[0])}" cy="${r(b[1])}" r="10.5" fill="${INK}"/>`;
 
 const EYES = {
+  peek: () => line("M-27-3Q-17 8-8-3", 7, FACE) + `<ellipse cx="17" cy="-1" rx="7" ry="9"/>`,
+  wink: () => `<ellipse cx="-17" cy="0" rx="7" ry="11"/>` + line("M8 4Q17-9 27 4", 7, FACE),
   dot: () => `<ellipse cx="-17" cy="0" rx="7" ry="11"/><ellipse cx="17" cy="0" rx="7" ry="11"/>`,
   big: () => `<ellipse cx="-19" cy="-2" rx="10" ry="14"/><ellipse cx="19" cy="-2" rx="10" ry="14"/><circle cx="-15.500" cy="-7" r="3.600" fill="#F6F5F2"/><circle cx="22.500" cy="-7" r="3.600" fill="#F6F5F2"/>`,
   up: () => `<ellipse cx="-15" cy="-8" rx="7" ry="10"/><ellipse cx="18" cy="-8" rx="7" ry="10"/>`,

@@ -49,7 +49,7 @@ import { SessionStructure } from "@/components/domain/session/SessionStructure";
 import { ZoneSplit } from "@/components/domain/session/ZoneSplit";
 import { ExportMenu } from "@/components/domain/ExportMenu";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
-import Plank from "@/assets/doodles/plank.svg?react";
+import plankRaw from "@/assets/doodles/plank.svg?raw";
 import { ShareDialog } from "@/components/share/ShareDialog";
 import { toast } from "@/components/ui/toast";
 import { copyToClipboard } from "@/lib/issueBuilder";
@@ -89,6 +89,9 @@ import {
   isCustomWorkoutId,
 } from "@/lib/customWorkoutStorage";
 import { publicWorkoutUrl } from "@/lib/share/workoutShare";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Plank = pointScene("plank", plankRaw);
 
 type BreadcrumbItem = {
   label: string;

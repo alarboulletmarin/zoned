@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, Sparkles } from "@/components/icons";
+import { ArrowRight, Check, ClipboardCheck } from "@/components/icons";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { usePickLang } from "@/lib/i18n-utils";
 import { anchorPrebuilt } from "@/lib/prebuiltPlanConverter";
@@ -59,7 +59,7 @@ export function PathScreen({ form, today, prebuilts, start, weeks, onPickPrebuil
             onClick={() => onPickPrebuilt(p.slug)}
           >
             <span className="zn-pc__choice-kicker">
-              <Sparkles size={16} />
+              <ClipboardCheck size={16} />
               {t("parcours.path.ready")}
             </span>
             <span className="zn-pc__choice-title">{pick(p, "name")}</span>

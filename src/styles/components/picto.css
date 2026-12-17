@@ -31,3 +31,28 @@
 .zn-main:has(.zn-figure) .zn-btn[data-variant="default"]:hover:not(:disabled) {
   background: var(--ink-2);
 }
+
+/* Under 20px a notion has no room for its dot: an icon with a small drawing
+   (src/assets/icons/*.small.svg) carries both, and the size it is actually
+   drawn at picks one, whether it comes from the size prop or from CSS.
+   Without container queries the large drawing stays, never both. */
+.zn-picto {
+  container-type: inline-size;
+}
+.zn-picto__sm {
+  display: none;
+}
+@container (width < 19.5px) {
+  .zn-picto__lg {
+    display: none;
+  }
+  .zn-picto__sm {
+    display: inline;
+  }
+}
+
+/* A scene of the Point plays its motion when clicked (PointScene.tsx). */
+svg[data-scene] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

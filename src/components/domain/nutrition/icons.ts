@@ -7,12 +7,12 @@ import {
   Sun,
   Leaf,
   AlertTriangle,
-  Activity,
+  Protein,
   Shield,
   Moon,
   Flame,
   Snowflake,
-  Sparkles,
+  Women,
 } from "@/components/icons";
 import type { IconProps } from "@/components/icons";
 import type { NutritionIconName } from "@/data/nutrition/types";
@@ -33,8 +33,8 @@ export const NUTRITION_ICONS: Record<NutritionIconName, React.ComponentType<Icon
   Sun,
   Leaf,
   AlertTriangle,
-  Sparkles,
-  Activity,
+  Women,
+  Protein,
   Brain: MindIcon,
   Shield,
   Moon,

@@ -1,7 +1,7 @@
 import { ActivityIcon } from "@/components/domain/ActivityIcon";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Brain, Heart, Sparkles, ArrowRight } from "@/components/icons";
+import { Brain, Heart, TrendingUp, ArrowRight } from "@/components/icons";
 import {
   Dialog,
   DialogContent,
@@ -83,7 +83,7 @@ export function ZoneDetailModal({
           {/* Benefit Section */}
           <section className="zn-zonedetail__section">
             <h4 className="zn-zonedetail__heading">
-              <Sparkles />
+              <TrendingUp />
               {t("zones.benefits")}
             </h4>
             <p className="zn-zonedetail__text">{benefit}</p>

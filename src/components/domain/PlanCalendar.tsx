@@ -930,7 +930,7 @@ const SessionCell = memo(function SessionCell({
             )}
             {session.isKeySession && (
               <span className="zn-sess__key">
-                <Star filled />
+                <Star />
               </span>
             )}
           </div>

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ArrowLeft, Clock, Sparkles, Star } from "@/components/icons";
+import { ArrowLeft, Clock, Generate, Star } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
@@ -177,7 +177,7 @@ export function PrebuiltWeekDetailPage() {
             {/* The one call. Below 900px the dock carries it instead, so only
                 ever one of the two is on screen. */}
             <Button size="lg" onClick={handleUse} className="zn-pw__call">
-              <Sparkles size={17} />
+              <Generate size={17} />
               {t("weekly.prebuilt.useThisWeek")}
             </Button>
           </div>
@@ -251,7 +251,7 @@ export function PrebuiltWeekDetailPage() {
                     <span className="zn-mono zn-pw__sess-marks">
                       {session.isKeySession && (
                         <span className="zn-sess__key">
-                          <Star filled size={15} aria-hidden="true" />
+                          <Star size={15} aria-hidden="true" />
                           <span className="sr-only">
                             {t("weekly.keySession")}
                           </span>
@@ -280,7 +280,7 @@ export function PrebuiltWeekDetailPage() {
 
       <div className="zn-pw__dock">
         <Button size="lg" onClick={handleUse}>
-          <Sparkles size={17} />
+          <Generate size={17} />
           {t("weekly.prebuilt.useThisWeek")}
         </Button>
       </div>

@@ -10,7 +10,7 @@ import {
   Clock,
   Flag,
   List,
-  Sparkles,
+  Generate,
   Star,
 } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
@@ -261,7 +261,7 @@ export function PrebuiltPlanDetailPage() {
 
             {/* The screen's one vermillon fill. */}
             <Button size="lg" onClick={handleUse}>
-              <Sparkles size={17} />
+              <Generate size={17} />
               {t("prebuilt.useThisPlan")}
             </Button>
           </div>
@@ -469,7 +469,6 @@ export function PrebuiltPlanDetailPage() {
                                     {session.isKeySession && (
                                       <span className="zn-sess__key">
                                         <Star
-                                          filled
                                           size={15}
                                           aria-hidden="true"
                                         />

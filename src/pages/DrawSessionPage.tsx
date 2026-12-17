@@ -12,10 +12,10 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Dices,
-  Sparkles,
   RotateCcw,
   Filter,
-  CalendarRange} from "@/components/icons";
+  CalendarRange,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -511,7 +511,7 @@ export function DrawSessionPage() {
                     className="zn-chip zn-chip--more"
                     onClick={handleSurprise}
                   >
-                    <Sparkles size={14} />
+                    <Dices size={14} />
                     {t("draw.surprise")}
                   </button>
                 )}

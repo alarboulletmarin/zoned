@@ -132,8 +132,11 @@ import { isStrengthWorkout } from "@/types";
 import type { PlanSession } from "@/types/plan";
 import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { UnitSystem } from "@/types/settings";
-import Trail from "@/assets/doodles/trail.svg?react";
+import trailRaw from "@/assets/doodles/trail.svg?raw";
 import { shortSourceName } from "@/lib/todayComposeTimeline";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Trail = pointScene("trail", trailRaw);
 
 /**
  * Un glyphe par famille de séance, et ce sont ceux de la bibliothèque : le

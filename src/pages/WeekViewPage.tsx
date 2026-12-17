@@ -15,7 +15,7 @@ import {
 } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
-import { ArrowLeft, ChevronDown, Plus, Share, Sparkles } from "@/components/icons";
+import { ArrowLeft, ChevronDown, Plus, Share, Generate } from "@/components/icons";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -1024,7 +1024,7 @@ export function WeekViewPage() {
                           railTool === "generate" ? closePanel() : setRailTool("generate")
                         }
                       >
-                        <Sparkles size={15} />
+                        <Generate size={15} />
                         {t("library:weekly.generate.actionShort")}
                       </Button>
                       <Button
@@ -1132,7 +1132,7 @@ export function WeekViewPage() {
           aria-label={t("library:weekly.generate.actionShort")}
           title={t("library:weekly.generate.actionShort")}
         >
-          <Sparkles size={17} />
+          <Generate size={17} />
         </Button>
       </div>
 

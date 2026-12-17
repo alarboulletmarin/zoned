@@ -15,10 +15,13 @@ import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/seo";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { warmupSections, warmupRoutines } from "@/data/guides/warmup";
-import Stretch from "@/assets/doodles/stretch.svg?react";
+import stretchRaw from "@/assets/doodles/stretch.svg?raw";
 import type { ContentBlock, Exercise, WarmupRoutine } from "@/data/guides/warmup";
 import { pickLang } from "@/lib/i18n-utils";
 import { useLocalize, LocalText } from "@/components/domain/translate";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Stretch = pointScene("stretch", stretchRaw);
 
 const SECTION_ICONS: Record<string, React.ComponentType<IconProps>> = {
   Zap,

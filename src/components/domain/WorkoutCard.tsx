@@ -3,7 +3,7 @@ import { useSharedTransition } from "@/lib/sharedTransition";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Circle, Mountain } from "@/components/icons";
+import { Track, Mountain } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { ZoneBadges } from "./ZoneBadge";
 import { FavoriteButton } from "./FavoriteButton";
@@ -142,7 +142,7 @@ export function WorkoutCardChrome({
         <div className="zn-cluster">
           {workout.environment.requiresTrack && (
             <Badge variant="outline">
-              <Circle size={12} />
+              <Track size={12} />
               {t("common:library.track")}
             </Badge>
           )}

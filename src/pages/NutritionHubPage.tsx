@@ -29,7 +29,10 @@ import { GutTrainingTimeline } from "@/components/domain/nutrition/visuals/GutTr
 import { WomenInsightGrid } from "@/components/domain/nutrition/visuals/WomenInsightGrid";
 import { HeatGrid } from "@/components/domain/nutrition/visuals/HeatGrid";
 import { CrampsScience } from "@/components/domain/nutrition/visuals/CrampsScience";
-import Drink from "@/assets/doodles/drink.svg?react";
+import drinkRaw from "@/assets/doodles/drink.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Drink = pointScene("drink", drinkRaw);
 
 const CAFFEINE_CONTRAINDICATION_KEYS = [
   "hub.caffeine.contraindications.items.evening",
@@ -160,7 +163,7 @@ export function NutritionHubPage() {
 
             <NutritionThemeSection
               id="protein"
-              iconName="Activity"
+              iconName="Protein"
               accent="rose"
               titleKey="hub.protein.title"
               ledeKey="hub.protein.lede"
@@ -281,7 +284,7 @@ export function NutritionHubPage() {
 
             <NutritionThemeSection
               id="women"
-              iconName="Sparkles"
+              iconName="Women"
               accent="violet"
               titleKey="hub.women.title"
               ledeKey="hub.women.lede"

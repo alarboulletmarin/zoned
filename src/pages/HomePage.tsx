@@ -14,7 +14,10 @@ import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
 import { DoorCard } from "@/components/domain/DoorCard";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
-import Duo from "@/assets/doodles/duo.svg?react";
+import duoRaw from "@/assets/doodles/duo.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Duo = pointScene("duo", duoRaw);
 
 // ────────────────────────────────────────────────────────────────────────────
 

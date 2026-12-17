@@ -1,7 +1,11 @@
 import type { FunctionComponent, SVGProps } from "react";
-import Trail from "@/assets/doodles/trail.svg?react";
-import Duo from "@/assets/doodles/duo.svg?react";
+import trailRaw from "@/assets/doodles/trail.svg?raw";
+import duoRaw from "@/assets/doodles/duo.svg?raw";
 import type { Practice } from "@/types/practice";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Trail = pointScene("trail", trailRaw);
+const Duo = pointScene("duo", duoRaw);
 
 /**
  * La figure de chaque pratique. Une seule table, pour que les trois surfaces
@@ -10,7 +14,8 @@ import type { Practice } from "@/types/practice";
  *   route     `duo`, le Z du logo et le Point qui courent ensemble.
  *   trail     `trail`, le Point en terrain, dessiné pour cette pratique.
  *
- * Le type est celui qu'`EmptyState.art` attend : un SVG importé avec `?react`.
+ * Le type est celui qu'`EmptyState.art` attend : une scène du Point, qui
+ * s'anime au clic (`pointScene`).
  */
 export const PRACTICE_ART: Record<
   Practice,

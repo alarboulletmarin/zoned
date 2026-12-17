@@ -1390,7 +1390,7 @@ const DayCell = memo(function DayCell({
                     )}
                     {session.isKeySession && (
                       <span className="zn-sess__key" title={t("view.keySession")}>
-                        <Star filled />
+                        <Star />
                       </span>
                     )}
                   </div>

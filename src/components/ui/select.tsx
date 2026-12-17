@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { CheckIcon, ChevronDown, ChevronUp } from "@/components/icons";
+import { Check, ChevronDown, ChevronUp } from "@/components/icons";
 
 import { cn } from "@/lib/utils";
 import { useDialogContainer } from "@/components/ui/native-dialog";
@@ -115,7 +115,7 @@ function SelectItem({
     >
       <span data-slot="select-item-indicator" className="zn-select-item-indicator">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon size={16} />
+          <Check size={16} />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

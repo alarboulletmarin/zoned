@@ -1,8 +1,12 @@
 import type { ComponentType, FunctionComponent, ReactNode, SVGProps } from "react";
 import type { IconProps } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import Sleep from "@/assets/doodles/sleep.svg?react";
-import Wonder from "@/assets/doodles/wonder.svg?react";
+import sleepRaw from "@/assets/doodles/sleep.svg?raw";
+import wonderRaw from "@/assets/doodles/wonder.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Sleep = pointScene("sleep", sleepRaw);
+const Wonder = pointScene("wonder", wonderRaw);
 
 /**
  * Visual variant. Each variant is selected in CSS off the `data-variant`

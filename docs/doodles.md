@@ -25,8 +25,8 @@ il garde au moins 2 unités de vide autour de lui, sinon, à l'encre, il se fond
 dans la masse. Seule exception, `calculators`, où il sert d'axe à l'aiguille.
 Les objets ont leur place dans cette
 famille : c'est cette écriture commune qui les rattache au personnage. Les
-commandes d'interface, fermer, chercher, flèches et réglages, restent en
-Material Symbols Sharp. Le vermillon reste rare : `pictogram()`
+commandes d'interface, fermer, chercher, flèches et réglages, prennent le même
+trait, sans point (voir Les icônes). Le vermillon reste rare : `pictogram()`
 (`src/components/domain/pictogram.tsx`) pose la classe `zn-picto`, et
 `src/styles/components/picto.css` met le point à l'encre (`--accent:
 currentColor`). Il ne passe au vermillon que dans l'élément sélectionné d'une
@@ -167,7 +167,7 @@ centre : le trajet boulot ne se fait pas forcément à vélo, et un vélo charg�
 confondait avec `cycling` à 20 px. `cross-training` met quatre branches autour
 du point, `rest` couche le point sous son Z, `weeks` aligne sept jours dont le
 point. Sous 20 px (rail et mois de Aujourd'hui, glyphes de matériel, bascule de
-thème) les glyphes restent en Material.
+thème) ce sont les icônes, avec leur petit dessin (voir Les icônes).
 
 `bun scripts/doodles/write.mjs` réécrit aussi `src/assets/pictos/`.
 
@@ -180,7 +180,10 @@ Douze pictogrammes disent un contenu ou une idée, pas une commande :
 et `suggest` (une bulle : l'étincelle évoquait trop l'IA).
 Ils sont réunis dans `ConceptIcon.ts`, avec les réemplois `ArticleIcon`
 (`learn`), `CalculatorIcon` (`calculators`) et `TrailIcon` (`trail`).
-Même contrat que les glyphes Material (`IconProps`), 20 px au minimum.
+Même contrat que les icônes (`IconProps`). Depuis que les icônes ont repris
+ces pictogrammes, quatorze d'entre eux sont l'icône elle-même (`FinishIcon` est
+`Flag`, `TipIcon` est `Lightbulb`...) : même dessin à partir de 20 px, et en
+dessous son petit dessin, sans point. `suggest` reste un pictogramme seul.
 
 Branchés là où la boîte fait 20 px ou plus : pastilles et cartes de la
 nutrition (le CSS passe de 15-18 px à 20 px), bande de liens de la nutrition,
@@ -188,21 +191,53 @@ drapeau du jour de course (calendrier, semaine, liste du plan), `TipCard`,
 contenus liés, `ScienceSection`, état vide du profil.
 Dans `ScienceSection`, les zones sollicitées prennent l'éclair et les
 adaptations attendues la cible. La bulle ne sert qu'à une vraie suggestion :
-elle n'en a pas encore, pas plus que `watch`. Le thème Femmes et la curcumine
-de la nutrition gardent l'étincelle Material, qu'aucun picto ne dit.
-
-Restent en Material, parce que le site demande moins de 20 px ou que le
-bouton fixe la taille : drapeau, étincelle, ampoule, montagne, cible, éclair et
-livre dans les boutons, badges, menus et titres (WorkoutCard, WorkoutRow,
-WorkoutFilters, ZoneDetailModal, ExportMenu, RaceSimulatorPage, RaceSimForm,
-RunnerProfilePage, ExportableWorkoutCard, TopBar, WeekViewPage, DrawSessionPage,
-PathScreen, ChangeSessionSheet, PlanDialogs, ArticlePage, ContentPreview,
-PlanAuditPanel, WeekGuidancePanel), les cartes de collection et de semaine, les
-onglets des guides, la palette de commandes, et la carte d'avantages de la
-comparaison (quatre glyphes de 16 px côte à côte).
+elle n'en a pas encore, pas plus que `watch`.
 
 Les douze ont été relus par la direction artistique (planche Avant, après du
 canevas), avec la règle des 2 unités de vide autour du point.
+
+## Les icônes
+
+Plus aucune icône Material : les 104 icônes de `src/components/icons/` sont
+dessinées au trait du Point sur la grille de 48 (planche Icônes redessinées du
+canevas). `scripts/generate-icons.ts` les génère depuis `src/assets/icons/` :
+
+- les **commandes** (50 : flèches, chevrons, fermer, chercher, réglages...)
+  n'ont pas de point et gardent un seul dessin à toutes les tailles ;
+- les **notions** (31) et les **reprises** d'un pictogramme (23, `Flag` est
+  `finish`) ont leur point à partir de 20 px et un petit dessin sans point en
+  dessous (`<Nom>.small.svg`). Les deux sont dans le SVG, et `picto.css`
+  choisit par une requête de conteneur sur la taille réellement dessinée, que
+  la taille vienne de la prop `size` ou du CSS. Sans requêtes de conteneur, le
+  grand dessin reste, jamais les deux ;
+- le cœur des favoris a sa variante pleine (`Heart.filled.svg`). Une icône
+  sans variante pleine refuse `filled` au typage.
+
+L'étincelle a disparu, elle disait trop de choses et évoquait l'IA :
+`Generate` (générer un plan ou une semaine, utiliser un plan tout prêt), `New`
+(nouveautés), `Gift` (gratuit), `Women` (thème Coureuses), et `Leaf` (plus
+facile, curcumine), `TrendingUp` (bénéfices), `Dices` (surprise),
+`ClipboardCheck` (plans prêts) pour le reste. `Protein` dit les protéines,
+`Activity` garde le gros volume. `Track` remplace le cercle de la piste requise.
+Les logos GitHub, Strava et Ko-fi restent des marques (`brand.tsx`).
+
+## Les scènes s'animent au clic
+
+On clique volontiers sur le Point : chacune des douze scènes joue une courte
+animation, de 1,7 à 3 s, puis reprend sa pose (planche Les douze scènes du
+canevas). Chaque animation est une fonction du temps, `draw(t)`, écrite avec
+le gréement dans `scripts/doodles/motion.mjs` ; elle part de la pose fixe et y
+revient, au pixel près, si bien que rien ne saute.
+
+`pointScene()` (`src/components/domain/PointScene.tsx`) remplace l'import
+`?react` : même rendu serveur, la pose fixe, et le module d'animation n'est
+chargé qu'au premier clic. Un second clic pendant l'animation la rejoue une
+fois, sans la couper. Rien ne bouge sous `prefers-reduced-motion`. Pas de
+bouton ni d'arrêt de tabulation : c'est un plaisir de pointeur, la page ne
+perd rien sans. Les cartes de partage gardent la pose, ce sont des images.
+
+`src/assets/doodles/motion.test.ts` garde une animation par scène, sa durée,
+son cadre et chaque image.
 
 ## Regarder avant de corriger
 

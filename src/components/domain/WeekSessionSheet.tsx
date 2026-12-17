@@ -237,7 +237,7 @@ export function WeekSessionSheet({
             </span>
             {session.isKeySession && (
               <span className="zn-sess__key" title={t("library:weekly.keySession")}>
-                <Star filled />
+                <Star />
               </span>
             )}
           </span>

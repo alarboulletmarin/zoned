@@ -1,10 +1,11 @@
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useTranslation } from "react-i18next";
 import {
-  Sparkles,
+  Generate,
   Loader2,
   LockOpen,
-  X} from "@/components/icons";
+  X,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Segmented } from "@/components/ui/segmented";
@@ -229,7 +230,7 @@ export function WeekGeneratorPanel({
           whatever the settings above are worth reading. */}
       <div className="zn-wk-gen__actions">
         <Button onClick={() => onGenerate(settings)} disabled={busy}>
-          {busy ? <Loader2 className="zn-spin" /> : <Sparkles />}
+          {busy ? <Loader2 className="zn-spin" /> : <Generate />}
           {busy ? t("weekly.generate.busy") : t("weekly.generate.action")}
         </Button>
         {lockedCount > 0 && onUnlockAll && (

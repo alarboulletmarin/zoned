@@ -1,6 +1,6 @@
 # Cartographie des icônes — Lucide → Material Symbols (Sharp)
 
-État **final** de la migration. Ce document et `scripts/data/icon-mapping.csv` sont la source de vérité : le CSV est lu par `scripts/generate-icons.ts`, qui émet `src/components/icons/index.tsx`.
+**Historique.** Ce document décrit la migration de Lucide vers Material Symbols. Depuis #327, les icônes sont celles du Point (section Passage des icônes au Point ci-dessous) ; le CSV cité plus bas n'existe plus.
 
 - **Cible :** `@material-symbols/svg-600` v0.45.9, dossier `sharp/`, poids 600.
 - **Licence :** Apache 2.0 (© Google), tracés modifiés, voir [THIRD-PARTY.md](../THIRD-PARTY.md). Le paquet ne fournit aucun fichier NOTICE.
@@ -42,29 +42,14 @@ Les icônes d'interface restent en Material Symbols Sharp dans
 
 ## Passage des icônes au Point (#327)
 
-Les icônes Material sont redessinées au trait du Point, une par une. La liste
-de commande est la planche « Icônes à redessiner » du canevas de direction
-artistique : 52 commandes au trait sans point, 26 notions avec le point,
-24 déjà couvertes par un pictogramme (correspondance à valider).
-
-- **Déposer un dessin :** `src/assets/icons/<Export>.svg`, du nom de l'export
-  (`Plus.svg`, `ChevronDown.svg`), `viewBox="0 0 48 48"`, tracé comme les
-  pictogrammes de `write.mjs`. Chaque élément porte son `fill` (`none` pour un
-  trait), sinon le générateur refuse : l'enveloppe peint en `currentColor`.
-- **Variante pleine :** `<Export>.filled.svg`. Sans elle, le composant n'accepte
-  plus `filled` et `tsc` signale les appels qui le demandent (cœur des favoris,
-  étoile de séance clé, puce des menus à choix unique).
-- **Régénérer :** `bun run generate:icons`, qui liste les icônes encore en
-  Material. Les noms d'export et `IconProps` ne changent pas, aucun appel ne bouge.
-- Quand la liste est vide, retirer `@material-symbols/svg-600`, la colonne
-  `material` du CSV et la mention Apache 2.0.
-
+Les 104 icônes sont redessinées au trait du Point et générées depuis
+`src/assets/icons/` : voir la section Les icônes de [doodles.md](doodles.md).
+`@material-symbols/svg-600` et `scripts/data/icon-mapping.csv` sont retirés ;
+la notice Apache 2.0 reste, au titre de l'historique git, comme celle de Lucide.
 Les 22 exports jamais affichés (`Bell`, `Crosshair`, `Grid3x3`, `GraduationCap`,
 `Healing`, `HeartRate`, `Intervals`, `Mail`, `MapPin`, `Maximize2`, `Minimize2`,
 `Minus`, `PanelLeftClose`, `PanelLeftOpen`, `Rows3`, `Scale`, `Sprint`,
-`Stretching`, `TreePine`, `UpperBody`, `Users`, `Waves`) ont été retirés du CSV :
-il en reste 102. Les tables ci-dessous gardent l'historique de la migration
-depuis Lucide.
+`Stretching`, `TreePine`, `UpperBody`, `Users`, `Waves`) n'ont pas été redessinés.
 
 ## Contrat de composant
 

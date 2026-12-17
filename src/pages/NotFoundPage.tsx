@@ -3,7 +3,10 @@ import { HOME_LINK_STATE } from "@/components/layout/navigation";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { Button } from "@/components/ui/button";
-import Lost from "@/assets/doodles/lost.svg?react";
+import lostRaw from "@/assets/doodles/lost.svg?raw";
+import { pointScene } from "@/components/domain/PointScene";
+
+const Lost = pointScene("lost", lostRaw);
 
 /**
  * The one screen the design kit deliberately leaves unmocked: it says a 404

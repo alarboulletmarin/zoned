@@ -4,7 +4,7 @@ import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Calendar, ChevronDown, Clock, Mountain, Route, Search, SlidersHorizontal, Sparkles, Gauge } from "@/components/icons";
+import { Calendar, ChevronDown, Clock, Mountain, Route, Search, SlidersHorizontal, Leaf, Gauge } from "@/components/icons";
 import { Alert } from "@/components/ui/alert";
 import {
   DropdownMenu,
@@ -208,7 +208,7 @@ export function ChangeSessionSheet({ target, current, side, onClose, onPick }: C
         >
           {easier && (
             <span className="zn-alt__easier">
-              <Sparkles size={14} />
+              <Leaf size={14} />
               {t("page.change.easier")}
             </span>
           )}
