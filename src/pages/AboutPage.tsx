@@ -44,7 +44,7 @@ export function AboutPage() {
     {
       key: "credits",
       term: t("content:about.credits.title"),
-      text: `${t("content:about.credits.framework")} · ${t("content:about.credits.ui")}`,
+      text: `${t("content:about.credits.framework")}, ${t("content:about.credits.ui")}`,
     },
   ];
 

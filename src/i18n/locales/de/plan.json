@@ -22,6 +22,7 @@
   },
   "import": {
     "title": "Importierter Plan",
+    "failedTitle": "Import fehlgeschlagen",
     "loading": "Plan wird gelesen…",
     "subtitleConfig": "Ein Assistent hat die Einstellungen dieses Plans vorbereitet und Zoned hat ihn mit seinem eigenen Generator erstellt. Erst wenn du ihn hinzufügst, wird er gespeichert.",
     "subtitlePlan": "Ein Assistent hat diesen Plan mit Zoned-Einheiten erstellt. Erst wenn du ihn hinzufügst, wird er gespeichert.",
@@ -306,7 +307,7 @@
     "total": "Gesamt",
     "estKm": "Geschätzte km",
     "keySessions": "Schlüsseleinheiten",
-    "avgWeek": "Ø/Woche",
+    "avgWeek": "Pro Woche",
     "peakWeek": "Spitzenwoche",
     "longestSession": "Längste",
     "recoveryWeeks": "Erholungswochen",

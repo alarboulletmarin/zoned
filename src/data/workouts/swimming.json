@@ -64,8 +64,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "100m éducatif (rattrapage / poings fermés",
-              "descriptionEn": "100m drills (catch-up / fists",
+              "description": "100m éducatif (rattrapage / poings fermés / 6-3)",
+              "descriptionEn": "100m drills (catch-up / fists / 6-3)",
               "durationSec": 180,
               "distanceM": 100,
               "zone": "Z1-Z2",

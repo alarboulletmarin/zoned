@@ -128,7 +128,7 @@ export function PlanImportPage() {
         {head(t("import.title"))}
         <div className="zn-planshared">
           <section className="zn-planshared__head">
-            <Alert kind="error" title={t("import.title")} action={back}>
+            <Alert kind="error" title={t("import.failedTitle")} action={back}>
               {message}
             </Alert>
           </section>

@@ -152,7 +152,7 @@ C'est l'approche décrite ci-dessus : des phases successives qui développent un
 - Les qualités développées tôt peuvent se "désaffûter"
 - Moins adaptée aux calendriers avec plusieurs objectifs
 
-### La [[periodization-ondulee]]
+### La périodisation ondulée
 
 Tu varies les intensités au sein d'une même semaine plutôt que par blocs. Chaque semaine inclut endurance, seuil, et vitesse.
 
@@ -165,7 +165,7 @@ Tu varies les intensités au sein d'une même semaine plutôt que par blocs. Cha
 - Plus complexe à gérer
 - Peut diluer le développement de qualités spécifiques
 
-### La [[block-periodization]]
+### La périodisation par blocs
 
 Variante avancée où tu concentres 2-3 semaines sur une seule qualité avant de passer à la suivante. Approche popularisée par Vladimir Issurin.
 
@@ -360,7 +360,7 @@ This is the approach described above: successive phases that develop one quality
 - Early-developed qualities may "detrain"
 - Less suited to calendars with multiple goals
 
-### [[periodization-ondulee]]
+### Undulating periodization
 
 You vary intensities within the same week rather than by blocks. Each week includes endurance, threshold, and speed.
 
@@ -373,7 +373,7 @@ You vary intensities within the same week rather than by blocks. Each week inclu
 - More complex to manage
 - May dilute development of specific qualities
 
-### [[block-periodization]]
+### Block periodization
 
 An advanced variant where you concentrate 2-3 weeks on a single quality before moving to the next. Approach popularized by Vladimir Issurin.
 

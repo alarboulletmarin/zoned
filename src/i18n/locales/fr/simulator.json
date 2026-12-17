@@ -164,8 +164,8 @@
   "pick": {
     "label": "Course",
     "fromPlan": "depuis ton plan",
-    "daysLeft_one": "J-{{count}}",
-    "daysLeft_other": "J-{{count}}",
+    "daysLeft_one": "dans {{count}} jour",
+    "daysLeft_other": "dans {{count}} jours",
     "other": "Autre"
   },
   "band": {

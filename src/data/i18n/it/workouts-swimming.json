@@ -1,6 +1,6 @@
 {
  "SWM-001": {
-  "$src": "f013d33a",
+  "$src": "f4694e26",
   "coachingTips": [
    "Conta le bracciate per vasca, cerca di ridurle progressivamente",
    "Respirazione bilaterale se possibile per equilibrare la nuotata",
@@ -14,7 +14,7 @@
   "cooldownTemplate.0.description": "200m nuotata completa molto facile",
   "description": "Seduta a bassa intensità incentrata sulla tecnica. Alterna esercizi classici (catch-up, pugni chiusi, 6 gambate-3 bracciate) a nuotata completa facile per fissare le sensazioni.",
   "mainSetStructure.0.between.0.description": "20s riposo",
-  "mainSetStructure.0.steps.0.description": "100m esercizi (catch-up / pugni chiusi",
+  "mainSetStructure.0.steps.0.description": "100m esercizi (catch-up / pugni chiusi / 6-3)",
   "mainSetStructure.1.between.0.description": "15s riposo",
   "mainSetStructure.1.steps.0.description": "50m sensazione di scivolamento (poche bracciate, lungo e lento)",
   "mainSetTemplate.0.description": "6×100m esercizi (catch-up / pugni chiusi / 6-3), 20\" riposo",

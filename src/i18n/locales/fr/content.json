@@ -35,7 +35,7 @@
     "credits": {
       "title": "Stack technique",
       "framework": "React + Vite",
-      "ui": "Tailwind + Radix UI"
+      "ui": "CSS écrit à la main, Radix UI"
     }
   },
   "methodology": {

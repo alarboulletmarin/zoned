@@ -182,7 +182,7 @@ function FuelingCalculator() {
           <div className="zn-cluster" role="radiogroup" aria-label={t("simulator:pick.label")}>
             {[...numbers.races.map((r) => ({
               key: r.key,
-              label: `${raceLabel(r, lang)} · ${t("simulator:pick.daysLeft", { count: r.daysLeft })}`,
+              label: `${raceLabel(r, lang)}, ${t("simulator:pick.daysLeft", { count: r.daysLeft })}`,
             })), { key: "other", label: t("simulator:pick.other") }].map((c) => (
               <button
                 key={c.key}

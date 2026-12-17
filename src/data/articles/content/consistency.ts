@@ -89,7 +89,7 @@ Mets ces créneaux dans ton agenda comme des rendez-vous non-négociables. Quand
 
 Plus c'est facile de commencer, plus tu le feras :
 
-- **Prépare tes affaires la veille** : chaussures, tenue, montre prêts
+- **Prépare tes affaires la veille** : chaussures, tenue, montre prêtes
 - **Dors dans ta tenue de sport** (si tu cours le matin)
 - **Élimine les décisions** : même parcours les jours où tu manques de motivation
 - **Aie un plan B** : pas le temps pour 45 min ? Fais 20 min
@@ -123,7 +123,7 @@ La régularité, c'est trouver le juste milieu entre en faire trop et pas assez.
 - **Blessures à répétition** : tendinites, douleurs qui ne guérissent pas
 - **Maladies fréquentes** : rhumes, infections
 
-Si tu reconnais 3+ de ces signes, il est temps de lever le pied. Voir l'article sur la [[recovery]].
+Si tu reconnais 3+ de ces signes, il est temps de lever le pied. Voir l'article sur [la récupération](/learn/recovery).
 
 ### Signes que tu n'en fais pas assez (sous-entraînement)
 
@@ -133,7 +133,7 @@ Si tu reconnais 3+ de ces signes, il est temps de lever le pied. Voir l'article 
 - **Ennui** : les séances manquent de défi
 - **Plateau de forme** : ni mieux, ni moins bien, juste... stagnant
 
-Dans ce cas, c'est le moment d'appliquer la [[progressive-overload]] : augmenter progressivement le volume ou l'intensité.
+Dans ce cas, c'est le moment d'appliquer [la surcharge progressive](/learn/progressive-overload) : augmenter progressivement le volume ou l'intensité.
 
 ---
 
@@ -340,7 +340,7 @@ Consistency is finding the balance between doing too much and not enough.
 - **Repeated injuries**: tendinitis, pains that don't heal
 - **Frequent illness**: colds, infections
 
-If you recognize 3+ of these signs, it's time to ease off. See the article on [[recovery]].
+If you recognize 3+ of these signs, it's time to ease off. See the article on [recovery](/learn/recovery).
 
 ### Signs you're not doing enough (undertraining)
 
@@ -350,7 +350,7 @@ If you recognize 3+ of these signs, it's time to ease off. See the article on [[
 - **Boredom**: sessions lack challenge
 - **Fitness plateau**: neither better nor worse, just... stagnant
 
-In this case, it's time to apply [[progressive-overload]]: gradually increase volume or intensity.
+In this case, it's time to apply [progressive overload](/learn/progressive-overload): gradually increase volume or intensity.
 
 ---
 

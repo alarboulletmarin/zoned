@@ -35,7 +35,7 @@
     "credits": {
       "title": "Technische Basis",
       "framework": "React + Vite",
-      "ui": "Tailwind + Radix UI"
+      "ui": "Handgeschriebenes CSS, Radix UI"
     }
   },
   "methodology": {

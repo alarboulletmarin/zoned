@@ -22,6 +22,7 @@
   },
   "import": {
     "title": "Plan importé",
+    "failedTitle": "Import impossible",
     "loading": "Lecture du plan…",
     "subtitleConfig": "Un assistant a préparé les réglages de ce plan, Zoned l'a construit avec son propre générateur. Rien n'est enregistré tant que tu ne l'ajoutes pas.",
     "subtitlePlan": "Un assistant a écrit ce plan avec des séances Zoned. Rien n'est enregistré tant que tu ne l'ajoutes pas.",
@@ -306,10 +307,10 @@
     "total": "Total",
     "estKm": "Km estimés",
     "keySessions": "Séances clés",
-    "avgWeek": "Moy./semaine",
+    "avgWeek": "Par semaine",
     "peakWeek": "Semaine pic",
-    "longestSession": "Session max",
-    "recoveryWeeks": "Sem. récup",
+    "longestSession": "Séance la plus longue",
+    "recoveryWeeks": "Semaines allégées",
     "weeklyVolume": "Temps d'entraînement hebdomadaire (min)",
     "weeklyVolumeDesc": "Durée totale estimée par semaine (échauffement + séance + retour au calme)",
     "weeklyKm": "Kilométrage hebdomadaire (km)",
@@ -589,7 +590,7 @@
     }
   },
   "prebuiltList": {
-    "title": "Plans prêt-à-l'emploi",
+    "title": "Plans prêts à l'emploi",
     "description": "Des plans structurés, prêts à utiliser immédiatement.",
     "subtitle": "Des plans structurés, prêts à utiliser immédiatement",
     "back": "Retour",
@@ -801,7 +802,7 @@
     "freeKicker": "4 à 52 semaines",
     "freeTitle": "Plan libre",
     "freeBody": "Un calendrier vide, à la durée que tu choisis. Tu poses chaque séance à la main.",
-    "prebuiltTitle": "Plans prêt-à-l'emploi",
+    "prebuiltTitle": "Plans prêts à l'emploi",
     "prebuiltBody": "Des plans déjà construits, du 5 km au marathon et un trail court. À prendre tel quel, puis à ajuster."
   },
   "freePlan": {

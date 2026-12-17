@@ -185,7 +185,7 @@
     },
     "placeholder": {
       "title": "Pronto per estrarre?",
-      "description": "Imposta i filtri a sinistra, poi estrai una seduta o lascia decidere al caso."
+      "description": "Imposta i filtri, poi estrai una seduta o lascia decidere al caso."
     },
     "empty": {
       "title": "Nessuna seduta corrisponde",
