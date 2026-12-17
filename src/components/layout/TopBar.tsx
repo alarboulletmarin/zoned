@@ -50,7 +50,6 @@ import type { NavChild, NavSection } from "./navigation";
 
 // Only past the language threshold, after a gesture: kept off the startup path.
 const LanguageList = lazy(() => import("./LanguageList").then((m) => ({ default: m.LanguageList })));
-import { NavIcon } from "./NavIcon";
 import { HOME_LINK_STATE, PRIMARY_NAV, desktopNavigation, isNavActive } from "./navigation";
 
 export type { NavChild, NavSection };
@@ -277,7 +276,6 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
         aria-current={active ? "page" : undefined}
         className="zn-topbar__door"
       >
-        <NavIcon id={section.id} size={20} />
         {t(section.labelKey)}
       </Link>
     );
@@ -295,7 +293,6 @@ function NavDoor({ section, active }: { section: NavSection; active: boolean }) 
         onClick={() => setOpen((v) => !v)}
         className="zn-topbar__door"
       >
-        <NavIcon id={section.id} size={20} />
         {t(section.labelKey)}
         <ChevronDown className="zn-topbar__door-chevron" />
       </button>
@@ -336,7 +333,7 @@ function UnderstandMenu({ section, icon }: { section: NavSection; icon: boolean 
         <DropdownMenuTrigger asChild>
           <button type="button" className={icon ? "zn-topbar__tool zn-topbar__learn-trigger" : "zn-topbar__door zn-topbar__learn-trigger"}
             aria-label={t(section.labelKey)} data-active={isNavActive(pathname, section) || undefined}>
-            {icon ? <BookOpen /> : <><NavIcon id={section.id} size={20} />{t(section.labelKey)}<ChevronDown className="zn-topbar__door-chevron" /></>}
+            {icon ? <BookOpen /> : <>{t(section.labelKey)}<ChevronDown className="zn-topbar__door-chevron" /></>}
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="zn-topbar__learn-menu">

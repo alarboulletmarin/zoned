@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - New art direction, the Point: the vermillion dot of the wordmark becomes the app's character in every drawing, including the zones and the share cards. On opening, the Point runs alone, then jumps into the header and lands as the wordmark's dot while the app appears underneath: 1.74s instead of 2.67s, and the app answers clicks from the jump on. (#327)
-- Category pictograms accompany session names and family labels across the library, cards, session page, search, plans, weeks and Today, and the navigation gets its own; plan activities (cycling, commute, swimming, yoga, rest) too. (#327)
+- Category pictograms accompany session names and family labels across the library, cards, session page, search, plans, weeks and Today, and the phone menu gets its own; plan activities (cycling, commute, swimming, yoga, rest) too. (#327)
 
 ## [1.5.4] - 2026-12-10
 
