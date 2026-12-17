@@ -106,14 +106,14 @@ export function GlossaryTermPage() {
           {canGoBack && (
             <button
               type="button"
-              className="zn-ref__back"
+              className="zn-back"
               onClick={() => navigate(-1)}
             >
               <ArrowLeft />
               {t("back")}
             </button>
           )}
-          <Link to={localeTo("/glossary", lang)} className="zn-ref__back">
+          <Link to={localeTo("/glossary", lang)} className="zn-back">
             <Book />
             {t("backToGlossary")}
           </Link>

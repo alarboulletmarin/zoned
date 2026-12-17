@@ -145,7 +145,7 @@ export function ChangelogPage() {
                             </span>
                           ) : null}
                           <span className="zn-body zn-body--sm zn-muted">
-                            <LocalText of={item} field="text" />
+                            <LocalText of={item} field="text" code />
                           </span>
                         </li>
                       ))}

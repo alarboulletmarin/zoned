@@ -55,12 +55,10 @@ export function PrebuiltPlansPage() {
       />
 
       <div className="zn-pw">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to="/plan/new">
-            <ArrowLeft size={16} />
-            {t("prebuiltList.back")}
-          </Link>
-        </Button>
+        <Link to="/plan/new" className="zn-back zn-pw__back">
+          <ArrowLeft size={16} />
+          {t("prebuiltList.back")}
+        </Link>
 
         <section className="zn-pw__band">
           <div

@@ -134,11 +134,14 @@ export function CalculateursPage() {
   const { numbers } = useMyNumbers();
   const answers = useRowAnswers(numbers);
   const race = numbers.races[0];
-  const setIt = (
-    <>
-      {t("hub.setIt")} <ArrowRight size={14} />
-    </>
+  // The label agrees with the metric it asks for: la VMA, le seuil.
+  const setItLabel = (key: "hub.setIt" | "hub.setItM") => (
+    <span className="zn-calc-tile__set">
+      {t(key)}
+      <ArrowRight size={14} />
+    </span>
   );
+  const setIt = setItLabel("hub.setIt");
   const raceDate = race
     ? new Date(`${race.date}T12:00:00`).toLocaleDateString(getDateLocale(), {
         weekday: "short",
@@ -228,7 +231,7 @@ export function CalculateursPage() {
               value={
                 numbers.threshold ? `${formatPace(numbers.threshold.fast)}-${formatPace(numbers.threshold.slow)}` : "-"
               }
-              foot={numbers.threshold ? t("hub.tiles.thresholdFoot") : setIt}
+              foot={numbers.threshold ? t("hub.tiles.thresholdFoot") : setItLabel("hub.setItM")}
             />
             {race ? (
               <Tile

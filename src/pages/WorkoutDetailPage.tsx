@@ -796,10 +796,10 @@ function SessionTrail({
 
   return (
     <div className="zn-session__trail">
-      <Button variant="ghost" size="sm" onClick={onBack}>
+      <button type="button" className="zn-back" onClick={onBack}>
         <ArrowLeft />
         {t("pages.workoutDetail.back")}
-      </Button>
+      </button>
 
       <nav aria-label="Breadcrumb" className="zn-fill">
         <ol className="zn-session__crumbs zn-mono">

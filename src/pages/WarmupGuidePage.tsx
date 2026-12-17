@@ -268,11 +268,7 @@ export function WarmupGuidePage() {
           className="zn-stack zn-guide__head zn-guide__head--figure"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <Link
-            to="/guides"
-            className="zn-row zn-mono zn-guide__back"
-            style={{ "--gap": "var(--sp-3)" } as CSSProperties}
-          >
+          <Link to="/guides" className="zn-back">
             <ArrowLeft />
             {t("backToGuides")}
           </Link>

@@ -224,7 +224,8 @@
     "kicker": "I miei numeri · {{count}} strumenti",
     "lede": "I tuoi numeri prima di tutto. Ogni strumento parte da lì e risponde prima ancora che tu scriva.",
     "mine": "I tuoi numeri",
-    "setIt": "Impostalo",
+    "setIt": "Impostala",
+    "setItM": "Impostala",
     "daysLeft_one": "tra {{count}} giorno",
     "daysLeft_other": "tra {{count}} giorni",
     "tiles": {

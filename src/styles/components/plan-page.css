@@ -165,21 +165,6 @@
   }
 }
 
-.zn-planpage__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  min-block-size: var(--hit-min);
-  font: var(--type-label);
-  color: var(--text-body);
-  text-decoration: none;
-}
-
-.zn-planpage__back:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--sp-2);
-}
-
 .zn-planpage__tools {
   flex: none;
   display: flex;

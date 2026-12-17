@@ -865,7 +865,7 @@ export function PlanViewPage() {
           {/* Dès 1024 px le titre suit ce lien : caché en mode Modifier, il
               garde sa place et le titre ne bouge pas. */}
           {(!editing || wide) && (
-            <Link to="/plans" className="zn-planpage__back" data-hidden={editing || undefined}>
+            <Link to="/plans" className="zn-back zn-planpage__back" data-hidden={editing || undefined}>
               <ArrowLeft size={16} />
               {t("page.back")}
             </Link>

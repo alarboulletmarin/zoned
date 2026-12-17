@@ -90,6 +90,19 @@
   color: var(--text-faint);
 }
 
+/* The heart sits on the title's first line, not on the middle of its own 32px
+   (44px on touch) box: the negative margin trims the box to the line. */
+.zn-wcard > .zn-row > .zn-favorite {
+  --zn-fav-box: 32px;
+  margin-block: calc((var(--fs-h3) * 1.05 - var(--zn-fav-box)) / 2);
+}
+
+@media (pointer: coarse) {
+  .zn-wcard > .zn-row > .zn-favorite {
+    --zn-fav-box: var(--hit-min);
+  }
+}
+
 .zn-wcard__title {
   margin: 0;
   font: var(--fw-semibold) var(--fs-h3) / 1.05 var(--font-display);

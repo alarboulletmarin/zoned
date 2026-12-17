@@ -45,19 +45,7 @@
 }
 
 .zn-calc-head__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-3);
-  align-self: flex-start;
-  min-block-size: var(--hit-min);
   margin-block: calc(var(--sp-6) * -1) 0;
-  font-size: var(--fs-body-sm);
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.zn-calc-head__back:hover {
-  color: var(--text-body);
 }
 
 .zn-calc-head__kicker {
@@ -570,6 +558,14 @@
   color: var(--text-muted);
 }
 
+/* Label and arrow stay on one line, whatever the tile's width. */
+.zn-calc-tile__set {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  white-space: nowrap;
+}
+
 .zn-calc-tile[data-empty] {
   border: var(--border-dashed);
   background: transparent;
@@ -660,6 +656,7 @@ a.zn-calc-tile:hover {
 /* ── la page des calculateurs ─────────────────────────────────────────── */
 
 .zn-calc-hub {
+  max-inline-size: none;
   gap: var(--sp-15);
 }
 

@@ -120,7 +120,7 @@ export function AboutPage() {
           </div>
 
           <div
-            className="zn-cluster"
+            className="zn-cluster zn-about__links"
             style={{ "--gap": "var(--sp-5)" } as CSSProperties}
           >
             <Button variant="outline" size="sm" asChild>

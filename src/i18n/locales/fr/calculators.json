@@ -225,6 +225,7 @@
     "lede": "Tes repères d'abord. Chaque outil part d'eux et répond avant que tu tapes.",
     "mine": "Tes repères",
     "setIt": "La poser",
+    "setItM": "Le poser",
     "daysLeft_one": "dans {{count}} jour",
     "daysLeft_other": "dans {{count}} jours",
     "tiles": {

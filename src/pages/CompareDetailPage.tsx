@@ -194,7 +194,7 @@ export function CompareDetailPage() {
       <div className="zn-ref">
         {/* 1, the way out, then what this page compares */}
         <section className="zn-ref__head zn-stack" style={HEAD_GAP}>
-          <Link to="/compare" className="zn-ref__back">
+          <Link to="/compare" className="zn-back">
             <ArrowLeft />
             {t("compare.backToCompare")}
           </Link>
