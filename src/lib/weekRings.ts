@@ -59,8 +59,10 @@ import type { DateRange } from "@/lib/weekReview";
  * - le RENFO (`isStrengthWorkout`) compte en séances et en minutes, jamais
  *   dans Endurance ni Qualité ;
  * - une séance de vélo, de natation ou une activité posée dans la semaine
- *   n'est ni de la course ni du renfo : elle sort des anneaux et du total,
- *   et ne compte que dans la charge du plan.
+ *   n'est ni de la course ni du renfo : elle sort des trois anneaux et des
+ *   km, mais sa DURÉE entre dans le total en temps (`otherMinutes`), avec
+ *   celle de toutes les autres séances de la semaine. Le total des km et du
+ *   D+ reste celui de la course seule.
  *
  * ── Le fait, et l'hypothèse qu'il porte ──────────────────────────────────
  *
@@ -167,7 +169,7 @@ export interface WeekRingsModel {
   endurance: ZoneRingData;
   quality: ZoneRingData;
   strength: StrengthRingData;
-  /** En temps, Endurance + Qualité + Renfo ; en km et en D+, la course seule. */
+  /** En temps, toutes les séances de la semaine ; en km et en D+, la course seule. */
   total: { done: Measure; target: Measure };
   /** La charge des séances du plan, en TSS. Sur une moyenne, `planned` est la moyenne. */
   load: { done: number; planned: number };
@@ -192,6 +194,8 @@ interface Tally {
   quality: Measure;
   strengthSessions: number;
   strengthMinutes: number;
+  /** Minutes des séances ni course ni renfo : vélo, natation, activité posée. */
+  otherMinutes: number;
   load: number;
 }
 
@@ -200,6 +204,7 @@ const emptyTally = (): Tally => ({
   quality: zeroMeasure(),
   strengthSessions: 0,
   strengthMinutes: 0,
+  otherMinutes: 0,
   load: 0,
 });
 
@@ -316,7 +321,11 @@ function tallySessions(
       continue;
     }
 
-    if (isActivitySession(session.workoutId) || sessionDiscipline(session) !== "running") continue;
+    if (isActivitySession(session.workoutId) || sessionDiscipline(session) !== "running") {
+      planned.otherMinutes += plannedMin;
+      if (finished) done.otherMinutes += doneMin;
+      continue;
+    }
 
     const share = qualityShareOf(session, workout, plannedMin);
     const plannedKm = plannedSessionKm({ ...session, estimatedDurationMin: plannedMin });
@@ -410,6 +419,7 @@ function averageOf(tallies: readonly Tally[]): Tally {
     addMeasure(out.quality, t.quality, 1 / n);
     out.strengthSessions += t.strengthSessions / n;
     out.strengthMinutes += t.strengthMinutes / n;
+    out.otherMinutes += t.otherMinutes / n;
     out.load += t.load / n;
   }
   out.strengthSessions = Math.round(out.strengthSessions);
@@ -422,7 +432,7 @@ function hasVolume(t: Tally): boolean {
 
 function totalOf(t: Tally): Measure {
   return {
-    time: t.endurance.time + t.quality.time + t.strengthMinutes,
+    time: t.endurance.time + t.quality.time + t.strengthMinutes + t.otherMinutes,
     km: t.endurance.km + t.quality.km,
     dplus: t.endurance.dplus + t.quality.dplus,
   };

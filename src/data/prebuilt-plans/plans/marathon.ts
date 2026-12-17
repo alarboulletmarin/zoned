@@ -63,6 +63,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 4.5
         },
         {
+          "dayOfWeek": 0,
+          "workoutId": "STR-010",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 12
+        },
+        {
           "dayOfWeek": 1,
           "workoutId": "END-023",
           "sessionType": "endurance",
@@ -145,15 +154,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-010",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 12
         }
       ],
       "weekLabel": "S1",
@@ -188,6 +188,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 3.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
         },
         {
           "dayOfWeek": 1,
@@ -272,15 +281,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 15
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "S2",
@@ -315,6 +315,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-009",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 25
         },
         {
           "dayOfWeek": 1,
@@ -399,15 +408,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-009",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 25
         }
       ],
       "weekLabel": "S3",
@@ -463,6 +463,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 4.5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
         },
         {
           "dayOfWeek": 3,
@@ -526,15 +535,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -569,6 +569,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 6.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
         },
         {
           "dayOfWeek": 1,
@@ -653,15 +662,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 18
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "S5",
@@ -696,6 +696,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 7
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-001",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 1,
@@ -780,15 +789,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 16
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-001",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 18
         }
       ],
       "weekLabel": "S6",
@@ -823,6 +823,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 8
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-008",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
         },
         {
           "dayOfWeek": 1,
@@ -907,15 +916,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 20.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-008",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S7",
@@ -971,6 +971,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
         },
         {
           "dayOfWeek": 3,
@@ -1034,15 +1043,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 17
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -1143,6 +1143,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 10.5
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-003",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 50,
+          "loadScore": 45
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "LR-017",
           "sessionType": "long_run",
@@ -1162,15 +1171,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 19
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-003",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 50,
-          "loadScore": 45
         }
       ],
       "weekLabel": "S9",
@@ -1205,6 +1205,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 10.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-002",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 45,
+          "loadScore": 31
         },
         {
           "dayOfWeek": 1,
@@ -1296,15 +1305,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 24
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-002",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 31
         }
       ],
       "weekLabel": "S10",
@@ -1411,6 +1411,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 14
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-005",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 45,
+          "loadScore": 41
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "LR-017",
           "sessionType": "long_run",
@@ -1430,15 +1439,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 26
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-005",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 41
         }
       ],
       "weekLabel": "S11",
@@ -1494,6 +1494,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 9
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
         },
         {
           "dayOfWeek": 3,
@@ -1557,15 +1566,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 16.5
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -1600,6 +1600,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-013",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 24
         },
         {
           "dayOfWeek": 1,
@@ -1692,15 +1701,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 27.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-013",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
         }
       ],
       "weekLabel": "S13",
@@ -1801,6 +1801,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 13
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-012",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 38,
+          "loadScore": 32
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "LR-017",
           "sessionType": "long_run",
@@ -1820,15 +1829,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 29.5
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-012",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 38,
-          "loadScore": 32
         }
       ],
       "weekLabel": "S14",
@@ -1863,6 +1863,15 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 20.5
+        },
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
         },
         {
           "dayOfWeek": 1,
@@ -1954,15 +1963,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 25
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S15",
@@ -2069,6 +2069,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 7
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "SL-012",
           "sessionType": "long_run",
@@ -2088,15 +2097,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 20
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "S16",
@@ -2203,6 +2203,15 @@ export const planMarathon: PrebuiltPlan = {
           "targetDistanceKm": 6
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "SL-012",
           "sessionType": "long_run",
@@ -2222,15 +2231,6 @@ export const planMarathon: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 13.5
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "S17",
@@ -2279,6 +2279,15 @@ export const planMarathon: PrebuiltPlan = {
           "loadScore": 35
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 4,
           "workoutId": "REC-011",
           "sessionType": "recovery",
@@ -2297,15 +2306,6 @@ export const planMarathon: PrebuiltPlan = {
           "estimatedDurationMin": 0,
           "notes": "Jour de course - marathon",
           "notesEn": "Race day - marathon"
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
         }
       ],
       "weekLabel": "Semaine de course",

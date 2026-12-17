@@ -317,6 +317,8 @@ export async function addStrengthSuggestions(
       };
 
       week.sessions.push(strengthSession);
+      // Les séances restent dans l'ordre des jours : le renfo ne finit pas la semaine.
+      week.sessions.sort((x, y) => x.dayOfWeek - y.dayOfWeek);
 
       // Update usage tracker
       usageTracker.set(

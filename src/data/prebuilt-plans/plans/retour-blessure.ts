@@ -37,6 +37,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "volumePercent": 71,
       "sessions": [
         {
+          "dayOfWeek": 0,
+          "workoutId": "STR-008",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
+        {
           "dayOfWeek": 1,
           "workoutId": "REC-002",
           "sessionType": "recovery",
@@ -56,6 +65,15 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 3
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-002",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 45,
+          "loadScore": 31
         },
         {
           "dayOfWeek": 3,
@@ -98,24 +116,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-008",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-002",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 31
         }
       ],
       "weekLabel": "S1",
@@ -130,6 +130,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": false,
       "volumePercent": 76,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-001",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-002",
@@ -150,6 +159,15 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 3
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-009",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 25
         },
         {
           "dayOfWeek": 3,
@@ -192,24 +210,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-001",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 18
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-009",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 35,
-          "loadScore": 25
         }
       ],
       "weekLabel": "S2",
@@ -224,6 +224,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": false,
       "volumePercent": 82,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-002",
@@ -244,6 +253,15 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 3
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "STR-016",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 33,
+          "loadScore": 10
         },
         {
           "dayOfWeek": 3,
@@ -286,24 +304,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 6
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
         }
       ],
       "weekLabel": "S3",
@@ -318,6 +318,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": true,
       "volumePercent": 65,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-005",
@@ -380,15 +389,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 4.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -403,6 +403,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": false,
       "volumePercent": 88,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-010",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 12
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-005",
@@ -446,6 +455,15 @@ export const planRetourBlessure: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "SL-008",
           "sessionType": "long_run",
@@ -465,24 +483,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 6.5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-010",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 12
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-014",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 7
         }
       ],
       "weekLabel": "S5",
@@ -497,6 +497,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": false,
       "volumePercent": 88,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-003",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 50,
+          "loadScore": 45
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-004",
@@ -540,6 +549,15 @@ export const planRetourBlessure: PrebuiltPlan = {
           "targetDistanceKm": 5
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-013",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 24
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "LR-013",
           "sessionType": "long_run",
@@ -559,24 +577,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 7
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-003",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 50,
-          "loadScore": 45
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-013",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
         }
       ],
       "weekLabel": "S6",
@@ -591,6 +591,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": true,
       "volumePercent": 71,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-015",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 25,
+          "loadScore": 8
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-001",
@@ -653,15 +662,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 5
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
         }
       ],
       "weekLabel": "Semaine de récupération",
@@ -676,6 +676,15 @@ export const planRetourBlessure: PrebuiltPlan = {
       "isRecoveryWeek": false,
       "volumePercent": 100,
       "sessions": [
+        {
+          "dayOfWeek": 0,
+          "workoutId": "STR-017",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 14
+        },
         {
           "dayOfWeek": 1,
           "workoutId": "REC-004",
@@ -719,6 +728,15 @@ export const planRetourBlessure: PrebuiltPlan = {
           "targetDistanceKm": 6.5
         },
         {
+          "dayOfWeek": 4,
+          "workoutId": "STR-012",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 38,
+          "loadScore": 32
+        },
+        {
           "dayOfWeek": 6,
           "workoutId": "SL-003",
           "sessionType": "long_run",
@@ -738,24 +756,6 @@ export const planRetourBlessure: PrebuiltPlan = {
             }
           ],
           "targetDistanceKm": 7
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-017",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "STR-012",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 38,
-          "loadScore": 32
         }
       ],
       "weekLabel": "Semaine de course",

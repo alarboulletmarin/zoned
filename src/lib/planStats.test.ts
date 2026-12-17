@@ -321,5 +321,9 @@ describe("addSessionZoneMinutes", () => {
     for (const row of analysis.zoneDistribution) {
       expect(row.minutes).toBe(Math.round((expected[row.zone] || 0) * 10) / 10);
     }
+    // Le dur par semaine compte les mêmes minutes : Z3 et plus sur le total.
+    const hard = Object.entries(expected).filter(([z]) => Number(z.slice(1)) >= 3).reduce((n, [, m]) => n + m, 0);
+    const total = Object.values(expected).reduce((n, m) => n + m, 0);
+    expect(analysis.hardPercentPerWeek).toEqual([{ weekNumber: 1, hardPct: Math.round((hard / total) * 100) }]);
   });
 });
