@@ -755,6 +755,9 @@ a.zn-calc-tile:hover {
   color: var(--text-muted);
 }
 
+/* Inside a sentence a link needs more than a darker grey: underlined. */
 .zn-calc-hub__other a {
   color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

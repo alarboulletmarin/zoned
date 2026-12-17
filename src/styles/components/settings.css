@@ -250,6 +250,9 @@
 
 .zn-set__translate {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
   font: var(--type-body-sm);
   color: var(--ink-1);
   text-decoration: underline;
@@ -283,6 +286,7 @@
 .zn-set__news {
   display: inline-flex;
   align-items: center;
+  min-block-size: 24px;
   gap: var(--sp-2);
   color: var(--text-body);
   text-decoration: none;

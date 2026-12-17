@@ -23,7 +23,7 @@
      (the Point, rules, marks). 4.9:1 on white, 4.5:1 on the page paper. */
   --accent-solid: #CC3D25;
   --accent-solid-press: #A32B12;
-  --accent-text: #CC3D25;
+  --accent-text: #BE3922;
 
   /* the single added hue: success. Never used for anything else.
      Chosen darker than the accent so the two stay separable in greyscale. */

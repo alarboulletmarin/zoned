@@ -27,7 +27,7 @@ function Placeholder({ name, showLabel = false }: { name: string; showLabel?: bo
 
   return (
     <div className="zn-eximg__ph">
-      <div className="zn-eximg__slot" aria-label={name}>
+      <div className="zn-eximg__slot" role="img" aria-label={name}>
         <Dumbbell size={22} />
       </div>
       {showLabel && (

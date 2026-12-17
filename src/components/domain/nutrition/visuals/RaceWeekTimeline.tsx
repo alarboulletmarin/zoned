@@ -32,6 +32,8 @@ export function RaceWeekTimeline({ days }: Props) {
     <div
       role="region"
       aria-label={t("hub.raceWeek.timelineLabel")}
+      // It scrolls on a phone: reachable by keyboard too.
+      tabIndex={0}
       className="zn-nut-week zn-scroll-x"
     >
       <ol className="zn-nut-week__track">

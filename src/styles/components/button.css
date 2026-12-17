@@ -97,12 +97,13 @@
 }
 
 /* A link is type, not a control: no box, no outline, no minimum height. */
+/* No padding, but a 24px target (WCAG 2.5.8): it stood at 18px. */
 .zn-btn[data-variant="link"] {
   background: transparent;
   color: var(--text-link);
   border-color: transparent;
   padding: 0;
-  min-block-size: 0;
+  min-block-size: 24px;
   border-radius: 0;
   text-underline-offset: 3px;
 }
