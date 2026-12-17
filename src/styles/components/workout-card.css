@@ -104,9 +104,9 @@
 /* ── facts ────────────────────────────────────────────────────────────── */
 
 /* The facts wrap rather than cut: a narrow card printed 1 ... and
-   Interme... for a duration and a level. The id keeps the right edge of
-   whichever line it lands on. */
+   Interme... for a duration and a level. */
 .zn-wcard__meta {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -138,6 +138,17 @@
   flex: none;
   font-weight: var(--fw-bold);
   color: var(--text-link);
+}
+
+/* Under the width the longest facts need with the id (257px in French,
+   about 272px in German, measured), the id always takes the next line. Every
+   card of a grid row has the same width, so their facts lines stay level
+   instead of depending on how long each card's level reads. */
+@container (inline-size < 290px) {
+  .zn-wcard__code {
+    flex-basis: 100%;
+    text-align: end;
+  }
 }
 
 /* ── extras ───────────────────────────────────────────────────────────── */
