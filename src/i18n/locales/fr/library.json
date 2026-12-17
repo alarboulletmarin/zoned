@@ -438,7 +438,7 @@
       "importNotWeek": "Ce fichier contient un plan complet, pas une semaine",
       "rerollEmpty": "Aucune autre séance disponible avec ces réglages"
     },
-    "boardHint": "Cliquez une séance pour la modifier · glissez-la pour la déplacer ou la retirer",
+    "boardHint": "Clique une séance pour la modifier · glisse-la pour la déplacer ou la retirer",
     "boardHintTouch": "Appuie sur une séance pour la régler · glisse-la pour la déplacer",
     "card": {
       "zone": "Zone {{zone}}"

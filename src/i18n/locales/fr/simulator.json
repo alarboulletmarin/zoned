@@ -1,7 +1,7 @@
 {
   "title": "Simulateur jour de course",
   "kicker": "Jour de course",
-  "description": "Génère ton plan complet pour le jour de la course : allures par kilomètre, nutrition, échauffement, timeline et checklist.",
+  "description": "Génère ton plan complet pour le jour de la course : allures par kilomètre, nutrition, échauffement, planning et liste de vérification.",
   "inputs": {
     "title": "Paramètres de course",
     "distance": "Distance",
@@ -23,7 +23,7 @@
     "even": "Régulier",
     "negative": "Négatif",
     "positive": "Positif",
-    "evenDesc": "Tous les splits à la même allure.",
+    "evenDesc": "Toutes les tranches à la même allure.",
     "negativeDesc": "Départ plus lent, arrivée plus rapide.",
     "positiveDesc": "Départ plus rapide, arrivée plus lente.",
     "unset": "à poser"
@@ -60,7 +60,7 @@
     "recovery": "Après la course",
     "timeline": "Planning de la journée",
     "checklist": "Checklist",
-    "splits": "Tableau des splits"
+    "splits": "Tableau des allures par tranche"
   },
   "labels": {
     "wakeUp": "Réveil",
@@ -72,7 +72,7 @@
     "perKm": "/km",
     "km": "km",
     "total": "Total",
-    "split": "Split",
+    "split": "Allure par tranche",
     "pace": "Allure",
     "cumulative": "Cumul.",
     "dist": "Dist."
@@ -93,9 +93,9 @@
   },
   "splits": {
     "evenSummary": "Allure constante : {{pace}}, du départ à l'arrivée.",
-    "negativeSummary": "Tu accélères : {{first}} sur le premier split, {{last}} sur le dernier.",
-    "positiveSummary": "Tu ralentis : {{first}} sur le premier split, {{last}} sur le dernier.",
-    "showTable": "Voir le détail split par split",
+    "negativeSummary": "Tu accélères : {{first}} sur la première tranche, {{last}} sur la dernière.",
+    "positiveSummary": "Tu ralentis : {{first}} sur la première tranche, {{last}} sur la dernière.",
+    "showTable": "Voir le détail tranche par tranche",
     "hideTable": "Masquer le détail",
     "curve": "Courbe d'allure",
     "curveAria": "Courbe d'allure, de {{fastest}} à {{slowest}}",
@@ -155,7 +155,7 @@
   "empty": "Renseigne tes paramètres de course pour générer ton plan.",
   "emptyState": {
     "timeline": "Le planning de la journée, du réveil à l'arrivée",
-    "splits": "Tes allures, split par split",
+    "splits": "Tes allures, tranche par tranche",
     "nutrition": "Ce que tu bois et manges, et à quel moment",
     "mental": "Des repères mentaux découpés par segment"
   },
@@ -224,7 +224,7 @@
     },
     "table": {
       "km": "Km",
-      "split": "Split",
+      "split": "Allure par tranche",
       "passage": "Passage",
       "clock": "Heure"
     },

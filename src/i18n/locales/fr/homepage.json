@@ -4,7 +4,7 @@
     "findWorkout": "Trouve ta séance",
     "findWorkoutDesc": "5 questions pour trouver la séance parfaite",
     "raceSimulator": "Simulateur",
-    "raceSimulatorSplits": "Splits, nutrition, jour-J",
+    "raceSimulatorSplits": "Allures par tranche, nutrition, jour-J",
     "planYourRace": "Planifier ta course",
     "random": "Aléatoire",
     "surpriseMe": "Surprends-moi !",
@@ -167,7 +167,7 @@
       "body": "Tous les calculs tournent dans ton navigateur. Les formules sont documentées.",
       "tools": {
         "zones": "Calcule tes zones FC et allures depuis ta VMA ou ta FCmax.",
-        "treadmill": "Convertissez vitesse et inclinaison en allure équivalente.",
+        "treadmill": "Convertis vitesse et inclinaison en allure équivalente.",
         "splits": "Planifie tes passages pour atteindre ton objectif chrono.",
         "vma": "Ta VMA et tes temps sur toutes les distances, depuis un seul résultat.",
         "raceSimulator": {
