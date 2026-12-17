@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-17
+
 ### Added
 
 - New art direction, the Point: the vermillion dot of the wordmark becomes the app's character in every drawing, including the zones and the share cards. On opening, the Point runs alone, then jumps into the header and lands as the wordmark's dot while the app appears underneath: 1.74s instead of 2.67s, and the app answers clicks from the jump on. (#327)
