@@ -510,6 +510,53 @@
   }
 }
 
+/* ── Le plan en une phrase, et la porte de ses chiffres ───────────────── */
+
+/* Un bouton entier, bordé comme une carte : sur un téléphone, c'est la seule
+   entrée visible de la feuille Le plan. */
+.zn-plansummary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  inline-size: 100%;
+  min-block-size: var(--hit-min);
+  padding: var(--sp-4) var(--sp-7);
+  border: var(--border-rule);
+  border-radius: var(--r-xl);
+  background: var(--surface-card);
+  color: var(--text-body);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.zn-plansummary:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zn-plansummary:hover {
+    background: var(--surface-band);
+  }
+}
+
+.zn-plansummary__text {
+  flex: 1;
+  min-inline-size: 0;
+  font: var(--type-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.zn-plansummary__go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  font: var(--type-label);
+}
+
 /* ── Le nom du plan, J-N et Cette semaine ────────────────────────────── */
 
 /* La cible de 44 px mord sur les écarts voisins : la ligne reste serrée. */
@@ -996,6 +1043,33 @@ span.zn-plansess__state {
   gap: var(--sp-8);
 }
 
+/* La feuille ne défile pas, son contenu si : le titre, la croix et le choix
+   du segment restent à l'écran. Rien d'autre ne rétrécit : le sélecteur et
+   la liste des semaines, qui rognent leur contenu, se laissaient écraser
+   (6 px pour le sélecteur, une liste qui défilait dans sa propre boîte). */
+.zn-sheet.zn-plansheet {
+  overflow: hidden;
+}
+
+.zn-plansheet > *,
+.zn-plansheet__body > * {
+  flex-shrink: 0;
+}
+
+.zn-plansheet > .zn-plansheet__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Le défilement va jusqu'au bord de la feuille : sa barre ne mord pas sur
+     le contenu, et l'anneau de focus d'une semaine n'est pas rogné. */
+  margin-inline: calc(var(--pad-card) * -1);
+  padding-inline: var(--pad-card);
+}
+
 .zn-plansheet__head {
   display: flex;
   flex-direction: column;
@@ -1035,6 +1109,8 @@ span.zn-plansess__state {
   gap: var(--sp-5);
   min-block-size: 56px;
   padding: var(--sp-3) var(--sp-7);
+  /* Amenée à l'écran, la semaine choisie garde un peu d'air. */
+  scroll-margin-block: var(--sp-4);
   border: 0;
   background: transparent;
   color: var(--text-body);

@@ -304,12 +304,6 @@
   "stats": {
     "title": "Statistik",
     "sessions": "Einheiten",
-    "total": "Gesamt",
-    "estKm": "Geschätzte km",
-    "keySessions": "Schlüsseleinheiten",
-    "avgWeek": "Pro Woche",
-    "peakWeek": "Spitzenwoche",
-    "longestSession": "Längste",
     "recoveryWeeks": "Erholungswochen",
     "weeklyVolume": "Wöchentliche Trainingszeit (min)",
     "weeklyVolumeDesc": "Geschätzte Gesamtdauer pro Woche (Aufwärmen + Hauptteil + Auslaufen)",
@@ -341,7 +335,20 @@
     "wk": "Woche",
     "sessionsLower": "Einheiten",
     "analysisFailed": "Detailanalyse nicht verfügbar",
-    "analysisFailedBody": "Die Zonenverteilung konnte nicht berechnet werden. Der Plan und seine Einheiten sind unverändert. Lade die Seite neu, um die Analyse erneut zu starten."
+    "analysisFailedBody": "Die Zonenverteilung konnte nicht berechnet werden. Der Plan und seine Einheiten sind unverändert. Lade die Seite neu, um die Analyse erneut zu starten.",
+    "figures": {
+      "sessions_one": "Einheit",
+      "sessions_other": "Einheiten",
+      "total": "insgesamt",
+      "km": "geschätzt",
+      "keySessions_one": "Schlüsseleinheit",
+      "keySessions_other": "Schlüsseleinheiten",
+      "avgWeek": "im Schnitt pro Woche",
+      "peak": "in der Spitze, Woche {{n}}",
+      "longest": "längste Einheit",
+      "recovery_one": "Entlastungswoche",
+      "recovery_other": "Entlastungswochen"
+    }
   },
   "calendar": {
     "now": "JETZT",
@@ -1054,7 +1061,14 @@
       "label": "Woche abschließen",
       "count": "{{done}}/{{total}} abgeschlossen"
     },
-    "ticks": "Minutenmarkierungen"
+    "ticks": "Minutenmarkierungen",
+    "summary": {
+      "race_one": "{{count}} Woche, {{km}} km, Wettkampf am {{date}}",
+      "race_other": "{{count}} Wochen, {{km}} km, Wettkampf am {{date}}",
+      "end_one": "{{count}} Woche, {{km}} km, bis {{date}}",
+      "end_other": "{{count}} Wochen, {{km}} km, bis {{date}}",
+      "label": "Die Zahlen des Plans ansehen"
+    }
   },
   "parcours": {
     "goal": {

@@ -114,6 +114,11 @@ textarea.zn-pfield {
   flex: 1;
   min-inline-size: 0;
   block-size: 100%;
+  box-sizing: border-box;
+  /* De l'air au-dessus de la plus haute barre : le repère de la semaine en
+     cours se pose dans cette marge, et la barre du pic ne touche plus le
+     plafond du graphe. */
+  padding-block-start: var(--sp-3);
   /* Réserve d'espace, à garder même vidée de sa couleur : la supprimer
      remonterait toutes les barres du graphe de 2px. */
   border-block-end: var(--bw-heavy) solid transparent;
@@ -157,6 +162,7 @@ textarea.zn-pfield {
 }
 
 .zn-pchart__bar {
+  box-sizing: border-box;
   inline-size: 100%;
   block-size: var(--zn-bar-h, 0%);
   min-block-size: var(--sp-1);
@@ -179,10 +185,15 @@ textarea.zn-pfield {
   gap: var(--sp-1);
 }
 
+/* A label wider than its column (13,5 under a 19 px column at 320 px) spills
+   evenly on both sides, into the room of the ticks hidden next to it, rather
+   than off the end of the chart. */
 .zn-pchart__tick {
   flex: 1;
   min-inline-size: 0;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
 
   font-family: var(--font-mono);
   font-size: var(--fs-mono-xs);
@@ -191,10 +202,21 @@ textarea.zn-pfield {
   color: var(--text-faint);
 }
 
-/* Past ten weeks the ticks collide on a phone, so every other one steps out. */
-@media (max-width: 640px) {
-  .zn-pchart__tick[data-dense="true"] {
+/* In a narrow chart (a phone, or the side sheet on a desktop) only one tick in
+   two or three is printed, chosen by PhaseChart from the number of weeks. The
+   query is on the section, not the viewport: the side sheet is narrow on a
+   wide screen. The end labels lean inwards so they never pass the chart. */
+@container (max-width: 40rem) {
+  .zn-pchart__tick[data-thin="true"] {
     visibility: hidden;
+  }
+
+  .zn-pchart__tick:first-child {
+    justify-content: flex-start;
+  }
+
+  .zn-pchart__tick:last-child {
+    justify-content: flex-end;
   }
 }
 
@@ -225,21 +247,24 @@ textarea.zn-pfield {
 
 /* ── shared: horizontal bar rows ──────────────────────────────────────── */
 
+/* One grid for the whole group, each row a subgrid of it: the name and the
+   value columns take the width of their longest entry, so every track ends on
+   the same edge without a fixed value width that overflowed at 320 px. */
 .zn-pbars {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+  display: grid;
+  grid-template-columns: auto minmax(var(--sp-11), 1fr) auto;
+  gap: var(--sp-3) var(--sp-5);
 }
 
 .zn-pbars__row {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--sp-5);
 }
 
 .zn-pbars__code {
-  flex: none;
-  inline-size: 3ch;
+  min-inline-size: 3ch;
 
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
@@ -249,14 +274,12 @@ textarea.zn-pfield {
 }
 
 .zn-pbars__name {
-  flex: none;
-  inline-size: 15ch;
+  max-inline-size: 15ch;
   font: var(--type-caption);
   color: var(--text-muted);
 }
 
 .zn-pbars__track {
-  flex: 1;
   min-inline-size: 0;
   block-size: var(--sp-7);
 
@@ -281,10 +304,8 @@ textarea.zn-pfield {
 .zn-pbars__fill[data-zone="6"] { --zn-fill: var(--zone-6); }
 
 .zn-pbars__value {
-  flex: none;
-  /* One width per group, set by the group: every track ends on the same edge. */
-  inline-size: var(--zn-value-w, 12ch);
   text-align: end;
+  white-space: nowrap;
 
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
@@ -363,10 +384,17 @@ textarea.zn-pfield {
 }
 
 .zn-pstats__body {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--sp-17);
   padding-block: var(--pad-card);
+}
+
+/* In the plan sheet the section has no card of its own: the sheet pays the
+   padding. */
+.zn-pstats__body[data-bare] {
+  padding-block: 0;
 }
 
 /* One measured thing: its mono title, its optional note, its chart. */
@@ -398,33 +426,48 @@ textarea.zn-pfield {
   color: var(--text-faint);
 }
 
-/* Eight figures. Two columns hold on a phone: one would make the section a
-   scroll of its own before the first chart. */
-.zn-grid.zn-pstats__grid {
-  --cols: 4;
-  --cols-md: 2;
-  --gap: var(--sp-6);
+/* Eight figures, a list in two columns: the value above, its label in words
+   under it, a rule over each pair. Four columns once the section is wide. */
+.zn-pfigs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--sp-8);
+  margin: 0;
 }
 
-@media (max-width: 640px) {
-  .zn-grid.zn-pstats__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@container (min-width: 40rem) {
+  .zn-pfigs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 
-  .zn-pstats__grid .zn-stat__label {
-    hyphens: auto;
-    overflow-wrap: anywhere;
-  }
+.zn-pfigs__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  padding-block: var(--sp-5) var(--sp-7);
+  border-block-start: var(--border-divider);
+}
 
-  /* Two tiles side by side on a phone: the card's padding left a label
-     seven monospace letters, SEMAINES then broke in the middle. */
-  .zn-pstats__grid .zn-stat[data-tone="card"] {
-    padding: var(--sp-8);
-  }
+.zn-pfigs__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-  .zn-pstats__grid .zn-stat__label {
-    letter-spacing: 0.04em;
-  }
+/* German compounds (Schlüsseleinheiten) are wider than a column at 320 px:
+   they break with a hyphen where the language allows it. */
+.zn-pfigs__label {
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .zn-pstats__week {

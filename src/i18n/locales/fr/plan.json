@@ -304,12 +304,6 @@
   "stats": {
     "title": "Statistiques",
     "sessions": "Séances",
-    "total": "Total",
-    "estKm": "Km estimés",
-    "keySessions": "Séances clés",
-    "avgWeek": "Par semaine",
-    "peakWeek": "Semaine pic",
-    "longestSession": "Séance la plus longue",
     "recoveryWeeks": "Semaines allégées",
     "weeklyVolume": "Temps d'entraînement hebdomadaire (min)",
     "weeklyVolumeDesc": "Durée totale estimée par semaine (échauffement + séance + retour au calme)",
@@ -341,7 +335,20 @@
     "wk": "semaines",
     "sessionsLower": "séances",
     "analysisFailed": "Analyse détaillée indisponible",
-    "analysisFailedBody": "Le calcul par zone n'a pas abouti. Le plan et ses séances restent intacts. Recharge la page pour relancer l'analyse."
+    "analysisFailedBody": "Le calcul par zone n'a pas abouti. Le plan et ses séances restent intacts. Recharge la page pour relancer l'analyse.",
+    "figures": {
+      "sessions_one": "séance",
+      "sessions_other": "séances",
+      "total": "au total",
+      "km": "estimés",
+      "keySessions_one": "séance clé",
+      "keySessions_other": "séances clés",
+      "avgWeek": "en moyenne par semaine",
+      "peak": "au pic, semaine {{n}}",
+      "longest": "séance la plus longue",
+      "recovery_one": "semaine allégée",
+      "recovery_other": "semaines allégées"
+    }
   },
   "calendar": {
     "now": "ACTUEL",
@@ -1054,7 +1061,14 @@
       "label": "Valider la semaine",
       "count": "{{done}}/{{total}} closes"
     },
-    "ticks": "Repères en minutes"
+    "ticks": "Repères en minutes",
+    "summary": {
+      "race_one": "{{count}} semaine, {{km}} km, course le {{date}}",
+      "race_other": "{{count}} semaines, {{km}} km, course le {{date}}",
+      "end_one": "{{count}} semaine, {{km}} km, jusqu'au {{date}}",
+      "end_other": "{{count}} semaines, {{km}} km, jusqu'au {{date}}",
+      "label": "Voir les chiffres du plan"
+    }
   },
   "parcours": {
     "goal": {

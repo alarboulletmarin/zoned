@@ -57,7 +57,11 @@ function PhaseChart({
   currentKey?: number;
   height?: "sm" | "md" | "xl";
 }) {
-  const dense = bars.length > 10;
+  // In a narrow chart only one tick in `step` is printed (CSS, container
+  // query), so each label gets the width of `step` columns. ponytail: the step
+  // follows the bar count, not a measure of the labels; past 30 weeks of
+  // four-character ticks under 320 px, labels would touch again.
+  const step = bars.length > 20 ? 3 : bars.length > 10 ? 2 : 1;
   const hasTicks = bars.some((bar) => bar.tick != null);
 
   return (
@@ -85,7 +89,7 @@ function PhaseChart({
             <span
               key={bar.key}
               className="zn-pchart__tick"
-              data-dense={(dense && i % 2 !== 0) || undefined}
+              data-thin={i % step !== 0 || undefined}
             >
               {bar.tick}
             </span>
@@ -206,6 +210,17 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
 
   const completion = useMemo(() => getPlanCompletionStats(plan), [plan]);
 
+  const figures = [
+    { key: "sessions", value: String(stats.totalSessions), label: t("stats.figures.sessions", { count: stats.totalSessions }) },
+    { key: "total", value: formatDurationMinutes(Math.round(stats.totalDurationMin / 60) * 60), label: t("stats.figures.total") },
+    { key: "km", value: `${Math.round(stats.totalEstimatedKm)} km`, label: t("stats.figures.km") },
+    { key: "key", value: String(stats.keySessionCount), label: t("stats.figures.keySessions", { count: stats.keySessionCount }) },
+    { key: "avg", value: formatMinutes(stats.avgDurationPerWeekMin), label: t("stats.figures.avgWeek") },
+    { key: "peak", value: formatMinutes(stats.peakVolumeMin), label: t("stats.figures.peak", { n: stats.peakVolumeWeek }) },
+    { key: "longest", value: formatMinutes(stats.longestSessionMin), label: t("stats.figures.longest") },
+    { key: "recovery", value: String(stats.recoveryWeekCount), label: t("stats.figures.recovery", { count: stats.recoveryWeekCount }) },
+  ];
+
   /* ── Ce qui a été fait EN PLUS de ce plan ────────────────────────────
      Les activités complémentaires ne vivent pas dans le plan (elles lui
      survivent, et elles existent sans lui, cf. `types/activity.ts`) : le plan
@@ -232,91 +247,25 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
     [planActivities],
   );
 
-  return (
-    <Card size="flush">
-      {/* Accordion header, absent sous un onglet déjà nommé Statistiques :
-          une section ne porte qu'un titre. */}
-      {collapsible && (
-      <button
-        type="button"
-        onClick={() => setIsOpen((v) => !v)}
-        aria-expanded={isOpen}
-        className="zn-pstats__toggle"
-      >
-        <h2 className="zn-pstats__heading">{t("stats.title")}</h2>
+  const content = (
+    <>
 
-        {/* Summary facts while the section is shut */}
-        {!isOpen && (
-          <span className="zn-pstats__summary zn-mono">
-            <span>{stats.totalSessions} {t("stats.sessions").toLowerCase()}</span>
-            <span>{Math.round(stats.totalDurationMin / 60)}h</span>
-            <span>~{Math.round(stats.totalEstimatedKm)} km</span>
-          </span>
-        )}
-
-        <ChevronDown size={18} className="zn-pstats__chev" />
-      </button>
-      )}
-
-      {/* Accordion content */}
-      {(isOpen || !collapsible) && (
-      <CardContent className="zn-pstats__body">
-
-        {/* ── Section 1: Stats Grid ─────────────────────────────────── */}
-        <div className="zn-grid zn-pstats__grid">
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={String(stats.totalSessions)}
-            label={t("stats.sessions")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={formatDurationMinutes(Math.round(stats.totalDurationMin / 60) * 60)}
-            label={t("stats.total")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={`${Math.round(stats.totalEstimatedKm)} km`}
-            label={t("stats.estKm")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={String(stats.keySessionCount)}
-            label={t("stats.keySessions")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={formatMinutes(stats.avgDurationPerWeekMin)}
-            label={t("stats.avgWeek")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={`S${stats.peakVolumeWeek}`}
-            label={t("stats.peakWeek")}
-            footnote={formatMinutes(stats.peakVolumeMin)}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={formatMinutes(stats.longestSessionMin)}
-            label={t("stats.longestSession")}
-          />
-          <StatBlock
-            tone="card"
-            size="sm"
-            value={String(stats.recoveryWeekCount)}
-            label={t("stats.recoveryWeeks")}
-          />
-        </div>
+        {/* ── Section 1: the figures ────────────────────────────────
+            A list in two columns, not a card per figure: eight cards in a
+            card doubled the padding and pushed the labels out of their box on
+            a phone. The value comes first, then its label in words. */}
+        <dl className="zn-pfigs">
+          {figures.map(({ key, value, label }) => (
+            <div key={key} className="zn-pfigs__item">
+              <dt className="zn-pfigs__label">{label}</dt>
+              <dd className="zn-pfigs__value">{value}</dd>
+            </div>
+          ))}
+        </dl>
 
         {/* ── Race time prediction ─────────────────────────────────── */}
-        {plan.raceTimePrediction && (
+        {/* The plan sheet already says it under its title. */}
+        {plan.raceTimePrediction && collapsible && (
           <StatBlock
             tone="ink"
             value={plan.raceTimePrediction}
@@ -382,7 +331,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
           <div className="zn-pstats__block">
             <span className="zn-pstats__title">{t("stats.sessionTypes")}</span>
 
-            <div className="zn-pbars" style={{ "--zn-value-w": "4ch" } as CSSProperties}>
+            <div className="zn-pbars">
               {sortedTypes.map(([type, count]) => (
                 <div key={type} className="zn-pbars__row">
                   <span className="zn-pbars__name zn-truncate">
@@ -419,7 +368,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               {/* Zone distribution */}
               <div className="zn-pstats__block">
                 <span className="zn-pstats__title">{t("stats.zoneDistribution")}</span>
-                <div className="zn-pbars" style={{ "--zn-value-w": "17ch" } as CSSProperties}>
+                <div className="zn-pbars">
                   {analysis.zoneDistribution.map(({ zone, minutes, percent }) => (
                     <div key={zone} className="zn-pbars__row">
                       <span className="zn-pbars__code">{zone}</span>
@@ -441,7 +390,7 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
               {/* Target system */}
               <div className="zn-pstats__block">
                 <span className="zn-pstats__title">{t("stats.targetSystems")}</span>
-                <div className="zn-pbars" style={{ "--zn-value-w": "11ch" } as CSSProperties}>
+                <div className="zn-pbars">
                   {analysis.targetSystemBreakdown.map(({ system, count, percent }) => (
                     <div key={system} className="zn-pbars__row">
                       <span className="zn-pbars__name zn-truncate">
@@ -633,7 +582,36 @@ export const PlanStatsSection = memo(function PlanStatsSection({ plan, currentWe
             {plan.version && <span>v{plan.version}</span>}
           </div>
         )}
-      </CardContent>
+    </>
+  );
+
+  // Sous un onglet ou dans une feuille, pas de carte : la feuille en est déjà une.
+  if (!collapsible) return <div className="zn-pstats__body" data-bare="true">{content}</div>;
+
+  return (
+    <Card size="flush">
+      <button
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        aria-expanded={isOpen}
+        className="zn-pstats__toggle"
+      >
+        <h2 className="zn-pstats__heading">{t("stats.title")}</h2>
+
+        {/* Summary facts while the section is shut */}
+        {!isOpen && (
+          <span className="zn-pstats__summary zn-mono">
+            <span>{stats.totalSessions} {t("stats.sessions").toLowerCase()}</span>
+            <span>{Math.round(stats.totalDurationMin / 60)}h</span>
+            <span>~{Math.round(stats.totalEstimatedKm)} km</span>
+          </span>
+        )}
+
+        <ChevronDown size={18} className="zn-pstats__chev" />
+      </button>
+
+      {isOpen && (
+      <CardContent className="zn-pstats__body">{content}</CardContent>
       )}
     </Card>
   );
