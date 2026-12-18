@@ -1078,6 +1078,7 @@
     "dismiss": "Later",
     "updateTitle": "New version ready",
     "update": "Reload",
+    "updating": "Updating…",
     "offline": "You are offline. Your data remains accessible.",
     "backOnline": "Back online.",
     "updateReady": "Zoned {{version}} is ready"

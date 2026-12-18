@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-18
+
+### Fixed
+
+- The new-version banner appears as soon as the app opens, in a fraction of a second, instead of after the whole new version has downloaded (several seconds, tens on a phone). Reload pressed during the download shows Updating and reloads once it is done; a download that fails takes the banner back. (#334)
+- The plan figures fit a phone: the eight figures become a two-column list (value above, label in words, no abbreviations), charts keep room above their tallest bar and print one tick in two or three when narrow, and bar rows size their columns to their content. Nothing overflows at 320, 390 and 768px. (#307)
+- In the plan sheet, the Weeks and Figures switch no longer shrinks to a few pixels, stays at the top while the sheet scrolls, and switching lands at the start of the other view; the week list scrolls with the sheet instead of inside a clipped box. (#307)
+
+### Added
+
+- Under the plan title, a summary row (weeks, kilometres, race date) opens the plan sheet on Figures, the first visible way in on a phone. (#307)
+
 ## [1.6.0] - 2026-12-17
 
 ### Added

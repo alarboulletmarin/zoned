@@ -3,6 +3,40 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.6.1",
+    date: "2026-12-18",
+    changes: {
+      added: [
+        {
+          text: "Sous le titre du plan, une ligne de résumé (semaines, kilomètres, date de course) ouvre la feuille du plan sur Chiffres : sur téléphone, c'est le premier accès visible.",
+          textEn: "Under the plan title, a summary row (weeks, kilometres, race date) opens the plan sheet on Figures, the first visible way in on a phone.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+      fixed: [
+        {
+          text: "Le bandeau de nouvelle version apparaît dès l'ouverture de l'app, en une fraction de seconde, au lieu d'attendre le téléchargement complet de la nouvelle version (plusieurs secondes, des dizaines sur téléphone). Recharger pendant le téléchargement affiche Mise à jour et recharge une fois fini ; un téléchargement qui échoue retire le bandeau.",
+          textEn: "The new-version banner appears as soon as the app opens, in a fraction of a second, instead of after the whole new version has downloaded (several seconds, tens on a phone). Reload pressed during the download shows Updating and reloads once it is done; a download that fails takes the banner back.",
+          category: "PWA",
+          categoryEn: "PWA",
+        },
+        {
+          text: "Les chiffres du plan tiennent sur téléphone : les huit chiffres deviennent une liste sur deux colonnes (la valeur au-dessus, le libellé en toutes lettres, sans abréviation), les graphiques gardent de la place au-dessus de leur plus haute barre et n'affichent qu'un repère sur deux ou trois quand ils sont étroits, et les lignes de barres ajustent leurs colonnes au contenu. Rien ne déborde à 320, 390 et 768 px.",
+          textEn: "The plan figures fit a phone: the eight figures become a two-column list (value above, label in words, no abbreviations), charts keep room above their tallest bar and print one tick in two or three when narrow, and bar rows size their columns to their content. Nothing overflows at 320, 390 and 768px.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Dans la feuille du plan, le sélecteur Semaines et Chiffres ne se réduit plus à quelques pixels, reste en haut pendant le défilement, et changer de vue ramène au début de l'autre ; la liste des semaines défile avec la feuille au lieu de rester dans un cadre coupé.",
+          textEn: "In the plan sheet, the Weeks and Figures switch no longer shrinks to a few pixels, stays at the top while the sheet scrolls, and switching lands at the start of the other view; the week list scrolls with the sheet instead of inside a clipped box.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+    },
+  },
+  {
     version: "1.6.0",
     date: "2026-12-17",
     changes: {

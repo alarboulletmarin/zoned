@@ -165,3 +165,71 @@ export function applyWaitingUpdate(
   schedule(once, ACTIVATION_TIMEOUT_MS);
   skipWaiting();
 }
+
+/**
+ * Le worker qui se télécharge, vu de la page : son état et son évènement.
+ */
+export interface InstallingWorker {
+  readonly state: string;
+  addEventListener(type: "statechange", listener: () => void): void;
+}
+
+/** La part de `ServiceWorkerRegistration` qui sert à voir arriver une mise à jour. */
+export interface FoundRegistration {
+  readonly active: unknown;
+  readonly installing: InstallingWorker | null;
+  readonly waiting: unknown;
+  addEventListener(type: "updatefound", listener: () => void): void;
+}
+
+/**
+ * Signale une nouvelle version dès que le navigateur la trouve, sans attendre
+ * qu'elle soit téléchargée.
+ *
+ * `needRefresh` ne vient qu'une fois le nouveau worker installé, c'est-à-dire
+ * son precache entier téléchargé : 339 fichiers, que Workbox prend un par un
+ * (GoogleChrome/workbox#2528). Plusieurs secondes sur la fibre, des dizaines
+ * en 4G, et le bandeau arrivait d'autant plus tard (#334). Le navigateur, lui,
+ * a trouvé le worker dès le chargement de la page.
+ *
+ * `found` est appelé pour un worker qui s'installe alors qu'une version tourne
+ * déjà (`active`) : la toute première installation n'est pas une mise à jour.
+ * Le worker peut s'être déjà annoncé avant que la page ait sa registration,
+ * d'où la lecture de `installing` en plus de l'évènement. `failed` est appelé
+ * si ce worker échoue (connexion coupée en plein téléchargement) et qu'aucun
+ * autre n'est là pour prendre le relais.
+ */
+export function watchUpdateFound(
+  registration: FoundRegistration,
+  found: () => void,
+  failed: () => void,
+): void {
+  const onFound = (): void => {
+    const worker = registration.installing;
+    if (!worker || !registration.active) return;
+    found();
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "redundant" && !registration.installing && !registration.waiting) failed();
+    });
+  };
+  onFound();
+  registration.addEventListener("updatefound", onFound);
+}
+
+/**
+ * Appelle `ready` une fois le worker sorti de `installing`, tout de suite s'il
+ * l'est déjà ou s'il n'y en a pas : Recharger, pressé pendant le
+ * téléchargement, attend sa fin pour activer la nouvelle version.
+ */
+export function afterInstall(worker: InstallingWorker | null | undefined, ready: () => void): void {
+  if (!worker || worker.state !== "installing") {
+    ready();
+    return;
+  }
+  let done = false;
+  worker.addEventListener("statechange", () => {
+    if (done || worker.state === "installing") return;
+    done = true;
+    ready();
+  });
+}

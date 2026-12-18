@@ -1,4 +1,15 @@
 {
+  "1.6.1": {
+    "$src": "3dde7739",
+    "changes.added.0.category": "Trainingspläne",
+    "changes.added.0.text": "Unter dem Titel des Plans öffnet eine Zusammenfassungszeile (Wochen, Kilometer, Renndatum) die Planübersicht auf Zahlen, auf dem Smartphone der erste sichtbare Zugang.",
+    "changes.fixed.0.category": "PWA",
+    "changes.fixed.0.text": "Die Meldung zur neuen Version erscheint gleich beim Öffnen der App, in einem Bruchteil einer Sekunde, statt erst nach dem vollständigen Download der neuen Version (mehrere Sekunden, auf dem Smartphone Dutzende). Neu laden während des Downloads zeigt Wird aktualisiert und lädt neu, sobald er fertig ist; ein fehlgeschlagener Download nimmt die Meldung zurück.",
+    "changes.fixed.1.category": "Trainingspläne",
+    "changes.fixed.1.text": "Die Zahlen des Plans passen auf ein Smartphone: Die acht Zahlen werden zu einer zweispaltigen Liste (Wert oben, Bezeichnung ausgeschrieben, ohne Abkürzungen), Diagramme lassen Platz über ihrem höchsten Balken und zeigen bei geringer Breite nur jede zweite oder dritte Markierung, und Balkenzeilen passen ihre Spalten dem Inhalt an. Bei 320, 390 und 768 px läuft nichts mehr über.",
+    "changes.fixed.2.category": "Trainingspläne",
+    "changes.fixed.2.text": "In der Planübersicht schrumpft der Umschalter Wochen und Zahlen nicht mehr auf wenige Pixel, bleibt beim Scrollen oben, und ein Wechsel führt an den Anfang der anderen Ansicht; die Wochenliste scrollt mit der Übersicht statt in einem abgeschnittenen Rahmen."
+  },
   "1.6.0": {
     "$src": "cc77e47a",
     "changes.added.0.category": "Design",

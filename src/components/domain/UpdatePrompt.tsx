@@ -1,11 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
 import { X } from "@/components/icons";
-import { dismissUpdate, installUpdate, markUpdateReady, needsDocumentNavigation, usePendingUpdate } from "@/lib/pendingUpdate";
-import { applyWaitingUpdate, watchForegroundUpdates } from "@/lib/swUpdate";
+import {
+  dismissUpdate,
+  installUpdate,
+  markUpdateReady,
+  needsDocumentNavigation,
+  retractUpdate,
+  usePendingUpdate,
+} from "@/lib/pendingUpdate";
+import { afterInstall, applyWaitingUpdate, watchForegroundUpdates, watchUpdateFound } from "@/lib/swUpdate";
 
 /**
  * The service worker is registered in `prompt` mode: a new version installs in
@@ -30,15 +37,26 @@ export function UpdatePrompt() {
   const { t } = useTranslation(["common", "content"]);
   const { pathname } = useLocation();
   const registration = useRef<ServiceWorkerRegistration | null>(null);
-  const { ready, dismissed, releases } = usePendingUpdate();
+  const { ready, dismissed, releases, installing } = usePendingUpdate();
 
-  const {
-    needRefresh: [needRefresh],
-    updateServiceWorker,
-  } = useRegisterSW({
+  // The banner is offered as soon as the browser finds a new worker, while it
+  // still downloads (lib/swUpdate.ts, watchUpdateFound). Reload pressed before
+  // the download ends waits for it, then activates as usual. State, not a ref:
+  // the worker can be found before the effect below has run.
+  const [found, setFound] = useState(false);
+  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW({
     immediate: true,
     onRegisteredSW(_swUrl, r) {
       registration.current = r ?? null;
+      if (!r) return;
+      watchUpdateFound(r, () => setFound(true), () => {
+        setFound(false);
+        retractUpdate();
+      });
+      // register() does not compare sw.js for a worker already registered, and
+      // Chrome runs its own check about three seconds after the page loads.
+      // Asking now finds a new version within the first request.
+      void r.update().catch(() => {});
     },
   });
 
@@ -47,23 +65,26 @@ export function UpdatePrompt() {
   useEffect(() => watchForegroundUpdates(() => registration.current), []);
 
   useEffect(() => {
-    if (!needRefresh) return;
+    // `needRefresh` alone: a worker already waiting at load, which no `updatefound` announces.
+    if (!needRefresh && !found) return;
     // Loaded here, not imported: the changelog data would otherwise ship on the startup path.
     void import("@/data/changelog").then(({ getLatestVersionString }) => markUpdateReady(() => {
-      applyWaitingUpdate(
-        registration.current?.waiting,
-        () => {
-          // Poste SKIP_WAITING au worker en attente ; l'argument n'est pas lu
-          // par le plugin, le rechargement est tenu ici.
-          void updateServiceWorker(true);
-        },
-        () => window.location.reload(),
-        (listener) => {
-          navigator.serviceWorker?.addEventListener("controllerchange", listener, { once: true });
-        },
-      );
+      afterInstall(registration.current?.installing, () => {
+        applyWaitingUpdate(
+          registration.current?.waiting,
+          () => {
+            // Poste SKIP_WAITING au worker en attente ; l'argument n'est pas lu
+            // par le plugin, le rechargement est tenu ici.
+            void updateServiceWorker(true);
+          },
+          () => window.location.reload(),
+          (listener) => {
+            navigator.serviceWorker?.addEventListener("controllerchange", listener, { once: true });
+          },
+        );
+      });
     }, getLatestVersionString()));
-  }, [needRefresh, updateServiceWorker]);
+  }, [needRefresh, found, updateServiceWorker]);
 
   // What's new carries its own card while it is being read (/changelog, /en/changelog...).
   if (!ready || dismissed || pathname.endsWith("/changelog")) return null;
@@ -76,8 +97,8 @@ export function UpdatePrompt() {
         {version ? t("pwa.updateReady", { version }) : t("pwa.updateTitle")}
       </p>
       <div className="zn-prompt__actions">
-        <button type="button" className="zn-prompt__reload" onClick={installUpdate}>
-          {t("pwa.update")}
+        <button type="button" className="zn-prompt__reload" onClick={installUpdate} disabled={installing} aria-busy={installing}>
+          {installing ? t("pwa.updating") : t("pwa.update")}
         </button>
         <Link to="/changelog" reloadDocument={needsDocumentNavigation()} className="zn-prompt__link">
           {t("content:changelog.title")}

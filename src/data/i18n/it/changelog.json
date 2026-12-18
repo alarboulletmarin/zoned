@@ -1,4 +1,15 @@
 {
+ "1.6.1": {
+  "$src": "3dde7739",
+  "changes.added.0.category": "Piani",
+  "changes.added.0.text": "Sotto il titolo del piano, una riga di riepilogo (settimane, chilometri, data della gara) apre il foglio del piano su Numeri, il primo accesso visibile sul telefono.",
+  "changes.fixed.0.category": "PWA",
+  "changes.fixed.0.text": "Il messaggio della nuova versione compare appena si apre l'app, in una frazione di secondo, invece che dopo il download completo della nuova versione (diversi secondi, decine sul telefono). Ricarica premuto durante il download mostra Aggiornamento e ricarica appena finito; un download non riuscito ritira il messaggio.",
+  "changes.fixed.1.category": "Piani",
+  "changes.fixed.1.text": "I numeri del piano stanno sul telefono: gli otto numeri diventano un elenco su due colonne (il valore sopra, l'etichetta per esteso, senza abbreviazioni), i grafici lasciano spazio sopra la barra più alta e, quando sono stretti, mostrano un riferimento ogni due o tre, e le righe a barre adattano le colonne al contenuto. Niente deborda a 320, 390 e 768 px.",
+  "changes.fixed.2.category": "Piani",
+  "changes.fixed.2.text": "Nel foglio del piano, il selettore Settimane e Numeri non si riduce più a pochi pixel, resta in alto durante lo scorrimento, e cambiare vista porta all'inizio dell'altra; l'elenco delle settimane scorre con il foglio invece che dentro un riquadro tagliato."
+ },
  "1.6.0": {
   "$src": "cc77e47a",
   "changes.added.0.category": "Design",

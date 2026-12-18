@@ -1078,6 +1078,7 @@
     "dismiss": "Später",
     "updateTitle": "Neue Version bereit",
     "update": "Neu laden",
+    "updating": "Wird aktualisiert…",
     "offline": "Du bist offline. Deine Daten bleiben verfügbar.",
     "backOnline": "Wieder online.",
     "updateReady": "Zoned {{version}} ist bereit"
