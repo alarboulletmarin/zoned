@@ -1078,6 +1078,7 @@
     "dismiss": "Plus tard",
     "updateTitle": "Nouvelle version prête",
     "update": "Recharger",
+    "updating": "Mise à jour…",
     "offline": "Tu es hors ligne. Tes données restent accessibles.",
     "backOnline": "Connexion rétablie.",
     "updateReady": "Zoned {{version}} est prête"

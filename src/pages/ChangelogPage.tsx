@@ -91,7 +91,9 @@ export function ChangelogPage() {
                 </p>
                 <p className="zn-body zn-body--sm zn-muted">{t("content:changelogPage.readyText")}</p>
               </div>
-              <Button onClick={installUpdate}>{t("common:pwa.update")}</Button>
+              <Button onClick={installUpdate} disabled={pending.installing} aria-busy={pending.installing}>
+                {pending.installing ? t("common:pwa.updating") : t("common:pwa.update")}
+              </Button>
             </div>
           </section>
         ) : null}

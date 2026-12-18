@@ -11,7 +11,7 @@
 
 import { describe, expect, mock, test } from "bun:test";
 
-import { UPDATE_CHECK_INTERVAL_MS, createUpdateChecker } from "./swUpdate";
+import { UPDATE_CHECK_INTERVAL_MS, afterInstall, createUpdateChecker, watchUpdateFound } from "./swUpdate";
 
 /** A clock the test moves by hand. */
 function fakeClock(start = 1_000_000) {
@@ -221,5 +221,129 @@ describe("applyWaitingUpdate", () => {
     const h = harness(null);
     expect(h.skipWaiting).toHaveBeenCalledTimes(0);
     expect(h.reload).toHaveBeenCalledTimes(1);
+  });
+});
+
+/** Un worker dont on change l'état à la main. */
+function installingWorker(state = "installing") {
+  const listeners: (() => void)[] = [];
+  return {
+    state,
+    addEventListener(_type: "statechange", listener: () => void) {
+      listeners.push(listener);
+    },
+    become(next: string) {
+      this.state = next;
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
+function foundRegistration(active: boolean) {
+  const listeners: (() => void)[] = [];
+  return {
+    active: active ? {} : null,
+    installing: null as ReturnType<typeof installingWorker> | null,
+    waiting: null as unknown,
+    addEventListener(_type: "updatefound", listener: () => void) {
+      listeners.push(listener);
+    },
+    find(worker: ReturnType<typeof installingWorker>) {
+      this.installing = worker;
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
+describe("watchUpdateFound", () => {
+  test("signale la nouvelle version dès qu'elle se télécharge", () => {
+    const r = foundRegistration(true);
+    const found = mock(() => {});
+    watchUpdateFound(r, found, () => {});
+    expect(found).toHaveBeenCalledTimes(0);
+    r.find(installingWorker());
+    expect(found).toHaveBeenCalledTimes(1);
+  });
+
+  test("un worker déjà en téléchargement avant l'abonnement compte aussi", () => {
+    const r = foundRegistration(true);
+    r.installing = installingWorker();
+    const found = mock(() => {});
+    watchUpdateFound(r, found, () => {});
+    expect(found).toHaveBeenCalledTimes(1);
+  });
+
+  test("la première installation n'est pas une mise à jour", () => {
+    const r = foundRegistration(false);
+    const found = mock(() => {});
+    watchUpdateFound(r, found, () => {});
+    r.find(installingWorker());
+    expect(found).toHaveBeenCalledTimes(0);
+  });
+
+  test("un téléchargement qui échoue retire l'offre", () => {
+    const r = foundRegistration(true);
+    const failed = mock(() => {});
+    watchUpdateFound(r, () => {}, failed);
+    const worker = installingWorker();
+    r.find(worker);
+    r.installing = null;
+    worker.become("redundant");
+    expect(failed).toHaveBeenCalledTimes(1);
+  });
+
+  test("un worker remplacé par un plus neuf ne retire rien", () => {
+    const r = foundRegistration(true);
+    const found = mock(() => {});
+    const failed = mock(() => {});
+    watchUpdateFound(r, found, failed);
+    const older = installingWorker();
+    r.find(older);
+    r.find(installingWorker());
+    older.become("redundant");
+    expect(found).toHaveBeenCalledTimes(2);
+    expect(failed).toHaveBeenCalledTimes(0);
+  });
+
+  test("un worker installé puis activé ne retire rien", () => {
+    const r = foundRegistration(true);
+    const failed = mock(() => {});
+    watchUpdateFound(r, () => {}, failed);
+    const worker = installingWorker();
+    r.find(worker);
+    r.installing = null;
+    r.waiting = worker;
+    worker.become("installed");
+    worker.become("activated");
+    expect(failed).toHaveBeenCalledTimes(0);
+  });
+});
+
+describe("afterInstall", () => {
+  test("Recharger pendant le téléchargement attend sa fin", () => {
+    const worker = installingWorker();
+    const ready = mock(() => {});
+    afterInstall(worker, ready);
+    expect(ready).toHaveBeenCalledTimes(0);
+    worker.become("installed");
+    expect(ready).toHaveBeenCalledTimes(1);
+    worker.become("activating");
+    worker.become("activated");
+    expect(ready).toHaveBeenCalledTimes(1);
+  });
+
+  test("déjà installé, ou rien qui se télécharge : tout de suite", () => {
+    const ready = mock(() => {});
+    afterInstall(null, ready);
+    afterInstall(installingWorker("installed"), ready);
+    expect(ready).toHaveBeenCalledTimes(2);
+  });
+
+  test("un téléchargement qui échoue rend la main aussi", () => {
+    const worker = installingWorker();
+    const ready = mock(() => {});
+    afterInstall(worker, ready);
+    worker.become("redundant");
+    expect(ready).toHaveBeenCalledTimes(1);
   });
 });
