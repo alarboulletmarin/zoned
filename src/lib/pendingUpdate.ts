@@ -14,15 +14,17 @@ import type { ChangeType, ChangelogItem, ChangelogVersion } from "@/data/changel
 export const RELEASE_URL = "/release.json";
 
 export interface PendingUpdate {
-  /** A new worker is installed and waiting. */
+  /** A new worker was found: it is downloading or waiting. */
   ready: boolean;
   /** The banner was closed with Later; it stays closed for this session. */
   dismissed: boolean;
   /** Releases newer than the running one, newest first. Empty until fetched, or offline. */
   releases: ChangelogVersion[];
+  /** Reload was pressed: the new version is downloading or activating. */
+  installing: boolean;
 }
 
-const initial: PendingUpdate = { ready: false, dismissed: false, releases: [] };
+const initial: PendingUpdate = { ready: false, dismissed: false, releases: [], installing: false };
 let state = initial;
 let install: () => void = () => window.location.reload();
 const listeners = new Set<() => void>();
@@ -41,7 +43,10 @@ export function usePendingUpdate(): PendingUpdate {
   return useSyncExternalStore(subscribe, () => state, () => initial);
 }
 
-/** Called by <UpdatePrompt> when a worker is waiting, with the one way to install it. */
+/**
+ * Called by <UpdatePrompt> as soon as a new worker is found, with the one way
+ * to install it, and again once it waits.
+ */
 export function markUpdateReady(apply: () => void, current: string): void {
   install = apply;
   if (state.ready) return;
@@ -69,7 +74,13 @@ export function dismissUpdate(): void {
   set({ dismissed: true });
 }
 
+/** The new worker failed to install (the connection dropped mid-download): nothing to offer any more. */
+export function retractUpdate(): void {
+  if (!state.installing) set({ ready: false, releases: [] });
+}
+
 export function installUpdate(): void {
+  set({ installing: true });
   install();
 }
 
