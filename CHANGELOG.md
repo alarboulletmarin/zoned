@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-18
+
 ### Fixed
 
 - The new-version banner appears as soon as the app opens, in a fraction of a second, instead of after the whole new version has downloaded (several seconds, tens on a phone). Reload pressed during the download shows Updating and reloads once it is done; a download that fails takes the banner back. (#334)
