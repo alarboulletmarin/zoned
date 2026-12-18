@@ -304,12 +304,6 @@
   "stats": {
     "title": "Statistiche",
     "sessions": "Sedute",
-    "total": "Totale",
-    "estKm": "Km stim.",
-    "keySessions": "Sedute chiave",
-    "avgWeek": "A settimana",
-    "peakWeek": "Settimana di picco",
-    "longestSession": "Più lunga",
     "recoveryWeeks": "Settimane di recupero",
     "weeklyVolume": "Tempo settimanale di allenamento (min)",
     "weeklyVolumeDesc": "Durata totale stimata per settimana (riscaldamento + seduta + defaticamento)",
@@ -341,7 +335,20 @@
     "wk": "settimane",
     "sessionsLower": "sedute",
     "analysisFailed": "Analisi dettagliata non disponibile",
-    "analysisFailedBody": "Impossibile calcolare la ripartizione per zona. Il piano e le sue sedute sono intatti. Ricarica la pagina per ripetere l'analisi."
+    "analysisFailedBody": "Impossibile calcolare la ripartizione per zona. Il piano e le sue sedute sono intatti. Ricarica la pagina per ripetere l'analisi.",
+    "figures": {
+      "sessions_one": "seduta",
+      "sessions_other": "sedute",
+      "total": "in totale",
+      "km": "stimati",
+      "keySessions_one": "seduta chiave",
+      "keySessions_other": "sedute chiave",
+      "avgWeek": "in media a settimana",
+      "peak": "al picco, settimana {{n}}",
+      "longest": "seduta più lunga",
+      "recovery_one": "settimana di recupero",
+      "recovery_other": "settimane di recupero"
+    }
   },
   "calendar": {
     "now": "ORA",
@@ -1064,7 +1071,14 @@
       "label": "Settimana e modifica",
       "week": "Settimana {{n}}, {{dates}}, vedi tutte le settimane"
     },
-    "ticks": "Tacche dei minuti"
+    "ticks": "Tacche dei minuti",
+    "summary": {
+      "race_one": "{{count}} settimana, {{km}} km, gara il {{date}}",
+      "race_other": "{{count}} settimane, {{km}} km, gara il {{date}}",
+      "end_one": "{{count}} settimana, {{km}} km, fino al {{date}}",
+      "end_other": "{{count}} settimane, {{km}} km, fino al {{date}}",
+      "label": "Vedi i numeri del piano"
+    }
   },
   "parcours": {
     "goal": {

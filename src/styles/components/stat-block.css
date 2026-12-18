@@ -30,11 +30,6 @@
   letter-spacing: var(--ls-h2);
 }
 
-/* A figure and its unit stay on one line: 321 km read as 321 over km. */
-.zn-pstats__grid .zn-stat__value {
-  white-space: nowrap;
-}
-
 .zn-stat__label {
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);

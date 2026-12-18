@@ -36,6 +36,7 @@ import { usePlanEditMode } from "@/components/domain/plan/usePlanEditMode";
 import { PlanDialogs, type PlanDialog } from "@/components/domain/plan/PlanDialogs";
 import { PlanMenu } from "@/components/domain/plan/PlanMenu";
 import { PlanSheet } from "@/components/domain/plan/PlanSheet";
+import { PlanSummaryRow } from "@/components/domain/plan/PlanSummaryRow";
 import { PlanVmaForm } from "@/components/domain/plan/PlanVmaForm";
 import { WeekDayBars } from "@/components/domain/plan/WeekDayBars";
 import { usePlanActions } from "@/components/domain/plan/usePlanActions";
@@ -691,6 +692,7 @@ export function PlanViewPage() {
   // En mode Modifier, pas d'entrée d'historique en plus : Retour doit quitter
   // le mode, pas y revenir après l'avoir quitté.
   const openPlan = () => setParam("sheet", "plan", editing);
+  const openFigures = () => setParam("sheet", "figures", editing);
 
   // ── Les états vides ─────────────────────────────────────────────────
   if (isLoading) {
@@ -907,6 +909,7 @@ export function PlanViewPage() {
 
         <header className="zn-planpage__plan">
           {!wide && titleRow}
+          <PlanSummaryRow plan={plan} end={cardModel.span.end} onOpen={openFigures} />
           {/* En mode Modifier, ces panneaux gardent leur place mais n'écrivent
               pas dans le plan à côté du brouillon. */}
           <div className="zn-planpage__notes" inert={editing}>
@@ -975,7 +978,8 @@ export function PlanViewPage() {
       </div>
 
       <PlanSheet
-        open={sheet === "plan"}
+        open={sheet === "plan" || sheet === "figures"}
+        initialSegment={sheet === "figures" ? "numbers" : "weeks"}
         onOpenChange={(open) => {
           if (!open) setParam("sheet", null);
         }}

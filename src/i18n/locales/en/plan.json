@@ -304,12 +304,6 @@
   "stats": {
     "title": "Statistics",
     "sessions": "Sessions",
-    "total": "Total",
-    "estKm": "Est. km",
-    "keySessions": "Key sessions",
-    "avgWeek": "Per week",
-    "peakWeek": "Peak week",
-    "longestSession": "Longest",
     "recoveryWeeks": "Recovery weeks",
     "weeklyVolume": "Weekly training time (min)",
     "weeklyVolumeDesc": "Total estimated duration per week (warmup + workout + cooldown)",
@@ -341,7 +335,20 @@
     "wk": "weeks",
     "sessionsLower": "sessions",
     "analysisFailed": "Detailed analysis unavailable",
-    "analysisFailedBody": "The zone breakdown could not be computed. The plan and its sessions are intact. Reload the page to run the analysis again."
+    "analysisFailedBody": "The zone breakdown could not be computed. The plan and its sessions are intact. Reload the page to run the analysis again.",
+    "figures": {
+      "sessions_one": "session",
+      "sessions_other": "sessions",
+      "total": "in total",
+      "km": "estimated",
+      "keySessions_one": "key session",
+      "keySessions_other": "key sessions",
+      "avgWeek": "on average per week",
+      "peak": "at the peak, week {{n}}",
+      "longest": "longest session",
+      "recovery_one": "recovery week",
+      "recovery_other": "recovery weeks"
+    }
   },
   "calendar": {
     "now": "NOW",
@@ -1054,7 +1061,14 @@
       "label": "Close the week",
       "count": "{{done}}/{{total}} closed"
     },
-    "ticks": "Minute marks"
+    "ticks": "Minute marks",
+    "summary": {
+      "race_one": "{{count}} week, {{km}} km, race on {{date}}",
+      "race_other": "{{count}} weeks, {{km}} km, race on {{date}}",
+      "end_one": "{{count}} week, {{km}} km, until {{date}}",
+      "end_other": "{{count}} weeks, {{km}} km, until {{date}}",
+      "label": "See the plan figures"
+    }
   },
   "parcours": {
     "goal": {

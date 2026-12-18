@@ -18,6 +18,9 @@
   gap: var(--sp-1);
   min-inline-size: 0;
   max-inline-size: 100%;
+  /* Son overflow lui ôte la hauteur minimale d'un élément flex : dans une
+     colonne qui défile (une feuille), il se laissait écraser à quelques px. */
+  flex-shrink: 0;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
