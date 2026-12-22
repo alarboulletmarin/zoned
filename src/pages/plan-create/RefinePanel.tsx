@@ -19,6 +19,7 @@ import {
 import { formatReadableTime } from "@/lib/splits";
 import { addDaysToDate, isoDayOfWeek, mondayOfDate } from "@/lib/planDates";
 import type { ValidationResult } from "@/lib/intermediateGoalValidation";
+import { raceRecoveryProfile } from "@/lib/planGenerator/raceRecovery";
 import type { PlanForm } from "@/lib/planCreate";
 import type { TerrainType } from "@/types";
 import { OFFERED_RACE_DISTANCES, RACE_DISTANCE_META, type IntermediateGoal } from "@/types/plan";
@@ -154,6 +155,22 @@ export function RefinePanel({ form, patch, today, start, isTrail, goalsValidatio
             </>
           ) : (
             form.planPurpose === "race" && <PaceFields form={form} patch={patch} />
+          )}
+
+          {form.planPurpose === "race" && form.raceDistance && (
+            <div className="zn-pc__set">
+              <div className="zn-pc__switch">
+                <label htmlFor={`${uid}-recovery`}>{t("raceRecovery.refine")}</label>
+                <Switch
+                  id={`${uid}-recovery`}
+                  checked={form.raceRecovery}
+                  onCheckedChange={(checked) => patch({ raceRecovery: !!checked })}
+                />
+              </div>
+              <p className="zn-pc__hint">
+                {t("raceRecovery.refineHint", { count: raceRecoveryProfile(form.raceDistance).weeks })}
+              </p>
+            </div>
           )}
 
           {form.planPurpose === "race" && form.raceDate && (

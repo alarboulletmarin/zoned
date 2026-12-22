@@ -1638,3 +1638,182 @@ span.zn-plansess__state {
   margin-block-start: calc(-2 * var(--sp-2));
 }
 .zn-planpage__notes:empty { display: none; }
+
+/* Les semaines après la course : le bilan au-dessus des jours, les conseils
+   et la suite en dessous (RaceRecoveryPanel). */
+.zn-debrief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding: var(--sp-8);
+  background: var(--surface-card);
+  border: var(--border-rule);
+  border-radius: var(--r-2xl);
+}
+
+.zn-debrief__title {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-h4) / 1.15 var(--font-display);
+}
+
+.zn-debrief__lead,
+.zn-recovery__text {
+  margin: 0;
+  max-inline-size: 65ch;
+  font: var(--type-body);
+  color: var(--text-body);
+}
+
+.zn-debrief__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.zn-debrief__set {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zn-debrief__set > legend {
+  margin-block-end: var(--sp-4);
+  padding: 0;
+  font: var(--type-label);
+}
+
+.zn-debrief__options,
+.zn-debrief__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.zn-debrief__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--hit-min);
+  padding-inline: var(--sp-7);
+  border: var(--border-rule);
+  border-radius: var(--r-pill);
+  font: var(--fw-medium) var(--fs-body-sm) / 1.2 var(--font-text);
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.zn-debrief__option:hover {
+  background: var(--surface-band);
+}
+
+/* Le bouton radio natif couvre la puce : clic, clavier et lecteur d'écran. */
+.zn-debrief__option > input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.zn-debrief__option:has(> input:checked) {
+  background: var(--ink-1);
+  color: var(--ink-on-dark);
+}
+
+.zn-debrief__option:has(> input:focus-visible) {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.zn-debrief__time {
+  display: grid;
+  gap: var(--sp-4);
+  max-inline-size: 260px;
+}
+
+.zn-debrief__time > label {
+  font: var(--type-label);
+}
+
+.zn-debrief__read {
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-debrief__said {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-10);
+  margin: 0;
+}
+
+.zn-debrief__said dt {
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-debrief__said dd {
+  margin: 0;
+  font: var(--type-label);
+}
+
+.zn-recovery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.zn-recovery > .zn-planpage__h2 {
+  margin: 0;
+}
+
+.zn-recovery__days {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.zn-recovery__days > div {
+  display: grid;
+  gap: var(--sp-2) var(--sp-8);
+  padding-block: var(--sp-6);
+  border-block-start: var(--border-rule);
+}
+
+.zn-recovery__days dt {
+  font: var(--type-label);
+  color: var(--text-muted);
+}
+
+.zn-recovery__days dt::first-letter {
+  text-transform: uppercase;
+}
+
+.zn-recovery__days > [data-now] dt {
+  color: var(--text-body);
+}
+
+.zn-recovery__days dd {
+  margin: 0;
+  max-inline-size: 65ch;
+  font: var(--type-body);
+}
+
+.zn-recovery__doors {
+  display: grid;
+  gap: var(--sp-6);
+  margin-block-start: var(--sp-6);
+}
+
+@media (min-width: 700px) {
+  .zn-recovery__days > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  .zn-recovery__doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

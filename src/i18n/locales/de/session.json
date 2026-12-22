@@ -145,6 +145,7 @@
   },
   "planContext": {
     "banner": "Woche {{week}}, an den Umfang angepasst ({{volume}} %): ~{{duration}} min",
+    "bannerNoVolume": "Woche {{week}}: ~{{duration}} min",
     "fullSession": "(vollständige Version: {{duration}} min)",
     "longRunBanner": "Woche {{week}}, Ziel für den langen Lauf: {{distance}} km (~{{duration}} min in deinem Tempo)",
     "longRunStructure": "Der folgende Aufbau dient als Grundlage ({{duration}} min)"

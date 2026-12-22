@@ -10,6 +10,7 @@
 import { describe, expect, test } from "bun:test";
 import { generatePlan } from "./index";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
+import { preparationWeeks } from "@/lib/planUtils";
 import type { AssistedPlanConfig, TrainingPlan } from "@/types/plan";
 
 function config(startDate: string, raceDate: string, longRunDay = 6): AssistedPlanConfig {
@@ -44,23 +45,23 @@ function raceDateOf(plan: TrainingPlan): { week: number; date: string } | null {
 describe("plan de course : semaines et jour de course", () => {
   test("départ un lundi, course un dimanche : 11 semaines, course en S11 le dimanche", async () => {
     const plan = await generatePlan(config("2026-10-26", "2027-01-10"));
-    expect(plan.totalWeeks).toBe(11);
-    expect(plan.weeks).toHaveLength(11);
+    expect(preparationWeeks(plan)).toBe(11);
+    expect(plan.weeks).toHaveLength(plan.totalWeeks);
     expect(raceDateOf(plan)).toEqual({ week: 11, date: "2027-01-10" });
   });
 
   test("départ en milieu de semaine : la course tombe à sa date", async () => {
     const plan = await generatePlan(config("2026-10-28", "2027-01-10"));
-    expect(plan.totalWeeks).toBe(11);
+    expect(preparationWeeks(plan)).toBe(11);
     expect(raceDateOf(plan)).toEqual({ week: 11, date: "2027-01-10" });
   });
 
   test("course un samedi, sorties longues le dimanche : la course est le samedi", async () => {
     const plan = await generatePlan(config("2026-10-26", "2027-01-09", 6));
-    expect(plan.totalWeeks).toBe(11);
+    expect(preparationWeeks(plan)).toBe(11);
     expect(raceDateOf(plan)).toEqual({ week: 11, date: "2027-01-09" });
     // Rien n'est couru après la course dans sa propre semaine.
-    const last = plan.weeks[plan.weeks.length - 1];
+    const last = plan.weeks[10];
     expect(last.sessions.every((s) => s.dayOfWeek <= 5)).toBe(true);
   });
 

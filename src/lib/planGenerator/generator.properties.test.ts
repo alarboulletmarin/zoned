@@ -11,6 +11,8 @@ import { calculatePhases } from "./phases";
 import { loadAllWorkouts } from "@/data/workouts";
 import type { AssistedPlanConfig, TrainingPlan } from "@/types/plan";
 import type { Difficulty, RaceDistance } from "@/types";
+import { raceWeekNumber } from "@/lib/planUtils";
+import { raceRecoveryProfile } from "./raceRecovery";
 import { MAX_BASE_WEEKS, MIN_PEAK_WEEKS } from "./constants";
 
 const DL: Record<Difficulty, number> = { beginner: 1, intermediate: 2, advanced: 3, elite: 4 };
@@ -151,6 +153,8 @@ describe("generated plans", () => {
         const w = plan.weeks[i];
         const prev = plan.weeks[i - 1];
         if (!w.isRecoveryWeek || prev.isRecoveryWeek) continue;
+        // Race week states its jogs without the race: not a load week.
+        if (prev.weekNumber === raceWeekNumber(plan)) continue;
         expect(w.targetKm!, `${c.raceDistance} ${c.daysPerWeek}d S${w.weekNumber}`).toBeLessThan(prev.targetKm!);
       }
     }
@@ -284,17 +288,18 @@ describe("edge cases", () => {
       const again = await buildEdge(e);
       expect(JSON.stringify({ ...plan, id: 0 })).toBe(JSON.stringify({ ...again, id: 0 }));
 
-      expect(plan.totalWeeks).toBe(e.weeks);
-      expect(plan.weeks.length).toBe(e.weeks);
+      const isRace = (e.planPurpose ?? "race") === "race";
+      const totalWeeks = e.weeks + (isRace ? raceRecoveryProfile(e.raceDistance).weeks : 0);
+      expect(plan.totalWeeks).toBe(totalWeeks);
+      expect(plan.weeks.length).toBe(totalWeeks);
       let cursor = 1;
       for (const ph of plan.phases) {
         expect(ph.startWeek).toBe(cursor);
         expect(ph.endWeek).toBeGreaterThanOrEqual(ph.startWeek);
         cursor = ph.endWeek + 1;
       }
-      expect(cursor - 1).toBe(e.weeks);
+      expect(cursor - 1).toBe(totalWeeks);
 
-      const isRace = (e.planPurpose ?? "race") === "race";
       const longRunDay = e.longRunDay ?? 6;
       for (const w of plan.weeks) {
         expect(w.sessions.length).toBeGreaterThan(0);
@@ -317,7 +322,7 @@ describe("edge cases", () => {
         if (w.isRecoveryWeek) expect(keys.length).toBe(0);
         const strengthDays = w.sessions.filter((s) => s.sessionType === "strength").map((s) => s.dayOfWeek);
         for (const d of strengthDays) expect(keys.some((k) => k.dayOfWeek === d)).toBe(false);
-        if (isRace && w.weekNumber === plan.totalWeeks) {
+        if (isRace && w.weekNumber === e.weeks) {
           const race = w.sessions.find((s) => s.workoutId === "__race_day__");
           expect(race).toBeDefined();
           expect(race!.dayOfWeek).toBe(longRunDay);

@@ -1,6 +1,6 @@
 import { copyLanguages } from "@/lib/i18n-utils";
-import type { PhaseRange, PlanConfig, PlanSession, PlanWeek, RaceDistance, TrainingPlan, UnavailabilityReason, WeekCategory } from "@/types/plan";
-import { SKIP_REASONS, WEEK_CATEGORIES, type SkipReason } from "@/types/plan";
+import type { PhaseRange, PlanConfig, PlanSession, PlanWeek, RaceDebrief, RaceDistance, TrainingPlan, UnavailabilityReason, WeekCategory } from "@/types/plan";
+import { RACE_BODY_STATES, RACE_OUTCOMES, RECOVERY_MODES, SKIP_REASONS, WEEK_CATEGORIES, type SkipReason } from "@/types/plan";
 
 // Domain bounds, defensive guards against pathological imports.
 export const MAX_WEEKS_PER_PLAN = 104; // 2 years is more than enough for any realistic plan
@@ -45,6 +45,7 @@ function normalizeSession(raw: unknown): PlanSession | null {
     : undefined;
 
   return {
+    recoverySlot: Number.isSafeInteger(raw.recoverySlot) && (raw.recoverySlot as number) >= 0 ? raw.recoverySlot as number : undefined,
     dayOfWeek: raw.dayOfWeek,
     workoutId: raw.workoutId,
     discipline:
@@ -193,6 +194,22 @@ function normalizeConfig(raw: unknown, fallbackId: string, fallbackCreatedAt: st
           }))
           .sort((a, b) => a.raceDate.localeCompare(b.raceDate))
       : undefined,
+    raceRecovery: raw.raceRecovery === false ? false : undefined,
+  };
+}
+
+function normalizeRaceDebrief(raw: unknown): RaceDebrief | undefined {
+  if (!isObject(raw)) return undefined;
+  const outcome = RACE_OUTCOMES.find((o) => o === raw.outcome);
+  const body = RACE_BODY_STATES.find((b) => b === raw.body);
+  if (!outcome || !body) return undefined;
+  return {
+    outcome,
+    body,
+    actualTimeSec: isFiniteNumber(raw.actualTimeSec) && raw.actualTimeSec > 0 ? raw.actualTimeSec : undefined,
+    savedAt: asIsoString(raw.savedAt, new Date().toISOString()),
+    painGoneAt: typeof raw.painGoneAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.painGoneAt) && Number.isFinite(Date.parse(raw.painGoneAt)) && new Date(raw.painGoneAt).toISOString().slice(0, 10) === raw.painGoneAt ? raw.painGoneAt : undefined,
+    appliedMode: RECOVERY_MODES.find((m) => m === raw.appliedMode),
   };
 }
 
@@ -251,6 +268,7 @@ export function normalizeStoredPlan(raw: unknown): TrainingPlan | null {
     version: isFiniteNumber(raw.version) ? raw.version : undefined,
     peakWeeklyKm: asOptionalNumber(raw.peakWeeklyKm),
     peakLongRunKm: asOptionalNumber(raw.peakLongRunKm),
+    raceDebrief: normalizeRaceDebrief(raw.raceDebrief),
     _lastUndoableChange: isObject(raw._lastUndoableChange) ? raw._lastUndoableChange as unknown as TrainingPlan["_lastUndoableChange"] : undefined,
   };
 }

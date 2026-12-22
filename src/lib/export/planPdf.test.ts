@@ -31,6 +31,7 @@
 
 import { beforeAll, describe, expect, mock, test } from "bun:test";
 
+import { addRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate, WorkoutBlock, WorkoutTemplate } from "@/types";
 import type { StrengthBlock, StrengthWorkoutTemplate } from "@/types/strength";
@@ -636,5 +637,23 @@ describe("exportPlanToPDF: totals across the three kinds", () => {
       strengthRows,
       cyclingRows,
     ]);
+  });
+});
+
+describe("recovery weeks after the goal race (#297)", () => {
+  test("the document names the phase and prints its sessions", async () => {
+    const plan = addRaceRecovery(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" })]));
+    const { joined } = await runExport(plan, { "REC-003": "Décrassage post-course", "STR-014": "Mobilité hanches coureur" }, templates);
+    expect(joined).toContain("S2-S2");
+    expect(joined.toLowerCase()).toContain("récupération après la course");
+    expect(joined).toContain("Décrassage post-course");
+    expect(joined).toContain("Mobilité hanches coureur");
+  });
+
+  test("a bike after the race says it is a bike", async () => {
+    const plan = addRaceRecovery(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" })]));
+    plan.weeks[1].sessions = [session({ dayOfWeek: 1, workoutId: CYCLING_ID, sessionType: "recovery", discipline: "cycling" })];
+    const { joined } = await runExport(plan, { [CYCLING_ID]: "Sortie" }, templates);
+    expect(joined).toContain("plan:crossTraining.cycling, Sortie");
   });
 });

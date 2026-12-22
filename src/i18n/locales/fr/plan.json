@@ -739,6 +739,77 @@
     "fatigue": "Fatigue",
     "capacity": "Bonne forme"
   },
+  "raceRecovery": {
+    "title": "Bilan de course",
+    "before": "Une fois la course passée, dis ici comment elle s'est déroulée. Tes réponses règlent la récupération.",
+    "race": "Course",
+    "bodyShort": "Corps",
+    "timeShort": "Temps",
+    "outcome": {
+      "label": "Comment s'est passée la course ?",
+      "better": "Mieux que prévu",
+      "as_planned": "Comme prévu",
+      "hard": "Difficile"
+    },
+    "body": {
+      "label": "Et le corps ?",
+      "fine": "Rien à signaler",
+      "soreness": "Courbatures",
+      "pain": "Douleur localisée"
+    },
+    "painWasThere": "Douleur passée",
+    "time": "Ton temps, si tu veux",
+    "save": "Enregistrer le bilan",
+    "cancel": "Annuler",
+    "edit": "Modifier le bilan",
+    "effect": {
+      "easy": "Toute la récupération reste facile.",
+      "normal_return": "Le footing habituel revient avant la fin de la récupération.",
+      "no_run": "Pas de course tant que la douleur est là."
+    },
+    "pending": "Les séances de la récupération n'ont pas encore suivi ton bilan.",
+    "adapt": "Voir ce qui change",
+    "painGone": "La douleur est passée",
+    "painBack": "La douleur est revenue",
+    "daysTitle": "Jour après jour",
+    "painTitle": "Tant que la douleur est là",
+    "emergencyTitle": "Urgences",
+    "doctorTitle": "Quand voir un médecin",
+    "twoDays": "{{from}} et {{to}}",
+    "days": "{{from}} au {{to}}",
+    "doors": {
+      "race": {
+        "kicker": "Nouvelle course",
+        "title": "Prépare la prochaine",
+        "body": "Un plan calé sur sa date, à partir de ta forme actuelle.",
+        "cta": "Créer un plan"
+      },
+      "fit": {
+        "kicker": "Sans course",
+        "title": "Garde la forme",
+        "body": "Une semaine prête, que tu poses quand tu veux.",
+        "cta": "Choisir une semaine"
+      }
+    },
+    "preview": {
+      "easy": "La course à pied revient, toujours facile.",
+      "easyAgain": "Les footings redeviennent plus courts et faciles.",
+      "normal_return": "Tout va bien pour l'instant, le footing habituel revient.",
+      "no_run": "Repos, vélo et piscine remplacent la course jusqu'à ce que tu dises que la douleur est passée.",
+      "when": "Semaine {{week}}, {{day}}",
+      "swapped": "{{to}}, {{duration}}, au lieu de {{from}}",
+      "added": "{{to}}, {{duration}}",
+      "removed": "Repos au lieu de {{from}}"
+    },
+    "menuAdd": "Ajouter la récupération",
+    "menuRemove": "Retirer la récupération",
+    "added": "Récupération ajoutée après la course",
+    "removed": "Récupération retirée du plan",
+    "included": ", récupération comprise",
+    "refineHint_one": "{{count}} semaine légère après la course, que ton bilan règle ensuite.",
+    "refineHint_other": "{{count}} semaines légères après la course, que ton bilan règle ensuite.",
+    "refine": "Récupération après la course"
+  },
   "guidance": {
     "title": "Guide de la semaine",
     "tipLabel": "Conseil :",

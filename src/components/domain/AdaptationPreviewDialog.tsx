@@ -10,7 +10,9 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "@/components/icons";
-import { usePickLocale } from "@/lib/i18n-utils";
+import { formatDurationMinutes } from "@/components/visualization/transforms";
+import { withSport } from "@/data/race-recovery";
+import { formatWeekday, usePickLocale } from "@/lib/i18n-utils";
 import type { AutoChange } from "@/types/plan";
 
 interface AdaptationPreviewDialogProps {
@@ -19,6 +21,8 @@ interface AdaptationPreviewDialogProps {
   changes: AutoChange[];
   summary: string;
   summaryEn: string;
+  /** Names of the sessions a change puts in or takes out. */
+  workoutNames?: Record<string, string>;
   onApply: () => void;
 }
 
@@ -31,6 +35,7 @@ export function AdaptationPreviewDialog({
   changes,
   summary,
   summaryEn,
+  workoutNames = {},
   onApply,
 }: AdaptationPreviewDialogProps) {
   const { t } = useTranslation("plan");
@@ -48,6 +53,21 @@ export function AdaptationPreviewDialog({
     }
     if (change.kind === "recovery_inserted") {
       return { label: t("adaptation.recoveryInserted"), tone: "ink" };
+    }
+    if (change.reason === "race_debrief") {
+      // "Recovery ride" alone does not say it is a bike: the sport comes first.
+      const name = (id = "") => {
+        const sport = id.startsWith("CYC-") ? "cycling" : id.startsWith("SWM-") ? "swimming" : undefined;
+        return withSport(workoutNames[id] ?? id, sport, t);
+      };
+      return {
+        label: t(`raceRecovery.preview.${change.kind}`, {
+          from: name(change.workoutId),
+          to: name(change.toWorkoutId),
+          duration: formatDurationMinutes(change.toDurationMin ?? 0),
+        }),
+        tone: "ink",
+      };
     }
     if (change.reason === "missed_key") {
       return { label: t("adaptation.missedKey"), tone: "ink" };
@@ -73,9 +93,11 @@ export function AdaptationPreviewDialog({
               {changes.map((change, i) => {
                 const { label, tone } = changeLabel(change);
                 return (
-                  <li key={`change-${i}`} className="zn-ppreview__item">
+                  <li key={`change-${i}`} className="zn-ppreview__item" data-stacked={change.reason === "race_debrief" || undefined}>
                     <span className="zn-ppreview__week">
-                      {t("adaptation.weekN", { week: change.weekNumber })}
+                      {change.reason === "race_debrief"
+                        ? t("raceRecovery.preview.when", { week: change.weekNumber, day: formatWeekday(new Date(2024, 0, 1 + (change.toDay ?? 0))) })
+                        : t("adaptation.weekN", { week: change.weekNumber })}
                     </span>
                     <span className="zn-ppreview__label" data-tone={tone}>
                       {label}

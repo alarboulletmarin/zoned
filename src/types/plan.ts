@@ -101,6 +101,8 @@ export interface PlanConfig {
   strengthFrequency?: 1 | 2 | 3;  // v2: strength sessions per week (default: 2)
   unavailabilities?: Unavailability[];
   intermediateGoals?: IntermediateGoal[];
+  /** `false` once the runner took the recovery weeks out. Absent = they follow the goal race. */
+  raceRecovery?: false;
 }
 
 // ── Assisted plan config (all race fields required) ─────────────────
@@ -130,6 +132,8 @@ export const SKIP_REASONS = ["fatigue", "pain", "time", "weather", "illness"] as
 export type SkipReason = (typeof SKIP_REASONS)[number];
 
 export interface PlanSession {
+  /** Original recovery week index * 7 + scheduled weekday. */
+  recoverySlot?: number;
   dayOfWeek: number; // 0=Mon ... 6=Sun
   workoutId: string; // Reference to WorkoutTemplate.id
   /** Primary discipline of this session. Absent = running (legacy default). */
@@ -212,6 +216,7 @@ export interface PlanWeek {
   weekLabel?: string;
   weekLabelEn?: string;
   weekLabelIt?: string;
+  weekLabelDe?: string;
   // ── New fields (v2, all optional) ──
   targetKm?: number;             // Weekly km target
   targetLongRunKm?: number;      // Long run distance target
@@ -231,16 +236,40 @@ export interface PhaseRange {
   endWeek: number;
 }
 
+// ── Race debrief (after the goal race) ─────────────────────────────
+
+export const RACE_OUTCOMES = ["better", "as_planned", "hard"] as const;
+export type RaceOutcome = (typeof RACE_OUTCOMES)[number];
+export const RACE_BODY_STATES = ["fine", "soreness", "pain"] as const;
+export type RaceBodyState = (typeof RACE_BODY_STATES)[number];
+/** What the recovery weeks hold: all easy, ordinary easy runs coming back, or no run at all. */
+export const RECOVERY_MODES = ["easy", "normal_return", "no_run"] as const;
+export type RecoveryMode = (typeof RECOVERY_MODES)[number];
+
+export interface RaceDebrief {
+  outcome: RaceOutcome;
+  /** `pain` is a localised pain: no run until `painGoneAt`. */
+  body: RaceBodyState;
+  actualTimeSec?: number;
+  savedAt: string; // ISO datetime
+  painGoneAt?: string; // YYYY-MM-DD, the day the runner said it was gone, then the day the runs came back
+  /** The mode the recovery weeks were last written with. Absent = "easy". */
+  appliedMode?: RecoveryMode;
+}
+
 // ── Auto-change tracking (shared by reschedule + adaptation) ──────
 
 export interface AutoChange {
-  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted";
+  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted" | "removed" | "added" | "swapped";
   weekNumber: number;
   fromDay?: number;
   toWeekNumber?: number;
   toDay?: number;
   workoutId?: string;
-  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key";
+  /** What takes the place of `workoutId`, for "added" and "swapped". */
+  toWorkoutId?: string;
+  toDurationMin?: number;
+  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key" | "race_debrief";
 }
 
 export interface PlanUndoableChange {
@@ -268,6 +297,7 @@ export interface TrainingPlan {
   version?: number;              // 1 = legacy, 2 = evidence-based engine
   peakWeeklyKm?: number;         // Peak weekly volume
   peakLongRunKm?: number;        // Peak long run distance
+  raceDebrief?: RaceDebrief;
   _lastUndoableChange?: PlanUndoableChange;
 }
 

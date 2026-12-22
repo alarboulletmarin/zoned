@@ -30,6 +30,8 @@ import { formatDecimal, formatDateMedium, pickLang, getLanguage, pickLocale, pic
 import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
+import { withSport } from "@/data/race-recovery";
+import { isRecoveryAfterRace } from "@/lib/planUtils";
 import { COLUMN_WORDS, INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
 import type { TOptions } from "i18next";
 
@@ -483,7 +485,8 @@ export async function exportPlanToPDF(
         }
 
         const template = workoutTemplates[session.workoutId];
-        const wName = exportSessionName(session.workoutId, workoutNames);
+        const given = exportSessionName(session.workoutId, workoutNames);
+        const wName = isRecoveryAfterRace(plan, week) ? withSport(given, session.discipline, (key) => i18n.t(key)) : given;
         const isStr = template ? isStrengthWorkout(template) : session.workoutId.startsWith("STR-");
 
         let summary = "";

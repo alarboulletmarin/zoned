@@ -66,6 +66,11 @@ export function PlanDialogs({
   onDeleted,
 }: PlanDialogsProps) {
   const { t } = useTranslation("plan");
+  // La course ne "revient" que si les séances l'avaient retirée.
+  const recoverySummary =
+    actions.recoverySummaryMode === "easy" && plan.raceDebrief?.appliedMode !== "no_run"
+      ? "easyAgain"
+      : actions.recoverySummaryMode;
   const pickLocale = usePickLocale();
   const [startDate, setStartDate] = useState("");
   const [name, setName] = useState("");
@@ -155,6 +160,18 @@ export function PlanDialogs({
         summary={actions.adaptationPreview?.summary ?? ""}
         summaryEn={actions.adaptationPreview?.summaryEn ?? ""}
         onApply={actions.applyAdaptation}
+      />
+
+      <AdaptationPreviewDialog
+        open={actions.recoveryPreview !== null}
+        onOpenChange={(open) => {
+          if (!open) actions.setRecoveryPreview(null);
+        }}
+        changes={actions.recoveryPreview?.changes ?? []}
+        summary={t(`raceRecovery.preview.${recoverySummary}`)}
+        summaryEn={t(`raceRecovery.preview.${recoverySummary}`)}
+        workoutNames={workoutNames}
+        onApply={actions.applyRecovery}
       />
 
       <Dialog open={dialog === "delete"} onOpenChange={close}>

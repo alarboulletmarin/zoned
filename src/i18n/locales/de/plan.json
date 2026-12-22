@@ -739,6 +739,77 @@
     "fatigue": "Ermüdung",
     "capacity": "Gute Form"
   },
+  "raceRecovery": {
+    "title": "Wettkampfbilanz",
+    "before": "Sag hier nach dem Wettkampf, wie er gelaufen ist. Deine Antworten bestimmen die Erholung.",
+    "race": "Wettkampf",
+    "bodyShort": "Körper",
+    "timeShort": "Zeit",
+    "outcome": {
+      "label": "Wie lief der Wettkampf?",
+      "better": "Besser als geplant",
+      "as_planned": "Wie geplant",
+      "hard": "Schwierig"
+    },
+    "body": {
+      "label": "Und dein Körper?",
+      "fine": "Keine Beschwerden",
+      "soreness": "Muskelkater",
+      "pain": "Lokaler Schmerz"
+    },
+    "painWasThere": "Schmerzen vorbei",
+    "time": "Deine Zeit, wenn du möchtest",
+    "save": "Bilanz speichern",
+    "cancel": "Abbrechen",
+    "edit": "Bilanz bearbeiten",
+    "effect": {
+      "easy": "Die gesamte Erholung bleibt locker.",
+      "normal_return": "Deine gewohnten lockeren Läufe kommen vor dem Ende der Erholung zurück.",
+      "no_run": "Kein Laufen, solange die Schmerzen da sind."
+    },
+    "pending": "Die Erholungseinheiten sind noch nicht an deine Bilanz angepasst.",
+    "adapt": "Änderungen ansehen",
+    "painGone": "Die Schmerzen sind vorbei",
+    "painBack": "Die Schmerzen sind zurück",
+    "daysTitle": "Tag für Tag",
+    "painTitle": "Solange die Schmerzen da sind",
+    "emergencyTitle": "Notfälle",
+    "doctorTitle": "Wann du zum Arzt gehen solltest",
+    "twoDays": "{{from}} und {{to}}",
+    "days": "{{from}} bis {{to}}",
+    "doors": {
+      "race": {
+        "kicker": "Neuer Wettkampf",
+        "title": "Bereite den nächsten vor",
+        "body": "Ein Plan für seinen Termin, ausgehend von deiner aktuellen Form.",
+        "cta": "Plan erstellen"
+      },
+      "fit": {
+        "kicker": "Ohne Wettkampf",
+        "title": "Bleib fit",
+        "body": "Eine fertige Woche, die du einplanst, wann du möchtest.",
+        "cta": "Woche wählen"
+      }
+    },
+    "preview": {
+      "easy": "Das Laufen kommt zurück, weiterhin locker.",
+      "easyAgain": "Deine Läufe werden wieder kürzer und locker.",
+      "normal_return": "Bisher ist alles gut, deine gewohnten lockeren Läufe kommen zurück.",
+      "no_run": "Ruhe, Radfahren und Schwimmen ersetzen das Laufen, bis du angibst, dass die Schmerzen vorbei sind.",
+      "when": "Woche {{week}}, {{day}}",
+      "swapped": "{{to}}, {{duration}}, statt {{from}}",
+      "added": "{{to}}, {{duration}}",
+      "removed": "Ruhe statt {{from}}"
+    },
+    "menuAdd": "Erholung hinzufügen",
+    "menuRemove": "Erholung entfernen",
+    "added": "Erholung nach dem Wettkampf hinzugefügt",
+    "removed": "Erholung aus dem Plan entfernt",
+    "included": ", Erholung inbegriffen",
+    "refineHint_one": "{{count}} lockere Woche nach dem Wettkampf, die deine Bilanz danach anpasst.",
+    "refineHint_other": "{{count}} lockere Wochen nach dem Wettkampf, die deine Bilanz danach anpasst.",
+    "refine": "Erholung nach dem Wettkampf"
+  },
   "guidance": {
     "title": "Wochenratgeber",
     "tipLabel": "Tipp:",

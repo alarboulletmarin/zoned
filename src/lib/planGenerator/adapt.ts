@@ -20,7 +20,8 @@
  *
  * Additive: missed key sessions noted for UI suggestion.
  *
- * Protections: taper, race week (last), and past weeks are never modified.
+ * Protections: taper, race week, the recovery after it (the race debrief sets
+ * it, see raceRecovery.ts) and past weeks are never modified.
  *
  * References:
  * - Gabbett, T. (2016). ACWR for injury prevention
@@ -28,6 +29,7 @@
  */
 
 import type { TrainingPlan, PlanWeek, AutoChange } from "@/types/plan";
+import { isRecoveryAfterRace } from "@/lib/planUtils";
 
 // ── Types ──────────────────────────────────────────────────────
 
@@ -237,7 +239,7 @@ export function computeAdaptation(
   // ── Find modifiable future weeks ─────────────────────────────
 
   const futureWeeks = draft.weeks.filter(
-    w => w.weekNumber > currentWeekNumber && w.phase !== "taper" && w.weekNumber < draft.totalWeeks && !w.intermediateRace,
+    w => w.weekNumber > currentWeekNumber && w.phase !== "taper" && !isRecoveryAfterRace(draft, w) && w.weekNumber < draft.totalWeeks && !w.intermediateRace,
   );
   if (futureWeeks.length === 0) return noChange;
 
