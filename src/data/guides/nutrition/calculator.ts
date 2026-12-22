@@ -242,7 +242,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
         gelNumber++;
       }
 
-      // Add mid-race hydration reminders between gels for very long efforts
+      // Mid-race reminder: to thirst, never past it (hyponatremia, Almond 2005)
       if (durationMin > 150) {
         const midpoint = Math.round(durationMin / 2);
         const existing = timeline.find(
@@ -251,9 +251,9 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
         if (!existing) {
           timeline.push({
             timeMin: midpoint,
-            action: `Mi-course : vérifier l'hydratation. Boire même sans soif. Viser ${fluidMlPerHour}ml/h.`,
-            actionEn: `Mid-race: check hydration. Drink even without thirst. Target ${fluidMlPerHour}ml/h.`,
-            actionIt: `Metà gara: controlla l'idratazione. Bevi anche senza sete. Punta a ${fluidMlPerHour}ml/h.`,
+            action: `Mi-course : bois si tu as soif, ${fluidMlPerHour} ml/h au plus.`,
+            actionEn: `Mid-race: drink if you are thirsty, ${fluidMlPerHour} ml/h at most.`,
+            actionIt: `Metà gara: bevi se hai sete, al massimo ${fluidMlPerHour} ml/h.`,
           });
         }
       }

@@ -136,6 +136,50 @@
       "consistency": {
         "title": "What is left when you stop",
         "caption": "Aerobic fitness (VO2max) as a % of the starting level. Bottom: weeks off."
+      },
+      "protein": {
+        "title": "How much protein per day",
+        "caption": "In grams per kilo of body weight",
+        "adult": "Advice for an adult",
+        "old": "Older advice for runners",
+        "measured": "Measured after 20 km"
+      },
+      "loading": {
+        "title": "One day, and the tank is full",
+        "caption": "Sugar stores in the muscles, 100 = before. Bottom: days of eating plenty of carbohydrate."
+      },
+      "fueling": {
+        "title": "How much sugar per hour",
+        "caption": "In grams, by how long your race lasts",
+        "short": "About 1 h",
+        "medium": "From 1 h to 2 h 30",
+        "long": "More than 2 h 30",
+        "shortValue": "a few sips",
+        "mediumValue": "30 to 60",
+        "longValue": "up to 90"
+      },
+      "hydration": {
+        "title": "In Boston, who drank too much?",
+        "caption": "Out of 100 runners tested at the marathon finish",
+        "low": "Too little salt in the blood",
+        "normal": "Without this problem"
+      },
+      "cramps": {
+        "title": "The cramp passes faster",
+        "caption": "Length of a cramp triggered in the lab, in seconds",
+        "water": "After water",
+        "pickle": "After pickle juice"
+      },
+      "heat": {
+        "title": "What an adapted body gains",
+        "caption": "Gain over 5 km after six hot baths, in %",
+        "hot": "Race at 33 °C",
+        "cool": "Race at 18 °C",
+        "none": "none"
+      },
+      "supplements": {
+        "title": "The low dose of caffeine",
+        "caption": "Top: the dose in mg (3 mg per kilo). Bottom: your weight in kg."
       }
     },
     "home": "Home",
@@ -143,7 +187,6 @@
     "breadcrumb": "Breadcrumb",
     "pager": "Previous and next article",
     "loading": "Loading the article",
-    "readTimeLabel": "Reading time",
     "updatedOn": "updated {{date}}",
     "callout": {
       "tip": "Tip",
@@ -176,7 +219,8 @@
     "categories": {
       "fundamentals": "Fundamentals",
       "training": "Training",
-      "lifestyle": "Lifestyle"
+      "lifestyle": "Lifestyle",
+      "nutrition": "Nutrition"
     },
     "articleCount": "{{count}} article(s)",
     "readTime": "read",

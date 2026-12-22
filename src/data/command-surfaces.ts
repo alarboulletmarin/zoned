@@ -148,16 +148,6 @@ export const COMMAND_SURFACES: CommandSurface[] = [
     featured: true,
   },
   {
-    id: "guide-nutrition",
-    section: "guide",
-    title: "Guide nutrition",
-    titleEn: "Nutrition Guide",
-    subtitle: "Alimentation, hydratation et ravitaillement en course",
-    subtitleEn: "Fueling, hydration and race-day nutrition",
-    url: "/guides/nutrition",
-    keywords: ["nutrition", "alimentation", "hydratation", "glucides", "ravitaillement", "carbs", "fueling", "gels"],
-  },
-  {
     id: "guide-race-prep",
     section: "guide",
     title: "Guide préparation course",
@@ -185,7 +175,7 @@ export const COMMAND_SURFACES: CommandSurface[] = [
     subtitle: "Tout sur la nutrition du coureur",
     subtitleEn: "Everything about runner nutrition",
     url: "/nutrition",
-    keywords: ["nutrition", "alimentation", "hydratation", "glucides", "carbs", "energie"],
+    keywords: ["nutrition", "alimentation", "hydratation", "glucides", "ravitaillement", "carbs", "fueling", "gels", "energie"],
   },
 
   // --- Pages / outils ---

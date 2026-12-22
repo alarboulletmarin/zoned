@@ -8,7 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Eleven of the twelve Learn articles are now short sheets: the answer in one sentence, a chart, three to six points backed by studies with their links, and what to do, in one centred column. Each holds in 250 words (400 for the FAQ and its nine questions) and in plain words. Claims the studies do not support are gone or corrected: the 10% weekly rule did not reduce injuries, holding a stretch costs about 5% and only past a minute, 80/20 counts sessions rather than time, zone limits match the calculator. Nutrition follows separately. (#298)
+- The Learn articles are now short sheets: the answer in one sentence, a chart, three to six points backed by studies with their links, and what to do, in one centred column. Each holds in 250 words (400 for the FAQ and its nine questions) and in plain words. Claims the studies do not support are gone or corrected: the 10% weekly rule did not reduce injuries, holding a stretch costs about 5% and only past a minute, 80/20 counts sessions rather than time, zone limits match the calculator. (#298)
+- Nutrition has one entry, `/nutrition`: the fueling calculator, then seven short sheets (every day, the day before, during the race, drinking, cramps, heat, coffee and supplements). It replaces an article, a guide and a 14-section hub that repeated each other; `/learn/nutrition` and `/guides/nutrition` redirect to it. Advice with no study behind it is gone, such as drinking before being thirsty or magnesium against cramps; the calculator and the race simulator now say to drink when thirsty. (#298)
 
 ## [1.6.1] - 2026-12-18
 

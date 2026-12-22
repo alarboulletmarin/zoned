@@ -36,7 +36,6 @@ const contentLoaders: Record<string, () => Promise<{ default: ArticleContent }>>
   "testing-vma": () => import("./content/testing-vma"),
   warmup: () => import("./content/warmup"),
   recovery: () => import("./content/recovery"),
-  nutrition: () => import("./content/nutrition"),
   faq: () => import("./content/faq"),
   periodization: () => import("./content/periodization"),
   supercompensation: () => import("./content/supercompensation"),
@@ -44,6 +43,13 @@ const contentLoaders: Record<string, () => Promise<{ default: ArticleContent }>>
   "polarized-training": () => import("./content/polarized-training"),
   "progressive-overload": () => import("./content/progressive-overload"),
   consistency: () => import("./content/consistency"),
+  "everyday-eating": () => import("./content/everyday-eating"),
+  "carb-loading": () => import("./content/carb-loading"),
+  "race-fueling": () => import("./content/race-fueling"),
+  hydration: () => import("./content/hydration"),
+  cramps: () => import("./content/cramps"),
+  heat: () => import("./content/heat"),
+  supplements: () => import("./content/supplements"),
 };
 
 /**

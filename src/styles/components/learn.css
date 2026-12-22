@@ -3,8 +3,7 @@
  * Two screens, one door. The index reads mono kicker -> display title -> lede
  * -> a category filter on a rule -> the card grid, with the first card given
  * two columns instead of a tint. The reading view reads badge -> display title
- * capped at 24ch -> lede, then the article body in a 62ch column with the
- * table of contents in a sticky rail beside it.
+ * -> lede, then the chart, the points and the sources in one centred column.
  *
  * Both screens live inside the shell's .zn-page, which already pays the 40px
  * (20px mobile) screen margin once. The bands here draw rules that must reach
@@ -87,7 +86,7 @@
 /* ══ reading ════════════════════════════════════════════════════════════ */
 
 .zn-article__head {
-  padding: var(--sp-14) var(--pad-screen-x) var(--sp-15);
+  padding: var(--sp-14) var(--pad-screen-x) 0;
 }
 
 .zn-article__crumbs {
@@ -130,76 +129,32 @@
   color: var(--text-faint);
 }
 
-/* The body band: the reading column and its rail. Composed onto .zn-split, so
-   only the band's own padding, its rule and the column assignment live here.
-   The rail comes FIRST in the DOM and is placed into the second track on
-   desktop, which is what lets the same single table of contents be the
-   dropdown above the article on a phone and the sticky list beside it here. */
+/* A sheet (#298): one column, centred, the title and the pager included. */
+.zn-article > section,
 .zn-article__body {
-  padding: var(--gap-section) var(--pad-screen-x) var(--sp-17);
-}
-
-.zn-article__body > .zn-prose {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.zn-article__body > .zn-article__rail {
-  grid-column: 2;
-  grid-row: 1;
-  position: sticky;
-  inset-block-start: var(--sp-15);
-  align-self: start;
-}
-
-/* .zn-split has already collapsed to one column here: the placement goes with
-   it, and the rail stops sticking because it is no longer beside anything. */
-@media (max-width: 900px) {
-  .zn-article__body > .zn-prose,
-  .zn-article__body > .zn-article__rail {
-    grid-column: auto;
-    grid-row: auto;
-    position: static;
-  }
-}
-
-/* ══ sheet ══════════════════════════════════════════════════════════════
-   An article rewritten as a short sheet (#298): one column, centred, the
-   title and the pager included. */
-.zn-article[data-sheet] {
-  --sheet: 680px;
-}
-
-.zn-article[data-sheet] > section,
-.zn-article[data-sheet] > .zn-article__body {
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: calc(var(--sheet) + 2 * var(--pad-screen-x));
+  max-inline-size: calc(680px + 2 * var(--pad-screen-x));
   margin-inline: auto;
 }
 
-.zn-article[data-sheet] > .zn-article__head {
-  padding-block-end: 0;
+.zn-article__body {
+  padding: var(--sp-13) var(--pad-screen-x) var(--sp-15);
 }
 
-.zn-article[data-sheet] > .zn-article__body {
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: var(--sp-13) var(--sp-15);
-}
-
-.zn-article[data-sheet] .zn-prose {
+.zn-article .zn-prose {
   max-inline-size: none;
   font-size: var(--fs-body);
   line-height: 1.6;
 }
 
 /* The sources close the sheet: a reference list, quieter than the text. */
-.zn-article[data-sheet] .zn-prose > .zn-prose__list:last-child {
+.zn-article .zn-prose > .zn-prose__list:last-child {
   font: var(--type-body-sm);
   color: var(--text-muted);
 }
 
-.zn-article[data-sheet] .zn-prose > .zn-prose__list:last-child .zn-prose__link {
+.zn-article .zn-prose > .zn-prose__list:last-child .zn-prose__link {
   font-weight: inherit;
   color: inherit;
   overflow-wrap: anywhere;
@@ -549,22 +504,6 @@
   text-decoration: none;
 }
 
-.zn-prose__rule {
-  margin: var(--sp-4) 0;
-  border: none;
-  border-block-start: var(--border-rule);
-}
-
-/* A quotation the author did not pull out as a figure: a leading ink rule and
-   the muted ink. No italic, Space Grotesk's oblique at 19px is harder to read
-   than the thing it is meant to set apart. */
-.zn-prose__quote {
-  margin: 0;
-  padding-inline-start: var(--sp-11);
-  border-inline-start: var(--border-rule);
-  color: var(--text-muted);
-}
-
 /* The pulled-out block, a principle, a caution, a figure. One treatment for
    all four kinds, between two ink rules, with a mono label saying which kind
    it is. No tint, no coloured glyph, no second outline: the label is the only
@@ -617,4 +556,70 @@
 
 .zn-prose__table tr:last-child td {
   border-block-end: none;
+}
+
+/* ══ a page of sheets ═══════════════════════════════════════════════════
+   The same centred column as a sheet, for the pages that lead to them. */
+.zn-sheetpage {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 680px;
+  margin-inline: auto;
+  padding-block: var(--sp-14) var(--sp-17);
+}
+
+.zn-sheetpage__head {
+  display: grid;
+  gap: var(--sp-8);
+  margin-block-end: var(--sp-11);
+}
+
+.zn-sheetpage__head > h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.zn-sheetpage__block {
+  margin-block-start: var(--sp-14);
+}
+
+.zn-sheetlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zn-sheetlist > li + li {
+  border-block-start: 1px solid var(--line-faint);
+}
+
+.zn-sheetlist__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-8);
+  padding-block: var(--sp-8);
+  color: var(--text-body);
+  text-decoration: none;
+}
+
+.zn-sheetlist__title {
+  font: var(--fw-semibold) var(--fs-h4) / 1.2 var(--font-display);
+  letter-spacing: var(--ls-h4);
+}
+
+.zn-sheetlist__row:hover .zn-sheetlist__title {
+  color: var(--text-link);
+}
+
+.zn-sheetlist__answer {
+  grid-column: 1;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-sheetlist__row > svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--text-faint);
 }

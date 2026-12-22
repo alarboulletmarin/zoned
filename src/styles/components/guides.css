@@ -1,14 +1,13 @@
-/* The long-form family, methodology, the three practical guides, the two hubs.
+/* The long-form family, methodology, the two practical guides, the hub.
  *
- * Seven screens that are mostly words: /methodology, /plans/methodology,
- * /guides, /guides/nutrition, /guides/race-prep, /guides/warmup and
- * /nutrition. The design kit does not mock them, so the arrangement each of
+ * Five screens that are mostly words: /methodology, /plans/methodology,
+ * /guides, /guides/race-prep and /guides/warmup. The design kit does not mock them, so the arrangement each of
  * them already had is kept and only the paint changes.
  *
  * What this file does NOT contain: a reading treatment. The prose block
  * (.zn-prose and its parts) was written once for the articles and lives in
  * learn.css; every paragraph, list, table, quotation and pulled-out callout on
- * these seven screens is that same object. Nothing here restyles a <p>. The
+ * these five screens is that same object. Nothing here restyles a <p>. The
  * one thing added below is .zn-prose__figure, a slot for a piece of content
  * that is a drawing rather than a sentence, an exercise list, a checklist, a
  * proportion bar, so it can sit in the reading column at the reading rhythm
@@ -441,25 +440,6 @@
 .zn-guide__dot[data-phase="post"] {
   background: var(--surface-card);
   border: var(--border-rule);
-}
-
-/* ── the nutrition hub's rail ─────────────────────────────────────────── */
-
-/* The table of contents beside the fourteen themed bands. Below the split's
-   breakpoint there is nothing to sit beside, and the theme grid at the top of
-   the page is already the same index in card form, so the rail goes away
-   rather than repeating it. */
-.zn-guide__rail {
-  display: none;
-}
-
-@media (min-width: 901px) {
-  .zn-guide__rail {
-    display: block;
-    position: sticky;
-    inset-block-start: var(--sp-15);
-    align-self: start;
-  }
 }
 
 /* Le dessin d'en-tête d'un guide. Aligné sur la colonne de lecture, pas

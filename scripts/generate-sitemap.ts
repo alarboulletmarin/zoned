@@ -241,7 +241,6 @@ async function generateSitemap(): Promise<string> {
     // Nutrition hub (canonical landing page)
     { loc: "/nutrition", lastmod: shell },
     // Guide pages
-    { loc: "/guides/nutrition", lastmod: shell },
     { loc: "/guides/race-prep", lastmod: shell },
     { loc: "/guides/warmup", lastmod: shell },
     // Race simulator

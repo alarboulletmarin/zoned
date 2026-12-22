@@ -160,13 +160,6 @@ const getStaticRoutes = (glossaryTerms: number): RouteMeta[] => [
     image: "og-learn.png",
   },
   {
-    path: "/guides/nutrition",
-    title: "Guide nutrition",
-    description:
-      "S'alimenter en endurance : ratio 1:0,8, 1,8 g/kg de protéines, timing de la caféine, crampes et entraînement digestif. Avec calculateur personnalisé.",
-    image: "og-learn.png",
-  },
-  {
     path: "/guides/race-prep",
     title: "Guide préparation de course",
     description:
@@ -196,9 +189,9 @@ const getStaticRoutes = (glossaryTerms: number): RouteMeta[] => [
   },
   {
     path: "/nutrition",
-    title: "Hub nutrition",
+    title: "Nutrition du coureur",
     description:
-      "14 sections fondées sur les preuves : ratios glucidiques, cibles protéiques, compléments classés AIS, caféine, crampes et besoins féminins.",
+      "Que manger et boire quand on court : au quotidien, la veille, pendant la course. Sept fiches courtes et sourcées, et un calculateur de ravitaillement.",
     image: "og-learn.png",
   },
   {

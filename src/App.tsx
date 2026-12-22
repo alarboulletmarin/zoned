@@ -68,6 +68,7 @@ const LegalPage = lazyPage(() => import("@/pages/LegalPage").then(m => ({ defaul
 const AboutPage = lazyPage(() => import("@/pages/AboutPage").then(m => ({ default: m.AboutPage })));
 const AgentsPage = lazyPage(() => import("@/pages/AgentsPage").then(m => ({ default: m.AgentsPage })));
 const LearnPage = lazyPage(() => import("@/pages/LearnPage").then(m => ({ default: m.LearnPage })));
+const NutritionPage = lazyPage(() => import("@/pages/NutritionPage").then(m => ({ default: m.NutritionPage })));
 const MethodologyPage = lazyPage(() => import("@/pages/MethodologyPage").then(m => ({ default: m.MethodologyPage })));
 const ArticlePage = lazyPage(() => import("@/pages/ArticlePage").then(m => ({ default: m.ArticlePage })));
 const GlossaryPage = lazyPage(() => import("@/pages/GlossaryPage").then(m => ({ default: m.GlossaryPage })));
@@ -83,8 +84,6 @@ const PlanViewPage = lazyPage(() => import("@/pages/PlanViewPage").then(m => ({ 
 const PrebuiltPlansPage = lazyPage(() => import("@/pages/PrebuiltPlansPage").then(m => ({ default: m.PrebuiltPlansPage })));
 const PrebuiltPlanDetailPage = lazyPage(() => import("@/pages/PrebuiltPlanDetailPage").then(m => ({ default: m.PrebuiltPlanDetailPage })));
 const PlanMethodologyPage = lazyPage(() => import("@/pages/PlanMethodologyPage").then(m => ({ default: m.PlanMethodologyPage })));
-const NutritionGuidePage = lazyPage(() => import("@/pages/NutritionGuidePage").then(m => ({ default: m.NutritionGuidePage })));
-const NutritionHubPage = lazyPage(() => import("@/pages/NutritionHubPage").then(m => ({ default: m.NutritionHubPage })));
 const GuidesPage = lazyPage(() => import("@/pages/GuidesPage").then(m => ({ default: m.GuidesPage })));
 const CalculateursPage = lazyPage(() => import("@/pages/CalculateursPage").then(m => ({ default: m.CalculateursPage })));
 const ZonesCalculatorPage = lazyPage(() => import("@/pages/ZonesCalculatorPage").then(m => ({ default: m.ZonesCalculatorPage })));
@@ -420,6 +419,7 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
                           <Route path="/agents" element={<AgentsPage />} />
                           <Route path="/learn" element={<ModuleGate module="learn" canonical="/learn"><LearnPage /></ModuleGate>} />
                           <Route path="/methodology" element={<MethodologyPage />} />
+                          <Route path="/learn/nutrition" element={<NavigateKeepingQuery to="/nutrition" />} />
                           <Route path="/learn/:slug" element={<ModuleGate module="learn"><ArticlePage /></ModuleGate>} />
                           <Route path="/collections" element={<ModuleGate module="collections" canonical="/collections"><CollectionsPage /></ModuleGate>} />
                           <Route path="/collections/:slug" element={<ModuleGate module="collections"><CollectionDetailPage /></ModuleGate>} />
@@ -427,10 +427,10 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
                           <Route path="/glossary/:id" element={<GlossaryTermPage />} />
                           <Route path="/changelog" element={<ChangelogPage />} />
                           <Route path="/guides" element={<GuidesPage />} />
-                          <Route path="/guides/nutrition" element={<NutritionGuidePage />} />
+                          <Route path="/guides/nutrition" element={<NavigateKeepingQuery to="/nutrition" />} />
                           <Route path="/guides/race-prep" element={<RacePrepGuidePage />} />
                           <Route path="/guides/warmup" element={<WarmupGuidePage />} />
-                          <Route path="/nutrition" element={<NutritionHubPage />} />
+                          <Route path="/nutrition" element={<NutritionPage />} />
                           <Route path="/plans" element={<PlansPage />} />
                           <Route path="/plans/methodology" element={<PlanMethodologyPage />} />
                           <Route path="/plan/new" element={<PlanCreatePage />} />
