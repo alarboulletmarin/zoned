@@ -15,9 +15,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Two study links on the plan methodology page opened unrelated papers (Mujika and Padilla 2003, Buist 2008); the studies there now link through their DOI. (#298)
-
-### Fixed
-
 - In German, the fueling calculator's schedule and tips, and the race simulator's timeline, breakfast and mental cues, were shown in English. They are now in German. (#298)
 
 ## [1.6.1] - 2026-12-18
