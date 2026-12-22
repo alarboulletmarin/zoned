@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-22
+
+### Fixed
+
+- Updating the app no longer looks stuck: pressing Reload right away could stay on Updating for twenty seconds on a phone, because the new version downloaded its files one at a time. They now download together as soon as the version is found, and the app reloads about two seconds after the button, one if the download is already done. The next update is about three times faster, the ones after it ten times.
+
 ## [1.7.0] - 2026-12-22
 
 ### Added

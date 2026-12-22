@@ -187,7 +187,7 @@ export interface FoundRegistration {
  * qu'elle soit téléchargée.
  *
  * `needRefresh` ne vient qu'une fois le nouveau worker installé, c'est-à-dire
- * son precache entier téléchargé : 339 fichiers, que Workbox prend un par un
+ * son precache entier téléchargé : 339 fichiers, que Workbox prenait un par un
  * (GoogleChrome/workbox#2528). Plusieurs secondes sur la fibre, des dizaines
  * en 4G, et le bandeau arrivait d'autant plus tard (#334). Le navigateur, lui,
  * a trouvé le worker dès le chargement de la page.
@@ -232,4 +232,35 @@ export function afterInstall(worker: InstallingWorker | null | undefined, ready:
     done = true;
     ready();
   });
+}
+
+/**
+ * Downloads the new version's files from the page, all at once, while its
+ * worker installs.
+ *
+ * Chrome lets an installing worker have three requests in flight at most, and
+ * Workbox made only one (patches/workbox-precaching): 222 small files between
+ * 1.6.1 and 1.7.0, as many round trips, 21s at 80ms each. A page has no such
+ * limit, and `/assets/` is served immutable, so what it downloads is in the
+ * HTTP cache when the worker asks. The list is read from the worker's own
+ * script. Whatever fails here, the worker still downloads by itself.
+ */
+export async function warmUpdate(scriptUrl: string, get: typeof fetch = fetch): Promise<void> {
+  try {
+    const script = await (await get(scriptUrl)).text();
+    await Promise.allSettled(
+      precachedAssets(script).map(async (url) => {
+        const response = await get(url, { priority: "low" });
+        // Read to the end: an unread body may never reach the HTTP cache.
+        await response.arrayBuffer();
+      }),
+    );
+  } catch {
+    // Offline, or the script did not load: the worker's own download stands.
+  }
+}
+
+/** The hashed files listed in a Workbox worker, as absolute paths. */
+export function precachedAssets(script: string): string[] {
+  return [...script.matchAll(/["']?url["']?:\s*["'](assets\/[^"']+)["']/g)].map((match) => `/${match[1]}`);
 }

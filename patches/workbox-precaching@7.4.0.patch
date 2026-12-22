@@ -1,0 +1,50 @@
+diff --git a/PrecacheController.js b/PrecacheController.js
+index e00975e3762dc6382c39bebee04a89a651aae3d0..8bc5f0fc0dbb26c89a8798b4a326cf8c95709f6d 100644
+--- a/PrecacheController.js
++++ b/PrecacheController.js
+@@ -150,22 +150,29 @@ class PrecacheController {
+         return waitUntil(event, async () => {
+             const installReportPlugin = new PrecacheInstallReportPlugin();
+             this.strategy.plugins.push(installReportPlugin);
+-            // Cache entries one at a time.
+-            // See https://github.com/GoogleChrome/workbox/issues/2528
+-            for (const [url, cacheKey] of this._urlsToCacheKeys) {
+-                const integrity = this._cacheKeysToIntegrities.get(cacheKey);
+-                const cacheMode = this._urlsToCacheModes.get(url);
+-                const request = new Request(url, {
+-                    integrity,
+-                    cache: cacheMode,
+-                    credentials: 'same-origin',
+-                });
+-                await Promise.all(this.strategy.handleAll({
+-                    params: { cacheKey },
+-                    request,
+-                    event,
+-                }));
+-            }
++            // Zoned patch: four entries at a time. Workbox takes them one by
++            // one (https://github.com/GoogleChrome/workbox/issues/2528), one
++            // round trip per file: 20s on 4G for an update of 200 small files.
++            // Chrome runs three requests at most for an installing worker.
++            // The lanes share one iterator, so each entry is taken once.
++            const entries = this._urlsToCacheKeys.entries();
++            const lane = async () => {
++                for (const [url, cacheKey] of entries) {
++                    const integrity = this._cacheKeysToIntegrities.get(cacheKey);
++                    const cacheMode = this._urlsToCacheModes.get(url);
++                    const request = new Request(url, {
++                        integrity,
++                        cache: cacheMode,
++                        credentials: 'same-origin',
++                    });
++                    await Promise.all(this.strategy.handleAll({
++                        params: { cacheKey },
++                        request,
++                        event,
++                    }));
++                }
++            };
++            await Promise.all(Array.from({ length: 4 }, lane));
+             const { updatedURLs, notUpdatedURLs } = installReportPlugin;
+             if (process.env.NODE_ENV !== 'production') {
+                 printInstallDetails(updatedURLs, notUpdatedURLs);

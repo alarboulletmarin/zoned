@@ -1,4 +1,9 @@
 {
+ "1.7.1": {
+  "$src": "a43abe4a",
+  "changes.fixed.0.category": "PWA",
+  "changes.fixed.0.text": "Aggiornare l'app non sembra più bloccato: premere subito Ricarica poteva lasciare Aggiornamento sullo schermo per una ventina di secondi sul telefono, perché i file della nuova versione si scaricavano uno alla volta. Ora si scaricano insieme appena la versione viene trovata, e l'app si ricarica circa due secondi dopo il tocco, uno se il download è già finito. Il prossimo aggiornamento è circa tre volte più veloce, quelli dopo dieci volte."
+ },
  "1.7.0": {
   "$src": "0f174653",
   "changes.added.0.category": "Piani",

@@ -3,6 +3,20 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.7.1",
+    date: "2026-12-22",
+    changes: {
+      fixed: [
+        {
+          text: "Mettre à jour l'app ne donne plus l'impression d'être bloqué : appuyer tout de suite sur Recharger pouvait laisser Mise à jour affiché une vingtaine de secondes sur téléphone, parce que les fichiers de la nouvelle version se téléchargeaient un par un. Ils se téléchargent maintenant ensemble dès que la version est trouvée, et l'app recharge environ deux secondes après l'appui, une si le téléchargement est déjà fini. La prochaine mise à jour est environ trois fois plus rapide, les suivantes dix fois.",
+          textEn: "Updating the app no longer looks stuck: pressing Reload right away could stay on Updating for twenty seconds on a phone, because the new version downloaded its files one at a time. They now download together as soon as the version is found, and the app reloads about two seconds after the button, one if the download is already done. The next update is about three times faster, the ones after it ten times.",
+          category: "PWA",
+          categoryEn: "PWA",
+        },
+      ],
+    },
+  },
+  {
     version: "1.7.0",
     date: "2026-12-22",
     changes: {
