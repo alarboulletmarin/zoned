@@ -10,8 +10,9 @@
  */
 
 import { describe, expect, mock, test } from "bun:test";
+import { readFileSync } from "node:fs";
 
-import { UPDATE_CHECK_INTERVAL_MS, afterInstall, createUpdateChecker, watchUpdateFound } from "./swUpdate";
+import { UPDATE_CHECK_INTERVAL_MS, afterInstall, createUpdateChecker, precachedAssets, warmUpdate, watchUpdateFound } from "./swUpdate";
 
 /** A clock the test moves by hand. */
 function fakeClock(start = 1_000_000) {
@@ -345,5 +346,40 @@ describe("afterInstall", () => {
     afterInstall(worker, ready);
     worker.become("redundant");
     expect(ready).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("warmUpdate, the page downloading the new version", () => {
+  // Both spellings Workbox writes, minified and not; the rest is not hashed.
+  const script = 'x([{url:"index.html",revision:"1"},{url:"assets/a-1.js",revision:null},{"url": "assets/b-2.css"},{url:"favicon.svg",revision:"2"}])';
+  const getter = (answer: (url: string) => Promise<Response>) => mock(answer) as unknown as typeof fetch & ReturnType<typeof mock>;
+
+  test("lists the hashed files only", () => {
+    expect(precachedAssets(script)).toEqual(["/assets/a-1.js", "/assets/b-2.css"]);
+    expect(precachedAssets("")).toEqual([]);
+  });
+
+  test("asks for every file without waiting for the previous one", async () => {
+    const release: (() => void)[] = [];
+    const get = getter((url) =>
+      url === "/sw.js" ? Promise.resolve(new Response(script)) : new Promise((resolve) => release.push(() => resolve(new Response("")))));
+    const done = warmUpdate("/sw.js", get);
+    await Bun.sleep(0);
+    expect(release).toHaveLength(2);
+    release.forEach((go) => go());
+    await done;
+  });
+
+  test("offline, or one file failing: never throws", async () => {
+    await warmUpdate("/sw.js", getter(() => Promise.reject(new Error("offline"))));
+    const get = getter((url) => (url === "/assets/a-1.js" ? Promise.reject(new Error("cut")) : Promise.resolve(new Response(script))));
+    await warmUpdate("/sw.js", get);
+    expect(get).toHaveBeenCalledTimes(3);
+  });
+
+  // A Workbox upgrade would drop patches/workbox-precaching without a word.
+  test("the installed Workbox takes several files at a time", () => {
+    const source = readFileSync(new URL("../../node_modules/workbox-precaching/PrecacheController.js", import.meta.url), "utf8");
+    expect(source).toContain("Array.from({ length: 4 }, lane)");
   });
 });
