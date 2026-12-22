@@ -36,10 +36,6 @@
   margin-top: var(--sp-7);
 }
 
-.zn-crawl > .zn-disclosure__summary {
-  justify-content: space-between;
-}
-
 .zn-crawl__list a {
   font-size: 0.9rem;
 }

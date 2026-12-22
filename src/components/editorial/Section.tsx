@@ -13,7 +13,7 @@
  */
 
 import type { CSSProperties } from "react";
-import { ChevronDown } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { cn } from "@/lib/utils";
 import { EditorialTitle } from "./index";
 
@@ -24,7 +24,7 @@ export interface SectionProps {
   eyebrow?: string;
   /** Optional lead-in shown under the title. */
   description?: React.ReactNode;
-  /** Renders as <details>, keeping content in the DOM for SEO. */
+  /** Renders as a Disclosure, keeping content in the DOM for SEO. */
   collapsible?: boolean;
   defaultOpen?: boolean;
   /** Trailing content in the header row, e.g. a "see all" link. */
@@ -72,13 +72,9 @@ export function Section({
 
   if (collapsible) {
     return (
-      <details id={id} open={defaultOpen} className={cn("zn-disclosure", className)}>
-        <summary className="zn-disclosure__summary">
-          {heading}
-          <ChevronDown className="zn-disclosure__chevron" />
-        </summary>
-        <div className="zn-disclosure__panel">{children}</div>
-      </details>
+      <Disclosure id={id} open={defaultOpen} className={className} label={heading}>
+        {children}
+      </Disclosure>
     );
   }
 

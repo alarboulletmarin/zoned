@@ -12,8 +12,9 @@ import { formatDecimal as localizeDecimal } from "@/lib/i18n-utils";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, ChevronDown } from "@/components/icons";
+import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { ChronoValueInput, type ChronoFormat } from "@/components/ui/chrono-input";
+import { Disclosure } from "@/components/ui/disclosure";
 import { cn } from "@/lib/utils";
 
 export function ToolHeader({ kicker, title, lede }: { kicker: string; title: string; lede?: ReactNode }) {
@@ -238,13 +239,9 @@ export function Answer({
 export function Provenance({ children, title }: { children: ReactNode; title?: string }) {
   const { t } = useTranslation("calculators");
   return (
-    <details className="zn-calc-why">
-      <summary>
-        {title ?? t("kit.why")}
-        <ChevronDown size={16} className="zn-calc-why__chevron" />
-      </summary>
-      <div className="zn-calc-why__body">{children}</div>
-    </details>
+    <Disclosure className="zn-calc-why" label={title ?? t("kit.why")}>
+      {children}
+    </Disclosure>
   );
 }
 

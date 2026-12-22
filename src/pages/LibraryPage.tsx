@@ -23,6 +23,7 @@ import { useLanguage, usePickLocale, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
 import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/disclosure";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -740,12 +741,8 @@ export function LibraryPage() {
         </section>
 
         {!isLoading && allWorkouts.length > 0 && (
-          <details className="zn-crawl zn-disclosure">
-            <summary className="zn-disclosure__summary">
-              {t("catalogueIndex")}
-              <ChevronDown className="zn-disclosure__chevron" aria-hidden="true" />
-            </summary>
-            <nav className="zn-disclosure__panel" aria-label={t("catalogueIndex")}>
+          <Disclosure className="zn-crawl" label={t("catalogueIndex")}>
+            <nav aria-label={t("catalogueIndex")}>
               <ul className="zn-crawl__list">
                 {allWorkouts.map((workout) => (
                   <li key={workout.id}>
@@ -756,7 +753,7 @@ export function LibraryPage() {
                 ))}
               </ul>
             </nav>
-          </details>
+          </Disclosure>
         )}
       </div>
 

@@ -194,7 +194,7 @@ export function PaceCalculatorPage() {
             </>
           ) : (
             <p className="zn-calc-answer__say">
-              {t("tools.allures.noVma")} <Link to="/calculators/vma">{t("tools.allures.noVmaLink")}</Link>
+              {t("tools.allures.noVma")} <Link className="zn-inline-link" to="/calculators/vma">{t("tools.allures.noVmaLink")}</Link>
             </p>
           )}
         </Answer>

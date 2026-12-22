@@ -57,7 +57,8 @@
 
 .zn-session__crumb a {
   color: var(--text-faint);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
@@ -457,11 +458,7 @@
 
 /* Folded by default: nutrition, the science, the equipment list. The content
    stays in the DOM, a crawler reads it, and so does anyone who opens it.
-   The disclosure itself is `Section collapsible`, drawn once for the whole
-   app; all this owns is the rule above the first one. */
-.zn-session__folds {
-  border-block-start: var(--border-divider);
-}
+   The fold itself is `Section collapsible`, drawn once for the whole app. */
 
 /* ── trail profile ────────────────────────────────────────────────────── */
 
@@ -1371,12 +1368,6 @@
 .zn-session--run .zn-tip__icon,
 .zn-session--run .zn-tip .zn-clink {
   color: var(--text-body);
-}
-
-/* ── the one fold ───────────────────────────────────────────────── */
-
-.zn-session--run .zn-session__folds {
-  border-block-start: var(--border-divider);
 }
 
 /* ── related sessions ─────────────────────────────────────────────────── */

@@ -35,7 +35,8 @@
   min-block-size: 24px;
   min-inline-size: 24px;
   color: var(--text-muted);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
@@ -365,7 +366,7 @@
    composes .zn-measure, which already states 62ch.
 
    Nothing below styles a bare <a>. The glossary auto-linker paints its own
-   dotted ink underline (.zn-glink, content.css) and a paragraph can carry six
+   ink underline and `?` (.zn-glink, content.css) and a paragraph can carry six
    of them; a second link rule in the same sentence would fight it. A real
    markdown link carries .zn-prose__link and is the only anchor treated here.
    ══════════════════════════════════════════════════════════════════════ */

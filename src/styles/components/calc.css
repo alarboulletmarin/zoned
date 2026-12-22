@@ -360,13 +360,7 @@
   color: var(--text-muted);
 }
 
-.zn-calc-why > summary {
-  cursor: pointer;
-  min-block-size: var(--hit-min);
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  list-style: none;
+.zn-calc-why > .zn-disclosure__summary {
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
   letter-spacing: var(--ls-mono-label);
@@ -374,23 +368,7 @@
   color: var(--text-body);
 }
 
-/* The summary drew nothing that said it opens: it read as an empty
-   heading. The same chevron as every other fold of the site. */
-.zn-calc-why > summary::-webkit-details-marker {
-  display: none;
-}
-
-.zn-calc-why__chevron {
-  flex: none;
-  color: var(--text-faint);
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.zn-calc-why[open] .zn-calc-why__chevron {
-  transform: rotate(180deg);
-}
-
-.zn-calc-why__body p {
+.zn-calc-why p {
   margin: 0 0 var(--sp-4);
   line-height: 1.55;
 }
