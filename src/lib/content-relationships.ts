@@ -40,7 +40,7 @@ const ARTICLE_WORKOUT_CATEGORIES: Record<string, WorkoutCategory[]> = {
   "testing-vma": ["assessment", "vma_intervals"],
   warmup: ["recovery", "fartlek"],
   recovery: ["recovery", "endurance"],
-  nutrition: ["long_run", "race_pace"],
+  "race-fueling": ["long_run", "race_pace"],
   periodization: ["tempo", "threshold", "vma_intervals", "long_run"],
   "polarized-training": ["endurance", "vma_intervals"],
   "progressive-overload": ["endurance", "long_run", "hills"],
@@ -73,7 +73,7 @@ const CURATED_LINKS: Record<string, ContentRef[]> = {
     { type: "workout", id: "REC-005" },
     { type: "workout", id: "END-001" },
   ],
-  "article:nutrition": [
+  "article:race-fueling": [
     { type: "workout", id: "SL-001" },
     { type: "workout", id: "RP-001" },
   ],

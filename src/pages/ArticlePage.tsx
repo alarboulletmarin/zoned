@@ -11,111 +11,43 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { SEOHead } from "@/components/seo";
-import { StatBlock } from "@/components/domain/StatBlock";
 import { useArticle, useAdjacentArticles } from "@/hooks/useArticles";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { ReadingProgress } from "@/components/domain/ReadingProgress";
-import { TableOfContents } from "@/components/domain/TableOfContents";
 import { useLanguage, usePickLang, getLanguage } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
-import { RelatedContent } from "@/components/domain/RelatedContent";
 import { ARTICLE_FIGURES } from "@/components/domain/article/figures";
 import { articleQuestions } from "@/data/articles/questions";
-
-/** The four kinds of pulled-out block an article can carry. */
-type CalloutKind = "tip" | "warning" | "key" | "stat";
-type CalloutLabels = Record<CalloutKind, string>;
 
 /**
  * The article renderer.
  *
- * Handles the markdown-ish subset the article files actually use: headings,
- * bold, links, wiki-links, bullet and numbered lists, tables, rules, plain
- * blockquotes and the four marker-prefixed callouts. Everything it emits
- * carries a `.zn-prose__*` class, the reading treatment lives in
- * `src/styles/components/learn.css` and is shared with the guides.
- *
- * `labels` is passed in rather than translated here: this is a plain function,
- * not a component, so it has no hook of its own.
+ * Handles the markdown-ish subset the sheets use: headings, bold, links and
+ * bullet lists. Everything it emits carries a `.zn-prose__*` class, the reading
+ * treatment lives in `src/styles/components/learn.css` and is shared with the
+ * guides.
  */
 function renderMarkdown(
   content: string,
-  labels: CalloutLabels,
   lang: SupportedLanguage,
 ): React.ReactNode {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
-  let inTable = false;
-  let tableRows: string[][] = [];
-  let inList = false;
-  let listOrdered = false;
   let listItems: string[] = [];
   let key = 0;
 
   const flushList = () => {
-    if (inList && listItems.length > 0) {
-      const items = listItems.map((item, i) => (
-        <li key={i}>{parseInline(item)}</li>
-      ));
-      elements.push(
-        listOrdered ? (
-          <ol key={key++} className="zn-prose__list" data-ordered="true">
-            {items}
-          </ol>
-        ) : (
-          <ul key={key++} className="zn-prose__list">
-            {items}
-          </ul>
-        ),
-      );
-      listItems = [];
-      inList = false;
-      listOrdered = false;
-    }
-  };
-
-  const flushTable = () => {
-    if (inTable && tableRows.length > 0) {
-      const header = tableRows[0];
-      const body = tableRows.slice(2); // Skip header and separator
-      elements.push(
-        <div key={key++} className="zn-scroll-x">
-          <table className="zn-prose__table">
-            <thead>
-              <tr>
-                {header.map((cell, i) => (
-                  <th key={i} scope="col">
-                    {parseInline(cell.trim())}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {body.map((row, i) => (
-                <tr key={i}>
-                  {row.map((cell, j) => (
-                    <td key={j}>{parseInline(cell.trim())}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>,
-      );
-      tableRows = [];
-      inTable = false;
-    }
-  };
-
-  const parseInline = (raw: string): React.ReactNode => {
-    // A wiki-link names a glossary entry by its id. The id is not prose, so
-    // the brackets come off and the hyphens become spaces, the auto-linker
-    // then matches the phrase exactly as it does everywhere else, instead of
-    // the reader being shown "[[seuil-lactique]]" mid-sentence.
-    const text = raw.replace(/\[\[([^\]]+)\]\]/g, (_, id: string) =>
-      id.replace(/-/g, " "),
+    if (listItems.length === 0) return;
+    elements.push(
+      <ul key={key++} className="zn-prose__list">
+        {listItems.map((item, i) => (
+          <li key={i}>{parseInline(item)}</li>
+        ))}
+      </ul>,
     );
+    listItems = [];
+  };
 
+  const parseInline = (text: string): React.ReactNode => {
     // Split on bold markers and links, producing React elements
     const parts: React.ReactNode[] = [];
     let partKey = 0;
@@ -138,7 +70,7 @@ function renderMarkdown(
       } else if (match[4] !== undefined && match[5] !== undefined) {
         // Link: [text](url)
         parts.push(
-          <a key={partKey++} href={/^\/(?:workout|glossary|learn|collections|calculators|library|guides|plans\/methodology|plan\/(?:prebuilt|new\/prebuilt)|weeks\/(?:prebuilt|new\/prebuilt))(?:[/?#]|$)/.test(match[5]) ? localePath(match[5], lang) : match[5]} className="zn-prose__link">
+          <a key={partKey++} href={/^\/(?:workout|glossary|learn|nutrition|collections|calculators|library|guides|plans\/methodology|plan\/(?:prebuilt|new\/prebuilt)|weeks\/(?:prebuilt|new\/prebuilt))(?:[/?#]|$)/.test(match[5]) ? localePath(match[5], lang) : match[5]} className="zn-prose__link">
             {match[4]}
           </a>,
         );
@@ -161,108 +93,7 @@ function renderMarkdown(
     return <>{parts}</>;
   };
 
-  /**
-   * A pulled-out block. One treatment for the four kinds, two ink rules and a
-   * mono label, because the label is the only thing that differs, and a
-   * coloured panel per kind would spend four accents on a page allowed one.
-   */
-  const renderCallout = (
-    kind: CalloutKind,
-    text: string,
-    calloutKey: number,
-  ): React.ReactNode => (
-    <aside key={calloutKey} className="zn-prose__callout" data-kind={kind}>
-      <span className="zn-kicker zn-prose__callout-label">{labels[kind]}</span>
-      <p className="zn-prose__callout-text">{parseInline(text)}</p>
-    </aside>
-  );
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    // Blockquote / Callout blocks
-    if (line.startsWith("> ") || line === ">") {
-      flushList();
-      flushTable();
-
-      // Collect consecutive blockquote lines
-      const blockLines: string[] = [];
-      while (i < lines.length && (lines[i].startsWith("> ") || lines[i] === ">")) {
-        blockLines.push(lines[i].startsWith("> ") ? lines[i].slice(2) : "");
-        i++;
-      }
-      i--; // Back up since the for loop will increment
-
-      const firstLine = blockLines[0];
-
-      // Detect callout type from first line
-      let calloutType: CalloutKind | null = null;
-      let markerLength = 0;
-
-      if (firstLine.startsWith("\u{1F4A1}")) {
-        calloutType = "tip";
-        markerLength = "\u{1F4A1}".length;
-      } else if (firstLine.startsWith("TIP:")) {
-        calloutType = "tip";
-        markerLength = 4;
-      } else if (firstLine.startsWith("\u{26A0}\u{FE0F}")) {
-        calloutType = "warning";
-        markerLength = "\u{26A0}\u{FE0F}".length;
-      } else if (firstLine.startsWith("WARNING:")) {
-        calloutType = "warning";
-        markerLength = 8;
-      } else if (firstLine.startsWith("\u{1F4CC}")) {
-        calloutType = "key";
-        markerLength = "\u{1F4CC}".length;
-      } else if (firstLine.startsWith("KEY:")) {
-        calloutType = "key";
-        markerLength = 4;
-      } else if (firstLine.startsWith("\u{1F4CA}")) {
-        calloutType = "stat";
-        markerLength = "\u{1F4CA}".length;
-      } else if (firstLine.startsWith("STAT:")) {
-        calloutType = "stat";
-        markerLength = 5;
-      }
-
-      if (calloutType) {
-        // Strip marker from first line and join all lines
-        blockLines[0] = firstLine.slice(markerLength).trimStart();
-        const text = blockLines.join(" ").trim();
-        elements.push(renderCallout(calloutType, text, key++));
-      } else {
-        // Regular blockquote (no recognized marker)
-        const text = blockLines.join(" ").trim();
-        elements.push(
-          <blockquote key={key++} className="zn-prose__quote">
-            {parseInline(text)}
-          </blockquote>,
-        );
-      }
-      continue;
-    }
-
-    // Horizontal rule
-    if (line.trim() === "---") {
-      flushList();
-      flushTable();
-      elements.push(<hr key={key++} className="zn-prose__rule" />);
-      continue;
-    }
-
-    // Table detection
-    if (line.includes("|") && line.trim().startsWith("|")) {
-      flushList();
-      if (!inTable) {
-        inTable = true;
-        tableRows = [];
-      }
-      tableRows.push(line.split("|").filter((c) => c.trim() !== ""));
-      continue;
-    } else if (inTable) {
-      flushTable();
-    }
-
+  for (const line of lines) {
     // Headers
     if (line.startsWith("## ")) {
       flushList();
@@ -291,37 +122,13 @@ function renderMarkdown(
       continue;
     }
 
-    // Bullet list
-    if (line.trim().startsWith("- ")) {
-      if (inList && listOrdered) flushList();
-      inList = true;
-      listOrdered = false;
-      listItems.push(line.trim().slice(2));
+    if (line.startsWith("- ")) {
+      listItems.push(line.slice(2));
       continue;
     }
 
-    // Numbered list
-    const numbered = line.trim().match(/^\d+\.\s(.*)$/);
-    if (numbered) {
-      if (inList && !listOrdered) flushList();
-      inList = true;
-      listOrdered = true;
-      listItems.push(numbered[1]);
-      continue;
-    }
-
-    // Empty line. A blank line between two items does NOT end the list, the
-    // article files space their numbered steps out, and closing the list on
-    // every gap turned one sequence of four steps into four one-item lists.
     if (line.trim() === "") {
-      const next = lines.slice(i + 1).find((l) => l.trim() !== "");
-      const continues =
-        inList &&
-        next !== undefined &&
-        (listOrdered
-          ? /^\d+\.\s/.test(next.trim())
-          : next.trim().startsWith("- "));
-      if (!continues) flushList();
+      flushList();
       continue;
     }
 
@@ -335,7 +142,6 @@ function renderMarkdown(
   }
 
   flushList();
-  flushTable();
 
   return elements;
 }
@@ -391,9 +197,7 @@ export function ArticlePage() {
   const heading = localize.text(article, "title", { badge: true });
   const lede = localize.text(article, "description");
   const content = body.value;
-  // A sheet: the article has its chart, and drops the long-read furniture.
-  const isSheet = Object.hasOwn(ARTICLE_FIGURES, article.slug);
-  const Figure = isSheet ? ARTICLE_FIGURES[article.slug] : null;
+  const Figure = ARTICLE_FIGURES[article.slug];
   const title = heading.value;
   const description = lede.value;
   const truncatedDescription = description.length > 155 ? description.slice(0, 152) + "..." : description;
@@ -415,13 +219,6 @@ export function ArticlePage() {
     .replace(/\[(.*?)\]\(.*?\)/g, "$1")
     .split(/\s+/)
     .filter((w) => w.length > 0).length;
-
-  const calloutLabels: CalloutLabels = {
-    tip: t("content:article.callout.tip"),
-    warning: t("content:article.callout.warning"),
-    key: t("content:article.callout.key"),
-    stat: t("content:article.callout.stat"),
-  };
 
   return (
     <>
@@ -497,9 +294,8 @@ export function ArticlePage() {
             : []),
         ]}
       />
-      {!isSheet && <ReadingProgress />}
 
-      <div className="zn-article" data-sheet={isSheet ? "true" : undefined}>
+      <div className="zn-article">
         {/* 1, where you are, what this is, and what it is called */}
         <section
           className="zn-stack zn-article__head"
@@ -554,50 +350,20 @@ export function ArticlePage() {
           </p>
         </section>
 
-        {/* 2, the reading column, and the rail that says how long and where.
-            The rail is first in the DOM so it lands above the article on a
-            phone and beside it on a desktop. */}
-        <div
-          className="zn-split zn-article__body"
-          style={
-            {
-              "--split": "1fr 300px",
-              "--gap": "var(--sp-18)",
-            } as CSSProperties
-          }
-        >
-          {!isSheet && (
-            <aside
-              className="zn-stack zn-article__rail"
-              style={{ "--gap": "var(--sp-11)" } as CSSProperties}
-            >
-              <StatBlock
-                tone="card"
-                size="sm"
-                value={`${article.readTime} ${t("common:units.minutes")}`}
-                label={t("content:article.readTimeLabel")}
-              />
-              <TableOfContents content={content} />
-            </aside>
-          )}
-
+        {/* 2, one centred column: the chart, the points, the sources */}
+        <div className="zn-article__body">
           <article className="zn-prose zn-measure" lang={body.lang}>
             {body.mark && <div className="zn-fallback-row__mark zn-fallback-row__mark--lead">{body.mark}</div>}
             {Figure && <Figure />}
-            {renderMarkdown(content, calloutLabels, lang)}
+            {renderMarkdown(content, lang)}
           </article>
         </div>
 
-        {/* 3, what to read next. Related content, the two neighbours, the way
-            back, one band, so an article with no neighbours never leaves a
-            rule with nothing under it. */}
+        {/* 3, the two neighbours and the way back */}
         <section
           className="zn-section zn-stack"
           style={{ "--gap": "var(--sp-15)" } as CSSProperties}
         >
-          {/* A sheet already links its sessions under "In practice". */}
-          {!isSheet && <RelatedContent source={{ type: "article", id: article.slug }} />}
-
           {(prev || next) && (
             <nav
               className="zn-grid"

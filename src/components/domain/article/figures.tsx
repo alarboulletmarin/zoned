@@ -203,6 +203,115 @@ function SupercompensationFigure() {
   );
 }
 
+/** Kato 2016. The first two are the figures it compares itself with. */
+function ProteinFigure() {
+  const { t, n } = useFigure("protein");
+  return (
+    <SheetBars
+      title={t("title")}
+      caption={t("caption")}
+      bars={[
+        { label: t("adult"), value: n(0.8), to: 0.8 },
+        { label: t("old"), value: `${n(1.2)}-${n(1.4)}`, to: 1.4 },
+        { label: t("measured"), value: n(1.8), to: 1.83, mark: true },
+      ]}
+    />
+  );
+}
+
+/** Bussau 2002: 95 mmol/kg, then 180 after one day, stable after three. */
+function LoadingFigure() {
+  const { t } = useFigure("loading");
+  return (
+    <SheetBars
+      layout="columns"
+      title={t("title")}
+      caption={t("caption")}
+      bars={[
+        { label: 0, value: 100, to: 100 },
+        { label: 1, value: 190, to: 190, mark: true },
+        { label: 3, value: 190, to: 190 },
+      ]}
+    />
+  );
+}
+
+/** Jeukendrup 2014, Burke 2011. */
+function FuelingFigure() {
+  const { t } = useFigure("fueling");
+  return (
+    <SheetBars
+      title={t("title")}
+      caption={t("caption")}
+      max={90}
+      bars={[
+        { label: t("short"), value: t("shortValue"), to: 5 },
+        { label: t("medium"), value: t("mediumValue"), from: 30, to: 60 },
+        { label: t("long"), value: t("longValue"), from: 30, to: 90, mark: true },
+      ]}
+    />
+  );
+}
+
+/** Almond 2005. */
+function HydrationFigure() {
+  const { t } = useFigure("hydration");
+  return (
+    <SheetBars
+      title={t("title")}
+      caption={t("caption")}
+      max={100}
+      bars={[
+        { label: t("low"), value: 13, to: 13, mark: true },
+        { label: t("normal"), value: 87, to: 87 },
+      ]}
+    />
+  );
+}
+
+/** Miller 2010. */
+function CrampsFigure() {
+  const { t } = useFigure("cramps");
+  return (
+    <SheetBars
+      title={t("title")}
+      caption={t("caption")}
+      bars={[
+        { label: t("water"), value: 134, to: 134 },
+        { label: t("pickle"), value: 85, to: 85, mark: true },
+      ]}
+    />
+  );
+}
+
+/** Zurawlew 2016. */
+function HeatFigure() {
+  const { t, n } = useFigure("heat");
+  return (
+    <SheetBars
+      title={t("title")}
+      caption={t("caption")}
+      bars={[
+        { label: t("hot"), value: n(4.9), to: 4.9, mark: true },
+        { label: t("cool"), value: t("none"), to: 0 },
+      ]}
+    />
+  );
+}
+
+/** Southward 2018, the low end: 3 mg per kilo. */
+function CaffeineFigure() {
+  const { t } = useFigure("supplements");
+  return (
+    <SheetBars
+      layout="columns"
+      title={t("title")}
+      caption={t("caption")}
+      bars={[50, 60, 70, 80, 90].map((kg) => ({ label: kg, value: kg * 3, to: kg * 3 }))}
+    />
+  );
+}
+
 /**
  * The articles written as short sheets (#298), each with its chart, or null
  * when a chart would say nothing. A sheet is one centred column: no table of
@@ -220,4 +329,11 @@ export const ARTICLE_FIGURES: Record<string, ComponentType | null> = {
   "polarized-training": PolarizedFigure,
   "progressive-overload": OverloadFigure,
   consistency: ConsistencyFigure,
+  "everyday-eating": ProteinFigure,
+  "carb-loading": LoadingFigure,
+  "race-fueling": FuelingFigure,
+  hydration: HydrationFigure,
+  cramps: CrampsFigure,
+  heat: HeatFigure,
+  supplements: CaffeineFigure,
 };

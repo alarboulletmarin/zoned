@@ -66,19 +66,6 @@ export const articleMetadata: ArticleMeta[] = [
     updatedAt: "2026-12-22",
   },
   {
-    id: "nutrition",
-    slug: "nutrition",
-    title: "Nutrition du coureur",
-    titleEn: "The Runner's Nutrition",
-    description:
-      "Alimenter la performance : avant, pendant et après l'effort",
-    descriptionEn: "Fueling performance: before, during and after effort",
-    category: "lifestyle",
-    readTime: 12,
-    publishedAt: "2025-11-15",
-    updatedAt: "2026-05-09",
-  },
-  {
     id: "faq",
     slug: "faq",
     title: "Questions fréquentes",
@@ -176,6 +163,104 @@ export const articleMetadata: ArticleMeta[] = [
     publishedAt: "2026-03-22",
     updatedAt: "2026-12-22",
   },
+  {
+    id: "everyday-eating",
+    slug: "everyday-eating",
+    title: "Manger au quotidien quand on court",
+    titleEn: "Everyday Eating for Runners",
+    description:
+      "Des féculents, des protéines à chaque repas, et surtout manger assez.",
+    descriptionEn:
+      "Starchy food, protein at every meal and, above all, enough food.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "carb-loading",
+    slug: "carb-loading",
+    title: "Faire le plein avant la course",
+    titleEn: "Carb Loading Before a Race",
+    description:
+      "La veille, repose-toi et mange beaucoup de pâtes, de riz ou de pain. Un jour suffit.",
+    descriptionEn:
+      "The day before, rest and eat plenty of pasta, rice or bread. One day is enough.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "race-fueling",
+    slug: "race-fueling",
+    title: "Manger pendant la course",
+    titleEn: "Eating During a Race",
+    description:
+      "Moins d'une heure, rien n'est obligatoire. Plus long, prends du sucre régulièrement.",
+    descriptionEn:
+      "Under an hour, nothing is compulsory. For longer, take sugar regularly.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "hydration",
+    slug: "hydration",
+    title: "Boire quand on court",
+    titleEn: "Drinking When You Run",
+    description:
+      "Bois quand tu as soif. Pas avant, pas beaucoup plus.",
+    descriptionEn:
+      "Drink when you are thirsty. Not before, not much more.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "cramps",
+    slug: "cramps",
+    title: "Les crampes du coureur",
+    titleEn: "Muscle Cramps in Runners",
+    description:
+      "Elles viennent surtout d'un effort trop rapide pour toi, pas d'un manque d'eau.",
+    descriptionEn:
+      "They mostly come from running too fast for you, not from a lack of water.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "heat",
+    slug: "heat",
+    title: "Courir quand il fait chaud",
+    titleEn: "Running in the Heat",
+    description:
+      "Ralentis, et laisse à ton corps une semaine pour s'habituer.",
+    descriptionEn:
+      "Slow down, and give your body a week to get used to it.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "supplements",
+    slug: "supplements",
+    title: "Café et compléments : ce qui marche",
+    titleEn: "Coffee and Supplements: What Works",
+    description:
+      "La caféine aide un peu. La plupart des autres produits, non.",
+    descriptionEn:
+      "Caffeine helps a little. Most other products do not.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
 ];
 
 /**
@@ -185,6 +270,7 @@ export const articleCategories: ArticleCategory[] = [
   "fundamentals",
   "training",
   "lifestyle",
+  "nutrition",
 ];
 
 /**

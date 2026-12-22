@@ -136,6 +136,50 @@
       "consistency": {
         "title": "Was bleibt, wenn man aufhört",
         "caption": "Ausdauer (VO2max) in % des Ausgangsniveaus. Unten die Wochen Pause."
+      },
+      "protein": {
+        "title": "Wie viel Eiweiß pro Tag",
+        "caption": "In Gramm pro Kilo Körpergewicht",
+        "adult": "Empfehlung für Erwachsene",
+        "old": "Frühere Empfehlung für Läufer",
+        "measured": "Gemessen nach 20 km"
+      },
+      "loading": {
+        "title": "Ein Tag, und der Tank ist voll",
+        "caption": "Zuckerspeicher in den Muskeln, 100 = vorher. Unten die Tage mit vielen Kohlenhydraten."
+      },
+      "fueling": {
+        "title": "Wie viel Zucker pro Stunde",
+        "caption": "In Gramm, je nach Dauer deines Rennens",
+        "short": "Etwa 1 h",
+        "medium": "Von 1 h bis 2 h 30",
+        "long": "Mehr als 2 h 30",
+        "shortValue": "ein paar Schlucke",
+        "mediumValue": "30 bis 60",
+        "longValue": "bis zu 90"
+      },
+      "hydration": {
+        "title": "Wer trank in Boston zu viel?",
+        "caption": "Von 100 getesteten Läufern im Marathonziel",
+        "low": "Zu wenig Salz im Blut",
+        "normal": "Ohne dieses Problem"
+      },
+      "cramps": {
+        "title": "Der Krampf vergeht schneller",
+        "caption": "Dauer eines im Labor ausgelösten Krampfs, in Sekunden",
+        "water": "Nach Wasser",
+        "pickle": "Nach Gurkenwasser"
+      },
+      "heat": {
+        "title": "Was ein angepasster Körper gewinnt",
+        "caption": "Gewinn über 5 km nach sechs heißen Bädern, in %",
+        "hot": "Lauf bei 33 °C",
+        "cool": "Lauf bei 18 °C",
+        "none": "keiner"
+      },
+      "supplements": {
+        "title": "Die niedrige Koffeindosis",
+        "caption": "Oben die Dosis in mg (3 mg pro Kilo). Unten dein Gewicht in kg."
       }
     },
     "home": "Startseite",
@@ -143,7 +187,6 @@
     "breadcrumb": "Brotkrumennavigation",
     "pager": "Vorheriger und nächster Artikel",
     "loading": "Artikel wird geladen",
-    "readTimeLabel": "Lesezeit",
     "updatedOn": "aktualisiert am {{date}}",
     "callout": {
       "tip": "Tipp",
@@ -176,7 +219,8 @@
     "categories": {
       "fundamentals": "Grundlagen",
       "training": "Training",
-      "lifestyle": "Alltag"
+      "lifestyle": "Alltag",
+      "nutrition": "Ernährung"
     },
     "articleCount": "{{count}} Artikel",
     "readTime": "Lesezeit",

@@ -10,7 +10,9 @@
     { "source": "/calculators/equivalence", "destination": "/calculators/vma", "permanent": true },
     { "source": "/calculators/convertisseur", "destination": "/calculators/allures", "permanent": true },
     { "source": "/collections/objectif-ultra", "destination": "/collections/objectif-trail-long", "permanent": true },
-    { "source": "/my-zones", "destination": "/calculators/zones", "permanent": true }
+    { "source": "/my-zones", "destination": "/calculators/zones", "permanent": true },
+    { "source": "/guides/nutrition", "destination": "/nutrition", "permanent": true },
+    { "source": "/learn/nutrition", "destination": "/nutrition", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" },
@@ -25,7 +27,7 @@
       "dest": "/_en"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "en" }],
       "dest": "/_en/$1"
     },
@@ -35,7 +37,7 @@
       "dest": "/_it"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "it" }],
       "dest": "/_it/$1"
     },
@@ -45,7 +47,7 @@
       "dest": "/_de"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "de" }],
       "dest": "/_de/$1"
     }

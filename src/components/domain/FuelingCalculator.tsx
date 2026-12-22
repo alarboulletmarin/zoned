@@ -1,17 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  Utensils,
-  Droplets,
-  Clock,
-  Zap,
-  Heart as HeartIcon,
-  Leaf,
-  Flame,
-} from "@/components/icons";
-import type { IconProps } from "@/components/icons";
+import { useSearchParams } from "react-router-dom";
 import {
   Card,
   CardHeader,
@@ -20,34 +9,15 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { SEOHead } from "@/components/seo";
 import { StatBlock } from "@/components/domain/StatBlock";
-import {
-  nutritionSections,
-  calculateFueling,
-} from "@/data/guides/nutrition";
-import type { NutritionBlock } from "@/data/guides/nutrition";
-import { pickLang, useLanguage } from "@/lib/i18n-utils";
+import { calculateFueling } from "@/data/guides/nutrition/calculator";
+import { useLanguage } from "@/lib/i18n-utils";
 import { LocalText } from "@/components/domain/translate";
 import { StepChrono, StepField } from "@/components/calc";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { useSettings } from "@/hooks/useSettings";
 import { raceLabel } from "@/lib/myNumbers";
 import { convertDistance } from "@/lib/units";
-
-// ---------------------------------------------------------------------------
-// Icon mapping: section icon names -> components
-// ---------------------------------------------------------------------------
-const SECTION_ICONS: Record<string, React.ComponentType<IconProps>> = {
-  UtensilsCrossed: Utensils,
-  Wheat: Flame,
-  Clock: Clock,
-  Zap: Zap,
-  Droplets: Droplets,
-  HeartPulse: HeartIcon,
-  Leaf: Leaf,
-};
 
 // ---------------------------------------------------------------------------
 // The four usual distances, for a race that is not in a plan
@@ -68,69 +38,8 @@ const MI_PER_KM = convertDistance(1, "imperial");
 const LB_PER_KG = 2.20462;
 const ML_PER_FL_OZ = 29.5735;
 
-// ---------------------------------------------------------------------------
-// Content block renderer
-//
-// The reading treatment is the articles' own, .zn-prose and its parts, from
-// learn.css. Nothing here restyles a paragraph; a tip and a warning are the
-// same pulled-out callout an article uses, told apart by a mono label.
-// ---------------------------------------------------------------------------
-function renderBlock(
-  block: NutritionBlock,
-  index: number,
-  calloutLabel: (kind: "tip" | "warning") => string,
-) {
-  switch (block.type) {
-    case "paragraph":
-      return (
-        <LocalText key={index} of={block} field="text" glossary={{ as: "p", className: "zn-prose__p" }} />
-      );
-
-    case "list":
-      return (
-        <ul key={index} className="zn-prose__list">
-          {block.items?.map((item, i) => (
-            <li key={i}><LocalText of={item} field="text" /></li>
-          ))}
-        </ul>
-      );
-
-    case "tip":
-    case "warning":
-      return (
-        <aside key={index} className="zn-prose__callout" data-kind={block.type}>
-          <span className="zn-kicker zn-prose__callout-label">
-            {calloutLabel(block.type)}
-          </span>
-          <p className="zn-prose__callout-text"><LocalText of={block} field="text" /></p>
-        </aside>
-      );
-
-    case "table":
-      return (
-        <div key={index} className="zn-scroll-x">
-          <table className="zn-prose__table">
-            <tbody>
-              {block.rows?.map((row, i) => (
-                <tr key={i}>
-                  <td><LocalText of={row} field="label" /></td>
-                  <td><LocalText of={row} field="value" /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-
-    default:
-      return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Fueling Calculator
-// ---------------------------------------------------------------------------
-function FuelingCalculator() {
+/** The plan for one race: carbs, gels, water and salt per hour, then minute by minute. */
+export function FuelingCalculator() {
   const { t } = useTranslation(["guides", "simulator"]);
   const lang = useLanguage();
   const imperial = useSettings().settings.unitSystem === "imperial";
@@ -366,143 +275,4 @@ function formatTimeMin(min: number): string {
   if (abs >= 60 && abs % 60 === 0) return `${abs / 60} h`;
   if (abs >= 60) return `${Math.floor(abs / 60)} h ${abs % 60} min`;
   return `${abs} min`;
-}
-
-// ---------------------------------------------------------------------------
-// Main page component
-// ---------------------------------------------------------------------------
-export function NutritionGuidePage() {
-  const { t } = useTranslation("guides");
-  const calloutLabel = (kind: "tip" | "warning") =>
-    t(`content:article.callout.${kind}`);
-
-  return (
-    <>
-      <SEOHead
-        title={t("nutrition.pageTitle")}
-        description={t("nutrition.seoDescription")}
-        canonical="/guides/nutrition"
-        jsonLd={[
-          {
-            "@type": "Article",
-            name: t("nutrition.seoArticleName"),
-            description: t("nutrition.seoArticleDescription"),
-            url: "https://zoned.run/guides/nutrition",
-          },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: t("home"), item: "https://zoned.run/" },
-              { "@type": "ListItem", position: 2, name: "Guides", item: "https://zoned.run/guides" },
-              { "@type": "ListItem", position: 3, name: t("nutrition.pageTitle") },
-            ],
-          },
-          {
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: t("nutrition.faq.carbsPerDay"),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: t("nutrition.faq.carbsPerDayAnswer"),
-                },
-              },
-              {
-                "@type": "Question",
-                name: t("nutrition.faq.carbLoading"),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: t("nutrition.faq.carbLoadingAnswer"),
-                },
-              },
-              {
-                "@type": "Question",
-                name: t("nutrition.faq.raceFueling"),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: t("nutrition.faq.raceFuelingAnswer"),
-                },
-              },
-              {
-                "@type": "Question",
-                name: t("nutrition.faq.preRaceMeal"),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: t("nutrition.faq.preRaceMealAnswer"),
-                },
-              },
-              {
-                "@type": "Question",
-                name: t("nutrition.faq.recovery"),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: t("nutrition.faq.recoveryAnswer"),
-                },
-              },
-            ],
-          },
-        ]}
-      />
-
-      <div className="zn-guide">
-        {/* 1, the way back, then what this page is */}
-        <section
-          className="zn-stack zn-guide__head"
-          style={{ "--gap": "var(--sp-6)" } as CSSProperties}
-        >
-          <Link to="/guides" className="zn-back">
-            <ArrowLeft />
-            {t("backToGuides")}
-          </Link>
-          <span className="zn-kicker">
-            {t("nutrition.kicker", { n: nutritionSections.length })}
-          </span>
-          <h1 className="zn-display" data-level="2">
-            {t("nutrition.pageTitle")}
-          </h1>
-          <p className="zn-body zn-body--lead zn-guide__lede">
-            {t("nutrition.subtitle")}
-          </p>
-        </section>
-
-        {/* 2, your own numbers first: the plan this page exists to produce */}
-        <section className="zn-guide__band">
-          <FuelingCalculator />
-        </section>
-
-        {/* 3, the reading: one theme per tab */}
-        <section className="zn-guide__band">
-          <Tabs defaultValue={nutritionSections[0].id}>
-            <TabsList className="zn-guide__tabs">
-              {nutritionSections.map((section) => {
-                const Icon = SECTION_ICONS[section.icon] ?? Utensils;
-                return (
-                  <TabsTrigger key={section.id} value={section.id}>
-                    <Icon aria-hidden="true" />
-                    {pickLang(section, "title")}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
-
-            {nutritionSections.map((section) => (
-              <TabsContent key={section.id} value={section.id}>
-                <div className="zn-guide__panel">
-                  <h2 className="zn-title zn-guide__bandhead" data-level="2">
-                    {pickLang(section, "title")}
-                  </h2>
-                  <div className="zn-prose zn-measure">
-                    {section.content.map((block, i) =>
-                      renderBlock(block, i, calloutLabel),
-                    )}
-                  </div>
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
-        </section>
-      </div>
-    </>
-  );
 }

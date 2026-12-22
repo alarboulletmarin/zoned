@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const pkg = JSON.parse(readFileSync("./package.json", "utf-8")) as { version: string };
 
 const PURE_BARRELS =
-  /\/src\/(components\/(domain(\/(raceSim|translate))?|layout|search|seo|skeletons|visualization|weekly)|data\/(guides\/[^/]+|nutrition|recommendations|science)|hooks|lib\/(agentApi|export)|pages)\/index\.ts$/;
+  /\/src\/(components\/(domain(\/(raceSim|translate))?|layout|search|seo|skeletons|visualization|weekly)|data\/(guides\/[^/]+|recommendations|science)|hooks|lib\/(agentApi|export)|pages)\/index\.ts$/;
 
 const vendor = (name: string, priority: number, packages: string[]) => ({
   name,

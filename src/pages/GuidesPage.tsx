@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { DoorCard } from "@/components/domain/DoorCard";
-import { nutritionSections } from "@/data/guides/nutrition";
+import { getArticleMetaByCategory } from "@/data/articles";
 import { racePrepSections } from "@/data/guides/race-prep";
 import { warmupRoutines } from "@/data/guides/warmup";
 
@@ -29,10 +29,10 @@ const GUIDES: GuideEntry[] = [
   {
     id: "nutrition",
     kickerKey: "nutrition.kicker",
-    count: nutritionSections.length,
+    count: getArticleMetaByCategory("nutrition").length,
     titleKey: "nutrition.title",
     descriptionKey: "nutrition.description",
-    href: "/guides/nutrition",
+    href: "/nutrition",
   },
   {
     id: "race-prep",

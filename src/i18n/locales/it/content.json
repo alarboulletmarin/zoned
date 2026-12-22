@@ -136,6 +136,50 @@
       "consistency": {
         "title": "Cosa resta quando ci si ferma",
         "caption": "Fiato (VO2max) in % del livello di partenza. In basso, le settimane di stop."
+      },
+      "protein": {
+        "title": "Quante proteine al giorno",
+        "caption": "In grammi per chilo di peso",
+        "adult": "Consiglio per un adulto",
+        "old": "Vecchio consiglio per runner",
+        "measured": "Misurato dopo 20 km"
+      },
+      "loading": {
+        "title": "Un giorno, e il serbatoio è pieno",
+        "caption": "Riserve di zuccheri nei muscoli, 100 = prima. In basso, i giorni con molti carboidrati."
+      },
+      "fueling": {
+        "title": "Quanti zuccheri all'ora",
+        "caption": "In grammi, secondo la durata della gara",
+        "short": "Circa 1 h",
+        "medium": "Da 1 h a 2 h 30",
+        "long": "Oltre 2 h 30",
+        "shortValue": "qualche sorso",
+        "mediumValue": "da 30 a 60",
+        "longValue": "fino a 90"
+      },
+      "hydration": {
+        "title": "A Boston, chi ha bevuto troppo?",
+        "caption": "Su 100 runner esaminati all'arrivo della maratona",
+        "low": "Troppo poco sale nel sangue",
+        "normal": "Senza questo problema"
+      },
+      "cramps": {
+        "title": "Il crampo passa prima",
+        "caption": "Durata di un crampo provocato in laboratorio, in secondi",
+        "water": "Dopo l'acqua",
+        "pickle": "Dopo il succo dei cetriolini"
+      },
+      "heat": {
+        "title": "Cosa guadagna un corpo abituato",
+        "caption": "Guadagno sui 5 km dopo sei bagni caldi, in %",
+        "hot": "Corsa a 33 °C",
+        "cool": "Corsa a 18 °C",
+        "none": "nessuno"
+      },
+      "supplements": {
+        "title": "La dose bassa di caffeina",
+        "caption": "In alto la dose in mg (3 mg per chilo). In basso il tuo peso in kg."
       }
     },
     "home": "Home",
@@ -143,7 +187,6 @@
     "breadcrumb": "Percorso",
     "pager": "Articolo precedente e successivo",
     "loading": "Caricamento dell'articolo",
-    "readTimeLabel": "Tempo di lettura",
     "updatedOn": "aggiornato il {{date}}",
     "callout": {
       "tip": "Consiglio",
@@ -176,7 +219,8 @@
     "categories": {
       "fundamentals": "Fondamentali",
       "training": "Allenamento",
-      "lifestyle": "Stile di vita"
+      "lifestyle": "Stile di vita",
+      "nutrition": "Nutrizione"
     },
     "articleCount": "{{count}} articolo/i",
     "readTime": "lettura",
