@@ -74,6 +74,13 @@
     "sources": "Fonti"
   },
   "article": {
+    "polarizedWeek": {
+      "title": "Quattro sedute facili su cinque",
+      "caption": "Settimana di esempio, durata delle sedute in minuti",
+      "easy": "Facile",
+      "hard": "Dura",
+      "aria": "Una settimana di cinque sedute, in minuti: {{easy}} facili per {{easyTime}}, {{hard}} dura di {{hardTime}}."
+    },
     "home": "Home",
     "learn": "Impara",
     "breadcrumb": "Percorso",

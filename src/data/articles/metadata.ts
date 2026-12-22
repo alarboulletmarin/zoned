@@ -138,13 +138,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "L'entraînement polarisé 80/20",
     titleEn: "Polarized Training 80/20",
     description:
-      "Courir lentement pour progresser vite : la méthode des élites décryptée",
+      "Cours facile quatre fois sur cinq, et vraiment dur la cinquième.",
     descriptionEn:
-      "Run slow to get fast: the elite method explained",
+      "Run easy four times out of five, and properly hard the fifth.",
     category: "training",
-    readTime: 8,
+    readTime: 1,
     publishedAt: "2026-02-15",
-    updatedAt: "2026-05-04",
+    updatedAt: "2026-12-22",
   },
   {
     id: "progressive-overload",
