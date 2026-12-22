@@ -367,6 +367,8 @@
 }
 
 .zn-weekbar__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-family: var(--font-display);
   font-weight: var(--fw-semibold);
   font-size: var(--fs-h4);

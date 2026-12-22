@@ -733,16 +733,6 @@
   line-height: 1.5;
 }
 
-.zn-rs-doc__more > summary {
-  cursor: pointer;
-  min-block-size: var(--hit-min);
-  display: flex;
-  align-items: center;
-  font-weight: var(--fw-medium);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* ── Jour J ──────────────────────────────────────────────────────────── */
 
 .zn-rs-now {

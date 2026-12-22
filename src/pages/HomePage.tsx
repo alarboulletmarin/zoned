@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ChevronDown } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
 import { useWorkouts } from "@/hooks";
@@ -426,18 +427,21 @@ export function HomePage() {
             kicker={t("homepage:home.s09.kicker")}
             title={t("homepage:home.s09.title")}
           />
-          <div className="zn-home__faq">
+          <div>
             {FAQ_IDS.map((id, i) => (
-              <details key={id} className="zn-home__faq-item">
-                <summary className="zn-home__faq-q">
-                  <span className="zn-mono zn-faint zn-home__faq-index">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="zn-title" data-level="4">
-                    {t(`homepage:home.s09.q.${id}.q`)}
-                  </span>
-                  <ChevronDown className="zn-home__faq-chevron" />
-                </summary>
+              <Disclosure
+                key={id}
+                label={
+                  <>
+                    <span className="zn-mono zn-faint zn-home__faq-index">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="zn-title" data-level="4">
+                      {t(`homepage:home.s09.q.${id}.q`)}
+                    </span>
+                  </>
+                }
+              >
                 <p className="zn-body zn-home__faq-a">
                   {t(`homepage:home.s09.q.${id}.a`)}
                   {FAQ_LINKS[id] && (
@@ -449,7 +453,7 @@ export function HomePage() {
                     </>
                   )}
                 </p>
-              </details>
+              </Disclosure>
             ))}
           </div>
         </div>

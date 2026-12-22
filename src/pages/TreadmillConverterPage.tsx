@@ -132,7 +132,7 @@ export function TreadmillConverterPage() {
                   })
                 ) : (
                   <>
-                    {t("tools.tapis.sayFlat", { kmh: km(flatKmh) })} <Link to="/calculators/zones">{t("tools.tapis.setVma")}</Link>
+                    {t("tools.tapis.sayFlat", { kmh: km(flatKmh) })} <Link className="zn-inline-link" to="/calculators/zones">{t("tools.tapis.setVma")}</Link>
                   </>
                 )}
               </p>

@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ChevronDown} from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Button } from "@/components/ui/button";
 import { ChronoInput } from "@/components/ui/chrono-input";
 import { DateInput } from "@/components/ui/date-input";
@@ -583,21 +583,15 @@ function ActivityForm({
         {/* Les précisions, repliées. Elles étaient alignées au même poids que
             la durée sous une phrase qui annonçait qu'une seule chose était
             obligatoire ; l'écran disait donc le contraire de la phrase. */}
-        <details
-          className="zn-actlog__more"
+        <Disclosure
           open={detailsOpen}
           onToggle={(e) => setDetailsOpen(e.currentTarget.open)}
+          label={t(
+            meta.distance !== "none" || meta.elevation || meta.watts
+              ? "activity:form.more"
+              : "activity:form.moreNote",
+          )}
         >
-          <summary className="zn-actlog__moresummary">
-            <span>
-              {t(
-                meta.distance !== "none" || meta.elevation || meta.watts
-                  ? "activity:form.more"
-                  : "activity:form.moreNote",
-              )}
-            </span>
-            <ChevronDown size={18} className="zn-actlog__morechevron" />
-          </summary>
 
           <div className="zn-actlog__morepanel">
             {(meta.distance !== "none" || meta.elevation || meta.watts) && (
@@ -677,7 +671,7 @@ function ActivityForm({
               />
             </label>
           </div>
-        </details>
+        </Disclosure>
       </div>
 
       <div className="zn-actlog__foot">

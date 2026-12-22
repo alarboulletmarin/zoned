@@ -225,19 +225,20 @@
 }
 
 /* ── disclosure ───────────────────────────────────────────────────────────
-   A <details> block on an ink rule. The chevron turns, and the panel opens
-   in height from the summary it hangs off (origine : ce qui apparaît vient
-   de la ligne qu'on vient d'ouvrir). */
+   The paint of `ui/disclosure.tsx`, the one fold of the app. The row is a
+   band across the whole width, 48px at least, with an ink chevron: on a phone
+   there is no hover, so the row has to say at rest that it opens. The panel
+   opens in height from the row it hangs off. */
 
-.zn-disclosure {
-  border-block-end: var(--border-divider);
+.zn-disclosure + .zn-disclosure {
+  margin-block-start: var(--sp-4);
 }
 
 /* La hauteur se déroule là où le navigateur sait animer vers `auto`
    (`interpolate-size`, `::details-content`) ; ailleurs, l'ouverture reste
    nette. `content-visibility` est discret : `allow-discrete` le garde visible
-   le temps de la fermeture. Limité à `.zn-disclosure` : le `overflow: clip`
-   que demande la hauteur couperait ce qui déborde d'un autre `<details>`. */
+   le temps de la fermeture. Le `overflow: clip` que demande la hauteur coupe
+   ce qui déborde : le panneau garde une marge pour les contours de focus. */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
   .zn-disclosure {
     interpolate-size: allow-keywords;
@@ -259,16 +260,17 @@
 .zn-disclosure__summary {
   display: flex;
   align-items: center;
-  gap: var(--sp-8);
-  min-block-size: var(--hit-min);
-  padding-block: var(--sp-9);
-  padding-inline: var(--sp-6);
-  margin-inline: calc(var(--sp-6) * -1);
+  gap: var(--sp-6);
+  min-block-size: var(--sp-17);
+  padding: var(--sp-6) var(--sp-8);
 
-  border-radius: var(--r-md);
+  background: var(--surface-band);
+  border-radius: var(--r-lg);
   cursor: pointer;
   list-style: none;
-  transition: background var(--dur-fast) var(--ease-out);
+  /* One unbroken word must not push the chevron out of the row. */
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 /* Safari draws its own marker unless this is said explicitly. */
@@ -276,24 +278,31 @@
   display: none;
 }
 
-.zn-disclosure__summary:hover {
-  background: var(--surface-band);
+/* Real pointers only: on a phone the hover would stick after the tap. */
+@media (hover: hover) {
+  .zn-disclosure:not([data-bare]) > .zn-disclosure__summary:hover {
+    color: var(--text-link);
+  }
 }
 
 .zn-disclosure__chevron {
   inline-size: 20px;
   block-size: 20px;
   flex: none;
-  color: var(--text-faint);
+  margin-inline-start: auto;
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.zn-disclosure[open] .zn-disclosure__chevron {
+.zn-disclosure[open] > .zn-disclosure__summary .zn-disclosure__chevron {
   transform: rotate(180deg);
-  color: var(--accent);
 }
 
 .zn-disclosure__panel {
-  padding-block: var(--sp-4) var(--sp-13);
-  padding-inline: var(--sp-2);
+  padding: var(--sp-8) var(--sp-8) var(--sp-12);
+}
+
+/* A strip that draws its own row (the rings, the week's figures) is a card
+   already: it keeps the fold, not the band. */
+.zn-disclosure[data-bare] > .zn-disclosure__summary {
+  background: none;
 }

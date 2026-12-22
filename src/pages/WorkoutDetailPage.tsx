@@ -703,7 +703,7 @@ export function WorkoutDetailPage() {
           )}
 
           {/* 4, everything else, in one fold: closed, but in the DOM */}
-          <div className="zn-session__folds">
+          <div>
             <Section collapsible title={t("session:page.foldTitle")}>
               <div className="zn-session__more">
                 <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(", ")}</p>
@@ -1143,7 +1143,7 @@ function StrengthWorkoutDetail({
         </section>
 
         <section className="zn-section">
-          <div className="zn-session__folds">
+          <div>
             <Section collapsible title={tSession("titles.equipment")}>
               {hasEquipment ? (
                 <div className="zn-cluster">

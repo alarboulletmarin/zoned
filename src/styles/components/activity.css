@@ -671,13 +671,13 @@
   /* UN SEUL AXE, et il est vertical. `overflow-y: auto` seul ne ferme pas
      l'autre : la règle CSS change le `visible` de x en `auto`, et le corps
      devenait un conteneur qui défile LATÉRALEMENT. Dix pixels de course,
-     exactement ceux que le résumé des précisions tire hors du texte pour sa
-     bande de survol (.zn-actlog__moresummary plus bas), et le doigt les
+     exactement ceux que le résumé des précisions tirait hors du texte pour sa
+     bande de survol, et le doigt les
      trouvait : sur la sheet, un geste vertical un peu oblique emportait tout
      le formulaire de travers, étiquettes rognées à gauche, date rognée à
      droite, le panneau posé en biais sous une tête qui, elle, ne bougeait pas.
 
-     La bande garde son débord ; il est simplement payé DANS le conteneur : la
+     La place reste payée DANS le conteneur, pour les contours de focus : la
      marge intérieure lui fait la place, la marge négative la reprend sur le
      panneau, et les champs restent alignés sur la tête et le pied. Elle y
      gagne même sa symétrie, le débord de gauche tombant jusqu'ici hors de la
@@ -776,61 +776,13 @@
 }
 
 /* ── Les précisions, repliées ─────────────────────────────────────────
-   Un <details> sans cadre ni filet : il vit DANS un formulaire, et une boîte
-   de plus autour de trois champs ferait un panneau dans un panneau. Le repli
-   ne se ferme jamais sur une valeur saisie, c'est l'écran qui l'ouvre
-   (ActivityLogPanel). */
-.zn-actlog__more {
-  display: flex;
-  flex-direction: column;
-}
-
-.zn-actlog__moresummary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-6);
-  min-block-size: var(--hit-min);
-  /* La bande de survol déborde du texte des deux côtés, et c'est .zn-actlog__body
-     qui lui fait la place : ces dix pixels sortis d'un conteneur qui défile en
-     feraient un défilement latéral. Les deux rangées vont ensemble. */
-  padding-inline: var(--sp-5);
-  margin-inline: calc(var(--sp-5) * -1);
-
-  font: var(--type-body-sm);
-  color: var(--text-body);
-  border-radius: var(--r-md);
-  cursor: pointer;
-  list-style: none;
-  transition: background var(--dur-fast) var(--ease-out);
-}
-
-/* Safari dessine son propre marqueur tant qu'on ne le dit pas. */
-.zn-actlog__moresummary::-webkit-details-marker {
-  display: none;
-}
-
-.zn-actlog__moresummary:hover {
-  background: var(--surface-band);
-}
-
-.zn-actlog__morechevron {
-  flex: none;
-  color: var(--text-faint);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-actlog__more[open] .zn-actlog__morechevron {
-  transform: rotate(180deg);
-}
-
+   Le repli ne se ferme jamais sur une valeur saisie, c'est l'écran qui
+   l'ouvre (ActivityLogPanel). */
 .zn-actlog__morepanel {
   display: flex;
   flex-direction: column;
   gap: var(--sp-8);
-  padding-block-start: var(--sp-6);
 }
-
 
 .zn-actlog__row {
   display: grid;

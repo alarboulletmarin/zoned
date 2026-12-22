@@ -277,28 +277,48 @@
 
 /* ── the auto-linked glossary term ────────────────────────────────────── */
 
-/* Sixteen surfaces run their prose through this, and a paragraph can carry
-   half a dozen matches. A dotted ink underline is present enough to read as a
-   link and quiet enough to leave the paragraph a paragraph; the colour only
-   arrives on hover. Deliberately identical for a term and for an article,
-   two underline colours in one sentence is the noise this avoids. */
+/* Sixteen surfaces run their prose through this. A phone has no hover, so the
+   link says at rest that it opens: a solid ink underline and a small `?`.
+   Deliberately identical for a term and for an article, two underline styles
+   in one sentence would be noise. */
 .zn-glink {
   color: inherit;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--line-axis);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  /* A border, not a text-decoration: that one skips the margin of the mark and
+     leaves a stray dash under the `?`. */
+  text-decoration: none;
+  border-block-end: 2px solid var(--text-body);
 
   transition:
     color var(--dur-fast) var(--ease-out),
-    text-decoration-color var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+/* Inline, not inline-block: a line can never break between the word and its
+   mark. Generated, so a copy leaves it out; the empty alternative text keeps
+   screen readers quiet, and the first line is for browsers without it. */
+.zn-glink::after {
+  content: "?";
+  content: "?" / "";
+  margin-inline-start: 0.25em;
+  padding: 0 0.4em;
+
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  font-weight: var(--fw-semibold);
+  /* Raised without stretching the line it sits in. */
+  line-height: 0;
+  vertical-align: 0.4em;
+
+  color: var(--text-body);
+  background: var(--surface-band);
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
 }
 
 .zn-glink:hover {
   color: var(--text-link);
-  text-decoration-color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ── the content preview ──────────────────────────────────────────────── */
@@ -470,44 +490,8 @@
   margin-block-start: var(--sp-3);
 }
 
-/* The references, folded away. Full APA records in mono grey are a wall; the
-   count is what a reader scans and the record is one tap behind it. */
-.zn-science__refs {
-  padding-block-start: var(--sp-6);
-  border-block-start: var(--border-divider);
-}
-
-.zn-science__summary {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  min-block-size: var(--hit-min);
-
-  font: var(--type-label);
-  color: var(--text-body);
-  cursor: pointer;
-  list-style: none;
-  border-radius: var(--r-sm);
-}
-
-.zn-science__summary::-webkit-details-marker {
-  display: none;
-}
-
-.zn-science__chevron {
-  inline-size: 16px;
-  block-size: 16px;
-  flex: none;
-  color: var(--text-faint);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-science__refs[open] .zn-science__chevron {
-  transform: rotate(180deg);
-}
-
 .zn-science__reflist {
-  margin: var(--sp-6) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

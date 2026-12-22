@@ -4,6 +4,7 @@ import type { AnyWorkoutTemplate } from "@/types";
 import type { SupportedLanguage } from "@/i18n/languages";
 import { createSessionDragGhost, slotInDay } from "@/lib/sessionDrag";
 import { useState, useRef, useMemo, useCallback, memo } from "react";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Stamp } from "@/components/ui/stamp";
 import { useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
@@ -828,15 +829,9 @@ export const PlanWeeklyView = memo(function PlanWeeklyView({
             repliée, parce qu'on l'apprend une fois et qu'elle coûtait 131px
             au-dessus du pli chaque jour. */}
         {weekData && (
-          <details className="zn-disclosure">
-            <summary className="zn-disclosure__summary">
-              <span className="zn-kicker zn-kicker--xs zn-fill">{t("common:zones.scaleTitle")}</span>
-              <ChevronDown className="zn-disclosure__chevron" />
-            </summary>
-            <div className="zn-disclosure__panel">
-              <ZoneScale showTitle={false} />
-            </div>
-          </details>
+          <Disclosure label={<span className="zn-kicker zn-kicker--xs">{t("common:zones.scaleTitle")}</span>}>
+            <ZoneScale showTitle={false} />
+          </Disclosure>
         )}
       </div>
 

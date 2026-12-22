@@ -116,65 +116,17 @@
 
 /* ── faq ──────────────────────────────────────────────────────────────── */
 
-.zn-home__faq {
-  border-block-start: var(--border-divider);
-}
-
-.zn-home__faq-item {
-  border-block-end: var(--border-divider);
-}
-
-.zn-home__faq-q {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-10);
-  padding-block: var(--sp-11);
-  min-block-size: var(--hit-min);
-  cursor: pointer;
-  list-style: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.zn-home__faq-q::-webkit-details-marker {
-  display: none;
-}
-
-.zn-home__faq-q:hover {
-  color: var(--text-link);
-}
-
 .zn-home__faq-index {
   flex: none;
   inline-size: 24px;
 }
 
-.zn-home__faq-chevron {
-  flex: none;
-  margin-inline-start: auto;
-  inline-size: 17px;
-  block-size: 17px;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.zn-home__faq-item[open] .zn-home__faq-chevron {
-  transform: rotate(180deg);
-}
-
 .zn-home__faq-a {
-  padding-block-end: var(--sp-11);
-  padding-inline-start: calc(24px + var(--sp-10));
+  /* Under the question, past its number. */
+  padding-inline-start: calc(24px + var(--sp-6));
   max-inline-size: 70ch;
   /* The assistant answer quotes a whole import link, one unbroken word. */
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .zn-home__faq-q {
-    gap: var(--sp-6);
-  }
-  .zn-home__faq-a {
-    padding-inline-start: calc(24px + var(--sp-6));
-  }
 }
 
 /* ── the week's three sessions ────────────────────────────────────────── */
