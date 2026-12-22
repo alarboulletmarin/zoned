@@ -1,86 +1,16 @@
 /* Comprendre, the article index and the reading view.
  *
- * Two screens, one door. The index reads mono kicker -> display title -> lede
- * -> a category filter on a rule -> the card grid, with the first card given
- * two columns instead of a tint. The reading view reads badge -> display title
- * -> lede, then the chart, the points and the sources in one centred column.
+ * One centred column of 680px everywhere: a sheet (.zn-article), and the pages
+ * that lead to sheets or hold a tool (.zn-sheetpage).
  *
- * Both screens live inside the shell's .zn-page, which already pays the 40px
- * (20px mobile) screen margin once. The bands here draw rules that must reach
- * the edge of that column, so the root cancels the inset and every band
- * re-applies it: the rule spans the paper, the type stays on the margin.
- *
- * The half of this file that is NOT about these two screens is the prose
+ * The half of this file that is NOT about these screens is the prose
  * treatment at the bottom. It is written as a reusable block, .zn-prose and
  * its parts, because every article, guide and glossary page reads the same
  * way, and none of them should re-invent a reading measure.
  */
 
-.zn-learn,
 .zn-article {
   margin-inline: calc(var(--pad-screen-x) * -1);
-}
-
-/* ══ index ══════════════════════════════════════════════════════════════ */
-
-.zn-learn__head {
-  padding: var(--sp-15) var(--pad-screen-x) var(--sp-13);
-}
-
-.zn-learn__lede {
-  max-inline-size: 56ch;
-}
-
-/* La bande de filtres, entre le titre et l'index, avec le compte de ce qui est
-   à l'écran au bout. Elle s'asseyait sur le filet qui séparait les deux ;
-   c'est maintenant l'écart au-dessus d'elle qui fait ce travail. */
-.zn-learn__strip {
-  margin-block-start: calc(var(--gap-section) / 2);
-  padding: 0 var(--pad-screen-x) var(--sp-11);
-}
-
-.zn-learn__count {
-  color: var(--text-faint);
-}
-
-.zn-learn__grid {
-  padding: 0 var(--pad-screen-x) var(--sp-18);
-}
-
-/* The lead article takes two of the three columns. The index says which piece
-   to read first by giving it the room, not by tinting it, and not by adding a
-   second outline weight. The card itself is unchanged: this is the grid
-   speaking, plus the one type step the extra width pays for. */
-.zn-learn__feature {
-  grid-column: span 2;
-}
-
-.zn-learn__feature .zn-ecard__title {
-  font: var(--fw-semibold) var(--fs-h2) / 1 var(--font-display);
-  letter-spacing: var(--ls-h2);
-}
-
-.zn-learn__feature .zn-ecard__desc {
-  --lines: 3;
-  font: var(--type-body);
-  color: var(--text-muted);
-}
-
-/* One column: there is no second column to span into, and a `span 2` here
-   would invent an implicit track and scroll the page sideways. */
-@media (max-width: 640px) {
-  .zn-learn__feature {
-    grid-column: auto;
-  }
-
-  .zn-learn__feature .zn-ecard__title {
-    font-size: var(--fs-h3);
-    letter-spacing: var(--ls-h3);
-  }
-}
-
-.zn-learn__empty {
-  padding: 0 var(--pad-screen-x) var(--sp-18);
 }
 
 /* ══ reading ════════════════════════════════════════════════════════════ */
@@ -570,6 +500,7 @@
 
 .zn-sheetpage__head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-8);
   margin-block-end: var(--sp-11);
 }
@@ -589,16 +520,12 @@
   list-style: none;
 }
 
-.zn-sheetlist > li + li {
-  border-block-start: 1px solid var(--line-faint);
-}
-
 .zn-sheetlist__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--sp-2) var(--sp-8);
-  padding-block: var(--sp-8);
+  padding-block: var(--sp-6);
   color: var(--text-body);
   text-decoration: none;
 }
@@ -622,4 +549,8 @@
   grid-column: 2;
   grid-row: 1 / span 2;
   color: var(--text-faint);
+}
+
+.zn-sheetpage__block > .zn-title {
+  margin-block-end: var(--sp-6);
 }

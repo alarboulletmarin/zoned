@@ -5,7 +5,6 @@ import { MemoryRouter } from "react-router-dom";
 import i18next from "i18next";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { buildContentMatcher } from "@/lib/content-matcher";
-import type { ArticleMeta } from "@/data/articles";
 import type { GlossaryTerm } from "@/data/glossary/types";
 
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
@@ -26,23 +25,12 @@ const atl = {
   shortDefinitionEn: "It drains glycogen.",
 } as unknown as GlossaryTerm;
 
-const article = {
-  slug: "recovery",
-  category: "training",
-  title: "Récupérer",
-  titleEn: "Recover",
-  description: "Refaire le glycogène.",
-  descriptionEn: "Refill glycogen.",
-  readTime: 5,
-} as unknown as ArticleMeta;
-
 let matcherLang = "fr";
 mock.module("@/contexts/GlossaryMatcherContext", () => ({
   useGlossaryMatcher: () => buildContentMatcher([glycogen, atl], [], matcherLang),
 }));
 
 const { GlossaryCard } = await import("./GlossaryCard");
-const { ArticleCard } = await import("./ArticleCard");
 const { GlossaryLinkedText } = await import("./GlossaryLinkedText");
 
 async function render(lang: string, element: ReactElement) {
@@ -63,11 +51,9 @@ describe("glossary links", () => {
 
   for (const lang of ["fr", "en", "it"]) {
     test(`a card that is a link holds no other link (${lang})`, async () => {
-      for (const card of [createElement(GlossaryCard, { term: atl }), createElement(ArticleCard, { article })]) {
-        const html = await render(lang, card);
-        expect(html.match(/<a /g)).toHaveLength(1);
-        expect(html.toLowerCase()).toContain("glyco");
-      }
+      const html = await render(lang, createElement(GlossaryCard, { term: atl }));
+      expect(html.match(/<a /g)).toHaveLength(1);
+      expect(html.toLowerCase()).toContain("glyco");
     });
   }
 
