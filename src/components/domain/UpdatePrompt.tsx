@@ -12,7 +12,7 @@ import {
   retractUpdate,
   usePendingUpdate,
 } from "@/lib/pendingUpdate";
-import { afterInstall, applyWaitingUpdate, watchForegroundUpdates, watchUpdateFound } from "@/lib/swUpdate";
+import { afterInstall, applyWaitingUpdate, warmUpdate, watchForegroundUpdates, watchUpdateFound } from "@/lib/swUpdate";
 
 /**
  * The service worker is registered in `prompt` mode: a new version installs in
@@ -49,7 +49,10 @@ export function UpdatePrompt() {
     onRegisteredSW(_swUrl, r) {
       registration.current = r ?? null;
       if (!r) return;
-      watchUpdateFound(r, () => setFound(true), () => {
+      watchUpdateFound(r, () => {
+        setFound(true);
+        if (r.installing) void warmUpdate(r.installing.scriptURL);
+      }, () => {
         setFound(false);
         retractUpdate();
       });
