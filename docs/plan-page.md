@@ -47,6 +47,12 @@ serait trop. Au clavier, les flèches gauche
 et droite font de même (`lib/weekKeys.ts`), sauf dans un champ, un menu, une
 boîte de dialogue ou un choix groupé, et sauf touche maintenue ou combinée.
 
+## Après la course
+
+Un plan de course finit par une à trois semaines de récupération (`planGenerator/raceRecovery.ts`), ajoutées en dernier : la préparation ne change pas. En haut de ces semaines, `RaceRecoveryPanel` porte le bilan de la course (`plan.raceDebrief`), qui s'enregistre toujours ; ce qu'il change aux séances passe par l'aperçu d'adaptation et s'annule. `appliedMode` dit avec quel bilan les séances ont été écrites : tant qu'il diffère, le bouton Voir ce qui change reste là. Une douleur localisée retire toute course jusqu'à ce que la personne dise qu'elle est passée. Le bilan est une donnée de santé : il n'entre jamais dans un lien de partage.
+
+Les conseils du jour vivent dans `src/data/race-recovery/`, par jour et non par séance : une séance déplacée ne les rend pas faux. Ceux des premiers jours (repos, courbatures au plus fort) se comptent depuis la course ; les suivants suivent les semaines de récupération, qui commencent le lundi après la semaine de course, comme les séances. Après une course en semaine, un conseil des premiers jours déjà dépassé laisse la place au suivant. Dès le jour de la course, la semaine de course montre le bilan et les conseils des jours qui restent. La consigne d'arrêt reste sous les conseils ; les signes d'urgence s'affichent la première semaine après un marathon, un trail ou un ultra, et toujours en cas de douleur. Les deux portes de fin s'ouvrent le samedi de la dernière semaine.
+
 ## Modifier sur place
 
 `?mode=edit` ne change pas de page. La même `PlanDayList` reste montée et

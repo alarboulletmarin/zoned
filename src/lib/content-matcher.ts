@@ -72,7 +72,7 @@ const ARTICLE_MATCH_PATTERNS: Record<string, { fr: string[]; en: string[] }> = {
     fr: ["récupération"],
     en: ["recovery"],
   },
-  nutrition: {
+  "everyday-eating": {
     fr: ["nutrition du coureur", "nutrition sportive"],
     en: ["runner's nutrition", "sports nutrition"],
   },

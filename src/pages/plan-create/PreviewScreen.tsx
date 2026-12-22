@@ -11,6 +11,7 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import { buildPlanWeekModel } from "@/lib/planWeekModel";
 import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { FailureReason } from "@/lib/failure";
 import type { TrainingPlan } from "@/types/plan";
 import { usePlanTemplates } from "./useLivePlan";
@@ -73,8 +74,9 @@ export function PreviewScreen(props: PreviewScreenProps) {
     return { peak, longest };
   }, [plan]);
 
+  const recovery = plan !== null && plan !== undefined && hasRaceRecovery(plan);
   const end = plan
-    ? raceDate ?? addDaysToDate(isoDateOnly(getPlanMonday(plan)), plan.totalWeeks * 7 - 1)
+    ? (recovery ? undefined : raceDate) ?? addDaysToDate(isoDateOnly(getPlanMonday(plan)), plan.totalWeeks * 7 - 1)
     : null;
 
   return (
@@ -88,7 +90,7 @@ export function PreviewScreen(props: PreviewScreenProps) {
               {prebuiltName ? `${prebuiltName}, ` : null}
               <strong>{t("parcours.date.weeks", { count: plan.totalWeeks })}</strong>
               {t("parcours.preview.range", { start: f.dayDate(start), end: f.dayDate(end) })}
-              {raceDate ? t("parcours.preview.raceDay") : null}
+              {recovery ? t("raceRecovery.included") : raceDate ? t("parcours.preview.raceDay") : null}
             </>
           ) : undefined
         }

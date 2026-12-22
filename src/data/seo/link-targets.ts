@@ -239,7 +239,7 @@ export const SEO_TARGETS: SeoTarget[] = [
     },
     fromWorkouts: { categories: ["long_run", "race_pace"] },
     fromGlossary: { ids: ["marathon"] },
-    fromArticles: { ids: ["tapering", "nutrition"] },
+    fromArticles: { ids: ["tapering", "carb-loading", "race-fueling"] },
   },
   {
     path: "/glossary/peaking",
@@ -293,7 +293,7 @@ export const SEO_TARGETS: SeoTarget[] = [
     },
     fromWorkouts: { categories: ["race_pace", "long_run"] },
     fromGlossary: { ids: ["marathon", "semi-marathon"] },
-    fromArticles: { ids: ["tapering", "nutrition"] },
+    fromArticles: { ids: ["tapering", "race-fueling"] },
     fromCalculators: { paths: ["/calculators/splits", "/calculators/vma", "/calculators/allures"] },
   },
   {
@@ -303,8 +303,8 @@ export const SEO_TARGETS: SeoTarget[] = [
       fr: ["Guides d'échauffement, de course et de nutrition", "Les guides pratiques"],
       en: ["Warm-up, race and nutrition guides", "Practical training guides"],
     },
-    fromArticles: { ids: ["warmup", "nutrition", "tapering"] },
-    fromPages: { paths: ["/guides/nutrition", "/guides/race-prep", "/guides/warmup", "/nutrition"] },
+    fromArticles: { ids: ["warmup", "tapering"] },
+    fromPages: { paths: ["/guides/race-prep", "/guides/warmup", "/nutrition"] },
   },
   {
     path: "/calculators/vma",

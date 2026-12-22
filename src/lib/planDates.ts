@@ -59,6 +59,11 @@ export function mondayOfDate(date: string): string {
   return isoDateOnly(mondayOfIso(date));
 }
 
+/** Le dernier jour d'un plan : le dimanche de sa dernière semaine, quel que soit le jour du départ. */
+export function planLastDay(startDate: string, weeks: number): string {
+  return addDaysToDate(mondayOfDate(startDate), weeks * 7 - 1);
+}
+
 export function addWeeksToDate(startDate: string, weeks: number): string {
   const [year, month, day] = startDate.split("T")[0].split("-").map(Number);
   const date = new Date(year, month - 1, day + weeks * 7);

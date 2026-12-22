@@ -3,6 +3,72 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-22",
+    changes: {
+      added: [
+        {
+          text: "Un plan de course ne s'arrête plus le jour de la course : des semaines de récupération faciles la suivent, une après un 5 km, un 10 km, un semi ou un trail court, deux après un marathon ou un trail, trois après un ultra. Elles sont là par défaut, se désactivent dans Affiner, s'ajoutent ou se retirent plus tard depuis le menu du plan, et les liens partagés, le PDF, le calendrier et l'export JSON les contiennent.",
+          textEn: "A plan for a race no longer stops on race day: easy recovery weeks follow it, one after a 5K, 10K, half or short trail, two after a marathon or a trail, three after an ultra. They are on by default, can be switched off in Refine and added or removed later from the plan menu, and shared links, PDF, calendar and JSON exports include them.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Un bilan de course ouvre ces semaines (le déroulé, ton corps, ton temps si tu veux), reste avec le plan et règle la suite : si tout va bien, le footing habituel revient avant la fin ; une course difficile ou des courbatures gardent tout facile ; une douleur localisée remplace la course par du repos, du vélo et de la piscine jusqu'à ce que tu la dises passée. Tu vois les changements avant de les appliquer et tu peux les annuler. Chaque jour a son conseil en mots simples, compté depuis la course, avec quand t'arrêter, quand voir un médecin et ce qui est une urgence, et le dernier week-end ouvre sur le prochain plan ou une semaine prête.",
+          textEn: "A race debrief at the top of those weeks (how it went, your body, your time if you like) stays with the plan and sets what follows: feeling fine brings ordinary easy runs back before the end, a hard race or sore legs keep everything easy, and a localised pain replaces runs with rest, cycling and the pool until you say it is gone. You see the changes before applying them and can undo them. Each day has its advice in plain words, counted from the race, with when to stop, when to see a doctor and what is an emergency, and the last weekend opens on the next plan or a ready-made week.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+      ],
+      changed: [
+        {
+          text: "Les articles d'Apprendre deviennent des fiches courtes : la réponse en une phrase, un schéma, trois à six points appuyés sur des études avec leurs liens, et quoi faire, dans une seule colonne centrée. Chacune tient en 250 mots simples (400 pour la FAQ et ses neuf questions). Ce que les études ne soutiennent pas est retiré ou corrigé : la règle des 10 % par semaine n'a pas réduit les blessures, tenir un étirement coûte environ 5 % et seulement au-delà d'une minute, le 80/20 compte des séances et non du temps, et les limites des zones sont celles du calculateur.",
+          textEn: "The Learn articles are now short sheets: the answer in one sentence, a chart, three to six points backed by studies with their links, and what to do, in one centred column. Each holds in 250 plain words (400 for the FAQ and its nine questions). Claims the studies do not support are gone or corrected: the 10% weekly rule did not reduce injuries, holding a stretch costs about 5% and only past a minute, 80/20 counts sessions rather than time, and zone limits match the calculator.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "La nutrition n'a plus qu'une entrée, /nutrition : le calculateur de ravitaillement, puis sept fiches courtes (tous les jours, la veille, pendant la course, boire, les crampes, la chaleur, café et compléments). Elle remplace un article, un guide et une page de 14 sections qui se répétaient ; les anciennes adresses y mènent. Les conseils sans étude derrière eux sont retirés, comme boire avant d'avoir soif ou le magnésium contre les crampes ; le calculateur et le simulateur de course disent maintenant de boire à la soif.",
+          textEn: "Nutrition has one entry, /nutrition: the fueling calculator, then seven short sheets (every day, the day before, during the race, drinking, cramps, heat, coffee and supplements). It replaces an article, a guide and a 14-section page that repeated each other; the old addresses lead to it. Advice with no study behind it is gone, such as drinking before being thirsty or magnesium against cramps; the calculator and the race simulator now say to drink when thirsty.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Apprendre, les guides et les deux pages de méthodologie suivent la même colonne centrée et ne gardent que l'utile : Apprendre liste chaque fiche avec sa réponse sous trois thèmes, la préparation de course garde sa liste à cocher et neuf lignes de conseils, le guide d'échauffement ses quatre routines dont une déjà ouverte, et chaque méthodologie tient sur une page. Sur téléphone, la méthodologie passe de 5 875 px à environ 1 700. Les doses des éducatifs s'écrivent en mots.",
+          textEn: "Learn, the guides and the two methodology pages follow the same centred column and are cut to what is useful: Learn lists every sheet with its answer under three themes, race prep keeps its checklist and nine lines of advice, the warm-up guide keeps its four routines with one already open, and each methodology fits on a page. On a phone, the methodology goes from 5,875px to about 1,700. Drill doses read as words.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+      ],
+      fixed: [
+        {
+          text: "Un plan se termine maintenant le dimanche de sa dernière semaine, quel que soit son jour de départ : modifier les dates, créer un plan libre ou en importer un pouvait repousser la fin jusqu'à une semaine plus tard.",
+          textEn: "A plan now ends on the Sunday of its last week whatever day it starts: editing the dates, creating a free plan and importing one could push the end up to a week later.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Le footing d'après-course ne prétend plus éliminer des toxines : il remet doucement les jambes en mouvement.",
+          textEn: "The post-race jog no longer claims to remove toxins: it gently gets the legs moving again.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "Deux liens d'études de la page de méthodologie des plans ouvraient des articles sans rapport (Mujika et Padilla 2003, Buist 2008) ; les études y sont maintenant liées par leur DOI.",
+          textEn: "Two study links on the plan methodology page opened unrelated papers (Mujika and Padilla 2003, Buist 2008); the studies there now link through their DOI.",
+          category: "Contenu",
+          categoryEn: "Content",
+        },
+        {
+          text: "En allemand, le programme et les conseils du calculateur de ravitaillement, ainsi que la chronologie, le petit-déjeuner et les repères mentaux du simulateur de course, s'affichaient en anglais. Ils sont maintenant en allemand.",
+          textEn: "In German, the fueling calculator's schedule and tips, and the race simulator's timeline, breakfast and mental cues, were shown in English. They are now in German.",
+          category: "Calculateurs",
+          categoryEn: "Calculators",
+        },
+      ],
+    },
+  },
+  {
     version: "1.6.1",
     date: "2026-12-18",
     changes: {

@@ -38,6 +38,7 @@ import { PlanMenu } from "@/components/domain/plan/PlanMenu";
 import { PlanSheet } from "@/components/domain/plan/PlanSheet";
 import { PlanSummaryRow } from "@/components/domain/plan/PlanSummaryRow";
 import { PlanVmaForm } from "@/components/domain/plan/PlanVmaForm";
+import { RaceRecoveryAdvice, RaceRecoveryPanel } from "@/components/domain/plan/RaceRecoveryPanel";
 import { WeekDayBars } from "@/components/domain/plan/WeekDayBars";
 import { usePlanActions } from "@/components/domain/plan/usePlanActions";
 import { getWorkoutById, getWorkoutByIdSync, loadAllWorkouts } from "@/data/workouts";
@@ -54,10 +55,12 @@ import { usePickLang } from "@/lib/i18n-utils";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { auditPlan } from "@/lib/planGenerator/audit";
+import { withSport } from "@/data/race-recovery";
+import { RECOVERY_SESSION_IDS, hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import { getAllPlans, undoLastChange } from "@/lib/planStorage";
 import { isQualityLongRun, selectWorkout } from "@/lib/planGenerator/selector";
 import { typicalMinutes } from "@/lib/rankAlternatives";
-import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
+import { getCurrentWeek, isPlanEnded, isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { buildPlanWeekModel, defaultPlanWeek, weeksAround } from "@/lib/planWeekModel";
 import { OPEN_LAYER, weekForKey } from "@/lib/weekKeys";
 import { loadTodayComposition, mondayOf, sourcePosition } from "@/lib/todayComposition";
@@ -145,6 +148,8 @@ export function PlanViewPage() {
     for (const week of plan.weeks) {
       for (const s of week.sessions) if (!s.workoutId.startsWith("__")) ids.add(s.workoutId);
     }
+    // L'aperçu d'un bilan nomme des séances que le plan n'a pas encore.
+    if (hasRaceRecovery(plan)) for (const wid of RECOVERY_SESSION_IDS) ids.add(wid);
     const missing = [...ids].filter((wid) => !templates[wid]);
     if (missing.length === 0) return;
     let cancelled = false;
@@ -172,13 +177,20 @@ export function PlanViewPage() {
     return names;
   }, [templates, pick, t]);
 
+  // Après la course, le vélo et la natation disent leur sport dans leur nom.
+  const afterRace = useMemo(
+    () => new Set(plan?.weeks.filter((w) => isRecoveryAfterRace(plan, w)).flatMap((w) => w.sessions)),
+    [plan],
+  );
+
   const nameOf = useCallback(
     (s: PlanSession) => {
       if (s.workoutId === "__race_day__") return t("page.race.title");
       if (s.workoutId === "__intermediate_race__") return t("page.race.intermediate");
-      return workoutNames[s.workoutId] ?? s.workoutId;
+      const name = workoutNames[s.workoutId] ?? s.workoutId;
+      return afterRace.has(s) ? withSport(name, s.discipline, t) : name;
     },
-    [workoutNames, t],
+    [workoutNames, afterRace, t],
   );
 
   // ── Où l'on est ─────────────────────────────────────────────────────
@@ -768,7 +780,16 @@ export function PlanViewPage() {
   };
 
   // Une semaine de la piste : celle qu'on regarde, ou sa voisine.
-  const weekPage = (n: number, model: NonNullable<typeof weekModel>, weekRings: typeof rings, after?: ReactNode) => (
+  const weekPage = (n: number, model: NonNullable<typeof weekModel>, weekRings: typeof rings, after?: ReactNode) => {
+    const week = plan.weeks.find((w) => w.weekNumber === n);
+    // La semaine de la course les montre aussi, dès le jour de la course.
+    const raceIso = plan.config.raceDate?.split("T")[0];
+    const recovery =
+      !editing &&
+      week !== undefined &&
+      (isRecoveryAfterRace(plan, week) ||
+        (n === raceWeekNumber(plan) && hasRaceRecovery(plan) && !!raceIso && isoDateOnly(today) >= raceIso));
+    return (
     <>
       <div className="zn-planpage__side">
         <WeekDayBars model={model} />
@@ -787,6 +808,15 @@ export function PlanViewPage() {
             </Button>
           </div>
         )}
+        {recovery && (
+          <RaceRecoveryPanel
+            plan={plan}
+            today={today}
+            onSave={actions.saveDebrief}
+            onPain={actions.setPainGone}
+            onAdapt={actions.previewRecovery}
+          />
+        )}
         <PlanDayList
           model={model}
           mode={editing ? "edit" : "read"}
@@ -794,7 +824,7 @@ export function PlanViewPage() {
           nameOf={nameOf}
           workoutOf={workoutOf}
           raceName={plan.config.raceName}
-          intermediateRace={plan.weeks.find((w) => w.weekNumber === n)?.intermediateRace}
+          intermediateRace={week?.intermediateRace}
           blockedDays={new Set([0, 1, 2, 3, 4, 5, 6].filter((d) => actions.isBlocked(n, d)))}
           onStatus={(index, anchor) => setCompletion({ week: n, index, anchor })}
           onOpen={editing ? undefined : (index, origin) => openSession(n, index, origin)}
@@ -802,10 +832,12 @@ export function PlanViewPage() {
           edit={editActionsFor(n)}
           footer={editing ? undefined : footerOf(n, model)}
         />
+        {recovery && <RaceRecoveryAdvice plan={plan} weekNumber={n} today={today} />}
         {after}
       </section>
     </>
-  );
+    );
+  };
 
   // En mode Modifier, le titre colle avec les outils : sans nom à lui, il reste
   // dans leur capture au changement de semaine.
@@ -898,6 +930,7 @@ export function PlanViewPage() {
                 onUnavailability={() => setDialog("unavailability")}
                 onReschedule={() => actions.previewReschedule(currentWeek)}
                 onAddWeek={() => setDialog("addWeek")}
+                onRaceRecovery={actions.setRaceRecovery}
                 onDuplicate={() => setDialog("duplicate")}
                 onRename={() => setDialog("rename")}
                 onDelete={() => setDialog("delete")}

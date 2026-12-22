@@ -60,7 +60,6 @@ export const NAMESPACES = [
   "content",
   "homepage",
   "profile",
-  "nutrition",
   "today",
 ] as const;
 

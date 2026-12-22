@@ -2,6 +2,7 @@
  * Les plans prêts calés sur le calendrier : la course tombe à sa date, le
  * départ est le bon lundi, et un plan trop long pour la date est signalé.
  */
+import { raceRecoveryProfile } from "@/lib/planGenerator/raceRecovery";
 import { describe, expect, mock, test } from "bun:test";
 
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
@@ -56,11 +57,16 @@ describe("anchorPrebuilt, avec une course", () => {
             expect(res.startDate).toBe(expectedStart);
             expect(isoDateOnly(getPlanMonday(res.plan))).toBe(expectedStart);
             expect(res.plan.config.raceDate).toBe(raceDate);
-            expect(res.plan.config.endDate).toBe(raceDate);
+            const recovery = raceRecoveryProfile(p.raceDistance!).weeks;
+            expect(res.plan.totalWeeks).toBe(p.totalWeeks + recovery);
+            expect(res.plan.config.endDate).toBe(addDaysToDate(expectedStart, res.plan.totalWeeks * 7 - 1));
             expect(res.plan.config.raceName).toBe("Course");
             const sessions = dated(res.plan);
             expect(sessions.filter((s) => s.id === "__race_day__").map((s) => s.date)).toEqual([raceDate]);
-            expect(sessions.filter((s) => s.date > raceDate)).toEqual([]);
+            // Rien après elle dans sa semaine, puis la récupération seule.
+            const raceSunday = addDaysToDate(expectedStart, p.totalWeeks * 7 - 1);
+            expect(sessions.filter((s) => s.date > raceDate && s.date <= raceSunday)).toEqual([]);
+            expect(sessions.filter((s) => s.date > raceSunday).length).toBeGreaterThan(0);
             expect(sessions.filter((s) => s.date < expectedStart)).toEqual([]);
             // Une seule séance le jour de la course : la course.
             expect(sessions.filter((s) => s.date === raceDate)).toHaveLength(1);
@@ -75,7 +81,7 @@ describe("anchorPrebuilt, avec une course", () => {
     const res = anchorPrebuilt(semi, { raceDate: "2027-03-13", today: "2026-11-21" });
     expect(res.ok).toBe(true);
     if (!res.ok) return;
-    const last = res.plan.weeks[res.plan.weeks.length - 1];
+    const last = res.plan.weeks[semi.totalWeeks - 1];
     expect(last.sessions.map((s) => s.dayOfWeek).every((d) => d <= 5)).toBe(true);
     expect(last.sessions.at(-1)?.workoutId).toBe("__race_day__");
     expect(res.startDate).toBe("2026-12-07");

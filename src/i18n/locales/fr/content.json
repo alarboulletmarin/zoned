@@ -42,44 +42,134 @@
     "title": "Méthodologie",
     "seoDescription": "Les fondements scientifiques du système d'entraînement à 6 zones de Zoned. Basé sur la recherche en sciences du sport.",
     "heading": "La science derrière Zoned",
-    "intro": "Chaque séance de Zoned repose sur des décennies de recherche en sciences du sport.",
-    "ourApproach": "Notre approche",
-    "ourApproachText1": "Toutes les séances de Zoned sont basées sur les sciences du sport établies. Les zones d'intensité ne sont pas arbitraires : elles correspondent à des seuils physiologiques réels, mesurables en laboratoire ou estimables à partir de tests de terrain.",
-    "ourApproachText2": "Notre modèle à 6 zones est dérivé de marqueurs physiologiques clés : le premier seuil ventilatoire (VT1), le second seuil ventilatoire (VT2, aussi appelé seuil lactique), et la consommation maximale d'oxygène (VO2max). Ces seuils définissent des états métaboliques distincts qui nécessitent des stimuli d'entraînement spécifiques.",
-    "ourApproachDisclaimer": "Important : les zones en pourcentage présentées ici sont des approximations. La fréquence cardiaque aux seuils LT1 et LT2 varie considérablement d'un individu à l'autre. Un test en laboratoire fournit les limites les plus précises pour tes zones personnelles.",
-    "sixZones": "Les 6 zones",
-    "marker": "Marqueur",
-    "develops": "Développe",
-    "researchers": "Chercheurs et méthodes de référence",
-    "viewPublication": "Voir la publication",
-    "keyStudies": "Études fondamentales",
-    "viewStudy": "Voir l'étude",
-    "resources": "Ressources",
-    "kicker": "{{n}} études citées",
-    "figuresLabel": "Les six zones dessinées : le même corps du pas de marche au sprint, encré de plus en plus foncé à mesure que l'effort monte."
+    "figuresLabel": "Les six zones dessinées : le même corps du pas de marche au sprint, encré de plus en plus foncé à mesure que l'effort monte.",
+    "intro": "Les séances s'appuient sur des études publiées. Voici lesquelles, et ce qu'elles disent.",
+    "body": "**Six zones, de la marche au sprint.** Elles suivent deux changements dans ton corps : le moment où parler devient difficile, puis celui où l'effort devient dur à tenir. En laboratoire, une prise de sang repère ces deux moments (Faude, 2009).\n\n**La plupart des séances sont faciles.** Chez de très bons skieurs de fond, environ 3 séances sur 4 l'étaient (Seiler, 2006).\n\n**Le dur se fait par petits bouts.** En alternant 30 s vite et 30 s lentement, des coureurs sont restés plus longtemps à leur maximum qu'en courant d'une traite (Billat, 2000).\n\n**Tes zones sont une estimation.** Le cœur change d'une personne à l'autre : fie-toi aussi à ton souffle.\n\n## En pratique\n\n- [Comprendre les six zones](/learn/zones), puis [calculer les tiennes](/calculators/zones).\n- [Voir comment un plan est construit](/plans/methodology).\n- Zoned ne remplace pas un médecin : en cas de douleur ou de maladie, demande-lui.\n\n## Sources\n\n- [Faude et al., 2009. Lactate threshold concepts: how valid are they?](https://doi.org/10.2165/00007256-200939060-00003)\n- [Seiler et al., 2006. Quantifying training intensity distribution in elite endurance athletes](https://doi.org/10.1111/j.1600-0838.2004.00418.x)\n- [Billat et al., 2000. Intermittent runs at the velocity associated with maximal oxygen uptake](https://doi.org/10.1007/s004210050029)"
   },
   "planMethodology": {
     "aiText": "Un assistant IA peut régler ce générateur pour toi : il écrit un lien d'import, Zoned construit le plan avec ces mêmes principes.",
     "aiLink": "Créer un plan depuis un assistant IA",
     "title": "Guide des plans",
-    "seoDescription": "Les 7 principes scientifiques derrière la génération des plans d'entraînement Zoned. Comprends comment ton plan est construit.",
+    "seoDescription": "Comment Zoned construit ton plan d'entraînement : périodes, séances faciles et dures, kilomètres, sortie longue, repos avant la course. Avec les sources.",
     "heading": "Comment Zoned construit ton plan",
-    "intro": "Pas de boîte noire : voici comment ton plan est construit, et pourquoi.",
-    "introText": "Le générateur de plans combine les modèles de périodisation de Daniels et Lydiard, la distribution d'entraînement polarisé validée par Seiler, les règles de progression de volume issues des recherches de Gabbett sur le ratio charge aiguë/chronique, et le modèle d'affûtage exponentiel de Mujika & Padilla. Chaque paramètre est adapté à ta distance de course, ton niveau et ton objectif.",
-    "introDisclaimer": "Ce sont les mêmes principes utilisés par les entraîneurs professionnels. La différence, c'est que Zoned les applique automatiquement en fonction de ton profil.",
+    "intro": "Huit règles. Ouvre celle que tu veux pour voir les chiffres et les sources.",
     "learnMore": "En savoir plus",
-    "scientificReferences": "Références scientifiques",
-    "viewStudy": "Voir l'étude",
-    "kicker": "{{n}} principes",
     "sources": "Sources"
   },
   "article": {
+    "figures": {
+      "polarized": {
+        "title": "Quatre séances faciles sur cinq",
+        "caption": "Exemple de semaine, durée des séances en minutes",
+        "easy": "Facile",
+        "hard": "Dure"
+      },
+      "zones": {
+        "title": "Six zones, du repos au sprint",
+        "caption": "En % de ta fréquence cardiaque maximale",
+        "feel": "à la sensation"
+      },
+      "vma": {
+        "title": "Ta distance en 6 minutes donne ta VMA",
+        "caption": "En haut, la VMA en km/h. En bas, la distance en mètres."
+      },
+      "warmup": {
+        "title": "Un échauffement en trois étapes",
+        "caption": "Exemple avant une séance rapide, en minutes",
+        "jog": "Footing facile",
+        "drills": "Exercices en mouvement",
+        "strides": "Trois accélérations"
+      },
+      "recovery": {
+        "title": "Combien de temps pour récupérer ?",
+        "caption": "Heures avant que le cœur ait tout récupéré",
+        "easy": "Séance facile",
+        "steady": "Séance soutenue",
+        "hard": "Séance très intense",
+        "easyValue": "jusqu'à 24",
+        "steadyValue": "24 à 48",
+        "hardValue": "48 ou plus"
+      },
+      "periodization": {
+        "title": "Douze semaines avant une course",
+        "caption": "Exemple, en km par semaine",
+        "build": "Semaine normale",
+        "light": "Semaine allégée"
+      },
+      "supercompensation": {
+        "title": "La forme baisse, puis remonte",
+        "caption": "Un dessin pour comprendre, pas une mesure",
+        "level": "Ton niveau de départ",
+        "session": "Séance : tu te fatigues",
+        "rest": "Repos : tu récupères",
+        "ready": "Prêt : un peu plus en forme"
+      },
+      "tapering": {
+        "title": "Les deux dernières semaines, tu allèges",
+        "caption": "Exemple, en km par semaine. En bas, les semaines avant la course."
+      },
+      "overload": {
+        "title": "Trop long d'un coup, plus de blessures",
+        "caption": "Risque selon l'écart avec ta plus longue sortie des 30 derniers jours. 1 est le risque de base.",
+        "base": "Jusqu'à 10 % de plus",
+        "small": "10 à 30 % de plus",
+        "medium": "30 à 100 % de plus",
+        "large": "Plus du double"
+      },
+      "consistency": {
+        "title": "Ce qu'il reste quand on arrête",
+        "caption": "Souffle (VO2max) en % du niveau de départ. En bas, les semaines d'arrêt."
+      },
+      "protein": {
+        "title": "Combien de protéines par jour",
+        "caption": "En grammes par kilo de poids",
+        "adult": "Conseil pour un adulte",
+        "old": "Ancien conseil pour coureurs",
+        "measured": "Mesuré après 20 km"
+      },
+      "loading": {
+        "title": "Un jour, et le réservoir est plein",
+        "caption": "Réserves de sucre dans les muscles, 100 = avant. En bas, les jours à manger beaucoup de glucides."
+      },
+      "fueling": {
+        "title": "Combien de sucre par heure",
+        "caption": "En grammes, selon la durée de ta course",
+        "short": "Environ 1 h",
+        "medium": "De 1 h à 2 h 30",
+        "long": "Plus de 2 h 30",
+        "shortValue": "quelques gorgées",
+        "mediumValue": "30 à 60",
+        "longValue": "jusqu'à 90"
+      },
+      "hydration": {
+        "title": "À Boston, qui a trop bu ?",
+        "caption": "Sur 100 coureurs testés à l'arrivée du marathon",
+        "low": "Pas assez de sel dans le sang",
+        "normal": "Pas ce problème"
+      },
+      "cramps": {
+        "title": "La crampe passe plus vite",
+        "caption": "Durée d'une crampe provoquée en laboratoire, en secondes",
+        "water": "Après de l'eau",
+        "pickle": "Après du jus de cornichon"
+      },
+      "heat": {
+        "title": "Ce que gagne un corps habitué",
+        "caption": "Gain sur 5 km après six bains chauds, en %",
+        "hot": "Course à 33 °C",
+        "cool": "Course à 18 °C",
+        "none": "aucun"
+      },
+      "supplements": {
+        "title": "La dose basse de caféine",
+        "caption": "En haut, la dose en mg (3 mg par kilo). En bas, ton poids en kg."
+      }
+    },
     "home": "Accueil",
     "learn": "Apprendre",
     "breadcrumb": "Fil d'Ariane",
     "pager": "Article précédent et suivant",
     "loading": "Chargement de l'article",
-    "readTimeLabel": "Temps de lecture",
     "updatedOn": "mis à jour le {{date}}",
     "callout": {
       "tip": "Conseil",
@@ -108,27 +198,15 @@
   "learn": {
     "title": "Apprendre",
     "description": "Guides et articles pour progresser en course à pied",
-    "allCategories": "Tous",
     "categories": {
       "fundamentals": "Fondamentaux",
       "training": "Entraînement",
-      "lifestyle": "Mode de vie"
+      "nutrition": "Nutrition"
     },
-    "articleCount": "{{count}} article(s)",
-    "readTime": "de lecture",
     "prevArticle": "Article précédent",
     "nextArticle": "Article suivant",
     "backToHub": "Retour aux articles",
-    "zonesCtaText": "Ces six zones deviennent les tiennes dès que tu saisis ta VMA.",
-    "zonesCtaButton": "Régler mes zones",
-    "catalogue": "{{count}} articles, {{minutes}} min de lecture",
-    "lede": "Pourquoi une séance marche, pas seulement comment la faire. Chaque affirmation porte sa source.",
-    "categoriesLabel": "Catégorie d'article",
-    "articleCount_one": "{{count}} article",
-    "articleCount_other": "{{count}} articles",
-    "empty": "Aucun article dans cette catégorie",
-    "emptyDescription": "Cette catégorie est vide pour l'instant. Les {{total}} articles publiés restent visibles sous l'onglet Tous.",
-    "showAll": "Voir les {{total}} articles"
+    "lede": "La réponse en une phrase, un schéma, les sources. Une minute par fiche."
   },
   "privacy": {
     "free": "100% gratuit",

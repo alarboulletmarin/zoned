@@ -36,9 +36,9 @@
     "warmupTemplate.0.description": "Zügiges Gehen"
   },
   "REC-003": {
-    "$src": "5ae28b59",
+    "$src": "77baf8df",
     "coachingTips": [
-      "24-48h nach dem Wettkampf absolvieren, nicht am Wettkampftag",
+      "Lauf ihn einige Tage nach dem Wettkampf, nach einer langen Distanz später, nie am selben Tag",
       "Noch langsamer laufen als sonst",
       "Vorher und nachher ausreichend trinken"
     ],
@@ -48,7 +48,7 @@
     ],
     "cooldownStructure.0.description": "Leichtes Dehnen",
     "cooldownTemplate.0.description": "Leichtes Dehnen",
-    "description": "Gezielter Regenerationslauf nach einem Wettkampf. Sehr kurz und sehr langsam, um Stoffwechselabfälle abzutransportieren.",
+    "description": "Sehr kurzer, sehr langsamer Lauf, um die Beine nach einem Wettkampf sanft wieder in Bewegung zu bringen.",
     "mainSetStructure.0.description": "Ultralangsames Joggen im unteren Bereich von Z1",
     "mainSetTemplate.0.description": "Ultralangsames Joggen im unteren Bereich von Z1",
     "name": "Regenerationslauf nach dem Wettkampf"

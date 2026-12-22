@@ -1,4 +1,25 @@
 {
+ "1.7.0": {
+  "$src": "0f174653",
+  "changes.added.0.category": "Piani",
+  "changes.added.0.text": "Un piano per una gara non si ferma più il giorno della gara: seguono settimane di recupero facili, una dopo 5 km, 10 km, mezza o trail corto, due dopo una maratona o un trail, tre dopo un'ultra. Sono attive di default, si disattivano in Affina, si aggiungono o si rimuovono più tardi dal menu del piano, e i link condivisi, il PDF, il calendario e l'esportazione JSON le includono.",
+  "changes.added.1.category": "Piani",
+  "changes.added.1.text": "Un bilancio della gara apre queste settimane (com'è andata, il corpo, il tuo tempo se vuoi), resta con il piano e regola il seguito: se va tutto bene, le solite uscite facili tornano prima della fine; una gara difficile o l'indolenzimento muscolare mantengono tutto facile; un dolore localizzato sostituisce la corsa con riposo, bici e piscina finché non dici che è passato. Vedi le modifiche prima di applicarle e puoi annullarle. Ogni giorno ha il suo consiglio in parole semplici, contato dalla gara, con quando fermarti, quando vedere un medico e che cosa è un'urgenza, e l'ultimo fine settimana porta al prossimo piano o a una settimana pronta.",
+  "changes.changed.0.category": "Contenuto",
+  "changes.changed.0.text": "Gli articoli di Impara diventano schede brevi: la risposta in una frase, un grafico, da tre a sei punti basati su studi con i loro link, e che cosa fare, in un'unica colonna centrata. Ognuna sta in 250 parole semplici (400 per le FAQ e le loro nove domande). Ciò che gli studi non sostengono è tolto o corretto: la regola del 10% a settimana non ha ridotto gli infortuni, mantenere un allungamento costa circa il 5% e solo oltre un minuto, l'80/20 conta le sedute e non il tempo, e i limiti delle zone sono quelli del calcolatore.",
+  "changes.changed.1.category": "Contenuto",
+  "changes.changed.1.text": "La nutrizione ha un solo ingresso, /nutrition: il calcolatore del rifornimento, poi sette schede brevi (tutti i giorni, la vigilia, durante la gara, bere, i crampi, il caldo, caffè e integratori). Sostituisce un articolo, una guida e una pagina di 14 sezioni che si ripetevano; i vecchi indirizzi portano lì. I consigli senza uno studio alle spalle sono tolti, come bere prima di avere sete o il magnesio contro i crampi; il calcolatore e il simulatore di gara ora dicono di bere quando si ha sete.",
+  "changes.changed.2.category": "Contenuto",
+  "changes.changed.2.text": "Impara, le guide e le due pagine di metodologia seguono la stessa colonna centrata e tengono solo l'utile: Impara elenca ogni scheda con la sua risposta sotto tre temi, la preparazione alla gara tiene la lista di controllo e nove righe di consigli, la guida al riscaldamento le sue quattro routine, una già aperta, e ogni metodologia sta in una pagina. Sul telefono la metodologia passa da 5.875 px a circa 1.700. Le dosi degli esercizi di tecnica sono scritte a parole.",
+  "changes.fixed.0.category": "Piani",
+  "changes.fixed.0.text": "Un piano finisce ora la domenica della sua ultima settimana, qualunque sia il giorno d'inizio: modificare le date, creare un piano libero o importarne uno poteva spostare la fine fino a una settimana dopo.",
+  "changes.fixed.1.category": "Contenuto",
+  "changes.fixed.1.text": "La corsetta dopo la gara non pretende più di eliminare tossine: rimette dolcemente in moto le gambe.",
+  "changes.fixed.2.category": "Contenuto",
+  "changes.fixed.2.text": "Due link a studi nella pagina di metodologia dei piani aprivano articoli non pertinenti (Mujika e Padilla 2003, Buist 2008); gli studi sono ora collegati tramite il loro DOI.",
+  "changes.fixed.3.category": "Calcolatori",
+  "changes.fixed.3.text": "In tedesco, il programma e i consigli del calcolatore del rifornimento, e la cronologia, la colazione e gli spunti mentali del simulatore di gara, apparivano in inglese. Ora sono in tedesco."
+ },
  "1.6.1": {
   "$src": "3dde7739",
   "changes.added.0.category": "Piani",

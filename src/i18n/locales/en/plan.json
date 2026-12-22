@@ -739,6 +739,77 @@
     "fatigue": "Fatigue",
     "capacity": "Good fitness"
   },
+  "raceRecovery": {
+    "title": "Race debrief",
+    "before": "Once the race is behind you, say here how it went. Your answers set the recovery.",
+    "race": "Race",
+    "bodyShort": "Body",
+    "timeShort": "Time",
+    "outcome": {
+      "label": "How did the race go?",
+      "better": "Better than planned",
+      "as_planned": "As planned",
+      "hard": "Hard"
+    },
+    "body": {
+      "label": "And your body?",
+      "fine": "Nothing to report",
+      "soreness": "Sore muscles",
+      "pain": "Localised pain"
+    },
+    "painWasThere": "Pain gone",
+    "time": "Your time, if you like",
+    "save": "Save the debrief",
+    "cancel": "Cancel",
+    "edit": "Edit the debrief",
+    "effect": {
+      "easy": "The whole recovery stays easy.",
+      "normal_return": "Your usual easy runs come back before the recovery ends.",
+      "no_run": "No running while the pain is there."
+    },
+    "pending": "The recovery sessions have not followed your debrief yet.",
+    "adapt": "See what changes",
+    "painGone": "The pain is gone",
+    "painBack": "The pain is back",
+    "daysTitle": "Day by day",
+    "painTitle": "While the pain is there",
+    "emergencyTitle": "Emergencies",
+    "doctorTitle": "When to see a doctor",
+    "twoDays": "{{from}} and {{to}}",
+    "days": "{{from}} to {{to}}",
+    "doors": {
+      "race": {
+        "kicker": "New race",
+        "title": "Prepare the next one",
+        "body": "A plan set to its date, starting from your current fitness.",
+        "cta": "Create a plan"
+      },
+      "fit": {
+        "kicker": "No race",
+        "title": "Keep fit",
+        "body": "A ready-made week you place whenever you like.",
+        "cta": "Choose a week"
+      }
+    },
+    "preview": {
+      "easy": "Running comes back, still easy.",
+      "easyAgain": "Your easy runs get shorter and easy again.",
+      "normal_return": "All is well so far, your usual easy runs come back.",
+      "no_run": "Rest, cycling and the pool replace running until you say the pain is gone.",
+      "when": "Week {{week}}, {{day}}",
+      "swapped": "{{to}}, {{duration}}, instead of {{from}}",
+      "added": "{{to}}, {{duration}}",
+      "removed": "Rest instead of {{from}}"
+    },
+    "menuAdd": "Add recovery",
+    "menuRemove": "Remove recovery",
+    "added": "Recovery added after the race",
+    "removed": "Recovery removed from the plan",
+    "included": ", recovery included",
+    "refineHint_one": "{{count}} light week after the race, which your debrief then adjusts.",
+    "refineHint_other": "{{count}} light weeks after the race, which your debrief then adjusts.",
+    "refine": "Recovery after the race"
+  },
   "guidance": {
     "title": "Week Guide",
     "tipLabel": "Tip:",

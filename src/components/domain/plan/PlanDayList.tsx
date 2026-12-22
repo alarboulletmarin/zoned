@@ -92,6 +92,9 @@ export function SessionIcon({
   workout?: AnyWorkoutTemplate;
   size?: number;
 }) {
+  // Le sport passe avant la catégorie : un vélo de récupération n'est pas un footing.
+  const sport = session && !activityKindOf(session.workoutId) ? sessionDiscipline(session) : null;
+  if (sport === "cycling" || sport === "swimming") return <ActivityIcon name={sport} size={size} />;
   if (workout) return <CategoryIcon category={workout.category} size="sm" />;
   if (session) {
     const kind = activityKindOf(session.workoutId);

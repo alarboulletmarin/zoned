@@ -4,7 +4,7 @@
 /**
  * Article category type
  */
-export type ArticleCategory = "fundamentals" | "training" | "lifestyle";
+export type ArticleCategory = "fundamentals" | "training" | "nutrition";
 
 /**
  * Lightweight article metadata (no content)

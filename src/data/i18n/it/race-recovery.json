@@ -1,0 +1,74 @@
+{
+ "short-1": {
+  "$src": "98d97281",
+  "text": "Non correre oggi, cammina un po' se ne hai voglia. Mangia a sazietà, bevi regolarmente e vai a letto presto."
+ },
+ "short-2": {
+  "$src": "9af796fa",
+  "text": "Avere le gambe pesanti o i muscoli indolenziti è normale, spesso di più il secondo giorno. Muoviti piano e non allungare con forza i muscoli che tirano."
+ },
+ "short-3": {
+  "$src": "d52f3481",
+  "text": "Corri solo nei giorni in cui è prevista una corsa, a un ritmo a cui riesci a parlare senza fatica. Se le gambe tirano ancora, accorcia o cammina: in una settimana non si perde nulla."
+ },
+ "short-4": {
+  "$src": "19ab945c",
+  "text": "La voglia di accelerare torna prima che il corpo sia pronto. Le sedute dure aspetteranno la prossima settimana."
+ },
+ "long-1": {
+  "$src": "3b0a33c2",
+  "text": "Riposati davvero. Cammina qualche minuto per sgranchirti le gambe, mangia a sazietà e bevi regolarmente."
+ },
+ "long-2": {
+  "$src": "f60188cb",
+  "text": "L'indolenzimento muscolare è spesso al massimo adesso. Dormi più del solito, scendi le scale piano e non forzare nessun allungamento."
+ },
+ "long-3": {
+  "$src": "ad2e81a8",
+  "text": "L'indolenzimento passa prima della stanchezza: sentirti meglio non significa che hai recuperato. Non correre ancora, basta una passeggiata o un giro tranquillo in bici."
+ },
+ "marathon-1": {
+  "$src": "7e5ca24c",
+  "text": "La prima uscita facile è breve e lenta, a un ritmo a cui riesci a parlare. Cammina se qualcosa tira."
+ },
+ "marathon-2": {
+  "$src": "83c5ae12",
+  "text": "Corri al massimo a giorni alterni, senza sedute dure. Aspetta di dormire bene e di avere di nuovo voglia di correre prima di riprenderne una."
+ },
+ "ultra-1": {
+  "$src": "961b3dc4",
+  "text": "Dopo un ultra, una stanchezza che va e viene è normale. Continua a dormire di più e a camminare, non c'è fretta di fare la prima uscita facile."
+ },
+ "ultra-2": {
+  "$src": "b9cf3573",
+  "text": "Le prime uscite facili sono brevi e lente, in piano se possibile. Se le gambe sono pesanti fin dall'inizio, torna a casa camminando."
+ },
+ "ultra-3": {
+  "$src": "f2e27c32",
+  "text": "Mantieni un giorno senza correre tra due uscite facili. Le caviglie e le ginocchia recuperano più lentamente del fiato."
+ },
+ "ultra-4": {
+  "$src": "7044b56e",
+  "text": "Puoi allungare un po' se tutto va bene, senza salite ripide né sedute dure. Aspetta di dormire bene e di avere di nuovo voglia di correre prima di riprenderne una."
+ },
+ "pain-rest": {
+  "$src": "c85c7125",
+  "text": "Non correre finché c'è dolore, neanche un po'. La bici tranquilla o la piscina ti mantengono in forma, a condizione di non risvegliarlo."
+ },
+ "pain-gone": {
+  "$src": "69e8111a",
+  "text": "È passato quando cammini, sali le scale e saltelli sul posto senza sentirlo, per due giorni di seguito."
+ },
+ "doctor": {
+  "$src": "19a9110e",
+  "text": "Prendi appuntamento se senti dolore premendo su un punto preciso dell'osso, se zoppichi, se c'è gonfiore, se il dolore ti sveglia di notte o se non è diminuito nettamente in una settimana."
+ },
+ "emergency": {
+  "$src": "662c52a2",
+  "text": "Chiama subito i soccorsi se hai dolore al petto, difficoltà a respirare o urine molto scure."
+ },
+ "stop": {
+  "$src": "f2e18acf",
+  "text": "Se un dolore preciso compare o torna mentre corri, fermati, rientra camminando e segnalalo nel bilancio."
+ }
+}

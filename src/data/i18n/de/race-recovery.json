@@ -1,0 +1,74 @@
+{
+ "short-1": {
+  "$src": "98d97281",
+  "text": "Lauf heute nicht, geh ein wenig spazieren, wenn du Lust hast. Iss dich satt, trink regelmäßig und geh früh ins Bett."
+ },
+ "short-2": {
+  "$src": "9af796fa",
+  "text": "Schwere Beine oder Muskelkater sind normal, oft am zweiten Tag stärker. Beweg dich sanft und dehne nicht kräftig, wo es zieht."
+ },
+ "short-3": {
+  "$src": "d52f3481",
+  "text": "Lauf nur an den Tagen, an denen ein Lauf geplant ist, in einem Tempo, bei dem du mühelos sprechen kannst. Wenn die Beine noch ziehen, kürze den Lauf ab oder geh zu Fuß: In einer Woche geht nichts verloren."
+ },
+ "short-4": {
+  "$src": "19ab945c",
+  "text": "Die Lust, schneller zu laufen, kommt zurück, bevor der Körper bereit ist. Harte Einheiten warten bis nächste Woche."
+ },
+ "long-1": {
+  "$src": "3b0a33c2",
+  "text": "Ruh dich wirklich aus. Geh ein paar Minuten spazieren, um die Beine zu lockern, iss dich satt und trink regelmäßig."
+ },
+ "long-2": {
+  "$src": "f60188cb",
+  "text": "Der Muskelkater ist jetzt oft am stärksten. Schlaf mehr als sonst, geh Treppen langsam hinunter und erzwinge keine Dehnung."
+ },
+ "long-3": {
+  "$src": "ad2e81a8",
+  "text": "Der Muskelkater verschwindet vor der Müdigkeit: Wenn du dich besser fühlst, heißt das nicht, dass du erholt bist. Lauf noch nicht, ein Spaziergang oder eine ruhige Radtour reicht."
+ },
+ "marathon-1": {
+  "$src": "7e5ca24c",
+  "text": "Der erste lockere Lauf ist kurz und langsam, bei einem Tempo, bei dem du sprechen kannst. Geh zu Fuß, wenn etwas zieht."
+ },
+ "marathon-2": {
+  "$src": "83c5ae12",
+  "text": "Lauf höchstens jeden zweiten Tag, ohne harte Einheit. Warte, bis du gut schläfst und wieder Lust aufs Laufen hast, bevor du wieder eine machst."
+ },
+ "ultra-1": {
+  "$src": "961b3dc4",
+  "text": "Nach einem Ultra ist Müdigkeit, die kommt und geht, normal. Schlaf weiter mehr und geh spazieren, der erste lockere Lauf hat keine Eile."
+ },
+ "ultra-2": {
+  "$src": "b9cf3573",
+  "text": "Die ersten lockeren Läufe sind kurz und langsam, wenn möglich auf flachem Gelände. Wenn die Beine schon zu Beginn schwer sind, geh zu Fuß nach Hause."
+ },
+ "ultra-3": {
+  "$src": "f2e27c32",
+  "text": "Lass zwischen zwei lockeren Läufen einen Tag ohne Laufen. Knöchel und Knie erholen sich langsamer als deine Atmung."
+ },
+ "ultra-4": {
+  "$src": "7044b56e",
+  "text": "Du kannst etwas länger laufen, wenn alles gut geht, ohne steile Anstiege und ohne harte Einheit. Warte, bis du gut schläfst und wieder Lust aufs Laufen hast, bevor du wieder eine machst."
+ },
+ "pain-rest": {
+  "$src": "c85c7125",
+  "text": "Lauf nicht, solange die Schmerzen da sind, auch nicht ein wenig. Ruhiges Radfahren oder Schwimmen halten dich fit, solange sie die Schmerzen nicht auslösen."
+ },
+ "pain-gone": {
+  "$src": "69e8111a",
+  "text": "Sie sind vorbei, wenn du zwei Tage hintereinander gehen, Treppen steigen und auf der Stelle hüpfen kannst, ohne sie zu spüren."
+ },
+ "doctor": {
+  "$src": "19a9110e",
+  "text": "Vereinbare einen Termin, wenn Druck auf eine bestimmte Stelle am Knochen schmerzt, wenn du hinkst, wenn es anschwillt, wenn die Schmerzen dich nachts wecken oder wenn sie innerhalb einer Woche nicht deutlich nachgelassen haben."
+ },
+ "emergency": {
+  "$src": "662c52a2",
+  "text": "Ruf sofort den Notruf an, wenn du Schmerzen in der Brust, Atemnot oder sehr dunklen Urin hast."
+ },
+ "stop": {
+  "$src": "f2e18acf",
+  "text": "Wenn beim Laufen ein bestimmter Schmerz auftritt oder zurückkommt, hör auf, geh zu Fuß nach Hause und gib es in der Bilanz an."
+ }
+}

@@ -1,19 +1,3 @@
-export interface WarmupSection {
-  id: string;
-  title: string;
-  titleEn: string;
-  icon: string;
-  content: ContentBlock[];
-}
-
-export interface ContentBlock {
-  type: "paragraph" | "list" | "exercise" | "tip" | "warning";
-  text?: string;
-  textEn?: string;
-  items?: { text: string; textEn: string }[];
-  exercises?: Exercise[];
-}
-
 export interface Exercise {
   name: string;
   nameEn: string;

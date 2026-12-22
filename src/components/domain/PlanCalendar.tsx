@@ -473,7 +473,7 @@ export const PlanCalendar = memo(function PlanCalendar({
 
               // Short label for calendar column (avoid overflow)
               let weekLabel: string;
-              if (week.weekNumber === plan.totalWeeks && week.sessions.some(s => s.workoutId === "__race_day__")) {
+              if (week.sessions.some(s => s.workoutId === "__race_day__")) {
                 weekLabel = t("calendar.race");
               } else if (week.intermediateRace) {
                 weekLabel = t("intermediateGoals.weekLabel");

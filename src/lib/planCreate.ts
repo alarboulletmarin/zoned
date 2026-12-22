@@ -60,6 +60,8 @@ export interface PlanForm {
   includeStrength: boolean;
   strengthFrequency: 1 | 2 | 3;
   intermediateGoals: IntermediateGoal[];
+  /** Les semaines de récupération après la course (Affiner), d'office. */
+  raceRecovery: boolean;
   terrain: TerrainType;
   /** Le plan prêt choisi, ou null pour le sur mesure. */
   prebuiltSlug: string | null;
@@ -98,6 +100,7 @@ export function emptyPlanForm(): PlanForm {
     includeStrength: false,
     strengthFrequency: 1,
     intermediateGoals: [],
+    raceRecovery: true,
     terrain: "trail_runnable",
     prebuiltSlug: null,
   };
@@ -125,7 +128,7 @@ export function planWeeksOf(form: PlanForm, today: string): number {
   return calculatePlanWeekCount(planStartOf(form, today), form.raceDate);
 }
 
-/** Le dernier jour du plan : la course, ou le dimanche de la dernière semaine. */
+/** Le dernier jour de la préparation : la course (la récupération vient après), ou le dimanche de la dernière semaine. */
 export function planEndOf(form: PlanForm, today: string): string {
   if (isRaceForm(form) && form.raceDate) return form.raceDate;
   return addDaysToDate(planMondayOf(form, today), planWeeksOf(form, today) * 7 - 1);
@@ -217,6 +220,7 @@ export function buildAssistedConfig(
       race && form.intermediateGoals.length > 0
         ? sortIntermediateGoals(form.intermediateGoals)
         : undefined,
+    raceRecovery: race && !form.raceRecovery ? false : undefined,
   };
 }
 

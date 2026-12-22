@@ -29,7 +29,7 @@ await Promise.all([
   import("../src/data/prebuilt-plans"), import("../src/data/prebuilt-weeks"),
   import("../src/data/recommendations/engine"),
   import("../src/data/guides/warmup/data"), import("../src/data/guides/race-prep/data"),
-  import("../src/data/guides/nutrition/data"),
+  import("../src/data/race-recovery"),
 ]);
 const workouts = await import("../src/data/workouts");
 const strength = await import("../src/data/strength");

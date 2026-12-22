@@ -42,44 +42,134 @@
     "title": "Metodologia",
     "seoDescription": "Le basi scientifiche dietro il sistema a 6 zone di Zoned. Basato sulla ricerca consolidata nelle scienze dello sport.",
     "heading": "La scienza dietro Zoned",
-    "intro": "Ogni seduta di Zoned si basa su decenni di ricerca nelle scienze dello sport.",
-    "ourApproach": "Il nostro approccio",
-    "ourApproachText1": "Tutte le sedute di Zoned si basano su scienze dello sport consolidate. Le zone di intensità non sono arbitrarie: corrispondono a soglie fisiologiche reali, misurabili in laboratorio o stimabili con test da campo.",
-    "ourApproachText2": "Il nostro modello a 6 zone deriva dai marcatori fisiologici chiave: la prima soglia ventilatoria (VT1), la seconda soglia ventilatoria (VT2, detta anche punto di svolta del lattato) e il massimo consumo di ossigeno (VO2max). Queste soglie definiscono stati metabolici distinti che richiedono stimoli di allenamento specifici.",
-    "ourApproachDisclaimer": "Importante: le zone basate sulle percentuali presentate qui sono approssimazioni. La frequenza cardiaca a LT1 e LT2 varia molto da persona a persona. Un test in laboratorio fornisce i confini più precisi per le tue zone personali.",
-    "sixZones": "Le 6 zone",
-    "marker": "Marcatore",
-    "develops": "Sviluppa",
-    "researchers": "Ricercatori e metodi chiave",
-    "viewPublication": "Vedi pubblicazione",
-    "keyStudies": "Studi chiave",
-    "viewStudy": "Vedi studio",
-    "resources": "Risorse",
-    "kicker": "{{n}} studi citati",
-    "figuresLabel": "Le sei zone disegnate: lo stesso corpo dal passo di camminata allo sprint, con tratto più scuro man mano che lo sforzo sale."
+    "figuresLabel": "Le sei zone disegnate: lo stesso corpo dal passo di camminata allo sprint, con tratto più scuro man mano che lo sforzo sale.",
+    "intro": "Le sedute si basano su studi pubblicati. Ecco quali, e cosa dicono.",
+    "body": "**Sei zone, dalla camminata allo sprint.** Seguono due cambiamenti nel tuo corpo: il momento in cui parlare diventa difficile, poi quello in cui lo sforzo diventa duro da tenere. In laboratorio, un prelievo di sangue trova questi due momenti (Faude, 2009).\n\n**La maggior parte delle sedute è facile.** Tra fondisti di sci molto forti lo erano circa 3 sedute su 4 (Seiler, 2006).\n\n**Il lavoro duro si fa a pezzetti.** Alternando 30 s veloci e 30 s lenti, alcuni runner sono rimasti al loro massimo più a lungo che correndo senza pause (Billat, 2000).\n\n**Le tue zone sono una stima.** Il cuore cambia da persona a persona: fidati anche del tuo respiro.\n\n## In pratica\n\n- [Capire le sei zone](/learn/zones), poi [calcolare le tue](/calculators/zones).\n- [Vedere come nasce un piano](/plans/methodology).\n- Zoned non sostituisce un medico: in caso di dolore o malattia, chiedi a lui.\n\n## Fonti\n\n- [Faude et al., 2009. Lactate threshold concepts: how valid are they?](https://doi.org/10.2165/00007256-200939060-00003)\n- [Seiler et al., 2006. Quantifying training intensity distribution in elite endurance athletes](https://doi.org/10.1111/j.1600-0838.2004.00418.x)\n- [Billat et al., 2000. Intermittent runs at the velocity associated with maximal oxygen uptake](https://doi.org/10.1007/s004210050029)"
   },
   "planMethodology": {
     "aiText": "Un assistente IA può configurare questo generatore per te: scrive un link di importazione e Zoned costruisce il piano con questi stessi principi.",
     "aiLink": "Crea un piano da un assistente IA",
     "title": "Guida ai piani",
-    "seoDescription": "I 7 principi basati sulle evidenze dietro la generazione dei piani di Zoned. Scopri come viene costruito il tuo piano.",
+    "seoDescription": "Come Zoned costruisce il tuo piano di allenamento: periodi, sedute facili e dure, chilometri, lungo, riposo prima della gara. Con le fonti.",
     "heading": "Come Zoned costruisce il tuo piano",
-    "intro": "Nessuna scatola nera: ecco esattamente come viene costruito il tuo piano, e perché.",
-    "introText": "Il generatore di piani combina i modelli di periodizzazione di Daniels e Lydiard, la distribuzione polarizzata validata da Seiler, le regole di progressione del volume derivate dalle ricerche di Gabbett sul rapporto acuto:cronico e il modello di scarico esponenziale di Mujika e Padilla. Ogni parametro è adattato alla tua distanza, al tuo livello e al tuo obiettivo.",
-    "introDisclaimer": "Sono gli stessi principi usati dagli allenatori professionisti. La differenza è che Zoned li applica automaticamente in base al tuo profilo.",
+    "intro": "Otto regole. Apri quella che vuoi per vedere i numeri e le fonti.",
     "learnMore": "Approfondisci",
-    "scientificReferences": "Riferimenti scientifici",
-    "viewStudy": "Vedi studio",
-    "kicker": "{{n}} principi",
     "sources": "Fonti"
   },
   "article": {
+    "figures": {
+      "polarized": {
+        "title": "Quattro sedute facili su cinque",
+        "caption": "Settimana di esempio, durata delle sedute in minuti",
+        "easy": "Facile",
+        "hard": "Dura"
+      },
+      "zones": {
+        "title": "Sei zone, dal recupero allo sprint",
+        "caption": "In % della tua frequenza cardiaca massima",
+        "feel": "a sensazione"
+      },
+      "vma": {
+        "title": "La distanza in 6 minuti dà la VAM",
+        "caption": "In alto la VAM in km/h. In basso la distanza in metri."
+      },
+      "warmup": {
+        "title": "Un riscaldamento in tre tappe",
+        "caption": "Esempio prima di una seduta veloce, in minuti",
+        "jog": "Corsa facile",
+        "drills": "Esercizi in movimento",
+        "strides": "Tre allunghi"
+      },
+      "recovery": {
+        "title": "Quanto tempo per recuperare?",
+        "caption": "Ore prima che il cuore abbia recuperato del tutto",
+        "easy": "Seduta facile",
+        "steady": "Seduta sostenuta",
+        "hard": "Seduta molto intensa",
+        "easyValue": "fino a 24",
+        "steadyValue": "da 24 a 48",
+        "hardValue": "48 o più"
+      },
+      "periodization": {
+        "title": "Dodici settimane prima di una gara",
+        "caption": "Esempio, in km a settimana",
+        "build": "Settimana normale",
+        "light": "Settimana leggera"
+      },
+      "supercompensation": {
+        "title": "La forma scende, poi risale",
+        "caption": "Un disegno per capire, non una misura",
+        "level": "Il tuo livello di partenza",
+        "session": "Seduta: ti stanchi",
+        "rest": "Riposo: recuperi",
+        "ready": "Pronto: un po' più in forma"
+      },
+      "tapering": {
+        "title": "Nelle ultime due settimane alleggerisci",
+        "caption": "Esempio, in km a settimana. In basso, le settimane prima della gara."
+      },
+      "overload": {
+        "title": "Troppo lungo di colpo, più infortuni",
+        "caption": "Rischio in base a quanto superi l'uscita più lunga degli ultimi 30 giorni. 1 è il rischio di base.",
+        "base": "Fino al 10% in più",
+        "small": "Dal 10 al 30% in più",
+        "medium": "Dal 30 al 100% in più",
+        "large": "Più del doppio"
+      },
+      "consistency": {
+        "title": "Cosa resta quando ci si ferma",
+        "caption": "Fiato (VO2max) in % del livello di partenza. In basso, le settimane di stop."
+      },
+      "protein": {
+        "title": "Quante proteine al giorno",
+        "caption": "In grammi per chilo di peso",
+        "adult": "Consiglio per un adulto",
+        "old": "Vecchio consiglio per runner",
+        "measured": "Misurato dopo 20 km"
+      },
+      "loading": {
+        "title": "Un giorno, e il serbatoio è pieno",
+        "caption": "Riserve di zuccheri nei muscoli, 100 = prima. In basso, i giorni con molti carboidrati."
+      },
+      "fueling": {
+        "title": "Quanti zuccheri all'ora",
+        "caption": "In grammi, secondo la durata della gara",
+        "short": "Circa 1 h",
+        "medium": "Da 1 h a 2 h 30",
+        "long": "Oltre 2 h 30",
+        "shortValue": "qualche sorso",
+        "mediumValue": "da 30 a 60",
+        "longValue": "fino a 90"
+      },
+      "hydration": {
+        "title": "A Boston, chi ha bevuto troppo?",
+        "caption": "Su 100 runner esaminati all'arrivo della maratona",
+        "low": "Troppo poco sale nel sangue",
+        "normal": "Senza questo problema"
+      },
+      "cramps": {
+        "title": "Il crampo passa prima",
+        "caption": "Durata di un crampo provocato in laboratorio, in secondi",
+        "water": "Dopo l'acqua",
+        "pickle": "Dopo il succo dei cetriolini"
+      },
+      "heat": {
+        "title": "Cosa guadagna un corpo abituato",
+        "caption": "Guadagno sui 5 km dopo sei bagni caldi, in %",
+        "hot": "Corsa a 33 °C",
+        "cool": "Corsa a 18 °C",
+        "none": "nessuno"
+      },
+      "supplements": {
+        "title": "La dose bassa di caffeina",
+        "caption": "In alto la dose in mg (3 mg per chilo). In basso il tuo peso in kg."
+      }
+    },
     "home": "Home",
     "learn": "Impara",
     "breadcrumb": "Percorso",
     "pager": "Articolo precedente e successivo",
     "loading": "Caricamento dell'articolo",
-    "readTimeLabel": "Tempo di lettura",
     "updatedOn": "aggiornato il {{date}}",
     "callout": {
       "tip": "Consiglio",
@@ -108,27 +198,15 @@
   "learn": {
     "title": "Impara",
     "description": "Guide e articoli per migliorare nella corsa",
-    "allCategories": "Tutti",
     "categories": {
       "fundamentals": "Fondamentali",
       "training": "Allenamento",
-      "lifestyle": "Stile di vita"
+      "nutrition": "Nutrizione"
     },
-    "articleCount": "{{count}} articolo/i",
-    "readTime": "lettura",
     "prevArticle": "Articolo precedente",
     "nextArticle": "Articolo successivo",
     "backToHub": "Torna agli articoli",
-    "zonesCtaText": "Queste sei zone diventano tue appena inserisci la tua VAM.",
-    "zonesCtaButton": "Imposta le mie zone",
-    "catalogue": "{{count}} articoli, {{minutes}} min di lettura",
-    "lede": "Perché una seduta funziona, non solo come correrla. Ogni affermazione cita la sua fonte.",
-    "categoriesLabel": "Categoria articolo",
-    "articleCount_one": "{{count}} articolo",
-    "articleCount_other": "{{count}} articoli",
-    "empty": "Nessun articolo in questa categoria",
-    "emptyDescription": "Questa categoria è vuota per ora. Tutti i {{total}} articoli pubblicati restano visibili in \"Tutti\".",
-    "showAll": "Vedi tutti i {{total}} articoli"
+    "lede": "La risposta in una frase, un grafico, le fonti. Un minuto per scheda."
   },
   "privacy": {
     "free": "100% gratuito",

@@ -1,3 +1,4 @@
+import { preparationWeeks } from "@/lib/planUtils";
 import type { TrainingPlan, RaceDistance } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { RECOMMENDED_PLAN_WEEKS, WEEKLY_VOLUME_FLOOR_KM } from "./constants";
@@ -105,6 +106,9 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   // have no race day whatever the config carries.
   const isRacePlan = !plan.config.planPurpose || plan.config.planPurpose === "race";
 
+  // The recovery weeks after the race are not part of the preparation.
+  const prepWeeks = preparationWeeks(plan);
+
   // ── Check 1: RACE_DAY_MISSING ──────────────────────────────────────
   if (plan.config.raceDate && isRacePlan) {
     const hasRaceDay = plan.weeks.some((w) =>
@@ -115,7 +119,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         id: nextId(),
         severity: "error",
         code: "RACE_DAY_MISSING",
-        weekNumber: plan.totalWeeks,
+        weekNumber: prepWeeks,
         message: "Aucune séance de course trouvée dans le plan. La course est prévue mais n'apparaît pas dans le calendrier.",
         messageEn: "No race day session found in the plan. The race is scheduled but doesn't appear in the calendar.",
       });
@@ -128,14 +132,14 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
       const raceSession = week.sessions.find(
         (s) => s.workoutId === "__race_day__",
       );
-      if (raceSession && week.weekNumber !== plan.totalWeeks) {
+      if (raceSession && week.weekNumber !== prepWeeks) {
         findings.push({
           id: nextId(),
           severity: "error",
           code: "RACE_DAY_NOT_LAST_WEEK",
           weekNumber: week.weekNumber,
-          message: `La course est placée en semaine ${week.weekNumber} au lieu de la dernière semaine (S${plan.totalWeeks}). L'affûtage risque d'être mal calibré.`,
-          messageEn: `Race day is in week ${week.weekNumber} instead of the last week (W${plan.totalWeeks}). The taper may not be properly calibrated.`,
+          message: `La course est placée en semaine ${week.weekNumber} au lieu de la dernière semaine (S${prepWeeks}). L'affûtage risque d'être mal calibré.`,
+          messageEn: `Race day is in week ${week.weekNumber} instead of the last week (W${prepWeeks}). The taper may not be properly calibrated.`,
         });
       }
     }
@@ -426,7 +430,7 @@ function auditGoalFeasibility(
   const isRacePlan = !plan.config.planPurpose || plan.config.planPurpose === "race";
   if (!distance || !plan.config.raceDate || !isRacePlan) return out;
 
-  const lastWeek = plan.totalWeeks;
+  const lastWeek = preparationWeeks(plan);
   const peakWeeklyKm = Math.max(0, ...plan.weeks.map((w) => w.targetKm ?? 0));
   const peakLongRunKm = Math.max(
     0,
@@ -439,14 +443,14 @@ function auditGoalFeasibility(
 
   // ── PLAN_TOO_SHORT_FOR_DISTANCE ────────────────────────────────────
   const recommended = RECOMMENDED_PLAN_WEEKS[distance];
-  if (recommended && plan.totalWeeks < recommended.min) {
+  if (recommended && lastWeek < recommended.min) {
     out.push({
       id: nextId(),
       severity: "warning",
       code: "PLAN_TOO_SHORT_FOR_DISTANCE",
       weekNumber: 1,
-      message: `Plan de ${plan.totalWeeks} semaines pour un ${RACE_DISTANCE_META[distance].label} : ${recommended.min} semaines minimum sont recommandées. La progression sera comprimée.`,
-      messageEn: `${plan.totalWeeks}-week plan for a ${RACE_DISTANCE_META[distance].labelEn}: ${recommended.min} weeks are recommended as a minimum. The progression will be compressed.`,
+      message: `Plan de ${lastWeek} semaines pour un ${RACE_DISTANCE_META[distance].label} : ${recommended.min} semaines minimum sont recommandées. La progression sera comprimée.`,
+      messageEn: `${lastWeek}-week plan for a ${RACE_DISTANCE_META[distance].labelEn}: ${recommended.min} weeks are recommended as a minimum. The progression will be compressed.`,
       suggestion: `Repousser la course ou viser une distance plus courte pour cette échéance.`,
       suggestionEn: `Push the race back, or target a shorter distance for this date.`,
     });

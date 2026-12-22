@@ -15,13 +15,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "Comprendre les 6 zones d'entraînement",
     titleEn: "The 6 Training Zones in Running: What Is Zone 6?",
     description:
-      "La science derrière l'entraînement par zones et comment l'appliquer à ta pratique",
+      "Six niveaux d'effort, du plus tranquille au sprint. La zone 6, c'est le sprint.",
     descriptionEn:
-      "The 6 running training zones explained: what Zone 6 is (all-out sprint, 95-100% HRmax) and how to use each one",
+      "Six effort levels, from very easy to all-out sprint. Zone 6 is the sprint.",
     category: "fundamentals",
-    readTime: 10,
+    readTime: 1,
     publishedAt: "2025-09-12",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-22",
   },
   {
     id: "testing-vma",
@@ -29,13 +29,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "Mesurer sa VMA et sa FCmax",
     titleEn: "Measuring Your VO2max Speed and HRmax",
     description:
-      "Protocoles de tests et méthodes pour établir tes références d'entraînement",
+      "Cours 6 minutes le plus vite possible. La distance te donne ta VMA, la fin de course ton cœur au maximum.",
     descriptionEn:
-      "Test protocols and methods to establish your training benchmarks",
+      "Run as far as you can in 6 minutes. The distance gives your VO2max speed, the finish your maximum heart rate.",
     category: "fundamentals",
-    readTime: 12,
+    readTime: 1,
     publishedAt: "2025-09-24",
-    updatedAt: "2026-03-08",
+    updatedAt: "2026-12-22",
   },
   {
     id: "warmup",
@@ -43,13 +43,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "L'échauffement du coureur",
     titleEn: "The Runner's Warm-up",
     description:
-      "Préparer son corps à l'effort : physiologie, protocoles et erreurs courantes",
+      "Dix minutes faciles, quelques exercices, trois accélérations. Plus la séance est rapide, plus ça compte.",
     descriptionEn:
-      "Preparing your body for effort: physiology, protocols and common mistakes",
+      "Ten easy minutes, a few drills, three strides. The faster the session, the more it matters.",
     category: "training",
-    readTime: 8,
+    readTime: 1,
     publishedAt: "2025-10-07",
-    updatedAt: "2026-02-14",
+    updatedAt: "2026-12-22",
   },
   {
     id: "recovery",
@@ -57,38 +57,27 @@ export const articleMetadata: ArticleMeta[] = [
     title: "La récupération : là où tout se joue",
     titleEn: "Recovery: Where It All Comes Together",
     description:
-      "Comprendre pourquoi la progression se fait au repos et comment optimiser ta récupération",
+      "Dors assez, mange, et laisse deux jours entre deux séances dures.",
     descriptionEn:
-      "Understanding why progression happens at rest and how to optimize your recovery",
-    category: "lifestyle",
-    readTime: 10,
+      "Sleep enough, eat, and leave two days between hard sessions.",
+    category: "training",
+    readTime: 1,
     publishedAt: "2025-10-29",
-    updatedAt: "2026-04-02",
-  },
-  {
-    id: "nutrition",
-    slug: "nutrition",
-    title: "Nutrition du coureur",
-    titleEn: "The Runner's Nutrition",
-    description:
-      "Alimenter la performance : avant, pendant et après l'effort",
-    descriptionEn: "Fueling performance: before, during and after effort",
-    category: "lifestyle",
-    readTime: 12,
-    publishedAt: "2025-11-15",
-    updatedAt: "2026-05-09",
+    updatedAt: "2026-12-22",
   },
   {
     id: "faq",
     slug: "faq",
     title: "Questions fréquentes",
     titleEn: "Frequently Asked Questions",
-    description: "Réponses aux interrogations courantes des coureurs",
-    descriptionEn: "Answers to common runner questions",
+    description:
+      "Neuf questions de coureurs, neuf réponses courtes.",
+    descriptionEn:
+      "Nine questions from runners, nine short answers.",
     category: "fundamentals",
-    readTime: 8,
+    readTime: 2,
     publishedAt: "2025-12-03",
-    updatedAt: "2026-05-21",
+    updatedAt: "2026-12-22",
   },
   {
     id: "periodization",
@@ -96,13 +85,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "La périodisation en course à pied",
     titleEn: "Periodization in Running",
     description:
-      "Organiser son entraînement en cycles pour progresser efficacement et atteindre ses objectifs",
+      "Commence par du facile, ajoute du rapide, allège avant la course.",
     descriptionEn:
-      "Organizing training in cycles to progress efficiently and reach your goals",
+      "Start with easy running, add speed, ease off before the race.",
     category: "training",
-    readTime: 8,
+    readTime: 1,
     publishedAt: "2025-12-18",
-    updatedAt: "2026-04-12",
+    updatedAt: "2026-12-22",
   },
   {
     id: "supercompensation",
@@ -110,13 +99,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "Comprendre la surcompensation",
     titleEn: "Understanding Supercompensation",
     description:
-      "Le mécanisme clé de la progression : pourquoi on progresse au repos et comment en tirer parti",
+      "La séance te fatigue. Le repos te ramène, un peu plus en forme qu'avant.",
     descriptionEn:
-      "The key mechanism of progression: why we improve at rest and how to leverage it",
+      "The session tires you. Rest brings you back, a little fitter than before.",
     category: "training",
-    readTime: 6,
+    readTime: 1,
     publishedAt: "2026-01-09",
-    updatedAt: "2026-04-30",
+    updatedAt: "2026-12-22",
   },
   {
     id: "tapering",
@@ -124,13 +113,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "L'art du taper",
     titleEn: "The Art of Tapering",
     description:
-      "Réduire l'entraînement avant une course pour arriver au sommet de sa forme",
+      "Les deux semaines avant la course, cours de moins en moins, mais garde ta vitesse.",
     descriptionEn:
-      "Reducing training before a race to arrive at peak form",
+      "In the two weeks before the race, run less and less, but keep your speed.",
     category: "training",
-    readTime: 7,
+    readTime: 1,
     publishedAt: "2026-01-28",
-    updatedAt: "2026-04-18",
+    updatedAt: "2026-12-22",
   },
   {
     id: "polarized-training",
@@ -138,13 +127,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "L'entraînement polarisé 80/20",
     titleEn: "Polarized Training 80/20",
     description:
-      "Courir lentement pour progresser vite : la méthode des élites décryptée",
+      "Cours doucement quatre fois sur cinq. La cinquième, force vraiment.",
     descriptionEn:
-      "Run slow to get fast: the elite method explained",
+      "Run easy four times out of five. The fifth time, really push.",
     category: "training",
-    readTime: 8,
+    readTime: 1,
     publishedAt: "2026-02-15",
-    updatedAt: "2026-05-04",
+    updatedAt: "2026-12-22",
   },
   {
     id: "progressive-overload",
@@ -152,13 +141,13 @@ export const articleMetadata: ArticleMeta[] = [
     title: "La surcharge progressive",
     titleEn: "Progressive Overload",
     description:
-      "Le principe fondamental pour progresser sans se blesser : augmenter graduellement la charge",
+      "Augmente petit à petit, surtout ta sortie la plus longue.",
     descriptionEn:
-      "The fundamental principle for progress without injury: gradually increasing the load",
+      "Increase bit by bit, above all your longest run.",
     category: "training",
-    readTime: 6,
+    readTime: 1,
     publishedAt: "2026-03-04",
-    updatedAt: "2026-05-12",
+    updatedAt: "2026-12-22",
   },
   {
     id: "consistency",
@@ -166,13 +155,111 @@ export const articleMetadata: ArticleMeta[] = [
     title: "La régularité : clé de la progression",
     titleEn: "Consistency: The Key to Progress",
     description:
-      "Pourquoi la régularité compte plus que l'intensité et comment bâtir des habitudes durables",
+      "Un peu chaque semaine vaut mieux que beaucoup, puis plus rien.",
     descriptionEn:
-      "Why consistency matters more than intensity and how to build sustainable habits",
+      "A little every week beats a lot, then nothing.",
     category: "fundamentals",
-    readTime: 5,
+    readTime: 1,
     publishedAt: "2026-03-22",
-    updatedAt: "2026-05-25",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "everyday-eating",
+    slug: "everyday-eating",
+    title: "Manger au quotidien quand on court",
+    titleEn: "Everyday Eating for Runners",
+    description:
+      "Des féculents, des protéines à chaque repas, et surtout manger assez.",
+    descriptionEn:
+      "Starchy food, protein at every meal and, above all, enough food.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "carb-loading",
+    slug: "carb-loading",
+    title: "Faire le plein avant la course",
+    titleEn: "Carb Loading Before a Race",
+    description:
+      "La veille, repose-toi et mange beaucoup de pâtes, de riz ou de pain. Un jour suffit.",
+    descriptionEn:
+      "The day before, rest and eat plenty of pasta, rice or bread. One day is enough.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "race-fueling",
+    slug: "race-fueling",
+    title: "Manger pendant la course",
+    titleEn: "Eating During a Race",
+    description:
+      "Moins d'une heure, rien n'est obligatoire. Plus long, prends du sucre régulièrement.",
+    descriptionEn:
+      "Under an hour, nothing is compulsory. For longer, take sugar regularly.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "hydration",
+    slug: "hydration",
+    title: "Boire quand on court",
+    titleEn: "Drinking When You Run",
+    description:
+      "Bois quand tu as soif. Pas avant, pas beaucoup plus.",
+    descriptionEn:
+      "Drink when you are thirsty. Not before, not much more.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "cramps",
+    slug: "cramps",
+    title: "Les crampes du coureur",
+    titleEn: "Muscle Cramps in Runners",
+    description:
+      "Elles viennent surtout d'un effort trop rapide pour toi, pas d'un manque d'eau.",
+    descriptionEn:
+      "They mostly come from running too fast for you, not from a lack of water.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "heat",
+    slug: "heat",
+    title: "Courir quand il fait chaud",
+    titleEn: "Running in the Heat",
+    description:
+      "Ralentis, et laisse à ton corps une semaine pour s'habituer.",
+    descriptionEn:
+      "Slow down, and give your body a week to get used to it.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+  },
+  {
+    id: "supplements",
+    slug: "supplements",
+    title: "Café et compléments : ce qui marche",
+    titleEn: "Coffee and Supplements: What Works",
+    description:
+      "La caféine aide un peu. La plupart des autres produits, non.",
+    descriptionEn:
+      "Caffeine helps a little. Most other products do not.",
+    category: "nutrition",
+    readTime: 1,
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
   },
 ];
 
@@ -182,7 +269,7 @@ export const articleMetadata: ArticleMeta[] = [
 export const articleCategories: ArticleCategory[] = [
   "fundamentals",
   "training",
-  "lifestyle",
+  "nutrition",
 ];
 
 /**

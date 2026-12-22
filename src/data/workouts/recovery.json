@@ -203,8 +203,8 @@
       "id": "REC-003",
       "name": "Décrassage post-course",
       "nameEn": "Post-Race Flush Run",
-      "description": "Footing de décrassage spécifique après une compétition. Très court et très lent pour éliminer les toxines.",
-      "descriptionEn": "Specific flush run after a competition. Very short and very slow to clear metabolic waste.",
+      "description": "Footing très court et très lent, pour remettre doucement les jambes en route après une course.",
+      "descriptionEn": "Very short, very slow jog to ease your legs back into motion after a race.",
       "category": "recovery",
       "sessionType": "recovery",
       "targetSystem": "aerobic_base",
@@ -256,12 +256,12 @@
         }
       ],
       "coachingTips": [
-        "À faire 24-48h après la course, pas le jour même",
+        "À faire quelques jours après la course, plus tard après une longue distance, jamais le jour même",
         "Allure encore plus lente que d'habitude",
         "Hydrate-toi bien avant et après"
       ],
       "coachingTipsEn": [
-        "Do this 24-48h after the race, not on race day",
+        "Do this a few days after the race, later after a long distance, never on race day",
         "Even slower pace than usual",
         "Hydrate well before and after"
       ],

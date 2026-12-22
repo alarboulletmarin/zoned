@@ -10,7 +10,8 @@
  * testable without mocking Date.
  */
 
-import type { TrainingPlan } from "@/types/plan";
+import type { PlanWeek, TrainingPlan } from "@/types/plan";
+import { planWeekOfDate } from "@/lib/planDates";
 
 export function getCurrentWeek(dateStr: string, now: Date = new Date()): number {
   // Parse as local date components to avoid UTC offset issues
@@ -51,4 +52,24 @@ export function isPlanEnded(plan: TrainingPlan, now: Date = new Date()): boolean
     getCurrentWeek(plan.config.startDate || plan.config.createdAt, now) >
     plan.totalWeeks
   );
+}
+
+/** The week holding the goal race: its marker, else the week of its date. */
+export function raceWeekNumber(plan: TrainingPlan): number | null {
+  const marked = plan.weeks.find((w) => w.sessions.some((s) => s.workoutId === "__race_day__"));
+  if (marked) return marked.weekNumber;
+  const { raceDate, startDate, createdAt } = plan.config;
+  return raceDate ? planWeekOfDate(startDate || createdAt, raceDate) : null;
+}
+
+/** A recovery week that follows the goal race, see planGenerator/raceRecovery.ts. */
+export function isRecoveryAfterRace(plan: TrainingPlan, week: PlanWeek): boolean {
+  if (week.phase !== "recovery") return false;
+  const raceWeek = raceWeekNumber(plan);
+  return raceWeek !== null && week.weekNumber > raceWeek;
+}
+
+/** The weeks that lead to the race, the recovery after it left out. */
+export function preparationWeeks(plan: TrainingPlan): number {
+  return plan.weeks.filter((w) => !isRecoveryAfterRace(plan, w)).length;
 }

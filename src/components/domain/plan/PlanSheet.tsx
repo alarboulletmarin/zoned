@@ -7,6 +7,7 @@ import { PlanStatsSection } from "@/components/domain/PlanStatsSection";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import type { PlanCardModel } from "@/lib/planCardModel";
 import { planWeekRange } from "@/lib/weekReview";
+import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { TrainingPlan } from "@/types/plan";
 import { useQuietInitialFocus } from "@/hooks/useQuietInitialFocus";
 import { usePlanFormats } from "./planFormat";
@@ -89,6 +90,7 @@ export function PlanSheet({
           <SheetTitle className="zn-plansheet__title">{t("page.sheet.title")}</SheetTitle>
           <SheetDescription className="zn-plansheet__sub">
             {subtitle}
+            {hasRaceRecovery(plan) && t("raceRecovery.included")}
             {plan.raceTimePrediction && (
               <>
                 {", "}

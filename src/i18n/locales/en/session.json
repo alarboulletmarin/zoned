@@ -145,6 +145,7 @@
   },
   "planContext": {
     "banner": "Week {{week}}, Adapted to volume ({{volume}}%): ~{{duration}} min",
+    "bannerNoVolume": "Week {{week}}: ~{{duration}} min",
     "fullSession": "(full version: {{duration}} min)",
     "longRunBanner": "Week {{week}}, Long run target: {{distance}} km (~{{duration}} min at your pace)",
     "longRunStructure": "The structure below is the base guide ({{duration}} min)"
