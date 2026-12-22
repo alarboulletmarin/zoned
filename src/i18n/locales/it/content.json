@@ -74,12 +74,69 @@
     "sources": "Fonti"
   },
   "article": {
-    "polarizedWeek": {
-      "title": "Quattro sedute facili su cinque",
-      "caption": "Settimana di esempio, durata delle sedute in minuti",
-      "easy": "Facile",
-      "hard": "Dura",
-      "aria": "Una settimana di cinque sedute, in minuti: {{easy}} facili per {{easyTime}}, {{hard}} dura di {{hardTime}}."
+    "figures": {
+      "polarized": {
+        "title": "Quattro sedute facili su cinque",
+        "caption": "Settimana di esempio, durata delle sedute in minuti",
+        "easy": "Facile",
+        "hard": "Dura"
+      },
+      "zones": {
+        "title": "Sei zone, dal recupero allo sprint",
+        "caption": "In % della tua frequenza cardiaca massima",
+        "feel": "a sensazione"
+      },
+      "vma": {
+        "title": "La distanza in 6 minuti dà la VAM",
+        "caption": "In alto la VAM in km/h. In basso la distanza in metri."
+      },
+      "warmup": {
+        "title": "Un riscaldamento in tre tappe",
+        "caption": "Esempio prima di una seduta veloce, in minuti",
+        "jog": "Corsa facile",
+        "drills": "Esercizi in movimento",
+        "strides": "Tre allunghi"
+      },
+      "recovery": {
+        "title": "Quanto tempo per recuperare?",
+        "caption": "Ore prima che il cuore abbia recuperato del tutto",
+        "easy": "Seduta facile",
+        "steady": "Seduta sostenuta",
+        "hard": "Seduta molto intensa",
+        "easyValue": "fino a 24",
+        "steadyValue": "da 24 a 48",
+        "hardValue": "48 o più"
+      },
+      "periodization": {
+        "title": "Dodici settimane prima di una gara",
+        "caption": "Esempio, in km a settimana",
+        "build": "Settimana normale",
+        "light": "Settimana leggera"
+      },
+      "supercompensation": {
+        "title": "La forma scende, poi risale",
+        "caption": "Un disegno per capire, non una misura",
+        "level": "Il tuo livello di partenza",
+        "session": "Seduta: ti stanchi",
+        "rest": "Riposo: recuperi",
+        "ready": "Pronto: un po' più in forma"
+      },
+      "tapering": {
+        "title": "Nelle ultime due settimane alleggerisci",
+        "caption": "Esempio, in km a settimana. In basso, le settimane prima della gara."
+      },
+      "overload": {
+        "title": "Troppo lungo di colpo, più infortuni",
+        "caption": "Rischio in base a quanto superi l'uscita più lunga degli ultimi 30 giorni. 1 è il rischio di base.",
+        "base": "Fino al 10% in più",
+        "small": "Dal 10 al 30% in più",
+        "medium": "Dal 30 al 100% in più",
+        "large": "Più del doppio"
+      },
+      "consistency": {
+        "title": "Cosa resta quando ci si ferma",
+        "caption": "Fiato (VO2max) in % del livello di partenza. In basso, le settimane di stop."
+      }
     },
     "home": "Home",
     "learn": "Impara",
@@ -126,8 +183,6 @@
     "prevArticle": "Articolo precedente",
     "nextArticle": "Articolo successivo",
     "backToHub": "Torna agli articoli",
-    "zonesCtaText": "Queste sei zone diventano tue appena inserisci la tua VAM.",
-    "zonesCtaButton": "Imposta le mie zone",
     "catalogue": "{{count}} articoli, {{minutes}} min di lettura",
     "lede": "Perché una seduta funziona, non solo come correrla. Ogni affermazione cita la sua fonte.",
     "categoriesLabel": "Categoria articolo",

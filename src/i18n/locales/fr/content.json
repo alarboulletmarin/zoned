@@ -74,12 +74,69 @@
     "sources": "Sources"
   },
   "article": {
-    "polarizedWeek": {
-      "title": "Quatre séances faciles sur cinq",
-      "caption": "Exemple de semaine, durée des séances en minutes",
-      "easy": "Facile",
-      "hard": "Dure",
-      "aria": "Une semaine de cinq séances, en minutes : {{easy}} faciles pour {{easyTime}}, {{hard}} dure de {{hardTime}}."
+    "figures": {
+      "polarized": {
+        "title": "Quatre séances faciles sur cinq",
+        "caption": "Exemple de semaine, durée des séances en minutes",
+        "easy": "Facile",
+        "hard": "Dure"
+      },
+      "zones": {
+        "title": "Six zones, du repos au sprint",
+        "caption": "En % de ta fréquence cardiaque maximale",
+        "feel": "à la sensation"
+      },
+      "vma": {
+        "title": "Ta distance en 6 minutes donne ta VMA",
+        "caption": "En haut, la VMA en km/h. En bas, la distance en mètres."
+      },
+      "warmup": {
+        "title": "Un échauffement en trois étapes",
+        "caption": "Exemple avant une séance rapide, en minutes",
+        "jog": "Footing facile",
+        "drills": "Exercices en mouvement",
+        "strides": "Trois accélérations"
+      },
+      "recovery": {
+        "title": "Combien de temps pour récupérer ?",
+        "caption": "Heures avant que le cœur ait tout récupéré",
+        "easy": "Séance facile",
+        "steady": "Séance soutenue",
+        "hard": "Séance très intense",
+        "easyValue": "jusqu'à 24",
+        "steadyValue": "24 à 48",
+        "hardValue": "48 ou plus"
+      },
+      "periodization": {
+        "title": "Douze semaines avant une course",
+        "caption": "Exemple, en km par semaine",
+        "build": "Semaine normale",
+        "light": "Semaine allégée"
+      },
+      "supercompensation": {
+        "title": "La forme baisse, puis remonte",
+        "caption": "Un dessin pour comprendre, pas une mesure",
+        "level": "Ton niveau de départ",
+        "session": "Séance : tu te fatigues",
+        "rest": "Repos : tu récupères",
+        "ready": "Prêt : un peu plus en forme"
+      },
+      "tapering": {
+        "title": "Les deux dernières semaines, tu allèges",
+        "caption": "Exemple, en km par semaine. En bas, les semaines avant la course."
+      },
+      "overload": {
+        "title": "Trop long d'un coup, plus de blessures",
+        "caption": "Risque selon l'écart avec ta plus longue sortie des 30 derniers jours. 1 est le risque de base.",
+        "base": "Jusqu'à 10 % de plus",
+        "small": "10 à 30 % de plus",
+        "medium": "30 à 100 % de plus",
+        "large": "Plus du double"
+      },
+      "consistency": {
+        "title": "Ce qu'il reste quand on arrête",
+        "caption": "Souffle (VO2max) en % du niveau de départ. En bas, les semaines d'arrêt."
+      }
     },
     "home": "Accueil",
     "learn": "Apprendre",
@@ -126,8 +183,6 @@
     "prevArticle": "Article précédent",
     "nextArticle": "Article suivant",
     "backToHub": "Retour aux articles",
-    "zonesCtaText": "Ces six zones deviennent les tiennes dès que tu saisis ta VMA.",
-    "zonesCtaButton": "Régler mes zones",
     "catalogue": "{{count}} articles, {{minutes}} min de lecture",
     "lede": "Pourquoi une séance marche, pas seulement comment la faire. Chaque affirmation porte sa source.",
     "categoriesLabel": "Catégorie d'article",

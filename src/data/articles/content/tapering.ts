@@ -2,418 +2,44 @@
 import type { ArticleContent } from "../types";
 
 const content: ArticleContent = {
-  content: `## Qu'est-ce que l'affûtage ?
+  content: `**Deux semaines, environ moitié moins.** Le plus efficace est de baisser peu à peu la distance, de 41 à 60 % (Bosquet, 2007).
 
-Les semaines de préparation sont derrière toi. Tu as accumulé les kilomètres, les séances de seuil, les fractionnées. Maintenant vient la phase la plus contre-intuitive de l'entraînement : en faire moins pour performer plus.
+**Raccourcis, ne ralentis pas.** Garde le même nombre de sorties et les mêmes allures (Bosquet, 2007).
 
-Le [[taper]] (ou affûtage) est une réduction contrôlée et progressive de la charge d'entraînement dans les semaines précédant une compétition majeure. L'objectif ? Dissiper la fatigue accumulée tout en maintenant - et même optimisant - ta forme.
+**Tu gagnes environ 3 %.** Selon les études, c'est entre 0,5 et 6 %. Sur un 10 km en 50 min, 3 % font 1 min 30 (Mujika, 2003).
 
----
+**Pour un marathon, plutôt trois semaines.** Les amateurs qui ont baissé régulièrement sur 3 semaines ont fini environ 5 min 30 plus vite que ceux qui ont à peine allégé. C'est un constat, pas une preuve (Smyth, 2021).
 
-## La science derrière l'affûtage
+## En pratique
 
-### Pourquoi ça marche
+- Dernière semaine : un court [rappel d'allure](/workout/RP-023).
+- La veille : repos, ou un [petit footing](/workout/REC-007).
+- Le jour J : [préparer ta course](/guides/race-prep).
 
-Ton corps fonctionne sur deux composantes antagonistes : la forme (fitness) et la fatigue. Pendant l'entraînement, les deux augmentent. Ta forme progresse, mais la fatigue masque une partie de cette progression.
+## Sources
 
-L'affûtage réduit la fatigue plus rapidement que la forme ne décline. Résultat : ta performance "nette" - forme moins fatigue - atteint un pic.
+- [Bosquet et al., 2007. Effects of tapering on performance: a meta-analysis](https://doi.org/10.1249/mss.0b013e31806010e0)
+- [Mujika et al., 2003. Scientific bases for precompetition tapering strategies](https://doi.org/10.1249/01.MSS.0000074448.73931.11)
+- [Smyth et al., 2021. Longer disciplined tapers improve marathon performance for recreational runners](https://doi.org/10.3389/fspor.2021.735220)`,
+  contentEn: `**Two weeks, about half as much.** What works best is cutting the distance bit by bit, by 41 to 60% (Bosquet, 2007).
 
-> 📊 Un affûtage bien exécuté peut améliorer la performance de 0.5% à 6%. Sur un marathon de 3h30, cela représente jusqu'à 12 minutes gagnées.
+**Shorten, do not slow down.** Keep the same number of runs and the same paces (Bosquet, 2007).
 
-Les études de Mujika et Padilla (2003) montrent qu'un affûtage bien exécuté peut améliorer la performance de 0.5% à 6% selon les athlètes. Sur un marathon de 3h30, ça représente jusqu'à 12 minutes.
+**You gain about 3%.** Depending on the study, it is between 0.5 and 6%. On a 50 min 10 km, 3% is 1 min 30 (Mujika, 2003).
 
-### Les adaptations pendant l'affûtage
+**For a marathon, rather three weeks.** Recreational runners who cut down steadily over 3 weeks finished about 5 min 30 faster than those who barely eased off. It is an observation, not proof (Smyth, 2021).
 
-Contrairement à ce qu'on pourrait croire, le corps ne fait pas que se reposer. Il continue de s'adapter :
+## In practice
 
-- **Stockage de glycogène** : les réserves musculaires atteignent leur maximum (+20-25%)
-- **Réparation tissulaire** : muscles, tendons, et ligaments se régénèrent
-- **Restauration hormonale** : testostérone et hormone de croissance remontent
-- **Amélioration neuromusculaire** : meilleur recrutement des fibres musculaires
-- **Réduction de l'inflammation** : les marqueurs inflammatoires chutent
+- Last week: a short [pace reminder](/workout/RP-023).
+- The day before: rest, or a [little jog](/workout/REC-007).
+- Race day: [prepare your race](/guides/race-prep).
 
----
+## Sources
 
-## Les règles d'or de l'affûtage
-
-### Règle 1 : Réduire le volume, maintenir l'intensité
-
-> 📌 Le principe clé de l'affûtage : réduire le volume de 40 à 60% tout en maintenant l'intensité des séances. C'est le volume qui génère la fatigue, pas l'intensité.
-
-C'est le principe fondamental. Tu cours moins, mais tu gardes des séances avec de l'intensité.
-
-**Le volume** peut être réduit de 40% à 60% selon la durée de l'affûtage.
-
-**L'intensité** des séances clés est maintenue. Tu continues à faire des fractions à allure course ou des tempos au seuil - juste en quantité réduite.
-
-Pourquoi ? L'intensité maintient les adaptations neuromusculaires et la "sensation" de l'allure cible. Le volume est le principal générateur de fatigue, donc c'est lui qu'on coupe.
-
-**Exemple concret :**
-- Semaine normale : 6x1000m a allure 10km
-- Semaine d'affûtage : 3x1000m a la même allure
-
-### Règle 2 : Réduire la fréquence avec modération
-
-La fréquence (nombre de séances) peut baisser légèrement, mais moins que le volume.
-
-- Si tu courais 6 fois/semaine, passe à 4-5
-- Si tu courais 4 fois/semaine, garde 3-4
-
-Maintenir une fréquence raisonnable préserve le rythme et les sensations.
-
-### Règle 3 : Affûtage progressif, pas brutal
-
-La réduction doit être graduelle. Une coupure brutale ("je ne fais plus rien") est contre-productive.
-
-Le modèle le plus efficace est l'affûtage exponentiel : réduction rapide au début, puis plateau.
-
----
-
-## Durée de l'affûtage selon la distance
-
-La durée optimale de l'affûtage varie selon ta course cible :
-
-| Distance | Durée de l'affûtage | Réduction volume totale |
-|----------|----------------|-------------------------|
-| 5 km | 5-7 jours | 30-40% |
-| 10 km | 7-10 jours | 40-50% |
-| Semi-marathon | 10-14 jours | 40-50% |
-| Marathon | 14-21 jours | 50-60% |
-| Ultra (>50 km) | 21-28 jours | 50-70% |
-
-Ces durées sont des moyennes. Les coureurs très entraînés peuvent avoir besoin d'un affûtage plus long pour éliminer toute la fatigue accumulée.
-
----
-
-## Exemple : affûtage marathon 3 semaines
-
-Supposons que ta semaine normale de pic soit a 70 km.
-
-### Semaine -3 (70% du volume = 50 km)
-
-| Jour | Séance | Volume |
-|------|--------|--------|
-| Lundi | Repos | - |
-| Mardi | 4x1000m allure 10km | 10 km total |
-| Mercredi | Footing [[zone-2]] | 8 km |
-| Jeudi | 20min au [[seuil-lactique]] | 10 km total |
-| Vendredi | Repos | - |
-| Samedi | Footing [[zone-2]] | 8 km |
-| Dimanche | Sortie longue facile | 14 km |
-
-### Semaine -2 (50% du volume = 35 km)
-
-| Jour | Séance | Volume |
-|------|--------|--------|
-| Lundi | Repos | - |
-| Mardi | 3x1000m allure 10km | 8 km total |
-| Mercredi | Footing [[zone-2]] | 6 km |
-| Jeudi | 15min au [[seuil-lactique]] | 8 km total |
-| Vendredi | Repos | - |
-| Samedi | Footing [[zone-2]] | 6 km |
-| Dimanche | Sortie modérée | 10 km |
-
-### Semaine de course (35% du volume = 25 km)
-
-| Jour | Séance | Volume |
-|------|--------|--------|
-| Lundi | Repos | - |
-| Mardi | 3x400m allure marathon | 6 km total |
-| Mercredi | Footing léger | 5 km |
-| Jeudi | Repos ou 20min très facile | 0-4 km |
-| Vendredi | Repos | - |
-| Samedi | Activation : 15min avec 3x100m progressifs | 3 km |
-| Dimanche | MARATHON | 42 km |
-
----
-
-## Les pièges de l'affûtage
-
-> 💡 Les sensations "bizarres" pendant l'affûtage sont normales : jambes lourdes, impression de perte de forme. Fais confiance au processus, ça disparaît après les premiers kilomètres de course.
-
-### Piège 1 : La panique de dernière minute
-
-Tu te sens soudain "lourd" ou "plat". Tes jambes sont bizarres. Tu paniques : "Je perds ma forme !" et tu rajoutes une séance.
-
-**La réalité :** Ces sensations sont normales. Ton corps n'est plus habitué à autant de repos. La "panique de l'affûtage" est quasi universelle et ne prédit rien de ta performance.
-
-**Solution :** Fais confiance au processus. Ces sensations disparaissent généralement après les premiers kilomètres de course.
-
-### Piège 2 : Compenser par autre chose
-
-Tu cours moins, alors tu remplis le vide : plus de musculation, du vélo intensif, des randonnées...
-
-**La réalité :** Toute cette activité ajoute de la fatigue. L'affûtage, c'est aussi mental : accepter de "ne rien faire".
-
-**Solution :** Activités légères autorisées (marche, natation douce), mais rien qui génère de la fatigue.
-
-### Piège 3 : Trop couper
-
-> ⚠️ Couper totalement l'entraînement est aussi néfaste que ne pas t'affûter du tout. Sans stimulus, tu perds les adaptations neuromusculaires et la "sensation" de tes allures.
-
-À l'inverse, certains coupent totalement et passent une semaine sur le canapé.
-
-**La réalité :** Sans stimulus, tu perds les adaptations neuromusculaires, les sensations, et parfois même de la confiance.
-
-**Solution :** Maintiens des séances courtes avec de l'intensité. Tu veux arriver frais, pas rouillé.
-
-### Piège 4 : Ignorer la nutrition
-
-Moins de kilomètres = moins de dépenses caloriques. Si tu manges autant, tu risques de prendre du poids (principalement de l'eau).
-
-**La réalité :** Une légère prise de poids (1-2 kg) est normale et souvent bénéfique (réserves de glycogène + eau).
-
-**Solution :** Mange normalement, ne te restreins pas, mais n'augmente pas non plus. Hydratation optimale.
-
----
-
-## L'affûtage mental
-
-L'affûtage n'est pas seulement physique. C'est aussi le moment de préparer ta course mentalement.
-
-### Ce que tu peux faire
-
-- **Visualiser** : imagine ta course, ton allure, les moments difficiles et comment tu les gères
-- **Planifier** : prépare ta logistique (tenue, nutrition course, transport)
-- **Relire ton carnet** : rappelle-toi du chemin parcouru, des séances réussies
-- **Te reposer vraiment** : siestes, sommeil allongé, réduction du stress
-
-### Ce que tu dois éviter
-
-- Chercher des conseils de dernière minute sur internet
-- Analyser obsessionnellement tes données d'entraînement
-- Te comparer aux autres
-- Expérimenter quoi que ce soit de nouveau (matériel, nutrition, stratégie)
-
----
-
-## Signes que ton affûtage fonctionne
-
-Dans les derniers jours avant la course :
-
-- **Jambes légères** : tu as envie de courir, tu te retiens
-- **Énergie mentale** : impatience, excitation
-- **Sommeil amélioré** : tu dors mieux, plus profondément
-- **Appétit modéré** : pas de fringales excessives
-- **Fréquence cardiaque** : FC de repos normale ou légèrement basse
-
-Si tu ressens tout ça, félicitations : ton affûtage est réussi. Il ne reste plus qu'à profiter de ta course.
-
----
-
-## L'art de l'affutage
-
-L'affûtage est peut-être la phase la plus difficile psychologiquement. Après des semaines à te battre contre toi-même, on te demande de lâcher prise. De faire confiance à tout le travail accompli.
-
-Mais c'est aussi là où se joue une part importante de la performance. Les études sont claires : un affûtage bien exécuté peut faire la différence entre un bon résultat et un résultat exceptionnel.
-
-Alors résiste à la tentation d'en faire plus. Accepte l'inconfort du repos. Et présente-toi sur la ligne de départ avec des jambes fraîches et un esprit affûté.`,
-  contentEn: `## What is tapering?
-
-The preparation weeks are behind you. You've accumulated the kilometers, the threshold sessions, the intervals. Now comes the most counterintuitive phase of training: doing less to perform more.
-
-The [[taper]] is a controlled and progressive réduction of training load in the weeks before a major compétition. The goal? Dissipate accumulated fatigue while maintaining - and even optimizing - your fitness.
-
----
-
-## The science behind tapering
-
-### Why it works
-
-Your body operates on two opposing components: fitness and fatigue. During training, both increase. Your fitness progresses, but fatigue masks part of this progression.
-
-Tapering reduces fatigue faster than fitness declines. Result: your "net" performance - fitness minus fatigue - reaches a peak.
-
-> 📊 A well-executed taper can improve performance by 0.5% to 6%. For a 3h30 marathon, that's up to 12 minutes gained.
-
-Studies by Mujika and Padilla (2003) show that a well-executed taper can improve performance by 0.5% to 6% depending on the athlete. For a 3h30 marathon, that's up to 12 minutes.
-
-### Adaptations during taper
-
-Contrary to what one might think, the body doesn't just rest. It continues to adapt:
-
-- **Glycogen storage**: muscle réserves reach their maximum (+20-25%)
-- **Tissue repair**: muscles, tendons, and ligaments regenerate
-- **Hormonal restoration**: testosterone and growth hormone rise
-- **Neuromuscular improvement**: better muscle fiber recruitment
-- **Inflammation réduction**: inflammatory markers drop
-
----
-
-## The golden rules of tapering
-
-### Rule 1: Réduce volume, maintain intensity
-
-> 📌 The key taper principle: reduce volume by 40 to 60% while maintaining session intensity. Volume generates fatigue, not intensity.
-
-This is the fundamental principle. You run less, but you keep sessions with intensity.
-
-**Volume** can be reduced by 40% to 60% depending on taper duration.
-
-**Intensity** of key sessions is maintained. You continue doing intervals at race pace or tempo runs at threshold - just in reduced quantity.
-
-Why? Intensity maintains neuromuscular adaptations and the "feel" of target pace. Volume is the main fatigue generator, so that's what you cut.
-
-**Concrete example:**
-- Normal week: 6x1000m at 10K pace
-- Taper week: 3x1000m at the same pace
-
-### Rule 2: Réduce frequency moderately
-
-Frequency (number of sessions) can decrease slightly, but less than volume.
-
-- If you ran 6 times/week, go to 4-5
-- If you ran 4 times/week, keep 3-4
-
-Maintaining reasonable frequency preserves rhythm and sensations.
-
-### Rule 3: Progressive taper, not abrupt
-
-The réduction must be gradual. An abrupt cut ("I'm not doing anything anymore") is counterproductive.
-
-The most effective model is exponential tapering: rapid réduction at first, then plateau.
-
----
-
-## Taper duration by distance
-
-Optimal taper duration varies by target race:
-
-| Distance | Taper duration | Total volume réduction |
-|----------|----------------|------------------------|
-| 5K | 5-7 days | 30-40% |
-| 10K | 7-10 days | 40-50% |
-| Half-marathon | 10-14 days | 40-50% |
-| Marathon | 14-21 days | 50-60% |
-| Ultra (>50 km) | 21-28 days | 50-70% |
-
-These durations are averages. Highly trained runners may need longer tapers to eliminate all accumulated fatigue.
-
----
-
-## Example: 3-week marathon taper
-
-Suppose your normal peak week is 70 km.
-
-### Week -3 (70% volume = 50 km)
-
-| Day | Session | Volume |
-|-----|---------|--------|
-| Monday | Rest | - |
-| Tuesday | 4x1000m at 10K pace | 10 km total |
-| Wednesday | Easy run [[zone-2]] | 8 km |
-| Thursday | 20min at [[seuil-lactique]] | 10 km total |
-| Friday | Rest | - |
-| Saturday | Easy run [[zone-2]] | 8 km |
-| Sunday | Easy long run | 14 km |
-
-### Week -2 (50% volume = 35 km)
-
-| Day | Session | Volume |
-|-----|---------|--------|
-| Monday | Rest | - |
-| Tuesday | 3x1000m at 10K pace | 8 km total |
-| Wednesday | Easy run [[zone-2]] | 6 km |
-| Thursday | 15min at [[seuil-lactique]] | 8 km total |
-| Friday | Rest | - |
-| Saturday | Easy run [[zone-2]] | 6 km |
-| Sunday | Moderate run | 10 km |
-
-### Race week (35% volume = 25 km)
-
-| Day | Session | Volume |
-|-----|---------|--------|
-| Monday | Rest | - |
-| Tuesday | 3x400m at marathon pace | 6 km total |
-| Wednesday | Light jog | 5 km |
-| Thursday | Rest or 20min very easy | 0-4 km |
-| Friday | Rest | - |
-| Saturday | Activation: 15min with 3x100m strides | 3 km |
-| Sunday | MARATHON | 42 km |
-
----
-
-## Taper pitfalls
-
-> 💡 "Weird" sensations during the taper are normal: heavy legs, feeling of losing fitness. Trust the process, it disappears after the first kilometers of the race.
-
-### Pitfall 1: Last-minute panic
-
-You suddenly feel "heavy" or "flat." Your legs are weird. You panic: "I'm losing fitness!" and add a session.
-
-**Reality:** These sensations are normal. Your body isn't used to so much rest. "Taper panic" is nearly universal and predicts nothing about your performance.
-
-**Solution:** Trust the process. These sensations usually disappear after the first kilometers of the race.
-
-### Pitfall 2: Compensating with other activities
-
-You're running less, so you fill the void: more strength training, intense cycling, hiking...
-
-**Reality:** All this activity adds fatigue. Tapering is also mental: accepting to "do nothing."
-
-**Solution:** Light activities allowed (walking, gentle swimming), but nothing that generates fatigue.
-
-### Pitfall 3: Cutting too much
-
-> ⚠️ Cutting training completely is just as harmful as not tapering at all. Without stimulus, you lose neuromuscular adaptations and the "feel" of your paces.
-
-Conversely, some cut completely and spend a week on the couch.
-
-**Reality:** Without stimulus, you lose neuromuscular adaptations, sensations, and sometimes even confidence.
-
-**Solution:** Maintain short sessions with intensity. You want to arrive fresh, not rusty.
-
-### Pitfall 4: Ignoring nutrition
-
-Fewer kilometers = fewer calories burned. If you eat the same, you might gain weight (mainly water).
-
-**Reality:** Slight weight gain (1-2 kg) is normal and often beneficial (glycogen réserves + water).
-
-**Solution:** Eat normally, don't restrict, but don't increase either. Optimal hydration.
-
----
-
-## Mental taper
-
-Tapering isn't just physical. It's also time to prepare your race mentally.
-
-### What you can do
-
-- **Visualize**: imagine your race, your pace, the difficult moments and how you handle them
-- **Plan**: prepare your logistics (outfit, race nutrition, transport)
-- **Review your log**: remember the journey, successful sessions
-- **Really rest**: naps, extended sleep, stress réduction
-
-### What you should avoid
-
-- Searching for last-minute advice online
-- Obsessively analyzing your training data
-- Comparing yourself to others
-- Experimenting with anything new (gear, nutrition, strategy)
-
----
-
-## Signs your taper is working
-
-In the final days before the race:
-
-- **Light legs**: you want to run, you're holding back
-- **Mental energy**: impatience, excitement
-- **Improved sleep**: you sleep better, deeper
-- **Moderate appetite**: no excessive cravings
-- **Heart rate**: resting HR normal or slightly low
-
-If you feel all this, congratulations: your taper is successful. All that's left is to enjoy your race.
-
----
-
-## The art of tapering
-
-The taper may be the most psychologically difficult phase. After weeks of battling yourself, you're asked to let go. To trust all the work accomplished.
-
-But it's also where a significant part of performance is decided. Studies are clear: a well-executed taper can make the difference between a good result and an exceptional one.
-
-So resist the temptation to do more. Accept the discomfort of rest. And show up at the starting line with fresh legs and a sharp mind.`,
+- [Bosquet et al., 2007. Effects of tapering on performance: a meta-analysis](https://doi.org/10.1249/mss.0b013e31806010e0)
+- [Mujika et al., 2003. Scientific bases for precompetition tapering strategies](https://doi.org/10.1249/01.MSS.0000074448.73931.11)
+- [Smyth et al., 2021. Longer disciplined tapers improve marathon performance for recreational runners](https://doi.org/10.3389/fspor.2021.735220)`,
 };
 
 export default content;

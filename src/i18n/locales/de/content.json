@@ -74,12 +74,69 @@
     "sources": "Quellen"
   },
   "article": {
-    "polarizedWeek": {
-      "title": "Vier von fünf Einheiten locker",
-      "caption": "Beispielwoche, Dauer der Einheiten in Minuten",
-      "easy": "Locker",
-      "hard": "Hart",
-      "aria": "Eine Woche mit fünf Einheiten, in Minuten: {{easy}} lockere mit {{easyTime}}, {{hard}} harte mit {{hardTime}}."
+    "figures": {
+      "polarized": {
+        "title": "Vier von fünf Einheiten locker",
+        "caption": "Beispielwoche, Dauer der Einheiten in Minuten",
+        "easy": "Locker",
+        "hard": "Hart"
+      },
+      "zones": {
+        "title": "Sechs Zonen, von Erholung bis Sprint",
+        "caption": "In % deiner maximalen Herzfrequenz",
+        "feel": "nach Gefühl"
+      },
+      "vma": {
+        "title": "Deine Strecke in 6 Minuten ergibt dein Tempo",
+        "caption": "Oben das VO2max-Tempo in km/h, unten die Strecke in Metern."
+      },
+      "warmup": {
+        "title": "Aufwärmen in drei Schritten",
+        "caption": "Beispiel vor einer schnellen Einheit, in Minuten",
+        "jog": "Locker laufen",
+        "drills": "Übungen in Bewegung",
+        "strides": "Drei Steigerungen"
+      },
+      "recovery": {
+        "title": "Wie lange dauert die Erholung?",
+        "caption": "Stunden, bis sich das Herz ganz erholt hat",
+        "easy": "Lockere Einheit",
+        "steady": "Zügige Einheit",
+        "hard": "Sehr intensive Einheit",
+        "easyValue": "bis 24",
+        "steadyValue": "24 bis 48",
+        "hardValue": "48 oder mehr"
+      },
+      "periodization": {
+        "title": "Zwölf Wochen vor einem Wettkampf",
+        "caption": "Beispiel, in km pro Woche",
+        "build": "Normale Woche",
+        "light": "Leichtere Woche"
+      },
+      "supercompensation": {
+        "title": "Die Form sinkt und steigt dann wieder",
+        "caption": "Eine Zeichnung zum Verstehen, keine Messung",
+        "level": "Dein Ausgangsniveau",
+        "session": "Einheit: Du ermüdest",
+        "rest": "Pause: Du erholst dich",
+        "ready": "Bereit: etwas fitter"
+      },
+      "tapering": {
+        "title": "In den letzten zwei Wochen läufst du weniger",
+        "caption": "Beispiel, in km pro Woche. Unten die Wochen vor dem Wettkampf."
+      },
+      "overload": {
+        "title": "Plötzlich zu lang, mehr Verletzungen",
+        "caption": "Risiko je nach Abstand zu deinem längsten Lauf der letzten 30 Tage. 1 ist das Grundrisiko.",
+        "base": "Bis 10 % länger",
+        "small": "10 bis 30 % länger",
+        "medium": "30 bis 100 % länger",
+        "large": "Mehr als doppelt"
+      },
+      "consistency": {
+        "title": "Was bleibt, wenn man aufhört",
+        "caption": "Ausdauer (VO2max) in % des Ausgangsniveaus. Unten die Wochen Pause."
+      }
     },
     "home": "Startseite",
     "learn": "Wissen",
@@ -126,8 +183,6 @@
     "prevArticle": "Vorheriger Artikel",
     "nextArticle": "Nächster Artikel",
     "backToHub": "Zur Artikelübersicht",
-    "zonesCtaText": "Diese sechs Zonen werden zu deinen, sobald du deine vVO2max eingibst.",
-    "zonesCtaButton": "Meine Zonen festlegen",
     "catalogue": "{{count}} Artikel, {{minutes}} min Lesezeit",
     "lede": "Warum eine Einheit wirkt und wie du sie läufst. Jede Aussage ist mit einer Quelle belegt.",
     "categoriesLabel": "Artikelkategorie",

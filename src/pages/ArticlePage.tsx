@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { SEOHead } from "@/components/seo";
 import { StatBlock } from "@/components/domain/StatBlock";
-import { ZoneScale } from "@/components/visualization";
 import { useArticle, useAdjacentArticles } from "@/hooks/useArticles";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
 import { ReadingProgress } from "@/components/domain/ReadingProgress";
@@ -21,6 +20,7 @@ import { useLanguage, usePickLang, getLanguage } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { RelatedContent } from "@/components/domain/RelatedContent";
 import { ARTICLE_FIGURES } from "@/components/domain/article/figures";
+import { articleQuestions } from "@/data/articles/questions";
 
 /** The four kinds of pulled-out block an article can carry. */
 type CalloutKind = "tip" | "warning" | "key" | "stat";
@@ -138,7 +138,7 @@ function renderMarkdown(
       } else if (match[4] !== undefined && match[5] !== undefined) {
         // Link: [text](url)
         parts.push(
-          <a key={partKey++} href={/^\/(?:workout|glossary|learn|collections|calculators|library|plan\/(?:prebuilt|new\/prebuilt)|weeks\/(?:prebuilt|new\/prebuilt))(?:[/?#]|$)/.test(match[5]) ? localePath(match[5], lang) : match[5]} className="zn-prose__link">
+          <a key={partKey++} href={/^\/(?:workout|glossary|learn|collections|calculators|library|guides|plans\/methodology|plan\/(?:prebuilt|new\/prebuilt)|weeks\/(?:prebuilt|new\/prebuilt))(?:[/?#]|$)/.test(match[5]) ? localePath(match[5], lang) : match[5]} className="zn-prose__link">
             {match[4]}
           </a>,
         );
@@ -392,7 +392,8 @@ export function ArticlePage() {
   const lede = localize.text(article, "description");
   const content = body.value;
   // A sheet: the article has its chart, and drops the long-read furniture.
-  const Figure = Object.hasOwn(ARTICLE_FIGURES, article.slug) ? ARTICLE_FIGURES[article.slug] : null;
+  const isSheet = Object.hasOwn(ARTICLE_FIGURES, article.slug);
+  const Figure = isSheet ? ARTICLE_FIGURES[article.slug] : null;
   const title = heading.value;
   const description = lede.value;
   const truncatedDescription = description.length > 155 ? description.slice(0, 152) + "..." : description;
@@ -486,88 +487,19 @@ export function ArticlePage() {
             ? [
                 {
                   "@type": "FAQPage" as const,
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q1"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a1"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q2"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a2"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q3"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a3"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q4"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a4"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q5"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a5"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q6"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a6"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q7"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a7"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q8"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a8"),
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: t("pages.articleFaq.q9"),
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: t("pages.articleFaq.a9"),
-                      },
-                    },
-                  ],
+                  mainEntity: articleQuestions(content).map(({ question, answer }) => ({
+                    "@type": "Question",
+                    name: question,
+                    acceptedAnswer: { "@type": "Answer", text: answer },
+                  })),
                 },
               ]
             : []),
         ]}
       />
-      {!Figure && <ReadingProgress />}
+      {!isSheet && <ReadingProgress />}
 
-      <div className="zn-article" data-sheet={Figure ? "true" : undefined}>
+      <div className="zn-article" data-sheet={isSheet ? "true" : undefined}>
         {/* 1, where you are, what this is, and what it is called */}
         <section
           className="zn-stack zn-article__head"
@@ -634,7 +566,7 @@ export function ArticlePage() {
             } as CSSProperties
           }
         >
-          {!Figure && (
+          {!isSheet && (
             <aside
               className="zn-stack zn-article__rail"
               style={{ "--gap": "var(--sp-11)" } as CSSProperties}
@@ -656,24 +588,7 @@ export function ArticlePage() {
           </article>
         </div>
 
-        {/* 3, the zones article ends on the scale it explained, and on the one
-            filled action this screen spends */}
-        {article.slug === "zones" && (
-          <section
-            className="zn-section zn-stack"
-            style={{ "--gap": "var(--sp-11)" } as CSSProperties}
-          >
-            <ZoneScale />
-            <p className="zn-body zn-measure">
-              {t("content:learn.zonesCtaText")}
-            </p>
-            <Button asChild className="zn-article__cta">
-              <Link to={localeTo("/calculators/zones", lang)}>{t("content:learn.zonesCtaButton")}</Link>
-            </Button>
-          </section>
-        )}
-
-        {/* 4, what to read next. Related content, the two neighbours, the way
+        {/* 3, what to read next. Related content, the two neighbours, the way
             back, one band, so an article with no neighbours never leaves a
             rule with nothing under it. */}
         <section
@@ -681,7 +596,7 @@ export function ArticlePage() {
           style={{ "--gap": "var(--sp-15)" } as CSSProperties}
         >
           {/* A sheet already links its sessions under "In practice". */}
-          {!Figure && <RelatedContent source={{ type: "article", id: article.slug }} />}
+          {!isSheet && <RelatedContent source={{ type: "article", id: article.slug }} />}
 
           {(prev || next) && (
             <nav
