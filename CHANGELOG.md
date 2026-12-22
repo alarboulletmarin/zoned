@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-22
+
 ### Added
 
 - A plan for a race no longer stops on race day: easy recovery weeks follow it, one after a 5K, 10K, half or short trail, two after a marathon or a trail, three after an ultra. They are on by default, can be switched off in Refine and added or removed later from the plan menu, and shared links, PDF, calendar and JSON exports include them. (#297)
