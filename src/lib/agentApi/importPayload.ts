@@ -32,7 +32,7 @@ import type {
 import { MAX_PLAN_WEEKS, MIN_PLAN_WEEKS, RECOMMENDED_PLAN_WEEKS } from "@/lib/planGenerator/constants";
 import { calculateFreePhases } from "@/lib/createFreePlan";
 import { MAX_WEEKS_PER_PLAN, preparePlanForStorage } from "@/lib/planSchema";
-import { addDaysToDate, calculatePlanWeekCount, isoDayOfWeek, mondayOfDate } from "@/lib/planDates";
+import { calculatePlanWeekCount, isoDayOfWeek, mondayOfDate, planLastDay } from "@/lib/planDates";
 import { sessionFromWorkout } from "@/lib/weekToPlan";
 import { PLAN_IMPORT_VERSION } from "./constants";
 import type { CatalogueLookup } from "./catalogue";
@@ -724,8 +724,7 @@ export function importPlanToTrainingPlan(
     daysPerWeek: Math.max(1, Math.min(7, daysUsed.size)),
     createdAt: meta.createdAt,
     startDate: p.startDate,
-    // Same convention as createFreePlan: start + totalWeeks * 7.
-    endDate: addDaysToDate(p.startDate, weeks.length * 7),
+    endDate: planLastDay(p.startDate, weeks.length),
     ...(p.raceDistance && { raceDistance: p.raceDistance }),
     ...(p.raceDate && { raceDate: p.raceDate }),
     ...(p.raceName && { raceName: p.raceName }),

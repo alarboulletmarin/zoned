@@ -1,5 +1,6 @@
 import type { TrainingPlan, PlanWeek, PlanConfig, PhaseRange, TrainingGoal, PlanPurpose } from "@/types/plan";
 import type { TrainingPhase } from "@/types";
+import { planLastDay } from "@/lib/planDates";
 
 interface FreePlanOptions {
   daysPerWeek?: number;
@@ -63,11 +64,7 @@ export function createFreePlan(name: string, totalWeeks: number, startDate?: str
     createdAt: new Date().toISOString(),
     ...(startDate && {
       startDate,
-      endDate: (() => {
-        const d = new Date(startDate);
-        d.setDate(d.getDate() + totalWeeks * 7);
-        return d.toISOString().split("T")[0];
-      })(),
+      endDate: planLastDay(startDate, totalWeeks),
     }),
     ...(options?.trainingGoal && { trainingGoal: options.trainingGoal }),
     ...(options?.planPurpose && { planPurpose: options.planPurpose }),

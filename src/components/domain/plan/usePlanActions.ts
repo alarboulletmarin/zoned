@@ -23,7 +23,7 @@ import { autoReschedule } from "@/lib/planGenerator/reschedule";
 import { applyAuditFix } from "@/lib/planGenerator/auditFix";
 import type { PlanFinding } from "@/lib/planGenerator/audit";
 import { applyWeekValidationDecision, getUnresolvedSessions, getWeekResolutionSummary, type UnresolvedSessionPreview } from "@/lib/weekValidation";
-import { getPlanMonday, dateToWeekAndDay, isoDateOnly } from "@/lib/planDates";
+import { getPlanMonday, dateToWeekAndDay, isoDateOnly, planLastDay } from "@/lib/planDates";
 import type { AutoChange, PlanSession, RaceDebrief, TrainingPlan, Unavailability } from "@/types/plan";
 import type { AnyWorkoutTemplate } from "@/types";
 import { activityKindOf, defaultActivityDraft, makeActivitySession } from "@/lib/activitySession";
@@ -485,10 +485,8 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
       if (!plan) return false;
       const next = structuredClone(plan);
       if (startDate) {
-        const [y, m, d] = startDate.split("-").map(Number);
-        const end = new Date(y, m - 1, d + plan.totalWeeks * 7);
         next.config.startDate = startDate;
-        next.config.endDate = end.toISOString().split("T")[0];
+        next.config.endDate = planLastDay(startDate, plan.totalWeeks);
       } else {
         delete next.config.startDate;
         delete next.config.endDate;
