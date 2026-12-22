@@ -739,6 +739,77 @@
     "fatigue": "Fatica",
     "capacity": "Buona forma"
   },
+  "raceRecovery": {
+    "title": "Bilancio della gara",
+    "before": "Dopo la gara, racconta qui com'è andata. Le tue risposte regolano il recupero.",
+    "race": "Gara",
+    "bodyShort": "Corpo",
+    "timeShort": "Tempo",
+    "outcome": {
+      "label": "Com'è andata la gara?",
+      "better": "Meglio del previsto",
+      "as_planned": "Come previsto",
+      "hard": "Difficile"
+    },
+    "body": {
+      "label": "E il corpo?",
+      "fine": "Nulla da segnalare",
+      "soreness": "Indolenzimento muscolare",
+      "pain": "Dolore localizzato"
+    },
+    "painWasThere": "Dolore passato",
+    "time": "Il tuo tempo, se vuoi",
+    "save": "Salva il bilancio",
+    "cancel": "Annulla",
+    "edit": "Modifica il bilancio",
+    "effect": {
+      "easy": "Tutto il recupero resta facile.",
+      "normal_return": "Le tue solite uscite facili tornano prima della fine del recupero.",
+      "no_run": "Non correre finché c'è dolore."
+    },
+    "pending": "Le sedute di recupero non sono ancora state adattate al tuo bilancio.",
+    "adapt": "Vedi cosa cambia",
+    "painGone": "Il dolore è passato",
+    "painBack": "Il dolore è tornato",
+    "daysTitle": "Giorno per giorno",
+    "painTitle": "Finché c'è dolore",
+    "emergencyTitle": "Urgenze",
+    "doctorTitle": "Quando vedere un medico",
+    "twoDays": "{{from}} e {{to}}",
+    "days": "Da {{from}} a {{to}}",
+    "doors": {
+      "race": {
+        "kicker": "Nuova gara",
+        "title": "Prepara la prossima",
+        "body": "Un piano basato sulla sua data, a partire dalla tua forma attuale.",
+        "cta": "Crea un piano"
+      },
+      "fit": {
+        "kicker": "Senza gara",
+        "title": "Resta in forma",
+        "body": "Una settimana pronta, da inserire quando vuoi.",
+        "cta": "Scegli una settimana"
+      }
+    },
+    "preview": {
+      "easy": "Si torna a correre, sempre a ritmo facile.",
+      "easyAgain": "Le uscite tornano più brevi e facili.",
+      "normal_return": "Per ora va tutto bene, tornano le tue solite uscite facili.",
+      "no_run": "Riposo, bici e piscina sostituiscono la corsa finché non dici che il dolore è passato.",
+      "when": "Settimana {{week}}, {{day}}",
+      "swapped": "{{to}}, {{duration}}, al posto di {{from}}",
+      "added": "{{to}}, {{duration}}",
+      "removed": "Riposo al posto di {{from}}"
+    },
+    "menuAdd": "Aggiungi il recupero",
+    "menuRemove": "Rimuovi il recupero",
+    "added": "Recupero aggiunto dopo la gara",
+    "removed": "Recupero rimosso dal piano",
+    "included": ", recupero compreso",
+    "refineHint_one": "{{count}} settimana leggera dopo la gara, che il tuo bilancio adatterà in seguito.",
+    "refineHint_other": "{{count}} settimane leggere dopo la gara, che il tuo bilancio adatterà in seguito.",
+    "refine": "Recupero dopo la gara"
+  },
   "guidance": {
     "title": "Guida Settimana",
     "tipLabel": "Consiglio:",

@@ -1346,3 +1346,10 @@ textarea.zn-pfield {
   max-block-size: 85vh;
   overflow-y: auto;
 }
+
+/* Une séance par ligne, nommée : le jour au-dessus, sinon le nom n'a plus de place. */
+.zn-ppreview__item[data-stacked] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}

@@ -25,6 +25,7 @@
 
 import { beforeAll, describe, expect, mock, test } from "bun:test";
 
+import { addRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate, WorkoutTemplate } from "@/types";
 import type { StrengthBlock, StrengthWorkoutTemplate } from "@/types/strength";
@@ -467,5 +468,36 @@ describe("exportPlanToICS: activities placed in a week", () => {
     expect(prop(commute, "SUMMARY")).toBe("plan:activity.commute - 135min [Z2]");
     expect(prop(commute, "CATEGORIES")).toContain("Cycling");
     expect(prop(rest, "SUMMARY")).toBe("plan:activity.rest");
+  });
+});
+
+describe("recovery weeks after the goal race (#297)", () => {
+  test("the calendar holds every recovery session, at its date after the race", async () => {
+    const plan = addRaceRecovery(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" })]));
+    expect(plan.weeks).toHaveLength(2);
+    const { ics } = await runExport(plan, {}, {});
+    // Race on Sunday 11 January 2026, then mobility, jog, mobility, jog.
+    expect(events(ics).map((e) => e.match(/DTSTART[^:]*:(\d{8})/)?.[1])).toEqual([
+      "20260111", "20260113", "20260115", "20260116", "20260118",
+    ]);
+    expect(prop(events(ics)[1], "DESCRIPTION")).toContain("Récupération après la course");
+  });
+});
+
+describe("bike and pool after the race (#297)", () => {
+  test("the title says the sport after the race, and only there", async () => {
+    const base = addRaceRecovery(makePlan([
+      session({ dayOfWeek: 2, workoutId: "CYC-001", discipline: "cycling" }),
+      session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" }),
+    ]));
+    const [first, second] = base.weeks;
+    const plan = {
+      ...base,
+      weeks: [first, { ...second, sessions: [session({ dayOfWeek: 1, workoutId: "SWM-001", discipline: "swimming" })] }],
+    };
+    const { ics } = await runExport(plan, { "CYC-001": "Sortie", "SWM-001": "Technique" }, {});
+    const titles = events(ics).map((e) => prop(e, "SUMMARY"));
+    expect(titles[0]).toStartWith("Sortie");
+    expect(titles[2]).toStartWith("plan:crossTraining.swimming, Technique");
   });
 });

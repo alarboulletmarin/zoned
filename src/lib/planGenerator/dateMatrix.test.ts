@@ -30,6 +30,8 @@ import {
   type OpenPurpose,
   type PlanForm,
 } from "@/lib/planCreate";
+import { preparationWeeks } from "@/lib/planUtils";
+import { raceRecoveryProfile } from "./raceRecovery";
 import type { RaceDistance, TrainingPlan } from "@/types/plan";
 
 afterAll(() => setSystemTime());
@@ -132,18 +134,22 @@ describe("matrice de dates : plans de course sur mesure", () => {
       // 1. Exactement une course, à sa date.
       const races = dated.filter((d) => d.session.workoutId === "__race_day__");
       expect(races.map((r) => r.date)).toEqual([c.raceDate]);
-      // 2. Rien après la course.
-      expect(dated.filter((d) => d.date > c.raceDate).map((d) => d.date)).toEqual([]);
+      // 2. Après la course, rien dans sa semaine, puis la récupération seule.
+      const prep = preparationWeeks(plan);
+      expect(datedSessions({ ...plan, weeks: plan.weeks.slice(0, prep) }).filter((d) => d.date > c.raceDate).map((d) => d.date)).toEqual([]);
+      expect(plan.weeks.slice(prep).map((w) => w.phase)).toEqual(
+        Array(raceRecoveryProfile(c.distance).weeks).fill("recovery"),
+      );
       // 3 et 4.
       checkStart(plan, c.form, c.today);
       // 5. Du lundi de départ au lundi de la semaine de course, plus un.
-      expect(plan.totalWeeks).toBe(c.weeks);
-      expect(plan.totalWeeks).toBe(
+      expect(prep).toBe(c.weeks);
+      expect(prep).toBe(
         calculatePlanWeekCount(planMondayOf(c.form, c.today), c.raceDate),
       );
       expect(plan.weeks).toHaveLength(plan.totalWeeks);
-      // 6. Le nombre affiché dans le parcours est celui du plan.
-      expect(planWeeksOf(c.form, c.today)).toBe(plan.totalWeeks);
+      // 6. Le nombre affiché dans le parcours est celui de la préparation.
+      expect(planWeeksOf(c.form, c.today)).toBe(prep);
     });
   }
 
@@ -154,7 +160,7 @@ describe("matrice de dates : plans de course sur mesure", () => {
     const race = datedSessions(plan).filter((d) => d.session.workoutId === "__race_day__");
     expect(race.map((r) => r.date)).toEqual(["2027-05-16"]);
     expect(isoDateOnly(getPlanMonday(plan))).toBe("2026-11-23");
-    expect(plan.totalWeeks).toBe(planWeeksOf(form, today));
+    expect(preparationWeeks(plan)).toBe(planWeeksOf(form, today));
   });
 
   test("le bug mesuré : un samedi, le départ par défaut est lundi prochain", async () => {
@@ -162,7 +168,7 @@ describe("matrice de dates : plans de course sur mesure", () => {
     const form: PlanForm = { ...emptyPlanForm(), raceDistance: "trail_short", raceDate: "2027-03-14" };
     const plan = await generateAt(form, today);
     expect(plan.config.startDate).toBe("2026-11-23");
-    expect(plan.totalWeeks).toBe(16);
+    expect(preparationWeeks(plan)).toBe(16);
     checkStart(plan, form, today);
   });
 

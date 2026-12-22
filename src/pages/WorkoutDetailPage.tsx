@@ -645,7 +645,7 @@ export function WorkoutDetailPage() {
             )}
             {hasPlanContext && (
               <p className="zn-mono zn-faint">
-                {t("session:planContext.banner", {
+                {t(planVolumePercent ? "session:planContext.banner" : "session:planContext.bannerNoVolume", {
                   week: planWeekNumber,
                   volume: planVolumePercent,
                   duration,

@@ -3,6 +3,7 @@ import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChang
 import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
 import { getWorkoutById } from "@/data/workouts";
 import { parseImportedPlanJson, preparePlanForStorage, normalizeStoredPlan } from "@/lib/planSchema";
+import { withoutRaceDebrief } from "@/lib/planGenerator/raceRecovery";
 import { OK, failed, type Outcome } from "@/lib/failure";
 
 const STORAGE_KEY = "zoned-plans";
@@ -134,7 +135,7 @@ export function duplicatePlan(id: string, newName?: string): string | null {
     }
   }
 
-  return savePlan(clone).ok ? newId : null;
+  return savePlan(withoutRaceDebrief(clone)).ok ? newId : null;
 }
 
 export function deletePlan(id: string): boolean {
@@ -239,6 +240,7 @@ export function duplicateSession(
     userNote: _userNote,
     skipReason: _skipReason,
     locked: _locked,
+        recoverySlot: _recoverySlot,
     ...kept
   } = session;
   const copy: PlanSession = {
@@ -295,6 +297,7 @@ export function updatePlanSession(
   if (!week || sessionIndex >= week.sessions.length) return false;
 
   const session = week.sessions[sessionIndex];
+  delete session.recoverySlot;
   session.workoutId = newWorkoutId;
   // The fields below were computed from the previous workout (and possibly a
   // different discipline). Reset them so any downstream reader recomputes from
@@ -537,6 +540,7 @@ export function mergeSessionsIntoPlanWeek(
         userNote: _userNote,
         skipReason: _skipReason,
         locked: _locked,
+        recoverySlot: _recoverySlot,
         ...kept
       } = session;
       const copy: PlanSession = { ...kept, paceNotes: session.paceNotes?.map(n => ({ ...n })) };

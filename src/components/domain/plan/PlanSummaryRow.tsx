@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronRight } from "@/components/icons";
 import { computePlanStats } from "@/lib/planStats";
+import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { TrainingPlan } from "@/types/plan";
 import { usePlanFormats } from "./planFormat";
 
@@ -25,10 +26,11 @@ export function PlanSummaryRow({ plan, end, onOpen }: PlanSummaryRowProps) {
   const count = plan.totalWeeks;
   const date = f.dayDate(raceDate ?? end);
   // Un plan sans kilomètres (renfo, vélo seul) ne dit pas 0 km.
-  const text =
+  const base =
     km > 0
       ? t(raceDate ? "page.summary.race" : "page.summary.end", { count, km, date })
       : t(raceDate ? "page.sheet.subtitleRace" : "page.sheet.subtitle", { count, date });
+  const text = hasRaceRecovery(plan) ? base + t("raceRecovery.included") : base;
 
   return (
     <button type="button" className="zn-plansummary" aria-label={`${text}. ${t("page.summary.label")}`} onClick={onOpen}>

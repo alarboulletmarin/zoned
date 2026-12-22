@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A plan for a race no longer stops on race day: easy recovery weeks follow it, one after a 5K, 10K, half or short trail, two after a marathon or a trail, three after an ultra. They are on by default, can be switched off in Refine and added or removed later from the plan menu, and shared links, PDF, calendar and JSON exports include them. (#297)
+- A race debrief at the top of those weeks (how it went, your body, your time if you like) stays with the plan and sets what follows: feeling fine brings ordinary easy runs back before the end, a hard race or sore legs keep everything easy, and a localised pain replaces runs with rest, cycling and the pool until you say it is gone, with a preview first and an undo after. Each day has its advice in plain words, counted from the race, with when to stop, when to see a doctor and what is an emergency, and the last weekend opens on the next plan or a ready-made week. (#297)
+
 ### Changed
 
 - The Learn articles are now short sheets: the answer in one sentence, a chart, three to six points backed by studies with their links, and what to do, in one centred column. Each holds in 250 words (400 for the FAQ and its nine questions) and in plain words. Claims the studies do not support are gone or corrected: the 10% weekly rule did not reduce injuries, holding a stretch costs about 5% and only past a minute, 80/20 counts sessions rather than time, zone limits match the calculator. (#298)

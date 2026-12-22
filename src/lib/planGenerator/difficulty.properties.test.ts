@@ -85,7 +85,7 @@ async function each(check: (c: Case, plan: TrainingPlan, byId: Map<string, Worko
 }
 
 function runsOf(week: TrainingPlan["weeks"][number]) {
-  return week.sessions.filter((s) => s.sessionType !== "strength" && !s.workoutId.startsWith("__"));
+  return week.sessions.filter((s) => s.sessionType !== "strength" && !s.discipline && !s.workoutId.startsWith("__"));
 }
 
 describe("difficulty calibration on every profile", () => {

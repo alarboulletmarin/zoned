@@ -1055,7 +1055,7 @@ export function TodayPage() {
               const meta = position
                 ? source.isWeek
                   ? t("today:following.thisWeek", { from: shortDate(source.monday), to: shortDate(shiftDays(source.monday, 6)) })
-                  : t(source.plan.config.raceDate ? "today:following.planRace" : "today:following.plan", {
+                  : t(source.plan.config.raceDate && race >= dateFromIso(isoDateOnly(now)) ? "today:following.planRace" : "today:following.plan", {
                       n: position.weekNumber,
                       total: source.plan.totalWeeks,
                       date: shortDate(race),

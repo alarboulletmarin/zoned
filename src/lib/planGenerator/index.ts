@@ -41,6 +41,7 @@ import {
 } from "./longRunProgression";
 import { buildSession } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
+import { addRaceRecovery } from "./raceRecovery";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
 import { goalDemandFactor } from "./goalCalibration";
 import { planSeedFromConfig, seedPlanRng } from "./rng";
@@ -662,7 +663,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   }
 
   // Step 12: Return complete plan
-  return {
+  const plan: TrainingPlan = {
     id: crypto.randomUUID(),
     config,
     weeks,
@@ -677,6 +678,9 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     peakWeeklyKm: peakWeeklyKm,
     peakLongRunKm: peakLongRunKm,
   };
+
+  // Step 13: Recovery after the goal race, unless the runner took it out.
+  return isRacePlan && config.raceRecovery !== false ? addRaceRecovery(plan) : plan;
 }
 
 // Re-export sub-modules for direct access

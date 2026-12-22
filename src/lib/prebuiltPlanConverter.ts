@@ -1,4 +1,5 @@
 import type { TrainingPlan, PlanConfig } from "@/types/plan";
+import { addRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { PrebuiltPlan } from "@/data/prebuilt-plans/types";
 import { copyLanguages, pickLang } from "@/lib/i18n-utils";
 import {
@@ -35,7 +36,7 @@ export function convertPrebuiltToPlan(
 }
 
 export type PrebuiltAnchor =
-  /** Un plan de course : il finit le jour de la course. */
+  /** Un plan de course : la course tombe à sa date, la récupération la suit. */
   | { raceDate: string; today: string; raceName?: string }
   /** Un plan sans course : il commence ce lundi. */
   | { startDate: string };
@@ -88,7 +89,7 @@ export function anchorPrebuilt(prebuilt: PrebuiltPlan, anchor: PrebuiltAnchor): 
       endDate: raceDate,
       raceName: anchor.raceName?.trim() || undefined,
     };
-    return { ok: true, plan, startDate };
+    return { ok: true, plan: addRaceRecovery(plan), startDate };
   }
 
   const startDate = mondayOfDate(anchor.startDate);

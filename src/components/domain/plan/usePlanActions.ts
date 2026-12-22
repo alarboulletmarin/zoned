@@ -18,12 +18,13 @@ import {
   type SessionCompletionData,
 } from "@/lib/planStorage";
 import { computeAdaptation, type AdaptationPreview } from "@/lib/planGenerator/adapt";
+import { adaptRaceRecovery, addRaceRecovery, applyRaceRecovery, mergeDebrief, recoveryMode, removeRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import { autoReschedule } from "@/lib/planGenerator/reschedule";
 import { applyAuditFix } from "@/lib/planGenerator/auditFix";
 import type { PlanFinding } from "@/lib/planGenerator/audit";
 import { applyWeekValidationDecision, getUnresolvedSessions, getWeekResolutionSummary, type UnresolvedSessionPreview } from "@/lib/weekValidation";
-import { getPlanMonday, dateToWeekAndDay } from "@/lib/planDates";
-import type { AutoChange, PlanSession, TrainingPlan, Unavailability } from "@/types/plan";
+import { getPlanMonday, dateToWeekAndDay, isoDateOnly } from "@/lib/planDates";
+import type { AutoChange, PlanSession, RaceDebrief, TrainingPlan, Unavailability } from "@/types/plan";
 import type { AnyWorkoutTemplate } from "@/types";
 import { activityKindOf, defaultActivityDraft, makeActivitySession } from "@/lib/activitySession";
 import { loadCommutePattern } from "@/lib/athleteProfile";
@@ -51,6 +52,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
   const planId = plan?.id ?? null;
 
   const [adaptationPreview, setAdaptationPreview] = useState<AdaptationPreview | null>(null);
+  const [recoveryPreview, setRecoveryPreview] = useState<{ changes: AutoChange[]; updatedPlan: TrainingPlan } | null>(null);
   const [reschedulePreview, setReschedulePreview] = useState<{ changes: AutoChange[]; updatedPlan: TrainingPlan } | null>(null);
   const [weekValidation, setWeekValidation] = useState<WeekValidationPrompt | null>(null);
 
@@ -322,6 +324,95 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     undoToast("adaptation.applied", "adaptation.undo", "adaptation.undone");
   }, [planId, adaptationPreview, reload, undoToast, t]);
 
+  // ── La récupération après la course ─────────────────────────────────
+
+  const previewRecovery = useCallback(() => {
+    const fresh = planId ? getPlan(planId) : null;
+    if (!fresh) return;
+    const preview = adaptRaceRecovery(fresh, isoDateOnly(new Date()));
+    setRecoveryPreview(preview.changes.length > 0 ? preview : null);
+  }, [planId]);
+
+  /** Le bilan s'enregistre toujours ; les séances, elles, attendent l'accord de l'aperçu. */
+  const saveDebrief = useCallback(
+    (answers: Partial<Pick<RaceDebrief, "outcome" | "body" | "actualTimeSec" | "painGoneAt">>): boolean => {
+      const fresh = planId ? getPlan(planId) : null;
+      if (!fresh) return false;
+      const debrief = mergeDebrief(fresh.raceDebrief, answers, new Date());
+      if (!debrief) return false;
+      fresh.raceDebrief = debrief;
+      // Annuler un changement de séances ne rend pas l'ancien bilan.
+      const before = fresh._lastUndoableChange?.before;
+      if (before) before.raceDebrief = { ...debrief, appliedMode: before.raceDebrief?.appliedMode };
+      const saved = savePlan(fresh);
+      if (!saved.ok) {
+        toast.failure(t("errors.planSaveFailed"), saved);
+        return false;
+      }
+      reload();
+      previewRecovery();
+      return true;
+    },
+    [planId, previewRecovery, reload, t],
+  );
+
+  const setPainGone = useCallback(
+    (gone: boolean) => saveDebrief({ body: "pain", painGoneAt: gone ? isoDateOnly(new Date()) : undefined }),
+    [saveDebrief],
+  );
+
+  const applyRecovery = useCallback(() => {
+    if (!planId || !recoveryPreview) return;
+    let stale = false;
+    const ok = withUndoSnapshot(
+      planId,
+      "adaptation",
+      "Récupération adaptée au bilan",
+      "Recovery adapted to debrief",
+      (mutable) => {
+        stale = !applyRaceRecovery(mutable, recoveryPreview.changes, isoDateOnly(new Date()));
+        if (stale) throw new Error("stale preview");
+        return recoveryPreview.changes;
+      },
+    );
+    if (stale) {
+      // Le plan a changé depuis, dans un autre onglet : on montre ce qui vaut maintenant.
+      reload();
+      previewRecovery();
+      return;
+    }
+    if (!ok) {
+      toast.failure(t("errors.planSaveFailed"));
+      return;
+    }
+    reload();
+    setRecoveryPreview(null);
+    undoToast("adaptation.applied", "adaptation.undo", "adaptation.undone");
+  }, [planId, recoveryPreview, previewRecovery, reload, undoToast, t]);
+
+  const setRaceRecovery = useCallback(
+    (on: boolean) => {
+      if (!planId) return;
+      const ok = withUndoSnapshot(
+        planId,
+        "adaptation",
+        on ? "Récupération ajoutée" : "Récupération retirée",
+        on ? "Recovery added" : "Recovery removed",
+        (mutable) => {
+          Object.assign(mutable, on ? addRaceRecovery(mutable) : removeRaceRecovery(mutable));
+          return [];
+        },
+      );
+      if (!ok) {
+        toast.failure(t("errors.planSaveFailed"));
+        return;
+      }
+      reload();
+      undoToast(on ? "raceRecovery.added" : "raceRecovery.removed", "adaptation.undo", "lastChange.undone");
+    },
+    [planId, reload, undoToast, t],
+  );
+
   // ── Indisponibilités et réorganisation ──────────────────────────────
 
   const saveUnavailabilities = useCallback(
@@ -458,6 +549,14 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     adaptationPreview,
     setAdaptationPreview,
     applyAdaptation,
+    saveDebrief,
+    setPainGone,
+    recoverySummaryMode: recoveryMode(recoveryPreview?.updatedPlan.raceDebrief),
+    recoveryPreview,
+    setRecoveryPreview,
+    previewRecovery,
+    applyRecovery,
+    setRaceRecovery,
     saveUnavailabilities,
     reschedulePreview,
     setReschedulePreview,

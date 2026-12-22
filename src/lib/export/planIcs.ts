@@ -12,6 +12,8 @@ import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { DAY_LABELS } from "@/lib/planGenerator/constants";
 import i18n from "@/i18n";
+import { withSport } from "@/data/race-recovery";
+import { isRecoveryAfterRace } from "@/lib/planUtils";
 import { getLanguage, pickLang, pickLangArray, pickLocaleValue } from "@/lib/i18n-utils";
 import { activityKindOf, activitySessionZone } from "@/lib/activitySession";
 import { triggerDownload } from "./download";
@@ -126,7 +128,10 @@ export function exportPlanToICS(
           });
         } else {
           // Regular training session: all-day event
-          const workoutName = exportSessionName(session.workoutId, workoutNames);
+          const given = exportSessionName(session.workoutId, workoutNames);
+          const workoutName = isRecoveryAfterRace(plan, week)
+            ? withSport(given, session.discipline, (key) => i18n.t(key))
+            : given;
           const activity = activityKindOf(session.workoutId);
           const dayLabel = dayLabels[session.dayOfWeek];
           const weekLabel = pickLang(week, "weekLabel") || pickLocaleValue({ fr: `S${week.weekNumber}`, en: `W${week.weekNumber}`, it: `S${week.weekNumber}` }, lang);

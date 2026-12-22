@@ -4,6 +4,7 @@ import {
   CalendarOff,
   Copy,
   Loader2,
+  Moon,
   MoreHorizontal,
   Pencil,
   Plus,
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { usePlanExport } from "@/components/domain/PlanExportMenu";
 import { PlanFormatGrid } from "@/components/domain/PlanFormatGrid";
+import { canAddRaceRecovery, hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan } from "@/types/plan";
 
@@ -32,6 +34,8 @@ interface PlanMenuProps {
   onUnavailability: () => void;
   onReschedule: () => void;
   onAddWeek: () => void;
+  /** Ajouter ou retirer les semaines de récupération, sur un plan de course. */
+  onRaceRecovery: (on: boolean) => void;
   onDuplicate: () => void;
   onRename: () => void;
   onDelete: () => void;
@@ -57,6 +61,7 @@ export function PlanMenu({
   onUnavailability,
   onReschedule,
   onAddWeek,
+  onRaceRecovery,
   onDuplicate,
   onRename,
   onDelete,
@@ -64,6 +69,7 @@ export function PlanMenu({
 }: PlanMenuProps) {
   const { t } = useTranslation(["plan", "common"]);
   const exports = usePlanExport(plan, workoutNames, workoutTemplates);
+  const recovery = hasRaceRecovery(plan);
   const hasUnavailability = (plan.config.unavailabilities ?? []).length > 0;
 
   return (
@@ -98,6 +104,12 @@ export function PlanMenu({
           <DropdownMenuItem onSelect={onAddWeek}>
             <Plus />
             {t("page.menu.addWeek")}
+          </DropdownMenuItem>
+        )}
+        {(recovery || canAddRaceRecovery(plan)) && (
+          <DropdownMenuItem onSelect={() => onRaceRecovery(!recovery)}>
+            <Moon />
+            {t(recovery ? "raceRecovery.menuRemove" : "raceRecovery.menuAdd")}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />

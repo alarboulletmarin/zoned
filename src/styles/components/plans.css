@@ -661,6 +661,12 @@ a.zn-plancard__open:hover .zn-plancard__name {
   .zn-planline__phase-short { display: inline; }
 }
 
+/* A race plan ends on one to three weeks of recovery: too narrow for the word
+   on a phone, which then broke letter by letter. The week title names it. */
+@container (max-width: 72px) {
+  .zn-planline__phase[data-phase="recovery"] .zn-planline__phase-label { display: none; }
+}
+
 /* The mini timeline of a history row: bars only, a hair outline. */
 .zn-planline[data-variant="mini"] {
   --zn-gap: 2px;

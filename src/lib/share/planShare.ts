@@ -63,6 +63,8 @@ export interface SharedPlanPayload {
   lr?: number;
   str?: 1;
   sf?: number;
+  /** 1 when the runner took out the recovery weeks after the race. */
+  nr?: 1;
   /** Race name, free text. */
   rn?: string;
 }
@@ -92,6 +94,7 @@ export function encodeSharedPlan(config: PlanConfig): string {
     ...(config.currentLongRunKm && { lr: config.currentLongRunKm }),
     ...(config.includeStrength && { str: 1 as const }),
     ...(config.strengthFrequency && { sf: config.strengthFrequency }),
+    ...(config.raceRecovery === false && { nr: 1 as const }),
     ...(config.raceName && { rn: config.raceName }),
   };
   return encodePayload(payload);
@@ -151,6 +154,7 @@ export function decodeSharedPlan(
     ...(num(obj.lr) && { currentLongRunKm: num(obj.lr) }),
     ...(obj.str === 1 && { includeStrength: true }),
     ...(strengthFrequency && { strengthFrequency }),
+    ...(obj.nr === 1 && { raceRecovery: false as const }),
     ...(typeof obj.rn === "string" && obj.rn.length > 0 ? { raceName: obj.rn } : {}),
   };
 }
