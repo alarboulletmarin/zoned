@@ -1,0 +1,278 @@
+{
+  "training-001": {
+    "$src": "31f68055",
+    "text": "La regla 80/20: en torno al 80 % de tu volumen de entrenamiento debería ser en Z1-Z2 (suave) y solo el 20 % a alta intensidad."
+  },
+  "training-002": {
+    "$src": "38261abe",
+    "text": "Un calentamiento de 10-15 minutos en Z1-Z2 prepara poco a poco tus músculos y tu sistema cardiovascular para el esfuerzo."
+  },
+  "training-003": {
+    "$src": "abff5de6",
+    "text": "Las sesiones de VAM (Z5) son eficaces en bloques de 3-4 semanas, seguidos de una semana de recuperación."
+  },
+  "training-004": {
+    "$src": "e750c3ae",
+    "text": "El fartlek permite trabajar varias zonas en una misma sesión, sin dejar de ser divertido y adaptable al terreno."
+  },
+  "training-005": {
+    "$src": "c60241d7",
+    "text": "Para mejorar en el umbral (Z4), prioriza series de 8-20 minutos en lugar de esfuerzos continuos demasiado largos."
+  },
+  "training-006": {
+    "$src": "99a664a8",
+    "text": "Las cuestas fortalecen tus piernas de forma natural y limitan el impacto articular en comparación con correr en llano."
+  },
+  "training-007": {
+    "$src": "8b8a839e",
+    "text": "La tirada larga semanal no debería superar el 25-30 % de tu volumen total para evitar el sobreentrenamiento."
+  },
+  "training-008": {
+    "$src": "c932c025",
+    "text": "Aumenta tu volumen de entrenamiento un 10 % como máximo por semana para que tu cuerpo pueda adaptarse."
+  },
+  "training-009": {
+    "$src": "6d3a3bd5",
+    "text": "La técnica de carrera antes de una sesión de VAM mejora la eficiencia de tu zancada y reduce el riesgo de lesión."
+  },
+  "training-010": {
+    "$src": "af905ff6",
+    "text": "Correr demasiado rápido en Z2 es el error más común. Si no puedes mantener una conversación, ¡baja el ritmo!"
+  },
+  "physio-001": {
+    "$src": "c8fc2f3b",
+    "text": "Tu VAM es la velocidad a la que alcanzas tu consumo máximo de oxígeno (VO2máx)."
+  },
+  "physio-002": {
+    "$src": "df7558b5",
+    "text": "El umbral de lactato (Z4) es el punto en el que el ácido láctico se acumula más rápido de lo que se elimina."
+  },
+  "physio-003": {
+    "$src": "845fa502",
+    "text": "El entrenamiento en Z2 desarrolla las mitocondrias, las 'centrales energéticas' de tus células musculares."
+  },
+  "physio-004": {
+    "$src": "7c4b66fa",
+    "text": "La frecuencia cardíaca máxima disminuye en torno a 1 latido al año a partir de los 30 años, ¡es normal!"
+  },
+  "physio-005": {
+    "$src": "8569e915",
+    "text": "La adaptación cardiovascular (un corazón más fuerte) llega antes que la de los tendones. ¡Paciencia!"
+  },
+  "physio-006": {
+    "$src": "fdd2c38a",
+    "text": "En Z1-Z2, tu cuerpo usa sobre todo las grasas como combustible. En Z5-Z6, son los hidratos de carbono."
+  },
+  "physio-007": {
+    "$src": "4827e689",
+    "text": "Las fibras musculares lentas (tipo I) se reclutan primero. Las fibras rápidas (tipo II) intervienen a alta intensidad."
+  },
+  "physio-008": {
+    "$src": "e3ba820a",
+    "text": "Tu volumen sistólico (sangre bombeada por latido) aumenta con el entrenamiento de resistencia."
+  },
+  "physio-009": {
+    "$src": "ab0bf213",
+    "text": "La EPO natural que producen tus riñones estimula la producción de glóbulos rojos al entrenar en altitud."
+  },
+  "physio-010": {
+    "$src": "75c6c16b",
+    "text": "La capilarización (creación de nuevos vasos sanguíneos) requiere 6-8 semanas de entrenamiento regular."
+  },
+  "nutrition-001": {
+    "$src": "f19c7290",
+    "text": "En una sesión de más de 90 minutos, apunta a 30-60g de hidratos de carbono por hora para mantener tu rendimiento."
+  },
+  "nutrition-002": {
+    "$src": "ad51c472",
+    "text": "La ventana de recuperación óptima es de 30-60 minutos tras el esfuerzo para reponer las reservas de glucógeno."
+  },
+  "nutrition-003": {
+    "$src": "c0e0912a",
+    "text": "La hidratación influye directamente en el rendimiento: una pérdida del 2 % del peso en agua reduce la capacidad un 10-20 %."
+  },
+  "nutrition-004": {
+    "$src": "12256177",
+    "text": "Las proteínas después del entrenamiento (20-40g) favorecen la reparación muscular y la adaptación al esfuerzo."
+  },
+  "nutrition-005": {
+    "$src": "5a8d9ac9",
+    "text": "El hierro es esencial para transportar el oxígeno. Los corredores, sobre todo las mujeres, deben vigilar su ingesta."
+  },
+  "nutrition-006": {
+    "$src": "b380affa",
+    "text": "La cafeína puede mejorar el rendimiento un 2-4 % al reducir la percepción del esfuerzo."
+  },
+  "nutrition-007": {
+    "$src": "295048c8",
+    "text": "Evita las comidas ricas en fibra 2-3 horas antes de una sesión intensa para prevenir molestias digestivas."
+  },
+  "nutrition-008": {
+    "$src": "725c913c",
+    "text": "Los electrolitos (sodio, potasio, magnesio) que se pierden con el sudor deben reponerse en los esfuerzos largos."
+  },
+  "recovery-001": {
+    "$src": "e3c31ecd",
+    "text": "El sueño es cuando tu cuerpo produce más hormona del crecimiento para reparar los músculos."
+  },
+  "recovery-002": {
+    "$src": "85111b86",
+    "text": "Una sesión en Z1 al día siguiente de un esfuerzo intenso acelera la recuperación al favorecer la circulación sanguínea."
+  },
+  "recovery-003": {
+    "$src": "51e71c54",
+    "text": "Se recomiendan 7-9 horas de sueño por noche para una recuperación óptima en deportistas."
+  },
+  "recovery-004": {
+    "$src": "70b0fe51",
+    "text": "El estrés mental afecta a la recuperación tanto como el físico. Cuida tu equilibrio."
+  },
+  "recovery-005": {
+    "$src": "dfc54242",
+    "text": "Los estiramientos estáticos son más eficaces después de entrenar que antes, con los músculos calientes."
+  },
+  "recovery-006": {
+    "$src": "8025472f",
+    "text": "La variabilidad de la frecuencia cardíaca (VFC) en reposo es un buen indicador de tu estado de recuperación."
+  },
+  "recovery-007": {
+    "$src": "bd64b860",
+    "text": "Una semana de recuperación cada 3-4 semanas (volumen reducido un 30-50 %) optimiza las adaptaciones."
+  },
+  "recovery-008": {
+    "$src": "b1bd2437",
+    "text": "La inmersión en agua fría (10-15°C durante 10-15 min) puede reducir las agujetas tras un esfuerzo intenso."
+  },
+  "recovery-009": {
+    "$src": "993c0a38",
+    "text": "Los masajes o el foam rolling ayudan a liberar la tensión muscular y a mejorar la circulación."
+  },
+  "recovery-010": {
+    "$src": "d76476d6",
+    "text": "Escucha a tu cuerpo: un cansancio persistente o una bajada del rendimiento son señales de alarma."
+  },
+  "culture-001": {
+    "$src": "6c6d6cc2",
+    "text": "El maratón debe su nombre a la leyenda de Filípides, mensajero griego que habría corrido de Atenas a Maratón en el 490 a. C."
+  },
+  "culture-002": {
+    "$src": "2d4d0890",
+    "text": "La distancia oficial del maratón (42,195 km) se fijó en los JJ. OO. de Londres 1908 para que la carrera terminara ante el palco real."
+  },
+  "culture-003": {
+    "$src": "12482316",
+    "text": "Eliud Kipchoge es el primer ser humano que corrió un maratón en menos de 2 horas (1:59:40 en Viena en 2019)."
+  },
+  "culture-004": {
+    "$src": "aa9add40",
+    "text": "El récord mundial masculino de maratón es de 2:00:35, de Kelvin Kiptum (Chicago 2023)."
+  },
+  "culture-005": {
+    "$src": "53cdad2d",
+    "text": "El récord mundial femenino de maratón es de 2:09:56, de Ruth Chepngetich (Chicago 2024)."
+  },
+  "culture-006": {
+    "$src": "9d99bd0f",
+    "text": "El 'fartlek' es una palabra sueca que significa 'juego de velocidad', inventado por el entrenador Gösta Holmér en los años 1930."
+  },
+  "culture-007": {
+    "$src": "dde41e8e",
+    "text": "Los tarahumaras de México son famosos por correr ultramaratones con sandalias tradicionales (huaraches)."
+  },
+  "culture-008": {
+    "$src": "3f994e77",
+    "text": "El maratón de Boston es el maratón anual más antiguo del mundo, creado en 1897."
+  },
+  "culture-009": {
+    "$src": "932b1d69",
+    "text": "Usain Bolt tiene el récord de los 100m (9,58s) y de los 200m (19,19s), logrados en los Mundiales de Berlín 2009."
+  },
+  "culture-010": {
+    "$src": "46d9c0d9",
+    "text": "Roger Bannister fue el primero en correr la milla en menos de 4 minutos (3:59,4) el 6 de mayo de 1954 en Oxford."
+  },
+  "culture-011": {
+    "$src": "fc80a25d",
+    "text": "Las zapatillas con placa de carbono han revolucionado el running desde 2017, mejorando la economía de carrera un 4 %."
+  },
+  "culture-012": {
+    "$src": "40fc7544",
+    "text": "El parkrun, nacido en 2004 en Londres, reúne hoy a millones de corredores cada sábado en todo el mundo."
+  },
+  "culture-013": {
+    "$src": "c494e234",
+    "text": "El UTMB (Ultra-Trail du Mont-Blanc) se considera el campeonato del mundo oficioso de ultra trail."
+  },
+  "culture-014": {
+    "$src": "7544900e",
+    "text": "Emil Zátopek, 'la locomotora checa', ganó los 5000m, los 10000m y el maratón en los JJ. OO. de Helsinki 1952."
+  },
+  "culture-015": {
+    "$src": "49fd77bf",
+    "text": "Kenia y Etiopía dominan el fondo gracias a la altitud (2000m+), la cultura de la carrera y la genética."
+  },
+  "training-011": {
+    "$src": "01478461",
+    "text": "El split negativo (negative split, segunda mitad más rápida) es la estrategia óptima para la mayoría de las carreras."
+  },
+  "training-012": {
+    "$src": "436ed26a",
+    "text": "Variar las superficies (asfalto, trail, pista) exige tus músculos de formas distintas y reduce el riesgo de lesión."
+  },
+  "training-013": {
+    "$src": "9878110c",
+    "text": "La cadencia óptima suele situarse entre 170-180 pasos/minuto para reducir el impacto en las articulaciones."
+  },
+  "training-014": {
+    "$src": "65c86b9b",
+    "text": "La puesta a punto (reducir el volumen antes de una carrera) mejora el rendimiento un 2-3 % al permitir una recuperación completa."
+  },
+  "training-015": {
+    "$src": "363d5700",
+    "text": "Las dobles sesiones (2 entrenamientos/día) solo son útiles a partir de 80-100 km/semana."
+  },
+  "nutrition-009": {
+    "$src": "1ee71bfb",
+    "text": "La remolacha (o su zumo) contiene nitratos que pueden mejorar la resistencia un 1-3 %."
+  },
+  "nutrition-010": {
+    "$src": "678b7088",
+    "text": "La carga de hidratos 2-3 días antes de un maratón puede aumentar tus reservas de glucógeno un 20-40 %."
+  },
+  "nutrition-011": {
+    "$src": "e7465d4c",
+    "text": "La vitamina D tiene un papel crucial en la salud ósea y muscular. Vigila tus niveles, sobre todo en invierno."
+  },
+  "nutrition-012": {
+    "$src": "0db47884",
+    "text": "Los omega-3 tienen propiedades antiinflamatorias que pueden ayudar a la recuperación muscular."
+  },
+  "physio-011": {
+    "$src": "7023914b",
+    "text": "El 'runner's high' se debe a la liberación de endocannabinoides, no solo de endorfinas como se pensaba."
+  },
+  "physio-012": {
+    "$src": "ef38d360",
+    "text": "Tu corazón puede bombear hasta 30-40 litros de sangre por minuto durante un esfuerzo máximo."
+  },
+  "physio-013": {
+    "$src": "5778906f",
+    "text": "Los tendones tardan 6-12 meses en adaptarse por completo a un nuevo estímulo de entrenamiento."
+  },
+  "physio-014": {
+    "$src": "9cb8d288",
+    "text": "La temperatura corporal puede alcanzar los 40°C en un esfuerzo intenso, de ahí la importancia de la termorregulación."
+  },
+  "recovery-011": {
+    "$src": "3721b83c",
+    "text": "La compresión (calcetines, manguitos) puede acelerar la recuperación al mejorar el retorno venoso."
+  },
+  "recovery-012": {
+    "$src": "6ed4d7a1",
+    "text": "Una siesta de 20-30 minutos puede compensar en parte la falta de sueño y mejorar la recuperación."
+  },
+  "recovery-013": {
+    "$src": "13f2d049",
+    "text": "La sauna finlandesa (15-20 min a 80-100°C) puede mejorar la recuperación y simular algunos efectos de la altitud."
+  }
+}

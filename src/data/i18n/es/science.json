@@ -1,0 +1,148 @@
+{
+  "aerobic_base": {
+    "$src": "727daeee",
+    "value.adaptations": [
+      "Aumento de la densidad mitocondrial en las fibras de tipo I (+40-60 % tras 6-8 semanas)",
+      "Desarrollo de la red capilar perimuscular (angiogénesis)",
+      "Mejora de la actividad de las enzimas oxidativas (citrato sintasa, succinato deshidrogenasa)",
+      "Aumento de la capacidad de oxidación de los ácidos grasos (lipólisis intramuscular)",
+      "Refuerzo del volumen sistólico en reposo y en esfuerzo"
+    ],
+    "value.rationale": "El entrenamiento de resistencia aeróbica base estimula la biogénesis mitocondrial y el desarrollo de la red capilar alrededor de las fibras musculares de tipo I. Al mantener una intensidad baja (por debajo del primer umbral ventilatorio), el cuerpo optimiza la oxidación de los ácidos grasos como sustrato energético, lo que preserva el glucógeno muscular y hepático para los esfuerzos más intensos.",
+    "value.zoneRationale.0.why": "La Z1 favorece la recuperación activa y aumenta el flujo sanguíneo a los músculos sin generar una fatiga significativa, lo que permite un volumen de entrenamiento elevado.",
+    "value.zoneRationale.1.why": "La Z2 es la intensidad óptima para maximizar la oxidación de lípidos y estimular la proliferación mitocondrial. Es el núcleo del entrenamiento polarizado y representa el 75-80 % del volumen total."
+  },
+  "aerobic_power": {
+    "$src": "754c8be2",
+    "value.adaptations": [
+      "Aumento del volumen sistólico máximo (hipertrofia excéntrica del ventrículo izquierdo)",
+      "Mejora del gasto cardíaco máximo (Q = VS x FC)",
+      "Aumento de la capacidad oxidativa muscular (actividad enzimática mitocondrial)",
+      "Mejora de la cinética del VO2 (menor tiempo hasta alcanzar la meseta)"
+    ],
+    "value.rationale": "La potencia aeróbica máxima corresponde al flujo máximo de oxígeno que el organismo puede utilizar (VO2máx). Las sesiones dirigidas a este sistema llevan el corazón a su gasto cardíaco máximo y aumentan el volumen sistólico y la diferencia arteriovenosa de oxígeno. El tiempo acumulado a VO2máx (tlim) es el principal estímulo de estas adaptaciones.",
+    "value.zoneRationale.0.why": "La Z5 corresponde a la intensidad asociada al VO2máx (vVO2máx). Las series de 2-5 minutos a esta intensidad maximizan el tiempo en la meseta de consumo de oxígeno.",
+    "value.zoneRationale.1.why": "La recuperación en Z1 entre series permite la resíntesis parcial de la fosfocreatina y el aclaramiento del lactato, lo que hace posible repetir esfuerzos de alta intensidad."
+  },
+  "vo2max": {
+    "$src": "d6a29c99",
+    "value.adaptations": [
+      "Aumento del VO2máx de un 5-15 % según el nivel inicial (mayores ganancias en los menos entrenados)",
+      "Hipertrofia cardíaca excéntrica: aumento del volumen telediastólico del ventrículo izquierdo",
+      "Mejora de la densidad capilar y de la extracción periférica de oxígeno (dif. a-vO2)",
+      "Aumento de la actividad de las enzimas de la cadena mitocondrial de transporte de electrones",
+      "Mejora de la capacidad tampón del músculo esquelético"
+    ],
+    "value.rationale": "El VO2máx representa el techo de la capacidad aeróbica. El entrenamiento específico busca maximizar el tiempo acumulado entre el 90 y el 100 % del VO2máx en cada sesión. Las adaptaciones son a la vez centrales (gasto cardíaco) y periféricas (extracción muscular de oxígeno). El formato interválico corto (30/30) o largo (3-5 min) permite acumular 10-15 minutos efectivos a VO2máx por sesión.",
+    "value.zoneRationale.0.why": "La Z5 es la zona objetivo principal: corresponde al 95-100 % de la frecuencia cardíaca máxima y a la velocidad asociada al VO2máx. El sistema cardiorrespiratorio funciona al máximo.",
+    "value.zoneRationale.1.why": "La Z4 se usa al principio de la serie o en los formatos piramidales. Permite elevar progresivamente el consumo de oxígeno hacia la meseta del VO2máx.",
+    "value.zoneRationale.2.why": "La recuperación activa en Z1 mantiene un flujo sanguíneo elevado y acelera el aclaramiento metabólico entre las repeticiones intensas."
+  },
+  "aerobic_threshold": {
+    "$src": "977d3129",
+    "value.adaptations": [
+      "Mejora de la capacidad de aclaramiento del lactato (transportadores de monocarboxilatos MCT1)",
+      "Aumento del uso del lactato como sustrato energético por las fibras oxidativas",
+      "Desarrollo de la resistencia específica a ritmos de competición de larga distancia",
+      "Mejora de la economía de carrera a intensidades moderadas"
+    ],
+    "value.rationale": "El umbral aeróbico (VT1, primer umbral ventilatorio) corresponde a la intensidad en la que el lactato en sangre empieza a subir por encima de los valores de reposo (~2 mmol/L). Entrenar a esta intensidad mejora la capacidad de aclarar el lactato y desarrolla la resistencia específica a ritmos de maratón y media maratón. Es la intensidad más alta que se puede sostener durante varias horas.",
+    "value.zoneRationale.0.why": "La Z3 corresponde precisamente al umbral aeróbico: la intensidad en la que la producción de lactato se equilibra con su aclaramiento. Desarrolla la resistencia metabólica sin acumular una fatiga excesiva.",
+    "value.zoneRationale.1.why": "La Z2 se usa en los tramos de recuperación y en los calentamientos prolongados, y prepara el metabolismo para trabajar con eficiencia en el umbral."
+  },
+  "lactate_threshold": {
+    "$src": "788030d0",
+    "value.adaptations": [
+      "Aumento de la expresión de los transportadores MCT4 (salida del lactato de las fibras musculares)",
+      "Mejora de la capacidad tampón muscular (carnosina, bicarbonato)",
+      "Elevación del umbral de lactato en porcentaje del VO2máx (de ~75 % a ~85 % en la élite)",
+      "Aumento de la actividad de la lactato deshidrogenasa en su forma oxidativa",
+      "Mejora de la tolerancia psicológica al esfuerzo sostenido en el umbral"
+    ],
+    "value.rationale": "El umbral de lactato (VT2, segundo umbral ventilatorio, ~4 mmol/L) es el punto de inflexión metabólico a partir del cual la acumulación de lactato en sangre se vuelve exponencial. Entrenar este umbral eleva la intensidad a la que el corredor puede mantener un estado estable de lactato, que es el principal determinante del rendimiento entre los 10 km y la media maratón.",
+    "value.zoneRationale.0.why": "La Z4 corresponde a la intensidad del umbral de lactato. Los esfuerzos tempo de 20-40 minutos a esta intensidad provocan las adaptaciones metabólicas específicas del umbral: regulación al alza de los MCT4 y mejora de la capacidad tampón.",
+    "value.zoneRationale.1.why": "La Z3 se usa en el calentamiento progresivo y en los bloques de recuperación activa entre series al umbral, para mantener un flujo metabólico elevado."
+  },
+  "lactate_tolerance": {
+    "$src": "4d17a35d",
+    "value.adaptations": [
+      "Aumento de la capacidad tampón muscular (carnosina, fosfatos inorgánicos)",
+      "Mejora de la actividad de las enzimas glucolíticas (fosfofructocinasa, lactato deshidrogenasa)",
+      "Aumento de la tolerancia a la acidosis intramuscular (descenso del pH hasta 6,8)",
+      "Desarrollo de la potencia glucolítica anaeróbica",
+      "Mejora de la capacidad de mantener la velocidad a pesar de la acumulación metabólica"
+    ],
+    "value.rationale": "La tolerancia al lactato busca mejorar la capacidad del organismo para funcionar a pesar de concentraciones elevadas de lactato e iones H+. Este tipo de entrenamiento exige intensamente la glucólisis anaeróbica y desarrolla los sistemas tampón intramusculares. Las sesiones de repeticiones cortas a intensidad supramáxima (> vVO2máx) con recuperación incompleta son las más eficaces.",
+    "value.zoneRationale.0.why": "La Z5 genera una producción elevada de lactato (8-12 mmol/L) que estimula la adaptación de los sistemas tampón musculares y sanguíneos.",
+    "value.zoneRationale.1.why": "La Z6 maximiza la exigencia glucolítica y la producción de iones H+. Los sprints cortos (20-40s) a intensidad máxima crean el estímulo más potente para la tolerancia a la acidosis."
+  },
+  "neuromuscular": {
+    "$src": "a3f5c95e",
+    "value.adaptations": [
+      "Mejora del reclutamiento de las unidades motoras de umbral alto (fibras de tipo II)",
+      "Aumento de la tasa de desarrollo de la fuerza (rate of force development)",
+      "Mejora de la rigidez musculotendinosa y del ciclo de estiramiento-acortamiento",
+      "Mejora de la economía de carrera de un 3-5 % (menor coste energético)",
+      "Optimización de la coordinación intermuscular agonista-antagonista"
+    ],
+    "value.rationale": "El entrenamiento neuromuscular se dirige al reclutamiento de las unidades motoras de umbral alto (fibras de tipo IIa y IIx), a la coordinación intermuscular y a la economía de carrera mediante la mejora de la rigidez musculotendinosa. Las cuestas cortas a alta intensidad y los ejercicios pliométricos mejoran la capacidad del sistema nervioso para producir fuerza con rapidez (rate of force development).",
+    "value.zoneRationale.0.why": "La Z5 en cuesta recluta las fibras rápidas de tipo IIa a la vez que limita la velocidad de carrera, lo que reduce el riesgo de lesión muscular en comparación con los sprints en llano.",
+    "value.zoneRationale.1.why": "La Z6 activa las unidades motoras de umbral más alto (fibras IIx), necesarias para las aceleraciones y el sprint final. Las repeticiones muy cortas (8-15s) en cuestas empinadas desarrollan la potencia neuromuscular.",
+    "value.zoneRationale.2.why": "La Z2 entre repeticiones permite la recuperación completa del sistema nervioso, condición necesaria para mantener la calidad del reclutamiento motor en cada repetición."
+  },
+  "speed": {
+    "$src": "8b62eb7f",
+    "value.adaptations": [
+      "Aumento de la velocidad de contracción de las fibras de tipo IIx",
+      "Mejora de la frecuencia de descarga de las motoneuronas (firing rate)",
+      "Optimización de la relación entre frecuencia y amplitud de zancada a alta velocidad",
+      "Aumento de las reservas intramusculares de fosfocreatina",
+      "Mejora del tiempo de contacto con el suelo y de la fuerza reactiva"
+    ],
+    "value.rationale": "El entrenamiento de velocidad máxima busca optimizar la frecuencia y la amplitud de zancada a intensidades supramáximas. Exige el sistema de los fosfágenos (ATP-PCr) y mejora la coordinación neuromuscular a alta velocidad. El trabajo de velocidad pura (sprints de 6-15 segundos con recuperación completa) desarrolla la velocidad de contracción de las fibras rápidas y la transmisión del impulso nervioso.",
+    "value.zoneRationale.0.why": "La Z6 es la única zona que exige al máximo el sistema ATP-PCr y recluta el 100 % de las unidades motoras. Los esfuerzos de 6-15 segundos a intensidad máxima desarrollan la velocidad pura sin una acumulación significativa de lactato.",
+    "value.zoneRationale.1.why": "La recuperación en Z2 (3-5 min entre sprints) permite la resíntesis casi completa de la fosfocreatina, indispensable para mantener la calidad de la velocidad máxima en cada repetición."
+  },
+  "strength": {
+    "$src": "1d57eea0",
+    "value.adaptations": [
+      "Aumento de la fuerza de propulsión por zancada (fuerza vertical y horizontal)",
+      "Reducción del tiempo de contacto con el suelo (-5 a -10 %)",
+      "Mejora de la rigidez musculotendinosa de los extensores de cadera y tobillo",
+      "Aumento de la fuerza resistencia (resistencia a la fatiga neuromuscular)",
+      "Prevención de lesiones al reforzar las estructuras tendinosas y articulares"
+    ],
+    "value.rationale": "La resistencia muscular específica de la carrera desarrolla la capacidad de los músculos para resistir la fatiga en esfuerzos prolongados en cuesta o a ritmo umbral. El trabajo en cuesta a intensidad moderada-alta (Z4-Z5) aumenta la fuerza de propulsión por zancada y reduce el tiempo de contacto con el suelo. Esto mejora la economía de carrera al permitir mantener una zancada eficiente a pesar de la fatiga periférica.",
+    "value.zoneRationale.0.why": "La Z4 en cuestas largas (2-6 min) desarrolla la fuerza resistencia: la capacidad de mantener una fuerza de propulsión elevada a pesar de la acumulación de metabolitos. Es el principal estímulo para la economía de carrera en terreno ondulado.",
+    "value.zoneRationale.1.why": "La Z5 en cuestas cortas (30s-2 min) se centra en la fuerza máxima específica: los músculos deben producir más fuerza por zancada contra la gravedad sin perder una cadencia elevada.",
+    "value.zoneRationale.2.why": "La vuelta a Z2 en las bajadas favorece la recuperación muscular y permite encadenar las repeticiones manteniendo la calidad de la fuerza."
+  },
+  "race_specific": {
+    "$src": "86e0faf1",
+    "value.adaptations": [
+      "Automatización del patrón de zancada al ritmo objetivo (economía de carrera específica)",
+      "Calibración de la percepción del esfuerzo (RPE) a la intensidad de competición",
+      "Adaptaciones metabólicas específicas de la duración de la prueba (sustratos, tampones)",
+      "Desarrollo de la estrategia de ritmo (pacing) y de la gestión del esfuerzo",
+      "Refuerzo de la confianza psicológica al familiarizarte con el ritmo objetivo"
+    ],
+    "value.rationale": "El principio de especificidad (SAID - Specific Adaptation to Imposed Demands) establece que el entrenamiento más eficaz reproduce las exigencias metabólicas, biomecánicas y psicológicas de la prueba objetivo. Las sesiones a ritmo de carrera desarrollan la automatización del ritmo (pacing), la calibración del esfuerzo percibido y las adaptaciones metabólicas específicas de la duración y la intensidad de la competición.",
+    "value.zoneRationale.0.why": "Para el maratón, la Z3 corresponde al ritmo de carrera. Las tiradas largas con tramos a ritmo de maratón desarrollan la resistencia metabólica específica y la gestión de la nutrición en carrera.",
+    "value.zoneRationale.1.why": "Para la media maratón y los 10 km, la Z4 reproduce la intensidad de carrera. Las sesiones tempo y las series largas a ritmo objetivo calibran el sistema metabólico y el esfuerzo percibido.",
+    "value.zoneRationale.2.why": "Para los 5 km, la Z5 es el ritmo de competición. Las repeticiones de 800-1600m a ritmo objetivo desarrollan la tolerancia a la incomodidad propia de esta distancia."
+  },
+  "mixed": {
+    "$src": "d6c38fbf",
+    "value.adaptations": [
+      "Desarrollo simultáneo de varias vías energéticas (aeróbica, umbral, VO2máx)",
+      "Mejora de la flexibilidad metabólica (capacidad de alternar entre sustratos)",
+      "Prevención del sobreentrenamiento gracias a la variedad de estímulos",
+      "Desarrollo de la capacidad de cambiar de ritmo en carrera",
+      "Mejora global de la condición física en la fase de preparación general"
+    ],
+    "value.rationale": "El entrenamiento mixto combina varios estímulos fisiológicos en una misma sesión o microciclo, siguiendo los principios de periodización de Lydiard y del entrenamiento polarizado. Al exigir de forma alterna distintos sistemas energéticos, desarrolla una condición física polivalente y previene el estancamiento ligado a la monotonía del entrenamiento. Este tipo de sesión es especialmente adecuado para las fases de preparación general.",
+    "value.zoneRationale.0.why": "La Z2 constituye la base aeróbica de la sesión y permite acumular volumen de entrenamiento mientras te recuperas entre los bloques de mayor intensidad.",
+    "value.zoneRationale.1.why": "Los bloques en Z4 estimulan el umbral de lactato y aportan un estrés metabólico moderado, que contribuye a las adaptaciones del sistema tampón sin llegar al agotamiento completo.",
+    "value.zoneRationale.2.why": "Las inserciones en Z5 (cambios de ritmo o aceleraciones) añaden un estímulo neuromuscular y cardiovascular máximo, que mejora el VO2máx y el reclutamiento motor en un contexto de prefatiga."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "1": {
+    "$src": "c5175b85",
+    "value.benefit": "Acelera la recuperación entre sesiones intensas",
+    "value.description": "Esfuerzo muy ligero, recuperación activa",
+    "value.examples": [
+      "Trote de recuperación",
+      "Rodaje suave del día después de la carrera"
+    ],
+    "value.label": "Recuperación",
+    "value.physiology": "Estimula la circulación sin estrés muscular y favorece la eliminación de desechos metabólicos",
+    "value.sensation": "Esfuerzo mínimo, respiración natural, conversación fácil"
+  },
+  "2": {
+    "$src": "1b12ede0",
+    "value.benefit": "Construye la base aeróbica y mejora la economía de carrera",
+    "value.description": "Esfuerzo moderado, base aeróbica",
+    "value.examples": [
+      "Tirada larga",
+      "Rodaje diario",
+      "Calentamiento"
+    ],
+    "value.label": "Resistencia",
+    "value.physiology": "Desarrolla la red capilar y la densidad mitocondrial, mejora el uso de las grasas",
+    "value.sensation": "Esfuerzo cómodo, respiración regular, puedes mantener una conversación"
+  },
+  "3": {
+    "$src": "dcb9726b",
+    "value.benefit": "Aumenta la resistencia a ritmo de maratón",
+    "value.description": "Esfuerzo sostenido, umbral aeróbico",
+    "value.examples": [
+      "Carrera tempo",
+      "Rodaje a ritmo de maratón"
+    ],
+    "value.label": "Tempo",
+    "value.physiology": "Estimula el umbral de lactato 1 y mejora el aclarado del lactato",
+    "value.sensation": "Esfuerzo moderado, respiración más profunda, frases cortas posibles"
+  },
+  "4": {
+    "$src": "68909fc1",
+    "value.benefit": "Mejora la velocidad de crucero en media maratón y distancias superiores",
+    "value.description": "Esfuerzo intenso, umbral de lactato",
+    "value.examples": [
+      "Series en el umbral",
+      "Tempo sostenido de 20-40min"
+    ],
+    "value.label": "Umbral",
+    "value.physiology": "Trabaja en el umbral de lactato 2 y retrasa el punto de inflexión metabólico",
+    "value.sensation": "Esfuerzo sostenido, respiración controlada pero intensa, solo unas pocas palabras"
+  },
+  "5": {
+    "$src": "93f7f437",
+    "value.benefit": "Aumenta la VO2máx y la capacidad de sostener ritmos rápidos",
+    "value.description": "Esfuerzo muy intenso, potencia aeróbica",
+    "value.examples": [
+      "Intervalos 30/30",
+      "Series cortas",
+      "Series de 400m-1000m"
+    ],
+    "value.label": "VO2máx",
+    "value.physiology": "Activa el consumo máximo de oxígeno y desarrolla la potencia aeróbica",
+    "value.sensation": "Esfuerzo intenso, respiración agitada, imposible hablar"
+  },
+  "6": {
+    "$src": "809623cf",
+    "value.benefit": "Mejora la velocidad pura y el remate final",
+    "value.description": "Esfuerzo máximo, velocidad",
+    "value.examples": [
+      "Esprints cortos",
+      "Cuestas rápidas",
+      "Aceleraciones"
+    ],
+    "value.label": "Esprint",
+    "value.physiology": "Desarrolla la potencia neuromuscular y la tolerancia al lactato",
+    "value.sensation": "Esfuerzo máximo, esprint, insostenible más de 30-60 segundos"
+  }
+}

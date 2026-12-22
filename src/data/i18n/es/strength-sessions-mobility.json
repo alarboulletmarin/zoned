@@ -1,0 +1,96 @@
+{
+  "STR-014": {
+    "$src": "c0f17495",
+    "coachingTips": [
+      "Respira profundamente en cada postura: espirar favorece la relajación muscular",
+      "Nunca fuerces un estiramiento: el dolor indica que debes parar, no que estás progresando",
+      "Sesión ideal por la mañana para combatir la rigidez nocturna o por la tarde tras pasar el día sentado",
+      "Si corres más de 40 km por semana, haz esta sesión al menos dos veces por semana"
+    ],
+    "commonMistakes": [
+      "Forzar los estiramientos con rebotes en lugar de mantener una posición estable",
+      "Contener la respiración al mantener las posturas, lo que aumenta la tensión muscular",
+      "Descuidar la movilidad de cadera pensando que solo importan los estiramientos de piernas"
+    ],
+    "cooldownBlocks.0.notes": "Vuelve a una posición 90/90 relajada y respira profundamente para terminar la sesión soltando la tensión",
+    "description": "Sesión específica de movilidad de cadera, articulación clave para el corredor. Mejora la amplitud de zancada, reduce la rigidez tras las sesiones de carrera y previene las compensaciones posturales asociadas a estar mucho tiempo sentado.",
+    "mainBlocks.0.notes": "45 segundos por posición, transición fluida entre rotación interna y externa",
+    "mainBlocks.1.notes": "30 segundos por lado, lleva suavemente la rodilla hacia delante y siente el estiramiento del psoas",
+    "mainBlocks.2.notes": "45 segundos por lado, mantén la espalda recta y relájate progresivamente en la postura",
+    "mainBlocks.3.notes": "8 repeticiones por lado, zancada profunda con rotación torácica hacia la rodilla delantera",
+    "name": "Movilidad de cadera para corredores",
+    "warmupBlocks.0.notes": "Zancadas con rotación para calentar las caderas progresivamente"
+  },
+  "STR-015": {
+    "$src": "e53612ba",
+    "coachingTips": [
+      "Rueda despacio, a 2-3 cm por segundo, sin movimientos rápidos de vaivén",
+      "Dedica 10-15 segundos a los puntos sensibles hasta notar que se libera la tensión",
+      "Ideal por la tarde después de correr o al día siguiente de unas series",
+      "Evita pasar el rodillo directamente sobre huesos, como la rótula o la tibia, y articulaciones"
+    ],
+    "commonMistakes": [
+      "Rodar demasiado rápido sin dar tiempo a los tejidos a relajarse",
+      "Pasar directamente sobre la cintilla iliotibial con demasiada presión desde el principio",
+      "Usar el rodillo sobre una lesión aguda o una zona inflamada"
+    ],
+    "cooldownBlocks.0.notes": "Estiramiento suave del psoas para terminar, 30 segundos por lado",
+    "cooldownBlocks.1.notes": "Estiramiento del piriforme, 30 segundos por lado",
+    "description": "Sesión de recuperación mediante automasaje con rodillo de espuma sobre los músculos más exigidos al correr. Reduce la tensión muscular, mejora la circulación sanguínea y acelera la recuperación entre sesiones.",
+    "mainBlocks.0.notes": "Rueda despacio desde la inserción proximal hasta la distal y detente 10 segundos en los puntos sensibles",
+    "mainBlocks.1.notes": "Rueda sobre los cuádriceps y gira ligeramente para alcanzar los vastos medial y lateral",
+    "mainBlocks.2.notes": "Rueda sobre la cara externa del muslo, desde la rodilla hasta la cadera. Suele ser una zona sensible en corredores",
+    "mainBlocks.3.notes": "Movilidad de tobillo tras el rodillo para comprobar la mejora de la amplitud de movimiento",
+    "name": "Recuperación con rodillo de espuma",
+    "warmupBlocks.0.notes": "Movilidad suave de tobillo antes del trabajo con rodillo"
+  },
+  "STR-016": {
+    "$src": "d9136871",
+    "coachingTips": [
+      "Sigue el orden propuesto: primero el rodillo para liberar tensión y después la movilidad articular",
+      "Esta sesión completa sustituye la combinación de STR-014 y STR-015 cuando tienes poco tiempo",
+      "Haz esta sesión en un día de descanso o por la tarde después de un día de carrera",
+      "Respira con el abdomen en cada postura: inspira 4 segundos y espira 6 segundos"
+    ],
+    "commonMistakes": [
+      "Intentar hacer todos los ejercicios deprisa para cumplir el tiempo previsto",
+      "Saltarte el rodillo y pasar directamente a estiramientos estáticos con los músculos fríos",
+      "No adaptar la presión del rodillo a tu propia sensibilidad"
+    ],
+    "cooldownBlocks.0.notes": "Termina en posición 90/90 completamente relajada, con respiración abdominal profunda",
+    "description": "Sesión completa de movilidad que combina trabajo de cadera, movilidad de tobillo y automasaje con rodillo de espuma. Cubre todas las zonas de riesgo del corredor para una recuperación óptima y una prevención integral de lesiones.",
+    "mainBlocks.0.notes": "Rodillo de espuma sobre los isquiotibiales, movimientos lentos y progresivos",
+    "mainBlocks.1.notes": "Rodillo de espuma sobre los cuádriceps, evitando pasar por la rótula",
+    "mainBlocks.2.notes": "Rodillo de espuma sobre la cara externa del muslo, desde la rodilla hasta la cadera",
+    "mainBlocks.3.notes": "Transiciones 90/90 para la movilidad global de cadera",
+    "mainBlocks.4.notes": "Estiramiento del psoas, 30 segundos por lado, respira profundamente",
+    "mainBlocks.5.notes": "Postura de la paloma, 45 segundos por lado, deja que actúe la gravedad",
+    "mainBlocks.6.notes": "Movilidad de tobillo frente a la pared, 10 repeticiones por lado",
+    "name": "Movilidad completa",
+    "warmupBlocks.0.notes": "Zancadas caminando con rotación torácica para calentar todo el cuerpo"
+  },
+  "STR-017": {
+    "$src": "96246408",
+    "coachingTips": [
+      "Esta rutina es una inversión: 25 minutos de prevención pueden evitar semanas sin entrenar",
+      "Las elevaciones de talones excéntricas son el mejor ejercicio preventivo para la tendinopatía de Aquiles",
+      "Las aperturas de cadera y los pasos laterales con banda refuerzan el glúteo medio, estabilizador clave de la pelvis al correr",
+      "Integra esta sesión 2-3 veces por semana cuando aumentes el volumen de entrenamiento"
+    ],
+    "commonMistakes": [
+      "Abandonar la prevención cuando te encuentras bien: debe ser constante",
+      "Hacer las elevaciones de talones demasiado rápido, sin una fase excéntrica lenta",
+      "Descuidar la movilidad de tobillo pensando que solo importan las caderas"
+    ],
+    "cooldownBlocks.0.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "cooldownBlocks.1.notes": "Estiramiento del piriforme, 30 segundos por lado",
+    "description": "Rutina de prevención de lesiones centrada en las zonas de riesgo del corredor: tobillos, rodillas y caderas. Combina movilidad articular y fortalecimiento ligero de los estabilizadores para reducir el riesgo de lesiones por sobreuso.",
+    "mainBlocks.0.notes": "10 repeticiones por lado, lleva la rodilla más allá de la punta del pie frente a la pared. Previene esguinces",
+    "mainBlocks.1.notes": "15 repeticiones por lado, activación del glúteo medio para estabilizar la pelvis al correr",
+    "mainBlocks.2.notes": "Con banda elástica por encima de las rodillas, da pasos laterales en media sentadilla",
+    "mainBlocks.3.notes": "15 repeticiones por pierna, elevación completa y bajada excéntrica de 3 segundos. Protege el tendón de Aquiles",
+    "mainBlocks.4.notes": "12 repeticiones por pierna, refuerza los glúteos y la estabilidad pélvica unilateral",
+    "name": "Prevención para corredores",
+    "warmupBlocks.0.notes": "Zancadas con rotación para calentar las caderas y la columna torácica"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "STR-011": {
+    "$src": "496142c0",
+    "coachingTips": [
+      "Calidad antes que cantidad: cada salto debe ser máximo y tener una buena recepción",
+      "Si baja la calidad del salto, termina la serie aunque no hayas alcanzado las repeticiones previstas",
+      "Descansa por completo entre series: al menos 90 segundos para que se recupere el sistema nervioso",
+      "Empieza con un cajón bajo de 30 cm y aumenta la altura progresivamente durante varias semanas"
+    ],
+    "commonMistakes": [
+      "Encadenar saltos demasiado rápido sin recuperar por completo entre series",
+      "Aterrizar con las rodillas rígidas en lugar de flexionarlas para amortiguar el impacto",
+      "Intentar alturas de cajón excesivas antes de dominar la técnica de recepción"
+    ],
+    "cooldownBlocks.0.notes": "Rodillo de espuma sobre los isquiotibiales para iniciar la recuperación",
+    "cooldownBlocks.1.notes": "Rodillo de espuma sobre los cuádriceps, con movimientos lentos",
+    "description": "Introducción progresiva a la pliometría para corredores. Ejercicios de bajo impacto para desarrollar la reactividad muscular y preparar los tendones para esfuerzos explosivos. Requisito previo: al menos 3 meses de entrenamiento regular de fuerza.",
+    "mainBlocks.0.notes": "Sentadilla completa seguida de un salto vertical máximo, aterriza suavemente con las rodillas flexionadas",
+    "mainBlocks.1.notes": "Salta a un cajón de 40-50 cm, aterriza con los pies planos y baja dando un paso",
+    "mainBlocks.2.notes": "Skipping alto en 20 metros, buscando la máxima elevación de rodilla",
+    "mainBlocks.3.notes": "Saltos laterales sobre una línea, centrándote en la estabilidad de la recepción",
+    "name": "Iniciación a la pliometría",
+    "warmupBlocks.0.notes": "Sentadillas sin carga como calentamiento articular del tren inferior",
+    "warmupBlocks.1.notes": "Movilidad de tobillo, esencial para las recepciones de los saltos"
+  },
+  "STR-012": {
+    "$src": "807d59f2",
+    "coachingTips": [
+      "Los saltos en profundidad son el ejercicio más exigente: empieza con un cajón de 30 cm como máximo",
+      "En los saltos en profundidad, el contacto con el suelo debe ser mínimo, inferior a 200 ms: si no rebotas de inmediato, el cajón es demasiado alto",
+      "Haz esta sesión solo estando fresco, nunca después de unas series o una tirada larga",
+      "Deja al menos 72 horas entre esta sesión y cualquier sesión intensa de carrera"
+    ],
+    "commonMistakes": [
+      "Usar un cajón demasiado alto en los saltos en profundidad, convirtiendo un ejercicio reactivo en uno de fuerza",
+      "No recuperar lo suficiente entre series y deteriorar la calidad de los saltos",
+      "Hacer esta sesión al día siguiente de una sesión intensa de carrera"
+    ],
+    "cooldownBlocks.0.notes": "Automasaje completo de isquiotibiales con rodillo de espuma",
+    "cooldownBlocks.1.notes": "Automasaje completo de cuádriceps con rodillo de espuma",
+    "cooldownBlocks.2.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "description": "Sesión de pliometría avanzada para corredores experimentados que buscan su máximo rendimiento. Incluye saltos en profundidad y saltos unilaterales para maximizar la rigidez musculotendinosa y la tasa de desarrollo de la fuerza.",
+    "mainBlocks.0.notes": "Déjate caer desde un cajón de 30-40 cm, aterriza y salta de inmediato. Minimiza el tiempo de contacto con el suelo",
+    "mainBlocks.1.notes": "8 zancadas con salto alternando pierna izquierda y derecha en 30 metros, buscando amplitud y tiempo de vuelo",
+    "mainBlocks.2.notes": "6 saltos por pierna, con una recepción estable sobre una pierna antes del siguiente salto",
+    "mainBlocks.3.notes": "Salto vertical llevando las rodillas al pecho, aterriza en posición atlética",
+    "name": "Pliometría avanzada para correr",
+    "warmupBlocks.0.notes": "Sentadillas dinámicas para activar las piernas",
+    "warmupBlocks.1.notes": "Sentadillas con salto submáximo como calentamiento específico"
+  },
+  "STR-013": {
+    "$src": "67ce2522",
+    "coachingTips": [
+      "Puedes hacer esta sesión en una pista o en un campo de hierba llano",
+      "Piensa en la carrera: las zancadas con salto amplifican la fase de propulsión de la zancada",
+      "Mantén la postura erguida y los brazos activos durante las zancadas con salto y el skipping",
+      "Si notas dolor en el tendón de Aquiles, interrumpe de inmediato las zancadas con salto"
+    ],
+    "commonMistakes": [
+      "Inclinarte hacia delante en las zancadas con salto en lugar de mantenerte erguido",
+      "Descuidar el trabajo de brazos: generan una parte importante de la potencia",
+      "Encadenar repeticiones sin recuperar lo suficiente, convirtiendo un ejercicio de potencia en uno de resistencia"
+    ],
+    "cooldownBlocks.0.notes": "Rodillo de espuma sobre los isquiotibiales",
+    "cooldownBlocks.1.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "description": "Sesión centrada en ejercicios de técnica y zancadas con salto para desarrollar la potencia horizontal del corredor. Combina skipping alto, zancadas con salto y saltos a una pierna para mejorar la zancada y la frecuencia de paso.",
+    "mainBlocks.0.notes": "Skipping alto en 30 metros, eleva las rodillas lo más alto posible con un braceo activo",
+    "mainBlocks.1.notes": "Zancadas con salto alternas en 30 metros, buscando amplitud y potencia horizontal",
+    "mainBlocks.2.notes": "6 saltos seguidos por pierna, con una recepción estable antes de cada despegue",
+    "mainBlocks.3.notes": "Sentadillas con salto reactivas, minimiza el tiempo de contacto con el suelo entre saltos",
+    "name": "Esprint y zancadas con salto",
+    "warmupBlocks.0.notes": "Sentadillas dinámicas sin carga",
+    "warmupBlocks.1.notes": "Zancadas con rotación para abrir las caderas y activar la cadena posterior",
+    "warmupBlocks.2.notes": "Movilidad de tobillo antes de los saltos y las zancadas con salto"
+  }
+}

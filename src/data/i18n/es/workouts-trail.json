@@ -1,0 +1,386 @@
+{
+  "TRL-001": {
+    "$src": "1fb88829",
+    "coachingTips": [
+      "Pendiente estable del 8-12%, suelo seco para tener agarre",
+      "Empuja fuerte con los brazos, rodillas altas, mirada 10m por delante",
+      "Recuperación completa: llega fresco a cada salida",
+      "No más de 1× por semana"
+    ],
+    "commonMistakes": [
+      "Pendiente demasiado pronunciada, que obliga a inclinarse en exceso hacia delante",
+      "Recuperación demasiado corta, que vuelve láctica la sesión"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación en llano",
+    "cooldownTemplate.0.description": "Trote de recuperación en llano",
+    "description": "Esprints alácticos cortos (15s) en una pendiente pronunciada del 8-12%. Desarrolla la potencia neuromuscular para las subidas de trail y mejora la economía de carrera cuesta arriba.",
+    "mainSetStructure.0.between.0.description": "Baja caminando (2-3 min)",
+    "mainSetStructure.0.steps.0.description": "Esprint en cuesta de 15s a tope, recuperación completa bajando caminando",
+    "mainSetTemplate.0.description": "8×15s de esprint en cuesta a tope, recuperación completa bajando caminando",
+    "mainSetTemplate.0.recovery": "Baja caminando (2-3 min)",
+    "name": "Esprints en cuesta",
+    "warmupStructure.0.description": "Trote progresivo en terreno llano",
+    "warmupStructure.1.description": "Técnica de carrera + 2 progresivos cortos en cuesta",
+    "warmupTemplate.0.description": "Trote progresivo en terreno llano",
+    "warmupTemplate.1.description": "Técnica de carrera + 2 progresivos cortos en cuesta"
+  },
+  "TRL-002": {
+    "$src": "7d4faf2c",
+    "coachingTips": [
+      "Elige una cuesta constante de 250-300m al 6-7%",
+      "Esfuerzo: duro pero sostenible en las 8 repeticiones",
+      "La bajada al trote debe ser suave de verdad, no un segundo esfuerzo",
+      "Si la última repetición se hunde, baja a 6 repeticiones la próxima vez"
+    ],
+    "commonMistakes": [
+      "Salir demasiado fuerte en las 2 primeras repeticiones",
+      "Elegir una pendiente tan pronunciada que obligue a caminar"
+    ],
+    "cooldownStructure.0.description": "Trote de vuelta a la calma",
+    "cooldownTemplate.0.description": "Trote de vuelta a la calma",
+    "description": "Intervalos cortos de VAM (60s) en pendiente moderada del 5-8%. Trabaja la potencia aeróbica específica de trail con una carga muscular similar a la de carrera.",
+    "mainSetStructure.0.between.0.description": "60s de bajada al trote",
+    "mainSetStructure.0.steps.0.description": "60s a ~95-100% de la VAM en cuesta, 60s de recuperación bajando al trote",
+    "mainSetTemplate.0.description": "8×60s a ~95-100% de la VAM en cuesta, 60s de recuperación bajando al trote",
+    "mainSetTemplate.0.recovery": "60s de bajada al trote",
+    "name": "VAM en cuesta",
+    "warmupStructure.0.description": "Trote de calentamiento",
+    "warmupStructure.1.description": "Técnica de carrera + 3 progresivos",
+    "warmupTemplate.0.description": "Trote de calentamiento",
+    "warmupTemplate.1.description": "Técnica de carrera + 3 progresivos"
+  },
+  "TRL-003": {
+    "$src": "6164affe",
+    "coachingTips": [
+      "Mantén una cadencia alta (>170 ppm), sin caminar",
+      "Sostenido pero incómodo, normalmente al 85-90% de la FCmáx",
+      "Postura erguida, mirada lejos, zancadas cortas y rápidas",
+      "Controla la bajada al trote para proteger los cuádriceps"
+    ],
+    "commonMistakes": [
+      "Alargar la zancada en vez de subir la cadencia",
+      "Lanzarte en las bajadas y acumular fatiga excéntrica"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma suave",
+    "cooldownTemplate.0.description": "Vuelta a la calma suave",
+    "description": "Repeticiones largas de fuerza en cuesta (3 min) con pendiente del 4-7% en el umbral. Desarrolla la fuerza-resistencia necesaria para las subidas largas de trail.",
+    "mainSetStructure.0.between.0.description": "3 min de bajada al trote",
+    "mainSetStructure.0.steps.0.description": "3min de subida en el umbral, bajada al trote con 3 min de recuperación",
+    "mainSetTemplate.0.description": "5×3min de subida en el umbral, bajada al trote con 3 min de recuperación",
+    "mainSetTemplate.0.recovery": "3 min de bajada al trote",
+    "name": "Cuestas de potencia",
+    "warmupStructure.0.description": "Trote de calentamiento progresivo",
+    "warmupTemplate.0.description": "Trote de calentamiento progresivo"
+  },
+  "TRL-004": {
+    "$src": "666e9bd4",
+    "coachingTips": [
+      "Un ritmo que puedas sostener 25-30 min seguidos, sin salir demasiado fuerte",
+      "En sendero técnico, céntrate en dónde pones el pie, no en la velocidad",
+      "Bebe entre repeticiones, la carga de calor es alta",
+      "VAM (velocidad de ascenso) objetivo: 800-1100 m/h según el nivel"
+    ],
+    "commonMistakes": [
+      "Confundir un tempo alto con el umbral máximo",
+      "Saltarte la hidratación entre bloques"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma suave",
+    "cooldownTemplate.0.description": "Vuelta a la calma suave",
+    "description": "Bloques de subida de 8 minutos a tempo alto en pendiente del 6-10%. Reproduce el esfuerzo de las subidas largas de trail (puertos, ascensos de 800-1500m).",
+    "mainSetStructure.0.between.0.description": "4 min de bajada al trote",
+    "mainSetStructure.0.steps.0.description": "8min de subida a tempo alto (~Z3 alta/Z4)",
+    "mainSetTemplate.0.description": "3×8min de subida a tempo alto (~Z3 alta/Z4)",
+    "mainSetTemplate.0.recovery": "4 min de bajada al trote",
+    "name": "Subida sostenida a tempo",
+    "warmupStructure.0.description": "Trote + activación cardiovascular progresiva",
+    "warmupTemplate.0.description": "Trote + activación cardiovascular progresiva"
+  },
+  "TRL-005": {
+    "$src": "de90b399",
+    "coachingTips": [
+      "Cadencia alta (>180 ppm), sin frenar, deja que las piernas absorban",
+      "Inclínate ligeramente hacia delante, no hacia atrás (protege los cuádriceps)",
+      "Deja al menos 14 días entre estas sesiones para aprovechar el efecto de la carga repetida",
+      "Si las agujetas duran más de 48h, baja a 3 repeticiones la próxima vez"
+    ],
+    "commonMistakes": [
+      "Inclinarte hacia atrás, multiplicando la carga sobre los cuádriceps",
+      "Hacer dos sesiones de bajada en la misma semana"
+    ],
+    "cooldownStructure.0.description": "Caminata + estiramientos suaves de cuádriceps y gemelos",
+    "cooldownTemplate.0.description": "Caminata + estiramientos suaves de cuádriceps y gemelos",
+    "description": "Repeticiones de 8 minutos cuesta abajo con pendiente del -8 al -10%. Desarrolla la tolerancia excéntrica (efecto de la carga repetida) y la técnica de bajada.",
+    "mainSetStructure.0.between.0.description": "12 min de trote relajado de vuelta arriba",
+    "mainSetStructure.0.steps.0.description": "8min de bajada controlada por sendero corrible, vuelta arriba al trote",
+    "mainSetTemplate.0.description": "5×8min de bajada controlada por sendero corrible, vuelta arriba al trote",
+    "mainSetTemplate.0.recovery": "12 min de trote relajado de vuelta arriba",
+    "name": "Repeticiones de bajada controlada",
+    "warmupStructure.0.description": "Trote suave hasta arriba",
+    "warmupTemplate.0.description": "Trote suave hasta arriba"
+  },
+  "TRL-006": {
+    "$src": "d710d46a",
+    "coachingTips": [
+      "VAM (velocidad de ascenso) objetivo: 600-900 m/h según el nivel (conversar es posible pero cuesta)",
+      "Alterna trote y caminata potente cuando la pendiente supere el 10%",
+      "Hidrátate cada 20 min y toma carbohidratos a partir de los 60 min",
+      "Sesión ideal para afinar la técnica de bastones (si tu carrera los permite)"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y reventar en el último tercio",
+      "Prescindir de los carbohidratos en esfuerzos de más de 60 min"
+    ],
+    "cooldownStructure.0.description": "Bajada al trote suave",
+    "cooldownTemplate.0.description": "Bajada al trote suave",
+    "description": "70 minutos de subida continua en Z2-Z3 con pendiente del 4-8%. Desarrolla la velocidad de ascenso aeróbica y la economía en subidas largas.",
+    "mainSetStructure.0.description": "70 min de subida continua a ritmo de conversación sostenido (Z2 alta → Z3)",
+    "mainSetTemplate.0.description": "70 min de subida continua a ritmo de conversación sostenido (Z2 alta → Z3)",
+    "name": "Resistencia en subida sostenida",
+    "warmupStructure.0.description": "Trote de aproximación en llano",
+    "warmupTemplate.0.description": "Trote de aproximación en llano"
+  },
+  "TRL-007": {
+    "$src": "5534d54e",
+    "coachingTips": [
+      "Quédate en Z2 también en las subidas: baja el ritmo, no dispares la FC",
+      "Practica transiciones fluidas: correr → caminata potente → correr",
+      "Densidad vertical objetivo: 15-25 m/km. Acorta la sesión si el recorrido es más empinado",
+      "Practica el avituallamiento de carrera (un gel o una barrita cada 30 min)"
+    ],
+    "commonMistakes": [
+      "Negarte a caminar en las subidas empinadas y reventar a mitad",
+      "Elegir un recorrido demasiado técnico para una sesión de resistencia"
+    ],
+    "cooldownStructure.0.description": "Caminata + estiramientos",
+    "cooldownTemplate.0.description": "Caminata + estiramientos",
+    "description": "100 minutos de resistencia en terreno rompepiernas con densidad vertical de 15-25 m/km. Construye la base aeróbica de trail corto y practica relanzar tras las subidas.",
+    "mainSetStructure.0.description": "80 min en terreno rompepiernas, a ritmo de resistencia, caminata potente en tramos de más del 12%",
+    "mainSetTemplate.0.description": "80 min en terreno rompepiernas, a ritmo de resistencia, caminata potente en tramos de más del 12%",
+    "name": "Resistencia en terreno rompepiernas",
+    "warmupStructure.0.description": "Trote de aproximación",
+    "warmupTemplate.0.description": "Trote de aproximación"
+  },
+  "TRL-008": {
+    "$src": "4189aa56",
+    "coachingTips": [
+      "Avituallamiento completo: 60-80 g de carbohidratos/h, 500 ml de líquido/h y sodio a partir de los 90 min",
+      "Prueba tu equipo, mochila y zapatillas de carrera: esta es la sesión de ensayo",
+      "En las bajadas del último tercio, céntrate en la técnica, no en la velocidad",
+      "Unas agujetas fuertes a las 48h son señal de sobrecarga: suaviza la siguiente tirada larga"
+    ],
+    "commonMistakes": [
+      "Quedarte corto de carbohidratos y sufrir una pájara en los últimos 30 minutos",
+      "Elegir un recorrido más duro que la carrera objetivo"
+    ],
+    "cooldownStructure.0.description": "Caminata + estiramientos de todo el cuerpo",
+    "cooldownTemplate.0.description": "Caminata + estiramientos de todo el cuerpo",
+    "description": "Tirada larga de 150 minutos en terreno rompepiernas denso (25-35 m/km). Específica de trail largo (50K). Entrena la resistencia, la gestión de la energía y las bajadas con las piernas cansadas.",
+    "mainSetStructure.0.description": "130 min en terreno rompepiernas denso, a ritmo de resistencia baja, caminata potente por encima del 15%",
+    "mainSetTemplate.0.description": "130 min en terreno rompepiernas denso, a ritmo de resistencia baja, caminata potente por encima del 15%",
+    "name": "Tirada larga específica",
+    "warmupStructure.0.description": "Salida suave en terreno llano",
+    "warmupTemplate.0.description": "Salida suave en terreno llano"
+  },
+  "TRL-009": {
+    "$src": "9c22c600",
+    "coachingTips": [
+      "Termina pudiendo mantener el mismo ritmo otros 20 min",
+      "Carbohidratos + proteína en los 30 min posteriores a la sesión",
+      "Bebe de sobra por la tarde: orina clara antes de TRL-010",
+      "Duerme 8h como mínimo, el factor clave de la recuperación"
+    ],
+    "commonMistakes": [
+      "Vaciar las piernas al 100% y arruinar TRL-010",
+      "Saltarte la comida o el tentempié posterior a la sesión"
+    ],
+    "cooldownStructure.0.description": "Caminata + estiramientos + recuperación nutricional en los 30 min",
+    "cooldownTemplate.0.description": "Caminata + estiramientos + recuperación nutricional en los 30 min",
+    "description": "Día 1 de un bloque en días consecutivos: 120 min sostenidos en terreno rompepiernas, seguidos de TRL-010 al día siguiente. Entrena el cuerpo para correr con las piernas cansadas.",
+    "mainSetStructure.0.description": "100 min sostenidos en terreno rompepiernas, densidad de ~30 m/km",
+    "mainSetTemplate.0.description": "100 min sostenidos en terreno rompepiernas, densidad de ~30 m/km",
+    "name": "Días consecutivos, día 1",
+    "warmupStructure.0.description": "Rodaje suave",
+    "warmupTemplate.0.description": "Rodaje suave"
+  },
+  "TRL-010": {
+    "$src": "37949a28",
+    "coachingTips": [
+      "Ritmo muy suave: si la FC pasa de Z2, baja el ritmo, incluso camina",
+      "El objetivo NO es el rendimiento, sino la adaptación neuromuscular",
+      "Camina en todo lo que supere el 8%",
+      "El dolor articular (no muscular) significa parar y recuperar 48h"
+    ],
+    "commonMistakes": [
+      "Intentar mantener el ritmo habitual a pesar de la fatiga",
+      "Elegir un recorrido técnico que agrave la fatiga excéntrica"
+    ],
+    "cooldownStructure.0.description": "Caminata + estiramientos suaves",
+    "cooldownTemplate.0.description": "Caminata + estiramientos suaves",
+    "description": "Día 2 del bloque en días consecutivos, después de TRL-009. 75 min de resistencia baja en terreno ligeramente ondulado. Desarrolla la adaptación a correr con las piernas cansadas.",
+    "mainSetStructure.0.description": "60 min de rodaje suave en terreno ligeramente ondulado (~10 m/km)",
+    "mainSetTemplate.0.description": "60 min de rodaje suave en terreno ligeramente ondulado (~10 m/km)",
+    "name": "Días consecutivos, día 2",
+    "warmupStructure.0.description": "5 min caminando y después trote muy lento",
+    "warmupTemplate.0.description": "5 min caminando y después trote muy lento"
+  },
+  "TRL-011": {
+    "$src": "46c26d39",
+    "coachingTips": [
+      "Caminar en las subidas no es un fracaso en trail: es la técnica de referencia por encima del 15% de pendiente",
+      "La frecuencia cardiaca sube más rápido que en asfalto a un ritmo mucho más lento, y es normal",
+      "Para tus primeras salidas, elige un sendero señalizado y conocido",
+      "Unas zapatillas con tacos lo cambian todo en cuanto el suelo se moja"
+    ],
+    "commonMistakes": [
+      "Intentar mantener el ritmo de asfalto y reventar en la primera subida",
+      "Mirarte los pies en vez del sendero tres metros por delante",
+      "Salir solo y sin teléfono por un recorrido desconocido"
+    ],
+    "cooldownStructure.0.description": "8min por terreno fácil para soltar los tobillos",
+    "cooldownTemplate.0.description": "8min por terreno fácil para soltar los tobillos",
+    "description": "Salida de 45 a 60 minutos por senderos fáciles sin objetivo de rendimiento. La meta: aprender a levantar los pies, mirar tres metros por delante y aceptar que el ritmo deja de significar algo en cuanto dejas el asfalto.",
+    "mainSetStructure.0.description": "30-40min por sendero, caminando las subidas empinadas sin culpa. Mirada 3 o 4 metros por delante, zancada corta, brazos para equilibrar",
+    "mainSetTemplate.0.description": "30-40min por sendero, caminando las subidas empinadas sin culpa. Mirada 3 o 4 metros por delante, zancada corta, brazos para equilibrar",
+    "name": "Primeros pasos en el sendero",
+    "warmupStructure.0.description": "10min por un camino ancho y ondulado con zancada corta",
+    "warmupTemplate.0.description": "10min por un camino ancho y ondulado con zancada corta"
+  },
+  "TRL-012": {
+    "$src": "17c0000d",
+    "coachingTips": [
+      "Caminar fuerte en las subidas exige al sistema aeróbico tanto como trotar: no es descanso",
+      "Lleva agua y algo de comer a partir de 75 minutos, incluso en una salida suave",
+      "Esta sesión sustituye a la tirada larga en asfalto durante la preparación de trail",
+      "Anota el desnivel más que la distancia: el desnivel es lo que mide la carga en trail"
+    ],
+    "commonMistakes": [
+      "Correr todas las subidas a cualquier precio y acabar la salida vacío",
+      "Descuidar las bajadas, la principal fuente de agujetas en trail",
+      "Elegir un recorrido con demasiado desnivel para una primera salida larga"
+    ],
+    "cooldownStructure.0.description": "10min por terreno fácil con zancada relajada",
+    "cooldownTemplate.0.description": "10min por terreno fácil con zancada relajada",
+    "description": "Salida de 75 a 95 minutos alternando carrera en tramos ondulados y caminata potente en las subidas. Es el formato que construye la resistencia del corredor de trail principiante: cuenta más el tiempo de pie que la distancia.",
+    "mainSetStructure.0.description": "50-65min alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
+    "mainSetTemplate.0.description": "50-65min alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
+    "name": "Caminar y correr en la naturaleza",
+    "warmupStructure.0.description": "15min por un camino ondulado, inicio progresivo",
+    "warmupTemplate.0.description": "15min por un camino ondulado, inicio progresivo"
+  },
+  "TRL-015": {
+    "$src": "3b4a9f1f",
+    "coachingTips": [
+      "Manos en los muslos, tronco hacia delante y pasos cortos y rápidos: caminar en ultra es empujar, no pasear",
+      "Busca cadencia, no longitud de zancada: de 50 a 60 pasos por minuto y pierna en pendiente fuerte",
+      "Con bastones, clávalos por delante del pie y empuja hasta el final del recorrido: asumen del 10 al 15% del esfuerzo",
+      "Cronometra el mismo tramo caminando y corriendo: por encima del 15% de pendiente, caminar casi siempre gana"
+    ],
+    "commonMistakes": [
+      "Caminar con los brazos colgando, dejando todo el trabajo a las piernas",
+      "Correr la subida por principio y coronar diez pulsaciones por encima de lo que conviene para lo que viene",
+      "Estrenar los bastones el día de la carrera, donde estorban más que ayudan"
+    ],
+    "cooldownStructure.0.description": "10min de trote en llano con zancada corta",
+    "cooldownTemplate.0.description": "10min de trote en llano con zancada corta",
+    "description": "Tres subidas largas a caminata rápida, con las manos en los muslos o con bastones, y bajada al trote. En un ultra de montaña, caminar suele ser la mitad del tiempo de carrera: es una técnica, se entrena y casi siempre se descuida.",
+    "mainSetStructure.0.between.0.description": "10min de bajada al trote, relajado",
+    "mainSetStructure.0.steps.0.description": "20min de caminata rápida en una subida empinada (12-20%), manos en los muslos o bastones, y bajada al trote",
+    "mainSetTemplate.0.description": "3×20min de caminata rápida en una subida empinada (12-20%), manos en los muslos o bastones, y bajada al trote",
+    "mainSetTemplate.0.recovery": "10min de bajada al trote, relajado",
+    "name": "Caminata potente en subidas largas",
+    "warmupStructure.0.description": "15min de trote hasta el pie de la subida",
+    "warmupTemplate.0.description": "15min de trote hasta el pie de la subida"
+  },
+  "TRL-017": {
+    "$src": "1c630f8e",
+    "coachingTips": [
+      "Dos fuentes de luz, siempre: un frontal y uno de repuesto, con pilas nuevas comprobadas antes de salir",
+      "Un frontal en posición baja aplana el terreno; añadir una luz de cintura hace resaltar las piedras por sus sombras",
+      "Avisa a alguien de adónde vas y cuándo volverás. Es la única regla innegociable de esta sesión",
+      "Lleva una capa más que de día: tu ritmo baja y tu temperatura con él"
+    ],
+    "commonMistakes": [
+      "Estrenar el frontal la noche de la carrera y descubrir que alumbra mal las bajadas",
+      "Usar tu ritmo de día para calcular los parciales nocturnos y montar un plan de carrera imposible",
+      "Salir solo por un sendero técnico que nunca has visto de día"
+    ],
+    "cooldownStructure.0.description": "15min por terreno fácil con el frontal en baja potencia",
+    "cooldownTemplate.0.description": "15min por terreno fácil con el frontal en baja potencia",
+    "description": "Noventa minutos de trail con frontal a ritmo de resistencia. Todo ultra largo se corre en parte de noche, y la noche lo cambia todo: el ritmo baja, la dificultad técnica se duplica y llega el sueño. Eso se ensaya entrenando, nunca el día de la carrera.",
+    "mainSetStructure.0.description": "60min de trail con frontal en resistencia: un ritmo de 30 a 60s/km más lento que de día, lo cual es normal",
+    "mainSetTemplate.0.description": "60min de trail con frontal en resistencia: un ritmo de 30 a 60s/km más lento que de día, lo cual es normal",
+    "name": "Salida nocturna",
+    "warmupStructure.0.description": "15min por un camino ancho mientras la vista se adapta al haz de luz",
+    "warmupTemplate.0.description": "15min por un camino ancho mientras la vista se adapta al haz de luz"
+  },
+  "TRL-018": {
+    "$src": "cea9dcfe",
+    "coachingTips": [
+      "Apúntalo todo: qué tomaste, a qué hora y qué te sentó mal. Es la única forma de tener un plan de avituallamiento y no una intención",
+      "Sube poco a poco: primero 60g de carbohidratos por hora, y 90g solo cuando los 60 entren sin molestias",
+      "Bebe lo que habrá en la carrera: la bebida desconocida de un organizador en el kilómetro 40 es una apuesta",
+      "Alterna sólido y líquido: tres horas solo de geles rara vez acaban bien"
+    ],
+    "commonMistakes": [
+      "No comer nada entrenando y comerlo todo en carrera, esperando que aguante",
+      "Probar las cantidades máximas en la primera salida y pasar la tarde doblado",
+      "Contar solo los carbohidratos y olvidar el sodio, que decide lo que de verdad se absorbe"
+    ],
+    "cooldownStructure.0.description": "15min suaves, última toma caminando",
+    "cooldownTemplate.0.description": "15min suaves, última toma caminando",
+    "description": "Dos horas y media en resistencia donde el objetivo no es el ritmo sino el estómago: comida de carrera, en cantidades de carrera y a intervalos de carrera. La principal causa de abandono en un ultra no son las piernas, es el estómago, y el estómago se entrena.",
+    "mainSetStructure.0.description": "2h en resistencia con una toma cada 30 minutos: de 60 a 90g de carbohidratos por hora y 500ml de líquido, exactamente lo que tomarás en carrera",
+    "mainSetTemplate.0.description": "2h en resistencia con una toma cada 30 minutos: de 60 a 90g de carbohidratos por hora y 500ml de líquido, exactamente lo que tomarás en carrera",
+    "name": "Ensayo de avituallamiento",
+    "warmupStructure.0.description": "20min suaves, primera toma en el minuto 20",
+    "warmupTemplate.0.description": "20min suaves, primera toma en el minuto 20"
+  },
+  "TRL-019": {
+    "$src": "c6bfe9e2",
+    "coachingTips": [
+      "La referencia no es el reloj sino tu respiración: deberías poder decir una frase corta, no mantener una conversación",
+      "La misma pendiente en las cuatro repeticiones: otra pendiente la convierte en otra sesión y la comparación no vale nada",
+      "La bajada es recuperación, no trabajo técnico: bájala al trote y no entrenes aquí la carga excéntrica",
+      "Como máximo dos veces por semana en un bloque de carga, y nunca el día antes de una tirada larga"
+    ],
+    "commonMistakes": [
+      "Ir demasiado fuerte en la primera subida y terminar la cuarta en Z5",
+      "Elegir una pendiente demasiado empinada, que convierte la sesión en caminata potente encubierta",
+      "Acortar las bajadas y acumular fatiga en vez de repetir calidad"
+    ],
+    "cooldownStructure.0.description": "12min de trote en llano",
+    "cooldownTemplate.0.description": "12min de trote en llano",
+    "description": "Cuatro subidas de diez minutos corridas a tempo en una pendiente constante y corrible. Esta es la intensidad del ultra: ni trabajo de VAM ni trote, sino el esfuerzo en subida que puedes mantener durante horas sin pasarte nunca.",
+    "mainSetStructure.0.between.0.description": "6min de trote relajado de vuelta abajo",
+    "mainSetStructure.0.steps.0.description": "10min en una subida constante (6-10%) a tempo, bajada al trote",
+    "mainSetTemplate.0.description": "4×10min en una subida constante (6-10%) a tempo, bajada al trote",
+    "mainSetTemplate.0.recovery": "6min de trote relajado de vuelta abajo",
+    "name": "Subidas de diez minutos",
+    "warmupStructure.0.description": "20min de trote con tres aceleraciones progresivas de 30s en subida",
+    "warmupTemplate.0.description": "20min de trote con tres aceleraciones progresivas de 30s en subida"
+  },
+  "TRL-020": {
+    "$src": "1083bddf",
+    "coachingTips": [
+      "Come entre las dos, y bien: la segunda salida se decide en la mesa, no en las piernas",
+      "La segunda es más lenta que la primera, siempre. Si es más rápida, la primera fue demasiado suave",
+      "Seis horas de separación como mínimo: dos carreras con tres horas entre medias son una tirada larga partida en dos",
+      "Es la forma más segura de subir el volumen semanal cuando una salida de 3h no cabe en el día"
+    ],
+    "commonMistakes": [
+      "Correr la segunda salida más rápido porque te sientes bien, perdiendo el sentido de la acumulación",
+      "No comer nada entre medias y convertir la segunda carrera en una sesión en ayunas sin querer",
+      "Doblar todos los días de la semana: es una herramienta puntual, no un régimen"
+    ],
+    "cooldownStructure.0.description": "10min caminando después de la segunda salida y luego una comida en condiciones",
+    "cooldownTemplate.0.description": "10min caminando después de la segunda salida y luego una comida en condiciones",
+    "description": "Dos salidas el mismo día, una por la mañana y otra a última hora de la tarde, con seis a ocho horas de separación. El volumen sube sin que ninguna carrera resulte aplastante, y la segunda se corre con piernas que ya han trabajado: un bloque de días consecutivos en miniatura, asimilado en dos días en vez de diez.",
+    "mainSetStructure.0.description": "Mañana: 60min en resistencia por sendero corrible con desnivel moderado",
+    "mainSetStructure.1.description": "Última hora de la tarde, 6 a 8h después: 60min en resistencia baja, más lento que por la mañana",
+    "mainSetTemplate.0.description": "Mañana: 60min en resistencia por sendero corrible con desnivel moderado",
+    "mainSetTemplate.1.description": "Última hora de la tarde, 6 a 8h después: 60min en resistencia baja, más lento que por la mañana",
+    "name": "Doble sesión",
+    "warmupStructure.0.description": "10min de inicio progresivo, repetidos antes de cada una de las dos salidas",
+    "warmupTemplate.0.description": "10min de inicio progresivo, repetidos antes de cada una de las dos salidas"
+  }
+}

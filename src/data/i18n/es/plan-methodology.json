@@ -1,0 +1,79 @@
+{
+ "phases": {
+  "$src": "5c0a78c4",
+  "rules.0.text": "5K: Base 35 % | Construcción 35 % | Pico 30 % | Afinamiento 1 semana",
+  "rules.1.text": "10K / Medio: Base 40 % | Construcción 35 % | Pico 25 % | Afinamiento 2 semanas",
+  "rules.2.text": "Maratón: Base 45 % | Construcción 33 % | Pico 22 % | Afinamiento 3 semanas",
+  "rules.3.text": "Pico mínimo: 2 semanas (5K a medio), 3 semanas (maratón); base limitada a 12 semanas",
+  "summary": "Primero construyes tu resistencia, luego añades intensidad, después entrenas como en carrera y al final descansas.",
+  "title": "Cuatro periodos"
+ },
+ "polarized": {
+  "$src": "d2f8aab4",
+  "rules.0.text": "Base: 1 día duro por semana (2 a partir de 6 días); Construcción y Pico: 2 días duros",
+  "rules.1.text": "Una tirada larga a ritmo cuenta como día duro: ocupa el lugar de una sesión clave, como máximo una semana de cada dos",
+  "rules.2.text": "3 días por semana: 1 clave + 1 tirada larga suave + 1 suave",
+  "rules.3.text": "5 días por semana: 1 y luego 2 claves + 1 tirada larga + 2 o 3 suaves",
+  "rules.4.text": "Objetivo terminar: 1 sola sesión clave por semana durante todo el plan",
+  "rules.5.text": "3 días duros solo para corredores avanzados o de élite que buscan rendimiento con 5 días o más",
+  "summary": "Un día duro por semana al principio y dos después. El resto es suave.",
+  "title": "Sobre todo sesiones suaves"
+ },
+ "recovery-weeks": {
+  "$src": "6c03bc14",
+  "rules.0.text": "Descarga tras 3 semanas de carga consecutivas y antes de la fase de pico",
+  "rules.1.text": "Volumen al 82 % de la semana de carga anterior (75 % para el objetivo terminar)",
+  "rules.2.text": "Sesiones clave sustituidas por rodaje suave, tirada larga al 75 %",
+  "rules.3.text": "Nunca hay descarga en las 2 semanas previas al afinamiento",
+  "summary": "Tras 3 semanas de trabajo, una semana con un 18 % menos de kilómetros y nada duro.",
+  "title": "Semanas más ligeras"
+ },
+ "volume": {
+  "$src": "ec3c30c6",
+  "rules.0.text": "Inicio: el volumen que declares y, si no, la referencia de tu nivel",
+  "rules.1.text": "Pendiente calculada para alcanzar el pico 2-3 semanas antes del afinamiento; +10 % por semana como máximo",
+  "rules.2.text": "Ondulación en el pico: alternancia 100 % / 93 %",
+  "rules.3.text": "Objetivo terminar: volumen reducido un 10 % | rendir: +12 %",
+  "rules.4.text": "Mínimo de pico por distancia: 15 km (5K), 25 (10K), 35 (medio), 50 (maratón)",
+  "summary": "El plan parte de lo que ya corres y sube como máximo un 10 % por semana.",
+  "title": "Kilómetros que suben poco a poco"
+ },
+ "long-run": {
+  "$src": "cb471995",
+  "rules.0.text": "Ciclo de 3 semanas: subida, subida, descarga al 85 %",
+  "rules.1.text": "Pico = máx.(objetivo por distancia, 27 % del volumen semanal de pico)",
+  "rules.2.text": "Límites: 36 km o 3 h 15 (maratón), 30 km o 150 min (medio), 4 h (trail)",
+  "rules.3.text": "Pico 2 semanas antes de la carrera (5K/10K), 3 (medio), 4 (maratón)",
+  "rules.4.text": "Suave en base y en descarga; después, un bloque a ritmo como máximo una semana de cada dos",
+  "summary": "Crece durante 2 semanas y se acorta en la 3.ª. La más larga cae de 2 a 4 semanas antes de la carrera.",
+  "title": "Una tirada larga que se alarga"
+ },
+ "session-types": {
+  "$src": "c5d6eb33",
+  "rules.0.text": "5K / 10K: base fartlek y cuestas, construcción VO2max y umbral, pico VO2max y ritmo de carrera",
+  "rules.1.text": "Medio / Maratón: base tempo y cuestas, construcción umbral y tempo, pico ritmo específico y luego VO2max",
+  "rules.2.text": "Trail: cuestas en base y construcción, ritmo específico y cuestas en el pico",
+  "rules.3.text": "Cualquier sesión de tu nivel o inferior, nunca superior",
+  "rules.4.text": "Principiante e intermedio: la misma sesión clave dos semanas seguidas y luego la siguiente",
+  "rules.5.text": "Vuelta tras lesión y reinicio: caminar y correr las primeras semanas, ninguna sesión dura antes de la 4.ª o 5.ª",
+  "summary": "Más velocidad para un 5 km, más ritmo de carrera para un maratón. Nunca una sesión por encima de tu nivel.",
+  "title": "Sesiones para tu distancia"
+ },
+ "taper": {
+  "$src": "f1cac47f",
+  "rules.0.text": "Maratón: 78 % → 60 % → 40 % del pico (semana de carrera)",
+  "rules.1.text": "10K / Medio / Trail: 72 % → 45 %; 5K: 55 % en la semana de carrera",
+  "rules.2.text": "La intensidad se mantiene, solo baja el volumen",
+  "rules.3.text": "Víspera de la carrera de descanso, activación suave en D−2",
+  "summary": "Las últimas 1 a 3 semanas corres cada vez menos, pero conservas algo de velocidad.",
+  "title": "Menos kilómetros antes de la carrera"
+ },
+ "paces": {
+  "$src": "9f70f39d",
+  "rules.0.text": "E 65-76 % | T 86-90 % | I 95-100 % | R 104-108 % de la VAM",
+  "rules.1.text": "Ritmo de maratón derivado del tiempo previsto (≈ 80 % para 3 h, ≈ 72 % para 4 h 30)",
+  "rules.2.text": "Predicción: %VAM = 100 − E × ln(t / 7 min), E = 8 (principiante) a 5 (élite)",
+  "summary": "Salen de tu VAM, la velocidad que aguantas unos minutos a tope, y del tiempo que durará tu carrera.",
+  "title": "Ritmos calculados para ti"
+ }
+}

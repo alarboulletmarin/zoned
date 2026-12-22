@@ -1,0 +1,76 @@
+{
+  "STR-005": {
+    "$src": "1cd7d14d",
+    "coachingTips": [
+      "La sentadilla y el peso muerto rumano son los ejercicios clave: aumenta progresivamente la carga en ellos",
+      "El trabajo unilateral, como la sentadilla búlgara y la subida al cajón, corrige asimetrías de fuerza entre las piernas",
+      "Los corredores suelen descuidar las pantorrillas: no te saltes las elevaciones de talones",
+      "Programa esta sesión al principio de la semana, lejos de tus sesiones clave de carrera"
+    ],
+    "commonMistakes": [
+      "Descuidar los ejercicios unilaterales y hacer solo trabajo bilateral",
+      "Bajar demasiado rápido en la sentadilla, sin control excéntrico",
+      "Hacer rebotar la barra abajo en el peso muerto rumano en lugar de controlar el cambio de dirección"
+    ],
+    "cooldownBlocks.0.notes": "Rodillo de espuma sobre los cuádriceps, con movimientos lentos",
+    "cooldownBlocks.1.notes": "Rodillo de espuma sobre los isquiotibiales",
+    "cooldownBlocks.2.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "description": "Sesión dedicada a reforzar las piernas para mejorar la economía de carrera. Trabaja cuádriceps, isquiotibiales y glúteos con cargas moderadas a altas, siguiendo los protocolos de Storen et al. (2008).",
+    "mainBlocks.0.notes": "Ejercicio principal, carga progresiva. Baja al menos hasta que los muslos queden paralelos, con el pecho elevado",
+    "mainBlocks.1.notes": "Bisagra de cadera estricta, barra o mancuernas junto a las piernas, debes sentir el estiramiento de isquiotibiales",
+    "mainBlocks.2.notes": "8 repeticiones por pierna, pie trasero elevado, bajada de 3 segundos",
+    "mainBlocks.3.notes": "8 repeticiones por pierna, empuja con el talón y evita impulsarte con la pierna trasera",
+    "mainBlocks.4.notes": "12 repeticiones por pierna, sube por completo sobre la punta del pie y baja despacio en 3 segundos",
+    "name": "Fuerza de piernas para corredores",
+    "warmupBlocks.0.notes": "Activación de glúteos, recorrido completo sin banda",
+    "warmupBlocks.1.notes": "Movilidad de tobillo frente a la pared, llevando la rodilla más allá de la punta del pie"
+  },
+  "STR-006": {
+    "$src": "d8e439f9",
+    "coachingTips": [
+      "Perfecta como sesión complementaria después de un rodaje suave",
+      "El trabajo unilateral mejora el equilibrio y la estabilidad articular de los corredores",
+      "Aumenta la dificultad ralentizando el movimiento en lugar de añadir carga",
+      "Puedes hacerla descalzo para reforzar la propiocepción del pie"
+    ],
+    "commonMistakes": [
+      "Hacer los movimientos demasiado rápido, descuidando el control excéntrico",
+      "Dejar que la rodilla se hunda hacia dentro en las zancadas y las sentadillas a una pierna",
+      "Olvidar trabajar ambos lados por igual"
+    ],
+    "cooldownBlocks.0.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "cooldownBlocks.1.notes": "Estiramiento del piriforme, 30 segundos por lado",
+    "description": "Sesión de fortalecimiento de piernas sin material. Ideal durante los viajes, como complemento a la carrera o para principiantes. Se centra en movimientos unilaterales para trabajar la propiocepción y el equilibrio.",
+    "mainBlocks.0.notes": "Sin carga, bajada controlada, muslos paralelos al suelo. Tempo 2-0-1-0",
+    "mainBlocks.1.notes": "12 repeticiones por pierna, zancadas caminando o alternas en el sitio",
+    "mainBlocks.2.notes": "12 repeticiones por pierna, contrae los glúteos arriba, con el pie contrario elevado",
+    "mainBlocks.3.notes": "15 repeticiones por pierna, máxima elevación y bajada lenta de 3 segundos",
+    "name": "Piernas sin material",
+    "warmupBlocks.0.notes": "Activación de glúteos tumbado de lado",
+    "warmupBlocks.1.notes": "Zancada hacia delante con rotación del tronco hacia la rodilla delantera para abrir las caderas"
+  },
+  "STR-007": {
+    "$src": "dead9d26",
+    "coachingTips": [
+      "El orden es intencionado: la fuerza máxima antes de la explosividad optimiza la potenciación postactivación (PAP)",
+      "Recupera por completo entre las series de sentadilla pesada: al menos 2 minutos y 30 segundos",
+      "Haz los movimientos pliométricos estando fresco, nunca fatigado",
+      "Sesión reservada a corredores con al menos 6 meses de entrenamiento regular de fuerza"
+    ],
+    "commonMistakes": [
+      "Hacer saltos estando fatigado: riesgo de lesión tendinosa",
+      "Acortar los descansos para terminar antes: la potencia exige una recuperación completa",
+      "Intentar esta sesión sin experiencia previa en entrenamiento de fuerza"
+    ],
+    "cooldownBlocks.0.notes": "Rodillo de espuma sobre los isquiotibiales, insistiendo en los puntos sensibles",
+    "cooldownBlocks.1.notes": "Rodillo de espuma sobre los cuádriceps",
+    "description": "Sesión que combina cargas altas y movimientos explosivos para desarrollar la potencia muscular específica del corredor. Mejora la tasa de desarrollo de la fuerza (RFD) y la reactividad en el apoyo.",
+    "mainBlocks.0.notes": "Carga alta, fase concéntrica explosiva. Sube lo más rápido posible manteniendo el control",
+    "mainBlocks.1.notes": "Sentadilla completa seguida de un salto máximo, aterriza suavemente flexionando las rodillas",
+    "mainBlocks.2.notes": "6 repeticiones por pierna, subida explosiva a un cajón de 40-50 cm",
+    "mainBlocks.3.notes": "8 zancadas con salto en 20-30 metros, buscando amplitud y tiempo de vuelo",
+    "name": "Potencia de piernas",
+    "warmupBlocks.0.notes": "Activación progresiva de glúteos",
+    "warmupBlocks.1.notes": "Sentadillas sin carga como calentamiento articular"
+  }
+}

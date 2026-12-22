@@ -1,0 +1,120 @@
+{
+ "premiers-pas": {
+  "$src": "6658771e",
+  "description": "Tres salidas suaves y cuatro días de descanso: la primera semana de alguien que todavía no corre. Nada intenso, todo está en la regularidad.",
+  "name": "Primeros pasos",
+  "provenance": "Progresión prudente para principiantes, regla del 10 %",
+  "sessions.0.why": "Caminar y correr: se alternan para acostumbrar los tendones sin forzar nunca la respiración.",
+  "sessions.1.why": "Resistencia fundamental a un ritmo en el que puedas hablar: esa es la referencia, no el cronómetro.",
+  "sessions.2.why": "Tirada larga corta: la más larga de la semana sigue siendo modesta, y el fin de semana deja dos días para asimilarla.",
+  "whyItWorks": "En quien empieza a correr, el límite lo ponen los tendones y los huesos, no la respiración: se adaptan más despacio que el sistema cardiovascular. Tres salidas muy suaves separadas por días de descanso dan tiempo a esos tejidos para seguir el ritmo, y la semana está pensada para repetirse tal cual antes de añadir nada. Alternar caminar y correr en la primera sesión no es hacer trampa, es la forma más segura de construir volumen."
+ },
+ "base-aerobie-80-20": {
+  "$src": "2424c382",
+  "description": "Una semana de base: 4 sesiones suaves de 5 y una sola de calidad. El cimiento que desarrolla la resistencia sin acumular fatiga.",
+  "name": "Base aeróbica 80/20",
+  "provenance": "Modelo polarizado 80/20, Stephen Seiler",
+  "sessions.0.why": "Resistencia fundamental en Z2: abre la semana sin fatiga y construye la base aeróbica.",
+  "sessions.1.why": "La única sesión dura: un umbral corto para elevar el umbral de lactato, colocado lejos de la tirada larga.",
+  "sessions.2.why": "Rodaje de recuperación al día siguiente de la calidad: favorece la recuperación y mantiene suave el volumen.",
+  "sessions.3.why": "Tirada larga en Z1-Z2 el sábado: la piedra angular de la resistencia, toda en suave.",
+  "sessions.4.why": "Recuperación en la naturaleza para cerrar la semana: la sangre circula y las piernas se sueltan.",
+  "whyItWorks": "Que la mayoría de los minutos sean en Z1-Z2 estimula las adaptaciones aeróbicas centrales (densidad mitocondrial, capilarización) sin un coste neuromuscular alto. Una sola sesión dura basta para mantener el VO₂max, lo que permite recuperar por completo y hace la carga sostenible semana tras semana."
+ },
+ "bloc-developpement-seuil": {
+  "$src": "04b634ae",
+  "description": "Dos sesiones de umbral espaciadas, rodeadas de suave, con tirada larga. La semana que más eleva el techo aeróbico cuando la base ya está puesta.",
+  "name": "Bloque de desarrollo, umbral",
+  "provenance": "Trabajo de umbral, Jack Daniels (Running Formula)",
+  "sessions.0.why": "Resistencia regenerativa: empieza la semana en suave y prepara las piernas para el primer umbral.",
+  "sessions.1.why": "Primer umbral continuo: mantener el ritmo umbral para retrasar el punto de acumulación de lactato.",
+  "sessions.2.why": "Recuperación activa entre las dos sesiones duras: recarga sin anular el estímulo.",
+  "sessions.3.why": "Segundo umbral en 2×15 min: más volumen a umbral, 48 h después del primero para recuperar.",
+  "sessions.4.why": "Tirada larga de pura resistencia el sábado: volumen aeróbico en suave, lejos de los dos umbrales.",
+  "sessions.5.why": "Rodaje regenerativo en la naturaleza: cierra el bloque y suelta las piernas tras la tirada larga.",
+  "whyItWorks": "Dos sesiones de umbral en la semana, separadas por al menos 48 h de suave, aumentan la velocidad a la que el lactato empieza a acumularse, un factor determinante del rendimiento en resistencia. La alternancia duro / suave respeta la supercompensación: a cada estímulo le sigue una recuperación real antes del siguiente."
+ },
+ "bloc-cotes": {
+  "$src": "b95c938e",
+  "description": "Dos sesiones de cuestas espaciadas y una tirada larga con desnivel: la fuerza específica de quien corre, sin pasar por el gimnasio.",
+  "name": "Bloque de cuestas",
+  "provenance": "Las cuestas como entrenamiento de resistencia específica, Daniels (Running Formula)",
+  "sessions.0.why": "Resistencia fundamental: llano y suave para preparar las piernas para el trabajo en cuesta.",
+  "sessions.1.why": "Cuestas cortas: repeticiones vivas en subida, el estímulo de fuerza más directo de la semana.",
+  "sessions.2.why": "Resistencia regenerativa tras un día de descanso: se reactiva la circulación sin añadir carga.",
+  "sessions.3.why": "Cuestas progresivas, más cortas que las del martes: se repite el estímulo sin duplicarlo.",
+  "sessions.4.why": "Tirada larga con desnivel: desnivel en resistencia, donde la fuerza ganada entre semana resulta útil.",
+  "whyItWorks": "Subir recluta más fibras en cada zancada que el mismo esfuerzo en llano, con menos impacto contra el suelo: se gana potencia y economía de carrera sin el coste articular de la velocidad en llano. Daniels sitúa este trabajo antes de las series en pista, como puente entre el volumen de base y la intensidad. Las bajadas exigen trabajo excéntrico, de ahí los dos días de descanso completo."
+ },
+ "gros-volume-polarise": {
+  "$src": "b91de101",
+  "description": "Seis sesiones, mucho suave y una sola de calidad: la semana de alto volumen de quien ya tiene experiencia, polarizada para que sea sostenible.",
+  "name": "Gran volumen polarizado",
+  "provenance": "Distribución polarizada de atletas de élite, Seiler & Tønnessen",
+  "sessions.0.why": "Resistencia en grupo: un gran bloque aeróbico suave para arrancar el volumen de la semana.",
+  "sessions.1.why": "Resistencia fundamental: más suave, se acumula volumen aeróbico sin intensidad.",
+  "sessions.2.why": "La única sesión dura: VAM específica para mantener la parte alta del espectro pese al gran volumen.",
+  "sessions.3.why": "Rodaje regenerativo largo al día siguiente de la calidad: suave pero considerable, es volumen.",
+  "sessions.4.why": "Tirada larga de durabilidad: el mayor bloque de la semana, todo en suave, lo bastante largo para trabajar la resistencia a la deriva cardíaca.",
+  "sessions.5.why": "Resistencia regenerativa: suelta las piernas al día siguiente de la tirada larga y termina el volumen con suavidad.",
+  "whyItWorks": "Los atletas de resistencia de élite acumulan la mayor parte de su volumen muy por debajo del umbral y concentran la intensidad en pocas sesiones. Este gran volumen suave maximiza las adaptaciones aeróbicas periféricas, mientras una sola sesión dura mantiene la parte alta del espectro: un volumen alto que no desborda la capacidad de recuperación."
+ },
+ "semaine-pic": {
+  "$src": "3cecc17b",
+  "description": "La semana más cargada del ciclo: dos sesiones de calidad y la tirada larga más amplia, justo antes de empezar a reducir.",
+  "name": "Semana pico",
+  "provenance": "Sobrecarga progresiva y después afinamiento, Pfitzinger & Douglas",
+  "sessions.0.why": "Resistencia fundamental: abre la semana en suave para llegar con frescura a la primera calidad.",
+  "sessions.1.why": "Ritmo 10K: la sesión específica del pico, la que graba el ritmo de carrera en las piernas.",
+  "sessions.2.why": "Regeneración activa: día colchón obligatorio entre las dos calidades de la semana.",
+  "sessions.3.why": "Tempo clásico: segunda calidad, esta vez a umbral, para trabajar la otra cara del rendimiento.",
+  "sessions.4.why": "Rodaje de recuperación: se vacían las piernas antes de la tirada larga del día siguiente.",
+  "sessions.5.why": "Tirada larga progresiva: la más amplia del bloque, terminada un poco más rápido de como empezó.",
+  "whyItWorks": "El pico concentra la carga más alta del bloque mientras la frescura aún basta para asimilarla. Dos sesiones de calidad separadas por dos días mantienen el umbral y el ritmo específico, y la tirada larga más amplia asegura la resistencia. Es la última semana en la que se acumula: después el volumen cae y solo queda la intensidad."
+ },
+ "allure-specifique": {
+  "$src": "ba4a7aef",
+  "description": "Dos sesiones al ritmo objetivo y una tirada larga terminada más rápido de como empezó: la semana que enseña al cuerpo el ritmo del día de la carrera.",
+  "name": "Ritmo específico",
+  "provenance": "Especificidad del entrenamiento, Daniels (Running Formula)",
+  "sessions.0.why": "Resistencia fundamental: la única sesión de la semana sin exigencia de ritmo.",
+  "sessions.1.why": "Ritmo de medio maratón: el bloque específico más largo de la semana, el que asienta el ritmo.",
+  "sessions.2.why": "Tempo de maratón: segundo recordatorio de ritmo, más corto, con un día de descanso antes y después.",
+  "sessions.3.why": "Tirada larga progresiva: terminar más rápido de como empezaste, justo lo que se te pedirá el día de la carrera.",
+  "sessions.4.why": "Recuperación en la naturaleza al día siguiente de la tirada larga: piernas ligeras para afrontar la semana siguiente.",
+  "whyItWorks": "Cuanto más se acerca la carrera, más debe parecerse a ella el entrenamiento. Repetir el ritmo objetivo en bloques largos asienta el gesto, la respiración y la gestión del esfuerzo a ese ritmo preciso, y la tirada larga progresiva enseña a terminar rápido con las piernas ya tocadas. Aquí prima la especificidad, no el volumen ni la intensidad máxima."
+ },
+ "affutage-vo2": {
+  "$src": "42847a3d",
+  "description": "Menos volumen, misma intensidad: un toque de VAM corta para conservar la chispa sin acumular fatiga antes de un objetivo.",
+  "name": "Afinamiento VO₂",
+  "provenance": "Principios de afinamiento, Bosquet & Mujika (metaanálisis)",
+  "sessions.0.why": "Rodaje corto de mantenimiento: conserva la capacidad aeróbica, con volumen bajo a propósito durante el afinamiento.",
+  "sessions.1.why": "VAM previa a la carrera: unas repeticiones vivas para mantener la chispa sin cansarte, la sesión característica del afinamiento.",
+  "sessions.2.why": "Regeneración activa corta: se asimila la sesión de la víspera sin añadir volumen en plena reducción.",
+  "sessions.3.why": "Activación previa a la carrera: rodaje corto más 4 aceleraciones de 20 s, el segundo toque de intensidad que evita que el afinamiento se quede en una semana blanda.",
+  "sessions.4.why": "Tirada larga acortada: se conserva el gesto de la tirada larga, pero en dosis reducida para llegar con frescura.",
+  "whyItWorks": "El afinamiento recorta el volumen un 40-60 % y mantiene algo de intensidad: la fatiga baja más rápido que la forma y la frescura sube. Las repeticiones cortas a VAM mantienen la economía de carrera y el sistema neuromuscular sin causar daños duraderos."
+ },
+ "semaine-recuperation": {
+  "$src": "59667ebe",
+  "description": "Tres rodajes cortos y suaves, sin intensidad. La semana de descarga que convierte el entrenamiento acumulado en progreso.",
+  "name": "Semana de recuperación",
+  "provenance": "Periodización, semana de descarga",
+  "sessions.0.why": "Rodaje de recuperación: ritmo conversacional, solo para que circule la sangre.",
+  "sessions.1.why": "Regeneración activa a mitad de semana: mantenimiento sin ninguna carga.",
+  "sessions.2.why": "Recuperación en la naturaleza un poco más larga: el placer de correr con soltura, sin reloj.",
+  "whyItWorks": "El progreso no viene solo del entrenamiento, sino de la recuperación que lo sigue. Al recortar volumen e intensidad durante una semana, se disipa la fatiga acumulada y se deja actuar a la supercompensación: vuelves con más fuerza, no con más cansancio."
+ },
+ "reprise-douce": {
+  "$src": "8d7c88c8",
+  "description": "Cuatro salidas muy suaves, cortas y progresivas, sin ninguna intensidad. La semana de vuelta tras un parón o una lesión.",
+  "name": "Vuelta suave",
+  "provenance": "Vuelta progresiva a la carga, prudencia con los tejidos",
+  "sessions.0.why": "Recuperación caminando y corriendo: alternar ambos cuida los tejidos en la primerísima vuelta.",
+  "sessions.1.why": "Regeneración activa: seguimos en suave y probamos sensaciones sin forzar.",
+  "sessions.2.why": "Salida aeróbica ligera: primera salida continua de verdad, siempre bajo control.",
+  "sessions.3.why": "Tirada larga corta: se alarga un poco el sábado, en suave, para volver a acostumbrarse a la duración.",
+  "whyItWorks": "Al volver, los músculos se recuperan antes que los tendones, los huesos y el cartílago. Mantener todo en suave y aumentar el volumen muy poco a poco da tiempo a los tejidos conectivos para readaptarse, lo que previene la recaída más frecuente: demasiado, demasiado pronto."
+ }
+}

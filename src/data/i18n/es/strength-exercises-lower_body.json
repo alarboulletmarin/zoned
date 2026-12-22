@@ -1,0 +1,182 @@
+{
+  "EX-LB-001": {
+    "$src": "dd26b88a",
+    "description": "Sentadilla con una pesa a la altura del pecho. Excelente para aprender el patrón de sentadilla y reforzar cuádriceps, glúteos y core. La carga frontal favorece un tronco erguido, ideal para corredores que empiezan a entrenar fuerza.",
+    "formCues": [
+      "Separa los pies a la anchura de los hombros, con las puntas ligeramente hacia fuera",
+      "Sujeta la mancuerna contra el pecho, con los codos hacia abajo",
+      "Baja llevando las rodillas hacia fuera",
+      "Mantén el pecho elevado y la espalda recta",
+      "Baja hasta que los codos toquen la cara interna de las rodillas"
+    ],
+    "name": "Sentadilla goblet"
+  },
+  "EX-LB-002": {
+    "$src": "d6a5a100",
+    "description": "Sentadilla básica sin carga adicional. Permite dominar el patrón de movimiento antes de añadir resistencia. Refuerza cuádriceps y glúteos y mejora la movilidad de caderas y tobillos.",
+    "formCues": [
+      "Separa los pies a la anchura de los hombros, con las puntas ligeramente hacia fuera",
+      "Extiende los brazos hacia delante o crúzalos sobre el pecho",
+      "Baja como si fueras a sentarte en una silla",
+      "Mantén las rodillas alineadas con las puntas de los pies durante todo el movimiento",
+      "Mantén los talones apoyados en el suelo en todo momento"
+    ],
+    "name": "Sentadilla sin carga"
+  },
+  "EX-LB-003": {
+    "$src": "1e8605db",
+    "description": "Sentadilla con barra sobre la parte superior de la espalda. Ejercicio de referencia para desarrollar la fuerza del tren inferior. En el estudio de Roennestad (2014), los corredores que añadieron sentadillas pesadas con barra trasera mejoraron su economía de carrera y su rendimiento en 5 km.",
+    "formCues": [
+      "Apoya la barra en la parte superior de los trapecios, no sobre el cuello",
+      "Separa los pies a la anchura de los hombros o un poco más",
+      "Inspira arriba y activa el core antes de bajar",
+      "Baja al menos hasta que los muslos queden paralelos al suelo",
+      "Empuja el suelo con los pies para levantarte"
+    ],
+    "name": "Sentadilla con barra trasera"
+  },
+  "EX-LB-004": {
+    "$src": "503997fd",
+    "description": "Ejercicio unilateral fundamental que reproduce el patrón de la zancada al correr. Refuerza cuádriceps y glúteos y trabaja el equilibrio y la estabilidad pélvica, esenciales para prevenir lesiones en corredores.",
+    "formCues": [
+      "Da un paso amplio hacia delante y baja la rodilla trasera hacia el suelo",
+      "Evita que la rodilla delantera sobrepase en exceso la punta del pie",
+      "Mantén el tronco erguido y la mirada al frente",
+      "Empuja con el talón delantero para volver",
+      "Alterna las piernas en cada repetición"
+    ],
+    "name": "Zancada hacia delante"
+  },
+  "EX-LB-005": {
+    "$src": "9eff8964",
+    "description": "Ejercicio unilateral clave para corredores, con el pie trasero elevado sobre un banco. Trabaja intensamente cuádriceps y glúteos de una pierna, corrige asimetrías de fuerza y mejora la estabilidad pélvica al correr. Recomendado por Beattie (2017) para deportistas de resistencia.",
+    "formCues": [
+      "Apoya el empeine del pie trasero en un banco o cajón",
+      "Deja distancia suficiente para que la rodilla delantera quede sobre el tobillo",
+      "Baja en vertical, llevando la rodilla trasera hacia el suelo",
+      "Inclina ligeramente el tronco hacia delante, con la espalda recta",
+      "Empuja con el talón delantero para levantarte"
+    ],
+    "name": "Sentadilla búlgara"
+  },
+  "EX-LB-006": {
+    "$src": "7c96504a",
+    "description": "Subida unilateral a un cajón, muy específica para la carrera. Reproduce la fase de propulsión de la zancada con un componente vertical. Refuerza cuádriceps y glúteos y mejora la coordinación motora específica de la carrera.",
+    "formCues": [
+      "Ajusta la altura del cajón para que la rodilla forme un ángulo de unos 90 grados",
+      "Sube empujando solo con la pierna apoyada en el cajón",
+      "No te impulses con el pie que está en el suelo",
+      "Mantén el tronco erguido y la mirada al frente",
+      "Controla la bajada, sin dejarte caer"
+    ],
+    "name": "Subida al cajón"
+  },
+  "EX-LB-007": {
+    "$src": "236263a4",
+    "description": "Peso muerto con las piernas casi rectas que trabaja la cadena posterior. Refuerza de forma excéntrica isquiotibiales y glúteos, fundamentales para la fase posterior de la zancada y la prevención de lesiones de isquiotibiales (Lauersen 2014).",
+    "formCues": [
+      "Separa los pies a la anchura de las caderas y flexiona ligeramente las rodillas",
+      "Lleva las caderas hacia atrás, haciendo una bisagra de cadera",
+      "Desliza la barra hacia abajo junto a los muslos, cerca del cuerpo",
+      "Siente el estiramiento en los isquiotibiales",
+      "Vuelve contrayendo los glúteos al final del movimiento"
+    ],
+    "name": "Peso muerto rumano"
+  },
+  "EX-LB-008": {
+    "$src": "f02641fe",
+    "description": "Versión unilateral del peso muerto rumano sobre una pierna. Combina el fortalecimiento de isquiotibiales y glúteos con el trabajo de equilibrio y propiocepción. Tiene gran transferencia a la carrera, ya que cada zancada implica un apoyo sobre una pierna.",
+    "formCues": [
+      "Apóyate en una pierna y flexiona ligeramente la rodilla de apoyo",
+      "Inclínate hacia delante llevando las caderas hacia atrás",
+      "Extiende la pierna libre hacia atrás, alineada con el tronco",
+      "Mantén las caderas al mismo nivel, sin abrir la cadera",
+      "Baja hasta sentir el estiramiento del isquiotibial"
+    ],
+    "name": "Peso muerto rumano a una pierna"
+  },
+  "EX-LB-009": {
+    "$src": "2569f109",
+    "description": "Extensión de cadera con carga y la parte superior de la espalda apoyada en un banco. Ejercicio de referencia para activar y reforzar los glúteos en extensión máxima de cadera. Mejora la potencia de propulsión al correr y la velocidad máxima.",
+    "formCues": [
+      "Apoya la parte superior de la espalda en un banco, con los pies planos en el suelo",
+      "Coloca la barra en el pliegue de la cadera y usa una almohadilla",
+      "Eleva las caderas hacia el techo contrayendo los glúteos",
+      "Arriba, mantén las tibias verticales y el tronco horizontal",
+      "Controla la bajada y evita rebotar abajo"
+    ],
+    "name": "Hip thrust"
+  },
+  "EX-LB-010": {
+    "$src": "dad0573e",
+    "description": "Extensión de cadera en el suelo, un ejercicio básico de activación de glúteos. Ideal como calentamiento antes de correr o como ejercicio de base para principiantes. Corrige la inhibición de los glúteos habitual en personas sedentarias.",
+    "formCues": [
+      "Túmbate boca arriba con las rodillas flexionadas y los pies planos en el suelo",
+      "Separa los pies a la anchura de las caderas y acerca los talones a los glúteos",
+      "Eleva las caderas hacia el techo contrayendo los glúteos",
+      "Mantén 1-2 segundos arriba, con hombros, caderas y rodillas alineados",
+      "Baja despacio sin apoyar por completo los glúteos en el suelo"
+    ],
+    "name": "Puente de glúteos"
+  },
+  "EX-LB-011": {
+    "$src": "0300803a",
+    "description": "Versión unilateral del puente de glúteos con una pierna elevada. Aumenta la carga sobre el glúteo que trabaja y revela asimetrías de fuerza entre ambos lados. Es específico para la carrera porque cada apoyo carga un glúteo a la vez.",
+    "formCues": [
+      "Desde la posición de puente, eleva una pierna recta hacia el techo",
+      "Empuja con el talón de la pierna que trabaja",
+      "Mantén las caderas al mismo nivel, sin inclinarte hacia un lado",
+      "Contrae el glúteo al final del movimiento",
+      "Completa todas las repeticiones de un lado antes de cambiar"
+    ],
+    "name": "Puente de glúteos a una pierna"
+  },
+  "EX-LB-012": {
+    "$src": "851d8dd8",
+    "description": "Ejercicio de aislamiento del glúteo medio con banda elástica. Esencial para estabilizar lateralmente la pelvis al correr. La debilidad del glúteo medio es una causa importante del síndrome de la cintilla iliotibial y del dolor de rodilla en corredores.",
+    "formCues": [
+      "Túmbate de lado con las rodillas flexionadas a 90 grados y la banda por encima de ellas",
+      "Junta los pies y abre la rodilla superior como una concha",
+      "Evita que la pelvis gire hacia atrás durante el movimiento",
+      "Controla la bajada, sin dejar caer la rodilla",
+      "Siente el trabajo en la parte lateral del glúteo"
+    ],
+    "name": "Apertura de cadera con banda"
+  },
+  "EX-LB-013": {
+    "$src": "3dc822b2",
+    "description": "Marcha lateral con banda elástica alrededor de los tobillos o las rodillas. Activa los glúteos medio y menor para estabilizar la pelvis en el plano frontal. Un ejercicio preventivo esencial para evitar lesiones de rodilla y cadera en corredores.",
+    "formCues": [
+      "Coloca la banda alrededor de los tobillos o por encima de las rodillas para facilitarlo",
+      "Adopta un cuarto de sentadilla, con los pies a la anchura de los hombros",
+      "Da pasos laterales manteniendo la tensión de la banda",
+      "Evita que las rodillas se hundan hacia dentro",
+      "Mantén el tronco erguido y las caderas bajas durante todo el ejercicio"
+    ],
+    "name": "Pasos laterales con banda"
+  },
+  "EX-LB-014": {
+    "$src": "600ca1ef",
+    "description": "Elevación de talones de pie con ambas piernas. Refuerza el sóleo y los gastrocnemios, músculos esenciales para la propulsión al correr. El conjunto formado por la pantorrilla y el tendón de Aquiles almacena y libera energía elástica en cada zancada.",
+    "formCues": [
+      "Colócate en el borde de un escalón con los talones fuera",
+      "Elévate sobre las puntas de los pies todo lo que puedas",
+      "Mantén 1-2 segundos en la máxima contracción",
+      "Baja despacio por debajo del nivel del escalón hasta el estiramiento completo",
+      "Mantén las rodillas ligeramente flexionadas para trabajar el sóleo"
+    ],
+    "name": "Elevación de talones de pie"
+  },
+  "EX-LB-015": {
+    "$src": "fd495de5",
+    "description": "Elevación de talón sobre una pierna. Ejercicio preventivo de referencia para el tendón de Aquiles (Lauersen 2014). Refuerza de forma específica el conjunto pantorrilla-tendón de Aquiles para soportar los impactos repetidos de la carrera, de 2 a 3 veces el peso corporal por zancada.",
+    "formCues": [
+      "Apóyate sobre una pierna en el borde de un escalón, con el talón fuera",
+      "Sujétate a una pared o barandilla si necesitas equilibrio",
+      "Elévate despacio sobre la punta del pie, en 3 segundos",
+      "Baja aún más despacio, en 4-5 segundos durante la fase excéntrica",
+      "Usa todo el recorrido: máximo estiramiento abajo y máxima contracción arriba"
+    ],
+    "name": "Elevación de talón a una pierna"
+  }
+}

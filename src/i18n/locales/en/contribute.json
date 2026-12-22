@@ -156,6 +156,9 @@
     "nativeReview": {
       "title": "{{language}}, review to do",
       "hint": "No native speaker has done this review yet.",
+      "es": {
+        "terms": "Check the use of umbral, rodaje, series and VAM (velocidad aeróbica máxima) in running terminology."
+      },
       "de": {
         "terms": "Check the use of Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max and vVO2max in running terminology."
       },

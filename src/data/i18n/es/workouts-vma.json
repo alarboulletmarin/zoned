@@ -1,0 +1,870 @@
+{
+  "VMA-001": {
+    "$src": "1a24fc80",
+    "coachingTips": [
+      "A ritmo VAM o ligeramente por encima",
+      "No camines en la recuperación, sigue trotando",
+      "Mantén una zancada fluida"
+    ],
+    "commonMistakes": [
+      "Esprintar en las primeras repeticiones",
+      "Parar durante la fase de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión de VAM con intervalos cortos: 30 segundos rápidos / 30 segundos lentos. Formato básico para desarrollar la VO2máx.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30s de trote en Z1",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s a ritmo VAM",
+    "mainSetTemplate.0.description": "2x(12x 30s a ritmo VAM / 30s de recuperación)",
+    "mainSetTemplate.0.recovery": "30s de trote en Z1",
+    "mainSetTemplate.0.restBetweenSets": "3min de trote en Z1",
+    "name": "30/30 clásico",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 4x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 4x aceleraciones progresivas"
+  },
+  "VMA-002": {
+    "$src": "e3c6206f",
+    "coachingTips": [
+      "Cronometra cada 400m para ser regular",
+      "El tiempo de recuperación debe ser más o menos igual al del 400m",
+      "Visualiza tu ritmo antes de salir"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros 400m",
+      "Correr demasiado rápido los 200m de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones de 400m a ritmo VAM en pista. Formato ideal para la regularidad del ritmo.",
+    "mainSetStructure.0.between.0.description": "200m al trote",
+    "mainSetStructure.0.steps.0.description": "400m a ritmo VAM",
+    "mainSetTemplate.0.description": "10x400m a ritmo VAM con 200m de recuperación al trote",
+    "mainSetTemplate.0.recovery": "200m al trote",
+    "name": "Series de 400m en pista",
+    "warmupStructure.0.description": "Trote en la pista",
+    "warmupStructure.1.description": "Técnica de carrera y progresivos",
+    "warmupTemplate.0.description": "Trote en la pista",
+    "warmupTemplate.1.description": "Técnica de carrera y progresivos"
+  },
+  "VMA-003": {
+    "$src": "3f5a8a1b",
+    "coachingTips": [
+      "Sesión exigente, llega bien descansado",
+      "Cada 1000m en el mismo tiempo",
+      "La recuperación debe ser lenta de verdad"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "Recuperar de forma demasiado activa"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos largos de 1000m a ritmo VAM. Desarrolla la resistencia a alta intensidad.",
+    "mainSetStructure.0.between.0.description": "400m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1000m a ritmo VAM",
+    "mainSetTemplate.0.description": "5x1000m a ritmo VAM con 400m de recuperación",
+    "mainSetTemplate.0.recovery": "400m de trote en Z1",
+    "name": "Series de 1000m a ritmo VAM",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-004": {
+    "$src": "2cb7c082",
+    "coachingTips": [
+      "Más rápido que el ritmo VAM estándar",
+      "La recuperación completa es importante",
+      "Céntrate en la técnica"
+    ],
+    "commonMistakes": [
+      "Esprintar en vez de correr a VAM+",
+      "No recuperar lo suficiente"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones cortas de 200m al 105% de la VAM. Desarrolla la potencia y la velocidad.",
+    "mainSetStructure.0.between.0.description": "200m caminando / al trote",
+    "mainSetStructure.0.steps.0.description": "200m al 105% de la VAM",
+    "mainSetTemplate.0.description": "12x200m al 105% de la VAM con 200m de recuperación",
+    "mainSetTemplate.0.recovery": "200m caminando / al trote",
+    "name": "Series explosivas de 200m",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera completa y progresivos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera completa y progresivos"
+  },
+  "VMA-005": {
+    "$src": "75b57250",
+    "coachingTips": [
+      "Recuperación muy corta = VO2máx alta mantenida",
+      "Se admite un ritmo ligeramente por debajo de la VAM",
+      "Sesión muy exigente"
+    ],
+    "commonMistakes": [
+      "Salir al ritmo del 30/30",
+      "No mantener la intensidad en las últimas repeticiones"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Formato 45 segundos rápidos / 15 segundos lentos. Más exigente que el 30/30.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "15s de trote muy suave",
+    "mainSetStructure.0.steps.0.steps.0.description": "45s a ritmo VAM",
+    "mainSetTemplate.0.description": "2x(10x 45s a ritmo VAM / 15s de recuperación)",
+    "mainSetTemplate.0.recovery": "15s de trote muy suave",
+    "mainSetTemplate.0.restBetweenSets": "3min de trote en Z1",
+    "name": "Intervalos 45/15",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-006": {
+    "$src": "1e646581",
+    "coachingTips": [
+      "Ritmo VAM mantenido durante un minuto",
+      "Recuperación completa antes de volver a salir",
+      "Más accesible que el 30/30 para principiantes"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "No respetar el minuto completo de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Alterna 1 minuto rápido / 1 minuto lento. Excelente equilibrio entre intensidad y volumen.",
+    "mainSetStructure.0.between.0.description": "1min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1min a ritmo VAM",
+    "mainSetTemplate.0.description": "12x(1min a ritmo VAM / 1min de recuperación)",
+    "mainSetTemplate.0.recovery": "1min de trote en Z1",
+    "name": "Intervalos 1min/1min",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "VMA-007": {
+    "$src": "6835ef10",
+    "coachingTips": [
+      "Primer contacto con la alta intensidad",
+      "No busques rendimiento",
+      "Recuperación larga para asimilar el esfuerzo"
+    ],
+    "commonMistakes": [
+      "Querer ir demasiado rápido desde el principio",
+      "Acortar la recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote muy lento",
+    "cooldownTemplate.0.description": "Trote muy lento",
+    "description": "Iniciación a la VAM con intervalos cortos y mucha recuperación.",
+    "mainSetStructure.0.between.0.description": "1min de trote suave",
+    "mainSetStructure.0.steps.0.description": "30s rápidos",
+    "mainSetTemplate.0.description": "8x(30s rápidos / 1min de recuperación)",
+    "mainSetTemplate.0.recovery": "1min de trote suave",
+    "name": "VAM corta para principiantes",
+    "warmupStructure.0.description": "Trote muy progresivo",
+    "warmupStructure.1.description": "Caminata rápida y aceleraciones suaves",
+    "warmupTemplate.0.description": "Trote muy progresivo",
+    "warmupTemplate.1.description": "Caminata rápida y aceleraciones suaves"
+  },
+  "VMA-008": {
+    "$src": "5ae37be1",
+    "coachingTips": [
+      "El mismo ritmo en todas las distancias",
+      "Los 600m son el momento clave",
+      "Sesión variada y motivadora"
+    ],
+    "commonMistakes": [
+      "Acelerar en las distancias cortas",
+      "Bajar el ritmo en los 600m"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Series en pirámide: 200-400-600-400-200m.",
+    "mainSetStructure.0.description": "200m a ritmo VAM",
+    "mainSetStructure.1.description": "200m de recuperación",
+    "mainSetStructure.2.description": "400m a ritmo VAM",
+    "mainSetStructure.3.description": "200m de recuperación",
+    "mainSetStructure.4.description": "600m a ritmo VAM",
+    "mainSetStructure.5.description": "400m de recuperación",
+    "mainSetStructure.6.description": "400m a ritmo VAM",
+    "mainSetStructure.7.description": "200m de recuperación",
+    "mainSetStructure.8.description": "200m a ritmo VAM",
+    "mainSetTemplate.0.description": "200m a ritmo VAM",
+    "mainSetTemplate.0.recovery": "200m de recuperación",
+    "mainSetTemplate.1.description": "400m a ritmo VAM",
+    "mainSetTemplate.1.recovery": "200m de recuperación",
+    "mainSetTemplate.2.description": "600m a ritmo VAM",
+    "mainSetTemplate.2.recovery": "400m de recuperación",
+    "mainSetTemplate.3.description": "400m a ritmo VAM",
+    "mainSetTemplate.3.recovery": "200m de recuperación",
+    "mainSetTemplate.4.description": "200m a ritmo VAM",
+    "name": "Pirámide de VAM",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y progresivos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y progresivos"
+  },
+  "VMA-009": {
+    "$src": "9ae51f19",
+    "coachingTips": [
+      "15 minutos en total a VAM",
+      "Cada bloque debe ir al mismo ritmo",
+      "Sesión de élite, requiere una forma excelente"
+    ],
+    "commonMistakes": [
+      "Sobrestimar tu forma para esta sesión",
+      "Salir demasiado rápido en el primer bloque"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos largos de 3 minutos a ritmo VAM. Muy exigente.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "3min a ritmo VAM",
+    "mainSetTemplate.0.description": "5x3min a ritmo VAM con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "VAM larga, series de 3min",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-010": {
+    "$src": "5b83fe4c",
+    "coachingTips": [
+      "Buena transición entre los 400m y los 1000m",
+      "Unos 90-100s por 500m según el nivel",
+      "La regularidad es esencial"
+    ],
+    "commonMistakes": [
+      "Tiempos dispares entre repeticiones",
+      "Recuperar de forma demasiado activa"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones de 500m a ritmo VAM. Entre las series de 400m y las de 1000m.",
+    "mainSetStructure.0.between.0.description": "200m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "500m a ritmo VAM",
+    "mainSetTemplate.0.description": "8x500m a ritmo VAM con 200m de recuperación",
+    "mainSetTemplate.0.recovery": "200m de trote en Z1",
+    "name": "Series de 500m",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "VMA-011": {
+    "$src": "724ab07c",
+    "coachingTips": [
+      "Guíate por el esfuerzo, no por el ritmo",
+      "El terreno variado aporta un estímulo extra",
+      "Rompe la monotonía de la pista"
+    ],
+    "commonMistakes": [
+      "Intentar mantener el ritmo de pista",
+      "Elegir un terreno demasiado técnico"
+    ],
+    "cooldownStructure.0.description": "Trote de vuelta",
+    "cooldownTemplate.0.description": "Trote de vuelta",
+    "description": "Series de VAM en camino o sendero. Alternativa a la pista.",
+    "mainSetStructure.0.between.0.description": "1min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1min a ritmo VAM",
+    "mainSetTemplate.0.description": "10x1min a ritmo VAM / 1min de recuperación en camino",
+    "mainSetTemplate.0.recovery": "1min de trote en Z1",
+    "name": "VAM en la naturaleza",
+    "warmupStructure.0.description": "Trote de trail",
+    "warmupStructure.1.description": "Aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote de trail",
+    "warmupTemplate.1.description": "Aceleraciones progresivas"
+  },
+  "VMA-012": {
+    "$src": "239b09f5",
+    "coachingTips": [
+      "Se admite una intensidad ligeramente por encima de la VAM",
+      "Sesión muy dinámica",
+      "Cuenta bien las repeticiones"
+    ],
+    "commonMistakes": [
+      "Confundirlo con un esprint",
+      "Perder el ritmo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Formato ultracorto: 20 segundos rápidos / 20 segundos lentos. Muy dinámico.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "20s de trote muy suave",
+    "mainSetStructure.0.steps.0.steps.0.description": "20s a ritmo VAM",
+    "mainSetTemplate.0.description": "3x(15x 20s a ritmo VAM / 20s de recuperación)",
+    "mainSetTemplate.0.recovery": "20s de trote muy suave",
+    "mainSetTemplate.0.restBetweenSets": "3min de trote en Z1",
+    "name": "Intervalos 20/20",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y esprints cortos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y esprints cortos"
+  },
+  "VMA-013": {
+    "$src": "7ac078b5",
+    "coachingTips": [
+      "12 minutos en total a VAM",
+      "Relación trabajo-descanso 1:1",
+      "Transición de series cortas a largas"
+    ],
+    "commonMistakes": [
+      "Subestimar la dificultad",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos de 2 minutos a VAM. Buen equilibrio entre cortos y largos.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "2min a ritmo VAM",
+    "mainSetTemplate.0.description": "6x2min a ritmo VAM con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "VAM, series de 2min",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "VMA-014": {
+    "$src": "dd2b8386",
+    "coachingTips": [
+      "Dos vueltas a la pista a ritmo VAM",
+      "Cada 800m en el mismo tiempo",
+      "Sesión de calidad para preparar 5K-10K"
+    ],
+    "commonMistakes": [
+      "Salir como si fueran 400m",
+      "Variar los tiempos"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones de 800m a ritmo VAM. Un clásico del entrenamiento de medio fondo.",
+    "mainSetStructure.0.between.0.description": "400m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "800m a ritmo VAM",
+    "mainSetTemplate.0.description": "6x800m a ritmo VAM con 400m de recuperación",
+    "mainSetTemplate.0.recovery": "400m de trote en Z1",
+    "name": "Series de 800m",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y progresivos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y progresivos"
+  },
+  "VMA-015": {
+    "$src": "5413f9de",
+    "coachingTips": [
+      "Usa referencias del terreno",
+      "Recupera en Z2, no en Z1",
+      "Sesión variada y divertida"
+    ],
+    "commonMistakes": [
+      "Convertirla en un fartlek sin estructura",
+      "No alcanzar la intensidad de VAM"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Fartlek estructurado con esfuerzos a intensidad de VAM. Más lúdico que la pista.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z2",
+    "mainSetStructure.0.steps.0.description": "1min a ritmo VAM",
+    "mainSetTemplate.0.description": "Fartlek: 8x(1min a ritmo VAM + 2min en Z2)",
+    "mainSetTemplate.0.recovery": "2min de trote en Z2",
+    "name": "Fartlek de VAM",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "VMA-016": {
+    "$src": "1327f349",
+    "coachingTips": [
+      "Ligera aceleración a lo largo de las repeticiones",
+      "Termina fuerte en los 200m",
+      "Sesión progresiva a nivel mental"
+    ],
+    "commonMistakes": [
+      "Darlo todo en los primeros 1000m",
+      "No acelerar en las distancias cortas"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Series descendentes: 1000-800-600-400-200m.",
+    "mainSetStructure.0.description": "1000m a ritmo VAM",
+    "mainSetStructure.1.description": "400m de recuperación",
+    "mainSetStructure.2.description": "800m a ritmo VAM",
+    "mainSetStructure.3.description": "300m de recuperación",
+    "mainSetStructure.4.description": "600m a ritmo VAM",
+    "mainSetStructure.5.description": "200m de recuperación",
+    "mainSetStructure.6.description": "400m a ritmo VAM",
+    "mainSetStructure.7.description": "200m de recuperación",
+    "mainSetStructure.8.description": "200m a ritmo VAM",
+    "mainSetTemplate.0.description": "1000m a ritmo VAM",
+    "mainSetTemplate.0.recovery": "400m de recuperación",
+    "mainSetTemplate.1.description": "800m a ritmo VAM",
+    "mainSetTemplate.1.recovery": "300m de recuperación",
+    "mainSetTemplate.2.description": "600m a ritmo VAM",
+    "mainSetTemplate.2.recovery": "200m de recuperación",
+    "mainSetTemplate.3.description": "400m a ritmo VAM",
+    "mainSetTemplate.3.recovery": "200m de recuperación",
+    "mainSetTemplate.4.description": "200m a ritmo VAM",
+    "name": "VAM descendente",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-017": {
+    "$src": "75bfbb64",
+    "coachingTips": [
+      "La pausa entre bloques ayuda a asimilar el esfuerzo",
+      "El mismo ritmo en los dos bloques",
+      "Volumen total alto: 4km a VAM"
+    ],
+    "commonMistakes": [
+      "Acelerar en el segundo bloque",
+      "Recuperación entre bloques demasiado corta"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Dos o tres bloques de repeticiones con recuperación larga entre bloques.",
+    "mainSetStructure.0.between.0.description": "Recuperación larga",
+    "mainSetStructure.0.steps.0.between.0.description": "200m al trote",
+    "mainSetStructure.0.steps.0.steps.0.description": "400m a ritmo VAM",
+    "mainSetTemplate.0.description": "2x(5x 400m a ritmo VAM / 200m de trote)",
+    "mainSetTemplate.0.recovery": "200m al trote",
+    "mainSetTemplate.0.restBetweenSets": "5min de recuperación larga",
+    "name": "Bloques de VAM",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "VMA-018": {
+    "$src": "989fa95d",
+    "coachingTips": [
+      "Ritmo de 5K = aprox. 95-100% de la VAM",
+      "Sesión clave para preparar un 5K",
+      "Cada 1000m en el mismo tiempo"
+    ],
+    "commonMistakes": [
+      "Confundir el ritmo de 5K con la VAM pura",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión de VAM orientada a preparar un 5K. Intervalos cercanos al ritmo de carrera.",
+    "mainSetStructure.0.between.0.description": "400m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1000m a ritmo de 5K",
+    "mainSetTemplate.0.description": "5x1000m a ritmo de 5K con 400m de recuperación",
+    "mainSetTemplate.0.recovery": "400m de trote en Z1",
+    "name": "VAM específica de 5K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-019": {
+    "$src": "eb0b62a3",
+    "coachingTips": [
+      "Uno recupera mientras el otro corre",
+      "Motivación mutua",
+      "Busca un compañero de un nivel parecido"
+    ],
+    "commonMistakes": [
+      "Un compañero con una diferencia de nivel demasiado grande",
+      "Competir en vez de colaborar"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación en grupo",
+    "cooldownTemplate.0.description": "Trote de recuperación en grupo",
+    "description": "Sesión de VAM en pareja con relevos.",
+    "mainSetStructure.0.between.0.description": "Turno del compañero",
+    "mainSetStructure.0.steps.0.description": "Relevos de 400m (uno corre, el otro recupera)",
+    "mainSetTemplate.0.description": "10x400m en relevos (uno corre, el otro recupera)",
+    "mainSetTemplate.0.recovery": "Turno del compañero",
+    "name": "VAM en pareja",
+    "warmupStructure.0.description": "Trote juntos",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote juntos",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "VMA-020": {
+    "$src": "2e1f3d9c",
+    "coachingTips": [
+      "Solo una puesta a punto, no una sesión dura",
+      "Ideal 3-4 días antes de la carrera",
+      "Termina sintiéndote fresco y afilado"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado en la semana de carrera",
+      "Correr más rápido de lo necesario"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Recordatorio de VAM en la semana de competición. Corto e intenso.",
+    "mainSetStructure.0.between.0.description": "30s de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "30s a ritmo VAM",
+    "mainSetTemplate.0.description": "5x(30s a ritmo VAM / 30s de recuperación)",
+    "mainSetTemplate.0.recovery": "30s de trote en Z1",
+    "name": "VAM precompetición",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "VMA-021": {
+    "$src": "039c0ddd",
+    "coachingTips": [
+      "La recuperación al 50% de la VAM es esencial en el protocolo",
+      "No camines, trota de verdad al 50% de la VAM",
+      "Referencia científica: Billat et al., 2000",
+      "15 minutos en total a VAM por sesión"
+    ],
+    "commonMistakes": [
+      "Recuperar demasiado lento (caminando)",
+      "Salir demasiado rápido en las primeras repeticiones",
+      "No conocer tu VAM con precisión"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Protocolo Billat original: 30s al 100% de la vVO2máx / 30s al 50% de la vVO2máx. Maximiza el tiempo en VO2máx según los trabajos de Véronique Billat.",
+    "mainSetStructure.0.between.0.description": "5min de trote en Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30s de trote al 50% de la VAM",
+    "mainSetStructure.0.steps.0.steps.0.description": "30s al 100% de la VAM",
+    "mainSetTemplate.0.description": "2x(15x 30s al 100% de la VAM / 30s al 50% de la VAM) con 5min entre bloques",
+    "mainSetTemplate.0.recovery": "30s de trote al 50% de la VAM",
+    "mainSetTemplate.0.restBetweenSets": "5min de trote en Z1",
+    "name": "30/30 Billat",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 4x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 4x aceleraciones progresivas"
+  },
+  "VMA-022": {
+    "$src": "4f3b108b",
+    "coachingTips": [
+      "De 8 a 10 repeticiones según el día, la referencia son 10",
+      "Intensidad supramáxima: por encima de la VAM",
+      "Recuperación completa entre repeticiones",
+      "Calidad antes que cantidad",
+      "Sesión reservada a corredores con experiencia"
+    ],
+    "commonMistakes": [
+      "Recuperación demasiado corta",
+      "Demasiadas repeticiones",
+      "Hacer esta sesión estando fatigado"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos cortos a muy alta intensidad (105-110% de la VAM). Desarrolla la resistencia a la velocidad y la tolerancia láctica. Protocolo inspirado en los trabajos de Bangsbo.",
+    "mainSetStructure.0.between.0.description": "2-3min de caminata / trote suave",
+    "mainSetStructure.0.steps.0.description": "20-40s al 105-110% de la VAM",
+    "mainSetTemplate.0.description": "10 × 20-40s al 105-110% de la VAM con 2-3min de recuperación completa",
+    "mainSetTemplate.0.recovery": "2-3min de caminata / trote suave",
+    "name": "Resistencia a la velocidad 20-40s",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera completa y 5x aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera completa y 5x aceleraciones"
+  },
+  "VMA-023": {
+    "$src": "5a337064",
+    "coachingTips": [
+      "De 10 a 12 repeticiones según el día, la referencia son 12",
+      "No es un esprint máximo: al 95% para conservar la técnica",
+      "Céntrate en la frecuencia y la amplitud de zancada",
+      "Mejora la economía de carrera según Hudson",
+      "Se puede integrar en un rodaje de resistencia"
+    ],
+    "commonMistakes": [
+      "Esprintar al 100% y perder la técnica",
+      "Recuperación demasiado corta",
+      "Descuidar el calentamiento"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "10-12x esprints de 80m con recuperación completa. Desarrolla la potencia neuromuscular y la economía de carrera. Método Hudson/Magness.",
+    "mainSetStructure.0.between.0.description": "Vuelta caminando ~2min",
+    "mainSetStructure.0.steps.0.description": "Esprint de 80m (esfuerzo al 95%)",
+    "mainSetTemplate.0.description": "12 × esprint de 80m (esfuerzo al 95%) con recuperación volviendo caminando",
+    "mainSetTemplate.0.recovery": "Vuelta caminando ~2min",
+    "name": "Repeticiones neuromusculares (NRR)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera dinámica y trabajo técnico de esprint",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera dinámica y trabajo técnico de esprint"
+  },
+  "VMA-024": {
+    "$src": "56d3f32d",
+    "coachingTips": [
+      "Recuperación activa obligatoria al 50-55% de la VAM",
+      "No camines, trota de verdad",
+      "Más exigente que el 30/30, prepárate mentalmente",
+      "15 minutos en total a VAM por sesión"
+    ],
+    "commonMistakes": [
+      "Recuperar demasiado lento (caminando)",
+      "Salir demasiado rápido en las primeras repeticiones",
+      "No mantener la intensidad en el segundo bloque"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Formato 45 segundos a VAM / 45 segundos de recuperación activa. Desarrolla la resistencia a alta intensidad. Más exigente que el 30/30, basado en los principios de Billat.",
+    "mainSetStructure.0.between.0.description": "4min de trote en Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "45s de trote al 50-55% de la VAM",
+    "mainSetStructure.0.steps.0.steps.0.description": "45s a ritmo VAM",
+    "mainSetTemplate.0.description": "2x(10x 45s a ritmo VAM / 45s de recuperación activa) con 4min entre bloques",
+    "mainSetTemplate.0.recovery": "45s de trote al 50-55% de la VAM",
+    "mainSetTemplate.0.restBetweenSets": "4min de trote en Z1",
+    "name": "Intervalos 45/45",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 4x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 4x aceleraciones progresivas"
+  },
+  "VMA-025": {
+    "$src": "413283ea",
+    "coachingTips": [
+      "La recuperación flotante es en Z3, no lenta",
+      "Mantiene un estrés metabólico alto",
+      "Más exigente que las series clásicas",
+      "Excelente para medio fondo y 10K"
+    ],
+    "commonMistakes": [
+      "Recuperar demasiado lento (en Z1)",
+      "Recuperar demasiado rápido (en Z4)",
+      "No ajustar la intensidad de VAM"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Series de VAM con recuperación \"flotante\" en Z3 en lugar de Z1. Mantiene el metabolismo elevado durante toda la sesión. Método de entrenamiento moderno.",
+    "mainSetStructure.0.between.0.description": "2min en Z3 (no en Z1)",
+    "mainSetStructure.0.steps.0.description": "2min a ritmo VAM",
+    "mainSetTemplate.0.description": "6x(2min a ritmo VAM / 2min flotantes en Z3)",
+    "mainSetTemplate.0.recovery": "2min en Z3 (no en Z1)",
+    "name": "Series con recuperación flotante",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-026": {
+    "$src": "a02611ec",
+    "coachingTips": [
+      "De 10 a 12 repeticiones según el día, la referencia son 12",
+      "Esprinta de una esquina a la opuesta",
+      "Recupera trotando por el lado corto",
+      "Trabaja la aceleración y la cadencia",
+      "Ejercicio clásico del atletismo francés"
+    ],
+    "commonMistakes": [
+      "Esprintar al 100% desde el principio",
+      "Recuperación demasiado rápida",
+      "Descuidar el calentamiento"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Esprints en diagonal por un campo de fútbol. Un clásico francés para trabajar la cadencia, los cambios de dirección y la velocidad.",
+    "mainSetStructure.0.between.0.description": "Trote por el lado corto (~30s)",
+    "mainSetStructure.0.steps.0.description": "Esprint en diagonal (de esquina a esquina)",
+    "mainSetTemplate.0.description": "12 × esprint en diagonal (de esquina a esquina) + recuperación al trote por el lado corto",
+    "mainSetTemplate.0.recovery": "Trote por el lado corto (~30s)",
+    "name": "Diagonales",
+    "warmupStructure.0.description": "Trote progresivo alrededor del campo",
+    "warmupStructure.1.description": "Técnica de carrera dinámica",
+    "warmupTemplate.0.description": "Trote progresivo alrededor del campo",
+    "warmupTemplate.1.description": "Técnica de carrera dinámica"
+  },
+  "VMA-027": {
+    "$src": "d15bef0b",
+    "coachingTips": [
+      "De 8 a 10 repeticiones según el día, la referencia son 10",
+      "Esfuerzo al 90%, no un esprint máximo",
+      "Céntrate en la relajación y la fluidez",
+      "Recuperación completa entre cada una",
+      "Se puede hacer al final de un rodaje suave",
+      "Mejora la economía de carrera"
+    ],
+    "commonMistakes": [
+      "Esprintar en vez de correr relajado",
+      "Recuperación demasiado corta",
+      "Descuidar la técnica"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "8-10 rectas de 100m al 90% con recuperación volviendo caminando. Trabaja la técnica, la relajación y la economía de carrera. Sesión básica imprescindible.",
+    "mainSetStructure.0.between.0.description": "Vuelta caminando ~90s",
+    "mainSetStructure.0.steps.0.description": "100m al 90% (relajado)",
+    "mainSetTemplate.0.description": "10 × 100m al 90% (relajado) con recuperación volviendo caminando",
+    "mainSetTemplate.0.recovery": "Vuelta caminando ~90s",
+    "name": "Rectas progresivas",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y movilidad",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y movilidad"
+  },
+  "VMA-028": {
+    "$src": "39c9881a",
+    "coachingTips": [
+      "Recuperación corta = sesión muy exigente",
+      "Popular entre los corredores australianos y neozelandeses",
+      "Excelente para 5K y 10K",
+      "Cada 1km en el mismo tiempo",
+      "Reservada a corredores con experiencia"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros 1km",
+      "Alargar la recuperación cuando se pone duro",
+      "Subestimar la dificultad"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "6x1000m con solo 90s de recuperación. Formato exigente popular en Australia y Nueva Zelanda. Desarrolla la resistencia a alta intensidad.",
+    "mainSetStructure.0.between.0.description": "90s de trote en Z1 (recuperación corta)",
+    "mainSetStructure.0.steps.0.description": "1000m al 95% de la VAM",
+    "mainSetTemplate.0.description": "6x1000m al 95% de la VAM con 90s de recuperación",
+    "mainSetTemplate.0.recovery": "90s de trote en Z1 (recuperación corta)",
+    "name": "6x1km australiano",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-029": {
+    "$src": "66cbb3cf",
+    "coachingTips": [
+      "Simula un final de carrera: ritmo controlado y esprint",
+      "Los últimos 400m tienen que ser RÁPIDOS de verdad",
+      "Trabaja la transición de ritmo a esprint",
+      "Mental: aprende a acelerar cuando estás cansado",
+      "Sesión que usa Jimmy Gressier para preparar 5K/10K"
+    ],
+    "commonMistakes": [
+      "Correr los 1200m demasiado rápido",
+      "No esprintar de verdad los 400m",
+      "Recuperación demasiado corta"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Entrenamiento de final de carrera: capacidad de acelerar en los últimos 400-800m. Sesión clave para 5K y 10K. Inspirada en los métodos de Jimmy Gressier.",
+    "mainSetStructure.0.between.0.description": "4min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1200m a ritmo de 10K",
+    "mainSetStructure.0.steps.1.description": "400m de esprint final",
+    "mainSetTemplate.0.description": "3x(1200m a ritmo de 10K + 400m de esprint final)",
+    "mainSetTemplate.0.recovery": "4min de trote en Z1",
+    "name": "Entrenamiento del sprint final",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "VMA-030": {
+    "$src": "92b7b903",
+    "coachingTips": [
+      "Solo 8 repeticiones en vez de 12: volumen reducido para principiantes",
+      "Ritmo VAM = esfuerzo muy intenso pero sostenible durante 30 segundos",
+      "La recuperación de 30s es corta: no dejes de moverte",
+      "Sesión previa al 30/30 clásico"
+    ],
+    "commonMistakes": [
+      "Esprintar en vez de correr a ritmo VAM",
+      "Salir demasiado rápido y no terminar las 8 repeticiones",
+      "Pararte del todo en la recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Iniciación a la VAM para principiantes. 8 intervalos de 30 segundos a ritmo VAM con 30 segundos de recuperación. Formato accesible para descubrir la intensidad de VO2máx.",
+    "mainSetStructure.0.between.0.description": "30s de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "30s a ritmo VAM",
+    "mainSetTemplate.0.description": "8x 30s a ritmo VAM / 30s de recuperación al trote",
+    "mainSetTemplate.0.recovery": "30s de trote en Z1",
+    "name": "Descubrimiento de la VAM",
+    "warmupStructure.0.description": "Trote lento con ejercicios de técnica",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento con ejercicios de técnica",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "VMA-031": {
+    "$src": "85c4228e",
+    "coachingTips": [
+      "Apunta al 90-95% de la FCmáx a partir del segundo minuto de cada intervalo",
+      "La recuperación activa debe mantenerse al 70% de la FCmáx, no menos",
+      "Usa un pulsómetro para respetar las intensidades",
+      "Sube el ritmo progresivamente a lo largo de las semanas, no dentro de las repeticiones"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y no aguantar los 4 minutos completos",
+      "Recuperar demasiado lento (caminando) en vez de mantener el 70% de la FCmáx",
+      "Programar esta sesión más de una vez por semana"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Protocolo noruego de VO2máx: 4 intervalos de 4 minutos al 90-95% de la frecuencia cardiaca máxima con 3 minutos de recuperación activa al 70% de la FCmáx. Método Helgerud, validado con mejoras significativas de la VO2máx.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z2 baja (70% de la FCmáx)",
+    "mainSetStructure.0.steps.0.description": "4min al 90-95% de la FCmáx (Z5)",
+    "mainSetTemplate.0.description": "4 × 4min al 90-95% de la FCmáx (Z5), recuperación 3min de trote al 70% de la FCmáx",
+    "mainSetTemplate.0.recovery": "3min de trote en Z2 baja (70% de la FCmáx)",
+    "name": "4×4 noruego (protocolo Helgerud)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 4× aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 4× aceleraciones progresivas"
+  },
+  "VMA-032": {
+    "$src": "0a939e2e",
+    "coachingTips": [
+      "El esfuerzo debe ser realmente máximo en cada repetición de 20 segundos",
+      "El descanso de 10 segundos es completo: parada total, sin trotar",
+      "Basta con un solo bloque, calidad antes que volumen",
+      "Un calentamiento a fondo es imprescindible dada la intensidad supramáxima"
+    ],
+    "commonMistakes": [
+      "Dosificar el esfuerzo en vez de esprintar al 100% en cada repetición",
+      "Trotar en los 10 segundos de descanso en lugar de parar",
+      "Hacer varios bloques sin estar preparado para esta intensidad"
+    ],
+    "cooldownStructure.0.description": "5min caminando y después trote muy lento",
+    "cooldownTemplate.0.description": "5min caminando y después trote muy lento",
+    "description": "Protocolo de intervalos supramáximos: 7-8 repeticiones de 20 segundos a esfuerzo máximo (~170% de la vVO2máx) con 10 segundos de descanso completo. Una sesión única que mejora a la vez la VO2máx y la capacidad anaeróbica.",
+    "mainSetStructure.0.between.0.description": "10s de descanso completo (parado)",
+    "mainSetStructure.0.steps.0.description": "20s de esprint máximo",
+    "mainSetTemplate.0.description": "8 × (20s de esprint máximo / 10s de descanso completo)",
+    "mainSetTemplate.0.recovery": "10s de descanso completo (parado)",
+    "name": "Protocolo Tabata",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera, trabajo técnico y 4× aceleraciones cortas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera, trabajo técnico y 4× aceleraciones cortas"
+  },
+  "VMA-033": {
+    "$src": "b533abb8",
+    "coachingTips": [
+      "La recuperación completa es esencial: cada repetición debe ejecutarse con una forma perfecta",
+      "El ritmo R equivale aproximadamente a tu ritmo de carrera de la milla (1609m)",
+      "Céntrate en la fluidez y la relajación, no en la fuerza bruta",
+      "Si tu técnica se deteriora, la recuperación es demasiado corta"
+    ],
+    "commonMistakes": [
+      "Acortar la recuperación para \"ahorrar tiempo\"",
+      "Esprintar en vez de correr al ritmo R controlado",
+      "Descuidar la calidad de la zancada al final de la sesión"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones a ritmo R según Jack Daniels: 200m y 400m a ritmo de milla con recuperación completa. Desarrolla la economía de carrera y la coordinación neuromuscular con esfuerzos rápidos ejecutados sin fatiga.",
+    "mainSetStructure.0.between.0.description": "200m caminando / al trote (recuperación completa)",
+    "mainSetStructure.0.steps.0.description": "200m a ritmo R (ritmo de milla), recuperación 200m caminando o al trote",
+    "mainSetStructure.1.description": "3-4 min de descanso entre las dos series (caminando o trote muy lento)",
+    "mainSetStructure.2.between.0.description": "400m caminando / al trote (recuperación completa)",
+    "mainSetStructure.2.steps.0.description": "400m a ritmo R (ritmo de milla), recuperación 400m caminando o al trote",
+    "mainSetTemplate.0.description": "8 × 200m a ritmo R (ritmo de milla), recuperación 200m caminando o al trote",
+    "mainSetTemplate.0.recovery": "200m caminando / al trote (recuperación completa)",
+    "mainSetTemplate.1.description": "3-4 min de descanso entre las dos series (caminando o trote muy lento)",
+    "mainSetTemplate.2.description": "4 × 400m a ritmo R (ritmo de milla), recuperación 400m caminando o al trote",
+    "mainSetTemplate.2.recovery": "400m caminando / al trote (recuperación completa)",
+    "name": "Repeticiones a ritmo R (Daniels)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 3× progresivos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 3× progresivos"
+  }
+}

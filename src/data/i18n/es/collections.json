@@ -1,0 +1,77 @@
+{
+  "debuter-le-running": {
+    "$src": "65e3a720",
+    "description": "Un recorrido progresivo para empezar desde cero y acostumbrarte a correr con regularidad.",
+    "name": "Empezar a correr"
+  },
+  "anti-stress": {
+    "$src": "d77c1807",
+    "description": "Sesiones suaves y reconfortantes para desconectar y recuperar el equilibrio.",
+    "name": "Running antiestrés"
+  },
+  "retour-de-blessure": {
+    "$src": "2211e256",
+    "description": "Un protocolo prudente y progresivo para volver a correr después de una lesión.",
+    "name": "Vuelta tras una lesión"
+  },
+  "post-course": {
+    "$src": "184e37dd",
+    "description": "El protocolo ideal para recuperarte después de una competición y retomar el entrenamiento.",
+    "name": "Recuperación poscarrera"
+  },
+  "pre-course": {
+    "$src": "2633a26e",
+    "description": "Puesta a punto y activación para llegar en forma a la carrera, desde dos semanas antes hasta la víspera.",
+    "name": "Preparación precarrera"
+  },
+  "séances-mythiques": {
+    "$src": "875bd183",
+    "description": "Las sesiones de referencia que usan los mejores corredores del mundo.",
+    "name": "Sesiones míticas"
+  },
+  "objectif-5k": {
+    "$src": "b34c0eef",
+    "description": "Desarrolla tu VAM y tu velocidad para mejorar tu marca en 5 km.",
+    "name": "Objetivo 5K"
+  },
+  "objectif-10k": {
+    "$src": "feb4bf33",
+    "description": "Trabaja el umbral y el tempo para aguantar el ritmo durante 10 kilómetros.",
+    "name": "Objetivo 10K"
+  },
+  "objectif-semi": {
+    "$src": "9ae5b75b",
+    "description": "Combina resistencia, umbral y ritmo específico para bordar tu media maratón.",
+    "name": "Objetivo media maratón"
+  },
+  "objectif-marathon": {
+    "$src": "53d2efc1",
+    "description": "Prepárate para correr 42 km con tiradas largas, tempo y ritmo específico.",
+    "name": "Objetivo maratón"
+  },
+  "objectif-trail-long": {
+    "$src": "31950dd8",
+    "description": "Construye la resistencia y el aguante necesarios para las largas distancias de trail.",
+    "name": "Objetivo trail largo"
+  },
+  "progresser-vma": {
+    "$src": "d99316ef",
+    "description": "Un programa progresivo para desarrollar tu velocidad aeróbica máxima.",
+    "name": "Mejorar la VAM"
+  },
+  "force-pour-coureurs": {
+    "$src": "8b9dc95d",
+    "description": "Programa progresivo de fuerza específico para la carrera. De la adaptación anatómica a la fuerza máxima, siguiendo protocolos validados por la ciencia (Beattie 2017, Rønnestad 2014).",
+    "name": "Fuerza para corredores"
+  },
+  "core-stability-coureur": {
+    "$src": "5bbd5cc0",
+    "description": "Core y estabilidad del tronco para mejorar la postura al correr. Antiextensión, antirrotación y antiflexión lateral: los tres pilares del core para el corredor.",
+    "name": "Core para corredores"
+  },
+  "prevention-blessures": {
+    "$src": "d62b0c9c",
+    "description": "Fortalecimiento de las zonas sensibles del corredor: rodillas, tobillos y caderas. Basado en el metaanálisis de Lauersen (2014), que muestra una reducción del 50 % del riesgo de lesión gracias al fortalecimiento.",
+    "name": "Prevención de lesiones"
+  }
+}

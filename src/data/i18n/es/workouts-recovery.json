@@ -1,0 +1,373 @@
+{
+  "REC-001": {
+    "$src": "ba106bce",
+    "coachingTips": [
+      "Corre lo bastante despacio para mantener una conversación completa",
+      "Si no puedes respirar por la nariz, baja el ritmo",
+      "Elige un terreno llano y blando"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido: esta es la sesión más suave de la semana",
+      "Saltarte esta sesión cuando es crucial para la recuperación"
+    ],
+    "description": "Trote muy lento en zona 1 para favorecer la recuperación activa. Ritmo de conversación cómodo, deberías poder respirar por la nariz.",
+    "mainSetStructure.0.description": "Trote muy lento en Z1",
+    "mainSetTemplate.0.description": "Trote muy lento en Z1",
+    "name": "Trote de recuperación"
+  },
+  "REC-002": {
+    "$src": "485e317f",
+    "coachingTips": [
+      "No te sientas culpable por caminar, de eso se trata",
+      "Ideal dos días después de una competición",
+      "Escucha a tu cuerpo"
+    ],
+    "commonMistakes": [
+      "Convertir las fases de carrera en un rodaje de verdad",
+      "Ignorar las señales de fatiga"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "Alterna caminata rápida y trote muy ligero. Ideal para principiantes o después de una carrera o competición.",
+    "mainSetStructure.0.description": "Alterna 3min de trote en Z1 / 2min caminando",
+    "mainSetTemplate.0.description": "Alterna 3min de trote en Z1 / 2min caminando",
+    "name": "Recuperación corriendo y caminando",
+    "warmupStructure.0.description": "Caminata rápida",
+    "warmupTemplate.0.description": "Caminata rápida"
+  },
+  "REC-003": {
+    "$src": "77baf8df",
+    "coachingTips": [
+      "Hazlo unos días después de la carrera, más tarde si es de larga distancia, nunca el día de la carrera",
+      "Un ritmo aún más lento de lo habitual",
+      "Hidrátate bien antes y después"
+    ],
+    "commonMistakes": [
+      "Hacer este trote el mismo día de la carrera",
+      "Correr demasiado tiempo pensando que mejorará la recuperación"
+    ],
+    "cooldownStructure.0.description": "Estiramientos suaves",
+    "cooldownTemplate.0.description": "Estiramientos suaves",
+    "description": "Trote muy corto y muy lento para soltar las piernas después de una carrera.",
+    "mainSetStructure.0.description": "Trote ultralento en Z1 baja",
+    "mainSetTemplate.0.description": "Trote ultralento en Z1 baja",
+    "name": "Rodaje de descarga poscarrera"
+  },
+  "REC-004": {
+    "$src": "487c5915",
+    "coachingTips": [
+      "Elige un recorrido agradable antes que uno eficiente",
+      "Disfruta del paisaje y desconecta",
+      "Camina en las subidas si hace falta"
+    ],
+    "commonMistakes": [
+      "Elegir un recorrido demasiado técnico",
+      "Presionarte con el ritmo"
+    ],
+    "description": "Trote de recuperación en plena naturaleza (bosque, parque). El terreno variado y el entorno favorecen la relajación.",
+    "mainSetStructure.0.description": "Trote en la naturaleza en Z1, terreno variado",
+    "mainSetTemplate.0.description": "Trote en la naturaleza en Z1, terreno variado",
+    "name": "Rodaje de recuperación en la naturaleza"
+  },
+  "REC-005": {
+    "$src": "4379ecc5",
+    "coachingTips": [
+      "Aquí los estiramientos después de correr son importantes",
+      "Usa un rodillo de espuma si tienes uno",
+      "Hidrátate en abundancia"
+    ],
+    "commonMistakes": [
+      "Descuidar la parte de movilidad y estiramientos",
+      "Alargar el trote"
+    ],
+    "cooldownStructure.0.description": "Estiramientos y automasaje",
+    "cooldownTemplate.0.description": "Estiramientos y automasaje",
+    "description": "Sesión muy corta que combina trote ligero y trabajo de movilidad. Perfecta al final de una semana de entrenamiento dura.",
+    "mainSetStructure.0.description": "Trote muy lento",
+    "mainSetTemplate.0.description": "Trote muy lento",
+    "name": "Regeneración activa",
+    "warmupStructure.0.description": "Movilidad articular",
+    "warmupTemplate.0.description": "Movilidad articular"
+  },
+  "REC-006": {
+    "$src": "b873fc80",
+    "coachingTips": [
+      "Corre en ayunas o tras un tentempié ligero",
+      "Objetivo: activar, no entrenar",
+      "Deja al menos 6 horas antes de la siguiente sesión"
+    ],
+    "commonMistakes": [
+      "Querer hacer demasiado en este trote",
+      "No comer o no recuperarte lo suficiente antes de la sesión principal"
+    ],
+    "description": "Primer trote de un día de doble sesión. Ultracorto para activarte sin fatigarte.",
+    "mainSetStructure.0.description": "Trote de despertar en Z1",
+    "mainSetTemplate.0.description": "Trote de despertar en Z1",
+    "name": "Recuperación en día de doble sesión (mañana)"
+  },
+  "REC-007": {
+    "$src": "3dbbd972",
+    "coachingTips": [
+      "Los progresivos activan las fibras rápidas sin generar fatiga",
+      "Termina sintiéndote fresco y reactivo",
+      "Ideal 2 o 1 días antes de la carrera, según la distancia"
+    ],
+    "commonMistakes": [
+      "Hacer demasiados progresivos",
+      "Progresivos demasiado largos o intensos"
+    ],
+    "cooldownStructure.0.description": "Trote de vuelta a la calma",
+    "cooldownTemplate.0.description": "Trote de vuelta a la calma",
+    "description": "Trote ligero con algunos progresivos uno o dos días antes de una carrera. Mantiene las piernas reactivas.",
+    "mainSetStructure.0.description": "Trote suave en Z1",
+    "mainSetStructure.1.description": "3-4 progresivos de 20s",
+    "mainSetTemplate.0.description": "Trote suave en Z1",
+    "mainSetTemplate.1.description": "3-4 progresivos de 20s",
+    "name": "Activación precarrera"
+  },
+  "REC-008": {
+    "$src": "6e58267d",
+    "coachingTips": [
+      "Hazlo 3-4 horas antes de la salida",
+      "Solo si tienes costumbre de esta rutina",
+      "Máximo 15 minutos, no más"
+    ],
+    "commonMistakes": [
+      "Hacer este trote de activación sin haberlo probado antes",
+      "Hacerlo demasiado cerca de la salida"
+    ],
+    "description": "Trote muy corto la mañana de la carrera para despertar el cuerpo. Solo para corredores con experiencia.",
+    "mainSetStructure.0.description": "Trote muy ligero",
+    "mainSetStructure.1.description": "2-3 rectas con zancada amplia",
+    "mainSetTemplate.0.description": "Trote muy ligero",
+    "mainSetTemplate.1.description": "2-3 rectas con zancada amplia",
+    "name": "Activación de la mañana de carrera"
+  },
+  "REC-009": {
+    "$src": "847be9cc",
+    "coachingTips": [
+      "Inspirado en el enfoque keniano: mucho volumen, intensidad muy baja",
+      "La FC nunca debe superar el 70% de la FCmáx",
+      "Elige terreno blando (hierba, tierra)",
+      "Favorece las adaptaciones mitocondriales sin fatiga"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido: esto NO es una tirada larga clásica",
+      "Descuidar la hidratación y la nutrición durante la sesión",
+      "Hacer esta sesión estando fatigado"
+    ],
+    "cooldownStructure.0.description": "Caminata y estiramientos suaves",
+    "cooldownTemplate.0.description": "Caminata y estiramientos suaves",
+    "description": "Tirada larga regenerativa de 90-120 min en Z1 estricta (<70% FCmáx). Al estilo keniano, para maximizar la adaptación aeróbica sin estrés.",
+    "mainSetStructure.0.description": "Trote ultralento en Z1 estricta (FC < 70% FCmáx)",
+    "mainSetTemplate.0.description": "Trote ultralento en Z1 estricta (FC < 70% FCmáx)",
+    "name": "Tirada larga regenerativa"
+  },
+  "REC-010": {
+    "$src": "34d2da4f",
+    "coachingTips": [
+      "El yoga después de correr mejora la flexibilidad y la recuperación",
+      "Céntrate en posturas para caderas, isquiotibiales y gemelos",
+      "Respira hondo durante los estiramientos",
+      "Enfoque recomendado por entrenadores como Jay Johnson"
+    ],
+    "commonMistakes": [
+      "Saltarte la parte de yoga cuando tienes prisa",
+      "Hacer estiramientos demasiado intensos después de correr",
+      "No tener un espacio adecuado para el yoga"
+    ],
+    "cooldownStructure.0.description": "Relajación y respiración profunda",
+    "cooldownTemplate.0.description": "Relajación y respiración profunda",
+    "description": "Sesión combinada: 20min de trote en Z1 + 20min de yoga/estiramientos. Enfoque global para recuperar cuerpo y mente.",
+    "mainSetStructure.0.description": "Trote ligero en Z1",
+    "mainSetStructure.1.description": "Secuencia de yoga/estiramientos (saludos al sol, posturas de recuperación)",
+    "mainSetTemplate.0.description": "Trote ligero en Z1",
+    "mainSetTemplate.1.description": "Secuencia de yoga/estiramientos (saludos al sol, posturas de recuperación)",
+    "name": "Sesión de yoga y carrera"
+  },
+  "REC-011": {
+    "$src": "ca461674",
+    "coachingTips": [
+      "Sin esfuerzo, solo mover las piernas",
+      "Ideal el día anterior o dos días antes de una carrera",
+      "Termina sintiéndote fresco y relajado",
+      "Prueba las zapatillas y la ropa de competición"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido por los nervios previos",
+      "Alargar la sesión por ansiedad"
+    ],
+    "cooldownStructure.0.description": "Caminata y estiramientos suaves",
+    "cooldownTemplate.0.description": "Caminata y estiramientos suaves",
+    "description": "Trote muy suave de 20 minutos en Z1 el día antes de una carrera. Rutina previa para mantener las piernas ligeras.",
+    "mainSetStructure.0.description": "Trote muy suave en Z1",
+    "mainSetTemplate.0.description": "Trote muy suave en Z1",
+    "name": "Rodaje de activación",
+    "warmupStructure.0.description": "Caminata rápida 2-3 minutos",
+    "warmupTemplate.0.description": "Caminata rápida 2-3 minutos"
+  },
+  "REC-012": {
+    "$src": "e80b1e19",
+    "coachingTips": [
+      "Los progresivos despiertan las fibras rápidas sin generar fatiga",
+      "Termina sintiéndote reactivo y listo",
+      "Ideal 1 o 2 días antes de la carrera, según la distancia",
+      "No fuerces: son para activar, no esprints"
+    ],
+    "commonMistakes": [
+      "Hacer demasiados progresivos y cansarte",
+      "Correr los progresivos demasiado rápido, al esfuerzo de esprint",
+      "Hacer esta sesión demasiado lejos de la carrera"
+    ],
+    "cooldownStructure.0.description": "Trote de vuelta a la calma y estiramientos suaves",
+    "cooldownTemplate.0.description": "Trote de vuelta a la calma y estiramientos suaves",
+    "description": "Trote ligero seguido de algunos progresivos cortos para activar el sistema neuromuscular antes de una competición.",
+    "mainSetStructure.0.description": "Trote suave en Z1",
+    "mainSetStructure.1.between.0.description": "60s de trote en Z1",
+    "mainSetStructure.1.steps.0.description": "Progresivos de 20s en Z4",
+    "mainSetTemplate.0.description": "Trote suave en Z1",
+    "mainSetTemplate.1.description": "4x progresivos de 20s en Z4 / 60s de trote de recuperación",
+    "mainSetTemplate.1.recovery": "60s de trote en Z1",
+    "name": "Activación precompetición",
+    "warmupStructure.0.description": "Caminata rápida 2 minutos",
+    "warmupTemplate.0.description": "Caminata rápida 2 minutos"
+  },
+  "REC-013": {
+    "$src": "40449ea7",
+    "coachingTips": [
+      "Empieza con 10-15 minutos si nunca has corrido descalzo y aumenta poco a poco",
+      "Elige un césped bien cuidado y comprueba que no haya objetos cortantes",
+      "El contacto directo con el suelo (grounding) favorece la circulación y reduce la inflamación"
+    ],
+    "commonMistakes": [
+      "Correr descalzo demasiado tiempo desde la primera sesión: riesgo de lesión",
+      "Elegir una zona mal cuidada, con piedras o restos",
+      "Correr demasiado rápido: es una sesión de recuperación, no un entrenamiento"
+    ],
+    "cooldownStructure.0.description": "Caminata suave y estiramientos de pies y gemelos",
+    "cooldownTemplate.0.description": "Caminata suave y estiramientos de pies y gemelos",
+    "description": "Sesión de recuperación descalzo (o con zapatillas minimalistas) sobre hierba. Refuerza la propiocepción y estimula el arco y las terminaciones nerviosas del pie. Caminata y trote muy lento sobre una superficie natural blanda.",
+    "mainSetStructure.0.description": "5min caminando descalzo sobre hierba",
+    "mainSetStructure.1.description": "10min de trote muy lento descalzo sobre hierba",
+    "mainSetStructure.2.description": "5min caminando con ejercicios de equilibrio (apoyo a una pierna, marcha talón-punta)",
+    "mainSetTemplate.0.description": "5min caminando descalzo sobre hierba",
+    "mainSetTemplate.1.description": "10min de trote muy lento descalzo sobre hierba",
+    "mainSetTemplate.2.description": "5min caminando con ejercicios de equilibrio (apoyo a una pierna, marcha talón-punta)",
+    "name": "Recuperación descalzo sobre hierba"
+  },
+  "REC-014": {
+    "$src": "e79113da",
+    "coachingTips": [
+      "Usa un cinturón de flotación para mantener una postura vertical correcta",
+      "La cadencia óptima es de unas 70-80 zancadas por minuto, más lenta que corriendo en tierra",
+      "En el agua la FC suele ser 10-15 ppm más baja que corriendo al mismo esfuerzo"
+    ],
+    "commonMistakes": [
+      "Tocar el fondo de la piscina con los pies: el ejercicio debe ser sin impacto",
+      "Inclinar el tronco hacia delante en vez de mantener la postura vertical",
+      "Volver a correr en tierra demasiado pronto tras un periodo exclusivo de aqua jogging"
+    ],
+    "cooldownStructure.0.description": "5min de aqua jogging muy lento y estiramientos en el agua",
+    "cooldownTemplate.0.description": "5min de aqua jogging muy lento y estiramientos en el agua",
+    "description": "Sesión de carrera en agua profunda sin impacto. Simula la carrera eliminando todo el estrés articular. FC objetivo: 65-75% de la FCmáx. Ideal tras una carga de entrenamiento alta o para prevenir lesiones.",
+    "mainSetStructure.0.description": "25-35min de aqua jogging a una FC del 65-75% de la FCmáx. Los pies no tocan el fondo. Cadencia objetivo: 70-80 zancadas/min.",
+    "mainSetTemplate.0.description": "25-35min de aqua jogging a una FC del 65-75% de la FCmáx. Los pies no tocan el fondo. Cadencia objetivo: 70-80 zancadas/min.",
+    "name": "Recuperación con aqua jogging",
+    "warmupStructure.0.description": "5min de aqua jogging muy lento para adaptarte al agua",
+    "warmupTemplate.0.description": "5min de aqua jogging muy lento para adaptarte al agua"
+  },
+  "REC-015": {
+    "$src": "0ee2db46",
+    "coachingTips": [
+      "El trote debe seguir siendo muy lento: el objetivo principal es la movilidad, no el cardio",
+      "Céntrate en las zonas de tensión propias de tu cuerpo",
+      "Sesión ideal el día después de un entrenamiento intenso o una competición"
+    ],
+    "commonMistakes": [
+      "Acelerar el ritmo de carrera entre los bloques de movilidad",
+      "Hacer los ejercicios de movilidad demasiado rápido y sin controlar el movimiento",
+      "Descuidar los ejercicios de movilidad del tren superior (hombros, tórax)"
+    ],
+    "cooldownStructure.0.description": "5min de caminata y estiramientos estáticos",
+    "cooldownTemplate.0.description": "5min de caminata y estiramientos estáticos",
+    "description": "Trote muy ligero intercalado con ejercicios de movilidad articular. Alterna carrera en Z1 y paradas para movilizar caderas, tobillos, hombros y columna. Combina recuperación activa y mantenimiento de la amplitud de movimiento.",
+    "mainSetStructure.0.description": "5min de trote en Z1",
+    "mainSetStructure.1.description": "3min de ejercicios de movilidad: círculos de cadera, flexiones de tobillo, rotaciones de columna",
+    "mainSetStructure.2.description": "5min de trote en Z1",
+    "mainSetStructure.3.description": "3min de movilidad: zancadas dinámicas, balanceos de piernas, apertura torácica",
+    "mainSetStructure.4.description": "5min de trote en Z1",
+    "mainSetStructure.5.description": "3min de movilidad: sentadillas profundas, rotaciones de tobillo, estiramientos de cuádriceps",
+    "mainSetTemplate.0.description": "5min de trote en Z1",
+    "mainSetTemplate.1.description": "3min de ejercicios de movilidad: círculos de cadera, flexiones de tobillo, rotaciones de columna",
+    "mainSetTemplate.2.description": "5min de trote en Z1",
+    "mainSetTemplate.3.description": "3min de movilidad: zancadas dinámicas, balanceos de piernas, apertura torácica",
+    "mainSetTemplate.4.description": "5min de trote en Z1",
+    "mainSetTemplate.5.description": "3min de movilidad: sentadillas profundas, rotaciones de tobillo, estiramientos de cuádriceps",
+    "name": "Rodaje de recuperación con movilidad",
+    "warmupStructure.0.description": "Caminata con rotaciones de brazos y tronco",
+    "warmupTemplate.0.description": "Caminata con rotaciones de brazos y tronco"
+  },
+  "REC-016": {
+    "$src": "31dc5bf3",
+    "coachingTips": [
+      "Deja el reloj en casa u oculta la pantalla: corre sin datos",
+      "Si puedes respirar por la nariz todo el tiempo, vas al ritmo correcto",
+      "Prioriza caminos de tierra, hierba o suelo de bosque para reducir el impacto"
+    ],
+    "commonMistakes": [
+      "Convertir esta salida en un entrenamiento de verdad acelerando poco a poco",
+      "Correr por asfalto y hormigón en vez de por terreno natural blando",
+      "Sentirte culpable por correr tan despacio: la lentitud es el objetivo"
+    ],
+    "cooldownStructure.0.description": "Estiramientos suaves al aire libre",
+    "cooldownTemplate.0.description": "Estiramientos suaves al aire libre",
+    "description": "Rodaje largo y muy lento en entorno natural (bosque, parque, senderos). Mínimo esfuerzo, máximo disfrute. 45-60 minutos en Z1 estricta sobre terreno blando. Favorece tanto la regeneración mental como la física.",
+    "mainSetStructure.0.description": "45-60min de trote muy lento en la naturaleza (bosque, parque, sendero). Z1 estricta. Sin objetivo de ritmo. Camina en las subidas si hace falta.",
+    "mainSetTemplate.0.description": "45-60min de trote muy lento en la naturaleza (bosque, parque, sendero). Z1 estricta. Sin objetivo de ritmo. Camina en las subidas si hace falta.",
+    "name": "Tirada larga regenerativa en la naturaleza"
+  },
+  "REC-017": {
+    "$src": "6182ee0a",
+    "coachingTips": [
+      "Hacer demasiado rápido el rodaje de recuperación es la principal causa de estancamiento en corredores de mucho volumen",
+      "Prioriza el suelo blando: sendero, hierba, ceniza",
+      "Si la fatiga es evidente, caminar a paso ligero es mejor que un trote forzado",
+      "Cuenta para el volumen semanal como cualquier otro rodaje suave"
+    ],
+    "commonMistakes": [
+      "Correrlo a tu ritmo suave habitual, lo que lo convierte en una tercera sesión de carga",
+      "Añadir cambios de ritmo porque las piernas se van soltando",
+      "Cambiarlo por descanso total, renunciando al beneficio circulatorio"
+    ],
+    "cooldownStructure.0.description": "5min de caminata y movilidad de cadera",
+    "cooldownTemplate.0.description": "5min de caminata y movilidad de cadera",
+    "description": "Rodaje de 40 a 50 minutos en zona 1 estricta, colocado el día después de una sesión dura. Lo bastante largo para recuperar la circulación y mantener el volumen, lo bastante lento para no afectar a la siguiente sesión de calidad.",
+    "mainSetStructure.0.description": "35-40min en zona 1 sin mirar nunca el ritmo. La única referencia válida es poder mantener una conversación completa",
+    "mainSetTemplate.0.description": "35-40min en zona 1 sin mirar nunca el ritmo. La única referencia válida es poder mantener una conversación completa",
+    "name": "Rodaje de recuperación entre sesiones de calidad",
+    "warmupStructure.0.description": "5min de caminata rápida y paso progresivo al trote",
+    "warmupTemplate.0.description": "5min de caminata rápida y paso progresivo al trote"
+  },
+  "REC-018": {
+    "$src": "2026a510",
+    "coachingTips": [
+      "La diferencia de ritmo con un rodaje suave normal debe notarse; si no, no es recuperación",
+      "Ideal como sesión matinal en un día doble, antes del trabajo de calidad de la tarde",
+      "El suelo blando importa más que el reloj, aunque el recorrido se alargue",
+      "Un pulsómetro ayuda a no desviarte; el ritmo por sí solo engaña"
+    ],
+    "commonMistakes": [
+      "Seguir el ritmo de un compañero de entrenamiento más fresco",
+      "Hacerlo sobre asfalto para ahorrar tiempo",
+      "Convertirlo en volumen encubierto alargando la duración"
+    ],
+    "cooldownStructure.0.description": "8min de caminata y estiramientos dinámicos suaves",
+    "cooldownTemplate.0.description": "8min de caminata y estiramientos dinámicos suaves",
+    "description": "Rodaje de 55 a 70 minutos en zona 1 sobre suelo blando. En corredores de volumen muy alto, la recuperación no viene de parar, sino de correr muy despacio durante un tiempo que el cuerpo ya no registra como carga.",
+    "mainSetStructure.0.description": "40-50min en zona 1 a ritmo libre. En un corredor entrenado suele ser de 90 a 120s/km más lento que el ritmo de maratón",
+    "mainSetTemplate.0.description": "40-50min en zona 1 a ritmo libre. En un corredor entrenado suele ser de 90 a 120s/km más lento que el ritmo de maratón",
+    "name": "Recuperación larga de élite",
+    "warmupStructure.0.description": "10min de inicio muy lento",
+    "warmupTemplate.0.description": "10min de inicio muy lento"
+  }
+}

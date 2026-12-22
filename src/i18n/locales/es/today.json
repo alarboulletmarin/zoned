@@ -1,0 +1,295 @@
+{
+  "seoTitle": "Hoy",
+  "seoDescription": "Tu sesión del día, lo que exige y dos atajos cuando no sabes qué hacer.",
+  "resume": {
+    "todayLabel": "Hoy",
+    "session": {
+      "line_one": "Te espera una sesión, semana {{week}}.",
+      "line_other": "Te esperan {{count}} sesiones, semana {{week}}."
+    },
+    "rest": {
+      "line": "Descanso. Está previsto y también cuenta."
+    },
+    "upcoming": {
+      "line_one": "Tu plan empieza mañana.",
+      "line_other": "Tu plan empieza dentro de {{count}} días."
+    },
+    "inWeek": "Mi semana",
+    "openPlan": "Abrir mi plan",
+    "openWeek": "Abrir mi semana",
+    "openDetail": "Ver el detalle",
+    "next": "Próxima sesión: {{day}}, {{duration}}",
+    "free": "Sesión libre",
+    "freeFor": "Sesión libre de {{duration}}",
+    "close": "Cerrar",
+    "noContent": "Sin contenido previsto.",
+    "choose": {
+      "running": "Elegir una sesión de carrera",
+      "cycling": "Elegir una sesión de ciclismo",
+      "swimming": "Elegir una sesión de natación",
+      "strength": "Elegir una sesión de fuerza"
+    }
+  },
+  "upcoming": {
+    "plan": {
+      "tomorrow": "Tu plan empieza mañana.",
+      "weekday": "Tu plan empieza el {{day}}.",
+      "date": "Tu plan empieza el {{date}}."
+    },
+    "week": {
+      "tomorrow": "Tu semana empieza mañana.",
+      "weekday": "Tu semana empieza el {{day}}.",
+      "date": "Tu semana empieza el {{date}}."
+    },
+    "first_one": "Primera sesión mañana, {{day}}.",
+    "first_other": "Primera sesión el {{day}}, dentro de {{count}} días.",
+    "position": "Semana {{n}} / {{total}}",
+    "range": "Del {{from}} al {{to}}",
+    "group": "Los días de la primera semana",
+    "rest": "Descanso",
+    "restLine": "Nada previsto ese día.",
+    "weeks_one": "{{count}} semana",
+    "weeks_other": "{{count}} semanas",
+    "race": "Carrera el {{date}}, dentro de {{days}} días",
+    "before": "¿Correr antes?"
+  },
+  "empty": {
+    "title": "¿Por dónde empiezas?",
+    "group": "Por dónde empezar",
+    "preview": "Vista previa, ejemplo",
+    "plan": {
+      "title": "Preparo una carrera",
+      "text": "Un plan con fechas, semana a semana, hasta el día de la carrera.",
+      "cta": "Crear mi plan",
+      "head": "semana 1 / 10",
+      "line": "Cada mañana, tu sesión del día y la cuenta atrás."
+    },
+    "draw": {
+      "title": "Quiero correr hoy",
+      "text": "Una sesión de la biblioteca, sin compromiso.",
+      "cta": "Sacar una sesión",
+      "head": "hoy",
+      "line": "Una sola sesión, el {{day}}. Nada más que prever."
+    },
+    "week": {
+      "title": "Organizo mi semana",
+      "text": "Tus días, tus sesiones, sin fecha de fin.",
+      "cta": "Organizar mi semana",
+      "head": "tu semana",
+      "line": "Tres salidas donde quieras, modificables en cualquier momento."
+    }
+  },
+  "rail": {
+    "label": "Sesiones del día",
+    "words": "una,dos,tres,cuatro,cinco,seis",
+    "count_one": "{{n}} sesión de {{duration}}",
+    "count_other": "{{n}} sesiones, {{duration}} en total",
+    "closed": "Día completado en {{duration}}",
+    "tab": "Sesión {{n}} de {{total}}, {{name}}, {{duration}}",
+    "state": {
+      "completed": "hecha",
+      "modified": "hecha, modificada",
+      "skipped": "omitida"
+    }
+  },
+  "art": {
+    "brief": "Una figura de pie sobre la línea, en reposo antes de salir.",
+    "label": "Dibujo: una corredora de pie, lista para salir"
+  },
+  "week": {
+    "letters": "L,M,X,J,V,S,D",
+    "dayNames": "lunes,martes,miércoles,jueves,viernes,sábado,domingo",
+    "label": "La semana {{week}}",
+    "rest": "descanso",
+    "day_one": "una sesión, {{minutes}}",
+    "day_other": "{{count}} sesiones, {{minutes}}",
+    "today": "hoy",
+    "done": "hecha",
+    "modified": "modificada",
+    "skipped": "omitida",
+    "planned": "prevista",
+    "toClose": "sesión pendiente de cierre"
+  },
+  "facts": {
+    "distance": "~{{km}} {{unit}}",
+    "rpe": "RPE {{n}}"
+  },
+  "view": {
+    "label": "Semana o mes",
+    "week": "Semana",
+    "month": "Mes"
+  },
+  "month": {
+    "previous": "Mes anterior",
+    "next": "Mes siguiente",
+    "sessions_one": "una sesión, {{minutes}}",
+    "sessions_other": "{{count}} sesiones, {{minutes}}",
+    "empty": "nada previsto",
+    "review": "Balance de {{month}}",
+    "reviewToDate": "Balance a {{date}}",
+    "legendDone": "hecho",
+    "legendPlanned": "previsto",
+    "legendSkipped": "omitida",
+    "legendExtra": "fuera del plan",
+    "strength": "{{time}} de fuerza, fuera de las zonas",
+    "unknown": "{{time}} sin plantilla conocida",
+    "legendToClose": "pendiente de cierre",
+    "weekPlanned_one": "{{count}} sesión prevista esta semana dentro del mes",
+    "weekPlanned_other": "{{count}} sesiones previstas esta semana dentro del mes",
+    "weekDone_one": "{{done}} hecha de {{count}} sesión prevista esta semana dentro del mes",
+    "weekDone_other": "{{done}} hechas de {{count}} sesiones previstas esta semana dentro del mes"
+  },
+  "date": {
+    "ago_one": "hace un día",
+    "ago_other": "hace {{count}} días",
+    "ahead_one": "dentro de un día",
+    "ahead_other": "dentro de {{count}} días",
+    "back": "Volver a hoy"
+  },
+  "compose": {
+    "listTitle": "Tus planes y tus semanas",
+    "following": "En seguimiento",
+    "unfollow": "Dejar de seguir",
+    "title": "Lo que sigo",
+    "body": "Hoy muestra, día a día, las sesiones de todo lo que sigues.",
+    "moveHere": "Seguir en la semana del {{date}}",
+    "newWeek": "Organizar una semana",
+    "newPlan": "Crear un plan",
+    "switchPlan": "Seguir {{name}}",
+    "merge": "Añadir al plan {{plan}}, semana {{n}}",
+    "mergeAdd": "Añadir a las sesiones del plan",
+    "mergeReplace": "Reemplazar las sesiones del plan de esa semana",
+    "mergeCancel": "Cancelar",
+    "mergeDone": "Añadida al plan. Puedes deshacerlo desde la página del plan.",
+    "mergeFailed": "No se ha podido guardar la incorporación.",
+    "mergeLabel": "{{week}} añadida a la semana {{n}}",
+    "follow": "Seguir",
+    "weekOf": "semana del {{date}}",
+    "week": "semanas",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones",
+    "planStarts_one": "Una semana, a partir del {{date}}",
+    "planStarts_other": "{{count}} semanas, a partir del {{date}}",
+    "raceOn": "carrera el {{date}}",
+    "distance": {
+      "5K": "5 km",
+      "10K": "10 km",
+      "semi": "Media maratón",
+      "marathon": "Maratón",
+      "trail_short": "Trail corto",
+      "trail": "Trail",
+      "ultra": "Ultra"
+    },
+    "emptyGroup": "Ningún elemento.",
+    "overlap_one": "Se solapa con {{name}} durante {{count}} semana",
+    "overlap_other": "Se solapa con {{name}} durante {{count}} semanas",
+    "weekSummary": "{{period}}, {{sessions}}",
+    "nextWeeks": "Las próximas {{count}} semanas",
+    "mondays": "lunes",
+    "nothingFollowed": "nada en seguimiento",
+    "column": "Semana del {{date}}: {{sources}}",
+    "cumulativeCurrent": "Esta semana se acumulan {{count}} fuentes.",
+    "cumulative": "La semana del {{date}} se acumulan {{count}} fuentes.",
+    "followedUntil": "Después del {{date}} ya no hay nada en seguimiento.",
+    "progress": "Semana {{n}} de {{total}}",
+    "identicalPlans": "{{count}} planes idénticos"
+  },
+  "add": {
+    "action": "Añadir una sesión",
+    "into": "¿A qué?",
+    "newWeek": "Una nueva semana, colocada aquí",
+    "newWeekName": "Semana del {{date}}",
+    "done": "Sesión añadida a {{source}}.",
+    "failed": "No se ha podido guardar la sesión.",
+    "button": "Añadir",
+    "title": "Añadir al {{day}}",
+    "help": "Lo que quieres colocar en este día.",
+    "back": "Volver",
+    "session": {
+      "title": "Una sesión por hacer",
+      "help": "En un plan que sigues o en una nueva semana colocada aquí."
+    },
+    "activity": {
+      "title": "Una actividad ya hecha",
+      "help": "Un trayecto, una salida fuera del plan. Cuenta en tu semana, no en el plan."
+    },
+    "random": {
+      "title": "Una sesión al azar",
+      "help": "Sacada del catálogo, para un día sin ideas."
+    },
+    "toDay": "Añadir a este día"
+  },
+  "conflicts": {
+    "line": "{{day}}: dos sesiones clave, {{sources}}"
+  },
+  "rings": {
+    "label": "Anillos de la semana",
+    "week": "Semana {{n}}, {{dates}}",
+    "day": "{{day}}, día {{n}} de 7",
+    "strip": "Tu semana, día {{n}} de 7",
+    "details": "Detalles",
+    "fold": "Plegar",
+    "reference": "Sin plan, la referencia es tu media de 4 semanas",
+    "metric": {
+      "label": "Medida mostrada",
+      "time": "Tiempo",
+      "km": "Km",
+      "dplus": "D+"
+    },
+    "endurance": {
+      "label": "Resistencia",
+      "short": "Resistencia",
+      "code": "Z1-Z2",
+      "spoken": "Z1 a Z2"
+    },
+    "quality": {
+      "label": "Calidad",
+      "short": "Calidad",
+      "code": "Z3+",
+      "spoken": "Z3 y superiores"
+    },
+    "strength": {
+      "label": "Fuerza",
+      "short": "Fuerza",
+      "code": "sesiones",
+      "planned_one": "{{count}} prevista",
+      "planned_other": "{{count}} previstas",
+      "average_one": "media de {{count}} sesión",
+      "average_other": "media de {{count}} sesiones",
+      "none": "ninguna prevista"
+    },
+    "of": "de {{value}}",
+    "avg": "media {{value}}",
+    "over": "+{{value}}",
+    "aria": {
+      "zone": "{{label}} {{code}}: {{done}} de {{target}}",
+      "zoneAvg": "{{label}} {{code}}: {{done}}, media {{target}}",
+      "over": ", {{value}} por encima de lo previsto",
+      "strength_one": "Fuerza: {{done}} sesión hecha de {{count}} prevista",
+      "strength_other": "Fuerza: {{done}} sesiones hechas de {{count}} previstas",
+      "strengthAvg_one": "Fuerza: {{done}} sesión, media {{count}}",
+      "strengthAvg_other": "Fuerza: {{done}} sesiones, media {{count}}"
+    },
+    "total": "Total semanal",
+    "load": "Carga (TSS)",
+    "offPlan": {
+      "title": "Fuera del plan y de los anillos",
+      "count_one": "{{count}} actividad",
+      "count_other": "{{count}} actividades",
+      "load": "+{{load}} TSS"
+    },
+    "unit": {
+      "dplus": "m D+"
+    }
+  },
+  "following": {
+    "change": "Cambiar lo que sigo",
+    "thisWeek": "Esta semana, del {{from}} al {{to}}",
+    "plan": "Semana {{n}} de {{total}}",
+    "planRace": "Semana {{n}} de {{total}}, carrera el {{date}}",
+    "starts_one": "Empieza el {{date}}, durante una semana",
+    "starts_other": "Empieza el {{date}}, durante {{count}} semanas",
+    "gapUntil": "Nada previsto hasta el {{to}}",
+    "gap": "Nada previsto del {{from}} al {{to}}"
+  }
+}

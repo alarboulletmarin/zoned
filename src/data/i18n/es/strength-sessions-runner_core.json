@@ -1,0 +1,72 @@
+{
+  "STR-008": {
+    "$src": "bd0df0a4",
+    "coachingTips": [
+      "El trabajo de core para corredores consiste en resistir el movimiento: el objetivo es impedirlo, no generarlo",
+      "Prioriza la calidad: para cuando pierdas la alineación en lugar de aguantar más tiempo",
+      "Sesión ideal antes o después de un rodaje suave, o como rutina matinal",
+      "Progresa aumentando un 10 % por semana la duración de la plancha o las repeticiones de bird dog y dead bug"
+    ],
+    "commonMistakes": [
+      "Dejar caer las caderas en la plancha en vez de mantener la alineación",
+      "Compensar la debilidad del core con movimientos excesivos de pelvis en el bird dog",
+      "Contener la respiración: respira con normalidad en todos los ejercicios de core"
+    ],
+    "cooldownBlocks.0.notes": "Estira el psoas 30 segundos por lado para relajar los flexores de cadera",
+    "description": "Sesión básica de estabilidad del core para corredores, basada en los tres pilares de resistencia al movimiento: extensión, rotación y flexión lateral. Refuerza la estabilidad del tronco para mejorar la transferencia de energía en cada zancada.",
+    "mainBlocks.0.notes": "Resiste la extensión: mantén el cuerpo recto de la cabeza a los talones y contrae glúteos y abdominales",
+    "mainBlocks.1.notes": "Resiste la flexión lateral: 20 segundos por lado, con las caderas una sobre otra y el cuerpo alineado",
+    "mainBlocks.2.notes": "Resiste la rotación: extiende el brazo y la pierna contrarios sin mover la pelvis",
+    "mainBlocks.3.notes": "Resiste la extensión en movimiento: mantén la zona lumbar pegada al suelo durante todo el ejercicio",
+    "name": "Estabilidad del core para corredores",
+    "warmupBlocks.0.notes": "Calentamiento articular, movimiento lento y controlado, 6 repeticiones por lado",
+    "warmupBlocks.1.notes": "Activación progresiva del core, con la zona lumbar presionada contra el suelo"
+  },
+  "STR-009": {
+    "$src": "bf9e4543",
+    "coachingTips": [
+      "El press Pallof es el ejercicio de referencia contra la rotación para corredores: domínalo",
+      "Haz el giro ruso con control, sin movimientos bruscos ni impulso",
+      "Si corres por montaña, esta sesión es especialmente útil para la estabilidad en terreno irregular",
+      "Mantén el transverso activo durante toda la sesión, llevando el ombligo hacia dentro"
+    ],
+    "commonMistakes": [
+      "Usar el impulso en vez de la fuerza del core en los giros rusos",
+      "Dejar que la pelvis gire durante el press Pallof en lugar de estabilizarla",
+      "Hacer los abdominales bicicleta demasiado rápido y perder el control del movimiento"
+    ],
+    "cooldownBlocks.0.notes": "Posición 90/90 para relajar las caderas tras el trabajo intenso de core",
+    "cooldownBlocks.1.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "description": "Sesión avanzada de core con ejercicios dinámicos y cargas contra la rotación. Desarrolla la fuerza de rotación y la estabilidad en movimiento, esenciales para los cambios de dirección y el terreno técnico.",
+    "mainBlocks.0.notes": "10 repeticiones por lado con banda o polea, resistiendo la rotación del tronco",
+    "mainBlocks.1.notes": "10 repeticiones por lado en plancha, llevando la rodilla hacia el codo contrario",
+    "mainBlocks.2.notes": "Sentado, con los pies ligeramente elevados, gira con control, con o sin peso",
+    "mainBlocks.3.notes": "Boca abajo, eleva brazos y piernas a la vez y mantén 1 segundo arriba",
+    "mainBlocks.4.notes": "12 repeticiones por lado, codo hacia la rodilla contraria, sin que la pierna extendida toque el suelo",
+    "name": "Core avanzado",
+    "warmupBlocks.0.notes": "Plancha breve para activar el core",
+    "warmupBlocks.1.notes": "Bird dog lento para preparar las rotaciones"
+  },
+  "STR-010": {
+    "$src": "1ea537ae",
+    "coachingTips": [
+      "Sesión ideal justo antes o después de un rodaje suave",
+      "La constancia importa más que la intensidad: 4 veces por semana es mejor que una sesión intensa",
+      "Piensa en tu postura al correr durante los ejercicios y mantén la misma activación del core",
+      "20 minutos bastan para mantener las adaptaciones del core"
+    ],
+    "commonMistakes": [
+      "Saltarte esta sesión porque parece demasiado corta para ser útil",
+      "Añadir ejercicios que desvirtúen su objetivo minimalista y específico",
+      "Hacer planchas conteniendo la respiración: respirar con normalidad es esencial"
+    ],
+    "cooldownBlocks.0.notes": "Estiramiento breve del psoas, 20 segundos por lado",
+    "description": "Sesión corta y específica de core para la carrera. Ejercicios mínimos de resistencia al movimiento, pensados para combinarlos con un rodaje suave. Mantiene la postura al correr sin generar una fatiga significativa.",
+    "mainBlocks.0.notes": "10 repeticiones por lado, con un movimiento lento y perfectamente controlado",
+    "mainBlocks.1.notes": "10 repeticiones por lado, con la zona lumbar inmóvil contra el suelo",
+    "mainBlocks.2.notes": "Plancha estricta de 45 segundos, prioriza la calidad sobre la duración",
+    "mainBlocks.3.notes": "30 segundos por lado, con el cuerpo perfectamente alineado en posición lateral",
+    "name": "Core para correr",
+    "warmupBlocks.0.notes": "Zancadas con rotación para abrir las caderas y movilizar la columna torácica"
+  }
+}

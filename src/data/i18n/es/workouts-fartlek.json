@@ -1,0 +1,431 @@
+{
+  "FAR-001": {
+    "$src": "82057368",
+    "coachingTips": [
+      "Usa las referencias del recorrido",
+      "Varía las duraciones según te apetezca",
+      "Sesión para recuperar el placer de correr"
+    ],
+    "commonMistakes": [
+      "Convertirlo en series estructuradas",
+      "Hacer únicamente esfuerzos cortos"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Juego de velocidad sin estructura basado en las sensaciones. Alterna libremente esfuerzos y recuperaciones.",
+    "mainSetStructure.0.description": "Fartlek libre según te apetezca",
+    "mainSetTemplate.0.description": "Fartlek libre según te apetezca",
+    "name": "Fartlek libre",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-002": {
+    "$src": "94d31c8d",
+    "coachingTips": [
+      "Usa el relieve del terreno",
+      "Aprieta en las subidas",
+      "Recupera en las bajadas"
+    ],
+    "commonMistakes": [
+      "Ignorar el terreno",
+      "Correr en llano pendiente del cronómetro"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek original de estilo sueco: esfuerzos y recuperaciones variados según el terreno.",
+    "mainSetStructure.0.description": "Fartlek de terreno: aceleraciones en subida, recuperación en bajada",
+    "mainSetTemplate.0.description": "Fartlek de terreno: aceleraciones en subida, recuperación en bajada",
+    "name": "Fartlek sueco",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-003": {
+    "$src": "b707e4e7",
+    "coachingTips": [
+      "Estructura piramidal clásica",
+      "Los 3 min son el momento clave",
+      "Recuperación igual al tiempo de esfuerzo"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en el minuto de esfuerzo",
+      "Aflojar en los 3 min"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek con estructura definida: 1-2-3-2-1 minutos.",
+    "mainSetStructure.0.description": "1 min rápido",
+    "mainSetStructure.1.description": "1 min de recuperación",
+    "mainSetStructure.2.description": "2 min rápidos",
+    "mainSetStructure.3.description": "2 min de recuperación",
+    "mainSetStructure.4.description": "3 min rápidos",
+    "mainSetStructure.5.description": "3 min de recuperación",
+    "mainSetStructure.6.description": "2 min rápidos",
+    "mainSetStructure.7.description": "2 min de recuperación",
+    "mainSetStructure.8.description": "1 min rápido",
+    "mainSetTemplate.0.description": "1 min rápido",
+    "mainSetTemplate.1.description": "1 min de recuperación",
+    "mainSetTemplate.2.description": "2 min rápidos",
+    "mainSetTemplate.3.description": "2 min de recuperación",
+    "mainSetTemplate.4.description": "3 min rápidos",
+    "mainSetTemplate.5.description": "3 min de recuperación",
+    "mainSetTemplate.6.description": "2 min rápidos",
+    "mainSetTemplate.7.description": "2 min de recuperación",
+    "mainSetTemplate.8.description": "1 min rápido",
+    "name": "Fartlek estructurado",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-004": {
+    "$src": "0188dac8",
+    "coachingTips": [
+      "Esfuerzos muy intensos",
+      "Recuperación en Z2, no en Z1",
+      "Desarrolla la capacidad de repetir esfuerzos"
+    ],
+    "commonMistakes": [
+      "Recuperar demasiado lento",
+      "Salir esprintando desde el principio"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek con esfuerzos cortos e intensos. Desarrolla la tolerancia al lactato.",
+    "mainSetStructure.0.between.0.description": "90 s de rodaje Z2",
+    "mainSetStructure.0.steps.0.description": "30 s muy rápidos",
+    "mainSetTemplate.0.description": "10x(30 s muy rápidos + 90 s de recuperación activa)",
+    "mainSetTemplate.0.recovery": "90 s de rodaje Z2",
+    "name": "Fartlek láctico",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Aceleraciones",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Aceleraciones"
+  },
+  "FAR-005": {
+    "$src": "2e1bea42",
+    "coachingTips": [
+      "Deja que el terreno dicte los esfuerzos",
+      "Aprieta en los tramos fáciles",
+      "Disfruta del paisaje"
+    ],
+    "commonMistakes": [
+      "Ignorar el terreno natural",
+      "Centrarse en el ritmo"
+    ],
+    "cooldownStructure.0.description": "Regreso tranquilo",
+    "cooldownTemplate.0.description": "Regreso tranquilo",
+    "description": "Fartlek por senderos y caminos. Esfuerzos dictados por el terreno.",
+    "mainSetStructure.0.description": "Fartlek por senderos: esfuerzos en subidas y tramos técnicos",
+    "mainSetTemplate.0.description": "Fartlek por senderos: esfuerzos en subidas y tramos técnicos",
+    "name": "Fartlek en la naturaleza",
+    "warmupStructure.0.description": "Rodaje por caminos",
+    "warmupTemplate.0.description": "Rodaje por caminos"
+  },
+  "FAR-006": {
+    "$src": "6760e21d",
+    "coachingTips": [
+      "Esfuerzos a ritmo de tempo, sin superar ese ritmo",
+      "Recuperación activa en Z2",
+      "Transición hacia el tempo continuo"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido en los esfuerzos",
+      "Recuperar demasiado tiempo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek con esfuerzos a ritmo de tempo. Más controlado que el fartlek clásico.",
+    "mainSetStructure.0.between.0.description": "2 min de rodaje Z2",
+    "mainSetStructure.0.steps.0.description": "3 min de tempo",
+    "mainSetTemplate.0.description": "6x(3 min de tempo + 2 min de recuperación)",
+    "mainSetTemplate.0.recovery": "2 min de rodaje Z2",
+    "name": "Fartlek tempo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-007": {
+    "$src": "f5a6740b",
+    "coachingTips": [
+      "Adáptate al nivel del grupo",
+      "Alternad quién dirige los esfuerzos",
+      "Sesión social y motivadora"
+    ],
+    "commonMistakes": [
+      "Proponer esfuerzos demasiado duros",
+      "No participar activamente"
+    ],
+    "cooldownStructure.0.description": "Rodaje juntos",
+    "cooldownTemplate.0.description": "Rodaje juntos",
+    "description": "Fartlek en grupo. Cada persona dirige un esfuerzo por turnos.",
+    "mainSetStructure.0.description": "Fartlek en grupo: cada persona propone un esfuerzo por turnos",
+    "mainSetTemplate.0.description": "Fartlek en grupo: cada persona propone un esfuerzo por turnos",
+    "name": "Fartlek en grupo",
+    "warmupStructure.0.description": "Rodaje en grupo",
+    "warmupTemplate.0.description": "Rodaje en grupo"
+  },
+  "FAR-008": {
+    "$src": "bcf033b4",
+    "coachingTips": [
+      "Solo unas sensaciones de velocidad",
+      "Sin fatiga residual",
+      "Ideal 3 o 4 días antes de la carrera"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado antes de la carrera",
+      "Correr los esfuerzos demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek suave para mantener la frescura antes de una competición.",
+    "mainSetStructure.0.description": "4-5 aceleraciones de 30 s-1 min a ritmo de competición",
+    "mainSetTemplate.0.description": "4-5 aceleraciones de 30 s-1 min a ritmo de competición",
+    "name": "Fartlek previo a la carrera",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-009": {
+    "$src": "b519b051",
+    "coachingTips": [
+      "Formato piramidal: esfuerzos cada vez más cortos",
+      "Recuperación = misma duración que el esfuerzo",
+      "Intensidad creciente a lo largo de la sesión",
+      "Creado por Steve Moneghetti, maratoniano australiano"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los 90 s",
+      "No acelerar en los 15 s finales",
+      "Reducir los tiempos de recuperación"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek australiano estructurado creado por Steve Moneghetti: 2x90 s, 4x60 s, 4x30 s, 4x15 s. Recuperación = duración del esfuerzo. Formato piramidal decreciente muy popular.",
+    "mainSetStructure.0.between.0.description": "90 s de rodaje Z2",
+    "mainSetStructure.0.steps.0.description": "90 s rápidos",
+    "mainSetStructure.1.between.0.description": "60 s de rodaje Z2",
+    "mainSetStructure.1.steps.0.description": "60 s rápidos",
+    "mainSetStructure.2.between.0.description": "30 s de rodaje Z2",
+    "mainSetStructure.2.steps.0.description": "30 s rápidos",
+    "mainSetStructure.3.between.0.description": "15 s de rodaje Z2",
+    "mainSetStructure.3.steps.0.description": "15 s de esprint",
+    "mainSetTemplate.0.description": "2x(90 s rápidos / 90 s de recuperación)",
+    "mainSetTemplate.0.recovery": "90 s de rodaje Z2",
+    "mainSetTemplate.1.description": "4x(60 s rápidos / 60 s de recuperación)",
+    "mainSetTemplate.1.recovery": "60 s de rodaje Z2",
+    "mainSetTemplate.2.description": "4x(30 s rápidos / 30 s de recuperación)",
+    "mainSetTemplate.2.recovery": "30 s de rodaje Z2",
+    "mainSetTemplate.3.description": "4x(15 s de esprint / 15 s de recuperación)",
+    "mainSetTemplate.3.recovery": "15 s de rodaje Z2",
+    "name": "Fartlek Moneghetti",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-010": {
+    "$src": "35ea4012",
+    "coachingTips": [
+      "Las aceleraciones son moderadas, no son esprints",
+      "Usa referencias visuales (farolas, árboles)",
+      "Los 90 s de recuperación permiten recuperar bien",
+      "Sesión divertida para descubrir los cambios de ritmo"
+    ],
+    "commonMistakes": [
+      "Salir esprintando desde la primera aceleración",
+      "Recuperar caminando en lugar de trotar",
+      "No disfrutar: el fartlek es un juego de velocidad"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Rodaje de recuperación y estiramientos",
+    "description": "Fartlek accesible para principiantes. Ocho aceleraciones cortas de 30 segundos con recuperación generosa. Un juego de velocidad divertido.",
+    "mainSetStructure.0.between.0.description": "90 s de rodaje Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "30 s más rápidos (Z3-Z4)",
+    "mainSetTemplate.0.description": "8x 30 s más rápidos (Z3-Z4) / 90 s de recuperación con rodaje fácil (Z1-Z2)",
+    "mainSetTemplate.0.recovery": "90 s de rodaje Z1-Z2",
+    "name": "Iniciación al fartlek",
+    "warmupStructure.0.description": "Rodaje lento progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos",
+    "warmupTemplate.0.description": "Rodaje lento progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos"
+  },
+  "FAR-011": {
+    "$src": "2a8752d6",
+    "coachingTips": [
+      "El esfuerzo se basa en las sensaciones, no en el ritmo del GPS, corre por instinto como los kenianos",
+      "La recuperación es un rodaje vivo (float), sin caminar ni trotar muy despacio",
+      "Variante: usa 2/1 o 3/1 para variar el estímulo"
+    ],
+    "commonMistakes": [
+      "Correr los esfuerzos demasiado rápido al principio y no poder mantener las 20 repeticiones",
+      "Recuperar caminando en lugar de mantener un trote activo",
+      "Mirar el reloj constantemente en lugar de sentir el esfuerzo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek habitual en los campos de entrenamiento kenianos. Alternancia estricta de 1 minuto rápido / 1 minuto de recuperación durante 30-40 minutos. Esfuerzo basado en las sensaciones, sin reloj. Sesión emblemática del jueves en Iten (Kenia).",
+    "mainSetStructure.0.between.0.description": "1 min de rodaje vivo Z2-Z3",
+    "mainSetStructure.0.steps.0.description": "1 min rápido a esfuerzo de 5K-10K",
+    "mainSetTemplate.0.description": "20x(1 min rápido a esfuerzo de 5K-10K / 1 min de rodaje activo)",
+    "mainSetTemplate.0.recovery": "1 min de rodaje vivo Z2-Z3",
+    "name": "Fartlek keniano (1/1)",
+    "warmupStructure.0.description": "Rodaje progresivo por caminos",
+    "warmupTemplate.0.description": "Rodaje progresivo por caminos"
+  },
+  "FAR-012": {
+    "$src": "1f8345f1",
+    "coachingTips": [
+      "El esfuerzo debe aumentar progresivamente, no esprintes desde el principio",
+      "El último esfuerzo de 1 minuto debe ser el más rápido de toda la sesión",
+      "90 segundos de recuperación bastan para mantener la continuidad sin recuperar del todo"
+    ],
+    "commonMistakes": [
+      "Correr los 5 minutos demasiado rápido y no poder acelerar después",
+      "Mantener el mismo ritmo en todos los esfuerzos en lugar de acelerar progresivamente",
+      "Alargar las recuperaciones más allá de 90 segundos"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek con esfuerzos cada vez más cortos y más rápidos. Esquema: 5 min-4 min-3 min-2 min-1 min con recuperación de 90 segundos. Intensidad creciente del tempo al esprint. Desarrolla la capacidad de acelerar al final de la carrera.",
+    "mainSetStructure.0.description": "5 min a ritmo de tempo",
+    "mainSetStructure.1.description": "90 s de recuperación trotando",
+    "mainSetStructure.2.description": "4 min a ritmo de umbral",
+    "mainSetStructure.3.description": "90 s de recuperación trotando",
+    "mainSetStructure.4.description": "3 min a ritmo de 10K",
+    "mainSetStructure.5.description": "90 s de recuperación trotando",
+    "mainSetStructure.6.description": "2 min a ritmo de 5K",
+    "mainSetStructure.7.description": "90 s de recuperación trotando",
+    "mainSetStructure.8.description": "1 min a esfuerzo máximo",
+    "mainSetTemplate.0.description": "5 min a ritmo de tempo",
+    "mainSetTemplate.1.description": "90 s de recuperación trotando",
+    "mainSetTemplate.2.description": "4 min a ritmo de umbral",
+    "mainSetTemplate.3.description": "90 s de recuperación trotando",
+    "mainSetTemplate.4.description": "3 min a ritmo de 10K",
+    "mainSetTemplate.5.description": "90 s de recuperación trotando",
+    "mainSetTemplate.6.description": "2 min a ritmo de 5K",
+    "mainSetTemplate.7.description": "90 s de recuperación trotando",
+    "mainSetTemplate.8.description": "1 min a esfuerzo máximo",
+    "name": "Fartlek decreciente",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 3x aceleraciones",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 3x aceleraciones"
+  },
+  "FAR-013": {
+    "$src": "cbb63605",
+    "coachingTips": [
+      "El ritmo de umbral corresponde a tu ritmo de media maratón o ligeramente más rápido",
+      "El minuto de recuperación es un rodaje vivo, sin caminar",
+      "Sesión clave para media maratón y maratón: desarrolla la resistencia en el umbral"
+    ],
+    "commonMistakes": [
+      "Correr los esfuerzos demasiado rápido: es trabajo de umbral, no de VAM",
+      "Recuperar demasiado lento, lo que reduce el estímulo aeróbico continuo",
+      "No tener suficiente base de resistencia para soportar 40 minutos de trabajo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación progresivo",
+    "cooldownTemplate.0.description": "Rodaje de recuperación progresivo",
+    "description": "Fartlek de resistencia específico para media maratón y maratón. Alternancia de 2 minutos a ritmo de umbral / 1 minuto de rodaje durante 40 minutos. Volumen alto a intensidad moderada-alta. Un clásico de los campos de entrenamiento kenianos para maratón.",
+    "mainSetStructure.0.between.0.description": "1 min de rodaje Z2-Z3",
+    "mainSetStructure.0.steps.0.description": "2 min a ritmo de umbral",
+    "mainSetTemplate.0.description": "14x(2 min a ritmo de umbral / 1 min de rodaje activo)",
+    "mainSetTemplate.0.recovery": "1 min de rodaje Z2-Z3",
+    "name": "Fartlek 2/1 de larga distancia",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-014": {
+    "$src": "6a7e98c5",
+    "coachingTips": [
+      "El esfuerzo debe mantenerse constante aunque aumente la duración, no aflojes en los 5 min",
+      "La recuperación corta (mitad del tiempo de esfuerzo) mantiene el estrés metabólico",
+      "Piensa en tu respiración: controlada en los esfuerzos largos"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en el minuto de esfuerzo y no poder mantener los siguientes",
+      "Alargar las recuperaciones cuando aumenta el esfuerzo",
+      "Rendirse mentalmente en los 4 o 5 minutos, son el núcleo de la sesión"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek progresivo con esfuerzos cada vez más largos: 1-2-3-4-5 minutos, con recuperación igual a la mitad del tiempo de esfuerzo. Enseña a gestionar el esfuerzo creciente y desarrolla la resistencia mental. Ideal para preparar el maratón.",
+    "mainSetStructure.0.description": "1 min rápido (ritmo de 5K)",
+    "mainSetStructure.1.description": "30 s de recuperación trotando",
+    "mainSetStructure.2.description": "2 min rápidos (ritmo de 10K)",
+    "mainSetStructure.3.description": "1 min de recuperación trotando",
+    "mainSetStructure.4.description": "3 min sostenidos (ritmo de umbral)",
+    "mainSetStructure.5.description": "90 s de recuperación trotando",
+    "mainSetStructure.6.description": "4 min sostenidos (ritmo de tempo)",
+    "mainSetStructure.7.description": "2 min de recuperación trotando",
+    "mainSetStructure.8.description": "5 min sostenidos (ritmo de maratón-media maratón)",
+    "mainSetTemplate.0.description": "1 min rápido (ritmo de 5K)",
+    "mainSetTemplate.1.description": "30 s de recuperación trotando",
+    "mainSetTemplate.2.description": "2 min rápidos (ritmo de 10K)",
+    "mainSetTemplate.3.description": "1 min de recuperación trotando",
+    "mainSetTemplate.4.description": "3 min sostenidos (ritmo de umbral)",
+    "mainSetTemplate.5.description": "90 s de recuperación trotando",
+    "mainSetTemplate.6.description": "4 min sostenidos (ritmo de tempo)",
+    "mainSetTemplate.7.description": "2 min de recuperación trotando",
+    "mainSetTemplate.8.description": "5 min sostenidos (ritmo de maratón-media maratón)",
+    "name": "Fartlek en escalera ascendente",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-015": {
+    "$src": "4a5ea329",
+    "coachingTips": [
+      "Usa una aplicación de temporizador aleatorio o un compañero con un silbato",
+      "La imprevisibilidad es la clave: no planifiques los intervalos de antemano",
+      "Reacciona de inmediato a la señal, como en un cambio de ritmo en carrera"
+    ],
+    "commonMistakes": [
+      "Hacer previsibles los intervalos usando un esquema regular",
+      "No reaccionar a la señal con suficiente rapidez, la transición debe ser inmediata",
+      "Hacer solo esfuerzos cortos en detrimento de los esfuerzos de 2-3 minutos"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek con cambios de ritmo aleatorios indicados por un silbato (o una alarma). Un compañero o una aplicación decide cuándo cambiar. Esfuerzos imprevisibles de 15 s a 3 min. Simula los cambios de ritmo en competición.",
+    "mainSetStructure.0.description": "25 minutos de fartlek con intervalos aleatorios: a la señal, alterna esfuerzo rápido (Z4-Z5) y rodaje (Z2). Esfuerzos de 15 s a 3 min, decididos por un compañero o una aplicación.",
+    "mainSetTemplate.0.description": "25 minutos de fartlek con intervalos aleatorios: a la señal, alterna esfuerzo rápido (Z4-Z5) y rodaje (Z2). Esfuerzos de 15 s a 3 min, decididos por un compañero o una aplicación.",
+    "name": "Fartlek con silbato (intervalos aleatorios)",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-016": {
+    "$src": "48bd7c8b",
+    "coachingTips": [
+      "Cada escalón debe correrse a un ritmo de competición ESPECÍFICO, no solo rápido o moderado",
+      "El paso de un ritmo a otro entrena al sistema nervioso para cambiar de velocidad rápidamente",
+      "Mantente relajado en los tramos de 5K, la velocidad nace de la fluidez, no de la tensión",
+      "Usa los tramos a ritmo de media maratón como recuperación activa relativa"
+    ],
+    "commonMistakes": [
+      "Correr todos los tramos rápido en lugar de diferenciar los ritmos de 5K, 10K y media maratón",
+      "Esprintar en los tramos de 5K en lugar de respetar el ritmo específico",
+      "Trotar demasiado lento entre tramos en lugar de mantener un trote activo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek piramidal a ritmos de competición: 1 minuto a ritmo de 5K, 2 minutos a ritmo de 10K, 3 minutos a ritmo de media maratón y después descenso. Cada escalón a un ritmo específico distinto. Desarrolla la flexibilidad neuromuscular y metabólica.",
+    "mainSetStructure.0.description": "Serie 1, 1 min a ritmo de 5K / 1 min de trote",
+    "mainSetStructure.1.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetStructure.10.description": "1 min a ritmo de 5K / 1 min de trote",
+    "mainSetStructure.2.description": "3 min a ritmo de media maratón / 1 min de trote",
+    "mainSetStructure.3.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetStructure.4.description": "1 min a ritmo de 5K / 1 min de trote",
+    "mainSetStructure.5.description": "Descanso de 2-3 min de trote suave entre series",
+    "mainSetStructure.6.description": "Serie 2, 1 min a ritmo de 5K / 1 min de trote",
+    "mainSetStructure.7.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetStructure.8.description": "3 min a ritmo de media maratón / 1 min de trote",
+    "mainSetStructure.9.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetTemplate.0.description": "Serie 1, 1 min a ritmo de 5K / 1 min de trote",
+    "mainSetTemplate.1.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetTemplate.10.description": "1 min a ritmo de 5K / 1 min de trote",
+    "mainSetTemplate.2.description": "3 min a ritmo de media maratón / 1 min de trote",
+    "mainSetTemplate.3.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetTemplate.4.description": "1 min a ritmo de 5K / 1 min de trote",
+    "mainSetTemplate.5.description": "Descanso de 2-3 min de trote suave entre series",
+    "mainSetTemplate.6.description": "Serie 2, 1 min a ritmo de 5K / 1 min de trote",
+    "mainSetTemplate.7.description": "2 min a ritmo de 10K / 1 min de trote",
+    "mainSetTemplate.8.description": "3 min a ritmo de media maratón / 1 min de trote",
+    "mainSetTemplate.9.description": "2 min a ritmo de 10K / 1 min de trote",
+    "name": "Fartlek multirritmo Hudson (1-2-3-2-1)",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  }
+}

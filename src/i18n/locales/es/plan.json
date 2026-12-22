@@ -1,0 +1,1291 @@
+{
+  "shared": {
+    "title": "Plan compartido",
+    "subtitle": "Han compartido este plan contigo. Se ha vuelto a generar a partir de los parámetros del enlace.",
+    "add": "Añadir a mis planes",
+    "added": "Plan añadido a tus planes",
+    "generating": "Generando el plan…",
+    "invalid": "Este enlace para compartir no es válido o está incompleto.",
+    "backToPlans": "Mis planes",
+    "week": "Semana {{number}}",
+    "weeks_one": "{{count}} semana",
+    "weeks_other": "{{count}} semanas",
+    "sessions_one": "{{count}} sesión",
+    "sessions_other": "{{count}} sesiones",
+    "phase": {
+      "base": "Base",
+      "build": "Desarrollo",
+      "peak": "Pico",
+      "taper": "Puesta a punto",
+      "recovery": "Recuperación"
+    }
+  },
+  "import": {
+    "title": "Plan importado",
+    "failedTitle": "No se puede importar",
+    "loading": "Leyendo el plan…",
+    "subtitleConfig": "Un asistente ha preparado los ajustes de este plan y Zoned lo ha construido con su propio generador. No se guarda nada hasta que lo añadas.",
+    "subtitlePlan": "Un asistente ha escrito este plan con sesiones de Zoned. No se guarda nada hasta que lo añadas.",
+    "add": "Añadir a mis planes",
+    "added": "Plan añadido a tus planes",
+    "backToPlans": "Mis planes",
+    "raceDay": "Día de carrera",
+    "recoveryWeek": "recuperación",
+    "warningsTitle": "Antes de añadirlo",
+    "failed": "No se ha podido construir el plan a partir de este enlace.",
+    "invalidKicker_one": "{{count}} error",
+    "invalidKicker_other": "{{count}} errores",
+    "invalidTitle": "No se puede importar este plan",
+    "invalidLead": "El enlace se puede leer, pero su contenido no respeta el formato de Zoned. Copia el informe y pégaselo al asistente que lo ha escrito: cada línea le indica qué corregir.",
+    "issuesLabel": "Errores del plan",
+    "copyReport": "Copiar para mi asistente",
+    "reportCopied": "Informe copiado",
+    "reportCopyFailed": "No se ha podido copiar el informe",
+    "unreadable": {
+      "missing": "Este enlace no contiene un plan. Debe terminar con los parámetros del plan (#distance=10K&date=...) o con #d= seguido del plan codificado. Consulta zoned.run/agents.",
+      "malformed_base64": "El plan de este enlace está truncado o mal codificado. Puede que el enlace se haya cortado al copiarlo.",
+      "malformed_json": "El plan de este enlace no es JSON válido.",
+      "unknown_encoding": "Este enlace utiliza una codificación que esta versión de Zoned no reconoce."
+    }
+  },
+  "title": "Planes de entrenamiento",
+  "create": "Crear un plan",
+  "createTitle": "Nuevo plan de entrenamiento",
+  "myPlans": "Mis planes",
+  "draft": {
+    "found": "Se ha encontrado un borrador de plan.",
+    "restore": "Retomar",
+    "discard": "Empezar de cero"
+  },
+  "empty": {
+    "title": "Aún no tienes ningún plan",
+    "description": "Crea tu primer plan de entrenamiento personalizado",
+    "cta": "Crear mi primer plan"
+  },
+  "purpose": {
+    "title": "¿Cuál es tu objetivo?",
+    "subtitle": "Adaptamos el plan a tu situación",
+    "race": "Preparar una carrera",
+    "raceDesc": "Plan personalizado para un objetivo concreto (de 5 km a maratón)",
+    "baseBuilding": "Construir mi base",
+    "baseBuildingDesc": "Desarrollar la resistencia aeróbica sin una carrera en mente",
+    "returnFromInjury": "Volver tras una pausa",
+    "returnFromInjuryDesc": "Vuelta progresiva y segura tras una lesión o un parón",
+    "beginnerStart": "Empezar a correr",
+    "beginnerStartDesc": "Programa progresivo para iniciarte en la carrera"
+  },
+  "goal": {
+    "title": "¿Con qué intención afrontas la carrera?",
+    "subtitle": "Esto ajusta la intensidad y el volumen del plan",
+    "finish": "Terminar la carrera",
+    "finishDesc": "Plan conservador, más volumen suave y progresión gradual",
+    "time": "Objetivo de tiempo",
+    "timeDesc": "Plan equilibrado con sesiones de calidad y resistencia",
+    "compete": "Rendir al máximo",
+    "competeDesc": "Plan ambicioso, más intensidad y volumen elevado"
+  },
+  "fitness": {
+    "title": "Tu forma actual",
+    "subtitle": "Nos ayuda a definir el volumen inicial adecuado. Omítelo si no lo tienes claro.",
+    "weeklyKm": "Volumen semanal (km)",
+    "weeklyKmDesc": "¿Cuántos km corres por semana actualmente?",
+    "weeklyKmPlaceholder": "p. ej., 30",
+    "longRunKm": "Salida reciente más larga (km)",
+    "longRunKmDesc": "Tu salida más larga de las últimas 2-3 semanas",
+    "longRunKmPlaceholder": "p. ej., 12"
+  },
+  "duration": {
+    "title": "¿Durante cuánto tiempo?",
+    "subtitle": "Elige la duración de tu plan",
+    "weeks": "semanas",
+    "weeksShort": "semanas"
+  },
+  "schedule": {
+    "sessionsPerWeek": "Sesiones por semana",
+    "longRunDay": "Día de la tirada larga"
+  },
+  "distance": {
+    "title": "Elige tu distancia",
+    "subtitle": "¿Para qué carrera entrenas?"
+  },
+  "date": {
+    "title": "¿Cuándo es la carrera?",
+    "subtitle": "Como mínimo {{min}} semanas a partir de hoy",
+    "weeks": "{{count}} semanas de preparación",
+    "tooSoon": "¡Demasiado pronto! Necesitas al menos {{min}} semanas.",
+    "tooLong": "{{weeks}} semanas es un ciclo largo",
+    "tooLongDetail": "Para esta distancia, lo ideal son {{min}}-{{max}} semanas. Más allá, te arriesgas a la fatiga mental y al sobreentrenamiento. Considera un bloque de base antes de tu preparación específica.",
+    "raceDate": "Fecha de la carrera",
+    "startLabel": "Inicio del plan",
+    "startNow": "Empezar ahora",
+    "chooseStartDate": "Elegir una fecha",
+    "startHint": "La preparación se fijará a partir del {{date}}"
+  },
+  "raceName": {
+    "title": "Nombre de la carrera",
+    "subtitle": "Opcional, puedes omitir este paso",
+    "placeholder": "p. ej., Maratón de Madrid",
+    "skip": "Omitir",
+    "label": "Nombre de la carrera"
+  },
+  "level": {
+    "vmaSuggestion": "VAM {{vma}} km/h, nivel sugerido: ",
+    "vmaSuggestionSuffix": ".",
+    "vmaPlaceholder": "14,5",
+    "vmaHint": "Opcional. Sin ella, los ritmos del plan se estiman a partir de tu nivel.",
+    "vmaUnknown": "No la conozco"
+  },
+  "config": {
+    "title": "Configuración",
+    "subtitle": "Personaliza tu entrenamiento",
+    "daysPerWeek": "Días por semana",
+    "longRunDay": "Día de la tirada larga"
+  },
+  "pace": {
+    "title": "Tu ritmo objetivo y tu tiempo objetivo",
+    "subtitle": "Opcional, puedes omitir este paso",
+    "trailHint": "En trail, el ritmo dice poco: cuentan el esfuerzo y el tiempo. Puedes omitir este paso.",
+    "linkedHint": "Rellena uno y el otro se ajusta. Escribe las cifras, se ordenan solas: 430 da 4:30, 33000 da 3:30:00.",
+    "targetPaceLabel": "Ritmo objetivo",
+    "targetFinishTimeLabel": "Tiempo objetivo, {{distance}}",
+    "speedReading": "Es decir, {{speed}} km/h",
+    "timeReading": "Es decir, {{time}}"
+  },
+  "summary": {
+    "title": "Resumen",
+    "subtitle": "Revisa tus elecciones antes de generar el plan",
+    "distance": "Distancia",
+    "date": "Fecha de la carrera",
+    "startDate": "Inicio",
+    "name": "Nombre de la carrera",
+    "level": "Nivel",
+    "days": "Sesiones/semana",
+    "longRun": "Día de la tirada larga",
+    "pace": "Ritmo objetivo",
+    "elevation": "Desnivel",
+    "goal": "Objetivo",
+    "purpose": "Tipo de plan",
+    "weeklyKm": "Volumen actual",
+    "peakKm": "Volumen máximo estimado",
+    "peakLongRun": "Tirada larga máxima",
+    "generate": "Generar el plan",
+    "generating": "Generando…",
+    "duration": "Duración",
+    "durationValue": "{{weeks}} semanas",
+    "currentVolume": "{{km}} km por semana",
+    "strengthTraining": "Fuerza",
+    "planLimitReached": "Has alcanzado el límite de 5 planes. ",
+    "deletePlanLink": "Eliminar un plan existente",
+    "purposeBaseBuilding": "Construcción de base",
+    "purposeReturnFromInjury": "Vuelta tras lesión",
+    "purposeBeginnerStart": "Iniciación",
+    "weeksShort": "semanas",
+    "noVmaTitle": "Ritmos estimados",
+    "noVmaBody": "No has indicado tu VAM: los ritmos del plan se deducirán de tu nivel. Vuelve al paso Nivel para indicarla o hazlo más tarde en Mis zonas."
+  },
+  "seo": {
+    "createTitle": "Crear un plan de entrenamiento",
+    "createDescription": "Crea un plan de entrenamiento personalizado para tu próxima carrera."
+  },
+  "view": {
+    "title": "Mi plan",
+    "sessions": "sesiones",
+    "duration": "{{min}} min",
+    "keySession": "Sesión clave",
+    "raceDay": "¡Día de carrera!",
+    "delete": "Eliminar el plan",
+    "deleteTitle": "¿Eliminar este plan?",
+    "deleteConfirm": "\"{{name}}\" se eliminará definitivamente. Esta acción es irreversible.",
+    "export": "Exportar",
+    "exportPdf": "Exportar en PDF",
+    "exportIcs": "Añadir al calendario",
+    "notFound": "No se encuentra el plan",
+    "backToPlans": "Volver a los planes",
+    "freePlan": "Plan libre",
+    "prebuilt": "Predefinido",
+    "planEnded": "Este plan ha terminado. Puedes seguir consultándolo como historial de entrenamiento.",
+    "estimatedPacesTitle": "Ritmos estimados, no medidos",
+    "estimatedPaces": "Los ritmos de este plan se estiman según tu nivel. Indica tu VAM para personalizar tus próximas sesiones.",
+    "estimatedPacesVma": "Tu VAM",
+    "estimatedPacesSubmit": "Actualizar los ritmos",
+    "estimatedPacesSaved": "VAM guardada y ritmos actualizados",
+    "estimatedPacesProfileFailed": "No se ha podido guardar la VAM en tu perfil",
+    "estimatedPacesPlanFailed": "VAM guardada en tu perfil. No se han podido actualizar los ritmos del plan",
+    "addWeek": {
+      "button": "Añadir una semana aquí",
+      "title": "Semana {{n}}: añadir una semana",
+      "body": "Una de tus semanas o una del catálogo. Sus sesiones se añaden a las del plan o las reemplazan.",
+      "mine": "Mis semanas",
+      "noMine": "Aún no has organizado ninguna semana.",
+      "allEmpty": "Tus semanas aún están vacías, no hay nada que añadir.",
+      "catalogue": "Catálogo",
+      "sessions_one": "{{count}} sesión",
+      "sessions_other": "{{count}} sesiones",
+      "choose": "Elegir",
+      "add": "Añadir a las sesiones",
+      "replace": "Reemplazar las sesiones",
+      "cancel": "Cancelar",
+      "done": "Semana añadida al plan. Puedes deshacerlo desde esta página.",
+      "failed": "No se ha podido guardar la incorporación.",
+      "label": "{{week}} añadida a la semana {{n}}",
+      "undoHint": "Lo que ya has hecho en el plan, sesiones hechas u omitidas, nunca se sobrescribe. Puedes deshacer la incorporación desde la franja del plan."
+    },
+    "sessionUpdateFailed": "No se ha modificado la sesión.",
+    "sessionMoveFailed": "No se ha movido la sesión.",
+    "sessionDeleteFailed": "No se ha eliminado la sesión.",
+    "weekValidated": "¡Semana {{week}} validada!",
+    "workoutAddFailed": "No se ha añadido la sesión.",
+    "substituteLongRunWarningTitle": "Tirada larga: sustitución con limitaciones",
+    "substituteLongRunWarningBody": "El ciclismo y la natación no reproducen las adaptaciones del aparato locomotor de la tirada larga. Reserva esta sustitución para las semanas en las que correr sea imposible.",
+    "editDatesTitle": "Editar las fechas",
+    "editDatesDescription": "Define una fecha de inicio para tu plan. La fecha de fin se calcula automáticamente.",
+    "startDate": "Fecha de inicio",
+    "startNextMonday": "Empezar el próximo lunes",
+    "startLabel": "Inicio",
+    "endLabel": "Fin",
+    "pastDateWarning": "Esta fecha está en el pasado. Las primeras semanas ya habrán transcurrido.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "placedWeeks": {
+      "label": "Colocada junto al plan en el panel",
+      "item": "{{name}}, semana {{n}}"
+    }
+  },
+  "completion": {
+    "planned": "Planificada",
+    "completed": "Hecha",
+    "skipped": "Omitida",
+    "modified": "Modificada",
+    "validated": "Semana validada",
+    "weekValidated": "¡Semana {{week}} validada!",
+    "markDone": "Cerrar la sesión",
+    "toggleDone": "Cerrar la sesión",
+    "completedCount": "{{done}}/{{total}} terminadas",
+    "confirmTitle": "¿Finalizar esta semana?",
+    "confirmDescription": "La semana {{week}} aún contiene {{count}} sesión(es) sin registrar. Elige si quieres marcarlas expresamente como omitidas o volver a ellas más tarde.",
+    "markRemainingSkipped": "Marcar las restantes como omitidas",
+    "keepForLater": "Dejar sin registrar",
+    "keptForLater": "{{count}} sesión(es) quedan sin registrar para más tarde",
+    "modifiedBadge": "Modificada",
+    "saved": "Sesión guardada"
+  },
+  "sessionCompletion": {
+    "sheetTitle": "Cerrar la sesión",
+    "asPlanned": "Según lo previsto",
+    "modified": "Modificada",
+    "skipped": "Omitida",
+    "actualDuration": "Duración",
+    "actualDistance": "Distancia (km)",
+    "plannedValues": "Los valores del plan, tal cual.",
+    "actualValues": "Lo que has hecho realmente.",
+    "rpeLabel": "Esfuerzo percibido (RPE)",
+    "why": "Por qué",
+    "reasons": {
+      "fatigue": "Fatiga",
+      "pain": "Dolor",
+      "time": "Sin tiempo",
+      "weather": "Tiempo atmosférico",
+      "illness": "Enfermedad"
+    },
+    "noteLabel": "Nota",
+    "notePlaceholder": "Opcional, fatiga, tiempo atmosférico, sensaciones…",
+    "save": "Guardar"
+  },
+  "rpe": {
+    "title": "RPE, esfuerzo percibido",
+    "subtitle": "Escala de esfuerzo percibido",
+    "easy": "Fácil",
+    "moderate": "Moderado",
+    "hard": "Duro",
+    "max": "Máximo",
+    "skip": "Omitir",
+    "saved": "RPE {{value}} guardado"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "sessions": "Sesiones",
+    "recoveryWeeks": "Semanas de descarga",
+    "weeklyVolume": "Tiempo de entrenamiento semanal (min)",
+    "weeklyVolumeDesc": "Duración total estimada por semana (calentamiento + sesión + vuelta a la calma)",
+    "weeklyKm": "Kilometraje semanal (km)",
+    "weeklyKmDesc": "Kilómetros planificados para cada semana",
+    "complementary": "Actividades complementarias",
+    "complementaryEmpty": "Nada registrado durante las fechas de este plan. Los trayectos al trabajo en bici, los desplazamientos y las sesiones fuera del plan cuentan en tu volumen en cuanto los anotas.",
+    "complementaryNote": "Lo que has hecho además de este plan, durante sus fechas. El tiempo se suma al volumen; los kilómetros se quedan en su disciplina.",
+    "sessionTypes": "Tipos de sesión",
+    "zoneDistribution": "Distribución por zonas",
+    "targetSystems": "Sistemas trabajados",
+    "longRunProgression": "Progresión de la tirada larga",
+    "peak": "Pico",
+    "easyHardSplit": "Distribución suave / duro por semana",
+    "easyZ12": "Suave (Z1-Z2)",
+    "hardZ3": "Duro (Z3+)",
+    "target8020": "Objetivo: 80 % suave / 20 % duro",
+    "trainingLoad": "Carga de entrenamiento",
+    "trainingLoadDesc": "Puntuación de carga = duración × factor de intensidad (más alta = semana más dura)",
+    "predictedTime": "Tiempo de carrera estimado",
+    "completion": "Cumplimiento",
+    "done": "hechas",
+    "skipped": "omitidas",
+    "remaining": "restantes",
+    "rpeAvg": "RPE medio",
+    "peakVolume": "Volumen máximo",
+    "peakLongRun": "Tirada larga máxima",
+    "longRun": "Tirada larga",
+    "wk": "semanas",
+    "sessionsLower": "sesiones",
+    "analysisFailed": "Análisis detallado no disponible",
+    "analysisFailedBody": "El cálculo por zonas no ha terminado. El plan y sus sesiones siguen intactos. Recarga la página para volver a iniciar el análisis.",
+    "figures": {
+      "sessions_one": "sesión",
+      "sessions_other": "sesiones",
+      "total": "en total",
+      "km": "estimados",
+      "keySessions_one": "sesión clave",
+      "keySessions_other": "sesiones clave",
+      "avgWeek": "de media por semana",
+      "peak": "en el pico, semana {{n}}",
+      "longest": "sesión más larga",
+      "recovery_one": "semana de descarga",
+      "recovery_other": "semanas de descarga"
+    }
+  },
+  "calendar": {
+    "now": "ACTUAL",
+    "race": "Carrera",
+    "raceWeek": "Carrera",
+    "recoveryWeek": "Recuperación",
+    "week": "Semana",
+    "weekPrefix": "S",
+    "viewSession": "Ver la sesión",
+    "deleteSession": "Eliminar",
+    "deleteSessionTitle": "Eliminar la sesión",
+    "dropToDelete": "Suelta aquí para eliminar",
+    "validateWeek": "Validar la semana",
+    "validateCount": "Validar {{done}}/{{total}}"
+  },
+  "card": {
+    "weeks": "{{current}}/{{total}} semanas",
+    "phase": "Fase: {{phase}}",
+    "session": "sesión",
+    "sessions": "sesiones"
+  },
+  "days": {
+    "0": "Lunes",
+    "1": "Martes",
+    "2": "Miércoles",
+    "3": "Jueves",
+    "4": "Viernes",
+    "5": "Sábado",
+    "6": "Domingo"
+  },
+  "daysShort": {
+    "0": "Lun",
+    "1": "Mar",
+    "2": "Mié",
+    "3": "Jue",
+    "4": "Vie",
+    "5": "Sáb",
+    "6": "Dom"
+  },
+  "nav": {
+    "back": "Volver",
+    "continue": "Continuar",
+    "step": "Paso {{current}} de {{total}}"
+  },
+  "viewMode": {
+    "label": "Modo de visualización",
+    "calendar": "Calendario",
+    "list": "Lista"
+  },
+  "monthlyView": {
+    "setStartDate": "Definir la fecha"
+  },
+  "weeklyView": {
+    "weekTitle": "Semana {{week}}",
+    "completed": "terminadas"
+  },
+  "workoutPanel": {
+    "title": "Añadir una sesión",
+    "close": "Cerrar",
+    "hintClick": "Pulsa una sesión para añadirla a tu plan",
+    "hintDrag": "Arrastra una sesión al calendario para añadirla",
+    "searchPlaceholder": "Buscar una sesión…",
+    "noFavorites": "No hay sesiones en favoritos",
+    "noMatching": "No hay sesiones que coincidan",
+    "favoritesHint": "Primero añade sesiones a favoritos desde la biblioteca",
+    "commuteProfile": "{{minutes}} min por trayecto, según tu perfil",
+    "create": "Crear una sesión",
+    "day": "Día",
+    "noMine": "Aún no tienes sesiones propias. Crea una y aparecerá aquí.",
+    "groups": {
+      "strength": "Fuerza",
+      "cycling": "Ciclismo",
+      "swimming": "Natación",
+      "activities": "Actividades"
+    },
+    "back": "Volver",
+    "forThisDay": "Para este día",
+    "byFamily": "Por familia",
+    "favorites": "Mis favoritos",
+    "mine": "Mis sesiones",
+    "weekPart": "semana {{n}}",
+    "phasePart": "fase {{phase}}",
+    "all": "Todas, {{count}}",
+    "short": "Menos de {{minutes}} min",
+    "track": "En pista",
+    "families": {
+      "easy": {
+        "name": "Suave",
+        "hint": "Rodaje, recuperación"
+      },
+      "threshold": {
+        "name": "Umbral y tempo",
+        "hint": "Ritmo sostenido"
+      },
+      "intervals": {
+        "name": "Series",
+        "hint": "VAM, cuestas, fartlek"
+      },
+      "long": {
+        "name": "Tirada larga",
+        "hint": "El pilar de la semana"
+      },
+      "race": {
+        "name": "Ritmo de carrera",
+        "hint": "Al ritmo objetivo"
+      },
+      "other": {
+        "name": "Fuerza y otras",
+        "hint": "Fuerza, ciclismo, natación"
+      }
+    },
+    "reasons": {
+      "afterHard": "Después de una sesión dura toca recuperar",
+      "beforeHard": "La víspera de una sesión dura, mantenemos la suavidad",
+      "noLong": "Aún no hay tirada larga esta semana",
+      "noQuality": "Aún no hay sesión de calidad esta semana",
+      "secondQuality": "Solo hay una sesión de calidad esta semana, la fase prevé dos",
+      "noStrength": "No hay ninguna sesión de fuerza esta semana",
+      "likeEasy": "Como los demás días suaves de la semana",
+      "easy": "Un rodaje suave encaja sin alterar la semana"
+    }
+  },
+  "plansPage": {
+    "title": "Mis planes de entrenamiento",
+    "subtitle": "Planes estructurados para alcanzar tus objetivos",
+    "science": "La ciencia detrás de tus planes",
+    "maxReached": "Has alcanzado el límite de 5 planes",
+    "import": "Importar",
+    "importMaxError": "Máximo 5 planes. Elimina uno primero.",
+    "importSuccess": "¡Plan importado!",
+    "importInvalid": "Archivo de plan no válido",
+    "importReadError": "No se ha podido leer el archivo.",
+    "buildArc": "Aún no tienes ningún plan.",
+    "buildArcDesc": "Un plan es tu carrera, su fecha y tus días disponibles: el generador organiza las semanas y el panel te muestra la sesión del día.",
+    "createFirst": "Crear mi plan",
+    "deleteTitle": "¿Eliminar este plan?",
+    "deleteConfirm": "\"{{name}}\" se eliminará definitivamente. Esta acción es irreversible.",
+    "deleteButton": "Eliminar",
+    "cancelButton": "Cancelar",
+    "headCount_one": "{{count}} plan",
+    "headCount_other": "{{count}} planes",
+    "headActive": "{{count}} en curso",
+    "activeSection": "En curso, {{count}}",
+    "doneSection": "Terminados, {{count}}",
+    "week": "Semana {{current}} de {{total}}",
+    "weekLabel": "Semana",
+    "startsOn": "Empieza el {{date}}",
+    "countdown": {
+      "days": "Dentro de {{count}} días",
+      "days_one": "Dentro de {{count}} día",
+      "days_other": "Dentro de {{count}} días",
+      "today_race": "Día de carrera",
+      "today_end": "Último día",
+      "race": "Carrera",
+      "end": "Fin del plan"
+    },
+    "stats": {
+      "sessions": "Sesiones hasta la fecha",
+      "volume": "Volumen hasta la fecha"
+    },
+    "next": "Próxima sesión",
+    "nextFallback": "Sesión",
+    "nextIntermediate": "Carrera intermedia",
+    "chips": {
+      "target": "Objetivo {{value}}"
+    },
+    "menu": {
+      "label": "Acciones del plan {{name}}",
+      "duplicate": "Duplicar",
+      "rename": "Cambiar nombre",
+      "delete": "Eliminar…",
+      "formats": {
+        "pdf": "PDF",
+        "ics": "ICS",
+        "json": "JSON",
+        "link": "Enlace"
+      },
+      "share": "Compartir",
+      "weekLabel": "Acciones de la semana {{name}}",
+      "exportShare": "Exportar o compartir",
+      "linkNote": "El enlace recoge los ajustes del plan, no tus cambios.",
+      "noLink": {
+        "free": "Sin enlace: este plan está construido a mano.",
+        "prebuilt": "No hay enlace para un plan predefinido.",
+        "noRaceDate": "Sin enlace: este plan no tiene fecha de carrera."
+      }
+    },
+    "renameLabel": "Nombre del plan",
+    "copySuffix": "(copia)",
+    "duplicated": "Plan duplicado: {{name}}",
+    "duplicateFailed": "No se ha podido duplicar el plan.",
+    "timeline": {
+      "aria_one": "{{count}} semana, semana {{week}} en curso, {{done}} sesiones hechas de {{planned}} previstas hasta la fecha",
+      "aria_other": "{{count}} semanas, semana {{week}} en curso, {{done}} sesiones hechas de {{planned}} previstas hasta la fecha",
+      "ariaEnded_one": "{{count}} semana, plan terminado, {{done}} sesiones hechas de {{planned}} previstas",
+      "ariaEnded_other": "{{count}} semanas, plan terminado, {{done}} sesiones hechas de {{planned}} previstas",
+      "weekShort": "S{{n}}"
+    },
+    "phaseShort": {
+      "base": "Base",
+      "build": "Desarrollo",
+      "peak": "Pico",
+      "taper": "Puesta a punto",
+      "recovery": "Recuperación"
+    },
+    "history": {
+      "plan": "Plan",
+      "period": "Periodo",
+      "sessions": "Sesiones",
+      "volume": "Volumen",
+      "weeks": "Semanas",
+      "actions": "Acciones"
+    }
+  },
+  "prebuilt": {
+    "notFound": "No se encuentra el plan",
+    "backToPlans": "Volver a los planes",
+    "useThisPlan": "Usar este plan",
+    "limitReached": "Has alcanzado el límite de 5 planes",
+    "planAdded": "¡Plan añadido!",
+    "trainingPhases": "Fases de entrenamiento",
+    "weekByWeek": "Programa semana a semana",
+    "recovery": "Recuperación",
+    "noSessions": "Ninguna sesión esta semana",
+    "raceDay": "¡Día de carrera!",
+    "seoFr": "Plan de entrenamiento {{name}} gratuito: {{weeks}} semanas, {{sessions}} sesiones/semana. {{desc}}",
+    "seoEn": "Plan de entrenamiento {{name}} gratuito: {{weeks}} semanas, {{sessions}} sesiones/semana. {{desc}}",
+    "seoDescription": "Plan de entrenamiento {{name}} gratuito: {{weeks}} semanas, {{sessions}} sesiones/semana. {{desc}}",
+    "seoTitle": "Plan {{name}}",
+    "weeksCount": "{{count}} semanas",
+    "weeksShort": "semanas",
+    "sessionsPerWeek": "sesiones por semana",
+    "sessionsCount": "{{count}} sesiones",
+    "difficulty": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "elite": "Élite"
+    },
+    "day": {
+      "0": "Lun",
+      "1": "Mar",
+      "2": "Mié",
+      "3": "Jue",
+      "4": "Vie",
+      "5": "Sáb",
+      "6": "Dom"
+    }
+  },
+  "prebuiltList": {
+    "title": "Planes listos para usar",
+    "description": "Planes estructurados, listos para usar de inmediato.",
+    "subtitle": "Planes estructurados, listos para usar de inmediato",
+    "back": "Volver",
+    "available_one": "{{count}} plan disponible",
+    "available_other": "{{count}} planes disponibles",
+    "missingKicker": "Aún no está en la estantería",
+    "missingBody": "{{practice}}: aún no hay un plan listo para usar. Son decenas de semanas de estructura que hay que escribir a mano, y un plan mal hecho sería peor que no tenerlo. El generador sabe construirlo: dispone de las tablas de volumen, fases y puesta a punto de esta práctica.",
+    "missingCta": "Construir un plan de {{practice}}"
+  },
+  "activity": {
+    "strength": "Fuerza",
+    "cycling": "Ciclismo",
+    "swimming": "Natación",
+    "yoga": "Yoga",
+    "rest": "Descanso activo",
+    "cross_training": "Otra actividad",
+    "commute": "Al trabajo en bici"
+  },
+  "targetSystems": {
+    "aerobic_base": "Base aeróbica",
+    "aerobic_power": "Potencia aeróbica",
+    "aerobic_threshold": "Umbral aeróbico",
+    "lactate_threshold": "Umbral de lactato",
+    "lactate_tolerance": "Tolerancia al lactato",
+    "vo2max": "VO2máx",
+    "speed": "Velocidad",
+    "strength": "Fuerza",
+    "mixed": "Mixto",
+    "neuromuscular": "Neuromuscular",
+    "race_specific": "Ritmo de carrera"
+  },
+  "workoutFilter": {
+    "all": "Todos",
+    "endurance": "Resistencia",
+    "long_run": "Tirada larga",
+    "tempo": "Tempo",
+    "threshold": "Umbral",
+    "vo2max": "VAM",
+    "fartlek": "Fartlek",
+    "hills": "Cuestas",
+    "race_pace": "Ritmo de carrera",
+    "recovery": "Recuperación",
+    "mixed": "Mixto",
+    "strength": "Fuerza",
+    "cross_training": "Actividades"
+  },
+  "unavailability": {
+    "title": "Indisponibilidades",
+    "add": "Añadir",
+    "addTitle": "Añadir una indisponibilidad",
+    "singleDay": "Un solo día",
+    "dateRange": "Intervalo de fechas",
+    "from": "Del",
+    "to": "Al",
+    "reason": "Motivo",
+    "reasonTravel": "Viaje",
+    "reasonInjury": "Lesión",
+    "reasonWork": "Trabajo",
+    "reasonWeather": "Tiempo atmosférico",
+    "reasonOther": "Otro",
+    "note": "Nota",
+    "blocked": "No disponible",
+    "empty": "Ninguna indisponibilidad",
+    "delete": "Eliminar"
+  },
+  "reschedule": {
+    "button": "Reprogramar",
+    "title": "Reprogramación automática",
+    "description": "Las sesiones planificadas en días bloqueados se marcarán como omitidas",
+    "windowLabel": "Ventana",
+    "windowWeeks": "{{count}} semanas",
+    "preview": "Vista previa de los cambios",
+    "noChanges": "No hace falta ningún cambio",
+    "skippedSession": "Omitida",
+    "skippedCount": "Se marcarán {{count}} sesión(es) como omitidas",
+    "apply": "Aplicar",
+    "applied": "Reprogramación aplicada",
+    "undo": "Deshacer",
+    "undone": "Reprogramación deshecha",
+    "blockedDrop": "Este día no está disponible",
+    "skippedIntact": "El resto del plan no cambia y puedes deshacerlo justo después."
+  },
+  "crossTraining": {
+    "cycling": "Ciclismo",
+    "swimming": "Natación",
+    "yoga": "Yoga / Estiramientos",
+    "rest": "Descanso activo",
+    "commute": "Al trabajo en bici"
+  },
+  "activitySession": {
+    "intensity": "Esfuerzo previsto",
+    "intensityEasy": "Suave",
+    "intensityModerate": "Moderado",
+    "intensityHard": "Duro",
+    "intensityHint": "Suave cuenta en Z2, moderado en Z3 y duro en Z4. El trayecto al trabajo en bici es suave.",
+    "commuteHint": "Según tu perfil: {{minutes}} min por trayecto. Ajústalo si haces ida y vuelta.",
+    "commuteNoProfile": "Indica tu trayecto al trabajo en bici en tu perfil para que aparezca ya rellenado aquí.",
+    "noDuration": "Duración por ajustar",
+    "menu": "Duración y esfuerzo"
+  },
+  "lastChange": {
+    "title": "Último cambio",
+    "undo": "Deshacer",
+    "undone": "Cambio deshecho",
+    "justNow": "ahora mismo",
+    "minutesAgo": "hace {{count}} min",
+    "hoursAgo": "hace {{count}} h"
+  },
+  "audit": {
+    "title": "Coherencia del plan",
+    "check": "Comprobar la coherencia",
+    "clean": "Plan coherente",
+    "errors": "{{count}} error(es)",
+    "warnings": "{{count}} advertencia(s)",
+    "infos": "{{count}} dato(s) informativo(s)",
+    "goToWeek": "Ver la semana {{week}}",
+    "fix": "Corregir",
+    "fixFailed": "No se ha aplicado la corrección.",
+    "intact": "El plan sigue siendo utilizable.",
+    "showList": "Ver el detalle",
+    "hideList": "Ocultar el detalle"
+  },
+  "adaptation": {
+    "title": "Adaptación del plan",
+    "description": "Ajustes propuestos para las próximas semanas",
+    "noChanges": "No hace falta ninguna adaptación",
+    "apply": "Aplicar la adaptación",
+    "keep": "Mantener el plan actual",
+    "applied": "Adaptación aplicada",
+    "undo": "Deshacer",
+    "undone": "Adaptación deshecha",
+    "volumeReduced": "Volumen reducido",
+    "volumeIncreased": "Volumen aumentado",
+    "recoveryInserted": "Semana de recuperación insertada",
+    "missedKey": "Sesión clave perdida",
+    "weekN": "Semana {{week}}",
+    "fatigue": "Fatiga",
+    "capacity": "Buena forma"
+  },
+  "raceRecovery": {
+    "title": "Balance de carrera",
+    "before": "Cuando haya pasado la carrera, cuenta aquí cómo ha ido. Tus respuestas ajustan la recuperación.",
+    "race": "Carrera",
+    "bodyShort": "Cuerpo",
+    "timeShort": "Tiempo",
+    "outcome": {
+      "label": "¿Cómo ha ido la carrera?",
+      "better": "Mejor de lo previsto",
+      "as_planned": "Según lo previsto",
+      "hard": "Difícil"
+    },
+    "body": {
+      "label": "¿Y el cuerpo?",
+      "fine": "Sin molestias",
+      "soreness": "Agujetas",
+      "pain": "Dolor localizado"
+    },
+    "painWasThere": "Dolor pasado",
+    "time": "Tu tiempo, si quieres",
+    "save": "Guardar el balance",
+    "cancel": "Cancelar",
+    "edit": "Editar el balance",
+    "effect": {
+      "easy": "Toda la recuperación sigue siendo suave.",
+      "normal_return": "El rodaje habitual vuelve antes del final de la recuperación.",
+      "no_run": "Nada de correr mientras siga el dolor."
+    },
+    "pending": "Las sesiones de recuperación aún no se han ajustado a tu balance.",
+    "adapt": "Ver qué cambia",
+    "painGone": "El dolor ha desaparecido",
+    "painBack": "El dolor ha vuelto",
+    "daysTitle": "Día a día",
+    "painTitle": "Mientras siga el dolor",
+    "emergencyTitle": "Urgencias",
+    "doctorTitle": "Cuándo acudir al médico",
+    "twoDays": "{{from}} y {{to}}",
+    "days": "Del {{from}} al {{to}}",
+    "doors": {
+      "race": {
+        "kicker": "Nueva carrera",
+        "title": "Prepara la próxima",
+        "body": "Un plan ajustado a su fecha, a partir de tu forma actual.",
+        "cta": "Crear un plan"
+      },
+      "fit": {
+        "kicker": "Sin carrera",
+        "title": "Mantén la forma",
+        "body": "Una semana lista, que colocas cuando quieras.",
+        "cta": "Elegir una semana"
+      }
+    },
+    "preview": {
+      "easy": "Vuelve la carrera a pie, siempre suave.",
+      "easyAgain": "Los rodajes vuelven a ser más cortos y suaves.",
+      "normal_return": "Todo va bien de momento, vuelve el rodaje habitual.",
+      "no_run": "Descanso, bici y piscina sustituyen la carrera hasta que indiques que el dolor ha desaparecido.",
+      "when": "Semana {{week}}, {{day}}",
+      "swapped": "{{to}}, {{duration}}, en lugar de {{from}}",
+      "added": "{{to}}, {{duration}}",
+      "removed": "Descanso en lugar de {{from}}"
+    },
+    "menuAdd": "Añadir la recuperación",
+    "menuRemove": "Quitar la recuperación",
+    "added": "Recuperación añadida después de la carrera",
+    "removed": "Recuperación retirada del plan",
+    "included": ", recuperación incluida",
+    "refineHint_one": "{{count}} semana suave después de la carrera, que tu balance ajustará después.",
+    "refineHint_other": "{{count}} semanas suaves después de la carrera, que tu balance ajustará después.",
+    "refine": "Recuperación después de la carrera"
+  },
+  "guidance": {
+    "title": "Guía de la semana",
+    "tipLabel": "Consejo:",
+    "collapse": "Ocultar la guía",
+    "expand": "Mostrar la guía",
+    "restDay": "Mantener al menos 1 día de descanso",
+    "longRun": "Colocar una tirada larga",
+    "easyRun": "Añadir una sesión suave",
+    "easyRuns_one": "Añadir {{count}} sesión suave",
+    "easyRuns_other": "Añadir {{count}} sesiones suaves",
+    "recoveryRun": "Añadir una sesión de recuperación",
+    "qualityBase": "Añadir un fartlek o cuestas",
+    "qualityBuild": "Añadir una sesión de VO2máx o umbral",
+    "qualityBuild2": "Añadir una segunda sesión de calidad (umbral, cuestas o fartlek)",
+    "qualityPeak": "Añadir una sesión de umbral o de ritmo específico",
+    "qualityPeak2": "Añadir una segunda sesión de calidad (tempo, VO2máx)",
+    "qualityTaper": "Añadir un recordatorio de ritmo específico (corto)",
+    "recoveryWeekNote": "Semana de descarga: prioriza las sesiones suaves, sin intensidad",
+    "phaseBase": "Fase de base, construye tu resistencia aeróbica con volumen suave.",
+    "phaseBuild": "Fase de desarrollo, aumenta progresivamente la intensidad con sesiones de calidad.",
+    "phasePeak": "Fase de pico, afina tus ritmos específicos, te acercas a tu mejor forma.",
+    "phaseTaper": "Fase de puesta a punto, reduce el volumen y mantén algo de intensidad para llegar con frescura.",
+    "phaseRecovery": "Semana de recuperación, deja que tu cuerpo asimile las adaptaciones."
+  },
+  "intermediateGoals": {
+    "title": "Carreras intermedias",
+    "subtitle": "Añade carreras de preparación antes de tu objetivo principal",
+    "add": "Añadir una carrera",
+    "remove": "Quitar",
+    "skip": "Omitir este paso",
+    "maxReached": "Máximo 5 carreras intermedias",
+    "distance": "Distancia",
+    "date": "Fecha de la carrera",
+    "name": "Nombre de la carrera",
+    "namePlaceholder": "P. ej., 10 km de Valencia",
+    "priority": "Prioridad",
+    "priorityA": "Objetivo importante",
+    "priorityADesc": "Pequeña puesta a punto + recuperación real",
+    "priorityB": "Carrera de preparación",
+    "priorityBDesc": "Descarga moderada, se mantiene la progresión",
+    "priorityC": "Carrera de entrenamiento",
+    "priorityCDesc": "Se trata como una sesión estructurada",
+    "validation": {
+      "tooCloseToMain": "Demasiado cerca de la carrera principal (mínimo 2 semanas)",
+      "tooCloseToOther": "Demasiado cerca de otra carrera intermedia (mínimo 2 semanas)",
+      "afterMain": "La fecha debe ser anterior a la carrera principal",
+      "beforeStart": "La fecha debe ser posterior al inicio del plan",
+      "priorityAInTaper": "Una carrera de prioridad A no puede estar tan cerca del objetivo principal",
+      "invalidDate": "Fecha no válida (formato esperado: AAAA-MM-DD)",
+      "distanceTooLongForPriority": "Una carrera de esta distancia se tratará automáticamente como un objetivo importante (A)",
+      "distanceLongerThanMain": "La distancia de esta carrera supera la del objetivo principal"
+    },
+    "weekLabel": "Carrera intermedia",
+    "raceDayLabel": "Día de carrera intermedia",
+    "badge": {
+      "A": "Objetivo A",
+      "B": "Preparación B",
+      "C": "Prueba C"
+    }
+  },
+  "newPlan": {
+    "kicker": "Nuevo plan",
+    "backToStart": "Volver a elegir la práctica",
+    "title": "¿Cómo quieres construir tu plan?",
+    "lede": "El generador lo organiza por ti o colocas tú las sesiones. En ambos casos, todo sigue siendo modificable.",
+    "doorsTitle": "Las tres formas de crear un plan",
+    "assistedKicker": "El generador",
+    "assistedTitle": "Plan asistido",
+    "assistedBody": "Respondes sobre tu carrera, tu nivel y tu semana. El plan sale estructurado, sesión a sesión.",
+    "freeKicker": "De 4 a 52 semanas",
+    "freeTitle": "Plan libre",
+    "freeBody": "Un calendario vacío, con la duración que elijas. Colocas cada sesión a mano.",
+    "prebuiltTitle": "Planes listos para usar",
+    "prebuiltBody": "Planes ya construidos, desde 5 km hasta maratón y un trail corto. Úsalos tal cual y ajústalos después."
+  },
+  "freePlan": {
+    "back": "Volver",
+    "kicker": "De {{min}} a {{max}} semanas",
+    "title": "Plan libre",
+    "heading": "Un calendario vacío para rellenar",
+    "seoDescription": "Crea un plan de entrenamiento vacío y coloca tus sesiones a mano.",
+    "subtitle": "Eliges la duración y la frecuencia; las sesiones las colocas tú, cuando quieras.",
+    "planName": "Nombre del plan",
+    "namePlaceholder": "p. ej., Preparación del maratón de primavera",
+    "nameRequired": "Ponle un nombre al plan para poder encontrarlo.",
+    "numberOfWeeks": "Duración del plan",
+    "weeksValue": "{{n}} semanas",
+    "weeksHint": "Entre {{min}} y {{max}} semanas.",
+    "daysPerWeek": "Sesiones por semana",
+    "daysPerWeekHint": "El número de días que tienes previsto correr.",
+    "startDate": "Fecha de inicio",
+    "startNow": "Empezar ahora",
+    "chooseDate": "Elegir una fecha",
+    "endsOn": "Fin el {{date}}",
+    "advancedOptions": "Opciones avanzadas",
+    "noneSelected": "Ninguno",
+    "create": "Crear el plan",
+    "createNote": "{{n}} semanas vacías, para rellenar sesión a sesión"
+  },
+  "wizard": {
+    "draftBody": "Tus respuestas de la última vez siguen aquí. Retoma donde lo dejaste o empieza de cero.",
+    "errorTitle": "No se ha generado el plan",
+    "errorHint": "Tus respuestas siguen intactas: vuelve a intentarlo o retrocede para cambiar una respuesta."
+  },
+  "race": {
+    "title": "¿Qué estás preparando?",
+    "subtitle": "Una carrera o un bloque sin carrera en mente. Esto determina las preguntas siguientes.",
+    "noRace": "¿Sin carrera en mente?",
+    "otherWays": "Prefieres",
+    "prebuiltLink": "un plan ya escrito",
+    "freeLink": "un calendario vacío para rellenar tú"
+  },
+  "event": {
+    "title": "Tu carrera",
+    "subtitle": "La fecha determina la duración del plan: al menos {{min}} semanas.",
+    "prepTitle": "Carreras de preparación",
+    "prepBody": "Hasta cinco carreras antes del objetivo; el plan reduce la carga en torno a ellas."
+  },
+  "practice": {
+    "title": "¿Qué estás preparando?",
+    "subtitle": "Esto determina todo lo demás: las distancias propuestas y las preguntas.",
+    "distanceCount_one": "{{count}} distancia",
+    "distanceCount_other": "{{count}} distancias",
+    "workoutCount_one": "{{count}} sesión",
+    "workoutCount_other": "{{count}} sesiones",
+    "planCount_one": "{{count}} plan listo",
+    "planCount_other": "{{count}} planes listos",
+    "noPlanYet": "ningún plan listo",
+    "road": {
+      "label": "Asfalto",
+      "body": "De 5 km a maratón, sobre asfalto."
+    },
+    "trail": {
+      "label": "Trail",
+      "body": "Del trail corto a los 60 km: desnivel, terreno, bajadas."
+    }
+  },
+  "terrain": {
+    "title": "¿En qué terreno corres?",
+    "subtitle": "El terreno y el desnivel orientan la elección de las sesiones.",
+    "kind": "Tipo de terreno",
+    "kindDesc": "Del más corrible al más empinado. En caso de duda, elige sendero corrible.",
+    "kinds": {
+      "trail_runnable": "Sendero corrible",
+      "trail_technical": "Técnico",
+      "mountain": "Montaña"
+    },
+    "elevation": "Desnivel positivo de la carrera (m)",
+    "elevationPlaceholder": "P. ej., 1200",
+    "elevationDesc": "El D+ total anunciado por la organización. Opcional."
+  },
+  "page": {
+    "back": "Planes",
+    "tools": {
+      "plan": "El plan, todas las semanas",
+      "edit": "Editar el plan",
+      "more": "Acciones del plan {{name}}",
+      "planShort": "El plan",
+      "editShort": "Editar"
+    },
+    "countdown": {
+      "days": "{{count}} días para la carrera",
+      "days_one": "{{count}} día para la carrera",
+      "days_other": "{{count}} días para la carrera",
+      "end": "para el fin del plan, {{date}}",
+      "endDay": "Último día del plan"
+    },
+    "week": {
+      "title": "Semana {{n}}",
+      "of": "de {{total}}",
+      "meta": "{{phase}}, del {{dates}}",
+      "range": "Del {{from}} al {{to}}",
+      "prev": "Semana anterior",
+      "next": "Semana siguiente",
+      "sessions": "Las sesiones de la semana {{n}}",
+      "today": "Esta semana",
+      "todayLabel": "Volver a la semana actual, semana {{n}}",
+      "nav": "Cambiar de semana",
+      "open": "{{week}}, {{meta}}, ver todas las semanas",
+      "now": "{{label}}, semana actual"
+    },
+    "bars": {
+      "label": "Los siete días de la semana {{n}}",
+      "rest": "{{day}} descanso",
+      "planned": "{{day}} {{planned}} previstas",
+      "skipped": "{{day}} {{planned}} previstas, omitida",
+      "done": "{{day}} {{done}} hechas",
+      "partial": "{{day}} {{done}} hechas de {{planned}}",
+      "today": "hoy"
+    },
+    "day": {
+      "rest": "Descanso",
+      "today": "Hoy"
+    },
+    "tag": {
+      "long_run": "Tirada larga",
+      "key": "Sesión clave",
+      "offPlan": "Fuera del plan",
+      "blocked": "No disponible"
+    },
+    "race": {
+      "title": "Carrera",
+      "intermediate": "Carrera intermedia"
+    },
+    "status": {
+      "done": "{{name}}, hecha, cambiar el estado",
+      "modified": "{{name}}, hecha con cambios, cambiar el estado",
+      "skipped": "{{name}}, omitida, cambiar el estado",
+      "todo": "{{name}}, por hacer, indicar el estado",
+      "offPlan": "{{name}}, hecha, fuera del plan"
+    },
+    "open": "Abrir {{name}}",
+    "addActivity": "Añadir una actividad",
+    "review": "Por revisar",
+    "empty": {
+      "title": "Este plan aún no tiene sesiones.",
+      "action": "Añadir sesiones"
+    },
+    "sheet": {
+      "title": "El plan",
+      "subtitleRace_one": "{{count}} semana, carrera el {{date}}",
+      "subtitleRace_other": "{{count}} semanas, carrera el {{date}}",
+      "subtitle_one": "{{count}} semana, hasta el {{date}}",
+      "subtitle_other": "{{count}} semanas, hasta el {{date}}",
+      "prediction": "Tiempo estimado {{time}}",
+      "weeks": "Semanas",
+      "numbers": "Cifras",
+      "view": "Lo que muestra el panel",
+      "weekShort": "S{{n}}",
+      "weekItem": "Semana {{n}}, {{phase}}, {{dates}}, {{done}} hechas de {{planned}}"
+    },
+    "menu": {
+      "editDates": "Editar las fechas",
+      "addDates": "Añadir fechas",
+      "addWeek": "Añadir una semana"
+    },
+    "rename": {
+      "title": "Cambiar el nombre del plan",
+      "label": "Nombre del plan",
+      "save": "Cambiar nombre"
+    },
+    "duplicated": {
+      "open": "Abrir"
+    },
+    "edit": {
+      "title": "Editar el plan",
+      "addSession": "Añadir una sesión",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "changeLabel": "Plan modificado",
+      "saved": "Plan guardado",
+      "undoSaved": "Deshacer la última modificación",
+      "sessionAdded": "{{name}}, sesión añadida",
+      "sessionRemoved": "{{name}}, sesión retirada",
+      "saveFailed": "No se han podido guardar los cambios.",
+      "discarded": "Cambios descartados",
+      "grip": "Arrastrar para mover {{name}}",
+      "actions": "Acciones para {{name}}",
+      "change": "Cambiar de sesión",
+      "redraw": "Sacar otra sesión",
+      "move": "Mover…",
+      "duplicate": "Duplicar",
+      "remove": "Quitar",
+      "redrawEmpty": "No hay otra sesión para este hueco.",
+      "moveTitle": "Mover la sesión",
+      "moveDescription": "{{name}}: elige la semana y el día.",
+      "moveWeek": "Semana",
+      "moveDay": "Día",
+      "moveCurrent": "día actual",
+      "leaveTitle": "¿Salir sin guardar?",
+      "leaveBody": "Se perderán los cambios hechos en este modo.",
+      "leaveStay": "Seguir editando",
+      "leaveDiscard": "Salir sin guardar",
+      "dropHere": "Soltar aquí"
+    },
+    "change": {
+      "title": "Cambiar de sesión",
+      "search": "Buscar una sesión",
+      "families": "Familia",
+      "family": {
+        "hills_trail": "Cuestas y trail",
+        "road": "Asfalto",
+        "strength": "Fuerza",
+        "cycling": "Ciclismo",
+        "swimming": "Natación"
+      },
+      "intensity": "Intensidad",
+      "intensityAll": "Todas las intensidades",
+      "level": {
+        "0": "Suave",
+        "1": "Moderada",
+        "2": "Alta"
+      },
+      "duration": "Duración",
+      "durationAll": "Todas las duraciones",
+      "band": {
+        "short": "Menos de 30 min",
+        "medium": "De 30 a 60 min",
+        "long": "Más de 60 min"
+      },
+      "count_one": "{{count}} sesión",
+      "count_other": "{{count}} sesiones",
+      "sort": "Ordenar",
+      "sortMatch": "Las más parecidas",
+      "sortDuration": "Las más cortas",
+      "easier": "Alternativa más suave",
+      "time": "Tiempo",
+      "distance": "Distancia estimada",
+      "load": "Carga",
+      "tss": "~{{tss}} TSS",
+      "empty": "Ninguna sesión coincide.",
+      "loading": "Cargando el catálogo",
+      "replaced": "Sesión reemplazada por {{name}}",
+      "undo": "Deshacer",
+      "undone": "Sustitución deshecha",
+      "label": "{{from}} reemplazada por {{to}}",
+      "pick": "Elegir {{name}}, {{time}}"
+    },
+    "validate": {
+      "label": "Validar la semana",
+      "count": "{{done}}/{{total}} cerradas"
+    },
+    "ticks": "Referencias en minutos",
+    "summary": {
+      "race_one": "{{count}} semana, {{km}} km, carrera el {{date}}",
+      "race_other": "{{count}} semanas, {{km}} km, carrera el {{date}}",
+      "end_one": "{{count}} semana, {{km}} km, hasta el {{date}}",
+      "end_other": "{{count}} semanas, {{km}} km, hasta el {{date}}",
+      "label": "Ver las cifras del plan"
+    }
+  },
+  "parcours": {
+    "goal": {
+      "title": "¿Qué estás preparando?",
+      "road": "Asfalto",
+      "trail": "Trail",
+      "weeksRange": "De {{min}} a {{max}} semanas",
+      "upTo": "hasta {{km}} km",
+      "ready_one": "Listo",
+      "ready_other": "{{count}} listos",
+      "readyA11y_one": "{{name}}, {{count}} plan listo para usar",
+      "readyA11y_other": "{{name}}, {{count}} planes listos para usar",
+      "noRace": "Sin carrera en mente",
+      "readyAvailable": "{{hint}}, plan listo disponible",
+      "purpose": {
+        "base_building": "Construir mi base",
+        "return_from_injury": "Retomar",
+        "beginner_start": "Empezar"
+      },
+      "purposeHint": {
+        "base_building": "Resistencia, sin fecha",
+        "return_from_injury": "Tras una pausa o una lesión",
+        "beginner_start": "Mis primeras semanas"
+      },
+      "blank": "Partir de un calendario vacío",
+      "blankHint": "Colocas tú cada sesión"
+    },
+    "date": {
+      "title": "¿Cuándo es tu carrera?",
+      "lede": "{{goal}}. Necesitas al menos {{min}} semanas de preparación.",
+      "pick": "Elige el día de la carrera.",
+      "weeks_one": "{{count}} semana",
+      "weeks_other": "{{count}} semanas",
+      "live": " de preparación, del {{start}} al {{end}}",
+      "name": "Nombre de la carrera",
+      "optional": "opcional",
+      "namePlaceholder": "Trail de la Sierra",
+      "calendar": "Día de la carrera"
+    },
+    "duration": {
+      "title": "¿Durante cuántas semanas?",
+      "lede": "{{goal}}. Podrás ampliar el plan más adelante.",
+      "weeks": "semanas",
+      "range": "Del {{start}} al {{end}}",
+      "prebuilt": "{{name}} dura {{count}} semanas."
+    },
+    "path": {
+      "title": "¿Un plan ya hecho o a medida?",
+      "ledeRace": "Ambos terminan el {{date}}, día de tu carrera.",
+      "ledeOpen": "Ambos empiezan el {{date}}",
+      "ready": "Listo para usar",
+      "weeks_one": "{{count}} semana",
+      "weeks_other": "{{count}} semanas",
+      "perWeek_one": "{{count}} sesión por semana",
+      "perWeek_other": "{{count}} sesiones por semana",
+      "starts": "Empieza el {{date}}",
+      "tooShort": "Necesitas {{needed}} semanas, quedan {{available}}",
+      "custom": "A medida",
+      "customTitle": "Hecho para ti",
+      "customFacts": "tus días, tu nivel",
+      "customBody": "Tres respuestas sobre tu nivel y tu semana, y el plan se construye.",
+      "all": "Ver todos los planes listos"
+    },
+    "you": {
+      "title": "Tú y tu semana",
+      "lede": "Casi todo está ya rellenado. Indica tu nivel y lo que corres actualmente; cambia el resto si hace falta.",
+      "level": "Tu nivel",
+      "levelHint": {
+        "beginner": "menos de 15 km por semana",
+        "intermediate": "de 20 a 40 km por semana",
+        "advanced": "de 40 a 70 km por semana",
+        "elite": "más de 70 km por semana",
+        "none": "Elige el que se parezca a ti, según lo que corres actualmente."
+      },
+      "vma": "VAM, si la conoces",
+      "aim": "Tu objetivo",
+      "rhythm": "Tu frecuencia",
+      "aims": {
+        "finish": "Terminar",
+        "time": "Un tiempo",
+        "compete": "Rendir al máximo"
+      },
+      "aimHint": {
+        "finish": "Progresión gradual, mucha resistencia.",
+        "time": "Equilibrio entre calidad y resistencia.",
+        "compete": "Más intensidad, más volumen."
+      },
+      "see": "Ver mi plan",
+      "weeklyKmHint": "Tu plan parte de ahí. Sin respuesta, parte de la referencia de tu nivel.",
+      "chooseLevel": "Elige tu nivel para ver tu plan."
+    },
+    "preview": {
+      "custom": "A medida",
+      "ready": "Listo para usar",
+      "titleRace": "{{goal}}, {{date}}",
+      "range": ", del {{start}} al {{end}}",
+      "raceDay": ", día de la carrera",
+      "perWeek": "Por semana",
+      "perWeekValue_one": "{{count}} sesión",
+      "perWeekValue_other": "{{count}} sesiones",
+      "peak": "Semana con más carga",
+      "longest": "Salida más larga",
+      "create": "Crear el plan",
+      "noVma": "Ritmos estimados a partir de tu nivel, al no tener tu VAM.",
+      "noVmaLink": "Indicarla en tu perfil",
+      "week1": "Tu primera semana",
+      "timeline": "El plan, semana a semana"
+    },
+    "refine": {
+      "title": "Afinar",
+      "summaryRoad": "fuerza, volumen actual, ritmo, carreras de preparación",
+      "summaryTrail": "fuerza, volumen actual, terreno, carreras de preparación",
+      "thisWeek": "Empezar esta semana",
+      "thisWeekHint": "La semana 1 empieza el {{date}}; los días ya pasados quedan vacíos.",
+      "strength": "Añadir fuerza",
+      "strengthFreq": "Sesiones de fuerza",
+      "strengthPerWeek_one": "{{count}} por semana",
+      "strengthPerWeek_other": "{{count}} por semana",
+      "weeklyKm": "Lo que corres ahora",
+      "weeklyKmUnit": "km por semana",
+      "longRunKm": "Tu salida reciente más larga",
+      "longRunKmUnit": "km",
+      "elevationUnit": "m D+",
+      "prep": "Carreras de preparación"
+    },
+    "aside": {
+      "kicker": "Tu plan",
+      "newPlan": "Nuevo plan",
+      "goal": "Objetivo",
+      "race": "Carrera",
+      "duration": "Duración",
+      "start": "Inicio",
+      "week": "Semana tipo",
+      "weekValue": "{{count}} sesiones, tirada larga el {{day}}",
+      "empty": "La línea temporal aparece al elegir la fecha."
+    },
+    "back": "Planes"
+  },
+  "assistant": {
+    "title": "Con tu asistente de IA",
+    "lead": "ChatGPT, Claude o Gemini escriben un enlace y Zoned construye el plan. Copia este mensaje y cambia lo que está entre corchetes.",
+    "message": "Prepárame un plan Zoned para una [media maratón] el [{{date}}]. Corro [3] veces por semana y busco [1 h 45]. Lee https://zoned.run/llms.txt y dame el enlace de importación de Zoned, sin describir el plan.",
+    "copy": "Copiar el mensaje",
+    "copied": "Mensaje copiado",
+    "copyFailed": "No se puede copiar, selecciona el mensaje a mano",
+    "how": "Cómo funciona",
+    "note": "No se guarda nada hasta que pulses {{add}}."
+  }
+}

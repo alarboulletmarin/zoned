@@ -1,0 +1,212 @@
+{
+  "/calculators/vma": {
+    "$src": "0de1ab38",
+    "anchors": [
+      "Equivalencias entre distancias, de 5 km a maratón",
+      "Pasar de un 10 km a un maratón"
+    ]
+  },
+  "/learn/testing-vma": {
+    "$src": "92262d01",
+    "anchors": [
+      "Medir tu VAM y tu FCmáx",
+      "Protocolos para determinar tu VAM"
+    ]
+  },
+  "/workout/ASS-008": {
+    "$src": "67f3e170",
+    "anchors": [
+      "Test MAF, 5 km por frecuencia cardíaca",
+      "Seguir el progreso aeróbico con el test MAF"
+    ]
+  },
+  "/workout/ASS-005": {
+    "$src": "22787a36",
+    "anchors": [
+      "Test de Cooper, 12 minutos",
+      "Estimar tu VO2máx en 12 minutos"
+    ]
+  },
+  "/workout/ASS-007": {
+    "$src": "d309689d",
+    "anchors": [
+      "Yasso 800, predecir tu maratón",
+      "Diez veces 800 m para el maratón"
+    ]
+  },
+  "/glossary/surge": {
+    "$src": "f9dd0868",
+    "anchors": [
+      "El cambio de ritmo, o surge",
+      "Acelerar de 20 a 40 segundos sin recuperar"
+    ]
+  },
+  "/glossary/tempo-run": {
+    "$src": "0816eb8e",
+    "anchors": [
+      "El rodaje al umbral, el tempo",
+      "Correr a tempo, zona 3"
+    ]
+  },
+  "/glossary/strides": {
+    "$src": "35770ad6",
+    "anchors": [
+      "Las rectas, o strides",
+      "Aceleraciones cortas al final del rodaje"
+    ]
+  },
+  "/glossary/zone-1": {
+    "$src": "68966245",
+    "anchors": [
+      "Zona 1, recuperación",
+      "Ritmo y frecuencia en zona 1"
+    ]
+  },
+  "/glossary/zone-4": {
+    "$src": "557654c9",
+    "anchors": [
+      "Zona 4, el umbral",
+      "Aguantar el umbral, zona 4"
+    ]
+  },
+  "/glossary/zone-5": {
+    "$src": "3c0af69c",
+    "anchors": [
+      "Zona 5, cerca de la VAM",
+      "Series en zona 5"
+    ]
+  },
+  "/glossary/vitesse-critique": {
+    "$src": "5ecb4e52",
+    "anchors": [
+      "La velocidad crítica",
+      "CSS y velocidad crítica"
+    ]
+  },
+  "/glossary/oscillation-verticale": {
+    "$src": "b177341a",
+    "anchors": [
+      "La oscilación vertical",
+      "Limitar el rebote en cada zancada"
+    ]
+  },
+  "/glossary/cycle-foulee": {
+    "$src": "5c57f2ce",
+    "anchors": [
+      "El ciclo de la zancada",
+      "Apoyo del pie y ciclo de la pierna"
+    ]
+  },
+  "/glossary/temps-contact-sol": {
+    "$src": "75b0570a",
+    "anchors": [
+      "El tiempo de contacto con el suelo",
+      "Cuánto tiempo permanece apoyado el pie"
+    ]
+  },
+  "/glossary/medio-pied": {
+    "$src": "1fe28014",
+    "anchors": [
+      "El apoyo de mediopié",
+      "Apoyar el pie plano, no de talón"
+    ]
+  },
+  "/glossary/attaque-talon": {
+    "$src": "8c7f16c7",
+    "anchors": [
+      "El apoyo de talón",
+      "Qué cambia al apoyar de talón"
+    ]
+  },
+  "/glossary/semi-marathon": {
+    "$src": "101040ad",
+    "anchors": [
+      "Preparar una media maratón",
+      "Ritmo y sesiones para la media"
+    ]
+  },
+  "/glossary/peaking": {
+    "$src": "e9e249a2",
+    "anchors": [
+      "El pico de forma",
+      "Llegar a tu mejor nivel el día de la carrera"
+    ]
+  },
+  "/learn/warmup": {
+    "$src": "7cab7b10",
+    "anchors": [
+      "Construir tu calentamiento",
+      "Calentamiento antes de unas series o una carrera"
+    ]
+  },
+  "/learn/supercompensation": {
+    "$src": "22c41639",
+    "anchors": [
+      "La supercompensación",
+      "Por qué la forma sube tras la fatiga"
+    ]
+  },
+  "/learn/zones": {
+    "$src": "8e8857c1",
+    "anchors": [
+      "Las 6 zonas de entrenamiento",
+      "Para qué sirve cada zona"
+    ]
+  },
+  "/race-simulator": {
+    "$src": "3de665db",
+    "anchors": [
+      "Simulador de ritmo y avituallamiento",
+      "Prever tu maratón kilómetro a kilómetro"
+    ]
+  },
+  "/guides": {
+    "$src": "2e69ea11",
+    "anchors": [
+      "Guías de calentamiento, carrera y nutrición",
+      "Las guías prácticas"
+    ]
+  },
+  "/calculators/css": {
+    "$src": "e03e5e53",
+    "anchors": [
+      "Calculadora de velocidad crítica en natación",
+      "Medir tu CSS"
+    ]
+  },
+  "/calculators/allures": {
+    "$src": "a6c4eb13",
+    "anchors": [
+      "Calculadora de ritmos",
+      "Pasar de una marca a un ritmo"
+    ]
+  },
+  "/calculators/table-allures": {
+    "$src": "55a78590",
+    "anchors": [
+      "Tabla de ritmos",
+      "Consultar tu ritmo por kilómetro"
+    ]
+  },
+  "/workout/FAR-013": {
+    "$src": "7819540c",
+    "anchors": [
+      "Fartlek 2/1 de larga distancia",
+      "Alternar 2 minutos rápidos y 1 minuto suave"
+    ]
+  },
+  "/compare/runna": {
+    "$src": "3393457d",
+    "anchors": [
+      "Alternativa a Runna, sin suscripción",
+      "Zoned frente a Runna"
+    ]
+  },
+  "/compare/kiprun-pacer": {
+    "$src": "cba58871",
+    "anchors": [
+      "Runna, Kiprun Pacer y Zoned",
+      "Comparar Kiprun Pacer"
+    ]
+  }
+}

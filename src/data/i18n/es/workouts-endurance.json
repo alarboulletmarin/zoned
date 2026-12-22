@@ -1,0 +1,512 @@
+{
+  "END-001": {
+    "$src": "6119719b",
+    "coachingTips": [
+      "Busca la parte alta de Z2 sin pasar a Z3",
+      "Respira de forma regular y controlada",
+      "Varía los recorridos para mantener la motivación"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y terminar agotado",
+      "Descuidar esta sesión por entrenamientos más intensos"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma progresiva",
+    "cooldownTemplate.0.description": "Vuelta a la calma progresiva",
+    "description": "Carrera continua en zona 2 para desarrollar la resistencia de base. Ritmo cómodo que permite mantener una conversación.",
+    "mainSetStructure.0.description": "Carrera continua en Z2",
+    "mainSetTemplate.0.description": "Carrera continua en Z2",
+    "name": "Resistencia aeróbica de base",
+    "warmupStructure.0.description": "Caminar rápido o trotar muy despacio",
+    "warmupTemplate.0.description": "Caminar rápido o trotar muy despacio"
+  },
+  "END-002": {
+    "$src": "9eab3c6b",
+    "coachingTips": [
+      "El aumento debe ser muy progresivo",
+      "Controla tu respiración",
+      "Ideal para preparar las tiradas largas"
+    ],
+    "commonMistakes": [
+      "Acelerar demasiado bruscamente entre fases",
+      "Terminar demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Carrera continua con aumento progresivo de la intensidad. Empieza en Z1 y termina en Z2 alta.",
+    "mainSetStructure.0.description": "Carrera en Z2 baja",
+    "mainSetStructure.1.description": "Carrera en Z2 media",
+    "mainSetStructure.2.description": "Carrera en Z2 alta",
+    "mainSetTemplate.0.description": "Carrera en Z2 baja",
+    "mainSetTemplate.1.description": "Carrera en Z2 media",
+    "mainSetTemplate.2.description": "Carrera en Z2 alta",
+    "name": "Rodaje progresivo de resistencia",
+    "warmupStructure.0.description": "Rodaje lento",
+    "warmupTemplate.0.description": "Rodaje lento"
+  },
+  "END-003": {
+    "$src": "adc4dbae",
+    "coachingTips": [
+      "El objetivo es la duración, no la velocidad",
+      "Camina si hace falta para completar la duración",
+      "Aumenta un 5-10% semanal como máximo"
+    ],
+    "commonMistakes": [
+      "Querer ir demasiado rápido",
+      "Aumentar la duración demasiado deprisa"
+    ],
+    "cooldownStructure.0.description": "Trotar y después caminar",
+    "cooldownTemplate.0.description": "Trotar y después caminar",
+    "description": "Versión ampliada del rodaje de base para principiantes. Aumento progresivo de la duración.",
+    "mainSetStructure.0.description": "Carrera continua en Z2 baja",
+    "mainSetTemplate.0.description": "Carrera continua en Z2 baja",
+    "name": "Rodaje largo para principiantes",
+    "warmupStructure.0.description": "Caminar 5 min y después trotar despacio",
+    "warmupTemplate.0.description": "Caminar 5 min y después trotar despacio"
+  },
+  "END-004": {
+    "$src": "8285a802",
+    "coachingTips": [
+      "Mantén un esfuerzo constante, no un ritmo constante",
+      "Acorta la zancada en subida",
+      "Aprovecha las bajadas para recuperar"
+    ],
+    "commonMistakes": [
+      "Atacar las subidas demasiado fuerte",
+      "Frenar en exceso al bajar"
+    ],
+    "cooldownStructure.0.description": "Regreso al llano",
+    "cooldownTemplate.0.description": "Regreso al llano",
+    "description": "Rodaje de resistencia en terreno ondulado. Desarrolla la fuerza y la adaptación a los cambios del terreno.",
+    "mainSetStructure.0.description": "Carrera en terreno ondulado, esfuerzo constante",
+    "mainSetTemplate.0.description": "Carrera en terreno ondulado, esfuerzo constante",
+    "name": "Rodaje en terreno ondulado",
+    "warmupStructure.0.description": "Rodaje en llano",
+    "warmupTemplate.0.description": "Rodaje en llano"
+  },
+  "END-005": {
+    "$src": "60662220",
+    "coachingTips": [
+      "Haz los ejercicios de técnica en un terreno llano y estable",
+      "Concéntrate en la calidad del movimiento",
+      "Bastan 2x20 m por ejercicio"
+    ],
+    "commonMistakes": [
+      "Hacer los ejercicios de técnica demasiado rápido",
+      "Descuidar la técnica por buscar velocidad"
+    ],
+    "cooldownStructure.0.description": "Rodaje lento",
+    "cooldownTemplate.0.description": "Rodaje lento",
+    "description": "Rodaje intercalado con ejercicios de técnica. Mejora la economía de carrera mientras desarrolla la resistencia.",
+    "mainSetStructure.0.description": "Rodaje Z2",
+    "mainSetStructure.1.description": "Ejercicios de técnica (talones al glúteo, rodillas altas, pasos laterales)",
+    "mainSetStructure.2.description": "Rodaje Z2",
+    "mainSetTemplate.0.description": "Rodaje Z2",
+    "mainSetTemplate.1.description": "Ejercicios de técnica (talones al glúteo, rodillas altas, pasos laterales)",
+    "mainSetTemplate.2.description": "Rodaje Z2",
+    "name": "Rodaje con técnica",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "END-006": {
+    "$src": "94ea3b4d",
+    "coachingTips": [
+      "Hidrátate antes de salir",
+      "Lleva un gel de emergencia",
+      "Máximo 1 h, mantente en Z1-Z2 baja"
+    ],
+    "commonMistakes": [
+      "Correr demasiado tiempo o demasiado rápido en ayunas",
+      "No hidratarse antes",
+      "Hacer una sesión intensa en ayunas"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Rodaje matutino en ayunas para mejorar la oxidación de grasas. Solo para corredores habituados.",
+    "mainSetStructure.0.description": "Rodaje Z1-Z2 baja",
+    "mainSetTemplate.0.description": "Rodaje Z1-Z2 baja",
+    "name": "Rodaje en ayunas",
+    "warmupStructure.0.description": "Inicio muy progresivo",
+    "warmupTemplate.0.description": "Inicio muy progresivo"
+  },
+  "END-007": {
+    "$src": "6891d787",
+    "coachingTips": [
+      "Adáptate al ritmo del grupo",
+      "La prueba: poder conversar con facilidad",
+      "Perfecto para las salidas del fin de semana"
+    ],
+    "commonMistakes": [
+      "Forzar el ritmo del grupo",
+      "Dejarse llevar a un ritmo demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Regreso juntos",
+    "cooldownTemplate.0.description": "Regreso juntos",
+    "description": "Rodaje social en grupo a ritmo de conversación. Ideal para la motivación y el disfrute.",
+    "mainSetStructure.0.description": "Rodaje en grupo al ritmo del más lento",
+    "mainSetTemplate.0.description": "Rodaje en grupo al ritmo del más lento",
+    "name": "Rodaje en grupo",
+    "warmupStructure.0.description": "Reunirse y salir con calma",
+    "warmupTemplate.0.description": "Reunirse y salir con calma"
+  },
+  "END-008": {
+    "$src": "7b7e9e23",
+    "coachingTips": [
+      "Más lento que tu ritmo habitual",
+      "Ideal al día siguiente de una sesión de VAM",
+      "Prioriza la comodidad"
+    ],
+    "commonMistakes": [
+      "Querer compensar una mala sesión",
+      "Correr en Z2 alta en lugar de Z2 baja"
+    ],
+    "cooldownStructure.0.description": "Regreso en Z1",
+    "cooldownTemplate.0.description": "Regreso en Z1",
+    "description": "Rodaje de resistencia diseñado para regenerar después de una semana exigente.",
+    "mainSetStructure.0.description": "Rodaje constante en Z2 baja",
+    "mainSetTemplate.0.description": "Rodaje constante en Z2 baja",
+    "name": "Rodaje regenerativo",
+    "warmupStructure.0.description": "Inicio muy lento",
+    "warmupTemplate.0.description": "Inicio muy lento"
+  },
+  "END-009": {
+    "$src": "b6df8ab5",
+    "coachingTips": [
+      "Camina en las subidas pronunciadas",
+      "Gestiona el esfuerzo, no el ritmo",
+      "Lleva agua si superas 1 h"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en terreno técnico",
+      "Subestimar el desnivel"
+    ],
+    "cooldownStructure.0.description": "Regreso tranquilo",
+    "cooldownTemplate.0.description": "Regreso tranquilo",
+    "description": "Rodaje por senderos con desnivel moderado. Prepara para carreras por montaña.",
+    "mainSetStructure.0.description": "Carrera por senderos variados, esfuerzo Z2",
+    "mainSetTemplate.0.description": "Carrera por senderos variados, esfuerzo Z2",
+    "name": "Rodaje de trail",
+    "warmupStructure.0.description": "Inicio por un camino fácil",
+    "warmupTemplate.0.description": "Inicio por un camino fácil"
+  },
+  "END-010": {
+    "$src": "29ca9257",
+    "coachingTips": [
+      "Ideal para aumentar el volumen sin sobrecarga",
+      "El ciclismo y la natación son excelentes complementos",
+      "Perfecto si tienes una pequeña molestia"
+    ],
+    "commonMistakes": [
+      "Descuidar la intensidad del entrenamiento cruzado",
+      "Sustituir todas las carreras por entrenamiento cruzado"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Alternancia de carrera y otra actividad (ciclismo, natación, marcha nórdica). Reduce el impacto manteniendo el volumen.",
+    "mainSetStructure.0.description": "Rodaje Z2",
+    "mainSetStructure.1.description": "Actividad alternativa Z2",
+    "mainSetTemplate.0.description": "Rodaje Z2",
+    "mainSetTemplate.1.description": "Actividad alternativa Z2",
+    "name": "Resistencia con entrenamiento cruzado",
+    "warmupStructure.0.description": "Actividad alternativa 15 min",
+    "warmupTemplate.0.description": "Actividad alternativa 15 min"
+  },
+  "END-011": {
+    "$src": "9baa6a52",
+    "coachingTips": [
+      "Sesión fundamental del entrenamiento de maratón",
+      "Lleva agua si superas 1 h",
+      "Aprovecha para probar tu hidratación y nutrición"
+    ],
+    "commonMistakes": [
+      "Confundirlo con una tirada larga (que incluye bloques a ritmos específicos)",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Regreso en Z1",
+    "cooldownTemplate.0.description": "Regreso en Z1",
+    "description": "Versión larga del rodaje de base para corredores experimentados. Construye la base aeróbica durante un periodo prolongado.",
+    "mainSetStructure.0.description": "Carrera continua Z2",
+    "mainSetTemplate.0.description": "Carrera continua Z2",
+    "name": "Rodaje largo de base",
+    "warmupStructure.0.description": "Salida muy progresiva",
+    "warmupTemplate.0.description": "Salida muy progresiva"
+  },
+  "END-012": {
+    "$src": "d19067b3",
+    "coachingTips": [
+      "Equípate adecuadamente para el tiempo",
+      "Visualízate cruzando la meta",
+      "Cada salida difícil te hace más fuerte"
+    ],
+    "commonMistakes": [
+      "Exponerse a condiciones peligrosas",
+      "No adaptar el equipamiento"
+    ],
+    "cooldownStructure.0.description": "Regreso y entrar en calor rápidamente",
+    "cooldownTemplate.0.description": "Regreso y entrar en calor rápidamente",
+    "description": "Rodaje en condiciones difíciles (lluvia, frío, viento) para reforzar la fortaleza mental. El objetivo es tanto psicológico como físico.",
+    "mainSetStructure.0.description": "Rodaje Z2 a pesar de las condiciones",
+    "mainSetTemplate.0.description": "Rodaje Z2 a pesar de las condiciones",
+    "name": "Resistencia mental",
+    "warmupStructure.0.description": "Adaptación a las condiciones",
+    "warmupTemplate.0.description": "Adaptación a las condiciones"
+  },
+  "END-013": {
+    "$src": "75cec394",
+    "coachingTips": [
+      "Sesión deliberadamente corta para conservar la frescura",
+      "Ideal en la puesta a punto o después de un bloque intenso",
+      "No busques mejorar, solo mantener"
+    ],
+    "commonMistakes": [
+      "Querer alargar la salida por culpabilidad",
+      "Correr demasiado rápido para una sesión de mantenimiento"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma y estiramientos suaves",
+    "cooldownTemplate.0.description": "Vuelta a la calma y estiramientos suaves",
+    "description": "Rodaje corto y suave en Z2 para las fases de puesta a punto y recuperación. Mantiene la forma sin acumular fatiga.",
+    "mainSetStructure.0.description": "Rodaje continuo en Z2 baja",
+    "mainSetTemplate.0.description": "Rodaje continuo en Z2 baja",
+    "name": "Rodaje de mantenimiento",
+    "warmupStructure.0.description": "Caminar rápido y después trotar muy despacio",
+    "warmupTemplate.0.description": "Caminar rápido y después trotar muy despacio"
+  },
+  "END-014": {
+    "$src": "f562be43",
+    "coachingTips": [
+      "Mantente en Z2 baja, sin deriva cardíaca",
+      "Perfecto para mantener el ritmo en la semana de puesta a punto",
+      "Aprovecha esta sesión para evaluar tu recuperación"
+    ],
+    "commonMistakes": [
+      "Convertirlo en una sesión de resistencia clásica (demasiado larga)",
+      "Correr en Z3 por costumbre"
+    ],
+    "cooldownStructure.0.description": "Regreso en Z1 y estiramientos",
+    "cooldownTemplate.0.description": "Regreso en Z1 y estiramientos",
+    "description": "Rodaje de 40 minutos en Z2 estable para los periodos de puesta a punto y recuperación. Mantiene las adaptaciones aeróbicas adquiridas.",
+    "mainSetStructure.0.description": "Carrera continua Z2 estable",
+    "mainSetTemplate.0.description": "Carrera continua Z2 estable",
+    "name": "Salida aeróbica suave",
+    "warmupStructure.0.description": "Rodaje lento",
+    "warmupTemplate.0.description": "Rodaje lento"
+  },
+  "END-015": {
+    "$src": "a5bb77e9",
+    "coachingTips": [
+      "Corre en las horas de calor (a primera hora de la tarde) o añade capas si las condiciones son templadas",
+      "La frecuencia cardíaca será naturalmente más alta, no fuerces para mantener tu ritmo habitual",
+      "Hidrátate cada 15-20 minutos con agua y electrolitos",
+      "Planifica 5-8 sesiones en 2 semanas para una aclimatación completa antes de una carrera con calor"
+    ],
+    "commonMistakes": [
+      "Mantener el ritmo habitual pese al calor, con riesgo de sobrecalentamiento",
+      "Descuidar la hidratación durante y después de la sesión",
+      "Programar una sesión intensa al día siguiente sin tener en cuenta el estrés térmico sufrido"
+    ],
+    "cooldownStructure.0.description": "Caminar a la sombra e hidratarte",
+    "cooldownTemplate.0.description": "Caminar a la sombra e hidratarte",
+    "description": "Rodaje de 60 minutos en zona 1-2 con calor (>25°C) o con capas adicionales para inducir estrés térmico. Provoca adaptaciones termorreguladoras: expansión del volumen plasmático, sudoración más temprana y frecuencia cardíaca menor para un mismo esfuerzo.",
+    "mainSetStructure.0.description": "60 min de rodaje Z1-Z2 con calor. Se espera una deriva cardíaca natural del 10-15%. Es imprescindible hidratarse con regularidad",
+    "mainSetTemplate.0.description": "60 min de rodaje Z1-Z2 con calor. Se espera una deriva cardíaca natural del 10-15%. Es imprescindible hidratarse con regularidad",
+    "name": "Aclimatación al calor",
+    "warmupStructure.0.description": "Caminar rápido y después trotar muy despacio",
+    "warmupTemplate.0.description": "Caminar rápido y después trotar muy despacio"
+  },
+  "END-016": {
+    "$src": "fb63d610",
+    "coachingTips": [
+      "La tarde anterior: sesión de umbral o VAM para agotar el glucógeno muscular",
+      "Cena ligera de proteínas y grasas, sin hidratos de carbono después del entrenamiento de la tarde",
+      "Por la mañana: puedes tomar agua y café, pero ningún hidrato de carbono antes de correr",
+      "Limita esta sesión a un máximo de una vez por semana, el estrés metabólico es importante"
+    ],
+    "commonMistakes": [
+      "Confundirlo con un simple rodaje en ayunas, el agotamiento previo del glucógeno es esencial",
+      "Correr en Z3 o más en lugar de mantenerse estrictamente en Z2",
+      "No reponer nutrientes adecuadamente después de la sesión (ventana de 30 minutos)"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma y después desayuno rico en hidratos de carbono y proteínas en los siguientes 30 minutos",
+    "cooldownTemplate.0.description": "Vuelta a la calma y después desayuno rico en hidratos de carbono y proteínas en los siguientes 30 minutos",
+    "description": "Rodaje de 60-75 minutos en zona 2 en ayunas, por la mañana tras una sesión intensa la tarde anterior y una noche sin recargar hidratos de carbono. Amplifica la biogénesis mitocondrial y la oxidación de grasas respecto a un simple rodaje en ayunas.",
+    "mainSetStructure.0.description": "60-75 min de rodaje Z2 en ayunas con el glucógeno parcialmente agotado (sesión intensa la víspera + noche sin hidratos de carbono). El RPE será mayor de lo habitual",
+    "mainSetTemplate.0.description": "60-75 min de rodaje Z2 en ayunas con el glucógeno parcialmente agotado (sesión intensa la víspera + noche sin hidratos de carbono). El RPE será mayor de lo habitual",
+    "name": "Train Low (agotamiento del glucógeno)",
+    "warmupStructure.0.description": "Caminar rápido 5 min",
+    "warmupTemplate.0.description": "Caminar rápido 5 min"
+  },
+  "END-017": {
+    "$src": "95aea8dd",
+    "coachingTips": [
+      "Requiere una banda pectoral compatible con VFC (Polar H10, Garmin HRM-Pro) y una aplicación DFA alfa1 (HRV Logger, RUNALYZE)",
+      "DFA alfa1 = 0,75 corresponde al umbral aeróbico (LT1), la frontera entre Z1-Z2 y Z3",
+      "Esta sesión es ideal para calibrar tu ritmo Z2 sin un test de laboratorio",
+      "Hazla con regularidad (cada 4-6 semanas) para seguir la evolución de tu umbral aeróbico"
+    ],
+    "commonMistakes": [
+      "Usar un sensor óptico de muñeca en lugar de una banda pectoral (señal de VFC insuficiente)",
+      "Ignorar las variaciones de alfa1 y correr a ritmo fijo sin ajustar",
+      "Correr en un recorrido demasiado ondulado que altere la estabilidad de la señal"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma progresiva",
+    "cooldownTemplate.0.description": "Vuelta a la calma progresiva",
+    "description": "45-60 minutos de carrera continua manteniendo el índice DFA alfa1 en 0,75 (±0,05) mediante una banda pectoral compatible con VFC. Permite un entrenamiento polarizado preciso en el umbral aeróbico (LT1) sin medidor de lactato, validado científicamente frente a los umbrales de lactato y ventilatorios.",
+    "mainSetStructure.0.description": "45-60 min de carrera continua manteniendo DFA alfa1 = 0,75 (±0,05). Reduce el ritmo si alfa1 < 0,70. Acelera ligeramente si alfa1 > 0,80. Anota el ritmo medio a alfa1 = 0,75 como ritmo LT1",
+    "mainSetTemplate.0.description": "45-60 min de carrera continua manteniendo DFA alfa1 = 0,75 (±0,05). Reduce el ritmo si alfa1 < 0,70. Acelera ligeramente si alfa1 > 0,80. Anota el ritmo medio a alfa1 = 0,75 como ritmo LT1",
+    "name": "Umbral aeróbico guiado por DFA alfa1",
+    "warmupStructure.0.description": "Rodaje muy lento para estabilizar la señal de VFC",
+    "warmupTemplate.0.description": "Rodaje muy lento para estabilizar la señal de VFC"
+  },
+  "END-018": {
+    "$src": "ba30a658",
+    "coachingTips": [
+      "Esta sesión se valora por la frescura del día siguiente, no por el ritmo: debes poder hacer después una sesión de calidad",
+      "Lleva bebida si superas los 75 minutos, incluso con tiempo fresco",
+      "El terreno ondulado es una ventaja si el esfuerzo se mantiene regular en subida",
+      "Dos sesiones de este tipo por semana bastan para consolidar un volumen de 90 a 120 km"
+    ],
+    "commonMistakes": [
+      "Acercarte al ritmo de maratón porque las piernas responden: la sesión pierde su razón de ser",
+      "Hacerla la víspera de una sesión de umbral o VAM",
+      "Saltarse el avituallamiento pensando que un rodaje no lo necesita"
+    ],
+    "cooldownStructure.0.description": "10 min relajado, con zancada corta",
+    "cooldownTemplate.0.description": "10 min relajado, con zancada corta",
+    "description": "Rodaje continuo de 1 h 30 min a 1 h 50 min en zona 2 baja, en terreno fácil. Es la sesión que construye el kilometraje semanal de los corredores de gran volumen: sin tempo ni tirada larga, simplemente tiempo de trabajo aeróbico puro entre dos sesiones de calidad.",
+    "mainSetStructure.0.description": "70-80 min en zona 2 baja, estrictamente a ritmo de conversación. El ritmo debe ser el mismo al final que al principio: si aumenta, vas demasiado rápido",
+    "mainSetTemplate.0.description": "70-80 min en zona 2 baja, estrictamente a ritmo de conversación. El ritmo debe ser el mismo al final que al principio: si aumenta, vas demasiado rápido",
+    "name": "Rodaje de volumen",
+    "warmupStructure.0.description": "15 min de inicio muy progresivo, sin mirar el ritmo",
+    "warmupTemplate.0.description": "15 min de inicio muy progresivo, sin mirar el ritmo"
+  },
+  "END-019": {
+    "$src": "f8d6728b",
+    "coachingTips": [
+      "Dos horas de carrera requieren entre 30 y 60 g de hidratos de carbono por hora después de la primera hora",
+      "Alterna las superficies de una semana a otra para repartir la carga mecánica",
+      "Si la cadencia cae claramente, acorta: el beneficio aeróbico no compensa una zancada deteriorada",
+      "Esta sesión sustituye bien a una doble sesión cuando la agenda no lo permite"
+    ],
+    "commonMistakes": [
+      "Hacerla sin una base de volumen: dos horas suaves se construyen, no se improvisan",
+      "Correr siempre por asfalto y acumular la carga de impacto",
+      "Confundir esta sesión con una tirada larga: no hay bloques a ritmo específico ni objetivo de distancia"
+    ],
+    "cooldownStructure.0.description": "15 min completamente relajado",
+    "cooldownTemplate.0.description": "15 min completamente relajado",
+    "description": "Rodaje de 1 h 50 min a 2 h 10 min en zona 2, en terreno fácil, sin más objetivo que acumular tiempo de contacto con el suelo. Solo para corredores que superen los 120 km semanales y cuya economía de carrera permita dos horas sin deterioro técnico.",
+    "mainSetStructure.0.description": "85-95 min en zona 2, ritmo estable. Vigila la frecuencia de zancada más que el ritmo: una cadencia que cae más de 3 pasos por minuto señala fatiga técnica",
+    "mainSetTemplate.0.description": "85-95 min en zona 2, ritmo estable. Vigila la frecuencia de zancada más que el ritmo: una cadencia que cae más de 3 pasos por minuto señala fatiga técnica",
+    "name": "Rodaje de volumen de élite",
+    "warmupStructure.0.description": "20 min de inicio, ritmo libre en zona 1",
+    "warmupTemplate.0.description": "20 min de inicio, ritmo libre en zona 1"
+  },
+  "END-020": {
+    "$src": "546a4cc6",
+    "coachingTips": [
+      "La diferencia entre las dos mitades debe ser moderada: 10 a 15 s/km, no 40",
+      "La referencia es la respiración: debes poder respirar por la nariz hasta el final",
+      "Útil al final de la fase de base para preparar el cuerpo para las próximas sesiones de umbral",
+      "Se sitúa a mitad de semana, entre dos sesiones de calidad"
+    ],
+    "commonMistakes": [
+      "Convertir la segunda mitad en tempo y perder el carácter aeróbico de la sesión",
+      "Salir demasiado rápido y no poder acelerar después, invirtiendo el objetivo",
+      "Programarla la víspera de una sesión de umbral"
+    ],
+    "cooldownStructure.0.description": "10 min relajado",
+    "cooldownTemplate.0.description": "10 min relajado",
+    "description": "Rodaje de 1 h 10 min a 1 h 25 min dividido en dos mitades: la primera en zona 1 alta, la segunda en zona 2 alta, sin cruzar nunca el umbral. Enseña a terminar más rápido de lo que se ha empezado, una habilidad decisiva en competición.",
+    "mainSetStructure.0.description": "30 min en zona 1 alta, ritmo contenido",
+    "mainSetStructure.1.description": "30 min en zona 2 alta, acelerando 10 a 15 s/km sin llegar nunca al ritmo de umbral",
+    "mainSetTemplate.0.description": "30 min en zona 1 alta, ritmo contenido",
+    "mainSetTemplate.1.description": "30 min en zona 2 alta, acelerando 10 a 15 s/km sin llegar nunca al ritmo de umbral",
+    "name": "Rodaje de menos a más",
+    "warmupStructure.0.description": "10 min muy lentos, el inicio debe parecer demasiado fácil",
+    "warmupTemplate.0.description": "10 min muy lentos, el inicio debe parecer demasiado fácil"
+  },
+  "END-021": {
+    "$src": "6a42377c",
+    "coachingTips": [
+      "En la fase específica, estos rodajes sostienen el volumen mientras las sesiones de calidad se acortan",
+      "Si tienes las piernas pesadas, reduce la duración en lugar de la intensidad, que ya es mínima",
+      "Un recorrido conocido y fácil evita la tentación de acelerar"
+    ],
+    "commonMistakes": [
+      "Acelerar porque parece demasiado fácil y comprometer la siguiente sesión de calidad",
+      "Suprimirla en una semana exigente y hacer caer el volumen en el peor momento",
+      "Convertirla en una tirada larga improvisada"
+    ],
+    "cooldownStructure.0.description": "8 min relajado",
+    "cooldownTemplate.0.description": "8 min relajado",
+    "description": "Rodaje de 55 a 70 minutos en zona 2, diseñado para mantener el volumen durante las semanas en que las sesiones de calidad tienen protagonismo. Lo bastante largo para sumar y lo bastante fácil para no perjudicar la siguiente sesión.",
+    "mainSetStructure.0.description": "40-50 min en zona 2, ritmo estable y sin pretensiones. La consigna es terminar con la sensación de poder volver a salir",
+    "mainSetTemplate.0.description": "40-50 min en zona 2, ritmo estable y sin pretensiones. La consigna es terminar con la sensación de poder volver a salir",
+    "name": "Rodaje de apoyo en la fase específica",
+    "warmupStructure.0.description": "10 min de inicio",
+    "warmupTemplate.0.description": "10 min de inicio"
+  },
+  "END-022": {
+    "$src": "1c97ac8f",
+    "coachingTips": [
+      "De 6 a 8 repeticiones según la forma del día, con 7 como referencia",
+      "Una recta no es un esprint: acelera progresivamente y afloja antes del final",
+      "El objetivo es técnico, no energético. Si te falta el aire, vas demasiado rápido",
+      "Para las fases de base y desarrollo, dos veces por semana sin riesgo",
+      "En hierba o pista mejor que en asfalto para proteger los tendones"
+    ],
+    "commonMistakes": [
+      "Correrlas al máximo y convertirlas en una sesión de velocidad encubierta",
+      "Acortar la recuperación entre rectas",
+      "Hacerlas al principio del rodaje con las piernas frías"
+    ],
+    "cooldownStructure.0.description": "8 min completamente relajado",
+    "cooldownTemplate.0.description": "8 min completamente relajado",
+    "description": "Rodaje de 60 a 75 minutos en zona 2, terminado con 6 a 8 rectas de 20 segundos en aceleración progresiva. Mantiene la rapidez de pies durante los bloques de volumen sin crear fatiga medible.",
+    "mainSetStructure.0.description": "45 min en zona 2, ritmo de conversación",
+    "mainSetStructure.1.between.0.description": "60 s",
+    "mainSetStructure.1.steps.0.description": "Rectas de 20 s en aceleración progresiva hasta el ritmo de 5000 m, recuperación de 60 s caminando o trotando",
+    "mainSetTemplate.0.description": "45 min en zona 2, ritmo de conversación",
+    "mainSetTemplate.1.description": "7 × rectas de 20 s en aceleración progresiva hasta el ritmo de 5000 m, recuperación de 60 s caminando o trotando",
+    "mainSetTemplate.1.recovery": "60 s",
+    "name": "Rodaje y rectas",
+    "warmupStructure.0.description": "10 min de inicio progresivo",
+    "warmupTemplate.0.description": "10 min de inicio progresivo"
+  },
+  "END-023": {
+    "$src": "d1e95825",
+    "coachingTips": [
+      "Si ya no puedes hablar, reduce el ritmo",
+      "Basta con terreno llano o fácil"
+    ],
+    "commonMistakes": [
+      "Correr los rodajes demasiado rápido",
+      "Añadir aceleraciones no previstas"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma trotando",
+    "cooldownTemplate.0.description": "Vuelta a la calma trotando",
+    "description": "El rodaje de cada día: una carrera tranquila en terreno llano, a un ritmo que permite hablar. Es la mayor parte del volumen de una semana bien estructurada.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia",
+    "name": "Rodaje de resistencia aeróbica de base",
+    "warmupStructure.0.description": "Inicio trotando",
+    "warmupTemplate.0.description": "Inicio trotando"
+  },
+  "END-024": {
+    "$src": "d55b9af1",
+    "coachingTips": [
+      "El ritmo sigue siendo fácil, el trabajo lo aporta la duración",
+      "Basta con un terreno llano o fácil"
+    ],
+    "commonMistakes": [
+      "Correr a ritmo de maratón por costumbre"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma trotando",
+    "cooldownTemplate.0.description": "Vuelta a la calma trotando",
+    "description": "Rodaje de resistencia para semanas exigentes: mayor duración, siempre a ritmo fácil, para acumular volumen sin fatiga innecesaria.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia",
+    "name": "Rodaje de volumen",
+    "warmupStructure.0.description": "Inicio trotando",
+    "warmupTemplate.0.description": "Inicio trotando"
+  }
+}
