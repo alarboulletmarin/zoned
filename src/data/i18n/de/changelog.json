@@ -1,4 +1,25 @@
 {
+  "1.7.0": {
+    "$src": "0f174653",
+    "changes.added.0.category": "Trainingspläne",
+    "changes.added.0.text": "Ein Wettkampfplan endet nicht mehr am Wettkampftag: Es folgen lockere Erholungswochen, eine nach 5 km, 10 km, Halbmarathon oder kurzem Trail, zwei nach einem Marathon oder Trail, drei nach einem Ultra. Sie sind standardmäßig dabei, lassen sich unter Verfeinern abschalten und später über das Planmenü hinzufügen oder entfernen, und geteilte Links, PDF, Kalender und JSON-Export enthalten sie.",
+    "changes.added.1.category": "Trainingspläne",
+    "changes.added.1.text": "Eine Wettkampfbilanz am Anfang dieser Wochen (wie es lief, dein Körper, deine Zeit, wenn du möchtest) bleibt beim Plan und bestimmt, wie es weitergeht: Ohne Beschwerden kommen die gewohnten lockeren Läufe vor dem Ende zurück, nach einem schwierigen Wettkampf oder bei Muskelkater bleibt alles locker, und bei lokalem Schmerz ersetzen Ruhe, Radfahren und Schwimmen das Laufen, bis du angibst, dass er vorbei ist. Du siehst die Änderungen vorab und kannst sie rückgängig machen. Jeder Tag hat seinen Rat in einfachen Worten, gezählt ab dem Wettkampf, mit Hinweisen, wann du aufhören, wann du zum Arzt gehen solltest und was ein Notfall ist, und das letzte Wochenende führt zum nächsten Plan oder zu einer fertigen Woche.",
+    "changes.changed.0.category": "Inhalte",
+    "changes.changed.0.text": "Die Artikel unter Lernen sind jetzt kurze Blätter: die Antwort in einem Satz, ein Schaubild, drei bis sechs Punkte, gestützt auf Studien mit Links, und was zu tun ist, in einer einzigen zentrierten Spalte. Jedes kommt mit 250 einfachen Wörtern aus (400 für die FAQ mit ihren neun Fragen). Was die Studien nicht stützen, ist gestrichen oder korrigiert: Die 10-%-Regel pro Woche hat Verletzungen nicht verringert, gehaltenes Dehnen kostet etwa 5 % und erst ab mehr als einer Minute, 80/20 zählt Einheiten statt Zeit, und die Zonengrenzen entsprechen dem Rechner.",
+    "changes.changed.1.category": "Inhalte",
+    "changes.changed.1.text": "Für Ernährung gibt es nur noch einen Einstieg, /nutrition: den Verpflegungsrechner, dann sieben kurze Blätter (jeden Tag, am Vortag, während des Wettkampfs, Trinken, Krämpfe, Hitze, Kaffee und Nahrungsergänzung). Er ersetzt einen Artikel, einen Ratgeber und eine Seite mit 14 Abschnitten, die sich wiederholten; die alten Adressen führen dorthin. Ratschläge ohne Studie dahinter sind gestrichen, etwa trinken, bevor der Durst kommt, oder Magnesium gegen Krämpfe; Rechner und Rennsimulator raten jetzt, nach Durst zu trinken.",
+    "changes.changed.2.category": "Inhalte",
+    "changes.changed.2.text": "Lernen, die Ratgeber und die beiden Methodikseiten folgen derselben zentrierten Spalte und behalten nur das Nützliche: Lernen führt jedes Blatt mit seiner Antwort unter drei Themen auf, die Wettkampfvorbereitung behält ihre Checkliste und neun Zeilen Rat, der Aufwärmratgeber seine vier Routinen, eine davon schon geöffnet, und jede Methodik passt auf eine Seite. Auf dem Smartphone schrumpft die Methodik von 5.875 px auf etwa 1.700. Die Umfänge der Laufübungen stehen in Worten da.",
+    "changes.fixed.0.category": "Trainingspläne",
+    "changes.fixed.0.text": "Ein Plan endet jetzt am Sonntag seiner letzten Woche, egal an welchem Tag er beginnt: Daten ändern, einen freien Plan erstellen oder einen importieren konnte das Ende um bis zu eine Woche nach hinten schieben.",
+    "changes.fixed.1.category": "Inhalte",
+    "changes.fixed.1.text": "Der lockere Lauf nach dem Wettkampf behauptet nicht mehr, Giftstoffe abzubauen: Er bringt die Beine sanft wieder in Bewegung.",
+    "changes.fixed.2.category": "Inhalte",
+    "changes.fixed.2.text": "Zwei Studienlinks auf der Methodikseite der Pläne öffneten Arbeiten ohne Bezug zum Thema (Mujika und Padilla 2003, Buist 2008); die Studien dort sind jetzt über ihre DOI verlinkt.",
+    "changes.fixed.3.category": "Rechner",
+    "changes.fixed.3.text": "Auf Deutsch erschienen der Zeitplan und die Tipps des Verpflegungsrechners sowie der Zeitablauf, das Frühstück und die mentalen Hinweise des Rennsimulators auf Englisch. Sie sind jetzt auf Deutsch."
+  },
   "1.6.1": {
     "$src": "3dde7739",
     "changes.added.0.category": "Trainingspläne",
