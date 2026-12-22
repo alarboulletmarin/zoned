@@ -18,7 +18,7 @@ export interface FuelingResult {
   gelFrequencyMin: number;
   electrolyteDrink: boolean;
   timeline: FuelingCheckpoint[];
-  tips: { text: string; textEn: string; textIt: string }[];
+  tips: { text: string; textEn: string; textIt: string; textDe: string }[];
 }
 
 export interface FuelingCheckpoint {
@@ -26,6 +26,7 @@ export interface FuelingCheckpoint {
   action: string;
   actionEn: string;
   actionIt: string;
+  actionDe: string;
 }
 
 /**
@@ -172,6 +173,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     action: `Repas pré-course : ${Math.round(weight * 2)}-${Math.round(weight * 3)}g de glucides (${Math.round(weight * 2 / 50)}-${Math.round(weight * 3 / 50)} portions de féculents), faible en gras et fibres.`,
     actionEn: `Pre-race meal: ${Math.round(weight * 2)}-${Math.round(weight * 3)}g carbs (${Math.round(weight * 2 / 50)}-${Math.round(weight * 3 / 50)} starchy servings), low fat and fiber.`,
     actionIt: `Pasto pre-gara: ${Math.round(weight * 2)}-${Math.round(weight * 3)}g di carboidrati (${Math.round(weight * 2 / 50)}-${Math.round(weight * 3 / 50)} porzioni di amidi), pochi grassi e fibre.`,
+    actionDe: `Mahlzeit vor dem Rennen: ${Math.round(weight * 2)}-${Math.round(weight * 3)} g Kohlenhydrate (${Math.round(weight * 2 / 50)}-${Math.round(weight * 3 / 50)} Portionen Nudeln, Reis oder Brot), wenig Fett und Ballaststoffe.`,
   });
 
   // T-60min: top-up
@@ -180,6 +182,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     action: `Petite collation optionnelle : banane ou barre énergétique (30-50g glucides).`,
     actionEn: `Optional small snack: banana or energy bar (30-50g carbs).`,
     actionIt: `Piccolo spuntino facoltativo: banana o barretta energetica (30-50g di carboidrati).`,
+    actionDe: "Kleiner Snack, wenn du magst: Banane oder Energieriegel (30-50 g Kohlenhydrate).",
   });
 
   // T-15min: final hydration
@@ -188,6 +191,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     action: `Hydratation finale : 150-200ml d'eau ou boisson sport. Arrêter de boire pour éviter l'inconfort.`,
     actionEn: `Final hydration: 150-200ml water or sports drink. Stop drinking to avoid discomfort.`,
     actionIt: `Ultima idratazione: 150-200ml d'acqua o bevanda sportiva. Poi smetti di bere per evitare fastidi.`,
+    actionDe: "Letztes Trinken: 150-200 ml Wasser oder Sportgetränk. Danach nichts mehr, damit der Bauch ruhig bleibt.",
   });
 
   // During race
@@ -198,6 +202,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       action: `Départ. Eau disponible, boire selon la soif (400-600ml/h).`,
       actionEn: `Start. Water available, drink to thirst (400-600ml/h).`,
       actionIt: `Partenza. Acqua a disposizione, bevi secondo la sete (400-600ml/h).`,
+      actionDe: "Start. Wasser steht bereit, trink nach Durst (400-600 ml/h).",
     });
     if (durationMin > 30) {
       timeline.push({
@@ -205,6 +210,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
         action: `Rinçage de bouche avec boisson glucidique (ne pas avaler obligatoirement).`,
         actionEn: `Mouth rinse with carb drink (no need to swallow).`,
         actionIt: `Risciacquo della bocca con una bevanda ai carboidrati (non serve deglutire).`,
+        actionDe: "Mund mit einem Kohlenhydratgetränk ausspülen (schlucken ist nicht nötig).",
       });
     }
   } else {
@@ -214,6 +220,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       action: `Départ. Commencer l'hydratation dès les premiers ravitaillements.`,
       actionEn: `Start. Begin hydrating at the first aid stations.`,
       actionIt: `Partenza. Comincia a idratarti fin dai primi ristori.`,
+      actionDe: "Start. Trink ab den ersten Verpflegungsstellen.",
     });
 
     if (gelFrequencyMin > 0) {
@@ -229,6 +236,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
             action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + boisson électrolytes (${Math.round(fluidMlPerHour / 3)}ml avec ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
             actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + electrolyte drink (${Math.round(fluidMlPerHour / 3)}ml with ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
             actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + bevanda con elettroliti (${Math.round(fluidMlPerHour / 3)}ml con ${Math.round(sodiumMgPerHour / 3)}mg di sodio).`,
+            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + Elektrolytgetränk (${Math.round(fluidMlPerHour / 3)} ml mit ${Math.round(sodiumMgPerHour / 3)} mg Natrium).`,
           });
         } else {
           timeline.push({
@@ -236,6 +244,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
             action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + 150-200ml d'eau.`,
             actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + 150-200ml water.`,
             actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + 150-200ml d'acqua.`,
+            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + 150-200 ml Wasser.`,
           });
         }
         gelTime += gelFrequencyMin;
@@ -254,6 +263,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
             action: `Mi-course : bois si tu as soif, ${fluidMlPerHour} ml/h au plus.`,
             actionEn: `Mid-race: drink if you are thirsty, ${fluidMlPerHour} ml/h at most.`,
             actionIt: `Metà gara: bevi se hai sete, al massimo ${fluidMlPerHour} ml/h.`,
+            actionDe: `Rennhälfte: Trink, wenn du Durst hast, höchstens ${fluidMlPerHour} ml/h.`,
           });
         }
       }
@@ -269,18 +279,20 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     action: `Arrivée ! Dans les 2 h : ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g glucides + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protéines. Réhydrater : ${roundTo(totalFluidMl * 0.5, 50)}ml minimum. La fenêtre 30 min n'est cruciale que si tu enchaînes une autre séance sous 4 h.`,
     actionEn: `Finish! Within 2h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g carbs + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protein. Rehydrate: ${roundTo(totalFluidMl * 0.5, 50)}ml minimum. The 30-min window matters mainly if another session is within 4h.`,
     actionIt: `Traguardo! Entro 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g di carboidrati + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g di proteine. Reidratati: almeno ${roundTo(totalFluidMl * 0.5, 50)}ml. La finestra dei 30 min conta soprattutto se hai un'altra seduta entro 4 h.`,
+    actionDe: `Ziel! In den nächsten 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)} g Kohlenhydrate + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)} g Eiweiß. Trink mindestens ${roundTo(totalFluidMl * 0.5, 50)} ml. Das 30-Minuten-Fenster zählt vor allem, wenn innerhalb von 4 h noch eine Einheit folgt.`,
   });
 
   // Sort timeline by time
   timeline.sort((a, b) => a.timeMin - b.timeMin);
 
   // --- Build tips ---
-  const tips: { text: string; textEn: string; textIt: string }[] = [];
+  const tips: { text: string; textEn: string; textIt: string; textDe: string }[] = [];
 
   tips.push({
     text: "Teste toujours ta stratégie nutritionnelle à l'entraînement avant la course. Ne jamais rien essayer de nouveau le jour J.",
     textEn: "Always test your nutrition strategy in training before race day. Never try anything new on race day.",
     textIt: "Prova sempre la tua strategia nutrizionale in allenamento prima della gara. Il giorno gara niente di nuovo.",
+    textDe: "Teste deine Verpflegung immer im Training, bevor du sie im Rennen nutzt. Am Renntag nichts Neues.",
   });
 
   if (durationMin > 90) {
@@ -288,6 +300,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: "Habitue ton estomac : commence par 30 g/h et augmente progressivement sur 6-12 semaines pour atteindre ta cible.",
       textEn: "Train your gut: start at 30 g/h and gradually increase over 6-12 weeks to reach your target.",
       textIt: "Allena lo stomaco: parti da 30 g/h e aumenta gradualmente in 6-12 settimane fino al tuo obiettivo.",
+      textDe: "Gewöhne deinen Magen daran: Beginne mit 30 g/h und steigere dich über 6-12 Wochen bis zu deinem Ziel.",
     });
   }
 
@@ -296,6 +309,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: `Au-delà de 60 g/h, utilise un ratio glucose:fructose 1:0.8 (Maurten, Precision Fuel, SiS Beta Fuel l'utilisent). Il améliore l'absorption de 45 % et réduit les troubles digestifs vs le ratio 2:1.`,
       textEn: `Above 60 g/h, use a 1:0.8 glucose:fructose ratio (Maurten, Precision Fuel, SiS Beta Fuel use it). It improves absorption by 45% and reduces GI issues vs 2:1.`,
       textIt: `Oltre 60 g/h usa un rapporto glucosio:fruttosio 1:0.8 (lo usano Maurten, Precision Fuel, SiS Beta Fuel). Migliora l'assorbimento del 45 % e riduce i disturbi digestivi rispetto al rapporto 2:1.`,
+      textDe: "Über 60 g/h nimmst du ein Verhältnis von Glukose zu Fruktose von 1:0,8 (Maurten, Precision Fuel und SiS Beta Fuel nutzen es). Es verbessert die Aufnahme um 45 % und macht weniger Magenprobleme als 2:1.",
     });
   }
 
@@ -304,6 +318,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: "Varie les textures : alterne gels, barres et boissons pour éviter la lassitude gustative et les nausées.",
       textEn: "Vary textures: alternate gels, bars, and drinks to avoid palate fatigue and nausea.",
       textIt: "Varia le consistenze: alterna gel, barrette e bevande per evitare la stanchezza del gusto e la nausea.",
+      textDe: "Wechsle die Konsistenz: Gels, Riegel und Getränke im Wechsel, damit dir der Geschmack nicht zuwider und dir nicht übel wird.",
     });
   }
 
@@ -312,6 +327,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: "Atteindre 90-120 g/h demande 8-12 semaines d'entraînement digestif progressif (Viribay 2020). Ne pas forcer le jour J.",
       textEn: "Reaching 90-120 g/h requires 8-12 weeks of progressive gut training (Viribay 2020). Do not force on race day.",
       textIt: "Arrivare a 90-120 g/h richiede 8-12 settimane di allenamento intestinale progressivo (Viribay 2020). Non forzare il giorno gara.",
+      textDe: "90-120 g/h brauchen 8-12 Wochen schrittweises Magentraining (Viribay 2020). Am Renntag nichts erzwingen.",
     });
   }
 
@@ -320,6 +336,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: "Prends chaque gel avec de l'eau (jamais avec une boisson énergétique, risque de surdosage glucidique).",
       textEn: "Take each gel with water (never with a sports drink to avoid carbohydrate overload).",
       textIt: "Prendi ogni gel con acqua (mai con una bevanda energetica, rischio di eccesso di carboidrati).",
+      textDe: "Nimm jedes Gel mit Wasser (nie mit einem Energiegetränk, sonst werden es zu viele Kohlenhydrate).",
     });
   }
 
@@ -328,6 +345,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
       text: `Vise ${sodiumMgPerHour}mg de sodium/h. En cas de forte chaleur ou transpiration abondante, augmente de 20-30 %.`,
       textEn: `Target ${sodiumMgPerHour}mg sodium/h. In hot weather or heavy sweating, increase by 20-30%.`,
       textIt: `Punta a ${sodiumMgPerHour}mg di sodio/h. Con molto caldo o sudorazione abbondante, aumenta del 20-30 %.`,
+      textDe: `Ziel: ${sodiumMgPerHour} mg Natrium/h. Bei großer Hitze oder starkem Schwitzen 20-30 % mehr.`,
     });
   }
 
@@ -335,6 +353,7 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     text: "Pèse-toi avant et après l'effort pour estimer tes pertes hydriques et affiner ton plan.",
     textEn: "Weigh yourself before and after exercise to estimate fluid losses and refine your plan.",
     textIt: "Pesati prima e dopo lo sforzo per stimare le perdite di liquidi e affinare il tuo piano.",
+    textDe: "Wiege dich vor und nach dem Lauf, um deinen Flüssigkeitsverlust zu schätzen und deinen Plan anzupassen.",
   });
 
   return {
