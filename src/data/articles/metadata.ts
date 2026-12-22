@@ -60,7 +60,7 @@ export const articleMetadata: ArticleMeta[] = [
       "Dors assez, mange, et laisse deux jours entre deux séances dures.",
     descriptionEn:
       "Sleep enough, eat, and leave two days between hard sessions.",
-    category: "lifestyle",
+    category: "training",
     readTime: 1,
     publishedAt: "2025-10-29",
     updatedAt: "2026-12-22",
@@ -269,7 +269,6 @@ export const articleMetadata: ArticleMeta[] = [
 export const articleCategories: ArticleCategory[] = [
   "fundamentals",
   "training",
-  "lifestyle",
   "nutrition",
 ];
 

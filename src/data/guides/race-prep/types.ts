@@ -2,21 +2,21 @@ export interface RacePrepSection {
   id: string;
   title: string;
   titleEn: string;
-  icon: string;
+  /** Article slugs that say more. */
+  sheets?: string[];
   content: ContentBlock[];
 }
 
 export interface ContentBlock {
-  type: "paragraph" | "list" | "tip" | "warning" | "checklist" | "timeline" | "table";
+  type: "paragraph" | "list" | "checklist";
   text?: string;
   textEn?: string;
   items?: { text: string; textEn: string; checked?: boolean }[];
-  rows?: { label: string; labelEn: string; value: string; valueEn: string }[];
 }
 
+/** Days before training normally again after a race. */
 export interface RecoveryTimeline {
   distance: string;
   distanceEn: string;
   totalDays: number;
-  phases: { dayRange: string; activity: string; activityEn: string }[];
 }

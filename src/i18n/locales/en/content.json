@@ -42,35 +42,18 @@
     "title": "Methodology",
     "seoDescription": "The scientific foundations behind Zoned's 6-zone training system. Based on established sports science research.",
     "heading": "The science behind Zoned",
-    "intro": "Every Zoned workout rests on decades of sports science research.",
-    "ourApproach": "Our approach",
-    "ourApproachText1": "All workouts in Zoned are based on established sports science. The intensity zones are not arbitrary: they correspond to real physiological thresholds that can be measured in a lab or estimated from field tests.",
-    "ourApproachText2": "Our 6-zone model is derived from key physiological markers: the first ventilatory threshold (VT1), the second ventilatory threshold (VT2, also called the lactate turn point), and maximal oxygen uptake (VO2max). These thresholds define distinct metabolic states that require specific training stimuli.",
-    "ourApproachDisclaimer": "Important: The percentage-based zones presented here are approximations. Heart rate at LT1 and LT2 varies significantly between individuals. Lab testing provides the most accurate boundaries for your personal zones.",
-    "sixZones": "The 6 zones",
-    "marker": "Marker",
-    "develops": "Develops",
-    "researchers": "Key researchers and methods",
-    "viewPublication": "View publication",
-    "keyStudies": "Key studies",
-    "viewStudy": "View study",
-    "resources": "Resources",
-    "kicker": "{{n}} studies cited",
-    "figuresLabel": "The six zones drawn: the same body from a walking pace to a sprint, inked darker as the effort rises."
+    "figuresLabel": "The six zones drawn: the same body from a walking pace to a sprint, inked darker as the effort rises.",
+    "intro": "The sessions rest on published studies. Here is which ones, and what they say.",
+    "body": "**Six zones, from a walk to a sprint.** They follow two changes in your body: the moment when talking becomes hard, then the one when the effort becomes hard to hold. In a lab, a blood sample finds both (Faude, 2009).\n\n**Most sessions are easy.** Among very good cross-country skiers, about 3 sessions out of 4 were (Seiler, 2006).\n\n**Hard work comes in small pieces.** By alternating 30 s fast and 30 s slow, runners stayed at their maximum for longer than by running in one go (Billat, 2000).\n\n**Your zones are an estimate.** Hearts differ from one person to the next: go by your breath too.\n\n## In practice\n\n- [Understand the six zones](/learn/zones), then [work out yours](/calculators/zones).\n- [See how a plan is built](/plans/methodology).\n- Zoned does not replace a doctor: if you are in pain or ill, ask one.\n\n## Sources\n\n- [Faude et al., 2009. Lactate threshold concepts: how valid are they?](https://doi.org/10.2165/00007256-200939060-00003)\n- [Seiler et al., 2006. Quantifying training intensity distribution in elite endurance athletes](https://doi.org/10.1111/j.1600-0838.2004.00418.x)\n- [Billat et al., 2000. Intermittent runs at the velocity associated with maximal oxygen uptake](https://doi.org/10.1007/s004210050029)"
   },
   "planMethodology": {
     "aiText": "An AI assistant can set up this generator for you: it writes an import link, and Zoned builds the plan on these same principles.",
     "aiLink": "Create a plan from an AI assistant",
     "title": "Plan Guide",
-    "seoDescription": "The 7 evidence-based principles behind Zoned's training plan generation. Understand how your plan is built.",
+    "seoDescription": "How Zoned builds your training plan: periods, easy and hard sessions, kilometres, long run, rest before the race. With the sources.",
     "heading": "How Zoned builds your plan",
-    "intro": "No black box: here is exactly how your plan is built, and why.",
-    "introText": "The plan generator combines periodization models from Daniels and Lydiard, the polarized training distribution validated by Seiler, volume progression rules derived from Gabbett's acute:chronic workload research, and the exponential taper model of Mujika & Padilla. Each parameter is adapted to your race distance, fitness level, and training goal.",
-    "introDisclaimer": "These are the same principles used by professional coaches. The difference is that Zoned applies them automatically based on your profile.",
+    "intro": "Eight rules. Open any of them to see the figures and the sources.",
     "learnMore": "Learn more",
-    "scientificReferences": "Scientific references",
-    "viewStudy": "View study",
-    "kicker": "{{n}} principles",
     "sources": "Sources"
   },
   "article": {
@@ -215,26 +198,15 @@
   "learn": {
     "title": "Learn",
     "description": "Guides and articles to improve your running",
-    "allCategories": "All",
     "categories": {
       "fundamentals": "Fundamentals",
       "training": "Training",
-      "lifestyle": "Lifestyle",
       "nutrition": "Nutrition"
     },
-    "articleCount": "{{count}} article(s)",
-    "readTime": "read",
     "prevArticle": "Previous article",
     "nextArticle": "Next article",
     "backToHub": "Back to articles",
-    "catalogue": "{{count}} articles, {{minutes}} min of reading",
-    "lede": "Why a session works, not just how to run it. Every claim carries its source.",
-    "categoriesLabel": "Article category",
-    "articleCount_one": "{{count}} article",
-    "articleCount_other": "{{count}} articles",
-    "empty": "No article in this category",
-    "emptyDescription": "This category is empty for now. All {{total}} published articles stay visible under \"All\".",
-    "showAll": "See all {{total}} articles"
+    "lede": "The answer in one sentence, a chart, the sources. One minute per sheet."
   },
   "privacy": {
     "free": "100% free",

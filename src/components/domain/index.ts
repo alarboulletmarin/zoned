@@ -29,6 +29,5 @@ export { ScanCard } from "./ScanCard";
 // import { ZoneDetailModal } from "@/components/domain/ZoneDetailModal";
 //
 // Data-dependent (import articles/glossary):
-// import { ArticleCard } from "@/components/domain/ArticleCard";
 // import { GlossaryCard } from "@/components/domain/GlossaryCard";
 // import { GlossaryDetail } from "@/components/domain/GlossaryDetail";

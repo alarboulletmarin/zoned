@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import de from "@/data/i18n/de/articles.json";
 import it from "@/data/i18n/it/articles.json";
+import uiDe from "@/i18n/locales/de/content.json";
+import uiEn from "@/i18n/locales/en/content.json";
+import uiFr from "@/i18n/locales/fr/content.json";
+import uiIt from "@/i18n/locales/it/content.json";
 import { loadArticleContent } from "@/data/articles";
 import { articleQuestions } from "@/data/articles/questions";
 import { ARTICLE_FIGURES } from "./figures";
@@ -12,13 +16,16 @@ const MAX_WORDS_FAQ = 400;
 const SOURCES = /\n## (?:Sources|Fonti|Quellen)\n/;
 
 async function versions(slug: string): Promise<Record<string, string>> {
+  if (slug === "methodology") {
+    return Object.fromEntries(Object.entries({ fr: uiFr, en: uiEn, it: uiIt, de: uiDe }).map(([l, ui]) => [l, ui.methodology.body]));
+  }
   const { content, contentEn } = (await loadArticleContent(slug))!;
   const overlay = (all: Record<string, { content?: string }>) => all[slug].content!;
   return { fr: content, en: contentEn, it: overlay(it), de: overlay(de) };
 }
 
 describe("article sheets", () => {
-  for (const slug of Object.keys(ARTICLE_FIGURES)) {
+  for (const slug of [...Object.keys(ARTICLE_FIGURES), "methodology"]) {
     test(`${slug}: short and sourced, the same studies in every language`, async () => {
       const texts = await versions(slug);
       const studies: Record<string, string[]> = {};

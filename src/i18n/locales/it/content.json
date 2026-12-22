@@ -42,35 +42,18 @@
     "title": "Metodologia",
     "seoDescription": "Le basi scientifiche dietro il sistema a 6 zone di Zoned. Basato sulla ricerca consolidata nelle scienze dello sport.",
     "heading": "La scienza dietro Zoned",
-    "intro": "Ogni seduta di Zoned si basa su decenni di ricerca nelle scienze dello sport.",
-    "ourApproach": "Il nostro approccio",
-    "ourApproachText1": "Tutte le sedute di Zoned si basano su scienze dello sport consolidate. Le zone di intensità non sono arbitrarie: corrispondono a soglie fisiologiche reali, misurabili in laboratorio o stimabili con test da campo.",
-    "ourApproachText2": "Il nostro modello a 6 zone deriva dai marcatori fisiologici chiave: la prima soglia ventilatoria (VT1), la seconda soglia ventilatoria (VT2, detta anche punto di svolta del lattato) e il massimo consumo di ossigeno (VO2max). Queste soglie definiscono stati metabolici distinti che richiedono stimoli di allenamento specifici.",
-    "ourApproachDisclaimer": "Importante: le zone basate sulle percentuali presentate qui sono approssimazioni. La frequenza cardiaca a LT1 e LT2 varia molto da persona a persona. Un test in laboratorio fornisce i confini più precisi per le tue zone personali.",
-    "sixZones": "Le 6 zone",
-    "marker": "Marcatore",
-    "develops": "Sviluppa",
-    "researchers": "Ricercatori e metodi chiave",
-    "viewPublication": "Vedi pubblicazione",
-    "keyStudies": "Studi chiave",
-    "viewStudy": "Vedi studio",
-    "resources": "Risorse",
-    "kicker": "{{n}} studi citati",
-    "figuresLabel": "Le sei zone disegnate: lo stesso corpo dal passo di camminata allo sprint, con tratto più scuro man mano che lo sforzo sale."
+    "figuresLabel": "Le sei zone disegnate: lo stesso corpo dal passo di camminata allo sprint, con tratto più scuro man mano che lo sforzo sale.",
+    "intro": "Le sedute si basano su studi pubblicati. Ecco quali, e cosa dicono.",
+    "body": "**Sei zone, dalla camminata allo sprint.** Seguono due cambiamenti nel tuo corpo: il momento in cui parlare diventa difficile, poi quello in cui lo sforzo diventa duro da tenere. In laboratorio, un prelievo di sangue trova questi due momenti (Faude, 2009).\n\n**La maggior parte delle sedute è facile.** Tra fondisti di sci molto forti lo erano circa 3 sedute su 4 (Seiler, 2006).\n\n**Il lavoro duro si fa a pezzetti.** Alternando 30 s veloci e 30 s lenti, alcuni runner sono rimasti al loro massimo più a lungo che correndo senza pause (Billat, 2000).\n\n**Le tue zone sono una stima.** Il cuore cambia da persona a persona: fidati anche del tuo respiro.\n\n## In pratica\n\n- [Capire le sei zone](/learn/zones), poi [calcolare le tue](/calculators/zones).\n- [Vedere come nasce un piano](/plans/methodology).\n- Zoned non sostituisce un medico: in caso di dolore o malattia, chiedi a lui.\n\n## Fonti\n\n- [Faude et al., 2009. Lactate threshold concepts: how valid are they?](https://doi.org/10.2165/00007256-200939060-00003)\n- [Seiler et al., 2006. Quantifying training intensity distribution in elite endurance athletes](https://doi.org/10.1111/j.1600-0838.2004.00418.x)\n- [Billat et al., 2000. Intermittent runs at the velocity associated with maximal oxygen uptake](https://doi.org/10.1007/s004210050029)"
   },
   "planMethodology": {
     "aiText": "Un assistente IA può configurare questo generatore per te: scrive un link di importazione e Zoned costruisce il piano con questi stessi principi.",
     "aiLink": "Crea un piano da un assistente IA",
     "title": "Guida ai piani",
-    "seoDescription": "I 7 principi basati sulle evidenze dietro la generazione dei piani di Zoned. Scopri come viene costruito il tuo piano.",
+    "seoDescription": "Come Zoned costruisce il tuo piano di allenamento: periodi, sedute facili e dure, chilometri, lungo, riposo prima della gara. Con le fonti.",
     "heading": "Come Zoned costruisce il tuo piano",
-    "intro": "Nessuna scatola nera: ecco esattamente come viene costruito il tuo piano, e perché.",
-    "introText": "Il generatore di piani combina i modelli di periodizzazione di Daniels e Lydiard, la distribuzione polarizzata validata da Seiler, le regole di progressione del volume derivate dalle ricerche di Gabbett sul rapporto acuto:cronico e il modello di scarico esponenziale di Mujika e Padilla. Ogni parametro è adattato alla tua distanza, al tuo livello e al tuo obiettivo.",
-    "introDisclaimer": "Sono gli stessi principi usati dagli allenatori professionisti. La differenza è che Zoned li applica automaticamente in base al tuo profilo.",
+    "intro": "Otto regole. Apri quella che vuoi per vedere i numeri e le fonti.",
     "learnMore": "Approfondisci",
-    "scientificReferences": "Riferimenti scientifici",
-    "viewStudy": "Vedi studio",
-    "kicker": "{{n}} principi",
     "sources": "Fonti"
   },
   "article": {
@@ -215,26 +198,15 @@
   "learn": {
     "title": "Impara",
     "description": "Guide e articoli per migliorare nella corsa",
-    "allCategories": "Tutti",
     "categories": {
       "fundamentals": "Fondamentali",
       "training": "Allenamento",
-      "lifestyle": "Stile di vita",
       "nutrition": "Nutrizione"
     },
-    "articleCount": "{{count}} articolo/i",
-    "readTime": "lettura",
     "prevArticle": "Articolo precedente",
     "nextArticle": "Articolo successivo",
     "backToHub": "Torna agli articoli",
-    "catalogue": "{{count}} articoli, {{minutes}} min di lettura",
-    "lede": "Perché una seduta funziona, non solo come correrla. Ogni affermazione cita la sua fonte.",
-    "categoriesLabel": "Categoria articolo",
-    "articleCount_one": "{{count}} articolo",
-    "articleCount_other": "{{count}} articoli",
-    "empty": "Nessun articolo in questa categoria",
-    "emptyDescription": "Questa categoria è vuota per ora. Tutti i {{total}} articoli pubblicati restano visibili in \"Tutti\".",
-    "showAll": "Vedi tutti i {{total}} articoli"
+    "lede": "La risposta in una frase, un grafico, le fonti. Un minuto per scheda."
   },
   "privacy": {
     "free": "100% gratuito",
