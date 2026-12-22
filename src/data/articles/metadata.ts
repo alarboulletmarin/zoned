@@ -138,9 +138,9 @@ export const articleMetadata: ArticleMeta[] = [
     title: "L'entraînement polarisé 80/20",
     titleEn: "Polarized Training 80/20",
     description:
-      "Cours facile quatre fois sur cinq, et vraiment dur la cinquième.",
+      "Cours doucement quatre fois sur cinq. La cinquième, force vraiment.",
     descriptionEn:
-      "Run easy four times out of five, and properly hard the fifth.",
+      "Run easy four times out of five. The fifth time, really push.",
     category: "training",
     readTime: 1,
     publishedAt: "2026-02-15",
