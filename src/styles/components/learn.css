@@ -160,6 +160,127 @@
   }
 }
 
+/* ══ sheet ══════════════════════════════════════════════════════════════
+   An article rewritten as a short sheet (#298): one column, centred, the
+   title and the pager included. */
+.zn-article[data-sheet] {
+  --sheet: 680px;
+}
+
+.zn-article[data-sheet] > section,
+.zn-article[data-sheet] > .zn-article__body {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--sheet) + 2 * var(--pad-screen-x));
+  margin-inline: auto;
+}
+
+.zn-article[data-sheet] > .zn-article__head {
+  padding-block-end: 0;
+}
+
+.zn-article[data-sheet] > .zn-article__body {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--sp-13) var(--sp-15);
+}
+
+.zn-article[data-sheet] .zn-prose {
+  max-inline-size: none;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+/* The sources close the sheet: a reference list, quieter than the text. */
+.zn-article[data-sheet] .zn-prose > .zn-prose__list:last-child {
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-article[data-sheet] .zn-prose > .zn-prose__list:last-child .zn-prose__link {
+  font-weight: inherit;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.zn-sheetfig {
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-11);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  background: var(--surface-card);
+}
+
+.zn-sheetfig__title,
+.zn-sheetfig__caption {
+  display: block;
+}
+
+.zn-sheetfig__title {
+  font: var(--fw-semibold) var(--fs-h4) / 1.1 var(--font-display);
+  letter-spacing: var(--ls-h4);
+}
+
+.zn-sheetfig__caption {
+  margin-block-start: var(--sp-3);
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-sheetfig__plot {
+  display: block;
+  margin-block-start: var(--sp-9);
+}
+
+.zn-sheetfig__bar {
+  fill: var(--zone-2);
+}
+
+.zn-sheetfig__bar[data-hard] {
+  fill: var(--accent);
+}
+
+.zn-sheetfig__value,
+.zn-sheetfig__day {
+  font: var(--type-mono);
+  text-anchor: middle;
+  fill: var(--text-body);
+}
+
+.zn-sheetfig__day {
+  fill: var(--text-muted);
+}
+
+.zn-sheetfig__base {
+  stroke: var(--line-strong);
+}
+
+.zn-sheetfig__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-11);
+  margin: var(--sp-8) 0 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-body-sm);
+}
+
+.zn-sheetfig__legend > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.zn-sheetfig__key {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+  background: var(--zone-2);
+}
+
+.zn-sheetfig__key[data-hard] {
+  background: var(--accent);
+}
+
 /* The zones article ends on the one accent fill this screen spends: the scale
    it just explained, and the button that makes it the reader's own. */
 .zn-article__cta {

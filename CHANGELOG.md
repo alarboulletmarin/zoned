@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The 80/20 article is now a short sheet: the answer in one sentence, a chart of the week, five sourced points, what to do and the five studies with their links, in one centred column. It drops from 1,526 to about 200 words, and corrects two claims: the 80% counts sessions, not time, and polarized training is not shown to beat a mix with some tempo. (#298)
+
 ## [1.6.1] - 2026-12-18
 
 ### Fixed

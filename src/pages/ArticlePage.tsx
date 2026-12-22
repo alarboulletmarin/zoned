@@ -20,6 +20,7 @@ import { TableOfContents } from "@/components/domain/TableOfContents";
 import { useLanguage, usePickLang, getLanguage } from "@/lib/i18n-utils";
 import { useLocalize, FallbackRow } from "@/components/domain/translate";
 import { RelatedContent } from "@/components/domain/RelatedContent";
+import { ARTICLE_FIGURES } from "@/components/domain/article/figures";
 
 /** The four kinds of pulled-out block an article can carry. */
 type CalloutKind = "tip" | "warning" | "key" | "stat";
@@ -390,6 +391,8 @@ export function ArticlePage() {
   const heading = localize.text(article, "title", { badge: true });
   const lede = localize.text(article, "description");
   const content = body.value;
+  // A sheet: the article has its chart, and drops the long-read furniture.
+  const Figure = Object.hasOwn(ARTICLE_FIGURES, article.slug) ? ARTICLE_FIGURES[article.slug] : null;
   const title = heading.value;
   const description = lede.value;
   const truncatedDescription = description.length > 155 ? description.slice(0, 152) + "..." : description;
@@ -562,9 +565,9 @@ export function ArticlePage() {
             : []),
         ]}
       />
-      <ReadingProgress />
+      {!Figure && <ReadingProgress />}
 
-      <div className="zn-article">
+      <div className="zn-article" data-sheet={Figure ? "true" : undefined}>
         {/* 1, where you are, what this is, and what it is called */}
         <section
           className="zn-stack zn-article__head"
@@ -631,21 +634,24 @@ export function ArticlePage() {
             } as CSSProperties
           }
         >
-          <aside
-            className="zn-stack zn-article__rail"
-            style={{ "--gap": "var(--sp-11)" } as CSSProperties}
-          >
-            <StatBlock
-              tone="card"
-              size="sm"
-              value={`${article.readTime} ${t("common:units.minutes")}`}
-              label={t("content:article.readTimeLabel")}
-            />
-            <TableOfContents content={content} />
-          </aside>
+          {!Figure && (
+            <aside
+              className="zn-stack zn-article__rail"
+              style={{ "--gap": "var(--sp-11)" } as CSSProperties}
+            >
+              <StatBlock
+                tone="card"
+                size="sm"
+                value={`${article.readTime} ${t("common:units.minutes")}`}
+                label={t("content:article.readTimeLabel")}
+              />
+              <TableOfContents content={content} />
+            </aside>
+          )}
 
           <article className="zn-prose zn-measure" lang={body.lang}>
             {body.mark && <div className="zn-fallback-row__mark zn-fallback-row__mark--lead">{body.mark}</div>}
+            {Figure && <Figure />}
             {renderMarkdown(content, calloutLabels, lang)}
           </article>
         </div>
@@ -674,7 +680,8 @@ export function ArticlePage() {
           className="zn-section zn-stack"
           style={{ "--gap": "var(--sp-15)" } as CSSProperties}
         >
-          <RelatedContent source={{ type: "article", id: article.slug }} />
+          {/* A sheet already links its sessions under "In practice". */}
+          {!Figure && <RelatedContent source={{ type: "article", id: article.slug }} />}
 
           {(prev || next) && (
             <nav

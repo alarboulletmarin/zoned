@@ -74,6 +74,13 @@
     "sources": "Quellen"
   },
   "article": {
+    "polarizedWeek": {
+      "title": "Vier von fünf Einheiten locker",
+      "caption": "Beispielwoche, Dauer der Einheiten in Minuten",
+      "easy": "Locker",
+      "hard": "Hart",
+      "aria": "Eine Woche mit fünf Einheiten, in Minuten: {{easy}} lockere mit {{easyTime}}, {{hard}} harte mit {{hardTime}}."
+    },
     "home": "Startseite",
     "learn": "Wissen",
     "breadcrumb": "Brotkrumennavigation",
