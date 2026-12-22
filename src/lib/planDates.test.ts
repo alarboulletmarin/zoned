@@ -8,8 +8,26 @@ import {
   getPlanMonday,
   getSessionCalendarDate,
   isoDateOnly,
+  planLastDay,
 } from "./planDates";
+import { createFreePlan } from "./createFreePlan";
 import type { TrainingPlan } from "@/types/plan";
+
+describe("planLastDay", () => {
+  // Quel que soit le jour du départ, un plan finit le dimanche de sa dernière semaine (#344).
+  for (const start of ["2027-01-04", "2027-01-06", "2027-01-10"]) {
+    test(`départ le ${start}, 9 semaines : dimanche 7 mars`, () => {
+      expect(planLastDay(start, 9)).toBe("2027-03-07");
+      expect(createFreePlan("x", 9, start).config.endDate).toBe("2027-03-07");
+    });
+  }
+
+  test("une seule semaine, le changement d'heure et la fin d'année", () => {
+    expect(planLastDay("2027-01-04", 1)).toBe("2027-01-10");
+    expect(planLastDay("2027-03-24", 2)).toBe("2027-04-04");
+    expect(planLastDay("2026-12-30", 1)).toBe("2027-01-03");
+  });
+});
 
 describe("calculatePlanWeekCount", () => {
   test("départ un lundi, course un dimanche : la semaine de course compte", () => {

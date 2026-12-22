@@ -11,6 +11,7 @@ import { SEOHead } from "@/components/seo";
 import { savePlan } from "@/lib/planStorage";
 import { createFreePlan } from "@/lib/createFreePlan";
 import { formatDate } from "@/lib/i18n-utils";
+import { planLastDay } from "@/lib/planDates";
 import { DateInput } from "@/components/ui/date-input";
 import type { TrainingGoal, PlanPurpose } from "@/types/plan";
 
@@ -104,12 +105,7 @@ export function FreePlanCreatePage() {
   const isValid = name.trim().length > 0;
   const nameInvalid = nameTouched && !isValid;
 
-  const endDate = (() => {
-    if (!startDate) return null;
-    const d = new Date(startDate);
-    d.setDate(d.getDate() + weeks * 7);
-    return formatDate(d);
-  })();
+  const endDate = startDate ? formatDate(planLastDay(startDate, weeks)) : null;
 
   const handleSubmit = () => {
     if (!isValid) {
