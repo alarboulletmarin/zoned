@@ -1050,26 +1050,6 @@
         "maratona",
         "trail"
       ]
-    },
-    "articleFaq": {
-      "q1": "Il mio orologio segna Zona 4 ma mi sento in Zona 2. Di chi fidarsi?",
-      "a1": "Fidati delle tue sensazioni. La frequenza cardiaca può essere falsata da caldo, stress, stanchezza, caffeina o posizione del sensore. La regola d'oro della Zona 2: se riesci a sostenere una conversazione normale senza sforzo, sei nella zona giusta qualunque cosa mostri l'orologio.",
-      "q2": "Devo rimanere esattamente nella mia zona?",
-      "a2": "No, le zone sono intervalli indicativi, non bersagli precisi al battito. Essere 3-5 bpm sopra o sotto il limite non ha alcuna importanza fisiologica significativa. Ciò che conta è rispettare l'obiettivo della seduta.",
-      "q3": "Quante volte a settimana dovrei correre?",
-      "a3": "Principianti (< 1 anno): 2-3 uscite a settimana. Runner regolari: 3-5 uscite coprono la maggior parte degli obiettivi dai 10 km alla maratona, alternando giorni impegnativi e facili. Runner avanzati: 5-7 uscite, talvolta doppie sedute, che richiedono anni di progressione graduale.",
-      "q4": "La regola del 10% è un mito o realtà?",
-      "a4": "La regola del 10% (non aumentare il volume settimanale di oltre il 10%) è un utile argine, non una legge fisiologica assoluta. Impone progressività, ma non tiene conto dello storico di allenamento. Usala come principio guida, non come regola rigida.",
-      "q5": "Quando vedrò dei progressi?",
-      "a5": "I primi adattamenti cardiovascolari compaiono già dopo 2-3 settimane di allenamento regolare. Progressi misurabili su un test o una gara arrivano in genere dopo 6-12 settimane di lavoro costante. La pazienza è fondamentale: cambiare programma ogni 3 settimane impedisce agli adattamenti di consolidarsi.",
-      "q6": "Ho dolore durante la corsa. Continuo o mi fermo?",
-      "a6": "Distingui il fastidio dal dolore. Il fastidio (pesantezza, leggera rigidità, indolenzimento) è spesso normale e di solito passa dopo 10-15 minuti. Il dolore (acuto, localizzato, crescente o che fa zoppicare): fermati subito. Nel dubbio, una seduta saltata per prudenza è sempre preferibile a settimane di stop forzato.",
-      "q7": "Come prevenire gli infortuni nella corsa?",
-      "a7": "Progredisci gradualmente (gran parte degli infortuni deriva da aumenti troppo rapidi di volume o intensità). Varia gli stimoli (terreni diversi, rotazione delle scarpe, ritmi diversi). Fai potenziamento 15-20 minuti due volte a settimana per femorali, quadricipiti, polpacci e glutei. Ascolta subito i segnali d'allarme.",
-      "q8": "Mattina o sera, quando è meglio correre?",
-      "a8": "Fisiologicamente la sera ha un leggero vantaggio: temperatura corporea più alta, articolazioni più mobili, migliore reattività. Ma l'orario migliore è quello in cui riesci davvero a correre. La costanza batte l'ottimizzazione teorica.",
-      "q9": "Posso correre tutti i giorni?",
-      "a9": "È possibile ma con cautela: alterna giorni facili e impegnativi, tieni almeno 1-2 giorni a settimana molto leggeri o di cross-training (bici, nuoto) e ascolta il corpo. Molti runner rendono al meglio con 5-6 giorni a settimana e 1-2 giorni di riposo completo. Il riposo fa parte dell'allenamento."
     }
   },
   "pwa": {

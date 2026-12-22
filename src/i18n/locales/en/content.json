@@ -74,12 +74,69 @@
     "sources": "Sources"
   },
   "article": {
-    "polarizedWeek": {
-      "title": "Four easy sessions out of five",
-      "caption": "Example week, session length in minutes",
-      "easy": "Easy",
-      "hard": "Hard",
-      "aria": "A week of five sessions, in minutes: {{easy}} easy for {{easyTime}}, {{hard}} hard of {{hardTime}}."
+    "figures": {
+      "polarized": {
+        "title": "Four easy sessions out of five",
+        "caption": "Example week, session length in minutes",
+        "easy": "Easy",
+        "hard": "Hard"
+      },
+      "zones": {
+        "title": "Six zones, from recovery to sprint",
+        "caption": "As a % of your maximum heart rate",
+        "feel": "by feel"
+      },
+      "vma": {
+        "title": "Your distance in 6 minutes gives your speed",
+        "caption": "Top: VO2max speed in km/h. Bottom: distance in metres."
+      },
+      "warmup": {
+        "title": "A warm-up in three steps",
+        "caption": "Example before a fast session, in minutes",
+        "jog": "Easy jog",
+        "drills": "Moving drills",
+        "strides": "Three strides"
+      },
+      "recovery": {
+        "title": "How long to recover?",
+        "caption": "Hours until the heart has fully recovered",
+        "easy": "Easy session",
+        "steady": "Sustained session",
+        "hard": "Very intense session",
+        "easyValue": "up to 24",
+        "steadyValue": "24 to 48",
+        "hardValue": "48 or more"
+      },
+      "periodization": {
+        "title": "Twelve weeks before a race",
+        "caption": "Example, in km per week",
+        "build": "Normal week",
+        "light": "Lighter week"
+      },
+      "supercompensation": {
+        "title": "Fitness dips, then climbs back",
+        "caption": "A drawing to understand, not a measurement",
+        "level": "Your starting level",
+        "session": "Session: you get tired",
+        "rest": "Rest: you recover",
+        "ready": "Ready: a little fitter"
+      },
+      "tapering": {
+        "title": "For the last two weeks, you ease off",
+        "caption": "Example, in km per week. Bottom: weeks before the race."
+      },
+      "overload": {
+        "title": "Suddenly too long, more injuries",
+        "caption": "Risk by how far you exceed your longest run of the last 30 days. 1 is the baseline risk.",
+        "base": "Up to 10% longer",
+        "small": "10 to 30% longer",
+        "medium": "30 to 100% longer",
+        "large": "More than double"
+      },
+      "consistency": {
+        "title": "What is left when you stop",
+        "caption": "Aerobic fitness (VO2max) as a % of the starting level. Bottom: weeks off."
+      }
     },
     "home": "Home",
     "learn": "Learn",
@@ -126,8 +183,6 @@
     "prevArticle": "Previous article",
     "nextArticle": "Next article",
     "backToHub": "Back to articles",
-    "zonesCtaText": "These six zones become yours the moment you enter your VMA.",
-    "zonesCtaButton": "Set my zones",
     "catalogue": "{{count}} articles, {{minutes}} min of reading",
     "lede": "Why a session works, not just how to run it. Every claim carries its source.",
     "categoriesLabel": "Article category",

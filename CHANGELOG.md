@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The 80/20 article is now a short sheet: the answer in one sentence, a chart of the week, five sourced points, what to do and the five studies with their links, in one centred column. It drops from 1,526 to about 200 words, and corrects two claims: the 80% counts sessions, not time, and polarized training is not shown to beat a mix with some tempo. (#298)
+- Eleven of the twelve Learn articles are now short sheets: the answer in one sentence, a chart, three to six points backed by studies with their links, and what to do, in one centred column. Each holds in 250 words (400 for the FAQ and its nine questions) and in plain words. Claims the studies do not support are gone or corrected: the 10% weekly rule did not reduce injuries, holding a stretch costs about 5% and only past a minute, 80/20 counts sessions rather than time, zone limits match the calculator. Nutrition follows separately. (#298)
 
 ## [1.6.1] - 2026-12-18
 

@@ -1049,26 +1049,6 @@
         "Marathon",
         "Trail"
       ]
-    },
-    "articleFaq": {
-      "q1": "Meine Uhr zeigt Zone 4, aber es fühlt sich wie Zone 2 an. Wem soll ich glauben?",
-      "a1": "Vertrau deinem Gefühl. Die Herzfrequenz kann durch Hitze, Stress, Müdigkeit, Koffein und die Position des Sensors verfälscht sein. Die goldene Regel für Zone 2: Wenn du dich mühelos normal unterhalten kannst, bist du richtig, egal was die Uhr anzeigt.",
-      "q2": "Muss ich genau in meiner Zone bleiben?",
-      "a2": "Nein, Zonen sind Richtbereiche und keine Vorgaben auf den Schlag genau. 3-5 bpm über oder unter der Grenze haben physiologisch keine große Bedeutung. Entscheidend ist, das Ziel der Einheit einzuhalten.",
-      "q3": "Wie oft pro Woche soll ich laufen?",
-      "a3": "Einsteiger (< 1 Jahr): 2-3 Läufe pro Woche. Regelmäßige Läufer: 3-5 Läufe decken die meisten Ziele von 10 km bis Marathon ab, mit harten und lockeren Tagen im Wechsel. Erfahrene: 5-7 Läufe, manchmal zwei am Tag, was Jahre schrittweisen Aufbaus voraussetzt.",
-      "q4": "Ist die 10-%-Regel Mythos oder Realität?",
-      "a4": "Die 10-%-Regel (den Wochenumfang nicht um mehr als 10 % steigern) ist eine nützliche Leitplanke, kein absolutes Naturgesetz. Sie erzwingt schrittweises Steigern, berücksichtigt aber deine Trainingsgeschichte nicht. Nutze sie als Orientierung, nicht als starre Regel.",
-      "q5": "Wann sehe ich Fortschritte?",
-      "a5": "Erste Veränderungen im Herz-Kreislauf-System zeigen sich schon nach 2-3 Wochen regelmäßigen Trainings. Messbare Fortschritte in Test oder Rennen kommen meist nach 6-12 Wochen konsequenter Arbeit. Geduld ist entscheidend: Wer alle 3 Wochen das Programm wechselt, lässt die Anpassungen nie ankommen.",
-      "q6": "Mir tut beim Laufen etwas weh. Weitermachen oder aufhören?",
-      "a6": "Unterscheide Unbehagen von Schmerz. Unbehagen (schwere Beine, leichte Steifheit, Muskelkater) ist oft normal und vergeht meist nach 10-15 Minuten. Schmerz (stechend, punktuell, zunehmend oder mit Humpeln): sofort aufhören. Im Zweifel ist eine aus Vorsicht ausgelassene Einheit immer besser als Wochen Zwangspause.",
-      "q7": "Wie beuge ich Laufverletzungen vor?",
-      "a7": "Steigere schrittweise (die meisten Verletzungen entstehen, weil Umfang oder Intensität zu schnell wachsen). Variiere die Reize (verschiedene Untergründe, Schuhe im Wechsel, verschiedene Tempi). Mach zweimal pro Woche 15-20 Minuten Krafttraining für hintere Oberschenkel, Quadrizeps, Waden und Gesäß. Achte früh auf Warnsignale.",
-      "q8": "Morgens oder abends, wann läuft man besser?",
-      "a8": "Physiologisch ist der Abend leicht im Vorteil: höhere Körpertemperatur, beweglichere Gelenke, bessere Reaktionszeit. Die beste Zeit ist aber die, zu der du wirklich läufst. Regelmäßigkeit schlägt theoretische Optimierung.",
-      "q9": "Kann ich jeden Tag laufen?",
-      "a9": "Möglich, aber mit Vorsicht: Wechsle lockere und harte Tage ab, halte mindestens 1-2 Tage pro Woche sehr leicht oder mach Alternativtraining (Rad, Schwimmen) und hör auf deinen Körper. Vielen tun 5-6 Tage pro Woche und 1-2 komplette Ruhetage gut. Ruhe gehört zum Training."
     }
   },
   "pwa": {

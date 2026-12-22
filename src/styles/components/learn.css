@@ -117,6 +117,9 @@
 /* 24ch: past that a 68px display title stops being a title. */
 .zn-article__title {
   max-inline-size: 24ch;
+  /* One long word (Superkompensation) is wider than a 320px screen. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .zn-article__lede {
@@ -226,32 +229,137 @@
   color: var(--text-muted);
 }
 
-.zn-sheetfig__plot {
+/* Bars. The figures come before the track in the DOM, so the list reads
+   "label, value"; the grid puts each where the layout wants it. */
+.zn-sheetbars {
+  margin: var(--sp-9) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zn-sheetbars__value {
+  font: var(--type-mono);
+  white-space: nowrap;
+}
+
+.zn-sheetbars__track::before {
+  content: "";
   display: block;
+  border-radius: 6px;
+  background: var(--zone-2);
+}
+
+.zn-sheetbars > [data-mark] > .zn-sheetbars__track::before {
+  background: var(--accent);
+}
+
+.zn-sheetbars[data-layout="rows"] {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+.zn-sheetbars[data-layout="rows"] > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-6);
+  font: var(--type-body-sm);
+}
+
+.zn-sheetbars[data-layout="rows"] .zn-sheetbars__track {
+  grid-column: 1 / -1;
+}
+
+.zn-sheetbars[data-layout="rows"] .zn-sheetbars__track::before {
+  block-size: 14px;
+  inline-size: calc(var(--size) * 100%);
+  margin-inline-start: calc(var(--from) * 100%);
+}
+
+.zn-sheetbars[data-layout="columns"] {
+  display: flex;
+  gap: clamp(3px, 1.5%, 14px);
+}
+
+.zn-sheetbars[data-layout="columns"] > li {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.zn-sheetbars[data-layout="columns"] .zn-sheetbars__value {
+  grid-row: 1;
+  align-self: end;
+  padding-block-end: var(--sp-3);
+}
+
+.zn-sheetbars[data-layout="columns"] .zn-sheetbars__track {
+  grid-row: 2;
+  inline-size: 100%;
+  border-block-end: 1px solid var(--line-strong);
+}
+
+.zn-sheetbars[data-layout="columns"] .zn-sheetbars__track::before {
+  block-size: calc(var(--size) * 160px);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.zn-sheetbars[data-layout="columns"] .zn-sheetbars__label {
+  grid-row: 3;
+  padding-block-start: var(--sp-3);
+  font: var(--type-mono);
+  color: var(--text-muted);
+}
+
+/* The one curve: stretched to the card, its stroke is not. */
+.zn-sheetcurve {
+  position: relative;
   margin-block-start: var(--sp-9);
 }
 
-.zn-sheetfig__bar {
-  fill: var(--zone-2);
+.zn-sheetcurve > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 170px;
+  fill: none;
 }
 
-.zn-sheetfig__bar[data-hard] {
-  fill: var(--accent);
+.zn-sheetcurve line,
+.zn-sheetcurve path {
+  vector-effect: non-scaling-stroke;
 }
 
-.zn-sheetfig__value,
-.zn-sheetfig__day {
-  font: var(--type-mono);
-  text-anchor: middle;
-  fill: var(--text-body);
-}
-
-.zn-sheetfig__day {
-  fill: var(--text-muted);
-}
-
-.zn-sheetfig__base {
+.zn-sheetcurve line {
   stroke: var(--line-strong);
+  stroke-dasharray: 4 4;
+}
+
+.zn-sheetcurve path {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.zn-sheetcurve__level {
+  position: absolute;
+  inset-block-start: 40px;
+  inset-inline-start: 0;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-sheetcurve > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-body-sm);
 }
 
 .zn-sheetfig__legend {
@@ -277,12 +385,10 @@
   background: var(--zone-2);
 }
 
-.zn-sheetfig__key[data-hard] {
+.zn-sheetfig__key[data-mark] {
   background: var(--accent);
 }
 
-/* The zones article ends on the one accent fill this screen spends: the scale
-   it just explained, and the button that makes it the reader's own. */
 .zn-article__cta {
   align-self: flex-start;
 }
