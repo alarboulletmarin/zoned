@@ -1,4 +1,9 @@
 {
+  "1.7.1": {
+    "$src": "a43abe4a",
+    "changes.fixed.0.category": "PWA",
+    "changes.fixed.0.text": "Das Aktualisieren der App wirkt nicht mehr wie eingefroren: Wer sofort auf Neu laden tippte, sah auf dem Smartphone bis zu zwanzig Sekunden lang Wird aktualisiert, weil die Dateien der neuen Version einzeln nacheinander geladen wurden. Sie werden jetzt gemeinsam geladen, sobald die Version gefunden ist, und die App lädt etwa zwei Sekunden nach dem Tippen neu, nach einer, wenn der Download schon fertig ist. Das nächste Update ist etwa dreimal so schnell, die danach zehnmal."
+  },
   "1.7.0": {
     "$src": "0f174653",
     "changes.added.0.category": "Trainingspläne",
