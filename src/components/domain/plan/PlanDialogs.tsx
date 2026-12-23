@@ -17,12 +17,14 @@ import { toast } from "@/components/ui/toast";
 import { AddWeekToPlanSheet } from "@/components/domain/AddWeekToPlanSheet";
 import { AdaptationPreviewDialog } from "@/components/domain/AdaptationPreviewDialog";
 import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
-import { formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { formatDate, formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { repeatWeekLimit, repeatWeekReason } from "@/lib/planGenerator/repeatWeek";
+import { planLastDay } from "@/lib/planDates";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import type { TrainingPlan } from "@/types/plan";
 import type { usePlanActions } from "./usePlanActions";
 
-export type PlanDialog = "dates" | "adapt" | "addWeek" | "duplicate" | "rename" | "delete" | null;
+export type PlanDialog = "dates" | "repeatWeek" | "adapt" | "addWeek" | "duplicate" | "rename" | "delete" | null;
 
 interface PlanDialogsProps {
   plan: TrainingPlan;
@@ -121,9 +123,24 @@ export function PlanDialogs({
   })();
 
   const monday = nextMondayIso();
+  const repeatReason = repeatWeekReason(plan, selectedWeek);
+  const repeatEnd = planLastDay(plan.config.startDate || plan.config.createdAt, plan.totalWeeks + 1);
 
   return (
     <>
+      <Dialog open={dialog === "repeatWeek"} onOpenChange={close}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("repeatWeek.title")}</DialogTitle>
+            <DialogDescription>{t("repeatWeek.confirm", { week: selectedWeek, date: formatDate(repeatEnd, { weekday: "short", day: "numeric", month: "long" }) })}</DialogDescription>
+          </DialogHeader>
+          {repeatReason && <Alert kind="warning">{t(`repeatWeek.${repeatReason}`, { max: repeatWeekLimit(plan) })}</Alert>}
+          <DialogFooter>
+            <DialogClose asChild><Button variant="outline">{t("common:actions.cancel")}</Button></DialogClose>
+            <Button disabled={repeatReason !== null} onClick={() => { if (actions.repeatDisplayedWeek(selectedWeek)) onClose(); }}>{t("repeatWeek.title")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <AdaptPlanSheet plan={plan} open={dialog === "adapt"} onOpenChange={close} onChanged={reload} />
 
       <AddWeekToPlanSheet

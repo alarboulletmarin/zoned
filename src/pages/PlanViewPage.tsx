@@ -930,6 +930,8 @@ export function PlanViewPage() {
                 workoutTemplates={templates}
                 onEditDates={() => setDialog("dates")}
                 onAdapt={() => setDialog("adapt")}
+                selectedWeek={selectedWeek}
+                onRepeatWeek={() => setDialog("repeatWeek")}
                 onAddWeek={() => setDialog("addWeek")}
                 onRaceRecovery={actions.setRaceRecovery}
                 onDuplicate={() => setDialog("duplicate")}

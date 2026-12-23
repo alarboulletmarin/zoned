@@ -1347,5 +1347,14 @@
     "copyFailed": "Kopieren fehlgeschlagen. Markiere die Nachricht von Hand.",
     "how": "So funktioniert es",
     "note": "Zoned speichert deine Daten erst, wenn du auf {{add}} tippst."
+  },
+  "repeatWeek": {
+    "title": "Diese Woche wiederholen",
+    "confirm": "Woche {{week}} kommt noch einmal. Dein Plan endet am {{date}}.",
+    "saved": "Woche wiederholt",
+    "limit": "Dein Plan ist auf {{max}} Wochen begrenzt.",
+    "started": "Eine spätere Woche hat bereits begonnen.",
+    "unsupported": "In diesem Plan kannst du keine Woche wiederholen.",
+    "week": "Diese Woche gehört nicht mehr zum Plan."
   }
 }

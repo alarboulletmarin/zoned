@@ -1357,5 +1357,14 @@
     "copyFailed": "Copia non riuscita, seleziona il messaggio a mano",
     "how": "Come funziona",
     "note": "Niente viene salvato finché non premi {{add}}."
+  },
+  "repeatWeek": {
+    "title": "Ripeti questa settimana",
+    "confirm": "La settimana {{week}} torna ancora una volta. Il tuo piano termina il {{date}}.",
+    "saved": "Settimana ripetuta",
+    "limit": "Il tuo piano è limitato a {{max}} settimane.",
+    "started": "Una settimana successiva è già iniziata.",
+    "unsupported": "Questo piano non permette di ripetere una settimana.",
+    "week": "Questa settimana non fa più parte del piano."
   }
 }
