@@ -134,10 +134,10 @@ function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: s
 function getWeekLabel(
   weekNumber: number,
   totalWeeks: number,
-  _phase: string,
+  isRacePlan: boolean,
   isRecoveryWeek: boolean
 ): { weekLabel: string; weekLabelEn: string; weekLabelIt: string; weekLabelEs: string } {
-  if (weekNumber === totalWeeks) {
+  if (isRacePlan && weekNumber === totalWeeks) {
     return { weekLabel: "Semaine de course", weekLabelEn: "Race Week", weekLabelIt: "Settimana gara", weekLabelEs: "Semana de carrera" };
   }
   if (isRecoveryWeek) {
@@ -537,7 +537,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       usedWorkoutIds.shift();
     }
 
-    const labels = getWeekLabel(weekNum, totalWeeks, phase, isRecoveryWeek);
+    const labels = getWeekLabel(weekNum, totalWeeks, isRacePlan, isRecoveryWeek);
 
     // Bring the week onto the volume model's target by resizing its easy runs.
     // Without this the catalogue's session durations set the weekly volume and

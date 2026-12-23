@@ -68,6 +68,7 @@ describe("generated plans in Italian and Spanish", () => {
     expectTranslated(plan);
     expect(plan.nameIt).toStartWith("Costruzione della base · ");
     expect(plan.nameEs).toStartWith("Construcción de base, ");
+    expect(plan.weeks.map((w) => w.weekLabelEs)).not.toContain("Semana de carrera");
   });
 });
 
