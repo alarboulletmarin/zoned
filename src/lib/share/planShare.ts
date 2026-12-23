@@ -90,7 +90,7 @@ export function encodeSharedPlan(config: PlanConfig): string {
     ...(config.elevationGain && { eg: config.elevationGain }),
     ...(config.startDate && { sd: config.startDate }),
     ...(config.totalWeeksOverride && { tw: config.totalWeeksOverride }),
-    ...(config.currentWeeklyKm && { wk: config.currentWeeklyKm }),
+    ...(config.currentWeeklyKm !== undefined && { wk: config.currentWeeklyKm }),
     ...(config.currentLongRunKm && { lr: config.currentLongRunKm }),
     ...(config.includeStrength && { str: 1 as const }),
     ...(config.strengthFrequency && { sf: config.strengthFrequency }),
@@ -150,7 +150,7 @@ export function decodeSharedPlan(
       ? { startDate: obj.sd }
       : {}),
     ...(num(obj.tw) && { totalWeeksOverride: num(obj.tw) }),
-    ...(num(obj.wk) && { currentWeeklyKm: num(obj.wk) }),
+    ...((num(obj.wk) || obj.wk === 0) && { currentWeeklyKm: num(obj.wk) ?? 0 }),
     ...(num(obj.lr) && { currentLongRunKm: num(obj.lr) }),
     ...(obj.str === 1 && { includeStrength: true }),
     ...(strengthFrequency && { strengthFrequency }),

@@ -33,6 +33,7 @@ import {
 } from "@/lib/todayComposition";
 import { getDateLocale, inReaderLanguage, usePickLang } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
+import { raceDateOf } from "@/lib/planUtils";
 
 /** Plans and weeks share the calendar, while keeping their own follow actions. */
 export function TodayComposePanel({
@@ -285,7 +286,7 @@ export function TodayComposePanel({
                       </div>
                       <div className="zn-compose__progress-labels">
                         <span>{progress}</span>
-                        {plan.config.raceDate && <span>{t("today:compose.raceOn", { date: formatMonday(plan.config.raceDate) })}</span>}
+                        {raceDateOf(plan) && <span>{t("today:compose.raceOn", { date: formatMonday(raceDateOf(plan)!) })}</span>}
                       </div>
                     </>}
                     {on && isWeek && anchor !== lookedIso && <Button variant="link" size="sm" className="zn-compose__action" onClick={() => onChange(placeWeek(composition, plan.id, lookedMonday))}>{t("today:compose.moveHere", { date: formatDate(lookedMonday) })}</Button>}

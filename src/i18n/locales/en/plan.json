@@ -133,6 +133,7 @@
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14.5",
     "vmaHint": "Optional. Without it, the plan's paces are estimated from your level.",
+    "vmaIgnored": "VMA ranges from 5 to 30 km/h. This value is not used.",
     "vmaUnknown": "I don't know it"
   },
   "config": {
@@ -1285,6 +1286,8 @@
       },
       "see": "See my plan",
       "weeklyKmHint": "Your plan starts from there. Left empty, it starts from your level's usual volume.",
+      "weeklyKmMax": "{{max}} km at most. Above that, the plan starts from {{max}} km.",
+      "weeklyKmFloor": "With {{sessions}} sessions, a week is at least {{km}} km: your plan starts there, above what you run now.",
       "chooseLevel": "Pick your level to see your plan."
     },
     "preview": {

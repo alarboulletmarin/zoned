@@ -133,6 +133,7 @@
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14,5",
     "vmaHint": "Facultatif. Sans elle, les allures du plan sont estimées depuis ton niveau.",
+    "vmaIgnored": "Une VMA va de 5 à 30 km/h. Celle-ci n'est pas prise en compte.",
     "vmaUnknown": "Je ne la connais pas"
   },
   "config": {
@@ -1285,6 +1286,8 @@
       },
       "see": "Voir mon plan",
       "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau.",
+      "weeklyKmMax": "{{max}} km au plus. Au-delà, le plan part de {{max}} km.",
+      "weeklyKmFloor": "Avec {{sessions}} séances, une semaine fait au moins {{km}} km : ton plan commence là, au-dessus de ce que tu cours.",
       "chooseLevel": "Choisis ton niveau pour voir ton plan."
     },
     "preview": {

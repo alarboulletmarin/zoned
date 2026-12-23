@@ -133,6 +133,7 @@
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14,5",
     "vmaHint": "Optional. Ohne diesen Wert wird das Tempo im Plan anhand deines Niveaus geschätzt.",
+    "vmaIgnored": "Die vVO2max liegt zwischen 5 und 30 km/h. Dieser Wert wird nicht verwendet.",
     "vmaUnknown": "Ich kenne sie nicht"
   },
   "config": {
@@ -1285,6 +1286,8 @@
       },
       "see": "Meinen Plan ansehen",
       "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus.",
+      "weeklyKmMax": "Höchstens {{max}} km. Darüber startet der Plan bei {{max}} km.",
+      "weeklyKmFloor": "Bei {{sessions}} Einheiten hat eine Woche mindestens {{km}} km: Dein Plan beginnt dort, über deinem jetzigen Umfang.",
       "chooseLevel": "Wähle dein Niveau, um deinen Plan zu sehen."
     },
     "preview": {

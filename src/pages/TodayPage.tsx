@@ -138,6 +138,7 @@ import type { UnitSystem } from "@/types/settings";
 import trailRaw from "@/assets/doodles/trail.svg?raw";
 import { shortSourceName } from "@/lib/todayComposeTimeline";
 import { pointScene } from "@/components/domain/PointScene";
+import { raceDateOf } from "@/lib/planUtils";
 
 const Trail = pointScene("trail", trailRaw);
 
@@ -1065,11 +1066,12 @@ export function TodayPage() {
               const end = shiftDays(source.monday, source.plan.totalWeeks * 7);
               const gap = !position && source.monday > coveredUntil ? { from: shortDate(coveredUntil), to: shortDate(shiftDays(source.monday, -1)), past: coveredUntil <= now } : null;
               if (end > coveredUntil) coveredUntil = end;
-              const race = source.plan.config.raceDate ? dateFromIso(source.plan.config.raceDate.split("T")[0]) : shiftDays(end, -1);
+              const raceDate = raceDateOf(source.plan);
+              const race = raceDate ? dateFromIso(raceDate) : shiftDays(end, -1);
               const meta = position
                 ? source.isWeek
                   ? t("today:following.thisWeek", { from: shortDate(source.monday), to: shortDate(shiftDays(source.monday, 6)) })
-                  : t(source.plan.config.raceDate && race >= dateFromIso(isoDateOnly(now)) ? "today:following.planRace" : "today:following.plan", {
+                  : t(raceDate && race >= dateFromIso(isoDateOnly(now)) ? "today:following.planRace" : "today:following.plan", {
                       n: position.weekNumber,
                       total: source.plan.totalWeeks,
                       date: shortDate(race),

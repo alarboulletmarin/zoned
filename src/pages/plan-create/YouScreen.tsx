@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "@/components/icons";
@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { usePickLang } from "@/lib/i18n-utils";
 import { normalizeVma, parseVma, vmaInput } from "@/lib/paceFields";
-import type { PlanForm } from "@/lib/planCreate";
+import { MAX_WEEKLY_KM, weeklyKmOf, type PlanForm } from "@/lib/planCreate";
+import { weeklyFloorKm } from "@/lib/planGenerator/constants";
 import { DIFFICULTY_META, type Difficulty } from "@/types";
 import type { TrainingGoal } from "@/types/plan";
 import { DAYS_PER_WEEK_OPTIONS } from "./constants";
@@ -35,6 +36,17 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
   const isRace = form.planPurpose === "race";
   const typedVma = parseVma(form.vma);
   const suggested = typedVma ? suggestLevel(typedVma) : null;
+  // Said once the field is left: the 1 of 12 is not a mistake yet.
+  const [typingVma, setTypingVma] = useState(false);
+  const vmaIgnored = !typingVma && form.vma.trim() !== "" && !typedVma;
+  const weeklyKm = weeklyKmOf(form.currentWeeklyKm);
+  const floorKm = weeklyFloorKm(form.daysPerWeek);
+  const weeklyHint =
+    parseInt(form.currentWeeklyKm, 10) > MAX_WEEKLY_KM
+      ? t("parcours.you.weeklyKmMax", { max: MAX_WEEKLY_KM })
+      : weeklyKm !== undefined && weeklyKm < floorKm
+        ? t("parcours.you.weeklyKmFloor", { sessions: form.daysPerWeek, km: floorKm })
+        : t("parcours.you.weeklyKmHint");
   // Une reprise et un début de course ne se font pas à sept séances.
   const dayOptions = DAYS_PER_WEEK_OPTIONS.filter((n) =>
     form.planPurpose === "return_from_injury" ? n <= 4 : form.planPurpose === "beginner_start" ? n <= 5 : true,
@@ -69,7 +81,7 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
               type="number"
               inputMode="numeric"
               min={0}
-              max={300}
+              max={MAX_WEEKLY_KM}
               value={form.currentWeeklyKm}
               aria-describedby={`${uid}-weekly-hint`}
               onChange={(e) => patch({ currentWeeklyKm: e.target.value })}
@@ -77,7 +89,7 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
             {t("parcours.refine.weeklyKmUnit")}
           </span>
         </div>
-        <p id={`${uid}-weekly-hint`} className="zn-pc__hint">{t("parcours.you.weeklyKmHint")}</p>
+        <p id={`${uid}-weekly-hint`} className="zn-pc__hint" aria-live="polite">{weeklyHint}</p>
         <div className="zn-pc__inline">
           <label htmlFor={`${uid}-vma`}>{t("parcours.you.vma")}</label>
           <span className="zn-pc__unit">
@@ -91,13 +103,19 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
               value={form.vma}
               aria-describedby={`${uid}-vma-hint`}
               onChange={(e) => patch({ vma: vmaInput(e.target.value) })}
-              onBlur={() => patch({ vma: normalizeVma(form.vma) })}
+              onFocus={() => setTypingVma(true)}
+              onBlur={() => {
+                setTypingVma(false);
+                if (typedVma) patch({ vma: normalizeVma(form.vma) });
+              }}
             />
             km/h
           </span>
         </div>
-        <p id={`${uid}-vma-hint`} className="zn-pc__hint">
-          {suggested ? (
+        <p id={`${uid}-vma-hint`} className="zn-pc__hint" aria-live="polite">
+          {vmaIgnored ? (
+            t("level.vmaIgnored")
+          ) : suggested ? (
             <>
               {t("level.vmaSuggestion", { vma: form.vma })}
               <strong>{pick(DIFFICULTY_META[suggested], "label")}</strong>
