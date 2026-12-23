@@ -880,8 +880,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Allure course : 7:11 - 7:25/km",
-          "notesEn": "Race pace: 7:11 - 7:25/km",
+          "notes": "Allure course : 7:11 - 7:25/km\n2 fois 8 min",
+          "notesEn": "Race pace: 7:11 - 7:25/km\n2 times 8 min",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "paceNotes": [
@@ -894,6 +894,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Race pace"
             }
           ],
+          "scaledRepetitions": 2,
           "targetDistanceKm": 5.5
         },
         {
@@ -987,8 +988,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Allure course : 7:11 - 7:25/km",
-          "notesEn": "Race pace: 7:11 - 7:25/km",
+          "notes": "Allure course : 7:11 - 7:25/km\n2 fois 8 min",
+          "notesEn": "Race pace: 7:11 - 7:25/km\n2 times 8 min",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "paceNotes": [
@@ -1001,6 +1002,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Race pace"
             }
           ],
+          "scaledRepetitions": 2,
           "targetDistanceKm": 5.5
         },
         {
@@ -1090,12 +1092,12 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "RP-025",
+          "workoutId": "RP-024",
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 55,
-          "notes": "Allure course : 7:11 - 7:25/km",
-          "notesEn": "Race pace: 7:11 - 7:25/km",
+          "notes": "Allure course : 7:11 - 7:25/km\n3 fois 8 min",
+          "notesEn": "Race pace: 7:11 - 7:25/km\n3 times 8 min",
           "targetDurationMin": 55,
           "loadScore": 63.7,
           "paceNotes": [
@@ -1108,6 +1110,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Race pace"
             }
           ],
+          "scaledRepetitions": 3,
           "targetDistanceKm": 7
         },
         {
@@ -1197,12 +1200,12 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "RP-025",
+          "workoutId": "RP-024",
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 55,
-          "notes": "Allure course : 7:11 - 7:25/km",
-          "notesEn": "Race pace: 7:11 - 7:25/km",
+          "notes": "Allure course : 7:11 - 7:25/km\n3 fois 8 min",
+          "notesEn": "Race pace: 7:11 - 7:25/km\n3 times 8 min",
           "targetDurationMin": 55,
           "loadScore": 63.7,
           "paceNotes": [
@@ -1215,6 +1218,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Race pace"
             }
           ],
+          "scaledRepetitions": 3,
           "targetDistanceKm": 7
         },
         {
@@ -1308,8 +1312,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Allure course : 7:11 - 7:25/km",
-          "notesEn": "Race pace: 7:11 - 7:25/km",
+          "notes": "Allure course : 7:11 - 7:25/km\n2 fois 8 min",
+          "notesEn": "Race pace: 7:11 - 7:25/km\n2 times 8 min",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "paceNotes": [
@@ -1322,6 +1326,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Race pace"
             }
           ],
+          "scaledRepetitions": 2,
           "targetDistanceKm": 5.5
         },
         {

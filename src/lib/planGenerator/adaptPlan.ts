@@ -16,7 +16,8 @@ import type { AutoChange, PlanSession, PlanWeek, TrainingPlan, Unavailability } 
 import { addDaysToDate, getPlanMonday, isoDateOnly, planWeekOfDate } from "@/lib/planDates";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { EASY_RUN, MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
-import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
+import { planPaces } from "./goalCalibration";
+import { computeBlockLoad } from "./paceEngine";
 import { LONG_RUN_NEIGHBOUR_MAX_MIN, isNextDay } from "./weeklyVolumeFit";
 import { isClosed, isImpactRun } from "./raceRecovery";
 
@@ -108,7 +109,7 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.p
 const within = (date: string, r: DateRange) => date >= r.from && date <= r.to;
 
 function easyPaceOf(plan: TrainingPlan): number {
-  const { E } = calculateTrainingPaces(plan.config.vma, plan.config.runnerLevel);
+  const { E } = planPaces(plan.config);
   return (E.min + E.max) / 2;
 }
 

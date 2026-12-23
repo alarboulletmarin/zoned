@@ -28,7 +28,7 @@ import type { IntermediateGoal, PlanWeek, PlanSession, AssistedPlanConfig, RaceP
 import { RACE_DISTANCE_META } from "@/types/plan";
 import type { WorkoutTemplate } from "@/types";
 import { INTERMEDIATE_RACE_VOLUME, OPENER_DAYS_BEFORE_RACE } from "./constants";
-import { calculateTrainingPaces } from "./paceEngine";
+import { planPaces } from "./goalCalibration";
 import { easeWeekBeforeRace, getRaceLabel, plainJogs, toEasyJog } from "./raceWeek";
 import { maxLongRunStep } from "./longRunProgression";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
@@ -72,7 +72,7 @@ export function applyIntermediateRaces(
   const planStartDate = config.startDate ?? config.createdAt;
   const adjustedWeeks = new Set<number>();
   const touched = new Set<PlanWeek>();
-  const { E } = calculateTrainingPaces(config.vma, config.runnerLevel);
+  const { E } = planPaces(config);
   const easyPace = (E.min + E.max) / 2;
   const jogs = plainJogs(allWorkouts, config.runnerLevel);
 

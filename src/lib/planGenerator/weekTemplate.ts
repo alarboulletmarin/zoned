@@ -35,6 +35,8 @@ export interface WeekSlot {
   preferWorkoutId?: string;
   /** The session of this slot, written beforehand: nothing is drawn (progressions.ts) */
   workoutId?: string;
+  /** How many times that session repeats its effort, when it is not the template's count */
+  repetitions?: number;
 }
 
 // ── Helpers ────────────────────────────────────────────────────────

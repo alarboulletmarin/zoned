@@ -143,8 +143,8 @@ describe("le catalogue réel", () => {
     ]);
     const counts = countByPractice([...run, ...bike, ...swim, ...strength]);
 
-    expect(run).toHaveLength(259);
-    expect(counts.road).toBe(226);
+    expect(run).toHaveLength(261);
+    expect(counts.road).toBe(228);
     expect(counts.trail).toBe(33);
     expect(Object.keys(counts).sort()).toEqual(["road", "trail"]);
 

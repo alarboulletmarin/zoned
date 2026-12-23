@@ -12,11 +12,11 @@ Kept in English because it names code, and shared by both halves of [CONTRIBUTIN
 
 | Path | Root shape | Files | Templates |
 |---|---|---|---|
-| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 259 |
+| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 261 |
 | `src/data/workouts/{cycling,swimming}.json` | `{ "discipline": Discipline, "templates": WorkoutTemplate[] }` | 2 | 20 |
 | `src/data/strength/sessions/*.json` | `{ "category": StrengthCategory, "templates": StrengthWorkoutTemplate[] }` | 5 | 17 |
 
-That is 296 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
+That is 298 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
 
 Which schema a template is held to is decided by the file's **location**, not by the template's own `kind`. `src/data/strength/sessions/` is the strength schema, `src/data/workouts/` the running one.
 
@@ -38,7 +38,7 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 | `long_run` | `long_run.json` | `SL` and `LR` | `LR-022` |
 | `hills` | `hills.json` | `HIL` | `HIL-021` |
 | `fartlek` | `fartlek.json` | `FAR` | `FAR-019` |
-| `race_pace` | `race_pace.json` | `RP` | `RP-029` |
+| `race_pace` | `race_pace.json` | `RP` | `RP-031` |
 | `mixed` | `mixed.json` | `MIX` | `MIX-014` |
 | `assessment` | `assessment.json` | `ASS` | `ASS-010` |
 | `trail` | `trail.json` | `TRL` | `TRL-020` |
@@ -76,7 +76,7 @@ The plan generator still reads the `"ultra"` tag in `selectionCriteria.tags` whe
 
 Real divergences in the catalogue, counted by `category` across all 239 running-shape templates. Those counts include `cycling.json` and `swimming.json`, whose templates carry a running category too, so a per-file count is smaller.
 
-- `race_pace` templates split across four session types: `tempo` (7), `race_specific` (11), `threshold` (3), `long_run` (1). The shelf is one thing; what a week needs on Wednesday is another.
+- `race_pace` templates split across four session types: `tempo` (7), `race_specific` (20), `threshold` (3), `long_run` (1). The shelf is one thing; what a week needs on Wednesday is another.
 - Every `trail` template has a non-trail session type (`endurance`, `hills`, `long_run`, `tempo`), because a plan schedules effort, not terrain.
 - `mixed` exists purely as a shelf: its fifteen templates use eight different session types.
 - `vma_intervals` splits `vo2max` (29) and `speed` (9); `hills` spans eight different target systems for a single category.

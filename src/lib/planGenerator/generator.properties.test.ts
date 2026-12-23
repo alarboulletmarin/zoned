@@ -409,13 +409,12 @@ describe("what the plan prescribes (#355)", () => {
     let seen = 0;
     for (const c of CASES) {
       for (const s of (await build(c)).weeks.flatMap((w) => w.sessions)) {
-        const said = s.notesEn?.match(/^(\d+) repetitions$/m)?.[1];
+        const said = s.notesEn?.match(/^\d+ (repetitions|times .+)$/m)?.[0];
         if (!said) continue;
         seen++;
-        expect(Number(said)).toBe(shownRepetitions(byId.get(s.workoutId)!, s)!);
+        expect(said).toBe(shownRepetitions(byId.get(s.workoutId)!, s)!.text.en);
       }
     }
-    // Only drawn sessions scale their repetitions: a beginner's are run as written.
     expect(seen).toBeGreaterThan(10);
   });
 

@@ -13,6 +13,7 @@
  */
 
 import { copyLanguages } from "@/lib/i18n-utils";
+import { stepSize } from "@/lib/sessionSteps";
 import { getWorkoutPhaseSteps, getStructuredWorkoutDurationSeconds, replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import type { PlanSession } from "@/types/plan";
 import type { WorkoutPhaseKey, WorkoutStep, WorkoutStepRepeat, WorkoutStepSegment, WorkoutTemplate } from "@/types";
@@ -51,6 +52,14 @@ function withCount(step: WorkoutStepRepeat, count: number): WorkoutStepRepeat {
   return inner === step ? { ...step, count } : { ...step, steps: [{ ...inner, count }] };
 }
 
+const recount = (steps: WorkoutStep[], reps: number): WorkoutStep[] =>
+  steps.map((s) => s.kind === "repeat" && innerRepeat(s).unit === "reps" && innerRepeat(s).count !== reps ? withCount(s, reps) : s);
+
+/** Le gabarit avec le nombre de répétitions que le plan lui donne. */
+export function withRepetitions(workout: WorkoutTemplate, reps: number | undefined): WorkoutTemplate {
+  return reps ? replaceWorkoutPhaseSteps(workout, "main", recount(getWorkoutPhaseSteps(workout, "main"), reps)) : workout;
+}
+
 type Sized = Pick<PlanSession, "estimatedDurationMin" | "scaledRepetitions">;
 
 export function planSessionWorkout(workout: WorkoutTemplate, session: Sized): WorkoutTemplate {
@@ -69,12 +78,9 @@ export function planSessionWorkout(workout: WorkoutTemplate, session: Sized): Wo
   const base = total();
   if (!(target > 0) || base <= 0) return workout;
 
+  // Les autres mises à l'échelle comptaient des minutes dans les anciens plans.
   const reps = session.scaledRepetitions;
-  if (reps && workout.scaling?.progressionType === "reps") {
-    steps.main = steps.main.map((s) =>
-      s.kind === "repeat" && innerRepeat(s).unit === "reps" && innerRepeat(s).count !== reps ? withCount(s, reps) : s,
-    );
-  }
+  if (reps && (workout.scaling?.progressionType ?? "reps") === "reps") steps.main = recount(steps.main, reps);
   // À la minute près, les durées se valent : rien à redire au gabarit.
   if (Math.abs(total() - target) < 60) return apply(workout, original, steps);
 
@@ -159,8 +165,17 @@ function apply(
   );
 }
 
-/** Le nombre de répétitions que la séance affiche, `null` si elle n'en a pas une seule série. */
-export function shownRepetitions(workout: WorkoutTemplate, session: Sized): number | null {
+/**
+ * Ce que la séance répète, `null` si elle n'a pas une seule série : le nombre,
+ * et de quoi le lire, "4 fois 3 min" quand l'effort a une taille.
+ */
+export function shownRepetitions(workout: WorkoutTemplate, session: Sized) {
   const repeats = getWorkoutPhaseSteps(planSessionWorkout(workout, session), "main").filter((s) => s.kind === "repeat");
-  return repeats.length === 1 ? innerRepeat(repeats[0]).count : null;
+  if (repeats.length !== 1) return null;
+  const { count, steps } = innerRepeat(repeats[0]);
+  const size = repeats[0] === innerRepeat(repeats[0]) && steps.length === 1 && steps[0].kind === "segment" && stepSize(steps[0]);
+  const text = size
+    ? { fr: `${count} fois ${size}`, en: `${count} times ${size}`, it: `${count} volte ${size}`, es: `${count} veces ${size}`, de: `${count}-mal ${size}` }
+    : { fr: `${count} répétitions`, en: `${count} repetitions`, it: `${count} ripetute`, es: `${count} repeticiones`, de: `${count} Wiederholungen` };
+  return { count, text };
 }

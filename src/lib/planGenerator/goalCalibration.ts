@@ -13,7 +13,7 @@
  */
 
 import type { Difficulty } from "@/types";
-import type { RaceDistance } from "@/types/plan";
+import type { AssistedPlanConfig, RaceDistance } from "@/types/plan";
 import { ROAD_DISTANCE_KM, enduranceIndexFor, predictRaceMinutes, vmaFromRaceTime, type RoadDistance } from "@/lib/racePerformance";
 import { calculateTrainingPaces, sessionTypeToIntensity, type DanielsIntensity, type TrainingPaces } from "./paceEngine";
 
@@ -79,9 +79,45 @@ export function goalDemandFactor(
 }
 
 /**
- * A target that asks for more than one cycle can give. Without a VMA, it is
- * judged against the level's fallback, the one the estimated paces come from,
- * and the answer says so.
+ * Without a VMA the target says more about the runner than their level, and a
+ * plan has to teach the pace it is for: 10 km in an hour used to be prepared
+ * at 7:00/km. It is trusted from the level below theirs to well above it.
+ */
+const TRUSTED_VMA: Record<Difficulty, [number, number]> = {
+  beginner: [8, 14.5],
+  intermediate: [10.5, 16.5],
+  advanced: [13, 19],
+  elite: [15.5, 24],
+};
+
+/** Easy runs next to race pace: Higdon has them 30 to 90 seconds per mile slower */
+const EASY_NEXT_TO_RACE = { min: 1.04, max: 1.12 };
+
+/**
+ * The paces a plan is built on: the runner's VMA, or the one their target asks
+ * for. A slow half or marathon is raced at what the table calls easy, so the
+ * easy runs start a step slower than the race pace.
+ */
+export function planPaces(
+  { vma, runnerLevel = "intermediate", raceDistance, targetPaceMinKm }:
+    Partial<Pick<AssistedPlanConfig, "vma" | "runnerLevel" | "raceDistance" | "targetPaceMinKm">>,
+): TrainingPaces {
+  if (!targetPaceMinKm || !raceDistance) return calculateTrainingPaces(vma, runnerLevel);
+  const [lowest, highest] = TRUSTED_VMA[runnerLevel];
+  const asked = vmaRequiredForPace(targetPaceMinKm, raceDistance, runnerLevel);
+  const paces: TrainingPaces = vma
+    ? calculateTrainingPaces(vma, runnerLevel)
+    : { ...calculateTrainingPaces(Math.min(highest, Math.max(lowest, asked)), runnerLevel), estimated: true };
+  const slowest = racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm)?.max ?? 0;
+  return { ...paces, E: { min: Math.max(paces.E.min, slowest * EASY_NEXT_TO_RACE.min), max: Math.max(paces.E.max, slowest * EASY_NEXT_TO_RACE.max) } };
+}
+
+/** How far above those paces a target may be: an estimate has already gone up to it */
+const furthest = (paces: TrainingPaces) => (paces.estimated ? 1.01 : UNREALISTIC_DEMAND);
+
+/**
+ * A target that asks for more than one cycle can give or, without a VMA, for
+ * more than the level lets us suppose: the answer says which.
  */
 export function goalOutOfReach(config: {
   targetPaceMinKm?: number;
@@ -91,9 +127,9 @@ export function goalOutOfReach(config: {
 }): { required: number; vma: number; estimated: boolean } | null {
   const { targetPaceMinKm, raceDistance, runnerLevel } = config;
   if (!targetPaceMinKm || !raceDistance) return null;
-  const { vma, estimated = false } = calculateTrainingPaces(config.vma, runnerLevel);
-  if (goalDemandFactor(targetPaceMinKm, vma, raceDistance, runnerLevel) < UNREALISTIC_DEMAND) return null;
-  return { required: vmaRequiredForPace(targetPaceMinKm, raceDistance, runnerLevel), vma, estimated };
+  const paces = planPaces(config);
+  const required = vmaRequiredForPace(targetPaceMinKm, raceDistance, runnerLevel);
+  return required / paces.vma < furthest(paces) ? null : { required, vma: paces.vma, estimated: !!paces.estimated };
 }
 
 /** The pace the race sessions of a plan are run at */
@@ -108,18 +144,13 @@ export interface RacePace {
 const RACE_BAND = 0.015;
 
 /**
- * Race pace on the road: the target when it is within reach of the current
- * fitness, the predicted pace otherwise.
+ * Race pace on the road: the target unless it is out of reach, the predicted
+ * pace otherwise.
  *
  * The race sessions used a fixed zone per distance (threshold for a half),
- * 18 % faster than a 10 km/h VMA runner races. Like marathon pace, it never
- * gets as slow as the easy runs. Returns undefined on trails, and for a
+ * 18 % faster than a 10 km/h VMA runner races. Without a target it never gets
+ * as slow as the easy runs, like marathon pace. Returns undefined on trails, and for a
  * marathon without a target, whose M pace is already the predicted one.
- *
- * Without a VMA, the threshold band is only the level's guess while the target
- * is the runner's own, and a half could come out faster than threshold. The
- * race pace of a half then stays within the threshold band at most, and a
- * marathon's below it.
  */
 export function racePaceFor(
   paces: TrainingPaces,
@@ -130,17 +161,11 @@ export function racePaceFor(
   const km = ROAD_DISTANCE_KM[raceDistance as RoadDistance];
   if (!km) return undefined;
   const demand = targetPaceMinKm ? vmaRequiredForPace(targetPaceMinKm, raceDistance, level) / paces.vma : 0;
-  const target = targetPaceMinKm && demand <= UNREALISTIC_DEMAND && demand >= 2 - UNREALISTIC_DEMAND
-    ? targetPaceMinKm
-    : undefined;
-  if (!target && raceDistance === "marathon") return undefined;
-  const slowest = paces.E.min / (1 + 2 * RACE_BAND);
-  const threshold = !paces.estimated ? 0
-    : raceDistance === "semi" ? paces.T.min
-    : raceDistance === "marathon" ? paces.T.max
-    : 0;
-  const wanted = target ?? predictRaceMinutes(paces.vma, km, enduranceIndexFor(level)) / km;
-  const pace = Math.min(slowest, Math.max(threshold / (1 - RACE_BAND), wanted));
+  if (!targetPaceMinKm && raceDistance === "marathon") return undefined;
+  const predicted = predictRaceMinutes(paces.vma, km, enduranceIndexFor(level)) / km;
+  const pace = !targetPaceMinKm ? Math.min(paces.E.min / (1 + 2 * RACE_BAND), predicted)
+    : demand <= furthest(paces) ? targetPaceMinKm
+    : predicted;
   const round = (p: number) => Math.round(p * 100) / 100;
   return {
     intensity: sessionTypeToIntensity("race_specific", raceDistance),

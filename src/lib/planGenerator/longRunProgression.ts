@@ -131,7 +131,7 @@ const LONG_RUN_START_SHARE = 0.22;
 /** A long run this share of the week is within reach of whoever runs that week */
 const LONG_RUN_START_COMFORT_SHARE = 0.25;
 
-const MAX_COMFORTABLE_START: Record<Difficulty, number> = {
+export const MAX_COMFORTABLE_START: Record<Difficulty, number> = {
   beginner: 8,
   intermediate: 14,
   advanced: 18,

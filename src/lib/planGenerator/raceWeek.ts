@@ -23,7 +23,7 @@ export const RACE_WEEK_MAX_SESSION_MIN: Record<RaceDistance, number> = {
 };
 const RACE_WEEK_MAX_SESSION_MIN_ADVANCED = 60;
 /** A race-pace reminder sits at least this many days before the race */
-const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
+export const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
 /** The pre-race opener, easy jog plus strides */
 export const OPENER_MIN = 25;
 

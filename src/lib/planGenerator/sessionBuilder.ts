@@ -31,16 +31,15 @@ import type { WeekSlot } from "./weekTemplate";
 import type { TrainingPaces } from "./paceEngine";
 import {
   sessionTypeToIntensity,
-  calculateTrainingPaces,
   computeBlockLoad,
   formatPaceRange,
   type DanielsIntensity,
 } from "./paceEngine";
-import { racePaceFor, type RacePace } from "./goalCalibration";
+import { planPaces, racePaceFor, type RacePace } from "./goalCalibration";
 import { isHillyTemplate, selectWorkout } from "./selector";
 import { MAX_LONG_RUN_MINUTES } from "./longRunProgression";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
-import { shownRepetitions } from "@/lib/planSessionWorkout";
+import { shownRepetitions, withRepetitions } from "@/lib/planSessionWorkout";
 import { getStructuredWorkoutDurationSeconds } from "@/lib/workoutStructure";
 import { sessionDiscipline } from "@/lib/planStats";
 
@@ -129,7 +128,7 @@ const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
-  const paces = calculateTrainingPaces(vma, plan.config.runnerLevel);
+  const paces = planPaces({ ...plan.config, vma });
   const { raceDistance, runnerLevel, targetPaceMinKm } = plan.config;
   const racePace = raceDistance && racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm);
   const monday = getPlanMonday(plan);
@@ -222,8 +221,9 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
   if (!selection) return null;
 
   // Find the full workout object
-  const workout = ctx.allWorkouts.find(w => w.id === selection.workoutId);
-  if (!workout) return null;
+  const template = ctx.allWorkouts.find(w => w.id === selection.workoutId);
+  if (!template) return null;
+  const workout = withRepetitions(template, ctx.slot.repetitions);
 
   // Race sessions, and the marathon blocks of a marathon plan's long runs,
   // are run at the runner's race pace, not at the zone the
@@ -239,8 +239,8 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     ? ctx.weekInPhase / (ctx.totalPhaseWeeks - 1)
     : 0.5;
 
-  // Step 3: Scale the workout (reps, duration, distance)
-  const scaledReps = scaleWorkout(workout, progression);
+  // Step 3: Scale the workout (reps, duration, distance), a written one already is
+  const scaledReps = written ? null : scaleWorkout(workout, progression);
 
   // Step 4: Compute pace-aware duration AND distance (breakdown for volume scaling)
   const dur = estimatePaceAwareEffort(workout, paces, scaledReps);
@@ -311,7 +311,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     targetDurationMin: Math.max(20, written ? scaledTotal : dur.totalMin),
     loadScore: Math.round(loadScore * 10) / 10,
     paceNotes,
-    scaledRepetitions: scaledReps ?? undefined,
+    scaledRepetitions: ctx.slot.repetitions ?? scaledReps ?? undefined,
   };
 
   // Long run: override duration with targetLongRunKm-based estimate
@@ -800,10 +800,11 @@ export function withFinalNotes(
   const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe", string>[] = [];
   let scaledRepetitions = session.scaledRepetitions;
   if (workout && scaledRepetitions) {
-    scaledRepetitions = shownRepetitions(workout, session) ?? undefined;
-    if (scaledRepetitions && scaledRepetitions > 1) {
-      const n = scaledRepetitions;
-      lines.push({ notes: `${n} répétitions`, notesEn: `${n} repetitions`, notesIt: `${n} ripetute`, notesEs: `${n} repeticiones`, notesDe: `${n} Wiederholungen` });
+    const shown = shownRepetitions(workout, session);
+    scaledRepetitions = shown?.count;
+    if (shown && shown.count > 1) {
+      const { fr, en, it, es, de } = shown.text;
+      lines.push({ notes: fr, notesEn: en, notesIt: it, notesEs: es, notesDe: de });
     }
   }
   const km = session.targetDistanceKm;

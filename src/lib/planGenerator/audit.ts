@@ -105,7 +105,7 @@ export function duplicateReplacement(
  * From Zero to 30 Minutes and what a road beginner runs (progressions.ts). The
  * same one three times a week is the plan.
  */
-export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[12]|FAR-01[7-9]|RP-02[4-9])$/;
+export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[12]|FAR-01[7-9]|RP-02[4-9]|RP-03[01])$/;
 
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];
@@ -324,7 +324,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     // ── Check 7: VOLUME_JUMP_TOO_LARGE ───────────────────────────────
     // Skip when previous week is recovery or has an intermediate race (expected volume dip),
     // or is a first week started past its Monday, and the race week itself: its
-    // kilometres count the race.
+    // kilometres count the race. Back to the volume of two weeks ago is no jump.
     // Skip when both weeks are at low volume, at such low absolute volumes
     // (e.g., return-from-injury plans), relative jumps of 25% represent tiny absolute
     // km increases and pose negligible injury risk.
@@ -341,7 +341,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
       !week.intermediateRace &&
       prevVol.value > 0 &&
       !(prevVol.value < prevVol.lowThreshold && vol.value < vol.lowThreshold) &&
-      vol.value > prevVol.value * 1.21
+      vol.value > Math.max(prevVol.value, i >= 2 && !plan.weeks[i - 2].intermediateRace ? volumeMetric(plan.weeks[i - 2]).value : 0) * 1.21
     ) {
       const pctIncrease = Math.round((vol.value / prevVol.value - 1) * 100);
       const suggested = vol.format(prevVol.value * 1.15);
@@ -572,13 +572,13 @@ function auditGoalFeasibility(
       code: "GOAL_PACE_OUT_OF_REACH",
       weekNumber: 1,
       message: reach.estimated
-        ? `L'allure visée demande une VMA d'environ ${comma(required)} km/h. Sans ta VMA, on l'estime à ${comma(vma)} km/h d'après ton niveau : l'écart est important.`
+        ? `L'allure visée demande une VMA d'environ ${comma(required)} km/h. Sans la tienne, le plan s'arrête aux allures d'une VMA de ${comma(vma)} km/h, déjà élevée pour ton niveau.`
         : `L'allure visée demande une VMA d'environ ${comma(required)} km/h, contre ${comma(vma)} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
       messageEn: reach.estimated
-        ? `The target pace calls for a VMA around ${required} km/h. Without yours, we estimate ${vma} km/h from your level: the gap is large.`
+        ? `The target pace calls for a VMA around ${required} km/h. Without yours, the plan stops at the paces of a ${vma} km/h VMA, already high for your level.`
         : `The target pace calls for a VMA around ${required} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
       messageEs: reach.estimated
-        ? `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h. Sin la tuya, la estimamos en ${comma(vma)} km/h según tu nivel: la diferencia es grande.`
+        ? `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h. Sin la tuya, el plan se queda en los ritmos de una VAM de ${comma(vma)} km/h, ya alta para tu nivel.`
         : `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h, frente a los ${comma(vma)} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
       suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
       suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,

@@ -232,6 +232,13 @@ describe("auditPlan", () => {
     expect(jumps("2025-01-08")).toEqual([4]);
   });
 
+  test("VOLUME_JUMP_TOO_LARGE: back to the volume of two weeks ago is no jump", () => {
+    const jumps = (volumes: number[]) => auditPlan(makePlan(volumes.map((volumePercent) => ({ volumePercent, sessions: [makeSession(3)] }))))
+      .filter((f) => f.code === "VOLUME_JUMP_TOO_LARGE").map((f) => f.weekNumber);
+    expect(jumps([85, 100, 75, 100, 100])).toEqual([]);
+    expect(jumps([75, 75, 75, 100, 100])).toEqual([4]);
+  });
+
   test("VOLUME_JUMP_TOO_LARGE: skip if previous week is recovery", () => {
     const plan = makePlan([
       {

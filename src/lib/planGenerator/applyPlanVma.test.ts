@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { createFreePlan } from "@/lib/createFreePlan";
 import type { PlanSession } from "@/types/plan";
+import { planPaces, racePaceFor } from "./goalCalibration";
 import { calculateTrainingPaces, formatPaceRange } from "./paceEngine";
 import { applyPlanVma } from "./sessionBuilder";
 
@@ -70,9 +71,10 @@ describe("applyPlanVma", () => {
       notes: "Allure course : 5:23 - 5:34/km", notesEn: "Race pace: 5:23 - 5:34/km", notesIt: "Ritmo gara: 5:23 - 5:34/km",
     } as PlanSession];
     const session = applyPlanVma(plan, 10, "2026-11-19").weeks[0].sessions[0];
-    const { M } = calculateTrainingPaces(10, "intermediate");
-    expect(session.notes).toBe(`Allure marathon : ${formatPaceRange(M)}/km`);
-    expect(session.notesEn).toBe(`Marathon pace: ${formatPaceRange(M)}/km`);
-    expect(session.notesIt).toBeUndefined();
+    const config = { ...plan.config, vma: 10 };
+    const predicted = formatPaceRange(racePaceFor(planPaces(config), "marathon", "intermediate", 5.5)!);
+    expect(predicted).not.toContain("5:");
+    expect(session.notes).toBe(`Allure course : ${predicted}/km`);
+    expect(session.notesEn).toBe(`Race pace: ${predicted}/km`);
   });
 });
