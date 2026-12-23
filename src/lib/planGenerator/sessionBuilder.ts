@@ -247,8 +247,13 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
   // Quote the hardest pace the main set actually calls for, not the one implied
   // by the session type: fartlek maps to I, yet most fartlek templates top out
   // at Z4, so the note read "Allure VMA" above threshold-pace blocks.
+  // An easy day quotes its easy pace, and a long run nothing above marathon or
+  // race pace: "14.5 km, repetition pace" was an easy run with seven strides.
   const INTENSITY_RANK: DanielsIntensity[] = ["E", "M", "T", "I", "R"];
-  const hardestFromBlocks = paceNotes.reduce<DanielsIntensity | null>((hardest, n) => {
+  const isEasyDay = sessionType === "endurance" || sessionType === "recovery";
+  const quotable = paceNotes.filter((n) =>
+    isEasyDay ? n.zone === "E" : sessionType !== "long_run" || n.race || n.zone === "E" || n.zone === "M");
+  const hardestFromBlocks = quotable.reduce<DanielsIntensity | null>((hardest, n) => {
     const candidate = n.zone as DanielsIntensity;
     if (!INTENSITY_RANK.includes(candidate)) return hardest;
     if (!hardest) return candidate;

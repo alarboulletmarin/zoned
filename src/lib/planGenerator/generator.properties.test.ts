@@ -369,6 +369,41 @@ describe("what the plan prescribes (#355)", () => {
     }
   });
 
+  test("never two days in a row of two hours or more", async () => {
+    for (const raceDistance of ["semi", "marathon", "trail", "ultra"] as const) {
+      for (const runnerLevel of ["advanced", "elite"] as const) {
+        for (const daysPerWeek of [5, 6, 7]) {
+          const plan = await build({
+            raceDistance, runnerLevel, daysPerWeek, trainingGoal: "compete", weeks: 18,
+            vma: runnerLevel === "elite" ? 20 : 17, currentWeeklyKm: 80,
+          });
+          const minutes = new Map<number, number>();
+          for (const { week, session } of runs(plan)) {
+            minutes.set(week.weekNumber * 7 + session.dayOfWeek, session.estimatedDurationMin);
+          }
+          for (const [day, min] of minutes) {
+            const both = Math.min(min, minutes.get(day + 1) ?? 0);
+            expect(both, `${raceDistance} ${runnerLevel} ${daysPerWeek}, week ${Math.floor(day / 7)}`).toBeLessThan(120);
+          }
+        }
+      }
+    }
+  });
+
+  test("an easy day quotes its easy pace, not the pace of its strides", async () => {
+    for (const c of CASES) {
+      for (const { session } of runs(await planFor(c))) {
+        const pace = session.notesEn?.split("\n")[0] ?? "";
+        if (session.sessionType === "endurance" || session.sessionType === "recovery") {
+          expect(pace, session.workoutId).not.toMatch(/^(Threshold|VO2max|Interval|Repetition|Marathon|Race) pace/);
+        }
+        if (session.sessionType === "long_run") {
+          expect(pace, session.workoutId).not.toMatch(/^(Threshold|VO2max|Interval|Repetition) pace/);
+        }
+      }
+    }
+  });
+
   test("the note counts the repetitions the session shows", async () => {
     const byId = new Map((await loadAllWorkouts()).map((w) => [w.id, w]));
     let seen = 0;

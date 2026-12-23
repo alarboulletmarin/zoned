@@ -17,6 +17,7 @@ import { addDaysToDate, getPlanMonday, isoDateOnly, planWeekOfDate } from "@/lib
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
 import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
+import { LONG_RUN_NEIGHBOUR_MAX_MIN, isNextDay } from "./weeklyVolumeFit";
 import { isClosed, isImpactRun } from "./raceRecovery";
 
 // ── The request ────────────────────────────────────────────────────
@@ -432,10 +433,13 @@ function raiseWeek(draft: Draft, week: PlanWeek, asked: number): number {
   if (minutes === 0) return 1;
   const all = sum(runs.map((r) => r.to.estimatedDurationMin));
   const stretch = Math.min(MAX_EASY_STRETCH, 1 + ((factor - 1) * all) / minutes);
+  const longRun = runs.find((r) => r.to.sessionType === "long_run")?.to;
   const longest = Math.max(0, ...runs.filter((r) => r.to.sessionType === "long_run").map((r) => r.to.estimatedDurationMin));
   for (const row of carriers) {
     const min = row.to.estimatedDurationMin * stretch;
-    const cap = easy.length > 0 && longest > 0 ? Math.max(longest, row.to.estimatedDurationMin) : Infinity;
+    const beside = longRun && isNextDay(row.to.dayOfWeek, longRun.dayOfWeek);
+    const most = beside ? Math.min(longest, LONG_RUN_NEIGHBOUR_MAX_MIN) : longest;
+    const cap = easy.length > 0 && longest > 0 ? Math.max(most, row.to.estimatedDurationMin) : Infinity;
     draft.set(row, resizeSession(row.to, Math.min(min, cap)), "capacity");
   }
   return carriers.some((r) => r.to !== r.from) ? factor : 1;
