@@ -434,6 +434,9 @@ describe("computeAdaptation", () => {
     expect(result.summaryEn.length).toBeGreaterThan(0);
     expect(result.summary).toContain("réduit");
     expect(result.summaryEn).toContain("reduced");
+    expect(result.summaryEs).toMatch(/^Volumen reducido, semanas? [\d, ]+ \(fatiga detectada\)/);
+    expect(result.summaryIt).toContain("ridotto");
+    expect(result.summaryDe).toContain("reduziert");
   });
 });
 

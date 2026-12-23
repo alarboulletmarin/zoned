@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "@/components/icons";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { withSport } from "@/data/race-recovery";
-import { formatWeekday, usePickLocale } from "@/lib/i18n-utils";
+import { formatWeekday } from "@/lib/i18n-utils";
 import type { AutoChange } from "@/types/plan";
 
 interface AdaptationPreviewDialogProps {
@@ -20,7 +20,6 @@ interface AdaptationPreviewDialogProps {
   onOpenChange: (open: boolean) => void;
   changes: AutoChange[];
   summary: string;
-  summaryEn: string;
   /** Names of the sessions a change puts in or takes out. */
   workoutNames?: Record<string, string>;
   onApply: () => void;
@@ -34,15 +33,12 @@ export function AdaptationPreviewDialog({
   onOpenChange,
   changes,
   summary,
-  summaryEn,
   workoutNames = {},
   onApply,
 }: AdaptationPreviewDialogProps) {
   const { t } = useTranslation("plan");
-  const pickLocale = usePickLocale();
 
   const noChanges = changes.length === 0;
-  const displaySummary = pickLocale({ fr: summary, en: summaryEn });
 
   function changeLabel(change: AutoChange): { label: string; tone: ChangeTone } {
     if (change.kind === "volume_adjusted" && change.reason === "capacity") {
@@ -87,7 +83,7 @@ export function AdaptationPreviewDialog({
           <p className="zn-ppreview__empty">{t("adaptation.noChanges")}</p>
         ) : (
           <div className="zn-ppreview">
-            <p className="zn-ppreview__summary">{displaySummary}</p>
+            <p className="zn-ppreview__summary">{summary}</p>
 
             <ul className="zn-ppreview__list">
               {changes.map((change, i) => {

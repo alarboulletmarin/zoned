@@ -953,8 +953,7 @@ export function PlanViewPage() {
             )}
             {showLastChange && (
               <LastChangePanel
-                label={lastChange.label}
-                labelEn={lastChange.labelEn}
+                label={pick(lastChange, "label")}
                 at={lastChange.at}
                 onUndo={undoPlanChange}
               />

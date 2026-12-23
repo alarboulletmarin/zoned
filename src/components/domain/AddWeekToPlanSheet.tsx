@@ -19,7 +19,7 @@ import {
   removeLayer,
   saveTodayComposition,
 } from "@/lib/todayComposition";
-import { usePickLang } from "@/lib/i18n-utils";
+import { inReaderLanguage, usePickLang } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
 
 /**
@@ -80,6 +80,7 @@ export function AddWeekToPlanSheet({ plan, weekNumber, onOpenChange, onMerged }:
     const ok = mergeSessionsIntoPlanWeek(plan.id, weekNumber, sessions, mode, {
       label: t("plan:view.addWeek.label", { week: name, n: weekNumber, lng: "fr" }),
       labelEn: t("plan:view.addWeek.label", { week: name, n: weekNumber, lng: "en" }),
+      ...inReaderLanguage("label", t("plan:view.addWeek.label", { week: name, n: weekNumber })),
     });
     if (!ok) {
       toast.error(t("plan:view.addWeek.failed"));

@@ -1,0 +1,192 @@
+{
+  "calculators": {
+    "$src": "2b3b7ced",
+    "subtitle": "Todas las herramientas de cálculo y conversión",
+    "title": "Calculadoras"
+  },
+  "calc-zones": {
+    "$src": "8a853e9d",
+    "subtitle": "Define tus zonas de FC y tus ritmos a partir de tu VAM o tu FCmáx",
+    "title": "Zonas de entrenamiento"
+  },
+  "calc-vma": {
+    "$src": "9e740b9d",
+    "subtitle": "Tu VAM y tus tiempos en todas las distancias, a partir de un resultado",
+    "title": "A partir de una marca"
+  },
+  "calc-ftp": {
+    "$src": "b98fcdf4",
+    "subtitle": "Estima tu FTP con un test de 20 minutos o un test de rampa",
+    "title": "Test FTP en bici"
+  },
+  "calc-css": {
+    "$src": "d5d58709",
+    "subtitle": "Estima tu CSS con un test de 400 m + 200 m",
+    "title": "Test CSS de natación"
+  },
+  "calc-allures": {
+    "$src": "dcbd1f80",
+    "subtitle": "min/km, km/h, milla y el tiempo que resulta en cada distancia",
+    "title": "Ritmos"
+  },
+  "calc-table-allures": {
+    "$src": "e75c8d87",
+    "subtitle": "Todos los ritmos de 3:00 a 10:00/km con tiempos estimados",
+    "title": "Tabla de referencia"
+  },
+  "calc-tapis": {
+    "$src": "b6d5e8c4",
+    "subtitle": "Velocidad e inclinación de la cinta, tu ritmo en la calle",
+    "title": "Cinta de correr"
+  },
+  "calc-splits": {
+    "$src": "515a5def",
+    "subtitle": "Planifica tus parciales para cumplir tu objetivo de tiempo",
+    "title": "Parciales"
+  },
+  "calc-race-simulator": {
+    "$src": "759bb4b6",
+    "subtitle": "Plan completo para el día de la carrera: horarios, ritmos, nutrición, mente",
+    "title": "Día de carrera"
+  },
+  "guides": {
+    "$src": "b055370a",
+    "subtitle": "Guías prácticas: nutrición, preparación de carrera, calentamiento",
+    "title": "Guías"
+  },
+  "guide-race-prep": {
+    "$src": "eec731ae",
+    "subtitle": "Lista de control, estrategia y recuperación en torno a la carrera",
+    "title": "Guía de preparación de carrera"
+  },
+  "guide-warmup": {
+    "$src": "c181b6eb",
+    "subtitle": "Rutinas de calentamiento y vuelta a la calma",
+    "title": "Guía de calentamiento"
+  },
+  "nutrition-hub": {
+    "$src": "e0250bb6",
+    "subtitle": "Todo sobre la nutrición del corredor",
+    "title": "Nutrición"
+  },
+  "settings": {
+    "$src": "43005bdb",
+    "subtitle": "Idioma, tema, unidades y preferencias",
+    "title": "Ajustes"
+  },
+  "contribute": {
+    "$src": "cc8d21f7",
+    "subtitle": "Propón contenido, informa de un error, danos tu opinión",
+    "title": "Colaborar"
+  },
+  "plans": {
+    "$src": "a73031d8",
+    "subtitle": "Tus planes de entrenamiento",
+    "title": "Mis planes"
+  },
+  "plan-new": {
+    "$src": "7ee45987",
+    "subtitle": "Empieza un nuevo plan de entrenamiento",
+    "title": "Crear un plan"
+  },
+  "plan-methodology": {
+    "$src": "81f66e86",
+    "subtitle": "Cómo se construyen nuestros planes de entrenamiento",
+    "title": "Metodología de los planes"
+  },
+  "methodology": {
+    "$src": "38ee3eef",
+    "subtitle": "La ciencia que hay detrás de Zoned",
+    "title": "Metodología"
+  },
+  "compare": {
+    "$src": "a8c70d89",
+    "subtitle": "Compara Zoned con otras herramientas de entrenamiento",
+    "title": "Comparativas"
+  },
+  "profile": {
+    "$src": "6c2f82b2",
+    "subtitle": "Tus datos, tu nivel y tus récords",
+    "title": "Perfil de corredor"
+  },
+  "favorites": {
+    "$src": "02cf71ba",
+    "subtitle": "Tus sesiones y contenidos guardados",
+    "title": "Favoritos"
+  },
+  "quiz": {
+    "$src": "fd433217",
+    "subtitle": "Pon a prueba tus conocimientos de entrenamiento",
+    "title": "Cuestionario"
+  },
+  "changelog": {
+    "$src": "6076dcc0",
+    "subtitle": "Las últimas actualizaciones de Zoned",
+    "title": "Novedades"
+  },
+  "about": {
+    "$src": "4bad3b97",
+    "subtitle": "Más información sobre Zoned",
+    "title": "Acerca de"
+  },
+  "agents": {
+    "$src": "f5365775",
+    "subtitle": "Crea un plan de Zoned desde ChatGPT, Claude u otro asistente",
+    "title": "API y asistentes de IA"
+  },
+  "today": {
+    "$src": "9bb19908",
+    "subtitle": "Tu sesión del día y los dos atajos",
+    "title": "Hoy"
+  },
+  "library": {
+    "$src": "72979ea9",
+    "subtitle": "Todas las sesiones, por modalidad",
+    "title": "Biblioteca"
+  },
+  "library-draw": {
+    "$src": "fd19c9ab",
+    "subtitle": "El azar elige por ti",
+    "title": "Sortéame una sesión"
+  },
+  "collections": {
+    "$src": "940c135e",
+    "subtitle": "Sesiones agrupadas por objetivo",
+    "title": "Colecciones"
+  },
+  "weeks": {
+    "$src": "c11238e3",
+    "subtitle": "Organiza una semana sin comprometerte con un plan",
+    "title": "Mi semana"
+  },
+  "weeks-new": {
+    "$src": "19813271",
+    "subtitle": "Créala o parte de una semana ya hecha",
+    "title": "Nueva semana"
+  },
+  "weeks-prebuilt": {
+    "$src": "a19aefa5",
+    "subtitle": "Diez semanas ya escritas",
+    "title": "Semanas listas para usar"
+  },
+  "workout-builder": {
+    "$src": "0772bca0",
+    "subtitle": "Escribe tu propia sesión, bloque a bloque",
+    "title": "Crear una sesión"
+  },
+  "learn": {
+    "$src": "7b9e8ad9",
+    "subtitle": "Los artículos a fondo",
+    "title": "Aprender"
+  },
+  "glossary": {
+    "$src": "d74ec03e",
+    "subtitle": "El vocabulario del entrenamiento, definido",
+    "title": "Glosario"
+  },
+  "activities": {
+    "$src": "6b954967",
+    "subtitle": "Tus desplazamientos en bici y tus sesiones fuera del plan",
+    "title": "Actividades complementarias"
+  }
+}

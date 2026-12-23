@@ -1,6 +1,7 @@
 import { preparationWeeks } from "@/lib/planUtils";
 import type { TrainingPlan, RaceDistance } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
+import { getRaceLabel } from "./raceWeek";
 import { RECOMMENDED_PLAN_WEEKS, WEEKLY_VOLUME_FLOOR_KM } from "./constants";
 import {
   goalDemandFactor,
@@ -20,8 +21,10 @@ export interface PlanFinding {
   sessionIndex?: number;
   message: string;
   messageEn: string;
+  messageEs?: string;
   suggestion?: string;
   suggestionEn?: string;
+  suggestionEs?: string;
   fixable?: boolean;
 }
 
@@ -31,6 +34,7 @@ const DAY_NAMES_FR = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 /** A taper week above this share of peak is not tapering */
 const TAPER_MAX_SHARE_PCT = 85;
 const DAY_NAMES_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAY_NAMES_ES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
 
 // ── Volume metric ────────────────────────────────────────────────────
 // Progression checks must run on the km the runner actually covers.
@@ -122,6 +126,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         weekNumber: prepWeeks,
         message: "Aucune séance de course trouvée dans le plan. La course est prévue mais n'apparaît pas dans le calendrier.",
         messageEn: "No race day session found in the plan. The race is scheduled but doesn't appear in the calendar.",
+        messageEs: "No hay ninguna sesión de carrera en el plan. La carrera está prevista, pero no aparece en el calendario.",
       });
     }
   }
@@ -140,6 +145,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
           weekNumber: week.weekNumber,
           message: `La course est placée en semaine ${week.weekNumber} au lieu de la dernière semaine (S${prepWeeks}). L'affûtage risque d'être mal calibré.`,
           messageEn: `Race day is in week ${week.weekNumber} instead of the last week (W${prepWeeks}). The taper may not be properly calibrated.`,
+          messageEs: `La carrera está en la semana ${week.weekNumber} en lugar de la última (S${prepWeeks}). La puesta a punto puede quedar mal ajustada.`,
         });
       }
     }
@@ -155,6 +161,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         weekNumber: week.weekNumber,
         message: `Semaine ${week.weekNumber} : course intermédiaire placée sur une semaine initialement prévue en récupération. La fatigue accumulée pourrait affecter la performance.`,
         messageEn: `Week ${week.weekNumber}: intermediate race placed on a week originally planned as recovery. Accumulated fatigue may affect performance.`,
+        messageEs: `Semana ${week.weekNumber}: carrera intermedia en una semana prevista de recuperación. La fatiga acumulada podría afectar al rendimiento.`,
       });
     }
   }
@@ -172,6 +179,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
             weekNumber: week.weekNumber,
             message: `Semaine ${week.weekNumber} : course priorité A à moins de 3 semaines de l'affûtage (S${taperPhase.startWeek}). La récupération pourrait empiéter sur la période d'affûtage.`,
             messageEn: `Week ${week.weekNumber}: priority-A race within 3 weeks of taper start (W${taperPhase.startWeek}). Recovery may overlap with the taper period.`,
+            messageEs: `Semana ${week.weekNumber}: carrera de prioridad A a menos de 3 semanas de la puesta a punto (S${taperPhase.startWeek}). La recuperación podría solaparse con ella.`,
           });
         }
       }
@@ -206,8 +214,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
             weekNumber: week.weekNumber,
             message: `Semaine ${week.weekNumber} : 2 séances clés consécutives (${DAY_NAMES_FR[keySessions[a].dayOfWeek]} et ${DAY_NAMES_FR[keySessions[b].dayOfWeek]}). Prévoir au moins 1 jour de récupération entre deux séances intenses.`,
             messageEn: `Week ${week.weekNumber}: 2 key sessions on consecutive days (${DAY_NAMES_EN[keySessions[a].dayOfWeek]} and ${DAY_NAMES_EN[keySessions[b].dayOfWeek]}). Allow at least 1 recovery day between intense sessions.`,
+            messageEs: `Semana ${week.weekNumber}: 2 sesiones clave en días seguidos (${DAY_NAMES_ES[keySessions[a].dayOfWeek]} y ${DAY_NAMES_ES[keySessions[b].dayOfWeek]}). Deja al menos 1 día de recuperación entre sesiones intensas.`,
             suggestion: `Déplacer une des deux séances pour avoir au moins 1 jour de repos entre les deux.`,
             suggestionEn: `Move one of the two sessions to have at least 1 rest day between them.`,
+            suggestionEs: "Mueve una de las dos sesiones para dejar al menos 1 día de descanso entre ambas.",
             fixable: true,
           });
         }
@@ -226,8 +236,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
             weekNumber: week.weekNumber,
             message: `Semaine ${week.weekNumber} : séance clé (${DAY_NAMES_FR[key.dayOfWeek]}) collée à la sortie longue (${DAY_NAMES_FR[lr.dayOfWeek]}). Risque de fatigue accumulée, espacer d'au moins 1 jour.`,
             messageEn: `Week ${week.weekNumber}: key session (${DAY_NAMES_EN[key.dayOfWeek]}) adjacent to long run (${DAY_NAMES_EN[lr.dayOfWeek]}). Risk of accumulated fatigue, space them at least 1 day apart.`,
+            messageEs: `Semana ${week.weekNumber}: sesión clave (${DAY_NAMES_ES[key.dayOfWeek]}) pegada a la tirada larga (${DAY_NAMES_ES[lr.dayOfWeek]}). Riesgo de fatiga acumulada, sepáralas al menos 1 día.`,
             suggestion: `Déplacer la séance clé ou la sortie longue pour les séparer d'au moins 1 jour.`,
             suggestionEn: `Move the key session or long run to separate them by at least 1 day.`,
+            suggestionEs: "Mueve la sesión clave o la tirada larga para separarlas al menos 1 día.",
             fixable: true,
           });
         }
@@ -243,8 +255,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         weekNumber: week.weekNumber,
         message: `Semaine ${week.weekNumber} (récupération) contient ${keySessions.length} séance(s) clé(s). Une semaine de récup devrait être allégée pour permettre la régénération.`,
         messageEn: `Week ${week.weekNumber} (recovery) contains ${keySessions.length} key session(s). A recovery week should be lighter to allow regeneration.`,
+        messageEs: `Semana ${week.weekNumber} (recuperación): contiene ${keySessions.length} ${keySessions.length > 1 ? "sesiones" : "sesión"} clave. Una semana de recuperación debería ser más ligera para poder regenerar.`,
         suggestion: `Remplacer la/les séance(s) clé(s) par de l'endurance facile ou du footing léger.`,
         suggestionEn: `Replace key session(s) with easy endurance or light jogging.`,
+        suggestionEs: "Sustituye las sesiones clave por resistencia suave o trote ligero.",
         fixable: true,
       });
     }
@@ -266,8 +280,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         weekNumber: week.weekNumber,
         message: `Semaine ${week.weekNumber} (affûtage) : volume à ${shown}% du pic, trop élevé pour un affûtage efficace. Réduire sous ${TAPER_MAX_SHARE_PCT}% pour arriver frais le jour J.`,
         messageEn: `Week ${week.weekNumber} (taper): volume at ${shown}% of peak, too high for effective tapering. Reduce below ${TAPER_MAX_SHARE_PCT}% to arrive fresh on race day.`,
+        messageEs: `Semana ${week.weekNumber} (puesta a punto): volumen al ${shown} % del pico, demasiado alto para que sea eficaz. Baja del ${TAPER_MAX_SHARE_PCT} % para llegar con frescura al día de la carrera.`,
         suggestion: `Supprimer une séance ou réduire les durées pour passer sous ${TAPER_MAX_SHARE_PCT}% du pic.`,
         suggestionEn: `Remove a session or reduce durations to get below ${TAPER_MAX_SHARE_PCT}% of peak.`,
+        suggestionEs: `Quita una sesión o acorta las duraciones para bajar del ${TAPER_MAX_SHARE_PCT} % del pico.`,
         fixable: true,
       });
     }
@@ -299,8 +315,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         fixable: true,
         message: `Semaine ${week.weekNumber} : volume passe de ${prevVol.format(prevVol.value)} à ${vol.format(vol.value)} (+${pctIncrease}%). Une augmentation > 20% par semaine augmente le risque de blessure.`,
         messageEn: `Week ${week.weekNumber}: volume jumps from ${prevVol.format(prevVol.value)} to ${vol.format(vol.value)} (+${pctIncrease}%). Increasing by more than 20% per week raises injury risk.`,
+        messageEs: `Semana ${week.weekNumber}: el volumen pasa de ${prevVol.format(prevVol.value)} a ${vol.format(vol.value)} (+${pctIncrease} %). Aumentarlo más de un 20 % por semana eleva el riesgo de lesión.`,
         suggestion: `Réduire le volume de S${week.weekNumber} à ~${suggested} ou ajouter une semaine intermédiaire.`,
         suggestionEn: `Reduce W${week.weekNumber} volume to ~${suggested} or add a transition week.`,
+        suggestionEs: `Reduce el volumen de la S${week.weekNumber} a ~${suggested} o añade una semana intermedia.`,
       });
     }
 
@@ -313,6 +331,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         weekNumber: week.weekNumber,
         message: `Semaine ${week.weekNumber} : aucune séance programmée.`,
         messageEn: `Week ${week.weekNumber}: no sessions scheduled.`,
+        messageEs: `Semana ${week.weekNumber}: no hay sesiones programadas.`,
       });
     }
 
@@ -335,8 +354,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
           weekNumber: week.weekNumber,
           message: `Semaine ${week.weekNumber} : ${count} séances de course le ${DAY_NAMES_FR[day]}. Une seule séance par jour est recommandée.`,
           messageEn: `Week ${week.weekNumber}: ${count} running sessions on ${DAY_NAMES_EN[day]}. One session per day is recommended.`,
+          messageEs: `Semana ${week.weekNumber}: ${count} sesiones de carrera el mismo día (${DAY_NAMES_ES[day]}). Se recomienda una sola sesión al día.`,
           suggestion: `Supprimer les doublons ou déplacer les séances en trop sur d'autres jours.`,
           suggestionEn: `Remove duplicates or move extra sessions to other days.`,
+          suggestionEs: "Elimina las sesiones duplicadas o pasa las que sobran a otros días.",
         });
       }
     }
@@ -360,8 +381,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         sessionIndex: index,
         message: `Semaine ${week.weekNumber} : ${s.workoutId} revient le ${DAY_NAMES_FR[s.dayOfWeek]}, la même séance deux fois dans la semaine.`,
         messageEn: `Week ${week.weekNumber}: ${s.workoutId} comes back on ${DAY_NAMES_EN[s.dayOfWeek]}, the same session twice in the week.`,
+        messageEs: `Semana ${week.weekNumber}: ${s.workoutId} se repite (${DAY_NAMES_ES[s.dayOfWeek]}), la misma sesión dos veces en la semana.`,
         suggestion: `Remplacer la seconde par une autre séance du même type.`,
         suggestionEn: `Replace the second one with another session of the same type.`,
+        suggestionEs: "Sustituye la segunda por otra sesión del mismo tipo.",
         fixable: duplicateReplacement(plan, week, index) !== null,
       });
     });
@@ -391,8 +414,10 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
           weekNumber: week.weekNumber,
           message: `Semaine ${week.weekNumber} : volume passe de ${lastVol.format(lastVol.value)} (S${lastNonRecovery.weekNumber}) à ${vol.format(vol.value)} (+${pctIncrease}% en comptant la récupération). Reprise trop agressive après récupération.`,
           messageEn: `Week ${week.weekNumber}: volume jumps from ${lastVol.format(lastVol.value)} (W${lastNonRecovery.weekNumber}) to ${vol.format(vol.value)} (+${pctIncrease}% across recovery). Too aggressive return after recovery.`,
+          messageEs: `Semana ${week.weekNumber}: el volumen pasa de ${lastVol.format(lastVol.value)} (S${lastNonRecovery.weekNumber}) a ${vol.format(vol.value)} (+${pctIncrease} % contando la recuperación). La vuelta después de recuperar es demasiado brusca.`,
           suggestion: `Reprendre à ~${suggested} maximum après la récupération.`,
           suggestionEn: `Resume at ~${suggested} maximum after recovery.`,
+          suggestionEs: `Retoma con ~${suggested} como máximo después de la recuperación.`,
           fixable: true,
         });
       }
@@ -451,8 +476,10 @@ function auditGoalFeasibility(
       weekNumber: 1,
       message: `Plan de ${lastWeek} semaines pour un ${RACE_DISTANCE_META[distance].label} : ${recommended.min} semaines minimum sont recommandées. La progression sera comprimée.`,
       messageEn: `${lastWeek}-week plan for a ${RACE_DISTANCE_META[distance].labelEn}: ${recommended.min} weeks are recommended as a minimum. The progression will be compressed.`,
+      messageEs: `Plan de ${lastWeek} semanas para ${getRaceLabel(distance).es.toLowerCase()}: se recomiendan al menos ${recommended.min} semanas. La progresión quedará comprimida.`,
       suggestion: `Repousser la course ou viser une distance plus courte pour cette échéance.`,
       suggestionEn: `Push the race back, or target a shorter distance for this date.`,
+      suggestionEs: "Aplaza la carrera o elige una distancia más corta para esa fecha.",
     });
   }
 
@@ -466,8 +493,10 @@ function auditGoalFeasibility(
       weekNumber: lastWeek,
       message: `Le plan culmine à ${peakWeeklyKm} km par semaine, en dessous des ~${volumeFloor} km attendus pour un ${RACE_DISTANCE_META[distance].label}. Ton volume de départ et la durée du plan ne permettent pas d'aller plus haut sans risque.`,
       messageEn: `The plan peaks at ${peakWeeklyKm} km per week, below the ~${volumeFloor} km expected for a ${RACE_DISTANCE_META[distance].labelEn}. Your starting volume and the time available do not allow more without added risk.`,
+      messageEs: `El plan alcanza un máximo de ${peakWeeklyKm} km por semana, por debajo de los ~${volumeFloor} km esperables para ${getRaceLabel(distance).es.toLowerCase()}. Tu volumen inicial y el tiempo disponible no permiten más sin aumentar el riesgo.`,
       suggestion: `Augmenter le nombre de jours de course par semaine, ou prévoir un cycle de préparation plus long.`,
       suggestionEn: `Add running days per week, or allow a longer preparation cycle.`,
+      suggestionEs: "Añade días de carrera por semana o prevé un ciclo de preparación más largo.",
     });
   }
 
@@ -481,8 +510,10 @@ function auditGoalFeasibility(
       weekNumber: lastWeek,
       message: `La plus longue sortie du plan atteint ${peakLongRunKm} km, contre ~${longRunFloor} km souhaitables pour un ${RACE_DISTANCE_META[distance].label}. Prévois de marcher ou de ralentir sur la fin de course.`,
       messageEn: `The longest run in this plan reaches ${peakLongRunKm} km, against the ~${longRunFloor} km worth aiming for on a ${RACE_DISTANCE_META[distance].labelEn}. Expect to walk or slow down late in the race.`,
+      messageEs: `La tirada más larga del plan llega a ${String(peakLongRunKm).replace(".", ",")} km, frente a los ~${longRunFloor} km deseables para ${getRaceLabel(distance).es.toLowerCase()}. Cuenta con caminar o bajar el ritmo al final de la carrera.`,
       suggestion: `Partir d'une sortie longue plus élevée, ou allonger la durée du plan.`,
       suggestionEn: `Start from a longer long run, or extend the plan.`,
+      suggestionEs: "Empieza con una tirada larga mayor o alarga el plan.",
     });
   }
 
@@ -499,8 +530,10 @@ function auditGoalFeasibility(
         weekNumber: 1,
         message: `L'allure visée demande une VMA d'environ ${required.toFixed(1)} km/h, contre ${vma} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
         messageEn: `The target pace calls for a VMA around ${required.toFixed(1)} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
+        messageEs: `El ritmo objetivo exige una VAM de unos ${required.toFixed(1).replace(".", ",")} km/h, frente a los ${String(vma).replace(".", ",")} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
         suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
         suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,
+        suggestionEs: "Elige un ritmo más prudente para esa fecha o prevé un ciclo adicional.",
       });
     }
   }

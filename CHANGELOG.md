@@ -6,9 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
+
 ### Changed
 
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
+
+### Fixed
+
+- The PDF and calendar exports of a plan print the recovery between repetitions in the reader's language. They printed it in French whatever the language. (#306)
+- In Italian and German too, the text view of a session, the summary of a plan adaptation, the import parameters on the agents page and a few page descriptions follow the reader's language; they were in English. (#306)
+- An exported plan file carries the name shown on the plan page, renamed or translated. It always took the original French name. (#306)
+- A plan without a race no longer calls its last week Race Week. (#306)
+- On a phone, the library's zone filters no longer overlap (one column up to 380px), and a taper too short for its label under the plan timeline leaves it out instead of breaking it letter by letter. (#306)
 
 ## [1.7.1] - 2026-12-22
 

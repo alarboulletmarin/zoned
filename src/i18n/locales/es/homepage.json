@@ -1,0 +1,151 @@
+{
+  "home": {
+    "seoTitle": "Entrenamiento estructurado, sin ruido.",
+    "findWorkout": "Encuentra tu sesión",
+    "findWorkoutDesc": "5 preguntas para dar con la sesión perfecta",
+    "raceSimulator": "Simulador",
+    "raceSimulatorSplits": "Ritmos por tramo, nutrición y día D",
+    "planYourRace": "Planifica tu carrera",
+    "random": "Al azar",
+    "surpriseMe": "¡Sorpréndeme!",
+    "calculators": "Calculadoras",
+    "nineTools": "10 herramientas",
+    "myZones": "Mis zonas",
+    "hrPaceZones": "FC y ritmos",
+    "featuredWorkouts": "Sesiones destacadas",
+    "viewAll": "Ver todo",
+    "strengthForRunners": "Fuerza para corredores",
+    "strengthForRunnersDesc": "Sesiones de fuerza con base científica para mejorar tu economía de carrera y prevenir lesiones.",
+    "seeAll": "Ver todo",
+    "browseByCategory": "Explorar por categoría",
+    "masthead": { "volume": "Vol.", "issue": "N.º", "openSource": "Código abierto", "local": "100 % local", "noAccount": "Sin cuenta" },
+    "hero": {
+      "head": "Entrenamiento",
+      "tail": "sin ruido",
+      "accent": ["estructurado", "legible", "equipado", "documentado"],
+      "lead": "Sabe exactamente qué correr mañana. {{plans}} planes de entrenamiento del 5K al maratón, {{sessions}} sesiones explicadas por la ciencia (Seiler, Daniels, Billat, Coggan) y {{calculators}} calculadoras. Gratis, sin cuenta, todo se queda en tu navegador.",
+      "ctaPrimary": "Generar mi plan",
+      "ctaSecondary": "Explorar las sesiones",
+      "scrollHint": "Descubre la app",
+      "title": "¿Qué corro hoy?",
+      "lede": "{{plans}} planes del 5K al maratón, {{sessions}} sesiones explicadas por la ciencia, {{calculators}} calculadoras. Gratis, sin cuenta, todo se queda en tu navegador.",
+      "week": "semana {{n}}",
+      "illustrationBrief": "Dúo de corredores, trazo continuo de 2 px, sin relleno, tinta currentColor, apoyo en el suelo en bermellón",
+      "illustrationLabel": "Dos corredores dibujados de un solo trazo",
+      "fig": {
+        "kicker": "Fig. 01, modelo polarizado",
+        "source": "Seiler, Scand J Med Sci Sports, 2006",
+        "title": "Cómo es una semana bien dosificada",
+        "body": "Reparto del tiempo por zona de esfuerzo. La regla: 80 % fácil, 20 % duro, casi nada en medio.",
+        "zones": { "z1": "Recuperación", "z2": "Resistencia", "z3": "Tempo", "z4": "Umbral", "z5": "VO2máx", "z6": "Anaeróbico" },
+        "lowRange": "Fácil (Z1-Z2)",
+        "lowCaption": "volumen aeróbico",
+        "highRange": "Por encima del umbral (Z4-Z6)",
+        "highCaption": "calidad intensa"
+      }
+    },
+    "stats": { "sessions": "Sesiones clasificadas", "plansFrom": "Planes", "calculators": "Calculadoras", "trackers": "Rastreadores", "noAccount": "0 cuentas" },
+    "s01": {
+      "kicker": "Tres entradas",
+      "title": "Una herramienta por uso, no por perfil",
+      "body": "Zoned no te pregunta quién eres. Te deja elegir cómo abordarlo.",
+      "e1Kicker": "El catálogo",
+      "e2Kicker": "A más largo plazo",
+      "e3Kicker": "La ciencia",
+      "e1Title": "Encontrar la sesión de hoy",
+      "e1Body": "Filtra por disciplina, zona, duración y nivel. Cada tarjeta indica su dificultad y su coste en TSS.",
+      "e1Link": "Biblioteca",
+      "e2Title": "Seguir un plan estructurado",
+      "e2Body": "Del 5 km al maratón, de 6 a 30 semanas según la distancia, carga progresiva y puesta a punto.",
+      "e2Link": "Planes",
+      "e3Title": "Entender la ciencia",
+      "e3Body": "Cada sesión cita su método, la zona que trabaja y su referencia publicada.",
+      "e3Link": "Métodos"
+    },
+    "s02": {
+      "kicker": "Al azar en el catálogo",
+      "title": "Una carrera, una salida en bici, un nado",
+      "body": "Tres sesiones sacadas a suertes en cada visita, una por deporte. Recarga la página para ver otras.",
+      "sport": { "running": "Carrera a pie", "cycling": "Ciclismo", "swimming": "Natación" }
+    },
+    "s04": {
+      "kicker": "Los métodos",
+      "title": "Investigadores y métodos de referencia",
+      "body": "Cada zona y cada sesión se apoyan en trabajos publicados. Estas son las fuentes.",
+      "viewPublication": "Ver la publicación",
+      "researchers": {
+        "seiler": { "contribution": "Modelo de entrenamiento polarizado (80/20).", "citation": "Quantifying training intensity distribution in elite endurance athletes, Scand J Med Sci Sports, 2006." },
+        "billat": { "contribution": "Investigadora francesa. vVO2máx y protocolo 30/30.", "citation": "Interval training at VO₂max: effects on aerobic performance, Med Sci Sports Exerc, 1999." },
+        "daniels": { "contribution": "Sistema VDOT y zonas de entrenamiento (1933-2025).", "citation": "Daniels' Running Formula (Human Kinetics, 3.ª ed., 2014)." },
+        "lydiard": { "contribution": "Periodización y construcción de la base aeróbica.", "citation": "Pionero neozelandés del enfoque basado en construir la base, años 1950-60." },
+        "noakes": { "contribution": "Teoría del gobernador central y límites percibidos del esfuerzo.", "citation": "Lore of Running (Oxford University Press, 4.ª ed., 2003)." },
+        "cologne": { "contribution": "Orígenes del concepto de umbral láctico, grupo de Colonia.", "citation": "Trabajos fundacionales sobre el metabolismo del lactato, años 1970." },
+        "faude": { "contribution": "Revisión de referencia de los conceptos de umbral láctico.", "citation": "Lactate Threshold Concepts: How Valid Are They?, Sports Med, 2009." },
+        "sanMillan": { "contribution": "Entrenamiento en Zona 2 y salud metabólica.", "citation": "Investigación sobre la función mitocondrial y la flexibilidad metabólica en deportistas de resistencia." }
+      }
+    },
+    "s05": {
+      "kicker": "Planes, 5K → maratón",
+      "title": "Una trayectoria para cada distancia",
+      "body": "{{count}} planes, de {{min}} a {{max}} semanas. Carga progresiva, recuperación cada 21 días y puesta a punto.",
+      "quick": "Un plan activo en 2 clics, exportable a PDF o calendario.",
+      "weeks": "semanas",
+      "sessionsPerWeek": "sesiones / semana",
+      "choose": "elegir",
+      "legend": "Fases de un macrociclo",
+      "phases": { "base": "Base aeróbica", "build": "Desarrollo", "peak": "Específica", "taper": "Puesta a punto" },
+      "fig": "Fig. 03, fases tipo de un macrociclo: base, desarrollo, específica y puesta a punto",
+      "distance": { "5K": "5K", "10K": "10K", "semi": "Medio", "marathon": "Maratón", "trail": "Trail" }
+    },
+    "s06": {
+      "kicker": "Calculadoras",
+      "title": "Medir mis rangos",
+      "link": "Calculadoras",
+      "body": "Todos los cálculos se hacen en tu navegador. Las fórmulas están documentadas.",
+      "tools": {
+        "zones": "Calcula tus zonas de FC y ritmos a partir de tu VAM o tu FC máxima.",
+        "treadmill": "Convierte velocidad e inclinación en un ritmo equivalente.",
+        "splits": "Planifica tus parciales para lograr tu marca objetivo.",
+        "vma": "Tu VAM y tus tiempos en todas las distancias a partir de un solo resultado.",
+        "raceSimulator": { "title": "Simulador del día de carrera", "desc": "Plan completo para tu día de carrera: horarios, ritmos, nutrición y cabeza." },
+        "allures": "Pasa de min/km a km/h y a millas, y mira qué tiempo supone tanto en 5 km como en un maratón."
+      }
+    },
+    "s07": {
+      "kicker": "Sesión de la semana",
+      "open": "Abrir la sesión",
+      "target": "Adaptación buscada",
+      "metrics": "Métricas",
+      "dur": "Duración",
+      "zone": "Zona",
+      "lvl": "Nivel"
+    },
+    "s09": {
+      "kicker": "Preguntas frecuentes",
+      "title": "Cuatro preguntas antes de empezar",
+      "more": "{{count}} artículos complementarios en la biblioteca didáctica.",
+      "moreLink": "Leer todo →",
+      "q": {
+        "hrm": { "q": "¿Hace falta un pulsómetro?", "a": "No. Las zonas se calibran por ritmo o por potencia. El pulso sirve sobre todo para validar Z1-Z2." },
+        "free": { "q": "¿Zoned es gratis?", "a": "Sí. Sin suscripción de pago ni publicidad. El código tiene licencia MIT; las sesiones y los planes, CC BY 4.0." },
+        "data": { "q": "¿Dónde se guardan mis datos?", "a": "Todo se queda en el almacenamiento local de tu navegador. Desde los ajustes puedes exportar un .json para hacer una copia o migrar." },
+        "ai": {
+          "q": "¿Puedo crear mi plan con ChatGPT, Claude o Gemini?",
+          "a": "Sí. El asistente escribe un enlace de importación, por ejemplo https://zoned.run/plan/import#distance=10K&date=2027-05-30&days=3&time=1:10:00, y Zoned construye el plan con su propio generador. Ves la vista previa y no se guarda nada hasta que lo añadas. Sin cuenta ni clave de API.",
+          "link": "Las instrucciones para asistentes de IA"
+        }
+      }
+    },
+    "tip": "Consejo del día",
+    "footer": {
+      "groups": { "product": "Producto", "science": "Ciencia", "project": "Proyecto", "tools": "Herramientas" },
+      "product": { "library": "Biblioteca", "plans": "Planes", "calculators": "Calculadoras" },
+      "science": { "methodology": "Métodos", "glossary": "Glosario", "guides": "Guías" },
+      "project": { "about": "Acerca de", "agents": "API y asistentes de IA", "github": "GitHub", "changelog": "Changelog" },
+      "license": "© {{year}} Zoned",
+      "licenses": "Aviso legal y créditos",
+      "sitemap": "Mapa del sitio",
+      "version": "v.{{version}}"
+    }
+  }
+}

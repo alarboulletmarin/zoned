@@ -366,7 +366,7 @@ export function LibraryPage() {
 
   // ── les textes ─────────────────────────────────────────────────────────
 
-  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.` });
+  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.`, it: `Sfoglia ${allWorkouts.length} sedute di allenamento basate sulla scienza. Filtra per famiglia, picco di intensità, durata e altro.`, de: `Entdecke ${allWorkouts.length} wissenschaftlich fundierte Trainingseinheiten. Filtere nach Familie, Intensitätsspitze, Dauer und mehr.`, es: `Explora ${allWorkouts.length} sesiones de entrenamiento con base científica. Filtra por familia, pico de intensidad, duración y más.` });
 
   const query = filters.searchQuery.trim();
   const resultTitle = openFamily

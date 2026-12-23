@@ -1,0 +1,607 @@
+{
+  "RP-001": {
+    "$src": "1bfb7164",
+    "coachingTips": [
+      "Apunta con precisión a tu ritmo objetivo",
+      "Mantén la respiración controlada",
+      "Ideal en recorridos llanos y medidos"
+    ],
+    "commonMistakes": [
+      "Correr a ritmo de media maratón en vez de a ritmo de maratón",
+      "No haber calculado un ritmo objetivo realista"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión a ritmo específico de maratón. Acostumbra al cuerpo al ritmo de competición.",
+    "mainSetStructure.0.description": "Bloque a ritmo de maratón",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "Bloque a ritmo de maratón",
+    "mainSetTemplate.0.description": "Bloque a ritmo de maratón",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "Bloque a ritmo de maratón",
+    "name": "Ritmo de maratón",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-002": {
+    "$src": "8c8bee8d",
+    "coachingTips": [
+      "Ritmo de 10K = aprox. 95-100% del umbral",
+      "Cada bloque al mismo ritmo",
+      "Ideal 3-4 semanas antes de una carrera de 10K"
+    ],
+    "commonMistakes": [
+      "Confundir el ritmo de 10K con el de 5K",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión a ritmo específico de 10K. Trabajo del umbral de lactato.",
+    "mainSetStructure.0.between.0.description": "500m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "2km a ritmo de 10K",
+    "mainSetTemplate.0.description": "3x2km a ritmo de 10K",
+    "mainSetTemplate.0.recovery": "500m de trote en Z1",
+    "name": "Ritmo de 10K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones progresivas"
+  },
+  "RP-003": {
+    "$src": "2e99faa2",
+    "coachingTips": [
+      "Ritmo de media maratón = entre maratón y umbral",
+      "Esfuerzo sostenido pero controlado",
+      "Sesión clave para preparar la media maratón"
+    ],
+    "commonMistakes": [
+      "Correr a ritmo de 10K",
+      "No mantener el ritmo en el segundo bloque"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Bloques a ritmo específico de media maratón. Entre tempo y umbral.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "20min a ritmo de media maratón",
+    "mainSetTemplate.0.description": "2x20min a ritmo de media maratón",
+    "mainSetTemplate.0.recovery": "3min de trote en Z1",
+    "name": "Ritmo de media maratón",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-004": {
+    "$src": "a733b98c",
+    "coachingTips": [
+      "Ritmo de 5K = aprox. 95-100% de la VAM",
+      "Sesión clave para competir en 5K",
+      "La regularidad es esencial"
+    ],
+    "commonMistakes": [
+      "Confundirlo con la VAM pura",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Repeticiones a ritmo específico de 5K. Desarrolla la velocidad de competición.",
+    "mainSetStructure.0.between.0.description": "400m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "1000m a ritmo de 5K",
+    "mainSetTemplate.0.description": "5x1000m a ritmo de 5K",
+    "mainSetTemplate.0.recovery": "400m de trote en Z1",
+    "name": "Ritmo de 5K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "RP-005": {
+    "$src": "16df348a",
+    "coachingTips": [
+      "Esfuerzo constante, no ritmo constante",
+      "Camina en las subidas empinadas",
+      "Prueba tu material"
+    ],
+    "commonMistakes": [
+      "Intentar mantener un ritmo",
+      "Descuidar la nutrición"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Trabajo de esfuerzo específico de trail en terreno adecuado.",
+    "mainSetStructure.0.description": "Esfuerzo específico de trail en terreno variado",
+    "mainSetTemplate.0.description": "Esfuerzo específico de trail en terreno variado",
+    "name": "Ritmo de trail",
+    "warmupStructure.0.description": "Trote de trail",
+    "warmupTemplate.0.description": "Trote de trail"
+  },
+  "RP-006": {
+    "$src": "c5b0dba0",
+    "coachingTips": [
+      "Progresión lógica de la intensidad",
+      "Simula un final de carrera",
+      "Sesión exigente mentalmente"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "No acelerar lo suficiente"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión que empieza a ritmo de maratón y termina a ritmo de media maratón.",
+    "mainSetStructure.0.description": "15min a ritmo de maratón",
+    "mainSetStructure.1.description": "10min a ritmo de media maratón",
+    "mainSetStructure.2.description": "5min a ritmo de 10K",
+    "mainSetTemplate.0.description": "15min a ritmo de maratón",
+    "mainSetTemplate.1.description": "10min a ritmo de media maratón",
+    "mainSetTemplate.2.description": "5min a ritmo de 10K",
+    "name": "Ritmo progresivo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-007": {
+    "$src": "932f5014",
+    "coachingTips": [
+      "45min a ritmo de maratón con las piernas cansadas",
+      "Sesión larga y específica",
+      "La nutrición y la hidratación son esenciales"
+    ],
+    "commonMistakes": [
+      "Correr el bloque específico demasiado rápido",
+      "Descuidar el avituallamiento"
+    ],
+    "cooldownStructure.0.description": "Recuperación",
+    "cooldownTemplate.0.description": "Recuperación",
+    "description": "Bloque largo a ritmo de maratón dentro de una tirada larga.",
+    "mainSetStructure.0.description": "Resistencia en Z2",
+    "mainSetStructure.1.description": "Ritmo de maratón",
+    "mainSetStructure.2.description": "Vuelta a Z2",
+    "mainSetTemplate.0.description": "Resistencia en Z2",
+    "mainSetTemplate.1.description": "Ritmo de maratón",
+    "mainSetTemplate.2.description": "Vuelta a Z2",
+    "name": "Tirada larga a ritmo de maratón",
+    "warmupStructure.0.description": "Rodaje suave",
+    "warmupTemplate.0.description": "Rodaje suave"
+  },
+  "RP-008": {
+    "$src": "c583596c",
+    "coachingTips": [
+      "Solo un recordatorio de las sensaciones",
+      "Ideal 4 o 3 días antes de la carrera",
+      "Termina fresco y con confianza"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado antes de la carrera",
+      "Correr más rápido que el ritmo objetivo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Recordatorio del ritmo en la semana de carrera. Corto y preciso.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "5min a ritmo objetivo de carrera",
+    "mainSetTemplate.0.description": "2x5min a ritmo objetivo de carrera",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "Recordatorio de ritmo precompetición",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-009": {
+    "$src": "b8ed0678",
+    "coachingTips": [
+      "Tiempo en 800m (min:s) = tiempo en maratón (h:min)",
+      "Predictor sencillo, pero no perfecto",
+      "Progresión: empieza con 6x800m",
+      "Recuperación = misma duración que el esfuerzo"
+    ],
+    "commonMistakes": [
+      "Creer que es un predictor exacto",
+      "Empezar con 10 repeticiones",
+      "Recuperación demasiado corta"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "10x800m con un tiempo objetivo = objetivo en maratón. Ej.: maratón en 3:30 = 800m en 3:30. Método popularizado por Bart Yasso (Runner's World).",
+    "mainSetStructure.0.between.0.description": "3min de trote (= el tiempo del 800m)",
+    "mainSetStructure.0.steps.0.description": "800m",
+    "mainSetTemplate.0.description": "10x800m con recuperación al trote de la misma duración que el 800m",
+    "mainSetTemplate.0.recovery": "3min de trote (= el tiempo del 800m)",
+    "name": "Series Yasso 800",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 4x progresivos",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 4x progresivos"
+  },
+  "RP-010": {
+    "$src": "5f12bee1",
+    "coachingTips": [
+      "No te pares nunca, fluye de forma continua",
+      "El 800m lento tiene que ser de verdad en Z2",
+      "Método italiano de Renato Canova",
+      "Excelente para corredores de media maratón y maratón"
+    ],
+    "commonMistakes": [
+      "Correr los 800m lentos demasiado rápido",
+      "Parar entre repeticiones",
+      "No contar las vueltas"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Alterna 800m rápidos y 800m lentos sin parar. Desarrolla la resistencia a ritmo objetivo con recuperación activa (método Canova).",
+    "mainSetStructure.0.description": "8-10km alternando: 800m a ritmo de media maratón / 800m en Z2",
+    "mainSetTemplate.0.description": "8-10km alternando: 800m a ritmo de media maratón / 800m en Z2",
+    "name": "Series Rosario 800",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera"
+  },
+  "RP-011": {
+    "$src": "ff6919b4",
+    "coachingTips": [
+      "Encadenamiento continuo sin pausas",
+      "Simula un final de maratón agresivo",
+      "Las transiciones deben ser fluidas",
+      "Sesión muy exigente mentalmente"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido desde el principio",
+      "No acelerar lo suficiente al final",
+      "Parar entre los segmentos"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión descendente: 5km a ritmo de maratón, 3km a ritmo de media y 1,5km a ritmo de 10K. Simula un final de maratón con negative split.",
+    "mainSetStructure.0.description": "5km a ritmo de maratón",
+    "mainSetStructure.1.description": "Transición sin parar",
+    "mainSetStructure.2.description": "3km a ritmo de media maratón",
+    "mainSetStructure.3.description": "Transición sin parar",
+    "mainSetStructure.4.description": "1,5km a ritmo de 10K",
+    "mainSetTemplate.0.description": "5km a ritmo de maratón",
+    "mainSetTemplate.1.description": "Transición sin parar",
+    "mainSetTemplate.2.description": "3km a ritmo de media maratón",
+    "mainSetTemplate.3.description": "Transición sin parar",
+    "mainSetTemplate.4.description": "1,5km a ritmo de 10K",
+    "name": "Cutdown de maratón",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-012": {
+    "$src": "dac8c8b8",
+    "coachingTips": [
+      "8km en total a ritmo de 10K",
+      "La pirámide descendente ayuda mentalmente",
+      "Sesión clave 3-4 semanas antes del 10K",
+      "El mismo ritmo en cada bloque"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los 3km",
+      "Acelerar en los últimos 1km",
+      "Recuperación demasiado corta"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión específica de 10K en pirámide descendente: 3km + 2km + 2x1km a ritmo objetivo de 10K. Desarrolla la resistencia específica y la gestión del ritmo.",
+    "mainSetStructure.0.description": "3km a ritmo objetivo de 10K",
+    "mainSetStructure.1.description": "2min de recuperación",
+    "mainSetStructure.2.description": "2km a ritmo objetivo de 10K",
+    "mainSetStructure.3.description": "2min de recuperación",
+    "mainSetStructure.4.between.0.description": "1min30 de trote en Z1",
+    "mainSetStructure.4.steps.0.description": "1km a ritmo objetivo de 10K",
+    "mainSetTemplate.0.description": "3km a ritmo objetivo de 10K",
+    "mainSetTemplate.1.description": "2min de recuperación",
+    "mainSetTemplate.2.description": "2km a ritmo objetivo de 10K",
+    "mainSetTemplate.3.description": "2min de recuperación",
+    "mainSetTemplate.4.description": "2x1km a ritmo objetivo de 10K",
+    "mainSetTemplate.4.recovery": "1min30 de trote en Z1",
+    "name": "Pirámide específica de 10K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "RP-013": {
+    "$src": "bf064919",
+    "coachingTips": [
+      "Progresión de media → 10K → 5K",
+      "Simula un final agresivo",
+      "Las recuperaciones de 3min son importantes",
+      "Sesión exigente mentalmente"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los 3km a ritmo de media",
+      "No acelerar lo suficiente en la parte de 5K",
+      "Recortar los tiempos de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión en escalera: 3km a ritmo de media maratón, 2x1km a ritmo objetivo de 10K y 2x1km a ritmo de 5K. 3min de recuperación entre bloques. Desarrolla la capacidad de acelerar con las piernas cansadas.",
+    "mainSetStructure.0.description": "3km a ritmo de media maratón",
+    "mainSetStructure.1.description": "3min de recuperación",
+    "mainSetStructure.2.between.0.description": "90s de trote en Z1",
+    "mainSetStructure.2.steps.0.description": "1km a ritmo objetivo de 10K",
+    "mainSetStructure.3.description": "3min de recuperación",
+    "mainSetStructure.4.between.0.description": "90s de trote en Z1",
+    "mainSetStructure.4.steps.0.description": "1km a ritmo de 5K",
+    "mainSetTemplate.0.description": "3km a ritmo de media maratón",
+    "mainSetTemplate.1.description": "3min de recuperación",
+    "mainSetTemplate.2.description": "2x1km a ritmo objetivo de 10K",
+    "mainSetTemplate.2.recovery": "90s de trote en Z1",
+    "mainSetTemplate.3.description": "3min de recuperación",
+    "mainSetTemplate.4.description": "2x1km a ritmo de 5K",
+    "mainSetTemplate.4.recovery": "90s de trote en Z1",
+    "name": "Multirritmo progresivo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "RP-014": {
+    "$src": "c63525cf",
+    "coachingTips": [
+      "9km en total alternando ritmos",
+      "El bloque de 4km a ritmo de 10K es el corazón de la sesión",
+      "Terminar a ritmo de media = recuperar el control",
+      "Excelente para preparar la media maratón"
+    ],
+    "commonMistakes": [
+      "Correr los 4km demasiado rápido",
+      "No volver al ritmo de media después",
+      "Recuperación demasiado corta entre bloques"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Sesión mixta media/10K: 1km a ritmo de media, 4km a ritmo objetivo de 10K y 2x2km a ritmo de media. 2min de recuperación entre bloques. Trabaja la alternancia de ritmos.",
+    "mainSetStructure.0.description": "1km a ritmo de media maratón",
+    "mainSetStructure.1.description": "2min de recuperación",
+    "mainSetStructure.2.description": "4km a ritmo objetivo de 10K",
+    "mainSetStructure.3.description": "2min de recuperación",
+    "mainSetStructure.4.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.4.steps.0.description": "2km a ritmo de media maratón",
+    "mainSetTemplate.0.description": "1km a ritmo de media maratón",
+    "mainSetTemplate.1.description": "2min de recuperación",
+    "mainSetTemplate.2.description": "4km a ritmo objetivo de 10K",
+    "mainSetTemplate.3.description": "2min de recuperación",
+    "mainSetTemplate.4.description": "2x2km a ritmo de media maratón",
+    "mainSetTemplate.4.recovery": "2min de trote en Z1",
+    "name": "Media maratón y 10K combinados",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones progresivas"
+  },
+  "RP-015": {
+    "$src": "8f3c2cc1",
+    "coachingTips": [
+      "Hazla 10 días antes de tu 10K",
+      "Te da confianza para el día de la carrera",
+      "Si aguantas 6km, aguantarás 10km",
+      "No fuerces, solo confirma el ritmo",
+      "Sesión que refuerza la confianza mental"
+    ],
+    "commonMistakes": [
+      "Correr más rápido que el ritmo objetivo",
+      "Hacer esta sesión demasiado cerca de la carrera",
+      "No aprovechar el efecto de confianza"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Bloque de 6km a ritmo objetivo de 10K. Sesión de confianza para hacer 10 días antes de la carrera. Confirma que puedes mantener el ritmo más de la mitad de la distancia objetivo.",
+    "mainSetStructure.0.description": "6km a ritmo objetivo de 10K",
+    "mainSetTemplate.0.description": "6km a ritmo objetivo de 10K",
+    "name": "Rodaje de confianza para 10K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Unas cuantas aceleraciones cortas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Unas cuantas aceleraciones cortas"
+  },
+  "RP-016": {
+    "$src": "34e1cfa4",
+    "coachingTips": [
+      "Reproduce exactamente tu rutina de carrera",
+      "Anota los tiempos para el día de la carrera",
+      "Prueba tu ropa y tus zapatillas",
+      "Termina 5-10min antes de la salida ficticia",
+      "Memoriza la sensación de estar listo"
+    ],
+    "commonMistakes": [
+      "No cronometrar el calentamiento",
+      "Olvidar parte de la rutina",
+      "Cansarte con demasiadas aceleraciones"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Simulación completa del calentamiento del día de la carrera. Permite probar y memorizar tu rutina. Hazla 1-2 semanas antes de la competición.",
+    "mainSetStructure.0.description": "Técnica de carrera completa (skipping, talones al glúteo, desplazamientos laterales)",
+    "mainSetStructure.1.between.0.description": "Vuelve caminando",
+    "mainSetStructure.1.steps.0.description": "aceleraciones progresivas de 80m",
+    "mainSetStructure.2.between.0.description": "2min de trote",
+    "mainSetStructure.2.steps.0.description": "200m a ritmo de carrera",
+    "mainSetStructure.3.description": "5min de reposo antes de la salida simulada",
+    "mainSetTemplate.0.description": "Técnica de carrera completa (skipping, talones al glúteo, desplazamientos laterales)",
+    "mainSetTemplate.1.description": "4x aceleraciones progresivas de 80m",
+    "mainSetTemplate.1.recovery": "Vuelve caminando",
+    "mainSetTemplate.2.description": "2x 200m a ritmo de carrera",
+    "mainSetTemplate.2.recovery": "2min de trote",
+    "mainSetTemplate.3.description": "5min de reposo antes de la salida simulada",
+    "name": "Simulación del calentamiento de carrera",
+    "warmupStructure.0.description": "Trote muy progresivo",
+    "warmupTemplate.0.description": "Trote muy progresivo"
+  },
+  "RP-017": {
+    "$src": "d835cd32",
+    "coachingTips": [
+      "Ritmo de 5K = esfuerzo sostenido, pero no un esprint",
+      "Los 3min de recuperación permiten recuperarte bien entre esfuerzos",
+      "Céntrate en mantener un ritmo regular",
+      "Sesión ideal para descubrir tu velocidad específica"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en la primera repetición",
+      "Confundir el ritmo de 5K con un esprint",
+      "No respetar el tiempo de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Iniciación al ritmo de 5K. Tres repeticiones cortas para familiarizarte con la intensidad de competición sin sobrecargarte.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "3min a ritmo de 5K",
+    "mainSetTemplate.0.description": "3x 3min a ritmo de 5K / 3min de trote suave de recuperación",
+    "mainSetTemplate.0.recovery": "3min de trote en Z1-Z2",
+    "name": "Iniciación al ritmo de 5K",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "RP-018": {
+    "$src": "4883fa14",
+    "coachingTips": [
+      "Ritmo de 10K = aprox. 85-90% de la FCmáx",
+      "Esfuerzo sostenido, pero no máximo",
+      "Los 3min de recuperación permiten recuperarte bien entre esfuerzos",
+      "Primer paso antes de sesiones específicas de 10K más largas"
+    ],
+    "commonMistakes": [
+      "Correr a ritmo de 5K en vez de a ritmo de 10K",
+      "Salir demasiado rápido y no aguantar los 5 minutos",
+      "Caminar en la recuperación en lugar de trotar"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Introducción suave al ritmo específico de 10K. Tres bloques de 5 minutos para acostumbrar el cuerpo al esfuerzo sostenido.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1-Z2",
+    "mainSetStructure.0.steps.0.description": "5min a ritmo de 10K",
+    "mainSetTemplate.0.description": "3x 5min a ritmo de 10K / 3min de trote suave de recuperación",
+    "mainSetTemplate.0.recovery": "3min de trote en Z1-Z2",
+    "name": "Iniciación al ritmo de 10K",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "RP-019": {
+    "$src": "0c1fb2eb",
+    "coachingTips": [
+      "Ritmo de media maratón = esfuerzo controlado, respiración regular",
+      "Deberías poder decir unas palabras entre respiraciones",
+      "La recuperación de 5min es importante: no la acortes",
+      "Sesión de transición hacia las tiradas largas a ritmo de carrera"
+    ],
+    "commonMistakes": [
+      "Correr el primer bloque demasiado rápido",
+      "Confundir el ritmo de media maratón con el de 10K",
+      "No calentar lo suficiente antes del esfuerzo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Introducción progresiva al ritmo de media maratón. Dos bloques de 10 minutos para aprender a gestionar un esfuerzo prolongado.",
+    "mainSetStructure.0.description": "10min a ritmo de media maratón",
+    "mainSetStructure.1.description": "Recuperación al trote suave",
+    "mainSetStructure.2.description": "10min a ritmo de media maratón",
+    "mainSetTemplate.0.description": "10min a ritmo de media maratón",
+    "mainSetTemplate.1.description": "Recuperación al trote suave",
+    "mainSetTemplate.2.description": "10min a ritmo de media maratón",
+    "name": "Iniciación al ritmo de media maratón",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "RP-020": {
+    "$src": "f0204082",
+    "coachingTips": [
+      "Ritmo de maratón = cómodo pero sostenido",
+      "Deberías poder mantener una conversación con frases cortas",
+      "Memoriza esta sensación: es tu ritmo de crucero",
+      "Sesión base para preparar el maratón"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido, a ritmo de media en vez de a ritmo de maratón",
+      "No usar un reloj GPS para calibrar el ritmo",
+      "Acortar la recuperación entre bloques"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Primeros pasos a ritmo de maratón. Dos bloques de 12 minutos para aprender el ritmo de crucero del maratón.",
+    "mainSetStructure.0.description": "12min a ritmo de maratón",
+    "mainSetStructure.1.description": "Recuperación al trote suave",
+    "mainSetStructure.2.description": "12min a ritmo de maratón",
+    "mainSetTemplate.0.description": "12min a ritmo de maratón",
+    "mainSetTemplate.1.description": "Recuperación al trote suave",
+    "mainSetTemplate.2.description": "12min a ritmo de maratón",
+    "name": "Iniciación al ritmo de maratón",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "RP-021": {
+    "$src": "bf5b5a54",
+    "coachingTips": [
+      "El ritmo de cada segmento debe coincidir exactamente con tu ritmo objetivo de carrera",
+      "Las recuperaciones cortas permiten mantener la calidad en la distancia total",
+      "Adapta la distancia a tu objetivo: 10K como 3×3,3km, media como 3×7km, 5K como 3×1,7km",
+      "Ideal 2-3 semanas antes de la carrera objetivo como ensayo general con menos estrés"
+    ],
+    "commonMistakes": [
+      "Correr los segmentos más rápido que el ritmo objetivo aprovechando las recuperaciones",
+      "Tomarte demasiada recuperación (>5 minutos) entre segmentos",
+      "Programar esta sesión demasiado lejos de la competición como para que tenga un efecto específico"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "La distancia de carrera objetivo (p. ej., 10K) corrida a ritmo de competición, dividida en 3 segmentos iguales con 3-4 minutos de trote de recuperación entre ellos. Permite practicar el ritmo específico en la distancia completa con menos estrés que un test contrarreloj.",
+    "mainSetStructure.0.between.0.description": "3-4min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "3,3km a ritmo de 10K (o 3 × 7km a ritmo de media maratón), 3-4min de trote de recuperación entre segmentos",
+    "mainSetTemplate.0.description": "3 × 3,3km a ritmo de 10K (o 3 × 7km a ritmo de media maratón), 3-4min de trote de recuperación entre segmentos",
+    "mainSetTemplate.0.recovery": "3-4min de trote en Z1",
+    "name": "Carrera fraccionada",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 3× aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 3× aceleraciones progresivas"
+  },
+  "RP-022": {
+    "$src": "b457c8e8",
+    "coachingTips": [
+      "Los kilómetros de recuperación se mantienen al 85-90% del ritmo de maratón, no es un trote suave",
+      "El volumen total (~30km con calentamiento y vuelta a la calma) la convierte en una sesión clave de preparación del maratón",
+      "Programa esta sesión 6-10 semanas antes del maratón, seguida de 5-7 días suaves",
+      "Si no puedes mantener el ritmo en el 4.º bloque, la sesión es demasiado ambiciosa: redúcela a 3 × 5km"
+    ],
+    "commonMistakes": [
+      "Convertir los kilómetros de recuperación en trote suave en vez de mantenerlos al 85-90% del ritmo de maratón",
+      "Correr los bloques de 5km demasiado rápido (por encima del 103% del ritmo de maratón) al principio de la sesión",
+      "Programar esta sesión sin prever suficiente recuperación en los días siguientes"
+    ],
+    "cooldownStructure.0.description": "Trote lento de recuperación",
+    "cooldownTemplate.0.description": "Trote lento de recuperación",
+    "description": "4 repeticiones de 5km a ritmo de maratón (100-103%) con 1km de \"recuperación\" al 85-90% del ritmo de maratón entre ellas. Volumen total de calidad: unos 24km. Desarrolla la resistencia a la fatiga a ritmo específico de maratón con recuperación insuficiente.",
+    "mainSetStructure.0.between.0.description": "1km al 85-90% del ritmo de maratón (~4-5min)",
+    "mainSetStructure.0.steps.0.description": "5km al 100-103% del ritmo de maratón (Z3),",
+    "mainSetTemplate.0.description": "4 × 5km al 100-103% del ritmo de maratón (Z3), con 1km de \"recuperación\" al 85-90% del ritmo de maratón entre ellos (nunca por debajo de la Z2 alta)",
+    "mainSetTemplate.0.recovery": "1km al 85-90% del ritmo de maratón (~4-5min)",
+    "name": "Series específicas extensivas (Canova)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "RP-023": {
+    "$src": "ed898c13",
+    "coachingTips": [
+      "El ritmo debe resultarte fácil, estás descansado",
+      "Para ahí aunque te quedes con ganas"
+    ],
+    "commonMistakes": [
+      "Correr más rápido que el ritmo objetivo para tranquilizarte",
+      "Añadir repeticiones"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Unos minutos al ritmo al que apuntas el día de la carrera, en medio de un rodaje suave. No se busca ganar forma, solo sentir el ritmo manteniéndote fresco.",
+    "mainSetStructure.0.between.0.description": "2min de trote",
+    "mainSetStructure.0.steps.0.description": "3min a ritmo de carrera",
+    "mainSetTemplate.0.description": "3x3min a ritmo objetivo de carrera, 2min de trote entre medias",
+    "mainSetTemplate.0.recovery": "2min de trote",
+    "name": "Recordatorio de ritmo precarrera",
+    "warmupStructure.0.description": "Rodaje suave",
+    "warmupTemplate.0.description": "Rodaje suave"
+  }
+}

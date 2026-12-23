@@ -18,7 +18,7 @@ import { AddWeekToPlanSheet } from "@/components/domain/AddWeekToPlanSheet";
 import { AdaptationPreviewDialog } from "@/components/domain/AdaptationPreviewDialog";
 import { ReschedulePreviewDialog } from "@/components/domain/ReschedulePreviewDialog";
 import { UnavailabilityManager } from "@/components/domain/UnavailabilityManager";
-import { formatDateMedium, formatDateShort, formatWeekday, usePickLocale } from "@/lib/i18n-utils";
+import { formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import type { TrainingPlan } from "@/types/plan";
 import type { usePlanActions } from "./usePlanActions";
@@ -71,6 +71,7 @@ export function PlanDialogs({
     actions.recoverySummaryMode === "easy" && plan.raceDebrief?.appliedMode !== "no_run"
       ? "easyAgain"
       : actions.recoverySummaryMode;
+  const pick = usePickLang();
   const pickLocale = usePickLocale();
   const [startDate, setStartDate] = useState("");
   const [name, setName] = useState("");
@@ -157,8 +158,7 @@ export function PlanDialogs({
           if (!open) actions.setAdaptationPreview(null);
         }}
         changes={actions.adaptationPreview?.changes ?? []}
-        summary={actions.adaptationPreview?.summary ?? ""}
-        summaryEn={actions.adaptationPreview?.summaryEn ?? ""}
+        summary={pick(actions.adaptationPreview, "summary")}
         onApply={actions.applyAdaptation}
       />
 
@@ -169,7 +169,6 @@ export function PlanDialogs({
         }}
         changes={actions.recoveryPreview?.changes ?? []}
         summary={t(`raceRecovery.preview.${recoverySummary}`)}
-        summaryEn={t(`raceRecovery.preview.${recoverySummary}`)}
         workoutNames={workoutNames}
         onApply={actions.applyRecovery}
       />

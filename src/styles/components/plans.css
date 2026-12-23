@@ -667,6 +667,12 @@ a.zn-plancard__open:hover .zn-plancard__name {
   .zn-planline__phase[data-phase="recovery"] .zn-planline__phase-label { display: none; }
 }
 
+/* Same for a taper of one to three weeks: "Affûtage" needs 48px, and
+   "Puesta a punto" broke into four lines. */
+@container (max-width: 47px) {
+  .zn-planline__phase[data-phase="taper"] .zn-planline__phase-label { display: none; }
+}
+
 /* The mini timeline of a history row: bars only, a hair outline. */
 .zn-planline[data-variant="mini"] {
   --zn-gap: 2px;

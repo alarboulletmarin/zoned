@@ -1,0 +1,526 @@
+{
+  "THR-001": {
+    "$src": "f2f3b6b9",
+    "coachingTips": [
+      "Ritmo umbral = ritmo de 10K o de media maratón lenta",
+      "Esfuerzo duro pero sostenible",
+      "Ideal en recorridos llanos y señalizados"
+    ],
+    "commonMistakes": [
+      "Salir a ritmo de 5K en vez de a ritmo umbral",
+      "Parar a la primera molestia"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Correr a ritmo umbral (Z4) durante 15-20 minutos continuos. Trabajo del umbral de lactato.",
+    "mainSetStructure.0.description": "Carrera en el umbral",
+    "mainSetTemplate.0.description": "Carrera en el umbral",
+    "name": "Umbral continuo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "3x30s de aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "3x30s de aceleraciones progresivas"
+  },
+  "THR-002": {
+    "$src": "21d4593e",
+    "coachingTips": [
+      "Mantén el mismo ritmo en cada intervalo",
+      "Recuperación activa pero muy lenta",
+      "Progresión hacia el umbral continuo"
+    ],
+    "commonMistakes": [
+      "Empezar el primer intervalo demasiado rápido",
+      "Recuperar demasiado tiempo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos largos en el umbral con recuperación corta. Formato 3x8min o 4x6min.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "8min en el umbral",
+    "mainSetTemplate.0.description": "3x8min en el umbral con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "Umbral por intervalos",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "THR-003": {
+    "$src": "7fa11c83",
+    "coachingTips": [
+      "Primera toma de contacto con el umbral",
+      "Los bloques cortos ayudan a encontrar el ritmo adecuado",
+      "Progresa hacia bloques más largos"
+    ],
+    "commonMistakes": [
+      "Intentar ir demasiado rápido",
+      "Saltarte esta fase de iniciación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Iniciación al entrenamiento de umbral. Bloques cortos de 4-5 minutos.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "4min en el umbral",
+    "mainSetTemplate.0.description": "4x4min en el umbral con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "Umbral corto para principiantes",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-004": {
+    "$src": "cb7cf779",
+    "coachingTips": [
+      "30 minutos totales en el umbral",
+      "El segundo bloque debe ir al mismo ritmo",
+      "Sesión clave para la media maratón"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en el primer bloque",
+      "Hundirte en el segundo bloque"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Dos bloques de 15 minutos en el umbral. Excelente equilibrio entre volumen e intensidad.",
+    "mainSetStructure.0.description": "15min en el umbral",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "15min en el umbral",
+    "mainSetTemplate.0.description": "15min en el umbral",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "15min en el umbral",
+    "name": "Umbral 2x15min",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones"
+  },
+  "THR-005": {
+    "$src": "17df3057",
+    "coachingTips": [
+      "El bloque central es el más duro",
+      "El mismo ritmo de principio a fin",
+      "Sesión variada y motivadora"
+    ],
+    "commonMistakes": [
+      "Acelerar en los bloques cortos",
+      "Bajar el ritmo en el bloque de 8 minutos"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos en el umbral en pirámide: 4-6-8-6-4 minutos.",
+    "mainSetStructure.0.description": "4min en el umbral",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "6min en el umbral",
+    "mainSetStructure.3.description": "Recuperación",
+    "mainSetStructure.4.description": "8min en el umbral",
+    "mainSetStructure.5.description": "Recuperación",
+    "mainSetStructure.6.description": "6min en el umbral",
+    "mainSetStructure.7.description": "Recuperación",
+    "mainSetStructure.8.description": "4min en el umbral",
+    "mainSetTemplate.0.description": "4min en el umbral",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "6min en el umbral",
+    "mainSetTemplate.3.description": "Recuperación",
+    "mainSetTemplate.4.description": "8min en el umbral",
+    "mainSetTemplate.5.description": "Recuperación",
+    "mainSetTemplate.6.description": "6min en el umbral",
+    "mainSetTemplate.7.description": "Recuperación",
+    "mainSetTemplate.8.description": "4min en el umbral",
+    "name": "Pirámide de umbral",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-006": {
+    "$src": "d3f3a0b5",
+    "coachingTips": [
+      "Empieza en Z4 baja y termina en Z4 alta",
+      "Progresión muy gradual",
+      "Prepara para los finales de carrera rápidos"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "Acelerar demasiado bruscamente"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Bloque de umbral con intensidad ligeramente creciente de principio a fin.",
+    "mainSetStructure.0.description": "Umbral progresivo: de Z4 baja a Z4 alta",
+    "mainSetTemplate.0.description": "Umbral progresivo: de Z4 baja a Z4 alta",
+    "name": "Umbral progresivo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-007": {
+    "$src": "04f95a91",
+    "coachingTips": [
+      "Apunta a un tiempo preciso por vuelta",
+      "Cada 2000m en el mismo tiempo",
+      "Perfecta para calibrar el ritmo"
+    ],
+    "commonMistakes": [
+      "No contar las vueltas",
+      "Variar el ritmo de un bloque a otro"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Trabajo de umbral en pista. Control del ritmo perfecto.",
+    "mainSetStructure.0.between.0.description": "400m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "2000m en el umbral",
+    "mainSetTemplate.0.description": "3x2000m en el umbral con 400m de recuperación",
+    "mainSetTemplate.0.recovery": "400m de trote en Z1",
+    "name": "Umbral en pista",
+    "warmupStructure.0.description": "Trote en la pista",
+    "warmupStructure.1.description": "Rectas",
+    "warmupTemplate.0.description": "Trote en la pista",
+    "warmupTemplate.1.description": "Rectas"
+  },
+  "THR-008": {
+    "$src": "ef22064c",
+    "coachingTips": [
+      "Recuperación en Z2, no en Z1",
+      "El cuerpo aprende a reciclar el lactato",
+      "Eficaz para mejorar el umbral"
+    ],
+    "commonMistakes": [
+      "Recuperar demasiado lento (Z1)",
+      "Ir demasiado rápido en las fases de umbral"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Alterna umbral y trote. Enseña al cuerpo a reciclar el lactato.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z2",
+    "mainSetStructure.0.steps.0.description": "3min en el umbral",
+    "mainSetTemplate.0.description": "6x(3min en el umbral + 2min de trote en Z2)",
+    "mainSetTemplate.0.recovery": "2min de trote en Z2",
+    "name": "Lanzadera de lactato",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-009": {
+    "$src": "44025027",
+    "coachingTips": [
+      "El tempo prepara para el umbral",
+      "Transición progresiva",
+      "Simula una subida de intensidad"
+    ],
+    "commonMistakes": [
+      "Hacer el tempo demasiado rápido",
+      "Hundirte en el bloque de umbral"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Bloque de tempo seguido de bloque de umbral. Progresión de intensidad.",
+    "mainSetStructure.0.description": "15min a ritmo tempo en Z3",
+    "mainSetStructure.1.description": "Transición",
+    "mainSetStructure.2.description": "10min en el umbral en Z4",
+    "mainSetTemplate.0.description": "15min a ritmo tempo en Z3",
+    "mainSetTemplate.1.description": "Transición",
+    "mainSetTemplate.2.description": "10min en el umbral en Z4",
+    "name": "Tempo y umbral",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-010": {
+    "$src": "3576944d",
+    "coachingTips": [
+      "Ritmo de 10K = Z4 alta",
+      "Cada 2km en el mismo tiempo",
+      "Sesión clave para preparar un 10K"
+    ],
+    "commonMistakes": [
+      "Confundir el ritmo de 10K con el de 5K",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Trabajo específico de 10K, ligeramente por encima del umbral.",
+    "mainSetStructure.0.between.0.description": "500m de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "2km a ritmo de 10K",
+    "mainSetTemplate.0.description": "3x2km a ritmo de 10K con 500m de recuperación",
+    "mainSetTemplate.0.recovery": "500m de trote en Z1",
+    "name": "Umbral a ritmo de 10K",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones"
+  },
+  "THR-011": {
+    "$src": "4e33d485",
+    "coachingTips": [
+      "Mantén el esfuerzo, no el ritmo",
+      "Algo más fuerte en las subidas",
+      "Recupera en las bajadas sin frenar demasiado"
+    ],
+    "commonMistakes": [
+      "Intentar mantener el ritmo en las subidas",
+      "Reventar en las primeras cuestas"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Trabajo de umbral en terreno con desnivel. Fuerza + umbral.",
+    "mainSetStructure.0.description": "Umbral en recorrido con desnivel, esfuerzo constante",
+    "mainSetTemplate.0.description": "Umbral en recorrido con desnivel, esfuerzo constante",
+    "name": "Umbral en cuestas",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-012": {
+    "$src": "42f2260c",
+    "coachingTips": [
+      "El umbral llega con las piernas cansadas",
+      "Simula las condiciones reales de carrera",
+      "Sesión larga y exigente"
+    ],
+    "commonMistakes": [
+      "Correr la resistencia demasiado rápido",
+      "Hundirte en el bloque de umbral"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Umbral entre largos tramos de resistencia. Simula una carrera.",
+    "mainSetStructure.0.description": "Resistencia en Z2",
+    "mainSetStructure.1.description": "Umbral en Z4",
+    "mainSetStructure.2.description": "Resistencia en Z2",
+    "mainSetTemplate.0.description": "Resistencia en Z2",
+    "mainSetTemplate.1.description": "Umbral en Z4",
+    "mainSetTemplate.2.description": "Resistencia en Z2",
+    "name": "Sándwich largo de umbral",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-013": {
+    "$src": "d92c5089",
+    "coachingTips": [
+      "Cada bloque un poco más rápido",
+      "Los últimos bloques pueden rozar la Z4 alta",
+      "Termina habiéndolo dado todo"
+    ],
+    "commonMistakes": [
+      "Empezar el primer bloque demasiado rápido",
+      "No acelerar en los últimos bloques"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos en el umbral cada vez más cortos: 10-8-6-4 min.",
+    "mainSetStructure.0.description": "10min en el umbral",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "8min en el umbral",
+    "mainSetStructure.3.description": "Recuperación",
+    "mainSetStructure.4.description": "6min en el umbral",
+    "mainSetStructure.5.description": "Recuperación",
+    "mainSetStructure.6.description": "4min en el umbral",
+    "mainSetTemplate.0.description": "10min en el umbral",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "8min en el umbral",
+    "mainSetTemplate.3.description": "Recuperación",
+    "mainSetTemplate.4.description": "6min en el umbral",
+    "mainSetTemplate.5.description": "Recuperación",
+    "mainSetTemplate.6.description": "4min en el umbral",
+    "name": "Umbral descendente",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-014": {
+    "$src": "cd1ef7fd",
+    "coachingTips": [
+      "Ir a rebufo ayuda a mantener el ritmo",
+      "Busca un compañero de un nivel parecido",
+      "Comunicaos en las transiciones"
+    ],
+    "commonMistakes": [
+      "Un compañero demasiado rápido o demasiado lento",
+      "Acelerar al ponerte en cabeza"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Trabajo de umbral en pareja, con relevos cada 2-3 minutos.",
+    "mainSetStructure.0.description": "Relevos en el umbral (2min cada uno en cabeza)",
+    "mainSetTemplate.0.description": "Relevos en el umbral (2min cada uno en cabeza)",
+    "name": "Umbral en pareja",
+    "warmupStructure.0.description": "Trote juntos",
+    "warmupTemplate.0.description": "Trote juntos"
+  },
+  "THR-015": {
+    "$src": "930a6482",
+    "coachingTips": [
+      "Solo un recordatorio, no una sesión dura",
+      "Ideal 4 o 5 días antes de la carrera",
+      "Termina fresco y con confianza"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado en la semana de carrera",
+      "Correr más rápido que el ritmo umbral"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Breve recordatorio de umbral en la semana de carrera. Mantiene las sensaciones.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "5min en el umbral",
+    "mainSetTemplate.0.description": "2x5min en el umbral con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "Umbral precompetición",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "THR-016": {
+    "$src": "af3c83b9",
+    "coachingTips": [
+      "Método usado por los corredores de élite noruegos",
+      "Mínimo 6 horas entre sesiones",
+      "Solo 60s de recuperación entre intervalos",
+      "Reservada a corredores muy experimentados"
+    ],
+    "commonMistakes": [
+      "Sesiones demasiado juntas",
+      "Ir más rápido que el umbral",
+      "Falta de sueño o de nutrición"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación (cada sesión)",
+    "cooldownTemplate.0.description": "Trote de recuperación (cada sesión)",
+    "description": "Dos sesiones de umbral el mismo día (mañana y tarde). Método noruego popularizado por los hermanos Ingebrigtsen. Estimula con fuerza las adaptaciones del umbral.",
+    "mainSetStructure.0.between.0.description": "60s de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "Mañana: 5x6min en el umbral",
+    "mainSetStructure.1.description": "--- 6-8h de descanso ---",
+    "mainSetStructure.2.between.0.description": "60s de trote en Z1",
+    "mainSetStructure.2.steps.0.description": "Tarde: 5x6min en el umbral",
+    "mainSetTemplate.0.description": "Mañana: 5x6min en el umbral con 60s de recuperación",
+    "mainSetTemplate.0.recovery": "60s de trote en Z1",
+    "mainSetTemplate.1.description": "--- 6-8h de descanso ---",
+    "mainSetTemplate.2.description": "Tarde: 5x6min en el umbral con 60s de recuperación",
+    "mainSetTemplate.2.recovery": "60s de trote en Z1",
+    "name": "Doble umbral noruego",
+    "warmupStructure.0.description": "Sesión de mañana: trote + técnica de carrera",
+    "warmupTemplate.0.description": "Sesión de mañana: trote + técnica de carrera"
+  },
+  "THR-017": {
+    "$src": "eb1024cb",
+    "coachingTips": [
+      "La recuperación ultracorta mantiene el metabolismo elevado",
+      "Ritmo de 10K, no más rápido",
+      "20 minutos o más en total al ritmo objetivo",
+      "Menos traumática que el umbral continuo"
+    ],
+    "commonMistakes": [
+      "Ir más rápido que el ritmo de 10K",
+      "Recuperación demasiado larga",
+      "Pocas repeticiones"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "20-25x 45-60s a ritmo de 10K con 15-20s de recuperación. Método noruego alternativo. Acumula tiempo a alta intensidad con poco estrés.",
+    "mainSetStructure.0.between.0.description": "15s de trote muy suave",
+    "mainSetStructure.0.steps.0.description": "50s a ritmo de 10K",
+    "mainSetTemplate.0.description": "25x 50s a ritmo de 10K con 15s de recuperación",
+    "mainSetTemplate.0.recovery": "15s de trote muy suave",
+    "name": "Microintervalos en Z3",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "THR-018": {
+    "$src": "e1c1a040",
+    "coachingTips": [
+      "Objetivo: lactato entre 2 y 4 mmol/L",
+      "Ajusta el ritmo en tiempo real",
+      "Los noruegos suelen apuntar a 3-4 mmol/L",
+      "Requiere material específico (Lactate Pro, etc.)"
+    ],
+    "commonMistakes": [
+      "No tener un analizador de lactato",
+      "Ignorar las mediciones y correr demasiado rápido",
+      "Medir con demasiada frecuencia"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación + medición final",
+    "cooldownTemplate.0.description": "Trote de recuperación + medición final",
+    "description": "Sesión de umbral con control de lactato (2-4 mmol/L). Enfoque noruego basado en la fisiología. Requiere un analizador de lactato portátil.",
+    "mainSetStructure.0.between.0.description": "60s + medición de lactato",
+    "mainSetStructure.0.steps.0.description": "6min en el umbral manteniendo el lactato en 2-4 mmol/L",
+    "mainSetStructure.1.description": "Ajusta el ritmo según las mediciones",
+    "mainSetTemplate.0.description": "5x6min en el umbral manteniendo el lactato en 2-4 mmol/L",
+    "mainSetTemplate.0.recovery": "60s + medición de lactato",
+    "mainSetTemplate.1.description": "Ajusta el ritmo según las mediciones",
+    "name": "Umbral guiado por lactato",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Test de lactato basal",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Test de lactato basal"
+  },
+  "THR-019": {
+    "$src": "a243766e",
+    "coachingTips": [
+      "Z4 = esfuerzo intenso pero sostenible durante 5 minutos",
+      "Los 3min de recuperación permiten recuperarte bien entre esfuerzos",
+      "Paso previo al umbral continuo",
+      "Empieza con 3 repeticiones y añade una cada semana"
+    ],
+    "commonMistakes": [
+      "Correr en Z5 en vez de en Z4",
+      "Salir demasiado rápido en la primera repetición",
+      "Acortar la recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Iniciación al trabajo de umbral para principiantes. Tres repeticiones de 5 minutos en Z4 con recuperación completa.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "5min en el umbral (Z4)",
+    "mainSetTemplate.0.description": "3x 5min en el umbral (Z4) / 3min de trote de recuperación",
+    "mainSetTemplate.0.recovery": "3min de trote en Z1",
+    "name": "Iniciación al umbral",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "THR-020": {
+    "$src": "51d45b24",
+    "coachingTips": [
+      "El ritmo de CV está entre el umbral y la VAM, aproximadamente tu ritmo de carrera de 30 minutos",
+      "La recuperación corta (60-90s) es deliberadamente insuficiente para acumular el agotamiento de D'",
+      "Todas las repeticiones deben ir al mismo ritmo, sin progresión",
+      "Si no conoces tu CV, usa como aproximación tu ritmo de 8-10K"
+    ],
+    "commonMistakes": [
+      "Correr las repeticiones a ritmo VAM en vez de al ritmo CV, más moderado",
+      "Alargar la recuperación más de 90 segundos",
+      "Acelerar en las últimas repeticiones en lugar de mantener un ritmo constante"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "5-6 repeticiones de 1000m a ritmo de velocidad crítica (aproximadamente el ritmo de carrera de 30 minutos) con 60-90 segundos de trote de recuperación. Desarrolla específicamente las fibras musculares de tipo IIa.",
+    "mainSetStructure.0.between.0.description": "60-90s de trote ligero",
+    "mainSetStructure.0.steps.0.description": "1000m a ritmo CV (ritmo de carrera de ~30min), 60-90s de trote de recuperación",
+    "mainSetTemplate.0.description": "6 × 1000m a ritmo CV (ritmo de carrera de ~30min), 60-90s de trote de recuperación",
+    "mainSetTemplate.0.recovery": "60-90s de trote ligero",
+    "name": "Series a velocidad crítica (Tinman)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 3× aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 3× aceleraciones progresivas"
+  },
+  "THR-021": {
+    "$src": "1bed17ad",
+    "coachingTips": [
+      "Las fases \"under\" al 95% del umbral NO son recuperación, sigues bajo carga",
+      "Las fases \"over\" al 105% del umbral deben inundar el organismo de lactato, que las fases \"under\" aclararán",
+      "Usa el GPS o un reloj para controlar el ritmo con precisión de ±5%",
+      "La dificultad aumenta bloque tras bloque, es normal e intencionado"
+    ],
+    "commonMistakes": [
+      "Frenar demasiado en las fases \"under\" tratándolas como recuperación",
+      "Superar el 110% del umbral en las fases \"over\", convirtiendo la sesión en trabajo de VAM",
+      "No respetar las transiciones rápidas entre las fases \"over\" y \"under\""
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "3 bloques de 12 minutos alternando 2 minutos al 105% del ritmo umbral y 2 minutos al 95% del ritmo umbral, con 3 minutos de recuperación entre bloques. Entrena el ciclo de producción y aclarado del lactato sin bajar nunca del umbral.",
+    "mainSetStructure.0.between.0.description": "3min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "12min: alternando 2min al 105% del ritmo umbral (Z4 alta)",
+    "mainSetTemplate.0.description": "3 × 12min: alternando 2min al 105% del ritmo umbral (Z4 alta) / 2min al 95% del ritmo umbral (Z4 baja). 3min de trote de recuperación en Z1 entre bloques",
+    "mainSetTemplate.0.recovery": "3min de trote en Z1",
+    "name": "Intervalos over/under en el umbral",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y 3× aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y 3× aceleraciones"
+  }
+}

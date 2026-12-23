@@ -1,0 +1,570 @@
+{
+  "HIL-001": {
+    "$src": "b78e2c77",
+    "coachingTips": [
+      "Pendiente ideal del 8-12%",
+      "Impúlsate con los brazos y eleva las rodillas",
+      "Recupera por completo antes de volver a salir"
+    ],
+    "commonMistakes": [
+      "Cuesta demasiado larga o demasiado pronunciada",
+      "No recuperar lo suficiente"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Repeticiones en cuestas cortas (80-120 m) a esfuerzo máximo. Desarrolla la potencia muscular.",
+    "mainSetStructure.0.between.0.description": "2-3 min bajando a pie",
+    "mainSetStructure.0.steps.0.description": "100 m en cuesta a esfuerzo máximo",
+    "mainSetTemplate.0.description": "8x100 m en cuesta a esfuerzo máximo",
+    "mainSetTemplate.0.recovery": "2-3 min bajando a pie",
+    "name": "Cuestas cortas",
+    "warmupStructure.0.description": "Rodaje con activación progresiva",
+    "warmupStructure.1.description": "Ejercicios de técnica y 2-3 cuestas de calentamiento",
+    "warmupTemplate.0.description": "Rodaje con activación progresiva",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 2-3 cuestas de calentamiento"
+  },
+  "HIL-002": {
+    "$src": "6ef309bd",
+    "coachingTips": [
+      "Ritmo vivo, sin esprintar",
+      "Mantén la técnica hasta arriba",
+      "Baja de forma activa para recuperar"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y hundirse",
+      "Deterioro de la técnica al llegar arriba"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Repeticiones en cuestas de 200-300 m. Equilibrio entre potencia y resistencia.",
+    "mainSetStructure.0.between.0.description": "1-2 min bajando al trote",
+    "mainSetStructure.0.steps.0.description": "250 m en cuesta al 90-95%",
+    "mainSetTemplate.0.description": "6x250 m en cuesta al 90-95%",
+    "mainSetTemplate.0.recovery": "1-2 min bajando al trote",
+    "name": "Cuestas medias",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y cuestas de calentamiento",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y cuestas de calentamiento"
+  },
+  "HIL-003": {
+    "$src": "3936488f",
+    "coachingTips": [
+      "Esfuerzo similar al umbral",
+      "La regularidad es esencial",
+      "Pendiente moderada del 5-8%"
+    ],
+    "commonMistakes": [
+      "Elegir una pendiente demasiado pronunciada",
+      "Salir demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Cuestas de 400-600 m para desarrollar la resistencia en subida.",
+    "mainSetStructure.0.between.0.description": "3 min de bajada + 1 min de recuperación",
+    "mainSetStructure.0.steps.0.description": "500 m en cuesta a esfuerzo de umbral",
+    "mainSetTemplate.0.description": "5x500 m en cuesta a esfuerzo de umbral",
+    "mainSetTemplate.0.recovery": "3 min de bajada + 1 min de recuperación",
+    "name": "Cuestas largas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica"
+  },
+  "HIL-004": {
+    "$src": "c0b5f647",
+    "coachingTips": [
+      "Impúlsate hacia arriba y hacia delante",
+      "Mínimo tiempo de contacto con el suelo",
+      "Pendiente moderada del 5-8%"
+    ],
+    "commonMistakes": [
+      "Confundirlo con esprintar",
+      "Saltar en vertical en lugar de avanzar a saltos"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Subidas con zancadas en salto. Desarrolla la elasticidad y la economía de carrera.",
+    "mainSetStructure.0.between.0.description": "2-3 min bajando a pie",
+    "mainSetStructure.0.steps.0.description": "80 m en cuesta con zancadas en salto",
+    "mainSetTemplate.0.description": "6x80 m en cuesta con zancadas en salto",
+    "mainSetTemplate.0.recovery": "2-3 min bajando a pie",
+    "name": "Cuestas con zancadas en salto",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica con saltos",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica con saltos"
+  },
+  "HIL-005": {
+    "$src": "0f8bd41a",
+    "coachingTips": [
+      "Solo recuperación activa",
+      "Formato de élite, requiere una forma excelente",
+      "Simula los entrenamientos kenianos"
+    ],
+    "commonMistakes": [
+      "Sobreestimar tu nivel",
+      "No parar si la técnica se deteriora"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Estilo keniano: cuestas cortas repetidas sin pausa. Muy exigente.",
+    "mainSetStructure.0.between.0.description": "3 min de rodaje Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "Rodaje en bajada",
+    "mainSetStructure.0.steps.0.steps.0.description": "100 m en cuesta",
+    "mainSetTemplate.0.description": "3x(5x100 m en cuesta con bajada al trote)",
+    "mainSetTemplate.0.recovery": "45 s de trote en bajada",
+    "mainSetTemplate.0.restBetweenSets": "3 min de rodaje Z1",
+    "name": "Cuestas kenianas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica"
+  },
+  "HIL-006": {
+    "$src": "b972ab86",
+    "coachingTips": [
+      "Progresión lógica de la intensidad",
+      "Escucha tus sensaciones",
+      "Sesión completa y variada"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido",
+      "No aumentar la intensidad"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Cuestas con intensidad creciente. De la resistencia a la VAM.",
+    "mainSetStructure.0.between.0.description": "Bajada al trote",
+    "mainSetStructure.0.steps.0.description": "Cuesta lenta",
+    "mainSetStructure.1.between.0.description": "Bajada al trote",
+    "mainSetStructure.1.steps.0.description": "Cuesta tempo",
+    "mainSetStructure.2.between.0.description": "Bajada al trote",
+    "mainSetStructure.2.steps.0.description": "Cuesta en el umbral",
+    "mainSetStructure.3.between.0.description": "Bajada al trote",
+    "mainSetStructure.3.steps.0.description": "Cuesta a VAM",
+    "mainSetTemplate.0.description": "2x cuesta lenta Z2",
+    "mainSetTemplate.0.recovery": "2 min de bajada",
+    "mainSetTemplate.1.description": "2x cuesta tempo Z3",
+    "mainSetTemplate.1.recovery": "2 min de bajada",
+    "mainSetTemplate.2.description": "2x cuesta en el umbral Z4",
+    "mainSetTemplate.2.recovery": "2 min de bajada",
+    "mainSetTemplate.3.description": "2x cuesta a VAM Z5",
+    "mainSetTemplate.3.recovery": "2 min de bajada",
+    "name": "Cuestas progresivas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "HIL-007": {
+    "$src": "9698421b",
+    "coachingTips": [
+      "La bajada forma parte del trabajo",
+      "Técnica de bajada: frecuencia alta",
+      "Imprescindible para el trail"
+    ],
+    "commonMistakes": [
+      "Descuidar el trabajo de bajada",
+      "Frenar en exceso"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Trabajo de subidas Y bajadas. Completo para el trail.",
+    "mainSetStructure.0.between.0.description": "30 s abajo",
+    "mainSetStructure.0.steps.0.description": "Subida rápida + bajada técnica",
+    "mainSetTemplate.0.description": "6x(subida rápida + bajada técnica)",
+    "mainSetTemplate.0.recovery": "30 s abajo",
+    "name": "Cuestas + bajadas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "HIL-008": {
+    "$src": "ce449fc8",
+    "coachingTips": [
+      "Elige una pendiente suave (4-6%)",
+      "Esfuerzo sostenido, sin llegar al máximo",
+      "Recuperación completa entre repeticiones"
+    ],
+    "commonMistakes": [
+      "Elegir una cuesta demasiado pronunciada",
+      "Querer ir demasiado rápido desde el principio"
+    ],
+    "cooldownStructure.0.description": "Rodaje lento",
+    "cooldownTemplate.0.description": "Rodaje lento",
+    "description": "Introducción a las cuestas. Pendiente moderada, intensidad controlada.",
+    "mainSetStructure.0.between.0.description": "1-2 min bajando a pie",
+    "mainSetStructure.0.steps.0.description": "60 m en cuesta moderada",
+    "mainSetTemplate.0.description": "5x60 m en cuesta moderada",
+    "mainSetTemplate.0.recovery": "1-2 min bajando a pie",
+    "name": "Cuestas para principiantes",
+    "warmupStructure.0.description": "Rodaje muy progresivo",
+    "warmupTemplate.0.description": "Rodaje muy progresivo"
+  },
+  "HIL-009": {
+    "$src": "18ba950f",
+    "coachingTips": [
+      "Busca un circuito con 3-4 cuestas",
+      "Mantén un esfuerzo regular",
+      "Perfecto para preparar carreras en terreno ondulado"
+    ],
+    "commonMistakes": [
+      "Atacar las cuestas demasiado fuerte",
+      "No recuperar en las bajadas"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Recorrido con varias cuestas encadenadas. Simula una carrera en terreno ondulado.",
+    "mainSetStructure.0.description": "3 vueltas a un circuito ondulado, esfuerzo sostenido",
+    "mainSetTemplate.0.description": "3 vueltas a un circuito ondulado, esfuerzo sostenido",
+    "name": "Cuestas en circuito",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "HIL-010": {
+    "$src": "a1d2f76d",
+    "coachingTips": [
+      "Varía los tipos de cuestas",
+      "Trabaja la técnica de trail",
+      "Usa bastones si los vas a utilizar en carrera"
+    ],
+    "commonMistakes": [
+      "No adaptarse al terreno",
+      "Olvidar probar el equipamiento"
+    ],
+    "cooldownStructure.0.description": "Rodaje de regreso",
+    "cooldownTemplate.0.description": "Rodaje de regreso",
+    "description": "Sesión específica de trail con cuestas variadas y terrenos técnicos.",
+    "mainSetStructure.0.description": "Subidas variadas (3 cortas + 2 largas) por senderos",
+    "mainSetTemplate.0.description": "Subidas variadas (3 cortas + 2 largas) por senderos",
+    "name": "Cuestas de preparación para trail",
+    "warmupStructure.0.description": "Rodaje por senderos",
+    "warmupTemplate.0.description": "Rodaje por senderos"
+  },
+  "HIL-011": {
+    "$src": "12cd97d6",
+    "coachingTips": [
+      "De 6 a 8 repeticiones según la forma del día, con 7 como referencia",
+      "Frecuencia de pasos alta, sin amplitud excesiva",
+      "Mira lejos hacia delante, no a los pies",
+      "Cuerpo ligeramente inclinado hacia delante",
+      "Relaja los hombros y los brazos",
+      "Apoyo de mediopié, sin caer sobre los talones"
+    ],
+    "commonMistakes": [
+      "Frenar con los talones",
+      "Inclinarse hacia atrás",
+      "Tensar los hombros",
+      "Mirarse los pies"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Trabajo específico en bajada: técnica de pies, relajación y frecuencia. Esencial para el trail y la prevención de lesiones.",
+    "mainSetStructure.0.between.0.description": "3-4 min subiendo a pie",
+    "mainSetStructure.0.steps.0.description": "Bajadas controladas de 200-300 m (pendiente del 8-12%)",
+    "mainSetTemplate.0.description": "7 × bajadas controladas de 200-300 m (pendiente del 8-12%)",
+    "mainSetTemplate.0.recovery": "3-4 min subiendo a pie",
+    "name": "Bajadas técnicas",
+    "warmupStructure.0.description": "Rodaje progresivo en terreno ondulado",
+    "warmupStructure.1.description": "Ejercicios de técnica y movilidad de tobillos",
+    "warmupTemplate.0.description": "Rodaje progresivo en terreno ondulado",
+    "warmupTemplate.1.description": "Ejercicios de técnica y movilidad de tobillos"
+  },
+  "HIL-012": {
+    "$src": "774ce960",
+    "coachingTips": [
+      "De 6 a 8 repeticiones según la forma del día, con 8 como referencia",
+      "Cada esprint debe hacerse a esfuerzo máximo; si reduces la velocidad, termina la sesión",
+      "La recuperación completa (2-3 min) es esencial: es trabajo neuromuscular, no cardiovascular",
+      "Empieza con 4 esprints y añade 1 por semana hasta llegar a 8-10"
+    ],
+    "commonMistakes": [
+      "Hacer esprints demasiado largos (15-20 s) que se convierten en trabajo láctico",
+      "No recuperar lo suficiente entre esprints, deteriorando la calidad del esfuerzo",
+      "Usar una cuesta demasiado pronunciada (>15%) que deteriore la mecánica de carrera"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Esprints máximos de 8-10 segundos en cuesta pronunciada (8-12% de pendiente). Trabajo neuromuscular puro: recluta las fibras rápidas y mejora la potencia de propulsión sin acumular lactato. Recuperación completa entre esprints. Protocolo Hudson/Canova.",
+    "mainSetStructure.0.between.0.description": "2-3 min bajando a pie + descanso completo",
+    "mainSetStructure.0.steps.0.description": "Esprint máximo en cuesta de 8-10 segundos. Pendiente del 8-12%. Esfuerzo al 100%.",
+    "mainSetTemplate.0.description": "8 × esprint máximo en cuesta de 8-10 segundos. Pendiente del 8-12%. Esfuerzo al 100%.",
+    "mainSetTemplate.0.recovery": "2-3 min bajando a pie + descanso completo",
+    "name": "Esprints explosivos en cuesta",
+    "warmupStructure.0.description": "Rodaje con activación progresiva que incluye la cuesta",
+    "warmupStructure.1.description": "Técnica: rodillas altas, talones al glúteo, zarpazos, más 2 cuestas al 70% de esfuerzo",
+    "warmupTemplate.0.description": "Rodaje con activación progresiva que incluye la cuesta",
+    "warmupTemplate.1.description": "Técnica: rodillas altas, talones al glúteo, zarpazos, más 2 cuestas al 70% de esfuerzo"
+  },
+  "HIL-013": {
+    "$src": "99cabe84",
+    "coachingTips": [
+      "La idea es aumentar la dificultad progresivamente: no empieces en la sección más empinada",
+      "Adapta la técnica a la pendiente: cuerpo más inclinado hacia delante y zancada más corta en los tramos empinados",
+      "Si no tienes una cuesta con pendiente variable, usa 3 cuestas distintas"
+    ],
+    "commonMistakes": [
+      "Correr todas las repeticiones a la misma intensidad sin adaptarse a la pendiente",
+      "Descuidar la técnica en cuesta pronunciada (brazos, postura, frecuencia)",
+      "Encadenar demasiado rápido sin recuperar entre las series de distinta pendiente"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en terreno llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en terreno llano",
+    "description": "Sesión en una cuesta con tramos de pendiente creciente. Empieza por la parte menos empinada y avanza hacia las secciones de mayor pendiente. Desarrolla progresivamente la fuerza específica en cuesta.",
+    "mainSetStructure.0.between.0.description": "1-2 min bajando al trote",
+    "mainSetStructure.0.steps.0.description": "200 m en cuesta suave (4-6% de pendiente)",
+    "mainSetStructure.1.between.0.description": "1-2 min bajando al trote",
+    "mainSetStructure.1.steps.0.description": "200 m en cuesta media (6-8% de pendiente)",
+    "mainSetStructure.2.between.0.description": "2 min bajando a pie",
+    "mainSetStructure.2.steps.0.description": "150 m en cuesta pronunciada (8-12% de pendiente)",
+    "mainSetTemplate.0.description": "3x200 m en cuesta suave (4-6% de pendiente)",
+    "mainSetTemplate.0.recovery": "1-2 min bajando al trote",
+    "mainSetTemplate.1.description": "3x200 m en cuesta media (6-8% de pendiente)",
+    "mainSetTemplate.1.recovery": "1-2 min bajando al trote",
+    "mainSetTemplate.2.description": "3x150 m en cuesta pronunciada (8-12% de pendiente)",
+    "mainSetTemplate.2.recovery": "2 min bajando a pie",
+    "name": "Cuestas escalonadas (pendiente progresiva)",
+    "warmupStructure.0.description": "Rodaje progresivo en llano y al inicio de la cuesta",
+    "warmupTemplate.0.description": "Rodaje progresivo en llano y al inicio de la cuesta"
+  },
+  "HIL-014": {
+    "$src": "b6d47ed4",
+    "coachingTips": [
+      "El esfuerzo percibido debe mantenerse constante: el ritmo cambiará con el terreno, pero la sensación será la misma",
+      "Como decía Lydiard: 'terreno ondulado, ondulado, no cuestas', busca ondulaciones, no puertos",
+      "El terreno de hierba y ondulado (parque, campo) es ideal para esta sesión"
+    ],
+    "commonMistakes": [
+      "Acelerar en las bajadas y convertir la sesión en un entrenamiento natural por intervalos",
+      "Elegir un terreno demasiado ondulado con cuestas demasiado largas y pronunciadas",
+      "Centrarse en el ritmo en lugar del esfuerzo percibido en este tipo de terreno"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en terreno llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en terreno llano",
+    "description": "Carrera continua de 40-50 minutos en terreno ondulado sin estructura de intervalos. Esfuerzo constante basado en la percepción: aprieta en las subidas y afloja ligeramente en las bajadas. Método Lydiard.",
+    "mainSetStructure.0.description": "35-45 min de carrera continua en terreno ondulado. Esfuerzo constante (Z2-Z3). Aprieta en las subidas sin hundirte. Afloja en las bajadas sin esprintar.",
+    "mainSetTemplate.0.description": "35-45 min de carrera continua en terreno ondulado. Esfuerzo constante (Z2-Z3). Aprieta en las subidas sin hundirte. Afloja en las bajadas sin esprintar.",
+    "name": "Carrera continua en terreno ondulado",
+    "warmupStructure.0.description": "Rodaje progresivo en las primeras ondulaciones",
+    "warmupTemplate.0.description": "Rodaje progresivo en las primeras ondulaciones"
+  },
+  "HIL-015": {
+    "$src": "75abf14b",
+    "coachingTips": [
+      "El objetivo NO es la velocidad, sino la técnica: cadencia alta, pasos cortos, cuerpo erguido",
+      "Empieza con pendientes suaves (4-5%) antes de pasar a bajadas más pronunciadas",
+      "Espera al menos 72 h antes de repetir una sesión de bajadas: las agujetas aparecen con un retraso de 24-48 h"
+    ],
+    "commonMistakes": [
+      "Frenar con zancadas largas en bajada: usa pasos cortos y rápidos",
+      "Inclinarse hacia atrás: mantén el tronco encima de los pies",
+      "Hacer esta sesión en una superficie dura (hormigón): prioriza los caminos de tierra"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Sesión dedicada a la técnica de bajada para preparar carreras en terreno ondulado y trails. Bajadas repetidas a ritmo moderado centradas en la técnica: cadencia alta, postura erguida, apoyo bajo el centro de gravedad. Entrena la contracción excéntrica de los cuádriceps.",
+    "mainSetStructure.0.steps.0.description": "Subida al trote (recuperación activa)",
+    "mainSetStructure.1.between.0.description": "2 min de subida al trote",
+    "mainSetStructure.1.steps.0.description": "Bajada de 200-300 m a ritmo moderado (pendiente del 5-8%). Atención a la técnica: cadencia alta (>180 pasos/min), postura erguida, sin frenar, apoyo de mediopié",
+    "mainSetTemplate.0.description": "6x subida al trote (recuperación activa)",
+    "mainSetTemplate.1.description": "6x bajada de 200-300 m a ritmo moderado (pendiente del 5-8%). Atención a la técnica: cadencia alta (>180 pasos/min), postura erguida, sin frenar, apoyo de mediopié",
+    "mainSetTemplate.1.recovery": "2 min de subida al trote",
+    "name": "Técnica de bajada controlada",
+    "warmupStructure.0.description": "Rodaje progresivo en terreno mixto",
+    "warmupStructure.1.description": "Subida y bajada suave al trote x2 para calentar los cuádriceps",
+    "warmupTemplate.0.description": "Rodaje progresivo en terreno mixto",
+    "warmupTemplate.1.description": "Subida y bajada suave al trote x2 para calentar los cuádriceps"
+  },
+  "HIL-016": {
+    "$src": "186cd410",
+    "coachingTips": [
+      "Apoya todo el pie en el escalón y mira 3-4 escalones por delante",
+      "Usa los brazos: marcan el ritmo",
+      "Baja siempre caminando, con una mano cerca de la barandilla",
+      "Basta con una escalera de 25 a 40 peldaños: parque, estadio o pasarela"
+    ],
+    "commonMistakes": [
+      "Correr en bajada: es donde el riesgo de caída y el impacto son mayores",
+      "Salir demasiado rápido en las primeras subidas",
+      "Encadenar sin recuperar por completo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Primera sesión de escaleras: 8 subidas de unos treinta peldaños, de uno en uno, a ritmo vivo pero controlado. Bajada caminando. Fortalece muslos, gemelos y glúteos con menos impacto que una sesión de cuestas.",
+    "mainSetStructure.0.between.0.description": "Bajada caminando",
+    "mainSetStructure.0.steps.0.description": "Subida de 30 peldaños corriendo, de uno en uno",
+    "mainSetTemplate.0.description": "8x subida de 30 peldaños corriendo, de uno en uno (≈20 s)",
+    "mainSetTemplate.0.recovery": "Bajada caminando (≈1 min)",
+    "name": "Iniciación a las escaleras",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y después 2 subidas de escaleras caminando rápido",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y después 2 subidas de escaleras caminando rápido"
+  },
+  "HIL-017": {
+    "$src": "284dd166",
+    "coachingTips": [
+      "Tronco erguido, sin inclinarte hacia delante: los peldaños ya crean la pendiente",
+      "Impulso explosivo, rodillas altas, brazos a 90°",
+      "Bastan 12 a 15 peldaños: más allá, la velocidad cae y el objetivo cambia",
+      "Recupera al menos 1 minuto: prima la calidad sobre la cantidad"
+    ],
+    "commonMistakes": [
+      "Alargar la subida en detrimento de la velocidad",
+      "Bajar corriendo",
+      "Reducir la recuperación para hacer más"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "3 series de 6 esprints de 10 segundos en 12 a 15 peldaños, de uno en uno, a esfuerzo máximo. Recuperación completa entre subidas. Potencia, frecuencia de movimiento y tiempo de contacto con el suelo.",
+    "mainSetStructure.0.between.0.description": "3 min de rodaje Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "Bajada caminando",
+    "mainSetStructure.0.steps.0.steps.0.description": "Esprint de 10 s en 12-15 peldaños, de uno en uno",
+    "mainSetTemplate.0.description": "3x(6x esprint de 10 s en 12-15 peldaños, de uno en uno)",
+    "mainSetTemplate.0.recovery": "1 min bajando a pie",
+    "mainSetTemplate.0.restBetweenSets": "3 min de rodaje Z1",
+    "name": "Esprints en escaleras",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Técnica (rodillas altas, talones al glúteo) y después 3 subidas progresivas",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Técnica (rodillas altas, talones al glúteo) y después 3 subidas progresivas"
+  },
+  "HIL-018": {
+    "$src": "7bf5303c",
+    "coachingTips": [
+      "De uno en uno: frecuencia alta, pies ligeros",
+      "De dos en dos: impúlsate con fuerza sobre la pierna de apoyo, extensión completa de cadera",
+      "Tiempo de contacto con el suelo lo más breve posible",
+      "Aumenta 10 peldaños por semana, no más"
+    ],
+    "commonMistakes": [
+      "Pasar a subir de dos en dos sin dominar la subida de uno en uno",
+      "Inclinarse hacia delante y apoyar el talón",
+      "Bajar corriendo con las piernas fatigadas"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Dos bloques en una escalera de 40 peldaños: 6 subidas de uno en uno con zancada rápida y después 6 subidas de dos en dos con impulso potente. Contacto breve con el suelo, bajada caminando. Fuerza específica y amplitud de zancada.",
+    "mainSetStructure.0.between.0.description": "Bajada caminando",
+    "mainSetStructure.0.steps.0.description": "Subida de 40 peldaños, de uno en uno, zancada rápida",
+    "mainSetStructure.1.description": "3 min de rodaje entre los dos bloques",
+    "mainSetStructure.2.between.0.description": "Bajada caminando",
+    "mainSetStructure.2.steps.0.description": "Subida de 40 peldaños, de dos en dos, impulso potente",
+    "mainSetTemplate.0.description": "6x subida de 40 peldaños, de uno en uno, zancada rápida (≈25 s)",
+    "mainSetTemplate.0.recovery": "1 min bajando a pie",
+    "mainSetTemplate.1.description": "3 min de rodaje entre los dos bloques",
+    "mainSetTemplate.2.description": "6x subida de 40 peldaños, de dos en dos, impulso potente (≈30 s)",
+    "mainSetTemplate.2.recovery": "1 min 15 s bajando a pie",
+    "name": "Escaleras de dos en dos",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y después 2 subidas de uno en uno a ritmo moderado",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y después 2 subidas de uno en uno a ritmo moderado"
+  },
+  "HIL-019": {
+    "$src": "1e96f13d",
+    "coachingTips": [
+      "Los 60 s requieren unos 150 peldaños: en una escalera corta, encadena subida, rellano corriendo y segundo tramo",
+      "Misma intensidad de los 15 s a los 60 s: ajusta el ritmo a los 60 s, no a los 15 s",
+      "Baja siempre caminando, el rodaje de recuperación solo empieza al llegar abajo",
+      "Brazos activos, mirada hacia lo alto de la escalera"
+    ],
+    "commonMistakes": [
+      "Esprintar en los 15 s y hundirse en los 60 s",
+      "Recortar la recuperación en la segunda pirámide",
+      "Situar esta sesión a menos de 48 h de otra sesión intensa"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Dos pirámides de 15-30-45-60-45-30-15 segundos de subida corriendo, a intensidad de VAM. Recuperación bajando a pie y después trotando, más larga tras los esfuerzos largos. Requiere una escalera grande (estadio, gradas) o encadenar subida + rellano corriendo.",
+    "mainSetStructure.0.between.0.description": "4 min de rodaje Z1",
+    "mainSetStructure.0.steps.0.description": "15 s de subida corriendo",
+    "mainSetStructure.0.steps.1.description": "Bajada caminando y después trote",
+    "mainSetStructure.0.steps.10.description": "30 s de subida corriendo",
+    "mainSetStructure.0.steps.11.description": "Bajada caminando y después trote",
+    "mainSetStructure.0.steps.12.description": "15 s de subida corriendo",
+    "mainSetStructure.0.steps.2.description": "30 s de subida corriendo",
+    "mainSetStructure.0.steps.3.description": "Bajada caminando y después trote",
+    "mainSetStructure.0.steps.4.description": "45 s de subida corriendo",
+    "mainSetStructure.0.steps.5.description": "Bajada caminando y después trote",
+    "mainSetStructure.0.steps.6.description": "60 s de subida corriendo",
+    "mainSetStructure.0.steps.7.description": "Bajada caminando y después trote",
+    "mainSetStructure.0.steps.8.description": "45 s de subida corriendo",
+    "mainSetStructure.0.steps.9.description": "Bajada caminando y después trote",
+    "mainSetTemplate.0.description": "2x pirámide de 15 s-30 s-45 s-60 s-45 s-30 s-15 s de subida corriendo, de uno en uno",
+    "mainSetTemplate.0.recovery": "1 a 2 min bajando a pie y después trotando (más tiempo tras los esfuerzos largos)",
+    "mainSetTemplate.0.restBetweenSets": "4 min de rodaje Z1",
+    "name": "Pirámide de escaleras",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 4 aceleraciones progresivas en llano",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 4 aceleraciones progresivas en llano"
+  },
+  "HIL-020": {
+    "$src": "ab05c4de",
+    "coachingTips": [
+      "Recepción suave sobre el antepié, rodillas alineadas",
+      "A una pierna: máximo 12 peldaños, detén la serie si empeora la recepción",
+      "De uno en uno antes que de dos en dos: prima la calidad del salto sobre la altura",
+      "Solo una vez por semana, nunca la víspera de una sesión de calidad"
+    ],
+    "commonMistakes": [
+      "Demasiado volumen: la pliometría se dosifica en decenas de saltos, no en cientos",
+      "Saltar sobre peldaños mojados o irregulares",
+      "Recepción sobre el talón con la pierna rígida"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "Circuito pliométrico repetido 3 veces: pies juntos de uno en uno y después de dos en dos, saltos a una pierna con cada pierna y dos subidas corriendo con zancada rápida. Potencia, reactividad del pie y estabilidad del tobillo. Volumen deliberadamente reducido.",
+    "mainSetStructure.0.between.0.description": "3 min de rodaje Z1",
+    "mainSetStructure.0.steps.0.description": "15 peldaños con pies juntos, de uno en uno",
+    "mainSetStructure.0.steps.1.description": "Bajada caminando",
+    "mainSetStructure.0.steps.10.description": "Subida de 40 peldaños corriendo, zancada rápida",
+    "mainSetStructure.0.steps.2.description": "15 peldaños con pies juntos, de dos en dos",
+    "mainSetStructure.0.steps.3.description": "Bajada caminando",
+    "mainSetStructure.0.steps.4.description": "12 peldaños a una pierna, pierna derecha",
+    "mainSetStructure.0.steps.5.description": "Bajada caminando",
+    "mainSetStructure.0.steps.6.description": "12 peldaños a una pierna, pierna izquierda",
+    "mainSetStructure.0.steps.7.description": "Bajada caminando",
+    "mainSetStructure.0.steps.8.description": "Subida de 40 peldaños corriendo, zancada rápida",
+    "mainSetStructure.0.steps.9.description": "Bajada caminando",
+    "mainSetTemplate.0.description": "3x(15 peldaños con pies juntos de uno en uno + 15 peldaños con pies juntos de dos en dos)",
+    "mainSetTemplate.0.recovery": "45 s bajando a pie",
+    "mainSetTemplate.1.description": "3x(12 peldaños a una pierna con la derecha + 12 peldaños con la izquierda)",
+    "mainSetTemplate.1.recovery": "30 a 45 s bajando a pie",
+    "mainSetTemplate.2.description": "3x(2 subidas de 40 peldaños corriendo, zancada rápida)",
+    "mainSetTemplate.2.recovery": "1 min bajando a pie",
+    "mainSetTemplate.2.restBetweenSets": "3 min de rodaje Z1 entre circuitos",
+    "name": "Escaleras con saltos",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica, movilidad de tobillo y 2 subidas de escaleras corriendo",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica, movilidad de tobillo y 2 subidas de escaleras corriendo"
+  },
+  "HIL-021": {
+    "$src": "77c452e4",
+    "coachingTips": [
+      "Una escalera larga (80 a 120 peldaños) o una pasarela con rellanos",
+      "Ritmo de umbral en subida: debes poder decir algunas palabras",
+      "La bajada al trote forma parte del trabajo: pies ligeros, mirada en los peldaños",
+      "Cuenta el desnivel total: 200 m en 30 min ya es una auténtica sesión de trail"
+    ],
+    "commonMistakes": [
+      "Subir demasiado rápido en el primer bloque y caminar en el tercero",
+      "Bajar demasiado rápido: es el principal factor de caída",
+      "Convertir la sesión en esprints: no es el objetivo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación en llano",
+    "cooldownTemplate.0.description": "Rodaje de recuperación en llano",
+    "description": "3 bloques de 9 minutos encadenando subida corriendo / bajada al trote sin parar, a intensidad de umbral en las subidas. Fuerza resistencia para el trail y las carreras en terreno ondulado: las piernas aprenden a volver a arrancar pese a un desnivel acumulado importante.",
+    "mainSetStructure.0.between.0.description": "3 min de rodaje Z1",
+    "mainSetStructure.0.steps.0.steps.0.description": "45 s de subida corriendo, de uno en uno, ritmo de umbral",
+    "mainSetStructure.0.steps.0.steps.1.description": "45 s de bajada al trote con prudencia",
+    "mainSetTemplate.0.description": "3x(6x 45 s de subida corriendo a ritmo de umbral / 45 s de bajada al trote)",
+    "mainSetTemplate.0.recovery": "45 s de bajada al trote",
+    "mainSetTemplate.0.restBetweenSets": "3 min de rodaje Z1",
+    "name": "Escaleras continuas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "2 subidas caminando rápido y después 2 subidas al trote",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "2 subidas caminando rápido y después 2 subidas al trote"
+  }
+}

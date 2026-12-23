@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
+import { copyLanguages } from "@/lib/i18n-utils";
 import {
   deletePlan,
   deleteSessionFromPlan,
@@ -314,6 +315,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
         }
         return adaptationPreview.changes;
       },
+      copyLanguages(adaptationPreview, "summary", "label") as Partial<Record<`label${string}`, string>>,
     );
     if (!ok) {
       toast.failure(t("errors.planSaveFailed"));
@@ -374,6 +376,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
         if (stale) throw new Error("stale preview");
         return recoveryPreview.changes;
       },
+      { labelIt: "Recupero adattato al bilancio", labelDe: "Erholung an die Auswertung angepasst", labelEs: "Recuperación adaptada al balance" },
     );
     if (stale) {
       // Le plan a changé depuis, dans un autre onglet : on montre ce qui vaut maintenant.
@@ -402,6 +405,9 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
           Object.assign(mutable, on ? addRaceRecovery(mutable) : removeRaceRecovery(mutable));
           return [];
         },
+        on
+          ? { labelIt: "Recupero aggiunto", labelDe: "Erholung hinzugefügt", labelEs: "Recuperación añadida" }
+          : { labelIt: "Recupero rimosso", labelDe: "Erholung entfernt", labelEs: "Recuperación eliminada" },
       );
       if (!ok) {
         toast.failure(t("errors.planSaveFailed"));
@@ -450,6 +456,9 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
         mutable.config = reschedulePreview.updatedPlan.config;
         return reschedulePreview.changes;
       },
+      n > 1
+        ? { labelIt: `${n} sedute segnate come saltate (indisponibilità)`, labelDe: `${n} Einheiten als ausgelassen markiert (nicht verfügbar)`, labelEs: `${n} sesiones marcadas como omitidas (indisponibilidad)` }
+        : { labelIt: "1 seduta segnata come saltata (indisponibilità)", labelDe: "1 Einheit als ausgelassen markiert (nicht verfügbar)", labelEs: "1 sesión marcada como omitida (indisponibilidad)" },
     );
     if (!ok) {
       toast.failure(t("errors.planSaveFailed"));

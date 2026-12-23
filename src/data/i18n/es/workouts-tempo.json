@@ -1,0 +1,455 @@
+{
+  "TMP-001": {
+    "$src": "69f7e719",
+    "coachingTips": [
+      "Ritmo tempo = ritmo de maratón + 10-20 s/km",
+      "Deberías poder decir frases cortas",
+      "Mantén un esfuerzo constante"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y desfondarte a los 15 minutos",
+      "Confundir tempo con umbral (el tempo es más lento)"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Carrera continua a ritmo tempo (Z3/umbral aeróbico). Esfuerzo sostenido pero controlado, aprox. 80-85% de la FCmáx.",
+    "mainSetStructure.0.description": "Carrera tempo continua",
+    "mainSetTemplate.0.description": "Carrera tempo continua",
+    "name": "Tempo clásico",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+  },
+  "TMP-002": {
+    "$src": "601e1eaf",
+    "coachingTips": [
+      "Perfecta para iniciarte en el tempo",
+      "Céntrate en las sensaciones",
+      "Progresa 2-3 min por semana"
+    ],
+    "commonMistakes": [
+      "Querer alargar la duración demasiado pronto",
+      "Correr en Z4 en vez de en Z3"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Versión corta del tempo para principiantes o semanas de recuperación. 15 minutos a ritmo tempo.",
+    "mainSetStructure.0.description": "Tempo continuo",
+    "mainSetTemplate.0.description": "Tempo continuo",
+    "name": "Tempo corto",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-003": {
+    "$src": "dde5fe21",
+    "coachingTips": [
+      "Sesión exigente, resérvala para semanas de entrenamiento normales",
+      "Hidrátate antes y después",
+      "Excelente preparación para el maratón"
+    ],
+    "commonMistakes": [
+      "Hacer esta sesión con demasiada frecuencia",
+      "No recuperarte lo suficiente después"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo prolongado de 30-35 minutos. Desarrolla la resistencia específica y a la fatiga.",
+    "mainSetStructure.0.description": "Tempo continuo",
+    "mainSetTemplate.0.description": "Tempo continuo",
+    "name": "Tempo largo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones"
+  },
+  "TMP-004": {
+    "$src": "9b80e50c",
+    "coachingTips": [
+      "Cada bloque al mismo ritmo",
+      "La recuperación es corta, mantente activo",
+      "Perfecta para progresar hacia el tempo continuo"
+    ],
+    "commonMistakes": [
+      "Acelerar en el último bloque",
+      "Recuperar demasiado tiempo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo dividido en bloques con recuperación corta. Más accesible que el tempo continuo.",
+    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "10min a ritmo tempo",
+    "mainSetTemplate.0.description": "3x10min a ritmo tempo con 2min de recuperación en Z1",
+    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "name": "Tempo por intervalos",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-005": {
+    "$src": "aabe72fa",
+    "coachingTips": [
+      "Progresión muy gradual, apenas unos segundos/km",
+      "El último bloque debe seguir siendo asumible",
+      "Excelente preparación para el negative split"
+    ],
+    "commonMistakes": [
+      "Acelerar demasiado al principio",
+      "Terminar esprintando"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo que empieza suave y acelera progresivamente. Enseña a gestionar el esfuerzo con el tiempo.",
+    "mainSetStructure.0.description": "Tempo en Z3 baja",
+    "mainSetStructure.1.description": "Tempo en Z3 media",
+    "mainSetStructure.2.description": "Tempo en Z3 alta",
+    "mainSetTemplate.0.description": "Tempo en Z3 baja",
+    "mainSetTemplate.1.description": "Tempo en Z3 media",
+    "mainSetTemplate.2.description": "Tempo en Z3 alta",
+    "name": "Tempo progresivo",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-006": {
+    "$src": "a7c84108",
+    "coachingTips": [
+      "El tempo llega con las piernas ya cansadas",
+      "Simula las condiciones de carrera",
+      "Excelente para la fortaleza mental"
+    ],
+    "commonMistakes": [
+      "Correr la resistencia inicial demasiado rápido",
+      "No mantener el tempo al final"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo entre dos segmentos de resistencia. Simula la fatiga de carrera.",
+    "mainSetStructure.0.description": "Resistencia en Z2",
+    "mainSetStructure.1.description": "Tempo en Z3",
+    "mainSetStructure.2.description": "Resistencia en Z2",
+    "mainSetTemplate.0.description": "Resistencia en Z2",
+    "mainSetTemplate.1.description": "Tempo en Z3",
+    "mainSetTemplate.2.description": "Resistencia en Z2",
+    "name": "Tempo en sándwich",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-007": {
+    "$src": "bffe3b4a",
+    "coachingTips": [
+      "Cada bloque un poco más rápido",
+      "El último bloque puede rozar la Z4",
+      "Sesión exigente mentalmente"
+    ],
+    "commonMistakes": [
+      "Empezar el primer bloque demasiado rápido",
+      "No acelerar lo suficiente en los bloques siguientes"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Bloques de tempo cada vez más cortos y progresivamente más rápidos.",
+    "mainSetStructure.0.description": "12min a ritmo tempo en Z3 baja",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "8min a ritmo tempo en Z3 media",
+    "mainSetStructure.3.description": "Recuperación",
+    "mainSetStructure.4.description": "4min a ritmo tempo en Z3 alta/Z4",
+    "mainSetTemplate.0.description": "12min a ritmo tempo en Z3 baja",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "8min a ritmo tempo en Z3 media",
+    "mainSetTemplate.3.description": "Recuperación",
+    "mainSetTemplate.4.description": "4min a ritmo tempo en Z3 alta/Z4",
+    "name": "Tempo decreciente",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Aceleraciones"
+  },
+  "TMP-008": {
+    "$src": "209e10bc",
+    "coachingTips": [
+      "Usa tu reloj GPS para calibrar el ritmo",
+      "Siente este ritmo y memorízalo",
+      "Ideal en recorridos llanos y medidos"
+    ],
+    "commonMistakes": [
+      "Correr más rápido que el ritmo objetivo",
+      "Variar el ritmo durante el bloque"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo específico de maratón. Desarrolla la eficiencia a esta intensidad concreta.",
+    "mainSetStructure.0.description": "Corre exactamente a ritmo de maratón",
+    "mainSetTemplate.0.description": "Corre exactamente a ritmo de maratón",
+    "name": "Tempo de maratón",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-009": {
+    "$src": "fbe7e4ec",
+    "coachingTips": [
+      "Ritmo de media maratón = entre maratón y umbral",
+      "Respira de forma controlada",
+      "Sesión clave para preparar la media maratón"
+    ],
+    "commonMistakes": [
+      "Confundirlo con el ritmo de 10K",
+      "No recuperarte lo suficiente después"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo a ritmo de media maratón. Entre el tempo clásico y el umbral.",
+    "mainSetStructure.0.description": "Corre a ritmo de media maratón",
+    "mainSetTemplate.0.description": "Corre a ritmo de media maratón",
+    "name": "Tempo de media maratón",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-010": {
+    "$src": "c1fbc6dc",
+    "coachingTips": [
+      "Mantén el esfuerzo, no el ritmo",
+      "Aprieta un poco en las subidas",
+      "Recupera en las bajadas"
+    ],
+    "commonMistakes": [
+      "Intentar mantener el mismo ritmo en todas partes",
+      "Atacar las subidas demasiado fuerte"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo en recorrido con desnivel. Desarrolla la fuerza y la adaptación al terreno.",
+    "mainSetStructure.0.description": "Tempo en recorrido con desnivel, esfuerzo constante",
+    "mainSetTemplate.0.description": "Tempo en recorrido con desnivel, esfuerzo constante",
+    "name": "Tempo en cuestas",
+    "warmupStructure.0.description": "Trote en terreno llano",
+    "warmupTemplate.0.description": "Trote en terreno llano"
+  },
+  "TMP-011": {
+    "$src": "e9c35ca3",
+    "coachingTips": [
+      "El final no debe ser un esprint",
+      "Transición progresiva hacia Z4",
+      "Simula un final de carrera"
+    ],
+    "commonMistakes": [
+      "Reservarte demasiado al principio",
+      "Terminar en zona anaeróbica"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo clásico con aceleración final hacia el umbral. Enseña a terminar fuerte.",
+    "mainSetStructure.0.description": "Tempo en Z3",
+    "mainSetStructure.1.description": "Final a ritmo umbral en Z4",
+    "mainSetTemplate.0.description": "Tempo en Z3",
+    "mainSetTemplate.1.description": "Final a ritmo umbral en Z4",
+    "name": "Tempo con final rápido",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-012": {
+    "$src": "4ab2c9ad",
+    "coachingTips": [
+      "Recuperación corta = fatiga acumulada",
+      "Cada intervalo al mismo ritmo",
+      "Total de 25min a ritmo tempo"
+    ],
+    "commonMistakes": [
+      "Acelerar en los primeros intervalos",
+      "Recuperar demasiado tiempo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Intervalos largos a ritmo tempo con recuperación muy corta. Formato popular en Estados Unidos.",
+    "mainSetStructure.0.between.0.description": "1min de trote en Z1",
+    "mainSetStructure.0.steps.0.description": "5min a ritmo tempo",
+    "mainSetTemplate.0.description": "5x5min a ritmo tempo con 1min de recuperación",
+    "mainSetTemplate.0.recovery": "1min de trote en Z1",
+    "name": "Cruise intervals",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-013": {
+    "$src": "09f5fcdf",
+    "coachingTips": [
+      "Deja el GPS en casa",
+      "Corre por sensaciones",
+      "El esfuerzo debe ser sostenido pero asumible"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido al no tener referencias",
+      "No escuchar a tu cuerpo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo inspirado en el entrenamiento keniano: esfuerzo sostenido por sensaciones, sin reloj.",
+    "mainSetStructure.0.description": "Corre a esfuerzo tempo por sensaciones",
+    "mainSetTemplate.0.description": "Corre a esfuerzo tempo por sensaciones",
+    "name": "Tempo keniano",
+    "warmupStructure.0.description": "Rodaje suave",
+    "warmupTemplate.0.description": "Rodaje suave"
+  },
+  "TMP-014": {
+    "$src": "0f71f028",
+    "coachingTips": [
+      "Busca compañeros de un nivel parecido",
+      "Turnaos en cabeza cada 5 minutos",
+      "Ir a rebufo ayuda a mantener el ritmo"
+    ],
+    "commonMistakes": [
+      "Correr con alguien demasiado rápido",
+      "Dejar que los demás hagan todo el trabajo en cabeza"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación en grupo",
+    "cooldownTemplate.0.description": "Trote de recuperación en grupo",
+    "description": "Tempo con un compañero o un grupo de nivel parecido.",
+    "mainSetStructure.0.description": "Tempo en grupo, con relevos en cabeza",
+    "mainSetTemplate.0.description": "Tempo en grupo, con relevos en cabeza",
+    "name": "Tempo en grupo",
+    "warmupStructure.0.description": "Trote en grupo",
+    "warmupTemplate.0.description": "Trote en grupo"
+  },
+  "TMP-015": {
+    "$src": "391544c0",
+    "coachingTips": [
+      "Más corta y menos intensa de lo habitual",
+      "Objetivo: mantener la forma, no progresar",
+      "Ideal 4 o 5 días antes de la carrera"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado en la semana de carrera",
+      "Correr a ritmo de carrera en vez de a ritmo tempo"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "Tempo corto y controlado en la semana de carrera. Mantiene las sensaciones sin fatigar.",
+    "mainSetStructure.0.description": "Tempo controlado",
+    "mainSetTemplate.0.description": "Tempo controlado",
+    "name": "Tempo precompetición",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-016": {
+    "$src": "e8ec5c08",
+    "coachingTips": [
+      "Ritmo umbral = respiración controlada pero intensa",
+      "Sin pausas, esfuerzo continuo",
+      "Ideal en recorrido llano y medido",
+      "Sesión tan mental como física",
+      "Referencia: Jack Daniels Running Formula"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "Confundir el umbral con el ritmo de 10K",
+      "Rendirte mentalmente a mitad"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "El clásico de Jack Daniels: 40 minutos continuos en el umbral sin pausas. Desarrolla la resistencia en el umbral de lactato. Sesión mentalmente exigente.",
+    "mainSetStructure.0.description": "40min continuos en el umbral",
+    "mainSetTemplate.0.description": "40min continuos en el umbral",
+    "name": "Tempo continuo de 40min",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupStructure.1.description": "Unas cuantas aceleraciones",
+    "warmupTemplate.0.description": "Trote progresivo",
+    "warmupTemplate.1.description": "Unas cuantas aceleraciones"
+  },
+  "TMP-017": {
+    "$src": "95e8b35a",
+    "coachingTips": [
+      "Z3 = esfuerzo sostenido pero asumible",
+      "Deberías poder decir frases cortas",
+      "Paso previo al tempo clásico de 20-25min",
+      "Progresa 2min por semana en cada bloque"
+    ],
+    "commonMistakes": [
+      "Correr en Z4 en vez de en Z3",
+      "Querer alargar los bloques demasiado pronto",
+      "No respetar los 3 minutos de recuperación"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
+    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
+    "description": "Primer contacto con el tempo para principiantes. Dos bloques de 8 minutos en Z3 para descubrir el esfuerzo sostenido.",
+    "mainSetStructure.0.description": "8min a ritmo tempo en Z3",
+    "mainSetStructure.1.description": "Recuperación al trote suave",
+    "mainSetStructure.2.description": "8min a ritmo tempo en Z3",
+    "mainSetTemplate.0.description": "8min a ritmo tempo en Z3",
+    "mainSetTemplate.1.description": "Recuperación al trote suave",
+    "mainSetTemplate.2.description": "8min a ritmo tempo en Z3",
+    "name": "Iniciación al tempo",
+    "warmupStructure.0.description": "Trote lento y progresivo",
+    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Trote lento y progresivo",
+    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+  },
+  "TMP-018": {
+    "$src": "16e5aee2",
+    "coachingTips": [
+      "Cada fracción se corre a ritmo constante, sin variaciones dentro de ella",
+      "No superes nunca el ritmo de maratón, ni siquiera al final de la sesión",
+      "Las transiciones entre fracciones deben ser suaves, sin acelerones bruscos",
+      "Adapta la duración total a tu nivel: 60min para nivel intermedio, 90min para avanzado"
+    ],
+    "commonMistakes": [
+      "Empezar la primera fracción demasiado rápido, por encima del 85% del ritmo de maratón",
+      "Acelerar dentro de una fracción en vez de mantener un ritmo constante",
+      "Confundir esta sesión con un tempo clásico y apretar desde el principio"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma progresiva",
+    "cooldownTemplate.0.description": "Vuelta a la calma progresiva",
+    "description": "Carrera continua de 60-90 minutos dividida en 3-4 fracciones a ritmo constante pero creciente: del 85% al 100% del ritmo de maratón. Método Canova para aprender a gestionar la fatiga en un esfuerzo prolongado.",
+    "mainSetStructure.0.description": "Fracción 1: 20min al 85% del ritmo de maratón (transición directa a la siguiente)",
+    "mainSetStructure.1.description": "Fracción 2: 20min al 90% del ritmo de maratón (transición directa)",
+    "mainSetStructure.2.description": "Fracción 3: 15min al 95% del ritmo de maratón (transición directa)",
+    "mainSetStructure.3.description": "Fracción 4: 10min al 100% del ritmo de maratón",
+    "mainSetTemplate.0.description": "Fracción 1: 20min al 85% del ritmo de maratón (transición directa a la siguiente)",
+    "mainSetTemplate.1.description": "Fracción 2: 20min al 90% del ritmo de maratón (transición directa)",
+    "mainSetTemplate.2.description": "Fracción 3: 15min al 95% del ritmo de maratón (transición directa)",
+    "mainSetTemplate.3.description": "Fracción 4: 10min al 100% del ritmo de maratón",
+    "name": "Carrera progresiva general (Canova)",
+    "warmupStructure.0.description": "Trote lento",
+    "warmupTemplate.0.description": "Trote lento"
+  },
+  "TMP-019": {
+    "$src": "43aa8073",
+    "coachingTips": [
+      "Esta sesión es más eficaz con las piernas cansadas: prográmala el día después de una sesión de calidad",
+      "El ritmo objetivo está entre el tempo de maratón y el umbral de lactato: esfuerzo sostenido pero controlable",
+      "Empieza con 10 km y progresa hasta 13 km a lo largo de las semanas",
+      "La fatiga acumulada simula las sensaciones de los km 30-42 de un maratón"
+    ],
+    "commonMistakes": [
+      "Hacer esta sesión con las piernas frescas, lo que reduce su beneficio específico",
+      "Superar el ritmo umbral en vez de mantenerte en el de maratón −5/10s",
+      "Programar esta sesión con demasiada frecuencia en la semana"
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "10-13 km a ritmo de maratón menos 5-10 segundos por kilómetro, idealmente con las piernas cansadas (el día después de una sesión de calidad). Método Hanson basado en la fatiga acumulada para simular los últimos kilómetros de un maratón.",
+    "mainSetStructure.0.description": "10-13 km a ritmo de maratón −5 a −10s/km (entre Z3 y Z4 baja)",
+    "mainSetTemplate.0.description": "10-13 km a ritmo de maratón −5 a −10s/km (entre Z3 y Z4 baja)",
+    "name": "Sesión de fuerza Hanson",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  },
+  "TMP-020": {
+    "$src": "5ea3b45e",
+    "coachingTips": [
+      "Volver al tempo después de cada cambio de ritmo es el momento clave: retoma el ritmo de Z3 de inmediato",
+      "Los cambios de ritmo deben ser vivos pero controlados: ritmo de 5K, no esprint máximo",
+      "Vigila tu capacidad para recuperar la respiración de tempo entre cambios de ritmo",
+      "Si ya no consigues volver al tempo, deja los cambios de ritmo y termina en tempo continuo"
+    ],
+    "commonMistakes": [
+      "Bajar del ritmo tempo tras un cambio de ritmo en vez de volver de inmediato a Z3",
+      "Esprintar al máximo en vez de correr a un ritmo de 5K controlado",
+      "Acortar el tempo entre cambios de ritmo para \"descansar\""
+    ],
+    "cooldownStructure.0.description": "Trote de recuperación",
+    "cooldownTemplate.0.description": "Trote de recuperación",
+    "description": "25-30 minutos de tempo continuo en zona 3 con un cambio de ritmo de 30-40 segundos a ritmo de 5K cada 5 minutos. Entrena la capacidad de producir y aclarar lactato en un esfuerzo sostenido.",
+    "mainSetStructure.0.description": "25-30min de tempo continuo en Z3. Cada 5min: cambio de ritmo de 30-40s a ritmo de 5K (Z5) y vuelta inmediata al tempo. 5-6 cambios en total",
+    "mainSetTemplate.0.description": "25-30min de tempo continuo en Z3. Cada 5min: cambio de ritmo de 30-40s a ritmo de 5K (Z5) y vuelta inmediata al tempo. 5-6 cambios en total",
+    "name": "Tempo con cambios de ritmo (aclarado de lactato)",
+    "warmupStructure.0.description": "Trote progresivo",
+    "warmupTemplate.0.description": "Trote progresivo"
+  }
+}

@@ -455,6 +455,12 @@
   grid-column: 1 / -1;
 }
 
+@media (max-width: 380px) {
+  .zn-lib__row--grid:has(> .zn-lib__zonechip) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .zn-lib__zonecode {
   font-family: var(--font-mono);
   font-weight: var(--fw-bold);

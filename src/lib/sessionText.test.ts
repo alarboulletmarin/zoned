@@ -16,7 +16,7 @@ const jog = seg("30s footing Z1", "30s jog Z1", { zone: "Z1" });
 const of = (main: WorkoutStep[]) =>
   ({ warmupTemplate: [], mainSetTemplate: [], cooldownTemplate: [], mainSetStructure: main }) as unknown as WorkoutTemplate;
 /** Les phrases du corps, espaces insécables ramenées à des espaces. */
-const say = (main: WorkoutStep[], lang: "fr" | "en" = "fr", userZones?: ReturnType<typeof calculateAllZones>) =>
+const say = (main: WorkoutStep[], lang: "fr" | "en" | "it" | "de" | "es" = "fr", userZones?: ReturnType<typeof calculateAllZones>) =>
   (sessionText(of(main), { lang, userZones })[0]?.sentences ?? []).map((s) =>
     `${s.strong ?? ""}${s.text}`.replace(/\u00a0/g, " "),
   );
@@ -61,6 +61,31 @@ describe("sessionText", () => {
     const [text] = say([fast], "fr", calculateAllZones({ vma: 15 }));
     expect(text).toMatch(/^30 s à VMA en Z5, de \d:\d\d à \d:\d\d \/km\.$/);
     expect(say([fast], "en", calculateAllZones({ vma: 15 }))[0]).toMatch(/^30 s at VO2max in Z5, from .+ to .+ \/km\.$/);
+  });
+
+  test("dans une langue optionnelle, les mots de liaison suivent la langue", () => {
+    const words = (it: string, de: string, es: string) => ({ descriptionIt: it, descriptionDe: de, descriptionEs: es });
+    const quick = seg("30s VMA", "30s VO2max", { zone: "Z5", ...words("30s a VAM", "30s VO2max", "30s a VAM") });
+    const easy = seg("30s footing", "30s jog", { zone: "Z1", ...words("30s di corsa lenta", "30s Traben", "30s de trote") });
+    const set: WorkoutStep = {
+      kind: "repeat", count: 2, unit: "sets",
+      steps: [{ kind: "repeat", count: 12, unit: "reps", steps: [quick], between: [easy] }],
+      between: [seg("3min footing", "3min jog", { durationSec: 180, ...words("3min di corsa lenta", "3min Lockeres Traben", "3min de trote suave") })],
+    };
+    expect(say([set], "es")).toEqual([
+      "2 series de 12 repeticiones: 30 s a VAM en Z5, después 30 s de trote en Z1.",
+      "3 min de trote suave entre las series.",
+    ]);
+    expect(say([set], "it")).toEqual([
+      "2 serie di 12 ripetizioni: 30 s a VAM in Z5, poi 30 s di corsa lenta in Z1.",
+      "3 min di corsa lenta tra le serie.",
+    ]);
+    expect(say([set], "de")).toEqual([
+      "2 Serien mit 12 Wiederholungen: 30 s: VO2max in Z5, dann 30 s Traben in Z1.",
+      "3 min: Lockeres Traben zwischen den Serien.",
+    ]);
+    expect(say([{ kind: "repeat", count: 1, unit: "reps", steps: [easy] }], "es")).toEqual(["1 vez: 30 s de trote en Z1."]);
+    expect(say([quick], "es", calculateAllZones({ vma: 15 }))[0]).toMatch(/^30 s a VAM en Z5, de \d:\d\d a \d:\d\d \/km\.$/);
   });
 
   test("une seule répétition : au singulier, sans récupération", () => {

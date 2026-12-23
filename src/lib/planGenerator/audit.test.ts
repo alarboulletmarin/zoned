@@ -164,6 +164,7 @@ describe("auditPlan", () => {
     expect(match!.severity).toBe("warning");
     expect(match!.messageEn).toContain("Fri");
     expect(match!.messageEn).toContain("Sat");
+    expect(match!.messageEs).toContain("(vie) pegada a la tirada larga (sáb)");
   });
 
   test("RECOVERY_WEEK_TOO_HARD: recovery week with key session", () => {

@@ -1,0 +1,424 @@
+{
+  "SL-001": {
+    "$src": "91450c9f",
+    "coachingTips": [
+      "Lleva agua y gel si superas los 90 min",
+      "La aceleración final debe ser progresiva",
+      "Prioriza un recorrido conocido"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y hundirse",
+      "No alimentarse en las salidas largas"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga con final progresivo. Primera mitad en Z2, aceleración hacia Z3 en la segunda mitad.",
+    "mainSetStructure.0.description": "Carrera en Z2 cómoda",
+    "mainSetStructure.1.description": "Aceleración progresiva hacia Z3",
+    "mainSetTemplate.0.description": "Carrera en Z2 cómoda",
+    "mainSetTemplate.1.description": "Aceleración progresiva hacia Z3",
+    "name": "Tirada larga progresiva",
+    "warmupStructure.0.description": "Inicio muy lento",
+    "warmupTemplate.0.description": "Inicio muy lento"
+  },
+  "SL-002": {
+    "$src": "989c868f",
+    "coachingTips": [
+      "El bloque a ritmo específico debe mantenerse controlado",
+      "Practica tu estrategia de avituallamiento",
+      "Termina fatigado, pero no destrozado"
+    ],
+    "commonMistakes": [
+      "Correr los bloques específicos demasiado rápido",
+      "Descuidar la hidratación"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Tirada larga con bloques a ritmo de maratón. Desarrolla la resistencia específica.",
+    "mainSetStructure.0.description": "Carrera Z2",
+    "mainSetStructure.1.description": "Bloque a ritmo de maratón",
+    "mainSetStructure.2.description": "Regreso en Z2",
+    "mainSetTemplate.0.description": "Carrera Z2",
+    "mainSetTemplate.1.description": "Bloque a ritmo de maratón",
+    "mainSetTemplate.2.description": "Regreso en Z2",
+    "name": "Tirada larga a ritmo específico",
+    "warmupStructure.0.description": "Rodaje tranquilo",
+    "warmupTemplate.0.description": "Rodaje tranquilo"
+  },
+  "SL-003": {
+    "$src": "b92497a3",
+    "coachingTips": [
+      "Sin exigencia de ritmo, solo importa la duración",
+      "Camina si hace falta para aguantar",
+      "Hidrátate con regularidad"
+    ],
+    "commonMistakes": [
+      "Querer ir demasiado rápido",
+      "Aumentar la duración demasiado deprisa"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga clásica en Z2 pura. Construye la base aeróbica.",
+    "mainSetStructure.0.description": "Carrera continua Z2",
+    "mainSetTemplate.0.description": "Carrera continua Z2",
+    "name": "Tirada larga de resistencia pura",
+    "warmupStructure.0.description": "Inicio muy progresivo",
+    "warmupTemplate.0.description": "Inicio muy progresivo"
+  },
+  "SL-004": {
+    "$src": "6fcf1eeb",
+    "coachingTips": [
+      "Ritmo de media maratón = entre tempo y umbral",
+      "Sesión clave para preparar la media maratón",
+      "La hidratación es importante"
+    ],
+    "commonMistakes": [
+      "Confundir el ritmo de media maratón con el de 10K",
+      "No adaptar la nutrición"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Tirada larga con bloques a ritmo de media maratón. Preparación específica para media maratón.",
+    "mainSetStructure.0.description": "Carrera Z2",
+    "mainSetStructure.1.description": "Bloque a ritmo de media maratón",
+    "mainSetStructure.2.description": "Regreso Z2",
+    "mainSetTemplate.0.description": "Carrera Z2",
+    "mainSetTemplate.1.description": "Bloque a ritmo de media maratón",
+    "mainSetTemplate.2.description": "Regreso Z2",
+    "name": "Tirada larga de media maratón",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "SL-005": {
+    "$src": "5de06252",
+    "coachingTips": [
+      "Gestiona el esfuerzo, no el ritmo",
+      "Camina en las subidas pronunciadas",
+      "Reserva más tiempo de lo habitual"
+    ],
+    "commonMistakes": [
+      "Atacar las subidas demasiado fuerte",
+      "Subestimar el tiempo necesario"
+    ],
+    "cooldownStructure.0.description": "Regreso tranquilo",
+    "cooldownTemplate.0.description": "Regreso tranquilo",
+    "description": "Tirada larga en terreno ondulado. Desarrolla fuerza y resistencia.",
+    "mainSetStructure.0.description": "Carrera en terreno ondulado, esfuerzo Z2",
+    "mainSetTemplate.0.description": "Carrera en terreno ondulado, esfuerzo Z2",
+    "name": "Tirada larga en terreno ondulado",
+    "warmupStructure.0.description": "Inicio en terreno fácil",
+    "warmupTemplate.0.description": "Inicio en terreno fácil"
+  },
+  "SL-006": {
+    "$src": "cc460260",
+    "coachingTips": [
+      "Camina en las subidas técnicas",
+      "Lleva agua y alimento",
+      "Deja margen para imprevistos"
+    ],
+    "commonMistakes": [
+      "Subestimar las dificultades del terreno",
+      "No adaptar el equipamiento"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga por senderos. Preparación para carreras por montaña.",
+    "mainSetStructure.0.description": "Carrera por senderos, esfuerzo Z2",
+    "mainSetTemplate.0.description": "Carrera por senderos, esfuerzo Z2",
+    "name": "Tirada larga de trail",
+    "warmupStructure.0.description": "Caminar y después trotar por caminos",
+    "warmupTemplate.0.description": "Caminar y después trotar por caminos"
+  },
+  "SL-007": {
+    "$src": "9a1d1d22",
+    "coachingTips": [
+      "El tempo llega con las piernas fatigadas",
+      "Simula el final del maratón",
+      "Sesión mentalmente exigente"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido en Z2",
+      "Hundirse en el tempo final"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga que termina con 20 minutos a ritmo de tempo.",
+    "mainSetStructure.0.description": "Carrera Z2",
+    "mainSetStructure.1.description": "Tempo final",
+    "mainSetTemplate.0.description": "Carrera Z2",
+    "mainSetTemplate.1.description": "Tempo final",
+    "name": "Tirada larga con final tempo",
+    "warmupStructure.0.description": "Inicio muy progresivo",
+    "warmupTemplate.0.description": "Inicio muy progresivo"
+  },
+  "SL-008": {
+    "$src": "6937085c",
+    "coachingTips": [
+      "El objetivo es la duración, no la velocidad",
+      "Camina cuando lo necesites",
+      "Aumenta 5-10 min cada semana"
+    ],
+    "commonMistakes": [
+      "Querer correr sin pausa",
+      "Aumentar demasiado rápido la duración"
+    ],
+    "cooldownStructure.0.description": "Caminar y estirar",
+    "cooldownTemplate.0.description": "Caminar y estirar",
+    "description": "Primera tirada larga para principiantes. Duración moderada, ritmo lento.",
+    "mainSetStructure.0.description": "Rodaje Z1-Z2, se permiten pausas caminando",
+    "mainSetTemplate.0.description": "Rodaje Z1-Z2, se permiten pausas caminando",
+    "name": "Tirada larga para principiantes",
+    "warmupStructure.0.description": "Caminar y después trotar despacio",
+    "warmupTemplate.0.description": "Caminar y después trotar despacio"
+  },
+  "SL-009": {
+    "$src": "7c0bae6c",
+    "coachingTips": [
+      "Máximo 90 min en ayunas",
+      "Lleva un gel de emergencia",
+      "Hidrátate antes de salir"
+    ],
+    "commonMistakes": [
+      "Superar los 90 min en ayunas",
+      "Correr demasiado rápido sin reservas"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga matutina en ayunas. Mejora la oxidación de grasas.",
+    "mainSetStructure.0.description": "Carrera Z1-Z2 baja",
+    "mainSetTemplate.0.description": "Carrera Z1-Z2 baja",
+    "name": "Tirada larga en ayunas",
+    "warmupStructure.0.description": "Inicio muy lento",
+    "warmupTemplate.0.description": "Inicio muy lento"
+  },
+  "SL-010": {
+    "$src": "bec74a94",
+    "coachingTips": [
+      "Prueba tu equipamiento de competición",
+      "Practica el avituallamiento mientras corres",
+      "Último ensayo general antes de la carrera"
+    ],
+    "commonMistakes": [
+      "Probar cosas nuevas el día de la carrera",
+      "Correr más rápido que el ritmo objetivo"
+    ],
+    "cooldownStructure.0.description": "Recuperación activa",
+    "cooldownTemplate.0.description": "Recuperación activa",
+    "description": "Salida que reproduce las condiciones de competición: avituallamiento, equipamiento y nutrición.",
+    "mainSetStructure.0.description": "Carrera a ritmo de maratón con avituallamiento cada 5 km",
+    "mainSetTemplate.0.description": "Carrera a ritmo de maratón con avituallamiento cada 5 km",
+    "name": "Tirada larga de simulación de carrera",
+    "warmupStructure.0.description": "Calentamiento como el día de la carrera",
+    "warmupTemplate.0.description": "Calentamiento como el día de la carrera"
+  },
+  "SL-011": {
+    "$src": "1d48d4b2",
+    "coachingTips": [
+      "El objetivo es correr con fatiga",
+      "Solo para corredores experimentados",
+      "La recuperación posterior es importante"
+    ],
+    "commonMistakes": [
+      "Subestimar la fatiga",
+      "Hacer demasiadas sesiones consecutivas con fatiga"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga al día siguiente de una sesión dura. Simula la fatiga del maratón.",
+    "mainSetStructure.0.description": "Carrera Z2 con las piernas fatigadas",
+    "mainSetTemplate.0.description": "Carrera Z2 con las piernas fatigadas",
+    "name": "Sesiones consecutivas, día 2",
+    "warmupStructure.0.description": "Inicio muy lento",
+    "warmupTemplate.0.description": "Inicio muy lento"
+  },
+  "SL-012": {
+    "$src": "8e4a7bea",
+    "coachingTips": [
+      "Unas 2 semanas antes de la carrera",
+      "Más corta que las salidas anteriores",
+      "Termina con confianza y frescura"
+    ],
+    "commonMistakes": [
+      "Hacer una tirada larga completa demasiado cerca de la carrera",
+      "Querer compensar el volumen reducido"
+    ],
+    "cooldownStructure.0.description": "Regreso tranquilo",
+    "cooldownTemplate.0.description": "Regreso tranquilo",
+    "description": "Última tirada larga antes de la carrera. Duración reducida, confianza reforzada.",
+    "mainSetStructure.0.description": "Carrera Z2 con 10 min a ritmo de competición",
+    "mainSetTemplate.0.description": "Carrera Z2 con 10 min a ritmo de competición",
+    "name": "Tirada larga previa a la competición",
+    "warmupStructure.0.description": "Inicio progresivo",
+    "warmupTemplate.0.description": "Inicio progresivo"
+  },
+  "LR-013": {
+    "$src": "e8046e4e",
+    "coachingTips": [
+      "El objetivo es la duración, no la velocidad",
+      "Camina si lo necesitas, es normal",
+      "Aumenta de 5 a 10 minutos por semana",
+      "Lleva agua si superas los 45 minutos"
+    ],
+    "commonMistakes": [
+      "Querer ir demasiado rápido desde el principio",
+      "Aumentar la duración más de un 10% por semana"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma y estiramientos",
+    "cooldownTemplate.0.description": "Vuelta a la calma y estiramientos",
+    "description": "Tirada larga accesible para principiantes. De 50 a 60 minutos en Z2 continua para construir progresivamente la base aeróbica.",
+    "mainSetStructure.0.description": "Carrera continua en Z2, con pausas caminando si hace falta",
+    "mainSetTemplate.0.description": "Carrera continua en Z2, con pausas caminando si hace falta",
+    "name": "Tirada larga para principiantes",
+    "warmupStructure.0.description": "Caminar rápido y después trotar muy despacio",
+    "warmupTemplate.0.description": "Caminar rápido y después trotar muy despacio"
+  },
+  "LR-014": {
+    "$src": "fdb9f81d",
+    "coachingTips": [
+      "Tirada larga reducida para mantener la continuidad",
+      "Perfecto para las semanas de carga reducida",
+      "No compenses corriendo más rápido",
+      "Termina con sensación de frescura"
+    ],
+    "commonMistakes": [
+      "Querer compensar la menor duración con más velocidad",
+      "Confundirla con un rodaje clásico (la tirada larga corta sigue siendo un esfuerzo mental)"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma y estiramientos",
+    "cooldownTemplate.0.description": "Vuelta a la calma y estiramientos",
+    "description": "Versión reducida de la tirada larga para las semanas de puesta a punto o recuperación. De 40 a 50 minutos en Z2.",
+    "mainSetStructure.0.description": "Carrera continua en Z2 cómoda",
+    "mainSetTemplate.0.description": "Carrera continua en Z2 cómoda",
+    "name": "Tirada larga corta",
+    "warmupStructure.0.description": "Salida muy progresiva",
+    "warmupTemplate.0.description": "Salida muy progresiva"
+  },
+  "LR-015": {
+    "$src": "e43881d7",
+    "coachingTips": [
+      "Corre a ritmo o potencia CONSTANTE, NO te ajustes a la frecuencia cardíaca",
+      "La deriva cardíaca es normal: +5-10% en 2 horas es un buen resultado de durabilidad",
+      "Anota las condiciones (calor, viento, terreno) que influyen en la deriva",
+      "Repite este test cada 4-6 semanas para medir la progresión de tu durabilidad"
+    ],
+    "commonMistakes": [
+      "Aflojar cuando sube la FC en lugar de mantener el ritmo constante",
+      "Correr en Z3 desde el principio, distorsionando la medición de la deriva",
+      "No anotar los datos de FC en los intervalos previstos"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma progresiva",
+    "cooldownTemplate.0.description": "Vuelta a la calma progresiva",
+    "description": "90-120 minutos de carrera a esfuerzo constante (Z2, guiado por el ritmo o la potencia) con seguimiento de la frecuencia cardíaca cada 30 minutos. Mide la durabilidad aeróbica: la resistencia al deterioro de las respuestas fisiológicas con el paso del tiempo.",
+    "mainSetStructure.0.description": "90-120 min a ritmo Z2 constante (guiado por el ritmo o la potencia, NO por la FC). Anota la FC a los 30 min, 60 min, 90 min y 120 min. Puntuación de durabilidad = % de deriva cardíaca. Objetivo: deriva < 10%. Detente si supera el 15%",
+    "mainSetTemplate.0.description": "90-120 min a ritmo Z2 constante (guiado por el ritmo o la potencia, NO por la FC). Anota la FC a los 30 min, 60 min, 90 min y 120 min. Puntuación de durabilidad = % de deriva cardíaca. Objetivo: deriva < 10%. Detente si supera el 15%",
+    "name": "Tirada larga de durabilidad (deriva cardíaca)",
+    "warmupStructure.0.description": "Rodaje muy lento",
+    "warmupTemplate.0.description": "Rodaje muy lento"
+  },
+  "LR-016": {
+    "$src": "bcbd0e5a",
+    "coachingTips": [
+      "El objetivo es el tiempo de pie, NO la distancia ni el ritmo",
+      "La marcha activa (power hike) es una habilidad de competición en ultra, entrénala en serio",
+      "Prueba tu estrategia nutricional de carrera: descubre qué tolera tu estómago durante un esfuerzo prolongado",
+      "Mantente estrictamente en Z1, cualquier paso a Z2 durante tanto tiempo genera una fatiga desproporcionada"
+    ],
+    "commonMistakes": [
+      "Correr en Z2 en lugar de Z1, lo que vuelve la sesión demasiado exigente durante 3-5 horas",
+      "No practicar la nutrición mientras corres (esperar a la competición para probar)",
+      "Considerar las fases caminando como un fracaso en lugar de una estrategia de ultra"
+    ],
+    "cooldownStructure.0.description": "Caminar para recuperar y hacer estiramientos suaves",
+    "cooldownTemplate.0.description": "Caminar para recuperar y hacer estiramientos suaves",
+    "description": "3-5 horas de movimiento continuo estrictamente en zona 1, alternando 20-30 minutos de carrera fácil y 10-15 minutos de marcha activa (power hike). Práctica de nutrición integrada cada 30-45 minutos. Desarrolla las adaptaciones específicas de la ultrarresistencia.",
+    "mainSetStructure.0.description": "3-5 h estrictamente en Z1 (< 70% FCmáx). Alternancia: 20-30 min de carrera fácil / 10-15 min de marcha activa (power hike, brazos activos). Avituallamiento cada 30-45 min (geles, barritas, agua + electrolitos). Por senderos si es posible",
+    "mainSetTemplate.0.description": "3-5 h estrictamente en Z1 (< 70% FCmáx). Alternancia: 20-30 min de carrera fácil / 10-15 min de marcha activa (power hike, brazos activos). Avituallamiento cada 30-45 min (geles, barritas, agua + electrolitos). Por senderos si es posible",
+    "name": "Ultra, tiempo de pie (caminar-correr)",
+    "warmupStructure.0.description": "Caminar progresivamente 10 min",
+    "warmupTemplate.0.description": "Caminar progresivamente 10 min"
+  },
+  "LR-017": {
+    "$src": "898e50ac",
+    "coachingTips": [
+      "Sal más lento de lo que crees, el final debe seguir siendo fácil",
+      "Lleva agua si superas una hora",
+      "Basta con un terreno llano o fácil"
+    ],
+    "commonMistakes": [
+      "Acelerar al final para ganar tiempo",
+      "Convertir la salida en una sesión a ritmo específico"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma trotando",
+    "cooldownTemplate.0.description": "Vuelta a la calma trotando",
+    "description": "La tirada larga de base: una duración que completar con comodidad respiratoria, sin cambios de ritmo. Construye la resistencia para la media maratón y el maratón, no la velocidad.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia, puedes hablar",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia, puedes hablar",
+    "name": "Tirada larga de resistencia",
+    "warmupStructure.0.description": "Salida muy tranquila",
+    "warmupTemplate.0.description": "Salida muy tranquila"
+  },
+  "LR-018": {
+    "$src": "b2f0492b",
+    "coachingTips": [
+      "El final vivo debe mantenerse controlado, podrías continuar",
+      "Si hay fatiga, mantén el ritmo de resistencia hasta el final"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y no poder acelerar después",
+      "Terminar esprintando"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma trotando",
+    "cooldownTemplate.0.description": "Vuelta a la calma trotando",
+    "description": "Una tirada larga tranquila cuyos diez últimos minutos suben un punto, sin forzar nunca. Un primer paso para aprender a correr rápido con las piernas fatigadas.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia",
+    "mainSetStructure.1.description": "Un punto más rápido, puedes decir frases cortas",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia",
+    "mainSetTemplate.1.description": "Un punto más rápido, puedes decir frases cortas",
+    "name": "Tirada larga, final algo más vivo",
+    "warmupStructure.0.description": "Salida muy tranquila",
+    "warmupTemplate.0.description": "Salida muy tranquila"
+  },
+  "LR-019": {
+    "$src": "fcb513b1",
+    "coachingTips": [
+      "Los bloques se corren con comodidad, no al límite",
+      "Mantén el mismo ritmo en los dos bloques"
+    ],
+    "commonMistakes": [
+      "Correr el segundo bloque más rápido que el primero",
+      "Acortar la parte fácil para terminar antes"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma trotando",
+    "cooldownTemplate.0.description": "Vuelta a la calma trotando",
+    "description": "Tirada larga de resistencia con dos bloques de diez minutos a ritmo vivo, separados por cinco minutos fáciles. Acostumbra al cuerpo al ritmo de competición sin convertir la salida en una carrera.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia",
+    "mainSetStructure.1.between.0.description": "5 min de rodaje",
+    "mainSetStructure.1.steps.0.description": "10 min a ritmo vivo",
+    "mainSetStructure.2.description": "Regreso al ritmo de resistencia",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia",
+    "mainSetTemplate.1.description": "2x10 min a ritmo vivo, con 5 min de rodaje entre bloques",
+    "mainSetTemplate.1.recovery": "5 min de rodaje",
+    "mainSetTemplate.2.description": "Regreso al ritmo de resistencia",
+    "name": "Tirada larga con dos bloques vivos",
+    "warmupStructure.0.description": "Salida muy tranquila",
+    "warmupTemplate.0.description": "Salida muy tranquila"
+  },
+  "LR-020": {
+    "$src": "1f663d94",
+    "coachingTips": [
+      "Avituállate cada 30 a 40 minutos",
+      "Mantén el ritmo de resistencia aunque las piernas respondan bien"
+    ],
+    "commonMistakes": [
+      "Acercarte al ritmo de maratón sin darte cuenta"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga de resistencia para corredores acostumbrados a grandes volúmenes: muchos minutos a esfuerzo constante, sin bloques a ritmo específico. La base sobre la que se apoyan las salidas específicas.",
+    "mainSetStructure.0.description": "Carrera continua de resistencia, esfuerzo constante",
+    "mainSetTemplate.0.description": "Carrera continua de resistencia, esfuerzo constante",
+    "name": "Tirada larga de volumen",
+    "warmupStructure.0.description": "Salida muy tranquila",
+    "warmupTemplate.0.description": "Salida muy tranquila"
+  }
+}

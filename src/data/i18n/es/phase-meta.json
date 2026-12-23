@@ -1,0 +1,27 @@
+{
+ "base": {
+  "$src": "52953f1e",
+  "value.description": "Construcción de la resistencia fundamental",
+  "value.label": "Base"
+ },
+ "build": {
+  "$src": "8a349064",
+  "value.description": "Aumento progresivo de la intensidad",
+  "value.label": "Desarrollo"
+ },
+ "peak": {
+  "$src": "b63f994b",
+  "value.description": "Afinado de los ritmos específicos",
+  "value.label": "Pico"
+ },
+ "taper": {
+  "$src": "4e102330",
+  "value.description": "Reducción del volumen, máxima frescura",
+  "value.label": "Puesta a punto"
+ },
+ "recovery": {
+  "$src": "649d49da",
+  "value.description": "Semana de recuperación activa",
+  "value.label": "Recuperación"
+ }
+}

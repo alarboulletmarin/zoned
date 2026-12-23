@@ -27,16 +27,16 @@ const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
 /** The pre-race opener, easy jog plus strides */
 const OPENER_MIN = 25;
 
-export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string } {
+export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string; es: string } {
   switch (raceDistance) {
-    case "5K": return { fr: raceDistance, en: raceDistance, it: "5 km" };
-    case "10K": return { fr: raceDistance, en: raceDistance, it: "10 km" };
-    case "semi": return { fr: "Semi-marathon", en: "Half Marathon", it: "Mezza maratona" };
-    case "marathon": return { fr: raceDistance, en: raceDistance, it: "Maratona" };
-    case "trail_short": return { fr: "Trail court", en: "Short Trail", it: "Trail corto" };
-    case "trail": return { fr: "Trail", en: "Trail", it: "Trail" };
-    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail", it: "Ultra trail" };
-    default: return { fr: raceDistance, en: raceDistance, it: raceDistance };
+    case "5K": return { fr: raceDistance, en: raceDistance, it: "5 km", es: "5 km" };
+    case "10K": return { fr: raceDistance, en: raceDistance, it: "10 km", es: "10 km" };
+    case "semi": return { fr: "Semi-marathon", en: "Half Marathon", it: "Mezza maratona", es: "Medio maratón" };
+    case "marathon": return { fr: raceDistance, en: raceDistance, it: "Maratona", es: "Maratón" };
+    case "trail_short": return { fr: "Trail court", en: "Short Trail", it: "Trail corto", es: "Trail corto" };
+    case "trail": return { fr: "Trail", en: "Trail", it: "Trail", es: "Trail" };
+    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail", it: "Ultra trail", es: "Ultratrail" };
+    default: return { fr: raceDistance, en: raceDistance, it: raceDistance, es: raceDistance };
   }
 }
 
@@ -69,6 +69,7 @@ export function generateRaceWeek(
     notes: `Jour de course - ${raceLabel.fr}`,
     notesEn: `Race day - ${raceLabel.en}`,
     notesIt: `Giorno di gara - ${raceLabel.it}`,
+    notesEs: `Día de carrera - ${raceLabel.es}`,
   };
   sessions.push(raceDaySession);
 
@@ -89,6 +90,7 @@ export function generateRaceWeek(
       notes: "Activation pré-course : footing léger + quelques accélérations",
       notesEn: "Pre-race activation: easy jog + a few strides",
       notesIt: "Attivazione pre-gara: corsa facile + qualche allungo",
+      notesEs: "Activación precarrera: trote suave + algunas aceleraciones",
     });
   }
 
@@ -162,6 +164,7 @@ export function generateRaceWeek(
       notes: "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
       notesEn: "Pace reminder: a few minutes at race pace, nothing more",
       notesIt: "Richiamo di ritmo: qualche minuto al ritmo gara, niente di più",
+      notesEs: "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
     });
   }
 
@@ -178,6 +181,7 @@ export function generateRaceWeek(
         notes: "Footing léger - semaine de course",
         notesEn: "Easy jog - race week",
         notesIt: "Corsa facile - settimana gara",
+        notesEs: "Trote suave - semana de carrera",
       });
     }
   });
@@ -210,6 +214,7 @@ export function generateRaceWeek(
     weekLabel: "Semaine de course",
     weekLabelEn: "Race week",
     weekLabelIt: "Settimana gara",
+    weekLabelEs: "Semana de carrera",
   };
 }
 

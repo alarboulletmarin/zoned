@@ -56,19 +56,21 @@ import { intermediateGoalToWeekNumber } from "@/lib/intermediateGoalValidation";
 function generateNonRacePlanName(
   purpose: string,
   totalWeeks: number,
-): { name: string; nameEn: string; nameIt: string } {
+): { name: string; nameEn: string; nameIt: string; nameEs: string } {
   const purposeConfig = PURPOSE_CONFIGS[purpose as keyof typeof PURPOSE_CONFIGS];
   if (purposeConfig) {
     return {
       name: `${purposeConfig.label} · ${totalWeeks} semaines`,
       nameEn: `${purposeConfig.labelEn} · ${totalWeeks} weeks`,
       nameIt: `${purposeConfig.labelIt} · ${totalWeeks} settimane`,
+      nameEs: `${purposeConfig.labelEs}, ${totalWeeks} semanas`,
     };
   }
   return {
     name: `Plan ${totalWeeks} semaines`,
     nameEn: `${totalWeeks}-week Plan`,
     nameIt: `Piano di ${totalWeeks} settimane`,
+    nameEs: `Plan de ${totalWeeks} semanas`,
   };
 }
 
@@ -83,9 +85,9 @@ function calculateTotalWeeks(startDate: string, raceDate: string): number {
 /**
  * Generate plan name from config.
  */
-function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: string; nameIt: string } {
+function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: string; nameIt: string; nameEs: string } {
   const distMeta = RACE_DISTANCE_META[config.raceDistance];
-  const distIt = getRaceLabel(config.raceDistance).it;
+  const { it: distIt, es: distEs } = getRaceLabel(config.raceDistance);
   const dateStr = new Date(config.raceDate).toLocaleDateString(LANGUAGES.fr.dateLocale, {
     day: "numeric",
     month: "long",
@@ -103,11 +105,18 @@ function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: s
     year: "numeric",
   });
 
+  const dateStrEs = new Date(config.raceDate).toLocaleDateString(LANGUAGES.es.dateLocale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   if (config.raceName) {
     return {
       name: `${distMeta.label} - ${config.raceName}`,
       nameEn: `${distMeta.labelEn} - ${config.raceName}`,
       nameIt: `${distIt} - ${config.raceName}`,
+      nameEs: `${distEs} - ${config.raceName}`,
     };
   }
 
@@ -115,6 +124,7 @@ function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: s
     name: `Plan ${distMeta.label} - ${dateStr}`,
     nameEn: `${distMeta.labelEn} Plan - ${dateStrEn}`,
     nameIt: `Piano ${distIt} - ${dateStrIt}`,
+    nameEs: `Plan de ${distEs.toLowerCase()} - ${dateStrEs}`,
   };
 }
 
@@ -124,20 +134,21 @@ function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: s
 function getWeekLabel(
   weekNumber: number,
   totalWeeks: number,
-  _phase: string,
+  isRacePlan: boolean,
   isRecoveryWeek: boolean
-): { weekLabel: string; weekLabelEn: string; weekLabelIt: string } {
-  if (weekNumber === totalWeeks) {
-    return { weekLabel: "Semaine de course", weekLabelEn: "Race Week", weekLabelIt: "Settimana gara" };
+): { weekLabel: string; weekLabelEn: string; weekLabelIt: string; weekLabelEs: string } {
+  if (isRacePlan && weekNumber === totalWeeks) {
+    return { weekLabel: "Semaine de course", weekLabelEn: "Race Week", weekLabelIt: "Settimana gara", weekLabelEs: "Semana de carrera" };
   }
   if (isRecoveryWeek) {
-    return { weekLabel: "Semaine de récupération", weekLabelEn: "Recovery Week", weekLabelIt: "Settimana di scarico" };
+    return { weekLabel: "Semaine de récupération", weekLabelEn: "Recovery Week", weekLabelIt: "Settimana di scarico", weekLabelEs: "Semana de descarga" };
   }
 
   return {
     weekLabel: `S${weekNumber}`,
     weekLabelEn: `W${weekNumber}`,
     weekLabelIt: `S${weekNumber}`,
+    weekLabelEs: `S${weekNumber}`,
   };
 }
 
@@ -526,7 +537,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       usedWorkoutIds.shift();
     }
 
-    const labels = getWeekLabel(weekNum, totalWeeks, phase, isRecoveryWeek);
+    const labels = getWeekLabel(weekNum, totalWeeks, isRacePlan, isRecoveryWeek);
 
     // Bring the week onto the volume model's target by resizing its easy runs.
     // Without this the catalogue's session durations set the weekly volume and
@@ -583,6 +594,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       weekLabel: labels.weekLabel,
       weekLabelEn: labels.weekLabelEn,
       weekLabelIt: labels.weekLabelIt,
+      weekLabelEs: labels.weekLabelEs,
       // v2 fields, targetKm reflects the sessions actually scheduled
       targetKm: actualKm,
       targetLongRunKm: longRunTarget?.distanceKm,
@@ -618,7 +630,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     : undefined;
 
   // Step 11: Generate plan name
-  const { name, nameEn, nameIt } = isRacePlan
+  const { name, nameEn, nameIt, nameEs } = isRacePlan
     ? generatePlanName(config)
     : generateNonRacePlanName(purpose, totalWeeks);
 
@@ -673,6 +685,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     name,
     nameEn,
     nameIt,
+    nameEs,
     // v2 metadata
     version: 2,
     peakWeeklyKm: peakWeeklyKm,

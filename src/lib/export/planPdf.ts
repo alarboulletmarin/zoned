@@ -38,40 +38,41 @@ import type { TOptions } from "i18next";
 // ── Constants ──────────────────────────────────────────────────────
 
 /** Shortened labels for compact PDF tables. */
-const SESSION_TYPE_LABELS_SHORT: Record<string, { fr: string; en: string; it: string }> = {
-  recovery: { fr: "Récup", en: "Recovery", it: "Recupero" },
-  endurance: { fr: "Endurance", en: "Endurance", it: "Resistenza" },
-  tempo: { fr: "Tempo", en: "Tempo", it: "Tempo" },
-  threshold: { fr: "Seuil", en: "Threshold", it: "Soglia" },
-  vo2max: { fr: "VO2max", en: "VO2max", it: "VO2max" },
-  speed: { fr: "Vitesse", en: "Speed", it: "Velocità" },
-  long_run: { fr: "SL", en: "Long Run", it: "Lungo" },
-  hills: { fr: "Côtes", en: "Hills", it: "Salite" },
-  fartlek: { fr: "Fartlek", en: "Fartlek", it: "Fartlek" },
-  race_specific: { fr: "All. course", en: "Race Pace", it: "Ritmo gara" },
-  strength: { fr: "Renfo", en: "Strength", it: "Forza" },
-  cycling: { fr: "Vélo", en: "Cycling", it: "Bici" },
-  swimming: { fr: "Natation", en: "Swimming", it: "Nuoto" },
-  yoga: { fr: "Yoga", en: "Yoga", it: "Yoga" },
-  rest: { fr: "Repos", en: "Rest", it: "Riposo" },
-  rest_day: { fr: "Repos", en: "Rest", it: "Riposo" },
-  cross_training: { fr: "Cross", en: "Cross", it: "Cross" },
+const SESSION_TYPE_LABELS_SHORT: Record<string, { fr: string; en: string; it: string; es: string }> = {
+  recovery: { fr: "Récup", en: "Recovery", it: "Recupero", es: "Recup." },
+  endurance: { fr: "Endurance", en: "Endurance", it: "Resistenza", es: "Rodaje" },
+  tempo: { fr: "Tempo", en: "Tempo", it: "Tempo", es: "Tempo" },
+  threshold: { fr: "Seuil", en: "Threshold", it: "Soglia", es: "Umbral" },
+  vo2max: { fr: "VO2max", en: "VO2max", it: "VO2max", es: "VO2máx" },
+  speed: { fr: "Vitesse", en: "Speed", it: "Velocità", es: "Velocidad" },
+  long_run: { fr: "SL", en: "Long Run", it: "Lungo", es: "Tirada larga" },
+  hills: { fr: "Côtes", en: "Hills", it: "Salite", es: "Cuestas" },
+  fartlek: { fr: "Fartlek", en: "Fartlek", it: "Fartlek", es: "Fartlek" },
+  race_specific: { fr: "All. course", en: "Race Pace", it: "Ritmo gara", es: "Ritmo carrera" },
+  strength: { fr: "Renfo", en: "Strength", it: "Forza", es: "Fuerza" },
+  cycling: { fr: "Vélo", en: "Cycling", it: "Bici", es: "Bici" },
+  swimming: { fr: "Natation", en: "Swimming", it: "Nuoto", es: "Natación" },
+  yoga: { fr: "Yoga", en: "Yoga", it: "Yoga", es: "Yoga" },
+  rest: { fr: "Repos", en: "Rest", it: "Riposo", es: "Descanso" },
+  rest_day: { fr: "Repos", en: "Rest", it: "Riposo", es: "Descanso" },
+  cross_training: { fr: "Cross", en: "Cross", it: "Cross", es: "Cruzado" },
 };
 
-const STRENGTH_CAT_LABELS: Record<string, { fr: string; en: string; it: string }> = {
-  runner_full_body: { fr: "Renfo", en: "Strength", it: "Forza" },
-  runner_lower: { fr: "Renfo", en: "Strength", it: "Forza" },
-  runner_core: { fr: "Core", en: "Core", it: "Core" },
-  runner_upper: { fr: "Haut", en: "Upper", it: "Busto" },
-  plyometrics: { fr: "Plio", en: "Plyo", it: "Pliom." },
-  mobility: { fr: "Mobilité", en: "Mobility", it: "Mobilità" },
-  prehab: { fr: "Préhab", en: "Prehab", it: "Prevenz." },
+const STRENGTH_CAT_LABELS: Record<string, { fr: string; en: string; it: string; es: string }> = {
+  runner_full_body: { fr: "Renfo", en: "Strength", it: "Forza", es: "Fuerza" },
+  runner_lower: { fr: "Renfo", en: "Strength", it: "Forza", es: "Fuerza" },
+  runner_core: { fr: "Core", en: "Core", it: "Core", es: "Core" },
+  runner_upper: { fr: "Haut", en: "Upper", it: "Busto", es: "Torso" },
+  plyometrics: { fr: "Plio", en: "Plyo", it: "Pliom.", es: "Pliom." },
+  mobility: { fr: "Mobilité", en: "Mobility", it: "Mobilità", es: "Movilidad" },
+  prehab: { fr: "Préhab", en: "Prehab", it: "Prevenz.", es: "Prevención" },
 };
 
 const DAY_SHORT = {
   fr: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
   en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   it: ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
+  es: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
 };
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -98,7 +99,7 @@ function paceStr(p: number): string {
 
 /** Day abbreviation from dayOfWeek (0=Mon...6=Sun) */
 function dayLabel(dayOfWeek: number): string {
-  const days = DAY_SHORT[pickLocale({ fr: "fr", en: "en", it: "it" }) as keyof typeof DAY_SHORT];
+  const days = DAY_SHORT[pickLocale({ fr: "fr", en: "en", it: "it", es: "es" }) as keyof typeof DAY_SHORT];
   return days[dayOfWeek] ?? "?";
 }
 
@@ -111,7 +112,7 @@ export function strengthIntensityLabel(intensity: string): string {
 export function typeLabel(sessionType: string, template: AnyWorkoutTemplate | undefined): string {
   if (template && isStrengthWorkout(template)) {
     const label = STRENGTH_CAT_LABELS[template.category];
-    return label ? (pickLocaleValue(label, getLanguage())) : (pickLocale({ fr: "Renfo", en: "Strength", it: "Forza" }));
+    return label ? (pickLocaleValue(label, getLanguage())) : (pickLocale({ fr: "Renfo", en: "Strength", it: "Forza", es: "Fuerza" }));
   }
   const label = SESSION_TYPE_LABELS_SHORT[sessionType];
   return label ? (pickLocaleValue(label, getLanguage())) : sessionType;
@@ -139,7 +140,7 @@ function buildBlockSummary(block: WorkoutBlock): string {
   if (block.sets && block.sets > 1 && block.repetitions && block.repetitions > 1) {
     const dur = block.durationMin ? fmtDur(block.durationMin) : "";
     const zone = fmtZone(block.zone);
-    const rec = block.recovery || block.rest || "";
+    const rec = pickLang(block, "recovery") || block.rest || "";
     let inner = `${block.repetitions}x${dur}`;
     if (zone) inner += ` ${zone}`;
     if (rec) inner += ` / ${rec}`;
@@ -147,7 +148,7 @@ function buildBlockSummary(block: WorkoutBlock): string {
   } else if (block.repetitions && block.repetitions > 1) {
     const dur = block.durationMin ? fmtDur(block.durationMin) : "";
     const zone = fmtZone(block.zone);
-    const rec = block.recovery || block.rest || "";
+    const rec = pickLang(block, "recovery") || block.rest || "";
     let seg = `${block.repetitions}x${dur}`;
     if (zone) seg += ` ${zone}`;
     if (rec) seg += ` / ${rec}`;
@@ -419,9 +420,9 @@ export async function exportPlanToPDF(
 
       const weekDuration = computeWeekDuration(week);
       const weekKm = Math.round(computeWeekKm(week));
-      const weekLabel = pickLang(week, "weekLabel") || pickLocale({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}`, it: `Settimana ${week.weekNumber}` });
+      const weekLabel = pickLang(week, "weekLabel") || pickLocale({ fr: `Semaine ${week.weekNumber}`, en: `Week ${week.weekNumber}`, it: `Settimana ${week.weekNumber}`, es: `Semana ${week.weekNumber}` });
       const actualKm = week.targetKm ?? weekKm;
-      const longRunInfo = week.targetLongRunKm ? `, ${pickLocale({ fr: "SL", en: "SL", it: "Lungo" })} ${formatDecimal(week.targetLongRunKm)} km` : "";
+      const longRunInfo = week.targetLongRunKm ? `, ${pickLocale({ fr: "SL", en: "SL", it: "Lungo", es: "Tirada larga" })} ${formatDecimal(week.targetLongRunKm)} km` : "";
 
       const weekSessionCount = week.sessions.length;
       const estimatedNoteRows = week.sessions.filter(
