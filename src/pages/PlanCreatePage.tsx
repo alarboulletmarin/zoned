@@ -25,6 +25,8 @@ import {
   planEndOf,
   planStartOf,
   planWeeksOf,
+  sessionsPerWeekOf,
+  startsWithWalkRun,
   type PlanForm,
   type PlanGoal,
 } from "@/lib/planCreate";
@@ -364,8 +366,8 @@ export function PlanCreatePage() {
             start={anchored?.ok ? anchored.startDate : start}
             raceDate={isRace ? form.raceDate : null}
             raceName={isRace ? form.raceName.trim() || null : null}
-            sessionsPerWeek={prebuilt ? prebuilt.sessionsPerWeek : form.daysPerWeek}
-            noVma={!prebuilt && !vma}
+            sessionsPerWeek={prebuilt ? prebuilt.sessionsPerWeek : sessionsPerWeekOf(form)}
+            noVma={!prebuilt && !vma && !startsWithWalkRun(form)}
             onCreate={handleCreate}
             creating={isGenerating}
             blocked={!goalsValidation.valid}
@@ -440,7 +442,7 @@ export function PlanCreatePage() {
               raceDate={form.raceDate}
               weeks={weeks}
               start={start}
-              week={step === "you" ? { days: form.daysPerWeek, longRunDay: form.longRunDay } : null}
+              week={step === "you" ? { days: sessionsPerWeekOf(form), longRunDay: form.longRunDay } : null}
               plan={dateOk ? plan : null}
               busy={live.busy}
             />

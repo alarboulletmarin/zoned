@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { usePickLang } from "@/lib/i18n-utils";
 import { normalizeVma, parseVma, vmaInput } from "@/lib/paceFields";
-import { MAX_WEEKLY_KM, weeklyKmOf, type PlanForm } from "@/lib/planCreate";
+import { MAX_WEEKLY_KM, sessionsPerWeekOf, startsWithWalkRun, weeklyKmOf, type PlanForm } from "@/lib/planCreate";
 import { weeklyFloorKm } from "@/lib/planGenerator/constants";
 import { DIFFICULTY_META, type Difficulty } from "@/types";
 import type { TrainingGoal } from "@/types/plan";
@@ -41,15 +41,19 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
   const vmaIgnored = !typingVma && form.vma.trim() !== "" && !typedVma;
   const weeklyKm = weeklyKmOf(form.currentWeeklyKm);
   const floorKm = weeklyFloorKm(form.daysPerWeek);
+  const walkRun = startsWithWalkRun(form);
   const weeklyHint =
     parseInt(form.currentWeeklyKm, 10) > MAX_WEEKLY_KM
       ? t("parcours.you.weeklyKmMax", { max: MAX_WEEKLY_KM })
-      : weeklyKm !== undefined && weeklyKm < floorKm
-        ? t("parcours.you.weeklyKmFloor", { sessions: form.daysPerWeek, km: floorKm })
-        : t("parcours.you.weeklyKmHint");
-  // Une reprise et un début de course ne se font pas à sept séances.
+      : walkRun
+        ? t("parcours.you.weeklyKmWalkRun")
+        : weeklyKm !== undefined && weeklyKm < floorKm
+          ? t("parcours.you.weeklyKmFloor", { sessions: form.daysPerWeek, km: floorKm })
+          : t("parcours.you.weeklyKmHint");
+  // Une reprise et un début de course ne se font pas à sept séances, et la
+  // marche-course garde un jour sans courir entre deux sorties.
   const dayOptions = DAYS_PER_WEEK_OPTIONS.filter((n) =>
-    form.planPurpose === "return_from_injury" ? n <= 4 : form.planPurpose === "beginner_start" ? n <= 5 : true,
+    form.planPurpose === "return_from_injury" ? n <= 4 : form.planPurpose === "beginner_start" ? n <= (walkRun ? 3 : 5) : true,
   );
 
   return (
@@ -133,7 +137,7 @@ export function YouScreen({ form, patch, onContinue }: YouScreenProps) {
         <legend>{t("schedule.sessionsPerWeek")}</legend>
         <Segmented
           label={t("schedule.sessionsPerWeek")}
-          value={String(form.daysPerWeek)}
+          value={String(sessionsPerWeekOf(form))}
           onChange={(v) => patch({ daysPerWeek: Number(v) })}
           options={dayOptions.map((n) => ({ value: String(n), label: String(n) }))}
         />

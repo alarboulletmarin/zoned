@@ -43,6 +43,7 @@ import { buildSession, withFinalNotes } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
+import { buildWalkRunWeeks, walkRunEntry, WALK_RUN_SESSIONS } from "./walkRun";
 import { goalDemandFactor, racePaceFor } from "./goalCalibration";
 import { planSeedFromConfig, seedPlanRng } from "./rng";
 import { calculatePlanWeekCount, isoDayOfWeek, planWeekOfDate } from "@/lib/planDates";
@@ -250,6 +251,27 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     }
   } else {
     phases = calculatePhases(totalWeeks, effectiveDistance, trainingGoal);
+  }
+
+  // Someone who hardly runs starts by walking and running, below the volume
+  // model's floor. No pace, no key session: the steps are the plan.
+  const walkRunStep = walkRunEntry(config);
+  if (walkRunStep !== null) {
+    const weeks = buildWalkRunWeeks(walkRunStep, config, totalWeeks, phases, (n) => getWeekLabel(n, totalWeeks, false, false));
+    if (config.includeStrength) {
+      const { addStrengthSuggestions } = await import("./strengthIntegration");
+      await addStrengthSuggestions(weeks, config.strengthFrequency ?? 2);
+    }
+    return {
+      id: crypto.randomUUID(),
+      config: { ...config, daysPerWeek: WALK_RUN_SESSIONS },
+      weeks,
+      totalWeeks,
+      phases,
+      ...generateNonRacePlanName(purpose, totalWeeks),
+      version: 2,
+      peakWeeklyKm: Math.max(...weeks.map((w) => w.targetKm ?? 0)),
+    };
   }
 
   // Compute intermediate race week numbers for long run awareness

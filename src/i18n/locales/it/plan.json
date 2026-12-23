@@ -1297,6 +1297,7 @@
       "see": "Vedi il mio piano",
       "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello.",
       "weeklyKmMax": "{{max}} km al massimo. Oltre, il piano parte da {{max}} km.",
+      "weeklyKmWalkRun": "Il tuo piano inizia alternando corsa e camminata: tre uscite a settimana, mai due giorni di fila.",
       "weeklyKmFloor": "Con {{sessions}} sedute, una settimana conta almeno {{km}} km: il tuo piano parte da lì, sopra quello che corri ora.",
       "chooseLevel": "Scegli il tuo livello per vedere il tuo piano."
     },

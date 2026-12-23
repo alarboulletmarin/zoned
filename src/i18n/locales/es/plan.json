@@ -1287,6 +1287,7 @@
       "see": "Ver mi plan",
       "weeklyKmHint": "Tu plan parte de ahí. Sin respuesta, parte de la referencia de tu nivel.",
       "weeklyKmMax": "{{max}} km como máximo. Por encima, el plan parte de {{max}} km.",
+      "weeklyKmWalkRun": "Tu plan empieza alternando carrera y caminata: tres salidas por semana, nunca dos días seguidos.",
       "weeklyKmFloor": "Con {{sessions}} sesiones, una semana suma al menos {{km}} km: tu plan empieza ahí, por encima de lo que corres ahora.",
       "chooseLevel": "Elige tu nivel para ver tu plan."
     },
