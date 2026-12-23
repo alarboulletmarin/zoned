@@ -1,3 +1,4 @@
+import { easeWeekBeforeRace } from "@/lib/planGenerator/raceWeek";
 import type { TrainingPlan, PlanConfig } from "@/types/plan";
 import { addRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { PrebuiltPlan } from "@/data/prebuilt-plans/types";
@@ -81,6 +82,17 @@ export function anchorPrebuilt(prebuilt: PrebuiltPlan, anchor: PrebuiltAnchor): 
       last.sessions = last.sessions
         .filter((s) => s === race || s.dayOfWeek < raceDow)
         .sort((a, b) => a.dayOfWeek - b.dayOfWeek);
+      // A race moved to the first days of its week reaches into the week before
+      const before = plan.weeks[plan.weeks.length - 2];
+      const easy = plan.weeks
+        .flatMap((w) => w.sessions)
+        .filter((s) => (s.sessionType === "recovery" || s.sessionType === "endurance") && !s.isKeySession && s.targetDistanceKm)
+        .sort((a, b) => a.estimatedDurationMin - b.estimatedDurationMin);
+      if (before && easy.length > 0 && prebuilt.raceDistance) {
+        const jogs = [...new Set(easy.map((s) => s.workoutId))].slice(0, 6).map((id) => ({ id }));
+        const pace = easy[0].estimatedDurationMin / easy[0].targetDistanceKm!;
+        easeWeekBeforeRace(before, raceDow, prebuilt.raceDistance, jogs, pace);
+      }
     }
     plan.config = {
       ...plan.config,
