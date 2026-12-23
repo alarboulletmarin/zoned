@@ -249,6 +249,13 @@ export function toEasyJog(
   };
 }
 
+const RACE_IS_CLOSE = {
+  notes: "Footing léger, la course approche",
+  notesEn: "Easy jog, the race is close",
+  notesIt: "Corsa facile, la gara è vicina",
+  notesEs: "Trote suave, la carrera está cerca",
+};
+
 /** The last long run and the last key session before a race, in days */
 const LONG_RUN_MIN_DAYS_BEFORE_RACE = 5;
 
@@ -282,12 +289,7 @@ export function easeWeekBeforeRace(
       || (s.isKeySession && days < SHARPENER_MIN_DAYS_BEFORE_RACE);
     const longest = days === OPENER_DAYS_BEFORE_RACE ? OPENER_MIN : RACE_WEEK_MAX_SESSION_MIN[raceDistance];
     if (!tooLate && (days >= SHARPENER_MIN_DAYS_BEFORE_RACE || s.estimatedDurationMin <= longest)) continue;
-    const jog = toEasyJog(s, Math.min(longest, s.estimatedDurationMin), week, jogs, easyPaceMinKm, {
-      notes: "Footing léger, la course approche",
-      notesEn: "Easy jog, the race is close",
-      notesIt: "Corsa facile, la gara è vicina",
-      notesEs: "Trote suave, la carrera está cerca",
-    });
+    const jog = toEasyJog(s, Math.min(longest, s.estimatedDurationMin), week, jogs, easyPaceMinKm, RACE_IS_CLOSE);
     week.sessions = week.sessions.map((x) => (x === s ? jog : x));
     changed = true;
   }
@@ -297,6 +299,30 @@ export function easeWeekBeforeRace(
     week.targetLongRunKm = longRun?.targetDistanceKm ?? 0;
   }
   return changed;
+}
+
+/**
+ * Keep the pace reminder off the day after a hard Sunday: it moves to Tuesday
+ * when the race leaves room for it, and becomes a jog otherwise.
+ */
+export function spaceSharpener(
+  before: PlanWeek,
+  raceWeek: PlanWeek,
+  raceDay: number,
+  jogs: Pick<WorkoutTemplate, "id">[],
+  easyPaceMinKm: number,
+): void {
+  const hardSunday = before.sessions.some((s) => s.dayOfWeek === 6 && (s.isKeySession || s.sessionType === "long_run"));
+  const sharpener = raceWeek.sessions.find((s) => s.dayOfWeek === 0 && s.isKeySession && !s.workoutId.startsWith("__"));
+  if (!hardSunday || !sharpener) return;
+  if (raceDay - 1 >= SHARPENER_MIN_DAYS_BEFORE_RACE) {
+    raceWeek.sessions = raceWeek.sessions
+      .map((s) => (s === sharpener ? { ...s, dayOfWeek: 1 } : s.dayOfWeek === 1 ? { ...s, dayOfWeek: 0 } : s))
+      .sort((a, b) => a.dayOfWeek - b.dayOfWeek);
+    return;
+  }
+  const jog = toEasyJog(sharpener, sharpener.estimatedDurationMin, raceWeek, jogs, easyPaceMinKm, RACE_IS_CLOSE);
+  raceWeek.sessions = raceWeek.sessions.map((s) => (s === sharpener ? jog : s));
 }
 
 /** A short race-pace session written for the taper, at or below the runner's level */

@@ -273,7 +273,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     }
 
     // ── Check 5: RECOVERY_WEEK_TOO_HARD ──────────────────────────────
-    if (week.isRecoveryWeek && keySessions.length > 0) {
+    // The week after a short tune-up race keeps its key session on purpose.
+    if (week.isRecoveryWeek && keySessions.length > 0 && !prevWeek?.intermediateRace) {
       findings.push({
         id: nextId(),
         severity: "warning",
@@ -315,7 +316,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     }
 
     // ── Check 7: VOLUME_JUMP_TOO_LARGE ───────────────────────────────
-    // Skip when previous week is recovery or has an intermediate race (expected volume dip).
+    // Skip when previous week is recovery or has an intermediate race (expected volume dip),
+    // and the race week itself: its kilometres count the race.
     // Skip when both weeks are at low volume, at such low absolute volumes
     // (e.g., return-from-injury plans), relative jumps of 25% represent tiny absolute
     // km increases and pose negligible injury risk.
@@ -328,6 +330,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
       prevVol &&
       !prevWeek.isRecoveryWeek &&
       !prevWeek.intermediateRace &&
+      !week.intermediateRace &&
       prevVol.value > 0 &&
       !(prevVol.value < prevVol.lowThreshold && vol.value < vol.lowThreshold) &&
       vol.value > prevVol.value * 1.21
@@ -423,6 +426,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     // The weeks after the race climb back from rest, they are not a jump.
     if (
       prevWeek?.isRecoveryWeek &&
+      !week.intermediateRace &&
       week.weekNumber <= prepWeeks &&
       i >= 2
     ) {

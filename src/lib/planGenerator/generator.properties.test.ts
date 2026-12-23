@@ -395,6 +395,9 @@ describe("what the plan prescribes (#355)", () => {
         }
       }
       expect(auditPlan(plan).map((f) => f.code)).not.toContain("LONG_RUN_TOO_CLOSE_TO_RACE");
+      const hard = plan.weeks.flatMap((w) => w.sessions
+        .filter((s) => s.isKeySession || s.sessionType === "long_run").map((s) => w.weekNumber * 7 + s.dayOfWeek)).sort((a, b) => a - b);
+      expect(hard.filter((d, i) => d - hard[i - 1] === 1)).toEqual([]);
     }
   });
 
@@ -410,6 +413,13 @@ describe("what the plan prescribes (#355)", () => {
         }
         const longestBefore = Math.max(...plan.weeks.slice(0, at).map((w) => w.targetKm ?? 0));
         if (raceDistance === "semi") expect(plan.weeks[at + 2].targetKm!).toBeLessThanOrEqual(longestBefore + 1);
+        // The day after is easy at most, the eve is not hard, and the way back is gradual
+        const flat = plan.weeks.flatMap((w) => w.sessions.map((s) => ({ s, day: w.weekNumber * 7 + s.dayOfWeek })));
+        const raceDay = flat.find((x) => x.s.workoutId === "__intermediate_race__")!.day;
+        for (const { s, day } of flat) {
+          if (Math.abs(day - raceDay) === 1) expect(s.isKeySession || s.sessionType === "long_run").toBe(false);
+        }
+        expect(auditPlan(plan).map((f) => f.code).filter((c) => c.startsWith("VOLUME_JUMP") || c === "RECOVERY_WEEK_TOO_HARD")).toEqual([]);
         if (raceDistance === "semi") expect(plan.weeks[at + 1].sessions.some((s) => s.dayOfWeek === 0 && s.sessionType !== "strength")).toBe(false);
       }
     }

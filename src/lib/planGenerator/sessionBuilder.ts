@@ -140,9 +140,9 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
         const lines = notes?.split("\n").filter(Boolean) ?? [];
         const colon = pickLocaleValue({ fr: " : ", en: ": " }, language);
         const racePrefix = RACE_PACE_LABEL[language] + colon;
-        if (racePace && lines[0]?.startsWith(racePrefix)) {
-          return [`${racePrefix}${formatPaceRange(racePace)}/km`, ...lines.slice(1)].join("\n");
-        }
+        const isRacePace = lines[0]?.startsWith(racePrefix);
+        if (isRacePace) lines.shift();
+        if (racePace && isRacePace) return [`${racePrefix}${formatPaceRange(racePace)}/km`, ...lines].join("\n");
         const identified = (Object.keys(INTENSITY_LABELS) as DanielsIntensity[]).find((key) => {
           const prefix = INTENSITY_LABELS[key][language] + colon;
           const line = lines[0];
@@ -159,8 +159,10 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
       const pace = /\d+:\d{2} - \d+:\d{2}\/km$/;
       const before = session.notes?.split("\n")[0].match(pace)?.[0];
       const now = notes.split("\n")[0].match(pace)?.[0] ?? "";
+      const racePrefix = `${RACE_PACE_LABEL.fr} : `;
+      const lostRacePace = !!session.notes?.startsWith(racePrefix) && !notes.startsWith(racePrefix);
       const follow = (text: string | undefined) => {
-        if (!text) return undefined;
+        if (!text || lostRacePace) return undefined;
         const [first, ...rest] = text.split("\n");
         const own = first.match(pace)?.[0];
         if (own !== before) return undefined;

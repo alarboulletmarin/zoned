@@ -22,8 +22,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The long run of a generated plan grows one step at a time. It followed its own light-week calendar next to the plan's, which gave two short long runs in a row, then a jump. It also opens closer to the long run you declare. (#355, #206)
 - A long run lasts what its distance takes. Nearly half of the plans gave a duration longer than the kilometres next to it, up to twice as long. (#355)
-- With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the second week after it is never the biggest week so far. Sessions turned into easy runs are set at an easy pace. (#355)
+- With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the way back is gradual: 15% a week at most, 20% after a lightened week. The day before a tune-up race is never hard, nor is the day after. Sessions turned into easy runs are set at an easy pace. (#355)
 - With a race on a Monday, Tuesday or Wednesday, the long run no longer lands in the last three days, and the eve is a rest day. This holds for ready-made plans too, and the plan check now reports a long run moved too close to the race. (#355)
+- Adapt my plan updates the distance, duration and climb written in the note of a session it shortens. (#355)
+- In the race week, the race-pace reminder no longer follows a hard Sunday. (#355)
+- Lowering your VMA no longer leaves the former race pace under the new one. (#355)
 - The number of repetitions in a session's note is the one the session shows, and minutes are no longer counted as repetitions. (#355)
 - A plan without a race no longer shows its end date as a race. West of Greenwich, the plan name no longer gives the day before the race. (#355)
 - When creating a plan, 0 km a week counts as an answer, a volume over 300 km is capped and said so, a VMA outside 5 to 30 km/h is reported instead of being ignored, and a volume too small for the number of sessions is explained. (#355)

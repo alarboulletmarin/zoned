@@ -18,7 +18,7 @@ import { loadAllWorkouts } from "@/data/workouts";
 import { calculatePhases, getPhaseForWeek, getWeekInPhase } from "./phases";
 import { calculateVolumeProgression } from "./volume";
 import { buildWeekTemplate } from "./weekTemplate";
-import { easeWeekBeforeRace, generateRaceWeek, plainJogs } from "./raceWeek";
+import { easeWeekBeforeRace, generateRaceWeek, plainJogs, spaceSharpener } from "./raceWeek";
 import {
   MIN_PLAN_WEEKS,
   MAX_PLAN_WEEKS,
@@ -626,9 +626,13 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   // Step 9c: a race on the first days of its week reaches into the week before
   const goalRace = isRacePlan ? weeks.at(-1)?.sessions.find((s) => s.workoutId === "__race_day__") : undefined;
   const lastWeekBefore = weeks.at(-2);
-  if (goalRace && lastWeekBefore && !lastWeekBefore.intermediateRace) {
+  if (goalRace && lastWeekBefore) {
     const easyPace = (paces.E.min + paces.E.max) / 2;
-    easeWeekBeforeRace(lastWeekBefore, goalRace.dayOfWeek, effectiveDistance, plainJogs(allWorkouts, config.runnerLevel), easyPace);
+    const jogs = plainJogs(allWorkouts, config.runnerLevel);
+    if (!lastWeekBefore.intermediateRace) {
+      easeWeekBeforeRace(lastWeekBefore, goalRace.dayOfWeek, effectiveDistance, jogs, easyPace);
+    }
+    spaceSharpener(lastWeekBefore, weeks.at(-1)!, goalRace.dayOfWeek, jogs, easyPace);
   }
 
   const templates = new Map(allWorkouts.map((w) => [w.id, w]));

@@ -514,12 +514,12 @@ describe("applyIntermediateRaces", () => {
 
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
-    const postWeek = weeks.find((w) => w.weekNumber === 11)!;
+    const preWeek = weeks.find((w) => w.weekNumber === 9)!;
     const s2Week = weeks.find((w) => w.weekNumber === 12)!;
     // 5K < 21.1km, no explicit S+2 overlay (90% rule not applied).
-    // But spike smoother caps the return at 15% above post-race volume.
-    const maxReturn = Math.round(postWeek.volumePercent * 1.15);
-    expect(s2Week.volumePercent).toBeLessThanOrEqual(maxReturn);
+    // But the return is capped at 20% above the last full week.
+    expect(s2Week.targetKm!).toBeLessThanOrEqual(Math.round(preWeek.targetKm! * 1.2));
+    expect(s2Week.targetKm!).toBeLessThan(60);
   });
 
   // ── P9: Volume spike smoothing ─────────────────────────────────

@@ -111,6 +111,20 @@ function easyPaceOf(plan: TrainingPlan): number {
   return (E.min + E.max) / 2;
 }
 
+/**
+ * The figures the generator wrote in the notes, in any language, for the new
+ * length. The repetitions are left to the session itself, which counts them.
+ */
+function resizeNotes(notes: string, min: number, km: number | undefined, ratio: number): string {
+  return notes
+    .split("\n")
+    .filter((line) => !/^\d+ \p{L}+$/u.test(line))
+    .map((line) => line
+      .replace(/\d+(?:\.\d+)? km \(~\d+ min\)$/, (was) => (km ? `${km} km (~${min} min)` : was))
+      .replace(/~(\d+) m D\+$/, (_, gain) => `~${Math.max(50, Math.round((Number(gain) * ratio) / 50) * 50)} m D+`))
+    .join("\n");
+}
+
 export function resizeSession(s: PlanSession, minutes: number): PlanSession {
   const min = Math.max(Math.min(MIN_RUN_MIN, s.estimatedDurationMin), Math.round(minutes));
   if (min === s.estimatedDurationMin || s.estimatedDurationMin <= 0) return s;
@@ -119,6 +133,9 @@ export function resizeSession(s: PlanSession, minutes: number): PlanSession {
   if (s.targetDurationMin) next.targetDurationMin = Math.round(s.targetDurationMin * ratio);
   if (s.targetDistanceKm) next.targetDistanceKm = roundHalf(s.targetDistanceKm * ratio);
   if (s.loadScore) next.loadScore = Math.round(s.loadScore * ratio * 10) / 10;
+  for (const key of Object.keys(next).filter((k) => k.startsWith("notes")) as "notes"[]) {
+    if (next[key]) next[key] = resizeNotes(next[key], min, next.targetDistanceKm, ratio);
+  }
   // A loose session counts by its template's range: the new length would not show.
   if (s.precision === "loose") next.precision = "fixed";
   return next;

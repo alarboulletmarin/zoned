@@ -61,4 +61,18 @@ describe("applyPlanVma", () => {
     expect(session.notes).toBe(`Allure endurance : ${easy}/km\n${instruction}`);
     expect(session.notesEn).toBe(`Easy pace: ${easy}/km`);
   });
+
+  test("a race pace that is no longer reachable leaves no stale line behind", () => {
+    const plan = createFreePlan("Test", 1);
+    Object.assign(plan.config, { raceDistance: "marathon", runnerLevel: "intermediate", targetPaceMinKm: 5.5 });
+    plan.weeks[0].sessions = [{
+      dayOfWeek: 2, workoutId: "RP-020", sessionType: "race_specific", isKeySession: true, estimatedDurationMin: 60,
+      notes: "Allure course : 5:23 - 5:34/km", notesEn: "Race pace: 5:23 - 5:34/km", notesIt: "Ritmo gara: 5:23 - 5:34/km",
+    } as PlanSession];
+    const session = applyPlanVma(plan, 10, "2026-11-19").weeks[0].sessions[0];
+    const { M } = calculateTrainingPaces(10, "intermediate");
+    expect(session.notes).toBe(`Allure marathon : ${formatPaceRange(M)}/km`);
+    expect(session.notesEn).toBe(`Marathon pace: ${formatPaceRange(M)}/km`);
+    expect(session.notesIt).toBeUndefined();
+  });
 });
