@@ -27,16 +27,16 @@ const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
 /** The pre-race opener, easy jog plus strides */
 const OPENER_MIN = 25;
 
-export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string; es: string } {
+export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string; es: string; de: string } {
   switch (raceDistance) {
-    case "5K": return { fr: raceDistance, en: raceDistance, it: "5 km", es: "5 km" };
-    case "10K": return { fr: raceDistance, en: raceDistance, it: "10 km", es: "10 km" };
-    case "semi": return { fr: "Semi-marathon", en: "Half Marathon", it: "Mezza maratona", es: "Medio maratón" };
-    case "marathon": return { fr: raceDistance, en: raceDistance, it: "Maratona", es: "Maratón" };
-    case "trail_short": return { fr: "Trail court", en: "Short Trail", it: "Trail corto", es: "Trail corto" };
-    case "trail": return { fr: "Trail", en: "Trail", it: "Trail", es: "Trail" };
-    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail", it: "Ultra trail", es: "Ultratrail" };
-    default: return { fr: raceDistance, en: raceDistance, it: raceDistance, es: raceDistance };
+    case "5K": return { fr: raceDistance, en: raceDistance, it: "5 km", es: "5 km", de: "5 km" };
+    case "10K": return { fr: raceDistance, en: raceDistance, it: "10 km", es: "10 km", de: "10 km" };
+    case "semi": return { fr: "Semi-marathon", en: "Half Marathon", it: "Mezza maratona", es: "Medio maratón", de: "Halbmarathon" };
+    case "marathon": return { fr: raceDistance, en: raceDistance, it: "Maratona", es: "Maratón", de: "Marathon" };
+    case "trail_short": return { fr: "Trail court", en: "Short Trail", it: "Trail corto", es: "Trail corto", de: "Kurzer Trail" };
+    case "trail": return { fr: "Trail", en: "Trail", it: "Trail", es: "Trail", de: "Trail" };
+    case "ultra": return { fr: "Ultra trail", en: "Ultra Trail", it: "Ultra trail", es: "Ultratrail", de: "Ultratrail" };
+    default: return { fr: raceDistance, en: raceDistance, it: raceDistance, es: raceDistance, de: raceDistance };
   }
 }
 
@@ -70,6 +70,7 @@ export function generateRaceWeek(
     notesEn: `Race day - ${raceLabel.en}`,
     notesIt: `Giorno di gara - ${raceLabel.it}`,
     notesEs: `Día de carrera - ${raceLabel.es}`,
+    notesDe: `Wettkampftag - ${raceLabel.de}`,
   };
   sessions.push(raceDaySession);
 
@@ -91,6 +92,7 @@ export function generateRaceWeek(
       notesEn: "Pre-race activation: easy jog + a few strides",
       notesIt: "Attivazione pre-gara: corsa facile + qualche allungo",
       notesEs: "Activación precarrera: trote suave + algunas aceleraciones",
+      notesDe: "Aktivierung vor dem Wettkampf: locker laufen + einige Steigerungen",
     });
   }
 
@@ -154,6 +156,7 @@ export function generateRaceWeek(
       notesEn: "Pace reminder: a few minutes at race pace, nothing more",
       notesIt: "Richiamo di ritmo: qualche minuto al ritmo gara, niente di più",
       notesEs: "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
+      notesDe: "Tempogefühl: nur wenige Minuten im Wettkampftempo",
     });
   }
 
@@ -171,6 +174,7 @@ export function generateRaceWeek(
         notesEn: "Easy jog - race week",
         notesIt: "Corsa facile - settimana gara",
         notesEs: "Trote suave - semana de carrera",
+        notesDe: "Locker laufen - Wettkampfwoche",
       });
     }
   });
@@ -204,6 +208,7 @@ export function generateRaceWeek(
     weekLabelEn: "Race week",
     weekLabelIt: "Settimana gara",
     weekLabelEs: "Semana de carrera",
+    weekLabelDe: "Wettkampfwoche",
   };
 }
 
@@ -231,7 +236,7 @@ export function toEasyJog(
   week: PlanWeek,
   jogs: Pick<WorkoutTemplate, "id">[],
   easyPaceMinKm: number,
-  notes: Pick<PlanSession, "notes" | "notesEn" | "notesIt" | "notesEs">,
+  notes: Pick<PlanSession, "notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe">,
 ): PlanSession {
   const used = new Set(week.sessions.map((s) => s.workoutId));
   const free = jogs.filter((w) => !used.has(w.id));
@@ -254,6 +259,7 @@ const RACE_IS_CLOSE = {
   notesEn: "Easy jog, the race is close",
   notesIt: "Corsa facile, la gara è vicina",
   notesEs: "Trote suave, la carrera está cerca",
+  notesDe: "Locker laufen, der Wettkampf steht bevor",
 };
 
 /** The last long run and the last key session before a race, in days */

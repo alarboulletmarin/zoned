@@ -168,8 +168,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 41,
-          "notes": "Allure vitesse : 4:16 - 4:26/km",
-          "notesEn": "Repetition pace: 4:16 - 4:26/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 50,
           "loadScore": 65,
           "paceNotes": [
@@ -486,8 +486,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 50,
-          "notes": "Allure vitesse : 4:16 - 4:26/km",
-          "notesEn": "Repetition pace: 4:16 - 4:26/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 62,
           "loadScore": 80.6,
           "paceNotes": [
@@ -1046,8 +1046,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 33,
-          "notes": "Allure vitesse : 4:16 - 4:26/km",
-          "notesEn": "Repetition pace: 4:16 - 4:26/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 33,
           "loadScore": 42.9,
           "paceNotes": [

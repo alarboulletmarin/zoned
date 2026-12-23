@@ -281,6 +281,7 @@ const EASY_NOTES = {
   notesEn: "Easy jog, lightened week around the intermediate race",
   notesIt: "Corsa facile, settimana alleggerita intorno alla gara intermedia",
   notesEs: "Rodaje suave, semana aligerada en torno a la carrera intermedia",
+  notesDe: "Locker laufen, reduzierte Woche rund um den Vorbereitungswettkampf",
 };
 
 // ── Race week application ─────────────────────────────────────────
@@ -318,6 +319,7 @@ function applyIntermediateRaceToWeek(
     notesEn: `Intermediate race: ${goal.raceName || goal.raceDistance}`,
     notesIt: `Gara intermedia: ${goal.raceName || goal.raceDistance}`,
     notesEs: `Carrera intermedia: ${goal.raceName || getRaceLabel(goal.raceDistance).es}`,
+    notesDe: `Vorbereitungswettkampf: ${goal.raceName || getRaceLabel(goal.raceDistance).de}`,
   };
 
   // 3. Remove conflicting sessions
@@ -404,6 +406,7 @@ function applyIntermediateRaceToWeek(
           notesEn: "Pre-race activation: easy jog + a few strides",
           notesIt: "Attivazione pre-gara: corsa facile + qualche allungo",
           notesEs: "Activación precarrera: trote suave + algunas aceleraciones",
+          notesDe: "Aktivierung vor dem Wettkampf: locker laufen + einige Steigerungen",
         });
       }
     }
@@ -423,6 +426,7 @@ function applyIntermediateRaceToWeek(
   week.weekLabel = `Course interm\u00e9diaire : ${label}`;
   week.weekLabelEn = `Intermediate race: ${label}`;
   week.weekLabelIt = `Gara intermedia: ${label}`;
+  week.weekLabelDe = `Vorbereitungswettkampf: ${goal.raceName || getRaceLabel(goal.raceDistance).de}`;
   week.weekLabelEs = `Carrera intermedia: ${goal.raceName || getRaceLabel(goal.raceDistance).es}`;
 
   // 8. Sort sessions by dayOfWeek

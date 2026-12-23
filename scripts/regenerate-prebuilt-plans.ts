@@ -306,7 +306,7 @@ async function generatePrebuiltPlan(cfg: PrebuiltConfig): Promise<PrebuiltPlan> 
 
 function planToTypeScript(plan: PrebuiltPlan, varName: string): string {
   // French and English only: the other languages live in src/data/i18n.
-  const json = JSON.stringify(plan, (key, value) => (/(It|Es)$/.test(key) ? undefined : value), 2);
+  const json = JSON.stringify(plan, (key, value) => (/(It|Es|De)$/.test(key) ? undefined : value), 2);
   return `import type { PrebuiltPlan } from "../types";\n\nexport const ${varName}: PrebuiltPlan = ${json};\n`;
 }
 

@@ -37,7 +37,7 @@ import {
   type DanielsIntensity,
 } from "./paceEngine";
 import { racePaceFor, type RacePace } from "./goalCalibration";
-import { selectWorkout } from "./selector";
+import { isHillyTemplate, selectWorkout } from "./selector";
 import { MAX_LONG_RUN_MINUTES } from "./longRunProgression";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { shownRepetitions } from "@/lib/planSessionWorkout";
@@ -97,15 +97,15 @@ export const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
   E: 2, M: 3, T: 4, I: 5, R: 6,
 };
 
-const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string; it: string; es: string }> = {
-  E: { fr: "Allure endurance", en: "Easy pace", it: "Ritmo facile", es: "Ritmo suave" },
-  M: { fr: "Allure marathon", en: "Marathon pace", it: "Ritmo maratona", es: "Ritmo de maratón" },
-  T: { fr: "Allure seuil", en: "Threshold pace", it: "Ritmo soglia", es: "Ritmo umbral" },
-  I: { fr: "Allure VMA", en: "VO2max pace", it: "Ritmo VO2max", es: "Ritmo VO2máx" },
-  R: { fr: "Allure vitesse", en: "Repetition pace", it: "Ritmo ripetute", es: "Ritmo de repeticiones" },
+const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string; it: string; es: string; de: string }> = {
+  E: { fr: "Allure endurance", en: "Easy pace", it: "Ritmo facile", es: "Ritmo suave", de: "Lockeres Tempo" },
+  M: { fr: "Allure marathon", en: "Marathon pace", it: "Ritmo maratona", es: "Ritmo de maratón", de: "Marathontempo" },
+  T: { fr: "Allure seuil", en: "Threshold pace", it: "Ritmo soglia", es: "Ritmo umbral", de: "Schwellentempo" },
+  I: { fr: "Allure VMA", en: "VO2max pace", it: "Ritmo VO2max", es: "Ritmo VO2máx", de: "VO2max-Tempo" },
+  R: { fr: "Allure vitesse", en: "Repetition pace", it: "Ritmo ripetute", es: "Ritmo de repeticiones", de: "Wiederholungstempo" },
 };
 
-const RACE_PACE_LABEL = { fr: "Allure course", en: "Race pace", it: "Ritmo gara", es: "Ritmo de carrera" };
+const RACE_PACE_LABEL = { fr: "Allure course", en: "Race pace", it: "Ritmo gara", es: "Ritmo de carrera", de: "Wettkampftempo" };
 
 function noteIntensity(zone: string): DanielsIntensity | undefined {
   if (Object.hasOwn(INTENSITY_LABELS, zone)) return zone as DanielsIntensity;
@@ -128,6 +128,8 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
         sessionDiscipline(session) !== "running" ||
         (plan.config.startDate && isoDateOnly(getSessionCalendarDate(monday, week.weekNumber, session.dayOfWeek)) < today)
       ) return session;
+
+      if (session.notes?.startsWith("Effort en montée :")) return session;
 
       const paceNotes = session.paceNotes?.map((note) => {
         const intensity = noteIntensity(note.zone);
@@ -267,6 +269,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     hardestFromBlocks,
     ctx.raceDistance,
     racePace?.intensity,
+    isHillyTemplate(workout),
   );
 
   // Assemble the session.
@@ -285,6 +288,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     notesEn: notesParts.notesEn,
     notesIt: notesParts.notesIt,
     notesEs: notesParts.notesEs,
+    notesDe: notesParts.notesDe,
     // v2 fields
     targetDurationMin: Math.max(20, dur.totalMin),
     loadScore: Math.round(loadScore * 10) / 10,
@@ -697,6 +701,7 @@ function buildPaceNotes(workout: WorkoutTemplate, paces: TrainingPaces, raceInte
       descriptionEn: label.en,
       descriptionIt: label.it,
       descriptionEs: label.es,
+      descriptionDe: label.de,
     });
   }
 
@@ -712,11 +717,13 @@ function buildSessionNotes(
   blockIntensity?: DanielsIntensity | null,
   raceDistance?: RaceDistance,
   raceIntensity?: DanielsIntensity,
-): { notes: string; notesEn: string; notesIt: string; notesEs: string } {
+  hilly = false,
+): { notes: string; notesEn: string; notesIt: string; notesEs: string; notesDe: string } {
   const parts: string[] = [];
   const partsEn: string[] = [];
   const partsIt: string[] = [];
   const partsEs: string[] = [];
+  const partsDe: string[] = [];
 
   // Pace note, prefer what the blocks actually prescribe
   const intensity = blockIntensity ?? sessionTypeToIntensity(sessionType, raceDistance);
@@ -729,10 +736,19 @@ function buildSessionNotes(
     return `${min}:${sec.toString().padStart(2, "0")}`;
   };
 
-  parts.push(`${label.fr} : ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsEn.push(`${label.en}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsIt.push(`${label.it}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsEs.push(`${label.es}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+  if (hilly) {
+    parts.push("Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre");
+    partsEn.push("Uphill effort: follow the session intensity without targeting a pace per kilometre");
+    partsIt.push("Sforzo in salita: segui l'intensità della seduta senza cercare un ritmo al chilometro");
+    partsEs.push("Esfuerzo en subida: sigue la intensidad de la sesión sin buscar un ritmo por kilómetro");
+    partsDe.push("Belastung bergauf: halte dich an die Intensität der Einheit, ohne eine Kilometerpace anzustreben");
+  } else {
+    parts.push(`${label.fr} : ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsEn.push(`${label.en}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsIt.push(`${label.it}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsEs.push(`${label.es}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsDe.push(`${label.de}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+  }
 
   // Elevation
   if (elevationGain && elevationGain > 0 && sessionType === "long_run") {
@@ -740,6 +756,7 @@ function buildSessionNotes(
     partsEn.push(`Race has ${elevationGain}m elevation, include hills`);
     partsIt.push(`La gara ha ${elevationGain}m D+, inserisci del dislivello`);
     partsEs.push(`La carrera tiene ${elevationGain} m D+, incluye desnivel`);
+    partsDe.push(`Der Wettkampf hat ${elevationGain} m Anstieg, baue Höhenmeter ein`);
   }
 
   return {
@@ -747,6 +764,7 @@ function buildSessionNotes(
     notesEn: partsEn.join("\n"),
     notesIt: partsIt.join("\n"),
     notesEs: partsEs.join("\n"),
+    notesDe: partsDe.join("\n"),
   };
 }
 
@@ -761,26 +779,26 @@ export function withFinalNotes(
   raceDistance: RaceDistance,
   elevationGain?: number,
 ): PlanSession {
-  const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs", string>[] = [];
+  const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe", string>[] = [];
   let scaledRepetitions = session.scaledRepetitions;
   if (workout && scaledRepetitions) {
     scaledRepetitions = shownRepetitions(workout, session) ?? undefined;
     if (scaledRepetitions && scaledRepetitions > 1) {
       const n = scaledRepetitions;
-      lines.push({ notes: `${n} répétitions`, notesEn: `${n} repetitions`, notesIt: `${n} ripetute`, notesEs: `${n} repeticiones` });
+      lines.push({ notes: `${n} répétitions`, notesEn: `${n} repetitions`, notesIt: `${n} ripetute`, notesEs: `${n} repeticiones`, notesDe: `${n} Wiederholungen` });
     }
   }
   const km = session.targetDistanceKm;
   if (session.sessionType === "long_run" && km) {
     const size = `${km} km (~${session.estimatedDurationMin} min)`;
-    lines.push({ notes: `Sortie longue : ${size}`, notesEn: `Long run: ${size}`, notesIt: `Lungo: ${size}`, notesEs: `Tirada larga: ${size}` });
+    lines.push({ notes: `Sortie longue : ${size}`, notesEn: `Long run: ${size}`, notesIt: `Lungo: ${size}`, notesEs: `Tirada larga: ${size}`, notesDe: `Langer Lauf: ${size}` });
     const climb = trailLongRunClimb(raceDistance, elevationGain, km);
     if (climb) {
       const gain = `~${climb.gainM} m D+`;
-      lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}` });
+      lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}`, notesDe: `Anstieg: ${gain}` });
     }
   }
   const add = (key: keyof (typeof lines)[number]) =>
     [session[key], ...lines.map((line) => line[key])].filter(Boolean).join("\n") || undefined;
-  return { ...session, scaledRepetitions, notes: add("notes"), notesEn: add("notesEn"), notesIt: add("notesIt"), notesEs: add("notesEs") };
+  return { ...session, scaledRepetitions, notes: add("notes"), notesEn: add("notesEn"), notesIt: add("notesIt"), notesEs: add("notesEs"), notesDe: add("notesDe") };
 }

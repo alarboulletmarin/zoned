@@ -6,6 +6,7 @@ import { prebuiltWeekToPlan } from "@/lib/weekToPlan";
 import type { AssistedPlanConfig, TrainingPlan } from "@/types/plan";
 import { generatePlan } from "./index";
 import { addRaceRecovery } from "./raceRecovery";
+import { normalizeStoredPlan } from "@/lib/planSchema";
 
 const config: AssistedPlanConfig = {
   id: "it",
@@ -22,33 +23,38 @@ const config: AssistedPlanConfig = {
   intermediateGoals: [{ raceDistance: "10K", raceDate: "2027-02-14", priority: "A" }],
 };
 
-/** Every generated French text has its Italian and Spanish twins, with the same number of lines. */
+/** Every generated French text has its Italian, Spanish and German twins, with the same number of lines. */
 function expectTranslated(plan: TrainingPlan) {
   expect(plan.nameIt).toBeTruthy();
   expect(plan.nameEs).toBeTruthy();
+  expect(plan.nameDe).toBeTruthy();
   for (const week of plan.weeks) {
     expect(week.weekLabelIt).toBeTruthy();
     expect(week.weekLabelEs).toBeTruthy();
+    expect(week.weekLabelDe).toBeTruthy();
     for (const s of week.sessions) {
       if (s.notes) {
         expect(s.notesIt?.split("\n").length).toBe(s.notes.split("\n").length);
+        expect(s.notesDe?.split("\n").length).toBe(s.notes.split("\n").length);
         expect(s.notesEs?.split("\n").length).toBe(s.notes.split("\n").length);
       }
       for (const note of s.paceNotes ?? []) {
         expect(note.descriptionIt).toStartWith("Ritmo ");
         expect(note.descriptionEs).toStartWith("Ritmo ");
+        expect(note.descriptionDe).toBeTruthy();
       }
     }
   }
 }
 
-describe("generated plans in Italian and Spanish", () => {
+describe("generated plans in Italian, Spanish and German", () => {
   afterAll(() => setSystemTime());
 
   test("a race plan with climb and an intermediate race", async () => {
     setSystemTime(new Date("2026-12-03T09:00:00"));
     const plan = await generatePlan(config);
     expectTranslated(plan);
+    expectTranslated(normalizeStoredPlan(JSON.parse(JSON.stringify(plan)))!);
     expect(plan.nameIt).toBe("Piano Trail - 25 aprile 2027");
     expect(plan.nameEs).toBe("Plan de trail - 25 de abril de 2027");
     const notes = plan.weeks.flatMap((w) => w.sessions.map((s) => s.notesIt ?? "")).join("\n");
@@ -59,6 +65,9 @@ describe("generated plans in Italian and Spanish", () => {
     for (const text of ["Desnivel:", "La carrera tiene 1500 m D+", "Día de carrera - Trail", "Carrera intermedia: 10 km"]) {
       expect(notesEs).toContain(text);
     }
+    const notesDe = plan.weeks.flatMap((w) => w.sessions.map((s) => s.notesDe ?? "")).join("\n");
+    for (const text of ["Anstieg:", "Der Wettkampf hat 1500 m Anstieg", "Wettkampftag - Trail", "Vorbereitungswettkampf: 10 km"]) expect(notesDe).toContain(text);
+    expect(addRaceRecovery(plan).weeks.at(-1)?.weekLabelDe).toBe("Erholung nach dem Rennen");
     expect(addRaceRecovery(plan).weeks.at(-1)?.weekLabelEs).toBe("Recuperación después de la carrera");
   });
 
@@ -66,8 +75,10 @@ describe("generated plans in Italian and Spanish", () => {
     setSystemTime(new Date("2026-12-03T09:00:00"));
     const plan = await generatePlan({ ...config, raceDate: undefined, intermediateGoals: undefined, planPurpose: "base_building" });
     expectTranslated(plan);
+    expectTranslated(normalizeStoredPlan(JSON.parse(JSON.stringify(plan)))!);
     expect(plan.nameIt).toStartWith("Costruzione della base, ");
     expect(plan.nameEs).toStartWith("Construcción de base, ");
+    expect(plan.nameDe).toStartWith("Grundlagentraining, ");
     expect(plan.weeks.map((w) => w.weekLabelEs)).not.toContain("Semana de carrera");
   });
 });

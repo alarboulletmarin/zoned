@@ -124,6 +124,7 @@ export interface PaceNote {
   descriptionEn: string;  // e.g., "Threshold pace"
   descriptionIt?: string;
   descriptionEs?: string;
+  descriptionDe?: string;
   /** The runner's race pace, in place of the zone's band */
   race?: boolean;
 }
@@ -148,6 +149,7 @@ export interface PlanSession {
   notesEn?: string;
   notesIt?: string;
   notesEs?: string;
+  notesDe?: string;
   // ── New fields (v2, all optional for backward compat) ──
   targetDistanceKm?: number;     // Target distance for this session
   targetDurationMin?: number;    // Refined duration from pace engine
@@ -301,6 +303,7 @@ export interface TrainingPlan {
   nameEn: string;
   nameIt?: string;
   nameEs?: string;
+  nameDe?: string;
   // ── New fields (v2) ──
   version?: number;              // 1 = legacy, 2 = evidence-based engine
   peakWeeklyKm?: number;         // Peak weekly volume

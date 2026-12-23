@@ -492,8 +492,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 32,
-          "notes": "Allure seuil : 6:21 - 6:38/km",
-          "notesEn": "Threshold pace: 6:21 - 6:38/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 37,
           "loadScore": 48.1,
           "paceNotes": [
@@ -598,8 +598,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 33,
-          "notes": "Allure seuil : 6:21 - 6:38/km",
-          "notesEn": "Threshold pace: 6:21 - 6:38/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 37,
           "loadScore": 48.1,
           "paceNotes": [

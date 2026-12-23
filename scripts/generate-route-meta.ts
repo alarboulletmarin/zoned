@@ -27,12 +27,13 @@
  * It runs in milliseconds and works inside a Vercel build.
  */
 
-import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "fs";
 import { dirname, join } from "path";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath, type SupportedLanguage } from "../src/i18n/languages";
 import { pickField } from "../src/lib/i18n-utils";
 import { readSiteStats } from "./site-stats";
 import { replaceDefaultSeo } from "./default-seo";
+import { workoutImage } from "../src/lib/workoutImage";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -313,19 +314,7 @@ interface WorkoutTemplate {
   duration?: number;
 }
 
-/**
- * The card a shared workout link shows.
- *
- * scripts/generate-og-workouts.ts paints one per session. It is a separate,
- * headless-Chrome pass that CI never runs, so the file can legitimately be
- * missing: a session added without regenerating the cards falls back to the
- * library card rather than pointing a crawler at a 404. Checked against
- * public/ because that is the source vite copies into dist/.
- */
-function workoutImage(id: string): string {
-  const card = `og/workout/${id}.png`;
-  return existsSync(join(ROOT, "public", card)) ? card : "og-library.png";
-}
+const workoutImages = readdirSync(join(ROOT, "public/og/workout")).map((file) => `og/workout/${file}`);
 
 function getWorkoutRoutes(): RouteMeta[] {
   const out: RouteMeta[] = [];
@@ -343,7 +332,7 @@ function getWorkoutRoutes(): RouteMeta[] {
         path: `/workout/${w.id}`,
         title: w.name,
         description,
-        image: workoutImage(w.id),
+        image: workoutImage(w.id, workoutImages),
         ogType: "article",
         jsonLd: [
           {

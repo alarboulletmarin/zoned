@@ -585,8 +585,8 @@
     "sessionsCount": "{{count}} Einheiten",
     "difficulty": {
       "beginner": "Einsteiger",
-      "intermediate": "Fortgeschritten",
-      "advanced": "Erfahren",
+      "intermediate": "Geübt",
+      "advanced": "Fortgeschritten",
       "elite": "Elite"
     },
     "day": {

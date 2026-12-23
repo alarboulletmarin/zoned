@@ -174,8 +174,8 @@ export const plan10kIntermediaire: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 47,
-          "notes": "Allure marathon : 5:53 - 6:07/km",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 60,
           "loadScore": 78,
           "paceNotes": [
@@ -280,8 +280,8 @@ export const plan10kIntermediaire: PrebuiltPlan = {
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 49,
-          "notes": "Allure marathon : 5:53 - 6:07/km",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 60,
           "loadScore": 78,
           "paceNotes": [

@@ -1,3 +1,4 @@
+import { workoutImage } from "@/lib/workoutImage";
 import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
@@ -91,6 +92,8 @@ import {
 } from "@/lib/customWorkoutStorage";
 import { publicWorkoutUrl } from "@/lib/share/workoutShare";
 import { pointScene } from "@/components/domain/PointScene";
+
+const workoutImages = Object.keys(import.meta.glob("/public/og/workout/*.png", { eager: true, query: "?url", import: "default" }));
 
 const Plank = pointScene("plank", plankRaw);
 
@@ -498,7 +501,7 @@ export function WorkoutDetailPage() {
         canonical={`/workout/${workout.id}`}
         // Painted per session by scripts/generate-og-workouts.ts, and kept in
         // step with the static shell that generate-route-meta.ts writes.
-        ogImage={`/og/workout/${workout.id}.png`}
+        ogImage={`/${workoutImage(workout.id, workoutImages)}`}
         ogType="article"
         jsonLd={[
           {

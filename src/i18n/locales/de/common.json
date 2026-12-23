@@ -829,8 +829,8 @@
     },
     "difficulty": {
       "beginner": "Einsteiger",
-      "intermediate": "Fortgeschritten",
-      "advanced": "Erfahren"
+      "intermediate": "Geübt",
+      "advanced": "Fortgeschritten"
     },
     "kicker": "{{collections}} Sammlungen, {{groups}} Themen",
     "groupCount_one": "{{count}} Sammlung",
