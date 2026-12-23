@@ -99,18 +99,7 @@ export function generateRaceWeek(
   const dayBeforeRace = (longRunDay - 1 + 7) % 7;
   usedDays.add(dayBeforeRace); // Keep day before race free (rest)
 
-  // A plain jog: no walk-run, nothing meant for after a race, nothing that
-  // needs a pool or a yoga mat.
-  const lightRecovery = allWorkouts.filter(
-    w => w.category === "recovery" &&
-    w.selectionCriteria.relativeLoad === "light" &&
-    getDifficultyLevel(w.difficulty) <= getDifficultyLevel(difficulty)
-  );
-  const plainJogs = lightRecovery.filter((w) => {
-    const tags = w.selectionCriteria.tags;
-    return !tags.includes("walk-run") && !tags.includes("post-race") && !tags.includes("situational");
-  });
-  const recoveryWorkouts = plainJogs.length > 0 ? plainJogs : lightRecovery;
+  const recoveryWorkouts = plainJogs(allWorkouts, difficulty);
 
   // Only add easy runs on non-consecutive days, well before the race
   const candidateDays = [0, 1, 2, 3, 4, 5, 6]
@@ -216,6 +205,98 @@ export function generateRaceWeek(
     weekLabelIt: "Settimana gara",
     weekLabelEs: "Semana de carrera",
   };
+}
+
+/**
+ * A plain jog: no walk-run, nothing meant for after a race, nothing that
+ * needs a pool or a yoga mat.
+ */
+export function plainJogs(workouts: WorkoutTemplate[], difficulty: Difficulty): WorkoutTemplate[] {
+  const light = workouts.filter(
+    (w) => w.category === "recovery" &&
+    w.selectionCriteria.relativeLoad === "light" &&
+    getDifficultyLevel(w.difficulty) <= getDifficultyLevel(difficulty)
+  );
+  const plain = light.filter((w) => {
+    const tags = w.selectionCriteria.tags;
+    return !tags.includes("walk-run") && !tags.includes("post-race") && !tags.includes("situational");
+  });
+  return plain.length > 0 ? plain : light;
+}
+
+/** `session` turned into an easy jog of `minutes`, on a template the week does not hold yet */
+export function toEasyJog(
+  session: PlanSession,
+  minutes: number,
+  week: PlanWeek,
+  jogs: Pick<WorkoutTemplate, "id">[],
+  easyPaceMinKm: number,
+  notes: Pick<PlanSession, "notes" | "notesEn" | "notesIt" | "notesEs">,
+): PlanSession {
+  const used = new Set(week.sessions.map((s) => s.workoutId));
+  const free = jogs.filter((w) => !used.has(w.id));
+  const pool = free.length > 0 ? free : jogs;
+  return {
+    dayOfWeek: session.dayOfWeek,
+    workoutId: pool[session.dayOfWeek % Math.max(1, pool.length)]?.id ?? session.workoutId,
+    sessionType: "recovery",
+    isKeySession: false,
+    estimatedDurationMin: minutes,
+    targetDurationMin: minutes,
+    targetDistanceKm: Math.round((minutes / easyPaceMinKm) * 2) / 2,
+    loadScore: computeBlockLoad(minutes, 2),
+    ...notes,
+  };
+}
+
+/** The last long run and the last key session before a race, in days */
+const LONG_RUN_MIN_DAYS_BEFORE_RACE = 5;
+
+/**
+ * Ease the week before a race that falls early in the next one.
+ *
+ * The race week only rules its own days: with a race on Monday, the Sunday
+ * long run landed on the eve. `raceDay` is the weekday of the race, in the
+ * week after `week`. Returns whether anything changed.
+ */
+export function easeWeekBeforeRace(
+  week: PlanWeek,
+  raceDay: number,
+  raceDistance: RaceDistance,
+  jogs: Pick<WorkoutTemplate, "id">[],
+  easyPaceMinKm: number,
+): boolean {
+  const daysBefore = (s: PlanSession) => raceDay + 7 - s.dayOfWeek;
+  let changed = false;
+  for (const s of [...week.sessions]) {
+    const days = daysBefore(s);
+    if (s.workoutId.startsWith("__")) continue;
+    // Rest on the eve, and no strength work two days out
+    if (days <= (s.sessionType === "strength" ? 2 : 1)) {
+      week.sessions = week.sessions.filter((x) => x !== s);
+      changed = true;
+      continue;
+    }
+    if (s.sessionType === "strength") continue;
+    const tooLate = (s.sessionType === "long_run" && days < LONG_RUN_MIN_DAYS_BEFORE_RACE)
+      || (s.isKeySession && days < SHARPENER_MIN_DAYS_BEFORE_RACE);
+    const longest = days === OPENER_DAYS_BEFORE_RACE ? OPENER_MIN : RACE_WEEK_MAX_SESSION_MIN[raceDistance];
+    if (!tooLate && (days >= SHARPENER_MIN_DAYS_BEFORE_RACE || s.estimatedDurationMin <= longest)) continue;
+    const jog = toEasyJog(s, Math.min(longest, s.estimatedDurationMin), week, jogs, easyPaceMinKm, {
+      notes: "Footing léger, la course approche",
+      notesEn: "Easy jog, the race is close",
+      notesIt: "Corsa facile, la gara è vicina",
+      notesEs: "Trote suave, la carrera está cerca",
+    });
+    week.sessions = week.sessions.map((x) => (x === s ? jog : x));
+    changed = true;
+  }
+  if (changed) {
+    week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    const longRun = week.sessions.find((s) => s.sessionType === "long_run");
+    week.targetLongRunKm = longRun?.targetDistanceKm ?? 0;
+  }
+  return changed;
 }
 
 /** A short race-pace session written for the taper, at or below the runner's level */

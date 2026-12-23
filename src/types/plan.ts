@@ -124,6 +124,8 @@ export interface PaceNote {
   descriptionEn: string;  // e.g., "Threshold pace"
   descriptionIt?: string;
   descriptionEs?: string;
+  /** The runner's race pace, in place of the zone's band */
+  race?: boolean;
 }
 
 // ── Plan session (single scheduled workout) ────────────────────────

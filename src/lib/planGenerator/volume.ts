@@ -32,6 +32,7 @@ import {
   TAPER_VOLUME_PCT,
   RACE_WEEK_VOLUME_PCT,
   getGoalModifiers,
+  weeklyFloorKm,
 } from "./constants";
 
 // ── Types ──────────────────────────────────────────────────────
@@ -124,10 +125,7 @@ export function calculateVolumeProgression(
     ? 1.10                              // already at or above target: hold and nudge
     : (totalWeeks >= 8 ? 1.30 : 1.15);  // room to build
 
-  // Every scheduled day has to be worth running. Spreading 15km over 5 days
-  // yields 3km sessions, which the plan then cannot honour.
-  const MIN_KM_PER_SESSION = 3.5;
-  const volumeFloor = Math.round(daysPerWeek * MIN_KM_PER_SESSION);
+  const volumeFloor = weeklyFloorKm(daysPerWeek);
 
   // The distance itself sets a floor: fewer training days and a "finish" goal
   // lower the ceiling, but not below what the race needs (a 4-day marathon
@@ -147,9 +145,7 @@ export function calculateVolumeProgression(
   const peakPhase = phases.find(p => p.phase === "peak");
   const peakStart = peakPhase?.startWeek ?? taperStart;
 
-  const maxLoadWeeks = goalMods.recoveryFrequency > 0
-    ? goalMods.recoveryFrequency
-    : MAX_CONSECUTIVE_LOAD_WEEKS;
+  const maxLoadWeeks = MAX_CONSECUTIVE_LOAD_WEEKS;
   const recoveryPct = goalMods.recoveryVolumePct > 0
     ? goalMods.recoveryVolumePct
     : RECOVERY_WEEK_VOLUME_PCT;

@@ -66,7 +66,7 @@ describe("generated plans in Italian and Spanish", () => {
     setSystemTime(new Date("2026-12-03T09:00:00"));
     const plan = await generatePlan({ ...config, raceDate: undefined, intermediateGoals: undefined, planPurpose: "base_building" });
     expectTranslated(plan);
-    expect(plan.nameIt).toStartWith("Costruzione della base · ");
+    expect(plan.nameIt).toStartWith("Costruzione della base, ");
     expect(plan.nameEs).toStartWith("Construcción de base, ");
     expect(plan.weeks.map((w) => w.weekLabelEs)).not.toContain("Semana de carrera");
   });

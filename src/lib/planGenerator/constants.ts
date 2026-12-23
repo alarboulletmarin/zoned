@@ -441,12 +441,8 @@ export interface GoalModifiers {
   volumeMultiplier: number;
   /** Max quality sessions per week override (0 = use default from weekTemplate) */
   maxQualitySessions: number;
-  /** Intensity split: fraction of hard work (vs easy). Lower = more conservative. */
-  hardFraction: number;
   /** Phase distribution adjustment: shift base% by this amount */
   basePhaseShift: number;
-  /** Recovery week frequency override (0 = use default) */
-  recoveryFrequency: number;
   /** Recovery week volume override, share of the previous load week (0 = default) */
   recoveryVolumePct: number;
   /** Long run progression increment multiplier */
@@ -457,27 +453,21 @@ export const GOAL_MODIFIERS: Record<TrainingGoal, GoalModifiers> = {
   finish: {
     volumeMultiplier: 0.90,       // 10% less volume
     maxQualitySessions: 1,        // Only 1 quality session/week
-    hardFraction: 0.15,           // 85/15 split (more conservative than 80/20)
     basePhaseShift: 0.05,         // +5% base phase (more aerobic foundation)
-    recoveryFrequency: 3,         // Recovery every 3 weeks (more frequent)
     recoveryVolumePct: 0.75,      // Deeper recovery weeks
     longRunIncrementMultiplier: 0.8, // Slower long run progression
   },
   time: {
     volumeMultiplier: 1.0,        // Standard volume
     maxQualitySessions: 0,        // Use default (from weekTemplate)
-    hardFraction: 0.20,           // Standard 80/20
     basePhaseShift: 0,            // No adjustment
-    recoveryFrequency: 0,         // Use default (load-based)
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.0,
   },
   compete: {
     volumeMultiplier: 1.12,       // 12% more volume
     maxQualitySessions: 3,        // Up to 3 quality sessions/week (advanced)
-    hardFraction: 0.25,           // 75/25 split (pyramidal, still safe)
     basePhaseShift: -0.05,        // -5% base (more time in build/peak)
-    recoveryFrequency: 0,         // Use default (load-based)
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.15, // Faster long run progression
   },
@@ -643,3 +633,11 @@ export const INTERMEDIATE_RACE_VOLUME: Record<RacePriority, {
   B: { raceWeekPct: 0.70, preRaceWeekPct: 0.90, postRaceWeekPct: 0.80 },
   C: { raceWeekPct: 0.85, preRaceWeekPct: 1.00, postRaceWeekPct: 0.90 },
 };
+
+/**
+ * The lightest week a plan can ask for: every scheduled day has to be worth
+ * running. 15 km over 5 days is 3 km a session, which no plan can honour.
+ */
+export function weeklyFloorKm(daysPerWeek: number): number {
+  return Math.round(daysPerWeek * 3.5);
+}
