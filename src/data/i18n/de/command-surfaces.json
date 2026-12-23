@@ -1,4 +1,14 @@
 {
+  "beginner-start": {
+    "$src": "4eaa67dd",
+    "title": "Von null auf 30 Minuten",
+    "subtitle": "Du fängst an: ein Plan, der Gehen und Laufen abwechselt"
+  },
+  "out-of-breath": {
+    "$src": "33c096f9",
+    "title": "Außer Atem? Mach langsamer",
+    "subtitle": "Grundlagenausdauer, das Tempo, bei dem du noch reden kannst"
+  },
   "calculators": {
     "$src": "2b3b7ced",
     "subtitle": "Alle Berechnungs- und Umrechnungstools",
