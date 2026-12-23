@@ -9,6 +9,9 @@
 
 import { activitySlotInfo, isActivitySession } from "@/lib/activitySession";
 import { createFreePlan } from "@/lib/createFreePlan";
+import { isoDateOnly } from "@/lib/planDates";
+import { preparePlanForStorage } from "@/lib/planSchema";
+import { layerFor, mondayOf, type TodayComposition } from "@/lib/todayComposition";
 import { isOptional } from "@/i18n/languages";
 import { getLanguage, pickField } from "@/lib/i18n-utils";
 import { defaultPrecisionFor, initialDurationFor } from "@/lib/sessionPrecision";
@@ -147,6 +150,27 @@ export function createEmptyWeekPlan(name: string): TrainingPlan {
   const plan = createFreePlan(name, 1, undefined, { daysPerWeek: 4 });
   plan.config.isSingleWeek = true;
   return plan;
+}
+
+/** The empty week already placed on `monday` that nothing has touched since it
+ *  was created: same shape as a new one, id and creation date aside. */
+export function findUntouchedWeek(
+  plans: TrainingPlan[],
+  composition: TodayComposition,
+  monday: Date,
+  name: string,
+): TrainingPlan | undefined {
+  const shape = (p: TrainingPlan) =>
+    JSON.stringify(
+      preparePlanForStorage({
+        ...p,
+        id: "-",
+        config: { ...p.config, id: "-", createdAt: "2000-01-01T00:00:00.000Z" },
+      }),
+    );
+  const empty = shape(createEmptyWeekPlan(name));
+  const anchor = isoDateOnly(mondayOf(monday));
+  return plans.find((p) => layerFor(composition, p.id)?.anchor === anchor && shape(p) === empty);
 }
 
 /** A single-week plan pre-filled from a generated 80/20 week. */
