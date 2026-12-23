@@ -72,9 +72,9 @@
       "line": "Una sola sesión, el {{day}}. Nada más que prever."
     },
     "week": {
-      "title": "Organizo mi semana",
+      "title": "Monto mi semana",
       "text": "Tus días, tus sesiones, sin fecha de fin.",
-      "cta": "Organizar mi semana",
+      "cta": "Montar mi semana",
       "head": "tu semana",
       "line": "Tres salidas donde quieras, modificables en cualquier momento."
     }
@@ -153,7 +153,7 @@
     "title": "Lo que sigo",
     "body": "Hoy muestra, día a día, las sesiones de todo lo que sigues.",
     "moveHere": "Seguir en la semana del {{date}}",
-    "newWeek": "Organizar una semana",
+    "newWeek": "Montar una semana",
     "newPlan": "Crear un plan",
     "switchPlan": "Seguir {{name}}",
     "merge": "Añadir al plan {{plan}}, semana {{n}}",

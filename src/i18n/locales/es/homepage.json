@@ -93,8 +93,8 @@
       "sessionsPerWeek": "sesiones / semana",
       "choose": "elegir",
       "legend": "Fases de un macrociclo",
-      "phases": { "base": "Base aeróbica", "build": "Construcción", "peak": "Específica", "taper": "Puesta a punto" },
-      "fig": "Fig. 03, fases tipo de un macrociclo: base, construcción, específica y puesta a punto",
+      "phases": { "base": "Base aeróbica", "build": "Desarrollo", "peak": "Específica", "taper": "Puesta a punto" },
+      "fig": "Fig. 03, fases tipo de un macrociclo: base, desarrollo, específica y puesta a punto",
       "distance": { "5K": "5K", "10K": "10K", "semi": "Medio", "marathon": "Maratón", "trail": "Trail" }
     },
     "s06": {

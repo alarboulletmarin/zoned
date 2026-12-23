@@ -512,7 +512,7 @@ function formatStepInline(step: WorkoutStep, lang: SupportedLanguage): string {
     return `${step.count} × (${content})${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
   }
 
-  return `${step.count} ${pickLocaleValue({ fr: "blocs de", en: "blocks of" }, lang)} ${content}${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
+  return `${step.count} ${pickLocaleValue({ fr: "blocs de", en: "blocks of", it: "blocchi di", de: "Blöcke à", es: "bloques de" }, lang)} ${content}${betweenRecovery ? ` + ${betweenRecovery}` : ""}`;
 }
 
 function formatLoopContent(steps: WorkoutStep[], lang: SupportedLanguage): string {
@@ -537,7 +537,7 @@ function formatBetweenInline(
   }
 
   const content = steps.map((step) => formatStepInline(step, lang)).join(" + ");
-  return includeRecoveryWord ? `${content} ${pickLocaleValue({ fr: "récup", en: "recovery" }, lang)}` : content;
+  return includeRecoveryWord ? `${content} ${pickLocaleValue({ fr: "récup", en: "recovery", it: "recupero", de: "Erholung", es: "recuperación" }, lang)}` : content;
 }
 
 function formatRecoveryToken(
@@ -550,7 +550,7 @@ function formatRecoveryToken(
   const zoneSuffix = zoneNumbers.length > 0 && !(zoneNumbers.length === 1 && zoneNumbers[0] === 1)
     ? ` ${segment.zone}`
     : "";
-  const recoveryWord = includeRecoveryWord ? ` ${pickLocaleValue({ fr: "récup", en: "recovery" }, lang)}` : "";
+  const recoveryWord = includeRecoveryWord ? ` ${pickLocaleValue({ fr: "récup", en: "recovery", it: "recupero", de: "Erholung", es: "recuperación" }, lang)}` : "";
 
   return `${base}${recoveryWord}${zoneSuffix}`;
 }

@@ -1,8 +1,8 @@
 {
   "macrocycle": {
     "$src": "72cd2a3f",
-    "example": "Para un maratón en abril, tu macrociclo de 20 semanas podría incluir 8 semanas de base, 8 de desarrollo, 3 de puesta a punto y 1 de descarga previa.",
-    "fullDefinition": "El macrociclo es la unidad más amplia de planificación del entrenamiento y suele abarcar una temporada completa o un año. Incluye todas las fases de preparación que conducen a uno o varios objetivos principales. Un macrociclo típico comprende fases de base, desarrollo, puesta a punto y recuperación.",
+    "example": "Para un maratón en abril, tu macrociclo de 20 semanas podría incluir 8 semanas de base, 8 de desarrollo, 3 de pico y 1 de puesta a punto.",
+    "fullDefinition": "El macrociclo es la unidad más amplia de planificación del entrenamiento y suele abarcar una temporada completa o un año. Incluye todas las fases de preparación que conducen a uno o varios objetivos principales. Un macrociclo típico comprende fases de base, desarrollo, pico y recuperación.",
     "shortDefinition": "Periodo de planificación a largo plazo, normalmente una temporada completa.",
     "term": "Macrociclo"
   },
@@ -22,17 +22,17 @@
   },
   "taper": {
     "$src": "7657d48c",
-    "example": "Para un maratón, una descarga de 3 semanas: semana 1, -30 % de volumen; semana 2, -50 %; semana 3, -70 %, con 2 sesiones específicas por semana.",
-    "fullDefinition": "La descarga previa a la competición, o taper, es una reducción planificada del volumen de entrenamiento durante las 1-3 semanas anteriores a una competición importante. Busca disipar la fatiga y mantener la forma adquirida. El volumen se reduce un 40-60 %, pero se mantiene la intensidad de las sesiones clave para conservar las adaptaciones neuromusculares.",
+    "example": "Para un maratón, una puesta a punto de 3 semanas: semana 1, -30 % de volumen; semana 2, -50 %; semana 3, -70 %, con 2 sesiones específicas por semana.",
+    "fullDefinition": "La puesta a punto, o taper, es una reducción planificada del volumen de entrenamiento durante las 1-3 semanas anteriores a una competición importante. Busca disipar la fatiga y mantener la forma adquirida. El volumen se reduce un 40-60 %, pero se mantiene la intensidad de las sesiones clave para conservar las adaptaciones neuromusculares.",
     "shortDefinition": "Reducción progresiva del volumen antes de competir para llegar con frescura.",
-    "term": "Descarga previa a la competición"
+    "term": "Puesta a punto"
   },
   "peaking": {
     "$src": "2ed7fd80",
     "example": "Para un Ironman, el pico de forma se planifica para la última semana: sesiones muy cortas a ritmo de competición, mucho descanso y una nutrición optimizada.",
-    "fullDefinition": "La puesta a punto consiste en alcanzar el mejor estado de forma para una competición concreta. Combina las últimas semanas de trabajo específico con la descarga previa para optimizar a la vez la forma (CTL) y la frescura (TSB positivo). Un buen pico de forma solo se mantiene 1-2 semanas, de ahí la importancia de elegir bien los objetivos.",
+    "fullDefinition": "Buscar el pico de forma consiste en alcanzar el mejor estado para una competición concreta. Combina las últimas semanas de trabajo específico con la puesta a punto para optimizar a la vez la forma (CTL) y la frescura (TSB positivo). Un buen pico solo se mantiene 1-2 semanas, de ahí la importancia de elegir bien los objetivos.",
     "shortDefinition": "Fase final de preparación que busca el máximo rendimiento el día de la carrera.",
-    "term": "Puesta a punto"
+    "term": "Pico de forma"
   },
   "base-building": {
     "$src": "9a293b62",
@@ -71,7 +71,7 @@
   },
   "block-periodization": {
     "$src": "b9650804",
-    "example": "Preparación de maratón: bloque 1 (4 semanas), volumen de resistencia; bloque 2 (4 semanas), trabajo de umbral; bloque 3 (3 semanas), ritmo específico de maratón; después, descarga previa.",
+    "example": "Preparación de maratón: bloque 1 (4 semanas), volumen de resistencia; bloque 2 (4 semanas), trabajo de umbral; bloque 3 (3 semanas), ritmo específico de maratón; después, puesta a punto.",
     "fullDefinition": "La periodización por bloques concentra el entrenamiento en desarrollar una cualidad concreta durante 2-4 semanas antes de pasar a la siguiente. Cada bloque acumula trabajo dirigido (por ejemplo, un bloque de resistencia, otro de umbral y otro de velocidad). Este método puede ser más eficaz para deportistas avanzados que buscan maximizar cualidades específicas.",
     "shortDefinition": "Concentración del trabajo en cualidades concretas mediante bloques sucesivos.",
     "term": "Periodización por bloques"
@@ -183,7 +183,7 @@
   },
   "tsb": {
     "$src": "3af2f6a9",
-    "example": "Después de 3 semanas de carga progresiva, tu TSB puede estar en -20. Tras 10 días de descarga previa, sube a +15, ideal para una carrera.",
+    "example": "Después de 3 semanas de carga progresiva, tu TSB puede estar en -20. Tras 10 días de puesta a punto, sube a +15, ideal para una carrera.",
     "fullDefinition": "El TSB es la diferencia entre la CTL y la ATL (TSB = CTL - ATL). Un TSB positivo indica que el deportista está fresco y potencialmente en condiciones de rendir. Un TSB negativo indica fatiga acumulada. Para una competición importante, se suele buscar un TSB de entre +10 y +25.",
     "shortDefinition": "Diferencia entre la forma (CTL) y la fatiga (ATL) que indica la frescura.",
     "term": "Balance de estrés del entrenamiento"
@@ -752,7 +752,7 @@
   "charge-glucidique": {
     "$src": "8adbb090",
     "example": "Los 3 días anteriores al maratón, pasa a unos 10 g de hidratos de carbono/kg al día: pasta, arroz, pan y fruta. Un corredor de 70 kg buscaría unos 700 g diarios. Reduce la fibra y las grasas para compensar.",
-    "fullDefinition": "La carga de hidratos de carbono, o supercompensación de glucógeno, busca maximizar las reservas musculares de glucógeno antes de una prueba de resistencia. El protocolo moderno consiste en aumentar la ingesta a 8-12 g/kg al día durante los 2-3 días previos a la carrera, reduciendo a la vez el volumen de entrenamiento (descarga previa). Puede aumentar las reservas un 25-50 % respecto a una dieta normal. Solo resulta beneficiosa para esfuerzos de más de 90 minutos; en distancias menores bastan las reservas normales. No la confundas con comer más: se trata de cambiar la proporción de hidratos, no de duplicar las calorías.",
+    "fullDefinition": "La carga de hidratos de carbono, o supercompensación de glucógeno, busca maximizar las reservas musculares de glucógeno antes de una prueba de resistencia. El protocolo moderno consiste en aumentar la ingesta a 8-12 g/kg al día durante los 2-3 días previos a la carrera, reduciendo a la vez el volumen de entrenamiento (puesta a punto). Puede aumentar las reservas un 25-50 % respecto a una dieta normal. Solo resulta beneficiosa para esfuerzos de más de 90 minutos; en distancias menores bastan las reservas normales. No la confundas con comer más: se trata de cambiar la proporción de hidratos, no de duplicar las calorías.",
     "shortDefinition": "Estrategia de aumentar los hidratos de carbono antes de una carrera larga para maximizar las reservas de glucógeno.",
     "term": "Carga de hidratos de carbono"
   },

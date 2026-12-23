@@ -57,7 +57,7 @@ export function SEOHead({
 
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
-    : `${SITE_NAME}, ${pickLocaleValue({ en: "Science-Based Running Workouts", fr: "Séances de course scientifiques par zones" }, lang)}`;
+    : `${SITE_NAME}, ${pickLocaleValue({ en: "Science-Based Running Workouts", fr: "Séances de course scientifiques par zones", it: "Sedute di corsa per zone, basate sulla scienza", de: "Wissenschaftlich fundierte Laufeinheiten nach Zonen", es: "Sesiones de carrera por zonas con base científica" }, lang)}`;
 
   const baseLoc = canonical || "/";
 

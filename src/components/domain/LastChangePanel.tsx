@@ -1,18 +1,15 @@
 import { useTranslation } from "react-i18next";
-import { usePickLang } from "@/lib/i18n-utils";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 interface LastChangePanelProps {
   label: string;
-  labelEn: string;
   at: string; // ISO datetime
   onUndo: () => void;
 }
 
-export function LastChangePanel({ label, labelEn, at, onUndo }: LastChangePanelProps) {
+export function LastChangePanel({ label, at, onUndo }: LastChangePanelProps) {
   const { t } = useTranslation("plan");
-  const pick = usePickLang();
 
   // Hide if older than 24h
   const ageMs = Date.now() - new Date(at).getTime();
@@ -24,12 +21,10 @@ export function LastChangePanel({ label, labelEn, at, onUndo }: LastChangePanelP
     : ageMin < 60 ? t("lastChange.minutesAgo", { count: ageMin })
     : t("lastChange.hoursAgo", { count: Math.floor(ageMin / 60) });
 
-  const displayLabel = pick({ field: label, fieldEn: labelEn }, "field");
-
   return (
     <Alert
       kind="info"
-      title={displayLabel}
+      title={label}
       className="zn-plast"
       action={
         <Button variant="outline" size="sm" onClick={onUndo}>

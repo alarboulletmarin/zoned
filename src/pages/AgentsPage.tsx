@@ -149,7 +149,7 @@ export function AgentsPage() {
                             ? `, ${t("agentsPage.defaultValue", { value: p.default })}`
                             : ""}
                       </td>
-                      <td>{pickLocale({ fr: p.noteFr, en: p.note })}</td>
+                      <td>{pickLocale({ fr: p.noteFr, en: p.note, it: p.noteIt, de: p.noteDe, es: p.noteEs })}</td>
                     </tr>
                   ))}
                 </tbody>

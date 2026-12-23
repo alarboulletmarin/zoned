@@ -381,7 +381,7 @@ export function PrebuiltPlanDetailPage() {
               >
                 {prebuilt.weeks.map((week) => {
                   const isExpanded = expandedWeeks.has(week.weekNumber);
-                  const weekLabel = pick(week, "weekLabel") || pickLocale({ en: `W${week.weekNumber}`, fr: `S${week.weekNumber}` });
+                  const weekLabel = pick(week, "weekLabel") || pickLocale({ en: `W${week.weekNumber}`, fr: `S${week.weekNumber}`, it: `S${week.weekNumber}`, de: `W${week.weekNumber}`, es: `S${week.weekNumber}` });
 
                   return (
                     <div key={week.weekNumber} className="zn-pw__wk">

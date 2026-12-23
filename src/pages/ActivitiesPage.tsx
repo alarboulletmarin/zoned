@@ -237,7 +237,7 @@ export function ActivitiesPage() {
                           onClick={() => log.edit(activity)}
                         >
                           <span className="zn-acts__date zn-mono">
-                            {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}` })}
+                            {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}`, it: `${d}/${m}`, de: `${d}.${m}.`, es: `${d}/${m}` })}
                           </span>
                           <Icon size={20} className="zn-acts__icon" />
                           <span className="zn-acts__what">

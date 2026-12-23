@@ -144,6 +144,11 @@ export function getDateInputLang(): string {
 }
 
 /** A name typed by the runner is the same in every language. */
+/** `{ labelEs: text }` for a Spanish reader: a stored text only their language bundle can give. */
+export function inReaderLanguage<F extends string>(field: F, text: string): Record<`${F}${string}`, string> {
+  return { [`${field}${LANGUAGES[getLanguage()].suffix}`]: text } as Record<`${F}${string}`, string>;
+}
+
 export function everyLanguage(field: string, value: string): Record<string, string> {
   return Object.fromEntries(Object.values(LANGUAGES).map(({ suffix }) => [`${field}${suffix}`, value]));
 }

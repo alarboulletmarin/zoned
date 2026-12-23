@@ -99,7 +99,7 @@ import {
 } from "@/lib/todayComposition";
 import { isoDateOnly } from "@/lib/planDates";
 import { buildScanSchedule } from "@/lib/scanSchedule";
-import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage, inReaderLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getPeakZone, isStrengthWorkout } from "@/types";
 import { WEEK_CATEGORIES, type WeekCategory } from "@/types/plan";
@@ -756,6 +756,7 @@ export function WeekViewPage() {
     const ok = mergeWeekIntoPlan(mergeTarget.plan.id, mergeTarget.weekNumber, plan.id, mode, {
       label: t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber, lng: "fr" }),
       labelEn: t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber, lng: "en" }),
+      ...inReaderLanguage("label", t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber })),
     });
     if (!ok) {
       toast.error(t("library:weekly.merge.failed"));

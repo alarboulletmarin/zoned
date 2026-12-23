@@ -980,8 +980,8 @@
     "week": {
       "title": "Semana {{n}}",
       "of": "de {{total}}",
-      "meta": "{{phase}}, del {{dates}}",
-      "range": "Del {{from}} al {{to}}",
+      "meta": "{{phase}}, {{dates}}",
+      "range": "del {{from}} al {{to}}",
       "prev": "Semana anterior",
       "next": "Semana siguiente",
       "sessions": "Las sesiones de la semana {{n}}",

@@ -47,11 +47,9 @@ export interface AdaptationChange {
   descriptionEn: string;
 }
 
-export interface AdaptationPreview {
+export interface AdaptationPreview extends Summary {
   adapted: boolean;
   changes: AutoChange[];
-  summary: string;
-  summaryEn: string;
   updatedPlan: TrainingPlan;
 }
 
@@ -153,45 +151,72 @@ function makeRecoveryWeek(week: PlanWeek, multiplier: number): void {
 
 // ── Summary builder ────────────────────────────────────────────
 
-function buildSummary(changes: AutoChange[]): { summary: string; summaryEn: string } {
-  if (changes.length === 0) return { summary: "", summaryEn: "" };
+type Summary = Record<"summary" | "summaryEn" | "summaryIt" | "summaryDe" | "summaryEs", string>;
 
-  const volumeChanges = changes.filter(c => c.kind === "volume_adjusted");
-  const recoveryChanges = changes.filter(c => c.kind === "recovery_inserted");
-  const missedChanges = changes.filter(c => c.kind === "unplaced");
+const NO_SUMMARY: Summary = { summary: "", summaryEn: "", summaryIt: "", summaryDe: "", summaryEs: "" };
 
-  const parts: string[] = [];
-  const partsEn: string[] = [];
+function buildSummary(changes: AutoChange[]): Summary {
+  const parts: Summary[] = [];
+  const weeksOf = (list: AutoChange[]) => list.map((c) => c.weekNumber).join(", ");
 
-  if (recoveryChanges.length > 0) {
-    const weeks = recoveryChanges.map(c => c.weekNumber).join(", ");
-    parts.push(`Semaine(s) ${weeks} convertie(s) en récupération`);
-    partsEn.push(`Week(s) ${weeks} converted to recovery`);
+  const recovery = changes.filter((c) => c.kind === "recovery_inserted");
+  const volume = changes.filter((c) => c.kind === "volume_adjusted");
+  const fatigue = volume.filter((c) => c.reason === "fatigue");
+  const capacity = volume.filter((c) => c.reason === "capacity");
+  const missed = changes.filter((c) => c.kind === "unplaced").length;
+
+  if (recovery.length > 0) {
+    const weeks = weeksOf(recovery);
+    const many = recovery.length > 1;
+    parts.push({
+      summary: `Semaine(s) ${weeks} convertie(s) en récupération`,
+      summaryEn: `Week(s) ${weeks} converted to recovery`,
+      summaryIt: many ? `Settimane ${weeks} trasformate in recupero` : `Settimana ${weeks} trasformata in recupero`,
+      summaryDe: many ? `Wochen ${weeks} in Erholung umgewandelt` : `Woche ${weeks} in Erholung umgewandelt`,
+      summaryEs: many ? `Semanas ${weeks} convertidas en recuperación` : `Semana ${weeks} convertida en recuperación`,
+    });
+  }
+  if (fatigue.length > 0) {
+    const weeks = weeksOf(fatigue);
+    const many = fatigue.length > 1;
+    parts.push({
+      summary: `Volume réduit semaine(s) ${weeks} (fatigue détectée)`,
+      summaryEn: `Volume reduced week(s) ${weeks} (fatigue detected)`,
+      summaryIt: `Volume ridotto, ${many ? "settimane" : "settimana"} ${weeks} (fatica rilevata)`,
+      summaryDe: `Umfang reduziert, ${many ? "Wochen" : "Woche"} ${weeks} (Ermüdung erkannt)`,
+      summaryEs: `Volumen reducido, ${many ? "semanas" : "semana"} ${weeks} (fatiga detectada)`,
+    });
+  }
+  if (capacity.length > 0) {
+    const weeks = weeksOf(capacity);
+    const many = capacity.length > 1;
+    parts.push({
+      summary: `Volume augmenté semaine(s) ${weeks} (bonne adaptation)`,
+      summaryEn: `Volume increased week(s) ${weeks} (good adaptation)`,
+      summaryIt: `Volume aumentato, ${many ? "settimane" : "settimana"} ${weeks} (buon adattamento)`,
+      summaryDe: `Umfang erhöht, ${many ? "Wochen" : "Woche"} ${weeks} (gute Anpassung)`,
+      summaryEs: `Volumen aumentado, ${many ? "semanas" : "semana"} ${weeks} (buena adaptación)`,
+    });
+  }
+  if (missed > 0) {
+    const many = missed > 1;
+    parts.push({
+      summary: `${missed} séance(s) clé(s) manquée(s) à reprogrammer`,
+      summaryEn: `${missed} key session(s) missed, consider rescheduling`,
+      summaryIt: many ? `${missed} sedute chiave saltate da riprogrammare` : "1 seduta chiave saltata da riprogrammare",
+      summaryDe: many ? `${missed} verpasste Schlüsseleinheiten neu planen` : "1 verpasste Schlüsseleinheit neu planen",
+      summaryEs: many ? `${missed} sesiones clave perdidas por reprogramar` : "1 sesión clave perdida por reprogramar",
+    });
   }
 
-  if (volumeChanges.length > 0) {
-    const fatigueChanges = volumeChanges.filter(c => c.reason === "fatigue");
-    const capacityChanges = volumeChanges.filter(c => c.reason === "capacity");
-    if (fatigueChanges.length > 0) {
-      const weeks = fatigueChanges.map(c => c.weekNumber).join(", ");
-      parts.push(`Volume réduit semaine(s) ${weeks} (fatigue détectée)`);
-      partsEn.push(`Volume reduced week(s) ${weeks} (fatigue detected)`);
-    }
-    if (capacityChanges.length > 0) {
-      const weeks = capacityChanges.map(c => c.weekNumber).join(", ");
-      parts.push(`Volume augmenté semaine(s) ${weeks} (bonne adaptation)`);
-      partsEn.push(`Volume increased week(s) ${weeks} (good adaptation)`);
-    }
-  }
-
-  if (missedChanges.length > 0) {
-    parts.push(`${missedChanges.length} séance(s) clé(s) manquée(s) à reprogrammer`);
-    partsEn.push(`${missedChanges.length} key session(s) missed, consider rescheduling`);
-  }
-
+  if (parts.length === 0) return NO_SUMMARY;
+  const join = (key: keyof Summary) => `${parts.map((part) => part[key]).join(". ")}.`;
   return {
-    summary: parts.join(". ") + ".",
-    summaryEn: partsEn.join(". ") + ".",
+    summary: join("summary"),
+    summaryEn: join("summaryEn"),
+    summaryIt: join("summaryIt"),
+    summaryDe: join("summaryDe"),
+    summaryEs: join("summaryEs"),
   };
 }
 
@@ -208,8 +233,7 @@ export function computeAdaptation(
   const noChange: AdaptationPreview = {
     adapted: false,
     changes: [],
-    summary: "",
-    summaryEn: "",
+    ...NO_SUMMARY,
     updatedPlan: plan,
   };
 
@@ -370,13 +394,10 @@ export function computeAdaptation(
 
   if (changes.length === 0) return noChange;
 
-  const { summary, summaryEn } = buildSummary(changes);
-
   return {
     adapted: true,
     changes,
-    summary,
-    summaryEn,
+    ...buildSummary(changes),
     updatedPlan: draft,
   };
 }

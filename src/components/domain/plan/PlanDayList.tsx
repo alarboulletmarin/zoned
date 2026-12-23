@@ -292,7 +292,7 @@ export function PlanDayList({
                   {noteParts ? (
                     <>
                       {noteParts[1]}
-                      {pickLocale({ fr: "\u00a0: ", en: "\u00a0: ", it: ": " })}
+                      {pickLocale({ fr: "\u00a0: ", en: "\u00a0: ", it: ": ", de: ": ", es: ": " })}
                       <span className="zn-plansess__pace">{noteParts[2]}</span>
                     </>
                   ) : (
