@@ -97,7 +97,7 @@
   text-align: start;
   cursor: pointer;
 }
-.zn-pc__tile > svg { color: var(--text-muted); margin-block-end: auto; }
+.zn-pc__tile > svg { color: var(--text-muted); }
 .zn-pc__tile[aria-pressed="true"] { border-width: var(--bw-heavy); }
 .zn-pc__tile-name {
   font-family: var(--font-display);

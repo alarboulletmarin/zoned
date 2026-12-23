@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
 - From Zero to 30 Minutes, a ready-made plan for someone who has never run, offered first under Get started. Ten weeks, three outings a week: eight times one minute of running with walking in between at the start, thirty minutes without stopping at the end. Its ten walk-run sessions are in the library.
 - Adapt my plan, in the plan menu and on Today: say what is happening (holidays, days off, a need for rest, too easy, too hard), see every session that changes with its date, then accept or keep the plan as it is. A day off moves the key session or the long run within its week before dropping it, a break of six days or more is followed by a lighter return, too easy adds volume within the plan's own progression, and the race week never changes. One tap undoes it all. (#301)
+- Repeat this week, in the menu of a plan without a race: the week comes back once more, the plan ends a week later, and it can be undone.
+- The home page has a direct way in for new runners, and its suggested sessions are beginner or intermediate ones.
+- An easy session felt as very hard offers to adapt the plan.
 
 ### Changed
 
@@ -18,6 +21,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Adapt my plan replaces Unavailability and the greyed-out Reschedule in the plan menu. Days off already saved are kept and shown there. Sessions on a day off now leave the plan instead of being marked as skipped, which made the plan read a holiday as a failed week. (#301, #302)
 - The adaptation offered at the end of a week changes the sessions themselves and lists them. It only changed the week's volume figure, and the runs kept their length. (#301)
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
+- Get started comes first when creating a plan, and the number of ready-made plans is written in full.
+- The plan wizard asks for your target time under A time, on the same screen as your level, and says so when it is out of reach, even without a VMA.
+- The weekly volume field says where your plan will start when your sessions cannot hold what you run. I don't know it explains VMA in place instead of leaving the wizard.
+- On a plan page, the first session comes before the VMA form and the storage notice, sessions to do show an empty box instead of an arrow, a week that has not started says when it starts, and each phase and the RPE scale are explained on the spot.
+- A session opened from a plan shows the plan's paces and duration in plain words, and no longer repeats VMA required on every block.
+- Search answers words such as start running or out of breath, and a duration like 40 min lists the closest sessions first.
+- The Getting Started with Running collection opens with the walk-run steps.
+- Composing a week reopens the empty week of the same Monday, and picking a level sets a matching volume when none was chosen.
+- Hill and stair sessions are described by effort instead of a pace per kilometre, and two recovery sessions have clearer names.
 
 ### Fixed
 
@@ -41,6 +53,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - An exported plan file carries the name shown on the plan page, renamed or translated. It always took the original French name. (#306)
 - A plan without a race no longer calls its last week Race Week. (#306)
 - On a phone, the library's zone filters no longer overlap (one column up to 380px), and a taper too short for its label under the plan timeline leaves it out instead of breaking it letter by letter. (#306)
+- Without a VMA, the race pace of a half marathon or a marathon is no longer faster than the threshold pace.
+- In German, runner levels are clearer, and the names, weeks and pace notes of a generated plan are translated.
+- A session without its own share card uses the library card.
+- Plurals, decimal commas, weekly units and a clipped start date on plan cards.
+- The empty plans page says there is no triathlon plan.
 
 ## [1.7.1] - 2026-12-22
 

@@ -4,6 +4,7 @@ import { ChronoInput } from "@/components/ui/chrono-input";
 import { usePickLang, formatDecimal } from "@/lib/i18n-utils";
 import {
   formatPaceDigits,
+  isPlausiblePace,
   paceDigits,
   paceDigitsToSeconds,
   secondsToPaceDigits,
@@ -44,8 +45,9 @@ export function PaceFields({ form, patch, timeFirst }: PaceFieldsProps) {
     seconds && distanceKm > 0 ? secondsToTimeDigits(Math.round(seconds * distanceKm), distanceKm) : "";
   const [finishDigits, setFinishDigits] = useState(() => finishFromPace(paceSeconds));
   const finishSeconds = timeDigitsToSeconds(finishDigits, distanceKm);
-  const speed =
-    paceSeconds && paceSeconds > 0 ? formatDecimal((3600 / paceSeconds).toFixed(1)) : null;
+  // Rien n'est relu tant que la frappe n'est pas une allure de course.
+  const readable = paceSeconds !== undefined && isPlausiblePace(paceSeconds);
+  const speed = readable ? formatDecimal((3600 / paceSeconds).toFixed(1)) : null;
 
   const pace = (
     <>
@@ -98,7 +100,7 @@ export function PaceFields({ form, patch, timeFirst }: PaceFieldsProps) {
           </span>
         </div>
       )}
-      {finishSeconds ? (
+      {readable && finishSeconds ? (
         <p className="zn-pc__hint">{t("pace.timeReading", { time: formatReadableTime(finishSeconds) })}</p>
       ) : null}
     </>
