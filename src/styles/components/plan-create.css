@@ -106,17 +106,15 @@
   line-height: var(--lh-h4);
 }
 .zn-pc__tile-sub { font: var(--type-body-sm); color: var(--text-muted); }
+/* In the flow, at the foot of the tile: a whole phrase does not fit beside the
+   icon on a phone. */
 .zn-pc__chip {
-  position: absolute;
-  inset-block-start: var(--sp-5);
-  inset-inline-end: var(--sp-5);
+  margin-block-start: auto;
   padding: var(--sp-1) var(--sp-4);
   border: var(--border-rule);
   border-radius: var(--r-pill);
   font-family: var(--font-mono);
   font-size: var(--fs-mono-sm);
-  letter-spacing: var(--ls-mono-label);
-  text-transform: uppercase;
 }
 .zn-pc__rows { display: flex; flex-direction: column; gap: var(--sp-3); }
 .zn-pc__row {
