@@ -51,7 +51,7 @@
       "supercompensation": { "title": "La forma baja y después sube", "caption": "Un dibujo para entenderlo, no una medición", "level": "Tu nivel de partida", "session": "Sesión: te cansas", "rest": "Descanso: te recuperas", "ready": "Listo: un poco más en forma" },
       "tapering": { "title": "Las dos últimas semanas, aflojas", "caption": "Ejemplo, en km por semana. Abajo, las semanas antes de la carrera." },
       "overload": { "title": "Demasiado largo de golpe, más lesiones", "caption": "Riesgo según la diferencia con tu salida más larga de los últimos 30 días. 1 es el riesgo base.", "base": "Hasta un 10 % más", "small": "De un 10 a un 30 % más", "medium": "De un 30 a un 100 % más", "large": "Más del doble" },
-      "consistency": { "title": "Lo que queda cuando paras", "caption": "Fondo aeróbico (VO2max) en % del nivel de partida. Abajo, las semanas de parón." },
+      "consistency": { "title": "Lo que queda cuando paras", "caption": "Fondo aeróbico (VO2máx) en % del nivel de partida. Abajo, las semanas de parón." },
       "protein": { "title": "Cuánta proteína al día", "caption": "En gramos por kilo de peso", "adult": "Recomendación para un adulto", "old": "Antigua recomendación para corredores", "measured": "Medido después de 20 km" },
       "loading": { "title": "Un día y el depósito está lleno", "caption": "Reservas de azúcar en los músculos, 100 = antes. Abajo, los días comiendo muchos hidratos de carbono." },
       "fueling": { "title": "Cuánto azúcar por hora", "caption": "En gramos, según la duración de tu carrera", "short": "Alrededor de 1 h", "medium": "De 1 h a 2 h 30", "long": "Más de 2 h 30", "shortValue": "unos sorbos", "mediumValue": "30 a 60", "longValue": "hasta 90" },

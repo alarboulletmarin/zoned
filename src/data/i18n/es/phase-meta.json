@@ -17,7 +17,7 @@
  "taper": {
   "$src": "4e102330",
   "value.description": "Reducción del volumen, máxima frescura",
-  "value.label": "Afinamiento"
+  "value.label": "Puesta a punto"
  },
  "recovery": {
   "$src": "649d49da",

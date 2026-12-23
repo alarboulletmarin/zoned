@@ -37,7 +37,7 @@
         "source": "Seiler, Scand J Med Sci Sports, 2006",
         "title": "Cómo es una semana bien dosificada",
         "body": "Reparto del tiempo por zona de esfuerzo. La regla: 80 % fácil, 20 % duro, casi nada en medio.",
-        "zones": { "z1": "Recuperación", "z2": "Resistencia", "z3": "Tempo", "z4": "Umbral", "z5": "VO₂max", "z6": "Anaeróbico" },
+        "zones": { "z1": "Recuperación", "z2": "Resistencia", "z3": "Tempo", "z4": "Umbral", "z5": "VO2máx", "z6": "Anaeróbico" },
         "lowRange": "Fácil (Z1-Z2)",
         "lowCaption": "volumen aeróbico",
         "highRange": "Por encima del umbral (Z4-Z6)",
@@ -75,7 +75,7 @@
       "viewPublication": "Ver la publicación",
       "researchers": {
         "seiler": { "contribution": "Modelo de entrenamiento polarizado (80/20).", "citation": "Quantifying training intensity distribution in elite endurance athletes, Scand J Med Sci Sports, 2006." },
-        "billat": { "contribution": "Investigadora francesa. vVO₂max y protocolo 30/30.", "citation": "Interval training at VO₂max: effects on aerobic performance, Med Sci Sports Exerc, 1999." },
+        "billat": { "contribution": "Investigadora francesa. vVO2máx y protocolo 30/30.", "citation": "Interval training at VO₂max: effects on aerobic performance, Med Sci Sports Exerc, 1999." },
         "daniels": { "contribution": "Sistema VDOT y zonas de entrenamiento (1933-2025).", "citation": "Daniels' Running Formula (Human Kinetics, 3.ª ed., 2014)." },
         "lydiard": { "contribution": "Periodización y construcción de la base aeróbica.", "citation": "Pionero neozelandés del enfoque basado en construir la base, años 1950-60." },
         "noakes": { "contribution": "Teoría del gobernador central y límites percibidos del esfuerzo.", "citation": "Lore of Running (Oxford University Press, 4.ª ed., 2003)." },

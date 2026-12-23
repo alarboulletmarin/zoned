@@ -228,7 +228,7 @@
  },
  "10k-intermediaire": {
   "$src": "3a39c18f",
-  "description": "Plan de 12 semanas para rendir en 10K. Trabajo de umbral y VO2max.",
+  "description": "Plan de 12 semanas para rendir en 10K. Trabajo de umbral y VO2máx.",
   "name": "10K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
   "weeks.0.sessions.0.paceNotes.0.description": "Ritmo de resistencia",

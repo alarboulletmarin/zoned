@@ -19,7 +19,7 @@
   "sessions.2.why": "Rodaje de recuperación al día siguiente de la calidad: favorece la recuperación y mantiene suave el volumen.",
   "sessions.3.why": "Tirada larga en Z1-Z2 el sábado: la piedra angular de la resistencia, toda en suave.",
   "sessions.4.why": "Recuperación en la naturaleza para cerrar la semana: la sangre circula y las piernas se sueltan.",
-  "whyItWorks": "Que la mayoría de los minutos sean en Z1-Z2 estimula las adaptaciones aeróbicas centrales (densidad mitocondrial, capilarización) sin un coste neuromuscular alto. Una sola sesión dura basta para mantener el VO₂max, lo que permite recuperar por completo y hace la carga sostenible semana tras semana."
+  "whyItWorks": "Que la mayoría de los minutos sean en Z1-Z2 estimula las adaptaciones aeróbicas centrales (densidad mitocondrial, capilarización) sin un coste neuromuscular alto. Una sola sesión dura basta para mantener el VO2máx, lo que permite recuperar por completo y hace la carga sostenible semana tras semana."
  },
  "bloc-developpement-seuil": {
   "$src": "04b634ae",
@@ -63,7 +63,7 @@
   "$src": "3cecc17b",
   "description": "La semana más cargada del ciclo: dos sesiones de calidad y la tirada larga más amplia, justo antes de empezar a reducir.",
   "name": "Semana pico",
-  "provenance": "Sobrecarga progresiva y después afinamiento, Pfitzinger & Douglas",
+  "provenance": "Sobrecarga progresiva y después puesta a punto, Pfitzinger & Douglas",
   "sessions.0.why": "Resistencia fundamental: abre la semana en suave para llegar con frescura a la primera calidad.",
   "sessions.1.why": "Ritmo 10K: la sesión específica del pico, la que graba el ritmo de carrera en las piernas.",
   "sessions.2.why": "Regeneración activa: día colchón obligatorio entre las dos calidades de la semana.",
@@ -87,14 +87,14 @@
  "affutage-vo2": {
   "$src": "42847a3d",
   "description": "Menos volumen, misma intensidad: un toque de VAM corta para conservar la chispa sin acumular fatiga antes de un objetivo.",
-  "name": "Afinamiento VO₂",
-  "provenance": "Principios de afinamiento, Bosquet & Mujika (metaanálisis)",
-  "sessions.0.why": "Rodaje corto de mantenimiento: conserva la capacidad aeróbica, con volumen bajo a propósito durante el afinamiento.",
-  "sessions.1.why": "VAM previa a la carrera: unas repeticiones vivas para mantener la chispa sin cansarte, la sesión característica del afinamiento.",
+  "name": "Puesta a punto VO₂",
+  "provenance": "Principios de puesta a punto, Bosquet & Mujika (metaanálisis)",
+  "sessions.0.why": "Rodaje corto de mantenimiento: conserva la capacidad aeróbica, con volumen bajo a propósito durante la puesta a punto.",
+  "sessions.1.why": "VAM previa a la carrera: unas repeticiones vivas para mantener la chispa sin cansarte, la sesión característica de la puesta a punto.",
   "sessions.2.why": "Regeneración activa corta: se asimila la sesión de la víspera sin añadir volumen en plena reducción.",
-  "sessions.3.why": "Activación previa a la carrera: rodaje corto más 4 aceleraciones de 20 s, el segundo toque de intensidad que evita que el afinamiento se quede en una semana blanda.",
+  "sessions.3.why": "Activación previa a la carrera: rodaje corto más 4 aceleraciones de 20 s, el segundo toque de intensidad que evita que la puesta a punto se quede en una semana blanda.",
   "sessions.4.why": "Tirada larga acortada: se conserva el gesto de la tirada larga, pero en dosis reducida para llegar con frescura.",
-  "whyItWorks": "El afinamiento recorta el volumen un 40-60 % y mantiene algo de intensidad: la fatiga baja más rápido que la forma y la frescura sube. Las repeticiones cortas a VAM mantienen la economía de carrera y el sistema neuromuscular sin causar daños duraderos."
+  "whyItWorks": "La puesta a punto recorta el volumen un 40-60 % y mantiene algo de intensidad: la fatiga baja más rápido que la forma y la frescura sube. Las repeticiones cortas a VAM mantienen la economía de carrera y el sistema neuromuscular sin causar daños duraderos."
  },
  "semaine-recuperation": {
   "$src": "59667ebe",

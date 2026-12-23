@@ -64,7 +64,7 @@
   },
   "periodization-ondulee": {
     "$src": "5c0a84d6",
-    "example": "Semana ondulante: martes VO2max (5 × 1000 m), jueves tempo (20 min al umbral), domingo tirada larga (2 h en zona 2). Todas las cualidades se trabajan cada semana.",
+    "example": "Semana ondulante: martes VO2máx (5 × 1000 m), jueves tempo (20 min al umbral), domingo tirada larga (2 h en zona 2). Todas las cualidades se trabajan cada semana.",
     "fullDefinition": "La periodización ondulante, o no lineal, varía los estímulos de entrenamiento dentro de un mismo microciclo en vez de dedicar bloques enteros a una cualidad. Cada semana incluye distintos tipos de sesión (resistencia, umbral y velocidad). Este enfoque puede adaptarse mejor a deportistas aficionados con poco tiempo y mantiene una variedad que reduce la monotonía.",
     "shortDefinition": "Variación de la intensidad dentro de una misma semana en lugar de por bloques.",
     "term": "Periodización ondulante"
@@ -86,7 +86,7 @@
   "marathon": {
     "$src": "0745bc24",
     "example": "Para un corredor con una VAM de 16 km/h, el ritmo de maratón ronda los 12-13 km/h (4:35-5:00/km). El objetivo es terminar con las reservas de glucógeno en su nivel más bajo.",
-    "fullDefinition": "El maratón es una carrera de 42,195 km que requiere como mínimo 12-20 semanas de preparación específica. Los factores clave del rendimiento son el VO2max, el umbral de lactato, la economía de carrera y la capacidad de utilizar grasas. El ritmo de maratón corresponde aproximadamente al 75-85 % de la VAM o, en atletas de élite, a una intensidad justo por debajo del umbral de lactato.",
+    "fullDefinition": "El maratón es una carrera de 42,195 km que requiere como mínimo 12-20 semanas de preparación específica. Los factores clave del rendimiento son el VO2máx, el umbral de lactato, la economía de carrera y la capacidad de utilizar grasas. El ritmo de maratón corresponde aproximadamente al 75-85 % de la VAM o, en atletas de élite, a una intensidad justo por debajo del umbral de lactato.",
     "shortDefinition": "Carrera de 42,195 km, la prueba de referencia de la resistencia en carrera a pie.",
     "term": "Maratón"
   },
@@ -100,7 +100,7 @@
   "vma": {
     "$src": "5574f89f",
     "example": "Si tu VAM es de 16 km/h, una sesión al 85 % de la VAM se hará a 13,6 km/h, aproximadamente 4:25/km.",
-    "fullDefinition": "La velocidad aeróbica máxima (VAM) es la velocidad de carrera a la que un deportista alcanza su consumo máximo de oxígeno (VO2max). Es un indicador clave del rendimiento de resistencia, especialmente en carrera a pie. Sirve de referencia para ajustar los ritmos de entrenamiento y personalizar las intensidades. Aquí VAM se expresa en km/h y no debe confundirse con la velocidad de ascenso en montaña, también abreviada VAM y expresada en metros de desnivel por hora.",
+    "fullDefinition": "La velocidad aeróbica máxima (VAM) es la velocidad de carrera a la que un deportista alcanza su consumo máximo de oxígeno (VO2máx). Es un indicador clave del rendimiento de resistencia, especialmente en carrera a pie. Sirve de referencia para ajustar los ritmos de entrenamiento y personalizar las intensidades. Aquí VAM se expresa en km/h y no debe confundirse con la velocidad de ascenso en montaña, también abreviada VAM y expresada en metros de desnivel por hora.",
     "shortDefinition": "Velocidad de carrera a la que el consumo de oxígeno alcanza su máximo.",
     "term": "Velocidad aeróbica máxima",
     "acronym": "VAM",
@@ -217,7 +217,7 @@
     "fullDefinition": "La FC máxima es el mayor número de latidos por minuto que tu corazón puede alcanzar durante un esfuerzo máximo. Es relativamente estable y disminuye ligeramente con la edad (aproximadamente 1 lpm al año). Sirve de referencia para calcular las zonas de entrenamiento por frecuencia cardiaca. Las fórmulas de estimación (220 menos la edad) son muy imprecisas; es preferible un test de campo.",
     "shortDefinition": "Número máximo de latidos por minuto que puede alcanzar el corazón.",
     "term": "Frecuencia cardiaca máxima",
-    "acronym": "FC máx.",
+    "acronym": "FCmáx",
     "formula": "Estimación: 220 - Edad (poco fiable, ±10-15 lpm)"
   },
   "fc-repos": {
@@ -231,17 +231,17 @@
   "vitesse-critique": {
     "$src": "586e7dac",
     "example": "Si tu VC es de 15 km/h, teóricamente puedes mantener ese ritmo (4:00/km) durante 30-40 min. Entrenar a ritmo de VC desarrolla específicamente las fibras musculares de tipo IIa.",
-    "fullDefinition": "La velocidad crítica (VC) marca el límite entre los dominios de esfuerzo intenso y severo. Es el ritmo máximo al que se estabilizan el consumo de oxígeno y el lactato sanguíneo. Por encima de la VC, las reservas anaeróbicas (D') se agotan progresivamente y detenerse se vuelve inevitable. En la práctica, corresponde aproximadamente al ritmo de una carrera de 30-40 minutos. Predice el rendimiento de resistencia con más precisión que el VO2max por sí solo.",
+    "fullDefinition": "La velocidad crítica (VC) marca el límite entre los dominios de esfuerzo intenso y severo. Es el ritmo máximo al que se estabilizan el consumo de oxígeno y el lactato sanguíneo. Por encima de la VC, las reservas anaeróbicas (D') se agotan progresivamente y detenerse se vuelve inevitable. En la práctica, corresponde aproximadamente al ritmo de una carrera de 30-40 minutos. Predice el rendimiento de resistencia con más precisión que el VO2máx por sí solo.",
     "shortDefinition": "Velocidad máxima sostenible sin acumulación continua de fatiga, límite entre los dominios de esfuerzo intenso y severo.",
     "term": "Velocidad crítica",
     "formula": "VC = (Distancia larga - Distancia corta) / (Tiempo largo - Tiempo corto)"
   },
   "vo2max": {
     "$src": "55ac3944",
-    "example": "Una persona sedentaria tiene un VO2max de 35-40 ml/kg/min, un corredor aficionado entrenado de 50-60 y un atleta de élite mundial de 80-90 o más. El de Kipchoge se estima en unos 85 ml/kg/min.",
-    "fullDefinition": "El VO2max (consumo máximo de oxígeno) es la cantidad máxima de oxígeno que el cuerpo puede utilizar por minuto durante un esfuerzo intenso. Se expresa en ml/kg/min y es un indicador principal de la capacidad aeróbica. Depende de factores centrales (gasto cardiaco) y periféricos (extracción muscular de O2). Es en gran parte genético, pero puede mejorar un 15-25 % con el entrenamiento.",
+    "example": "Una persona sedentaria tiene un VO2máx de 35-40 ml/kg/min, un corredor aficionado entrenado de 50-60 y un atleta de élite mundial de 80-90 o más. El de Kipchoge se estima en unos 85 ml/kg/min.",
+    "fullDefinition": "El VO2máx (consumo máximo de oxígeno) es la cantidad máxima de oxígeno que el cuerpo puede utilizar por minuto durante un esfuerzo intenso. Se expresa en ml/kg/min y es un indicador principal de la capacidad aeróbica. Depende de factores centrales (gasto cardiaco) y periféricos (extracción muscular de O2). Es en gran parte genético, pero puede mejorar un 15-25 % con el entrenamiento.",
     "shortDefinition": "Consumo máximo de oxígeno, un indicador de la capacidad aeróbica.",
-    "term": "VO2max"
+    "term": "VO2máx"
   },
   "aerobic-capacity": {
     "$src": "4aa097a0",
@@ -253,7 +253,7 @@
   "running-economy": {
     "$src": "f5d1d952",
     "example": "Los corredores kenianos suelen tener una excelente economía de carrera gracias a unas piernas ligeras, una zancada eficiente y años de correr descalzos durante la infancia.",
-    "fullDefinition": "La economía de carrera mide la cantidad de oxígeno (y, por tanto, de energía) necesaria para mantener una velocidad dada. Dos corredores con el mismo VO2max pueden rendir de forma muy distinta si uno tiene mejor economía. Depende de la biomecánica, la elasticidad de los tendones, el peso corporal y las fibras musculares. Mejora con los años de práctica y el trabajo técnico.",
+    "fullDefinition": "La economía de carrera mide la cantidad de oxígeno (y, por tanto, de energía) necesaria para mantener una velocidad dada. Dos corredores con el mismo VO2máx pueden rendir de forma muy distinta si uno tiene mejor economía. Depende de la biomecánica, la elasticidad de los tendones, el peso corporal y las fibras musculares. Mejora con los años de práctica y el trabajo técnico.",
     "shortDefinition": "Eficiencia energética a una velocidad dada: menos O2 significa mejor economía.",
     "term": "Economía de carrera"
   },
@@ -309,9 +309,9 @@
   },
   "intervals": {
     "$src": "3b5141e2",
-    "example": "Sesión clásica de VO2max: 6 × 1000 m al 100 % de la VAM con 2 min de recuperación al trote. Con una VAM de 15 km/h, cada 1000 m se corre en 4:00.",
-    "fullDefinition": "Las series alternan periodos de esfuerzo intenso (90-105 % de la VAM, zona 5) con recuperaciones activas o pasivas. El objetivo es acumular tiempo a alta intensidad para estimular adaptaciones cardiovasculares y neuromusculares. La duración varía según el objetivo: cortas (200-400 m) para la velocidad, medias (800-1000 m) para el VO2max y largas (1500-2000 m) para el umbral.",
-    "shortDefinition": "Alternancia de esfuerzos intensos y recuperaciones para desarrollar el VO2max.",
+    "example": "Sesión clásica de VO2máx: 6 × 1000 m al 100 % de la VAM con 2 min de recuperación al trote. Con una VAM de 15 km/h, cada 1000 m se corre en 4:00.",
+    "fullDefinition": "Las series alternan periodos de esfuerzo intenso (90-105 % de la VAM, zona 5) con recuperaciones activas o pasivas. El objetivo es acumular tiempo a alta intensidad para estimular adaptaciones cardiovasculares y neuromusculares. La duración varía según el objetivo: cortas (200-400 m) para la velocidad, medias (800-1000 m) para el VO2máx y largas (1500-2000 m) para el umbral.",
+    "shortDefinition": "Alternancia de esfuerzos intensos y recuperaciones para desarrollar el VO2máx.",
     "term": "Series"
   },
   "fartlek": {
@@ -407,7 +407,7 @@
   },
   "pyramide": {
     "$src": "69a426aa",
-    "example": "Pirámide clásica de VO2max: 200-400-600-800-600-400-200 m al 100-105 % de la VAM. Recuperación: la mitad del tiempo de esfuerzo.",
+    "example": "Pirámide clásica de VO2máx: 200-400-600-800-600-400-200 m al 100-105 % de la VAM. Recuperación: la mitad del tiempo de esfuerzo.",
     "fullDefinition": "Una sesión piramidal varía progresivamente la duración de las series: aumenta (200-400-600-800 m) y después disminuye (600-400-200 m), o a la inversa. Esta estructura aporta variedad mental, permite trabajar distintos ritmos en una sesión y enseña a gestionar el esfuerzo. Las pirámides pueden dirigirse a distintas zonas según el objetivo.",
     "shortDefinition": "Series cuya duración aumenta y después disminuye, o a la inversa.",
     "term": "Sesión piramidal"
@@ -421,7 +421,7 @@
   },
   "zones-entraînement": {
     "$src": "18f3420d",
-    "example": "Zoned utiliza 6 zonas: Z1 (recuperación), Z2 (resistencia), Z3 (tempo), Z4 (umbral), Z5 (VO2max) y Z6 (anaeróbica). Tus zonas se calculan automáticamente a partir de tu FC máxima, FC en reposo y VAM.",
+    "example": "Zoned utiliza 6 zonas: Z1 (recuperación), Z2 (resistencia), Z3 (tempo), Z4 (umbral), Z5 (VO2máx) y Z6 (anaeróbica). Tus zonas se calculan automáticamente a partir de tu FC máxima, FC en reposo y VAM.",
     "fullDefinition": "Las zonas de entrenamiento dividen la intensidad del esfuerzo en 5 o 6 niveles diferenciados. Cada zona corresponde a adaptaciones fisiológicas específicas. El modelo más habitual usa 5 zonas basadas en la frecuencia cardiaca (método de Karvonen) o el ritmo (porcentaje de la VAM). El entrenamiento polarizado recomienda pasar el 80 % del tiempo en zonas 1-2 (suave) y el 20 % en zonas 4-5 (intenso), evitando la zona gris o zona 3.",
     "shortDefinition": "Sistema de clasificación de la intensidad basado en la frecuencia cardiaca o el ritmo.",
     "term": "Zonas de entrenamiento"
@@ -457,14 +457,14 @@
   "zone-5": {
     "$src": "b2b71a54",
     "example": "Las series de 5 × 1000 m al 100 % de la VAM se hacen en zona 5. Cada repetición es dura y la recuperación entre series es necesaria.",
-    "fullDefinition": "La zona 5 es la zona de desarrollo del VO2max (90-100 % de la FC de reserva, 93-100 % de la VAM). El esfuerzo es muy intenso y solo se puede mantener 3-8 minutos seguidos. No puedes hablar. Estimula las adaptaciones cardiovasculares máximas y se trabaja principalmente mediante series. Representa aproximadamente el 10-15 % del volumen de entrenamiento en un modelo polarizado.",
-    "shortDefinition": "VO2max: esfuerzo muy intenso para desarrollar la potencia aeróbica máxima.",
+    "fullDefinition": "La zona 5 es la zona de desarrollo del VO2máx (90-100 % de la FC de reserva, 93-100 % de la VAM). El esfuerzo es muy intenso y solo se puede mantener 3-8 minutos seguidos. No puedes hablar. Estimula las adaptaciones cardiovasculares máximas y se trabaja principalmente mediante series. Representa aproximadamente el 10-15 % del volumen de entrenamiento en un modelo polarizado.",
+    "shortDefinition": "VO2máx: esfuerzo muy intenso para desarrollar la potencia aeróbica máxima.",
     "term": "Zona 5"
   },
   "zone-6": {
     "$src": "5e4c805e",
     "example": "Un esprint de 200 m al final de una carrera o aceleraciones de 30 segundos al máximo corresponden a la zona 6. El esfuerzo es máximo y la recuperación debe ser completa.",
-    "fullDefinition": "La zona 6 es la zona anaeróbica, por encima del VO2max (> 100 % de la VAM). Es un esfuerzo máximo sostenible solo desde unos segundos hasta 2 minutos. Predomina el sistema anaeróbico, que produce mucho lactato. Desarrolla la potencia neuromuscular, la capacidad de esprint y la tolerancia al lactato. Se trabaja mediante esprints cortos y series muy cortas.",
+    "fullDefinition": "La zona 6 es la zona anaeróbica, por encima del VO2máx (> 100 % de la VAM). Es un esfuerzo máximo sostenible solo desde unos segundos hasta 2 minutos. Predomina el sistema anaeróbico, que produce mucho lactato. Desarrolla la potencia neuromuscular, la capacidad de esprint y la tolerancia al lactato. Se trabaja mediante esprints cortos y series muy cortas.",
     "shortDefinition": "Anaeróbica: esfuerzo máximo, esprints y potencia pura.",
     "term": "Zona 6"
   },
@@ -766,7 +766,7 @@
   "fer-coureur": {
     "$src": "610a0768",
     "example": "Si tienes fatiga persistente y tu rendimiento se estanca pese a entrenar bien, pide una medición de ferritina. Muchos corredores descubren un déficit de hierro mediante un análisis de sangre.",
-    "fullDefinition": "Los corredores necesitan más hierro que la población general por varios mecanismos: hemólisis por impacto (destrucción de glóbulos rojos en los capilares del pie), pérdidas digestivas asociadas al ejercicio, pérdidas por sudor y dilución por aumento del volumen plasmático (pseudoanemia del deportista). El déficit de hierro, incluso sin anemia manifiesta (ferritina <30-50 ng/mL), causa fatiga, bajada del rendimiento, menor VO2max y peor recuperación. Las mujeres premenopáusicas tienen especial riesgo por la menstruación. Se recomiendan controles periódicos de ferritina y hemoglobina, sobre todo ante fatiga inexplicable. La suplementación debe hacerse bajo supervisión médica.",
+    "fullDefinition": "Los corredores necesitan más hierro que la población general por varios mecanismos: hemólisis por impacto (destrucción de glóbulos rojos en los capilares del pie), pérdidas digestivas asociadas al ejercicio, pérdidas por sudor y dilución por aumento del volumen plasmático (pseudoanemia del deportista). El déficit de hierro, incluso sin anemia manifiesta (ferritina <30-50 ng/mL), causa fatiga, bajada del rendimiento, menor VO2máx y peor recuperación. Las mujeres premenopáusicas tienen especial riesgo por la menstruación. Se recomiendan controles periódicos de ferritina y hemoglobina, sobre todo ante fatiga inexplicable. La suplementación debe hacerse bajo supervisión médica.",
     "shortDefinition": "Mayores necesidades de hierro en corredores, con riesgo de déficit que afecta al rendimiento.",
     "term": "Hierro en corredores (ferropenia)"
   },
