@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
+- From Zero to 30 Minutes, a ready-made plan for someone who has never run, offered first under Get started. Ten weeks, three outings a week: eight times one minute of running with walking in between at the start, thirty minutes without stopping at the end. Its ten walk-run sessions are in the library.
 - Adapt my plan, in the plan menu and on Today: say what is happening (holidays, days off, a need for rest, too easy, too hard), see every session that changes with its date, then accept or keep the plan as it is. A day off moves the key session or the long run within its week before dropping it, a break of six days or more is followed by a lighter return, too easy adds volume within the plan's own progression, and the race week never changes. One tap undoes it all. (#301)
 
 ### Changed

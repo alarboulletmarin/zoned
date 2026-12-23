@@ -168,7 +168,7 @@ export function HomePage() {
         priceCurrency: "EUR",
       },
       featureList: [
-        "274 science-based workouts: running, trail, cycling, swimming, strength",
+        "284 science-based workouts: running, trail, cycling, swimming, strength",
         "6-zone training system",
         "Personalised training plans",
         "VMA / HRmax / pace calculators",

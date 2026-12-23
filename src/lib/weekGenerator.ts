@@ -150,9 +150,11 @@ interface Pools {
 
 /** Split the filtered catalog into easy / quality / long candidate pools. */
 function buildPools(
-  catalog: AnyWorkoutTemplate[],
+  all: AnyWorkoutTemplate[],
   settings: WeekSettings,
 ): Pools {
+  // One step of a ready-made progression says nothing on its own in a week.
+  const catalog = all.filter((w) => isStrengthWorkout(w) || !w.selectionCriteria.tags.includes("program-step"));
   const criteria: WorkoutFilterCriteria = {
     disciplines: settings.disciplines,
     levels: settings.levels,

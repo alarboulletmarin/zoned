@@ -508,5 +508,235 @@
   "name": "Corsa lenta di volume",
   "warmupStructure.0.description": "Partenza in corsa lenta",
   "warmupTemplate.0.description": "Partenza in corsa lenta"
+ },
+ "END-025": {
+  "$src": "8b0b62e6",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "8 volte 1 min di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "1 min di corsa facile",
+  "mainSetTemplate.0.description": "1 min di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 8 volte 1 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-026": {
+  "$src": "5cae1eb4",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "8 volte 1 min 30 di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "1 min 30 di corsa facile",
+  "mainSetTemplate.0.description": "1 min 30 di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 8 volte 1 min 30",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-027": {
+  "$src": "473d887c",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "7 volte 2 min di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "2 min di corsa facile",
+  "mainSetTemplate.0.description": "2 min di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 7 volte 2 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-028": {
+  "$src": "541794ae",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "6 volte 3 min di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "3 min di corsa facile",
+  "mainSetTemplate.0.description": "3 min di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 6 volte 3 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-029": {
+  "$src": "a6bad948",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "5 volte 4 min di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "4 min di corsa facile",
+  "mainSetTemplate.0.description": "4 min di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 5 volte 4 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-030": {
+  "$src": "0280d6ca",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "4 volte 6 min di corsa facile, con 1 min 30 di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "1 min 30 di camminata",
+  "mainSetStructure.0.steps.0.description": "6 min di corsa facile",
+  "mainSetTemplate.0.description": "6 min di corsa facile",
+  "mainSetTemplate.0.recovery": "1 min 30 di camminata",
+  "name": "Camminata-corsa: 4 volte 6 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-031": {
+  "$src": "ab7a9fa4",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "3 volte 8 min di corsa facile, con 2 min di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "2 min di camminata",
+  "mainSetStructure.0.steps.0.description": "8 min di corsa facile",
+  "mainSetTemplate.0.description": "8 min di corsa facile",
+  "mainSetTemplate.0.recovery": "2 min di camminata",
+  "name": "Camminata-corsa: 3 volte 8 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-032": {
+  "$src": "a1614ba0",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "2 volte 12 min di corsa facile, con 2 min di camminata tra una e l'altra. Una tappa del piano Da zero a 30 minuti, per imparare a correre senza sfinirsi.",
+  "mainSetStructure.0.between.0.description": "2 min di camminata",
+  "mainSetStructure.0.steps.0.description": "12 min di corsa facile",
+  "mainSetTemplate.0.description": "12 min di corsa facile",
+  "mainSetTemplate.0.recovery": "2 min di camminata",
+  "name": "Camminata-corsa: 2 volte 12 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-033": {
+  "$src": "0620151c",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Durante le pause continua a camminare: fanno parte della seduta",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "15 min di corsa facile, 2 min di camminata, poi 8 min di corsa. L'ultima tappa del piano Da zero a 30 minuti con una pausa camminata.",
+  "mainSetStructure.0.description": "15 min di corsa facile",
+  "mainSetStructure.1.description": "2 min di camminata",
+  "mainSetStructure.2.description": "8 min di corsa facile",
+  "mainSetTemplate.0.description": "15 min di corsa facile",
+  "mainSetTemplate.1.description": "2 min di camminata",
+  "mainSetTemplate.2.description": "8 min di corsa facile",
+  "name": "Camminata-corsa: 15 min poi 8 min",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-034": {
+  "$src": "d0437d18",
+  "coachingTips": [
+   "Corri abbastanza piano da poter parlare, anche se vai appena più veloce che camminando",
+   "Se devi camminare un minuto, cammina e poi riparti: l'uscita vale lo stesso",
+   "Lascia almeno un giorno senza corsa prima della prossima uscita"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte nei primi minuti",
+   "Passare alla tappa successiva quando questa è ancora troppo dura",
+   "Continuare a correre nonostante un dolore che cambia la falcata"
+  ],
+  "cooldownStructure.0.description": "Camminata tranquilla",
+  "cooldownTemplate.0.description": "Camminata tranquilla",
+  "description": "Da 20 a 30 min di corsa facile, senza pause camminate, tra due camminate di 5 min. Il traguardo del piano Da zero a 30 minuti.",
+  "mainSetStructure.0.description": "Corsa facile, senza camminare",
+  "mainSetTemplate.0.description": "Corsa facile, senza camminare",
+  "name": "Correre senza camminare",
+  "warmupStructure.0.description": "Camminata a passo svelto",
+  "warmupTemplate.0.description": "Camminata a passo svelto"
  }
 }

@@ -62,16 +62,19 @@ export function PreviewScreen(props: PreviewScreenProps) {
     if (!plan) return null;
     let peak = 0;
     let longest = 0;
+    let longestRun = 0;
     for (const week of plan.weeks) {
       let total = 0;
       for (const s of week.sessions) {
         if (!isRun(s.workoutId, s.sessionType)) continue;
         total += s.estimatedDurationMin;
+        longestRun = Math.max(longestRun, s.estimatedDurationMin);
         if (s.sessionType === "long_run") longest = Math.max(longest, s.estimatedDurationMin);
       }
       peak = Math.max(peak, total);
     }
-    return { peak, longest };
+    // A walk-run plan has no long run: its longest outing answers instead.
+    return { peak, longest: longest || longestRun };
   }, [plan]);
 
   const recovery = plan !== null && plan !== undefined && hasRaceRecovery(plan);

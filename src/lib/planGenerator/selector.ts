@@ -104,10 +104,11 @@ export function isOffDistanceLongRun(w: Pick<WorkoutTemplate, "mainSetTemplate">
  *   - "expert": a named method or an advanced concept (critical velocity,
  *     DFA alpha1, Canova, NRRs), only for advanced and elite runners.
  *   - "social": relays with a partner, a group run.
+ *   - "program-step": one step of a ready-made progression, pointless out of order.
  */
 export function isPlanEligible(w: Pick<WorkoutTemplate, "selectionCriteria">, difficulty: Difficulty): boolean {
   const tags = w.selectionCriteria.tags;
-  if (tags.includes("situational")) return false;
+  if (tags.includes("situational") || tags.includes("program-step")) return false;
   // Run with a partner or a group: a plan cannot promise one.
   if (tags.includes("social")) return false;
   if (tags.includes("expert") && DIFFICULTY_LEVELS[difficulty] <= DIFFICULTY_LEVELS.intermediate) return false;

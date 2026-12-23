@@ -739,7 +739,9 @@ export function PlanViewPage() {
   }
 
   const ended = isPlanEnded(plan, today);
-  const pacesEstimated = plan.config.planMode !== "free" && plan.config.vma === undefined;
+  // Nothing to estimate in a plan that quotes no pace (From Zero to 30 Minutes).
+  const quotesPaces = plan.weeks.some((w) => w.sessions.some((s) => s.paceNotes?.length || /\d:\d{2}/.test(s.notes ?? "")));
+  const pacesEstimated = quotesPaces && plan.config.planMode !== "free" && plan.config.vma === undefined;
   const lastChange = plan._lastUndoableChange;
   const showLastChange = lastChange && lastChange.kind !== "edit";
 

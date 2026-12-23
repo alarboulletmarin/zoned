@@ -101,6 +101,9 @@ export function duplicateReplacement(
 
 // ── Audit engine ─────────────────────────────────────────────────────
 
+/** The walk-run steps of From Zero to 30 Minutes (`program-step` tag): the same one three times a week is the plan. */
+export const PROGRAM_STEP = /^END-0(2[5-9]|3[0-4])$/;
+
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];
   let findingId = 0;
@@ -398,7 +401,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     // pas de séance derrière eux, ils ne comptent pas.
     const seenWorkouts = new Set<string>();
     week.sessions.forEach((s, index) => {
-      if (s.workoutId.startsWith("__")) return;
+      if (s.workoutId.startsWith("__") || PROGRAM_STEP.test(s.workoutId)) return;
       if (!seenWorkouts.has(s.workoutId)) {
         seenWorkouts.add(s.workoutId);
         return;
