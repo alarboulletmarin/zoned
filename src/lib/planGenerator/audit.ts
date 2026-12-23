@@ -4,9 +4,7 @@ import { RACE_DISTANCE_META } from "@/types/plan";
 import { getRaceLabel } from "./raceWeek";
 import { RECOMMENDED_PLAN_WEEKS, WEEKLY_VOLUME_FLOOR_KM } from "./constants";
 import {
-  goalDemandFactor,
-  vmaRequiredForPace,
-  UNREALISTIC_DEMAND,
+  goalOutOfReach,
 } from "./goalCalibration";
 
 // ── Types ────────────────────────────────────────────────────────────
@@ -555,24 +553,29 @@ function auditGoalFeasibility(
   }
 
   // ── GOAL_PACE_OUT_OF_REACH ─────────────────────────────────────────
-  const { targetPaceMinKm, vma } = plan.config;
-  if (targetPaceMinKm && vma) {
-    const demand = goalDemandFactor(targetPaceMinKm, vma, distance, plan.config.runnerLevel);
-    if (demand >= UNREALISTIC_DEMAND) {
-      const required = vmaRequiredForPace(targetPaceMinKm, distance, plan.config.runnerLevel);
-      out.push({
-        id: nextId(),
-        severity: "warning",
-        code: "GOAL_PACE_OUT_OF_REACH",
-        weekNumber: 1,
-        message: `L'allure visée demande une VMA d'environ ${required.toFixed(1)} km/h, contre ${vma} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
-        messageEn: `The target pace calls for a VMA around ${required.toFixed(1)} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
-        messageEs: `El ritmo objetivo exige una VAM de unos ${required.toFixed(1).replace(".", ",")} km/h, frente a los ${String(vma).replace(".", ",")} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
-        suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
-        suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,
-        suggestionEs: "Elige un ritmo más prudente para esa fecha o prevé un ciclo adicional.",
-      });
-    }
+  const reach = goalOutOfReach(plan.config);
+  if (reach) {
+    const required = reach.required.toFixed(1);
+    const vma = String(reach.vma);
+    const comma = (v: string) => v.replace(".", ",");
+    out.push({
+      id: nextId(),
+      severity: "warning",
+      code: "GOAL_PACE_OUT_OF_REACH",
+      weekNumber: 1,
+      message: reach.estimated
+        ? `L'allure visée demande une VMA d'environ ${required} km/h. Sans ta VMA, on l'estime à ${vma} km/h d'après ton niveau : l'écart est important.`
+        : `L'allure visée demande une VMA d'environ ${required} km/h, contre ${vma} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
+      messageEn: reach.estimated
+        ? `The target pace calls for a VMA around ${required} km/h. Without yours, we estimate ${vma} km/h from your level: the gap is large.`
+        : `The target pace calls for a VMA around ${required} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
+      messageEs: reach.estimated
+        ? `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h. Sin la tuya, la estimamos en ${comma(vma)} km/h según tu nivel: la diferencia es grande.`
+        : `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h, frente a los ${comma(vma)} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
+      suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
+      suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,
+      suggestionEs: "Elige un ritmo más prudente para esa fecha o prevé un ciclo adicional.",
+    });
   }
 
   return out;

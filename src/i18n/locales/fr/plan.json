@@ -134,7 +134,9 @@
     "vmaPlaceholder": "14,5",
     "vmaHint": "Facultatif. Sans elle, les allures du plan sont estimées depuis ton niveau.",
     "vmaIgnored": "Une VMA va de 5 à 30 km/h. Celle-ci n'est pas prise en compte.",
-    "vmaUnknown": "Je ne la connais pas"
+    "vmaUnknown": "Je ne la connais pas",
+    "vmaExplain": "Pas grave : les allures seront estimées depuis ton niveau. La VMA, c'est la vitesse que tu peux tenir environ six minutes en donnant tout.",
+    "vmaTest": "La mesurer (nouvel onglet)"
   },
   "config": {
     "title": "Configuration",
@@ -1289,6 +1291,9 @@
       "weeklyKmMax": "{{max}} km au plus. Au-delà, le plan part de {{max}} km.",
       "weeklyKmWalkRun": "Ton plan commence en alternant course et marche, avec trois sorties par semaine et jamais deux jours de suite.",
       "weeklyKmFloor": "Avec {{sessions}} séances, une semaine fait au moins {{km}} km : ton plan commence là, au-dessus de ce que tu cours.",
+      "weeklyKmAbove": "Avec {{sessions}} séances, ton plan démarre vers {{km}} km.",
+      "weeklyKmAboveMore": "Pour t'approcher de {{km}} km, choisis plus de séances.",
+      "timeOptional": "Le temps visé est facultatif.",
       "chooseLevel": "Choisis ton niveau pour voir ton plan."
     },
     "preview": {
@@ -1305,12 +1310,16 @@
       "create": "Créer le plan",
       "noVma": "Allures estimées depuis ton niveau, faute de VMA.",
       "noVmaLink": "La poser dans ton profil",
+      "goalTitle": "Objectif très ambitieux",
+      "goalEstimated": "Ce temps demande une VMA d'environ {{required}} km/h. Sans la tienne, on l'estime à {{vma}} km/h d'après ton niveau. Vise plus prudent, ou donne-toi plus de temps.",
+      "goalKnown": "Ce temps demande une VMA d'environ {{required}} km/h, la tienne est de {{vma}} km/h. Vise plus prudent, ou donne-toi plus de temps.",
       "week1": "Ta première semaine",
       "timeline": "Le plan, semaine par semaine"
     },
     "refine": {
       "title": "Affiner",
       "summaryRoad": "renfo, volume actuel, allure, courses de préparation",
+      "summaryTime": "renfo, volume actuel, courses de préparation",
       "summaryTrail": "renfo, volume actuel, terrain, courses de préparation",
       "thisWeek": "Commencer cette semaine",
       "thisWeekHint": "La semaine 1 commence le {{date}} ; les jours déjà passés restent vides.",
