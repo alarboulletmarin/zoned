@@ -468,7 +468,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "semi-marathon": {
-  "$src": "fa78177e",
+  "$src": "3a1a5d3c",
   "description": "Plan de 14 semanas para el medio maratón. Como máximo dos sesiones de calidad por semana y tiradas largas sobre todo tranquilas.",
   "name": "Medio maratón intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -508,7 +508,7 @@
   "weeks.11.sessions.4.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.11.sessions.4.paceNotes.1.description": "Ritmo de maratón",
   "weeks.11.weekLabel": "S12",
-  "weeks.12.sessions.0.notes": "Ritmo umbral: 5:08 - 5:22/km",
+  "weeks.12.sessions.0.notes": "Ritmo suave: 6:04 - 7:06/km",
   "weeks.12.sessions.0.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.12.sessions.0.paceNotes.1.description": "Ritmo umbral",
   "weeks.12.sessions.2.notes": "Ritmo de maratón: 5:53 - 6:07/km",
@@ -600,7 +600,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "marathon": {
-  "$src": "e7a29fc8",
+  "$src": "8136f8c6",
   "description": "Plan de 18 semanas para el maratón, 5 sesiones por semana. Tiradas largas progresivas y trabajo a ritmo específico.",
   "name": "Maratón",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -695,7 +695,7 @@
   "weeks.15.sessions.5.notes": "Ritmo de resistencia: 6:04 - 7:06/km\nTirada larga: 20 km (~132 min)",
   "weeks.15.sessions.5.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.15.weekLabel": "S16",
-  "weeks.16.sessions.0.notes": "Ritmo umbral: 5:08 - 5:22/km",
+  "weeks.16.sessions.0.notes": "Ritmo suave: 6:04 - 7:06/km",
   "weeks.16.sessions.0.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.16.sessions.0.paceNotes.1.description": "Ritmo umbral",
   "weeks.16.sessions.1.notes": "Ritmo de maratón: 5:53 - 6:07/km",
@@ -805,7 +805,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "trail-court-intermediaire": {
-  "$src": "59d406fb",
+  "$src": "8580ec81",
   "description": "Plan de 14 semanas para un trail de 30 km. Desnivel, caminar en subida y bajada técnica, además del volumen.",
   "name": "Trail corto intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -845,7 +845,7 @@
   "weeks.11.sessions.4.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.11.sessions.4.paceNotes.1.description": "Ritmo de maratón",
   "weeks.11.weekLabel": "S12",
-  "weeks.12.sessions.0.notes": "Ritmo umbral: 5:08 - 5:22/km",
+  "weeks.12.sessions.0.notes": "Ritmo suave: 6:04 - 7:06/km",
   "weeks.12.sessions.0.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.12.sessions.0.paceNotes.1.description": "Ritmo umbral",
   "weeks.12.sessions.1.notes": "Ritmo de maratón: 5:53 - 6:07/km",

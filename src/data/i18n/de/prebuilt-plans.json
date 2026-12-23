@@ -468,7 +468,7 @@
     "weeks.9.weekLabel": "Woche 10"
   },
   "semi-marathon": {
-    "$src": "fa78177e",
+    "$src": "3a1a5d3c",
     "description": "14-Wochen-Plan für den Halbmarathon auf mittlerem Niveau. Höchstens zwei intensive Einheiten pro Woche, lange Läufe überwiegend locker.",
     "name": "Halbmarathon für Fortgeschrittene",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -508,7 +508,7 @@
     "weeks.11.sessions.4.paceNotes.0.description": "Lockeres Tempo",
     "weeks.11.sessions.4.paceNotes.1.description": "Marathontempo",
     "weeks.11.weekLabel": "Woche 12",
-    "weeks.12.sessions.0.notes": "Schwellentempo: 5:08 - 5:22/km",
+    "weeks.12.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
     "weeks.12.sessions.0.paceNotes.0.description": "Lockeres Tempo",
     "weeks.12.sessions.0.paceNotes.1.description": "Schwellentempo",
     "weeks.12.sessions.2.notes": "Marathontempo: 5:53 - 6:07/km",
@@ -600,7 +600,7 @@
     "weeks.9.weekLabel": "Woche 10"
   },
   "marathon": {
-    "$src": "e7a29fc8",
+    "$src": "8136f8c6",
     "description": "18-Wochen-Marathonplan mit 5 Einheiten pro Woche. Schrittweise verlängerte lange Läufe und Training im Wettkampftempo.",
     "name": "Marathon",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -695,7 +695,7 @@
     "weeks.15.sessions.5.notes": "Lockeres Tempo: 6:04 - 7:06/km\nLanger Lauf: 20 km (ca. 132 min)",
     "weeks.15.sessions.5.paceNotes.0.description": "Lockeres Tempo",
     "weeks.15.weekLabel": "Woche 16",
-    "weeks.16.sessions.0.notes": "Schwellentempo: 5:08 - 5:22/km",
+    "weeks.16.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
     "weeks.16.sessions.0.paceNotes.0.description": "Lockeres Tempo",
     "weeks.16.sessions.0.paceNotes.1.description": "Schwellentempo",
     "weeks.16.sessions.1.notes": "Marathontempo: 5:53 - 6:07/km",
@@ -805,7 +805,7 @@
     "weeks.9.weekLabel": "Woche 10"
   },
   "trail-court-intermediaire": {
-    "$src": "59d406fb",
+    "$src": "8580ec81",
     "description": "14-Wochen-Plan für einen 30-km-Trail-Lauf. Zusätzlich zum Umfang stehen Höhenmeter, zügiges Bergaufgehen und technische Abstiege im Fokus.",
     "name": "Kurzer Trail für Fortgeschrittene",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -845,7 +845,7 @@
     "weeks.11.sessions.4.paceNotes.0.description": "Lockeres Tempo",
     "weeks.11.sessions.4.paceNotes.1.description": "Marathontempo",
     "weeks.11.weekLabel": "Woche 12",
-    "weeks.12.sessions.0.notes": "Schwellentempo: 5:08 - 5:22/km",
+    "weeks.12.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
     "weeks.12.sessions.0.paceNotes.0.description": "Lockeres Tempo",
     "weeks.12.sessions.0.paceNotes.1.description": "Schwellentempo",
     "weeks.12.sessions.1.notes": "Marathontempo: 5:53 - 6:07/km",

@@ -1362,8 +1362,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
           "sessionType": "recovery",
           "isKeySession": false,
           "estimatedDurationMin": 40,
-          "notes": "Allure seuil : 5:08 - 5:22/km",
-          "notesEn": "Threshold pace: 5:08 - 5:22/km",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 40,
           "loadScore": 36.4,
           "paceNotes": [

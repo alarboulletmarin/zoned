@@ -39,7 +39,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 1,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 38,
+      "volumePercent": 39,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -166,7 +166,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 2,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 43,
+      "volumePercent": 44,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -293,7 +293,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 3,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 47,
+      "volumePercent": 48,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -420,7 +420,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 4,
       "phase": "base",
       "isRecoveryWeek": true,
-      "volumePercent": 38,
+      "volumePercent": 39,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -547,7 +547,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 5,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 51,
+      "volumePercent": 52,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -674,7 +674,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 6,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 56,
+      "volumePercent": 57,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -801,7 +801,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 7,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 61,
+      "volumePercent": 62,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -928,7 +928,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 8,
       "phase": "build",
       "isRecoveryWeek": true,
-      "volumePercent": 49,
+      "volumePercent": 51,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -1055,7 +1055,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 9,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 67,
+      "volumePercent": 69,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -1183,7 +1183,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 10,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 73,
+      "volumePercent": 75,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -1317,18 +1317,18 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 11,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 81,
+      "volumePercent": 83,
       "sessions": [
         {
           "dayOfWeek": 0,
           "workoutId": "END-002",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 92,
+          "estimatedDurationMin": 89,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 92,
-          "loadScore": 74.9,
+          "targetDurationMin": 89,
+          "loadScore": 72.3,
           "paceNotes": [
             {
               "zone": "E",
@@ -1338,7 +1338,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 14
+          "targetDistanceKm": 13.5
         },
         {
           "dayOfWeek": 1,
@@ -1394,11 +1394,11 @@ export const planMarathon: PrebuiltPlan = {
           "workoutId": "END-023",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 59,
+          "estimatedDurationMin": 66,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 59,
-          "loadScore": 51.5,
+          "targetDurationMin": 66,
+          "loadScore": 57.3,
           "paceNotes": [
             {
               "zone": "E",
@@ -1408,7 +1408,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 9
+          "targetDistanceKm": 10
         },
         {
           "dayOfWeek": 4,
@@ -1445,13 +1445,13 @@ export const planMarathon: PrebuiltPlan = {
       "weekLabelEn": "W11",
       "targetKm": 64,
       "targetLongRunKm": 26,
-      "weeklyLoadScore": 376
+      "weeklyLoadScore": 379
     },
     {
       "weekNumber": 12,
       "phase": "build",
       "isRecoveryWeek": true,
-      "volumePercent": 66,
+      "volumePercent": 68,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -1578,7 +1578,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 13,
       "phase": "peak",
       "isRecoveryWeek": false,
-      "volumePercent": 89,
+      "volumePercent": 91,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -1713,18 +1713,18 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 14,
       "phase": "peak",
       "isRecoveryWeek": false,
-      "volumePercent": 90,
+      "volumePercent": 92,
       "sessions": [
         {
           "dayOfWeek": 0,
           "workoutId": "END-021",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 92,
+          "estimatedDurationMin": 89,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 92,
-          "loadScore": 68.6,
+          "targetDurationMin": 89,
+          "loadScore": 66.2,
           "paceNotes": [
             {
               "zone": "E",
@@ -1734,7 +1734,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 14
+          "targetDistanceKm": 13.5
         },
         {
           "dayOfWeek": 1,
@@ -1835,7 +1835,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekLabelEn": "W14",
       "targetKm": 71,
       "targetLongRunKm": 29.5,
-      "weeklyLoadScore": 395
+      "weeklyLoadScore": 393
     },
     {
       "weekNumber": 15,
@@ -1848,11 +1848,11 @@ export const planMarathon: PrebuiltPlan = {
           "workoutId": "REC-009",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 125,
+          "estimatedDurationMin": 89,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 125,
-          "loadScore": 88.7,
+          "targetDurationMin": 89,
+          "loadScore": 63,
           "paceNotes": [
             {
               "zone": "E",
@@ -1862,7 +1862,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 19
+          "targetDistanceKm": 13.5
         },
         {
           "dayOfWeek": 0,
@@ -1878,11 +1878,11 @@ export const planMarathon: PrebuiltPlan = {
           "workoutId": "END-002",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 76,
+          "estimatedDurationMin": 92,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 76,
-          "loadScore": 52.3,
+          "targetDurationMin": 92,
+          "loadScore": 63.7,
           "paceNotes": [
             {
               "zone": "E",
@@ -1892,7 +1892,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 11.5
+          "targetDistanceKm": 14
         },
         {
           "dayOfWeek": 3,
@@ -1920,11 +1920,11 @@ export const planMarathon: PrebuiltPlan = {
           "workoutId": "END-021",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 72,
+          "estimatedDurationMin": 79,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 72,
-          "loadScore": 51.1,
+          "targetDurationMin": 79,
+          "loadScore": 55.7,
           "paceNotes": [
             {
               "zone": "E",
@@ -1934,7 +1934,7 @@ export const planMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 11
+          "targetDistanceKm": 12
         },
         {
           "dayOfWeek": 6,
@@ -1967,15 +1967,15 @@ export const planMarathon: PrebuiltPlan = {
       ],
       "weekLabel": "S15",
       "weekLabelEn": "W15",
-      "targetKm": 79,
+      "targetKm": 77,
       "targetLongRunKm": 29.5,
-      "weeklyLoadScore": 405
+      "weeklyLoadScore": 395
     },
     {
       "weekNumber": 16,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 66,
+      "volumePercent": 68,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -2109,7 +2109,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 17,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 51,
+      "volumePercent": 52,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -2117,8 +2117,8 @@ export const planMarathon: PrebuiltPlan = {
           "sessionType": "recovery",
           "isKeySession": false,
           "estimatedDurationMin": 40,
-          "notes": "Allure seuil : 5:08 - 5:22/km",
-          "notesEn": "Threshold pace: 5:08 - 5:22/km",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 40,
           "loadScore": 36.4,
           "paceNotes": [
@@ -2250,7 +2250,7 @@ export const planMarathon: PrebuiltPlan = {
       "weekNumber": 18,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 33,
+      "volumePercent": 34,
       "sessions": [
         {
           "dayOfWeek": 0,
@@ -2329,6 +2329,6 @@ export const planMarathon: PrebuiltPlan = {
   "version": 2,
   "planPurpose": "race",
   "trainingGoal": "time",
-  "peakWeeklyKm": 79,
+  "peakWeeklyKm": 77,
   "peakLongRunKm": 29.5
 };
