@@ -83,6 +83,7 @@
 @import "./components/page-loader.css" layer(components);
 @import "./components/plan-calendar.css" layer(components);
 @import "./components/plan-panels.css" layer(components);
+@import "./components/adapt-plan.css" layer(components);
 @import "./components/plan-view.css" layer(components);
 @import "./components/plans.css" layer(components);
 @import "./components/plan-page.css" layer(components);

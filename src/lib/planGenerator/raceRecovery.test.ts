@@ -128,8 +128,8 @@ describe("recovery weeks after the goal race", () => {
     const plan = structuredClone(plans.marathon);
     for (const s of plan.weeks[PREP.marathon].sessions) Object.assign(s, { status: "completed", rpe: 10 });
     for (const s of plan.weeks[PREP.marathon - 1].sessions) Object.assign(s, { status: "completed", rpe: 10 });
-    expect(computeAdaptation(plan, PREP.marathon).adapted).toBe(false);
-    expect(computeAdaptation(plan, PREP.marathon + 1).adapted).toBe(false);
+    expect(computeAdaptation(plan, PREP.marathon, "").adapted).toBe(false);
+    expect(computeAdaptation(plan, PREP.marathon + 1, "").adapted).toBe(false);
   });
 });
 

@@ -9,9 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
+- Adapt my plan, in the plan menu and on Today: say what is happening (holidays, days off, a need for rest, too easy, too hard), see every session that changes with its date, then accept or keep the plan as it is. A day off moves the key session or the long run within its week before dropping it, a break of six days or more is followed by a lighter return, too easy adds volume within the plan's own progression, and the race week never changes. One tap undoes it all. (#301)
 
 ### Changed
 
+- Adapt my plan replaces Unavailability and the greyed-out Reschedule in the plan menu. Days off already saved are kept and shown there. Sessions on a day off now leave the plan instead of being marked as skipped, which made the plan read a holiday as a failed week. (#301, #302)
+- The adaptation offered at the end of a week changes the sessions themselves and lists them. It only changed the week's volume figure, and the runs kept their length. (#301)
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
 
 ### Fixed

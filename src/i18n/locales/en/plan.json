@@ -647,7 +647,6 @@
     "cross_training": "Activities"
   },
   "unavailability": {
-    "title": "Unavailabilities",
     "add": "Add",
     "addTitle": "Add unavailability",
     "singleDay": "Single day",
@@ -662,25 +661,88 @@
     "reasonOther": "Other",
     "note": "Note",
     "blocked": "Blocked",
-    "empty": "No unavailabilities",
-    "delete": "Delete"
+    "empty": "No unavailabilities"
+  },
+  "adaptPlan": {
+    "title": "Adapt my plan",
+    "help": "Nothing changes until you accept.",
+    "back": "Back",
+    "preview": "See what changes",
+    "apply": "Apply",
+    "keep": "Keep the current plan",
+    "suggested": "Based on your last sessions",
+    "stale": "Your plan has changed in the meantime. Here is the updated preview.",
+    "reason": {
+      "holiday": {
+        "title": "Holidays",
+        "help": "No running, a little, or as usual"
+      },
+      "unavailable": {
+        "title": "Unavailable",
+        "help": "Days when you cannot run"
+      },
+      "rest": {
+        "title": "Need rest",
+        "help": "Fatigue, small pain, illness"
+      },
+      "too_easy": {
+        "title": "Too easy lately",
+        "help": "Run a little more"
+      },
+      "too_hard": {
+        "title": "Too hard lately",
+        "help": "Lighten what comes next"
+      }
+    },
+    "holiday": {
+      "question": "Will you run?",
+      "none": "Not at all",
+      "noneHelp": "The sessions of those days are removed",
+      "light": "A little",
+      "lightHelp": "Three easy runs a week, 40 min each at most",
+      "usual": "As usual",
+      "usualHelp": "The same sessions, somewhere else"
+    },
+    "rest": {
+      "question": "What is happening?",
+      "fatigue": "Fatigue",
+      "fatigueHelp": "Everything turns easy",
+      "pain": "Small pain",
+      "painHelp": "Cycling and swimming instead of running",
+      "illness": "Illness",
+      "illnessHelp": "No session at all",
+      "care": "See a doctor about a pain that lasts or a fever."
+    },
+    "since": {
+      "question": "Since when?",
+      "1": "This week",
+      "2": "Two weeks or more"
+    },
+    "daysOff": {
+      "list": "Your days off",
+      "remove": "Remove {{dates}}",
+      "removeNote": "Removing a date does not bring back the sessions already removed."
+    },
+    "change": {
+      "count_one": "{{count}} session changes",
+      "count_other": "{{count}} sessions change",
+      "none": "No session changes.",
+      "noneEasy": "Nothing can safely be added to what comes next.",
+      "noneHard": "Nothing to ease in what comes next.",
+      "datesOnly": "No session changes, your dates will be saved.",
+      "removed": "{{from}}, removed",
+      "moved": "{{from}}, moved to {{day}}",
+      "swapped": "{{from}} becomes {{to}}, {{duration}}",
+      "swappedMoved": "{{from}} becomes {{to}}, {{duration}}, on {{day}}",
+      "resized": "{{from}}, {{duration}} instead of {{was}}",
+      "return": "From {{from}} to {{to}}, you ease back in.",
+      "race": "Your race stays on {{date}}.",
+      "raceWeekKept": "The race week does not change, even if your dates touch it.",
+      "undoable": "The rest of the plan stays put, and you can undo right after."
+    }
   },
   "reschedule": {
-    "button": "Reschedule",
-    "title": "Automatic rescheduling",
-    "description": "Planned sessions on blocked days will be marked as skipped",
-    "windowLabel": "Window",
-    "windowWeeks": "{{count}} weeks",
-    "preview": "Changes preview",
-    "noChanges": "No changes needed",
-    "skippedSession": "Skipped",
-    "skippedCount": "{{count}} session(s) will be marked as skipped",
-    "apply": "Apply",
-    "applied": "Rescheduling applied",
-    "undo": "Undo",
-    "undone": "Rescheduling undone",
-    "blockedDrop": "This day is unavailable",
-    "skippedIntact": "The rest of the plan stays as it is, and you can undo right after."
+    "blockedDrop": "This day is unavailable"
   },
   "crossTraining": {
     "cycling": "Cycling",
@@ -731,13 +793,7 @@
     "applied": "Adaptation applied",
     "undo": "Undo",
     "undone": "Adaptation undone",
-    "volumeReduced": "Volume reduced",
-    "volumeIncreased": "Volume increased",
-    "recoveryInserted": "Recovery week inserted",
-    "missedKey": "Missed key session",
-    "weekN": "Week {{week}}",
-    "fatigue": "Fatigue",
-    "capacity": "Good fitness"
+    "weekN": "Week {{week}}"
   },
   "raceRecovery": {
     "title": "Race debrief",

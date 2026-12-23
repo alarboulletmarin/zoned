@@ -911,6 +911,13 @@
    il propose ; le seul aplat de l'écran reste voir le détail. */
 .zn-cockpit__add {
   align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+}
+
+.zn-cockpit__add > .zn-btn {
+  flex: 1 1 auto;
 }
 
 

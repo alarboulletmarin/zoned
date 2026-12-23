@@ -26,15 +26,18 @@ import {
   Plus,
   Pool,
   Run,
+  Shuffle,
   type IconProps,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { PlanWorkoutPanel, type AddSessionContext } from "@/components/domain/PlanWorkoutPanel";
 import { TodayAddSheet, type AddTarget, type AddTargetWeek } from "@/components/domain/TodayAddSheet";
+import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
 import { SessionCompletionPanel } from "@/components/domain/SessionCompletionPanel";
 import { SEOHead } from "@/components/seo";
+import { isPlanEnded } from "@/lib/planUtils";
 import { usePlans } from "@/hooks/usePlans";
 import { useWorkout } from "@/hooks/useWorkouts";
 import { Stamp } from "@/components/ui/stamp";
@@ -426,6 +429,9 @@ export function TodayPage() {
      pose la question ; la semaine neuve est toujours proposée, c'est le
      chemin le plus court pour quelqu'un qui n'a rien encore. */
   const [addOpen, setAddOpen] = useState(false);
+  const [adaptOpen, setAdaptOpen] = useState(false);
+  // The followed plan, when it can still be adapted: the same for every picked day.
+  const adaptable = focus.plan && !focus.plan.config.isSingleWeek && !isPlanEnded(focus.plan, now) ? focus.plan : null;
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
   // La semaine du jour choisi, toutes sources : Pour ce jour s'y lit. La phase
   // est celle du primaire, quand le jour tombe dedans.
@@ -1024,10 +1030,18 @@ export function TodayPage() {
       )}
 
       {!isLoading && dayState !== "none" && !upcoming && (
-        <Button type="button" variant="outline" className="zn-cockpit__add" onClick={() => setAddOpen(true)}>
-          <Plus size={16} />
-          {t("today:add.toDay")}
-        </Button>
+        <div className="zn-cockpit__add">
+          <Button type="button" variant="outline" onClick={() => setAddOpen(true)}>
+            <Plus size={16} />
+            {t("today:add.toDay")}
+          </Button>
+          {adaptable && (
+            <Button type="button" variant="outline" onClick={() => setAdaptOpen(true)}>
+              <Shuffle size={16} />
+              {t("plan:adaptPlan.title")}
+            </Button>
+          )}
+        </div>
       )}
 
       {plans.length > 0 && (
@@ -1306,6 +1320,10 @@ export function TodayPage() {
         onPick={setAddTarget}
         onLog={() => log.logOn(dayIso)}
       />
+
+      {adaptable && (
+        <AdaptPlanSheet plan={adaptable} open={adaptOpen} onOpenChange={setAdaptOpen} onChanged={reload} />
+      )}
 
       <TodayComposePanel
         open={composeOpen}

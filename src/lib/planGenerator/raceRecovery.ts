@@ -288,7 +288,7 @@ export function removeRaceRecovery(plan: TrainingPlan): TrainingPlan {
   };
 }
 
-const isClosed = (s: PlanSession) =>
+export const isClosed = (s: PlanSession) =>
   s.status === "completed" || s.status === "modified" || s.status === "skipped";
 
 /**

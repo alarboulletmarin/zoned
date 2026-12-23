@@ -307,6 +307,7 @@ export function updatePlanSession(
   session.paceNotes = undefined;
   session.targetDistanceKm = undefined;
   session.targetDurationMin = undefined;
+  session.fullDurationMin = undefined;
   if (overrides) {
     if (overrides.sessionType !== undefined) session.sessionType = overrides.sessionType;
     if (overrides.discipline !== undefined) session.discipline = overrides.discipline;
@@ -465,19 +466,6 @@ export function deleteCrossTraining(
   return savePlan(plan).ok;
 }
 
-// ── Unavailabilities ───────────────────────────────────────────────
-
-export function updateUnavailabilities(
-  planId: string,
-  unavailabilities: import("@/types/plan").Unavailability[],
-): boolean {
-  const plans = getAllPlans();
-  const plan = plans.find(p => p.id === planId);
-  if (!plan) return false;
-  plan.config.unavailabilities = unavailabilities;
-  return savePlan(plan).ok;
-}
-
 // ── Fusionner une semaine seule dans un plan ───────────────────────
 
 export type MergeWeekMode = "add" | "replace";
@@ -592,6 +580,8 @@ export function withUndoSnapshot(
 
   const plan = plans[planIdx];
   const before = structuredClone(plan);
+  // Undoing drops the undo point before this one: kept here, each change would carry all the past ones.
+  delete before._lastUndoableChange;
 
   let changes: AutoChange[];
   try {

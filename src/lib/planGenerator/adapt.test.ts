@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { computeAdaptation, adaptPlan } from "./adapt";
+import { computeAdaptation } from "./adapt";
 import type { TrainingPlan, PlanSession, PlanWeek, PlanConfig } from "@/types/plan";
 import type { TrainingPhase } from "@/types";
 
@@ -60,7 +60,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(false);
     expect(result.changes).toHaveLength(0);
   });
@@ -78,7 +78,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 2)!;
@@ -101,7 +101,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 2)!;
@@ -125,7 +125,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 2)!;
@@ -146,7 +146,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 2)!;
@@ -168,7 +168,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     // The only future week is taper → no modifiable weeks
     // Week 3 is the last week (totalWeeks=3) → race week protection
     expect(result.adapted).toBe(false);
@@ -187,7 +187,7 @@ describe("computeAdaptation", () => {
       { volumePercent: 80, sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     // Only future week is last week → protected
     expect(result.adapted).toBe(false);
   });
@@ -207,7 +207,7 @@ describe("computeAdaptation", () => {
     const originalVolume = plan.weeks[1].volumePercent;
     const originalTargetKm = plan.weeks[1].targetKm;
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     // Original plan must be untouched
@@ -237,7 +237,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] }, // last week = race
     ]);
 
-    const result = computeAdaptation(plan, 2);
+    const result = computeAdaptation(plan, 2, "");
     expect(result.adapted).toBe(true);
 
     // Rule 1 (acute fatigue via consecutive): N+1 × 0.85, N+2 × 0.95
@@ -267,7 +267,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] }, // race week
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     // Rule 1: avgRpe ~8.9 > 8.5 → N+1 × 0.85, N+2 × 0.95
@@ -290,7 +290,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const missedChanges = result.changes.filter(c => c.kind === "unplaced" && c.reason === "missed_key");
@@ -349,7 +349,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 2)!;
@@ -381,7 +381,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] }, // race week
     ]);
 
-    const result = computeAdaptation(plan, 2);
+    const result = computeAdaptation(plan, 2, "");
     expect(result.adapted).toBe(true);
 
     const nextWeek = result.updatedPlan.weeks.find(w => w.weekNumber === 3)!;
@@ -405,7 +405,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
 
     // Next week converted to recovery → no missed_key changes
@@ -428,7 +428,7 @@ describe("computeAdaptation", () => {
       { sessions: [makeSession()] },
     ]);
 
-    const result = computeAdaptation(plan, 1);
+    const result = computeAdaptation(plan, 1, "");
     expect(result.adapted).toBe(true);
     expect(result.summary.length).toBeGreaterThan(0);
     expect(result.summaryEn.length).toBeGreaterThan(0);
@@ -440,50 +440,38 @@ describe("computeAdaptation", () => {
   });
 });
 
-describe("adaptPlan (legacy wrapper)", () => {
-  test("mutates the original plan and returns legacy format", () => {
+describe("computeAdaptation writes the sessions", () => {
+  const key = () => makeSession({ dayOfWeek: 2, isKeySession: true, sessionType: "vo2max", estimatedDurationMin: 60 });
+
+  test("a reduced week has shorter runs, not only a smaller figure", () => {
     const plan = makePlan([
-      {
-        sessions: [
-          completedSession(9),
-          completedSession(9),
-        ],
-      },
-      { volumePercent: 100, targetKm: 50, sessions: [makeSession()] },
+      { sessions: [completedSession(8.5), completedSession(8.2)] },
+      { targetKm: 50, sessions: [makeSession({ estimatedDurationMin: 50 }), key()] },
       { sessions: [makeSession()] },
     ]);
-
-    const result = adaptPlan(plan, 1);
-    expect(result.adapted).toBe(true);
-    expect(result.changes.length).toBeGreaterThan(0);
-
-    // Plan should be mutated
-    expect(plan.weeks[1].volumePercent).toBeLessThan(100);
-    expect(plan.weeks[1]._originalVolumePercent).toBe(100);
-
-    // Legacy format check
-    for (const change of result.changes) {
-      expect(change).toHaveProperty("type");
-      expect(change).toHaveProperty("description");
-      expect(change).toHaveProperty("descriptionEn");
-    }
+    const { updatedPlan, sessionChanges } = computeAdaptation(plan, 1, "");
+    expect(updatedPlan.weeks[1].sessions.map((s) => s.estimatedDurationMin)).toEqual([45, 54]);
+    expect(sessionChanges.map((c) => [c.kind, c.fromDurationMin, c.toDurationMin])).toEqual([["resized", 50, 45], ["resized", 60, 54]]);
   });
 
-  test("returns adapted: false when no changes needed", () => {
+  test("a week turned into recovery loses its key sessions", () => {
     const plan = makePlan([
-      {
-        sessions: [
-          completedSession(6),
-          completedSession(6),
-        ],
-      },
-      { volumePercent: 100, sessions: [makeSession()] },
+      { sessions: [skippedSession(), skippedSession(), completedSession(6)] },
+      { targetKm: 50, sessions: [makeSession(), key()] },
       { sessions: [makeSession()] },
     ]);
+    const { updatedPlan } = computeAdaptation(plan, 1, "");
+    expect(updatedPlan.weeks[1].isRecoveryWeek).toBe(true);
+    expect(updatedPlan.weeks[1].sessions.some((s) => s.isKeySession)).toBe(false);
+  });
 
-    const result = adaptPlan(plan, 1);
-    // avgRpe = 6 → no rule triggers
-    expect(result.adapted).toBe(false);
-    expect(result.changes).toHaveLength(0);
+  test("the same reduction asked twice is written once", () => {
+    const plan = makePlan([
+      { sessions: [completedSession(8.5), completedSession(8.2)] },
+      { targetKm: 50, sessions: [makeSession({ estimatedDurationMin: 50 })] },
+      { sessions: [makeSession()] },
+    ]);
+    const once = computeAdaptation(plan, 1, "").updatedPlan;
+    expect(computeAdaptation(once, 1, "").adapted).toBe(false);
   });
 });

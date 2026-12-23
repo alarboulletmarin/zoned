@@ -16,14 +16,13 @@ import {
 import { toast } from "@/components/ui/toast";
 import { AddWeekToPlanSheet } from "@/components/domain/AddWeekToPlanSheet";
 import { AdaptationPreviewDialog } from "@/components/domain/AdaptationPreviewDialog";
-import { ReschedulePreviewDialog } from "@/components/domain/ReschedulePreviewDialog";
-import { UnavailabilityManager } from "@/components/domain/UnavailabilityManager";
+import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
 import { formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import type { TrainingPlan } from "@/types/plan";
 import type { usePlanActions } from "./usePlanActions";
 
-export type PlanDialog = "dates" | "unavailability" | "addWeek" | "duplicate" | "rename" | "delete" | null;
+export type PlanDialog = "dates" | "adapt" | "addWeek" | "duplicate" | "rename" | "delete" | null;
 
 interface PlanDialogsProps {
   plan: TrainingPlan;
@@ -49,7 +48,7 @@ function nextMondayIso(): { iso: string; date: Date } {
 
 /**
  * Les boîtes de la page d'un plan, celles qu'elle avait déjà : les dates,
- * les indisponibilités et leur réorganisation, l'ajout d'une semaine,
+ * Adapter mon plan, l'ajout d'une semaine,
  * l'adaptation, la validation d'une semaine, la suppression ; plus renommer
  * et dupliquer, qui vivaient sur /plans et que le menu ··· reprend.
  */
@@ -125,15 +124,7 @@ export function PlanDialogs({
 
   return (
     <>
-      <UnavailabilityManager
-        open={dialog === "unavailability"}
-        onOpenChange={close}
-        planId={plan.id}
-        unavailabilities={plan.config.unavailabilities ?? []}
-        onSave={(items) => {
-          if (actions.saveUnavailabilities(items)) onClose();
-        }}
-      />
+      <AdaptPlanSheet plan={plan} open={dialog === "adapt"} onOpenChange={close} onChanged={reload} />
 
       <AddWeekToPlanSheet
         plan={plan}
@@ -142,22 +133,14 @@ export function PlanDialogs({
         onMerged={reload}
       />
 
-      <ReschedulePreviewDialog
-        open={actions.reschedulePreview !== null}
-        onOpenChange={(open) => {
-          if (!open) actions.setReschedulePreview(null);
-        }}
-        changes={actions.reschedulePreview?.changes ?? []}
-        workoutNames={workoutNames}
-        onApply={actions.applyReschedule}
-      />
-
       <AdaptationPreviewDialog
         open={actions.adaptationPreview !== null}
         onOpenChange={(open) => {
           if (!open) actions.setAdaptationPreview(null);
         }}
         changes={actions.adaptationPreview?.changes ?? []}
+        sessionChanges={actions.adaptationPreview?.sessionChanges}
+        plan={actions.adaptationPreview?.updatedPlan}
         summary={pick(actions.adaptationPreview, "summary")}
         onApply={actions.applyAdaptation}
       />

@@ -9,66 +9,52 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle } from "@/components/icons";
+import { PlanChangeList } from "@/components/domain/plan/PlanChangeList";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { withSport } from "@/data/race-recovery";
 import { formatWeekday } from "@/lib/i18n-utils";
-import type { AutoChange } from "@/types/plan";
+import type { AutoChange, TrainingPlan } from "@/types/plan";
 
 interface AdaptationPreviewDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   changes: AutoChange[];
+  /** The end of week adaptation: its sessions, and the plan that dates them. */
+  sessionChanges?: AutoChange[];
+  plan?: TrainingPlan;
   summary: string;
   /** Names of the sessions a change puts in or takes out. */
   workoutNames?: Record<string, string>;
   onApply: () => void;
 }
 
-/** Ink by default; the one unambiguously good change takes the success hue. */
-type ChangeTone = "up" | "ink" | "quiet";
-
 export function AdaptationPreviewDialog({
   open,
   onOpenChange,
   changes,
+  sessionChanges = [],
+  plan,
   summary,
   workoutNames = {},
   onApply,
 }: AdaptationPreviewDialogProps) {
   const { t } = useTranslation("plan");
 
-  const noChanges = changes.length === 0;
+  const noChanges = changes.length === 0 && sessionChanges.length === 0;
+  // The weekly figures are in the summary and their sessions below: only the debrief has rows.
+  const debrief = changes.filter((c) => c.reason === "race_debrief");
 
-  function changeLabel(change: AutoChange): { label: string; tone: ChangeTone } {
-    if (change.kind === "volume_adjusted" && change.reason === "capacity") {
-      return { label: t("adaptation.volumeIncreased"), tone: "up" };
-    }
-    if (change.kind === "volume_adjusted") {
-      return { label: t("adaptation.volumeReduced"), tone: "ink" };
-    }
-    if (change.kind === "recovery_inserted") {
-      return { label: t("adaptation.recoveryInserted"), tone: "ink" };
-    }
-    if (change.reason === "race_debrief") {
-      // "Recovery ride" alone does not say it is a bike: the sport comes first.
-      const name = (id = "") => {
-        const sport = id.startsWith("CYC-") ? "cycling" : id.startsWith("SWM-") ? "swimming" : undefined;
-        return withSport(workoutNames[id] ?? id, sport, t);
-      };
-      return {
-        label: t(`raceRecovery.preview.${change.kind}`, {
-          from: name(change.workoutId),
-          to: name(change.toWorkoutId),
-          duration: formatDurationMinutes(change.toDurationMin ?? 0),
-        }),
-        tone: "ink",
-      };
-    }
-    if (change.reason === "missed_key") {
-      return { label: t("adaptation.missedKey"), tone: "ink" };
-    }
-    return { label: change.kind, tone: "quiet" };
+  function changeLabel(change: AutoChange): string {
+    // "Recovery ride" alone does not say it is a bike: the sport comes first.
+    const name = (id = "") => {
+      const sport = id.startsWith("CYC-") ? "cycling" : id.startsWith("SWM-") ? "swimming" : undefined;
+      return withSport(workoutNames[id] ?? id, sport, t);
+    };
+    return t(`raceRecovery.preview.${change.kind}`, {
+      from: name(change.workoutId),
+      to: name(change.toWorkoutId),
+      duration: formatDurationMinutes(change.toDurationMin ?? 0),
+    });
   }
 
   return (
@@ -85,28 +71,24 @@ export function AdaptationPreviewDialog({
           <div className="zn-ppreview">
             <p className="zn-ppreview__summary">{summary}</p>
 
-            <ul className="zn-ppreview__list">
-              {changes.map((change, i) => {
-                const { label, tone } = changeLabel(change);
-                return (
-                  <li key={`change-${i}`} className="zn-ppreview__item" data-stacked={change.reason === "race_debrief" || undefined}>
+            {debrief.length > 0 && (
+              <ul className="zn-ppreview__list">
+                {debrief.map((change, i) => (
+                  <li key={`change-${i}`} className="zn-ppreview__item" data-stacked>
                     <span className="zn-ppreview__week">
-                      {change.reason === "race_debrief"
-                        ? t("raceRecovery.preview.when", { week: change.weekNumber, day: formatWeekday(new Date(2024, 0, 1 + (change.toDay ?? 0))) })
-                        : t("adaptation.weekN", { week: change.weekNumber })}
+                      {t("raceRecovery.preview.when", { week: change.weekNumber, day: formatWeekday(new Date(2024, 0, 1 + (change.toDay ?? 0))) })}
                     </span>
-                    <span className="zn-ppreview__label" data-tone={tone}>
-                      {label}
-                    </span>
-                    {change.reason === "fatigue" && (
-                      <span className="zn-ppreview__flag" title={t("adaptation.fatigue")}>
-                        <AlertTriangle size={14} />
-                      </span>
-                    )}
+                    <span className="zn-ppreview__label">{changeLabel(change)}</span>
                   </li>
-                );
-              })}
-            </ul>
+                ))}
+              </ul>
+            )}
+
+            {plan && sessionChanges.length > 0 && (
+              <div className="zn-ppreview__sessions">
+                <PlanChangeList plan={plan} changes={sessionChanges} />
+              </div>
+            )}
           </div>
         )}
 

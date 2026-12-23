@@ -60,6 +60,7 @@ function normalizeSession(raw: unknown): PlanSession | null {
     notesEn: typeof raw.notesEn === "string" ? raw.notesEn : undefined,
     targetDistanceKm: asOptionalNumber(raw.targetDistanceKm),
     targetDurationMin: asOptionalNumber(raw.targetDurationMin),
+    fullDurationMin: asOptionalNumber(raw.fullDurationMin),
     loadScore: asOptionalNumber(raw.loadScore),
     scaledRepetitions: asOptionalNumber(raw.scaledRepetitions),
     paceNotes: Array.isArray(raw.paceNotes) ? raw.paceNotes as PlanSession["paceNotes"] : undefined,
