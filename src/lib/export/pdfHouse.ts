@@ -53,11 +53,11 @@ export function zoneInk(zone: number | null | undefined): string {
 
 /** The column heads French and English print as they are. */
 export const COLUMN_WORDS = {
-  phase: { fr: "Phase", en: "Phase", it: "Fase" },
-  type: { fr: "Type", en: "Type", it: "Tipo" },
-  zone: { fr: "Zone", en: "Zone", it: "Zona" },
-  description: { fr: "Description", en: "Description", it: "Descrizione" },
-  reps: { fr: "Reps", en: "Reps", it: "Rip." },
+  phase: { fr: "Phase", en: "Phase", it: "Fase", es: "Fase" },
+  type: { fr: "Type", en: "Type", it: "Tipo", es: "Tipo" },
+  zone: { fr: "Zone", en: "Zone", it: "Zona", es: "Zona" },
+  description: { fr: "Description", en: "Description", it: "Descrizione", es: "Descripción" },
+  reps: { fr: "Reps", en: "Reps", it: "Rip.", es: "Reps" },
 };
 
 /** 1h05, 45min. */

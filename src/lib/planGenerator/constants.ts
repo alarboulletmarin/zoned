@@ -520,6 +520,7 @@ export interface PurposeConfig {
   label: string;
   labelEn: string;
   labelIt: string;
+  labelEs: string;
   description: string;
   descriptionEn: string;
 }
@@ -542,6 +543,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     label: "Construction de base",
     labelEn: "Base Building",
     labelIt: "Costruzione della base",
+    labelEs: "Construcción de base",
     description: "Construire une base aérobie solide sans objectif de course",
     descriptionEn: "Build a solid aerobic base without a race target",
   },
@@ -561,6 +563,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     label: "Retour de blessure",
     labelEn: "Return from Injury",
     labelIt: "Rientro da infortunio",
+    labelEs: "Vuelta tras lesión",
     description: "Reprise progressive et sécurisée après une blessure ou un arrêt",
     descriptionEn: "Safe progressive return after injury or break",
   },
@@ -578,6 +581,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     label: "Débutant",
     labelEn: "Beginner Start",
     labelIt: "Inizio da principiante",
+    labelEs: "Iniciación a la carrera",
     description: "Programme progressif pour commencer la course à pied",
     descriptionEn: "Progressive program to start running from scratch",
   },
@@ -612,6 +616,15 @@ export const DAY_LABELS = {
     "Venerdì",
     "Sabato",
     "Domenica",
+  ],
+  es: [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo",
   ],
 };
 

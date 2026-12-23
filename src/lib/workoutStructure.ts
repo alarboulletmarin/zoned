@@ -302,7 +302,7 @@ function buildSimpleRepeatBlock(step: Extract<WorkoutStep, { kind: "repeat" }>):
       ...(effort.durationSec != null ? { durationMin: effort.durationSec / 60 } : {}),
       repetitions: inner.count,
       sets: step.count,
-      ...(recovery ? { recovery: recovery.description } : {}),
+      ...(recovery ? { recovery: recovery.description, ...copyLanguages(recovery, "description", "recovery", Boolean) } : {}),
       ...(betweenSets ? { restBetweenSets: betweenSets.description } : {}),
       ...effortFields(effort),
     };
@@ -318,7 +318,7 @@ function buildSimpleRepeatBlock(step: Extract<WorkoutStep, { kind: "repeat" }>):
       ...composeDescriptions(effort, recovery, (e, r) => `${step.count} × ${e}${r ? ` / ${r}` : ""}`),
       ...(effort.durationSec != null ? { durationMin: effort.durationSec / 60 } : {}),
       repetitions: step.count,
-      ...(recovery ? { recovery: recovery.description } : {}),
+      ...(recovery ? { recovery: recovery.description, ...copyLanguages(recovery, "description", "recovery", Boolean) } : {}),
       ...effortFields(effort),
     };
   }

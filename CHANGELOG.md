@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
 
+### Fixed
+
+- The PDF and calendar exports of a plan print the recovery between repetitions in the reader's language. They printed it in French whatever the language. (#306)
+
 ## [1.7.1] - 2026-12-22
 
 ### Fixed

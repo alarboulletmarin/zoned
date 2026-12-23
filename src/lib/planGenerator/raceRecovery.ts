@@ -251,6 +251,7 @@ export function addRaceRecovery(plan: TrainingPlan): TrainingPlan {
       weekLabelEn: "Recovery after the race",
       weekLabelIt: "Recupero dopo la gara",
       weekLabelDe: "Erholung nach dem Rennen",
+      weekLabelEs: "Recuperación después de la carrera",
     }, peakKm),
   );
   const totalWeeks = last + added.length;
