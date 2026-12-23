@@ -1347,5 +1347,14 @@
     "copyFailed": "Could not copy, select the message by hand",
     "how": "How it works",
     "note": "Nothing is saved until you press {{add}}."
+  },
+  "repeatWeek": {
+    "title": "Repeat this week",
+    "confirm": "Week {{week}} comes around once more. Your plan ends on {{date}}.",
+    "saved": "Week repeated",
+    "limit": "Your plan is limited to {{max}} weeks.",
+    "started": "A later week has already been started.",
+    "unsupported": "This plan does not allow repeating a week.",
+    "week": "This week is no longer part of the plan."
   }
 }
