@@ -1233,17 +1233,6 @@ export const plan10kIntermediaire: PrebuiltPlan = {
       "sessions": [
         {
           "dayOfWeek": 0,
-          "workoutId": "RP-008",
-          "sessionType": "race_specific",
-          "isKeySession": true,
-          "estimatedDurationMin": 40,
-          "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
-          "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
-          "targetDistanceKm": 6,
-          "loadScore": 52
-        },
-        {
-          "dayOfWeek": 1,
           "workoutId": "REC-001",
           "sessionType": "recovery",
           "isKeySession": false,
@@ -1252,6 +1241,17 @@ export const plan10kIntermediaire: PrebuiltPlan = {
           "notesEn": "Easy jog - race week",
           "targetDistanceKm": 6,
           "loadScore": 28
+        },
+        {
+          "dayOfWeek": 1,
+          "workoutId": "RP-008",
+          "sessionType": "race_specific",
+          "isKeySession": true,
+          "estimatedDurationMin": 40,
+          "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
+          "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
+          "targetDistanceKm": 6,
+          "loadScore": 52
         },
         {
           "dayOfWeek": 2,

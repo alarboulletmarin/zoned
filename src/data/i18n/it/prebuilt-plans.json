@@ -58,7 +58,7 @@
   "weeks.7.weekLabel": "Settimana gara"
  },
  "5k-intermediaire": {
-  "$src": "79611aac",
+  "$src": "86404d5e",
   "description": "Piano di 10 settimane per migliorare il tuo tempo sui 5K. Sedute di qualità incluse.",
   "name": "5K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo facile: 6:04 - 7:06/km",
@@ -148,8 +148,8 @@
   "weeks.8.sessions.4.notes": "Ritmo facile: 6:04 - 7:06/km\nLungo: 12.5 km (~82 min)",
   "weeks.8.sessions.4.paceNotes.0.description": "Ritmo facile",
   "weeks.8.weekLabel": "S9",
-  "weeks.9.sessions.0.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
-  "weeks.9.sessions.1.notes": "Corsa facile - settimana gara",
+  "weeks.9.sessions.0.notes": "Corsa facile - settimana gara",
+  "weeks.9.sessions.1.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
   "weeks.9.sessions.3.notes": "Attivazione pre-gara: corsa facile + qualche allungo",
   "weeks.9.sessions.4.notes": "Giorno di gara - 5K",
   "weeks.9.weekLabel": "Settimana gara"
@@ -227,7 +227,7 @@
   "weeks.9.weekLabel": "Settimana gara"
  },
  "10k-intermediaire": {
-  "$src": "adefe3cf",
+  "$src": "7ac0cd43",
   "description": "Piano di 12 settimane per migliorare sui 10K. Lavoro alla soglia e sul VO2max.",
   "name": "10K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo facile: 6:04 - 7:06/km",
@@ -257,8 +257,8 @@
   "weeks.10.sessions.4.notes": "Ritmo facile: 6:04 - 7:06/km\nLungo: 12 km (~79 min)",
   "weeks.10.sessions.4.paceNotes.0.description": "Ritmo facile",
   "weeks.10.weekLabel": "S11",
-  "weeks.11.sessions.0.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
-  "weeks.11.sessions.1.notes": "Corsa facile - settimana gara",
+  "weeks.11.sessions.0.notes": "Corsa facile - settimana gara",
+  "weeks.11.sessions.1.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
   "weeks.11.sessions.3.notes": "Attivazione pre-gara: corsa facile + qualche allungo",
   "weeks.11.sessions.4.notes": "Giorno di gara - 10K",
   "weeks.11.weekLabel": "Settimana gara",
@@ -468,7 +468,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "semi-marathon": {
-  "$src": "e35c0566",
+  "$src": "fa78177e",
   "description": "Piano di 14 settimane per la mezza maratona. Al massimo due sedute di qualità a settimana, lunghi soprattutto tranquilli.",
   "name": "Mezza maratona intermedio",
   "weeks.0.sessions.0.notes": "Ritmo facile: 6:04 - 7:06/km",
@@ -519,8 +519,8 @@
   "weeks.12.sessions.4.notes": "Ritmo facile: 6:04 - 7:06/km\nLungo: 12.5 km (~82 min)",
   "weeks.12.sessions.4.paceNotes.0.description": "Ritmo facile",
   "weeks.12.weekLabel": "S13",
-  "weeks.13.sessions.0.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
-  "weeks.13.sessions.1.notes": "Corsa facile - settimana gara",
+  "weeks.13.sessions.0.notes": "Corsa facile - settimana gara",
+  "weeks.13.sessions.1.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
   "weeks.13.sessions.3.notes": "Attivazione pre-gara: corsa facile + qualche allungo",
   "weeks.13.sessions.4.notes": "Giorno di gara - Mezza maratona",
   "weeks.13.weekLabel": "Settimana gara",
@@ -600,7 +600,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "marathon": {
-  "$src": "5f7788a0",
+  "$src": "e7a29fc8",
   "description": "Piano di 18 settimane per la maratona, 5 sedute a settimana. Lunghi progressivi e lavoro al ritmo gara.",
   "name": "Maratona",
   "weeks.0.sessions.0.notes": "Ritmo facile: 6:04 - 7:06/km",
@@ -708,8 +708,8 @@
   "weeks.16.sessions.5.notes": "Ritmo facile: 6:04 - 7:06/km\nLungo: 13.5 km (~89 min)",
   "weeks.16.sessions.5.paceNotes.0.description": "Ritmo facile",
   "weeks.16.weekLabel": "S17",
-  "weeks.17.sessions.0.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
-  "weeks.17.sessions.1.notes": "Corsa facile - settimana gara",
+  "weeks.17.sessions.0.notes": "Corsa facile - settimana gara",
+  "weeks.17.sessions.1.notes": "Richiamo di ritmo: qualche minuto a ritmo gara, niente di più",
   "weeks.17.sessions.2.notes": "Corsa facile - settimana gara",
   "weeks.17.sessions.4.notes": "Attivazione pre-gara: corsa facile + qualche allungo",
   "weeks.17.sessions.5.notes": "Giorno di gara - Maratona",

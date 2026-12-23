@@ -58,7 +58,7 @@
     "weeks.7.weekLabel": "Wettkampfwoche"
   },
   "5k-intermediaire": {
-    "$src": "79611aac",
+    "$src": "86404d5e",
     "description": "10-Wochen-Plan, um deine Zeit über 5 km zu verbessern. Mit gezielten Qualitätseinheiten.",
     "name": "5 km für Fortgeschrittene",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -148,8 +148,8 @@
     "weeks.8.sessions.4.notes": "Lockeres Tempo: 6:04 - 7:06/km\nLanger Lauf: 12,5 km (ca. 82 min)",
     "weeks.8.sessions.4.paceNotes.0.description": "Lockeres Tempo",
     "weeks.8.weekLabel": "Woche 9",
-    "weeks.9.sessions.0.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
-    "weeks.9.sessions.1.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.9.sessions.0.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.9.sessions.1.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
     "weeks.9.sessions.3.notes": "Aktivierung vor dem Wettkampf: lockerer Lauf + ein paar Steigerungsläufe",
     "weeks.9.sessions.4.notes": "Wettkampftag - 5 km",
     "weeks.9.weekLabel": "Wettkampfwoche"
@@ -227,7 +227,7 @@
     "weeks.9.weekLabel": "Wettkampfwoche"
   },
   "10k-intermediaire": {
-    "$src": "adefe3cf",
+    "$src": "7ac0cd43",
     "description": "12-Wochen-Plan für eine starke Leistung über 10 km. Training an der Schwelle und der VO2max.",
     "name": "10 km für Fortgeschrittene",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -257,8 +257,8 @@
     "weeks.10.sessions.4.notes": "Lockeres Tempo: 6:04 - 7:06/km\nLanger Lauf: 12 km (ca. 79 min)",
     "weeks.10.sessions.4.paceNotes.0.description": "Lockeres Tempo",
     "weeks.10.weekLabel": "Woche 11",
-    "weeks.11.sessions.0.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
-    "weeks.11.sessions.1.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.11.sessions.0.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.11.sessions.1.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
     "weeks.11.sessions.3.notes": "Aktivierung vor dem Wettkampf: lockerer Lauf + ein paar Steigerungsläufe",
     "weeks.11.sessions.4.notes": "Wettkampftag - 10 km",
     "weeks.11.weekLabel": "Wettkampfwoche",
@@ -468,7 +468,7 @@
     "weeks.9.weekLabel": "Woche 10"
   },
   "semi-marathon": {
-    "$src": "e35c0566",
+    "$src": "fa78177e",
     "description": "14-Wochen-Plan für den Halbmarathon auf mittlerem Niveau. Höchstens zwei intensive Einheiten pro Woche, lange Läufe überwiegend locker.",
     "name": "Halbmarathon für Fortgeschrittene",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -519,8 +519,8 @@
     "weeks.12.sessions.4.notes": "Lockeres Tempo: 6:04 - 7:06/km\nLanger Lauf: 12,5 km (ca. 82 min)",
     "weeks.12.sessions.4.paceNotes.0.description": "Lockeres Tempo",
     "weeks.12.weekLabel": "Woche 13",
-    "weeks.13.sessions.0.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
-    "weeks.13.sessions.1.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.13.sessions.0.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.13.sessions.1.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
     "weeks.13.sessions.3.notes": "Aktivierung vor dem Wettkampf: lockerer Lauf + ein paar Steigerungsläufe",
     "weeks.13.sessions.4.notes": "Wettkampftag - Halbmarathon",
     "weeks.13.weekLabel": "Wettkampfwoche",
@@ -600,7 +600,7 @@
     "weeks.9.weekLabel": "Woche 10"
   },
   "marathon": {
-    "$src": "5f7788a0",
+    "$src": "e7a29fc8",
     "description": "18-Wochen-Marathonplan mit 5 Einheiten pro Woche. Schrittweise verlängerte lange Läufe und Training im Wettkampftempo.",
     "name": "Marathon",
     "weeks.0.sessions.0.notes": "Lockeres Tempo: 6:04 - 7:06/km",
@@ -708,8 +708,8 @@
     "weeks.16.sessions.5.notes": "Lockeres Tempo: 6:04 - 7:06/km\nLanger Lauf: 13,5 km (ca. 89 min)",
     "weeks.16.sessions.5.paceNotes.0.description": "Lockeres Tempo",
     "weeks.16.weekLabel": "Woche 17",
-    "weeks.17.sessions.0.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
-    "weeks.17.sessions.1.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.17.sessions.0.notes": "Lockerer Lauf - Wettkampfwoche",
+    "weeks.17.sessions.1.notes": "Temporeiz: ein paar Minuten im Wettkampftempo, mehr nicht",
     "weeks.17.sessions.2.notes": "Lockerer Lauf - Wettkampfwoche",
     "weeks.17.sessions.4.notes": "Aktivierung vor dem Wettkampf: lockerer Lauf + ein paar Steigerungsläufe",
     "weeks.17.sessions.5.notes": "Wettkampftag - Marathon",

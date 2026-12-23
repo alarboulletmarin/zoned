@@ -58,7 +58,7 @@
   "weeks.7.weekLabel": "Semana de carrera"
  },
  "5k-intermediaire": {
-  "$src": "79611aac",
+  "$src": "86404d5e",
   "description": "Plan de 10 semanas para mejorar tu marca en 5K. Incluye sesiones de calidad.",
   "name": "5K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -148,8 +148,8 @@
   "weeks.8.sessions.4.notes": "Ritmo de resistencia: 6:04 - 7:06/km\nTirada larga: 12,5 km (~82 min)",
   "weeks.8.sessions.4.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.8.weekLabel": "S9",
-  "weeks.9.sessions.0.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
-  "weeks.9.sessions.1.notes": "Rodaje suave, semana de carrera",
+  "weeks.9.sessions.0.notes": "Rodaje suave, semana de carrera",
+  "weeks.9.sessions.1.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
   "weeks.9.sessions.3.notes": "Activación previa: rodaje suave + unas aceleraciones",
   "weeks.9.sessions.4.notes": "Día de carrera: 5K",
   "weeks.9.weekLabel": "Semana de carrera"
@@ -227,7 +227,7 @@
   "weeks.9.weekLabel": "Semana de carrera"
  },
  "10k-intermediaire": {
-  "$src": "adefe3cf",
+  "$src": "7ac0cd43",
   "description": "Plan de 12 semanas para rendir en 10K. Trabajo de umbral y VO2máx.",
   "name": "10K intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -257,8 +257,8 @@
   "weeks.10.sessions.4.notes": "Ritmo de resistencia: 6:04 - 7:06/km\nTirada larga: 12 km (~79 min)",
   "weeks.10.sessions.4.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.10.weekLabel": "S11",
-  "weeks.11.sessions.0.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
-  "weeks.11.sessions.1.notes": "Rodaje suave, semana de carrera",
+  "weeks.11.sessions.0.notes": "Rodaje suave, semana de carrera",
+  "weeks.11.sessions.1.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
   "weeks.11.sessions.3.notes": "Activación previa: rodaje suave + unas aceleraciones",
   "weeks.11.sessions.4.notes": "Día de carrera: 10K",
   "weeks.11.weekLabel": "Semana de carrera",
@@ -468,7 +468,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "semi-marathon": {
-  "$src": "e35c0566",
+  "$src": "fa78177e",
   "description": "Plan de 14 semanas para el medio maratón. Como máximo dos sesiones de calidad por semana y tiradas largas sobre todo tranquilas.",
   "name": "Medio maratón intermedio",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -519,8 +519,8 @@
   "weeks.12.sessions.4.notes": "Ritmo de resistencia: 6:04 - 7:06/km\nTirada larga: 12,5 km (~82 min)",
   "weeks.12.sessions.4.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.12.weekLabel": "S13",
-  "weeks.13.sessions.0.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
-  "weeks.13.sessions.1.notes": "Rodaje suave, semana de carrera",
+  "weeks.13.sessions.0.notes": "Rodaje suave, semana de carrera",
+  "weeks.13.sessions.1.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
   "weeks.13.sessions.3.notes": "Activación previa: rodaje suave + unas aceleraciones",
   "weeks.13.sessions.4.notes": "Día de carrera: medio maratón",
   "weeks.13.weekLabel": "Semana de carrera",
@@ -600,7 +600,7 @@
   "weeks.9.weekLabel": "S10"
  },
  "marathon": {
-  "$src": "5f7788a0",
+  "$src": "e7a29fc8",
   "description": "Plan de 18 semanas para el maratón, 5 sesiones por semana. Tiradas largas progresivas y trabajo a ritmo específico.",
   "name": "Maratón",
   "weeks.0.sessions.0.notes": "Ritmo de resistencia: 6:04 - 7:06/km",
@@ -708,8 +708,8 @@
   "weeks.16.sessions.5.notes": "Ritmo de resistencia: 6:04 - 7:06/km\nTirada larga: 13,5 km (~89 min)",
   "weeks.16.sessions.5.paceNotes.0.description": "Ritmo de resistencia",
   "weeks.16.weekLabel": "S17",
-  "weeks.17.sessions.0.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
-  "weeks.17.sessions.1.notes": "Rodaje suave, semana de carrera",
+  "weeks.17.sessions.0.notes": "Rodaje suave, semana de carrera",
+  "weeks.17.sessions.1.notes": "Recordatorio de ritmo: unos minutos a ritmo de carrera, nada más",
   "weeks.17.sessions.2.notes": "Rodaje suave, semana de carrera",
   "weeks.17.sessions.4.notes": "Activación previa: rodaje suave + unas aceleraciones",
   "weeks.17.sessions.5.notes": "Día de carrera: maratón",
