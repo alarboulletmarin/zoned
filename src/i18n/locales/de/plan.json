@@ -134,7 +134,9 @@
     "vmaPlaceholder": "14,5",
     "vmaHint": "Optional. Ohne diesen Wert wird das Tempo im Plan anhand deines Niveaus geschätzt.",
     "vmaIgnored": "Die vVO2max liegt zwischen 5 und 30 km/h. Dieser Wert wird nicht verwendet.",
-    "vmaUnknown": "Ich kenne sie nicht"
+    "vmaUnknown": "Ich kenne sie nicht",
+    "vmaExplain": "Kein Problem: Deine Tempi werden nach deinem Niveau geschätzt. Die VMA ist das Tempo, das du bei vollem Einsatz etwa sechs Minuten halten kannst.",
+    "vmaTest": "Messen (neuer Tab)"
   },
   "config": {
     "title": "Konfiguration",
@@ -1290,6 +1292,9 @@
       "weeklyKmMax": "Höchstens {{max}} km. Darüber startet der Plan bei {{max}} km.",
       "weeklyKmWalkRun": "Dein Plan beginnt mit Laufen und Gehen im Wechsel: drei Läufe pro Woche, nie an zwei Tagen hintereinander.",
       "weeklyKmFloor": "Bei {{sessions}} Einheiten hat eine Woche mindestens {{km}} km: Dein Plan beginnt dort, über deinem jetzigen Umfang.",
+      "weeklyKmAbove": "Mit {{sessions}} Einheiten startet dein Plan bei etwa {{km}} km.",
+      "weeklyKmAboveMore": "Um näher an {{km}} km zu kommen, wähle mehr Einheiten.",
+      "timeOptional": "Die Zielzeit ist freiwillig.",
       "chooseLevel": "Wähle dein Niveau, um deinen Plan zu sehen."
     },
     "preview": {
@@ -1306,12 +1311,16 @@
       "create": "Plan erstellen",
       "noVma": "Tempo anhand deines Niveaus geschätzt, ohne vVO2max.",
       "noVmaLink": "Im Profil eintragen",
+      "goalTitle": "Sehr ehrgeiziges Ziel",
+      "goalEstimated": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h. Ohne deine schätzen wir sie nach deinem Niveau auf {{vma}} km/h. Setz dir ein vorsichtigeres Ziel oder gib dir mehr Zeit.",
+      "goalKnown": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h, deine liegt bei {{vma}} km/h. Setz dir ein vorsichtigeres Ziel oder gib dir mehr Zeit.",
       "week1": "Deine erste Woche",
       "timeline": "Der Plan, Woche für Woche"
     },
     "refine": {
       "title": "Verfeinern",
       "summaryRoad": "Krafttraining, aktueller Umfang, Tempo, Vorbereitungswettkämpfe",
+      "summaryTime": "Kraft, aktueller Umfang, Vorbereitungsrennen",
       "summaryTrail": "Krafttraining, aktueller Umfang, Gelände, Vorbereitungswettkämpfe",
       "thisWeek": "Diese Woche starten",
       "thisWeekHint": "Woche 1 beginnt am {{date}}. Bereits vergangene Tage bleiben leer.",

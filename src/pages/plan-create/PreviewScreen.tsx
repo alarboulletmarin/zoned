@@ -11,6 +11,8 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import { buildPlanWeekModel } from "@/lib/planWeekModel";
 import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { goalOutOfReach } from "@/lib/planGenerator/goalCalibration";
+import { formatDecimal } from "@/lib/i18n-utils";
 import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { FailureReason } from "@/lib/failure";
 import type { TrainingPlan } from "@/types/plan";
@@ -77,6 +79,8 @@ export function PreviewScreen(props: PreviewScreenProps) {
     return { peak, longest: longest || longestRun };
   }, [plan]);
 
+  const reach = plan && !error ? goalOutOfReach(plan.config) : null;
+
   const recovery = plan !== null && plan !== undefined && hasRaceRecovery(plan);
   const end = plan
     ? (recovery ? undefined : raceDate) ?? addDaysToDate(isoDateOnly(getPlanMonday(plan)), plan.totalWeeks * 7 - 1)
@@ -136,6 +140,15 @@ export function PreviewScreen(props: PreviewScreenProps) {
         <p className="zn-pc__hint">
           {t("parcours.preview.noVma")} <Link to="/profile">{t("parcours.preview.noVmaLink")}</Link>
         </p>
+      )}
+
+      {reach && (
+        <Alert kind="warning" title={t("parcours.preview.goalTitle")}>
+          {t(reach.estimated ? "parcours.preview.goalEstimated" : "parcours.preview.goalKnown", {
+            required: formatDecimal(reach.required.toFixed(1)),
+            vma: formatDecimal(String(reach.vma)),
+          })}
+        </Alert>
       )}
 
       {props.createError && !error && (

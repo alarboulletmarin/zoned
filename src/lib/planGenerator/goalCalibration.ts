@@ -15,7 +15,7 @@
 import type { Difficulty } from "@/types";
 import type { RaceDistance } from "@/types/plan";
 import { ROAD_DISTANCE_KM, enduranceIndexFor, predictRaceMinutes, vmaFromRaceTime, type RoadDistance } from "@/lib/racePerformance";
-import { sessionTypeToIntensity, type DanielsIntensity, type TrainingPaces } from "./paceEngine";
+import { calculateTrainingPaces, sessionTypeToIntensity, type DanielsIntensity, type TrainingPaces } from "./paceEngine";
 
 /** How far the goal may push weekly volume, up or down */
 const MIN_DEMAND = 0.95;
@@ -78,6 +78,24 @@ export function goalDemandFactor(
   return Math.min(MAX_DEMAND, Math.max(MIN_DEMAND, required / vma));
 }
 
+/**
+ * A target that asks for more than one cycle can give. Without a VMA, it is
+ * judged against the level's fallback, the one the estimated paces come from,
+ * and the answer says so.
+ */
+export function goalOutOfReach(config: {
+  targetPaceMinKm?: number;
+  vma?: number;
+  raceDistance?: RaceDistance;
+  runnerLevel?: Difficulty;
+}): { required: number; vma: number; estimated: boolean } | null {
+  const { targetPaceMinKm, raceDistance, runnerLevel } = config;
+  if (!targetPaceMinKm || !raceDistance) return null;
+  const { vma, estimated = false } = calculateTrainingPaces(config.vma, runnerLevel);
+  if (goalDemandFactor(targetPaceMinKm, vma, raceDistance, runnerLevel) < UNREALISTIC_DEMAND) return null;
+  return { required: vmaRequiredForPace(targetPaceMinKm, raceDistance, runnerLevel), vma, estimated };
+}
+
 /** The pace the race sessions of a plan are run at */
 export interface RacePace {
   /** The band it takes the place of in the catalogue's race sessions */
@@ -97,6 +115,11 @@ const RACE_BAND = 0.015;
  * 18 % faster than a 10 km/h VMA runner races. Like marathon pace, it never
  * gets as slow as the easy runs. Returns undefined on trails, and for a
  * marathon without a target, whose M pace is already the predicted one.
+ *
+ * Without a VMA, the threshold band is only the level's guess while the target
+ * is the runner's own, and a half could come out faster than threshold. The
+ * race pace of a half then stays within the threshold band at most, and a
+ * marathon's below it.
  */
 export function racePaceFor(
   paces: TrainingPaces,
@@ -112,7 +135,12 @@ export function racePaceFor(
     : undefined;
   if (!target && raceDistance === "marathon") return undefined;
   const slowest = paces.E.min / (1 + 2 * RACE_BAND);
-  const pace = Math.min(slowest, target ?? predictRaceMinutes(paces.vma, km, enduranceIndexFor(level)) / km);
+  const threshold = !paces.estimated ? 0
+    : raceDistance === "semi" ? paces.T.min
+    : raceDistance === "marathon" ? paces.T.max
+    : 0;
+  const wanted = target ?? predictRaceMinutes(paces.vma, km, enduranceIndexFor(level)) / km;
+  const pace = Math.min(slowest, Math.max(threshold / (1 - RACE_BAND), wanted));
   const round = (p: number) => Math.round(p * 100) / 100;
   return {
     intensity: sessionTypeToIntensity("race_specific", raceDistance),

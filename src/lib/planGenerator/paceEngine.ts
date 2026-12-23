@@ -38,6 +38,8 @@ export interface TrainingPaces {
   R: { min: number; max: number };
   /** Source VMA used for calculation */
   vma: number;
+  /** The VMA is the level's fallback: the runner gave none */
+  estimated?: true;
 }
 
 // ── VMA percentages per Daniels intensity ───────────────────────
@@ -134,7 +136,7 @@ export function calculateTrainingPaces(
     max: vmaToPace(effectiveVma, marathonPct - M_BAND_HALF_WIDTH),
   };
 
-  return { ...paces, vma: effectiveVma } as TrainingPaces;
+  return { ...paces, vma: effectiveVma, ...(effectiveVma !== vma && { estimated: true }) } as TrainingPaces;
 }
 
 /** Intensity of a race-pace session, by distance: a 5K is run at I pace, a marathon at M */

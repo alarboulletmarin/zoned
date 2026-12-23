@@ -134,7 +134,9 @@
     "vmaPlaceholder": "14.5",
     "vmaHint": "Optional. Without it, the plan's paces are estimated from your level.",
     "vmaIgnored": "VMA ranges from 5 to 30 km/h. This value is not used.",
-    "vmaUnknown": "I don't know it"
+    "vmaUnknown": "I don't know it",
+    "vmaExplain": "No worries: your paces will be estimated from your level. VMA is the speed you can hold for about six minutes flat out.",
+    "vmaTest": "Measure it (new tab)"
   },
   "config": {
     "title": "Configuration",
@@ -1290,6 +1292,9 @@
       "weeklyKmMax": "{{max}} km at most. Above that, the plan starts from {{max}} km.",
       "weeklyKmWalkRun": "Your plan starts by alternating running and walking: three outings a week, never two days in a row.",
       "weeklyKmFloor": "With {{sessions}} sessions, a week is at least {{km}} km: your plan starts there, above what you run now.",
+      "weeklyKmAbove": "With {{sessions}} sessions, your plan starts at about {{km}} km.",
+      "weeklyKmAboveMore": "To get closer to {{km}} km, choose more sessions.",
+      "timeOptional": "The target time is optional.",
       "chooseLevel": "Pick your level to see your plan."
     },
     "preview": {
@@ -1306,12 +1311,16 @@
       "create": "Create the plan",
       "noVma": "Paces estimated from your level, without a VMA.",
       "noVmaLink": "Set it in your profile",
+      "goalTitle": "Very ambitious goal",
+      "goalEstimated": "This time calls for a VMA of about {{required}} km/h. Without yours, we estimate {{vma}} km/h from your level. Aim lower, or give yourself more time.",
+      "goalKnown": "This time calls for a VMA of about {{required}} km/h, yours is {{vma}} km/h. Aim lower, or give yourself more time.",
       "week1": "Your first week",
       "timeline": "The plan, week by week"
     },
     "refine": {
       "title": "Refine",
       "summaryRoad": "strength, current volume, pace, tune-up races",
+      "summaryTime": "strength, current volume, preparation races",
       "summaryTrail": "strength, current volume, terrain, tune-up races",
       "thisWeek": "Start this week",
       "thisWeekHint": "Week 1 starts on {{date}}; the days already past stay empty.",

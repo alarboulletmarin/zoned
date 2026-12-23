@@ -134,7 +134,9 @@
     "vmaPlaceholder": "14,5",
     "vmaHint": "Opcional. Sin ella, los ritmos del plan se estiman a partir de tu nivel.",
     "vmaIgnored": "La VAM va de 5 a 30 km/h. Este valor no se tiene en cuenta.",
-    "vmaUnknown": "No la conozco"
+    "vmaUnknown": "No la conozco",
+    "vmaExplain": "No pasa nada: los ritmos se estimarán según tu nivel. La VAM es la velocidad que puedes mantener unos seis minutos dándolo todo.",
+    "vmaTest": "Medirla (nueva pestaña)"
   },
   "config": {
     "title": "Configuración",
@@ -1290,6 +1292,9 @@
       "weeklyKmMax": "{{max}} km como máximo. Por encima, el plan parte de {{max}} km.",
       "weeklyKmWalkRun": "Tu plan empieza alternando carrera y caminata: tres salidas por semana, nunca dos días seguidos.",
       "weeklyKmFloor": "Con {{sessions}} sesiones, una semana suma al menos {{km}} km: tu plan empieza ahí, por encima de lo que corres ahora.",
+      "weeklyKmAbove": "Con {{sessions}} sesiones, tu plan empieza en unos {{km}} km.",
+      "weeklyKmAboveMore": "Para acercarte a {{km}} km, elige más sesiones.",
+      "timeOptional": "El tiempo objetivo es opcional.",
       "chooseLevel": "Elige tu nivel para ver tu plan."
     },
     "preview": {
@@ -1306,12 +1311,16 @@
       "create": "Crear el plan",
       "noVma": "Ritmos estimados a partir de tu nivel, al no tener tu VAM.",
       "noVmaLink": "Indicarla en tu perfil",
+      "goalTitle": "Objetivo muy ambicioso",
+      "goalEstimated": "Este tiempo exige una VAM de unos {{required}} km/h. Sin la tuya, la estimamos en {{vma}} km/h según tu nivel. Apunta más bajo o date más tiempo.",
+      "goalKnown": "Este tiempo exige una VAM de unos {{required}} km/h, la tuya es de {{vma}} km/h. Apunta más bajo o date más tiempo.",
       "week1": "Tu primera semana",
       "timeline": "El plan, semana a semana"
     },
     "refine": {
       "title": "Afinar",
       "summaryRoad": "fuerza, volumen actual, ritmo, carreras de preparación",
+      "summaryTime": "fuerza, volumen actual, carreras de preparación",
       "summaryTrail": "fuerza, volumen actual, terreno, carreras de preparación",
       "thisWeek": "Empezar esta semana",
       "thisWeekHint": "La semana 1 empieza el {{date}}; los días ya pasados quedan vacíos.",

@@ -134,7 +134,9 @@
     "vmaPlaceholder": "14.5",
     "vmaHint": "Facoltativo. Senza, i ritmi del piano sono stimati dal tuo livello.",
     "vmaIgnored": "La VAM va da 5 a 30 km/h. Questo valore non viene usato.",
-    "vmaUnknown": "Non la conosco"
+    "vmaUnknown": "Non la conosco",
+    "vmaExplain": "Nessun problema: i ritmi saranno stimati in base al tuo livello. La VAM è la velocità che riesci a tenere per circa sei minuti dando tutto.",
+    "vmaTest": "Misurala (nuova scheda)"
   },
   "config": {
     "title": "Configurazione",
@@ -1300,6 +1302,9 @@
       "weeklyKmMax": "{{max}} km al massimo. Oltre, il piano parte da {{max}} km.",
       "weeklyKmWalkRun": "Il tuo piano inizia alternando corsa e camminata: tre uscite a settimana, mai due giorni di fila.",
       "weeklyKmFloor": "Con {{sessions}} sedute, una settimana conta almeno {{km}} km: il tuo piano parte da lì, sopra quello che corri ora.",
+      "weeklyKmAbove": "Con {{sessions}} sedute, il tuo piano parte da circa {{km}} km.",
+      "weeklyKmAboveMore": "Per avvicinarti a {{km}} km, scegli più sedute.",
+      "timeOptional": "Il tempo obiettivo è facoltativo.",
       "chooseLevel": "Scegli il tuo livello per vedere il tuo piano."
     },
     "preview": {
@@ -1316,12 +1321,16 @@
       "create": "Crea il piano",
       "noVma": "Ritmi stimati dal tuo livello, senza VAM.",
       "noVmaLink": "Impostala nel tuo profilo",
+      "goalTitle": "Obiettivo molto ambizioso",
+      "goalEstimated": "Questo tempo richiede una VAM di circa {{required}} km/h. Senza la tua, la stimiamo a {{vma}} km/h in base al tuo livello. Punta più basso, o datti più tempo.",
+      "goalKnown": "Questo tempo richiede una VAM di circa {{required}} km/h, la tua è di {{vma}} km/h. Punta più basso, o datti più tempo.",
       "week1": "La tua prima settimana",
       "timeline": "Il piano, settimana per settimana"
     },
     "refine": {
       "title": "Affina",
       "summaryRoad": "potenziamento, volume attuale, ritmo, gare di preparazione",
+      "summaryTime": "forza, volume attuale, gare di preparazione",
       "summaryTrail": "potenziamento, volume attuale, terreno, gare di preparazione",
       "thisWeek": "Inizia questa settimana",
       "thisWeekHint": "La settimana 1 inizia il {{date}}; i giorni già passati restano vuoti.",
