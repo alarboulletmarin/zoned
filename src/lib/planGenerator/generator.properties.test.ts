@@ -415,7 +415,8 @@ describe("what the plan prescribes (#355)", () => {
         expect(Number(said)).toBe(shownRepetitions(byId.get(s.workoutId)!, s)!);
       }
     }
-    expect(seen).toBeGreaterThan(20);
+    // Only drawn sessions scale their repetitions: a beginner's are run as written.
+    expect(seen).toBeGreaterThan(10);
   });
 
   test("whatever the weekday of the race, no long run in the last days and rest on the eve", async () => {

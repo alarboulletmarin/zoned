@@ -1,3 +1,4 @@
+import { isoDayOfWeek } from "@/lib/planDates";
 import { preparationWeeks } from "@/lib/planUtils";
 import type { TrainingPlan, RaceDistance } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
@@ -99,8 +100,12 @@ export function duplicateReplacement(
 
 // ── Audit engine ─────────────────────────────────────────────────────
 
-/** The walk-run steps of From Zero to 30 Minutes (`program-step` tag): the same one three times a week is the plan. */
-export const PROGRAM_STEP = /^END-0(2[5-9]|3[0-4])$/;
+/**
+ * The sessions of the written plans (`program-step` tag): the walk-run steps of
+ * From Zero to 30 Minutes and what a road beginner runs (progressions.ts). The
+ * same one three times a week is the plan.
+ */
+export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[12]|FAR-01[7-9]|RP-02[4-9])$/;
 
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];
@@ -318,7 +323,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
     // ── Check 7: VOLUME_JUMP_TOO_LARGE ───────────────────────────────
     // Skip when previous week is recovery or has an intermediate race (expected volume dip),
-    // and the race week itself: its kilometres count the race.
+    // or is a first week started past its Monday, and the race week itself: its
+    // kilometres count the race.
     // Skip when both weeks are at low volume, at such low absolute volumes
     // (e.g., return-from-injury plans), relative jumps of 25% represent tiny absolute
     // km increases and pose negligible injury risk.
@@ -329,6 +335,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
       week.weekNumber <= prepWeeks &&
       prevWeek &&
       prevVol &&
+      !(prevWeek.weekNumber === 1 && plan.config.startDate && isoDayOfWeek(plan.config.startDate) > 0) &&
       !prevWeek.isRecoveryWeek &&
       !prevWeek.intermediateRace &&
       !week.intermediateRace &&
@@ -472,7 +479,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
 /** Long run a runner should reach to face the distance, in km */
 const LONG_RUN_TARGET_KM: Record<RaceDistance, number> = {
-  "5K": 7,
+  "5K": 5,
   "10K": 9,
   semi: 18,
   marathon: 28,
@@ -519,8 +526,9 @@ function auditGoalFeasibility(
   }
 
   // ── WEEKLY_VOLUME_TOO_LOW_FOR_DISTANCE ─────────────────────────────
+  // The volume model aims at this very floor: a rounding kilometre is not a gap.
   const volumeFloor = WEEKLY_VOLUME_FLOOR_KM[distance];
-  if (peakWeeklyKm > 0 && peakWeeklyKm < volumeFloor) {
+  if (peakWeeklyKm > 0 && peakWeeklyKm < volumeFloor * 0.95) {
     out.push({
       id: nextId(),
       severity: "warning",

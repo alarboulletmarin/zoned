@@ -2581,6 +2581,181 @@
       },
       "weeklyFrequencyMax": 1,
       "minimumRecoveryDays": 1
+    },
+    {
+      "id": "LR-021",
+      "name": "Sortie longue tranquille",
+      "nameEn": "Relaxed Long Run",
+      "description": "La plus longue sortie de la semaine, facile du début à la fin. C'est le temps passé à courir qui compte, pas l'allure : pars lentement, et marche une minute quand tu en as besoin.",
+      "descriptionEn": "The longest run of the week, easy from start to finish. What counts is the time you spend running, not the pace: start slowly, and walk for a minute whenever you need it.",
+      "category": "long_run",
+      "sessionType": "long_run",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 40,
+        "max": 120
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [],
+      "warmupStructure": [],
+      "mainSetTemplate": [
+        {
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationMin": 60,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationSec": 3600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "cooldownTemplate": [],
+      "cooldownStructure": [],
+      "coachingTips": [
+        "Pars plus lentement que pour un footing : la fin doit rester facile",
+        "Une minute de marche toutes les dix minutes aide à aller au bout, et elle compte dans la sortie",
+        "Emporte à boire au-delà d'une heure, et de quoi manger au-delà d'une heure et demie"
+      ],
+      "coachingTipsEn": [
+        "Start slower than for an easy run: the end should still feel easy",
+        "A minute of walking every ten minutes helps you go the distance, and it counts as part of the run",
+        "Carry water beyond an hour, and something to eat beyond an hour and a half"
+      ],
+      "commonMistakes": [
+        "Partir à l'allure de la course",
+        "Allonger la sortie parce que tout va bien ce jour-là",
+        "Finir au sprint parce qu'il reste des forces"
+      ],
+      "commonMistakesEn": [
+        "Starting at race pace",
+        "Making the run longer because you feel good that day",
+        "Sprinting at the end because there is something left"
+      ],
+      "variationIds": [
+        "LR-022",
+        "LR-013"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "late"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "long",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "LR-022",
+      "name": "Sortie longue avec pauses marche",
+      "nameEn": "Long Run with Walk Breaks",
+      "description": "La plus longue sortie de la semaine, facile, avec une minute de marche toutes les dix minutes pour boire et manger un peu. Si tu prépares une course, c'est sa répétition : mêmes pauses, même boisson, mêmes gels.",
+      "descriptionEn": "The longest run of the week, easy, with a minute of walking every ten minutes to drink and eat a little. If you are training for a race, it is your rehearsal: same breaks, same drink, same gels.",
+      "category": "long_run",
+      "sessionType": "long_run",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 95,
+        "max": 195
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [],
+      "warmupStructure": [],
+      "mainSetTemplate": [
+        {
+          "description": "Course facile, avec 1 min de marche toutes les 10 min",
+          "descriptionEn": "Easy running, with 1 min of walking every 10 min",
+          "durationMin": 120,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile, avec 1 min de marche toutes les 10 min",
+          "descriptionEn": "Easy running, with 1 min of walking every 10 min",
+          "durationSec": 7200,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "cooldownTemplate": [],
+      "cooldownStructure": [],
+      "coachingTips": [
+        "Fais la première pause après dix minutes, avant d'en avoir besoin : c'est ce qui te mène au bout",
+        "Bois par petites gorgées, quand tu as soif, et mange un peu toutes les 30 à 45 minutes : un gel, une compote ou une pâte de fruits",
+        "Porte au moins une fois les chaussures et la tenue de la course"
+      ],
+      "coachingTipsEn": [
+        "Take the first break after ten minutes, before you need it: that is what gets you to the end",
+        "Drink in small sips when you are thirsty, and eat a little every 30 to 45 minutes: a gel, a fruit pouch or a fruit jelly",
+        "Wear your race shoes and clothes at least once"
+      ],
+      "commonMistakes": [
+        "Attendre d'être fatigué pour marcher",
+        "Courir plus vite pour rattraper les pauses",
+        "Essayer un nouveau gel le jour de la course"
+      ],
+      "commonMistakesEn": [
+        "Waiting until you are tired to walk",
+        "Running faster to make up for the breaks",
+        "Trying a new gel on race day"
+      ],
+      "variationIds": [
+        "LR-021",
+        "LR-017"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "late"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "long",
+          "walk-run",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
     }
   ]
 }

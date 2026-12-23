@@ -12,11 +12,11 @@ Kept in English because it names code, and shared by both halves of [CONTRIBUTIN
 
 | Path | Root shape | Files | Templates |
 |---|---|---|---|
-| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 247 |
+| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 259 |
 | `src/data/workouts/{cycling,swimming}.json` | `{ "discipline": Discipline, "templates": WorkoutTemplate[] }` | 2 | 20 |
 | `src/data/strength/sessions/*.json` | `{ "category": StrengthCategory, "templates": StrengthWorkoutTemplate[] }` | 5 | 17 |
 
-That is 284 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
+That is 296 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
 
 Which schema a template is held to is decided by the file's **location**, not by the template's own `kind`. `src/data/strength/sessions/` is the strength schema, `src/data/workouts/` the running one.
 
@@ -31,14 +31,14 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 | `category` (or discipline) | File | Prefix | Highest id today |
 |---|---|---|---|
 | `recovery` | `recovery.json` | `REC` | `REC-018` |
-| `endurance` | `endurance.json` | `END` | `END-034` |
+| `endurance` | `endurance.json` | `END` | `END-035` |
 | `tempo` | `tempo.json` | `TMP` | `TMP-020` |
 | `threshold` | `threshold.json` | `THR` | `THR-021` |
 | `vma_intervals` | `vma.json` | `VMA` | `VMA-033` |
-| `long_run` | `long_run.json` | `SL` and `LR` | `LR-016` |
+| `long_run` | `long_run.json` | `SL` and `LR` | `LR-022` |
 | `hills` | `hills.json` | `HIL` | `HIL-021` |
-| `fartlek` | `fartlek.json` | `FAR` | `FAR-016` |
-| `race_pace` | `race_pace.json` | `RP` | `RP-022` |
+| `fartlek` | `fartlek.json` | `FAR` | `FAR-019` |
+| `race_pace` | `race_pace.json` | `RP` | `RP-029` |
 | `mixed` | `mixed.json` | `MIX` | `MIX-014` |
 | `assessment` | `assessment.json` | `ASS` | `ASS-010` |
 | `trail` | `trail.json` | `TRL` | `TRL-020` |
@@ -49,7 +49,7 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 Three details that do not guess themselves:
 
 - The category is spelled `vma_intervals` in the type and in the JSON, while the file is named `vma.json`.
-- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-016`. The next long run is `LR-017`, not `LR-005`. New long runs use `LR`.
+- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-022`. The next long run is `LR-023`, not `LR-005`. New long runs use `LR`.
 - The validator's id regex is `^[A-Z]+-\d+$`. Three zero-padded digits is a catalogue convention, not something the regex enforces. Follow it anyway.
 
 **To pick the next id:** open the file, take the highest number already used by *either* prefix registered for that bucket, add one. Ids are permanent: saved plans, favourites and share links resolve through them, so an id that ships can never be renumbered.
@@ -184,7 +184,7 @@ The `category` rule has one wrinkle: cycling and swimming files declare a `disci
 
 `selectionCriteria.phases` may legitimately be **empty**. That is how a template opts out of automatic plan selection: `selector.ts` keeps only templates whose `phases` include the phase being filled, so an empty array matches no phase. `REC-003` is the only one today, and it pairs the empty array with a `manual` tag, a label for readers rather than something any code reads.
 
-The `program-step` tag marks one step of a ready-made progression, such as the ten walk-run sessions of the From Zero to 30 Minutes plan. It stays in the library, and no generated plan, generated week or day suggestion draws it on its own.
+The `program-step` tag marks one step of a ready-made progression, such as the ten walk-run sessions of the From Zero to 30 Minutes plan, or the easy run, the two long runs and the harder sessions of a road beginner's plan (`src/lib/planGenerator/progressions.ts`). It stays in the library, and no generated plan, generated week or day suggestion draws it on its own: only the written plan places it. `PROGRAM_STEP` in `src/lib/planGenerator/audit.ts` lists these ids, so add a new one there too.
 
 ## Optional fields
 

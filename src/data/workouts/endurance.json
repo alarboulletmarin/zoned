@@ -4418,6 +4418,95 @@
       },
       "weeklyFrequencyMax": 3,
       "minimumRecoveryDays": 1
+    },
+    {
+      "id": "END-035",
+      "name": "Footing facile",
+      "nameEn": "Easy Run",
+      "description": "Une course tranquille, à la même allure du début à la fin : celle où tu peux parler sans chercher ton souffle. C'est la séance de tous les jours d'un plan pour débutant.",
+      "descriptionEn": "A relaxed run at one pace from start to finish: the one where you can talk without gasping for breath. It is the everyday session of a beginner's plan.",
+      "category": "endurance",
+      "sessionType": "endurance",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 20,
+        "max": 60
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [],
+      "warmupStructure": [],
+      "mainSetTemplate": [
+        {
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationMin": 30,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationSec": 1800,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "cooldownTemplate": [],
+      "cooldownStructure": [],
+      "coachingTips": [
+        "Si tu ne peux plus finir tes phrases, ralentis",
+        "Marche une minute quand tu en as besoin, puis repars",
+        "Cours les cinq premières minutes encore plus lentement : elles servent d'échauffement"
+      ],
+      "coachingTipsEn": [
+        "If you can no longer finish your sentences, slow down",
+        "Walk for a minute whenever you need it, then start again",
+        "Run the first five minutes even slower: they are your warm-up"
+      ],
+      "commonMistakes": [
+        "Courir plus vite parce que la séance paraît facile : elle doit l'être",
+        "Suivre l'allure de la montre plutôt que son souffle",
+        "Rattraper une séance manquée en doublant la suivante"
+      ],
+      "commonMistakesEn": [
+        "Running faster because the session feels easy: it is meant to be",
+        "Following the pace on your watch instead of your breathing",
+        "Making up for a missed session by doubling the next one"
+      ],
+      "variationIds": [
+        "END-013",
+        "END-023"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "early",
+          "mid",
+          "late"
+        ],
+        "relativeLoad": "light",
+        "tags": [
+          "beginner",
+          "easy",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 6,
+      "minimumRecoveryDays": 0
     }
   ]
 }

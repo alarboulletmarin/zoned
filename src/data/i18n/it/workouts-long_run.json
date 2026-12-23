@@ -420,5 +420,39 @@
   "name": "Lungo di volume",
   "warmupStructure.0.description": "Inizio molto tranquillo",
   "warmupTemplate.0.description": "Inizio molto tranquillo"
+ },
+ "LR-021": {
+  "$src": "68e0477e",
+  "coachingTips": [
+   "Parti più piano che per una corsa facile: la fine deve restare facile",
+   "Un minuto di camminata ogni dieci minuti aiuta ad arrivare in fondo, e fa parte dell'uscita",
+   "Porta da bere oltre un'ora, e qualcosa da mangiare oltre un'ora e mezza"
+  ],
+  "commonMistakes": [
+   "Partire al ritmo gara",
+   "Allungare l'uscita perché quel giorno va tutto bene",
+   "Finire con uno sprint perché restano energie"
+  ],
+  "description": "L'uscita più lunga della settimana, facile dall'inizio alla fine. Conta il tempo passato a correre, non il ritmo: parti piano e cammina un minuto quando ne hai bisogno.",
+  "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
+  "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
+  "name": "Lungo tranquillo"
+ },
+ "LR-022": {
+  "$src": "5a305655",
+  "coachingTips": [
+   "Fai la prima pausa dopo dieci minuti, prima di averne bisogno: è quello che ti porta fino in fondo",
+   "Bevi a piccoli sorsi quando hai sete e mangia qualcosa ogni 30-45 minuti: un gel, una purea o una gelatina di frutta",
+   "Indossa almeno una volta le scarpe e i vestiti della gara"
+  ],
+  "commonMistakes": [
+   "Aspettare di essere stanchi per camminare",
+   "Correre più forte per recuperare le pause",
+   "Provare un gel nuovo il giorno della gara"
+  ],
+  "description": "L'uscita più lunga della settimana, facile, con un minuto di camminata ogni dieci per bere e mangiare qualcosa. Se prepari una gara, è la prova generale: stesse pause, stessa bevanda, stessi gel.",
+  "mainSetStructure.0.description": "Corsa facile, con 1 min di camminata ogni 10 min",
+  "mainSetTemplate.0.description": "Corsa facile, con 1 min di camminata ogni 10 min",
+  "name": "Lungo con pause di camminata"
  }
 }

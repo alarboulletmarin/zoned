@@ -603,5 +603,143 @@
     "name": "Temporückblick vor dem Wettkampf",
     "warmupStructure.0.description": "Lockeres Traben",
     "warmupTemplate.0.description": "Lockeres Traben"
+  },
+  "RP-024": {
+    "$src": "355c7f07",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Zweimal 8 Minuten in dem Tempo, das du am Tag des Halbmarathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist etwas schneller als dein lockerer Lauf: Du kannst noch einen kurzen Satz sagen. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "8 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.description": "8 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Halbmarathontempo: 2-mal 8 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
+  },
+  "RP-025": {
+    "$src": "08c82801",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Dreimal 8 Minuten in dem Tempo, das du am Tag des Halbmarathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist etwas schneller als dein lockerer Lauf: Du kannst noch einen kurzen Satz sagen. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "8 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.description": "8 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Halbmarathontempo: 3-mal 8 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
+  },
+  "RP-026": {
+    "$src": "1da48127",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Dreimal 10 Minuten in dem Tempo, das du am Tag des Halbmarathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist etwas schneller als dein lockerer Lauf: Du kannst noch einen kurzen Satz sagen. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "10 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.description": "10 min im Halbmarathontempo, kurze Sätze sind noch möglich",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Halbmarathontempo: 3-mal 10 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
+  },
+  "RP-027": {
+    "$src": "0c62f144",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Zweimal 10 Minuten in dem Tempo, das du am Tag des Marathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist kaum schneller als dein lockerer Lauf: Du kannst noch reden. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "10 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.description": "10 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Marathontempo: 2-mal 10 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
+  },
+  "RP-028": {
+    "$src": "583858e2",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Zweimal 15 Minuten in dem Tempo, das du am Tag des Marathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist kaum schneller als dein lockerer Lauf: Du kannst noch reden. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "15 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.description": "15 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Marathontempo: 2-mal 15 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
+  },
+  "RP-029": {
+    "$src": "c39f2a16",
+    "coachingTips": [
+      "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Zweimal 20 Minuten in dem Tempo, das du am Tag des Marathons halten wirst, mit 3 Minuten lockerem Laufen dazwischen. Das ist kaum schneller als dein lockerer Lauf: Du kannst noch reden. Eine Etappe der Pläne für Einsteiger.",
+    "mainSetStructure.0.between.0.description": "3 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "20 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.description": "20 min im Marathontempo, du kannst noch reden",
+    "mainSetTemplate.0.recovery": "3 min locker laufen",
+    "name": "Marathontempo: 2-mal 20 min",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen"
   }
 }

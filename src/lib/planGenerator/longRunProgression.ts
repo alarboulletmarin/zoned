@@ -324,14 +324,14 @@ const FULL_SHARE_KM = 65;
 const FEW_DAYS_EXTRA: Record<number, number> = { 3: 0.10, 4: 0.05 };
 
 /** Largest share of a week of `weeklyKm` the long run may take */
-export function maxLongRunShare(weeklyKm: number, raceDistance: RaceDistance, daysPerWeek?: number): number {
+export function maxLongRunShare(weeklyKm: number, raceDistance: RaceDistance, daysPerWeek?: number, roadCeiling = 0.45): number {
   const { base, lowVolumeExtra } = MAX_LONG_RUN_SHARE[raceDistance];
   const t = Math.min(1, Math.max(0, (FULL_SHARE_KM - weeklyKm) / (FULL_SHARE_KM - LOW_VOLUME_KM)));
   const fewDays = daysPerWeek ? (FEW_DAYS_EXTRA[daysPerWeek] ?? 0) : 0;
   // Road plans never put more than 45 % of the week in one run (Higdon's
   // 3-day Novice 5K tops out at ~37 %); trail long runs are the specific
   // session and may go to 60 %.
-  const ceiling = raceDistance === "trail" || raceDistance === "ultra" || raceDistance === "trail_short" ? 0.60 : 0.45;
+  const ceiling = raceDistance === "trail" || raceDistance === "ultra" || raceDistance === "trail_short" ? 0.60 : roadCeiling;
   return Math.min(ceiling, base + lowVolumeExtra * t + fewDays);
 }
 
@@ -344,9 +344,10 @@ export function capLongRunToWeeklyShare(
   weeklyKm: number,
   raceDistance: RaceDistance,
   daysPerWeek?: number,
+  roadCeiling?: number,
 ): number {
   if (weeklyKm <= 0 || longRunKm <= 0) return longRunKm;
-  const cap = weeklyKm * maxLongRunShare(weeklyKm, raceDistance, daysPerWeek);
+  const cap = weeklyKm * maxLongRunShare(weeklyKm, raceDistance, daysPerWeek, roadCeiling);
   return longRunKm <= cap ? longRunKm : roundKm(cap);
 }
 

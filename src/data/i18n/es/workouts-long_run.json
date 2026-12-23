@@ -420,5 +420,39 @@
     "name": "Tirada larga de volumen",
     "warmupStructure.0.description": "Salida muy tranquila",
     "warmupTemplate.0.description": "Salida muy tranquila"
+  },
+  "LR-021": {
+    "$src": "68e0477e",
+    "coachingTips": [
+      "Empieza más despacio que en un rodaje: el final debe seguir siendo suave",
+      "Un minuto caminando cada diez minutos ayuda a llegar hasta el final, y cuenta dentro de la salida",
+      "Lleva agua a partir de una hora, y algo de comer a partir de hora y media"
+    ],
+    "commonMistakes": [
+      "Salir a ritmo de carrera",
+      "Alargar la salida porque ese día te encuentras bien",
+      "Terminar con un esprint porque quedan fuerzas"
+    ],
+    "description": "La salida más larga de la semana, suave de principio a fin. Lo que cuenta es el tiempo que pasas corriendo, no el ritmo: empieza despacio y camina un minuto cuando lo necesites.",
+    "mainSetStructure.0.description": "Carrera suave, puedes hablar",
+    "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
+    "name": "Tirada larga tranquila"
+  },
+  "LR-022": {
+    "$src": "5a305655",
+    "coachingTips": [
+      "Haz la primera pausa a los diez minutos, antes de necesitarla: es lo que te lleva hasta el final",
+      "Bebe a pequeños sorbos cuando tengas sed y come algo cada 30 a 45 minutos: un gel, un puré de fruta o una gominola",
+      "Lleva al menos una vez las zapatillas y la ropa de la carrera"
+    ],
+    "commonMistakes": [
+      "Esperar a sentir cansancio para caminar",
+      "Correr más rápido para compensar las pausas",
+      "Probar un gel nuevo el día de la carrera"
+    ],
+    "description": "La salida más larga de la semana, suave, con un minuto caminando cada diez para beber y comer algo. Si preparas una carrera, es su ensayo: mismas pausas, misma bebida, mismos geles.",
+    "mainSetStructure.0.description": "Carrera suave, con 1 min caminando cada 10 min",
+    "mainSetTemplate.0.description": "Carrera suave, con 1 min caminando cada 10 min",
+    "name": "Tirada larga con pausas caminando"
   }
 }

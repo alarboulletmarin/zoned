@@ -738,5 +738,22 @@
   "name": "Correre senza camminare",
   "warmupStructure.0.description": "Camminata a passo svelto",
   "warmupTemplate.0.description": "Camminata a passo svelto"
+ },
+ "END-035": {
+  "$src": "b03bc30b",
+  "coachingTips": [
+   "Se non riesci più a finire le frasi, rallenta",
+   "Cammina un minuto quando ne hai bisogno, poi riparti",
+   "Corri i primi cinque minuti ancora più piano: servono da riscaldamento"
+  ],
+  "commonMistakes": [
+   "Correre più forte perché la seduta sembra facile: deve esserlo",
+   "Seguire il ritmo dell'orologio invece del proprio respiro",
+   "Recuperare una seduta saltata raddoppiando quella dopo"
+  ],
+  "description": "Una corsa tranquilla, allo stesso ritmo dall'inizio alla fine: quello a cui riesci a parlare senza restare senza fiato. È la seduta di tutti i giorni di un piano per principianti.",
+  "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
+  "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
+  "name": "Corsa facile"
  }
 }

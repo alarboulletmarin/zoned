@@ -738,5 +738,22 @@
     "name": "Laufen ohne Gehpause",
     "warmupStructure.0.description": "Zügiges Gehen",
     "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-035": {
+    "$src": "b03bc30b",
+    "coachingTips": [
+      "Wenn du deine Sätze nicht mehr beenden kannst, werde langsamer",
+      "Geh eine Minute, wenn du es brauchst, und lauf dann weiter",
+      "Lauf die ersten fünf Minuten noch langsamer: Sie sind dein Aufwärmen"
+    ],
+    "commonMistakes": [
+      "Schneller laufen, weil sich die Einheit leicht anfühlt: Das soll sie",
+      "Auf das Tempo der Uhr achten statt auf den eigenen Atem",
+      "Eine verpasste Einheit nachholen, indem du die nächste verdoppelst"
+    ],
+    "description": "Ein ruhiger Lauf, vom Anfang bis zum Ende im gleichen Tempo: so, dass du reden kannst, ohne außer Atem zu kommen. Das ist die alltägliche Einheit in einem Einsteigerplan.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "name": "Lockerer Lauf"
   }
 }

@@ -161,12 +161,15 @@ export const RACE_WEEK_VOLUME_PCT: Record<RaceDistance, number> = {
 };
 export const OPENER_DAYS_BEFORE_RACE = 2; // 2 days before
 
+/** The one easy run of a road beginner's written plan (progressions.ts) */
+export const EASY_RUN = "END-035";
+
 // ── Weekly km targets by level and distance ────────────────────────
 // [startKm, peakKm]. Intermediate and above follow Pfitzinger and Daniels
 // (marathon 55 → 90 km is Pfitzinger 18/55). Beginner starts follow the
-// first-timer plans: Higdon Novice 5K 7 → 13 km, Novice 10K 13 → 21 km,
-// Half Novice 1 19 → 37 km, Marathon Novice 1 24 → 64 km. A "beginner" who
-// starts at 40 km a week is not a beginner.
+// first-timer plans: Higdon Novice 5K 7 → 13 km, Novice 10K 12 → 17 km,
+// Half Novice 1 19 → 37 km, Marathon Novice 1 24 → 64 km (progressions.test.ts
+// holds them week by week). A "beginner" who starts at 40 km a week is not one.
 
 export const WEEKLY_KM_TARGETS: Record<RaceDistance, Record<Difficulty, [number, number]>> = {
   "5K": {
@@ -238,8 +241,9 @@ export const LEVEL_TYPICAL_WEEKLY_KM: Record<Difficulty, number> = {
  * the audit reports it when the plan still cannot reach it.
  */
 export const WEEKLY_VOLUME_FLOOR_KM: Record<RaceDistance, number> = {
-  "5K": 15,
-  "10K": 18,
+  // Below the peak of the published novice plans, 12.8 and 16.9 km
+  "5K": 12,
+  "10K": 16,
   semi: 35,
   marathon: 50,
   trail_short: 40,

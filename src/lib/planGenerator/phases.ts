@@ -40,8 +40,8 @@ export function calculatePhases(
   totalWeeks: number,
   raceDistance: RaceDistance,
   trainingGoal?: TrainingGoal,
+  taperWeeks: number = TAPER_WEEKS[raceDistance],
 ): PhaseRange[] {
-  const taperWeeks = TAPER_WEEKS[raceDistance];
   const availableWeeks = totalWeeks - taperWeeks;
 
   // Guard: if fewer than 3 available weeks, force 1 week per phase

@@ -20,6 +20,7 @@
 
 import type { PlanWeek, PlanSession } from "@/types/plan";
 import type {
+  Difficulty,
   TrainingPhase,
   StrengthIntensity,
   StrengthCategory,
@@ -141,12 +142,23 @@ function selectStrengthSessions(
   return selected;
 }
 
+/**
+ * A beginner's strength is written, not drawn: legs and core on a normal week,
+ * hips on a light one, always the same three sessions and nothing to buy. Drawn
+ * from the whole catalogue it gave box jumps to someone coming back from an
+ * injury. The legs rest the day after the long run and the eve of a hard one.
+ */
+const LEGS = "STR-006", CORE = "STR-008", HIPS = "STR-014";
+const beginnerStrength = (light: boolean, tiredLegs: boolean) => (light ? [HIPS] : tiredLegs ? [CORE, HIPS] : [LEGS, CORE, HIPS]);
+
 // ── Day Placement ───────────────────────────────────────────────
 
 /** A strength day placed right before a hard run only gets light work */
 export interface StrengthDay {
   dayOfWeek: number;
   beforeHardDay: boolean;
+  /** The day after the long run or a race */
+  tiredLegs: boolean;
 }
 
 /** Categories light enough for the eve of a key session or long run */
@@ -166,6 +178,8 @@ const LIGHT_CATEGORIES: StrengthCategory[] = ["mobility", "runner_core", "prehab
 function findStrengthDays(
   sessions: PlanSession[],
   count: number,
+  /** The weeks on either side, given to put the day after a long run or a race behind the other days that suit */
+  around?: { before: PlanWeek; after: PlanWeek },
 ): StrengthDay[] {
   const allDays = [0, 1, 2, 3, 4, 5, 6];
 
@@ -180,7 +194,12 @@ function findStrengthDays(
   for (const s of sessions) {
     if (s.isKeySession || s.sessionType === "long_run") hardDays.add(s.dayOfWeek);
   }
-  const isBeforeHard = (day: number) => hardDays.has((day + 1) % 7);
+  const on = (day: number) => ((day < 0 ? around?.before.sessions : day > 6 ? around?.after.sessions : sessions) ?? [])
+    .filter((s) => s.dayOfWeek === (day + 7) % 7);
+  const isBeforeHard = (day: number) => around
+    ? on(day + 1).some((s) => s.isKeySession || s.sessionType === "long_run")
+    : hardDays.has((day + 1) % 7);
+  const hasTiredLegs = (day: number) => on(day - 1).some((s) => s.sessionType === "long_run" || s.workoutId === "__intermediate_race__");
 
   const restDays: number[] = [];
   const easyDays: number[] = [];
@@ -202,9 +221,10 @@ function findStrengthDays(
   }
 
   // Build candidate pool: free days first, then easy days, eves of hard days last
+  const suited = [...restDays, ...easyDays].filter((d) => !isBeforeHard(d));
+  if (around) suited.sort((a, b) => Number(hasTiredLegs(a)) - Number(hasTiredLegs(b)));
   const pool = [
-    ...restDays.filter((d) => !isBeforeHard(d)),
-    ...easyDays.filter((d) => !isBeforeHard(d)),
+    ...suited,
     ...restDays.filter(isBeforeHard),
     ...easyDays.filter(isBeforeHard),
   ];
@@ -242,7 +262,7 @@ function findStrengthDays(
 
   return selected
     .sort((a, b) => a - b)
-    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek) }));
+    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek), tiredLegs: hasTiredLegs(dayOfWeek) }));
 }
 
 // ── Main Integration Function ───────────────────────────────────
@@ -256,10 +276,12 @@ function findStrengthDays(
  *
  * @param weeks - The plan weeks (mutated in-place)
  * @param frequency - User-selected strength sessions per week (1-3)
+ * @param level - A beginner gets the same three sessions all along
  */
 export async function addStrengthSuggestions(
   weeks: PlanWeek[],
   frequency: 1 | 2 | 3,
+  level: Difficulty,
 ): Promise<void> {
   // Load all strength session templates
   const allSessions = await loadAllStrengthSessions();
@@ -268,7 +290,7 @@ export async function addStrengthSuggestions(
   // Track usage across weeks for variety
   const usageTracker = new Map<string, number>();
 
-  for (const week of weeks) {
+  for (const [i, week] of weeks.entries()) {
     const phase = week.phase;
     const phaseConfig = STRENGTH_PHASE_CONFIG[phase];
 
@@ -287,17 +309,27 @@ export async function addStrengthSuggestions(
     // not a rest-day pairing, it is a hard day. Eves of hard runs only get
     // mobility, core or prehab.
     const strengthPhase = week.isRecoveryWeek ? "recovery" : phase;
-    const strengthDays = findStrengthDays(week.sessions, effectiveFrequency);
+    const isBeginner = level === "beginner";
+    // A week is read with its neighbours. The first one stands in for the week it
+    // lacks, so its strength keeps the days of the others. So does race week: its
+    // light session is better far from the race than away from the long run.
+    const before = (weeks[i + 1] && weeks[i - 1]) ?? week;
+    const after = weeks[i + 1] ?? week;
+    const strengthDays = findStrengthDays(week.sessions, effectiveFrequency, isBeginner ? { before, after } : undefined);
     const weekIds = new Set<string>();
 
-    for (const { dayOfWeek, beforeHardDay } of strengthDays) {
-      const picked = selectStrengthSessions(
-        allSessions,
-        strengthPhase,
-        1 + weekIds.size,
-        usageTracker,
-        beforeHardDay ? LIGHT_CATEGORIES : undefined,
-      ).find((s) => !weekIds.has(s.id));
+    for (const { dayOfWeek, beforeHardDay, tiredLegs } of strengthDays) {
+      const candidates = isBeginner
+        ? beginnerStrength(strengthPhase === "recovery" || phase === "taper", beforeHardDay || tiredLegs)
+          .flatMap((id) => allSessions.filter((s) => s.id === id))
+        : selectStrengthSessions(
+          allSessions,
+          strengthPhase,
+          1 + weekIds.size,
+          usageTracker,
+          beforeHardDay ? LIGHT_CATEGORIES : undefined,
+        );
+      const picked = candidates.find((s) => !weekIds.has(s.id));
       if (!picked) continue;
       const template = picked;
       weekIds.add(template.id);

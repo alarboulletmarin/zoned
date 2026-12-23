@@ -5,9 +5,12 @@
  * vendredi de sa semaine 9 : le sélecteur levait l'exclusion de la semaine
  * dès que son pool resserré (phase, charge, niveau) était vide, alors que le
  * catalogue gardait d'autres tempos. La propriété se vérifie sur tout l'axe
- * des distances, des niveaux et des jours, avec et sans renforcement.
+ * des distances, des niveaux et des jours, avec et sans renforcement. Les
+ * séances d'un plan écrit (débutant sur route) reviennent exprès : elles ne
+ * sont pas tirées, progressions.test.ts les tient.
  */
 import { describe, expect, test } from "bun:test";
+import { PROGRAM_STEP } from "./audit";
 import { generatePlan } from "./index";
 import type { AssistedPlanConfig, RaceDistance } from "@/types/plan";
 import type { Difficulty } from "@/types";
@@ -56,7 +59,7 @@ describe("aucune semaine ne répète une séance", () => {
             for (const week of plan.weeks) {
               const seen = new Set<string>();
               for (const s of week.sessions) {
-                if (s.workoutId.startsWith("__")) continue;
+                if (s.workoutId.startsWith("__") || PROGRAM_STEP.test(s.workoutId)) continue;
                 if (seen.has(s.workoutId)) {
                   offenders.push(`${level} ${days}j renfo=${includeStrength} S${week.weekNumber} ${s.workoutId}`);
                 }

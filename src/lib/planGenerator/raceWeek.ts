@@ -12,7 +12,7 @@ const RACE_WEEK_MIN_SESSION_MIN = 25;
  * walk-run in the week of a half marathon read as a training week. Advanced
  * runners on big volumes keep the hour (Pfitzinger's race weeks).
  */
-const RACE_WEEK_MAX_SESSION_MIN: Record<RaceDistance, number> = {
+export const RACE_WEEK_MAX_SESSION_MIN: Record<RaceDistance, number> = {
   "5K": 35,
   "10K": 40,
   semi: 45,
@@ -25,7 +25,15 @@ const RACE_WEEK_MAX_SESSION_MIN_ADVANCED = 60;
 /** A race-pace reminder sits at least this many days before the race */
 const SHARPENER_MIN_DAYS_BEFORE_RACE = 4;
 /** The pre-race opener, easy jog plus strides */
-const OPENER_MIN = 25;
+export const OPENER_MIN = 25;
+
+export const RACE_WEEK_JOG = {
+  notes: "Footing léger - semaine de course",
+  notesEn: "Easy jog - race week",
+  notesIt: "Corsa facile - settimana gara",
+  notesEs: "Trote suave - semana de carrera",
+  notesDe: "Locker laufen - Wettkampfwoche",
+};
 
 export function getRaceLabel(raceDistance: RaceDistance): { fr: string; en: string; it: string; es: string; de: string } {
   switch (raceDistance) {
@@ -170,11 +178,7 @@ export function generateRaceWeek(
         sessionType: "recovery",
         isKeySession: false,
         estimatedDurationMin: jogMinutes,
-        notes: "Footing léger - semaine de course",
-        notesEn: "Easy jog - race week",
-        notesIt: "Corsa facile - settimana gara",
-        notesEs: "Trote suave - semana de carrera",
-        notesDe: "Locker laufen - Wettkampfwoche",
+        ...RACE_WEEK_JOG,
       });
     }
   });

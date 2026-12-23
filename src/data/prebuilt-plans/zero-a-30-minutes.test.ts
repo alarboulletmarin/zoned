@@ -86,7 +86,7 @@ describe("From zero to 30 minutes", () => {
 
   test("its steps are never drawn on their own", () => {
     const steps = workouts.filter((w) => w.selectionCriteria.tags.includes("program-step"));
-    expect(steps).toHaveLength(10);
+    for (const { session } of outings) expect(steps.map((w) => w.id)).toContain(session.workoutId);
     for (const w of steps) expect(isPlanEligible(w, "beginner")).toBe(false);
     // Given nothing else, a generated week stays empty rather than take one.
     const { slots } = generateWeek({ ...DEFAULT_WEEK_SETTINGS, sessions: 3, levels: ["beginner"] }, steps);

@@ -8,6 +8,7 @@ import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { generatePlan } from "./index";
 import { auditPlan } from "./audit";
 import { computeAdaptation } from "./adapt";
+import { EASY_RUN } from "./constants";
 import { ADAPT_SESSION_IDS, applyAdaptation, eachDay, proposeAdaptation, resizeSession, suggestReason, toRanges, type AdaptProposal, type AdaptRequest } from "./adaptPlan";
 
 class MemoryStorage {
@@ -285,6 +286,25 @@ describe("the edges", () => {
     expect(toRanges(["2026-03-01", "2026-02-28", "2026-03-03", "2026-02-28"])).toEqual([{ from: "2026-02-28", to: "2026-03-01" }, { from: "2026-03-03", to: "2026-03-03" }]);
     expect(eachDay({ from: "2026-01-02", to: "2026-01-01" })).toEqual([]);
     expect(eachDay({ from: "2026-01-01", to: "9999-01-01" })).toHaveLength(731);
+  });
+
+  test("a written plan keeps its one easy run", async () => {
+    const plan = await generatePlan({
+      id: "written", createdAt: `${START}T00:00:00.000Z`, startDate: START, raceDistance: "semi", raceDate: "2026-04-05",
+      runnerLevel: "beginner", daysPerWeek: 4, longRunDay: 6, vma: 11, includeStrength: true,
+    } as AssistedPlanConfig);
+    let swapped = 0;
+    for (const w of plan.weeks.slice(0, -1)) {
+      const range = { from: dateOf(plan, w.weekNumber, 0), to: dateOf(plan, w.weekNumber, 6) };
+      for (const request of [{ reason: "rest", kind: "fatigue" }, { reason: "holiday", mode: "light" }, { reason: "holiday", mode: "none" }]) {
+        for (const c of proposeAdaptation(plan, { ...request, ...range } as AdaptRequest, range.from).changes) {
+          if (c.kind !== "swapped" || c.workoutId!.startsWith("STR-")) continue;
+          swapped++;
+          expect(c.toWorkoutId).toBe(EASY_RUN);
+        }
+      }
+    }
+    expect(swapped).toBeGreaterThan(10);
   });
 
   test("every session it can put in is in the catalogue", async () => {

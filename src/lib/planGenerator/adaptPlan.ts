@@ -15,7 +15,7 @@ import type { Discipline } from "@/types";
 import type { AutoChange, PlanSession, PlanWeek, TrainingPlan, Unavailability } from "@/types/plan";
 import { addDaysToDate, getPlanMonday, isoDateOnly, planWeekOfDate } from "@/lib/planDates";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
-import { MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
+import { EASY_RUN, MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
 import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
 import { LONG_RUN_NEIGHBOUR_MAX_MIN, isNextDay } from "./weeklyVolumeFit";
 import { isClosed, isImpactRun } from "./raceRecovery";
@@ -84,7 +84,7 @@ const NON_IMPACT: readonly [id: string, discipline: Discipline, maxMin: number][
 
 /** Every session an adaptation can put in, for the names of the preview. */
 export const ADAPT_SESSION_IDS: readonly string[] = [
-  ...EASY_RUNS.map(([id]) => id), ...MOBILITY.map(([id]) => id), ...NON_IMPACT.map(([id]) => id),
+  EASY_RUN, ...EASY_RUNS.map(([id]) => id), ...MOBILITY.map(([id]) => id), ...NON_IMPACT.map(([id]) => id),
 ];
 
 // ── Rows ───────────────────────────────────────────────────────────
@@ -191,7 +191,9 @@ class Draft {
     const min = Math.max(Math.min(MIN_RUN_MIN, row.to.estimatedDurationMin), Math.round(minutes));
     const used = this.idsIn(row.week, row);
     const free = EASY_RUNS.filter(([id]) => !used.has(id));
-    const [id] = (free.length > 0 ? free : EASY_RUNS).reduce((a, b) => (Math.abs(b[1] - min) < Math.abs(a[1] - min) ? b : a));
+    // A written plan has one easy run: another name for the same jog would only puzzle a beginner.
+    const written = this.rows.some((r) => r.from.workoutId === EASY_RUN);
+    const [id] = written ? [EASY_RUN] : (free.length > 0 ? free : EASY_RUNS).reduce((a, b) => (Math.abs(b[1] - min) < Math.abs(a[1] - min) ? b : a));
     this.set(row, {
       dayOfWeek: row.to.dayOfWeek,
       workoutId: id,

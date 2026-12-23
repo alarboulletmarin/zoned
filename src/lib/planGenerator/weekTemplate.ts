@@ -33,6 +33,8 @@ export interface WeekSlot {
   longRunIntent?: "easy" | "quality";
   /** Reuse this template when it still fits the slot */
   preferWorkoutId?: string;
+  /** The session of this slot, written beforehand: nothing is drawn (progressions.ts) */
+  workoutId?: string;
 }
 
 // ── Helpers ────────────────────────────────────────────────────────

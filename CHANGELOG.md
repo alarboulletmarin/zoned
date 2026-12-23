@@ -17,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- A beginner's road plan is now written step by step instead of drawn from the library: one easy run, one long run and, from the third week, one harder session a week at most, always one step up from the last (six times 30 seconds, six then eight times one minute, then race pace for a half marathon, a marathon or a target time). It used to give the same easy run up to six names, with stairs in the second week. Twelve sessions join the library for it, and the ready-made 5K, 10K, half marathon and Return After Long Break plans follow it.
+- In these plans, a long run of more than an hour and a half takes a minute of walking every ten minutes, to drink and eat as on race day.
+- Adapt my plan keeps to the one easy run of these plans when it lightens a week.
 - In a generated plan, race sessions are run at your race pace: your target when it is within reach, the predicted pace otherwise. They used one fixed zone per distance, 18% too fast for a half marathon at a VMA of 10 km/h, and a target time changed nothing. A long trail quality session no longer outlasts the long run of its week. The ready-made plans are regenerated with the same rules. (#355)
 - Adapt my plan replaces Unavailability and the greyed-out Reschedule in the plan menu. Days off already saved are kept and shown there. Sessions on a day off now leave the plan instead of being marked as skipped, which made the plan read a holiday as a failed week. (#301, #302)
 - The adaptation offered at the end of a week changes the sessions themselves and lists them. It only changed the week's volume figure, and the runs kept their length. (#301)
@@ -33,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Strength for a beginner is the same three sessions all along, legs, core and hips, with nothing to buy, and so it is after an injury, whatever the level. The level was not looked at: a beginner, even coming back from an injury, could be given box jumps or heavy barbell work. The ready-made beginner and Return from Injury plans had them.
 - A generated plan no longer puts two very long runs on consecutive days. The easy run beside the long run, or beside a key session of an hour and a half, stops at 90 minutes: an advanced marathon plan went from 32.5 km on Sunday to 29 km on Monday.
 - An easy run with strides shows its easy pace in the plan, as it does on Today. It showed the pace of the strides next to the full distance, 14.5 km at 3:10/km. The long run no longer shows its threshold pace that way either. Plans already created keep their text.
 - The ready-made marathon plan follows the same rule: the Monday after a 3 h 14 long run goes from 2 h 05 to 1 h 29, and its peak from 79 to 77 km. The ready-made marathon, intermediate half marathon and short trail plans no longer show a recovery run at threshold pace.
@@ -45,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - With a race on a Monday, Tuesday or Wednesday, the long run no longer lands in the last three days, and the eve is a rest day. This holds for ready-made plans too, and the plan check now reports a long run moved too close to the race. (#355)
 - Adapt my plan updates the distance, duration and climb written in the note of a session it shortens. (#355)
 - In the race week, the race-pace reminder no longer follows a hard Sunday. (#355)
+- The plan check no longer reports a jump in volume after a first week started past its Monday.
 - Lowering your VMA no longer leaves the former race pace under the new one. (#355)
 - The number of repetitions in a session's note is the one the session shows, and minutes are no longer counted as repetitions. (#355)
 - A plan without a race no longer shows its end date as a race. West of Greenwich, the plan name no longer gives the day before the race. (#355)

@@ -225,6 +225,13 @@ describe("auditPlan", () => {
     expect(match!.weekNumber).toBe(2);
   });
 
+  test("VOLUME_JUMP_TOO_LARGE: a first week started on a Wednesday is not a week to compare with", () => {
+    const weeks = [40, 100, 100, 150].map((volumePercent) => ({ volumePercent, sessions: [makeSession(3)] }));
+    const jumps = (startDate: string) => auditPlan(makePlan(weeks, { startDate })).filter((f) => f.code === "VOLUME_JUMP_TOO_LARGE").map((f) => f.weekNumber);
+    expect(jumps("2025-01-06")).toEqual([2, 4]);
+    expect(jumps("2025-01-08")).toEqual([4]);
+  });
+
   test("VOLUME_JUMP_TOO_LARGE: skip if previous week is recovery", () => {
     const plan = makePlan([
       {

@@ -3776,6 +3776,864 @@
         ],
         "priorityScore": 85
       }
+    },
+    {
+      "id": "RP-024",
+      "name": "Allure semi : 2 fois 8 min",
+      "nameEn": "Half Marathon Pace: 2 times 8 min",
+      "description": "Deux fois 8 minutes à l'allure que tu tiendras le jour du semi, avec 3 minutes de course facile entre chaque. C'est un peu plus vite que ton footing : tu peux encore dire une phrase courte. Une étape des plans pour débutant.",
+      "descriptionEn": "Two times 8 minutes at the pace you will hold on half marathon day, with 3 minutes of easy running in between. It is a little faster than your easy run: you can still say a short sentence. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "lactate_threshold",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 44,
+        "max": 44
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "8 min à l'allure du semi, phrases courtes possibles",
+          "descriptionEn": "8 min at half marathon pace, short sentences still possible",
+          "durationMin": 8,
+          "repetitions": 2,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 2,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "8 min à l'allure du semi, phrases courtes possibles",
+              "descriptionEn": "8 min at half marathon pace, short sentences still possible",
+              "durationSec": 480,
+              "zone": "Z3",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-025",
+        "RP-019"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "half-marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-025",
+      "name": "Allure semi : 3 fois 8 min",
+      "nameEn": "Half Marathon Pace: 3 times 8 min",
+      "description": "Trois fois 8 minutes à l'allure que tu tiendras le jour du semi, avec 3 minutes de course facile entre chaque. C'est un peu plus vite que ton footing : tu peux encore dire une phrase courte. Une étape des plans pour débutant.",
+      "descriptionEn": "Three times 8 minutes at the pace you will hold on half marathon day, with 3 minutes of easy running in between. It is a little faster than your easy run: you can still say a short sentence. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "lactate_threshold",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 55,
+        "max": 55
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "8 min à l'allure du semi, phrases courtes possibles",
+          "descriptionEn": "8 min at half marathon pace, short sentences still possible",
+          "durationMin": 8,
+          "repetitions": 3,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 3,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "8 min à l'allure du semi, phrases courtes possibles",
+              "descriptionEn": "8 min at half marathon pace, short sentences still possible",
+              "durationSec": 480,
+              "zone": "Z3",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-024",
+        "RP-026"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "half-marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-026",
+      "name": "Allure semi : 3 fois 10 min",
+      "nameEn": "Half Marathon Pace: 3 times 10 min",
+      "description": "Trois fois 10 minutes à l'allure que tu tiendras le jour du semi, avec 3 minutes de course facile entre chaque. C'est un peu plus vite que ton footing : tu peux encore dire une phrase courte. Une étape des plans pour débutant.",
+      "descriptionEn": "Three times 10 minutes at the pace you will hold on half marathon day, with 3 minutes of easy running in between. It is a little faster than your easy run: you can still say a short sentence. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "lactate_threshold",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 61,
+        "max": 61
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "10 min à l'allure du semi, phrases courtes possibles",
+          "descriptionEn": "10 min at half marathon pace, short sentences still possible",
+          "durationMin": 10,
+          "repetitions": 3,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 3,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "10 min à l'allure du semi, phrases courtes possibles",
+              "descriptionEn": "10 min at half marathon pace, short sentences still possible",
+              "durationSec": 600,
+              "zone": "Z3",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-025",
+        "RP-019"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "half-marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-027",
+      "name": "Allure marathon : 2 fois 10 min",
+      "nameEn": "Marathon Pace: 2 times 10 min",
+      "description": "Deux fois 10 minutes à l'allure que tu tiendras le jour du marathon, avec 3 minutes de course facile entre chaque. C'est à peine plus vite que ton footing : tu peux encore parler. Une étape des plans pour débutant.",
+      "descriptionEn": "Two times 10 minutes at the pace you will hold on marathon day, with 3 minutes of easy running in between. It is barely faster than your easy run: you can still talk. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 48,
+        "max": 48
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "10 min à l'allure du marathon, tu peux encore parler",
+          "descriptionEn": "10 min at marathon pace, you can still talk",
+          "durationMin": 10,
+          "repetitions": 2,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "M"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 2,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "10 min à l'allure du marathon, tu peux encore parler",
+              "descriptionEn": "10 min at marathon pace, you can still talk",
+              "durationSec": 600,
+              "zone": "Z3",
+              "intensityType": "M",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-028",
+        "RP-020"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-028",
+      "name": "Allure marathon : 2 fois 15 min",
+      "nameEn": "Marathon Pace: 2 times 15 min",
+      "description": "Deux fois 15 minutes à l'allure que tu tiendras le jour du marathon, avec 3 minutes de course facile entre chaque. C'est à peine plus vite que ton footing : tu peux encore parler. Une étape des plans pour débutant.",
+      "descriptionEn": "Two times 15 minutes at the pace you will hold on marathon day, with 3 minutes of easy running in between. It is barely faster than your easy run: you can still talk. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 58,
+        "max": 58
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "15 min à l'allure du marathon, tu peux encore parler",
+          "descriptionEn": "15 min at marathon pace, you can still talk",
+          "durationMin": 15,
+          "repetitions": 2,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "M"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 2,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "15 min à l'allure du marathon, tu peux encore parler",
+              "descriptionEn": "15 min at marathon pace, you can still talk",
+              "durationSec": 900,
+              "zone": "Z3",
+              "intensityType": "M",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-027",
+        "RP-029"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-029",
+      "name": "Allure marathon : 2 fois 20 min",
+      "nameEn": "Marathon Pace: 2 times 20 min",
+      "description": "Deux fois 20 minutes à l'allure que tu tiendras le jour du marathon, avec 3 minutes de course facile entre chaque. C'est à peine plus vite que ton footing : tu peux encore parler. Une étape des plans pour débutant.",
+      "descriptionEn": "Two times 20 minutes at the pace you will hold on marathon day, with 3 minutes of easy running in between. It is barely faster than your easy run: you can still talk. One step of the beginner plans.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 68,
+        "max": 68
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "20 min à l'allure du marathon, tu peux encore parler",
+          "descriptionEn": "20 min at marathon pace, you can still talk",
+          "durationMin": 20,
+          "repetitions": 2,
+          "recovery": "3 min de course facile",
+          "recoveryEn": "3 min of easy running",
+          "zone": "Z3",
+          "intensityType": "M"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 2,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "20 min à l'allure du marathon, tu peux encore parler",
+              "descriptionEn": "20 min at marathon pace, you can still talk",
+              "durationSec": 1200,
+              "zone": "Z3",
+              "intensityType": "M",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "3 min de course facile",
+              "descriptionEn": "3 min of easy running",
+              "durationSec": 180,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Si tu ne connais pas ton allure de course, cherche un effort un peu plus soutenu que le footing, sans jamais être essoufflé",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "If you do not know your race pace, look for an effort a little stronger than your easy run, never out of breath",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Sauter les quinze minutes faciles du début",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Skipping the easy fifteen minutes at the start",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-028",
+        "RP-020"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "marathon",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
     }
   ]
 }

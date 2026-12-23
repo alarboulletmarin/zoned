@@ -738,5 +738,22 @@
     "name": "Correr sin caminar",
     "warmupStructure.0.description": "Caminata a buen paso",
     "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-035": {
+    "$src": "b03bc30b",
+    "coachingTips": [
+      "Si ya no puedes terminar las frases, baja el ritmo",
+      "Camina un minuto cuando lo necesites y luego vuelve a correr",
+      "Corre los cinco primeros minutos aún más despacio: sirven de calentamiento"
+    ],
+    "commonMistakes": [
+      "Correr más rápido porque la sesión parece fácil: debe serlo",
+      "Seguir el ritmo del reloj en lugar de tu respiración",
+      "Recuperar una sesión perdida doblando la siguiente"
+    ],
+    "description": "Una carrera tranquila, al mismo ritmo de principio a fin: aquel en el que puedes hablar sin quedarte sin aliento. Es la sesión de todos los días de un plan para principiantes.",
+    "mainSetStructure.0.description": "Carrera suave, puedes hablar",
+    "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
+    "name": "Rodaje suave"
   }
 }

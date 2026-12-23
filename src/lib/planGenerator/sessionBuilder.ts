@@ -41,6 +41,7 @@ import { isHillyTemplate, selectWorkout } from "./selector";
 import { MAX_LONG_RUN_MINUTES } from "./longRunProgression";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { shownRepetitions } from "@/lib/planSessionWorkout";
+import { getStructuredWorkoutDurationSeconds } from "@/lib/workoutStructure";
 import { sessionDiscipline } from "@/lib/planStats";
 
 // ── Types ──────────────────────────────────────────────────────
@@ -113,6 +114,19 @@ function noteIntensity(zone: string): DanielsIntensity | undefined {
   return number === null ? undefined : zoneToIntensity(number);
 }
 
+/** Nobody holds a pace on a watch for thirty seconds: a beginner's pick-ups go by feel. */
+export const BY_FEEL = {
+  paceNotes: undefined,
+  notes: "Plus vif que ton footing, sans sprinter",
+  notesEn: "Livelier than your easy run, not a sprint",
+  notesIt: "Più vivace della tua corsa facile, senza sprintare",
+  notesEs: "Más vivo que tu rodaje, sin esprintar",
+  notesDe: "Lebhafter als dein lockerer Lauf, kein Sprint",
+};
+
+/** How the notes of a session run by effort start: a new VMA gives it no pace. */
+const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
+
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
   const paces = calculateTrainingPaces(vma, plan.config.runnerLevel);
@@ -129,7 +143,7 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
         (plan.config.startDate && isoDateOnly(getSessionCalendarDate(monday, week.weekNumber, session.dayOfWeek)) < today)
       ) return session;
 
-      if (session.notes?.startsWith("Effort en montée :")) return session;
+      if (BY_EFFORT.some((start) => session.notes?.startsWith(start))) return session;
 
       const paceNotes = session.paceNotes?.map((note) => {
         const intensity = noteIntensity(note.zone);
@@ -185,8 +199,9 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
  * compute load.
  */
 export function buildSession(ctx: SessionBuildContext): SessionBuildResult | null {
-  // Step 1: Select the best workout template
-  const selection = selectWorkout(
+  // Step 1: Select the best workout template, unless the slot already names it
+  const written = ctx.allWorkouts.find((w) => w.id === ctx.slot.workoutId);
+  const selection = written ? { workoutId: written.id, sessionType: written.sessionType } : selectWorkout(
     ctx.slot,
     ctx.phase,
     ctx.difficulty,
@@ -230,10 +245,13 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
   // Step 4: Compute pace-aware duration AND distance (breakdown for volume scaling)
   const dur = estimatePaceAwareEffort(workout, paces, scaledReps);
 
-  // Apply volume scaling to main set only (warmup/cooldown unchanged)
-  const volumeScale = ctx.volumePercent / 100;
-  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin * volumeScale + dur.cooldownMin);
-  const scaledKm = dur.warmupKm + dur.mainKm * volumeScale + dur.cooldownKm;
+  // Apply volume scaling to main set only (warmup/cooldown unchanged). A written
+  // session is run whole, with the breaks the block estimate leaves out.
+  const volumeScale = written ? 1 : ctx.volumePercent / 100;
+  const breaksMin = written ? Math.max(0, getStructuredWorkoutDurationSeconds(workout) / 60 - dur.totalMin) : 0;
+  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin * volumeScale + dur.cooldownMin + breaksMin);
+  const scaledKm = dur.warmupKm + dur.mainKm * volumeScale + dur.cooldownKm
+    + breaksMin / ((ctx.paces.E.min + ctx.paces.E.max) / 2);
 
   // Step 5: Build pace notes
   const paceNotes = buildPaceNotes(workout, paces, racePace?.intensity);
@@ -290,7 +308,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     notesEs: notesParts.notesEs,
     notesDe: notesParts.notesDe,
     // v2 fields
-    targetDurationMin: Math.max(20, dur.totalMin),
+    targetDurationMin: Math.max(20, written ? scaledTotal : dur.totalMin),
     loadScore: Math.round(loadScore * 10) / 10,
     paceNotes,
     scaledRepetitions: scaledReps ?? undefined,
