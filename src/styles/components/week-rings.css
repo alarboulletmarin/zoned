@@ -322,6 +322,8 @@
 }
 
 .zn-rings__more {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);

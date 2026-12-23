@@ -265,10 +265,12 @@
     "toggleDone": "Clôturer la séance",
     "completedCount": "{{done}}/{{total}} terminées",
     "confirmTitle": "Finaliser cette semaine ?",
-    "confirmDescription": "La semaine {{week}} contient encore {{count}} séance(s) non renseignée(s). Choisis si tu veux les marquer explicitement comme passées ou y revenir plus tard.",
+    "confirmDescription_one": "La semaine {{week}} contient encore {{count}} séance non renseignée. Choisis si tu veux la marquer comme passée ou y revenir plus tard.",
+    "confirmDescription_other": "La semaine {{week}} contient encore {{count}} séances non renseignées. Choisis si tu veux les marquer comme passées ou y revenir plus tard.",
     "markRemainingSkipped": "Marquer les restantes comme passées",
     "keepForLater": "Laisser non renseignées",
-    "keptForLater": "{{count}} séance(s) restent non renseignée(s) pour plus tard",
+    "keptForLater_one": "{{count}} séance reste à renseigner plus tard",
+    "keptForLater_other": "{{count}} séances restent à renseigner plus tard",
     "modifiedBadge": "Modifiée",
     "saved": "Séance enregistrée"
   },
@@ -292,7 +294,9 @@
     },
     "noteLabel": "Note",
     "notePlaceholder": "Facultatif, fatigue, météo, sensations…",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "rpeHint": "RPE : l'effort ressenti, de 1 (très facile) à 10 (à fond).",
+    "tooHard": "Cette séance devait rester facile et elle t'a semblé très dure. Ça arrive, tu peux alléger la suite."
   },
   "rpe": {
     "title": "RPE, Effort ressenti",
@@ -335,7 +339,7 @@
     "peakVolume": "Volume pic",
     "peakLongRun": "Pic sortie longue",
     "longRun": "Sortie longue",
-    "wk": "semaines",
+    "wk": "semaine",
     "sessionsLower": "séances",
     "analysisFailed": "Analyse détaillée indisponible",
     "analysisFailedBody": "Le calcul par zone n'a pas abouti. Le plan et ses séances restent intacts. Recharge la page pour relancer l'analyse.",
@@ -778,9 +782,12 @@
     "title": "Cohérence du plan",
     "check": "Vérifier la cohérence",
     "clean": "Plan cohérent",
-    "errors": "{{count}} erreur(s)",
-    "warnings": "{{count}} avertissement(s)",
-    "infos": "{{count}} info(s)",
+    "errors_one": "{{count}} erreur",
+    "errors_other": "{{count}} erreurs",
+    "warnings_one": "{{count}} avertissement",
+    "warnings_other": "{{count}} avertissements",
+    "infos_one": "{{count}} info",
+    "infos_other": "{{count}} infos",
     "goToWeek": "Voir la semaine {{week}}",
     "fix": "Corriger",
     "fixFailed": "La correction n'a pas été appliquée.",
@@ -1199,6 +1206,13 @@
       "end_one": "{{count}} semaine, {{km}} km, jusqu'au {{date}}",
       "end_other": "{{count}} semaines, {{km}} km, jusqu'au {{date}}",
       "label": "Voir les chiffres du plan"
+    },
+    "phaseHint": {
+      "base": "Base : tu construis ton endurance, surtout en courant facile.",
+      "build": "Construction : les séances deviennent peu à peu plus longues et plus rapides.",
+      "peak": "Pic : les semaines les plus exigeantes, proches de l'effort de ta course.",
+      "taper": "Affûtage : tu cours moins pour arriver reposé le jour J.",
+      "recovery": "Récupération : une semaine plus légère, pour que ton corps progresse."
     }
   },
   "parcours": {

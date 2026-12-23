@@ -28,7 +28,9 @@
       "cycling": "Choose a cycling workout",
       "swimming": "Choose a swimming workout",
       "strength": "Choose a strength workout"
-    }
+    },
+    "closedDone": "Done, edit",
+    "closedSkipped": "Skipped, edit"
   },
   "upcoming": {
     "plan": {
@@ -280,7 +282,8 @@
     },
     "unit": {
       "dplus": "m gain"
-    }
+    },
+    "starts": "Your week starts {{date}}"
   },
   "following": {
     "change": "Change what I follow",

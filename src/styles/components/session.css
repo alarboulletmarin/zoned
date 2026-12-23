@@ -710,11 +710,6 @@
 }
 
 /* The full-length duration a plan scaled down. */
-.zn-sfacts__was {
-  margin-inline-start: var(--sp-3);
-  color: var(--text-faint);
-}
-
 /* ── actions, in the page ─────────────────────────────────────────────── */
 
 .zn-session__actions {

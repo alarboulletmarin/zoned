@@ -144,8 +144,7 @@
     "crossDisciplineNote": "Recommendations written for running. Aerobic principles transfer to cycling and swimming, with sport-specific add-ons (long-ride fueling, pool hydration) still to come."
   },
   "planContext": {
-    "banner": "Week {{week}}, Adapted to volume ({{volume}}%): ~{{duration}} min",
-    "bannerNoVolume": "Week {{week}}: ~{{duration}} min",
+    "duration": "Duration set for your plan: {{duration}}",
     "fullSession": "(full version: {{duration}} min)",
     "longRunBanner": "Week {{week}}, Long run target: {{distance}} km (~{{duration}} min at your pace)",
     "longRunStructure": "The structure below is the base guide ({{duration}} min)"
@@ -188,9 +187,8 @@
   },
   "page": {
     "structureTitle": "Structure",
-    "distanceNeedsVma": "distance with your VMA",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Pace, VMA needed",
+    "planPaces": "Your plan's paces: {{paces}}",
     "vmaPrompt": "Show your paces on every block",
     "vmaSubmit": "Show",
     "zonesForVma": "Paces for a VMA of {{vma}} km/h",

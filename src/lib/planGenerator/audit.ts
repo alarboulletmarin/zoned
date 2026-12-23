@@ -281,11 +281,11 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         severity: "warning",
         code: "RECOVERY_WEEK_TOO_HARD",
         weekNumber: week.weekNumber,
-        message: `Semaine ${week.weekNumber} (récupération) contient ${keySessions.length} séance(s) clé(s). Une semaine de récup devrait être allégée pour permettre la régénération.`,
-        messageEn: `Week ${week.weekNumber} (recovery) contains ${keySessions.length} key session(s). A recovery week should be lighter to allow regeneration.`,
+        message: `Semaine ${week.weekNumber} (récupération) contient ${keySessions.length} ${keySessions.length > 1 ? "séances clés" : "séance clé"}. Une semaine de récup devrait être allégée pour permettre la régénération.`,
+        messageEn: `Week ${week.weekNumber} (recovery) contains ${keySessions.length} key ${keySessions.length > 1 ? "sessions" : "session"}. A recovery week should be lighter to allow regeneration.`,
         messageEs: `Semana ${week.weekNumber} (recuperación): contiene ${keySessions.length} ${keySessions.length > 1 ? "sesiones" : "sesión"} clave. Una semana de recuperación debería ser más ligera para poder regenerar.`,
-        suggestion: `Remplacer la/les séance(s) clé(s) par de l'endurance facile ou du footing léger.`,
-        suggestionEn: `Replace key session(s) with easy endurance or light jogging.`,
+        suggestion: `Remplacer ${keySessions.length > 1 ? "les séances clés" : "la séance clé"} par de l'endurance facile ou du footing léger.`,
+        suggestionEn: `Replace the key ${keySessions.length > 1 ? "sessions" : "session"} with easy endurance or light jogging.`,
         suggestionEs: "Sustituye las sesiones clave por resistencia suave o trote ligero.",
         fixable: true,
       });
@@ -564,8 +564,8 @@ function auditGoalFeasibility(
       code: "GOAL_PACE_OUT_OF_REACH",
       weekNumber: 1,
       message: reach.estimated
-        ? `L'allure visée demande une VMA d'environ ${required} km/h. Sans ta VMA, on l'estime à ${vma} km/h d'après ton niveau : l'écart est important.`
-        : `L'allure visée demande une VMA d'environ ${required} km/h, contre ${vma} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
+        ? `L'allure visée demande une VMA d'environ ${comma(required)} km/h. Sans ta VMA, on l'estime à ${comma(vma)} km/h d'après ton niveau : l'écart est important.`
+        : `L'allure visée demande une VMA d'environ ${comma(required)} km/h, contre ${comma(vma)} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
       messageEn: reach.estimated
         ? `The target pace calls for a VMA around ${required} km/h. Without yours, we estimate ${vma} km/h from your level: the gap is large.`
         : `The target pace calls for a VMA around ${required} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
