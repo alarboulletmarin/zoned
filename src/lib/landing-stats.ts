@@ -227,6 +227,15 @@ export function pickRandomWorkouts(
   return pool.slice(0, n);
 }
 
+/** Fit for the home page, where a first visitor lands: no advanced or elite
+ *  session, and no single step of a plan, which means little out of it. */
+export function isWelcomingPick(w: WorkoutTemplate): boolean {
+  return (
+    (w.difficulty === "beginner" || w.difficulty === "intermediate") &&
+    !w.selectionCriteria?.tags?.includes("program-step")
+  );
+}
+
 /** Estimate TSS for a workout, rough but consistent across the library.
  *  Uses Coggan-style IF² × duration_h × 100, with a zone→IF mapping. */
 const ZONE_IF: Record<ZoneNumber, number> = {

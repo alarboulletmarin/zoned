@@ -10,7 +10,7 @@ import { useAppStats } from "@/hooks/useAppStats";
 import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
 import { useIdleAfterLoad } from "@/hooks/useIdleAfterLoad";
 import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
-import { getISOWeek, pickRandomWorkouts } from "@/lib/landing-stats";
+import { getISOWeek, isWelcomingPick, pickRandomWorkouts } from "@/lib/landing-stats";
 import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
@@ -112,11 +112,12 @@ export function HomePage() {
   const suggested = useMemo(() => {
     const running = pickRandomWorkouts(
       runWorkouts,
-      (w) => (w.discipline ?? "running") === "running" && w.category !== "recovery",
+      (w) =>
+        (w.discipline ?? "running") === "running" && w.category !== "recovery" && isWelcomingPick(w),
       1,
     )[0];
-    const cycling = pickRandomWorkouts(cyclingWorkouts, () => true, 1)[0];
-    const swimming = pickRandomWorkouts(swimWorkouts, () => true, 1)[0];
+    const cycling = pickRandomWorkouts(cyclingWorkouts, isWelcomingPick, 1)[0];
+    const swimming = pickRandomWorkouts(swimWorkouts, isWelcomingPick, 1)[0];
     return [
       running && { sport: "running" as const, workout: running },
       cycling && { sport: "cycling" as const, workout: cycling },
@@ -265,6 +266,13 @@ export function HomePage() {
               plans: prebuiltPlans.length,
               calculators: CALCULATORS.length,
             })}
+          </p>
+          {/* The way in for someone who has never run: the ready plan, its goal
+              already answered. */}
+          <p className="zn-body">
+            <Link to="/plan/new?prebuilt=zero-a-30-minutes" className="zn-inline-link">
+              {t("homepage:home.hero.beginner")}
+            </Link>
           </p>
           {/* The screen's single vermillon fill lives here and nowhere else.
 

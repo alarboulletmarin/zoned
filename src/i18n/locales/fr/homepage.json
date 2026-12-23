@@ -26,6 +26,7 @@
       "noAccount": "Sans compte"
     },
     "hero": {
+      "beginner": "Tu débutes ? Passe de zéro à 30 minutes de course",
       "head": "L'entraînement",
       "tail": "sans bruit",
       "accent": [
