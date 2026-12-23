@@ -20,7 +20,7 @@ import {
   type WorkoutFilterCriteria,
 } from "@/lib/workoutFilters";
 import { computeWeekStats } from "@/lib/weekStats";
-import type { AnyWorkoutTemplate } from "@/types";
+import type { AnyWorkoutTemplate, Difficulty } from "@/types";
 import { getPeakZone, isStrengthWorkout } from "@/types";
 import type {
   DayIndex,
@@ -37,8 +37,13 @@ const VARIANTS = 50;
 /** A session of at least this many minutes at easy intensity is a "long" run. */
 const LONG_MIN_DURATION = 70;
 
+/** An easy day lasts at most this share of the week's long session. */
+export const EASY_SHARE_OF_LONG = 2 / 3;
+
 /** Target share of easy (Z1+Z2) time, the 80 in 80/20. */
 export const POLAR_TARGET_LOW = 0.8;
+
+const LEVEL_ORDER: Difficulty[] = ["beginner", "intermediate", "advanced", "elite"];
 
 /** Preferred order for filling days: spreads sessions out across the week. */
 const FILL_ORDER: DayIndex[] = [1, 3, 0, 4, 2, 6, 5];
@@ -137,6 +142,8 @@ function matchesQuality(w: AnyWorkoutTemplate, quality: QualityType): boolean {
 
 interface Pools {
   easy: AnyWorkoutTemplate[];
+  /** Easy sessions of the levels below, for when `easy` has none left. */
+  spareEasy: AnyWorkoutTemplate[];
   quality: AnyWorkoutTemplate[];
   long: AnyWorkoutTemplate[];
 }
@@ -162,15 +169,18 @@ function buildPools(
     const z = topZone(w);
     const duration = getAnyWorkoutDuration(w);
     const isEndurance = !isStrengthWorkout(w);
+    // A long run has its own day, never an easy or a quality one: a beginner's
+    // three sessions came with two of them.
+    const isLongRun = isEndurance && w.category === "long_run";
 
     if (isEndurance && z <= 2 && duration >= LONG_MIN_DURATION) {
       long.push(w);
     }
-    if (z <= 2) {
+    if (z <= 2 && !isLongRun) {
       // Easy-intensity (incl. strength, which has no aerobic zone).
       easy.push(w);
     }
-    if (matchesQuality(w, settings.quality)) {
+    if (matchesQuality(w, settings.quality) && !isLongRun) {
       quality.push(w);
     }
   }
@@ -188,7 +198,17 @@ function buildPools(
     quality.push(...pool.filter((w) => topZone(w) >= 3));
   }
 
-  return { easy, quality, long };
+  // An easy run suits every level above its own: the elite catalogue holds too
+  // few to fill a six-session week without drawing the same one three times.
+  const top = Math.max(-1, ...settings.levels.map((l) => LEVEL_ORDER.indexOf(l)));
+  const spareEasy = top < 1 ? [] : catalog.filter((w) =>
+    !isStrengthWorkout(w)
+    && w.category !== "long_run"
+    && topZone(w) <= 2
+    && !easy.includes(w)
+    && matchesFilters(w, { ...criteria, levels: LEVEL_ORDER.slice(0, top) }));
+
+  return { easy, spareEasy, quality, long };
 }
 
 function poolFor(kind: SlotKind, pools: Pools): AnyWorkoutTemplate[] {
@@ -273,8 +293,16 @@ function buildVariant(
   sumWeights = sumWeights || 1;
   const remaining = Math.max(0, settings.targetVolumeH * 60 - lockedMin);
 
+  // The long session is drawn first: the easy days are measured against it.
+  let longest = Math.max(
+    0,
+    ...[...lockedByDay.values()].map((s) => (s.kind === "long" && s.workout ? getAnyWorkoutDuration(s.workout) : 0)),
+  );
+  const days: DayIndex[] = [0, 1, 2, 3, 4, 5, 6];
+  days.sort((a, b) => Number(placement[b] === "long") - Number(placement[a] === "long"));
+
   const slots: WeekSlot[] = [];
-  for (let day = 0 as DayIndex; day <= 6; day = (day + 1) as DayIndex) {
+  for (const day of days) {
     const locked = lockedByDay.get(day);
     if (locked) {
       slots.push({ ...locked });
@@ -288,15 +316,21 @@ function buildVariant(
     }
 
     const slotTarget = remaining * (volumeWeight(kind) / sumWeights);
-    const fresh = poolFor(kind, pools).filter((w) => !used.has(w.id));
+    const all = poolFor(kind, pools);
+    const fits = (w: AnyWorkoutTemplate) =>
+      kind !== "easy" || longest === 0 || getAnyWorkoutDuration(w) <= longest * EASY_SHARE_OF_LONG;
+    const free = (w: AnyWorkoutTemplate) => !used.has(w.id) && fits(w);
     const picked =
-      pickNearDuration(fresh, slotTarget) ??
-      pickNearDuration(poolFor(kind, pools), slotTarget);
+      pickNearDuration(all.filter(free), slotTarget) ??
+      (kind === "easy" ? pickNearDuration(pools.spareEasy.filter(free), slotTarget) : null) ??
+      pickNearDuration(all.filter(fits), slotTarget) ??
+      pickNearDuration(all, slotTarget);
     if (picked) used.add(picked.id);
+    if (picked && kind === "long") longest = Math.max(longest, getAnyWorkoutDuration(picked));
     slots.push({ day, kind, workout: picked, locked: false });
   }
 
-  return slots;
+  return slots.sort((a, b) => a.day - b.day);
 }
 
 /**
@@ -352,7 +386,8 @@ export function redrawSlot(
 ): AnyWorkoutTemplate | null {
   if (kind === "rest") return null;
 
-  const all = poolFor(kind, buildPools(catalog, settings));
+  const pools = buildPools(catalog, settings);
+  const all = kind === "easy" ? [...pools.easy, ...pools.spareEasy] : poolFor(kind, pools);
   const sameDiscipline = options.discipline
     ? all.filter((w) => getDrawDiscipline(w) === options.discipline)
     : all;

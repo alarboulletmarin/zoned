@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - A generated plan no longer puts two very long runs on consecutive days. The easy run beside the long run, or beside a key session of an hour and a half, stops at 90 minutes: an advanced marathon plan went from 32.5 km on Sunday to 29 km on Monday.
 - An easy run with strides shows its easy pace in the plan, as it does on Today. It showed the pace of the strides next to the full distance, 14.5 km at 3:10/km. The long run no longer shows its threshold pace that way either. Plans already created keep their text.
+- A generated week holds one long run, and its easy sessions last two thirds of it at most. A beginner asking for three sessions got two runs of an hour and a half.
 - The long run of a generated plan grows one step at a time. It followed its own light-week calendar next to the plan's, which gave two short long runs in a row, then a jump. It also opens closer to the long run you declare. (#355, #206)
 - A long run lasts what its distance takes. Nearly half of the plans gave a duration longer than the kilometres next to it, up to twice as long. (#355)
 - With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the way back is gradual: 15% a week at most, 20% after a lightened week. The day before a tune-up race is never hard, nor is the day after. Sessions turned into easy runs are set at an easy pace. (#355)
