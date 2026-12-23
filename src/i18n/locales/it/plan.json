@@ -647,7 +647,6 @@
     "cross_training": "Attività"
   },
   "unavailability": {
-    "title": "Indisponibilità",
     "add": "Aggiungi",
     "addTitle": "Aggiungi indisponibilità",
     "singleDay": "Giorno singolo",
@@ -662,25 +661,88 @@
     "reasonOther": "Altro",
     "note": "Nota",
     "blocked": "Bloccato",
-    "empty": "Nessuna indisponibilità",
-    "delete": "Elimina"
+    "empty": "Nessuna indisponibilità"
+  },
+  "adaptPlan": {
+    "title": "Adatta il mio piano",
+    "help": "Nulla cambia finché non accetti.",
+    "back": "Indietro",
+    "preview": "Vedi cosa cambia",
+    "apply": "Applica",
+    "keep": "Mantieni il piano attuale",
+    "suggested": "In base alle tue ultime sedute",
+    "stale": "Nel frattempo il tuo piano è cambiato. Ecco il nuovo risultato.",
+    "reason": {
+      "holiday": {
+        "title": "Vacanze",
+        "help": "Non correre, correre poco o come al solito"
+      },
+      "unavailable": {
+        "title": "Indisponibilità",
+        "help": "Giorni in cui non puoi correre"
+      },
+      "rest": {
+        "title": "Bisogno di riposo",
+        "help": "Fatica, lieve dolore, malattia"
+      },
+      "too_easy": {
+        "title": "Troppo facile ultimamente",
+        "help": "Correre un po’ di più"
+      },
+      "too_hard": {
+        "title": "Troppo duro ultimamente",
+        "help": "Alleggerire le prossime sedute"
+      }
+    },
+    "holiday": {
+      "question": "Pensi di correre?",
+      "none": "Per niente",
+      "noneHelp": "Le sedute di quei giorni vengono rimosse",
+      "light": "Un po’",
+      "lightHelp": "Tre uscite facili a settimana, al massimo 40 min ciascuna",
+      "usual": "Come al solito",
+      "usualHelp": "Le stesse sedute, in un altro posto"
+    },
+    "rest": {
+      "question": "Cosa succede?",
+      "fatigue": "Fatica",
+      "fatigueHelp": "Tutte le sedute diventano facili",
+      "pain": "Lieve dolore",
+      "painHelp": "Ciclismo e nuoto al posto della corsa",
+      "illness": "Malattia",
+      "illnessHelp": "Nessuna seduta",
+      "care": "Se il dolore persiste o hai la febbre, consulta un medico."
+    },
+    "since": {
+      "question": "Da quando?",
+      "1": "Da questa settimana",
+      "2": "Da due settimane o più"
+    },
+    "daysOff": {
+      "list": "I tuoi giorni di indisponibilità",
+      "remove": "Rimuovi {{dates}}",
+      "removeNote": "Rimuovere una data non ripristina le sedute già rimosse."
+    },
+    "change": {
+      "count_one": "{{count}} seduta cambia",
+      "count_other": "{{count}} sedute cambiano",
+      "none": "Nessuna seduta cambia.",
+      "noneEasy": "Nulla da aggiungere senza rischi nelle prossime settimane.",
+      "noneHard": "Nulla da alleggerire nelle prossime settimane.",
+      "datesOnly": "Nessuna seduta cambia. Le tue date verranno salvate.",
+      "removed": "{{from}}, rimossa",
+      "moved": "{{from}}, spostata a {{day}}",
+      "swapped": "{{from}} diventa {{to}}, {{duration}}",
+      "swappedMoved": "{{from}} diventa {{to}}, {{duration}}, in data {{day}}",
+      "resized": "{{from}}, {{duration}} invece di {{was}}",
+      "return": "Dal {{from}} al {{to}} riprendi gradualmente.",
+      "race": "La tua gara resta in data {{date}}.",
+      "raceWeekKept": "La settimana della gara non cambia, anche se le tue date vi rientrano.",
+      "undoable": "Il resto del piano resta invariato e puoi annullare subito dopo."
+    }
   },
   "reschedule": {
-    "button": "Riprogramma",
-    "title": "Riprogrammazione automatica",
-    "description": "Le sedute pianificate nei giorni bloccati verranno segnate come saltate",
-    "windowLabel": "Finestra",
-    "windowWeeks": "{{count}} settimane",
-    "preview": "Anteprima modifiche",
-    "noChanges": "Nessuna modifica necessaria",
-    "skippedSession": "Saltata",
-    "skippedCount": "{{count}} seduta/e verranno segnate come saltate",
-    "apply": "Applica",
-    "applied": "Riprogrammazione applicata",
-    "undo": "Annulla",
-    "undone": "Riprogrammazione annullata",
-    "blockedDrop": "Questo giorno non è disponibile",
-    "skippedIntact": "Il resto del piano resta invariato e puoi annullare subito dopo."
+    "blockedDrop": "Questo giorno non è disponibile"
   },
   "crossTraining": {
     "cycling": "Ciclismo",
@@ -731,13 +793,7 @@
     "applied": "Adattamento applicato",
     "undo": "Annulla",
     "undone": "Adattamento annullato",
-    "volumeReduced": "Volume ridotto",
-    "volumeIncreased": "Volume aumentato",
-    "recoveryInserted": "Settimana di recupero inserita",
-    "missedKey": "Seduta chiave saltata",
-    "weekN": "Settimana {{week}}",
-    "fatigue": "Fatica",
-    "capacity": "Buona forma"
+    "weekN": "Settimana {{week}}"
   },
   "raceRecovery": {
     "title": "Bilancio della gara",

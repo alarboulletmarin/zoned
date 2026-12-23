@@ -927,8 +927,7 @@ export function PlanViewPage() {
                 workoutNames={workoutNames}
                 workoutTemplates={templates}
                 onEditDates={() => setDialog("dates")}
-                onUnavailability={() => setDialog("unavailability")}
-                onReschedule={() => actions.previewReschedule(currentWeek)}
+                onAdapt={() => setDialog("adapt")}
                 onAddWeek={() => setDialog("addWeek")}
                 onRaceRecovery={actions.setRaceRecovery}
                 onDuplicate={() => setDialog("duplicate")}

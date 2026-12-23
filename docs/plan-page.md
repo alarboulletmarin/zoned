@@ -53,6 +53,22 @@ Un plan de course finit par une à trois semaines de récupération (`planGenera
 
 Les conseils du jour vivent dans `src/data/race-recovery/`, par jour et non par séance : une séance déplacée ne les rend pas faux. Ceux des premiers jours (repos, courbatures au plus fort) se comptent depuis la course ; les suivants suivent les semaines de récupération, qui commencent le lundi après la semaine de course, comme les séances. Après une course en semaine, un conseil des premiers jours déjà dépassé laisse la place au suivant. Dès le jour de la course, la semaine de course montre le bilan et les conseils des jours qui restent. La consigne d'arrêt reste sous les conseils ; les signes d'urgence s'affichent la première semaine après un marathon, un trail ou un ultra, et toujours en cas de douleur. Les deux portes de fin s'ouvrent le samedi de la dernière semaine.
 
+## Adapter mon plan
+
+Une entrée, dans le menu ··· et sur `/today` (`AdaptPlanSheet`) : ce qui se passe, les détails, puis la liste datée de ce qui change. Rien ne s'applique sans cet aperçu. Elle remplace le gestionnaire d'indisponibilités et Replanifier (#301, #302).
+
+Le moteur est `planGenerator/adaptPlan.ts`, pur. Il travaille sur des paires (la séance d'avant, celle d'après) : l'aperçu se lit dans le résultat, il n'est pas tenu à côté. Appliquer recalcule la proposition sur le plan enregistré et n'écrit que si elle est identique à ce qui était affiché.
+
+- **Vacances** : sans courir, les jours se vident et s'ajoutent à `config.unavailabilities` ; un peu, trois footings de 40 min au plus par semaine ; comme d'habitude, rien ne change.
+- **Indisponible** : la liste des jours, celle de l'ancien gestionnaire comprise, sans conversion. Une séance clé ou une sortie longue cherche d'abord un autre jour de sa semaine, à deux jours des autres séances dures, quitte à prendre la place d'un footing. Le reste est retiré.
+- **Besoin de repos** : fatigue, tout devient facile ; petite douleur, vélo et natation à la place de la course ; maladie, plus rien.
+- **Reprise** : jusqu'à 5 jours d'arrêt, rien. De 6 à 13 jours, une semaine à 70 % sans séance clé. À partir de 14 jours, une semaine à 50 % sans séance clé, puis une à 75 %. `fullDurationMin` garde la durée d'origine : toute baisse se compte depuis elle, donc un arrêt prolongé ou la même demande faite deux fois ne réduit pas deux fois.
+- **Trop facile** : 5 % de plus portés par les footings, dans le prochain bloc, sans dépasser 10 % d'une semaine à l'autre ni le pic du plan. **Trop dur** : 10 % de moins la semaine suivante, ou 15 % puis 5 % si cela dure.
+
+Jamais touchés : la semaine de la course, les séances closes, les jours passés. L'affûtage ne peut que baisser. Après la course, le bilan décide : des jours sans courir vident ces semaines, rien d'autre ne les change.
+
+Une séance d'un jour pris est retirée, et non marquée sautée : sautée, elle comptait comme une semaine ratée dans l'adaptation de fin de semaine (`adapt.ts`), qui proposait alors une récupération de plus. Cette adaptation passe par le même moteur et change maintenant les séances, pas seulement le chiffre de volume. Annuler rend le plan à l'octet près ; seul le point d'annulation d'avant est perdu.
+
 ## Modifier sur place
 
 `?mode=edit` ne change pas de page. La même `PlanDayList` reste montée et

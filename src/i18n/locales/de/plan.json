@@ -647,7 +647,6 @@
     "cross_training": "Aktivitäten"
   },
   "unavailability": {
-    "title": "Abwesenheiten",
     "add": "Hinzufügen",
     "addTitle": "Abwesenheit hinzufügen",
     "singleDay": "Einzelner Tag",
@@ -662,25 +661,88 @@
     "reasonOther": "Sonstiges",
     "note": "Notiz",
     "blocked": "Gesperrt",
-    "empty": "Keine Abwesenheiten",
-    "delete": "Löschen"
+    "empty": "Keine Abwesenheiten"
+  },
+  "adaptPlan": {
+    "title": "Meinen Plan anpassen",
+    "help": "Erst wenn du zustimmst, ändert sich etwas.",
+    "back": "Zurück",
+    "preview": "Änderungen ansehen",
+    "apply": "Anwenden",
+    "keep": "Aktuellen Plan behalten",
+    "suggested": "Anhand deiner letzten Einheiten",
+    "stale": "Dein Plan hat sich inzwischen geändert. Hier ist die aktualisierte Vorschau.",
+    "reason": {
+      "holiday": {
+        "title": "Urlaub",
+        "help": "Gar nicht, wenig oder wie gewohnt laufen"
+      },
+      "unavailable": {
+        "title": "Nicht verfügbar",
+        "help": "Tage, an denen du nicht laufen kannst"
+      },
+      "rest": {
+        "title": "Ruhe nötig",
+        "help": "Ermüdung, leichte Schmerzen, Krankheit"
+      },
+      "too_easy": {
+        "title": "Zurzeit zu leicht",
+        "help": "Etwas mehr laufen"
+      },
+      "too_hard": {
+        "title": "Zurzeit zu hart",
+        "help": "Die nächsten Einheiten leichter machen"
+      }
+    },
+    "holiday": {
+      "question": "Wirst du laufen?",
+      "none": "Gar nicht",
+      "noneHelp": "Die Einheiten an diesen Tagen werden entfernt",
+      "light": "Ein wenig",
+      "lightHelp": "Drei lockere Läufe pro Woche, jeweils höchstens 40 min",
+      "usual": "Wie gewohnt",
+      "usualHelp": "Die gleichen Einheiten, an einem anderen Ort"
+    },
+    "rest": {
+      "question": "Was ist los?",
+      "fatigue": "Ermüdung",
+      "fatigueHelp": "Alle Einheiten werden locker",
+      "pain": "Leichte Schmerzen",
+      "painHelp": "Radfahren und Schwimmen statt Laufen",
+      "illness": "Krankheit",
+      "illnessHelp": "Keine Einheiten",
+      "care": "Lass anhaltende Schmerzen oder Fieber ärztlich abklären."
+    },
+    "since": {
+      "question": "Seit wann?",
+      "1": "Seit dieser Woche",
+      "2": "Seit zwei Wochen oder länger"
+    },
+    "daysOff": {
+      "list": "Deine Abwesenheiten",
+      "remove": "{{dates}} entfernen",
+      "removeNote": "Wenn du ein Datum entfernst, kommen bereits entfernte Einheiten nicht zurück."
+    },
+    "change": {
+      "count_one": "{{count}} Einheit ändert sich",
+      "count_other": "{{count}} Einheiten ändern sich",
+      "none": "Keine Einheit ändert sich.",
+      "noneEasy": "In den nächsten Wochen lässt sich nichts ohne Risiko hinzufügen.",
+      "noneHard": "In den nächsten Wochen gibt es nichts zu erleichtern.",
+      "datesOnly": "Keine Einheit ändert sich. Deine Tage werden gespeichert.",
+      "removed": "{{from}} entfällt",
+      "moved": "{{from}}, verschoben auf {{day}}",
+      "swapped": "{{from}} wird zu {{to}}, {{duration}}",
+      "swappedMoved": "{{from}} wird zu {{to}}, {{duration}}, am {{day}}",
+      "resized": "{{from}}, {{duration}} statt {{was}}",
+      "return": "Vom {{from}} bis zum {{to}} steigst du sanft wieder ein.",
+      "race": "Dein Wettkampf bleibt am {{date}}.",
+      "raceWeekKept": "Die Wettkampfwoche bleibt unverändert, auch wenn deine Tage in diese Woche fallen.",
+      "undoable": "Der übrige Plan bleibt erhalten. Du kannst die Änderung direkt danach rückgängig machen."
+    }
   },
   "reschedule": {
-    "button": "Neu planen",
-    "title": "Automatische Neuplanung",
-    "description": "Geplante Einheiten an gesperrten Tagen werden als ausgelassen markiert",
-    "windowLabel": "Zeitraum",
-    "windowWeeks": "{{count}} Wochen",
-    "preview": "Änderungsvorschau",
-    "noChanges": "Keine Änderungen nötig",
-    "skippedSession": "Ausgelassen",
-    "skippedCount": "{{count}} Einheiten werden als ausgelassen markiert",
-    "apply": "Anwenden",
-    "applied": "Neuplanung angewendet",
-    "undo": "Rückgängig",
-    "undone": "Neuplanung rückgängig gemacht",
-    "blockedDrop": "An diesem Tag bist du nicht verfügbar",
-    "skippedIntact": "Der übrige Plan bleibt erhalten. Du kannst die Änderung direkt danach rückgängig machen."
+    "blockedDrop": "An diesem Tag bist du nicht verfügbar"
   },
   "crossTraining": {
     "cycling": "Radfahren",
@@ -731,13 +793,7 @@
     "applied": "Anpassung angewendet",
     "undo": "Rückgängig",
     "undone": "Anpassung rückgängig gemacht",
-    "volumeReduced": "Umfang reduziert",
-    "volumeIncreased": "Umfang erhöht",
-    "recoveryInserted": "Erholungswoche eingefügt",
-    "missedKey": "Schlüsseleinheit verpasst",
-    "weekN": "Woche {{week}}",
-    "fatigue": "Ermüdung",
-    "capacity": "Gute Form"
+    "weekN": "Woche {{week}}"
   },
   "raceRecovery": {
     "title": "Wettkampfbilanz",

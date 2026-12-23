@@ -149,6 +149,7 @@ export interface PlanSession {
   // ── New fields (v2, all optional for backward compat) ──
   targetDistanceKm?: number;     // Target distance for this session
   targetDurationMin?: number;    // Refined duration from pace engine
+  fullDurationMin?: number;      // Length before a return from a break shortened it (planGenerator/adaptPlan.ts)
   loadScore?: number;            // TRIMP-like load score
   scaledRepetitions?: number;    // Scaled reps (from workout scaling)
   paceNotes?: PaceNote[];        // Structured pace annotations
@@ -263,7 +264,7 @@ export interface RaceDebrief {
 // ── Auto-change tracking (shared by reschedule + adaptation) ──────
 
 export interface AutoChange {
-  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted" | "removed" | "added" | "swapped";
+  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted" | "removed" | "added" | "swapped" | "resized";
   weekNumber: number;
   fromDay?: number;
   toWeekNumber?: number;
@@ -271,8 +272,9 @@ export interface AutoChange {
   workoutId?: string;
   /** What takes the place of `workoutId`, for "added" and "swapped". */
   toWorkoutId?: string;
+  fromDurationMin?: number;
   toDurationMin?: number;
-  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key" | "race_debrief";
+  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key" | "race_debrief" | "return";
 }
 
 export interface PlanUndoableChange {
