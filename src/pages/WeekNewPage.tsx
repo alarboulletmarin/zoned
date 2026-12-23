@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
-import { savePlan } from "@/lib/planStorage";
+import { getAllPlans, savePlan } from "@/lib/planStorage";
 import { dateFromIso } from "@/lib/cockpit";
 import {
   loadTodayComposition,
@@ -10,7 +10,7 @@ import {
   placeWeek,
   saveTodayComposition,
 } from "@/lib/todayComposition";
-import { createEmptyWeekPlan } from "@/lib/weekToPlan";
+import { createEmptyWeekPlan, findUntouchedWeek } from "@/lib/weekToPlan";
 import { toast } from "@/components/ui/toast";
 
 /**
@@ -27,7 +27,8 @@ import { toast } from "@/components/ui/toast";
  * La route reste : le cockpit, la feuille Composer et la palette y mènent,
  * et `state.placeOn` y voyage toujours. Elle crée la semaine, la pose, et
  * remplace son entrée d'historique par le tableau : un retour arrière ne
- * recrée rien.
+ * recrée rien. Une semaine vide jamais modifiée, déjà posée sur ce lundi, est
+ * rouverte au lieu d'en empiler une autre.
  *
  * **La semaine arrive dans le cockpit dès qu'elle existe.** Elle est posée
  * sur le lundi demandé, sinon sur celui de la semaine en cours. Une semaine
@@ -50,14 +51,21 @@ export function WeekNewPage() {
     if (created.current) return;
     created.current = true;
 
-    const plan = createEmptyWeekPlan(t("weekly.generate.defaultName"));
+    const name = t("weekly.generate.defaultName");
+    const monday = typeof placeOn === "string" ? dateFromIso(placeOn) : mondayOf(new Date());
+    const untouched = findUntouchedWeek(getAllPlans(), loadTodayComposition(), monday, name);
+    if (untouched) {
+      saveTodayComposition(placeWeek(loadTodayComposition(), untouched.id, monday));
+      navigate(`/weeks/${untouched.id}`, { replace: true });
+      return;
+    }
+    const plan = createEmptyWeekPlan(name);
     const saved = savePlan(plan);
     if (!saved.ok) {
       toast.failure(t("weekly.toast.saveFailed"), saved);
       navigate("/weeks", { replace: true });
       return;
     }
-    const monday = typeof placeOn === "string" ? dateFromIso(placeOn) : mondayOf(new Date());
     saveTodayComposition(placeWeek(loadTodayComposition(), plan.id, monday));
     navigate(`/weeks/${plan.id}`, { replace: true });
   }, [navigate, placeOn, t]);

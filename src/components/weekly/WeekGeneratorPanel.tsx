@@ -18,6 +18,7 @@ import {
   type DayIndex,
   type QualityType,
   type SessionCount,
+  withLevels,
   type WeekSettings,
 } from "@/types/week";
 
@@ -76,17 +77,8 @@ export function WeekGeneratorPanel({
 
   const set = (patch: Partial<WeekSettings>) =>
     onSettingsChange({ ...settings, ...patch });
-  const toggle = <K extends "disciplines" | "levels">(
-    key: K,
-    value: WeekSettings[K][number],
-  ) => {
-    const arr = settings[key] as unknown[];
-    const has = arr.includes(value);
-    onSettingsChange({
-      ...settings,
-      [key]: has ? arr.filter((x) => x !== value) : [...arr, value],
-    } as WeekSettings);
-  };
+  const flip = <T,>(list: T[], value: T) =>
+    list.includes(value) ? list.filter((x) => x !== value) : [...list, value];
 
   return (
     <div className={cn("zn-wk-gen", bare && "zn-wk-gen--bare")}>
@@ -119,7 +111,7 @@ export function WeekGeneratorPanel({
               <button
                 key={preset.id}
                 type="button"
-                onClick={() => onSettingsChange(preset.settings)}
+                onClick={() => onSettingsChange({ ...preset.settings, volumeChosen: true })}
                 className="zn-wk-gen__preset"
               >
                 {t(`weekly.presets.options.${preset.id}`)}
@@ -146,7 +138,7 @@ export function WeekGeneratorPanel({
             max={VOLUME_MAX}
             step={1}
             value={[settings.targetVolumeH]}
-            onValueChange={([v]) => set({ targetVolumeH: v })}
+            onValueChange={([v]) => set({ targetVolumeH: v, volumeChosen: true })}
           />
         </div>
 
@@ -198,7 +190,7 @@ export function WeekGeneratorPanel({
                 <Chip
                   key={d}
                   active={settings.disciplines.includes(d)}
-                  onClick={() => toggle("disciplines", d)}
+                  onClick={() => set({ disciplines: flip(settings.disciplines, d) })}
                 >
                   <Icon />
                   <span className="zn-truncate">{t(`activityToggle.${d}`)}</span>
@@ -213,12 +205,12 @@ export function WeekGeneratorPanel({
             <Chip
               className="zn-wk-chip--wide"
               active={settings.levels.length === 0}
-              onClick={() => set({ levels: [] })}
+              onClick={() => onSettingsChange(withLevels(settings, []))}
             >
               {t("weekly.settings.allLevels")}
             </Chip>
             {LEVELS.map((l) => (
-              <Chip key={l} active={settings.levels.includes(l)} onClick={() => toggle("levels", l)}>
+              <Chip key={l} active={settings.levels.includes(l)} onClick={() => onSettingsChange(withLevels(settings, flip(settings.levels, l)))}>
                 <span className="zn-truncate">{pick(DIFFICULTY_META[l], "label")}</span>
               </Chip>
             ))}
