@@ -78,6 +78,10 @@ import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { IntensityBadge } from "@/components/domain/IntensityBadge";
 import { useLanguage, usePickLang, getDateLocale } from "@/lib/i18n-utils";
+import { useSettings } from "@/hooks/useSettings";
+import { formatPace } from "@/lib/planGenerator/paceEngine";
+import { convertPace, getPaceUnit } from "@/lib/units";
+import type { PaceNote } from "@/types/plan";
 import { useLocalize, FallbackRow, type Localized } from "@/components/domain/translate";
 import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
@@ -114,6 +118,7 @@ export function WorkoutDetailPage() {
   const { t } = useTranslation(["session", "library", "common"]);
   const pick = usePickLang();
   const localize = useLocalize();
+  const { settings } = useSettings();
   // 640px, the line every mobile rule on this page uses. Read here, above the
   // loading and not-found returns: a hook after an early return is a hook that
   // does not run on every render.
@@ -128,6 +133,7 @@ export function WorkoutDetailPage() {
     estimatedDurationMin?: number;
     scaledRepetitions?: number;
     targetDistanceKm?: number;
+    paceNotes?: PaceNote[];
     scrollY?: number;
     collectionSlug?: string;
     collectionName?: string;
@@ -252,8 +258,6 @@ export function WorkoutDetailPage() {
   const isOwnWorkout = isCustomWorkoutId(workout.id);
   const canAdjust = !isOwnWorkout && hasAdjustableParams(workout);
   // Plan context: duration from plan generation (volume-scaled, may differ for long runs)
-  const planWeekNumber = locationState?.weekNumber;
-  const planVolumePercent = locationState?.volumePercent;
   const planEstimatedDuration = locationState?.estimatedDurationMin;
   const planTargetDistanceKm = locationState?.targetDistanceKm;
   const hasPlanContext =
@@ -270,7 +274,7 @@ export function WorkoutDetailPage() {
     cooldownStructure: session.cooldownStructure,
     discipline: session.discipline,
   });
-  // The template's own duration, crossed out when the plan shortens it.
+  // The template's own duration, outside a plan.
   const baseDuration = Math.round(getStructuredWorkoutDurationMinutes(workout));
 
   // Always use plan duration when coming from a plan, it's the authoritative value
@@ -365,17 +369,10 @@ export function WorkoutDetailPage() {
   const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
   });
-  const wasDuration =
-    hasPlanContext && duration < baseDuration - 3
-      ? formatDurationMinutes(baseDuration)
-      : null;
   const figures = [
     estimatedKm != null && estimatedKm > 0
       ? t("session:page.distanceEstimate", { km: kmFormat.format(estimatedKm) })
-      : // A VMA says nothing of a ride or a swim.
-        workoutDiscipline === "running"
-        ? t("session:page.distanceNeedsVma")
-        : null,
+      : null,
     peak == null
       ? null
       : peak.seconds > 0
@@ -385,6 +382,17 @@ export function WorkoutDetailPage() {
           })
         : `Z${peak.zone}`,
   ].filter(Boolean);
+
+  const planPaces =
+    locationState?.from === "plan"
+      ? locationState.paceNotes
+          ?.map((note) => {
+            const fast = formatPace(convertPace(note.paceMinKm, settings.unitSystem));
+            const slow = formatPace(convertPace(note.paceMaxKm, settings.unitSystem));
+            return `${pick(note, "description")} ${fast} - ${slow}${getPaceUnit(settings.unitSystem)}`;
+          })
+          .join(", ")
+      : undefined;
 
   // The menu behind the dots: everything that is not the primary action.
   const moreMenu = (
@@ -637,7 +645,6 @@ export function WorkoutDetailPage() {
             <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
-              {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
               {figures.map((figure) => `, ${figure}`)}
             </p>
             {workout.sourceWorkoutId && (
@@ -645,15 +652,16 @@ export function WorkoutDetailPage() {
             )}
             {hasPlanContext && (
               <p className="zn-mono zn-faint">
-                {t(planVolumePercent ? "session:planContext.banner" : "session:planContext.bannerNoVolume", {
-                  week: planWeekNumber,
-                  volume: planVolumePercent,
-                  duration,
-                })}
+                {t("session:planContext.duration", { duration: formatDurationMinutes(duration) })}
               </p>
             )}
             {!isPhone && actionCluster}
           </header>
+
+          {/* Les allures du plan, tant que les blocs n'ont pas les leurs. */}
+          {planPaces && userZones.length === 0 && (
+            <p className="zn-body zn-body--sm">{t("session:page.planPaces", { paces: planPaces })}</p>
+          )}
 
           {/* 2, the session itself: profile, then phase by phase */}
           <SessionStructure

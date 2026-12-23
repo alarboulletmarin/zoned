@@ -263,10 +263,12 @@
     "toggleDone": "Einheit abschließen",
     "completedCount": "{{done}}/{{total}} erledigt",
     "confirmTitle": "Diese Woche abschließen?",
-    "confirmDescription": "In Woche {{week}} sind noch {{count}} Einheiten offen. Markiere sie ausdrücklich als ausgelassen oder komme später darauf zurück.",
+    "confirmDescription_one": "Woche {{week}} hat noch {{count}} nicht erfasste Einheit. Wähle, ob du sie als ausgelassen markierst oder später zurückkommst.",
+    "confirmDescription_other": "Woche {{week}} hat noch {{count}} nicht erfasste Einheiten. Wähle, ob du sie als ausgelassen markierst oder später zurückkommst.",
     "markRemainingSkipped": "Offene als ausgelassen markieren",
     "keepForLater": "Offen lassen",
-    "keptForLater": "{{count}} Einheiten bleiben für später offen",
+    "keptForLater_one": "{{count}} Einheit bleibt für später offen",
+    "keptForLater_other": "{{count}} Einheiten bleiben für später offen",
     "modifiedBadge": "Angepasst",
     "saved": "Einheit gespeichert"
   },
@@ -290,7 +292,9 @@
     },
     "noteLabel": "Notiz",
     "notePlaceholder": "Optional: Müdigkeit, Wetter, Gefühl…",
-    "save": "Speichern"
+    "save": "Speichern",
+    "rpeHint": "RPE: die gefühlte Anstrengung, von 1 (sehr leicht) bis 10 (alles gegeben).",
+    "tooHard": "Diese Einheit sollte locker sein und war für dich sehr hart. Das passiert, du kannst den Rest leichter machen."
   },
   "rpe": {
     "title": "RPE, subjektives Belastungsempfinden",
@@ -775,9 +779,12 @@
     "title": "Stimmigkeit des Plans",
     "check": "Stimmigkeit prüfen",
     "clean": "Der Plan ist stimmig",
-    "errors": "{{count}} Fehler",
-    "warnings": "{{count}} Warnungen",
-    "infos": "{{count}} Hinweise",
+    "errors_one": "{{count}} Fehler",
+    "errors_other": "{{count}} Fehler",
+    "warnings_one": "{{count}} Warnung",
+    "warnings_other": "{{count}} Warnungen",
+    "infos_one": "{{count}} Hinweis",
+    "infos_other": "{{count}} Hinweise",
     "goToWeek": "Zu Woche {{week}}",
     "fix": "Korrigieren",
     "fixFailed": "Die Korrektur wurde nicht angewendet.",
@@ -1196,6 +1203,13 @@
       "end_one": "{{count}} Woche, {{km}} km, bis {{date}}",
       "end_other": "{{count}} Wochen, {{km}} km, bis {{date}}",
       "label": "Die Zahlen des Plans ansehen"
+    },
+    "phaseHint": {
+      "base": "Basis: Du baust Ausdauer auf, vor allem mit lockerem Laufen.",
+      "build": "Aufbau: Die Einheiten werden nach und nach länger und schneller.",
+      "peak": "Spitze: die anspruchsvollsten Wochen, nah an der Belastung im Rennen.",
+      "taper": "Tapering: Du läufst weniger, um am Renntag frisch zu sein.",
+      "recovery": "Erholung: eine leichtere Woche, damit dein Körper Fortschritte macht."
     }
   },
   "parcours": {

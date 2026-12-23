@@ -309,8 +309,7 @@ export function PrebuiltPlanDetailPage() {
                       aria-hidden="true"
                     />
                     <span>
-                      {pick(PHASE_META[segment.phase], "label")}, {segment.weeks}{" "}
-                      {t("prebuilt.weeksShort")}
+                      {pick(PHASE_META[segment.phase], "label")}, {t("shared.weeks", { count: segment.weeks })}
                     </span>
                   </li>
                 ))}

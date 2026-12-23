@@ -263,10 +263,12 @@
     "toggleDone": "Cerrar la sesión",
     "completedCount": "{{done}}/{{total}} terminadas",
     "confirmTitle": "¿Finalizar esta semana?",
-    "confirmDescription": "La semana {{week}} aún contiene {{count}} sesión(es) sin registrar. Elige si quieres marcarlas expresamente como omitidas o volver a ellas más tarde.",
+    "confirmDescription_one": "La semana {{week}} aún contiene {{count}} sesión sin registrar. Elige si quieres marcarla como omitida o volver a ella más tarde.",
+    "confirmDescription_other": "La semana {{week}} aún contiene {{count}} sesiones sin registrar. Elige si quieres marcarlas como omitidas o volver a ellas más tarde.",
     "markRemainingSkipped": "Marcar las restantes como omitidas",
     "keepForLater": "Dejar sin registrar",
-    "keptForLater": "{{count}} sesión(es) quedan sin registrar para más tarde",
+    "keptForLater_one": "{{count}} sesión queda sin registrar para más tarde",
+    "keptForLater_other": "{{count}} sesiones quedan sin registrar para más tarde",
     "modifiedBadge": "Modificada",
     "saved": "Sesión guardada"
   },
@@ -290,7 +292,9 @@
     },
     "noteLabel": "Nota",
     "notePlaceholder": "Opcional, fatiga, tiempo atmosférico, sensaciones…",
-    "save": "Guardar"
+    "save": "Guardar",
+    "rpeHint": "RPE: el esfuerzo percibido, de 1 (muy fácil) a 10 (al máximo).",
+    "tooHard": "Esta sesión debía ser fácil y te ha parecido muy dura. Pasa, puedes aligerar lo que viene."
   },
   "rpe": {
     "title": "RPE, esfuerzo percibido",
@@ -333,7 +337,7 @@
     "peakVolume": "Volumen máximo",
     "peakLongRun": "Tirada larga máxima",
     "longRun": "Tirada larga",
-    "wk": "semanas",
+    "wk": "semana",
     "sessionsLower": "sesiones",
     "analysisFailed": "Análisis detallado no disponible",
     "analysisFailedBody": "El cálculo por zonas no ha terminado. El plan y sus sesiones siguen intactos. Recarga la página para volver a iniciar el análisis.",
@@ -775,9 +779,12 @@
     "title": "Coherencia del plan",
     "check": "Comprobar la coherencia",
     "clean": "Plan coherente",
-    "errors": "{{count}} error(es)",
-    "warnings": "{{count}} advertencia(s)",
-    "infos": "{{count}} dato(s) informativo(s)",
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errores",
+    "warnings_one": "{{count}} advertencia",
+    "warnings_other": "{{count}} advertencias",
+    "infos_one": "{{count}} dato informativo",
+    "infos_other": "{{count}} datos informativos",
     "goToWeek": "Ver la semana {{week}}",
     "fix": "Corregir",
     "fixFailed": "No se ha aplicado la corrección.",
@@ -1196,6 +1203,13 @@
       "end_one": "{{count}} semana, {{km}} km, hasta el {{date}}",
       "end_other": "{{count}} semanas, {{km}} km, hasta el {{date}}",
       "label": "Ver las cifras del plan"
+    },
+    "phaseHint": {
+      "base": "Base: construyes tu resistencia, sobre todo corriendo suave.",
+      "build": "Construcción: las sesiones se van haciendo más largas y rápidas.",
+      "peak": "Pico: las semanas más exigentes, cercanas al esfuerzo de la carrera.",
+      "taper": "Puesta a punto: corres menos para llegar descansado el día de la carrera.",
+      "recovery": "Recuperación: una semana más ligera, para que tu cuerpo mejore."
     }
   },
   "parcours": {

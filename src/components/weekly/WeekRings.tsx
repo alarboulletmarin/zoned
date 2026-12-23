@@ -319,12 +319,15 @@ export function WeekRings({
     today.setDate(monday.getDate() + model.dayIndex);
     const short = today.toLocaleDateString(locale, { weekday: "short" });
     const dayName = short.charAt(0).toUpperCase() + short.slice(1);
+    const starts = model.upcoming
+      ? t("rings.starts", { date: monday.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" }) })
+      : null;
     return {
       week: t("rings.week", { n: isoWeekNumber(monday), dates }),
-      day: t("rings.day", { day: dayName, n: model.dayIndex + 1 }),
-      strip: t("rings.strip", { n: model.dayIndex + 1 }),
+      day: starts ?? t("rings.day", { day: dayName, n: model.dayIndex + 1 }),
+      strip: starts ?? t("rings.strip", { n: model.dayIndex + 1 }),
     };
-  }, [monday, model.range.to, model.dayIndex, locale, t]);
+  }, [monday, model.range.to, model.dayIndex, model.upcoming, locale, t]);
 
   const body = (
     <CardBody

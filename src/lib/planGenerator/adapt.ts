@@ -133,8 +133,8 @@ function buildSummary(changes: AutoChange[]): Summary {
     const weeks = weeksOf(recovery);
     const many = recovery.length > 1;
     parts.push({
-      summary: `Semaine(s) ${weeks} convertie(s) en récupération`,
-      summaryEn: `Week(s) ${weeks} converted to recovery`,
+      summary: many ? `Semaines ${weeks} converties en récupération` : `Semaine ${weeks} convertie en récupération`,
+      summaryEn: many ? `Weeks ${weeks} converted to recovery` : `Week ${weeks} converted to recovery`,
       summaryIt: many ? `Settimane ${weeks} trasformate in recupero` : `Settimana ${weeks} trasformata in recupero`,
       summaryDe: many ? `Wochen ${weeks} in Erholung umgewandelt` : `Woche ${weeks} in Erholung umgewandelt`,
       summaryEs: many ? `Semanas ${weeks} convertidas en recuperación` : `Semana ${weeks} convertida en recuperación`,
@@ -144,8 +144,8 @@ function buildSummary(changes: AutoChange[]): Summary {
     const weeks = weeksOf(fatigue);
     const many = fatigue.length > 1;
     parts.push({
-      summary: `Volume réduit semaine(s) ${weeks} (fatigue détectée)`,
-      summaryEn: `Volume reduced week(s) ${weeks} (fatigue detected)`,
+      summary: `Volume réduit ${many ? "semaines" : "semaine"} ${weeks} (fatigue détectée)`,
+      summaryEn: `Volume reduced ${many ? "weeks" : "week"} ${weeks} (fatigue detected)`,
       summaryIt: `Volume ridotto, ${many ? "settimane" : "settimana"} ${weeks} (fatica rilevata)`,
       summaryDe: `Umfang reduziert, ${many ? "Wochen" : "Woche"} ${weeks} (Ermüdung erkannt)`,
       summaryEs: `Volumen reducido, ${many ? "semanas" : "semana"} ${weeks} (fatiga detectada)`,
@@ -155,8 +155,8 @@ function buildSummary(changes: AutoChange[]): Summary {
     const weeks = weeksOf(capacity);
     const many = capacity.length > 1;
     parts.push({
-      summary: `Volume augmenté semaine(s) ${weeks} (bonne adaptation)`,
-      summaryEn: `Volume increased week(s) ${weeks} (good adaptation)`,
+      summary: `Volume augmenté ${many ? "semaines" : "semaine"} ${weeks} (bonne adaptation)`,
+      summaryEn: `Volume increased ${many ? "weeks" : "week"} ${weeks} (good adaptation)`,
       summaryIt: `Volume aumentato, ${many ? "settimane" : "settimana"} ${weeks} (buon adattamento)`,
       summaryDe: `Umfang erhöht, ${many ? "Wochen" : "Woche"} ${weeks} (gute Anpassung)`,
       summaryEs: `Volumen aumentado, ${many ? "semanas" : "semana"} ${weeks} (buena adaptación)`,
@@ -165,8 +165,8 @@ function buildSummary(changes: AutoChange[]): Summary {
   if (missed > 0) {
     const many = missed > 1;
     parts.push({
-      summary: `${missed} séance(s) clé(s) manquée(s) à reprogrammer`,
-      summaryEn: `${missed} key session(s) missed, consider rescheduling`,
+      summary: many ? `${missed} séances clés manquées à reprogrammer` : "1 séance clé manquée à reprogrammer",
+      summaryEn: many ? `${missed} key sessions missed, consider rescheduling` : "1 key session missed, consider rescheduling",
       summaryIt: many ? `${missed} sedute chiave saltate da riprogrammare` : "1 seduta chiave saltata da riprogrammare",
       summaryDe: many ? `${missed} verpasste Schlüsseleinheiten neu planen` : "1 verpasste Schlüsseleinheit neu planen",
       summaryEs: many ? `${missed} sesiones clave perdidas por reprogramar` : "1 sesión clave perdida por reprogramar",

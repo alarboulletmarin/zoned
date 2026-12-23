@@ -177,6 +177,7 @@ export function CompletionForm({
                 </span>
                 <span className="zn-prpe__value">{rpe}/10</span>
               </div>
+              <p className="zn-pcomplete__hint">{t("sessionCompletion.rpeHint")}</p>
               <div
                 className="zn-prpe__scale"
                 role="slider"

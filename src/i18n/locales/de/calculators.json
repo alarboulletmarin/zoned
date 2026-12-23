@@ -118,9 +118,11 @@
   },
   "workoutBuilder": {
     "myWorkouts": "Meine Einheiten",
-    "workoutsExported": "{{count}} Einheit(en) exportiert",
+    "workoutsExported_one": "{{count}} Einheit exportiert",
+    "workoutsExported_other": "{{count}} Einheiten exportiert",
     "workoutExported": "Einheit exportiert",
-    "workoutsImported": "{{count}} Einheit(en) importiert",
+    "workoutsImported_one": "{{count}} Einheit importiert",
+    "workoutsImported_other": "{{count}} Einheiten importiert",
     "invalidFile": "Ungültige Datei",
     "seoTitle": "Meine Einheiten",
     "create": "Erstellen",

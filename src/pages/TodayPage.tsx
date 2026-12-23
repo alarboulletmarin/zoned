@@ -120,6 +120,7 @@ import { isoDateOnly } from "@/lib/planDates";
 import { buildWeekReview, calendarWeekRange, hasSomethingToReview } from "@/lib/weekReview";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatPace } from "@/lib/planGenerator/paceEngine";
+import { feltTooHard } from "@/lib/feltTooHard";
 import {
   convertDistance,
   convertPace,
@@ -387,6 +388,7 @@ export function TodayPage() {
         estimatedDurationMin: session.estimatedDurationMin,
         scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
+        paceNotes: session.paceNotes,
       };
     },
     [focus.sources, selected.weekNumber, lang],
@@ -400,6 +402,10 @@ export function TodayPage() {
      séance d'un autre jour que celui-ci. La SEMAINE est celle du jour choisi,
      pas celle qu'on vit : depuis la grille du mois, ce sont deux semaines
      différentes. */
+  const [adaptOpen, setAdaptOpen] = useState(false);
+  // The followed plan, when it can still be adapted: the same for every picked day.
+  const adaptable = focus.plan && !focus.plan.config.isSingleWeek && !isPlanEnded(focus.plan, now) ? focus.plan : null;
+
   const handleClose = useCallback(
     (ref: SessionRef, data: SessionCompletionData) => {
       const saved = updateSessionCompletion(ref.planId, ref.weekNumber, ref.index, data);
@@ -418,8 +424,18 @@ export function TodayPage() {
       // bande comme la ligne de clôture suivent sans rien de plus. La ligne
       // de clôture EST la confirmation : pas de toast par-dessus.
       reload();
+      const closed = selected.sessions[rank];
+      if (closed && feltTooHard(closed, data.rpe)) {
+        toast.info(t("plan:sessionCompletion.tooHard"), {
+          duration: 12_000,
+          action:
+            ref.planId === adaptable?.id
+              ? { label: t("plan:adaptPlan.title"), onClick: () => setAdaptOpen(true) }
+              : undefined,
+        });
+      }
     },
-    [reload, t, selected.refs, dayIso],
+    [reload, t, selected.refs, selected.sessions, dayIso, adaptable],
   );
 
   /* ── Ajouter une séance, DANS une source ──────────────────────────────
@@ -430,9 +446,6 @@ export function TodayPage() {
      pose la question ; la semaine neuve est toujours proposée, c'est le
      chemin le plus court pour quelqu'un qui n'a rien encore. */
   const [addOpen, setAddOpen] = useState(false);
-  const [adaptOpen, setAdaptOpen] = useState(false);
-  // The followed plan, when it can still be adapted: the same for every picked day.
-  const adaptable = focus.plan && !focus.plan.config.isSingleWeek && !isPlanEnded(focus.plan, now) ? focus.plan : null;
   const [addTarget, setAddTarget] = useState<AddTarget | null>(null);
   // La semaine du jour choisi, toutes sources : Pour ce jour s'y lit. La phase
   // est celle du primaire, quand le jour tombe dedans.
@@ -1660,7 +1673,13 @@ function CockpitSession({
             }}
           >
             <Check size={18} />
-            {t("today:resume.close")}
+            {t(
+              status === "skipped"
+                ? "today:resume.closedSkipped"
+                : isResolved
+                  ? "today:resume.closedDone"
+                  : "today:resume.close",
+            )}
             {/* Le tampon : l'encre remplit le bouton depuis le centre, puis la
                 coche se trace. Monté le temps d'un seul passage. */}
             {justDone && <Stamp />}

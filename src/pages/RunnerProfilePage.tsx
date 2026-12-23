@@ -61,7 +61,7 @@ import {
   deletePersonalRecord,
 } from "@/lib/runnerProfile";
 import { setMyNumber } from "@/lib/zones";
-import { usePickLang } from "@/lib/i18n-utils";
+import { usePickLang, formatDecimal } from "@/lib/i18n-utils";
 import { secondsToTimeDigits, timeDigitsToSeconds } from "@/lib/paceFields";
 import { CommuteSection } from "@/components/domain/CommuteSection";
 import type {
@@ -711,7 +711,7 @@ function BenchmarkHistorySection({
             className="zn-row"
             style={{ "--gap": "var(--sp-5)" } as CSSProperties}
           >
-            <span className="zn-mono">{bm.derivedVma} km/h</span>
+            <span className="zn-mono">{formatDecimal(bm.derivedVma)} km/h</span>
             <Button
               size="sm"
               variant="outline"

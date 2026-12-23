@@ -263,10 +263,12 @@
     "toggleDone": "Complete session",
     "completedCount": "{{done}}/{{total}} completed",
     "confirmTitle": "Finalize this week?",
-    "confirmDescription": "Week {{week}} still has {{count}} unresolved session(s). Choose whether to mark them explicitly as skipped or come back later.",
+    "confirmDescription_one": "Week {{week}} still has {{count}} unresolved session. Choose whether to mark it as skipped or come back later.",
+    "confirmDescription_other": "Week {{week}} still has {{count}} unresolved sessions. Choose whether to mark them as skipped or come back later.",
     "markRemainingSkipped": "Mark remaining as skipped",
     "keepForLater": "Leave unresolved",
-    "keptForLater": "{{count}} session(s) remain unresolved for later",
+    "keptForLater_one": "{{count}} session remains unresolved for later",
+    "keptForLater_other": "{{count}} sessions remain unresolved for later",
     "modifiedBadge": "Modified",
     "saved": "Session saved"
   },
@@ -290,7 +292,9 @@
     },
     "noteLabel": "Note",
     "notePlaceholder": "Optional, fatigue, weather, sensations…",
-    "save": "Save"
+    "save": "Save",
+    "rpeHint": "RPE: how hard it felt, from 1 (very easy) to 10 (all out).",
+    "tooHard": "This session was meant to be easy and it felt very hard. It happens, you can lighten what comes next."
   },
   "rpe": {
     "title": "RPE, Rate of Perceived Effort",
@@ -333,7 +337,7 @@
     "peakVolume": "Peak volume",
     "peakLongRun": "Peak long run",
     "longRun": "Long run",
-    "wk": "weeks",
+    "wk": "week",
     "sessionsLower": "sessions",
     "analysisFailed": "Detailed analysis unavailable",
     "analysisFailedBody": "The zone breakdown could not be computed. The plan and its sessions are intact. Reload the page to run the analysis again.",
@@ -775,9 +779,12 @@
     "title": "Plan coherence",
     "check": "Check coherence",
     "clean": "Plan is coherent",
-    "errors": "{{count}} error(s)",
-    "warnings": "{{count}} warning(s)",
-    "infos": "{{count}} info(s)",
+    "errors_one": "{{count}} error",
+    "errors_other": "{{count}} errors",
+    "warnings_one": "{{count}} warning",
+    "warnings_other": "{{count}} warnings",
+    "infos_one": "{{count}} note",
+    "infos_other": "{{count}} notes",
     "goToWeek": "Go to week {{week}}",
     "fix": "Fix",
     "fixFailed": "The fix was not applied.",
@@ -1196,6 +1203,13 @@
       "end_one": "{{count}} week, {{km}} km, until {{date}}",
       "end_other": "{{count}} weeks, {{km}} km, until {{date}}",
       "label": "See the plan figures"
+    },
+    "phaseHint": {
+      "base": "Base: you build your endurance, mostly with easy running.",
+      "build": "Build: sessions gradually get longer and faster.",
+      "peak": "Peak: the most demanding weeks, close to your race effort.",
+      "taper": "Taper: you run less so you arrive fresh on race day.",
+      "recovery": "Recovery: a lighter week, so your body can improve."
     }
   },
   "parcours": {

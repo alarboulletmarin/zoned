@@ -1640,6 +1640,11 @@ span.zn-plansess__state {
   margin-block-start: calc(-2 * var(--sp-2));
 }
 .zn-planpage__notes:empty { display: none; }
+.zn-planpage__phasehint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
 
 /* Les semaines après la course : le bilan au-dessus des jours, les conseils
    et la suite en dessous (RaceRecoveryPanel). */

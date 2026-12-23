@@ -263,10 +263,12 @@
     "toggleDone": "Completa seduta",
     "completedCount": "{{done}}/{{total}} completate",
     "confirmTitle": "Chiudere questa settimana?",
-    "confirmDescription": "La settimana {{week}} ha ancora {{count}} seduta/e in sospeso. Scegli se segnarle come saltate o tornarci più tardi.",
+    "confirmDescription_one": "La settimana {{week}} contiene ancora {{count}} seduta non registrata. Scegli se segnarla come saltata o tornarci più tardi.",
+    "confirmDescription_other": "La settimana {{week}} contiene ancora {{count}} sedute non registrate. Scegli se segnarle come saltate o tornarci più tardi.",
     "markRemainingSkipped": "Segna le restanti come saltate",
     "keepForLater": "Lascia in sospeso",
-    "keptForLater": "{{count}} seduta/e restano in sospeso per dopo",
+    "keptForLater_one": "{{count}} seduta resta da registrare più tardi",
+    "keptForLater_other": "{{count}} sedute restano da registrare più tardi",
     "modifiedBadge": "Modificata",
     "saved": "Seduta salvata"
   },
@@ -290,7 +292,9 @@
     },
     "noteLabel": "Nota",
     "notePlaceholder": "Facoltativa, fatica, meteo, sensazioni…",
-    "save": "Salva"
+    "save": "Salva",
+    "rpeHint": "RPE: lo sforzo percepito, da 1 (molto facile) a 10 (al massimo).",
+    "tooHard": "Questa seduta doveva essere facile e ti è sembrata molto dura. Capita, puoi alleggerire il seguito."
   },
   "rpe": {
     "title": "RPE, Sforzo Percepito",
@@ -333,7 +337,7 @@
     "peakVolume": "Volume di picco",
     "peakLongRun": "Lungo massimo",
     "longRun": "Lungo",
-    "wk": "settimane",
+    "wk": "settimana",
     "sessionsLower": "sedute",
     "analysisFailed": "Analisi dettagliata non disponibile",
     "analysisFailedBody": "Impossibile calcolare la ripartizione per zona. Il piano e le sue sedute sono intatti. Ricarica la pagina per ripetere l'analisi.",
@@ -775,9 +779,12 @@
     "title": "Coerenza del piano",
     "check": "Verifica coerenza",
     "clean": "Il piano è coerente",
-    "errors": "{{count}} errore/i",
-    "warnings": "{{count}} avviso/i",
-    "infos": "{{count}} info",
+    "errors_one": "{{count}} errore",
+    "errors_other": "{{count}} errori",
+    "warnings_one": "{{count}} avviso",
+    "warnings_other": "{{count}} avvisi",
+    "infos_one": "{{count}} informazione",
+    "infos_other": "{{count}} informazioni",
     "goToWeek": "Vai alla settimana {{week}}",
     "fix": "Correggi",
     "fixFailed": "La correzione non è stata applicata.",
@@ -1206,6 +1213,13 @@
       "end_one": "{{count}} settimana, {{km}} km, fino al {{date}}",
       "end_other": "{{count}} settimane, {{km}} km, fino al {{date}}",
       "label": "Vedi i numeri del piano"
+    },
+    "phaseHint": {
+      "base": "Base: costruisci la resistenza, soprattutto con corsa facile.",
+      "build": "Costruzione: le sedute diventano poco a poco più lunghe e veloci.",
+      "peak": "Picco: le settimane più impegnative, vicine allo sforzo della gara.",
+      "taper": "Scarico: corri di meno per arrivare fresco il giorno della gara.",
+      "recovery": "Recupero: una settimana più leggera, perché il corpo possa migliorare."
     }
   },
   "parcours": {

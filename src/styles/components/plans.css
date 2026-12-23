@@ -283,6 +283,8 @@ a.zn-plancard__open:hover .zn-plancard__name {
   justify-self: end;
   max-inline-size: 18ch;
 }
+/* Commence lun. 28 passe à la ligne plutôt que d'être coupé. */
+.zn-plancard__weeklabel .zn-segs__part { white-space: normal; }
 
 /* Sans compte à rebours ni semaine, la colonne de droite prend tout. */
 .zn-plancard__count .zn-plancard__weeklabel:first-child {

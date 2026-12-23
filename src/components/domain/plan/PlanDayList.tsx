@@ -8,7 +8,6 @@ import { restoredPositions, useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
 import {
-  ArrowRight,
   Check,
   MoreVertical,
   Plus,
@@ -109,7 +108,8 @@ export function SessionIcon({
 function StatusGlyph({ status }: { status: PlanWeekSession["status"] }) {
   if (status === "done") return <Check size={16} />;
   if (status === "skipped") return <X size={16} />;
-  return <ArrowRight size={16} />;
+  // À faire : la tuile reste vide, une case à cocher.
+  return null;
 }
 
 /**
