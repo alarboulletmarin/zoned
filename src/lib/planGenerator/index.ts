@@ -18,12 +18,11 @@ import { loadAllWorkouts } from "@/data/workouts";
 import { calculatePhases, getPhaseForWeek, getWeekInPhase } from "./phases";
 import { calculateVolumeProgression } from "./volume";
 import { buildWeekTemplate } from "./weekTemplate";
-import { generateRaceWeek } from "./raceWeek";
+import { easeWeekBeforeRace, generateRaceWeek, plainJogs, spaceSharpener } from "./raceWeek";
 import {
   MIN_PLAN_WEEKS,
   MAX_PLAN_WEEKS,
   PURPOSE_CONFIGS,
-  RECOVERY_LONG_RUN_PCT,
   RECOVERY_WEEK_VOLUME_PCT,
   MAX_WEEKLY_VOLUME_INCREASE,
   getGoalModifiers,
@@ -38,12 +37,13 @@ import {
 import {
   calculateLongRunProgression,
   capLongRunToWeeklyShare,
+  maxLongRunStep,
 } from "./longRunProgression";
-import { buildSession } from "./sessionBuilder";
+import { buildSession, withFinalNotes } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
-import { goalDemandFactor } from "./goalCalibration";
+import { goalDemandFactor, racePaceFor } from "./goalCalibration";
 import { planSeedFromConfig, seedPlanRng } from "./rng";
 import { calculatePlanWeekCount, isoDayOfWeek, planWeekOfDate } from "@/lib/planDates";
 import { intermediateGoalToWeekNumber } from "@/lib/intermediateGoalValidation";
@@ -60,9 +60,9 @@ function generateNonRacePlanName(
   const purposeConfig = PURPOSE_CONFIGS[purpose as keyof typeof PURPOSE_CONFIGS];
   if (purposeConfig) {
     return {
-      name: `${purposeConfig.label} · ${totalWeeks} semaines`,
-      nameEn: `${purposeConfig.labelEn} · ${totalWeeks} weeks`,
-      nameIt: `${purposeConfig.labelIt} · ${totalWeeks} settimane`,
+      name: `${purposeConfig.label}, ${totalWeeks} semaines`,
+      nameEn: `${purposeConfig.labelEn}, ${totalWeeks} weeks`,
+      nameIt: `${purposeConfig.labelIt}, ${totalWeeks} settimane`,
       nameEs: `${purposeConfig.labelEs}, ${totalWeeks} semanas`,
     };
   }
@@ -88,24 +88,26 @@ function calculateTotalWeeks(startDate: string, raceDate: string): number {
 function generatePlanName(config: AssistedPlanConfig): { name: string; nameEn: string; nameIt: string; nameEs: string } {
   const distMeta = RACE_DISTANCE_META[config.raceDistance];
   const { it: distIt, es: distEs } = getRaceLabel(config.raceDistance);
-  const dateStr = new Date(config.raceDate).toLocaleDateString(LANGUAGES.fr.dateLocale, {
+  // At noon: midnight UTC is still the day before west of Greenwich.
+  const raceDay = new Date(`${config.raceDate.split("T")[0]}T12:00:00`);
+  const dateStr = raceDay.toLocaleDateString(LANGUAGES.fr.dateLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
-  const dateStrEn = new Date(config.raceDate).toLocaleDateString(LANGUAGES.en.dateLocale, {
+  const dateStrEn = raceDay.toLocaleDateString(LANGUAGES.en.dateLocale, {
     month: "long",
     day: "numeric",
-    year: "numeric",
-  });
-
-  const dateStrIt = new Date(config.raceDate).toLocaleDateString(LANGUAGES.it.dateLocale, {
-    day: "numeric",
-    month: "long",
     year: "numeric",
   });
 
-  const dateStrEs = new Date(config.raceDate).toLocaleDateString(LANGUAGES.es.dateLocale, {
+  const dateStrIt = raceDay.toLocaleDateString(LANGUAGES.it.dateLocale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  const dateStrEs = raceDay.toLocaleDateString(LANGUAGES.es.dateLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -299,7 +301,11 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     intermediateRaceWeeks,
     Math.max(0, ...volumeProgression.map((v) => v.targetKm)),
     volumeProgression[0]?.targetKm,
+    volumeProgression.filter((v) => v.isRecoveryWeek).map((v) => v.weekNumber),
   );
+  const racePace = isRacePlan
+    ? racePaceFor(paces, effectiveDistance, config.runnerLevel, config.targetPaceMinKm)
+    : undefined;
 
   // Step 8: Load all workouts
   const allWorkouts = await loadAllWorkouts();
@@ -333,16 +339,18 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const targetKm = volumeInfo?.targetKm ?? 0;
     const isRecoveryWeek = volumeInfo?.isRecoveryWeek ?? false;
     const rawLongRunTarget = longRunTargets.find(lr => lr.weekNumber === weekNum);
-    // Recovery weeks keep a shortened long run rather than dropping it, and no
-    // week lets the long run swallow most of its volume.
+    // No week lets the long run swallow most of its volume, and none stretches
+    // it far past the longest one so far.
     const longRunTarget = rawLongRunTarget
       ? (() => {
-          const recoveryScale = isRecoveryWeek ? RECOVERY_LONG_RUN_PCT : 1;
-          const capped = capLongRunToWeeklyShare(
-            rawLongRunTarget.distanceKm * recoveryScale,
-            targetKm,
-            effectiveDistance,
-            config.daysPerWeek,
+          const capped = Math.min(
+            capLongRunToWeeklyShare(
+              rawLongRunTarget.distanceKm,
+              targetKm,
+              effectiveDistance,
+              config.daysPerWeek,
+            ),
+            peakLongRunKm > 0 ? peakLongRunKm + maxLongRunStep(peakLongRunKm) : Infinity,
           );
           const ratio = rawLongRunTarget.distanceKm > 0
             ? capped / rawLongRunTarget.distanceKm
@@ -491,6 +499,12 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const weekUsedIds: string[] = [];
     let weeklyLoadScore = 0;
 
+    // A key session never outlasts the long run of its week
+    const longRunCap = longRunTarget?.durationMin ?? 0;
+    const keyWorkouts = longRunCap > 0
+      ? allWorkouts.filter((w) => w.typicalDuration.min <= Math.max(60, longRunCap))
+      : allWorkouts;
+
     for (const slot of slots) {
       const result = buildSession({
         slot,
@@ -500,12 +514,13 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
         volumePercent,
         difficulty: config.runnerLevel,
         raceDistance: effectiveDistance,
-        allWorkouts,
+        allWorkouts: slot.slotType === "key_quality" ? keyWorkouts : allWorkouts,
         usedWorkoutIds,
         // Hard-exclude what this week already used, otherwise the same workout
         // gets picked for several slots of the same week.
         excludeWorkoutIds: weekUsedIds,
         paces,
+        racePace,
         elevationGain: config.elevationGain,
         targetLongRunKm: longRunTarget?.distanceKm,
         targetLongRunMin: longRunTarget?.durationMin,
@@ -608,6 +623,27 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     applyIntermediateRaces(weeks, config, allWorkouts);
   }
 
+  // Step 9c: a race on the first days of its week reaches into the week before
+  const goalRace = isRacePlan ? weeks.at(-1)?.sessions.find((s) => s.workoutId === "__race_day__") : undefined;
+  const lastWeekBefore = weeks.at(-2);
+  if (goalRace && lastWeekBefore) {
+    const easyPace = (paces.E.min + paces.E.max) / 2;
+    const jogs = plainJogs(allWorkouts, config.runnerLevel);
+    if (!lastWeekBefore.intermediateRace) {
+      easeWeekBeforeRace(lastWeekBefore, goalRace.dayOfWeek, effectiveDistance, jogs, easyPace);
+    }
+    spaceSharpener(lastWeekBefore, weeks.at(-1)!, goalRace.dayOfWeek, jogs, easyPace);
+  }
+
+  const templates = new Map(allWorkouts.map((w) => [w.id, w]));
+  for (const week of weeks) {
+    week.sessions = week.sessions.map((s) =>
+      withFinalNotes(s, templates.get(s.workoutId), effectiveDistance, config.elevationGain));
+    week.weeklyLoadScore = Math.round(week.sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0));
+  }
+  peakLongRunKm = Math.max(0, ...weeks.flatMap((w) =>
+    w.sessions.filter((s) => s.sessionType === "long_run").map((s) => s.targetDistanceKm ?? 0)));
+
   // Recalculate peak metrics from actual week data
   peakWeeklyKm = Math.max(...weeks.map(w => w.targetKm ?? 0));
 
@@ -649,6 +685,10 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const race = raceWeek?.sessions.find((s) => s.workoutId === "__race_day__");
     if (race) {
       raceWeek.sessions = raceWeek.sessions.filter((s) => s.dayOfWeek <= race.dayOfWeek);
+      const before = weeks.at(-2);
+      if (before) {
+        before.sessions = before.sessions.filter((s) => s.sessionType !== "strength" || race.dayOfWeek + 7 - s.dayOfWeek > 2);
+      }
     }
   }
 

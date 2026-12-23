@@ -8,7 +8,7 @@ import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { generatePlan } from "./index";
 import { auditPlan } from "./audit";
 import { computeAdaptation } from "./adapt";
-import { ADAPT_SESSION_IDS, applyAdaptation, eachDay, proposeAdaptation, suggestReason, toRanges, type AdaptProposal, type AdaptRequest } from "./adaptPlan";
+import { ADAPT_SESSION_IDS, applyAdaptation, eachDay, proposeAdaptation, resizeSession, suggestReason, toRanges, type AdaptProposal, type AdaptRequest } from "./adaptPlan";
 
 class MemoryStorage {
   private map = new Map<string, string>();
@@ -447,4 +447,17 @@ describe("found by review", () => {
       expect(check(plan, { reason: "rest", kind, ...range }, "2026-01-21").updatedPlan.weeks[n - 1].sessions.map((s) => s.estimatedDurationMin)).toEqual([15, 12]);
     }
   });
+});
+
+test("a resized session restates its own figures in the notes, in every language", () => {
+  const session = {
+    dayOfWeek: 6, workoutId: "LR-001", sessionType: "long_run", isKeySession: false, estimatedDurationMin: 90, targetDistanceKm: 15,
+    notes: "Allure endurance : 5:50 - 6:10/km\n4 répétitions\nSortie longue : 15 km (~90 min)\nDénivelé : ~300 m D+",
+    notesEs: "Tirada larga: 15 km (~90 min)",
+  } as PlanSession;
+  const shorter = resizeSession(session, 60);
+  expect(shorter.notes).toBe("Allure endurance : 5:50 - 6:10/km\nSortie longue : 10 km (~60 min)\nDénivelé : ~200 m D+");
+  expect(shorter.notesEs).toBe("Tirada larga: 10 km (~60 min)");
+  expect(shorter.notesEn).toBeUndefined();
+  expect(resizeSession(session, 90)).toBe(session);
 });

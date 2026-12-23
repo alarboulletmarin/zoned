@@ -147,7 +147,7 @@ export function earliestRaceDate(minWeeks: number, today: string, startThisWeek 
  */
 export function levelOf(form: Pick<PlanForm, "runnerLevel" | "currentWeeklyKm" | "vma">): Difficulty {
   if (form.runnerLevel) return form.runnerLevel;
-  const km = toInt(form.currentWeeklyKm);
+  const km = weeklyKmOf(form.currentWeeklyKm);
   if (km !== undefined) return levelFromWeeklyKm(km);
   const vma = parseVma(form.vma);
   if (vma) return vma < 12 ? "beginner" : vma <= 15 ? "intermediate" : vma <= 18 ? "advanced" : "elite";
@@ -174,6 +174,15 @@ const toInt = (raw: string) => {
   const n = parseInt(raw, 10);
   return Number.isFinite(n) && n > 0 ? n : undefined;
 };
+
+/** Le plus grand volume hebdomadaire que le générateur accepte, comme l'import (`importPayload.ts`). */
+export const MAX_WEEKLY_KM = 300;
+
+/** Les km courus par semaine : 0 est une réponse (je ne cours pas encore), le vide n'en est pas une. */
+export function weeklyKmOf(raw: string): number | undefined {
+  const n = parseInt(raw, 10);
+  return Number.isFinite(n) && n >= 0 ? Math.min(n, MAX_WEEKLY_KM) : undefined;
+}
 
 /**
  * La configuration du générateur, à partir des réponses. Une seule source
@@ -212,7 +221,7 @@ export function buildAssistedConfig(
     planPurpose: form.planPurpose,
     trainingGoal: form.trainingGoal,
     totalWeeksOverride: race ? undefined : form.totalWeeksOverride,
-    currentWeeklyKm: toInt(form.currentWeeklyKm),
+    currentWeeklyKm: weeklyKmOf(form.currentWeeklyKm),
     currentLongRunKm: toInt(form.currentLongRunKm),
     includeStrength: form.includeStrength || undefined,
     strengthFrequency: form.includeStrength ? form.strengthFrequency : undefined,

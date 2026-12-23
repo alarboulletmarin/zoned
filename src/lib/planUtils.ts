@@ -54,11 +54,22 @@ export function isPlanEnded(plan: TrainingPlan, now: Date = new Date()): boolean
   );
 }
 
+/**
+ * The day of the goal race. A plan without a race (base building, return from
+ * injury, first runs) stores its end date in `config.raceDate`: every screen
+ * that names a race asks here.
+ */
+export function raceDateOf(plan: TrainingPlan): string | undefined {
+  const { planPurpose = "race", raceDate } = plan.config;
+  return planPurpose === "race" ? raceDate?.split("T")[0] : undefined;
+}
+
 /** The week holding the goal race: its marker, else the week of its date. */
 export function raceWeekNumber(plan: TrainingPlan): number | null {
   const marked = plan.weeks.find((w) => w.sessions.some((s) => s.workoutId === "__race_day__"));
   if (marked) return marked.weekNumber;
-  const { raceDate, startDate, createdAt } = plan.config;
+  const { startDate, createdAt } = plan.config;
+  const raceDate = raceDateOf(plan);
   return raceDate ? planWeekOfDate(startDate || createdAt, raceDate) : null;
 }
 

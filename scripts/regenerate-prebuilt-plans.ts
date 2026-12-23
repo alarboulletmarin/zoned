@@ -1,11 +1,12 @@
 /**
  * Script to regenerate prebuilt plans using the v2 plan generator.
- * Run with: npx tsx scripts/regenerate-prebuilt-plans.ts
+ * Run with: bun run scripts/regenerate-prebuilt-plans.ts
  */
 
 import { generatePlan } from "../src/lib/planGenerator/index";
 import type { AssistedPlanConfig } from "../src/types/plan";
 import type { PrebuiltPlan } from "../src/data/prebuilt-plans/types";
+import { getAllPrebuiltPlans } from "../src/data/prebuilt-plans/index";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
@@ -246,10 +247,13 @@ const PREBUILT_CONFIGS: PrebuiltConfig[] = [
 
 // ── Generator ───────────────────────────────────────────────────
 
+const START_DATE = "2026-01-05";
+
 async function generatePrebuiltPlan(cfg: PrebuiltConfig): Promise<PrebuiltPlan> {
-  // Create a fake race date N weeks from now
-  const raceDate = new Date();
-  raceDate.setDate(raceDate.getDate() + cfg.config.totalWeeksOverride * 7 + 1);
+  // Fixed dates: they enter the seed, and a date of the day redrew every plan
+  // at each run. Monday start, Sunday race.
+  const raceDate = new Date(`${START_DATE}T12:00:00Z`);
+  raceDate.setUTCDate(raceDate.getUTCDate() + cfg.config.totalWeeksOverride * 7 - 1);
 
   const assistedConfig: AssistedPlanConfig = {
     id: cfg.slug,
@@ -261,7 +265,10 @@ async function generatePrebuiltPlan(cfg: PrebuiltConfig): Promise<PrebuiltPlan> 
     trainingGoal: cfg.config.trainingGoal,
     planPurpose: cfg.config.planPurpose,
     totalWeeksOverride: cfg.config.totalWeeksOverride,
-    createdAt: new Date().toISOString(),
+    startDate: START_DATE,
+    createdAt: `${START_DATE}T00:00:00.000Z`,
+    // The recovery weeks are added when the plan is placed on the calendar
+    raceRecovery: false,
     // Strength was hand-patched into the generated files once and would be
     // wiped by any regeneration. Frequency is set so the week keeps two full
     // rest days: strength claims rest days before easy days.
@@ -270,22 +277,25 @@ async function generatePrebuiltPlan(cfg: PrebuiltConfig): Promise<PrebuiltPlan> 
   };
 
   const plan = await generatePlan(assistedConfig);
+  // The published texts are edited in the files: keep them.
+  const published = getAllPrebuiltPlans().find((p) => p.slug === cfg.slug);
 
   return {
     id: cfg.slug,
     slug: cfg.slug,
-    name: cfg.name,
-    nameEn: cfg.nameEn,
-    description: cfg.description,
-    descriptionEn: cfg.descriptionEn,
-    icon: cfg.icon,
+    name: published?.name ?? cfg.name,
+    nameEn: published?.nameEn ?? cfg.nameEn,
+    description: published?.description ?? cfg.description,
+    descriptionEn: published?.descriptionEn ?? cfg.descriptionEn,
+    icon: published?.icon ?? cfg.icon,
     difficulty: cfg.config.runnerLevel!,
-    raceDistance: cfg.config.raceDistance,
+    // The generator needs a distance for every plan, the reader only of a race
+    raceDistance: cfg.config.planPurpose === "race" ? cfg.config.raceDistance : undefined,
     sessionsPerWeek: cfg.config.daysPerWeek,
     totalWeeks: plan.totalWeeks,
     phases: plan.phases,
     weeks: plan.weeks,
-    tags: cfg.tags,
+    tags: published?.tags ?? cfg.tags,
     version: 2,
     planPurpose: cfg.config.planPurpose,
     trainingGoal: cfg.config.trainingGoal,
@@ -295,7 +305,8 @@ async function generatePrebuiltPlan(cfg: PrebuiltConfig): Promise<PrebuiltPlan> 
 }
 
 function planToTypeScript(plan: PrebuiltPlan, varName: string): string {
-  const json = JSON.stringify(plan, null, 2);
+  // French and English only: the other languages live in src/data/i18n.
+  const json = JSON.stringify(plan, (key, value) => (/(It|Es)$/.test(key) ? undefined : value), 2);
   return `import type { PrebuiltPlan } from "../types";\n\nexport const ${varName}: PrebuiltPlan = ${json};\n`;
 }
 
@@ -305,11 +316,8 @@ function planToTypeScript(plan: PrebuiltPlan, varName: string): string {
  * Sans argument, le script régénère les onze plans. Avec un ou plusieurs
  * slugs, il ne régénère que ceux-là.
  *
- * Ce filtre n'est pas un confort : `raceDate` et `createdAt` sont calculés
- * depuis AUJOURD'HUI, et `planSeedFromConfig` les fait entrer dans le choix
- * des séances. Relancer le script en entier pour ajouter un plan réécrit donc
- * les dix autres fichiers avec les dates du jour et un tirage différent, un
- * diff de dix mille lignes sans rapport avec ce qu'on voulait changer.
+ * Les dates sont fixes : deux lancements donnent les mêmes fichiers. Les
+ * overlays de src/data/i18n suivent les notes, les refaire après coup.
  *
  *   bun run scripts/regenerate-prebuilt-plans.ts trail-court-intermediaire
  */

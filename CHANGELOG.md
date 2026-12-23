@@ -13,12 +13,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- In a generated plan, race sessions are run at your race pace: your target when it is within reach, the predicted pace otherwise. They used one fixed zone per distance, 18% too fast for a half marathon at a VMA of 10 km/h, and a target time changed nothing. A long trail quality session no longer outlasts the long run of its week. The ready-made plans are regenerated with the same rules. (#355)
 - Adapt my plan replaces Unavailability and the greyed-out Reschedule in the plan menu. Days off already saved are kept and shown there. Sessions on a day off now leave the plan instead of being marked as skipped, which made the plan read a holiday as a failed week. (#301, #302)
 - The adaptation offered at the end of a week changes the sessions themselves and lists them. It only changed the week's volume figure, and the runs kept their length. (#301)
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
 
 ### Fixed
 
+- The long run of a generated plan grows one step at a time. It followed its own light-week calendar next to the plan's, which gave two short long runs in a row, then a jump. It also opens closer to the long run you declare. (#355, #206)
+- A long run lasts what its distance takes. Nearly half of the plans gave a duration longer than the kilometres next to it, up to twice as long. (#355)
+- With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the way back is gradual: 15% a week at most, 20% after a lightened week. The day before a tune-up race is never hard, nor is the day after. Sessions turned into easy runs are set at an easy pace. (#355)
+- With a race on a Monday, Tuesday or Wednesday, the long run no longer lands in the last three days, and the eve is a rest day. This holds for ready-made plans too, and the plan check now reports a long run moved too close to the race. (#355)
+- Adapt my plan updates the distance, duration and climb written in the note of a session it shortens. (#355)
+- In the race week, the race-pace reminder no longer follows a hard Sunday. (#355)
+- Lowering your VMA no longer leaves the former race pace under the new one. (#355)
+- The number of repetitions in a session's note is the one the session shows, and minutes are no longer counted as repetitions. (#355)
+- A plan without a race no longer shows its end date as a race. West of Greenwich, the plan name no longer gives the day before the race. (#355)
+- When creating a plan, 0 km a week counts as an answer, a volume over 300 km is capped and said so, a VMA outside 5 to 30 km/h is reported instead of being ignored, and a volume too small for the number of sessions is explained. (#355)
 - The PDF and calendar exports of a plan print the recovery between repetitions in the reader's language. They printed it in French whatever the language. (#306)
 - In Italian and German too, the text view of a session, the summary of a plan adaptation, the import parameters on the agents page and a few page descriptions follow the reader's language; they were in English. (#306)
 - An exported plan file carries the name shown on the plan page, renamed or translated. It always took the original French name. (#306)

@@ -158,3 +158,9 @@ function apply(
     workout,
   );
 }
+
+/** Le nombre de répétitions que la séance affiche, `null` si elle n'en a pas une seule série. */
+export function shownRepetitions(workout: WorkoutTemplate, session: Sized): number | null {
+  const repeats = getWorkoutPhaseSteps(planSessionWorkout(workout, session), "main").filter((s) => s.kind === "repeat");
+  return repeats.length === 1 ? innerRepeat(repeats[0]).count : null;
+}

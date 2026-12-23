@@ -31,7 +31,7 @@ import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
 import { withSport } from "@/data/race-recovery";
-import { isRecoveryAfterRace } from "@/lib/planUtils";
+import { isRecoveryAfterRace, raceDateOf } from "@/lib/planUtils";
 import { COLUMN_WORDS, INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
 import type { TOptions } from "i18next";
 
@@ -301,9 +301,10 @@ export async function exportPlanToPDF(
       `${plan.config.daysPerWeek} ${t("sessionsPerWeek").toLowerCase()}`,
       `${t("start")} ${formatDateMedium(plan.config.createdAt)}`,
     ].filter(Boolean);
+    const raceDate = raceDateOf(plan);
     const factsB = [
       plan.config.raceName ? plan.config.raceName : null,
-      plan.config.raceDate ? `${t("race")} ${formatDateMedium(plan.config.raceDate)}` : null,
+      raceDate ? `${t("race")} ${formatDateMedium(raceDate)}` : null,
       plan.raceTimePrediction ? `${t("target")} ${plan.raceTimePrediction}` : null,
       plan.peakWeeklyKm ? `${t("peakVolume")} ${formatDecimal(plan.peakWeeklyKm)} km/${t("wk")}` : null,
       plan.peakLongRunKm ? `${t("peakLongRun")} ${formatDecimal(plan.peakLongRunKm)} km` : null,

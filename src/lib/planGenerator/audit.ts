@@ -186,6 +186,32 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     }
   }
 
+  // ── Check 2d: LONG_RUN_TOO_CLOSE_TO_RACE ─────────────────────────
+  // The generator keeps four days clear; a dragged session or an older plan
+  // may not.
+  const raceWeekIndex = plan.weeks.findIndex((w) => w.sessions.some((s) => s.workoutId === "__race_day__"));
+  if (raceWeekIndex >= 0) {
+    const race = plan.weeks[raceWeekIndex].sessions.find((s) => s.workoutId === "__race_day__")!;
+    for (const week of plan.weeks.slice(Math.max(0, raceWeekIndex - 1), raceWeekIndex + 1)) {
+      for (const s of week.sessions) {
+        const days = (plan.weeks[raceWeekIndex].weekNumber - week.weekNumber) * 7 + race.dayOfWeek - s.dayOfWeek;
+        if (s.sessionType !== "long_run" || days < 1 || days > 3) continue;
+        findings.push({
+          id: nextId(),
+          severity: "warning",
+          code: "LONG_RUN_TOO_CLOSE_TO_RACE",
+          weekNumber: week.weekNumber,
+          message: `Semaine ${week.weekNumber} : sortie longue ${days > 1 ? `${days} jours avant` : "la veille de"} la course. Il faut au moins 4 jours pour arriver frais.`,
+          messageEn: `Week ${week.weekNumber}: long run ${days > 1 ? `${days} days before` : "on the eve of"} the race. Allow at least 4 days to arrive fresh.`,
+          messageEs: `Semana ${week.weekNumber}: tirada larga ${days > 1 ? `${days} días antes de` : "la víspera de"} la carrera. Deja al menos 4 días para llegar con frescura.`,
+          suggestion: "Avancer la sortie longue ou la remplacer par un footing court.",
+          suggestionEn: "Move the long run earlier or replace it with a short easy run.",
+          suggestionEs: "Adelanta la tirada larga o sustitúyela por un rodaje corto.",
+        });
+      }
+    }
+  }
+
   // ── Per-week checks (3-8) ──────────────────────────────────────────
   // Taper is judged against the plan's own peak, not against a model percentage
   const peakKm = Math.max(0, ...plan.weeks.map((w) => w.targetKm ?? 0));
@@ -247,7 +273,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     }
 
     // ── Check 5: RECOVERY_WEEK_TOO_HARD ──────────────────────────────
-    if (week.isRecoveryWeek && keySessions.length > 0) {
+    // The week after a short tune-up race keeps its key session on purpose.
+    if (week.isRecoveryWeek && keySessions.length > 0 && !prevWeek?.intermediateRace) {
       findings.push({
         id: nextId(),
         severity: "warning",
@@ -289,7 +316,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     }
 
     // ── Check 7: VOLUME_JUMP_TOO_LARGE ───────────────────────────────
-    // Skip when previous week is recovery or has an intermediate race (expected volume dip).
+    // Skip when previous week is recovery or has an intermediate race (expected volume dip),
+    // and the race week itself: its kilometres count the race.
     // Skip when both weeks are at low volume, at such low absolute volumes
     // (e.g., return-from-injury plans), relative jumps of 25% represent tiny absolute
     // km increases and pose negligible injury risk.
@@ -297,10 +325,12 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     const vol = volumeMetric(week);
     const prevVol = prevWeek ? volumeMetric(prevWeek) : null;
     if (
+      week.weekNumber <= prepWeeks &&
       prevWeek &&
       prevVol &&
       !prevWeek.isRecoveryWeek &&
       !prevWeek.intermediateRace &&
+      !week.intermediateRace &&
       prevVol.value > 0 &&
       !(prevVol.value < prevVol.lowThreshold && vol.value < vol.lowThreshold) &&
       vol.value > prevVol.value * 1.21
@@ -391,12 +421,16 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
     // ── Check 10: VOLUME_JUMP_AFTER_RECOVERY ────────────────────────
     // Check volume jump across recovery weeks: compare to the last NON-recovery week
+    // (a tune-up race week is lightened too, it is no reference)
     // to catch cases like S3=40% → S4(recovery) → S5=73% (+82% real jump)
+    // The weeks after the race climb back from rest, they are not a jump.
     if (
       prevWeek?.isRecoveryWeek &&
+      !week.intermediateRace &&
+      week.weekNumber <= prepWeeks &&
       i >= 2
     ) {
-      const lastNonRecovery = plan.weeks.slice(0, i).reverse().find(w => !w.isRecoveryWeek);
+      const lastNonRecovery = plan.weeks.slice(0, i).reverse().find(w => !w.isRecoveryWeek && !w.intermediateRace);
       const lastVol = lastNonRecovery ? volumeMetric(lastNonRecovery) : null;
       if (
         lastNonRecovery &&

@@ -14,7 +14,8 @@
 
 import type { Difficulty } from "@/types";
 import type { RaceDistance } from "@/types/plan";
-import { enduranceIndexFor, vmaFromRaceTime } from "@/lib/racePerformance";
+import { ROAD_DISTANCE_KM, enduranceIndexFor, predictRaceMinutes, vmaFromRaceTime, type RoadDistance } from "@/lib/racePerformance";
+import { sessionTypeToIntensity, type DanielsIntensity, type TrainingPaces } from "./paceEngine";
 
 /** How far the goal may push weekly volume, up or down */
 const MIN_DEMAND = 0.95;
@@ -75,6 +76,49 @@ export function goalDemandFactor(
   const required = vmaRequiredForPace(targetPaceMinKm, raceDistance, level);
   if (required <= 0) return 1;
   return Math.min(MAX_DEMAND, Math.max(MIN_DEMAND, required / vma));
+}
+
+/** The pace the race sessions of a plan are run at */
+export interface RacePace {
+  /** The band it takes the place of in the catalogue's race sessions */
+  intensity: DanielsIntensity;
+  min: number;
+  max: number;
+}
+
+/** Half-width of the race pace band */
+const RACE_BAND = 0.015;
+
+/**
+ * Race pace on the road: the target when it is within reach of the current
+ * fitness, the predicted pace otherwise.
+ *
+ * The race sessions used a fixed zone per distance (threshold for a half),
+ * 18 % faster than a 10 km/h VMA runner races. Like marathon pace, it never
+ * gets as slow as the easy runs. Returns undefined on trails, and for a
+ * marathon without a target, whose M pace is already the predicted one.
+ */
+export function racePaceFor(
+  paces: TrainingPaces,
+  raceDistance: RaceDistance,
+  level?: Difficulty,
+  targetPaceMinKm?: number,
+): RacePace | undefined {
+  const km = ROAD_DISTANCE_KM[raceDistance as RoadDistance];
+  if (!km) return undefined;
+  const demand = targetPaceMinKm ? vmaRequiredForPace(targetPaceMinKm, raceDistance, level) / paces.vma : 0;
+  const target = targetPaceMinKm && demand <= UNREALISTIC_DEMAND && demand >= 2 - UNREALISTIC_DEMAND
+    ? targetPaceMinKm
+    : undefined;
+  if (!target && raceDistance === "marathon") return undefined;
+  const slowest = paces.E.min / (1 + 2 * RACE_BAND);
+  const pace = Math.min(slowest, target ?? predictRaceMinutes(paces.vma, km, enduranceIndexFor(level)) / km);
+  const round = (p: number) => Math.round(p * 100) / 100;
+  return {
+    intensity: sessionTypeToIntensity("race_specific", raceDistance),
+    min: round(pace * (1 - RACE_BAND)),
+    max: round(pace * (1 + RACE_BAND)),
+  };
 }
 
 /**

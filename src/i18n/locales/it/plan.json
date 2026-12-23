@@ -133,6 +133,7 @@
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14.5",
     "vmaHint": "Facoltativo. Senza, i ritmi del piano sono stimati dal tuo livello.",
+    "vmaIgnored": "La VAM va da 5 a 30 km/h. Questo valore non viene usato.",
     "vmaUnknown": "Non la conosco"
   },
   "config": {
@@ -1295,6 +1296,8 @@
       },
       "see": "Vedi il mio piano",
       "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello.",
+      "weeklyKmMax": "{{max}} km al massimo. Oltre, il piano parte da {{max}} km.",
+      "weeklyKmFloor": "Con {{sessions}} sedute, una settimana conta almeno {{km}} km: il tuo piano parte da lì, sopra quello che corri ora.",
       "chooseLevel": "Scegli il tuo livello per vedere il tuo piano."
     },
     "preview": {
