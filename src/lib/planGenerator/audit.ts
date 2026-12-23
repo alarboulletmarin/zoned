@@ -496,7 +496,7 @@ function auditGoalFeasibility(
     0,
     ...plan.weeks.flatMap((w) =>
       w.sessions
-        .filter((s) => s.sessionType === "long_run")
+        .filter((s) => s.sessionType === "long_run" || PROGRAM_STEP.test(s.workoutId))
         .map((s) => s.targetDistanceKm ?? 0),
     ),
   );

@@ -383,7 +383,7 @@ export function PlanCreatePage() {
             raceDate={isRace ? form.raceDate : null}
             raceName={isRace ? form.raceName.trim() || null : null}
             sessionsPerWeek={prebuilt ? prebuilt.sessionsPerWeek : sessionsPerWeekOf(form)}
-            noVma={!prebuilt && !vma && !startsWithWalkRun(form)}
+            noVma={!prebuilt && !vma && (form.planPurpose === "race" || !startsWithWalkRun(form))}
             onCreate={handleCreate}
             creating={isGenerating}
             blocked={!goalsValidation.valid}

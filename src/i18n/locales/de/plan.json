@@ -1302,7 +1302,7 @@
         "compete": "Mehr Intensität, mehr Umfang."
       },
       "see": "Meinen Plan ansehen",
-      "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus.",
+      "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus. Du läufst noch nicht? Gib 0 ein.",
       "weeklyKmMax": "Höchstens {{max}} km. Darüber startet der Plan bei {{max}} km.",
       "weeklyKmWalkRun": "Dein Plan beginnt mit Laufen und Gehen im Wechsel: drei Läufe pro Woche, nie an zwei Tagen hintereinander.",
       "weeklyKmFloor": "Bei {{sessions}} Einheiten hat eine Woche mindestens {{km}} km: Dein Plan beginnt dort, über deinem jetzigen Umfang.",

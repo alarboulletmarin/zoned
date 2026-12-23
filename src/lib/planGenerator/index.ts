@@ -11,7 +11,7 @@ import { LANGUAGES } from "@/i18n/languages";
  *   → SessionBuilder (select + annotate) → Validator (80/20, load)
  */
 
-import type { TrainingPlan, AssistedPlanConfig, PlanWeek, PlanSession } from "@/types/plan";
+import type { TrainingPlan, AssistedPlanConfig, PhaseRange, PlanWeek, PlanSession } from "@/types/plan";
 import type { SessionType } from "@/types";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { loadAllWorkouts } from "@/data/workouts";
@@ -43,10 +43,10 @@ import { buildSession, withFinalNotes } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
-import { buildWalkRunWeeks, walkRunEntry, WALK_RUN_SESSIONS } from "./walkRun";
+import { buildWalkRunWeeks, walkRunEntry, WALK_RUN_DONE_KM, WALK_RUN_SESSIONS, WALK_RUN_STEPS } from "./walkRun";
 import { goalDemandFactor, racePaceFor } from "./goalCalibration";
 import { planSeedFromConfig, seedPlanRng } from "./rng";
-import { calculatePlanWeekCount, isoDayOfWeek, planWeekOfDate } from "@/lib/planDates";
+import { addDaysToDate, calculatePlanWeekCount, isoDayOfWeek, mondayOfDate, planWeekOfDate } from "@/lib/planDates";
 import { intermediateGoalToWeekNumber } from "@/lib/intermediateGoalValidation";
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -162,6 +162,101 @@ function getWeekLabel(
   };
 }
 
+// ── Walk-run start ─────────────────────────────────────────────────
+
+async function walkRunPlan(
+  entry: number,
+  config: AssistedPlanConfig,
+  totalWeeks: number,
+  phases: PhaseRange[],
+  { name, nameEn, nameIt, nameEs }: Pick<TrainingPlan, "name" | "nameEn" | "nameIt" | "nameEs">,
+): Promise<TrainingPlan> {
+  const weeks = buildWalkRunWeeks(entry, config, totalWeeks, phases, (n) => getWeekLabel(n, totalWeeks, false, false));
+  if (config.includeStrength) {
+    const { addStrengthSuggestions } = await import("./strengthIntegration");
+    await addStrengthSuggestions(weeks, config.strengthFrequency ?? 2);
+  }
+  return {
+    id: crypto.randomUUID(),
+    config: { ...config, daysPerWeek: WALK_RUN_SESSIONS },
+    weeks,
+    totalWeeks,
+    phases,
+    name,
+    nameEn,
+    nameIt,
+    nameEs,
+    version: 2,
+    peakWeeklyKm: Math.max(...weeks.map((w) => w.targetKm ?? 0)),
+  };
+}
+
+/**
+ * A race for someone who hardly runs: the steps up to thirty minutes in a row,
+ * then the usual plan over the weeks left. With too few of them left to make a
+ * plan, the steps last until the race and only its week comes from the usual
+ * generator, its jogs replaced by the step already reached.
+ */
+async function walkRunRacePlan(
+  entry: number,
+  config: AssistedPlanConfig,
+  totalWeeks: number,
+): Promise<TrainingPlan> {
+  const stepWeeks = WALK_RUN_STEPS - entry;
+  const enoughLeft = totalWeeks - stepWeeks >= MIN_PLAN_WEEKS;
+  const usualWeeks = enoughLeft ? totalWeeks - stepWeeks : MIN_PLAN_WEEKS;
+  const skipped = totalWeeks - usualWeeks;
+  const start = config.startDate ?? config.createdAt;
+  const usual = await generatePlan({
+    ...config,
+    startDate: skipped > 0 ? addDaysToDate(mondayOfDate(start), skipped * 7) : config.startDate,
+    totalWeeksOverride: usualWeeks,
+    daysPerWeek: WALK_RUN_SESSIONS,
+    currentWeeklyKm: WALK_RUN_DONE_KM,
+    currentLongRunKm: undefined,
+    raceRecovery: false,
+  });
+
+  // The steps are all base: they climb until the race, nothing tapers before it.
+  const phases: PhaseRange[] = enoughLeft
+    ? usual.phases.map((p, i) => ({ ...p, startWeek: i === 0 ? 1 : p.startWeek + skipped, endWeek: p.endWeek + skipped }))
+    : [{ phase: "base", startWeek: 1, endWeek: totalWeeks - 1 }, { phase: "taper", startWeek: totalWeeks, endWeek: totalWeeks }];
+  const kept = usual.weeks.slice(enoughLeft ? 0 : -1).map((w) => ({
+    ...w,
+    weekNumber: w.weekNumber + skipped,
+    ...(w.weekNumber < usualWeeks && getWeekLabel(w.weekNumber + skipped, totalWeeks, true, w.isRecoveryWeek)),
+  }));
+  const plan = await walkRunPlan(entry, config, totalWeeks - kept.length, phases, usual);
+  if (!enoughLeft) {
+    const race = kept[0];
+    const step = plan.weeks.at(-1)!.sessions.filter((s) => s.sessionType !== "strength");
+    let next = 0;
+    race.sessions = race.sessions.map((s) =>
+      s.workoutId === "__race_day__" || s.sessionType === "strength"
+        ? s
+        : { ...structuredClone(step[next++ % step.length]), dayOfWeek: s.dayOfWeek });
+    race.targetKm = race.sessions.reduce((sum, s) => sum + (s.workoutId === "__race_day__" ? 0 : s.targetDistanceKm ?? 0), 0);
+  }
+  const { applyIntermediateRaces } = await import("./intermediateRaceWeek");
+  applyIntermediateRaces(plan.weeks, config, await loadAllWorkouts());
+
+  const weeks = [...plan.weeks, ...kept];
+  const peakWeeklyKm = Math.max(...weeks.map((w) => w.targetKm ?? 0));
+  const joined: TrainingPlan = {
+    ...usual,
+    config: plan.config,
+    weeks: weeks.map((w) => ({
+      ...w,
+      phase: getPhaseForWeek(w.weekNumber, phases),
+      volumePercent: Math.round(((w.targetKm ?? 0) / peakWeeklyKm) * 100),
+    })),
+    totalWeeks,
+    phases,
+    peakWeeklyKm,
+  };
+  return config.raceRecovery !== false ? addRaceRecovery(joined) : joined;
+}
+
 // ── Main orchestrator ──────────────────────────────────────────────
 
 /**
@@ -264,21 +359,9 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   // model's floor. No pace, no key session: the steps are the plan.
   const walkRunStep = walkRunEntry(config);
   if (walkRunStep !== null) {
-    const weeks = buildWalkRunWeeks(walkRunStep, config, totalWeeks, phases, (n) => getWeekLabel(n, totalWeeks, false, false));
-    if (config.includeStrength) {
-      const { addStrengthSuggestions } = await import("./strengthIntegration");
-      await addStrengthSuggestions(weeks, config.strengthFrequency ?? 2);
-    }
-    return {
-      id: crypto.randomUUID(),
-      config: { ...config, daysPerWeek: WALK_RUN_SESSIONS },
-      weeks,
-      totalWeeks,
-      phases,
-      ...generateNonRacePlanName(purpose, totalWeeks),
-      version: 2,
-      peakWeeklyKm: Math.max(...weeks.map((w) => w.targetKm ?? 0)),
-    };
+    return isRacePlan
+      ? walkRunRacePlan(walkRunStep, config, totalWeeks)
+      : walkRunPlan(walkRunStep, config, totalWeeks, phases, generateNonRacePlanName(purpose, totalWeeks));
   }
 
   // Compute intermediate race week numbers for long run awareness

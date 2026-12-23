@@ -1302,7 +1302,7 @@
         "compete": "Plus d'intensité, plus de volume."
       },
       "see": "Voir mon plan",
-      "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau.",
+      "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau. Tu ne cours pas encore ? Écris 0.",
       "weeklyKmMax": "{{max}} km au plus. Au-delà, le plan part de {{max}} km.",
       "weeklyKmWalkRun": "Ton plan commence en alternant course et marche, avec trois sorties par semaine et jamais deux jours de suite.",
       "weeklyKmFloor": "Avec {{sessions}} séances, une semaine fait au moins {{km}} km : ton plan commence là, au-dessus de ce que tu cours.",

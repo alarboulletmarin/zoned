@@ -192,13 +192,14 @@ export function weeklyKmOf(raw: string): number | undefined {
  */
 function declaredWeeklyKm(form: PlanForm): number | undefined {
   return weeklyKmOf(form.currentWeeklyKm)
-    ?? (form.planPurpose === "beginner_start" && form.runnerLevel === "beginner" ? 0 : undefined);
+    ?? ((form.planPurpose === "beginner_start" || form.planPurpose === "return_from_injury") && form.runnerLevel === "beginner" ? 0 : undefined);
 }
 
 /** Le plan commence en alternant course et marche. */
 export function startsWithWalkRun(form: PlanForm): boolean {
   return walkRunEntry({
     planPurpose: form.planPurpose,
+    runnerLevel: levelOf(form),
     currentWeeklyKm: declaredWeeklyKm(form),
     currentLongRunKm: toInt(form.currentLongRunKm),
   }) !== null;

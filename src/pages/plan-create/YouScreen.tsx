@@ -49,7 +49,7 @@ export function YouScreen({ form, patch, onContinue, firstWeekKm }: YouScreenPro
   // Une reprise et un début de course ne se font pas à sept séances, et la
   // marche-course garde un jour sans courir entre deux sorties.
   const dayOptions = DAYS_PER_WEEK_OPTIONS.filter((n) =>
-    form.planPurpose === "return_from_injury" ? n <= 4 : form.planPurpose === "beginner_start" ? n <= (walkRun ? 3 : 5) : true,
+    walkRun ? n === 3 : form.planPurpose === "return_from_injury" ? n <= 4 : form.planPurpose === "beginner_start" ? n <= 5 : true,
   );
   // Les séances ont une taille : un gros volume déclaré n'y tient pas toujours.
   const above =

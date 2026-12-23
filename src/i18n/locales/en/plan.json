@@ -1302,7 +1302,7 @@
         "compete": "More intensity, more volume."
       },
       "see": "See my plan",
-      "weeklyKmHint": "Your plan starts from there. Left empty, it starts from your level's usual volume.",
+      "weeklyKmHint": "Your plan starts from there. Left empty, it starts from your level's usual volume. Not running yet? Enter 0.",
       "weeklyKmMax": "{{max}} km at most. Above that, the plan starts from {{max}} km.",
       "weeklyKmWalkRun": "Your plan starts by alternating running and walking: three outings a week, never two days in a row.",
       "weeklyKmFloor": "With {{sessions}} sessions, a week is at least {{km}} km: your plan starts there, above what you run now.",

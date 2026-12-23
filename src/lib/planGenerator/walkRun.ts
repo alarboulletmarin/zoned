@@ -1,4 +1,5 @@
 import { getPrebuiltBySlug } from "@/data/prebuilt-plans";
+import type { Difficulty } from "@/types";
 import type { PhaseRange, PlanPurpose, PlanWeek } from "@/types/plan";
 import { isoDayOfWeek } from "@/lib/planDates";
 import { getPhaseForWeek } from "./phases";
@@ -16,6 +17,12 @@ export const WALK_RUN_SESSIONS = 3;
 /** Minutes of running a week at each step one can enter at (a test holds them to the catalogue). */
 export const WALK_RUN_WEEKLY_MIN = [24, 36, 42, 54, 60, 72];
 
+/** Weeks from the first step to thirty minutes in a row. */
+export const WALK_RUN_STEPS = 10;
+
+/** What the last step amounts to a week: the usual plan takes over from there. */
+export const WALK_RUN_DONE_KM = 12;
+
 /** A runner starting out covers a kilometre in about eight minutes. */
 const MIN_PER_KM = 8;
 
@@ -23,14 +30,20 @@ const MIN_PER_KM = 8;
 const LONG_ENOUGH_KM = 3;
 
 interface Start {
+  runnerLevel?: Difficulty;
   planPurpose?: PlanPurpose;
   currentWeeklyKm?: number;
   currentLongRunKm?: number;
 }
 
-/** The step (from 0) a runner enters at, or null when the usual generator suits them. */
-export function walkRunEntry({ planPurpose, currentWeeklyKm, currentLongRunKm }: Start): number | null {
-  if (planPurpose !== "beginner_start" || currentWeeklyKm === undefined) return null;
+/**
+ * The step (from 0) a runner enters at, or null when the usual generator suits
+ * them. A race asks for it at the beginner level only: the others start from
+ * 15 km a week, and coming back from nothing is what the return plan is for.
+ */
+export function walkRunEntry({ planPurpose = "race", runnerLevel, currentWeeklyKm, currentLongRunKm }: Start): number | null {
+  if (currentWeeklyKm === undefined || planPurpose === "base_building") return null;
+  if (planPurpose === "race" && runnerLevel !== "beginner") return null;
   if ((currentLongRunKm ?? 0) >= LONG_ENOUGH_KM) return null;
   const step = WALK_RUN_WEEKLY_MIN.findIndex((min) => min >= currentWeeklyKm * MIN_PER_KM);
   return step === -1 ? null : step;
