@@ -429,7 +429,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-017": {
-    "$src": "ddc1e049",
+    "$src": "87995513",
     "coachingTips": [
       "Ein lebhafterer Schritt, kein Sprint: Behalte jedes Mal etwas Reserve",
       "Lauf die letzte Beschleunigung im gleichen Tempo wie die erste",
@@ -442,7 +442,7 @@
     ],
     "cooldownStructure.0.description": "Locker laufen",
     "cooldownTemplate.0.description": "Locker laufen",
-    "description": "Ein lockerer Lauf, in dem du 6-mal für 30 Sekunden schneller wirst, mit 1 min 30 sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für Einsteiger.",
+    "description": "Ein lockerer Lauf, in dem du 6-mal für 30 Sekunden schneller wirst, mit 1 min 30 sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für die Straße.",
     "mainSetStructure.0.between.0.description": "1 min 30 sehr langsam laufen oder gehen",
     "mainSetStructure.0.steps.0.description": "30 s schneller, kein Sprint",
     "mainSetTemplate.0.description": "30 s schneller, kein Sprint",
@@ -452,7 +452,7 @@
     "warmupTemplate.0.description": "Locker laufen"
   },
   "FAR-018": {
-    "$src": "9801ab5e",
+    "$src": "f22dd870",
     "coachingTips": [
       "Ein lebhafterer Schritt, kein Sprint: Behalte jedes Mal etwas Reserve",
       "Lauf die letzte Beschleunigung im gleichen Tempo wie die erste",
@@ -465,7 +465,7 @@
     ],
     "cooldownStructure.0.description": "Locker laufen",
     "cooldownTemplate.0.description": "Locker laufen",
-    "description": "Ein lockerer Lauf, in dem du 6-mal für 1 Minute schneller wirst, mit 2 min sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für Einsteiger.",
+    "description": "Ein lockerer Lauf, in dem du 6-mal für 1 Minute schneller wirst, mit 2 min sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für die Straße.",
     "mainSetStructure.0.between.0.description": "2 min sehr langsam laufen oder gehen",
     "mainSetStructure.0.steps.0.description": "1 min schneller, kein Sprint",
     "mainSetTemplate.0.description": "1 min schneller, kein Sprint",
@@ -475,7 +475,7 @@
     "warmupTemplate.0.description": "Locker laufen"
   },
   "FAR-019": {
-    "$src": "2d713e8e",
+    "$src": "06c20cec",
     "coachingTips": [
       "Ein lebhafterer Schritt, kein Sprint: Behalte jedes Mal etwas Reserve",
       "Lauf die letzte Beschleunigung im gleichen Tempo wie die erste",
@@ -488,7 +488,7 @@
     ],
     "cooldownStructure.0.description": "Locker laufen",
     "cooldownTemplate.0.description": "Locker laufen",
-    "description": "Ein lockerer Lauf, in dem du 8-mal für 1 Minute schneller wirst, mit 2 min sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für Einsteiger.",
+    "description": "Ein lockerer Lauf, in dem du 8-mal für 1 Minute schneller wirst, mit 2 min sehr langsamem Laufen dazwischen. Schneller heißt ein lebhafterer Schritt, kein Sprint: Am Ende könntest du noch zwei schaffen. Eine Etappe der Pläne für die Straße.",
     "mainSetStructure.0.between.0.description": "2 min sehr langsam laufen oder gehen",
     "mainSetStructure.0.steps.0.description": "1 min schneller, kein Sprint",
     "mainSetTemplate.0.description": "1 min schneller, kein Sprint",

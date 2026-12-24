@@ -740,7 +740,7 @@
   "warmupTemplate.0.description": "Camminata a passo svelto"
  },
  "END-035": {
-  "$src": "b03bc30b",
+  "$src": "125a0435",
   "coachingTips": [
    "Se non riesci più a finire le frasi, rallenta",
    "Cammina un minuto quando ne hai bisogno, poi riparti",
@@ -751,7 +751,7 @@
    "Seguire il ritmo dell'orologio invece del proprio respiro",
    "Recuperare una seduta saltata raddoppiando quella dopo"
   ],
-  "description": "Una corsa tranquilla, allo stesso ritmo dall'inizio alla fine: quello a cui riesci a parlare senza restare senza fiato. È la seduta di tutti i giorni di un piano per principianti.",
+  "description": "Una corsa tranquilla, allo stesso ritmo dall'inizio alla fine: quello a cui riesci a parlare senza restare senza fiato. È la seduta che torna più spesso in un piano.",
   "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
   "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
   "name": "Corsa facile"

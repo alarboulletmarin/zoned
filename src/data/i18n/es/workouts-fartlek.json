@@ -429,7 +429,7 @@
     "warmupTemplate.0.description": "Rodaje progresivo"
   },
   "FAR-017": {
-    "$src": "ddc1e049",
+    "$src": "87995513",
     "coachingTips": [
       "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
       "La última aceleración se corre al mismo ritmo que la primera",
@@ -442,7 +442,7 @@
     ],
     "cooldownStructure.0.description": "Carrera suave",
     "cooldownTemplate.0.description": "Carrera suave",
-    "description": "Un rodaje suave en el que aceleras 6 veces durante 30 segundos, con 1 min 30 muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes para principiantes.",
+    "description": "Un rodaje suave en el que aceleras 6 veces durante 30 segundos, con 1 min 30 muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
     "mainSetStructure.0.between.0.description": "1 min 30 muy despacio, corriendo o caminando",
     "mainSetStructure.0.steps.0.description": "30 s más rápido, sin esprintar",
     "mainSetTemplate.0.description": "30 s más rápido, sin esprintar",
@@ -452,7 +452,7 @@
     "warmupTemplate.0.description": "Carrera suave"
   },
   "FAR-018": {
-    "$src": "9801ab5e",
+    "$src": "f22dd870",
     "coachingTips": [
       "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
       "La última aceleración se corre al mismo ritmo que la primera",
@@ -465,7 +465,7 @@
     ],
     "cooldownStructure.0.description": "Carrera suave",
     "cooldownTemplate.0.description": "Carrera suave",
-    "description": "Un rodaje suave en el que aceleras 6 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes para principiantes.",
+    "description": "Un rodaje suave en el que aceleras 6 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
     "mainSetStructure.0.between.0.description": "2 min muy despacio, corriendo o caminando",
     "mainSetStructure.0.steps.0.description": "1 min más rápido, sin esprintar",
     "mainSetTemplate.0.description": "1 min más rápido, sin esprintar",
@@ -475,7 +475,7 @@
     "warmupTemplate.0.description": "Carrera suave"
   },
   "FAR-019": {
-    "$src": "2d713e8e",
+    "$src": "06c20cec",
     "coachingTips": [
       "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
       "La última aceleración se corre al mismo ritmo que la primera",
@@ -488,7 +488,7 @@
     ],
     "cooldownStructure.0.description": "Carrera suave",
     "cooldownTemplate.0.description": "Carrera suave",
-    "description": "Un rodaje suave en el que aceleras 8 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes para principiantes.",
+    "description": "Un rodaje suave en el que aceleras 8 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
     "mainSetStructure.0.between.0.description": "2 min muy despacio, corriendo o caminando",
     "mainSetStructure.0.steps.0.description": "1 min más rápido, sin esprintar",
     "mainSetTemplate.0.description": "1 min más rápido, sin esprintar",

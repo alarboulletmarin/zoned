@@ -84,6 +84,8 @@ export function calculateVolumeProgression(
    * drop-back on it or right after it, and the load count restarts there.
    */
   intermediateRaceWeeks: number[] = [],
+  /** Most the plan multiplies its first week by, the floors aside */
+  maxGrowth = Infinity,
 ): WeekVolume[] {
   const raceWeeks = new Set(intermediateRaceWeeks);
   const goalMods = getGoalModifiers(trainingGoal);
@@ -134,7 +136,8 @@ export function calculateVolumeProgression(
   const distanceFloor = Math.round(WEEKLY_VOLUME_FLOOR_KM[raceDistance] * purposeVolumeMultiplier);
 
   const adjustedPeakKm = Math.max(
-    tablePeakKm,
+    // Not a plain product: from 0 km, an unbounded growth is not a number
+    maxGrowth < Infinity ? Math.min(tablePeakKm, Math.round(startKm * maxGrowth)) : tablePeakKm,
     Math.round(startKm * growthFactor),
     volumeFloor,
     distanceFloor,
@@ -154,8 +157,10 @@ export function calculateVolumeProgression(
   // Applying the 10 % ceiling as the slope put every plan at its peak by
   // mid-plan, then flat. The slope is what gets from start to peak in the
   // load weeks available; the ceiling only binds when that is too steep.
+  // With a bounded growth, the week climbs with its steps up to the last one:
+  // reached early, the peak left the easy runs to shrink as the rest grew.
   const peakTargetWeek = taperPhase
-    ? Math.max(2, taperStart - PEAK_WEEKS_BEFORE_TAPER[raceDistance])
+    ? Math.max(2, taperStart - (maxGrowth < Infinity ? 1 : PEAK_WEEKS_BEFORE_TAPER[raceDistance]))
     : Math.max(2, totalWeeks - 1);
   const weeksToPeak = peakTargetWeek - 1;
   const recoveryWeeksBeforePeak = Math.floor(weeksToPeak / (maxLoadWeeks + 1));

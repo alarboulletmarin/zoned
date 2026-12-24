@@ -22,7 +22,7 @@
     "warmupTemplate.1.description": "3x30s de aceleraciones progresivas"
   },
   "THR-002": {
-    "$src": "21d4593e",
+    "$src": "ebf4df3f",
     "coachingTips": [
       "Mantén el mismo ritmo en cada intervalo",
       "Recuperación activa pero muy lenta",
@@ -32,18 +32,18 @@
       "Empezar el primer intervalo demasiado rápido",
       "Recuperar demasiado tiempo"
     ],
-    "cooldownStructure.0.description": "Trote de recuperación",
-    "cooldownTemplate.0.description": "Trote de recuperación",
-    "description": "Intervalos largos en el umbral con recuperación corta. Formato 3x8min o 4x6min.",
-    "mainSetStructure.0.between.0.description": "2min de trote en Z1",
-    "mainSetStructure.0.steps.0.description": "8min en el umbral",
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 8 minutos al ritmo que podrías mantener una hora en carrera, con 2 minutos muy lentos entre uno y otro. El esfuerzo es exigente y regular: puedes decir unas palabras, no mantener una conversación.",
+    "mainSetStructure.0.between.0.description": "2 min muy despacio, sin dejar de correr",
+    "mainSetStructure.0.steps.0.description": "8 min exigentes, todavía puedes decir unas palabras",
     "mainSetTemplate.0.description": "3x8min en el umbral con 2min de recuperación",
-    "mainSetTemplate.0.recovery": "2min de trote en Z1",
+    "mainSetTemplate.0.recovery": "2 min muy despacio, sin dejar de correr",
     "name": "Umbral por intervalos",
-    "warmupStructure.0.description": "Trote progresivo",
-    "warmupStructure.1.description": "Técnica de carrera y aceleraciones",
-    "warmupTemplate.0.description": "Trote progresivo",
-    "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   },
   "THR-003": {
     "$src": "7fa11c83",

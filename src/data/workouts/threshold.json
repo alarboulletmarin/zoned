@@ -143,8 +143,8 @@
       "id": "THR-002",
       "name": "Seuil fractionné",
       "nameEn": "Interval Threshold",
-      "description": "Intervalles longs au seuil avec récupération courte. Format 3x8min ou 4x6min.",
-      "descriptionEn": "Long threshold intervals with short recovery. Format 3x8min or 4x6min.",
+      "description": "Des blocs de 8 minutes à l'allure que tu pourrais tenir une heure en course, avec 2 minutes très lentes entre chaque. L'effort est soutenu et régulier : tu peux dire quelques mots, pas tenir une conversation.",
+      "descriptionEn": "Blocks of 8 minutes at the pace you could race for an hour, with 2 very slow minutes in between. The effort is hard but steady: you can say a few words, not hold a conversation.",
       "category": "threshold",
       "sessionType": "threshold",
       "targetSystem": "aerobic_threshold",
@@ -160,23 +160,23 @@
       },
       "warmupTemplate": [
         {
-          "description": "Footing progressif",
-          "descriptionEn": "Progressive jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationMin": 15,
           "zone": "Z1-Z2",
           "intensityType": "E"
         },
         {
-          "description": "Gammes et accélérations",
-          "descriptionEn": "Drills and accelerations",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
           "durationMin": 5
         }
       ],
       "warmupStructure": [
         {
           "kind": "segment",
-          "description": "Footing progressif",
-          "descriptionEn": "Progressive jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationSec": 900,
           "zone": "Z1-Z2",
           "intensityType": "E",
@@ -184,8 +184,8 @@
         },
         {
           "kind": "segment",
-          "description": "Gammes et accélérations",
-          "descriptionEn": "Drills and accelerations",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
           "durationSec": 300,
           "role": "effort"
         }
@@ -197,8 +197,8 @@
           "durationMin": 8,
           "zone": "Z4",
           "repetitions": 3,
-          "recovery": "2min footing Z1",
-          "recoveryEn": "2min jog Z1",
+          "recovery": "2 min très lentement, en courant",
+          "recoveryEn": "2 min very slowly, still running",
           "intensityType": "T"
         }
       ],
@@ -210,8 +210,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "8min seuil",
-              "descriptionEn": "8min threshold",
+              "description": "8 min soutenues, quelques mots possibles",
+              "descriptionEn": "8 min hard but even, a few words still possible",
               "durationSec": 480,
               "zone": "Z4",
               "intensityType": "T",
@@ -221,8 +221,8 @@
           "between": [
             {
               "kind": "segment",
-              "description": "2min footing Z1",
-              "descriptionEn": "2min jog Z1",
+              "description": "2 min très lentement, en courant",
+              "descriptionEn": "2 min very slowly, still running",
               "durationSec": 120,
               "zone": "Z1",
               "role": "recovery"
@@ -232,8 +232,8 @@
       ],
       "cooldownTemplate": [
         {
-          "description": "Footing de récupération",
-          "descriptionEn": "Recovery jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationMin": 10,
           "zone": "Z1",
           "intensityType": "E"
@@ -242,8 +242,8 @@
       "cooldownStructure": [
         {
           "kind": "segment",
-          "description": "Footing de récupération",
-          "descriptionEn": "Recovery jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationSec": 600,
           "zone": "Z1",
           "intensityType": "E",

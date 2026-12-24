@@ -124,7 +124,7 @@
   "warmupTemplate.1.description": "Andature e allunghi"
  },
  "VMA-006": {
-  "$src": "1e646581",
+  "$src": "de3ab7e3",
   "coachingTips": [
    "Ritmo VAM sostenuto per un minuto",
    "Recupero completo prima di ripartire",
@@ -134,18 +134,18 @@
    "Partire troppo forte",
    "Non rispettare il minuto completo di recupero"
   ],
-  "cooldownStructure.0.description": "Corsa di recupero",
-  "cooldownTemplate.0.description": "Corsa di recupero",
-  "description": "Alternanza 1 minuto veloce / 1 minuto lento. Ottimo compromesso tra intensità e volume.",
-  "mainSetStructure.0.between.0.description": "1min corsa lenta Z1",
-  "mainSetStructure.0.steps.0.description": "1min VAM",
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "1 minuto veloce, 1 minuto molto lento, e si ricomincia. Veloce vuol dire al tuo ritmo VAM, quello che potresti tenere per circa sei minuti: l'ultimo minuto si corre come il primo.",
+  "mainSetStructure.0.between.0.description": "1 min molto lentamente, correndo o camminando",
+  "mainSetStructure.0.steps.0.description": "1 min veloce, sempre allo stesso ritmo",
   "mainSetTemplate.0.description": "12x(1min VAM / 1min recupero)",
-  "mainSetTemplate.0.recovery": "1min corsa lenta Z1",
+  "mainSetTemplate.0.recovery": "1 min molto lentamente, correndo o camminando",
   "name": "Intervalli 1min/1min",
-  "warmupStructure.0.description": "Corsa lenta progressiva",
-  "warmupStructure.1.description": "Andature",
-  "warmupTemplate.0.description": "Corsa lenta progressiva",
-  "warmupTemplate.1.description": "Andature"
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  },
  "VMA-007": {
   "$src": "6835ef10",

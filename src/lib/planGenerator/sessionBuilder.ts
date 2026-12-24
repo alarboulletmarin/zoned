@@ -123,8 +123,52 @@ export const BY_FEEL = {
   notesDe: "Lebhafter als dein lockerer Lauf, kein Sprint",
 };
 
+/** The same for the other harder sessions of a runner who told us neither a time nor a VMA. */
+export const BY_EFFORT_ALONE = {
+  steady: {
+    paceNotes: undefined,
+    notes: "Un peu plus vite que ton footing : tu peux encore dire une phrase courte",
+    notesEn: "A little faster than your easy run: you can still say a short sentence",
+    notesIt: "Un po' più veloce della tua corsa facile: riesci ancora a dire una frase breve",
+    notesEs: "Un poco más rápido que tu rodaje: todavía puedes decir una frase corta",
+    notesDe: "Etwas schneller als dein lockerer Lauf: Ein kurzer Satz geht noch",
+  },
+  steadyBlocks: {
+    paceNotes: undefined,
+    notes: "Les blocs un peu plus vite que ton footing : tu peux encore dire une phrase courte",
+    notesEn: "The blocks a little faster than your easy run: you can still say a short sentence",
+    notesIt: "I blocchi un po' più veloci della tua corsa facile: riesci ancora a dire una frase breve",
+    notesEs: "Los bloques un poco más rápidos que tu rodaje: todavía puedes decir una frase corta",
+    notesDe: "Die Blöcke etwas schneller als dein lockerer Lauf: Ein kurzer Satz geht noch",
+  },
+  hour: {
+    paceNotes: undefined,
+    notes: "Soutenu et régulier : l'allure que tu pourrais tenir une heure",
+    notesEn: "Hard but even: the pace you could hold for an hour",
+    notesIt: "Sostenuto e regolare: il ritmo che potresti tenere per un'ora",
+    notesEs: "Sostenido y regular: el ritmo que podrías mantener una hora",
+    notesDe: "Zügig und gleichmäßig: das Tempo, das du eine Stunde halten könntest",
+  },
+  race: {
+    paceNotes: undefined,
+    notes: "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante",
+    notesEn: "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time",
+    notesIt: "Duro ma regolare, dal primo all'ultimo blocco. Annota il tuo ritmo: è il tuo riferimento per la prossima volta",
+    notesEs: "Duro pero regular, del primer bloque al último. Anota tu ritmo: es tu referencia para la próxima vez",
+    notesDe: "Hart, aber gleichmäßig, vom ersten bis zum letzten Block. Notiere dein Tempo: Es ist dein Anhaltspunkt fürs nächste Mal",
+  },
+  fast: {
+    paceNotes: undefined,
+    notes: "Vite, mais au même rythme de la première à la dernière",
+    notesEn: "Fast, but at the same pace from the first one to the last",
+    notesIt: "Veloce, ma allo stesso ritmo dalla prima all'ultima",
+    notesEs: "Rápido, pero al mismo ritmo de la primera a la última",
+    notesDe: "Schnell, aber von der ersten bis zur letzten im gleichen Tempo",
+  },
+};
+
 /** How the notes of a session run by effort start: a new VMA gives it no pace. */
-const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
+const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes, ...Object.values(BY_EFFORT_ALONE).map((e) => e.notes)];
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {

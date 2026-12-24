@@ -105,7 +105,7 @@ export function duplicateReplacement(
  * From Zero to 30 Minutes and what a road beginner runs (progressions.ts). The
  * same one three times a week is the plan.
  */
-export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[12]|FAR-01[7-9]|RP-02[4-9]|RP-03[01])$/;
+export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[123]|FAR-01[7-9]|RP-02[4-9]|RP-03[01])$/;
 
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];

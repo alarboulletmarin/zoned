@@ -147,9 +147,17 @@ function selectStrengthSessions(
  * hips on a light one, always the same three sessions and nothing to buy. Drawn
  * from the whole catalogue it gave box jumps to someone coming back from an
  * injury. The legs rest the day after the long run and the eve of a hard one.
+ *
+ * An intermediate's is written the same way: the draw gave them box jumps the
+ * day after the long run. Their bounds come after the base, on rested legs.
  */
-const LEGS = "STR-006", CORE = "STR-008", HIPS = "STR-014";
-const beginnerStrength = (light: boolean, tiredLegs: boolean) => (light ? [HIPS] : tiredLegs ? [CORE, HIPS] : [LEGS, CORE, HIPS]);
+const LEGS = "STR-006", BOUNDS = "STR-013", CORE = "STR-008", RUNNER_CORE = "STR-010", HIPS = "STR-014";
+function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean, tiredLegs: boolean): string[] {
+  if (light) return [HIPS];
+  const core = level === "beginner" ? CORE : RUNNER_CORE;
+  const legs = level === "beginner" || phase === "base" ? LEGS : BOUNDS;
+  return tiredLegs ? [core, HIPS] : [legs, core, HIPS];
+}
 
 // ── Day Placement ───────────────────────────────────────────────
 
@@ -276,7 +284,7 @@ function findStrengthDays(
  *
  * @param weeks - The plan weeks (mutated in-place)
  * @param frequency - User-selected strength sessions per week (1-3)
- * @param level - A beginner gets the same three sessions all along
+ * @param level - Beginners and intermediates get written sessions, the others a draw
  */
 export async function addStrengthSuggestions(
   weeks: PlanWeek[],
@@ -309,18 +317,18 @@ export async function addStrengthSuggestions(
     // not a rest-day pairing, it is a hard day. Eves of hard runs only get
     // mobility, core or prehab.
     const strengthPhase = week.isRecoveryWeek ? "recovery" : phase;
-    const isBeginner = level === "beginner";
+    const isWritten = level === "beginner" || level === "intermediate";
     // A week is read with its neighbours. The first one stands in for the week it
     // lacks, so its strength keeps the days of the others. So does race week: its
     // light session is better far from the race than away from the long run.
     const before = (weeks[i + 1] && weeks[i - 1]) ?? week;
     const after = weeks[i + 1] ?? week;
-    const strengthDays = findStrengthDays(week.sessions, effectiveFrequency, isBeginner ? { before, after } : undefined);
+    const strengthDays = findStrengthDays(week.sessions, effectiveFrequency, isWritten ? { before, after } : undefined);
     const weekIds = new Set<string>();
 
     for (const { dayOfWeek, beforeHardDay, tiredLegs } of strengthDays) {
-      const candidates = isBeginner
-        ? beginnerStrength(strengthPhase === "recovery" || phase === "taper", beforeHardDay || tiredLegs)
+      const candidates = isWritten
+        ? writtenStrength(level, phase, strengthPhase === "recovery" || phase === "taper", beforeHardDay || tiredLegs)
           .flatMap((id) => allSessions.filter((s) => s.id === id))
         : selectStrengthSessions(
           allSessions,

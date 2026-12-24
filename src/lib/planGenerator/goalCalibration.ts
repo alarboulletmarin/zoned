@@ -94,6 +94,13 @@ const TRUSTED_VMA: Record<Difficulty, [number, number]> = {
 const EASY_NEXT_TO_RACE = { min: 1.04, max: 1.12 };
 
 /**
+ * Threshold next to marathon pace, as Daniels' tables and the published plans
+ * have it. Read from the VMA a marathon time asks for, it came out faster than
+ * the same runner's 10K pace. A beginner's plan has no threshold session.
+ */
+const THRESHOLD_NEXT_TO_MARATHON = { min: 0.92, max: 0.955 };
+
+/**
  * The paces a plan is built on: the runner's VMA, or the one their target asks
  * for. A slow half or marathon is raced at what the table calls easy, so the
  * easy runs start a step slower than the race pace.
@@ -109,7 +116,10 @@ export function planPaces(
     ? calculateTrainingPaces(vma, runnerLevel)
     : { ...calculateTrainingPaces(Math.min(highest, Math.max(lowest, asked)), runnerLevel), estimated: true };
   const slowest = racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm)?.max ?? 0;
-  return { ...paces, E: { min: Math.max(paces.E.min, slowest * EASY_NEXT_TO_RACE.min), max: Math.max(paces.E.max, slowest * EASY_NEXT_TO_RACE.max) } };
+  const E = { min: Math.max(paces.E.min, slowest * EASY_NEXT_TO_RACE.min), max: Math.max(paces.E.max, slowest * EASY_NEXT_TO_RACE.max) };
+  if (vma || raceDistance !== "marathon" || runnerLevel === "beginner") return { ...paces, E };
+  const T = { min: Math.max(paces.T.min, targetPaceMinKm * THRESHOLD_NEXT_TO_MARATHON.min), max: Math.max(paces.T.max, targetPaceMinKm * THRESHOLD_NEXT_TO_MARATHON.max) };
+  return { ...paces, E, T };
 }
 
 /** How far above those paces a target may be: an estimate has already gone up to it */

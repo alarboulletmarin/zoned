@@ -124,7 +124,7 @@
     "warmupTemplate.1.description": "Técnica de carrera y aceleraciones"
   },
   "VMA-006": {
-    "$src": "1e646581",
+    "$src": "de3ab7e3",
     "coachingTips": [
       "Ritmo VAM mantenido durante un minuto",
       "Recuperación completa antes de volver a salir",
@@ -134,18 +134,18 @@
       "Salir demasiado rápido",
       "No respetar el minuto completo de recuperación"
     ],
-    "cooldownStructure.0.description": "Trote de recuperación",
-    "cooldownTemplate.0.description": "Trote de recuperación",
-    "description": "Alterna 1 minuto rápido / 1 minuto lento. Excelente equilibrio entre intensidad y volumen.",
-    "mainSetStructure.0.between.0.description": "1min de trote en Z1",
-    "mainSetStructure.0.steps.0.description": "1min a ritmo VAM",
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "1 minuto rápido, 1 minuto muy lento, y vuelta a empezar. Rápido es tu ritmo VAM, el que podrías mantener unos seis minutos: el último minuto se corre como el primero.",
+    "mainSetStructure.0.between.0.description": "1 min muy despacio, corriendo o caminando",
+    "mainSetStructure.0.steps.0.description": "1 min rápido, siempre al mismo ritmo",
     "mainSetTemplate.0.description": "12x(1min a ritmo VAM / 1min de recuperación)",
-    "mainSetTemplate.0.recovery": "1min de trote en Z1",
+    "mainSetTemplate.0.recovery": "1 min muy despacio, corriendo o caminando",
     "name": "Intervalos 1min/1min",
-    "warmupStructure.0.description": "Trote progresivo",
-    "warmupStructure.1.description": "Técnica de carrera",
-    "warmupTemplate.0.description": "Trote progresivo",
-    "warmupTemplate.1.description": "Técnica de carrera"
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   },
   "VMA-007": {
     "$src": "6835ef10",

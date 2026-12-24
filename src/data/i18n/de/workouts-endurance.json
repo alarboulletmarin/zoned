@@ -740,7 +740,7 @@
     "warmupTemplate.0.description": "Zügiges Gehen"
   },
   "END-035": {
-    "$src": "b03bc30b",
+    "$src": "125a0435",
     "coachingTips": [
       "Wenn du deine Sätze nicht mehr beenden kannst, werde langsamer",
       "Geh eine Minute, wenn du es brauchst, und lauf dann weiter",
@@ -751,7 +751,7 @@
       "Auf das Tempo der Uhr achten statt auf den eigenen Atem",
       "Eine verpasste Einheit nachholen, indem du die nächste verdoppelst"
     ],
-    "description": "Ein ruhiger Lauf, vom Anfang bis zum Ende im gleichen Tempo: so, dass du reden kannst, ohne außer Atem zu kommen. Das ist die alltägliche Einheit in einem Einsteigerplan.",
+    "description": "Ein ruhiger Lauf, vom Anfang bis zum Ende im gleichen Tempo: so, dass du reden kannst, ohne außer Atem zu kommen. Das ist die Einheit, die in einem Plan am häufigsten vorkommt.",
     "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
     "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
     "name": "Lockerer Lauf"

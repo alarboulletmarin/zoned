@@ -167,6 +167,8 @@ export function calculateLongRunProgression(
   startWeeklyKm?: number,
   /** Recovery weeks of the volume model: the long run steps back on those */
   recoveryWeeks: number[] = [],
+  maxMinutes: number = MAX_LONG_RUN_MINUTES[raceDistance],
+  declaredShare = DECLARED_LONG_RUN_SHARE,
 ): LongRunTarget[] {
   const config = LONG_RUN_CONFIG[raceDistance];
   const raceDistanceKm = getRaceDistanceKm(raceDistance);
@@ -177,7 +179,7 @@ export function calculateLongRunProgression(
   const easyPace = (paces.E.min + paces.E.max) / 2;
   const distanceTarget = raceDistanceKm * config.peakFraction;
   const volumeTarget = (peakWeeklyKm ?? 0) * LONG_RUN_VOLUME_SHARE;
-  const durationCapKm = easyPace > 0 ? MAX_LONG_RUN_MINUTES[raceDistance] / easyPace : Infinity;
+  const durationCapKm = easyPace > 0 ? maxMinutes / easyPace : Infinity;
   const peakKm = roundKm(Math.min(
     Math.max(distanceTarget, volumeTarget),
     config.absoluteMaxKm,
@@ -193,7 +195,7 @@ export function calculateLongRunProgression(
   const startKm = Math.min(
     peakKm,
     comfortCap,
-    Math.max(peakKm * config.startFraction, openingShare, (currentLongRunKm ?? 0) * DECLARED_LONG_RUN_SHARE),
+    Math.max(peakKm * config.startFraction, openingShare, (currentLongRunKm ?? 0) * declaredShare),
   );
 
   // 2. Calculate the ideal increment to reach peak exactly on time.

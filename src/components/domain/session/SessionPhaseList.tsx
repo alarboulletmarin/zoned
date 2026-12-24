@@ -110,7 +110,7 @@ function Steps({
             {/* Un seul tour n'a pas d'entre-deux. */}
             {step.count > 1 && step.between && step.between.length > 0 && (
               <>
-                {unit !== "reps" && <span className="zn-plist__between">{t(`structure.between.${unit}`)}</span>}
+                <span className="zn-plist__between">{t(`structure.between.${unit}`)}</span>
                 <Steps steps={step.between} path={`${own}.b`} ctx={ctx} inSets={inSets || unit === "sets"} />
               </>
             )}

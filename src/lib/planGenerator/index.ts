@@ -47,17 +47,24 @@ import { buildWalkRunWeeks, walkRunEntry, WALK_RUN_DONE_KM, WALK_RUN_SESSIONS, W
 import { goalDemandFactor, planPaces, racePaceFor } from "./goalCalibration";
 import {
   firstStepWeek,
+  intermediateLongRunShare,
+  intermediateMaxGrowth,
+  minutesWithBlocks,
   fitWrittenWeek,
   keepWritten,
   paceReminder,
-  placeSteps,
+  postponeBlocks,
+  runByEffort,
+  placeProgram,
   stepOf,
   writtenRaceWeek,
-  writtenSteps,
+  writtenProgram,
   writtenWeek,
   writtenTaperWeeks,
   FIRST_LONG_RUN_SHARE,
+  INTERMEDIATE_LONG_RUN_MIN,
   LONG_LONG_RUN_MIN,
+  racePaceLongRunKm,
   WRITTEN_LONG_RUN_SHARE,
   type WeeksBefore,
 } from "./progressions";
@@ -361,8 +368,9 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Step 5: Calculate phases
   const trainingGoal = config.trainingGoal;
-  // A road beginner's sessions are written down, the others are drawn
-  const steps = writtenSteps(config);
+  // A road beginner's or intermediate's sessions are written down, the others are drawn
+  const program = writtenProgram(config);
+  const isWrittenIntermediate = !!program && config.runnerLevel === "intermediate";
 
   let phases;
   if (purposeConfig) {
@@ -395,7 +403,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       phases.push({ phase: "peak" as const, startWeek: w, endWeek: w + peakWeeks - 1 });
     }
   } else {
-    phases = calculatePhases(totalWeeks, effectiveDistance, trainingGoal, steps ? writtenTaperWeeks(effectiveDistance, config) : undefined);
+    phases = calculatePhases(totalWeeks, effectiveDistance, trainingGoal, program ? writtenTaperWeeks(effectiveDistance, config) : undefined);
   }
 
   // Someone who hardly runs starts by walking and running, below the volume
@@ -437,6 +445,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       : 1,
     purposeConfig?.startVolumeMultiplier,
     intermediateRaceWeeks ?? [],
+    isWrittenIntermediate ? intermediateMaxGrowth(effectiveDistance) : undefined,
   );
 
   // Step 7: Calculate training paces (already done above)
@@ -447,24 +456,38 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Whoever runs 25 km in three runs is used to more than a beginner's opening
   // long run. Unsaid, it is taken to be 12 km at most.
-  const usualLongRunKm = steps ? Math.min(12, (config.currentWeeklyKm ?? 0) / config.daysPerWeek * 1.2) : 0;
-  const opensHigher = usualLongRunKm > Math.max(MAX_COMFORTABLE_START.beginner, (config.currentWeeklyKm ?? 0) * 0.25);
+  const usualRunKm = program ? (config.currentWeeklyKm ?? 0) / config.daysPerWeek : 0;
+  const usualLongRunKm = Math.min(12, usualRunKm * 1.2);
+  // Said, it is at least one of the usual runs: 60 km a week never went with a longest run of 3 km
+  const longestKm = config.currentLongRunKm && Math.max(config.currentLongRunKm, Math.round(usualRunKm));
+  const opensHigher = usualLongRunKm > Math.max(MAX_COMFORTABLE_START[config.runnerLevel], (config.currentWeeklyKm ?? 0) * 0.25);
   const longRunTargets = calculateLongRunProgression(
     totalWeeks,
     effectiveDistance,
     config.runnerLevel,
     taperWeekCount,
     paces,
-    config.currentLongRunKm ?? (opensHigher ? usualLongRunKm : undefined),
+    longestKm ?? (opensHigher ? usualLongRunKm : undefined),
     trainingGoal,
     intermediateRaceWeeks,
     Math.max(0, ...volumeProgression.map((v) => v.targetKm)),
     volumeProgression[0]?.targetKm,
     volumeProgression.filter((v) => v.isRecoveryWeek).map((v) => v.weekNumber),
+    isWrittenIntermediate ? INTERMEDIATE_LONG_RUN_MIN[effectiveDistance] : undefined,
+    isWrittenIntermediate ? 1 : undefined,
   );
-  const placedSteps = steps && placeSteps(steps, volumeProgression, phases, intermediateRaceWeeks,
-    purposeConfig ? Math.max(3, purposeConfig.firstKeySessionWeek) : firstStepWeek(config),
-    volumeProgression[0].targetKm / config.daysPerWeek);
+  const easyPace = (paces.E.min + paces.E.max) / 2;
+  const placed = program && placeProgram(program, volumeProgression, phases, intermediateRaceWeeks,
+    {
+      runnerLevel: config.runnerLevel,
+      kmPerRun: volumeProgression[0].targetKm / config.daysPerWeek,
+      firstWeek: purposeConfig ? Math.max(3, purposeConfig.firstKeySessionWeek) : firstStepWeek(config),
+    },
+    (week) => {
+      if (getPhaseForWeek(week, phases) === "taper") return easyPace * longRunTargets[week - 1].distanceKm;
+      const [longRun, volume] = [longRunTargets[week - 2], volumeProgression[week - 2]];
+      return easyPace * racePaceLongRunKm(Math.min(longRun.distanceKm, volume.targetKm * intermediateLongRunShare(effectiveDistance, config.daysPerWeek)), easyPace);
+    });
   const racePace = isRacePlan
     ? racePaceFor(paces, effectiveDistance, config.runnerLevel, config.targetPaceMinKm)
     : undefined;
@@ -507,24 +530,26 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const rawLongRunTarget = longRunTargets.find(lr => lr.weekNumber === weekNum);
     const lastLongRun = weeks.at(-1)?.sessions.find((s) => s.sessionType === "long_run");
     /** A beginner's long run between two of close to three hours is a shorter one */
-    const isShorterLongRun = !!steps && isLoadWeek(weekNum) && isLoadWeek(weekNum + 1)
-      && (lastLongRun?.estimatedDurationMin ?? 0) >= LONG_LONG_RUN_MIN;
+    const isShorterLongRun = !!placed?.long.has(weekNum) || (!!program && isLoadWeek(weekNum) && isLoadWeek(weekNum + 1)
+      && (lastLongRun?.estimatedDurationMin ?? 0) >= LONG_LONG_RUN_MIN);
     // No week lets the long run swallow most of its volume, and none stretches
     // it far past the longest one so far.
     const longRunTarget = rawLongRunTarget
       ? (() => {
           // Written, it never goes back down between two light weeks
-          const least = steps && isLoadWeek(weekNum) && !isShorterLongRun && !rawLongRunTarget.isStepBack ? before?.longRunKm ?? 0 : 0;
+          const least = program && isLoadWeek(weekNum) && !isShorterLongRun && !rawLongRunTarget.isStepBack ? before?.longRunKm ?? 0 : 0;
           const capped = Math.max(least, Math.min(
-            capLongRunToWeeklyShare(
-              rawLongRunTarget.distanceKm,
-              targetKm,
-              effectiveDistance,
-              config.daysPerWeek,
-              steps && weekNum === 1 && !config.currentLongRunKm ? FIRST_LONG_RUN_SHARE
-                : steps ? WRITTEN_LONG_RUN_SHARE[effectiveDistance] : undefined,
-            ),
-            isShorterLongRun ? peakLongRunKm * RECOVERY_LONG_RUN_PCT
+            isWrittenIntermediate && weekNum > 1
+              ? Math.min(rawLongRunTarget.distanceKm, targetKm * intermediateLongRunShare(effectiveDistance, config.daysPerWeek))
+              : capLongRunToWeeklyShare(
+                rawLongRunTarget.distanceKm,
+                targetKm,
+                effectiveDistance,
+                config.daysPerWeek,
+                program && weekNum === 1 && !config.currentLongRunKm ? FIRST_LONG_RUN_SHARE
+                  : program ? WRITTEN_LONG_RUN_SHARE[effectiveDistance] : undefined,
+              ),
+            isShorterLongRun ? (placed?.long.has(weekNum) ? racePaceLongRunKm(peakLongRunKm, easyPace) : peakLongRunKm * RECOVERY_LONG_RUN_PCT)
               : peakLongRunKm > 0 ? peakLongRunKm + maxLongRunStep(peakLongRunKm) : Infinity,
           ));
           const ratio = rawLongRunTarget.distanceKm > 0
@@ -537,6 +562,10 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
           };
         })()
       : rawLongRunTarget;
+
+    // The long run did not grow enough for its blocks: it stays easy, and they come at the next one
+    const blocks = placed?.long.get(weekNum);
+    if (blocks && longRunTarget && longRunTarget.distanceKm * easyPace < minutesWithBlocks(blocks) - 5) postponeBlocks(placed!, weekNum, phase === "taper");
 
     // Track peaks (will be recalculated from actual sessions below)
     if (longRunTarget && longRunTarget.distanceKm > peakLongRunKm) {
@@ -560,15 +589,15 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
         raceInLastWeek ? isoDayOfWeek(config.raceDate) : config.longRunDay,
         config.runnerLevel,
         allWorkouts,
-        (paces.E.min + paces.E.max) / 2,
+        easyPace,
         targetKm,
         trainingGoal,
       );
-      if (steps) {
+      if (placed) {
         const race = raceWeek.sessions.find((s) => s.workoutId === "__race_day__")!;
-        const jogs = writtenRaceWeek(config, effectiveDistance, race.dayOfWeek, targetKm, (paces.E.min + paces.E.max) / 2, weeks.at(-1));
+        const jogs = writtenRaceWeek(config, effectiveDistance, race.dayOfWeek, targetKm, easyPace, weeks.at(-1));
         const reminder = jogs.length > 1 && race.dayOfWeek - jogs[0].dayOfWeek >= SHARPENER_MIN_DAYS_BEFORE_RACE
-          && paceReminder(placedSteps!, config, jogs[0].dayOfWeek);
+          && paceReminder(placed, config, jogs[0].dayOfWeek);
         const built = reminder && buildSession({
           slot: reminder, phase, weekInPhase: 0, totalPhaseWeeks: 1, volumePercent, difficulty: config.runnerLevel,
           raceDistance: effectiveDistance, allWorkouts, usedWorkoutIds: [], paces, racePace,
@@ -579,12 +608,11 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       // Report what is actually scheduled, not the model's target: race week
       // announced 30 km for two 25-minute jogs. The race itself is an event,
       // not training volume, so it stays out of the weekly total.
-      const easyPaceRaceWeek = (paces.E.min + paces.E.max) / 2;
       raceWeek.targetKm = Math.round(
         raceWeek.sessions.reduce((sum, s) => {
           if (s.workoutId === "__race_day__") return sum;
           if (s.targetDistanceKm && s.targetDistanceKm > 0) return sum + s.targetDistanceKm;
-          return sum + s.estimatedDurationMin / easyPaceRaceWeek;
+          return sum + s.estimatedDurationMin / easyPace;
         }, 0),
       );
       raceWeek.weeklyLoadScore = Math.round(
@@ -606,7 +634,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     if (!isRecoveryWeek) loadWeeks++;
 
     // Build week template (slot distribution, goal-adjusted)
-    const slots = placedSteps ? writtenWeek(config.daysPerWeek, config.longRunDay, placedSteps.get(weekNum)) : buildWeekTemplate(
+    const slots = program ? writtenWeek(program, placed!, weekNum, config.daysPerWeek, config.longRunDay) : buildWeekTemplate(
       config.daysPerWeek,
       config.longRunDay,
       phase,
@@ -639,7 +667,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     // runs four easy weeks first), then hold a soft quality only. "endurance"
     // used to sit in that list: drawn into a key slot, it fetched a hard
     // 90-minute endurance template for week 1 of a return from injury.
-    if (purposeConfig && !steps) {
+    if (purposeConfig && !program) {
       const softKeyTypes: SessionType[] = purpose === "base_building"
         ? ["fartlek", "tempo", "hills"]
         : ["fartlek"];
@@ -674,11 +702,10 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     // Rough size of a non-long-run session this week, so the selector can pick
     // templates that already fit instead of leaning on the volume fit to resize
     // them. Key sessions keep their own structure, hence the easy-pace estimate.
-    const easyPaceForSlots = (paces.E.min + paces.E.max) / 2;
     const nonLongRunSlots = Math.max(1, slots.length - 1);
     const kmLeftForOthers = Math.max(0, targetKm - (longRunTarget?.distanceKm ?? 0));
     const targetEasyMin = kmLeftForOthers > 0
-      ? Math.round((kmLeftForOthers / nonLongRunSlots) * easyPaceForSlots)
+      ? Math.round((kmLeftForOthers / nonLongRunSlots) * easyPace)
       : undefined;
 
     // Build sessions using the session builder (select + scale + annotate)
@@ -763,15 +790,14 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       fitTargetKm = Math.min(targetKm, Math.round(deliveredPeakKm * (volumePercent / 100)));
     } else if (isShorterLongRun) {
       // The other runs stay as they were
-      fitTargetKm = lastLoadWeekKm - (lastLongRun!.targetDistanceKm! - longRunTarget!.distanceKm);
+      fitTargetKm = Math.round(before!.weekKm) - (before!.longRunKm - longRunTarget!.distanceKm);
     } else if (lastLoadWeekKm > 0) {
       fitTargetKm = Math.min(targetKm, Math.round(lastLoadWeekKm * (1 + MAX_WEEKLY_VOLUME_INCREASE)));
     }
 
-    const easyPace = (paces.E.min + paces.E.max) / 2;
     const longRunMin = sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin;
-    if (steps) {
-      fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before);
+    if (program) {
+      fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel);
       const longRun = sessions.find((s) => s.sessionType === "long_run")!;
       const weekKm = sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
       if (isLoadWeek(weekNum) && !isShorterLongRun) {
@@ -834,7 +860,6 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   const goalRace = isRacePlan ? weeks.at(-1)?.sessions.find((s) => s.workoutId === "__race_day__") : undefined;
   const lastWeekBefore = weeks.at(-2);
   if (goalRace && lastWeekBefore) {
-    const easyPace = (paces.E.min + paces.E.max) / 2;
     const jogs = plainJogs(allWorkouts, config.runnerLevel);
     if (!lastWeekBefore.intermediateRace) {
       easeWeekBeforeRace(lastWeekBefore, goalRace.dayOfWeek, effectiveDistance, jogs, easyPace);
@@ -842,10 +867,11 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     spaceSharpener(lastWeekBefore, weeks.at(-1)!, goalRace.dayOfWeek, jogs, easyPace);
   }
 
-  if (steps) keepWritten(weeks, steps, placedSteps!, built);
+  if (program) keepWritten(weeks, program, placed!, built);
 
   const templates = new Map(allWorkouts.map((w) => [w.id, w]));
   for (const week of weeks) {
+    if (program) week.sessions = week.sessions.map((s) => runByEffort(s, !!(config.vma || config.targetPaceMinKm)));
     week.sessions = week.sessions.map((s) =>
       withFinalNotes(s, templates.get(s.workoutId), effectiveDistance, config.elevationGain));
     week.weeklyLoadScore = Math.round(week.sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0));
@@ -911,7 +937,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const week1 = weeks[0];
     const kept = week1.sessions.filter((s) => s.dayOfWeek >= firstDay);
     if (kept.length !== week1.sessions.length) {
-      const easy = (paces.E.min + paces.E.max) / 2;
+      const easy = easyPace;
       week1.sessions = kept;
       week1.targetKm = Math.round(
         kept.reduce((sum, s) => {

@@ -71,6 +71,14 @@ describe("the paces of a plan", () => {
     }
   });
 
+  test("threshold is a little faster than marathon pace, never faster than a 10K", () => {
+    for (const [level, minutes] of [["intermediate", 210], ["intermediate", 240], ["intermediate", 270], ["advanced", 190], ["elite", 150]] as const) {
+      const { plan, target } = paces(level, "marathon", minutes);
+      expect(plan.T.min / target).toBeGreaterThanOrEqual(0.915);
+      expect(plan.T.max / target).toBeLessThan(1);
+    }
+  });
+
   test("a target out of reach gives the predicted pace, slower than asked", () => {
     for (const [level, distance, minutes, vma] of [["beginner", "5K", 20], ["beginner", "marathon", 200], ["beginner", "10K", 60, 10]] as [Difficulty, keyof typeof KM, number, number?][]) {
       const { plan, race, target } = paces(level, distance, minutes, vma);

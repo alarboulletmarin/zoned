@@ -124,7 +124,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
   },
   "VMA-006": {
-    "$src": "1e646581",
+    "$src": "de3ab7e3",
     "coachingTips": [
       "VO2max-Tempo eine Minute lang halten",
       "Vor dem Neustart vollständig erholen",
@@ -134,18 +134,18 @@
       "Zu schnell beginnen",
       "Die volle Erholungsminute nicht einhalten"
     ],
-    "cooldownStructure.0.description": "Regeneratives Traben",
-    "cooldownTemplate.0.description": "Regeneratives Traben",
-    "description": "Abwechselnd 1 Minute schnell und 1 Minute langsam. Ausgezeichnete Balance zwischen Intensität und Umfang.",
-    "mainSetStructure.0.between.0.description": "1min in Z1 traben",
-    "mainSetStructure.0.steps.0.description": "1min VO2max",
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "1 Minute schnell, 1 Minute sehr langsam, und wieder von vorn. Schnell heißt dein VO2max-Tempo, das du etwa sechs Minuten halten könntest: Die letzte Minute läufst du wie die erste.",
+    "mainSetStructure.0.between.0.description": "1 min sehr langsam laufen oder gehen",
+    "mainSetStructure.0.steps.0.description": "1 min schnell, immer im gleichen Tempo",
     "mainSetTemplate.0.description": "12x(1min VO2max / 1min Erholung)",
-    "mainSetTemplate.0.recovery": "1min in Z1 traben",
+    "mainSetTemplate.0.recovery": "1 min sehr langsam laufen oder gehen",
     "name": "1min/1min-Intervalle",
-    "warmupStructure.0.description": "Progressives Traben",
-    "warmupStructure.1.description": "Lauf-ABC",
-    "warmupTemplate.0.description": "Progressives Traben",
-    "warmupTemplate.1.description": "Lauf-ABC"
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "VMA-007": {
     "$src": "6835ef10",
