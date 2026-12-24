@@ -26,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Without a VMA, the threshold pace of a marathon plan is set next to the marathon pace. It came out faster than the same runner's 10K pace.
 - An advanced or elite runner's race plan on the road is written step by step as well, with the same easy run and two harder days from five runs a week: race pace and fast minutes, threshold in turn with them for a 5K, and threshold for a marathon. Marathon pace is run inside the long run, up to two or three blocks of 25 minutes, and on a weekday in the weeks between. A new session joins the library for it.
 - At these levels the week grows by about 7% at a time, the biggest one is at most 30% above the first, 60% for an advanced marathon and 45% for an elite one, and the easy runs shorten before the long run of a marathon does. A 5K tapers over two weeks. Someone who runs less than seven kilometres at a time gets the sessions of an intermediate, whatever the level.
+- A plan to build a base is written step by step at every level: minutes at speed, then two, three and four blocks of 8 minutes at threshold, two harder days from five runs of 7 km a week. It changed its hard session every week, stairs one week and an unmeasured fartlek the next.
+- A return from injury is easy running at every level, with four weeks before the first short pick-ups and nothing harder after them. It could ask for one minute at maximum effort in its last week. The week follows what you run today, a tenth more at a time, and the long run comes back with the rest.
+- A return from injury from 0 km a week reaches thirty minutes in a row in six steps instead of ten, then goes on with easy runs over the weeks left. An eight-week plan stopped at two times 12 minutes.
 - Strength above beginner is written as well: legs without equipment, then bounds once the base is over, a short core session, hips in light weeks. Box jumps could land the day after the long run.
 - A session says that its recovery comes between repetitions, in its text and in its list of steps. Three times 8 minutes then 2 minutes easy read as if two easy minutes followed the last one.
 - In these plans, a long run of more than an hour and a half takes a minute of walking every ten minutes, to drink and eat as on race day. Two long runs of close to three hours always have a shorter one between them, and whoever wants to finish a marathon no longer has marathon-pace sessions to run.
@@ -53,6 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The ready-made marathon plan follows the same rule: the Monday after a 3 h 14 long run goes from 2 h 05 to 1 h 29, and its peak from 79 to 77 km. The ready-made marathon, intermediate half marathon and short trail plans no longer show a recovery run at threshold pace.
 - A made-to-measure Get started plan begins where you are. Declaring 0 km a week gave 12 km the first week, with 41 minutes in a row. Up to 9 km a week, it now starts by alternating running and walking, three outings a week, over the weeks and around the day you choose, and never climbs faster than one step a week.
 - A race plan or a return from injury also begins where you are. From 0 km a week, a first 10 km plan asked for 41 minutes in a row the first week. Up to 9 km a week, both now start by alternating running and walking (a race plan does so at the beginner level). The usual race plan takes over once you run thirty minutes in a row, if at least four weeks are left.
+- The volume of a small week keeps growing. Rounded to the kilometre, 12 km a week and 3% more stayed at 12 km for the whole plan.
 - A generated week holds one long run, and its easy sessions last two thirds of it at most. A beginner asking for three sessions got two runs of an hour and a half.
 - The long run of a generated plan grows one step at a time. It followed its own light-week calendar next to the plan's, which gave two short long runs in a row, then a jump. It also opens closer to the long run you declare. (#355, #206)
 - A long run lasts what its distance takes. Nearly half of the plans gave a duration longer than the kilometres next to it, up to twice as long. (#355)
@@ -71,6 +75,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A plan without a race no longer calls its last week Race Week. (#306)
 - On a phone, the library's zone filters no longer overlap (one column up to 380px), and a taper too short for its label under the plan timeline leaves it out instead of breaking it letter by letter. (#306)
 - Without a VMA, the race pace of a half marathon or a marathon is no longer faster than the threshold pace.
+- In German, a plan that starts by walking and running has its translated name.
 - In German, runner levels are clearer, and the names, weeks and pace notes of a generated plan are translated.
 - A session without its own share card uses the library card.
 - Plurals, decimal commas, weekly units and a clipped start date on plan cards.

@@ -170,7 +170,7 @@ describe("generated plans", () => {
     }
   });
 
-  test("a return from injury holds no key session before week 5 and starts with walk-run", async () => {
+  test("a return from injury holds no key session before week 5, only easy runs", async () => {
     const c = CASES.find((x) => x.planPurpose === "return_from_injury")!;
     const plan = await planFor(c);
     for (const { week, session } of runs(plan)) {
@@ -178,13 +178,6 @@ describe("generated plans", () => {
         expect(session.isKeySession, `S${week.weekNumber} ${session.workoutId}`).toBe(false);
         expect(HARD.has(session.sessionType), `S${week.weekNumber} ${session.sessionType}`).toBe(false);
       }
-    }
-    const workouts = await loadAllWorkouts();
-    const byId = new Map(workouts.map((w) => [w.id, w]));
-    const week1 = plan.weeks[0].sessions.filter((s) => s.sessionType !== "long_run" && s.sessionType !== "strength");
-    expect(week1.length).toBeGreaterThan(0);
-    for (const s of week1) {
-      expect(byId.get(s.workoutId)!.selectionCriteria.tags).toContain("walk-run");
     }
   });
 

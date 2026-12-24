@@ -63,6 +63,8 @@ export interface Program {
   between?: string[];
   /** Blocks at race pace inside every other long run, which is shorter for it */
   long?: string[];
+  /** The harder day follows a day without running */
+  onFreshLegs?: boolean;
 }
 
 /** Whoever wants to finish keeps to the pick-ups, or gets to know a half's pace late */
@@ -112,6 +114,12 @@ const ELITE: Steps = {
   semi: ["RP-024 x4", "RP-026 x4", "RP-030 x3"],
   marathon: ["THR-002 x3", "THR-002 x4", "THR-002 x5", "THR-002 x6"],
 };
+/** Without a race there is no pace to learn: minutes at speed, then longer blocks at threshold */
+const TO_BUILD_A_BASE: Record<PastBeginner, string[]> = {
+  intermediate: ["FAR-018", "VMA-006 x8", "THR-002 x2", "THR-002 x3"],
+  advanced: ["THR-002 x2", "THR-002 x3", "THR-002 x4"],
+  elite: ["THR-002 x3", "THR-002 x4", "THR-002 x5"],
+};
 /** A time is prepared with two harder days from this many runs a week, and only when they are not short ones */
 const TWO_HARD_DAYS_FROM = 5;
 /** What an intermediate runs at a time, on average: below it, neither two harder days, nor a start at race pace, nor the sessions of the levels above */
@@ -132,31 +140,42 @@ const aimsAtTime = ({ runnerLevel = "beginner", trainingGoal, targetPaceMinKm }:
   trainingGoal !== "finish" && (runnerLevel !== "beginner" || !!targetPaceMinKm);
 
 /**
- * What this plan is made of, or null when it is still drawn. Without a race
- * there is no pace to learn. Coming back from an injury follows its own rules.
+ * What this plan is made of, or null when it is still drawn. Coming back from
+ * an injury is easy running at every level, with the pick-ups of a beginner
+ * after four weeks.
  */
 export function writtenProgram(
   { planPurpose = "race", practice = "road", raceDistance, daysPerWeek = 4, currentWeeklyKm, currentLongRunKm = Infinity, ...goal }: Partial<AssistedPlanConfig>,
 ): Program | null {
   const timed = aimsAtTime(goal);
+  // The longest pick-ups would outlast the long run, and leave the easy runs nothing to grow with
+  if (planPurpose === "return_from_injury") return { main: PICK_UPS.slice(0, 2), intro: 0, onFreshLegs: true };
+  if (planPurpose === "beginner_start") return { main: PICK_UPS, intro: 0 };
+  if (planPurpose === "base_building" && practice !== "road") return null;
   if (goal.runnerLevel === "beginner") {
-    if (planPurpose === "return_from_injury") return null;
-    if (planPurpose !== "race") return practice === "road" ? { main: PICK_UPS, intro: 0 } : null;
+    if (planPurpose === "base_building") return { main: PICK_UPS, intro: 0 };
     const main = raceDistance && (timed ? FOR_A_TIME : TO_FINISH)[raceDistance];
     return main ? { main, intro: timed ? 1 : 0 } : null;
   }
-  if (!goal.runnerLevel || planPurpose !== "race" || !raceDistance) return null;
+  if (!goal.runnerLevel || (planPurpose === "race" && !raceDistance)) return null;
   // Without the week, the longest run says it: nobody averages more than that
   const kmPerRun = currentWeeklyKm !== undefined ? currentWeeklyKm / daysPerWeek
     : Math.min(LEVEL_TYPICAL_WEEKLY_KM[goal.runnerLevel] / daysPerWeek, currentLongRunKm);
   const runsFar = kmPerRun >= INTERMEDIATE_KM_PER_RUN;
   const hasRoomForTwo = daysPerWeek >= TWO_HARD_DAYS_FROM && runsFar;
   // A fast runner who runs little these days comes back through the sessions of an intermediate
-  if (goal.runnerLevel !== "intermediate" && runsFar) {
-    const main = (goal.runnerLevel === "elite" ? ELITE : ADVANCED)[raceDistance];
+  const level = runsFar ? goal.runnerLevel : "intermediate";
+  if (!raceDistance || planPurpose === "base_building") {
+    const main = TO_BUILD_A_BASE[level];
+    if (!hasRoomForTwo) return { main, intro: 0 };
+    // The minutes at speed then have a day of their own
+    return { main: main.filter((step) => step.startsWith("THR-")), intro: 1, second: level === "intermediate" ? FAST_MINUTES : LONGER_FAST_MINUTES };
+  }
+  if (level !== "intermediate") {
+    const main = (level === "elite" ? ELITE : ADVANCED)[raceDistance];
     if (!main) return null;
     if (!timed) return { main: ADVANCED_TO_FINISH, intro: 0 };
-    const long = raceDistance === "marathon" ? LONGER_MARATHON_PACE_LONG_RUNS.slice(0, goal.runnerLevel === "elite" ? 2 : 3) : undefined;
+    const long = raceDistance === "marathon" ? LONGER_MARATHON_PACE_LONG_RUNS.slice(0, level === "elite" ? 2 : 3) : undefined;
     if (hasRoomForTwo) return { main, intro: 1, second: raceDistance === "5K" ? THRESHOLD_AND_SPEED : LONGER_FAST_MINUTES, between: long && ["RP-027 x2", "RP-027 x3"], long };
     return long ? { main, intro: 1, long } : { main: ["VMA-006 x8", "VMA-006 x10", ...main], intro: 2 };
   }
@@ -330,6 +349,8 @@ const RUN_DAYS: Record<number, RunDays> = {
   6: { easy: [2, 4, 5, 6], main: 3 },
   7: { easy: [1, 2, 4, 5, 6], main: 3 },
 };
+/** Four runs put two of them on consecutive days: after an injury, never the pick-ups second */
+const FRESH_LEGS_DAYS: Record<number, RunDays> = { 4: { easy: [2, 3], main: 5 } };
 const TWO_HARD_DAYS: Record<number, RunDays> = {
   5: { easy: [3, 6], main: 2, second: 4 },
   6: { easy: [3, 5, 6], main: 2, second: 4 },
@@ -337,7 +358,7 @@ const TWO_HARD_DAYS: Record<number, RunDays> = {
 };
 
 export function writtenWeek(program: Program, placed: Placed, weekNumber: number, daysPerWeek: number, longRunDay: number): WeekSlot[] {
-  const { easy, main, second } = (program.second && TWO_HARD_DAYS[daysPerWeek]) || RUN_DAYS[daysPerWeek] || RUN_DAYS[4];
+  const { easy, main, second } = (program.second && TWO_HARD_DAYS[daysPerWeek]) || (program.onFreshLegs && FRESH_LEGS_DAYS[daysPerWeek]) || RUN_DAYS[daysPerWeek] || RUN_DAYS[4];
   const on = (gap: number) => (longRunDay + gap) % 7;
   const easyRun = (gap: number): WeekSlot => ({ dayOfWeek: on(gap), slotType: "easy", sessionTypes: ["endurance"], workoutId: EASY_RUN });
   const hard = (step: string | undefined, gap: number) => (step ? stepSlot(step, on(gap)) : easyRun(gap));
@@ -416,6 +437,23 @@ export function fitWrittenWeek(sessions: PlanSession[], targetKm: number, easyPa
   longRun.estimatedDurationMin = longRun.targetDurationMin = minutesOf(longRun.targetDistanceKm!);
   if (level === "beginner" && longRun.estimatedDurationMin > WALK_BREAKS_OVER_MIN) longRun.workoutId = LONG_RUN_WALK;
   for (const s of easy) Object.assign(s, easyFor(minutes, easyPace));
+}
+
+/**
+ * Back from an injury, five more minutes on every easy run is more than a
+ * tenth of the week: they stayed at twenty minutes for months. They grow one
+ * after the other instead, up to the target and below the long run.
+ */
+export function growOneByOne(sessions: PlanSession[], targetKm: number, easyPace: number): void {
+  const longMin = sessions.find((s) => s.sessionType === "long_run")!.estimatedDurationMin;
+  let total = sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
+  for (const s of sessions.filter((s) => s.workoutId === EASY_RUN)) {
+    const longer = easyFor(s.estimatedDurationMin + 5, easyPace);
+    const grownKm = total + longer.targetDistanceKm! - s.targetDistanceKm!;
+    if (grownKm > targetKm || longer.estimatedDurationMin! > longMin) return;
+    Object.assign(s, longer);
+    total = grownKm;
+  }
 }
 
 const { steady, steadyBlocks, hour, race, fast } = BY_EFFORT_ALONE;

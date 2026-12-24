@@ -8,7 +8,7 @@ import { buildAssistedConfig, emptyPlanForm, PURPOSE_DEFAULTS, sessionsPerWeekOf
 import { getWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import { auditPlan } from "./audit";
 import { generatePlan } from "./index";
-import { WALK_RUN_STEPS, WALK_RUN_WEEKLY_MIN, walkRunEntry } from "./walkRun";
+import { WALK_RUN_STEPS, WALK_RUN_WEEKLY_MIN, walkRunEntry, RETURN_STEPS } from "./walkRun";
 
 const byId = new Map((await loadAllWorkouts()).map((w) => [w.id, w]));
 const ladder = getPrebuiltBySlug("zero-a-30-minutes")!.weeks;
@@ -77,6 +77,24 @@ describe("a made-to-measure start for someone who hardly runs", () => {
     for (const totalWeeksOverride of [10, 12, 16]) {
       const last = runsOf(await planOf({ totalWeeksOverride })).at(-1)!.at(-1)!;
       expect(last.notes).toStartWith("30 min de course");
+    }
+  });
+
+  test("someone who used to run gets there in six steps, then runs without walking", async () => {
+    for (const [planPurpose, runnerLevel] of [["return_from_injury", "beginner"], ["return_from_injury", "elite"], ["beginner_start", "advanced"]] as const) {
+      for (const currentWeeklyKm of [0, 5, 9]) for (const totalWeeksOverride of [4, 6, 7, 8, 11, 16]) for (const includeStrength of [true, false]) {
+        const plan = await planOf({ planPurpose, runnerLevel, currentWeeklyKm, totalWeeksOverride, includeStrength });
+        const label = `${planPurpose} ${runnerLevel} ${totalWeeksOverride} weeks from ${currentWeeklyKm} km`;
+        const expected = RETURN_STEPS.filter((step) => step >= walkRunEntry(plan.config)!).map((step) => stepIds[step]).slice(0, totalWeeksOverride);
+        const weeks = runsOf(plan);
+        expect(plan.weeks.map((w) => w.weekNumber), label).toEqual(Array.from({ length: totalWeeksOverride }, (_, i) => i + 1));
+        expect(weeks.slice(0, expected.length).map((s) => s[0].workoutId), label).toEqual(expected);
+        expect(weeks.slice(expected.length).flat().filter((s) => isStep(s.workoutId)), label).toEqual([]);
+        expect(Math.max(0, ...(weeks[expected.length] ?? []).map((s) => s.estimatedDurationMin)), label).toBeLessThanOrEqual(40);
+        expect(plan.weeks.some((w) => w.sessions.some((s) => s.sessionType === "strength")), label).toBe(includeStrength);
+        expect(auditPlan(plan).filter((f) => f.severity === "error"), label).toEqual([]);
+        for (const name of [plan.name, plan.nameEn, plan.nameIt, plan.nameEs, plan.nameDe]) expect(name, label).toContain(`${totalWeeksOverride}`);
+      }
     }
   });
 

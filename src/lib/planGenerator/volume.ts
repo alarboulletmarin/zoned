@@ -236,9 +236,10 @@ export function calculateVolumeProgression(
 
     // ── Normal build week ──
     if (w > 1) {
-      const prevNonRecovery = weeks.filter(wk => !wk.isRecoveryWeek).at(-1);
-      const prevKm = prevNonRecovery?.targetKm ?? firstKm;
-      currentKm = Math.min(adjustedPeakKm, prevKm * (1 + increaseRate));
+      const prevKm = weeks.filter(wk => !wk.isRecoveryWeek).at(-1)?.targetKm ?? firstKm;
+      const nextKm = prevKm * (1 + increaseRate);
+      // 12 km and 3 % more, rounded, stayed 12 km to the end: the exact figure goes on instead
+      currentKm = Math.min(adjustedPeakKm, Math.round(nextKm) > prevKm ? nextKm : currentKm * (1 + increaseRate));
     }
 
     // Micro-undulation at plateau: alternate 100 % / 93 % to avoid monotony

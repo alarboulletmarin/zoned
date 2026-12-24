@@ -425,16 +425,63 @@ describe("from 40 km a week", () => {
   });
 });
 
+describe("without a race", () => {
+  const LEVELS = ["beginner", "intermediate", "advanced", "elite"] as const;
+  const shapes = LEVELS.flatMap((runnerLevel) => [4, 6, 8, 10, 12, 16].flatMap((weeks) => [3, 4, 5].flatMap((daysPerWeek) => [undefined, 12, 25, 45].map((currentWeeklyKm) =>
+    ({ runnerLevel, weeks, daysPerWeek, currentWeeklyKm })))));
+  const generate = (planPurpose: PlanPurpose, { weeks, ...config }: (typeof shapes)[number]) =>
+    generatePlan(configFor("10K", weeks, { ...config, planPurpose, totalWeeksOverride: weeks, raceDate: undefined, raceDistance: undefined }));
+  const loadWeeks = (plan: TrainingPlan) => plan.weeks.filter((w) => !w.isRecoveryWeek);
+
+  test("after an injury, four easy weeks, then pick-ups at most, and a week never grows by more than a tenth or two km", async () => {
+    // Four runs at most, as the form asks
+    for (const shape of shapes.filter((s) => s.daysPerWeek < 5)) {
+      const plan = await generate("return_from_injury", shape);
+      const said = JSON.stringify(shape);
+      for (const w of plan.weeks) {
+        const others = runs(w).map((s) => s.workoutId).filter((id) => ![EASY_RUN, LONG_RUN, LONG_RUN_WALK].includes(id));
+        expect(others.every((id) => ["FAR-017", "FAR-018"].includes(id)) && others.length <= (w.weekNumber > 4 ? 1 : 0), `${said} S${w.weekNumber} ${others}`).toBe(true);
+      }
+      for (const w of plan.weeks) {
+        const long = runs(w).find((s) => s.sessionType === "long_run")!.estimatedDurationMin;
+        expect(runs(w).filter((s) => s.workoutId === EASY_RUN && s.estimatedDurationMin > long), `${said} S${w.weekNumber}`).toEqual([]);
+        for (const s of runs(w).filter((s) => s.isKeySession)) expect(runs(w).some((o) => (o.dayOfWeek + 1) % 7 === s.dayOfWeek), `${said} S${w.weekNumber}`).toBe(false);
+      }
+      // The long run comes back with the rest, not ahead of it
+      for (const w of loadWeeks(plan)) expect(Math.max(...runs(w).map((s) => s.targetDistanceKm ?? 0)) / km(w), `${said} S${w.weekNumber}`).toBeLessThan(shape.daysPerWeek > 3 ? 0.48 : 0.55);
+      const load = loadWeeks(plan).map(km);
+      // Easy runs stuck at twenty minutes held the whole week back
+      if (shape.weeks >= 12 && (shape.currentWeeklyKm ?? 0) / shape.daysPerWeek < (shape.runnerLevel === "beginner" ? 5 : 7)) expect(load.at(-1)! / load[0], `${said} ${load}`).toBeGreaterThan(1.2);
+      if (shape.runnerLevel === "elite" && shape.weeks === 16 && shape.currentWeeklyKm === 25) expect(load[5] / load[0], `${said} ${load}`).toBeGreaterThan(1.3);
+      load.forEach((x, i) => {
+        const most = Math.max(...load.slice(0, i));
+        if (i) expect(x - most, `${said} ${load.map(Math.round)}`).toBeLessThanOrEqual(Math.max(2, most * 0.1) + 1); // runs go by five minutes
+      });
+    }
+  });
+
+  test("a base is minutes at speed and threshold blocks, never a race pace, and ends above where it began", async () => {
+    for (const shape of shapes.filter((s) => s.weeks >= 8 && s.runnerLevel !== "beginner")) {
+      const plan = await generate("base_building", shape);
+      const said = JSON.stringify(shape);
+      expect(plan.weeks.flatMap(runs).filter((s) => /^RP-|^LR-02[34]/.test(s.workoutId)), said).toEqual([]);
+      expect(plan.weeks.some((w) => runs(w).some((s) => s.workoutId === "THR-002")), said).toBe(true);
+      expect(plan.weeks.filter((w) => new Set(runs(w).filter((s) => s.isKeySession).map((s) => s.workoutId)).size !== runs(w).filter((s) => s.isKeySession).length), said).toEqual([]);
+      expect(km(loadWeeks(plan).at(-1)!), said).toBeGreaterThan(km(plan.weeks[0]));
+    }
+  });
+});
+
 describe("where the written plan applies", () => {
-  test("beginners on the road, and every other level that races there", () => {
+  test("every road plan at every level, not the trail", () => {
     const written = (config: Partial<AssistedPlanConfig>) => writtenProgram(config) !== null;
     expect(written({ raceDistance: "10K", runnerLevel: "intermediate" })).toBe(true);
     expect(written({ raceDistance: "trail_short", runnerLevel: "beginner" })).toBe(false);
     expect(written({ raceDistance: "trail_short", runnerLevel: "intermediate" })).toBe(false);
     for (const runnerLevel of ["beginner", "intermediate", "advanced", "elite"] as const) {
-      expect(written({ raceDistance: "5K", runnerLevel, planPurpose: "return_from_injury" })).toBe(false);
+      expect(written({ runnerLevel, planPurpose: "return_from_injury", practice: "trail" })).toBe(true);
       expect(written({ runnerLevel, planPurpose: "base_building", practice: "trail" })).toBe(false);
-      expect(written({ runnerLevel, planPurpose: "base_building" })).toBe(runnerLevel === "beginner");
+      expect(written({ runnerLevel, planPurpose: "base_building" })).toBe(true);
     }
   });
 

@@ -20,6 +20,9 @@ export const WALK_RUN_WEEKLY_MIN = [24, 36, 42, 54, 60, 72];
 /** Weeks from the first step to thirty minutes in a row. */
 export const WALK_RUN_STEPS = 10;
 
+/** The steps of someone who ran before: 1, 2, 4, 8, 12, then 30 minutes in a row. */
+export const RETURN_STEPS = [0, 2, 4, 6, 7, 9];
+
 /** What the last step amounts to a week: the usual plan takes over from there. */
 export const WALK_RUN_DONE_KM = 12;
 
@@ -49,18 +52,22 @@ export function walkRunEntry({ planPurpose = "race", runnerLevel, currentWeeklyK
   return step === -1 ? null : step;
 }
 
+/** After an injury, or above the beginner level, the body has done this before. */
+export const usedToRun = ({ planPurpose = "race", runnerLevel }: Start): boolean =>
+  planPurpose === "return_from_injury" || (planPurpose === "beginner_start" && runnerLevel !== "beginner");
+
 /**
  * The weeks from that step on. A long plan repeats steps, a short one stops
  * before the thirty minutes: it never climbs faster than a step a week.
  */
 export function buildWalkRunWeeks(
   entry: number,
-  config: { longRunDay: number; startDate?: string },
+  config: Start & { longRunDay: number; startDate?: string },
   totalWeeks: number,
   phases: PhaseRange[],
   labelOf: (weekNumber: number) => Partial<PlanWeek>,
 ): PlanWeek[] {
-  const steps = getPrebuiltBySlug("zero-a-30-minutes")!.weeks.slice(entry);
+  const steps = getPrebuiltBySlug("zero-a-30-minutes")!.weeks.filter((_, step) => step >= entry && (!usedToRun(config) || RETURN_STEPS.includes(step)));
   const days = [0, 2, 4].map((gap) => (config.longRunDay + gap) % 7).sort((a, b) => a - b);
   const firstDay = config.startDate ? isoDayOfWeek(config.startDate) : 0;
 
