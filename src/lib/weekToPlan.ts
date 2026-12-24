@@ -173,21 +173,6 @@ export function findUntouchedWeek(
   return plans.find((p) => layerFor(composition, p.id)?.anchor === anchor && shape(p) === empty);
 }
 
-/** A single-week plan pre-filled from a generated 80/20 week. */
-export function createWeekPlanFromGenerated(
-  name: string,
-  week: GeneratedWeek,
-): TrainingPlan {
-  const plan = createFreePlan(name, 1, undefined, {
-    daysPerWeek: week.settings.sessions,
-  });
-  plan.config.isSingleWeek = true;
-  plan.config.longRunDay = week.settings.longRunDay;
-  plan.config.targetVolumeH = week.settings.targetVolumeH;
-  plan.weeks[0].sessions = generatedWeekToSessions(week);
-  return plan;
-}
-
 /**
  * A single-week plan pre-filled from a curated {@link PrebuiltWeek}. Reuses the
  * empty-week scaffolding (id, config flag, single week) and fills the sessions

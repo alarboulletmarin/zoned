@@ -28,7 +28,6 @@ export const INK_PALE = ZONE_HEX_LIGHT[2];
 
 /** Everything is ruled at 1.5px. */
 export const RULE = `1.5px solid ${INK}`;
-export const RULE_PALE = `1.5px solid ${INK_PALE}`;
 
 export const DISPLAY = "Bricolage Grotesque, Space Grotesk, system-ui, sans-serif";
 export const MONO =

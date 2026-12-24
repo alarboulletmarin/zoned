@@ -150,15 +150,4 @@ function ArticlePreview({ article, onNavigate, onClose }: ArticlePreviewProps) {
 // Backward-compatible re-export
 // ---------------------------------------------------------------------------
 
-/** @deprecated Use ContentPreview with type="glossary" instead */
-export function GlossaryTermPreview({
-  term,
-  onNavigate,
-}: {
-  term: GlossaryTerm;
-  onNavigate?: () => void;
-}) {
-  return <GlossaryPreview term={term} onNavigate={onNavigate} />;
-}
-
 export default ContentPreview;

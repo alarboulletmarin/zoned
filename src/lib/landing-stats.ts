@@ -1,13 +1,6 @@
-import { extraLanguages } from "@/lib/i18n-utils";
 /**
- * Landing-page statistics, everything shown on the home page is
- * derived from the actual content shipped with the app, not hardcoded.
- *
- * Used by HomePage.tsx for the editorial "training journal" layout:
- *   - Fig.01 polarised distribution (Seiler-style) across all sessions
- *   - Discipline counts, school counts, calculator/plan/article totals
- *
- * Designed to be cheap: a single pass over the workouts array.
+ * What the home page and the workout cards read from the catalogue: the zones
+ * a session touches, its training stress, and the sessions the home page picks.
  */
 
 import type {
@@ -15,55 +8,8 @@ import type {
   WorkoutBlock,
   WorkoutStep,
   ZoneNumber,
-  Discipline,
 } from "@/types";
-import { getZoneNumber, getWorkoutDiscipline } from "@/types";
-
-/** Coach/school identifiers we surface on the landing. Order matches the
- *  PDF mockup (§04, quatre écoles). */
-export const SCHOOLS = ["seiler", "daniels", "billat", "coggan"] as const;
-export type School = (typeof SCHOOLS)[number];
-
-/** Detection patterns for each school. Matched (case-insensitive) against
- *  the workout name, description and coaching tips. A workout can match
- *  several schools, we count it once per school it matches. */
-const SCHOOL_PATTERNS: Record<School, RegExp> = {
-  seiler: /\b(seiler|polaris|polariz|80\s*\/\s*20)\b/i,
-  daniels: /\b(daniels|vdot|t-?pace|tempo pace|easy pace|m-?pace)\b/i,
-  billat: /\b(billat|30\s*\/\s*30|vma|vvo2)\b/i,
-  coggan: /\b(coggan|ftp|tss|if\b|normalized power)\b/i,
-};
-
-/** Native export formats supported by the app, kept here so the éthos
- *  block ("06 Exports locaux") stays in sync with src/lib/export/. */
-export const EXPORT_FORMATS = [
-  "fit",
-  "gpx",
-  "ics",
-  "pdf",
-  "png",
-  "json",
-] as const;
-
-export interface ZoneDistribution {
-  zone: ZoneNumber;
-  minutes: number;
-  /** Share of total minutes (0-1). */
-  share: number;
-}
-
-export interface LandingStats {
-  totalSessions: number;
-  byDiscipline: Record<Discipline, number>;
-  bySchool: Record<School, number>;
-  /** Total weighted minutes across every workout's main set. */
-  totalMinutes: number;
-  /** Distribution across the 6 Zoned zones (sorted Z1 → Z6). */
-  zones: ZoneDistribution[];
-  /** Crude Seiler-style split, "low" = Z1+Z2, "mid" = Z3, "high" = Z4+Z5+Z6.
-   *  Used as a one-liner under the chart ("80 % à basse intensité…"). */
-  polarised: { low: number; mid: number; high: number };
-}
+import { getZoneNumber } from "@/types";
 
 /** Recursively gather (zone, minutes) pairs from a structured step tree.
  *  Falls back to "1 minute" when a segment has no duration so a zone is
@@ -107,91 +53,7 @@ function collectFromBlocks(
   }
 }
 
-function detectSchools(workout: WorkoutTemplate): School[] {
-  const haystack = [
-    workout.name,
-    workout.nameEn,
-    workout.description,
-    workout.descriptionEn,
-    ...workout.coachingTips,
-    ...workout.coachingTipsEn,
-    ...extraLanguages(workout, "name"),
-    ...extraLanguages(workout, "description"),
-  ]
-    .filter(Boolean)
-    .join(" ");
-  return SCHOOLS.filter((s) => SCHOOL_PATTERNS[s].test(haystack));
-}
-
-/** Single-pass aggregator. Pure, safe to memoise. */
-export function computeLandingStats(
-  workouts: WorkoutTemplate[],
-): LandingStats {
-  const byDiscipline: Record<Discipline, number> = {
-    running: 0,
-    cycling: 0,
-    swimming: 0,
-  };
-  const bySchool: Record<School, number> = {
-    seiler: 0,
-    daniels: 0,
-    billat: 0,
-    coggan: 0,
-  };
-  const zoneMinutes: Record<ZoneNumber, number> = {
-    1: 0,
-    2: 0,
-    3: 0,
-    4: 0,
-    5: 0,
-    6: 0,
-  };
-
-  const buffer: Array<{ zone: ZoneNumber; minutes: number }> = [];
-
-  for (const w of workouts) {
-    byDiscipline[getWorkoutDiscipline(w)]++;
-    for (const s of detectSchools(w)) bySchool[s]++;
-
-    buffer.length = 0;
-    if (w.mainSetStructure?.length) {
-      collectFromSteps(w.mainSetStructure, buffer);
-    } else {
-      collectFromBlocks(w.mainSetTemplate, buffer);
-    }
-    for (const item of buffer) zoneMinutes[item.zone] += item.minutes;
-  }
-
-  const totalMinutes =
-    zoneMinutes[1] +
-    zoneMinutes[2] +
-    zoneMinutes[3] +
-    zoneMinutes[4] +
-    zoneMinutes[5] +
-    zoneMinutes[6];
-
-  const zones: ZoneDistribution[] = ([1, 2, 3, 4, 5, 6] as const).map((z) => ({
-    zone: z,
-    minutes: zoneMinutes[z],
-    share: totalMinutes > 0 ? zoneMinutes[z] / totalMinutes : 0,
-  }));
-
-  const low = zones[0].share + zones[1].share;
-  const mid = zones[2].share;
-  const high = zones[3].share + zones[4].share + zones[5].share;
-
-  return {
-    totalSessions: workouts.length,
-    byDiscipline,
-    bySchool,
-    totalMinutes,
-    zones,
-    polarised: { low, mid, high },
-  };
-}
-
-/** ISO week number, used by deriveWeekIndex to pick a deterministic slot
- *  for the "session of the week" and the "three suggested" workouts. */
+/** ISO week number, for the session of the week. */
 export function getISOWeek(d: Date = new Date()): number {
   const target = new Date(d.valueOf());
   const dayNr = (d.getDay() + 6) % 7;
@@ -263,25 +125,6 @@ export function estimateTSS(workout: WorkoutTemplate): number {
     weightedHours += (seg.minutes / 60) * ifVal * ifVal;
   }
   return Math.round(weightedHours * 100);
-}
-
-/** Time-in-zone (minutes) across a workout's full session, warm-up, main set
- *  and cool-down. Reuses the same block/step aggregation as estimateTSS so the
- *  week planner can sum real time-in-zone to compute a polarised distribution. */
-export function getWorkoutZoneMinutes(
-  workout: WorkoutTemplate,
-): Record<ZoneNumber, number> {
-  const minutes: Record<ZoneNumber, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-  const buffer: Array<{ zone: ZoneNumber; minutes: number }> = [];
-  if (workout.warmupTemplate?.length) collectFromBlocks(workout.warmupTemplate, buffer);
-  if (workout.mainSetStructure?.length) {
-    collectFromSteps(workout.mainSetStructure, buffer);
-  } else {
-    collectFromBlocks(workout.mainSetTemplate, buffer);
-  }
-  if (workout.cooldownTemplate?.length) collectFromBlocks(workout.cooldownTemplate, buffer);
-  for (const seg of buffer) minutes[seg.zone] += seg.minutes;
-  return minutes;
 }
 
 /** Distinct zones touched by a workout's main set, sorted ascending. */

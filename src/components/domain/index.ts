@@ -26,7 +26,6 @@ export { ScanCard } from "./ScanCard";
 //
 // Lazy-loaded pages only:
 // import { ExportDatePicker } from "@/components/domain/ExportDatePicker";
-// import { ZoneDetailModal } from "@/components/domain/ZoneDetailModal";
 //
 // Data-dependent (import articles/glossary):
 // import { GlossaryCard } from "@/components/domain/GlossaryCard";

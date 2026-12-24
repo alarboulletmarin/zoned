@@ -319,16 +319,3 @@ export function findContentMatches(
 // ---------------------------------------------------------------------------
 // Backward compatibility
 // ---------------------------------------------------------------------------
-
-/** @deprecated Use `ContentMatcher` instead. */
-export type TermMatcher = ContentMatcher;
-
-/** @deprecated Use `ContentMatch` instead. */
-export type TermMatch = ContentMatch;
-
-/** @deprecated Use `buildContentMatcher` instead. */
-export const buildTermMatcher = (terms: GlossaryTerm[], lang: string) =>
-  buildContentMatcher(terms, [], lang);
-
-/** @deprecated Use `findContentMatches` instead. */
-export const findTermMatches = findContentMatches;

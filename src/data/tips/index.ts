@@ -5,34 +5,6 @@ import type { Tip, TipCategory } from "./types";
 export type { Tip, TipCategory };
 export { tips };
 
-/**
- * Get a tip by its ID
- */
-export function getTipById(id: string): Tip | undefined {
-  return tips.find((tip) => tip.id === id);
-}
-
-/**
- * Get tips related to a specific zone
- */
-export function getTipsByZone(zone: ZoneNumber): Tip[] {
-  return tips.filter((tip) => tip.relatedZones?.includes(zone));
-}
-
-/**
- * Get tips related to a specific workout category
- */
-export function getTipsByCategory(category: WorkoutCategory): Tip[] {
-  return tips.filter((tip) => tip.relatedCategories?.includes(category));
-}
-
-/**
- * Get tips by tip category (training, physiology, nutrition, recovery)
- */
-export function getTipsByTipCategory(tipCategory: TipCategory): Tip[] {
-  return tips.filter((tip) => tip.category === tipCategory);
-}
-
 export interface RandomTipFilters {
   zones?: ZoneNumber[];
   categories?: WorkoutCategory[];

@@ -64,8 +64,8 @@ export function PrebuiltPlanDetailPage() {
      par jour et le titre se réduit à une lettre par ligne. La liste dit les
      mêmes séances en toutes lettres, donc c'est elle. Valeur DÉRIVÉE, jamais
      figée dans le useState : une rotation en paysage rend le calendrier au
-     lieu de laisser un radiogroup dont plus rien n'est coché. Même motif que
-     usePlanViewMode, et le seuil a un seul propriétaire : useIsMobile. */
+     lieu de laisser un radiogroup dont plus rien n'est coché. Le seuil a un seul
+     propriétaire : useIsMobile. */
   const isMobile = useIsMobile();
   const viewMode = isMobile ? "list" : preferredView;
 
