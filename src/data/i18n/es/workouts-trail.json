@@ -25,7 +25,7 @@
     "warmupTemplate.1.description": "Técnica de carrera + 2 progresivos cortos en cuesta"
   },
   "TRL-002": {
-    "$src": "ffb8aa4c",
+    "$src": "3048ffb4",
     "coachingTips": [
       "Elige una cuesta constante de 250-300m al 6-7%",
       "Esfuerzo: duro pero sostenible hasta la última repetición",
@@ -40,8 +40,8 @@
     "cooldownTemplate.0.description": "Trote de vuelta a la calma",
     "description": "Intervalos cortos de VAM (60s) en pendiente moderada del 5-8%. Trabaja la potencia aeróbica específica de trail con una carga muscular similar a la de carrera.",
     "mainSetStructure.0.between.0.description": "60s de bajada al trote",
-    "mainSetStructure.0.steps.0.description": "60s a ~95-100% de la VAM en cuesta, 60s de recuperación bajando al trote",
-    "mainSetTemplate.0.description": "8×60s a ~95-100% de la VAM en cuesta, 60s de recuperación bajando al trote",
+    "mainSetStructure.0.steps.0.description": "60s en cuesta, rápido pero sin esprintar (~95-100% de la VAM)",
+    "mainSetTemplate.0.description": "8×60s en cuesta, rápido pero sin esprintar (~95-100% de la VAM), 60s de recuperación bajando al trote",
     "mainSetTemplate.0.recovery": "60s de bajada al trote",
     "name": "VAM en cuesta",
     "warmupStructure.0.description": "Trote de calentamiento",
@@ -336,7 +336,7 @@
     "warmupTemplate.0.description": "20min suaves, primera toma en el minuto 20"
   },
   "TRL-019": {
-    "$src": "47da2e2f",
+    "$src": "77dc680f",
     "coachingTips": [
       "La referencia no es el reloj sino tu respiración: deberías poder decir una frase corta, no mantener una conversación",
       "La misma pendiente en cada repetición: otra pendiente la convierte en otra sesión y la comparación no vale nada",
@@ -352,8 +352,8 @@
     "cooldownTemplate.0.description": "12min de trote en llano",
     "description": "Subidas de diez minutos corridas a tempo en una pendiente constante y corrible. Esta es la intensidad del ultra: ni trabajo de VAM ni trote, sino el esfuerzo en subida que puedes mantener durante horas sin pasarte nunca.",
     "mainSetStructure.0.between.0.description": "6min de trote relajado de vuelta abajo",
-    "mainSetStructure.0.steps.0.description": "10min en una subida constante (6-10%) a tempo, bajada al trote",
-    "mainSetTemplate.0.description": "4×10min en una subida constante (6-10%) a tempo, bajada al trote",
+    "mainSetStructure.0.steps.0.description": "10min en una subida constante (6-10%) a tempo",
+    "mainSetTemplate.0.description": "4×10min en una subida constante (6-10%) a tempo",
     "mainSetTemplate.0.recovery": "6min de trote relajado de vuelta abajo",
     "name": "Subidas de diez minutos",
     "warmupStructure.0.description": "20min de trote con tres aceleraciones progresivas de 30s en subida",

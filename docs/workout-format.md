@@ -60,7 +60,7 @@ Three details that do not guess themselves:
 
 Decided, and documented so it is not reopened. Ultra is not a practice of the app any more (removed on 25 November 2026, see [`docs/pratiques.md`](pratiques.md)): a long session written for it is a `trail` or `long_run` template, filed under trail or road by its terrain. A new member in the `WorkoutCategory` union would mean editing `ID_PREFIX_REGISTRY`, the union itself, **every** exhaustive `Record<WorkoutCategory, …>` downstream, and the `category.*` i18n keys in both languages — to express something the data already says.
 
-The plan generator still reads the `"ultra"` tag in `selectionCriteria.tags` when it selects sessions for an existing ultra plan. See [`docs/pratiques.md`](pratiques.md) for the full practice model.
+The "another session" action still reads the `"ultra"` tag in `selectionCriteria.tags` when it picks one for an existing ultra plan. See [`docs/pratiques.md`](pratiques.md) for the full practice model.
 
 ## The three axes
 
@@ -69,10 +69,10 @@ The plan generator still reads the `"ultra"` tag in `selectionCriteria.tags` whe
 | Field | Answers | Consumed by |
 |---|---|---|
 | `category` | *Which shelf is it on?* | The catalogue: file, `/library` filters, `CATEGORY_META` labels, id prefix. |
-| `sessionType` | *Which slot does a training week want here?* | The plan generator, and session colours. |
+| `sessionType` | *What kind of effort is it?* | Session colours, the "another session" action and the plan checks. |
 | `targetSystem` | *Which physiological system does it train?* | Recommendations and editorial copy. |
 
-`sessionType` drives the plan generator's week template and selector, plus `sessionColor()`. `targetSystem` is not a scheduling input at all.
+`sessionType` drives `sessionColor()` and the selector behind the "another session" action of a plan. Generated plans are written step by step in `src/lib/planGenerator/progressions.ts`, they do not pick from the library. `targetSystem` is not a scheduling input at all.
 
 Real divergences in the catalogue, counted by `category` across all 239 running-shape templates. Those counts include `cycling.json` and `swimming.json`, whose templates carry a running category too, so a per-file count is smaller.
 
@@ -182,7 +182,7 @@ Practical rule: pick `category` from the file you are writing into, pick `sessio
 
 The `category` rule has one wrinkle: cycling and swimming files declare a `discipline` at the root instead of a `category`, and their templates carry any running category. Only files with a root `category` are checked for agreement.
 
-`selectionCriteria.phases` may legitimately be **empty**. That is how a template opts out of automatic plan selection: `selector.ts` keeps only templates whose `phases` include the phase being filled, so an empty array matches no phase. `REC-003` is the only one today, and it pairs the empty array with a `manual` tag, a label for readers rather than something any code reads.
+`selectionCriteria.phases` may legitimately be **empty**. That is how a template is never offered in place of another: `selector.ts` keeps only templates whose `phases` include the phase being filled, so an empty array matches no phase. `REC-003` is the only one today, and it pairs the empty array with a `manual` tag, a label for readers rather than something any code reads.
 
 The `program-step` tag marks one step of a ready-made progression, such as the ten walk-run sessions of the From Zero to 30 Minutes plan, or the easy run, the two long runs and the harder sessions of a road beginner's plan (`src/lib/planGenerator/progressions.ts`). It stays in the library, and no generated plan, generated week or day suggestion draws it on its own: only the written plan places it. `PROGRAM_STEP` in `src/lib/planGenerator/audit.ts` lists these ids, so add a new one there too.
 
@@ -330,18 +330,13 @@ Gradient and elevation must be consistent with the block's own distance or durat
 | Key | Meaning |
 |---|---|
 | `progressionType` | What grows: `reps` \| `duration` \| `distance` \| `sets`. |
-| `minValue` | Value at the **start** of the phase (progression = 0). |
-| `maxValue` | Value at the **end** of the phase (progression = 1). Must be `>= minValue`. |
-| `stepSize` | Optional quantum, strictly positive. Without it the interpolation rounds to the nearest integer. |
+| `minValue` | Lowest value the session makes sense at. |
+| `maxValue` | Highest one. Must be `>= minValue`. |
+| `stepSize` | Optional quantum, strictly positive. |
 
-`scaleWorkout()` in [`src/lib/planGenerator/sessionBuilder.ts`](../src/lib/planGenerator/sessionBuilder.ts) interpolates linearly between `minValue` and `maxValue` according to how far into a training phase the session falls, then snaps to `stepSize`. The example above yields 8 reps in the first week of the phase and 14 in the last, always an even number. This is what lets one template serve a whole block instead of shipping four near-identical workouts.
+It bounds what a reader can set on the session page ([`src/lib/workoutAdjust.ts`](../src/lib/workoutAdjust.ts)) and is served by the agent API. It does **not** make a session grow in a plan: generated plans give the number of repetitions of each step in `src/lib/planGenerator/progressions.ts`.
 
-Two caveats measured from the current code, not from intent:
-
-- The interpolated value is applied as a **rep-count override**, and only to main-set blocks that already declare `repetitions`. `progressionType` is metadata today; `sessionBuilder.ts` does not branch on it.
-- Consequently the three templates using `"progressionType": "duration"` (`THR-001`, `THR-006`, `THR-011`) have no `repetitions` in their main set, and their scaling has no effect yet. Do not copy that pattern expecting duration to grow.
-
-Only add `scaling` where progression is genuinely linear in one parameter. A session whose intervals change shape as the phase advances needs separate templates.
+Only add `scaling` where one parameter can change alone. A session whose intervals change shape needs separate templates.
 
 ## Bilingual rule
 

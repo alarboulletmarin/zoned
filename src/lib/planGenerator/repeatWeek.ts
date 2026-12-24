@@ -43,11 +43,18 @@ export function repeatWeek(plan: TrainingPlan, weekNumber: number): TrainingPlan
   const copy = structuredClone(next.weeks[index]);
   copy.sessions = copy.sessions.map(resetSession);
   next.weeks.splice(index + 1, 0, copy);
+  // One more full week must not push the light one back to the fifth: it comes a week earlier, the last full week after it
+  const light = next.weeks.findIndex((w, i) => i > index + 1 && w.isRecoveryWeek);
+  const full = light - 1 - next.weeks.slice(0, Math.max(0, light)).map((w) => !!w.isRecoveryWeek).lastIndexOf(true);
+  if (light > index + 2 && full > 3) {
+    const [last, easy] = next.weeks.slice(light - 1, light + 1);
+    next.weeks.splice(light - 1, 2, { ...easy, phase: last.phase }, { ...last, phase: easy.phase });
+  }
   next.weeks.forEach((week, i) => {
     week.weekNumber = i + 1;
     for (const [key, value] of Object.entries(week)) {
       if (key.startsWith("weekLabel") && typeof value === "string") {
-        Object.assign(week, { [key]: value.replace(/^([SW])\d+\b/, `$1${week.weekNumber}`) });
+        Object.assign(week, { [key]: value.replace(/^(S|W|Woche )\d+\b/, `$1${week.weekNumber}`) });
       }
     }
   });

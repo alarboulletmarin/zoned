@@ -716,10 +716,11 @@
       "fatigue": "Fatigue",
       "fatigueHelp": "Tout devient facile",
       "pain": "Petite douleur",
-      "painHelp": "Vélo et natation à la place de la course",
+      "painHelp": "Trois jours de repos, puis vélo ou natation, et une reprise en douceur",
       "illness": "Maladie",
       "illnessHelp": "Aucune séance",
-      "care": "Si la douleur dure ou si tu as de la fièvre, vois un médecin."
+      "care": "Si la douleur dure ou si tu as de la fièvre, vois un médecin.",
+      "carePain": "Ne reprends que sans douleur, et arrête-toi si elle revient. Si elle dure, vois un médecin."
     },
     "since": {
       "question": "Depuis quand ?",
@@ -745,6 +746,7 @@
       "resized": "{{from}}, {{duration}} au lieu de {{was}}",
       "return": "Du {{from}} au {{to}}, tu reprends en douceur.",
       "race": "Ta course reste le {{date}}.",
+      "goalAtRisk": "Après cet arrêt, il reste peu de temps avant ta course : vise d'abord de la finir, sans objectif de temps. Si les allures du plan te semblent trop dures, cours à la sensation. Si la course te paraît trop longue, choisis-en une plus courte.",
       "raceWeekKept": "La semaine de la course ne change pas, même si tes dates la touchent.",
       "undoable": "Le reste du plan ne bouge pas, et tu peux annuler juste après."
     }

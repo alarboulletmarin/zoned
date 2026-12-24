@@ -7,17 +7,15 @@ import { LANGUAGES } from "@/i18n/languages";
  * km-based volume with exponential taper (Mujika), and 80/20 validation (Seiler).
  *
  * Architecture:
- *   UserProfile → MacroCycle (phases) → WeekPlanner (volume, slots)
- *   → SessionBuilder (select + annotate) → Validator (80/20, load)
+ *   UserProfile → MacroCycle (phases) → volume and long run
+ *   → progressions.ts (the sessions, step by step) → SessionBuilder (annotate)
  */
 
-import type { TrainingPlan, AssistedPlanConfig, PhaseRange, PlanWeek, PlanSession } from "@/types/plan";
-import type { SessionType } from "@/types";
+import type { TrainingPlan, AssistedPlanConfig, PhaseRange, PlanWeek } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { loadAllWorkouts } from "@/data/workouts";
-import { calculatePhases, getPhaseForWeek, getWeekInPhase } from "./phases";
+import { calculatePhases, getPhaseForWeek } from "./phases";
 import { calculateVolumeProgression } from "./volume";
-import { buildWeekTemplate } from "./weekTemplate";
 import { easeWeekBeforeRace, generateRaceWeek, plainJogs, SHARPENER_MIN_DAYS_BEFORE_RACE, spaceSharpener } from "./raceWeek";
 import {
   MIN_PLAN_WEEKS,
@@ -28,9 +26,6 @@ import {
   MAX_WEEKLY_VOLUME_INCREASE,
   getGoalModifiers,
   EASY_RUN,
-  hardDayBudget,
-  qualityLongRunAllowed,
-  keyRotationPeriod,
 } from "./constants";
 import { predictRaceTime } from "./paceEngine";
 import {
@@ -43,7 +38,6 @@ import {
 import { buildSession, climbMinutesPerKm, isTrailDistance, withFinalNotes } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
-import { fitWeeklyVolume } from "./weeklyVolumeFit";
 import { buildWalkRunWeeks, RETURN_STEPS, usedToRun, walkRunEntry, WALK_RUN_DONE_KM, WALK_RUN_SESSIONS, WALK_RUN_STEPS } from "./walkRun";
 import { goalDemandFactor, planPaces, racePaceFor } from "./goalCalibration";
 import {
@@ -71,7 +65,6 @@ import {
   WRITTEN_LONG_RUN_SHARE,
   type WeeksBefore,
 } from "./progressions";
-import { planSeedFromConfig, seedPlanRng } from "./rng";
 import { addDaysToDate, calculatePlanWeekCount, isoDayOfWeek, mondayOfDate, planWeekOfDate } from "@/lib/planDates";
 import { intermediateGoalToWeekNumber } from "@/lib/intermediateGoalValidation";
 
@@ -367,9 +360,6 @@ async function walkRunRacePlan(
  * 6. Return complete plan with v2 metadata
  */
 export async function generatePlan(config: AssistedPlanConfig): Promise<TrainingPlan> {
-  // Same config → same plan, so a plan shared by its config regenerates
-  // identically on the recipient's side.
-  seedPlanRng(planSeedFromConfig(config));
 
   const purpose = config.planPurpose ?? "race";
   const isRacePlan = purpose === "race";
@@ -416,7 +406,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   const program = writtenProgram(config);
   // Back after an injury, or after years without running
   const isComingBack = purpose === "return_from_injury" || (purpose === "beginner_start" && config.runnerLevel !== "beginner");
-  const pastBeginner = program && !isComingBack && config.runnerLevel !== "beginner" ? config.runnerLevel : undefined;
+  const pastBeginner = !isComingBack && config.runnerLevel !== "beginner" ? config.runnerLevel : undefined;
 
   let phases;
   if (purposeConfig) {
@@ -449,7 +439,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       phases.push({ phase: "peak" as const, startWeek: w, endWeek: w + peakWeeks - 1 });
     }
   } else {
-    phases = calculatePhases(totalWeeks, effectiveDistance, trainingGoal, program ? writtenTaperWeeks(effectiveDistance, config) : undefined);
+    phases = calculatePhases(totalWeeks, effectiveDistance, trainingGoal, writtenTaperWeeks(effectiveDistance, config));
   }
 
   // Someone who hardly runs starts by walking and running, below the volume
@@ -502,16 +492,18 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Whoever runs 25 km in three runs is used to more than a beginner's opening
   // long run. Unsaid, it is taken to be 12 km at most.
-  const usualRunKm = program ? (config.currentWeeklyKm ?? 0) / config.daysPerWeek : 0;
+  const usualRunKm = (config.currentWeeklyKm ?? 0) / config.daysPerWeek;
   const usualLongRunKm = Math.min(12, usualRunKm * 1.2);
   // Said, it is at least one of the usual runs: 60 km a week never went with a longest run of 3 km
   const longestKm = config.currentLongRunKm && Math.max(config.currentLongRunKm, Math.round(usualRunKm));
   const opensHigher = usualLongRunKm > Math.max(MAX_COMFORTABLE_START[config.runnerLevel], (config.currentWeeklyKm ?? 0) * 0.25);
   const easyPace = (paces.E.min + paces.E.max) / 2;
   // Hills count in the time of the long run, and that time is what is capped
-  const climbPace = program ? climbMinutesPerKm(effectiveDistance, config.elevationGain) : 0;
+  const climbPace = climbMinutesPerKm(effectiveDistance, config.elevationGain);
   const longRunPace = easyPace + climbPace;
-  const longRunMinutes = (pastBeginner && LONG_RUN_MIN_OF[pastBeginner][effectiveDistance]) ?? MAX_LONG_RUN_MINUTES[effectiveDistance];
+  // A short trail with a real climb lasts four hours or so: its longest run has to come closer to that
+  const hillyMinutes = effectiveDistance === "trail_short" && pastBeginner === "intermediate" && (config.elevationGain ?? 0) >= 1000 ? 20 : 0;
+  const longRunMinutes = ((pastBeginner && LONG_RUN_MIN_OF[pastBeginner][effectiveDistance]) ?? MAX_LONG_RUN_MINUTES[effectiveDistance]) + hillyMinutes;
   const longRunTargets = calculateLongRunProgression(
     totalWeeks,
     effectiveDistance,
@@ -528,7 +520,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     (longRunMinutes * easyPace) / longRunPace,
     pastBeginner ? 1 : undefined,
   );
-  const placed = program && placeProgram(program, volumeProgression, phases, intermediateRaceWeeks,
+  const placed = placeProgram(program, volumeProgression, phases, intermediateRaceWeeks,
     {
       runnerLevel: config.runnerLevel,
       kmPerRun: volumeProgression[0].targetKm / config.daysPerWeek,
@@ -548,7 +540,6 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Step 9: Build weeks
   const weeks: PlanWeek[] = [];
-  const usedWorkoutIds: string[] = [];
   let peakWeeklyKm = 0;
   /** Km actually delivered by the last load week, anchors the ramp cap */
   let lastLoadWeekKm = 0;
@@ -559,16 +550,6 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   let peakLongRunKm = 0;
   /** What a beginner's written week builds on */
   let before: WeeksBefore | undefined;
-  /** Weeks that could hold a quality long run so far, every other one does */
-  let qualityLongRunSlots = 0;
-  /** Load weeks so far, drives the key-type rotation */
-  let loadWeeks = 0;
-  const rotationPeriod = keyRotationPeriod(config.runnerLevel);
-  /** Last key template per session type, and how many weeks in a row it ran */
-  const lastKey = new Map<SessionType, { id: string; week: number; streak: number }>();
-  let previousLoadWeek = 0;
-  // Non-race purposes keep their long runs easy, except base building.
-  const qualityLongRunsOn = isRacePlan || purpose === "base_building";
   const isLoadWeek = (week: number) =>
     volumeProgression.some((v) => v.weekNumber === week && !v.isRecoveryWeek) && getPhaseForWeek(week, phases) !== "taper";
 
@@ -581,7 +562,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const rawLongRunTarget = longRunTargets.find(lr => lr.weekNumber === weekNum);
     const lastLongRun = weeks.at(-1)?.sessions.find((s) => s.sessionType === "long_run");
     /** Between two of close to three hours, a long run is a shorter one */
-    const isShorterLongRun = !!placed?.long.has(weekNum) || (!!program && isLoadWeek(weekNum) && isLoadWeek(weekNum + 1)
+    const isShorterLongRun = !!placed.long.has(weekNum) || (isLoadWeek(weekNum) && isLoadWeek(weekNum + 1)
       && (lastLongRun?.estimatedDurationMin ?? 0) >= LONG_LONG_RUN_MIN && lastLongRun!.targetDistanceKm! >= (before?.longRunKm ?? 0) * 0.9);
     const aTenthMoreKm = before ? before.weekKm * 1.1 : Infinity;
     // No week lets the long run swallow most of its volume, and none stretches
@@ -589,7 +570,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const longRunTarget = rawLongRunTarget
       ? (() => {
           // Written, it never goes back down between two light weeks
-          const least = program && isLoadWeek(weekNum) && !isShorterLongRun && !rawLongRunTarget.isStepBack ? before?.longRunKm ?? 0 : 0;
+          const least = isLoadWeek(weekNum) && !isShorterLongRun && !rawLongRunTarget.isStepBack ? before?.longRunKm ?? 0 : 0;
           const capped = Math.max(least, Math.min(
             isComingBack ? Math.min(rawLongRunTarget.distanceKm, Math.min(targetKm, aTenthMoreKm) * (config.daysPerWeek > 3 ? 0.4 : 0.45))
             : pastBeginner && weekNum > 1
@@ -599,10 +580,10 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
                 targetKm,
                 effectiveDistance,
                 config.daysPerWeek,
-                program && weekNum === 1 && !config.currentLongRunKm ? FIRST_LONG_RUN_SHARE
-                  : program ? WRITTEN_LONG_RUN_SHARE[effectiveDistance] : undefined,
+                weekNum === 1 && !config.currentLongRunKm ? FIRST_LONG_RUN_SHARE
+                  : WRITTEN_LONG_RUN_SHARE[effectiveDistance],
               ),
-            isShorterLongRun ? (placed?.long.has(weekNum) ? racePaceLongRunKm(peakLongRunKm, easyPace) : peakLongRunKm * RECOVERY_LONG_RUN_PCT)
+            isShorterLongRun ? (placed.long.has(weekNum) ? racePaceLongRunKm(peakLongRunKm, easyPace) : peakLongRunKm * RECOVERY_LONG_RUN_PCT)
               : peakLongRunKm > 0 ? peakLongRunKm + maxLongRunStep(peakLongRunKm) : Infinity,
             isTrailDistance(effectiveDistance) ? (isRacePlan && weekNum === totalWeeks - 1 ? LAST_TRAIL_LONG_RUN_MIN : longRunMinutes) / longRunPace : Infinity,
           ));
@@ -619,8 +600,8 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       : rawLongRunTarget;
 
     // The long run did not grow enough for its blocks: it stays easy, and they come at the next one
-    const blocks = placed?.long.get(weekNum);
-    if (blocks && longRunTarget && !hasRoomFor(blocks, longRunTarget.distanceKm * easyPace)) postponeBlocks(placed!, weekNum, phase === "taper");
+    const blocks = placed.long.get(weekNum);
+    if (blocks && longRunTarget && !hasRoomFor(blocks, longRunTarget.distanceKm * easyPace)) postponeBlocks(placed, weekNum, phase === "taper");
 
     // Track peaks (will be recalculated from actual sessions below)
     if (longRunTarget && longRunTarget.distanceKm > peakLongRunKm) {
@@ -637,29 +618,15 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       const raceInLastWeek =
         !!config.raceDate &&
         planWeekOfDate(config.startDate ?? config.createdAt, config.raceDate) === totalWeeks;
-      const raceWeek = generateRaceWeek(
-        weekNum,
-        effectiveDistance,
-        config.daysPerWeek,
-        raceInLastWeek ? isoDayOfWeek(config.raceDate) : config.longRunDay,
-        config.runnerLevel,
-        allWorkouts,
-        easyPace,
-        targetKm,
-        trainingGoal,
-      );
-      if (placed) {
-        const race = raceWeek.sessions.find((s) => s.workoutId === "__race_day__")!;
-        const jogs = writtenRaceWeek(config, effectiveDistance, race.dayOfWeek, targetKm, easyPace, weeks.at(-1));
-        const reminder = jogs.length > 1 && race.dayOfWeek - jogs[0].dayOfWeek >= SHARPENER_MIN_DAYS_BEFORE_RACE
-          && paceReminder(placed, config, jogs[0].dayOfWeek);
-        const built = reminder && buildSession({
-          slot: reminder, phase, weekInPhase: 0, totalPhaseWeeks: 1, volumePercent, difficulty: config.runnerLevel,
-          raceDistance: effectiveDistance, allWorkouts, usedWorkoutIds: [], paces, racePace,
-        });
-        if (built) jogs[0] = built.session;
-        raceWeek.sessions = [...jogs, race];
-      }
+      const raceDay = raceInLastWeek ? isoDayOfWeek(config.raceDate) : config.longRunDay;
+      const jogs = writtenRaceWeek(config, effectiveDistance, raceDay, targetKm, easyPace, weeks.at(-1));
+      const reminder = jogs.length > 1 && raceDay - jogs[0].dayOfWeek >= SHARPENER_MIN_DAYS_BEFORE_RACE
+        && paceReminder(placed, config, jogs[0].dayOfWeek);
+      const built = reminder && buildSession({
+        slot: reminder, raceDistance: effectiveDistance, allWorkouts, paces, racePace,
+      });
+      if (built) jogs[0] = built;
+      const raceWeek = generateRaceWeek(weekNum, effectiveDistance, raceDay, jogs);
       // Report what is actually scheduled, not the model's target: race week
       // announced 30 km for two 25-minute jogs. The race itself is an event,
       // not training volume, so it stays out of the weekly total.
@@ -677,149 +644,16 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       continue;
     }
 
-    // Hard-day budget and quality long run. A quality long run lands on
-    // every other eligible week, never on a recovery week, and spends one of
-    // the week's hard days.
-    let qualityLongRun = false;
-    if (!isRecoveryWeek && qualityLongRunsOn
-      && qualityLongRunAllowed(phase, trainingGoal, config.runnerLevel, effectiveDistance, config.daysPerWeek)) {
-      qualityLongRunSlots++;
-      qualityLongRun = qualityLongRunSlots % 2 === 0;
-    }
-    if (!isRecoveryWeek) loadWeeks++;
-
-    // Build week template (slot distribution, goal-adjusted)
-    const slots = program ? writtenWeek(program, placed!, weekNum, config.daysPerWeek, config.longRunDay) : buildWeekTemplate(
-      config.daysPerWeek,
-      config.longRunDay,
-      phase,
-      isRecoveryWeek,
-      trainingGoal,
-      effectiveDistance,
-      weekNum,
-      {
-        hardDayBudget: hardDayBudget(phase, trainingGoal, config.runnerLevel, config.daysPerWeek),
-        qualityLongRun,
-        rotationIndex: Math.floor(loadWeeks / rotationPeriod),
-      },
-    );
-
-    // Beginners and intermediates run the same key session two weeks in a
-    // row, the second time a little longer (scaleWorkout follows the week in
-    // the phase), before the rotation moves on.
-    if (rotationPeriod > 1 && !isRecoveryWeek) {
-      for (const slot of slots) {
-        if (slot.slotType !== "key_quality") continue;
-        const previous = lastKey.get(slot.sessionTypes[0]);
-        if (previous && previous.week === previousLoadWeek && previous.streak < rotationPeriod) {
-          slot.preferWorkoutId = previous.id;
-        }
-      }
-    }
-
-    // Non-race plans have their own quality budget and intensity ceiling.
-    // Key slots stay easy until firstKeySessionWeek (a return from injury
-    // runs four easy weeks first), then hold a soft quality only. "endurance"
-    // used to sit in that list: drawn into a key slot, it fetched a hard
-    // 90-minute endurance template for week 1 of a return from injury.
-    if (purposeConfig && !program) {
-      const softKeyTypes: SessionType[] = purpose === "base_building"
-        ? ["fartlek", "tempo", "hills"]
-        : ["fartlek"];
-      const keysAllowed = weekNum >= purposeConfig.firstKeySessionWeek;
-      const walkRun = weekNum <= purposeConfig.walkRunWeeks;
-      let keptKeys = 0;
-      for (const slot of slots) {
-        if (slot.slotType === "key_quality") {
-          if (keysAllowed && keptKeys < purposeConfig.maxKeySessions) {
-            // Rotate like the race-plan templates do: a fixed order meant the
-            // first type always won, so these plans ran fartlek every week and
-            // nothing else for their whole cycle.
-            const offset = (weekNum + keptKeys) % softKeyTypes.length;
-            slot.sessionTypes = [...softKeyTypes.slice(offset), ...softKeyTypes.slice(0, offset)];
-            keptKeys++;
-          } else {
-            slot.slotType = "easy";
-            slot.sessionTypes = ["endurance", "recovery"];
-          }
-        }
-        // First weeks back: walk-run templates for every non-long session
-        if (walkRun && slot.slotType !== "long_run") {
-          slot.sessionTypes = ["recovery", "endurance"];
-          slot.preferTags = ["walk-run"];
-        }
-      }
-    }
-
-    // Get intra-phase progression info (for workout scaling)
-    const { weekInPhase, totalPhaseWeeks } = getWeekInPhase(weekNum, phases);
-
-    // Rough size of a non-long-run session this week, so the selector can pick
-    // templates that already fit instead of leaning on the volume fit to resize
-    // them. Key sessions keep their own structure, hence the easy-pace estimate.
-    const nonLongRunSlots = Math.max(1, slots.length - 1);
-    const kmLeftForOthers = Math.max(0, targetKm - (longRunTarget?.distanceKm ?? 0));
-    const targetEasyMin = kmLeftForOthers > 0
-      ? Math.round((kmLeftForOthers / nonLongRunSlots) * easyPace)
-      : undefined;
-
-    // Build sessions using the session builder (select + scale + annotate)
-    const sessions: PlanSession[] = [];
-    const weekUsedIds: string[] = [];
-    let weeklyLoadScore = 0;
-
-    // A key session never outlasts the long run of its week
-    const longRunCap = longRunTarget?.durationMin ?? 0;
-    const keyWorkouts = longRunCap > 0
-      ? allWorkouts.filter((w) => w.typicalDuration.min <= Math.max(60, longRunCap))
-      : allWorkouts;
-
-    for (const slot of slots) {
-      const result = buildSession({
-        slot,
-        phase,
-        weekInPhase,
-        totalPhaseWeeks,
-        volumePercent,
-        difficulty: config.runnerLevel,
-        raceDistance: effectiveDistance,
-        allWorkouts: slot.slotType === "key_quality" && !slot.workoutId ? keyWorkouts : allWorkouts,
-        usedWorkoutIds,
-        // Hard-exclude what this week already used, otherwise the same workout
-        // gets picked for several slots of the same week.
-        excludeWorkoutIds: weekUsedIds,
-        paces,
-        racePace,
-        elevationGain: config.elevationGain,
-        targetLongRunKm: longRunTarget?.distanceKm,
-        targetLongRunMin: longRunTarget?.durationMin,
-        daysPerWeek: config.daysPerWeek,
-        targetEasyMin,
-      });
-
-      if (result) {
-        sessions.push(result.session);
-        weekUsedIds.push(result.workout.id);
-        weeklyLoadScore += result.session.loadScore ?? 0;
-        if (slot.slotType === "key_quality" && result.session.isKeySession) {
-          const previous = lastKey.get(result.session.sessionType);
-          const repeated = previous?.id === result.workout.id && previous.week === previousLoadWeek;
-          lastKey.set(result.session.sessionType, {
-            id: result.workout.id,
-            week: weekNum,
-            streak: repeated ? previous.streak + 1 : 1,
-          });
-        }
-      }
-    }
-    if (!isRecoveryWeek) previousLoadWeek = weekNum;
-
-    // Update rolling used IDs (keep last 6 weeks worth for better variety)
-    usedWorkoutIds.push(...weekUsedIds);
-    const maxHistory = config.daysPerWeek * 6;
-    while (usedWorkoutIds.length > maxHistory) {
-      usedWorkoutIds.shift();
-    }
+    const sessions = writtenWeek(program, placed, weekNum, config.daysPerWeek, config.longRunDay).flatMap((slot) => buildSession({
+      slot,
+      raceDistance: effectiveDistance,
+      allWorkouts,
+      paces,
+      racePace,
+      elevationGain: config.elevationGain,
+      targetLongRunKm: longRunTarget?.distanceKm,
+      targetLongRunMin: longRunTarget?.durationMin,
+    }) ?? []);
 
     const labels = getWeekLabel(weekNum, totalWeeks, isRacePlan, isRecoveryWeek);
 
@@ -850,32 +684,22 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
       fitTargetKm = Math.min(targetKm, Math.round(lastLoadWeekKm * (1 + MAX_WEEKLY_VOLUME_INCREASE)));
     }
 
-    const longRunMin = sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin;
-    if (program) {
-      fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace);
-      if (isComingBack && isLoadWeek(weekNum)) growOneByOne(sessions, Math.min(fitTargetKm, aTenthMoreKm), easyPace);
-      const longRun = sessions.find((s) => s.sessionType === "long_run")!;
-      const weekKm = sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
-      if (isLoadWeek(weekNum) && !isShorterLongRun) {
-        before = {
-          easyMin: before?.easyMin ?? sessions.find((s) => s.workoutId === EASY_RUN)!.estimatedDurationMin,
-          weekKm: Math.max(weekKm, before?.weekKm ?? 0),
-          longRunKm: Math.max(longRun.targetDistanceKm!, before?.longRunKm ?? 0),
-        };
-      }
-      if (longRunTarget) longRunTarget.distanceKm = longRun.targetDistanceKm!;
-      peakLongRunKm = before?.longRunKm ?? peakLongRunKm;
+    fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace);
+    if (isComingBack && isLoadWeek(weekNum)) growOneByOne(sessions, Math.min(fitTargetKm, aTenthMoreKm), easyPace);
+    const longRun = sessions.find((s) => s.sessionType === "long_run")!;
+    const weekKm = sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
+    if (isLoadWeek(weekNum) && !isShorterLongRun) {
+      before = {
+        easyMin: before?.easyMin ?? sessions.find((s) => s.workoutId === EASY_RUN)!.estimatedDurationMin,
+        weekKm: Math.max(weekKm, before?.weekKm ?? 0),
+        longRunKm: Math.max(longRun.targetDistanceKm!, before?.longRunKm ?? 0),
+      };
     }
-    else fitWeeklyVolume(
-      sessions,
-      fitTargetKm,
-      easyPace,
-      (id) => allWorkouts.find((w) => w.id === id)?.typicalDuration,
-      longRunMin,
-    );
+    if (longRunTarget) longRunTarget.distanceKm = longRun.targetDistanceKm!;
+    peakLongRunKm = before?.longRunKm ?? peakLongRunKm;
 
     // Recompute from the fitted sessions
-    weeklyLoadScore = sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0);
+    const weeklyLoadScore = sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0);
     const weeklyKmFromSessions = sessions.reduce((sum, s) => {
       if (s.targetDistanceKm && s.targetDistanceKm > 0) return sum + s.targetDistanceKm;
       return sum + (s.estimatedDurationMin / easyPace);
@@ -923,11 +747,11 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     spaceSharpener(lastWeekBefore, weeks.at(-1)!, goalRace.dayOfWeek, jogs, easyPace);
   }
 
-  if (program) keepWritten(weeks, program, placed!, built);
+  keepWritten(weeks, program, placed, built, easyPace);
 
   const templates = new Map(allWorkouts.map((w) => [w.id, w]));
   for (const week of weeks) {
-    if (program) week.sessions = week.sessions.map((s) => runByEffort(s, !!(config.vma || config.targetPaceMinKm)));
+    week.sessions = week.sessions.map((s) => runByEffort(s, !!(config.vma || config.targetPaceMinKm), !!config.raceDate && week === weeks.at(-1)));
     week.sessions = week.sessions.map((s) =>
       withFinalNotes(s, templates.get(s.workoutId), effectiveDistance, config.elevationGain));
     week.weeklyLoadScore = Math.round(week.sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0));
@@ -1028,14 +852,3 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   // Step 13: Recovery after the goal race, unless the runner took it out.
   return isRacePlan && config.raceRecovery !== false ? addRaceRecovery(plan) : plan;
 }
-
-// Re-export sub-modules for direct access
-export { calculatePhases, getPhaseForWeek, getWeekInPhase } from "./phases";
-export { calculateVolumeProgression } from "./volume";
-export { buildWeekTemplate } from "./weekTemplate";
-export type { WeekSlot, SlotType } from "./weekTemplate";
-export { selectWorkout } from "./selector";
-export { generateRaceWeek } from "./raceWeek";
-export { calculateTrainingPaces, formatPaceRange, predictRaceTime } from "./paceEngine";
-export { calculateLongRunProgression } from "./longRunProgression";
-export { buildSession } from "./sessionBuilder";

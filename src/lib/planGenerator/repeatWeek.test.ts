@@ -1,3 +1,4 @@
+import { generatePlan } from "./index";
 import { beforeEach, expect, test } from "bun:test";
 import type { TrainingPlan } from "@/types/plan";
 import { normalizeStoredPlan } from "@/lib/planSchema";
@@ -51,6 +52,18 @@ test("keeps existing completions, cleans only the copy and leaves real calendar 
   for (const key of ["status", "completedAt", "actualDurationMin", "actualDistanceKm", "rpe", "userNote", "skipReason", "locked", "recoverySlot"]) expect(next.weeks[1].sessions[0]).not.toHaveProperty(key);
   expect(next.config.unavailabilities).toEqual(plan.config.unavailabilities);
   expect(next.weeks[2].sessions).toEqual(plan.weeks[1].sessions);
+});
+
+test("the light week never comes after more than three full ones because of a repeat", async () => {
+  const plan = await generatePlan({ id: "x", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", runnerLevel: "beginner", daysPerWeek: 3, longRunDay: 6, planPurpose: "base_building", totalWeeksOverride: 12, currentWeeklyKm: 15 } as never);
+  const light = (p: typeof plan) => p.weeks.map((w) => (w.isRecoveryWeek ? "l" : "F")).join("");
+  const ids = (p: typeof plan) => p.weeks.map((w) => w.sessions.map((s) => s.workoutId).join()).sort();
+  expect(light(plan).startsWith("FFFlFFFl")).toBe(true);
+  const again = repeatWeek(plan, 5);
+  expect(light(again).startsWith("FFFlFFFlF")).toBe(true); // was FFFlFFFFl
+  expect(ids(again)).toEqual([...ids(plan), plan.weeks[4].sessions.map((s) => s.workoutId).join()].sort());
+  expect(again.weeks.map((w) => w.weekNumber)).toEqual(again.weeks.map((_, i) => i + 1));
+  expect(light(repeatWeek(plan, 7)).startsWith("FFFlFFFFl")).toBe(true); // the week redone always comes right after
 });
 
 for (const status of ["completed", "modified", "skipped"] as const) test(`refuses to move later ${status} sessions`, () => {

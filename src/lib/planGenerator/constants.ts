@@ -352,84 +352,11 @@ export const DISTANCE_TAGS: Record<RaceDistance, string[]> = {
 // ── Intensity distribution ─────────────────────────────────────────
 // Seiler's 80/20 counts *sessions* (Seiler & Kjerland 2006: 75 % of sessions
 // easy; Seiler 2010: about 80 % of sessions, 2-3 hard ones in 10-14). The
-// week template enforces it through the key-session budget: one key session
-// in base up to 5 days a week, two in build and peak, never more than two.
+// written progressions (progressions.ts) keep to it: one hard session a week,
+// two from five runs a week when they are long enough, never more than two.
 // Over a plan this lands at 25-35 % hard sessions and about 80 % of running
 // time in Z1-Z2, a pyramidal distribution, which is what well-trained
 // distance runners actually do (Casado 2022, Kenneally 2021).
-
-/** Largest share of running sessions a plan may schedule as key sessions */
-export const MAX_KEY_SESSION_FRACTION = 0.40;
-
-// ── Hard-day budget ────────────────────────────────────────────────
-// A long run with a block at marathon pace or faster is a hard day, whatever
-// the slot is called. Counting only the key slots let a 4-day half-marathon
-// plan announce 34 % hard sessions while its build and peak weeks held two
-// key sessions plus a race-pace long run: three hard days out of four.
-//
-// The budget counts every hard day of the week, the quality long run
-// included. Daniels and Pfitzinger both cap the week at two quality days plus
-// a long run that is mostly easy; the third hard day is for advanced runners
-// on five days or more who ask for it (Pfitzinger 18/55, where the long run
-// holds marathon-pace miles on top of two quality sessions).
-
-const LEVEL_RANK: Record<Difficulty, number> = { beginner: 1, intermediate: 2, advanced: 3, elite: 4 };
-
-/** Hard days a week may hold, quality long run included */
-export function hardDayBudget(
-  phase: TrainingPhase,
-  goal: TrainingGoal | undefined,
-  level: Difficulty,
-  daysPerWeek: number,
-): number {
-  if (phase === "base") return daysPerWeek <= 5 ? 1 : 2;
-  if (phase === "taper") return 2;
-  switch (goal ?? "time") {
-    case "finish":
-      // One quality session; the peak adds a steady-finish long run on
-      // alternate weeks, from four days a week.
-      return phase === "peak" && daysPerWeek >= 4 ? 2 : 1;
-    case "compete":
-      if (daysPerWeek <= 3) return 2;
-      return LEVEL_RANK[level] >= LEVEL_RANK.advanced && daysPerWeek >= 5 ? 3 : 2;
-    default:
-      return daysPerWeek <= 3 ? 1 : 2;
-  }
-}
-
-/**
- * Whether this week may hold a quality long run at all. Never in the base:
- * the long run there builds time on feet (Daniels phase I, Pfitzinger's
- * endurance block). Beginners and "finish" plans wait for the peak.
- */
-export function qualityLongRunAllowed(
-  phase: TrainingPhase,
-  goal: TrainingGoal | undefined,
-  level: Difficulty,
-  raceDistance: RaceDistance,
-  daysPerWeek: number,
-): boolean {
-  if (phase !== "build" && phase !== "peak") return false;
-  // 5K and 10K draw their quality from intervals and threshold work, the
-  // long run stays aerobic (Daniels, Pfitzinger's 5K-10K schedules).
-  if (DISTANCE_PROFILE[raceDistance] === "short") return false;
-  // Never at the cost of the week's only key session: on a 3-day "time" plan
-  // it replaced the intervals every other week.
-  if (hardDayBudget(phase, goal, level, daysPerWeek) < 2) return false;
-  if (level === "beginner" || goal === "finish") return phase === "peak";
-  return true;
-}
-
-/**
- * Weeks a key session type stays in place before the rotation moves on.
- * Beginners and intermediates repeat a session the following week, a little
- * longer, rather than meeting a new structure every week: a new name each
- * week is what an amateur reads as "complicated". Advanced runners rotate
- * every week.
- */
-export function keyRotationPeriod(level: Difficulty): number {
-  return LEVEL_RANK[level] <= LEVEL_RANK.intermediate ? 2 : 1;
-}
 
 // ── Training goal modifiers ────────────────────────────────────────
 // Adjusts plan generation based on the runner's mindset/ambition.
@@ -443,8 +370,6 @@ export function keyRotationPeriod(level: Difficulty): number {
 export interface GoalModifiers {
   /** Volume multiplier applied to km targets (1.0 = no change) */
   volumeMultiplier: number;
-  /** Max quality sessions per week override (0 = use default from weekTemplate) */
-  maxQualitySessions: number;
   /** Phase distribution adjustment: shift base% by this amount */
   basePhaseShift: number;
   /** Recovery week volume override, share of the previous load week (0 = default) */
@@ -456,21 +381,18 @@ export interface GoalModifiers {
 export const GOAL_MODIFIERS: Record<TrainingGoal, GoalModifiers> = {
   finish: {
     volumeMultiplier: 0.90,       // 10% less volume
-    maxQualitySessions: 1,        // Only 1 quality session/week
     basePhaseShift: 0.05,         // +5% base phase (more aerobic foundation)
     recoveryVolumePct: 0.75,      // Deeper recovery weeks
     longRunIncrementMultiplier: 0.8, // Slower long run progression
   },
   time: {
     volumeMultiplier: 1.0,        // Standard volume
-    maxQualitySessions: 0,        // Use default (from weekTemplate)
     basePhaseShift: 0,            // No adjustment
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.0,
   },
   compete: {
     volumeMultiplier: 1.12,       // 12% more volume
-    maxQualitySessions: 3,        // Up to 3 quality sessions/week (advanced)
     basePhaseShift: -0.05,        // -5% base (more time in build/peak)
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.15, // Faster long run progression
@@ -498,16 +420,12 @@ export interface PurposeConfig {
   /** Volume multiplier applied to the starting point; together with
    *  volumeMultiplier it sets how far the plan progresses. */
   startVolumeMultiplier: number;
-  /** Max key sessions per week */
-  maxKeySessions: number;
   /**
    * First week that may hold a key session. Return-to-running protocols
    * (Warden 2014; George 2024; Daniels' layoff table) keep everything easy
    * for the first weeks and add intensity only once volume is back.
    */
   firstKeySessionWeek: number;
-  /** Weeks whose easy runs prefer walk-run templates */
-  walkRunWeeks: number;
   /** Default race distance to use for workout selection (non-race plans still need one) */
   fallbackDistance: RaceDistance;
   /** Labels */
@@ -530,9 +448,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     // these plans starting at their own peak and progressing nowhere.
     startVolumeMultiplier: 0.70,
     volumeMultiplier: 0.95,
-    maxKeySessions: 2,
     firstKeySessionWeek: 1,
-    walkRunWeeks: 0,
     fallbackDistance: "10K",
     label: "Construction de base",
     labelEn: "Base Building",
@@ -550,9 +466,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     // is the journey back to normal training, not a flat line at 60%.
     startVolumeMultiplier: 0.35,
     volumeMultiplier: 1.0,
-    maxKeySessions: 1,
     firstKeySessionWeek: 5,
-    walkRunWeeks: 3,
     fallbackDistance: "5K",
     label: "Retour de blessure",
     labelEn: "Return from Injury",
@@ -568,9 +482,7 @@ export const PURPOSE_CONFIGS: Record<Exclude<PlanPurpose, "race">, PurposeConfig
     phases: { base: 0.70, build: 0.20, peak: 0.10, taper: 0 },
     startVolumeMultiplier: 0.30,
     volumeMultiplier: 0.75,
-    maxKeySessions: 1,
     firstKeySessionWeek: 4,
-    walkRunWeeks: 2,
     fallbackDistance: "5K",
     label: "Débutant",
     labelEn: "Beginner Start",

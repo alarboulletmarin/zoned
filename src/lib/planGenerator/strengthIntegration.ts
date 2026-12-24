@@ -53,18 +53,19 @@ const MAX_FREQUENCY: Record<TrainingPhase, number> = { base: 3, build: 2, peak: 
  * A beginner's strength is written, not drawn: legs and core on a normal week,
  * hips on a light one, always the same three sessions and nothing to buy. Drawn
  * from the whole catalogue it gave box jumps to someone coming back from an
- * injury. The legs rest the day after the long run and the eve of a hard one.
+ * injury. The legs rest the day after a hard session or the long run, and the eve of one.
  *
  * It is written the same way above: the draw gave box jumps the day after the
  * long run. Bounds come after the base, on rested legs: Blagrove (2018) runs
  * plyometrics over 6 to 14 weeks, so they start before the peak.
  */
 const LEGS = "STR-006", BOUNDS = "STR-013", CORE = "STR-008", RUNNER_CORE = "STR-010", HIPS = "STR-014";
-function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean, tiredLegs: boolean): string[] {
+function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean, tiredLegs: boolean, longRunIsNear: boolean): string[] {
   if (light) return [HIPS];
   const core = level === "beginner" ? CORE : RUNNER_CORE;
   const legs = level === "beginner" || phase === "base" ? LEGS : BOUNDS;
-  return tiredLegs ? [core, HIPS] : [legs, core, HIPS];
+  // Nor two days before a run of two hours
+  return tiredLegs || (legs === BOUNDS && longRunIsNear) ? [core, HIPS] : [legs, core, HIPS];
 }
 
 // ── Day Placement ───────────────────────────────────────────────
@@ -73,8 +74,10 @@ function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean
 export interface StrengthDay {
   dayOfWeek: number;
   beforeHardDay: boolean;
-  /** The day after the long run or a race */
+  /** The day after a hard session, the long run or a race */
   tiredLegs: boolean;
+  /** Two hours or more to run within two days */
+  longRunIsNear: boolean;
 }
 
 /**
@@ -91,7 +94,7 @@ export interface StrengthDay {
 function findStrengthDays(
   sessions: PlanSession[],
   count: number,
-  /** The weeks on either side: the day after a long run or a race comes behind the other days that suit */
+  /** The weeks on either side: the day after a hard session, a long run or a race comes behind the other days that suit */
   around: { before: PlanWeek; after: PlanWeek },
 ): StrengthDay[] {
   const allDays = [0, 1, 2, 3, 4, 5, 6];
@@ -106,7 +109,7 @@ function findStrengthDays(
   const on = (day: number) => (day < 0 ? around.before.sessions : day > 6 ? around.after.sessions : sessions)
     .filter((s) => s.dayOfWeek === (day + 7) % 7);
   const isBeforeHard = (day: number) => on(day + 1).some((s) => s.isKeySession || s.sessionType === "long_run");
-  const hasTiredLegs = (day: number) => on(day - 1).some((s) => s.sessionType === "long_run" || s.workoutId === "__intermediate_race__");
+  const hasTiredLegs = (day: number) => on(day - 1).some((s) => s.isKeySession || s.sessionType === "long_run" || s.workoutId === "__intermediate_race__");
 
   const restDays: number[] = [];
   const easyDays: number[] = [];
@@ -169,7 +172,7 @@ function findStrengthDays(
 
   return selected
     .sort((a, b) => a - b)
-    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek), tiredLegs: hasTiredLegs(dayOfWeek) }));
+    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek), tiredLegs: hasTiredLegs(dayOfWeek), longRunIsNear: [1, 2].some((d) => on(dayOfWeek + d).some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= 120)) }));
 }
 
 // ── Main Integration Function ───────────────────────────────────
@@ -206,8 +209,11 @@ export async function addStrengthSuggestions(
 
     // Days first: a leg session the evening before hill repeats is a hard day,
     // so what may be done depends on what comes before and after.
-    for (const { dayOfWeek, beforeHardDay, tiredLegs } of findStrengthDays(week.sessions, count, { before, after })) {
-      const id = writtenStrength(level, week.phase, light, beforeHardDay || tiredLegs).find((x) => !weekIds.has(x));
+    // The first week of a phase brings its new runs: the bounds wait for the next one
+    const lastFull = weeks.slice(0, i).reverse().find((w) => !w.isRecoveryWeek);
+    const phase = week.phase === "build" && lastFull?.phase === "base" ? "base" : week.phase;
+    for (const { dayOfWeek, beforeHardDay, tiredLegs, longRunIsNear } of findStrengthDays(week.sessions, count, { before, after })) {
+      const id = writtenStrength(level, phase, light, beforeHardDay || tiredLegs, longRunIsNear).find((x) => !weekIds.has(x));
       const template = allSessions.find((s) => s.id === id);
       if (!template) continue;
       weekIds.add(template.id);

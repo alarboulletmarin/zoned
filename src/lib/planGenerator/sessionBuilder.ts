@@ -20,8 +20,6 @@ import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 import type {
   WorkoutTemplate,
   WorkoutBlock,
-  Difficulty,
-  TrainingPhase,
   SessionType,
 } from "@/types";
 import type { RaceDistance, PlanSession, PaceNote, TrainingPlan } from "@/types/plan";
@@ -37,7 +35,7 @@ import {
   type DanielsIntensity,
 } from "./paceEngine";
 import { planPaces, racePaceFor, type RacePace } from "./goalCalibration";
-import { isHillyTemplate, selectWorkout } from "./selector";
+import { isHillyTemplate } from "./selector";
 import { MAX_LONG_RUN_MINUTES } from "./longRunProgression";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
 import { shownRepetitions, withRepetitions } from "@/lib/planSessionWorkout";
@@ -46,36 +44,16 @@ import { sessionDiscipline } from "@/lib/planStats";
 
 // ── Types ──────────────────────────────────────────────────────
 
-export interface SessionBuildResult {
-  session: PlanSession;
-  workout: WorkoutTemplate;
-}
-
 export interface SessionBuildContext {
   slot: WeekSlot;
-  phase: TrainingPhase;
-  weekInPhase: number;        // 0-based index within phase
-  totalPhaseWeeks: number;    // total weeks in this phase
-  volumePercent: number;
-  difficulty: Difficulty;
   raceDistance: RaceDistance;
   allWorkouts: WorkoutTemplate[];
-  usedWorkoutIds: string[];
-  /** Workouts already placed in the current week, never reuse them */
-  excludeWorkoutIds?: string[];
   paces: TrainingPaces;
   /** Pace of the race sessions, see goalCalibration.ts */
   racePace?: RacePace;
   elevationGain?: number;
   targetLongRunKm?: number;   // From longRunProgression
   targetLongRunMin?: number;
-  daysPerWeek?: number;
-  /**
-   * Rough duration an easy/recovery session should land on this week.
-   * Lets low-volume weeks pick short templates instead of picking a 90-minute
-   * one and relying on the volume fit to cut it in half afterwards.
-   */
-  targetEasyMin?: number;
 }
 
 // ── Zone mapping ────────────────────────────────────────────────
@@ -94,7 +72,7 @@ function parseZoneNumber(zone: string | undefined): number | null {
   return parseZoneSpan(zone)?.max ?? null;
 }
 
-export const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
+const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
   E: 2, M: 3, T: 4, I: 5, R: 6,
 };
 
@@ -158,6 +136,14 @@ export const BY_EFFORT_ALONE = {
     notesEs: "Duro pero regular, del primer bloque al último. Anota tu ritmo: es tu referencia para la próxima vez",
     notesDe: "Hart, aber gleichmäßig, vom ersten bis zum letzten Block. Notiere dein Tempo: Es ist dein Anhaltspunkt fürs nächste Mal",
   },
+  reminder: {
+    paceNotes: undefined,
+    notes: "Au rythme de tes dernières séances, sans forcer : c'est un simple rappel avant la course",
+    notesEn: "At the pace of your last sessions, without pushing: a simple reminder before the race",
+    notesIt: "Al ritmo delle ultime sedute, senza forzare: è un semplice richiamo prima della gara",
+    notesEs: "Al ritmo de tus últimas sesiones, sin forzar: es un simple recordatorio antes de la carrera",
+    notesDe: "Im Tempo deiner letzten Einheiten, ohne zu forcieren: nur eine Erinnerung vor dem Wettkampf",
+  },
   fast: {
     paceNotes: undefined,
     notes: "Vite, mais au même rythme de la première à la dernière",
@@ -169,7 +155,7 @@ export const BY_EFFORT_ALONE = {
 };
 
 /** How the notes of a session run by effort start: a new VMA gives it no pace. */
-const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes, ...Object.values(BY_EFFORT_ALONE).map((e) => e.notes)];
+const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
@@ -188,6 +174,27 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
       ) return session;
 
       if (BY_EFFORT.some((start) => session.notes?.startsWith(start))) return session;
+
+      // Run by effort for want of a VMA: here it is
+      const effort = (Object.keys(BY_EFFORT_ALONE) as (keyof typeof BY_EFFORT_ALONE)[]).find((key) => session.notes?.startsWith(BY_EFFORT_ALONE[key].notes));
+      if (effort) {
+        const race = effort !== "hour" && effort !== "fast" && !!racePace;
+        // A marathon without a target time is run in the marathon zone
+        const zone: DanielsIntensity = effort === "hour" ? "T" : effort === "fast" ? "I" : racePace?.intensity ?? "M";
+        const range = race ? racePace : paces[zone];
+        const label = race ? RACE_PACE_LABEL : INTENSITY_LABELS[zone];
+        const paced = (text: string | undefined, name: string, colon = ": ") =>
+          text && [`${name}${colon}${formatPaceRange(range)}/km`, ...text.split("\n").slice(1)].join("\n");
+        return {
+          ...session,
+          paceNotes: [{
+            ...(race && { race }), zone, paceMinKm: range.min, paceMaxKm: range.max,
+            description: label.fr, descriptionEn: label.en, descriptionIt: label.it, descriptionEs: label.es, descriptionDe: label.de,
+          }],
+          notes: paced(session.notes, label.fr, " : "), notesEn: paced(session.notesEn, label.en),
+          notesIt: paced(session.notesIt, label.it), notesEs: paced(session.notesEs, label.es), notesDe: paced(session.notesDe, label.de),
+        };
+      }
 
       const paceNotes = session.paceNotes?.map((note) => {
         const intensity = noteIntensity(note.zone);
@@ -239,76 +246,37 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
 // ── Main builder ────────────────────────────────────────────────
 
 /**
- * Build a complete plan session: select workout, scale it, annotate paces,
- * compute load.
+ * Build a complete plan session: annotate paces, compute duration and load.
+ * Null when the catalogue no longer holds the session of the slot.
  */
-export function buildSession(ctx: SessionBuildContext): SessionBuildResult | null {
-  // Step 1: Select the best workout template, unless the slot already names it
-  const written = ctx.allWorkouts.find((w) => w.id === ctx.slot.workoutId);
-  const selection = written ? { workoutId: written.id, sessionType: written.sessionType } : selectWorkout(
-    ctx.slot,
-    ctx.phase,
-    ctx.difficulty,
-    ctx.raceDistance,
-    ctx.allWorkouts,
-    ctx.usedWorkoutIds,
-    ctx.volumePercent,
-    ctx.elevationGain,
-    ctx.daysPerWeek ?? 5,
-    ctx.excludeWorkoutIds ?? [],
-    ctx.slot.slotType === "long_run"
-      ? ctx.targetLongRunMin
-      : (ctx.slot.slotType === "easy" || ctx.slot.slotType === "recovery")
-        ? ctx.targetEasyMin
-        : undefined,
-  );
-
-  if (!selection) return null;
-
-  // Find the full workout object
-  const template = ctx.allWorkouts.find(w => w.id === selection.workoutId);
+export function buildSession(ctx: SessionBuildContext): PlanSession | null {
+  const template = ctx.allWorkouts.find((w) => w.id === ctx.slot.workoutId);
   if (!template) return null;
+  const { sessionType } = template;
   const workout = withRepetitions(template, ctx.slot.repetitions);
 
   // Race sessions, and the marathon blocks of a marathon plan's long runs,
   // are run at the runner's race pace, not at the zone the
   // catalogue wrote them in.
-  const racePace = selection.sessionType === "race_specific"
+  const racePace = sessionType === "race_specific"
     || (ctx.raceDistance === "marathon" && ctx.slot.slotType === "long_run")
     ? ctx.racePace
     : undefined;
   const paces = racePace ? { ...ctx.paces, [racePace.intensity]: racePace } : ctx.paces;
 
-  // Step 2: Calculate intra-phase progression (0.0 → 1.0)
-  const progression = ctx.totalPhaseWeeks > 1
-    ? ctx.weekInPhase / (ctx.totalPhaseWeeks - 1)
-    : 0.5;
-
-  // Step 3: Scale the workout (reps, duration, distance), a written one already is
-  const scaledReps = written ? null : scaleWorkout(workout, progression);
-
-  // Step 4: Compute pace-aware duration AND distance (breakdown for volume scaling)
-  const dur = estimatePaceAwareEffort(workout, paces, scaledReps);
-
-  // Apply volume scaling to main set only (warmup/cooldown unchanged). A written
-  // session is run whole, with the breaks the block estimate leaves out.
-  const volumeScale = written ? 1 : ctx.volumePercent / 100;
-  const breaksMin = written ? Math.max(0, getStructuredWorkoutDurationSeconds(workout) / 60 - dur.totalMin) : 0;
-  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin * volumeScale + dur.cooldownMin + breaksMin);
-  const scaledKm = dur.warmupKm + dur.mainKm * volumeScale + dur.cooldownKm
+  // The session is run whole, with the breaks the block estimate leaves out
+  const dur = estimatePaceAwareEffort(workout, paces);
+  const breaksMin = Math.max(0, getStructuredWorkoutDurationSeconds(workout) / 60 - dur.totalMin);
+  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin + dur.cooldownMin + breaksMin);
+  const scaledKm = dur.warmupKm + dur.mainKm + dur.cooldownKm
     + breaksMin / ((ctx.paces.E.min + ctx.paces.E.max) / 2);
 
-  // Step 5: Build pace notes
   const paceNotes = buildPaceNotes(workout, paces, racePace?.intensity);
 
-  // Step 6: Compute load score (based on full duration, not volume-scaled).
-  // Use the type that actually matched, which may be a fallback of the slot.
-  const sessionType = selection.sessionType;
   const intensity = sessionTypeToIntensity(sessionType, ctx.raceDistance);
   const zone = INTENSITY_TO_ZONE[intensity];
   const loadScore = computeBlockLoad(dur.totalMin, zone);
 
-  // Step 7: Build session notes.
   // Quote the hardest pace the main set actually calls for, not the one implied
   // by the session type: fartlek maps to I, yet most fartlek templates top out
   // at Z4, so the note read "Allure VMA" above threshold-pace blocks.
@@ -353,11 +321,11 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     notesEs: notesParts.notesEs,
     notesDe: notesParts.notesDe,
     // v2 fields
-    targetDurationMin: Math.max(20, written ? scaledTotal : dur.totalMin),
+    targetDurationMin: Math.max(20, scaledTotal),
     loadScore: Math.round(loadScore * 10) / 10,
     // Uphill the note says to go by effort: no pace next to it
     paceNotes: isHillyTemplate(workout) ? undefined : paceNotes,
-    scaledRepetitions: ctx.slot.repetitions ?? scaledReps ?? undefined,
+    scaledRepetitions: ctx.slot.repetitions,
   };
 
   // Long run: override duration with targetLongRunKm-based estimate
@@ -410,7 +378,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     session.targetDistanceKm = Math.round(km * 2) / 2; // round to 0.5km
   }
 
-  return { session, workout };
+  return session;
 }
 
 // ── Trail climb ─────────────────────────────────────────────────
@@ -435,32 +403,6 @@ function trailLongRunClimb(
   const gainM = Math.round((longRunKm * (elevationGain / raceKm)) / 50) * 50;
   if (gainM <= 0) return null;
   return { gainM, extraMinutes: Math.round(longRunKm * climbMinutesPerKm(raceDistance, elevationGain)) };
-}
-
-// ── Scaling ─────────────────────────────────────────────────────
-
-/**
- * Scale a workout's main set based on intra-phase progression.
- * Returns the scaled repetition count, or null if no scaling rules.
- *
- * Example: VMA-001 has scaling { progressionType: "reps", minValue: 8, maxValue: 14, stepSize: 2 }
- * At progression 0.5 → 8 + (14-8) * 0.5 = 11, rounded to step → 10 or 12
- */
-function scaleWorkout(workout: WorkoutTemplate, progression: number): number | null {
-  const scaling = workout.scaling;
-  // The other kinds count minutes: 20 minutes of threshold read "20 repetitions".
-  if (scaling?.progressionType !== "reps") return null;
-
-  const range = scaling.maxValue - scaling.minValue;
-  const rawValue = scaling.minValue + range * progression;
-
-  // Round to step size if specified
-  if (scaling.stepSize && scaling.stepSize > 0) {
-    const steps = Math.round((rawValue - scaling.minValue) / scaling.stepSize);
-    return scaling.minValue + steps * scaling.stepSize;
-  }
-
-  return Math.round(rawValue);
 }
 
 // ── Pace-aware duration estimation ──────────────────────────────
@@ -492,14 +434,13 @@ const NO_DATA: BlockEffort = { min: -1, km: 0 };
 function estimatePaceAwareEffort(
   workout: WorkoutTemplate,
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): EffortBreakdown {
-  const warmup = estimateBlocksEffort(workout.warmupTemplate || [], paces, null);
-  const cooldown = estimateBlocksEffort(workout.cooldownTemplate || [], paces, null);
+  const warmup = estimateBlocksEffort(workout.warmupTemplate || [], paces);
+  const cooldown = estimateBlocksEffort(workout.cooldownTemplate || [], paces);
 
   const mainBlocks = workout.mainSetTemplate || [];
   const main = mainBlocks.length > 0
-    ? estimateBlocksEffort(mainBlocks, paces, scaledReps)
+    ? estimateBlocksEffort(mainBlocks, paces)
     : NO_DATA;
 
   const wMin = warmup.min >= 0 ? warmup.min : 0;
@@ -537,14 +478,13 @@ function estimatePaceAwareEffort(
 function estimateBlocksEffort(
   blocks: WorkoutBlock[],
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): BlockEffort {
   let totalMin = 0;
   let totalKm = 0;
   let hasData = false;
 
   for (const block of blocks) {
-    const effort = estimateSingleBlockEffort(block, paces, scaledReps);
+    const effort = estimateSingleBlockEffort(block, paces);
     if (effort.min > 0) {
       totalMin += effort.min;
       totalKm += effort.km;
@@ -561,11 +501,8 @@ function estimateBlocksEffort(
 function estimateSingleBlockEffort(
   block: WorkoutBlock,
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): BlockEffort {
-  // Only apply scaledReps to blocks that already have repetitions defined
-  // (scaledReps overrides the rep count for the scaled block, not all blocks)
-  const reps = (block.repetitions && scaledReps) ? scaledReps : (block.repetitions ?? 1);
+  const reps = block.repetitions ?? 1;
   const sets = block.sets ?? 1;
   const easyPace = (paces.E.min + paces.E.max) / 2;
 
@@ -819,7 +756,7 @@ function buildSessionNotes(
 
   // Elevation
   if (elevationGain && elevationGain > 0 && sessionType === "long_run") {
-    parts.push(`Course avec ${elevationGain}m D+, intégrez du dénivelé`);
+    parts.push(`Course avec ${elevationGain}m D+, intègre du dénivelé`);
     partsEn.push(`Race has ${elevationGain}m elevation, include hills`);
     partsIt.push(`La gara ha ${elevationGain}m D+, inserisci del dislivello`);
     partsEs.push(`La carrera tiene ${elevationGain} m D+, incluye desnivel`);
@@ -834,6 +771,23 @@ function buildSessionNotes(
     notesDe: partsDe.join("\n"),
   };
 }
+
+/** Past this, in minutes, a long run on the road is also where drinking and eating are practised. */
+const FUELLED_LONG_RUN_MIN = 105;
+const FUEL_ADVICE = {
+  notes: "Emporte à boire et de quoi manger un peu, comme le jour de la course",
+  notesEn: "Take a drink and a little to eat, as on race day",
+  notesIt: "Porta da bere e qualcosa da mangiare, come il giorno della gara",
+  notesEs: "Lleva bebida y algo de comer, como el día de la carrera",
+  notesDe: "Nimm etwas zu trinken und zu essen mit, wie am Wettkampftag",
+};
+const TRAIL_LONG_RUN_ADVICE = {
+  notes: "Marche les montées raides, descends à petits pas et en souplesse, bois et mange comme en course",
+  notesEn: "Walk the steep climbs, take short, relaxed steps downhill, drink and eat as in the race",
+  notesIt: "Cammina nelle salite ripide, scendi a piccoli passi sciolti, bevi e mangia come in gara",
+  notesEs: "Camina en las subidas fuertes, baja con pasos cortos y sueltos, bebe y come como en carrera",
+  notesDe: "Geh die steilen Anstiege, lauf bergab mit kurzen, lockeren Schritten, trink und iss wie im Wettkampf",
+};
 
 /**
  * What the session finally asks for: its repetitions, or the length and climb
@@ -865,6 +819,8 @@ export function withFinalNotes(
       const gain = `~${climb.gainM} m D+`;
       lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}`, notesDe: `Anstieg: ${gain}` });
     }
+    if (isTrailDistance(raceDistance)) lines.push(TRAIL_LONG_RUN_ADVICE);
+    else if (session.estimatedDurationMin >= FUELLED_LONG_RUN_MIN) lines.push(FUEL_ADVICE);
   }
   const add = (key: keyof (typeof lines)[number]) =>
     [session[key], ...lines.map((line) => line[key])].filter(Boolean).join("\n") || undefined;

@@ -183,10 +183,3 @@ export function racePaceFor(
     max: round(pace * (1 + RACE_BAND)),
   };
 }
-
-/**
- * Target time in minutes implied by a pace, for user-facing messages.
- */
-export function targetTimeMinutes(paceMinKm: number, raceDistance: RaceDistance): number {
-  return paceMinKm * raceDistanceKm(raceDistance);
-}

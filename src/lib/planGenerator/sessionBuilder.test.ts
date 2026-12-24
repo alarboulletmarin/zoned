@@ -10,13 +10,11 @@ for (const id of ["HIL-018", "HIL-001"]) {
   test(`${id} prescribes effort in every language and keeps it after a pace update`, () => {
     const workout = workouts.find((w) => w.id === id)!;
     const result = buildSession({
-      slot: { dayOfWeek: 1, slotType: "key_quality", sessionTypes: ["hills"] },
-      phase: "build", weekInPhase: 0, totalPhaseWeeks: 1, volumePercent: 100,
-      difficulty: workout.difficulty, raceDistance: "trail", allWorkouts: [workout],
-      usedWorkoutIds: [], paces: calculateTrainingPaces(14), elevationGain: 1500,
+      slot: { dayOfWeek: 1, slotType: "key_quality", sessionTypes: ["hills"], workoutId: id },
+      raceDistance: "trail", allWorkouts: [workout], paces: calculateTrainingPaces(14), elevationGain: 1500,
     });
     expect(result).not.toBeNull();
-    const session = result!.session;
+    const session = result!;
     for (const key of ["notes", "notesEn", "notesIt", "notesEs", "notesDe"] as const) {
       expect(session[key]).toBeTruthy();
       expect(session[key]).not.toContain("/km");
@@ -28,6 +26,6 @@ for (const id of ["HIL-018", "HIL-001"]) {
   });
 }
 
-test("an empty candidate pool does not invent a session", () => {
-  expect(buildSession({ slot: { dayOfWeek: 0, slotType: "easy", sessionTypes: ["endurance"] }, phase: "base", weekInPhase: 0, totalPhaseWeeks: 1, volumePercent: 100, difficulty: "beginner", raceDistance: "5K", allWorkouts: [], usedWorkoutIds: [], paces: calculateTrainingPaces(10) })).toBeNull();
+test("a session the catalogue no longer holds is not invented", () => {
+  expect(buildSession({ slot: { dayOfWeek: 0, slotType: "easy", sessionTypes: ["endurance"], workoutId: "GONE-001" }, raceDistance: "5K", allWorkouts: workouts, paces: calculateTrainingPaces(10) })).toBeNull();
 });

@@ -166,19 +166,3 @@ export function getPhaseForWeek(weekNumber: number, phases: PhaseRange[]): Train
   }
   return "base"; // fallback
 }
-
-/**
- * Get the week index within the current phase (0-based).
- * Useful for intra-phase progression.
- */
-export function getWeekInPhase(weekNumber: number, phases: PhaseRange[]): { weekInPhase: number; totalPhaseWeeks: number } {
-  for (const range of phases) {
-    if (weekNumber >= range.startWeek && weekNumber <= range.endWeek) {
-      return {
-        weekInPhase: weekNumber - range.startWeek,
-        totalPhaseWeeks: range.endWeek - range.startWeek + 1,
-      };
-    }
-  }
-  return { weekInPhase: 0, totalPhaseWeeks: 1 };
-}

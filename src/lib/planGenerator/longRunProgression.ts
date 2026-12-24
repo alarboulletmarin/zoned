@@ -257,6 +257,10 @@ export function calculateLongRunProgression(
     // resume from currentKm afterwards.
     if (steppedBack.has(week)) {
       const stepBackKm = roundKm(currentKm * RECOVERY_LONG_RUN_PCT);
+      // A half marathon or more (its week and the next are both listed) is the long run of its week: it counts as a step
+      if (intermediateRaceWeeks?.includes(week) && intermediateRaceWeeks.includes(week + 1)) {
+        currentKm = Math.min(currentKm + Math.min(calibratedIncrement, maxLongRunStep(currentKm)), peakKm);
+      }
       targets.push({
         weekNumber: week,
         distanceKm: stepBackKm,

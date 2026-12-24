@@ -53,7 +53,8 @@ const PICK_UPS = ["FAR-017", "FAR-018", "FAR-019"];
  * The harder sessions of each race, in order. A step is a session of the
  * catalogue, and " x4" the times it repeats its effort when that is what grows.
  */
-type Steps = Partial<Record<RaceDistance, string[]>>;
+type RoadDistance = Exclude<RaceDistance, "trail_short" | "trail" | "ultra">;
+type Steps = Record<RoadDistance, string[]>;
 
 /** What grows from week to week in a written plan */
 export interface Program {
@@ -100,7 +101,7 @@ const INTERMEDIATE_TO_FINISH: Steps = {
 };
 const FAST_MINUTES = ["FAR-018", "VMA-006 x8", "VMA-006 x10"]; // times 1 min
 const INTERMEDIATE_FOR_A_TIME: Steps = {
-  "5K": ["RP-017 x4", "RP-017 x5", "RP-031 x3", "RP-031 x4", "RP-031 x5"], // times 3, then 5 min
+  "5K": ["RP-017 x4", "RP-017 x5", "RP-031 x3", "RP-031 x4"], // times 3, then 5 min: five would be the whole race
   "10K": ["RP-018 x3", "RP-018 x4", "RP-018 x5", "RP-025 x3", "RP-025 x4"], // times 5, then 8 min
   semi: ["RP-024 x3", "RP-024 x4", "RP-026 x4", "RP-030 x3"], // times 8, 10, then 15 min
   marathon: ["FAR-018", "THR-002 x2", "THR-002 x3", "THR-002 x4"],
@@ -159,7 +160,7 @@ const INTERMEDIATE_KM_PER_RUN = 7;
 const idOf = (step: string) => step.split(" x")[0];
 
 const stepSlot = (step: string, dayOfWeek: number): WeekSlot =>
-  ({ dayOfWeek, slotType: "key_quality", sessionTypes: ["fartlek"], workoutId: idOf(step), repetitions: Number(step.split(" x")[1]) || undefined });
+  ({ dayOfWeek, slotType: "key_quality", workoutId: idOf(step), repetitions: Number(step.split(" x")[1]) || undefined });
 
 /** The step a session of the plan stands for */
 export const stepOf = (s: PlanSession): string => s.scaledRepetitions ? `${s.workoutId} x${s.scaledRepetitions}` : s.workoutId;
@@ -176,45 +177,42 @@ const aimsAtTime = ({ runnerLevel = "beginner", trainingGoal, targetPaceMinKm }:
  * after four weeks.
  */
 export function writtenProgram(
-  { planPurpose = "race", practice = "road", raceDistance, daysPerWeek = 4, currentWeeklyKm, currentLongRunKm = Infinity, ...goal }: Partial<AssistedPlanConfig>,
-): Program | null {
+  { planPurpose = "race", practice = "road", raceDistance = "10K", daysPerWeek = 4, currentWeeklyKm, currentLongRunKm = Infinity, ...goal }: Partial<AssistedPlanConfig>,
+): Program {
   const timed = aimsAtTime(goal);
   // The longest pick-ups would outlast the long run, and leave the easy runs nothing to grow with
   if (planPurpose === "return_from_injury") return { main: PICK_UPS.slice(0, 2), intro: 0, onFreshLegs: true };
   if (planPurpose === "beginner_start") return { main: PICK_UPS, intro: 0 };
   const isBase = planPurpose === "base_building";
-  const isTrail = isBase ? practice !== "road" : !!raceDistance && isTrailDistance(raceDistance);
-  if (goal.runnerLevel === "beginner") {
+  const isTrail = isBase ? practice !== "road" : isTrailDistance(raceDistance);
+  const { runnerLevel = "intermediate" } = goal;
+  if (runnerLevel === "beginner") {
     if (isTrail) return trailProgram("beginner", !isBase && raceDistance !== "trail_short", false);
-    if (planPurpose === "base_building") return { main: PICK_UPS, intro: 0 };
-    const main = raceDistance && (timed ? FOR_A_TIME : TO_FINISH)[raceDistance];
-    return main ? { main, intro: timed ? 1 : 0 } : null;
+    if (isBase) return { main: PICK_UPS, intro: 0 };
+    return { main: (timed ? FOR_A_TIME : TO_FINISH)[raceDistance as RoadDistance], intro: timed ? 1 : 0 };
   }
-  if (!goal.runnerLevel || (planPurpose === "race" && !raceDistance)) return null;
   // Without the week, the longest run says it: nobody averages more than that
   const kmPerRun = currentWeeklyKm !== undefined ? currentWeeklyKm / daysPerWeek
-    : Math.min(LEVEL_TYPICAL_WEEKLY_KM[goal.runnerLevel] / daysPerWeek, currentLongRunKm);
+    : Math.min(LEVEL_TYPICAL_WEEKLY_KM[runnerLevel] / daysPerWeek, currentLongRunKm);
   const runsFar = kmPerRun >= INTERMEDIATE_KM_PER_RUN;
   const hasRoomForTwo = daysPerWeek >= TWO_HARD_DAYS_FROM && runsFar;
   // A fast runner who runs little these days comes back through the sessions of an intermediate
-  const level = runsFar ? goal.runnerLevel : "intermediate";
+  const level = runsFar ? runnerLevel : "intermediate";
   if (isTrail) return trailProgram(level, !isBase && raceDistance !== "trail_short", hasRoomForTwo);
-  if (!raceDistance || planPurpose === "base_building") {
+  if (isBase) {
     const main = TO_BUILD_A_BASE[level];
     if (!hasRoomForTwo) return { main, intro: 0 };
     // The minutes at speed then have a day of their own
     return { main: main.filter((step) => step.startsWith("THR-")), intro: 1, second: level === "intermediate" ? FAST_MINUTES : LONGER_FAST_MINUTES };
   }
   if (level !== "intermediate") {
-    const main = (level === "elite" ? ELITE : ADVANCED)[raceDistance];
-    if (!main) return null;
+    const main = (level === "elite" ? ELITE : ADVANCED)[raceDistance as RoadDistance];
     if (!timed) return { main: ADVANCED_TO_FINISH, intro: 0 };
     const long = raceDistance === "marathon" ? LONGER_MARATHON_PACE_LONG_RUNS.slice(0, level === "elite" ? 2 : 3) : undefined;
     if (hasRoomForTwo) return { main, intro: 1, second: raceDistance === "5K" ? THRESHOLD_AND_SPEED : LONGER_FAST_MINUTES, between: long && ["RP-027 x2", "RP-027 x3"], long };
     return long ? { main, intro: 1, long } : { main: ["VMA-006 x8", "VMA-006 x10", ...main], intro: 2 };
   }
-  const main = (timed ? INTERMEDIATE_FOR_A_TIME : INTERMEDIATE_TO_FINISH)[raceDistance];
-  if (!main) return null;
+  const main = (timed ? INTERMEDIATE_FOR_A_TIME : INTERMEDIATE_TO_FINISH)[raceDistance as RoadDistance];
   if (!timed) return { main, intro: 0 };
   if (raceDistance === "marathon") return { main, intro: 1, long: MARATHON_PACE_LONG_RUNS };
   return hasRoomForTwo
@@ -326,9 +324,11 @@ export function placeProgram(
 ): Placed {
   const beforeTaper = volumes.filter((v) => getPhaseForWeek(v.weekNumber, phases) !== "taper");
   const isFull = (week: number) => beforeTaper.some((v) => v.weekNumber === week && !v.isRecoveryWeek) && !raceWeeks.includes(week);
+  // Two weeks after a half marathon (its own week and the next one are both listed), blocks are fine again
+  const justRaced = (week: number) => raceWeeks.includes(week - 1) && !raceWeeks.includes(week - 2);
   const between: number[] = [];
   for (let week = beforeTaper.length - 1; week > 1 && between.length < long.length; week--) {
-    if (isFull(week) && isFull(week + 1) && between[0] !== week + 1 && !raceWeeks.includes(week - 1)) between.unshift(week);
+    if (isFull(week) && isFull(week + 1) && between[0] !== week + 1 && !justRaced(week)) between.unshift(week);
   }
   const inLongRuns = new Map<number, string>();
   let next = 0;
@@ -358,7 +358,8 @@ export function placeProgram(
     main: steps,
     second: new Map([
       ...(second ? placeSteps(second, beforeTaper, phases, [...raceWeeks, ...atRacePace], 1) : []),
-      ...placeSteps(midweek, beforeTaper, phases, [...raceWeeks, ...others], 1),
+      // Three weeks after a half marathon the longest run is back: one hard session is enough beside it
+      ...placeSteps(midweek, beforeTaper, phases, [...raceWeeks, ...others, ...raceWeeks.filter((w) => raceWeeks.includes(w - 1)).map((w) => w + 2)], 1),
     ]),
     long: inLongRuns,
   };
@@ -395,11 +396,11 @@ const TWO_HARD_DAYS: Record<number, RunDays> = {
 export function writtenWeek(program: Program, placed: Placed, weekNumber: number, daysPerWeek: number, longRunDay: number): WeekSlot[] {
   const { easy, main, second } = (program.second && TWO_HARD_DAYS[daysPerWeek]) || (program.onFreshLegs && FRESH_LEGS_DAYS[daysPerWeek]) || RUN_DAYS[daysPerWeek] || RUN_DAYS[4];
   const on = (gap: number) => (longRunDay + gap) % 7;
-  const easyRun = (gap: number): WeekSlot => ({ dayOfWeek: on(gap), slotType: "easy", sessionTypes: ["endurance"], workoutId: EASY_RUN });
+  const easyRun = (gap: number): WeekSlot => ({ dayOfWeek: on(gap), slotType: "easy", workoutId: EASY_RUN });
   const hard = (step: string | undefined, gap: number) => (step ? stepSlot(step, on(gap)) : easyRun(gap));
   const atRacePace = placed.long.get(weekNumber);
   const slots: WeekSlot[] = [
-    { ...(atRacePace ? stepSlot(atRacePace, longRunDay) : { dayOfWeek: longRunDay, workoutId: program.longRun ?? LONG_RUN }), slotType: "long_run", sessionTypes: ["long_run"] },
+    { ...(atRacePace ? stepSlot(atRacePace, longRunDay) : { dayOfWeek: longRunDay, workoutId: program.longRun ?? LONG_RUN }), slotType: "long_run" },
     hard(placed.main.get(weekNumber), main),
     ...(second === undefined ? [] : [hard(placed.second.get(weekNumber), second)]),
     ...easy.map(easyRun),
@@ -491,7 +492,7 @@ export function growOneByOne(sessions: PlanSession[], targetKm: number, easyPace
   }
 }
 
-const { steady, steadyBlocks, hour, race, fast } = BY_EFFORT_ALONE;
+const { steady, steadyBlocks, hour, race, reminder, fast } = BY_EFFORT_ALONE;
 const EFFORT_OF: Record<string, typeof steady> = {
   "RP-024": steady, "RP-026": steady, "RP-030": steady, "RP-027": steady, "RP-028": steady, "RP-029": steady,
   "RP-017": race, "RP-018": race, "RP-025": race, "RP-031": race,
@@ -503,9 +504,9 @@ const EFFORT_OF: Record<string, typeof steady> = {
  * gave neither a time nor a VMA: the pace of their level is a guess, and a
  * number on the page reads as an order.
  */
-export function runByEffort(s: PlanSession, knowsPace: boolean): PlanSession {
+export function runByEffort(s: PlanSession, knowsPace: boolean, isRaceWeek = false): PlanSession {
   const effort = PICK_UPS.includes(s.workoutId) ? BY_FEEL : knowsPace ? undefined : EFFORT_OF[s.workoutId];
-  return effort ? { ...s, ...effort } : s;
+  return effort ? { ...s, ...(isRaceWeek && effort === race ? reminder : effort) } : s;
 }
 
 /**
@@ -536,17 +537,22 @@ export function writtenRaceWeek(
   }));
 }
 
+/** Longest easy run in the three days before a tune-up race, in minutes */
+const CLOSE_TO_RACE_MIN = 35;
+
 /**
  * Tune-up races are laid over every plan alike. The jogs they bring in become
  * the plan's own easy run, a step they took out is made up for at the next one,
  * and a step they cut short is the one before it, as written. A long run they
  * cut short is easy all the way. `built` holds each step as it was before them.
  */
-export function keepWritten(weeks: PlanWeek[], program: Program, placed: Placed, built: Map<string, PlanSession>): void {
+export function keepWritten(weeks: PlanWeek[], program: Program, placed: Placed, built: Map<string, PlanSession>, easyPace: number): void {
   const threads = ([[program.main, placed.main], [program.second ?? [], placed.second], [program.between ?? [], placed.second]] as const)
     .map(([steps, at]) => ({ steps: steps.filter((step) => built.has(step)), at, reached: -1 }));
   const inLongRuns = (program.long ?? []).filter((step) => built.has(step));
   let longReached = -1;
+  /** The easy run of the last full week, in minutes: a race week never asks for a longer one */
+  let usualMin = Infinity;
   const run = new Set<string>();
   for (const week of weeks) {
     const planned = threads.filter((t) => t.at.has(week.weekNumber));
@@ -557,8 +563,8 @@ export function keepWritten(weeks: PlanWeek[], program: Program, placed: Placed,
         const wanted = s.scaledRepetitions ? inLongRuns.indexOf(stepOf(s)) : -1;
         if (wanted < 0) return s;
         const { dayOfWeek, estimatedDurationMin, targetDurationMin, targetDistanceKm, loadScore } = s;
-        const cut = !hasRoomFor(inLongRuns[wanted], estimatedDurationMin);
         const at = Math.min(wanted, longReached + 1);
+        const cut = !hasRoomFor(inLongRuns[at], estimatedDurationMin);
         if (!cut) run.add(MARATHON_PACE);
         if (!cut) longReached = Math.max(longReached, at);
         return { ...built.get(cut ? LONG_RUN : inLongRuns[at])!, dayOfWeek, estimatedDurationMin, targetDurationMin, targetDistanceKm, loadScore };
@@ -569,7 +575,7 @@ export function keepWritten(weeks: PlanWeek[], program: Program, placed: Placed,
         ? planned.find((t) => t.steps.includes(t.at.get(week.weekNumber)!) && idOf(t.at.get(week.weekNumber)!) === s.workoutId) ?? planned[0] : undefined;
       if (!thread) {
         changed ||= s.isKeySession;
-        return { ...s, workoutId: EASY_RUN, sessionType: "endurance", isKeySession: false, ...((week.intermediateRace || s.isKeySession) && RACE_WEEK_JOG) };
+        return { ...s, workoutId: EASY_RUN, sessionType: "endurance", isKeySession: false, ...(s.isKeySession && easyFor(s.estimatedDurationMin, easyPace)), ...((week.intermediateRace || s.isKeySession) && RACE_WEEK_JOG) };
       }
       const { steps, at: placedAt, reached } = thread;
       const wanted = steps.indexOf(placedAt.get(week.weekNumber)!);
@@ -587,6 +593,21 @@ export function keepWritten(weeks: PlanWeek[], program: Program, placed: Placed,
       changed ||= step !== s;
       return step;
     });
+    // A race, tune-up or not, may have cut the long run below the easy runs around it.
+    // Before a tune-up race they stay as usual, and short in the last three days.
+    const race = week.sessions.find((s) => s.workoutId === "__intermediate_race__")?.dayOfWeek;
+    const longMin = week.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? Infinity;
+    week.sessions = week.sessions.map((s) => {
+      if (s.workoutId !== EASY_RUN || s.sessionType === "long_run") return s;
+      const isClose = race !== undefined && s.dayOfWeek < race && race - s.dayOfWeek <= 3;
+      const most = Math.min(longMin, race === undefined ? Infinity : usualMin, isClose ? CLOSE_TO_RACE_MIN : Infinity);
+      if (s.estimatedDurationMin <= most) return s;
+      changed = true;
+      return { ...s, ...easyFor(most, easyPace) };
+    });
+    if (race === undefined && !week.isRecoveryWeek && week.phase !== "taper") {
+      usualMin = Math.max(0, ...week.sessions.filter((s) => s.workoutId === EASY_RUN).map((s) => s.estimatedDurationMin)) || usualMin;
+    }
     if (changed) week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
   }
 }

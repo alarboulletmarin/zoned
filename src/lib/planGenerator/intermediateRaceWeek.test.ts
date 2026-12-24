@@ -374,7 +374,7 @@ describe("applyIntermediateRaces", () => {
     expect(postWeek.targetLongRunKm).toBe(16);
   });
 
-  test("P6, pre-race week caps long run at 60% for semi+ race", () => {
+  test("P6, pre-race week caps long run at 70% for semi+ race", () => {
     const weeks = Array.from({ length: 15 }, (_, i) =>
       makeWeek(i + 1, { targetLongRunKm: 20 }),
     );
@@ -388,8 +388,7 @@ describe("applyIntermediateRaces", () => {
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
     const preWeek = weeks.find((w) => w.weekNumber === 9)!;
-    // 60% of 20 = 12 (more aggressive than the old 70%)
-    expect(preWeek.targetLongRunKm).toBe(12);
+    expect(preWeek.targetLongRunKm).toBe(14);
   });
 
   // ── P7: Key sessions converted to endurance in post-race week ──
@@ -485,7 +484,7 @@ describe("applyIntermediateRaces", () => {
     expect(s2Week._originalVolumePercent).toBe(85);
   });
 
-  test("P8, S+2 long run capped at 80% for semi+ race", () => {
+  test("P8, two weeks after a semi the long run takes up where it was", () => {
     const weeks = Array.from({ length: 15 }, (_, i) =>
       makeWeek(i + 1, { targetLongRunKm: 20 }),
     );
@@ -499,8 +498,7 @@ describe("applyIntermediateRaces", () => {
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
     const s2Week = weeks.find((w) => w.weekNumber === 12)!;
-    // 80% of 20 = 16
-    expect(s2Week.targetLongRunKm).toBe(16);
+    expect(s2Week.targetLongRunKm).toBe(20);
   });
 
   test("P8, no S+2 adjustment for short races (spike smoother may still apply)", () => {

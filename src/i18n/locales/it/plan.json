@@ -716,10 +716,11 @@
       "fatigue": "Fatica",
       "fatigueHelp": "Tutte le sedute diventano facili",
       "pain": "Lieve dolore",
-      "painHelp": "Ciclismo e nuoto al posto della corsa",
+      "painHelp": "Tre giorni di riposo, poi bici o nuoto, e una ripresa graduale",
       "illness": "Malattia",
       "illnessHelp": "Nessuna seduta",
-      "care": "Se il dolore persiste o hai la febbre, consulta un medico."
+      "care": "Se il dolore persiste o hai la febbre, consulta un medico.",
+      "carePain": "Riprendi a correre solo senza dolore e fermati se ritorna. Se persiste, consulta un medico."
     },
     "since": {
       "question": "Da quando?",
@@ -745,6 +746,7 @@
       "resized": "{{from}}, {{duration}} invece di {{was}}",
       "return": "Dal {{from}} al {{to}} riprendi gradualmente.",
       "race": "La tua gara resta in data {{date}}.",
+      "goalAtRisk": "Dopo questa pausa manca poco alla tua gara: punta prima di tutto a finirla, senza obiettivo di tempo. Se i ritmi del piano ti sembrano troppo duri, corri a sensazione. Se la gara ti sembra troppo lunga, scegline una più corta.",
       "raceWeekKept": "La settimana della gara non cambia, anche se le tue date vi rientrano.",
       "undoable": "Il resto del piano resta invariato e puoi annullare subito dopo."
     }

@@ -716,10 +716,11 @@
       "fatigue": "Fatigue",
       "fatigueHelp": "Everything turns easy",
       "pain": "Small pain",
-      "painHelp": "Cycling and swimming instead of running",
+      "painHelp": "Three days of rest, then cycling or swimming, and a gradual return",
       "illness": "Illness",
       "illnessHelp": "No session at all",
-      "care": "See a doctor about a pain that lasts or a fever."
+      "care": "See a doctor about a pain that lasts or a fever.",
+      "carePain": "Only run again without pain, and stop if it comes back. If it lasts, see a doctor."
     },
     "since": {
       "question": "Since when?",
@@ -745,6 +746,7 @@
       "resized": "{{from}}, {{duration}} instead of {{was}}",
       "return": "From {{from}} to {{to}}, you ease back in.",
       "race": "Your race stays on {{date}}.",
+      "goalAtRisk": "After this break, little time is left before your race: aim to finish it first, without a target time. If the paces of the plan feel too hard, run by feel. If the race feels too long, pick a shorter one.",
       "raceWeekKept": "The race week does not change, even if your dates touch it.",
       "undoable": "The rest of the plan stays put, and you can undo right after."
     }

@@ -90,7 +90,7 @@ export function applyIntermediateRaces(
       weekIdx > 0 &&
       !adjustedWeeks.has(weeks[weekIdx - 1].weekNumber)
     ) {
-      applyPreRaceAdjustment(weeks, weekIdx - 1, effectivePriority, adjustedWeeks, goalDistanceKm, jogs, easyPace);
+      applyPreRaceAdjustment(weeks, weekIdx - 1, effectivePriority, adjustedWeeks, goalDistanceKm);
     }
 
     // Race week
@@ -134,7 +134,7 @@ export function applyIntermediateRaces(
           s2Week._originalVolumePercent = s2Week.volumePercent;
           s2Week._originalTargetKm = s2Week.targetKm;
         }
-        // S+2: 90% volume, long run capped at 80%
+        // S+2: 90% volume, the long run takes up where it was
         s2Week.volumePercent = Math.round(s2Week.volumePercent * 0.90);
         if (s2Week.targetKm) {
           // Never the biggest week so far: two weeks after a half marathon is
@@ -142,15 +142,12 @@ export function applyIntermediateRaces(
           const longestWeek = Math.max(...weeks.slice(0, weekIdx + 1).map((w) => w.intermediateRace ? 0 : w.targetKm ?? 0));
           s2Week.targetKm = Math.round(Math.min(s2Week.targetKm * 0.90, longestWeek || Infinity));
         }
-        if (s2Week.targetLongRunKm) {
-          s2Week.targetLongRunKm = Math.round(s2Week.targetLongRunKm * 0.80);
-        }
         adjustedWeeks.add(s2Week.weekNumber);
       }
     }
   }
 
-  // Settle the weeks in order, and climb back from there: 15% a week at most,
+  // Settle the weeks in order, and climb back from there: 10% a week at most,
   // 20% over the last full week after a lightened one. Measured in kilometres
   // on the weeks as they now stand, settling can bring them below the
   // percentage they were given. The race week of the plan keeps its own model.
@@ -162,26 +159,37 @@ export function applyIntermediateRaces(
     const isGoalWeek = week.sessions.some((s) => s.workoutId === "__race_day__");
     if (i > first && !week.intermediateRace && !isGoalWeek && week.targetKm && reference > 0) {
       const lightened = weeks[i - 1].isRecoveryWeek || !!weeks[i - 1].intermediateRace;
-      const ceiling = week.phase === "taper"
+      // The week after a race is never a new high, whatever the race
+      const justRaced = !!weeks[i - 1].intermediateRace;
+      const ceiling = justRaced && week.phase !== "taper" ? Math.round(reference) : week.phase === "taper"
         ? Math.round(highest * week.volumePercent / 100)
-        : Math.round(Math.max(reference * (lightened ? 1.2 : 1.15), reference + 3));
+        : Math.round(Math.max(reference * (lightened ? 1.2 : 1.1), reference + 3));
       if (week.targetKm > ceiling) {
         const ratio = ceiling / week.targetKm;
         week._originalVolumePercent ??= week.volumePercent;
         week._originalTargetKm ??= week.targetKm;
         if (week.phase !== "taper") week.volumePercent = Math.round(week.volumePercent * ratio);
         week.targetKm = ceiling;
-        if (week.targetLongRunKm) week.targetLongRunKm = Math.round(week.targetLongRunKm * ratio);
+        // Three weeks after a half marathon the easy runs give way, not the long run: few are left before the race
+        const longRunIsDue = RACE_DISTANCE_META[weeks[i - 3]?.intermediateRace?.raceDistance ?? "5K"].distanceKm >= 21.1;
+        if (week.targetLongRunKm && !longRunIsDue) week.targetLongRunKm = Math.round(week.targetLongRunKm * ratio);
         touched.add(week);
       }
-      if (longest > 0 && (week.targetLongRunKm ?? 0) > longest + maxLongRunStep(longest)) {
-        week.targetLongRunKm = longest + maxLongRunStep(longest);
+      // Two weeks after a half marathon the long run is back where it was, not above
+      const isStillBack = justRaced || (RACE_DISTANCE_META[weeks[i - 2]?.intermediateRace?.raceDistance ?? "5K"].distanceKm >= 21.1);
+      const longestNow = Math.round((longest + (isStillBack ? 0 : maxLongRunStep(longest))) * 2) / 2;
+      if (longest > 0 && (week.targetLongRunKm ?? 0) > longestNow) {
+        week.targetLongRunKm = longestNow;
         touched.add(week);
       }
     }
     if (touched.has(week)) settleWeek(week, allWorkouts, jogs, easyPace);
     longest = Math.max(longest, week.targetLongRunKm ?? 0);
-    if (week.intermediateRace || week.isRecoveryWeek) return;
+    // From the third week on, a half marathon run hard counts as an easy run a fifth longer
+    const racedKm = RACE_DISTANCE_META[weeks[i - 2]?.intermediateRace?.raceDistance ?? "5K"].distanceKm;
+    if (racedKm >= 21.1) longest = Math.max(longest, racedKm * 1.2);
+    // Nor is it a lower start: the weeks after it climb from the last full one
+    if (week.intermediateRace || week.isRecoveryWeek || (i > 0 && weeks[i - 1].intermediateRace)) return;
     reference = week.targetKm ?? 0;
     highest = Math.max(highest, reference);
   });
@@ -218,7 +226,7 @@ function easeSessions(
  * week after the race.
  */
 function easeDaysAfterRace(week: PlanWeek, raceDay: number, distanceKm: number, jogs: WorkoutTemplate[], easyPace: number): void {
-  const easyDays = distanceKm >= 10 ? 2 : 1;
+  const easyDays = distanceKm >= 10 ? 3 : 1;
   for (const s of [...week.sessions]) {
     const days = s.dayOfWeek - raceDay;
     if (days <= 0 || s.workoutId.startsWith("__")) continue;
@@ -441,8 +449,6 @@ function applyPreRaceAdjustment(
   priority: RacePriority,
   adjustedWeeks: Set<number>,
   goalDistanceKm: number,
-  jogs: WorkoutTemplate[],
-  easyPace: number,
 ): void {
   const week = weeks[weekIdx];
   const volumeConfig = INTERMEDIATE_RACE_VOLUME[priority];
@@ -453,23 +459,20 @@ function applyPreRaceAdjustment(
     week._originalTargetKm = week.targetKm;
   }
 
-  week.volumePercent = Math.round(week.volumePercent * volumeConfig.preRaceWeekPct);
+  // Right after a light week, a second light one would lose two weeks for one race
+  const pct = weeks[weekIdx - 1]?.isRecoveryWeek ? Math.max(volumeConfig.preRaceWeekPct, 0.9) : volumeConfig.preRaceWeekPct;
+  week.volumePercent = Math.round(week.volumePercent * pct);
   if (week.targetKm) {
-    week.targetKm = Math.round(week.targetKm * volumeConfig.preRaceWeekPct);
+    week.targetKm = Math.round(week.targetKm * pct);
   }
 
   // Cap long run: more aggressively for long races
   if (week.targetLongRunKm) {
     if (goalDistanceKm >= 21.1) {
-      week.targetLongRunKm = Math.round(week.targetLongRunKm * 0.6);
+      week.targetLongRunKm = Math.round(week.targetLongRunKm * 0.7);
     } else if (priority === "A") {
       week.targetLongRunKm = Math.round(week.targetLongRunKm * 0.7);
     }
-  }
-
-  // For long races (>= semi), convert key sessions to easy endurance in pre-race week too
-  if (goalDistanceKm >= 21.1) {
-    easeSessions(week, (s) => s.isKeySession, (s) => Math.min(45, Math.round(s.estimatedDurationMin * 0.7)), jogs, easyPace);
   }
 
   adjustedWeeks.add(week.weekNumber);

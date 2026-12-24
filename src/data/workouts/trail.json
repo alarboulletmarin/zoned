@@ -198,8 +198,8 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "8×60s à ~95-100 % VMA en côte, récup descente trottée 60s",
-          "descriptionEn": "8×60s at ~95-100% VO2max on hill, jog down 60s recovery",
+          "description": "8×60s en côte, vite mais sans sprinter (~95-100 % VMA), récup descente trottée 60s",
+          "descriptionEn": "8×60s uphill, fast but not a sprint (~95-100% VO2max), jog down 60s recovery",
           "durationMin": 1,
           "repetitions": 8,
           "zone": "Z5",
@@ -219,8 +219,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "60s à ~95-100 % VMA en côte",
-              "descriptionEn": "60s at ~95-100% VO2max on hill, jog down 60s recovery",
+              "description": "60s en côte, vite mais sans sprinter (~95-100 % VMA)",
+              "descriptionEn": "60s uphill, fast but not a sprint (~95-100% VO2max)",
               "durationSec": 60,
               "zone": "Z5",
               "vmaPercent": 98,
@@ -1930,8 +1930,8 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "4×10min en montée régulière (6-10 %) en tempo, redescente trottée",
-          "descriptionEn": "4×10min on a steady climb (6-10%) at tempo, jog back down",
+          "description": "4×10min en montée régulière (6-10 %) en tempo",
+          "descriptionEn": "4×10min on a steady climb (6-10%) at tempo",
           "durationMin": 10,
           "zone": "Z3",
           "repetitions": 4,
@@ -1950,8 +1950,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "10min en montée régulière (6-10 %) en tempo, redescente trottée",
-              "descriptionEn": "10min on a steady climb (6-10%) at tempo, jog back down",
+              "description": "10min en montée régulière (6-10 %) en tempo",
+              "descriptionEn": "10min on a steady climb (6-10%) at tempo",
               "durationSec": 600,
               "zone": "Z3",
               "gradientPercent": 8,

@@ -25,7 +25,7 @@
     "warmupTemplate.1.description": "Lauf-ABC + 2 kurze Steigerungen am Berg"
   },
   "TRL-002": {
-    "$src": "ffb8aa4c",
+    "$src": "3048ffb4",
     "coachingTips": [
       "Einen gleichmäßigen Anstieg von 250-300m mit 6-7 % Steigung wählen",
       "Belastung: hart, aber bis zur letzten Wiederholung durchhaltbar",
@@ -40,8 +40,8 @@
     "cooldownTemplate.0.description": "Locker joggen zum Auslaufen",
     "description": "Kurze VO2max-Intervalle (60s) an einer mäßigen Steigung von 5-8 %. Zielt auf trailspezifische aerobe Leistung bei einer wettkampfähnlichen muskulären Belastung ab.",
     "mainSetStructure.0.between.0.description": "60s hinunterjoggen",
-    "mainSetStructure.0.steps.0.description": "60s am Berg bei ~95-100 % VO2max, anschließend 60s Erholung beim Hinunterjoggen",
-    "mainSetTemplate.0.description": "8×60s am Berg bei ~95-100 % VO2max, anschließend 60s Erholung beim Hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "60s bergauf, schnell, aber kein Sprint (~95-100 % VO2max)",
+    "mainSetTemplate.0.description": "8×60s bergauf, schnell, aber kein Sprint (~95-100 % VO2max), anschließend 60s Erholung beim Hinunterjoggen",
     "mainSetTemplate.0.recovery": "60s hinunterjoggen",
     "name": "VO2max-Bergläufe",
     "warmupStructure.0.description": "Einlaufen",
@@ -336,7 +336,7 @@
     "warmupTemplate.0.description": "20min locker, erste Verpflegung bei Minute 20"
   },
   "TRL-019": {
-    "$src": "47da2e2f",
+    "$src": "77dc680f",
     "coachingTips": [
       "Orientiere dich an deiner Atmung, nicht an der Uhr: Du solltest einen kurzen Satz, aber kein Gespräch schaffen",
       "Für jede Wiederholung dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
@@ -352,8 +352,8 @@
     "cooldownTemplate.0.description": "12min auf flacher Strecke joggen",
     "description": "Zehnminütige Anstiege als Tempodauerlauf an einer gleichmäßigen, gut laufbaren Steigung. Das ist Ultra-Intensität: weder VO2max-Training noch Joggen, sondern die Anstrengung bergauf, die du stundenlang halten kannst, ohne zu überziehen.",
     "mainSetStructure.0.between.0.description": "6min locker hinunterjoggen",
-    "mainSetStructure.0.steps.0.description": "10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",
-    "mainSetTemplate.0.description": "4×10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf",
+    "mainSetTemplate.0.description": "4×10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf",
     "mainSetTemplate.0.recovery": "6min locker hinunterjoggen",
     "name": "Zehnminütige Anstiege",
     "warmupStructure.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s",

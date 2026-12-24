@@ -716,10 +716,11 @@
       "fatigue": "Ermüdung",
       "fatigueHelp": "Alle Einheiten werden locker",
       "pain": "Leichte Schmerzen",
-      "painHelp": "Radfahren und Schwimmen statt Laufen",
+      "painHelp": "Drei Tage Ruhe, dann Rad oder Schwimmen und ein sanfter Wiedereinstieg",
       "illness": "Krankheit",
       "illnessHelp": "Keine Einheiten",
-      "care": "Lass anhaltende Schmerzen oder Fieber ärztlich abklären."
+      "care": "Lass anhaltende Schmerzen oder Fieber ärztlich abklären.",
+      "carePain": "Lauf erst wieder, wenn nichts wehtut, und hör auf, wenn der Schmerz zurückkommt. Hält er an, lass ihn ärztlich abklären."
     },
     "since": {
       "question": "Seit wann?",
@@ -745,6 +746,7 @@
       "resized": "{{from}}, {{duration}} statt {{was}}",
       "return": "Vom {{from}} bis zum {{to}} steigst du sanft wieder ein.",
       "race": "Dein Wettkampf bleibt am {{date}}.",
+      "goalAtRisk": "Nach dieser Pause bleibt bis zu deinem Wettkampf wenig Zeit: Nimm dir zuerst vor, ins Ziel zu kommen, ohne Zielzeit. Wirken die Tempi des Plans zu hart, lauf nach Gefühl. Wirkt der Wettkampf zu lang, wähle einen kürzeren.",
       "raceWeekKept": "Die Wettkampfwoche bleibt unverändert, auch wenn deine Tage in diese Woche fallen.",
       "undoable": "Der übrige Plan bleibt erhalten. Du kannst die Änderung direkt danach rückgängig machen."
     }

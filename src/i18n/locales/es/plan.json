@@ -716,10 +716,11 @@
       "fatigue": "Fatiga",
       "fatigueHelp": "Todas las sesiones pasan a ser suaves",
       "pain": "Molestias leves",
-      "painHelp": "Ciclismo y natación en lugar de correr",
+      "painHelp": "Tres días de descanso, luego bici o natación, y una vuelta gradual",
       "illness": "Enfermedad",
       "illnessHelp": "Ninguna sesión",
-      "care": "Consulta a un médico si el dolor persiste o tienes fiebre."
+      "care": "Consulta a un médico si el dolor persiste o tienes fiebre.",
+      "carePain": "Vuelve a correr solo sin dolor y para si reaparece. Si persiste, consulta a un médico."
     },
     "since": {
       "question": "¿Desde cuándo?",
@@ -745,6 +746,7 @@
       "resized": "{{from}}, {{duration}} en lugar de {{was}}",
       "return": "Del {{from}} al {{to}} vuelves poco a poco.",
       "race": "Tu carrera sigue siendo el {{date}}.",
+      "goalAtRisk": "Tras esta pausa queda poco tiempo para tu carrera: intenta ante todo terminarla, sin objetivo de tiempo. Si los ritmos del plan te parecen demasiado duros, corre por sensaciones. Si la carrera te parece demasiado larga, elige una más corta.",
       "raceWeekKept": "La semana de la carrera no cambia, aunque tus fechas coincidan con ella.",
       "undoable": "El resto del plan no cambia y puedes deshacerlo justo después."
     }

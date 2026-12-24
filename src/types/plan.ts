@@ -155,7 +155,7 @@ export interface PlanSession {
   targetDurationMin?: number;    // Refined duration from pace engine
   fullDurationMin?: number;      // Length before a return from a break shortened it (planGenerator/adaptPlan.ts)
   loadScore?: number;            // TRIMP-like load score
-  scaledRepetitions?: number;    // Scaled reps (from workout scaling)
+  scaledRepetitions?: number;    // Repetitions the plan asks for, instead of the template's
   paceNotes?: PaceNote[];        // Structured pace annotations
   // ── Completion tracking (Phase 4) ──
   status?: "planned" | "completed" | "skipped" | "modified";

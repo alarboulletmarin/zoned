@@ -10,7 +10,6 @@ import type {
 import type { RaceDistance } from "@/types/plan";
 import type { WeekSlot } from "./weekTemplate";
 import { DISTANCE_TAGS, DISTANCE_PROFILE, type DistanceProfile } from "./constants";
-import { planRandom } from "./rng";
 import { parseZoneSpan } from "@/types";
 
 // ── Category mapping ───────────────────────────────────────────────
@@ -216,26 +215,16 @@ function estimateWorkoutDuration(workout: WorkoutTemplate): number {
 
 // ── Internal selector ──────────────────────────────────────────────
 
-export interface SelectionOptions {
-  /** Long run slots: an easy long run, or one with a block above easy pace */
-  longRunIntent?: "easy" | "quality";
-  /** Take this template when it survives every filter (same session two weeks running) */
-  preferWorkoutId?: string;
-}
-
 function findBestWorkout(
   sessionType: SessionType,
   phase: TrainingPhase,
   difficulty: Difficulty,
   raceDistance: RaceDistance,
   allWorkouts: WorkoutTemplate[],
-  usedWorkoutIds: string[],
   slotType: string,
-  _elevationGain?: number,
   daysPerWeek: number = 5,
   excludeWorkoutIds: string[] = [],
   targetDurationMin?: number,
-  preferTags: string[] = [],
   /**
    * Retire les séances de la semaine AVANT de resserrer le pool, et rend le
    * filtre de phase souple. Les filtres suivants ne gardent leur résultat que
@@ -243,7 +232,7 @@ function findBestWorkout(
    * tant qu'une autre de la même catégorie existe au catalogue.
    */
   excludeEarly = false,
-  options: SelectionOptions = {},
+  longRunIntent?: "easy" | "quality",
 ): WorkoutSelection | null {
   const categories = SESSION_TO_CATEGORY[sessionType] ?? [];
   const diffLevel = DIFFICULTY_LEVELS[difficulty];
@@ -265,15 +254,6 @@ function findBestWorkout(
       const fallback = RACE_SPECIFIC_FALLBACK[DISTANCE_PROFILE[raceDistance]];
       candidates = allWorkouts.filter((w) => fallback.includes(w.category));
     }
-  }
-
-  // Caller preference (e.g. walk-run templates for a return to running):
-  // narrow to it whenever it leaves something to pick from.
-  if (preferTags.length > 0) {
-    const preferred = candidates.filter((w) =>
-      w.selectionCriteria.tags.some((t) => preferTags.includes(t)),
-    );
-    if (preferred.length > 0) candidates = preferred;
   }
 
   if (isTrailRace) {
@@ -330,8 +310,8 @@ function findBestWorkout(
 
   if (slotType === "long_run") {
     candidates = soft(candidates, (w) => !isOffDistanceLongRun(w, raceDistance));
-    if (options.longRunIntent) {
-      const wantQuality = options.longRunIntent === "quality";
+    if (longRunIntent) {
+      const wantQuality = longRunIntent === "quality";
       candidates = soft(candidates, (w) => w.category !== "long_run" || isQualityLongRun(w) === wantQuality);
     }
   }
@@ -524,56 +504,8 @@ function findBestWorkout(
     if (candidates.length === 0) return null;
   }
 
-  if (options.preferWorkoutId) {
-    const preferred = candidates.find((w) => w.id === options.preferWorkoutId);
-    if (preferred) {
-      return {
-        workoutId: preferred.id,
-        estimatedDurationMin: Math.max(20, estimateWorkoutDuration(preferred)),
-        sessionType,
-      };
-    }
-  }
-
-  const scoreOf = (w: WorkoutTemplate): number => {
-    const base = w.selectionCriteria.priorityScore;
-    if (isTrailRace && w.category === "trail") return base + 100;
-    return base;
-  };
-
-  candidates.sort((a, b) => scoreOf(b) - scoreOf(a));
-
-  const usageCounts = new Map<string, number>();
-  for (const id of usedWorkoutIds) {
-    usageCounts.set(id, (usageCounts.get(id) ?? 0) + 1);
-  }
-
-  candidates.sort((a, b) => {
-    const usageA = usageCounts.get(a.id) ?? 0;
-    const usageB = usageCounts.get(b.id) ?? 0;
-    if (usageA !== usageB) return usageA - usageB;
-    return scoreOf(b) - scoreOf(a);
-  });
-
-  // Step 8: Randomize among the least-used candidates for freshness
-  let finalList = candidates;
-  if (finalList.length > 1) {
-    const minUsage = usageCounts.get(finalList[0].id) ?? 0;
-    const leastUsed = finalList.filter(w => (usageCounts.get(w.id) ?? 0) <= minUsage + 1);
-    if (leastUsed.length > 1) {
-      // Shuffle among least-used
-      for (let i = leastUsed.length - 1; i > 0; i--) {
-        const j = Math.floor(planRandom() * (i + 1));
-        [leastUsed[i], leastUsed[j]] = [leastUsed[j], leastUsed[i]];
-      }
-      finalList = [...leastUsed, ...finalList.filter(w => (usageCounts.get(w.id) ?? 0) > minUsage + 1)];
-    }
-  }
-
-  if (finalList.length === 0) return null;
-
-  const workout = finalList[0];
-
+  if (candidates.length === 0) return null;
+  const workout = candidates[Math.floor(Math.random() * candidates.length)];
   const estimatedDurationMin = estimateWorkoutDuration(workout);
 
   return {
@@ -592,7 +524,7 @@ function findBestWorkout(
  * Algorithm:
  * 1. For each preferred session type in the slot, try to find a match
  * 2. Filter by category, phase, difficulty, load, and distance tags
- * 3. Sort by priority score, prefer unused workouts for variety
+ * 3. Pick one of those left at random
  * 4. Calculate estimated duration from template blocks
  */
 export function selectWorkout(
@@ -601,35 +533,24 @@ export function selectWorkout(
   difficulty: Difficulty,
   raceDistance: RaceDistance,
   allWorkouts: WorkoutTemplate[],
-  usedWorkoutIds: string[], // IDs used in last 6 weeks
-  _volumePercent: number,
-  elevationGain?: number,
   daysPerWeek: number = 5,
   excludeWorkoutIds: string[] = [], // IDs already placed this week
   targetDurationMin?: number, // Target duration for this slot (long runs)
 ): WorkoutSelection | null {
-  const preferTags = slot.preferTags ?? [];
-  const options: SelectionOptions = {
-    longRunIntent: slot.longRunIntent,
-    preferWorkoutId: slot.preferWorkoutId,
-  };
   // Try each preferred session type in order
-  for (const sessionType of slot.sessionTypes) {
+  for (const sessionType of slot.sessionTypes ?? []) {
     const result = findBestWorkout(
       sessionType,
       phase,
       difficulty,
       raceDistance,
       allWorkouts,
-      usedWorkoutIds,
       slot.slotType,
-      elevationGain,
       daysPerWeek,
       excludeWorkoutIds,
       targetDurationMin,
-      preferTags,
       false,
-      options,
+      slot.longRunIntent,
     );
     if (result) return result;
   }
@@ -639,22 +560,19 @@ export function selectWorkout(
   // the same tempo on Wednesday and Friday of a taper week while the
   // catalogue held a dozen others.
   if (excludeWorkoutIds.length > 0) {
-    for (const sessionType of slot.sessionTypes) {
+    for (const sessionType of slot.sessionTypes ?? []) {
       const result = findBestWorkout(
         sessionType,
         phase,
         difficulty,
         raceDistance,
         allWorkouts,
-        usedWorkoutIds,
         slot.slotType,
-        elevationGain,
         daysPerWeek,
         excludeWorkoutIds,
         targetDurationMin,
-        preferTags,
         true,
-        options,
+        slot.longRunIntent,
       );
       if (result) return result;
     }
@@ -663,22 +581,19 @@ export function selectWorkout(
   // The catalogue has nothing else for any of the slot's types: repeat a
   // session rather than leave the day empty.
   if (excludeWorkoutIds.length > 0) {
-    for (const sessionType of slot.sessionTypes) {
+    for (const sessionType of slot.sessionTypes ?? []) {
       const result = findBestWorkout(
         sessionType,
         phase,
         difficulty,
         raceDistance,
         allWorkouts,
-        usedWorkoutIds,
         slot.slotType,
-        elevationGain,
         daysPerWeek,
         [],
         targetDurationMin,
-        preferTags,
         false,
-        options,
+        slot.longRunIntent,
       );
       if (result) return result;
     }

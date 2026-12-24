@@ -182,25 +182,6 @@ export function sessionTypeToIntensity(sessionType: string, raceDistance?: RaceD
 }
 
 /**
- * Get pace range for a specific zone (1-6).
- * Maps zones to Daniels intensities.
- */
-export function getPaceForZone(
-  zone: number,
-  paces: TrainingPaces,
-): { min: number; max: number } {
-  switch (zone) {
-    case 1: return paces.E;
-    case 2: return { min: paces.E.min, max: paces.E.max }; // upper easy
-    case 3: return paces.M;
-    case 4: return paces.T;
-    case 5: return paces.I;
-    case 6: return paces.R;
-    default: return paces.E;
-  }
-}
-
-/**
  * Estimate duration for a distance at a given Daniels intensity.
  *
  * @param distanceKm - Distance in kilometers
@@ -217,24 +198,6 @@ export function estimateDurationForDistance(
   // Use midpoint of pace range
   const avgPace = (paceRange.min + paceRange.max) / 2;
   return Math.round(distanceKm * avgPace);
-}
-
-/**
- * Estimate distance for a given duration at a Daniels intensity.
- *
- * @param durationMin - Duration in minutes
- * @param intensity - Daniels intensity type
- * @param paces - User's training paces
- * @returns Estimated distance in km
- */
-export function estimateDistanceForDuration(
-  durationMin: number,
-  intensity: DanielsIntensity,
-  paces: TrainingPaces,
-): number {
-  const paceRange = paces[intensity];
-  const avgPace = (paceRange.min + paceRange.max) / 2;
-  return Math.round((durationMin / avgPace) * 10) / 10;
 }
 
 /**
