@@ -477,5 +477,28 @@
     "mainSetTemplate.1.recovery": "5 min de carrera suave",
     "mainSetTemplate.2.description": "Carrera suave",
     "name": "Tirada larga con ritmo de maratón"
+  },
+  "LR-024": {
+    "$src": "c6f31edd",
+    "coachingTips": [
+      "Corre los primeros cuarenta minutos muy suave: cansan un poco las piernas, y de eso se trata",
+      "Bebe y come como lo harás en carrera, en los mismos momentos",
+      "Si en el último bloque se te escapa el ritmo, termina suave: la sesión ya ha servido"
+    ],
+    "commonMistakes": [
+      "Correr los bloques más rápido de lo previsto porque las piernas están frescas",
+      "Encadenar otra sesión exigente a los dos días",
+      "Salir sin nada de beber ni de comer"
+    ],
+    "description": "Una tirada larga algo más corta que la anterior, con bloques de 25 minutos al ritmo que llevarás el día del maratón y 5 minutos suaves entre uno y otro. Mantienes ese ritmo durante más tiempo, con las piernas ya cansadas.",
+    "mainSetStructure.0.description": "Carrera suave, puedes hablar",
+    "mainSetStructure.1.between.0.description": "5 min de carrera suave",
+    "mainSetStructure.1.steps.0.description": "25 min a ritmo de maratón",
+    "mainSetStructure.2.description": "Carrera suave",
+    "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
+    "mainSetTemplate.1.description": "25 min a ritmo de maratón",
+    "mainSetTemplate.1.recovery": "5 min de carrera suave",
+    "mainSetTemplate.2.description": "Carrera suave",
+    "name": "Tirada larga con bloques largos de maratón"
   }
 }

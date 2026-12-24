@@ -12,11 +12,11 @@ Kept in English because it names code, and shared by both halves of [CONTRIBUTIN
 
 | Path | Root shape | Files | Templates |
 |---|---|---|---|
-| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 262 |
+| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 263 |
 | `src/data/workouts/{cycling,swimming}.json` | `{ "discipline": Discipline, "templates": WorkoutTemplate[] }` | 2 | 20 |
 | `src/data/strength/sessions/*.json` | `{ "category": StrengthCategory, "templates": StrengthWorkoutTemplate[] }` | 5 | 17 |
 
-That is 299 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
+That is 300 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
 
 Which schema a template is held to is decided by the file's **location**, not by the template's own `kind`. `src/data/strength/sessions/` is the strength schema, `src/data/workouts/` the running one.
 
@@ -35,7 +35,7 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 | `tempo` | `tempo.json` | `TMP` | `TMP-020` |
 | `threshold` | `threshold.json` | `THR` | `THR-021` |
 | `vma_intervals` | `vma.json` | `VMA` | `VMA-033` |
-| `long_run` | `long_run.json` | `SL` and `LR` | `LR-023` |
+| `long_run` | `long_run.json` | `SL` and `LR` | `LR-024` |
 | `hills` | `hills.json` | `HIL` | `HIL-021` |
 | `fartlek` | `fartlek.json` | `FAR` | `FAR-019` |
 | `race_pace` | `race_pace.json` | `RP` | `RP-031` |
@@ -49,7 +49,7 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 Three details that do not guess themselves:
 
 - The category is spelled `vma_intervals` in the type and in the JSON, while the file is named `vma.json`.
-- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-023`. The next long run is `LR-024`, not `LR-005`. New long runs use `LR`.
+- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-024`. The next long run is `LR-025`, not `LR-005`. New long runs use `LR`.
 - The validator's id regex is `^[A-Z]+-\d+$`. Three zero-padded digits is a catalogue convention, not something the regex enforces. Follow it anyway.
 
 **To pick the next id:** open the file, take the highest number already used by *either* prefix registered for that bucket, add one. Ids are permanent: saved plans, favourites and share links resolve through them, so an id that ships can never be renumbered.

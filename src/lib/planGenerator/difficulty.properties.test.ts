@@ -19,6 +19,7 @@ import { loadAllWorkouts } from "@/data/workouts";
 import type { AssistedPlanConfig, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
 import { hardDayBudget, LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { writtenProgram } from "./progressions";
 import { isHillyTemplate, isOffDistanceLongRun, isQualityLongRun } from "./selector";
 
 const DISTANCES: RaceDistance[] = ["5K", "10K", "semi", "marathon", "trail_short", "trail", "ultra"];
@@ -107,7 +108,8 @@ describe("difficulty calibration on every profile", () => {
           (s.isKeySession && QUALITY_TYPES.has(s.sessionType))
           || (s.sessionType === "long_run" && isQualityLongRun(byId.get(s.workoutId)!)),
         ).length;
-        const budget = hardDayBudget(week.phase, c.trainingGoal, c.runnerLevel, c.daysPerWeek);
+        // A written plan with two harder days has them from the base, as the published ones do from their first week
+        const budget = Math.max(writtenProgram(c)?.second ? 2 : 0, hardDayBudget(week.phase, c.trainingGoal, c.runnerLevel, c.daysPerWeek));
         expect(hard, `${c.label} S${week.weekNumber} ${week.phase}`).toBeLessThanOrEqual(budget);
         // A third hard day is for advanced runners on five days or more who asked for it
         if (hard >= 3) {
@@ -123,8 +125,8 @@ describe("difficulty calibration on every profile", () => {
         if (week.phase !== "base" && !week.isRecoveryWeek) continue;
         for (const s of runsOf(week)) {
           if (s.sessionType !== "long_run") continue;
-          // An intermediate's marathon plan learns its pace from the first weeks, as the published ones do
-          if (s.workoutId === "LR-023" && !week.isRecoveryWeek) continue;
+          // A marathon plan past beginner learns its pace from the first weeks, as the published ones do
+          if (/^LR-02[34]$/.test(s.workoutId) && !week.isRecoveryWeek) continue;
           expect(isQualityLongRun(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
         }
       }

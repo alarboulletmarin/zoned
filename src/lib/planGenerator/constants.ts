@@ -137,7 +137,7 @@ export const PEAK_WEEKS_BEFORE_TAPER: Record<RaceDistance, number> = {
 // Shares of peak weekly volume for each taper week before race week.
 
 export const TAPER_VOLUME_PCT: Record<RaceDistance, number[]> = {
-  "5K": [],
+  "5K": [0.72], // only the plans written from 40 km a week taper for two weeks
   "10K": [0.72],
   semi: [0.72],
   marathon: [0.78, 0.60],

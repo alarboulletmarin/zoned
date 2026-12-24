@@ -477,5 +477,28 @@
   "mainSetTemplate.1.recovery": "5 min di corsa facile",
   "mainSetTemplate.2.description": "Corsa facile",
   "name": "Lungo con ritmo maratona"
+ },
+ "LR-024": {
+  "$src": "c6f31edd",
+  "coachingTips": [
+   "Corri i primi quaranta minuti davvero facile: stancano un po' le gambe, ed è lo scopo",
+   "Bevi e mangia come farai in gara, negli stessi momenti",
+   "Se nell'ultimo blocco il ritmo ti sfugge, finisci con corsa facile: la seduta è già servita"
+  ],
+  "commonMistakes": [
+   "Correre i blocchi più forte del previsto perché le gambe sono fresche",
+   "Fare un'altra seduta impegnativa due giorni dopo",
+   "Partire senza niente da bere né da mangiare"
+  ],
+  "description": "Un lungo un po' più corto del precedente, con blocchi di 25 minuti al ritmo che terrai il giorno della maratona e 5 minuti facili tra l'uno e l'altro. Tieni quel ritmo più a lungo, con le gambe già stanche.",
+  "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
+  "mainSetStructure.1.between.0.description": "5 min di corsa facile",
+  "mainSetStructure.1.steps.0.description": "25 min al ritmo maratona",
+  "mainSetStructure.2.description": "Corsa facile",
+  "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
+  "mainSetTemplate.1.description": "25 min al ritmo maratona",
+  "mainSetTemplate.1.recovery": "5 min di corsa facile",
+  "mainSetTemplate.2.description": "Corsa facile",
+  "name": "Lungo con blocchi lunghi a ritmo maratona"
  }
 }

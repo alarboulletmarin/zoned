@@ -2896,6 +2896,146 @@
       },
       "weeklyFrequencyMax": 1,
       "minimumRecoveryDays": 2
+    },
+    {
+      "id": "LR-024",
+      "name": "Sortie longue avec longs blocs marathon",
+      "nameEn": "Long Run with Long Marathon Blocks",
+      "description": "Une sortie longue un peu plus courte que la précédente, avec des blocs de 25 minutes à l'allure que tu tiendras le jour du marathon et 5 minutes faciles entre chaque. Tu tiens cette allure plus longtemps, sur des jambes déjà fatiguées.",
+      "descriptionEn": "A long run a little shorter than the last one, with 25-minute blocks at the pace you will hold on marathon day and 5 easy minutes in between. You hold that pace for longer, on legs that are already tired.",
+      "category": "long_run",
+      "sessionType": "long_run",
+      "targetSystem": "aerobic_base",
+      "difficulty": "advanced",
+      "typicalDuration": {
+        "min": 95,
+        "max": 150
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [],
+      "warmupStructure": [],
+      "mainSetTemplate": [
+        {
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationMin": 40,
+          "zone": "Z2",
+          "intensityType": "E"
+        },
+        {
+          "description": "25 min à l'allure du marathon",
+          "descriptionEn": "25 min at marathon pace",
+          "durationMin": 25,
+          "repetitions": 2,
+          "recovery": "5 min de course facile",
+          "recoveryEn": "5 min of easy running",
+          "zone": "Z3",
+          "intensityType": "M"
+        },
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationSec": 2400,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "repeat",
+          "count": 2,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "25 min à l'allure du marathon",
+              "descriptionEn": "25 min at marathon pace",
+              "durationSec": 1500,
+              "zone": "Z3",
+              "intensityType": "M",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "5 min de course facile",
+              "descriptionEn": "5 min of easy running",
+              "durationSec": 300,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        },
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "cooldownTemplate": [],
+      "cooldownStructure": [],
+      "coachingTips": [
+        "Cours les quarante premières minutes vraiment facile : elles fatiguent un peu les jambes, et c'est le but",
+        "Bois et mange comme tu le feras en course, aux mêmes moments",
+        "Si l'allure t'échappe au dernier bloc, finis en footing : la séance a déjà servi"
+      ],
+      "coachingTipsEn": [
+        "Run the first forty minutes truly easy: they tire the legs a little, which is the point",
+        "Drink and eat as you will in the race, at the same moments",
+        "If the pace slips away in the last block, finish easy: the session has already done its job"
+      ],
+      "commonMistakes": [
+        "Courir les blocs plus vite que prévu parce que les jambes sont fraîches",
+        "Enchaîner avec une autre séance soutenue le surlendemain",
+        "Partir sans rien à boire ni à manger"
+      ],
+      "commonMistakesEn": [
+        "Running the blocks faster than planned because the legs feel fresh",
+        "Doing another hard session two days later",
+        "Setting out with nothing to drink or eat"
+      ],
+      "variationIds": [
+        "LR-023",
+        "LR-021"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "late"
+        ],
+        "relativeLoad": "hard",
+        "tags": [
+          "marathon",
+          "long",
+          "race-pace",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
     }
   ]
 }
