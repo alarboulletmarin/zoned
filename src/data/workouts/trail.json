@@ -264,15 +264,15 @@
       ],
       "coachingTips": [
         "Choisis une côte régulière de 250-300 m, pente 6-7 %",
-        "Allure : effort élevé mais soutenable les 8 répétitions",
+        "Allure : effort élevé mais soutenable jusqu'à la dernière répétition",
         "Descente trottée vraiment souple, ne pas en faire un second effort",
-        "Si la dernière répétition s'effondre, réduis à 6 reps la prochaine fois"
+        "Si la dernière répétition s'effondre, fais-en deux de moins la prochaine fois"
       ],
       "coachingTipsEn": [
         "Pick a steady 250-300m hill at 6-7%",
-        "Effort: hard but sustainable across all 8 reps",
+        "Effort: hard but sustainable to the last rep",
         "Jog-down should be truly easy, not a second effort",
-        "If the last rep collapses, drop to 6 reps next time"
+        "If the last rep collapses, do two fewer next time"
       ],
       "commonMistakes": [
         "Partir trop fort sur les 2 premières répétitions",
@@ -1363,8 +1363,8 @@
       "id": "TRL-012",
       "name": "Rando-course en nature",
       "nameEn": "Hike-Run in Nature",
-      "description": "Sortie de 75 à 95 minutes alternant course sur les portions roulantes et marche soutenue dans les montées. C'est le format qui construit l'endurance du traileur débutant : le temps passé debout compte davantage que la distance parcourue.",
-      "descriptionEn": "75 to 95 minute outing alternating running on rolling sections and strong hiking on the climbs. This is the format that builds a beginner trail runner's endurance: time on feet counts for more than distance covered.",
+      "description": "Une sortie qui alterne course sur les portions roulantes et marche soutenue dans les montées. C'est le format qui construit l'endurance du traileur débutant : le temps passé debout compte davantage que la distance parcourue.",
+      "descriptionEn": "An outing alternating running on rolling sections and strong hiking on the climbs. This is the format that builds a beginner trail runner's endurance: time on feet counts for more than distance covered.",
       "category": "trail",
       "sessionType": "long_run",
       "targetSystem": "aerobic_base",
@@ -1400,8 +1400,8 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
-          "descriptionEn": "50-65min freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
+          "description": "En alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
+          "descriptionEn": "Freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
           "durationMin": 57,
           "zone": "Z2",
           "intensityType": "E"
@@ -1410,8 +1410,8 @@
       "mainSetStructure": [
         {
           "kind": "segment",
-          "description": "50-65min en alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
-          "descriptionEn": "50-65min freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
+          "description": "En alternance libre : course sur le plat et les descentes douces, marche active et soutenue dès que la pente se redresse. Ne cherche pas la régularité d'allure, cherche la régularité d'effort",
+          "descriptionEn": "Freely alternating: run the flats and gentle descents, hike strongly as soon as the gradient steepens. Do not chase even pace, chase even effort",
           "durationSec": 3420,
           "zone": "Z2",
           "intensityType": "E",
@@ -1893,8 +1893,8 @@
       "id": "TRL-019",
       "name": "Montées de dix minutes",
       "nameEn": "Ten-Minute Climbs",
-      "description": "Quatre montées de dix minutes courues en tempo, sur pente régulière et roulante. C'est l'intensité de l'ultra : pas de la VMA, pas du footing, mais l'allure qu'on peut tenir en montée pendant des heures sans jamais basculer.",
-      "descriptionEn": "Four ten-minute climbs run at tempo on a steady, runnable gradient. This is ultra intensity: not VO2max work, not jogging, but the uphill effort you can hold for hours without ever tipping over.",
+      "description": "Des montées de dix minutes courues en tempo, sur pente régulière et roulante. C'est l'intensité de l'ultra : pas de la VMA, pas du footing, mais l'allure qu'on peut tenir en montée pendant des heures sans jamais basculer.",
+      "descriptionEn": "Ten-minute climbs run at tempo on a steady, runnable gradient. This is ultra intensity: not VO2max work, not jogging, but the uphill effort you can hold for hours without ever tipping over.",
       "category": "trail",
       "sessionType": "hills",
       "targetSystem": "aerobic_threshold",
@@ -1992,23 +1992,23 @@
       ],
       "coachingTips": [
         "Le repère n'est pas le chrono mais la respiration : on doit pouvoir dire une phrase courte, pas tenir une conversation",
-        "La même pente pour les quatre répétitions : changer de pente change la séance et rend la comparaison inutile",
+        "La même pente à chaque répétition : changer de pente change la séance et rend la comparaison inutile",
         "La redescente est de la récupération, pas une descente technique : trotte, ne travaille pas l'excentrique ici",
         "Deux fois par semaine au maximum en phase de développement, et jamais la veille d'une sortie longue"
       ],
       "coachingTipsEn": [
         "The cue is not the clock but your breathing: you should manage a short sentence, not a conversation",
-        "Same gradient for all four reps: a different gradient makes it a different session and the comparison worthless",
+        "Same gradient for every rep: a different gradient makes it a different session and the comparison worthless",
         "The descent is recovery, not technical work: jog it, do not train eccentric load here",
         "Twice a week at most during a build, and never the day before a long run"
       ],
       "commonMistakes": [
-        "Partir trop vite sur la première montée et finir la quatrième en Z5",
+        "Partir trop vite sur la première montée et finir la dernière en Z5",
         "Choisir une pente trop raide, ce qui transforme la séance en marche rapide déguisée",
         "Écourter les redescentes et cumuler la fatigue au lieu de répéter la qualité"
       ],
       "commonMistakesEn": [
-        "Going too hard on the first climb and finishing the fourth in Z5",
+        "Going too hard on the first climb and finishing the last in Z5",
         "Picking too steep a gradient, which turns the session into disguised power hiking",
         "Cutting the descents short and stacking fatigue instead of repeating quality"
       ],

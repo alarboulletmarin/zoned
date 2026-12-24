@@ -115,7 +115,7 @@ export const MAX_LONG_RUN_MINUTES: Record<RaceDistance, number> = {
   "10K": 130,
   semi: 150,
   marathon: 195,
-  trail_short: 180,
+  trail_short: 165, // published 30 to 40 km plans stop between 2 h 15 and 2 h 45
   trail: 240,
   ultra: 300,
 };

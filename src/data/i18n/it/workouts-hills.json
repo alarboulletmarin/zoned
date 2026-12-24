@@ -178,7 +178,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "HIL-008": {
-  "$src": "ce449fc8",
+  "$src": "87d94868",
   "coachingTips": [
    "Scegli una pendenza dolce (4-6%)",
    "Sforzo sostenuto ma non massimale",
@@ -191,10 +191,10 @@
   "cooldownStructure.0.description": "Corsa lenta",
   "cooldownTemplate.0.description": "Corsa lenta",
   "description": "Introduzione alle salite. Pendenza moderata, intensità controllata.",
-  "mainSetStructure.0.between.0.description": "1-2 min discesa camminando",
+  "mainSetStructure.0.between.0.description": "1 min discesa camminando",
   "mainSetStructure.0.steps.0.description": "60m salita moderata",
   "mainSetTemplate.0.description": "5x60m salita moderata",
-  "mainSetTemplate.0.recovery": "1-2 min discesa camminando",
+  "mainSetTemplate.0.recovery": "1 min discesa camminando",
   "name": "Salite per principianti",
   "warmupStructure.0.description": "Corsa lenta molto progressiva",
   "warmupTemplate.0.description": "Corsa lenta molto progressiva"

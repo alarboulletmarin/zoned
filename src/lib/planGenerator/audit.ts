@@ -487,6 +487,8 @@ const LONG_RUN_TARGET_KM: Record<RaceDistance, number> = {
   trail: 30,
   ultra: 35,
 };
+/** On trails, hills make the kilometres longer: the published plans go by time, and stop at this for 30 and 50 km */
+const LONG_RUN_TARGET_MIN: Partial<Record<RaceDistance, number>> = { trail_short: 135, trail: 180 };
 
 function auditGoalFeasibility(
   plan: TrainingPlan,
@@ -545,7 +547,9 @@ function auditGoalFeasibility(
 
   // ── LONG_RUN_TOO_SHORT_FOR_DISTANCE ────────────────────────────────
   const longRunFloor = LONG_RUN_TARGET_KM[distance];
-  if (peakLongRunKm > 0 && peakLongRunKm < longRunFloor * 0.85) {
+  const lastsLongEnough = plan.weeks.some((w) =>
+    w.sessions.some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= (LONG_RUN_TARGET_MIN[distance] ?? Infinity)));
+  if (peakLongRunKm > 0 && peakLongRunKm < longRunFloor * 0.85 && !lastsLongEnough) {
     out.push({
       id: nextId(),
       severity: "warning",

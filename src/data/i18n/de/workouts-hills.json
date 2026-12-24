@@ -178,7 +178,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "HIL-008": {
-    "$src": "ce449fc8",
+    "$src": "87d94868",
     "coachingTips": [
       "Eine leichte Steigung wählen (4-6 %)",
       "Anhaltende, aber nicht maximale Belastung",
@@ -191,10 +191,10 @@
     "cooldownStructure.0.description": "Langsames Joggen",
     "cooldownTemplate.0.description": "Langsames Joggen",
     "description": "Einstieg in Bergläufe. Moderate Steigung und kontrollierte Intensität.",
-    "mainSetStructure.0.between.0.description": "1-2 min bergab gehen",
+    "mainSetStructure.0.between.0.description": "1 min bergab gehen",
     "mainSetStructure.0.steps.0.description": "60m mäßiger Berglauf",
     "mainSetTemplate.0.description": "5x60m mäßiger Berglauf",
-    "mainSetTemplate.0.recovery": "1-2 min bergab gehen",
+    "mainSetTemplate.0.recovery": "1 min bergab gehen",
     "name": "Bergläufe für Einsteiger",
     "warmupStructure.0.description": "Sehr lockeres, progressives Joggen",
     "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen"

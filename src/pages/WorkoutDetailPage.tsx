@@ -690,7 +690,7 @@ export function WorkoutDetailPage() {
                 {t("session:titles.trailProfile")}
               </h2>
               <div className="zn-session__elevation">
-                <MiniElevationProfile workout={workout} height={72} />
+                <MiniElevationProfile workout={sessionWorkout ?? workout} height={72} />
               </div>
               <p className="zn-mono zn-faint">
                 {[

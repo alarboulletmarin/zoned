@@ -26,6 +26,7 @@ import type {
 } from "@/types";
 import type { RaceDistance, PlanSession, PaceNote, TrainingPlan } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
+import { practiceFromRaceDistance } from "@/types/practice";
 import { parseZoneSpan } from "@/types";
 import type { WeekSlot } from "./weekTemplate";
 import type { TrainingPaces } from "./paceEngine";
@@ -354,7 +355,8 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     // v2 fields
     targetDurationMin: Math.max(20, written ? scaledTotal : dur.totalMin),
     loadScore: Math.round(loadScore * 10) / 10,
-    paceNotes,
+    // Uphill the note says to go by effort: no pace next to it
+    paceNotes: isHillyTemplate(workout) ? undefined : paceNotes,
     scaledRepetitions: ctx.slot.repetitions ?? scaledReps ?? undefined,
   };
 
@@ -413,23 +415,26 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
 
 // ── Trail climb ─────────────────────────────────────────────────
 
-const TRAIL_DISTANCES = new Set<RaceDistance>(["trail_short", "trail", "ultra"]);
-/** Share of the race's gain-per-km the long run should carry */
-const LONG_RUN_CLIMB_SHARE = 0.8;
+export const isTrailDistance = (raceDistance: RaceDistance): boolean => practiceFromRaceDistance(raceDistance) !== "road";
 /** Extra minutes per 100 m of climb at easy effort */
 const MINUTES_PER_100M_CLIMB = 6;
+
+/** Minutes each km of the long run takes on top of the easy pace, for its climb */
+export const climbMinutesPerKm = (raceDistance: RaceDistance, elevationGain = 0): number =>
+  isTrailDistance(raceDistance)
+    ? ((elevationGain / RACE_DISTANCE_META[raceDistance].distanceKm) * MINUTES_PER_100M_CLIMB) / 100 : 0;
 
 function trailLongRunClimb(
   raceDistance: RaceDistance,
   elevationGain: number | undefined,
   longRunKm: number,
 ): { gainM: number; extraMinutes: number } | null {
-  if (!TRAIL_DISTANCES.has(raceDistance) || !elevationGain || elevationGain <= 0) return null;
+  if (!isTrailDistance(raceDistance) || !elevationGain || elevationGain <= 0) return null;
   const raceKm = RACE_DISTANCE_META[raceDistance]?.distanceKm ?? 0;
   if (raceKm <= 0) return null;
-  const gainM = Math.round((longRunKm * (elevationGain / raceKm) * LONG_RUN_CLIMB_SHARE) / 50) * 50;
+  const gainM = Math.round((longRunKm * (elevationGain / raceKm)) / 50) * 50;
   if (gainM <= 0) return null;
-  return { gainM, extraMinutes: Math.round((gainM / 100) * MINUTES_PER_100M_CLIMB) };
+  return { gainM, extraMinutes: Math.round(longRunKm * climbMinutesPerKm(raceDistance, elevationGain)) };
 }
 
 // ── Scaling ─────────────────────────────────────────────────────

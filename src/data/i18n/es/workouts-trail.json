@@ -25,12 +25,12 @@
     "warmupTemplate.1.description": "Técnica de carrera + 2 progresivos cortos en cuesta"
   },
   "TRL-002": {
-    "$src": "7d4faf2c",
+    "$src": "ffb8aa4c",
     "coachingTips": [
       "Elige una cuesta constante de 250-300m al 6-7%",
-      "Esfuerzo: duro pero sostenible en las 8 repeticiones",
+      "Esfuerzo: duro pero sostenible hasta la última repetición",
       "La bajada al trote debe ser suave de verdad, no un segundo esfuerzo",
-      "Si la última repetición se hunde, baja a 6 repeticiones la próxima vez"
+      "Si la última repetición se hunde, haz dos menos la próxima vez"
     ],
     "commonMistakes": [
       "Salir demasiado fuerte en las 2 primeras repeticiones",
@@ -246,7 +246,7 @@
     "warmupTemplate.0.description": "10min por un camino ancho y ondulado con zancada corta"
   },
   "TRL-012": {
-    "$src": "17c0000d",
+    "$src": "cf26428a",
     "coachingTips": [
       "Caminar fuerte en las subidas exige al sistema aeróbico tanto como trotar: no es descanso",
       "Lleva agua y algo de comer a partir de 75 minutos, incluso en una salida suave",
@@ -260,9 +260,9 @@
     ],
     "cooldownStructure.0.description": "10min por terreno fácil con zancada relajada",
     "cooldownTemplate.0.description": "10min por terreno fácil con zancada relajada",
-    "description": "Salida de 75 a 95 minutos alternando carrera en tramos ondulados y caminata potente en las subidas. Es el formato que construye la resistencia del corredor de trail principiante: cuenta más el tiempo de pie que la distancia.",
-    "mainSetStructure.0.description": "50-65min alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
-    "mainSetTemplate.0.description": "50-65min alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
+    "description": "Una salida que alterna carrera en tramos ondulados y caminata potente en las subidas. Es el formato que construye la resistencia del corredor de trail principiante: cuenta más el tiempo de pie que la distancia.",
+    "mainSetStructure.0.description": "Alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
+    "mainSetTemplate.0.description": "Alternando libremente: corre los llanos y las bajadas suaves y camina fuerte en cuanto la pendiente se endurezca. No busques un ritmo uniforme, busca un esfuerzo uniforme",
     "name": "Caminar y correr en la naturaleza",
     "warmupStructure.0.description": "15min por un camino ondulado, inicio progresivo",
     "warmupTemplate.0.description": "15min por un camino ondulado, inicio progresivo"
@@ -336,21 +336,21 @@
     "warmupTemplate.0.description": "20min suaves, primera toma en el minuto 20"
   },
   "TRL-019": {
-    "$src": "c6bfe9e2",
+    "$src": "47da2e2f",
     "coachingTips": [
       "La referencia no es el reloj sino tu respiración: deberías poder decir una frase corta, no mantener una conversación",
-      "La misma pendiente en las cuatro repeticiones: otra pendiente la convierte en otra sesión y la comparación no vale nada",
+      "La misma pendiente en cada repetición: otra pendiente la convierte en otra sesión y la comparación no vale nada",
       "La bajada es recuperación, no trabajo técnico: bájala al trote y no entrenes aquí la carga excéntrica",
       "Como máximo dos veces por semana en un bloque de carga, y nunca el día antes de una tirada larga"
     ],
     "commonMistakes": [
-      "Ir demasiado fuerte en la primera subida y terminar la cuarta en Z5",
+      "Ir demasiado fuerte en la primera subida y terminar la última en Z5",
       "Elegir una pendiente demasiado empinada, que convierte la sesión en caminata potente encubierta",
       "Acortar las bajadas y acumular fatiga en vez de repetir calidad"
     ],
     "cooldownStructure.0.description": "12min de trote en llano",
     "cooldownTemplate.0.description": "12min de trote en llano",
-    "description": "Cuatro subidas de diez minutos corridas a tempo en una pendiente constante y corrible. Esta es la intensidad del ultra: ni trabajo de VAM ni trote, sino el esfuerzo en subida que puedes mantener durante horas sin pasarte nunca.",
+    "description": "Subidas de diez minutos corridas a tempo en una pendiente constante y corrible. Esta es la intensidad del ultra: ni trabajo de VAM ni trote, sino el esfuerzo en subida que puedes mantener durante horas sin pasarte nunca.",
     "mainSetStructure.0.between.0.description": "6min de trote relajado de vuelta abajo",
     "mainSetStructure.0.steps.0.description": "10min en una subida constante (6-10%) a tempo, bajada al trote",
     "mainSetTemplate.0.description": "4×10min en una subida constante (6-10%) a tempo, bajada al trote",

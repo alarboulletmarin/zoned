@@ -178,7 +178,7 @@
     "warmupTemplate.0.description": "Rodaje progresivo"
   },
   "HIL-008": {
-    "$src": "ce449fc8",
+    "$src": "87d94868",
     "coachingTips": [
       "Elige una pendiente suave (4-6%)",
       "Esfuerzo sostenido, sin llegar al máximo",
@@ -191,10 +191,10 @@
     "cooldownStructure.0.description": "Rodaje lento",
     "cooldownTemplate.0.description": "Rodaje lento",
     "description": "Introducción a las cuestas. Pendiente moderada, intensidad controlada.",
-    "mainSetStructure.0.between.0.description": "1-2 min bajando a pie",
+    "mainSetStructure.0.between.0.description": "1 min bajando a pie",
     "mainSetStructure.0.steps.0.description": "60 m en cuesta moderada",
     "mainSetTemplate.0.description": "5x60 m en cuesta moderada",
-    "mainSetTemplate.0.recovery": "1-2 min bajando a pie",
+    "mainSetTemplate.0.recovery": "1 min bajando a pie",
     "name": "Cuestas para principiantes",
     "warmupStructure.0.description": "Rodaje muy progresivo",
     "warmupTemplate.0.description": "Rodaje muy progresivo"

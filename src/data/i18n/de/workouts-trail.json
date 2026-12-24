@@ -25,12 +25,12 @@
     "warmupTemplate.1.description": "Lauf-ABC + 2 kurze Steigerungen am Berg"
   },
   "TRL-002": {
-    "$src": "7d4faf2c",
+    "$src": "ffb8aa4c",
     "coachingTips": [
       "Einen gleichmäßigen Anstieg von 250-300m mit 6-7 % Steigung wählen",
-      "Belastung: hart, aber über alle 8 Wiederholungen durchhaltbar",
+      "Belastung: hart, aber bis zur letzten Wiederholung durchhaltbar",
       "Beim Hinunterjoggen wirklich locker bleiben, es ist kein zweiter Belastungsabschnitt",
-      "Bricht die letzte Wiederholung ein, beim nächsten Mal auf 6 Wiederholungen reduzieren"
+      "Bricht die letzte Wiederholung ein, beim nächsten Mal zwei weniger laufen"
     ],
     "commonMistakes": [
       "Die ersten 2 Wiederholungen zu schnell angehen",
@@ -246,7 +246,7 @@
     "warmupTemplate.0.description": "10min auf einem breiten, leicht hügeligen Weg mit kurzen Schritten"
   },
   "TRL-012": {
-    "$src": "17c0000d",
+    "$src": "cf26428a",
     "coachingTips": [
       "Kräftiges Gehen an Anstiegen belastet das aerobe System genauso stark wie lockeres Laufen und ist keine Erholung",
       "Bei Touren über 75 Minuten Wasser und einen Snack mitnehmen, auch wenn sie locker sind",
@@ -260,9 +260,9 @@
     ],
     "cooldownStructure.0.description": "10min auf leichtem Gelände mit lockerem Schritt",
     "cooldownTemplate.0.description": "10min auf leichtem Gelände mit lockerem Schritt",
-    "description": "Tour über 75 bis 95 Minuten im Wechsel aus Laufen auf welligen Abschnitten und kräftigem Gehen bergauf. Dieses Format baut die Ausdauer von Trail-Einsteigern auf: Zeit auf den Beinen zählt mehr als die zurückgelegte Distanz.",
-    "mainSetStructure.0.description": "50-65min freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
-    "mainSetTemplate.0.description": "50-65min freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
+    "description": "Eine Tour im Wechsel aus Laufen auf welligen Abschnitten und kräftigem Gehen bergauf. Dieses Format baut die Ausdauer von Trail-Einsteigern auf: Zeit auf den Beinen zählt mehr als die zurückgelegte Distanz.",
+    "mainSetStructure.0.description": "Freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
+    "mainSetTemplate.0.description": "Freier Wechsel: Auf flachen Abschnitten und sanften Abstiegen laufen, bei steilerem Gelände zügig gehen. Nicht auf gleichmäßiges Tempo, sondern auf gleichmäßige Belastung achten",
     "name": "Geh-Lauf-Tour in der Natur",
     "warmupStructure.0.description": "15min auf welligem Weg, allmählich beginnen",
     "warmupTemplate.0.description": "15min auf welligem Weg, allmählich beginnen"
@@ -336,21 +336,21 @@
     "warmupTemplate.0.description": "20min locker, erste Verpflegung bei Minute 20"
   },
   "TRL-019": {
-    "$src": "c6bfe9e2",
+    "$src": "47da2e2f",
     "coachingTips": [
       "Orientiere dich an deiner Atmung, nicht an der Uhr: Du solltest einen kurzen Satz, aber kein Gespräch schaffen",
-      "Für alle vier Wiederholungen dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
+      "Für jede Wiederholung dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
       "Der Abstieg dient der Erholung, nicht der Technikarbeit: joggen, hier kein exzentrisches Training absolvieren",
       "Während einer Aufbauphase höchstens zweimal pro Woche und nie am Tag vor einem langen Lauf"
     ],
     "commonMistakes": [
-      "Den ersten Anstieg zu hart angehen und den vierten in Z5 beenden",
+      "Den ersten Anstieg zu hart angehen und den letzten in Z5 beenden",
       "Eine zu steile Steigung wählen und die Einheit so in getarntes Kraftwandern verwandeln",
       "Die Abstiege abkürzen und Ermüdung anhäufen, statt die Qualität zu wiederholen"
     ],
     "cooldownStructure.0.description": "12min auf flacher Strecke joggen",
     "cooldownTemplate.0.description": "12min auf flacher Strecke joggen",
-    "description": "Vier zehnminütige Anstiege als Tempodauerlauf an einer gleichmäßigen, gut laufbaren Steigung. Das ist Ultra-Intensität: weder VO2max-Training noch Joggen, sondern die Anstrengung bergauf, die du stundenlang halten kannst, ohne zu überziehen.",
+    "description": "Zehnminütige Anstiege als Tempodauerlauf an einer gleichmäßigen, gut laufbaren Steigung. Das ist Ultra-Intensität: weder VO2max-Training noch Joggen, sondern die Anstrengung bergauf, die du stundenlang halten kannst, ohne zu überziehen.",
     "mainSetStructure.0.between.0.description": "6min locker hinunterjoggen",
     "mainSetStructure.0.steps.0.description": "10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",
     "mainSetTemplate.0.description": "4×10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf, anschließend hinunterjoggen",

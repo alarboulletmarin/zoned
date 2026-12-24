@@ -38,8 +38,9 @@ import {
   capLongRunToWeeklyShare,
   maxLongRunStep,
   MAX_COMFORTABLE_START,
+  MAX_LONG_RUN_MINUTES,
 } from "./longRunProgression";
-import { buildSession, withFinalNotes } from "./sessionBuilder";
+import { buildSession, climbMinutesPerKm, isTrailDistance, withFinalNotes } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
 import { fitWeeklyVolume } from "./weeklyVolumeFit";
@@ -64,6 +65,7 @@ import {
   writtenTaperWeeks,
   FIRST_LONG_RUN_SHARE,
   LONG_RUN_MIN_OF,
+  LAST_TRAIL_LONG_RUN_MIN,
   LONG_LONG_RUN_MIN,
   racePaceLongRunKm,
   WRITTEN_LONG_RUN_SHARE,
@@ -411,7 +413,6 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Step 5: Calculate phases
   const trainingGoal = config.trainingGoal;
-  // On the road, the sessions of a race plan are written down, the others are drawn
   const program = writtenProgram(config);
   // Back after an injury, or after years without running
   const isComingBack = purpose === "return_from_injury" || (purpose === "beginner_start" && config.runnerLevel !== "beginner");
@@ -506,22 +507,27 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
   // Said, it is at least one of the usual runs: 60 km a week never went with a longest run of 3 km
   const longestKm = config.currentLongRunKm && Math.max(config.currentLongRunKm, Math.round(usualRunKm));
   const opensHigher = usualLongRunKm > Math.max(MAX_COMFORTABLE_START[config.runnerLevel], (config.currentWeeklyKm ?? 0) * 0.25);
+  const easyPace = (paces.E.min + paces.E.max) / 2;
+  // Hills count in the time of the long run, and that time is what is capped
+  const climbPace = program ? climbMinutesPerKm(effectiveDistance, config.elevationGain) : 0;
+  const longRunPace = easyPace + climbPace;
+  const longRunMinutes = (pastBeginner && LONG_RUN_MIN_OF[pastBeginner][effectiveDistance]) ?? MAX_LONG_RUN_MINUTES[effectiveDistance];
   const longRunTargets = calculateLongRunProgression(
     totalWeeks,
     effectiveDistance,
     config.runnerLevel,
     taperWeekCount,
     paces,
-    longestKm ?? (opensHigher ? usualLongRunKm : undefined),
+    // Declared on the flat, it is the same time on the hills, not the same distance
+    longestKm ? (longestKm * easyPace) / longRunPace : opensHigher ? usualLongRunKm : undefined,
     trainingGoal,
     intermediateRaceWeeks,
     Math.max(0, ...volumeProgression.map((v) => v.targetKm)),
     volumeProgression[0]?.targetKm,
     volumeProgression.filter((v) => v.isRecoveryWeek).map((v) => v.weekNumber),
-    pastBeginner && LONG_RUN_MIN_OF[pastBeginner][effectiveDistance],
+    (longRunMinutes * easyPace) / longRunPace,
     pastBeginner ? 1 : undefined,
   );
-  const easyPace = (paces.E.min + paces.E.max) / 2;
   const placed = program && placeProgram(program, volumeProgression, phases, intermediateRaceWeeks,
     {
       runnerLevel: config.runnerLevel,
@@ -576,7 +582,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     const lastLongRun = weeks.at(-1)?.sessions.find((s) => s.sessionType === "long_run");
     /** Between two of close to three hours, a long run is a shorter one */
     const isShorterLongRun = !!placed?.long.has(weekNum) || (!!program && isLoadWeek(weekNum) && isLoadWeek(weekNum + 1)
-      && (lastLongRun?.estimatedDurationMin ?? 0) >= LONG_LONG_RUN_MIN);
+      && (lastLongRun?.estimatedDurationMin ?? 0) >= LONG_LONG_RUN_MIN && lastLongRun!.targetDistanceKm! >= (before?.longRunKm ?? 0) * 0.9);
     const aTenthMoreKm = before ? before.weekKm * 1.1 : Infinity;
     // No week lets the long run swallow most of its volume, and none stretches
     // it far past the longest one so far.
@@ -598,13 +604,15 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
               ),
             isShorterLongRun ? (placed?.long.has(weekNum) ? racePaceLongRunKm(peakLongRunKm, easyPace) : peakLongRunKm * RECOVERY_LONG_RUN_PCT)
               : peakLongRunKm > 0 ? peakLongRunKm + maxLongRunStep(peakLongRunKm) : Infinity,
+            isTrailDistance(effectiveDistance) ? (isRacePlan && weekNum === totalWeeks - 1 ? LAST_TRAIL_LONG_RUN_MIN : longRunMinutes) / longRunPace : Infinity,
           ));
           const ratio = rawLongRunTarget.distanceKm > 0
             ? capped / rawLongRunTarget.distanceKm
             : 1;
           return {
             ...rawLongRunTarget,
-            distanceKm: Math.round(capped * 2) / 2,
+            // On a mountain half a kilometre is five minutes: rounded up, it broke the cap in time
+            distanceKm: (climbPace ? Math.floor(capped * 2) : Math.round(capped * 2)) / 2,
             durationMin: Math.round(rawLongRunTarget.durationMin * ratio),
           };
         })()
@@ -844,7 +852,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
     const longRunMin = sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin;
     if (program) {
-      fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel);
+      fitWrittenWeek(sessions, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace);
       if (isComingBack && isLoadWeek(weekNum)) growOneByOne(sessions, Math.min(fitTargetKm, aTenthMoreKm), easyPace);
       const longRun = sessions.find((s) => s.sessionType === "long_run")!;
       const weekKm = sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
