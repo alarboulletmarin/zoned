@@ -40,11 +40,20 @@
   padding-block: var(--pad-block, calc(var(--gap-section) / 2));
 }
 
+/* The shell pays above the first one (--page-top), the back link's own height
+   does under it. */
+.zn-pw__band:first-child {
+  padding-block-start: 0;
+}
+
 /* The back link is chrome, not a band: it sits above the title with no rule
    of its own. */
 .zn-pw__back {
   align-self: flex-start;
-  margin-block-start: var(--sp-8);
+}
+
+.zn-pw__back + .zn-pw__band {
+  padding-block-start: var(--sp-6);
 }
 
 /* A screen's title block: the words on the left, the one primary call on the
@@ -315,15 +324,6 @@
    there, beside the plan card's, so the two shelves cannot drift apart. */
 
 /* ── the editor ───────────────────────────────────────────────────────── */
-
-/* The editor takes the wide column. Seven days across the former 1152px
-   default, beside a 340px rail, left each day 95px: three words of a name and
-   the hover actions printed over the zone mark. The outer column is the
-   shell's, so it is widened from here, off the editor it holds (the default
-   is the same width now, the rule keeps the intent written down). */
-.zn-page:has(.zn-pw__editor) {
-  max-inline-size: var(--page-max-wide);
-}
 
 /* The editor takes the height the viewport leaves too, down to the footer.
    The rail's tool used to be a fixed `100vh - 160px`: on a screen where the

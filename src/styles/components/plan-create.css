@@ -1,20 +1,15 @@
 /* Créer un plan (/plan/new) : cinq écrans au plus, le plan visible avant
    d'être créé. Une colonne sur téléphone ; sur bureau, la question à gauche
-   et le plan qui se dessine à droite (dates, choix, toi et ta semaine), une
-   colonne centrée pour l'objectif et l'aperçu. */
+   et le plan qui se dessine à droite (dates, choix, toi et ta semaine), toute la
+   largeur pour l'objectif et l'aperçu. */
 .zn-pc {
-  /* Les trois largeurs du parcours : la colonne d'une question, celle des
-     écrans à une colonne, et le calendrier. */
+  /* La colonne d'une question, et le calendrier. La largeur de la page est
+     celle d'un outil (shell.css) : la barre, le titre et les réponses partent
+     du même bord. */
   --zn-pc-question: 600px;
-  --zn-pc-single: 760px;
   --zn-pc-calendar: 420px;
 
-  inline-size: 100%;
-  max-inline-size: var(--page-max);
-  margin-inline: auto;
-  box-sizing: border-box;
-  /* .zn-page already pays the side margin once. */
-  padding: var(--sp-6) 0 var(--sp-19);
+  padding-block-end: var(--sp-19);
   display: flex;
   flex-direction: column;
   gap: var(--sp-10);
@@ -321,11 +316,6 @@
   .zn-pc__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .zn-pc__pills--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .zn-pc__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .zn-pc__grid {
-    display: grid;
-    grid-template-columns: minmax(0, var(--zn-pc-single));
-    justify-content: center;
-  }
 }
 .zn-pc__hint a { color: var(--text-body); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -374,10 +364,10 @@
   .zn-pc[data-step="date"] .zn-pc__grid,
   .zn-pc[data-step="path"] .zn-pc__grid,
   .zn-pc[data-step="you"] .zn-pc__grid {
+    display: grid;
     grid-template-columns: minmax(0, var(--zn-pc-question)) minmax(0, 1fr);
     column-gap: var(--sp-19);
     align-items: start;
-    justify-content: stretch;
   }
 }
 

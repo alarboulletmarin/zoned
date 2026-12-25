@@ -29,7 +29,7 @@
 
 .zn-plans__head,
 .zn-planshared__head  {
-  padding-block: var(--sp-10) var(--sp-13);
+  padding-block-end: var(--sp-13);
 }
 
 /* ── the date dialog ──────────────────────────────────────────────────── */
@@ -144,11 +144,6 @@
 }
 
 /* ══ the shared-link preview ═══════════════════════════════════════════ */
-
-.zn-planshared {
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-}
 
 .zn-planshared__head {
   display: flex;

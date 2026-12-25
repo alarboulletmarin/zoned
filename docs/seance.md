@@ -176,7 +176,7 @@ partagées puis durée proche.
 
 ## Selon la largeur
 
-Une seule colonne, 760 px au plus, jusqu'à 1023 px. À partir de 1024 px, deux
+Une seule colonne, 720 px au plus (`--page-tool`, `shell.css`), jusqu'à 1023 px. À partir de 1024 px, deux
 colonnes dans 1120 px : le profil, haut et collant, à gauche, la structure et sa
 bascule à droite, le titre (44 px) et les actions sur la même rangée.
 

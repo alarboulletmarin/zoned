@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/dialog";
 import { SEOHead } from "@/components/seo";
 import { Alert } from "@/components/ui/alert";
-import { PageContainer } from "@/components/layout/PageContainer";
 import { StepChrono, Wristband, printWristband } from "@/components/calc";
 import {
   DEFAULT_SETTINGS,
@@ -421,7 +420,7 @@ export function RaceSimulatorPage() {
           },
         ]}
       />
-      <PageContainer width="wide" className="zn-rs2">
+      <div className="zn-rs2">
         {/* Choisir la course : celles du plan, puis Autre. */}
         <div className="zn-rs2__pick">
           <p className="zn-kicker">{t("kicker")}</p>
@@ -638,7 +637,7 @@ export function RaceSimulatorPage() {
             </ul>
           </section>
         )}
-      </PageContainer>
+      </div>
 
       <Dialog open={deleteTarget !== null} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent>

@@ -175,6 +175,16 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
+/* From the back link to the title block, 12px on every page: each head has its
+   own gap, this makes up the difference. */
+.zn-sheetpage__head > .zn-back {
+  margin-block-end: calc(var(--sp-6) - var(--sp-8));
+}
+
+.zn-calc-head > .zn-back {
+  margin-block-end: calc(var(--sp-6) - var(--sp-4));
+}
+
 .zn-back:hover {
   color: var(--ink-1);
 }

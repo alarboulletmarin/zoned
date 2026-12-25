@@ -76,6 +76,18 @@
   margin-inline-start: auto;
 }
 
+/* Alone on its line, there is nothing to stand away from: it starts on the
+   page's edge like everything else. */
+.zn-push:only-child {
+  margin-inline-start: 0;
+}
+
+@media (max-width: 640px) {
+  .zn-cluster > .zn-push {
+    margin-inline-start: 0;
+  }
+}
+
 /* ── grid ─────────────────────────────────────────────────────────────── */
 
 /* The card grid: 3 columns on desktop, 20px gutters. Pass --cols to change it;

@@ -135,7 +135,7 @@ export function FreePlanCreatePage() {
       />
 
       <div className="zn-wiz">
-        <div className="zn-stack" style={{ "--gap": "var(--sp-11)" } as CSSProperties}>
+        <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
           <Link to="/plan/new" className="zn-back zn-wiz__lone">
             <ArrowLeft />
             {t("freePlan.back")}
@@ -158,7 +158,7 @@ export function FreePlanCreatePage() {
         </div>
 
         <section className="zn-wiz__band">
-          <Card className="zn-wiz__col">
+          <Card>
             <CardContent
               className="zn-stack"
               style={{ "--gap": "var(--sp-11)" } as CSSProperties}
@@ -368,7 +368,7 @@ export function FreePlanCreatePage() {
 
           {/* The screen's single vermillon fill. */}
           <div
-            className="zn-cluster zn-wiz__col"
+            className="zn-cluster"
             style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
             <Button size="lg" onClick={handleSubmit} disabled={!isValid}>

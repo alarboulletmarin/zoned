@@ -173,7 +173,7 @@ export function CalculateursPage() {
         ]}
       />
 
-      <div className="zn-calc zn-calc--wide zn-calc-hub">
+      <div className="zn-calc zn-calc-hub">
         <header className="zn-calc-hub__head">
           <p className="zn-kicker zn-calc-head__kicker">{t("hub.kicker", { count: CALCULATEURS.length })}</p>
           <div className="zn-calc-hub__titles">

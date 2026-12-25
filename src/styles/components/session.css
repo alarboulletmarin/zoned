@@ -30,7 +30,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-4) var(--sp-6);
-  padding: var(--sp-8) var(--pad-screen-x) 0;
+  padding-inline: var(--pad-screen-x);
 }
 
 .zn-session__crumbs {
@@ -523,9 +523,7 @@
 /* ── a dead end, and the way out of it ────────────────────────────────── */
 
 .zn-session__missing {
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-  padding-block: var(--sp-19);
+  padding-block-end: var(--sp-19);
 }
 
 /* ══ shared session ══════════════════════════════════════════════════════
@@ -537,9 +535,7 @@
 .zn-shared {
   display: flex;
   flex-direction: column;
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-  padding-block: var(--sp-15) var(--sp-19);
+  padding-block-end: var(--sp-19);
 }
 
 .zn-shared__head {
@@ -639,15 +635,9 @@
    page is ink: the code, the marks, the links, the VMA line, the related
    sessions. See docs/seance.md.
 
-   One column at every width, a reading measure wide. Up to 640px the actions
-   are docked to the floor, beyond they sit under the title. */
-
-.zn-session--run > .zn-session__trail,
-.zn-session__column {
-  inline-size: 100%;
-  max-inline-size: calc(760px + 2 * var(--pad-screen-x));
-  margin-inline: auto;
-}
+   One column up to 1023px, a reading measure wide (--page-tool, shell.css). Up
+   to 640px the actions are docked to the floor, beyond they sit under the
+   title. */
 
 .zn-session__column {
   display: flex;
@@ -921,16 +911,20 @@
   }
 }
 
+/* Between the phone and the desk the title kept the 68px of a page's opening,
+   larger than on either of them. */
+@media (min-width: 641px) {
+  .zn-session--run .zn-session__header > h1 {
+    font-size: 44px;
+    line-height: 1.05;
+  }
+}
+
 /* ── the desktop ────────────────────────────────────────────────────── */
 
 /* Deux colonnes : le profil, haut et collant, à gauche, la structure à droite ;
    le titre porte les actions. La séance tient dans un écran de bureau. */
 @media (min-width: 1024px) {
-  .zn-session--run > .zn-session__trail,
-  .zn-session__column {
-    max-inline-size: calc(1120px + 2 * var(--pad-screen-x));
-  }
-
   .zn-session--run .zn-session__header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -940,11 +934,6 @@
 
   .zn-session--run .zn-session__header > * {
     grid-column: 1;
-  }
-
-  .zn-session--run .zn-session__header > h1 {
-    font-size: 44px;
-    line-height: 1.05;
   }
 
   .zn-session--run .zn-session__header > .zn-session__actions {

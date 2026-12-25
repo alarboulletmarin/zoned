@@ -24,8 +24,19 @@
 .zn-about,
 .zn-log,
 .zn-legal,
-.zn-contrib-page {
+.zn-contrib-page,
+.zn-agents {
   margin-inline: calc(var(--pad-screen-x) * -1);
+}
+
+/* A heading inside a band stands off the paragraph it follows. */
+.zn-legal .zn-body + .zn-title {
+  margin-block-start: var(--sp-10);
+}
+
+/* The shell pays above the first band (--page-top). */
+:is(.zn-set, .zn-about, .zn-log, .zn-legal, .zn-contrib-page, .zn-agents) > .zn-section:first-of-type {
+  padding-block-start: 0;
 }
 
 /* ══ /settings ════════════════════════════════════════════════════════════ */
@@ -84,6 +95,9 @@
 .zn-section.zn-about__strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 var(--sp-10);
+  /* The strip's rules stop on the page's margins, like its figures. */
+  margin-inline: var(--pad-screen-x);
   padding: 0;
 }
 
@@ -96,20 +110,12 @@
 }
 
 .zn-about__cell {
-  padding: var(--sp-13) var(--pad-screen-x);
-  border-inline-end: var(--border-divider);
-}
-
-.zn-about__cell:last-child {
-  border-inline-end: none;
+  padding-block: var(--sp-13);
 }
 
 @media (max-width: 900px) {
   .zn-section.zn-about__strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .zn-about__cell:nth-child(3n) {
-    border-inline-end: none;
   }
   .zn-about__cell:nth-child(-n + 3) {
     border-block-end: var(--border-divider);
@@ -119,9 +125,6 @@
 @media (max-width: 520px) {
   .zn-section.zn-about__strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .zn-about__cell:nth-child(2n) {
-    border-inline-end: none;
   }
   .zn-about__cell:nth-child(-n + 4) {
     border-block-end: var(--border-divider);

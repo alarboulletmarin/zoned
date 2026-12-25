@@ -307,6 +307,17 @@ html {
   transition: background var(--dur-fast) var(--ease-out);
 }
 
+/* The glyph, not its padding, sits on the page's margin: without this the menu
+   glyph and the last tool stood 16px inside the edge every title starts on.
+   The 44px target keeps its size and runs into the margin. */
+.zn-topbar > .zn-menu-trigger {
+  margin-inline-start: calc(var(--sp-8) * -1);
+}
+
+.zn-topbar__tools {
+  margin-inline-end: calc(var(--sp-8) * -1);
+}
+
 /* The hairline between two neighbours. Inset from the top and bottom so it
    reads as a printed rule, not as a border on a box. */
 .zn-topbar__tool + .zn-topbar__tool::before {

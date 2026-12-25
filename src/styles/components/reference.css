@@ -34,7 +34,12 @@
 
 /* The band above the first rule: kicker, title, lede. */
 .zn-ref__head {
-  padding-block: var(--sp-10) var(--sp-13);
+  padding-block-end: var(--sp-13);
+}
+
+/* On a term this band holds the way back alone. */
+.zn-ref--term > .zn-ref__head {
+  padding-block-end: var(--sp-6);
 }
 
 .zn-ref__lede {
@@ -61,11 +66,10 @@
   margin-block-end: var(--sp-11);
 }
 
-/* A reading column. The two term/comparison screens are prose plus one table,
-   and neither survives the full column. */
+/* A reading column inside a page of the frame's width. */
 .zn-ref__column {
   inline-size: 100%;
-  max-inline-size: var(--page-max-narrow);
+  max-inline-size: var(--page-read);
 }
 
 /* A footnote to the band above it: sunken paper rather than a raised card, so

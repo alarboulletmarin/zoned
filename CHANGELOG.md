@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Every page now follows one of three centred widths, on phone, tablet and desktop: the full frame for lists and dashboards, a middle one for a session and for creating a plan, a reading one for articles, guides, calculators and forms. The title, the content and the links under it start on the same edge, at the same distance from the top bar. Margins are 20px on a phone, 32px on a tablet and 40px on a desktop, and the footer stops where the page stops.
+- The session title is no longer larger on a tablet than on a desktop, session names are readable in the library on a small desktop, and the race simulator no longer keeps an empty column on the right.
 - A beginner's road plan is now written step by step instead of drawn from the library: one easy run, one long run and, from the third week, one harder session a week at most, always one step up from the last (six times 30 seconds, then six and eight times one minute). It used to give the same easy run up to six names, with stairs in the second week. Fourteen sessions join the library for it, and the ready-made 5K, 10K, half marathon and Return After Long Break plans follow it.
 - A beginner who aims at a time runs at its pace from the second or third week, a little longer each time: blocks of 3 then 5 minutes for a 5K, 5 then 8 for a 10K, 8 to 15 for a half marathon, 10 to 20 for a marathon, and once more in race week.
 - Without a VMA, a plan takes its paces from your target time, within what your level lets it suppose. Only the level set them before, whatever the target. Easy runs stay clearly slower than race pace.
