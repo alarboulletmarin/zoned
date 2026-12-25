@@ -15,10 +15,13 @@
  * Post-race coaching (P6-P10):
  *   After long races (>= semi / 21.1km), the overlay enforces:
  *   - No run on the days that follow (one after a half, three after a marathon)
- *   - S+1: recovery week, key sessions converted to easy endurance, long run capped at 60%
+ *   - S+1: long run capped at 60%
  *   - S+2: 90% volume, long run capped at 80% (gradual return)
  *   - Volume spike smoothing: max 15% increase week-to-week after race adjustments,
  *     20% over the last full week when the one between was lightened
+ *
+ * After any priority A race, S+1 is a recovery week: its key sessions become easy
+ * endurance and its long run is capped at 80%.
  *
  * Every week changed here has its sessions resized to the volume it announces
  * (settleWeek): this runs after the plan's volume fit.
@@ -496,12 +499,14 @@ function applyPostRaceAdjustment(
     week._originalIsRecovery = week.isRecoveryWeek;
   }
 
-  // For priority A, convert to recovery week
-  if (priority === "A") {
-    week.isRecoveryWeek = true;
-  }
-
   week.volumePercent = Math.round(week.volumePercent * volumeConfig.postRaceWeekPct);
+  // A share of what has been run so far: a share of a bigger week to come was no lighter
+  if (priority === "A") {
+    const before = weeks.slice(0, weekIdx).filter((w) => !w.intermediateRace);
+    const most = (key: "targetKm" | "targetLongRunKm") => Math.max(0, ...before.map((w) => w[key] ?? 0)) || Infinity;
+    if (week.targetKm) week.targetKm = Math.min(week.targetKm, most("targetKm"));
+    if (week.targetLongRunKm) week.targetLongRunKm = Math.min(week.targetLongRunKm, most("targetLongRunKm"));
+  }
   if (week.targetKm) {
     week.targetKm = Math.round(week.targetKm * volumeConfig.postRaceWeekPct);
   }
@@ -511,16 +516,15 @@ function applyPostRaceAdjustment(
     if (goalDistanceKm >= 21.1) {
       // After semi+: cap long run at 60% of target
       week.targetLongRunKm = Math.round(week.targetLongRunKm * 0.6);
-    } else if (goalDistanceKm >= 10) {
-      // After 10K+: cap long run at 80% of target
+    } else if (goalDistanceKm >= 10 || priority === "A") {
+      // After 10K+ or a race that mattered: cap long run at 80% of target
       week.targetLongRunKm = Math.round(week.targetLongRunKm * 0.8);
     }
   }
 
-  // After long races (>= semi), convert key sessions to easy endurance
-  if (goalDistanceKm >= 21.1) {
+  // Priority A, which every race from the half marathon up is: a recovery week, nothing hard in it
+  if (priority === "A") {
     easeSessions(week, (s) => s.isKeySession, (s) => Math.min(45, Math.round(s.estimatedDurationMin * 0.7)), jogs, easyPace);
-    // Force recovery week for long races regardless of priority
     week.isRecoveryWeek = true;
   }
 

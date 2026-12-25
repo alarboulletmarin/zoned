@@ -4,7 +4,7 @@ import type { TrainingPlan } from "@/types/plan";
 import { normalizeStoredPlan } from "@/lib/planSchema";
 import { getPlan, savePlan, undoLastChange, withUndoSnapshot } from "@/lib/planStorage";
 import { planLink } from "@/lib/share/planLink";
-import { repeatWeek, repeatWeekLimit, repeatWeekReason } from "./repeatWeek";
+import { repeatWeek, repeatWeekLimit, repeatWeekReason, weeksWithRepeat } from "./repeatWeek";
 
 function fixture(count = 3): TrainingPlan {
   return {
@@ -63,7 +63,36 @@ test("the light week never comes after more than three full ones because of a re
   expect(light(again).startsWith("FFFlFFFlF")).toBe(true); // was FFFlFFFFl
   expect(ids(again)).toEqual([...ids(plan), plan.weeks[4].sessions.map((s) => s.workoutId).join()].sort());
   expect(again.weeks.map((w) => w.weekNumber)).toEqual(again.weeks.map((_, i) => i + 1));
-  expect(light(repeatWeek(plan, 7)).startsWith("FFFlFFFFl")).toBe(true); // the week redone always comes right after
+  // The third full week run twice: the light one comes between the two
+  const third = repeatWeek(plan, 7);
+  expect(light(third).startsWith("FFFlFFFlF")).toBe(true);
+  expect(third.weeks[8].sessions).toEqual(plan.weeks[6].sessions);
+  // Every week, up to three times: never more than three full ones, the full ones in their order, the plan's own light ones kept
+  for (let n = 1; n <= plan.totalWeeks; n++) {
+    let next = plan;
+    for (let times = 1; times <= 3 && !repeatWeekReason(next, n); times++) {
+      const isFull = (p: typeof plan) => p.weeks.filter((w) => !w.isRecoveryWeek).map((w) => w.sessions.map((s) => s.workoutId + s.estimatedDurationMin).join());
+      const before = isFull(next);
+      const wasFull = !next.weeks[n - 1].isRecoveryWeek;
+      const at = next.weeks.slice(0, n).filter((w) => !w.isRecoveryWeek).length;
+      next = repeatWeek(next, n);
+      expect(Math.max(...light(next).split("l").map((block) => block.length))).toBeLessThanOrEqual(3);
+      expect(isFull(next)).toEqual(wasFull ? before.toSpliced(at, 0, before[at - 1]) : before);
+      expect(next.totalWeeks).toBe(next.weeks.length);
+      expect(next.phases.at(-1)!.endWeek).toBe(next.totalWeeks);
+    }
+  }
+});
+
+test("the end of the plan gets a light week when none is left, and the limit counts it", async () => {
+  const config = { id: "x", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", runnerLevel: "beginner", daysPerWeek: 3, longRunDay: 6, planPurpose: "base_building", currentWeeklyKm: 15 };
+  const plan = await generatePlan({ ...config, totalWeeksOverride: 6 } as never);
+  const light = (p: typeof plan) => p.weeks.map((w) => (w.isRecoveryWeek ? "l" : "F")).join("");
+  expect(light(plan)).toBe("FFFlFF");
+  expect(weeksWithRepeat(plan, 6)).toBe(7);
+  const twice = repeatWeek(repeatWeek(plan, 6), 7);
+  expect(light(twice)).toBe("FFFlFFFlF");
+  expect(weeksWithRepeat(repeatWeek(plan, 6), 7)).toBe(9);
 });
 
 for (const status of ["completed", "modified", "skipped"] as const) test(`refuses to move later ${status} sessions`, () => {

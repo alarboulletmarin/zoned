@@ -18,7 +18,7 @@ import { AddWeekToPlanSheet } from "@/components/domain/AddWeekToPlanSheet";
 import { AdaptationPreviewDialog } from "@/components/domain/AdaptationPreviewDialog";
 import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
 import { formatDate, formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
-import { repeatWeekLimit, repeatWeekReason } from "@/lib/planGenerator/repeatWeek";
+import { repeatWeekLimit, repeatWeekReason, weeksWithRepeat } from "@/lib/planGenerator/repeatWeek";
 import { planLastDay } from "@/lib/planDates";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import type { TrainingPlan } from "@/types/plan";
@@ -124,7 +124,7 @@ export function PlanDialogs({
 
   const monday = nextMondayIso();
   const repeatReason = repeatWeekReason(plan, selectedWeek);
-  const repeatEnd = planLastDay(plan.config.startDate || plan.config.createdAt, plan.totalWeeks + 1);
+  const repeatEnd = planLastDay(plan.config.startDate || plan.config.createdAt, weeksWithRepeat(plan, selectedWeek));
 
   return (
     <>

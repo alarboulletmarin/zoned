@@ -231,9 +231,9 @@ describe("the way back", () => {
     return check(plan, { reason: "rest", from, to: addDaysToDate(from, days - 1), kind: "illness" }, today).returns;
   };
 
-  test("nothing up to 5 days, a week from 6, three weeks from 14", () => {
+  test("nothing up to 5 days, a week from 6, three weeks from 14, five beyond four weeks", () => {
     const length = (days: number) => windowsAfter(days).flatMap(eachDay).length;
-    expect([1, 5, 6, 13, 14, 30].map(length)).toEqual([0, 0, 7, 7, 21, 21]);
+    expect([1, 5, 6, 13, 14, 28, 29].map(length)).toEqual([0, 0, 7, 7, 21, 21, 35]);
   });
 
   test("a break that ended yesterday still gets its return week", () => {
@@ -266,6 +266,37 @@ describe("the way back", () => {
       reached = Math.max(reached, steps.indexOf(name(s)));
     }
     expect(reached).toBeGreaterThan(0);
+  });
+
+  test("skipped sessions before the break count as part of it", () => {
+    const plan = plans.marathon;
+    const [from, to] = [dateOf(plan, 9, 0), dateOf(plan, 10, 6)];
+    const request: AdaptRequest = { reason: "rest", kind: "illness", from, to };
+    const skip = (weeks: number[], which: (s: PlanSession) => boolean = () => true) => {
+      const copy = structuredClone(plan);
+      for (const w of copy.weeks.filter((x) => weeks.includes(x.weekNumber))) for (const s of w.sessions) if (which(s)) s.status = "skipped";
+      return copy;
+    };
+    const back = (p: TrainingPlan) => proposeAdaptation(p, request, from);
+    const after = (p: TrainingPlan) => back(p).updatedPlan.weeks.filter((w) => w.weekNumber > 10 && w.phase !== "taper" && !isRecoveryAfterRace(p, w)).map((w) => minutes(w.sessions));
+    const total = (p: TrainingPlan) => after(p).reduce((a, b) => a + b, 0);
+    // Six weeks without running: five weeks to come back, and lower every week
+    expect(back(skip([5, 6, 7, 8])).returns.flatMap(eachDay)).toHaveLength(35);
+    after(skip([5, 6, 7, 8])).forEach((min, i) => expect(min).toBeLessThan(after(plan)[i]));
+    // Fewer sessions run, lower return: all of them, some of them, none
+    const some = skip([6, 7, 8], (s) => s.dayOfWeek < 4);
+    expect(total(some)).toBeLessThan(total(plan));
+    expect(total(skip([5, 6, 7, 8]))).toBeLessThan(total(some));
+    // From the first day of the plan too
+    expect(total(skip([1, 2, 3, 4, 5, 6, 7, 8]))).toBeLessThan(total(some));
+    // Closed as done, or never closed, the way back is the same
+    const done = structuredClone(plan);
+    for (const w of done.weeks.slice(0, 8)) for (const s of w.sessions) s.status = "completed";
+    expect(after(done)).toEqual(after(plan));
+    // Three days in bed after two skipped weeks are more than two weeks off
+    const short: AdaptRequest = { ...request, to: addDaysToDate(from, 2) };
+    expect(proposeAdaptation(plan, short, from).returns).toEqual([]);
+    expect(proposeAdaptation(skip([7, 8]), short, from).returns.flatMap(eachDay)).toHaveLength(21);
   });
 
   test("a pain of five days gets a return week without a hard session", () => {

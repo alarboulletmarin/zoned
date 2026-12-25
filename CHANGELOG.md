@@ -35,7 +35,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - After days off or an illness, a plan climbs back from what you ran before the break, about a tenth more each week, and takes its hard sessions up where they stopped, after a first one by feel.
 - A small pain starts with three days of rest before any cycling or swimming, and from three days on it gets three weeks to come back: the first on the flat, the first two easy. When little time is then left before the race, its hard sessions stay by feel and on the flat.
 - After a long break or a pain that ends close to the race, the preview says so: aim to finish first, without a target time.
-- Repeating a week no longer pushes the light week back: it still comes after three full weeks at most.
+- Repeating a week no longer pushes the light week back: it still comes after three full weeks at most, however many times a week is repeated. After a third full week, the light one comes first, then the week again. When none is left for the end of the plan, one more is added and the end date says so.
+- Skipped sessions count in the way back after a break. Two weeks of illness after four skipped weeks are six weeks without running: the plan starts lower, takes five weeks to come back instead of three, and climbs from what was run, not from what was planned.
+- Perform now asks for more than A time above beginner level: the harder sessions run one step ahead, and the biggest week is up to 12% above, never double the first. The two choices gave the same plan nine times out of ten.
+- The week after a tune-up race of priority A has no hard session left, whatever the distance, and stays clearly lighter than the biggest week so far.
 - Too hard at the moment, said before Friday, lightens the week under way, and the next ones climb from there. Too easy, for two weeks or more, moves each hard session one step on and adds a little volume to the weeks left.
 - Around a tune-up race, easy runs stay as short as usual, 35 minutes at most in the last three days, and the week after is never the biggest so far.
 - Strength for the legs moves away from the day after a hard session, and bounds stop once the long run reaches two hours.

@@ -68,6 +68,13 @@ const RETURN_AFTER_SHORT = [0.7];
 /** Rested legs have little to shed: the first taper week keeps at least this much of the last full week. */
 const TAPER_AFTER_RETURN = 0.85;
 const RETURN_AFTER_LONG = [0.5, 0.75, 0.9];
+/** Beyond four weeks without running, a third, a half, then three quarters, as in Daniels' layoff table. */
+const VERY_LONG_BREAK = 29;
+const RETURN_AFTER_VERY_LONG = [0.33, 0.5, 0.65, 0.8, 0.9];
+/** Whatever was skipped, the way back starts from this much of the planned weeks at least. */
+const LEAST_RUN_SHARE = 0.3;
+/** A plan never leaves this many days without a run: whoever did not run them was off. */
+const NO_RUN_DAYS = 7;
 /** Two weeks of holidays cost less than two weeks in bed. */
 const RETURN_AFTER_LONG_HOLIDAY = [0.7, 0.85, 0.95];
 /** Pain asks for a careful return sooner, and lower: the joint sets the pace, not the lungs. */
@@ -267,6 +274,17 @@ class Draft {
     return sum(this.runs(week, side).map((s) => s.targetDistanceKm ?? s.estimatedDurationMin / this.easyPace));
   }
 
+  /**
+   * Running kilometres really run before a date, a skipped session counting for
+   * nothing. One nobody closed is taken as run: many runners never tick a box.
+   */
+  ran(week: number, before: string): number {
+    return sum(this.rows.flatMap((r) => {
+      if (r.week !== week || r.date >= before || !isRun(r.from) || r.from.status === "skipped") return [];
+      return [r.from.actualDistanceKm || r.from.targetDistanceKm || (r.from.actualDurationMin || r.from.estimatedDurationMin) / this.easyPace];
+    }));
+  }
+
   /** The week with its sessions and its own figures restated, or itself when nothing moved. */
   private restate(week: PlanWeek, factors: ReadonlyMap<number, number>): PlanWeek {
     const rows = this.rows.filter((r) => r.week === week.weekNumber);
@@ -352,7 +370,8 @@ export function eachDay({ from, to }: DateRange): string[] {
 
 const returnWindows = (range: DateRange, kind?: RestKind) => {
   const days = daysBetween(range.from, range.to) + 1;
-  const factors = days >= LONG_BREAK ? (kind ? RETURN_AFTER_LONG : RETURN_AFTER_LONG_HOLIDAY)
+  const factors = days >= VERY_LONG_BREAK ? RETURN_AFTER_VERY_LONG
+    : days >= LONG_BREAK ? (kind ? RETURN_AFTER_LONG : RETURN_AFTER_LONG_HOLIDAY)
     : kind === "pain" && days >= PAIN_BREAK ? RETURN_AFTER_PAIN
     : days >= SHORT_BREAK ? RETURN_AFTER_SHORT : [];
   return factors.map((factor, i) => ({
@@ -387,10 +406,23 @@ function isGoalAtRisk(plan: TrainingPlan, { from, to }: DateRange): boolean {
   return !!raceDate && daysBetween(from, to) >= 13 && from < raceDate && daysBetween(to, raceDate) < GOAL_NEEDS_DAYS;
 }
 
+/**
+ * The break as the legs know it. Two weeks in bed after a month of skipped
+ * sessions are six weeks without running, not two: it starts after the last run.
+ */
+function realBreak(draft: Draft, { from, to }: DateRange): DateRange {
+  const before = draft.rows.filter((r) => isRun(r.from) && r.date < from);
+  const wasRun = (r: Row) => r.from.status !== "skipped" && r.to !== null;
+  const lastRun = before.filter(wasRun).map((r) => r.date).sort().at(-1) ?? "";
+  const missed = before.filter((r) => !wasRun(r) && r.date > lastRun).map((r) => r.date).sort()[0];
+  const isGap = lastRun !== "" && daysBetween(lastRun, from) > NO_RUN_DAYS;
+  return { from: isGap ? addDaysToDate(lastRun, 1) : missed ?? from, to };
+}
+
 /** Ease back in after each break. Returns the days concerned, those with sessions to run. */
 function easeBack(draft: Draft, breaks: DateRange[], kind?: RestKind): DateRange[] {
   const out: DateRange[] = [];
-  for (const range of breaks) {
+  for (const range of breaks.map((b) => realBreak(draft, b))) {
     const windows = returnWindows(range, kind);
     let touched = false;
     for (const w of windows) {
@@ -455,11 +487,20 @@ function climbBack(draft: Draft, from: string, to: string, share: (n: number) =>
   // A plan started on a Friday has a first week of two runs: nothing to climb from
   const start = draft.plan.config.startDate;
   const isWhole = (w: PlanWeek) => !start || draft.weekRange(w.weekNumber).from >= start.split("T")[0];
-  const before = draft.plan.weeks.filter((w) => w.weekNumber < first && isLoad(w) && isWhole(w)).slice(-3);
+  const loads = draft.plan.weeks.filter((w) => isLoad(w) && isWhole(w));
+  const ranBefore = loads.filter((w) => w.weekNumber < first).slice(-3);
+  // Nothing was run before a break that swallowed the start of the plan: its first week is where the runner was
+  const isFromStart = ranBefore.length === 0 && !draft.rows.some((r) => r.date < from && isRun(r.from) && r.from.status !== "skipped") && from < draft.today;
+  const before = isFromStart ? loads.slice(0, 1) : ranBefore;
   if (before.length === 0) return;
   const longest = (n: number, side: "from" | "to") => Math.max(0, ...draft.rows.filter((r) => r.week === n && r[side]?.sessionType === "long_run").map((r) => r[side]!.estimatedDurationMin));
-  let km = Math.max(...before.map((w) => draft.km(w.weekNumber, "from")));
-  let long = Math.max(...before.map((w) => longest(w.weekNumber, "from")));
+  // What was run of these weeks, not what was planned: half of the sessions skipped is half of the legs
+  const plannedKm = sum(before.map((w) => draft.km(w.weekNumber, "from")));
+  const kept = isFromStart || plannedKm === 0 ? 1
+    : Math.min(1, Math.max(LEAST_RUN_SHARE, sum(before.map((w) => draft.ran(w.weekNumber, from))) / plannedKm));
+  let km = Math.max(...before.map((w) => draft.km(w.weekNumber, "from"))) * kept;
+  const longRuns = before.map((w) => draft.rows.filter((r) => r.week === w.weekNumber && r.from.sessionType === "long_run" && r.from.status !== "skipped").map((r) => r.from.estimatedDurationMin));
+  let long = Math.max(0, ...longRuns.flat()) || Math.max(...before.map((w) => longest(w.weekNumber, "from"))) * kept;
 
   // The sessions, day by day of the week: each day grows its own
   const days = new Map<number, Row[]>();
@@ -470,7 +511,7 @@ function climbBack(draft: Draft, from: string, to: string, share: (n: number) =>
       const taper = draft.plan.weeks.find((w) => w.weekNumber === week)?.phase === "taper";
       if (!taper && !steps.some((x) => nameOf(x) === nameOf(s))) steps.push(s);
     }
-    let reached = Math.max(-1, ...rows.filter((r) => r.date < from).map((r) => steps.findIndex((x) => nameOf(x) === nameOf(r.from))));
+    let reached = Math.max(-1, ...rows.filter((r) => r.date < from && r.from.status !== "skipped").map((r) => steps.findIndex((x) => nameOf(x) === nameOf(r.from))));
     let again = true;
     for (const row of rows) {
       if (row.date <= to || !draft.canTouch(row) || !isStep(row.to)) continue;
@@ -518,7 +559,7 @@ function climbBack(draft: Draft, from: string, to: string, share: (n: number) =>
 
 /** Empty the days off. A key session or a long run looks for another day of its week first. */
 function clearDays(draft: Draft, off: ReadonlySet<string>, breaks: DateRange[]): void {
-  const easing = breaks.flatMap((b) => returnWindows(b).filter((w) => w.easyOnly));
+  const easing = breaks.flatMap((b) => returnWindows(realBreak(draft, b)).filter((w) => w.easyOnly));
   const blocked = draft.open((r) => off.has(r.date), true);
   const order = (s: PlanSession) => (s.sessionType === "long_run" ? 0 : s.isKeySession ? 1 : 2);
   for (const row of blocked.sort((a, b) => order(a.from) - order(b.from))) {

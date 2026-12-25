@@ -74,6 +74,8 @@ export interface Program {
   taper?: string;
   /** Its long run, when it is not the one of the road */
   longRun?: string;
+  /** Performing runs this many steps further from the first week: more weeks at the biggest ones, none above them */
+  ahead?: number;
 }
 
 /** Whoever wants to finish keeps to the pick-ups, or gets to know a half's pace late */
@@ -176,7 +178,12 @@ const aimsAtTime = ({ runnerLevel = "beginner", trainingGoal, targetPaceMinKm }:
  * an injury is easy running at every level, with the pick-ups of a beginner
  * after four weeks.
  */
-export function writtenProgram(
+export function writtenProgram(config: Partial<AssistedPlanConfig>): Program {
+  const isPerforming = config.trainingGoal === "compete" && (config.planPurpose ?? "race") === "race" && (config.runnerLevel ?? "intermediate") !== "beginner";
+  return { ...baseProgram(config), ...(isPerforming && { ahead: 1 }) };
+}
+
+function baseProgram(
   { planPurpose = "race", practice = "road", raceDistance = "10K", daysPerWeek = 4, currentWeeklyKm, currentLongRunKm = Infinity, ...goal }: Partial<AssistedPlanConfig>,
 ): Program {
   const timed = aimsAtTime(goal);
@@ -288,6 +295,8 @@ export function placeSteps(
   weeksWithout: number[] = [],
   firstWeek = 3,
   intro = 0,
+  ahead = 0,
+  opensAhead = true,
 ): Map<number, string> {
   const placed = new Map<number, string>();
   const isTaper = (v: WeekVolume) => getPhaseForWeek(v.weekNumber, phases) === "taper";
@@ -297,7 +306,9 @@ export function placeSteps(
   if (weeks.length === 0) return placed;
   const first = Math.max(0, Math.min(intro, steps.length - weeks.length));
   const count = steps.length - first;
-  const stepAt = (i: number) => first + Math.floor((i * count) / Math.max(count, weeks.length));
+  const evenly = (i: number) => first + Math.floor((i * count) / Math.max(count, weeks.length));
+  // Opening on a bigger step is for who runs far enough at a time, in a plan with room for every step. The others get there on the way, one step a week
+  const stepAt = (i: number) => Math.min(steps.length - 1, evenly(i) + ahead, opensAhead && weeks.length >= steps.length ? Infinity : first + i);
   weeks.forEach((v, i) => placed.set(v.weekNumber, steps[stepAt(i)]));
   const reached = stepAt(weeks.length - 1);
   const down = Math.floor(steps.length / 3);
@@ -315,7 +326,7 @@ export type Placed = Record<"main" | "second" | "long", Map<number, string>>;
  * weeks of the plan are the ones used, as long as the run has room for the blocks.
  */
 export function placeProgram(
-  { main, intro, second, between: midweek = [], long = [], taper: easier }: Program,
+  { main, intro, second, between: midweek = [], long = [], taper: easier, ahead }: Program,
   volumes: WeekVolume[],
   phases: PhaseRange[],
   raceWeeks: number[] = [],
@@ -344,7 +355,8 @@ export function placeProgram(
     : runnerLevel === "intermediate" ? long.slice(next, next + 1) : long.slice(0, next + 1).reverse();
   const inTaper = lastOnes.find((step) => minutesWithBlocks(step) <= toFive(longRunMinutes(taper[0])));
   if (inTaper) inLongRuns.set(taper[0], inTaper);
-  const steps = placeSteps(main, volumes, phases, [...raceWeeks, ...inLongRuns.keys()], firstWeek, kmPerRun >= introFromKm(runnerLevel) ? intro : 0);
+  const runsFar = kmPerRun >= introFromKm(runnerLevel);
+  const steps = placeSteps(main, volumes, phases, [...raceWeeks, ...inLongRuns.keys()], firstWeek, runsFar ? intro : 0, ahead, runsFar);
   // The taper keeps that pace, on a weekday and a block less each time
   const last = [...inLongRuns.values()].at(-1);
   const blocks = last ? weekdayBlocks(last) : 0;
@@ -357,7 +369,7 @@ export function placeProgram(
   return {
     main: steps,
     second: new Map([
-      ...(second ? placeSteps(second, beforeTaper, phases, [...raceWeeks, ...atRacePace], 1) : []),
+      ...(second ? placeSteps(second, beforeTaper, phases, [...raceWeeks, ...atRacePace], 1, 0, ahead, runsFar) : []),
       // Three weeks after a half marathon the longest run is back: one hard session is enough beside it
       ...placeSteps(midweek, beforeTaper, phases, [...raceWeeks, ...others, ...raceWeeks.filter((w) => raceWeeks.includes(w - 1)).map((w) => w + 2)], 1),
     ]),
