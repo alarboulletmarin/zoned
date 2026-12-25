@@ -327,7 +327,7 @@
   "name": "Corsa lunga rigenerante nella natura"
  },
  "REC-017": {
-  "$src": "6182ee0a",
+  "$src": "fb59e398",
   "coachingTips": [
    "Una corsa di recupero troppo veloce è la prima causa di stallo nei runner ad alto volume",
    "Preferisci terreno morbido: sterrato, erba, pista in terra",
@@ -344,12 +344,12 @@
   "description": "Corsa di 40-50 minuti in zona 1 rigorosa, il giorno dopo una seduta dura. Abbastanza lunga per riattivare la circolazione e mantenere il volume, abbastanza lenta da non compromettere la seduta di qualità successiva.",
   "mainSetStructure.0.description": "35-40min in zona 1, senza mai guardare il ritmo. L'unico riferimento valido è riuscire a sostenere una conversazione completa",
   "mainSetTemplate.0.description": "35-40min in zona 1, senza mai guardare il ritmo. L'unico riferimento valido è riuscire a sostenere una conversazione completa",
-  "name": "Corsa di recupero tra due sedute di qualità",
+  "name": "Corsa molto leggera",
   "warmupStructure.0.description": "5min camminata attiva poi avvio graduale in corsa",
   "warmupTemplate.0.description": "5min camminata attiva poi avvio graduale in corsa"
  },
  "REC-018": {
-  "$src": "2026a510",
+  "$src": "6f0cadfb",
   "coachingTips": [
    "Lo scarto di ritmo rispetto alla corsa facile normale deve essere netto, altrimenti non è recupero",
    "Ideale come seduta mattutina di un doppio allenamento, prima della qualità pomeridiana",
@@ -366,7 +366,7 @@
   "description": "Corsa di 55-70 minuti in zona 1, su terreno morbido. Nei runner ad altissimo volume il recupero non avviene fermandosi, ma correndo molto piano per una durata che l'organismo non percepisce più come carico.",
   "mainSetStructure.0.description": "40-50min in zona 1, ritmo libero. Per un runner allenato questo ritmo è spesso 90-120s/km più lento del ritmo maratona",
   "mainSetTemplate.0.description": "40-50min in zona 1, ritmo libero. Per un runner allenato questo ritmo è spesso 90-120s/km più lento del ritmo maratona",
-  "name": "Recupero lungo élite",
+  "name": "Recupero lungo ad alto volume",
   "warmupStructure.0.description": "10min di avvio molto lento",
   "warmupTemplate.0.description": "10min di avvio molto lento"
  }

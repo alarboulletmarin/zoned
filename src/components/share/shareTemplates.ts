@@ -416,7 +416,3 @@ export const SHARE_TEMPLATES: ShareTemplateDescriptor[] = [
     Component: ZonePlate,
   },
 ];
-
-export function getTemplate(id: string): ShareTemplateDescriptor | undefined {
-  return SHARE_TEMPLATES.find((t) => t.id === id);
-}

@@ -54,9 +54,14 @@
      cette liste-là, elle est dans l'en-tête de mobile-menu.css. */
 }
 
-/* Mobile screen margin is 20px, not 40px. Declared as an override of the same
-   role so no component needs to know which viewport it is on. */
-@media (max-width: 768px) {
+/* The screen margin steps down with the screen: 40px, 32px on a tablet, 20px on
+   a phone. Declared as an override of the same role so no component needs to
+   know which viewport it is on. */
+@media (max-width: 1023px) {
+  :root { --pad-screen-x: var(--sp-14); }
+}
+
+@media (max-width: 640px) {
   :root { --pad-screen-x: var(--sp-10); }
 }
 

@@ -176,19 +176,3 @@ export function rankSubstitutionCandidates(args: {
 
   return ranked;
 }
-
-/**
- * High-level helper: given a planned session and a pool of workouts, return
- * the best substitution candidate for the target discipline, or null when
- * the session is not substitutable or no candidate lies within tolerance.
- */
-export function findEquivalentWorkout(args: {
-  plannedSession: PlanSession;
-  targetDiscipline: Discipline;
-  candidates: WorkoutTemplate[];
-  options?: SubstitutionOptions;
-}): SubstitutionCandidate | null {
-  if (!isSessionSubstitutable(args.plannedSession)) return null;
-  const ranked = rankSubstitutionCandidates(args);
-  return ranked[0] ?? null;
-}

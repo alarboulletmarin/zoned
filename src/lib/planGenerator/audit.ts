@@ -1,12 +1,11 @@
+import { isoDayOfWeek } from "@/lib/planDates";
 import { preparationWeeks } from "@/lib/planUtils";
 import type { TrainingPlan, RaceDistance } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { getRaceLabel } from "./raceWeek";
 import { RECOMMENDED_PLAN_WEEKS, WEEKLY_VOLUME_FLOOR_KM } from "./constants";
 import {
-  goalDemandFactor,
-  vmaRequiredForPace,
-  UNREALISTIC_DEMAND,
+  goalOutOfReach,
 } from "./goalCalibration";
 
 // ── Types ────────────────────────────────────────────────────────────
@@ -100,6 +99,13 @@ export function duplicateReplacement(
 }
 
 // ── Audit engine ─────────────────────────────────────────────────────
+
+/**
+ * The sessions of the written plans (`program-step` tag): the walk-run steps of
+ * From Zero to 30 Minutes and what a road beginner runs (progressions.ts). The
+ * same one three times a week is the plan.
+ */
+export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-5])|LR-02[1-4]|FAR-01[7-9]|RP-02[4-9]|RP-03[01])$/;
 
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];
@@ -280,11 +286,11 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
         severity: "warning",
         code: "RECOVERY_WEEK_TOO_HARD",
         weekNumber: week.weekNumber,
-        message: `Semaine ${week.weekNumber} (récupération) contient ${keySessions.length} séance(s) clé(s). Une semaine de récup devrait être allégée pour permettre la régénération.`,
-        messageEn: `Week ${week.weekNumber} (recovery) contains ${keySessions.length} key session(s). A recovery week should be lighter to allow regeneration.`,
+        message: `Semaine ${week.weekNumber} (récupération) contient ${keySessions.length} ${keySessions.length > 1 ? "séances clés" : "séance clé"}. Une semaine de récup devrait être allégée pour permettre la régénération.`,
+        messageEn: `Week ${week.weekNumber} (recovery) contains ${keySessions.length} key ${keySessions.length > 1 ? "sessions" : "session"}. A recovery week should be lighter to allow regeneration.`,
         messageEs: `Semana ${week.weekNumber} (recuperación): contiene ${keySessions.length} ${keySessions.length > 1 ? "sesiones" : "sesión"} clave. Una semana de recuperación debería ser más ligera para poder regenerar.`,
-        suggestion: `Remplacer la/les séance(s) clé(s) par de l'endurance facile ou du footing léger.`,
-        suggestionEn: `Replace key session(s) with easy endurance or light jogging.`,
+        suggestion: `Remplacer ${keySessions.length > 1 ? "les séances clés" : "la séance clé"} par de l'endurance facile ou du footing léger.`,
+        suggestionEn: `Replace the key ${keySessions.length > 1 ? "sessions" : "session"} with easy endurance or light jogging.`,
         suggestionEs: "Sustituye las sesiones clave por resistencia suave o trote ligero.",
         fixable: true,
       });
@@ -317,7 +323,8 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
     // ── Check 7: VOLUME_JUMP_TOO_LARGE ───────────────────────────────
     // Skip when previous week is recovery or has an intermediate race (expected volume dip),
-    // and the race week itself: its kilometres count the race.
+    // or is a first week started past its Monday, and the race week itself: its
+    // kilometres count the race. Back to the volume of two weeks ago is no jump.
     // Skip when both weeks are at low volume, at such low absolute volumes
     // (e.g., return-from-injury plans), relative jumps of 25% represent tiny absolute
     // km increases and pose negligible injury risk.
@@ -328,12 +335,13 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
       week.weekNumber <= prepWeeks &&
       prevWeek &&
       prevVol &&
+      !(prevWeek.weekNumber === 1 && plan.config.startDate && isoDayOfWeek(plan.config.startDate) > 0) &&
       !prevWeek.isRecoveryWeek &&
       !prevWeek.intermediateRace &&
       !week.intermediateRace &&
       prevVol.value > 0 &&
       !(prevVol.value < prevVol.lowThreshold && vol.value < vol.lowThreshold) &&
-      vol.value > prevVol.value * 1.21
+      vol.value > Math.max(prevVol.value, i >= 2 && !plan.weeks[i - 2].intermediateRace ? volumeMetric(plan.weeks[i - 2]).value : 0) * 1.21
     ) {
       const pctIncrease = Math.round((vol.value / prevVol.value - 1) * 100);
       const suggested = vol.format(prevVol.value * 1.15);
@@ -398,7 +406,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
     // pas de séance derrière eux, ils ne comptent pas.
     const seenWorkouts = new Set<string>();
     week.sessions.forEach((s, index) => {
-      if (s.workoutId.startsWith("__")) return;
+      if (s.workoutId.startsWith("__") || PROGRAM_STEP.test(s.workoutId)) return;
       if (!seenWorkouts.has(s.workoutId)) {
         seenWorkouts.add(s.workoutId);
         return;
@@ -471,7 +479,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
 /** Long run a runner should reach to face the distance, in km */
 const LONG_RUN_TARGET_KM: Record<RaceDistance, number> = {
-  "5K": 7,
+  "5K": 5,
   "10K": 9,
   semi: 18,
   marathon: 28,
@@ -479,6 +487,8 @@ const LONG_RUN_TARGET_KM: Record<RaceDistance, number> = {
   trail: 30,
   ultra: 35,
 };
+/** On trails, hills make the kilometres longer: the published plans go by time, and stop at this for 30 and 50 km */
+const LONG_RUN_TARGET_MIN: Partial<Record<RaceDistance, number>> = { trail_short: 135, trail: 180 };
 
 function auditGoalFeasibility(
   plan: TrainingPlan,
@@ -495,7 +505,7 @@ function auditGoalFeasibility(
     0,
     ...plan.weeks.flatMap((w) =>
       w.sessions
-        .filter((s) => s.sessionType === "long_run")
+        .filter((s) => s.sessionType === "long_run" || PROGRAM_STEP.test(s.workoutId))
         .map((s) => s.targetDistanceKm ?? 0),
     ),
   );
@@ -508,9 +518,9 @@ function auditGoalFeasibility(
       severity: "warning",
       code: "PLAN_TOO_SHORT_FOR_DISTANCE",
       weekNumber: 1,
-      message: `Plan de ${lastWeek} semaines pour un ${RACE_DISTANCE_META[distance].label} : ${recommended.min} semaines minimum sont recommandées. La progression sera comprimée.`,
-      messageEn: `${lastWeek}-week plan for a ${RACE_DISTANCE_META[distance].labelEn}: ${recommended.min} weeks are recommended as a minimum. The progression will be compressed.`,
-      messageEs: `Plan de ${lastWeek} semanas para ${getRaceLabel(distance).es.toLowerCase()}: se recomiendan al menos ${recommended.min} semanas. La progresión quedará comprimida.`,
+      message: `Plan de ${lastWeek} semaines pour un ${RACE_DISTANCE_META[distance].label} : ${recommended.min} semaines minimum sont recommandées. C'est trop court pour s'y préparer sans risque de blessure.`,
+      messageEn: `${lastWeek}-week plan for a ${RACE_DISTANCE_META[distance].labelEn}: ${recommended.min} weeks are recommended as a minimum. That is too short to prepare for it without risking an injury.`,
+      messageEs: `Plan de ${lastWeek} semanas para ${getRaceLabel(distance).es.toLowerCase()}: se recomiendan al menos ${recommended.min} semanas. Es demasiado poco para prepararla sin riesgo de lesión.`,
       suggestion: `Repousser la course ou viser une distance plus courte pour cette échéance.`,
       suggestionEn: `Push the race back, or target a shorter distance for this date.`,
       suggestionEs: "Aplaza la carrera o elige una distancia más corta para esa fecha.",
@@ -518,8 +528,9 @@ function auditGoalFeasibility(
   }
 
   // ── WEEKLY_VOLUME_TOO_LOW_FOR_DISTANCE ─────────────────────────────
+  // The volume model aims at this very floor: a rounding kilometre is not a gap.
   const volumeFloor = WEEKLY_VOLUME_FLOOR_KM[distance];
-  if (peakWeeklyKm > 0 && peakWeeklyKm < volumeFloor) {
+  if (peakWeeklyKm > 0 && peakWeeklyKm < volumeFloor * 0.95) {
     out.push({
       id: nextId(),
       severity: "warning",
@@ -536,7 +547,9 @@ function auditGoalFeasibility(
 
   // ── LONG_RUN_TOO_SHORT_FOR_DISTANCE ────────────────────────────────
   const longRunFloor = LONG_RUN_TARGET_KM[distance];
-  if (peakLongRunKm > 0 && peakLongRunKm < longRunFloor * 0.85) {
+  const lastsLongEnough = plan.weeks.some((w) =>
+    w.sessions.some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= (LONG_RUN_TARGET_MIN[distance] ?? Infinity)));
+  if (peakLongRunKm > 0 && peakLongRunKm < longRunFloor * 0.85 && !lastsLongEnough) {
     out.push({
       id: nextId(),
       severity: "warning",
@@ -552,24 +565,29 @@ function auditGoalFeasibility(
   }
 
   // ── GOAL_PACE_OUT_OF_REACH ─────────────────────────────────────────
-  const { targetPaceMinKm, vma } = plan.config;
-  if (targetPaceMinKm && vma) {
-    const demand = goalDemandFactor(targetPaceMinKm, vma, distance, plan.config.runnerLevel);
-    if (demand >= UNREALISTIC_DEMAND) {
-      const required = vmaRequiredForPace(targetPaceMinKm, distance, plan.config.runnerLevel);
-      out.push({
-        id: nextId(),
-        severity: "warning",
-        code: "GOAL_PACE_OUT_OF_REACH",
-        weekNumber: 1,
-        message: `L'allure visée demande une VMA d'environ ${required.toFixed(1)} km/h, contre ${vma} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
-        messageEn: `The target pace calls for a VMA around ${required.toFixed(1)} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
-        messageEs: `El ritmo objetivo exige una VAM de unos ${required.toFixed(1).replace(".", ",")} km/h, frente a los ${String(vma).replace(".", ",")} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
-        suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
-        suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,
-        suggestionEs: "Elige un ritmo más prudente para esa fecha o prevé un ciclo adicional.",
-      });
-    }
+  const reach = goalOutOfReach(plan.config);
+  if (reach) {
+    const required = reach.required.toFixed(1);
+    const vma = String(reach.vma);
+    const comma = (v: string) => v.replace(".", ",");
+    out.push({
+      id: nextId(),
+      severity: "warning",
+      code: "GOAL_PACE_OUT_OF_REACH",
+      weekNumber: 1,
+      message: reach.estimated
+        ? `L'allure visée demande une VMA d'environ ${comma(required)} km/h. Sans la tienne, le plan s'arrête aux allures d'une VMA de ${comma(vma)} km/h, déjà élevée pour ton niveau.`
+        : `L'allure visée demande une VMA d'environ ${comma(required)} km/h, contre ${comma(vma)} km/h déclarée. Le plan pousse le volume au maximum de ce qui est sûr, mais l'écart reste important.`,
+      messageEn: reach.estimated
+        ? `The target pace calls for a VMA around ${required} km/h. Without yours, the plan stops at the paces of a ${vma} km/h VMA, already high for your level.`
+        : `The target pace calls for a VMA around ${required} km/h, against the ${vma} km/h you entered. The plan pushes volume as far as is safe, but the gap remains significant.`,
+      messageEs: reach.estimated
+        ? `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h. Sin la tuya, el plan se queda en los ritmos de una VAM de ${comma(vma)} km/h, ya alta para tu nivel.`
+        : `El ritmo objetivo exige una VAM de unos ${comma(required)} km/h, frente a los ${comma(vma)} km/h que has indicado. El plan sube el volumen hasta el máximo seguro, pero la diferencia sigue siendo importante.`,
+      suggestion: `Viser une allure plus prudente pour cette échéance, ou prévoir un cycle supplémentaire.`,
+      suggestionEn: `Aim for a more conservative pace for this date, or plan an extra cycle.`,
+      suggestionEs: "Elige un ritmo más prudente para esa fecha o prevé un ciclo adicional.",
+    });
   }
 
   return out;

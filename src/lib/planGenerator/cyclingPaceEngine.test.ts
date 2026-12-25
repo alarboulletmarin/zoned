@@ -6,7 +6,6 @@ import {
   estimateFtpFromRamp,
   cyclingSessionTypeToZone,
   formatPowerRange,
-  formatHrRange,
   COGGAN_ZONE_INTENSITY_FACTORS,
 } from "./cyclingPaceEngine";
 
@@ -88,17 +87,14 @@ describe("cyclingSessionTypeToZone", () => {
   });
 });
 
-describe("formatPowerRange / formatHrRange", () => {
+describe("formatPowerRange", () => {
   test("renders closed ranges", () => {
     expect(formatPowerRange({ minWatts: 100, maxWatts: 150, minPctFtp: 56, maxPctFtp: 75 }))
       .toBe("100-150 W");
-    expect(formatHrRange({ minBpm: 140, maxBpm: 160, minPctThrHr: 82, maxPctThrHr: 94 }))
-      .toBe("140-160 bpm");
   });
 
   test("renders open-ended Z7 ranges", () => {
     expect(formatPowerRange({ minWatts: 300, minPctFtp: 151 })).toBe("300+ W");
-    expect(formatHrRange({ minBpm: 200, minPctThrHr: 121 })).toBe("200+ bpm");
   });
 });
 

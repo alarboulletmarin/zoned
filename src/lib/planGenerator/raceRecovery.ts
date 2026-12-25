@@ -19,7 +19,8 @@ import {
   isoDateOnly,
 } from "@/lib/planDates";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
-import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
+import { planPaces } from "./goalCalibration";
+import { computeBlockLoad } from "./paceEngine";
 
 interface RecoveryProfile {
   weeks: 1 | 2 | 3;
@@ -132,7 +133,7 @@ function usualEasyRunMin(plan: TrainingPlan): number {
 /** `fromDay`: the runs before it (0 = the Monday after the race) are gone, the next one is the first. */
 function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: RecoveryMode, fromDay = 0): PlanSession[][] {
   const { normalRunFromDay } = raceRecoveryProfile(distance);
-  const { E } = calculateTrainingPaces(plan.config.vma, plan.config.runnerLevel);
+  const { E } = planPaces(plan.config);
   const easyPace = (E.min + E.max) / 2;
   const usualMin = usualEasyRunMin(plan);
   const maxRunMin = peakKmOf(plan) * MAX_SHARE_OF_PEAK * easyPace;

@@ -426,56 +426,50 @@
   "warmupTemplate.0.description": "Corsa lenta molto progressiva"
  },
  "RP-017": {
-  "$src": "d835cd32",
+  "$src": "62cdb5a7",
   "coachingTips": [
-   "Ritmo 5K = sforzo sostenuto ma non uno sprint",
-   "Il recupero di 3min permette di recuperare bene tra gli sforzi",
-   "Concentrati sul mantenere un ritmo regolare",
-   "Seduta ideale per scoprire la tua velocità specifica"
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
   ],
   "commonMistakes": [
-   "Partire troppo forte nella prima ripetuta",
-   "Confondere il ritmo 5K con lo sprint",
-   "Non rispettare il tempo di recupero"
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
   ],
-  "cooldownStructure.0.description": "Corsa di recupero e stretching",
-  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
-  "description": "Seduta introduttiva al ritmo 5K. Tre ripetute brevi per prendere confidenza con l'intensità specifica senza sovraccaricare.",
-  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1-Z2",
-  "mainSetStructure.0.steps.0.description": "3min a ritmo 5K",
-  "mainSetTemplate.0.description": "3x 3min a ritmo 5K / 3min recupero in corsa lenta",
-  "mainSetTemplate.0.recovery": "3min corsa lenta Z1-Z2",
-  "name": "Introduzione al ritmo 5K",
-  "warmupStructure.0.description": "Corsa lenta progressiva",
-  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
-  "warmupTemplate.0.description": "Corsa lenta progressiva",
-  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 3 minuti al ritmo a cui punti sui 5 km, con 3 minuti di corsa facile tra uno e l'altro. È impegnativo, ma non è uno sprint: alla fine potresti farne un altro.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "3 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.description": "3 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo 5K a blocchi di 3 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
  },
  "RP-018": {
-  "$src": "4883fa14",
+  "$src": "bf82e769",
   "coachingTips": [
-   "Ritmo 10K = circa 85-90% FCmax",
-   "Sforzo sostenuto ma non massimale",
-   "I 3min di recupero permettono di far scendere bene i battiti",
-   "Primo passo prima delle sedute specifiche 10K più lunghe"
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
   ],
   "commonMistakes": [
-   "Correre a ritmo 5K invece che 10K",
-   "Partire troppo forte e non reggere i 5 minuti",
-   "Camminare durante il recupero invece di correre piano"
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
   ],
-  "cooldownStructure.0.description": "Corsa di recupero e stretching",
-  "cooldownTemplate.0.description": "Corsa di recupero e stretching",
-  "description": "Approccio graduale al ritmo specifico 10K. Tre blocchi da 5 minuti per abituare il corpo allo sforzo sostenuto.",
-  "mainSetStructure.0.between.0.description": "3min corsa lenta Z1-Z2",
-  "mainSetStructure.0.steps.0.description": "5min a ritmo 10K",
-  "mainSetTemplate.0.description": "3x 5min a ritmo 10K / 3min recupero in corsa lenta",
-  "mainSetTemplate.0.recovery": "3min corsa lenta Z1-Z2",
-  "name": "Introduzione al ritmo 10K",
-  "warmupStructure.0.description": "Corsa lenta progressiva",
-  "warmupStructure.1.description": "Stretching dinamico e 3x allunghi progressivi",
-  "warmupTemplate.0.description": "Corsa lenta progressiva",
-  "warmupTemplate.1.description": "Stretching dinamico e 3x allunghi progressivi"
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 5 minuti al ritmo a cui punti sui 10 km, con 3 minuti di corsa facile tra uno e l'altro. Lo sforzo è sostenuto e regolare: riesci ancora a dire qualche parola.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "5 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.description": "5 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo 10K a blocchi di 5 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
  },
  "RP-019": {
   "$src": "0c1fb2eb",
@@ -603,5 +597,189 @@
   "name": "Richiamo di ritmo prima della gara",
   "warmupStructure.0.description": "Corsa lenta tranquilla",
   "warmupTemplate.0.description": "Corsa lenta tranquilla"
+ },
+ "RP-024": {
+  "$src": "68926b46",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 8 minuti al ritmo che terrai il giorno della mezza maratona, con 3 minuti di corsa facile tra uno e l'altro. È un po' più veloce della tua corsa facile: riesci ancora a dire una frase breve.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "8 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.description": "8 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo mezza maratona a blocchi di 8 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-025": {
+  "$src": "82eacf35",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 8 minuti al ritmo a cui punti sui 10 km, con 3 minuti di corsa facile tra uno e l'altro. Lo sforzo è sostenuto e regolare: riesci ancora a dire qualche parola.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "8 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.description": "8 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo 10K a blocchi di 8 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-026": {
+  "$src": "7493e1b8",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 10 minuti al ritmo che terrai il giorno della mezza maratona, con 3 minuti di corsa facile tra uno e l'altro. È un po' più veloce della tua corsa facile: riesci ancora a dire una frase breve.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "10 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.description": "10 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo mezza maratona a blocchi di 10 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-027": {
+  "$src": "52710a7f",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 10 minuti al ritmo che terrai il giorno della maratona, con 3 minuti di corsa facile tra uno e l'altro. È appena più veloce della tua corsa facile: riesci ancora a parlare.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "10 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.description": "10 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo maratona a blocchi di 10 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-028": {
+  "$src": "aea53e9f",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 15 minuti al ritmo che terrai il giorno della maratona, con 3 minuti di corsa facile tra uno e l'altro. È appena più veloce della tua corsa facile: riesci ancora a parlare.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "15 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.description": "15 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo maratona a blocchi di 15 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-029": {
+  "$src": "e1c7ec23",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 20 minuti al ritmo che terrai il giorno della maratona, con 3 minuti di corsa facile tra uno e l'altro. È appena più veloce della tua corsa facile: riesci ancora a parlare.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "20 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.description": "20 min al ritmo della maratona, riesci ancora a parlare",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo maratona a blocchi di 20 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-030": {
+  "$src": "499abe56",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 15 minuti al ritmo che terrai il giorno della mezza maratona, con 3 minuti di corsa facile tra uno e l'altro. È un po' più veloce della tua corsa facile: riesci ancora a dire una frase breve.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "15 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.description": "15 min al ritmo della mezza maratona, frasi brevi ancora possibili",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo mezza maratona a blocchi di 15 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "RP-031": {
+  "$src": "aa0a9507",
+  "coachingTips": [
+   "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Saltare i quindici minuti facili all'inizio",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 5 minuti al ritmo a cui punti sui 5 km, con 3 minuti di corsa facile tra uno e l'altro. È impegnativo, ma non è uno sprint: alla fine potresti farne un altro.",
+  "mainSetStructure.0.between.0.description": "3 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "5 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.description": "5 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.recovery": "3 min di corsa facile",
+  "name": "Ritmo 5K a blocchi di 5 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
  }
 }

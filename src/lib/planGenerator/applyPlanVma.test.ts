@@ -1,6 +1,8 @@
+import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { describe, expect, test } from "bun:test";
 import { createFreePlan } from "@/lib/createFreePlan";
 import type { PlanSession } from "@/types/plan";
+import { planPaces, racePaceFor } from "./goalCalibration";
 import { calculateTrainingPaces, formatPaceRange } from "./paceEngine";
 import { applyPlanVma } from "./sessionBuilder";
 
@@ -62,6 +64,21 @@ describe("applyPlanVma", () => {
     expect(session.notesEn).toBe(`Easy pace: ${easy}/km`);
   });
 
+  test("a ready-made plan run by effort gets its paces with the VMA, whatever the distance", () => {
+    for (const slug of ["5k-intermediaire", "10k-intermediaire", "semi-marathon", "marathon", "base-building"]) {
+      const ready = getAllPrebuiltPlans().find((p) => p.slug === slug)!;
+      const plan = { ...createFreePlan("Test", 1), weeks: structuredClone(ready.weeks) };
+      plan.config = { ...plan.config, raceDistance: ready.raceDistance, runnerLevel: ready.difficulty };
+      const hard = applyPlanVma(plan, 14, "2000-01-01").weeks.flatMap((w) => w.sessions).filter((s) => /^(RP|THR|VMA|LR-02[34])/.test(s.workoutId));
+      expect(hard.length).toBeGreaterThan(0);
+      for (const s of hard) {
+        expect(s.notes).toMatch(/^Allure (course|marathon|seuil|VMA) : \d:\d\d - \d:\d\d\/km/);
+        expect(s.notesEn).toMatch(/^(Race|Marathon|Threshold|VO2max) pace: \d:\d\d - \d:\d\d\/km/);
+        expect(s.paceNotes).toHaveLength(1);
+      }
+    }
+  });
+
   test("a race pace that is no longer reachable leaves no stale line behind", () => {
     const plan = createFreePlan("Test", 1);
     Object.assign(plan.config, { raceDistance: "marathon", runnerLevel: "intermediate", targetPaceMinKm: 5.5 });
@@ -70,9 +87,10 @@ describe("applyPlanVma", () => {
       notes: "Allure course : 5:23 - 5:34/km", notesEn: "Race pace: 5:23 - 5:34/km", notesIt: "Ritmo gara: 5:23 - 5:34/km",
     } as PlanSession];
     const session = applyPlanVma(plan, 10, "2026-11-19").weeks[0].sessions[0];
-    const { M } = calculateTrainingPaces(10, "intermediate");
-    expect(session.notes).toBe(`Allure marathon : ${formatPaceRange(M)}/km`);
-    expect(session.notesEn).toBe(`Marathon pace: ${formatPaceRange(M)}/km`);
-    expect(session.notesIt).toBeUndefined();
+    const config = { ...plan.config, vma: 10 };
+    const predicted = formatPaceRange(racePaceFor(planPaces(config), "marathon", "intermediate", 5.5)!);
+    expect(predicted).not.toContain("5:");
+    expect(session.notes).toBe(`Allure course : ${predicted}/km`);
+    expect(session.notesEn).toBe(`Race pace: ${predicted}/km`);
   });
 });

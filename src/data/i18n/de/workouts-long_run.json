@@ -420,5 +420,85 @@
     "name": "Langer Lauf für aeroben Umfang",
     "warmupStructure.0.description": "Sehr locker beginnen",
     "warmupTemplate.0.description": "Sehr locker beginnen"
+  },
+  "LR-021": {
+    "$src": "68e0477e",
+    "coachingTips": [
+      "Lauf langsamer los als bei einem lockeren Lauf: Auch das Ende soll leicht bleiben",
+      "Eine Minute Gehen alle zehn Minuten hilft dir, durchzuhalten, und zählt zum Lauf dazu",
+      "Nimm ab einer Stunde etwas zu trinken mit und ab eineinhalb Stunden auch etwas zu essen"
+    ],
+    "commonMistakes": [
+      "Im Wettkampftempo loslaufen",
+      "Den Lauf verlängern, weil es an dem Tag gut läuft",
+      "Am Ende sprinten, weil noch Kraft übrig ist"
+    ],
+    "description": "Der längste Lauf der Woche, vom Anfang bis zum Ende locker. Was zählt, ist die Zeit, die du läufst, nicht das Tempo: Lauf langsam los und geh eine Minute, wenn du es brauchst.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "name": "Ruhiger langer Lauf"
+  },
+  "LR-022": {
+    "$src": "5a305655",
+    "coachingTips": [
+      "Mach die erste Pause nach zehn Minuten, bevor du sie brauchst: So hältst du bis zum Ende durch",
+      "Trink in kleinen Schlucken, wenn du Durst hast, und iss alle 30 bis 45 Minuten etwas: ein Gel, ein Fruchtmus oder einen Fruchtriegel",
+      "Trag mindestens einmal die Schuhe und die Kleidung für den Wettkampf"
+    ],
+    "commonMistakes": [
+      "Mit dem Gehen warten, bis du müde bist",
+      "Schneller laufen, um die Pausen aufzuholen",
+      "Am Wettkampftag ein neues Gel ausprobieren"
+    ],
+    "description": "Der längste Lauf der Woche, locker, mit einer Minute Gehen alle zehn Minuten, um etwas zu trinken und zu essen. Wenn du dich auf einen Wettkampf vorbereitest, ist das die Probe dafür: gleiche Pausen, gleiches Getränk, gleiche Gels.",
+    "mainSetStructure.0.description": "Locker laufen, alle 10 min 1 min gehen",
+    "mainSetTemplate.0.description": "Locker laufen, alle 10 min 1 min gehen",
+    "name": "Langer Lauf mit Gehpausen"
+  },
+  "LR-023": {
+    "$src": "67a515f4",
+    "coachingTips": [
+      "Lauf die ersten vierzig Minuten wirklich locker: Sie machen die Beine etwas müde, und genau darum geht es",
+      "Trink und iss wie im Wettkampf, zu den gleichen Zeitpunkten",
+      "Wenn dir das Tempo im letzten Block entgleitet, lauf locker zu Ende: Die Einheit hat schon gewirkt"
+    ],
+    "commonMistakes": [
+      "Die Blöcke schneller laufen als geplant, weil die Beine frisch sind",
+      "Zwei Tage später schon die nächste harte Einheit laufen",
+      "Ohne Getränk und ohne Essen loslaufen"
+    ],
+    "description": "Ein langer Lauf, etwas kürzer als der letzte, mit Blöcken von 15 Minuten in dem Tempo, das du beim Marathon laufen willst, und 5 lockeren Minuten dazwischen. Du lernst, dieses Tempo mit schon müden Beinen zu halten.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetStructure.1.between.0.description": "5 min locker laufen",
+    "mainSetStructure.1.steps.0.description": "15 min im Marathontempo",
+    "mainSetStructure.2.description": "Locker laufen",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.1.description": "15 min im Marathontempo",
+    "mainSetTemplate.1.recovery": "5 min locker laufen",
+    "mainSetTemplate.2.description": "Locker laufen",
+    "name": "Langer Lauf mit Marathontempo"
+  },
+  "LR-024": {
+    "$src": "c6f31edd",
+    "coachingTips": [
+      "Lauf die ersten vierzig Minuten wirklich locker: Sie machen die Beine etwas müde, und genau darum geht es",
+      "Trink und iss wie im Wettkampf, zu den gleichen Zeitpunkten",
+      "Wenn dir das Tempo im letzten Block entgleitet, lauf locker zu Ende: Die Einheit hat schon gewirkt"
+    ],
+    "commonMistakes": [
+      "Die Blöcke schneller laufen als geplant, weil die Beine frisch sind",
+      "Zwei Tage später schon die nächste harte Einheit laufen",
+      "Ohne Getränk und ohne Essen loslaufen"
+    ],
+    "description": "Ein langer Lauf, etwas kürzer als der letzte, mit Blöcken von 25 Minuten in dem Tempo, das du beim Marathon laufen willst, und 5 lockeren Minuten dazwischen. Du hältst dieses Tempo länger, mit schon müden Beinen.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetStructure.1.between.0.description": "5 min locker laufen",
+    "mainSetStructure.1.steps.0.description": "25 min im Marathontempo",
+    "mainSetStructure.2.description": "Locker laufen",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.1.description": "25 min im Marathontempo",
+    "mainSetTemplate.1.recovery": "5 min locker laufen",
+    "mainSetTemplate.2.description": "Locker laufen",
+    "name": "Langer Lauf mit langen Marathonblöcken"
   }
 }

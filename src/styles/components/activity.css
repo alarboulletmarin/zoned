@@ -31,6 +31,10 @@
   padding-block: calc(var(--gap-section) / 2);
 }
 
+.zn-acts__band:first-child {
+  padding-block-start: 0;
+}
+
 /* La sortie, au-dessus du titre et alignée à gauche avec lui : elle se lit
    avant la page, comme une porte se voit avant la pièce. Le bouton fantôme
    plutôt qu'un lien souligné, pour la même raison que dans le cockpit, elle

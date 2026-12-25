@@ -508,5 +508,252 @@
     "name": "Rodaje de volumen",
     "warmupStructure.0.description": "Inicio trotando",
     "warmupTemplate.0.description": "Inicio trotando"
+  },
+  "END-025": {
+    "$src": "8b0b62e6",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "8 veces 1 min de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "1 min de carrera suave",
+    "mainSetTemplate.0.description": "1 min de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 8 veces 1 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-026": {
+    "$src": "5cae1eb4",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "8 veces 1 min 30 de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "1 min 30 de carrera suave",
+    "mainSetTemplate.0.description": "1 min 30 de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 8 veces 1 min 30",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-027": {
+    "$src": "473d887c",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "7 veces 2 min de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "2 min de carrera suave",
+    "mainSetTemplate.0.description": "2 min de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 7 veces 2 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-028": {
+    "$src": "541794ae",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "6 veces 3 min de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "3 min de carrera suave",
+    "mainSetTemplate.0.description": "3 min de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 6 veces 3 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-029": {
+    "$src": "a6bad948",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "5 veces 4 min de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "4 min de carrera suave",
+    "mainSetTemplate.0.description": "4 min de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 5 veces 4 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-030": {
+    "$src": "0280d6ca",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "4 veces 6 min de carrera suave, con 1 min 30 caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "1 min 30 caminando",
+    "mainSetStructure.0.steps.0.description": "6 min de carrera suave",
+    "mainSetTemplate.0.description": "6 min de carrera suave",
+    "mainSetTemplate.0.recovery": "1 min 30 caminando",
+    "name": "Caminar y correr: 4 veces 6 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-031": {
+    "$src": "ab7a9fa4",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "3 veces 8 min de carrera suave, con 2 min caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "2 min caminando",
+    "mainSetStructure.0.steps.0.description": "8 min de carrera suave",
+    "mainSetTemplate.0.description": "8 min de carrera suave",
+    "mainSetTemplate.0.recovery": "2 min caminando",
+    "name": "Caminar y correr: 3 veces 8 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-032": {
+    "$src": "a1614ba0",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "2 veces 12 min de carrera suave, con 2 min caminando entre cada una. Una etapa del plan De cero a 30 minutos, para aprender a correr sin agotarte.",
+    "mainSetStructure.0.between.0.description": "2 min caminando",
+    "mainSetStructure.0.steps.0.description": "12 min de carrera suave",
+    "mainSetTemplate.0.description": "12 min de carrera suave",
+    "mainSetTemplate.0.recovery": "2 min caminando",
+    "name": "Caminar y correr: 2 veces 12 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-033": {
+    "$src": "0620151c",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "En las pausas sigue caminando: forman parte de la sesión",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "15 min de carrera suave, 2 min caminando y luego 8 min de carrera. La última etapa del plan De cero a 30 minutos con una pausa caminando.",
+    "mainSetStructure.0.description": "15 min de carrera suave",
+    "mainSetStructure.1.description": "2 min caminando",
+    "mainSetStructure.2.description": "8 min de carrera suave",
+    "mainSetTemplate.0.description": "15 min de carrera suave",
+    "mainSetTemplate.1.description": "2 min caminando",
+    "mainSetTemplate.2.description": "8 min de carrera suave",
+    "name": "Caminar y correr: 15 min y luego 8 min",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-034": {
+    "$src": "d0437d18",
+    "coachingTips": [
+      "Corre lo bastante despacio para poder hablar, aunque vayas apenas más rápido que caminando",
+      "Si necesitas caminar un minuto, camina y vuelve a correr: la salida cuenta igual",
+      "Deja al menos un día sin correr antes de la próxima salida"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los primeros minutos",
+      "Pasar a la etapa siguiente cuando esta todavía es demasiado dura",
+      "Seguir corriendo con un dolor que cambia tu zancada"
+    ],
+    "cooldownStructure.0.description": "Caminata suave",
+    "cooldownTemplate.0.description": "Caminata suave",
+    "description": "De 20 a 30 min de carrera suave, sin pausas caminando, entre dos caminatas de 5 min. La meta del plan De cero a 30 minutos.",
+    "mainSetStructure.0.description": "Carrera suave, sin caminar",
+    "mainSetTemplate.0.description": "Carrera suave, sin caminar",
+    "name": "Correr sin caminar",
+    "warmupStructure.0.description": "Caminata a buen paso",
+    "warmupTemplate.0.description": "Caminata a buen paso"
+  },
+  "END-035": {
+    "$src": "125a0435",
+    "coachingTips": [
+      "Si ya no puedes terminar las frases, baja el ritmo",
+      "Camina un minuto cuando lo necesites y luego vuelve a correr",
+      "Corre los cinco primeros minutos aún más despacio: sirven de calentamiento"
+    ],
+    "commonMistakes": [
+      "Correr más rápido porque la sesión parece fácil: debe serlo",
+      "Seguir el ritmo del reloj en lugar de tu respiración",
+      "Recuperar una sesión perdida doblando la siguiente"
+    ],
+    "description": "Una carrera tranquila, al mismo ritmo de principio a fin: aquel en el que puedes hablar sin quedarte sin aliento. Es la sesión que más se repite en un plan.",
+    "mainSetStructure.0.description": "Carrera suave, puedes hablar",
+    "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
+    "name": "Rodaje suave"
   }
 }

@@ -26,8 +26,8 @@ export function SharedPlanPage() {
     [encoded],
   );
 
-  // The link carries the config, not the plan, rebuild it here. Seeded
-  // generation guarantees this matches what the sender sees.
+  // The link carries the config, not the plan, rebuild it here. Nothing
+  // is drawn at random, so this matches what the sender sees.
   const [plan, setPlan] = useState<TrainingPlan | null>(null);
   const [failed, setFailed] = useState(false);
 

@@ -132,9 +132,11 @@
     "vmaSuggestion": "VMA {{vma}} km/h, niveau suggéré : ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14,5",
-    "vmaHint": "Facultatif. Sans elle, les allures du plan sont estimées depuis ton niveau.",
+    "vmaHint": "Facultatif. Sans elle, les allures du plan sont estimées d'après ton temps visé ou ton niveau.",
     "vmaIgnored": "Une VMA va de 5 à 30 km/h. Celle-ci n'est pas prise en compte.",
-    "vmaUnknown": "Je ne la connais pas"
+    "vmaUnknown": "Je ne la connais pas",
+    "vmaExplain": "Pas grave : les allures seront estimées d'après ton temps visé ou ton niveau. La VMA, c'est la vitesse que tu peux tenir environ six minutes en donnant tout.",
+    "vmaTest": "La mesurer (nouvel onglet)"
   },
   "config": {
     "title": "Configuration",
@@ -206,7 +208,7 @@
     "prebuilt": "Pré-construit",
     "planEnded": "Ce plan est terminé. Il reste consultable comme historique d'entraînement.",
     "estimatedPacesTitle": "Allures estimées, pas mesurées",
-    "estimatedPaces": "Les allures de ce plan sont estimées selon ton niveau. Renseigne ta VMA pour personnaliser tes prochaines séances.",
+    "estimatedPaces": "Les allures de ce plan sont estimées d'après ton temps visé ou ton niveau. Renseigne ta VMA pour personnaliser tes prochaines séances.",
     "estimatedPacesVma": "Ta VMA",
     "estimatedPacesSubmit": "Mettre à jour les allures",
     "estimatedPacesSaved": "VMA enregistrée et allures mises à jour",
@@ -263,10 +265,12 @@
     "toggleDone": "Clôturer la séance",
     "completedCount": "{{done}}/{{total}} terminées",
     "confirmTitle": "Finaliser cette semaine ?",
-    "confirmDescription": "La semaine {{week}} contient encore {{count}} séance(s) non renseignée(s). Choisis si tu veux les marquer explicitement comme passées ou y revenir plus tard.",
+    "confirmDescription_one": "La semaine {{week}} contient encore {{count}} séance non renseignée. Choisis si tu veux la marquer comme passée ou y revenir plus tard.",
+    "confirmDescription_other": "La semaine {{week}} contient encore {{count}} séances non renseignées. Choisis si tu veux les marquer comme passées ou y revenir plus tard.",
     "markRemainingSkipped": "Marquer les restantes comme passées",
     "keepForLater": "Laisser non renseignées",
-    "keptForLater": "{{count}} séance(s) restent non renseignée(s) pour plus tard",
+    "keptForLater_one": "{{count}} séance reste à renseigner plus tard",
+    "keptForLater_other": "{{count}} séances restent à renseigner plus tard",
     "modifiedBadge": "Modifiée",
     "saved": "Séance enregistrée"
   },
@@ -290,7 +294,9 @@
     },
     "noteLabel": "Note",
     "notePlaceholder": "Facultatif, fatigue, météo, sensations…",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "rpeHint": "RPE : l'effort ressenti, de 1 (très facile) à 10 (à fond).",
+    "tooHard": "Cette séance devait rester facile et elle t'a semblé très dure. Ça arrive, tu peux alléger la suite."
   },
   "rpe": {
     "title": "RPE, Effort ressenti",
@@ -333,7 +339,7 @@
     "peakVolume": "Volume pic",
     "peakLongRun": "Pic sortie longue",
     "longRun": "Sortie longue",
-    "wk": "semaines",
+    "wk": "semaine",
     "sessionsLower": "séances",
     "analysisFailed": "Analyse détaillée indisponible",
     "analysisFailedBody": "Le calcul par zone n'a pas abouti. Le plan et ses séances restent intacts. Recharge la page pour relancer l'analyse.",
@@ -484,6 +490,7 @@
     "importReadError": "Le fichier n'a pas pu être lu.",
     "buildArc": "Aucun plan pour l'instant.",
     "buildArcDesc": "Un plan, c'est ta course, sa date et tes jours disponibles : le générateur pose les semaines, et le cockpit te sert la séance du jour.",
+    "noTriathlon": "Il n'y a pas de plan triathlon ici. Les plans préparent la course à pied, sur route et en trail.",
     "createFirst": "Créer mon plan",
     "deleteTitle": "Supprimer ce plan ?",
     "deleteConfirm": "\"{{name}}\" sera définitivement supprimé. Cette action est irréversible.",
@@ -709,10 +716,11 @@
       "fatigue": "Fatigue",
       "fatigueHelp": "Tout devient facile",
       "pain": "Petite douleur",
-      "painHelp": "Vélo et natation à la place de la course",
+      "painHelp": "Trois jours de repos, puis vélo ou natation, et une reprise en douceur",
       "illness": "Maladie",
       "illnessHelp": "Aucune séance",
-      "care": "Si la douleur dure ou si tu as de la fièvre, vois un médecin."
+      "care": "Si la douleur dure ou si tu as de la fièvre, vois un médecin.",
+      "carePain": "Ne reprends que sans douleur, et arrête-toi si elle revient. Si elle dure, vois un médecin."
     },
     "since": {
       "question": "Depuis quand ?",
@@ -738,6 +746,7 @@
       "resized": "{{from}}, {{duration}} au lieu de {{was}}",
       "return": "Du {{from}} au {{to}}, tu reprends en douceur.",
       "race": "Ta course reste le {{date}}.",
+      "goalAtRisk": "Après cet arrêt, il reste peu de temps avant ta course : vise d'abord de la finir, sans objectif de temps. Si les allures du plan te semblent trop dures, cours à la sensation. Si la course te paraît trop longue, choisis-en une plus courte.",
       "raceWeekKept": "La semaine de la course ne change pas, même si tes dates la touchent.",
       "undoable": "Le reste du plan ne bouge pas, et tu peux annuler juste après."
     }
@@ -775,9 +784,12 @@
     "title": "Cohérence du plan",
     "check": "Vérifier la cohérence",
     "clean": "Plan cohérent",
-    "errors": "{{count}} erreur(s)",
-    "warnings": "{{count}} avertissement(s)",
-    "infos": "{{count}} info(s)",
+    "errors_one": "{{count}} erreur",
+    "errors_other": "{{count}} erreurs",
+    "warnings_one": "{{count}} avertissement",
+    "warnings_other": "{{count}} avertissements",
+    "infos_one": "{{count}} info",
+    "infos_other": "{{count}} infos",
     "goToWeek": "Voir la semaine {{week}}",
     "fix": "Corriger",
     "fixFailed": "La correction n'a pas été appliquée.",
@@ -1196,6 +1208,13 @@
       "end_one": "{{count}} semaine, {{km}} km, jusqu'au {{date}}",
       "end_other": "{{count}} semaines, {{km}} km, jusqu'au {{date}}",
       "label": "Voir les chiffres du plan"
+    },
+    "phaseHint": {
+      "base": "Base : tu construis ton endurance, surtout en courant facile.",
+      "build": "Construction : les séances deviennent peu à peu plus longues et plus rapides.",
+      "peak": "Pic : les semaines les plus exigeantes, proches de l'effort de ta course.",
+      "taper": "Affûtage : tu cours moins pour arriver reposé le jour J.",
+      "recovery": "Récupération : une semaine plus légère, pour que ton corps progresse."
     }
   },
   "parcours": {
@@ -1205,8 +1224,8 @@
       "trail": "Trail",
       "weeksRange": "{{min}} à {{max}} semaines",
       "upTo": "jusqu'à {{km}} km",
-      "ready_one": "Prêt",
-      "ready_other": "{{count}} prêts",
+      "ready_one": "{{count}} plan tout fait",
+      "ready_other": "{{count}} plans tout faits",
       "readyA11y_one": "{{name}}, {{count}} plan prêt à l'emploi",
       "readyA11y_other": "{{name}}, {{count}} plans prêts à l'emploi",
       "noRace": "Sans course en vue",
@@ -1285,9 +1304,13 @@
         "compete": "Plus d'intensité, plus de volume."
       },
       "see": "Voir mon plan",
-      "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau.",
+      "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau. Tu ne cours pas encore ? Écris 0.",
       "weeklyKmMax": "{{max}} km au plus. Au-delà, le plan part de {{max}} km.",
+      "weeklyKmWalkRun": "Ton plan commence en alternant course et marche, avec trois sorties par semaine et jamais deux jours de suite.",
       "weeklyKmFloor": "Avec {{sessions}} séances, une semaine fait au moins {{km}} km : ton plan commence là, au-dessus de ce que tu cours.",
+      "weeklyKmAbove": "Avec {{sessions}} séances, ton plan démarre vers {{km}} km.",
+      "weeklyKmAboveMore": "Pour t'approcher de {{km}} km, choisis plus de séances.",
+      "timeOptional": "Le temps visé est facultatif.",
       "chooseLevel": "Choisis ton niveau pour voir ton plan."
     },
     "preview": {
@@ -1303,13 +1326,19 @@
       "longest": "Sortie la plus longue",
       "create": "Créer le plan",
       "noVma": "Allures estimées depuis ton niveau, faute de VMA.",
+      "noVmaGoal": "Allures calées sur ton objectif, faute de VMA.",
+      "noVmaGoalAs5k": "Allures calées sur ton objectif, comme si tu courais 5 km en {{time}} environ. Si c'est trop rapide pour toi, vise plus prudent ou donne ta VMA.",
       "noVmaLink": "La poser dans ton profil",
+      "goalTitle": "Objectif très ambitieux",
+      "goalEstimated": "Ce temps demande une VMA d'environ {{required}} km/h. Sans la tienne, le plan s'arrête aux allures d'une VMA de {{vma}} km/h, déjà élevée pour ton niveau. Vise plus prudent, ou renseigne ta VMA.",
+      "goalKnown": "Ce temps demande une VMA d'environ {{required}} km/h, la tienne est de {{vma}} km/h. Vise plus prudent, ou donne-toi plus de temps.",
       "week1": "Ta première semaine",
       "timeline": "Le plan, semaine par semaine"
     },
     "refine": {
       "title": "Affiner",
       "summaryRoad": "renfo, volume actuel, allure, courses de préparation",
+      "summaryTime": "renfo, volume actuel, courses de préparation",
       "summaryTrail": "renfo, volume actuel, terrain, courses de préparation",
       "thisWeek": "Commencer cette semaine",
       "thisWeekHint": "La semaine 1 commence le {{date}} ; les jours déjà passés restent vides.",
@@ -1346,5 +1375,14 @@
     "copyFailed": "Copie impossible, sélectionne le message à la main",
     "how": "Comment ça marche",
     "note": "Rien n'est enregistré avant que tu appuies sur {{add}}."
+  },
+  "repeatWeek": {
+    "title": "Refaire cette semaine",
+    "confirm": "La semaine {{week}} revient une fois de plus. Ton plan finit le {{date}}.",
+    "saved": "Semaine répétée",
+    "limit": "Ton plan est limité à {{max}} semaines.",
+    "started": "Une semaine suivante est déjà commencée.",
+    "unsupported": "Ce plan ne permet pas de refaire une semaine.",
+    "week": "Cette semaine ne fait plus partie du plan."
   }
 }

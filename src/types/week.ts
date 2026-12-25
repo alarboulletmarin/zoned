@@ -51,6 +51,8 @@ export interface WeekSettings {
   quality: QualityType;
   disciplines: DrawDiscipline[];
   levels: Difficulty[];
+  /** The volume was picked by hand or by a preset: a level leaves it alone. */
+  volumeChosen?: boolean;
   /** Day the long session is placed on (0 = Monday … 6 = Sunday). */
   longRunDay: DayIndex;
   /** Optional per-day kind pins. A pinned day keeps its kind across (re)generation. */
@@ -61,6 +63,22 @@ export interface WeekSettings {
 export interface GeneratedWeek {
   slots: WeekSlot[];
   settings: WeekSettings;
+}
+
+const LEVEL_VOLUME_H: Record<Difficulty, number> = {
+  beginner: 3,
+  intermediate: 5,
+  advanced: 7,
+  elite: 9,
+};
+
+/** The settings with `levels` picked; an unchosen volume follows the highest. */
+export function withLevels(settings: WeekSettings, levels: Difficulty[]): WeekSettings {
+  if (settings.volumeChosen) return { ...settings, levels };
+  const targetVolumeH = levels.length
+    ? Math.max(...levels.map((l) => LEVEL_VOLUME_H[l]))
+    : DEFAULT_WEEK_SETTINGS.targetVolumeH;
+  return { ...settings, levels, targetVolumeH };
 }
 
 export const DEFAULT_WEEK_SETTINGS: WeekSettings = {

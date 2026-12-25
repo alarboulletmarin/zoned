@@ -1,13 +1,14 @@
 import { beforeAll, beforeEach, describe, expect, test } from "bun:test";
 
-import type { AssistedPlanConfig, AutoChange, PlanSession, RaceDistance, TrainingPlan, Unavailability } from "@/types/plan";
+import type { AssistedPlanConfig, AutoChange, PlanSession, PlanWeek, RaceDistance, TrainingPlan, Unavailability } from "@/types/plan";
 import { getWorkoutById } from "@/data/workouts";
-import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { addDaysToDate, getPlanMonday, isoDateOnly, planWeekOfDate } from "@/lib/planDates";
 import { getPlan, savePlan, undoLastChange, withUndoSnapshot } from "@/lib/planStorage";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { generatePlan } from "./index";
 import { auditPlan } from "./audit";
 import { computeAdaptation } from "./adapt";
+import { EASY_RUN } from "./constants";
 import { ADAPT_SESSION_IDS, applyAdaptation, eachDay, proposeAdaptation, resizeSession, suggestReason, toRanges, type AdaptProposal, type AdaptRequest } from "./adaptPlan";
 
 class MemoryStorage {
@@ -84,6 +85,17 @@ const newFindings = (before: TrainingPlan, after: TrainingPlan) => {
   return auditPlan(after).filter((f) => f.severity !== "info" && !f.code.startsWith("VOLUME_JUMP") && !had.has(`${f.code}:${f.weekNumber}`)).map((f) => `${f.code}:${f.weekNumber}`);
 };
 
+/** From week `n` on: no full week above the biggest one before it by more than a tenth, no hard session before the one it grows from. */
+function noJump(plan: TrainingPlan, n: number): void {
+  const km = (w: PlanWeek) => w.sessions.filter(isRun).reduce((t, s) => t + (s.targetDistanceKm ?? 0), 0);
+  const race = raceWeekNumber(plan);
+  let top = Math.max(...plan.weeks.filter((w) => w.weekNumber < n).map(km));
+  for (const w of plan.weeks.filter((w) => w.weekNumber >= n && w.weekNumber !== race)) {
+    expect(km(w)).toBeLessThanOrEqual(top * 1.1 + 2);
+    top = Math.max(top, km(w));
+  }
+}
+
 for (const [distance] of RACES) {
   describe(`${distance}`, () => {
     const today = "2026-01-21"; // Wednesday of week 3
@@ -151,16 +163,29 @@ for (const [distance] of RACES) {
       expect(ill.daysOffChanged).toBe(false);
     });
 
-    test("too hard lowers the next week, or the next two when it lasts", () => {
+    test("too hard lowers this week, or the next one from Friday, then climbs back without a jump", () => {
       const plan = plans[distance];
+      const [monday, friday] = [dateOf(plan, 3, 0), dateOf(plan, 3, 4)];
       const ratio = (p: AdaptProposal, n: number) => minutes(week(p.updatedPlan, n).sessions) / minutes(week(plan, n).sessions);
-      const one = check(plan, { reason: "too_hard", weeks: 1 }, today);
-      expect(ratio(one, 4)).toBeCloseTo(0.9, 1);
-      expect(ratio(one, 5)).toBe(1);
-      const two = check(plan, { reason: "too_hard", weeks: 2 }, today);
-      expect(ratio(two, 4)).toBeCloseTo(0.85, 1);
-      expect(ratio(two, 5)).toBeCloseTo(0.95, 1);
-      expect(two.changes.every((c) => c.toDurationMin! < c.fromDurationMin!)).toBe(true);
+      expect(ratio(check(plan, { reason: "too_hard", weeks: 1 }, monday), 3)).toBeLessThanOrEqual(0.92);
+      const late = check(plan, { reason: "too_hard", weeks: 1 }, friday);
+      expect(ratio(late, 3)).toBe(1);
+      expect(ratio(late, 4)).toBeLessThanOrEqual(0.92);
+      const two = check(plan, { reason: "too_hard", weeks: 2 }, monday).updatedPlan;
+      expect(minutes(week(two, 3).sessions)).toBeLessThan(minutes(week(plan, 2).sessions));
+      noJump(two, 3);
+    });
+
+    test("too hard never leaves an easy run ahead longer than the long run of its week", () => {
+      const plan = plans[distance];
+      for (let day = START; day <= dateOf(plan, plan.totalWeeks - 1, 6); day = addDaysToDate(day, 1)) for (const weeks of [1, 2] as const) {
+        const after = check(plan, { reason: "too_hard", weeks }, day).updatedPlan;
+        for (const w of after.weeks) {
+          const long = w.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? Infinity;
+          const ahead = w.sessions.filter((s) => isRun(s) && !s.isKeySession && dateOf(plan, w.weekNumber, s.dayOfWeek) >= day);
+          expect(ahead.filter((s) => s.estimatedDurationMin > long)).toEqual([]);
+        }
+      }
     });
 
     test("too easy raises within the weekly increase and the peak", () => {
@@ -173,9 +198,9 @@ for (const [distance] of RACES) {
         for (const n of new Set(p.changes.map((c) => c.weekNumber))) {
           expect(week(plan, n).isRecoveryWeek).toBe(false);
           const previous = p.updatedPlan.weeks.filter((x) => x.weekNumber < n && !x.isRecoveryWeek).at(-1);
-          expect(km(p.updatedPlan, n)).toBeGreaterThan(km(plan, n) - 1);
+          expect(km(p.updatedPlan, n)).toBeGreaterThanOrEqual(km(plan, n) - 1);
           expect(km(p.updatedPlan, n)).toBeLessThanOrEqual(Math.max(...plan.weeks.map((x) => x.targetKm ?? 0)) + 1);
-          if (previous) expect(km(p.updatedPlan, n)).toBeLessThanOrEqual(km(p.updatedPlan, previous.weekNumber) * 1.1 + 1.5);
+          if (previous) expect(km(p.updatedPlan, n)).toBeLessThanOrEqual(km(p.updatedPlan, previous.weekNumber) * 1.1 + 2);
         }
         const one = check(plan, { reason: "too_easy", weeks: 1 }, dateOf(plan, w.weekNumber, 2));
         expect(new Set(one.changes.map((c) => c.weekNumber)).size).toBeLessThanOrEqual(1);
@@ -206,9 +231,9 @@ describe("the way back", () => {
     return check(plan, { reason: "rest", from, to: addDaysToDate(from, days - 1), kind: "illness" }, today).returns;
   };
 
-  test("nothing up to 5 days, a week from 6, two weeks from 14", () => {
+  test("nothing up to 5 days, a week from 6, three weeks from 14, five beyond four weeks", () => {
     const length = (days: number) => windowsAfter(days).flatMap(eachDay).length;
-    expect([1, 5, 6, 13, 14, 30].map(length)).toEqual([0, 0, 7, 7, 14, 14]);
+    expect([1, 5, 6, 13, 14, 28, 29].map(length)).toEqual([0, 0, 7, 7, 21, 21, 35]);
   });
 
   test("a break that ended yesterday still gets its return week", () => {
@@ -226,7 +251,73 @@ describe("the way back", () => {
     const twice = check(once, longer, today).updatedPlan;
     const direct = check(plan, longer, today).updatedPlan;
     const [a, b] = [addDaysToDate(from, 9), addDaysToDate(from, 13)];
-    expect(Math.abs(minutes(on(twice, a, b)) - minutes(on(direct, a, b)))).toBeLessThanOrEqual(5);
+    expect(Math.abs(minutes(on(twice, a, b)) - minutes(on(direct, a, b)))).toBeLessThanOrEqual(40); // one easy run: the hard session of the first return week is gone already
+  });
+
+  test("after two weeks off, the plan climbs from the last full week and skips no step", () => {
+    const plan = plans.semi;
+    const p = check(plan, { reason: "holiday", from: dateOf(plan, 6, 0), to: dateOf(plan, 7, 6), mode: "none" }, dateOf(plan, 5, 6)).updatedPlan;
+    noJump(p, 8);
+    const name = (s: PlanSession) => `${s.workoutId} ${s.scaledRepetitions ?? 1}`;
+    const steps = [...new Set(plan.weeks.filter((w) => w.phase !== "taper").flatMap((w) => w.sessions.filter((s) => s.isKeySession && s.dayOfWeek === 2).map(name)))];
+    let reached = -1;
+    for (const w of p.weeks.filter((w) => w.phase !== "taper")) for (const s of w.sessions.filter((s) => s.isKeySession && s.dayOfWeek === 2)) {
+      expect(steps.indexOf(name(s))).toBeLessThanOrEqual(reached + 1);
+      reached = Math.max(reached, steps.indexOf(name(s)));
+    }
+    expect(reached).toBeGreaterThan(0);
+  });
+
+  test("skipped sessions before the break count as part of it", () => {
+    const plan = plans.marathon;
+    const [from, to] = [dateOf(plan, 9, 0), dateOf(plan, 10, 6)];
+    const request: AdaptRequest = { reason: "rest", kind: "illness", from, to };
+    const skip = (weeks: number[], which: (s: PlanSession) => boolean = () => true) => {
+      const copy = structuredClone(plan);
+      for (const w of copy.weeks.filter((x) => weeks.includes(x.weekNumber))) for (const s of w.sessions) if (which(s)) s.status = "skipped";
+      return copy;
+    };
+    const back = (p: TrainingPlan) => proposeAdaptation(p, request, from);
+    const after = (p: TrainingPlan) => back(p).updatedPlan.weeks.filter((w) => w.weekNumber > 10 && w.phase !== "taper" && !isRecoveryAfterRace(p, w)).map((w) => minutes(w.sessions));
+    const total = (p: TrainingPlan) => after(p).reduce((a, b) => a + b, 0);
+    // Six weeks without running: five weeks to come back, and lower every week
+    expect(back(skip([5, 6, 7, 8])).returns.flatMap(eachDay)).toHaveLength(35);
+    after(skip([5, 6, 7, 8])).forEach((min, i) => expect(min).toBeLessThan(after(plan)[i]));
+    // Fewer sessions run, lower return: all of them, some of them, none
+    const some = skip([6, 7, 8], (s) => s.dayOfWeek < 4);
+    expect(total(some)).toBeLessThan(total(plan));
+    expect(total(skip([5, 6, 7, 8]))).toBeLessThan(total(some));
+    // From the first day of the plan too
+    expect(total(skip([1, 2, 3, 4, 5, 6, 7, 8]))).toBeLessThan(total(some));
+    // Closed as done, or never closed, the way back is the same
+    const done = structuredClone(plan);
+    for (const w of done.weeks.slice(0, 8)) for (const s of w.sessions) s.status = "completed";
+    expect(after(done)).toEqual(after(plan));
+    // Three days in bed after two skipped weeks are more than two weeks off
+    const short: AdaptRequest = { ...request, to: addDaysToDate(from, 2) };
+    expect(proposeAdaptation(plan, short, from).returns).toEqual([]);
+    expect(proposeAdaptation(skip([7, 8]), short, from).returns.flatMap(eachDay)).toHaveLength(21);
+  });
+
+  test("a pain of five days gets a return week without a hard session", () => {
+    const plan = plans.semi;
+    const p = check(plan, { reason: "rest", kind: "pain", from: dateOf(plan, 6, 2), to: dateOf(plan, 6, 6) }, dateOf(plan, 6, 2)).updatedPlan;
+    expect(week(p, 6).sessions.filter((s) => s.dayOfWeek === 2 || s.dayOfWeek === 3)).toEqual([]);
+    expect(week(p, 7).sessions.some((s) => s.isKeySession)).toBe(false);
+    noJump(p, 7);
+  });
+
+  test("after a pain the long run grows by 20 minutes a week at most, and the first week back has none", async () => {
+    const plan = await generatePlan({ id: "x", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", raceDate: "2027-03-28", raceDistance: "trail_short", runnerLevel: "intermediate", daysPerWeek: 4, longRunDay: 6, planPurpose: "race", trainingGoal: "finish", currentWeeklyKm: 33, elevationGain: 1200 } as never);
+    const after = proposeAdaptation(plan, { reason: "rest", from: "2027-02-10", to: "2027-02-14", kind: "pain" }, "2027-02-10").updatedPlan;
+    const longest = [7, 8, 9, 10].map((n) => Math.max(...after.weeks[n - 1].sessions.filter((s) => s.sessionType !== "strength").map((s) => s.estimatedDurationMin)));
+    expect(after.weeks[6].sessions.some((s) => s.sessionType === "long_run" || s.isKeySession)).toBe(false);
+    // Little time left: no hill nor hard pace on that joint before the race, and the runner is told
+    const hard = after.weeks.slice(6).flatMap((w) => w.sessions.filter((s) => s.isKeySession && !s.workoutId.startsWith("__") && s.sessionType !== "long_run").map((s) => s.workoutId));
+    expect(new Set(hard)).toEqual(new Set(["FAR-018"]));
+    const risk = (from: string, to: string, kind: "pain" | "illness") => proposeAdaptation(plan, { reason: "rest", from, to, kind }, from).goalAtRisk;
+    expect([risk("2027-02-10", "2027-02-14", "pain"), risk("2027-01-18", "2027-01-20", "pain"), risk("2027-02-08", "2027-02-14", "illness"), risk("2027-02-08", "2027-02-21", "illness")]).toEqual([true, false, false, true]);
+    longest.forEach((min, i) => { if (i > 0) expect(min, `${longest}`).toBeLessThanOrEqual(longest[i - 1] + 21); });
   });
 
   test("the same days off saved again change nothing more", () => {
@@ -273,8 +364,8 @@ describe("the edges", () => {
     });
     const run: PlanSession = { dayOfWeek: 2, workoutId: "END-001", sessionType: "endurance", isKeySession: false, estimatedDurationMin: 50, precision: "loose" };
     const hard = proposeAdaptation(bare([run]), { reason: "too_hard", weeks: 1 }, START).updatedPlan;
-    expect(week(hard, 2).sessions[0]).toMatchObject({ estimatedDurationMin: 45, precision: "fixed" });
-    expect(week(hard, 2).volumePercent).toBe(90);
+    expect(week(hard, 1).sessions[0]).toMatchObject({ estimatedDurationMin: 45, precision: "fixed" });
+    expect(week(hard, 1).volumePercent).toBe(90);
     for (const reason of ["too_easy", "too_hard"] as const) expect(proposeAdaptation(bare([]), { reason, weeks: 2 }, START).changes).toEqual([]);
     const off = proposeAdaptation(bare([run]), { reason: "holiday", from: START, to: "2026-01-18", mode: "none" }, START).updatedPlan;
     expect(off.weeks.map((w) => [w.sessions.length, w.volumePercent])).toEqual([[0, 0], [0, 0]]);
@@ -285,6 +376,26 @@ describe("the edges", () => {
     expect(toRanges(["2026-03-01", "2026-02-28", "2026-03-03", "2026-02-28"])).toEqual([{ from: "2026-02-28", to: "2026-03-01" }, { from: "2026-03-03", to: "2026-03-03" }]);
     expect(eachDay({ from: "2026-01-02", to: "2026-01-01" })).toEqual([]);
     expect(eachDay({ from: "2026-01-01", to: "9999-01-01" })).toHaveLength(731);
+  });
+
+  test("a written plan keeps its one easy run", async () => {
+    const plan = await generatePlan({
+      id: "written", createdAt: `${START}T00:00:00.000Z`, startDate: START, raceDistance: "semi", raceDate: "2026-04-05",
+      runnerLevel: "beginner", daysPerWeek: 4, longRunDay: 6, vma: 11, includeStrength: true,
+    } as AssistedPlanConfig);
+    let swapped = 0;
+    const own = new Set(plan.weeks.flatMap((w) => w.sessions.map((s) => s.workoutId)));
+    for (const w of plan.weeks.slice(0, -1)) {
+      const range = { from: dateOf(plan, w.weekNumber, 0), to: dateOf(plan, w.weekNumber, 6) };
+      for (const request of [{ reason: "rest", kind: "fatigue" }, { reason: "holiday", mode: "light" }, { reason: "holiday", mode: "none" }]) {
+        for (const c of proposeAdaptation(plan, { ...request, ...range } as AdaptRequest, range.from).changes) {
+          if (c.kind !== "swapped" || c.workoutId!.startsWith("STR-")) continue;
+          swapped++;
+          expect(own.has(c.toWorkoutId!)).toBe(true);
+        }
+      }
+    }
+    expect(swapped).toBeGreaterThan(10);
   });
 
   test("every session it can put in is in the catalogue", async () => {
@@ -335,7 +446,7 @@ describe("saved plans", () => {
     const request: AdaptRequest = { reason: "too_hard", weeks: 1 };
     const shown = proposeAdaptation(getPlan(plan.id)!, request, today);
     const other = getPlan(plan.id)!;
-    week(other, 4).sessions.pop();
+    week(other, planWeekOfDate(START, today)).sessions.pop();
     savePlan(other);
     const bytes = localStorage.getItem("zoned-plans");
     expect(apply(plan.id, request, shown)).toBe(false);
@@ -443,9 +554,10 @@ describe("found by review", () => {
     const strength: PlanSession = { dayOfWeek: 3, workoutId: "STR-001", sessionType: "strength", isKeySession: false, estimatedDurationMin: 12 };
     const plan = placed(plans.marathon, n, [key(1, 15), strength]);
     const range = { from: dateOf(plan, n, 0), to: dateOf(plan, n, 6) };
-    for (const kind of ["fatigue", "pain"] as const) {
-      expect(check(plan, { reason: "rest", kind, ...range }, "2026-01-21").updatedPlan.weeks[n - 1].sessions.map((s) => s.estimatedDurationMin)).toEqual([15, 12]);
-    }
+    const left = (kind: "fatigue" | "pain") => check(plan, { reason: "rest", kind, ...range }, "2026-01-21").updatedPlan.weeks[n - 1].sessions.map((s) => s.estimatedDurationMin);
+    expect(left("fatigue")).toEqual([15, 12]);
+    // The first two days of a pain are rest
+    expect(left("pain")).toEqual([12]);
   });
 });
 

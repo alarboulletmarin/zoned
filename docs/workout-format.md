@@ -12,11 +12,11 @@ Kept in English because it names code, and shared by both halves of [CONTRIBUTIN
 
 | Path | Root shape | Files | Templates |
 |---|---|---|---|
-| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 237 |
+| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 263 |
 | `src/data/workouts/{cycling,swimming}.json` | `{ "discipline": Discipline, "templates": WorkoutTemplate[] }` | 2 | 20 |
 | `src/data/strength/sessions/*.json` | `{ "category": StrengthCategory, "templates": StrengthWorkoutTemplate[] }` | 5 | 17 |
 
-That is 274 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
+That is 300 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
 
 Which schema a template is held to is decided by the file's **location**, not by the template's own `kind`. `src/data/strength/sessions/` is the strength schema, `src/data/workouts/` the running one.
 
@@ -31,14 +31,14 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 | `category` (or discipline) | File | Prefix | Highest id today |
 |---|---|---|---|
 | `recovery` | `recovery.json` | `REC` | `REC-018` |
-| `endurance` | `endurance.json` | `END` | `END-022` |
+| `endurance` | `endurance.json` | `END` | `END-035` |
 | `tempo` | `tempo.json` | `TMP` | `TMP-020` |
 | `threshold` | `threshold.json` | `THR` | `THR-021` |
 | `vma_intervals` | `vma.json` | `VMA` | `VMA-033` |
-| `long_run` | `long_run.json` | `SL` and `LR` | `LR-016` |
+| `long_run` | `long_run.json` | `SL` and `LR` | `LR-024` |
 | `hills` | `hills.json` | `HIL` | `HIL-021` |
-| `fartlek` | `fartlek.json` | `FAR` | `FAR-016` |
-| `race_pace` | `race_pace.json` | `RP` | `RP-022` |
+| `fartlek` | `fartlek.json` | `FAR` | `FAR-019` |
+| `race_pace` | `race_pace.json` | `RP` | `RP-031` |
 | `mixed` | `mixed.json` | `MIX` | `MIX-014` |
 | `assessment` | `assessment.json` | `ASS` | `ASS-010` |
 | `trail` | `trail.json` | `TRL` | `TRL-020` |
@@ -49,7 +49,7 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 Three details that do not guess themselves:
 
 - The category is spelled `vma_intervals` in the type and in the JSON, while the file is named `vma.json`.
-- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-016`. The next long run is `LR-017`, not `LR-005`. New long runs use `LR`.
+- `long_run.json` accepts **two** prefixes on one shared counter: `SL-001` to `SL-012` (the older *Sortie Longue*), then `LR-013` to `LR-024`. The next long run is `LR-025`, not `LR-005`. New long runs use `LR`.
 - The validator's id regex is `^[A-Z]+-\d+$`. Three zero-padded digits is a catalogue convention, not something the regex enforces. Follow it anyway.
 
 **To pick the next id:** open the file, take the highest number already used by *either* prefix registered for that bucket, add one. Ids are permanent: saved plans, favourites and share links resolve through them, so an id that ships can never be renumbered.
@@ -60,7 +60,7 @@ Three details that do not guess themselves:
 
 Decided, and documented so it is not reopened. Ultra is not a practice of the app any more (removed on 25 November 2026, see [`docs/pratiques.md`](pratiques.md)): a long session written for it is a `trail` or `long_run` template, filed under trail or road by its terrain. A new member in the `WorkoutCategory` union would mean editing `ID_PREFIX_REGISTRY`, the union itself, **every** exhaustive `Record<WorkoutCategory, …>` downstream, and the `category.*` i18n keys in both languages — to express something the data already says.
 
-The plan generator still reads the `"ultra"` tag in `selectionCriteria.tags` when it selects sessions for an existing ultra plan. See [`docs/pratiques.md`](pratiques.md) for the full practice model.
+The "another session" action still reads the `"ultra"` tag in `selectionCriteria.tags` when it picks one for an existing ultra plan. See [`docs/pratiques.md`](pratiques.md) for the full practice model.
 
 ## The three axes
 
@@ -69,14 +69,14 @@ The plan generator still reads the `"ultra"` tag in `selectionCriteria.tags` whe
 | Field | Answers | Consumed by |
 |---|---|---|
 | `category` | *Which shelf is it on?* | The catalogue: file, `/library` filters, `CATEGORY_META` labels, id prefix. |
-| `sessionType` | *Which slot does a training week want here?* | The plan generator, and session colours. |
+| `sessionType` | *What kind of effort is it?* | Session colours, the "another session" action and the plan checks. |
 | `targetSystem` | *Which physiological system does it train?* | Recommendations and editorial copy. |
 
-`sessionType` drives the plan generator's week template and selector, plus `sessionColor()`. `targetSystem` is not a scheduling input at all.
+`sessionType` drives `sessionColor()` and the selector behind the "another session" action of a plan. Generated plans are written step by step in `src/lib/planGenerator/progressions.ts`, they do not pick from the library. `targetSystem` is not a scheduling input at all.
 
 Real divergences in the catalogue, counted by `category` across all 239 running-shape templates. Those counts include `cycling.json` and `swimming.json`, whose templates carry a running category too, so a per-file count is smaller.
 
-- `race_pace` templates split across four session types: `tempo` (7), `race_specific` (11), `threshold` (3), `long_run` (1). The shelf is one thing; what a week needs on Wednesday is another.
+- `race_pace` templates split across four session types: `tempo` (7), `race_specific` (20), `threshold` (3), `long_run` (1). The shelf is one thing; what a week needs on Wednesday is another.
 - Every `trail` template has a non-trail session type (`endurance`, `hills`, `long_run`, `tempo`), because a plan schedules effort, not terrain.
 - `mixed` exists purely as a shelf: its fifteen templates use eight different session types.
 - `vma_intervals` splits `vo2max` (29) and `speed` (9); `hills` spans eight different target systems for a single category.
@@ -182,7 +182,9 @@ Practical rule: pick `category` from the file you are writing into, pick `sessio
 
 The `category` rule has one wrinkle: cycling and swimming files declare a `discipline` at the root instead of a `category`, and their templates carry any running category. Only files with a root `category` are checked for agreement.
 
-`selectionCriteria.phases` may legitimately be **empty**. That is how a template opts out of automatic plan selection: `selector.ts` keeps only templates whose `phases` include the phase being filled, so an empty array matches no phase. `REC-003` is the only one today, and it pairs the empty array with a `manual` tag, a label for readers rather than something any code reads.
+`selectionCriteria.phases` may legitimately be **empty**. That is how a template is never offered in place of another: `selector.ts` keeps only templates whose `phases` include the phase being filled, so an empty array matches no phase. `REC-003` is the only one today, and it pairs the empty array with a `manual` tag, a label for readers rather than something any code reads.
+
+The `program-step` tag marks one step of a ready-made progression, such as the ten walk-run sessions of the From Zero to 30 Minutes plan, or the easy run, the two long runs and the harder sessions of a road beginner's plan (`src/lib/planGenerator/progressions.ts`). It stays in the library, and no generated plan, generated week or day suggestion draws it on its own: only the written plan places it. `PROGRAM_STEP` in `src/lib/planGenerator/audit.ts` lists these ids, so add a new one there too.
 
 ## Optional fields
 
@@ -328,18 +330,13 @@ Gradient and elevation must be consistent with the block's own distance or durat
 | Key | Meaning |
 |---|---|
 | `progressionType` | What grows: `reps` \| `duration` \| `distance` \| `sets`. |
-| `minValue` | Value at the **start** of the phase (progression = 0). |
-| `maxValue` | Value at the **end** of the phase (progression = 1). Must be `>= minValue`. |
-| `stepSize` | Optional quantum, strictly positive. Without it the interpolation rounds to the nearest integer. |
+| `minValue` | Lowest value the session makes sense at. |
+| `maxValue` | Highest one. Must be `>= minValue`. |
+| `stepSize` | Optional quantum, strictly positive. |
 
-`scaleWorkout()` in [`src/lib/planGenerator/sessionBuilder.ts`](../src/lib/planGenerator/sessionBuilder.ts) interpolates linearly between `minValue` and `maxValue` according to how far into a training phase the session falls, then snaps to `stepSize`. The example above yields 8 reps in the first week of the phase and 14 in the last, always an even number. This is what lets one template serve a whole block instead of shipping four near-identical workouts.
+It bounds what a reader can set on the session page ([`src/lib/workoutAdjust.ts`](../src/lib/workoutAdjust.ts)) and is served by the agent API. It does **not** make a session grow in a plan: generated plans give the number of repetitions of each step in `src/lib/planGenerator/progressions.ts`.
 
-Two caveats measured from the current code, not from intent:
-
-- The interpolated value is applied as a **rep-count override**, and only to main-set blocks that already declare `repetitions`. `progressionType` is metadata today; `sessionBuilder.ts` does not branch on it.
-- Consequently the three templates using `"progressionType": "duration"` (`THR-001`, `THR-006`, `THR-011`) have no `repetitions` in their main set, and their scaling has no effect yet. Do not copy that pattern expecting duration to grow.
-
-Only add `scaling` where progression is genuinely linear in one parameter. A session whose intervals change shape as the phase advances needs separate templates.
+Only add `scaling` where one parameter can change alone. A session whose intervals change shape needs separate templates.
 
 ## Bilingual rule
 

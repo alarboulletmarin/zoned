@@ -5,20 +5,6 @@
    sideways, and a parameter table that scrolls inside its own box.
    ══════════════════════════════════════════════════════════════════════ */
 
-.zn-agents {
-  margin-inline: calc(var(--pad-screen-x) * -1);
-}
-
-.zn-agents__people {
-  display: flex;
-  justify-content: center;
-}
-
-.zn-agents__body {
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-}
-
 /* A link as the agent should write it. Mono, on the sunken paper, and broken
    anywhere: a 200-character URL has no word boundary to wait for. */
 .zn-agents__code {

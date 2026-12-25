@@ -12,8 +12,6 @@ interface StepContext {
   userZones?: ZoneRange[];
   /** Les zones portent des allures, et la séance se court : on les écrit. */
   paces: boolean;
-  /** Une séance de course sans zones enregistrées : on dit ce qu'il manque. */
-  hint: boolean;
   /** Le chemin de l'étape ou du compteur choisi. */
   selected: string | null;
   isLit: (path: string) => boolean;
@@ -28,8 +26,8 @@ interface StepContext {
  * Chaque étape et chaque compteur est un bouton qui éclaire ses blocs dans le
  * profil (chemins de `lib/sessionSteps.ts`). Une étape est une ligne de trois
  * colonnes : la puce de zone, le libellé avec sa cible dessous, la durée. Le
- * libellé perd la durée qu'il répète (`stripLeadingDuration`). Sans zones, la
- * ligne de cible dit Allure · VMA requise.
+ * libellé perd la durée qu'il répète (`stripLeadingDuration`). Sans zones, pas
+ * de cible : l'encart VMA sous la liste le dit une fois pour toutes.
  */
 export function SessionPhaseList({
   workout,
@@ -40,11 +38,9 @@ export function SessionPhaseList({
 }: { workout: WorkoutTemplate } & Pick<StepContext, "userZones" | "selected" | "isLit" | "onPick">) {
   const { t } = useTranslation("session");
   const running = (workout.discipline ?? "running") === "running";
-  const hasZones = (userZones?.length ?? 0) > 0;
   const ctx: StepContext = {
     userZones,
     paces: running,
-    hint: running && !hasZones,
     selected,
     isLit,
     onPick,
@@ -114,7 +110,7 @@ function Steps({
             {/* Un seul tour n'a pas d'entre-deux. */}
             {step.count > 1 && step.between && step.between.length > 0 && (
               <>
-                {unit !== "reps" && <span className="zn-plist__between">{t(`structure.between.${unit}`)}</span>}
+                <span className="zn-plist__between">{t(`structure.between.${unit}`)}</span>
                 <Steps steps={step.between} path={`${own}.b`} ctx={ctx} inSets={inSets || unit === "sets"} />
               </>
             )}
@@ -126,14 +122,13 @@ function Steps({
 }
 
 function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; ctx: StepContext }) {
-  const { t } = useTranslation("session");
   const localize = useLocalize();
   const description = localize.text(step, "description", { kind: "step" });
   const label = stripLeadingDuration(description.value, step.durationSec);
   const target = stepTarget(step.zone, ctx.userZones, { paces: ctx.paces });
   const extra =
     step.elevationGainM != null && step.elevationGainM > 0 ? `+${step.elevationGainM} m D+` : null;
-  const sub = [target ?? (ctx.hint && step.zone ? t("page.paceNeeded") : null), extra]
+  const sub = [target, extra]
     .filter(Boolean)
     .join(", ");
   const size = stepSize(step);

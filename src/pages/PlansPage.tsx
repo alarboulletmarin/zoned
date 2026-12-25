@@ -296,6 +296,8 @@ export function PlansPage() {
                 </Button>
               }
             />
+            {/* Said outright: a triathlete otherwise searches for it. */}
+            <p className="zn-body zn-body--sm zn-muted zn-measure">{t("plansPage.noTriathlon")}</p>
             <div className="zn-plans__assistant">
               <AssistantPrompt variant="outline" />
             </div>

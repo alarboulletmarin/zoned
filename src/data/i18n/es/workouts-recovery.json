@@ -327,7 +327,7 @@
     "name": "Tirada larga regenerativa en la naturaleza"
   },
   "REC-017": {
-    "$src": "6182ee0a",
+    "$src": "fb59e398",
     "coachingTips": [
       "Hacer demasiado rápido el rodaje de recuperación es la principal causa de estancamiento en corredores de mucho volumen",
       "Prioriza el suelo blando: sendero, hierba, ceniza",
@@ -344,12 +344,12 @@
     "description": "Rodaje de 40 a 50 minutos en zona 1 estricta, colocado el día después de una sesión dura. Lo bastante largo para recuperar la circulación y mantener el volumen, lo bastante lento para no afectar a la siguiente sesión de calidad.",
     "mainSetStructure.0.description": "35-40min en zona 1 sin mirar nunca el ritmo. La única referencia válida es poder mantener una conversación completa",
     "mainSetTemplate.0.description": "35-40min en zona 1 sin mirar nunca el ritmo. La única referencia válida es poder mantener una conversación completa",
-    "name": "Rodaje de recuperación entre sesiones de calidad",
+    "name": "Rodaje muy suave",
     "warmupStructure.0.description": "5min de caminata rápida y paso progresivo al trote",
     "warmupTemplate.0.description": "5min de caminata rápida y paso progresivo al trote"
   },
   "REC-018": {
-    "$src": "2026a510",
+    "$src": "6f0cadfb",
     "coachingTips": [
       "La diferencia de ritmo con un rodaje suave normal debe notarse; si no, no es recuperación",
       "Ideal como sesión matinal en un día doble, antes del trabajo de calidad de la tarde",
@@ -366,7 +366,7 @@
     "description": "Rodaje de 55 a 70 minutos en zona 1 sobre suelo blando. En corredores de volumen muy alto, la recuperación no viene de parar, sino de correr muy despacio durante un tiempo que el cuerpo ya no registra como carga.",
     "mainSetStructure.0.description": "40-50min en zona 1 a ritmo libre. En un corredor entrenado suele ser de 90 a 120s/km más lento que el ritmo de maratón",
     "mainSetTemplate.0.description": "40-50min en zona 1 a ritmo libre. En un corredor entrenado suele ser de 90 a 120s/km más lento que el ritmo de maratón",
-    "name": "Recuperación larga de élite",
+    "name": "Recuperación larga de alto volumen",
     "warmupStructure.0.description": "10min de inicio muy lento",
     "warmupTemplate.0.description": "10min de inicio muy lento"
   }

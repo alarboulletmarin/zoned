@@ -20,61 +20,40 @@ import { extraLanguages, pickLocaleValue } from "@/lib/i18n-utils";
 import type {
   WorkoutTemplate,
   WorkoutBlock,
-  Difficulty,
-  TrainingPhase,
   SessionType,
 } from "@/types";
 import type { RaceDistance, PlanSession, PaceNote, TrainingPlan } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
+import { practiceFromRaceDistance } from "@/types/practice";
 import { parseZoneSpan } from "@/types";
 import type { WeekSlot } from "./weekTemplate";
 import type { TrainingPaces } from "./paceEngine";
 import {
   sessionTypeToIntensity,
-  calculateTrainingPaces,
   computeBlockLoad,
   formatPaceRange,
   type DanielsIntensity,
 } from "./paceEngine";
-import { racePaceFor, type RacePace } from "./goalCalibration";
-import { selectWorkout } from "./selector";
+import { planPaces, racePaceFor, type RacePace } from "./goalCalibration";
+import { isHillyTemplate } from "./selector";
 import { MAX_LONG_RUN_MINUTES } from "./longRunProgression";
 import { getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
-import { shownRepetitions } from "@/lib/planSessionWorkout";
+import { shownRepetitions, withRepetitions } from "@/lib/planSessionWorkout";
+import { getStructuredWorkoutDurationSeconds } from "@/lib/workoutStructure";
 import { sessionDiscipline } from "@/lib/planStats";
 
 // ── Types ──────────────────────────────────────────────────────
 
-export interface SessionBuildResult {
-  session: PlanSession;
-  workout: WorkoutTemplate;
-}
-
 export interface SessionBuildContext {
   slot: WeekSlot;
-  phase: TrainingPhase;
-  weekInPhase: number;        // 0-based index within phase
-  totalPhaseWeeks: number;    // total weeks in this phase
-  volumePercent: number;
-  difficulty: Difficulty;
   raceDistance: RaceDistance;
   allWorkouts: WorkoutTemplate[];
-  usedWorkoutIds: string[];
-  /** Workouts already placed in the current week, never reuse them */
-  excludeWorkoutIds?: string[];
   paces: TrainingPaces;
   /** Pace of the race sessions, see goalCalibration.ts */
   racePace?: RacePace;
   elevationGain?: number;
   targetLongRunKm?: number;   // From longRunProgression
   targetLongRunMin?: number;
-  daysPerWeek?: number;
-  /**
-   * Rough duration an easy/recovery session should land on this week.
-   * Lets low-volume weeks pick short templates instead of picking a 90-minute
-   * one and relying on the volume fit to cut it in half afterwards.
-   */
-  targetEasyMin?: number;
 }
 
 // ── Zone mapping ────────────────────────────────────────────────
@@ -93,19 +72,19 @@ function parseZoneNumber(zone: string | undefined): number | null {
   return parseZoneSpan(zone)?.max ?? null;
 }
 
-export const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
+const INTENSITY_TO_ZONE: Record<DanielsIntensity, number> = {
   E: 2, M: 3, T: 4, I: 5, R: 6,
 };
 
-const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string; it: string; es: string }> = {
-  E: { fr: "Allure endurance", en: "Easy pace", it: "Ritmo facile", es: "Ritmo suave" },
-  M: { fr: "Allure marathon", en: "Marathon pace", it: "Ritmo maratona", es: "Ritmo de maratón" },
-  T: { fr: "Allure seuil", en: "Threshold pace", it: "Ritmo soglia", es: "Ritmo umbral" },
-  I: { fr: "Allure VMA", en: "VO2max pace", it: "Ritmo VO2max", es: "Ritmo VO2máx" },
-  R: { fr: "Allure vitesse", en: "Repetition pace", it: "Ritmo ripetute", es: "Ritmo de repeticiones" },
+const INTENSITY_LABELS: Record<DanielsIntensity, { fr: string; en: string; it: string; es: string; de: string }> = {
+  E: { fr: "Allure endurance", en: "Easy pace", it: "Ritmo facile", es: "Ritmo suave", de: "Lockeres Tempo" },
+  M: { fr: "Allure marathon", en: "Marathon pace", it: "Ritmo maratona", es: "Ritmo de maratón", de: "Marathontempo" },
+  T: { fr: "Allure seuil", en: "Threshold pace", it: "Ritmo soglia", es: "Ritmo umbral", de: "Schwellentempo" },
+  I: { fr: "Allure VMA", en: "VO2max pace", it: "Ritmo VO2max", es: "Ritmo VO2máx", de: "VO2max-Tempo" },
+  R: { fr: "Allure vitesse", en: "Repetition pace", it: "Ritmo ripetute", es: "Ritmo de repeticiones", de: "Wiederholungstempo" },
 };
 
-const RACE_PACE_LABEL = { fr: "Allure course", en: "Race pace", it: "Ritmo gara", es: "Ritmo de carrera" };
+const RACE_PACE_LABEL = { fr: "Allure course", en: "Race pace", it: "Ritmo gara", es: "Ritmo de carrera", de: "Wettkampftempo" };
 
 function noteIntensity(zone: string): DanielsIntensity | undefined {
   if (Object.hasOwn(INTENSITY_LABELS, zone)) return zone as DanielsIntensity;
@@ -113,9 +92,74 @@ function noteIntensity(zone: string): DanielsIntensity | undefined {
   return number === null ? undefined : zoneToIntensity(number);
 }
 
+/** Nobody holds a pace on a watch for thirty seconds: a beginner's pick-ups go by feel. */
+export const BY_FEEL = {
+  paceNotes: undefined,
+  notes: "Plus vif que ton footing, sans sprinter",
+  notesEn: "Livelier than your easy run, not a sprint",
+  notesIt: "Più vivace della tua corsa facile, senza sprintare",
+  notesEs: "Más vivo que tu rodaje, sin esprintar",
+  notesDe: "Lebhafter als dein lockerer Lauf, kein Sprint",
+};
+
+/** The same for the other harder sessions of a runner who told us neither a time nor a VMA. */
+export const BY_EFFORT_ALONE = {
+  steady: {
+    paceNotes: undefined,
+    notes: "Un peu plus vite que ton footing : tu peux encore dire une phrase courte",
+    notesEn: "A little faster than your easy run: you can still say a short sentence",
+    notesIt: "Un po' più veloce della tua corsa facile: riesci ancora a dire una frase breve",
+    notesEs: "Un poco más rápido que tu rodaje: todavía puedes decir una frase corta",
+    notesDe: "Etwas schneller als dein lockerer Lauf: Ein kurzer Satz geht noch",
+  },
+  steadyBlocks: {
+    paceNotes: undefined,
+    notes: "Les blocs un peu plus vite que ton footing : tu peux encore dire une phrase courte",
+    notesEn: "The blocks a little faster than your easy run: you can still say a short sentence",
+    notesIt: "I blocchi un po' più veloci della tua corsa facile: riesci ancora a dire una frase breve",
+    notesEs: "Los bloques un poco más rápidos que tu rodaje: todavía puedes decir una frase corta",
+    notesDe: "Die Blöcke etwas schneller als dein lockerer Lauf: Ein kurzer Satz geht noch",
+  },
+  hour: {
+    paceNotes: undefined,
+    notes: "Soutenu et régulier : l'allure que tu pourrais tenir une heure",
+    notesEn: "Hard but even: the pace you could hold for an hour",
+    notesIt: "Sostenuto e regolare: il ritmo che potresti tenere per un'ora",
+    notesEs: "Sostenido y regular: el ritmo que podrías mantener una hora",
+    notesDe: "Zügig und gleichmäßig: das Tempo, das du eine Stunde halten könntest",
+  },
+  race: {
+    paceNotes: undefined,
+    notes: "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante",
+    notesEn: "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time",
+    notesIt: "Duro ma regolare, dal primo all'ultimo blocco. Annota il tuo ritmo: è il tuo riferimento per la prossima volta",
+    notesEs: "Duro pero regular, del primer bloque al último. Anota tu ritmo: es tu referencia para la próxima vez",
+    notesDe: "Hart, aber gleichmäßig, vom ersten bis zum letzten Block. Notiere dein Tempo: Es ist dein Anhaltspunkt fürs nächste Mal",
+  },
+  reminder: {
+    paceNotes: undefined,
+    notes: "Au rythme de tes dernières séances, sans forcer : c'est un simple rappel avant la course",
+    notesEn: "At the pace of your last sessions, without pushing: a simple reminder before the race",
+    notesIt: "Al ritmo delle ultime sedute, senza forzare: è un semplice richiamo prima della gara",
+    notesEs: "Al ritmo de tus últimas sesiones, sin forzar: es un simple recordatorio antes de la carrera",
+    notesDe: "Im Tempo deiner letzten Einheiten, ohne zu forcieren: nur eine Erinnerung vor dem Wettkampf",
+  },
+  fast: {
+    paceNotes: undefined,
+    notes: "Vite, mais au même rythme de la première à la dernière",
+    notesEn: "Fast, but at the same pace from the first one to the last",
+    notesIt: "Veloce, ma allo stesso ritmo dalla prima all'ultima",
+    notesEs: "Rápido, pero al mismo ritmo de la primera a la última",
+    notesDe: "Schnell, aber von der ersten bis zur letzten im gleichen Tempo",
+  },
+};
+
+/** How the notes of a session run by effort start: a new VMA gives it no pace. */
+const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
+
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
-  const paces = calculateTrainingPaces(vma, plan.config.runnerLevel);
+  const paces = planPaces({ ...plan.config, vma });
   const { raceDistance, runnerLevel, targetPaceMinKm } = plan.config;
   const racePace = raceDistance && racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm);
   const monday = getPlanMonday(plan);
@@ -128,6 +172,29 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
         sessionDiscipline(session) !== "running" ||
         (plan.config.startDate && isoDateOnly(getSessionCalendarDate(monday, week.weekNumber, session.dayOfWeek)) < today)
       ) return session;
+
+      if (BY_EFFORT.some((start) => session.notes?.startsWith(start))) return session;
+
+      // Run by effort for want of a VMA: here it is
+      const effort = (Object.keys(BY_EFFORT_ALONE) as (keyof typeof BY_EFFORT_ALONE)[]).find((key) => session.notes?.startsWith(BY_EFFORT_ALONE[key].notes));
+      if (effort) {
+        const race = effort !== "hour" && effort !== "fast" && !!racePace;
+        // A marathon without a target time is run in the marathon zone
+        const zone: DanielsIntensity = effort === "hour" ? "T" : effort === "fast" ? "I" : racePace?.intensity ?? "M";
+        const range = race ? racePace : paces[zone];
+        const label = race ? RACE_PACE_LABEL : INTENSITY_LABELS[zone];
+        const paced = (text: string | undefined, name: string, colon = ": ") =>
+          text && [`${name}${colon}${formatPaceRange(range)}/km`, ...text.split("\n").slice(1)].join("\n");
+        return {
+          ...session,
+          paceNotes: [{
+            ...(race && { race }), zone, paceMinKm: range.min, paceMaxKm: range.max,
+            description: label.fr, descriptionEn: label.en, descriptionIt: label.it, descriptionEs: label.es, descriptionDe: label.de,
+          }],
+          notes: paced(session.notes, label.fr, " : "), notesEn: paced(session.notesEn, label.en),
+          notesIt: paced(session.notesIt, label.it), notesEs: paced(session.notesEs, label.es), notesDe: paced(session.notesDe, label.de),
+        };
+      }
 
       const paceNotes = session.paceNotes?.map((note) => {
         const intensity = noteIntensity(note.zone);
@@ -179,76 +246,47 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
 // ── Main builder ────────────────────────────────────────────────
 
 /**
- * Build a complete plan session: select workout, scale it, annotate paces,
- * compute load.
+ * Build a complete plan session: annotate paces, compute duration and load.
+ * Null when the catalogue no longer holds the session of the slot.
  */
-export function buildSession(ctx: SessionBuildContext): SessionBuildResult | null {
-  // Step 1: Select the best workout template
-  const selection = selectWorkout(
-    ctx.slot,
-    ctx.phase,
-    ctx.difficulty,
-    ctx.raceDistance,
-    ctx.allWorkouts,
-    ctx.usedWorkoutIds,
-    ctx.volumePercent,
-    ctx.elevationGain,
-    ctx.daysPerWeek ?? 5,
-    ctx.excludeWorkoutIds ?? [],
-    ctx.slot.slotType === "long_run"
-      ? ctx.targetLongRunMin
-      : (ctx.slot.slotType === "easy" || ctx.slot.slotType === "recovery")
-        ? ctx.targetEasyMin
-        : undefined,
-  );
-
-  if (!selection) return null;
-
-  // Find the full workout object
-  const workout = ctx.allWorkouts.find(w => w.id === selection.workoutId);
-  if (!workout) return null;
+export function buildSession(ctx: SessionBuildContext): PlanSession | null {
+  const template = ctx.allWorkouts.find((w) => w.id === ctx.slot.workoutId);
+  if (!template) return null;
+  const { sessionType } = template;
+  const workout = withRepetitions(template, ctx.slot.repetitions);
 
   // Race sessions, and the marathon blocks of a marathon plan's long runs,
   // are run at the runner's race pace, not at the zone the
   // catalogue wrote them in.
-  const racePace = selection.sessionType === "race_specific"
+  const racePace = sessionType === "race_specific"
     || (ctx.raceDistance === "marathon" && ctx.slot.slotType === "long_run")
     ? ctx.racePace
     : undefined;
   const paces = racePace ? { ...ctx.paces, [racePace.intensity]: racePace } : ctx.paces;
 
-  // Step 2: Calculate intra-phase progression (0.0 → 1.0)
-  const progression = ctx.totalPhaseWeeks > 1
-    ? ctx.weekInPhase / (ctx.totalPhaseWeeks - 1)
-    : 0.5;
+  // The session is run whole, with the breaks the block estimate leaves out
+  const dur = estimatePaceAwareEffort(workout, paces);
+  const breaksMin = Math.max(0, getStructuredWorkoutDurationSeconds(workout) / 60 - dur.totalMin);
+  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin + dur.cooldownMin + breaksMin);
+  const scaledKm = dur.warmupKm + dur.mainKm + dur.cooldownKm
+    + breaksMin / ((ctx.paces.E.min + ctx.paces.E.max) / 2);
 
-  // Step 3: Scale the workout (reps, duration, distance)
-  const scaledReps = scaleWorkout(workout, progression);
-
-  // Step 4: Compute pace-aware duration AND distance (breakdown for volume scaling)
-  const dur = estimatePaceAwareEffort(workout, paces, scaledReps);
-
-  // Apply volume scaling to main set only (warmup/cooldown unchanged)
-  const volumeScale = ctx.volumePercent / 100;
-  const scaledTotal = Math.round(dur.warmupMin + dur.mainMin * volumeScale + dur.cooldownMin);
-  const scaledKm = dur.warmupKm + dur.mainKm * volumeScale + dur.cooldownKm;
-
-  // Step 5: Build pace notes
   const paceNotes = buildPaceNotes(workout, paces, racePace?.intensity);
 
-  // Step 6: Compute load score (based on full duration, not volume-scaled).
-  // Use the type that actually matched, which may be a fallback of the slot.
-  const sessionType = selection.sessionType;
   const intensity = sessionTypeToIntensity(sessionType, ctx.raceDistance);
   const zone = INTENSITY_TO_ZONE[intensity];
   const loadScore = computeBlockLoad(dur.totalMin, zone);
 
-  // Step 7: Build session notes.
   // Quote the hardest pace the main set actually calls for, not the one implied
   // by the session type: fartlek maps to I, yet most fartlek templates top out
   // at Z4, so the note read "Allure VMA" above threshold-pace blocks.
+  // An easy day quotes its easy pace, and a long run nothing above marathon or
+  // race pace: "14.5 km, repetition pace" was an easy run with seven strides.
   const INTENSITY_RANK: DanielsIntensity[] = ["E", "M", "T", "I", "R"];
-  const hardestFromBlocks = paceNotes.reduce<DanielsIntensity | null>((hardest, n) => {
+  const isEasyDay = sessionType === "endurance" || sessionType === "recovery";
+  const quotable = paceNotes.filter((n) =>
+    isEasyDay ? n.zone === "E" : sessionType !== "long_run" || n.race || n.zone === "E" || n.zone === "M");
+  const hardestFromBlocks = quotable.reduce<DanielsIntensity | null>((hardest, n) => {
     const candidate = n.zone as DanielsIntensity;
     if (!INTENSITY_RANK.includes(candidate)) return hardest;
     if (!hardest) return candidate;
@@ -262,6 +300,7 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     hardestFromBlocks,
     ctx.raceDistance,
     racePace?.intensity,
+    isHillyTemplate(workout),
   );
 
   // Assemble the session.
@@ -280,11 +319,13 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     notesEn: notesParts.notesEn,
     notesIt: notesParts.notesIt,
     notesEs: notesParts.notesEs,
+    notesDe: notesParts.notesDe,
     // v2 fields
-    targetDurationMin: Math.max(20, dur.totalMin),
+    targetDurationMin: Math.max(20, scaledTotal),
     loadScore: Math.round(loadScore * 10) / 10,
-    paceNotes,
-    scaledRepetitions: scaledReps ?? undefined,
+    // Uphill the note says to go by effort: no pace next to it
+    paceNotes: isHillyTemplate(workout) ? undefined : paceNotes,
+    scaledRepetitions: ctx.slot.repetitions,
   };
 
   // Long run: override duration with targetLongRunKm-based estimate
@@ -337,54 +378,31 @@ export function buildSession(ctx: SessionBuildContext): SessionBuildResult | nul
     session.targetDistanceKm = Math.round(km * 2) / 2; // round to 0.5km
   }
 
-  return { session, workout };
+  return session;
 }
 
 // ── Trail climb ─────────────────────────────────────────────────
 
-const TRAIL_DISTANCES = new Set<RaceDistance>(["trail_short", "trail", "ultra"]);
-/** Share of the race's gain-per-km the long run should carry */
-const LONG_RUN_CLIMB_SHARE = 0.8;
+export const isTrailDistance = (raceDistance: RaceDistance): boolean => practiceFromRaceDistance(raceDistance) !== "road";
 /** Extra minutes per 100 m of climb at easy effort */
 const MINUTES_PER_100M_CLIMB = 6;
+
+/** Minutes each km of the long run takes on top of the easy pace, for its climb */
+export const climbMinutesPerKm = (raceDistance: RaceDistance, elevationGain = 0): number =>
+  isTrailDistance(raceDistance)
+    ? ((elevationGain / RACE_DISTANCE_META[raceDistance].distanceKm) * MINUTES_PER_100M_CLIMB) / 100 : 0;
 
 function trailLongRunClimb(
   raceDistance: RaceDistance,
   elevationGain: number | undefined,
   longRunKm: number,
 ): { gainM: number; extraMinutes: number } | null {
-  if (!TRAIL_DISTANCES.has(raceDistance) || !elevationGain || elevationGain <= 0) return null;
+  if (!isTrailDistance(raceDistance) || !elevationGain || elevationGain <= 0) return null;
   const raceKm = RACE_DISTANCE_META[raceDistance]?.distanceKm ?? 0;
   if (raceKm <= 0) return null;
-  const gainM = Math.round((longRunKm * (elevationGain / raceKm) * LONG_RUN_CLIMB_SHARE) / 50) * 50;
+  const gainM = Math.round((longRunKm * (elevationGain / raceKm)) / 50) * 50;
   if (gainM <= 0) return null;
-  return { gainM, extraMinutes: Math.round((gainM / 100) * MINUTES_PER_100M_CLIMB) };
-}
-
-// ── Scaling ─────────────────────────────────────────────────────
-
-/**
- * Scale a workout's main set based on intra-phase progression.
- * Returns the scaled repetition count, or null if no scaling rules.
- *
- * Example: VMA-001 has scaling { progressionType: "reps", minValue: 8, maxValue: 14, stepSize: 2 }
- * At progression 0.5 → 8 + (14-8) * 0.5 = 11, rounded to step → 10 or 12
- */
-function scaleWorkout(workout: WorkoutTemplate, progression: number): number | null {
-  const scaling = workout.scaling;
-  // The other kinds count minutes: 20 minutes of threshold read "20 repetitions".
-  if (scaling?.progressionType !== "reps") return null;
-
-  const range = scaling.maxValue - scaling.minValue;
-  const rawValue = scaling.minValue + range * progression;
-
-  // Round to step size if specified
-  if (scaling.stepSize && scaling.stepSize > 0) {
-    const steps = Math.round((rawValue - scaling.minValue) / scaling.stepSize);
-    return scaling.minValue + steps * scaling.stepSize;
-  }
-
-  return Math.round(rawValue);
+  return { gainM, extraMinutes: Math.round(longRunKm * climbMinutesPerKm(raceDistance, elevationGain)) };
 }
 
 // ── Pace-aware duration estimation ──────────────────────────────
@@ -416,14 +434,13 @@ const NO_DATA: BlockEffort = { min: -1, km: 0 };
 function estimatePaceAwareEffort(
   workout: WorkoutTemplate,
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): EffortBreakdown {
-  const warmup = estimateBlocksEffort(workout.warmupTemplate || [], paces, null);
-  const cooldown = estimateBlocksEffort(workout.cooldownTemplate || [], paces, null);
+  const warmup = estimateBlocksEffort(workout.warmupTemplate || [], paces);
+  const cooldown = estimateBlocksEffort(workout.cooldownTemplate || [], paces);
 
   const mainBlocks = workout.mainSetTemplate || [];
   const main = mainBlocks.length > 0
-    ? estimateBlocksEffort(mainBlocks, paces, scaledReps)
+    ? estimateBlocksEffort(mainBlocks, paces)
     : NO_DATA;
 
   const wMin = warmup.min >= 0 ? warmup.min : 0;
@@ -461,14 +478,13 @@ function estimatePaceAwareEffort(
 function estimateBlocksEffort(
   blocks: WorkoutBlock[],
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): BlockEffort {
   let totalMin = 0;
   let totalKm = 0;
   let hasData = false;
 
   for (const block of blocks) {
-    const effort = estimateSingleBlockEffort(block, paces, scaledReps);
+    const effort = estimateSingleBlockEffort(block, paces);
     if (effort.min > 0) {
       totalMin += effort.min;
       totalKm += effort.km;
@@ -485,11 +501,8 @@ function estimateBlocksEffort(
 function estimateSingleBlockEffort(
   block: WorkoutBlock,
   paces: TrainingPaces,
-  scaledReps: number | null,
 ): BlockEffort {
-  // Only apply scaledReps to blocks that already have repetitions defined
-  // (scaledReps overrides the rep count for the scaled block, not all blocks)
-  const reps = (block.repetitions && scaledReps) ? scaledReps : (block.repetitions ?? 1);
+  const reps = block.repetitions ?? 1;
   const sets = block.sets ?? 1;
   const easyPace = (paces.E.min + paces.E.max) / 2;
 
@@ -692,6 +705,7 @@ function buildPaceNotes(workout: WorkoutTemplate, paces: TrainingPaces, raceInte
       descriptionEn: label.en,
       descriptionIt: label.it,
       descriptionEs: label.es,
+      descriptionDe: label.de,
     });
   }
 
@@ -707,11 +721,13 @@ function buildSessionNotes(
   blockIntensity?: DanielsIntensity | null,
   raceDistance?: RaceDistance,
   raceIntensity?: DanielsIntensity,
-): { notes: string; notesEn: string; notesIt: string; notesEs: string } {
+  hilly = false,
+): { notes: string; notesEn: string; notesIt: string; notesEs: string; notesDe: string } {
   const parts: string[] = [];
   const partsEn: string[] = [];
   const partsIt: string[] = [];
   const partsEs: string[] = [];
+  const partsDe: string[] = [];
 
   // Pace note, prefer what the blocks actually prescribe
   const intensity = blockIntensity ?? sessionTypeToIntensity(sessionType, raceDistance);
@@ -724,17 +740,27 @@ function buildSessionNotes(
     return `${min}:${sec.toString().padStart(2, "0")}`;
   };
 
-  parts.push(`${label.fr} : ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsEn.push(`${label.en}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsIt.push(`${label.it}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
-  partsEs.push(`${label.es}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+  if (hilly) {
+    parts.push("Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre");
+    partsEn.push("Uphill effort: follow the session intensity without targeting a pace per kilometre");
+    partsIt.push("Sforzo in salita: segui l'intensità della seduta senza cercare un ritmo al chilometro");
+    partsEs.push("Esfuerzo en subida: sigue la intensidad de la sesión sin buscar un ritmo por kilómetro");
+    partsDe.push("Belastung bergauf: halte dich an die Intensität der Einheit, ohne eine Kilometerpace anzustreben");
+  } else {
+    parts.push(`${label.fr} : ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsEn.push(`${label.en}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsIt.push(`${label.it}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsEs.push(`${label.es}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+    partsDe.push(`${label.de}: ${formatPace(range.min)} - ${formatPace(range.max)}/km`);
+  }
 
   // Elevation
   if (elevationGain && elevationGain > 0 && sessionType === "long_run") {
-    parts.push(`Course avec ${elevationGain}m D+, intégrez du dénivelé`);
+    parts.push(`Course avec ${elevationGain}m D+, intègre du dénivelé`);
     partsEn.push(`Race has ${elevationGain}m elevation, include hills`);
     partsIt.push(`La gara ha ${elevationGain}m D+, inserisci del dislivello`);
     partsEs.push(`La carrera tiene ${elevationGain} m D+, incluye desnivel`);
+    partsDe.push(`Der Wettkampf hat ${elevationGain} m Anstieg, baue Höhenmeter ein`);
   }
 
   return {
@@ -742,8 +768,26 @@ function buildSessionNotes(
     notesEn: partsEn.join("\n"),
     notesIt: partsIt.join("\n"),
     notesEs: partsEs.join("\n"),
+    notesDe: partsDe.join("\n"),
   };
 }
+
+/** Past this, in minutes, a long run on the road is also where drinking and eating are practised. */
+const FUELLED_LONG_RUN_MIN = 105;
+const FUEL_ADVICE = {
+  notes: "Emporte à boire et de quoi manger un peu, comme le jour de la course",
+  notesEn: "Take a drink and a little to eat, as on race day",
+  notesIt: "Porta da bere e qualcosa da mangiare, come il giorno della gara",
+  notesEs: "Lleva bebida y algo de comer, como el día de la carrera",
+  notesDe: "Nimm etwas zu trinken und zu essen mit, wie am Wettkampftag",
+};
+const TRAIL_LONG_RUN_ADVICE = {
+  notes: "Marche les montées raides, descends à petits pas et en souplesse, bois et mange comme en course",
+  notesEn: "Walk the steep climbs, take short, relaxed steps downhill, drink and eat as in the race",
+  notesIt: "Cammina nelle salite ripide, scendi a piccoli passi sciolti, bevi e mangia come in gara",
+  notesEs: "Camina en las subidas fuertes, baja con pasos cortos y sueltos, bebe y come como en carrera",
+  notesDe: "Geh die steilen Anstiege, lauf bergab mit kurzen, lockeren Schritten, trink und iss wie im Wettkampf",
+};
 
 /**
  * What the session finally asks for: its repetitions, or the length and climb
@@ -756,26 +800,29 @@ export function withFinalNotes(
   raceDistance: RaceDistance,
   elevationGain?: number,
 ): PlanSession {
-  const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs", string>[] = [];
+  const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe", string>[] = [];
   let scaledRepetitions = session.scaledRepetitions;
   if (workout && scaledRepetitions) {
-    scaledRepetitions = shownRepetitions(workout, session) ?? undefined;
-    if (scaledRepetitions && scaledRepetitions > 1) {
-      const n = scaledRepetitions;
-      lines.push({ notes: `${n} répétitions`, notesEn: `${n} repetitions`, notesIt: `${n} ripetute`, notesEs: `${n} repeticiones` });
+    const shown = shownRepetitions(workout, session);
+    scaledRepetitions = shown?.count;
+    if (shown && shown.count > 1) {
+      const { fr, en, it, es, de } = shown.text;
+      lines.push({ notes: fr, notesEn: en, notesIt: it, notesEs: es, notesDe: de });
     }
   }
   const km = session.targetDistanceKm;
   if (session.sessionType === "long_run" && km) {
     const size = `${km} km (~${session.estimatedDurationMin} min)`;
-    lines.push({ notes: `Sortie longue : ${size}`, notesEn: `Long run: ${size}`, notesIt: `Lungo: ${size}`, notesEs: `Tirada larga: ${size}` });
+    lines.push({ notes: `Sortie longue : ${size}`, notesEn: `Long run: ${size}`, notesIt: `Lungo: ${size}`, notesEs: `Tirada larga: ${size}`, notesDe: `Langer Lauf: ${size}` });
     const climb = trailLongRunClimb(raceDistance, elevationGain, km);
     if (climb) {
       const gain = `~${climb.gainM} m D+`;
-      lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}` });
+      lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}`, notesDe: `Anstieg: ${gain}` });
     }
+    if (isTrailDistance(raceDistance)) lines.push(TRAIL_LONG_RUN_ADVICE);
+    else if (session.estimatedDurationMin >= FUELLED_LONG_RUN_MIN) lines.push(FUEL_ADVICE);
   }
   const add = (key: keyof (typeof lines)[number]) =>
     [session[key], ...lines.map((line) => line[key])].filter(Boolean).join("\n") || undefined;
-  return { ...session, scaledRepetitions, notes: add("notes"), notesEn: add("notesEn"), notesIt: add("notesIt"), notesEs: add("notesEs") };
+  return { ...session, scaledRepetitions, notes: add("notes"), notesEn: add("notesEn"), notesIt: add("notesIt"), notesEs: add("notesEs"), notesDe: add("notesDe") };
 }

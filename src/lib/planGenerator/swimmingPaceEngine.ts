@@ -169,23 +169,3 @@ export function formatSwimPace(secPer100m: number): string {
 export function formatSwimPaceRange(range: SwimPaceRange): string {
   return `${formatSwimPace(range.minSecPer100m)}-${formatSwimPace(range.maxSecPer100m)}`;
 }
-
-/**
- * Estimate duration to cover a given distance at a zone's average pace.
- *
- * @param distanceMeters - Swim distance in metres
- * @param zone - Target swim zone
- * @param zones - Zone map (output of {@link calculateSwimmingZones})
- * @returns Estimated duration in minutes
- */
-export function estimateSwimDuration(
-  distanceMeters: number,
-  zone: SwimZone,
-  zones: SwimmingZones,
-): number {
-  if (!Number.isFinite(distanceMeters) || distanceMeters <= 0) return 0;
-  const range = zones.zones[zone];
-  const avgPacePer100m = (range.minSecPer100m + range.maxSecPer100m) / 2;
-  const totalSec = (distanceMeters / 100) * avgPacePer100m;
-  return Math.round((totalSec / 60) * 10) / 10;
-}

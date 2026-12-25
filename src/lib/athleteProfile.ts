@@ -1,9 +1,7 @@
 import type {
   AthleteProfile,
   CyclingProfile,
-  CyclingBenchmarkEntry,
   SwimmingProfile,
-  SwimBenchmarkEntry,
   CommutePattern,
 } from "@/types/athlete-profile";
 import { loadRunnerProfile } from "@/lib/runnerProfile";
@@ -123,10 +121,6 @@ export function saveCyclingProfile(profile: CyclingProfile): boolean {
   }
 }
 
-export function clearCyclingProfile(): void {
-  localStorage.removeItem(CYCLING_PROFILE_KEY);
-}
-
 function loadOrCreateCycling(): CyclingProfile {
   return loadCyclingProfile() ?? createEmptyCyclingProfile();
 }
@@ -146,20 +140,6 @@ export function updateCyclingBaseData(
 ): boolean {
   const profile = loadOrCreateCycling();
   Object.assign(profile, data);
-  return saveCyclingProfile(profile);
-}
-
-export function addCyclingBenchmark(entry: Omit<CyclingBenchmarkEntry, "id">): boolean {
-  const profile = loadOrCreateCycling();
-  profile.benchmarks.push({ ...entry, id: crypto.randomUUID() });
-  return saveCyclingProfile(profile);
-}
-
-export function deleteCyclingBenchmark(id: string): boolean {
-  const profile = loadOrCreateCycling();
-  const before = profile.benchmarks.length;
-  profile.benchmarks = profile.benchmarks.filter((b) => b.id !== id);
-  if (profile.benchmarks.length === before) return false;
   return saveCyclingProfile(profile);
 }
 
@@ -256,10 +236,6 @@ export function saveSwimmingProfile(profile: SwimmingProfile): boolean {
   }
 }
 
-export function clearSwimmingProfile(): void {
-  localStorage.removeItem(SWIMMING_PROFILE_KEY);
-}
-
 function loadOrCreateSwimming(): SwimmingProfile {
   return loadSwimmingProfile() ?? createEmptySwimmingProfile();
 }
@@ -278,20 +254,6 @@ export function updateSwimmingBaseData(
 ): boolean {
   const profile = loadOrCreateSwimming();
   Object.assign(profile, data);
-  return saveSwimmingProfile(profile);
-}
-
-export function addSwimmingBenchmark(entry: Omit<SwimBenchmarkEntry, "id">): boolean {
-  const profile = loadOrCreateSwimming();
-  profile.benchmarks.push({ ...entry, id: crypto.randomUUID() });
-  return saveSwimmingProfile(profile);
-}
-
-export function deleteSwimmingBenchmark(id: string): boolean {
-  const profile = loadOrCreateSwimming();
-  const before = profile.benchmarks.length;
-  profile.benchmarks = profile.benchmarks.filter((b) => b.id !== id);
-  if (profile.benchmarks.length === before) return false;
   return saveSwimmingProfile(profile);
 }
 

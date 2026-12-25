@@ -1,34 +1,10 @@
 import { copyLanguages, everyLanguage } from "@/lib/i18n-utils";
-import type { TrainingPlan, PlanSession, CrossTrainingSession, PlanUndoableChange, AutoChange, SkipReason } from "@/types/plan";
-import type { SessionType, StrengthCategory, WorkoutCategory } from "@/types";
-import { getWorkoutById } from "@/data/workouts";
+import type { TrainingPlan, PlanSession, PlanUndoableChange, AutoChange, SkipReason } from "@/types/plan";
 import { parseImportedPlanJson, preparePlanForStorage, normalizeStoredPlan } from "@/lib/planSchema";
 import { withoutRaceDebrief } from "@/lib/planGenerator/raceRecovery";
 import { OK, failed, type Outcome } from "@/lib/failure";
 
 const STORAGE_KEY = "zoned-plans";
-
-/**
- * Strength categories are accepted because `addSessionToPlan` takes any
- * catalogue id, `STR-` ones included; they are absent from the map and fall
- * through to "endurance".
- */
-function mapCategoryToSessionType(category: WorkoutCategory | StrengthCategory): SessionType {
-  const map: Record<string, SessionType> = {
-    recovery: "recovery",
-    endurance: "endurance",
-    tempo: "tempo",
-    threshold: "threshold",
-    vma_intervals: "vo2max",
-    long_run: "long_run",
-    hills: "hills",
-    fartlek: "fartlek",
-    race_pace: "race_specific",
-    mixed: "endurance",
-    assessment: "endurance",
-  };
-  return map[category] || "endurance";
-}
 
 export function getAllPlans(): TrainingPlan[] {
   try {
@@ -54,10 +30,6 @@ export function getAllPlans(): TrainingPlan[] {
 
 export function getPlan(id: string): TrainingPlan | undefined {
   return getAllPlans().find(p => p.id === id);
-}
-
-export function getPlanCount(): number {
-  return getAllPlans().length;
 }
 
 /**
@@ -380,39 +352,6 @@ export function updateSessionCompletion(
   }
 }
 
-export async function addSessionToPlan(
-  planId: string,
-  weekNumber: number,
-  workoutId: string,
-  dayOfWeek: number,
-): Promise<boolean> {
-  const plans = getAllPlans();
-  const plan = plans.find(p => p.id === planId);
-  if (!plan) return false;
-
-  const week = plan.weeks.find(w => w.weekNumber === weekNumber);
-  if (!week) return false;
-
-  const newSession: PlanSession = {
-    dayOfWeek,
-    workoutId,
-    sessionType: "endurance",
-    isKeySession: false,
-    estimatedDurationMin: 45,
-  };
-
-  const workout = await getWorkoutById(workoutId);
-  if (workout) {
-    newSession.sessionType = mapCategoryToSessionType(workout.category);
-    newSession.estimatedDurationMin = workout.typicalDuration?.min || 45;
-    newSession.isKeySession = ["threshold", "vma_intervals", "tempo"].includes(workout.category);
-  }
-
-  week.sessions.push(newSession);
-  week.sessions.sort((a, b) => a.dayOfWeek - b.dayOfWeek);
-  return savePlan(plan).ok;
-}
-
 /**
  * Poser une séance déjà composée dans la semaine `weekNumber` d'un plan, à sa
  * place dans l'ordre des jours. `addSessionToPlan` ne connaît qu'un id et
@@ -437,34 +376,6 @@ export function pushSessionToPlan(
 }
 
 // ── Cross-training ──────────────────────────────────────────────────
-
-export function addCrossTraining(
-  planId: string,
-  weekNumber: number,
-  session: CrossTrainingSession
-): boolean {
-  const plan = getPlan(planId);
-  if (!plan) return false;
-  const week = plan.weeks.find((w) => w.weekNumber === weekNumber);
-  if (!week) return false;
-  if (!week.crossTraining) week.crossTraining = [];
-  week.crossTraining.push(session);
-  week.crossTraining.sort((a, b) => a.dayOfWeek - b.dayOfWeek);
-  return savePlan(plan).ok;
-}
-
-export function deleteCrossTraining(
-  planId: string,
-  weekNumber: number,
-  sessionId: string
-): boolean {
-  const plan = getPlan(planId);
-  if (!plan) return false;
-  const week = plan.weeks.find((w) => w.weekNumber === weekNumber);
-  if (!week?.crossTraining) return false;
-  week.crossTraining = week.crossTraining.filter((s) => s.id !== sessionId);
-  return savePlan(plan).ok;
-}
 
 // ── Fusionner une semaine seule dans un plan ───────────────────────
 

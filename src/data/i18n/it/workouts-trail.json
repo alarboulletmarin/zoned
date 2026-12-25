@@ -25,12 +25,12 @@
   "warmupTemplate.1.description": "Andature + 2 brevi allunghi in salita"
  },
  "TRL-002": {
-  "$src": "7d4faf2c",
+  "$src": "3048ffb4",
   "coachingTips": [
    "Scegli una salita regolare di 250-300m al 6-7%",
-   "Sforzo: intenso ma sostenibile per tutte le 8 ripetute",
+   "Sforzo: intenso ma sostenibile fino all'ultima ripetuta",
    "La discesa di recupero deve essere davvero facile, non un secondo sforzo",
-   "Se l'ultima ripetuta crolla, scendi a 6 ripetute la prossima volta"
+   "Se l'ultima ripetuta crolla, fanne due in meno la prossima volta"
   ],
   "commonMistakes": [
    "Partire troppo forte nelle prime 2 ripetute",
@@ -40,8 +40,8 @@
   "cooldownTemplate.0.description": "Corsa lenta di defaticamento",
   "description": "Ripetute brevi VO2max (60s) su pendenza moderata 5-8%. Allena la potenza aerobica specifica da trail con un carico muscolare simile alla gara.",
   "mainSetStructure.0.between.0.description": "60s discesa in corsa leggera",
-  "mainSetStructure.0.steps.0.description": "60s a ~95-100% VO2max in salita, recupero 60s scendendo in corsa leggera",
-  "mainSetTemplate.0.description": "8×60s a ~95-100% VO2max in salita, recupero 60s scendendo in corsa leggera",
+  "mainSetStructure.0.steps.0.description": "60s in salita, veloci ma senza sprintare (~95-100% VO2max)",
+  "mainSetTemplate.0.description": "8×60s in salita, veloci ma senza sprintare (~95-100% VO2max), recupero 60s scendendo in corsa leggera",
   "mainSetTemplate.0.recovery": "60s discesa in corsa leggera",
   "name": "VO2max in salita",
   "warmupStructure.0.description": "Corsa lenta di riscaldamento",
@@ -246,7 +246,7 @@
   "warmupTemplate.0.description": "10min su sentiero ampio e corribile con falcata corta"
  },
  "TRL-012": {
-  "$src": "17c0000d",
+  "$src": "cf26428a",
   "coachingTips": [
    "La camminata sostenuta in salita sollecita il sistema aerobico quanto una corsa lenta: non è riposo",
    "Portate acqua e uno spuntino oltre i 75 minuti, anche in un'uscita facile",
@@ -260,9 +260,9 @@
   ],
   "cooldownStructure.0.description": "10min su terreno facile, falcata sciolta",
   "cooldownTemplate.0.description": "10min su terreno facile, falcata sciolta",
-  "description": "Uscita di 75-95 minuti alternando corsa sui tratti scorrevoli e camminata sostenuta in salita. È il formato che costruisce la resistenza del trail runner principiante: il tempo sulle gambe conta più della distanza percorsa.",
-  "mainSetStructure.0.description": "50-65min in alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
-  "mainSetTemplate.0.description": "50-65min in alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
+  "description": "Un'uscita che alterna corsa sui tratti scorrevoli e camminata sostenuta in salita. È il formato che costruisce la resistenza del trail runner principiante: il tempo sulle gambe conta più della distanza percorsa.",
+  "mainSetStructure.0.description": "In alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
+  "mainSetTemplate.0.description": "In alternanza libera: correte in piano e nelle discese dolci, camminate con passo deciso appena la pendenza aumenta. Non cercate la regolarità del passo, cercate la regolarità dello sforzo",
   "name": "Camminata-corsa nella natura",
   "warmupStructure.0.description": "15min su sentiero scorrevole, avvio progressivo",
   "warmupTemplate.0.description": "15min su sentiero scorrevole, avvio progressivo"
@@ -336,24 +336,24 @@
   "warmupTemplate.0.description": "20min facili, primo rifornimento al minuto 20"
  },
  "TRL-019": {
-  "$src": "c6bfe9e2",
+  "$src": "77dc680f",
   "coachingTips": [
    "Il riferimento non è il cronometro ma il respiro: dovete riuscire a dire una frase breve, non a sostenere una conversazione",
-   "Stessa pendenza per tutte e quattro le ripetute: cambiare pendenza cambia la seduta e rende inutile il confronto",
+   "Stessa pendenza a ogni ripetuta: cambiare pendenza cambia la seduta e rende inutile il confronto",
    "La discesa è recupero, non lavoro tecnico: fatela in corsa lenta, non allenate qui il carico eccentrico",
    "Al massimo due volte a settimana in fase di costruzione, e mai il giorno prima di un lungo"
   ],
   "commonMistakes": [
-   "Partire troppo forte sulla prima salita e finire la quarta in Z5",
+   "Partire troppo forte sulla prima salita e finire l'ultima in Z5",
    "Scegliere una pendenza troppo ripida, che trasforma la seduta in una camminata veloce mascherata",
    "Accorciare le discese e accumulare fatica invece di ripetere la qualità"
   ],
   "cooldownStructure.0.description": "12min di corsa lenta in piano",
   "cooldownTemplate.0.description": "12min di corsa lenta in piano",
-  "description": "Quattro salite da dieci minuti corse a ritmo tempo su pendenza regolare e corribile. È l'intensità dell'ultra: non lavoro di VAM, non corsa lenta, ma lo sforzo in salita sostenibile per ore senza mai andare in crisi.",
+  "description": "Salite da dieci minuti corse a ritmo tempo su pendenza regolare e corribile. È l'intensità dell'ultra: non lavoro di VAM, non corsa lenta, ma lo sforzo in salita sostenibile per ore senza mai andare in crisi.",
   "mainSetStructure.0.between.0.description": "6min di discesa in corsa lenta sciolta",
-  "mainSetStructure.0.steps.0.description": "10min su salita regolare (6-10%) a ritmo tempo, discesa in corsa lenta",
-  "mainSetTemplate.0.description": "4×10min su salita regolare (6-10%) a ritmo tempo, discesa in corsa lenta",
+  "mainSetStructure.0.steps.0.description": "10min su salita regolare (6-10%) a ritmo tempo",
+  "mainSetTemplate.0.description": "4×10min su salita regolare (6-10%) a ritmo tempo",
   "mainSetTemplate.0.recovery": "6min di discesa in corsa lenta sciolta",
   "name": "Salite da dieci minuti",
   "warmupStructure.0.description": "20min di corsa lenta con tre allunghi progressivi in salita da 30s",

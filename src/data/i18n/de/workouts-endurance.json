@@ -508,5 +508,252 @@
     "name": "Gleichmäßiger aerober Lauf",
     "warmupStructure.0.description": "Mit lockerem Traben beginnen",
     "warmupTemplate.0.description": "Mit lockerem Traben beginnen"
+  },
+  "END-025": {
+    "$src": "8b0b62e6",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "8-mal 1 min lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "1 min lockeres Laufen",
+    "mainSetTemplate.0.description": "1 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 8-mal 1 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-026": {
+    "$src": "5cae1eb4",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "8-mal 1 min 30 lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "1 min 30 lockeres Laufen",
+    "mainSetTemplate.0.description": "1 min 30 lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 8-mal 1 min 30",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-027": {
+    "$src": "473d887c",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "7-mal 2 min lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "2 min lockeres Laufen",
+    "mainSetTemplate.0.description": "2 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 7-mal 2 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-028": {
+    "$src": "541794ae",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "6-mal 3 min lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "3 min lockeres Laufen",
+    "mainSetTemplate.0.description": "3 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 6-mal 3 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-029": {
+    "$src": "a6bad948",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "5-mal 4 min lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "4 min lockeres Laufen",
+    "mainSetTemplate.0.description": "4 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 5-mal 4 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-030": {
+    "$src": "0280d6ca",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "4-mal 6 min lockeres Laufen, dazwischen jeweils 1 min 30 Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "1 min 30 Gehen",
+    "mainSetStructure.0.steps.0.description": "6 min lockeres Laufen",
+    "mainSetTemplate.0.description": "6 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "1 min 30 Gehen",
+    "name": "Gehen und Laufen: 4-mal 6 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-031": {
+    "$src": "ab7a9fa4",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "3-mal 8 min lockeres Laufen, dazwischen jeweils 2 min Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "2 min Gehen",
+    "mainSetStructure.0.steps.0.description": "8 min lockeres Laufen",
+    "mainSetTemplate.0.description": "8 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "2 min Gehen",
+    "name": "Gehen und Laufen: 3-mal 8 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-032": {
+    "$src": "a1614ba0",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "2-mal 12 min lockeres Laufen, dazwischen jeweils 2 min Gehen. Eine Etappe des Plans Von null auf 30 Minuten, um laufen zu lernen, ohne dich zu verausgaben.",
+    "mainSetStructure.0.between.0.description": "2 min Gehen",
+    "mainSetStructure.0.steps.0.description": "12 min lockeres Laufen",
+    "mainSetTemplate.0.description": "12 min lockeres Laufen",
+    "mainSetTemplate.0.recovery": "2 min Gehen",
+    "name": "Gehen und Laufen: 2-mal 12 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-033": {
+    "$src": "0620151c",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Geh in den Pausen weiter: Sie gehören zur Einheit",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "15 min lockeres Laufen, 2 min Gehen, dann 8 min Laufen. Die letzte Etappe des Plans Von null auf 30 Minuten mit einer Gehpause.",
+    "mainSetStructure.0.description": "15 min lockeres Laufen",
+    "mainSetStructure.1.description": "2 min Gehen",
+    "mainSetStructure.2.description": "8 min lockeres Laufen",
+    "mainSetTemplate.0.description": "15 min lockeres Laufen",
+    "mainSetTemplate.1.description": "2 min Gehen",
+    "mainSetTemplate.2.description": "8 min lockeres Laufen",
+    "name": "Gehen und Laufen: 15 min, dann 8 min",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-034": {
+    "$src": "d0437d18",
+    "coachingTips": [
+      "Lauf so langsam, dass du noch sprechen kannst, auch wenn du kaum schneller bist als beim Gehen",
+      "Wenn du eine Minute gehen musst, geh und lauf dann weiter: Der Lauf zählt trotzdem",
+      "Lass vor dem nächsten Lauf mindestens einen Tag ohne Laufen"
+    ],
+    "commonMistakes": [
+      "In den ersten Minuten zu schnell loslaufen",
+      "Zur nächsten Etappe übergehen, obwohl diese noch zu schwer ist",
+      "Trotz Schmerzen weiterlaufen, die deinen Laufstil verändern"
+    ],
+    "cooldownStructure.0.description": "Lockeres Gehen",
+    "cooldownTemplate.0.description": "Lockeres Gehen",
+    "description": "20 bis 30 min lockeres Laufen ohne Gehpause, davor und danach je 5 min Gehen. Das Ziel des Plans Von null auf 30 Minuten.",
+    "mainSetStructure.0.description": "Lockeres Laufen, ohne Gehpause",
+    "mainSetTemplate.0.description": "Lockeres Laufen, ohne Gehpause",
+    "name": "Laufen ohne Gehpause",
+    "warmupStructure.0.description": "Zügiges Gehen",
+    "warmupTemplate.0.description": "Zügiges Gehen"
+  },
+  "END-035": {
+    "$src": "125a0435",
+    "coachingTips": [
+      "Wenn du deine Sätze nicht mehr beenden kannst, werde langsamer",
+      "Geh eine Minute, wenn du es brauchst, und lauf dann weiter",
+      "Lauf die ersten fünf Minuten noch langsamer: Sie sind dein Aufwärmen"
+    ],
+    "commonMistakes": [
+      "Schneller laufen, weil sich die Einheit leicht anfühlt: Das soll sie",
+      "Auf das Tempo der Uhr achten statt auf den eigenen Atem",
+      "Eine verpasste Einheit nachholen, indem du die nächste verdoppelst"
+    ],
+    "description": "Ein ruhiger Lauf, vom Anfang bis zum Ende im gleichen Tempo: so, dass du reden kannst, ohne außer Atem zu kommen. Das ist die Einheit, die in einem Plan am häufigsten vorkommt.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "name": "Lockerer Lauf"
   }
 }

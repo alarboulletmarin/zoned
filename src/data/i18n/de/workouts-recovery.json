@@ -327,7 +327,7 @@
     "name": "Langer Regenerationslauf in der Natur"
   },
   "REC-017": {
-    "$src": "6182ee0a",
+    "$src": "fb59e398",
     "coachingTips": [
       "Ein zu schneller Erholungslauf ist die häufigste Ursache für Stagnation bei Läuferinnen und Läufern mit hohem Umfang",
       "Weichen Untergrund bevorzugen: Trail, Gras, Aschenbahn",
@@ -344,12 +344,12 @@
     "description": "40 bis 50 Minuten strikter Lauf in Zone 1 am Tag nach einer harten Einheit. Lang genug, um die Durchblutung anzuregen und den Umfang zu halten, langsam genug, um die nächste Qualitätseinheit nicht zu beeinträchtigen.",
     "mainSetStructure.0.description": "35-40min in Zone 1, Tempo nicht überprüfen. Entscheidend ist allein, sich durchgehend unterhalten zu können",
     "mainSetTemplate.0.description": "35-40min in Zone 1, Tempo nicht überprüfen. Entscheidend ist allein, sich durchgehend unterhalten zu können",
-    "name": "Erholungslauf zwischen Qualitätseinheiten",
+    "name": "Sehr lockerer Lauf",
     "warmupStructure.0.description": "5min zügig gehen, dann allmählich ins Traben übergehen",
     "warmupTemplate.0.description": "5min zügig gehen, dann allmählich ins Traben übergehen"
   },
   "REC-018": {
-    "$src": "2026a510",
+    "$src": "6f0cadfb",
     "coachingTips": [
       "Der Abstand zum Tempo eines normalen lockeren Laufs muss deutlich sein, sonst ist es keine Regeneration",
       "Ideal als Laufeinheit am Morgen eines Doppeltages vor einer intensiven Einheit am Nachmittag",
@@ -366,7 +366,7 @@
     "description": "55 bis 70 Minuten Lauf in Zone 1 auf weichem Untergrund. Für Läufer mit sehr hohem Umfang entsteht Erholung nicht durch völligen Verzicht aufs Laufen, sondern dadurch, sehr langsam und so lange zu laufen, dass der Körper die Belastung nicht mehr als solche wahrnimmt.",
     "mainSetStructure.0.description": "40-50min in Zone 1 bei freiem Tempo. Für trainierte Läufer ist das oft 90 bis 120s/km langsamer als das Marathontempo",
     "mainSetTemplate.0.description": "40-50min in Zone 1 bei freiem Tempo. Für trainierte Läufer ist das oft 90 bis 120s/km langsamer als das Marathontempo",
-    "name": "Langer Regenerationslauf für Eliteläufer",
+    "name": "Langer Regenerationslauf bei hohem Umfang",
     "warmupStructure.0.description": "10min ganz langsam anlaufen",
     "warmupTemplate.0.description": "10min ganz langsam anlaufen"
   }

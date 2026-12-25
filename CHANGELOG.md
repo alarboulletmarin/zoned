@@ -9,23 +9,80 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
+- From Zero to 30 Minutes, a ready-made plan for someone who has never run, offered first under Get started. Ten weeks, three outings a week: eight times one minute of running with walking in between at the start, thirty minutes without stopping at the end. Its ten walk-run sessions are in the library.
 - Adapt my plan, in the plan menu and on Today: say what is happening (holidays, days off, a need for rest, too easy, too hard), see every session that changes with its date, then accept or keep the plan as it is. A day off moves the key session or the long run within its week before dropping it, a break of six days or more is followed by a lighter return, too easy adds volume within the plan's own progression, and the race week never changes. One tap undoes it all. (#301)
+- Repeat this week, in the menu of a plan without a race: the week comes back once more, the plan ends a week later, and it can be undone.
+- The home page has a direct way in for new runners, and its suggested sessions are beginner or intermediate ones.
+- An easy session felt as very hard offers to adapt the plan.
 
 ### Changed
 
+- Every page now follows one of three centred widths, on phone, tablet and desktop: the full frame for lists and dashboards, a middle one for a session and for creating a plan, a reading one for articles, guides, calculators and forms. The title, the content and the links under it start on the same edge, at the same distance from the top bar. Margins are 20px on a phone, 32px on a tablet and 40px on a desktop, and the footer stops where the page stops.
+- The session title is no longer larger on a tablet than on a desktop, session names are readable in the library on a small desktop, and the race simulator no longer keeps an empty column on the right.
+- A beginner's road plan is now written step by step instead of drawn from the library: one easy run, one long run and, from the third week, one harder session a week at most, always one step up from the last (six times 30 seconds, then six and eight times one minute). It used to give the same easy run up to six names, with stairs in the second week. Fourteen sessions join the library for it, and the ready-made 5K, 10K, half marathon and Return After Long Break plans follow it.
+- A beginner who aims at a time runs at its pace from the second or third week, a little longer each time: blocks of 3 then 5 minutes for a 5K, 5 then 8 for a 10K, 8 to 15 for a half marathon, 10 to 20 for a marathon, and once more in race week.
+- Without a VMA, a plan takes its paces from your target time, within what your level lets it suppose. Only the level set them before, whatever the target. Easy runs stay clearly slower than race pace.
+- An intermediate's race plan, from the 5K to the marathon, is written step by step too: one easy run, one long run, and one harder session a week, two from five runs of 7 km a week. Each grows by one step at a time: race-pace blocks of 3 then 5 minutes for a 5K, 5 then 8 for a 10K, 8 to 15 for a half marathon, and for a marathon two, three, then four blocks of 15 minutes at race pace inside a shortened long run. The sessions were drawn from the library, up to eight names for the same easy run and often a new kind of hard session in the last two weeks.
+- The biggest week of these plans is about half as much again as the first, up to 85% more for a marathon, and the long run opens at the longest one you declare. It stops at 80 minutes for a 5K, 95 for a 10K and two hours for a half marathon. The taper of a marathon keeps its race pace.
+- Without a target time or a VMA, the harder sessions of these plans are run by feel, and say how it should feel. Giving your VMA later on the plan page puts their paces in. They showed a race pace nobody had asked for.
+- Without a VMA, the threshold pace of a marathon plan is set next to the marathon pace. It came out faster than the same runner's 10K pace.
+- An advanced or elite runner's race plan on the road is written step by step as well, with the same easy run and two harder days from five runs a week: race pace and fast minutes, threshold in turn with them for a 5K, and threshold for a marathon. Marathon pace is run inside the long run, up to two or three blocks of 25 minutes, and on a weekday in the weeks between. A new session joins the library for it.
+- At these levels the week grows by about 7% at a time, the biggest one is at most 30% above the first, 60% for an advanced marathon and 45% for an elite one, and the easy runs shorten before the long run of a marathon does. A 5K tapers over two weeks. Someone who runs less than seven kilometres at a time gets the sessions of an intermediate, whatever the level.
+- A plan to build a base is written step by step at every level: minutes at speed, then two, three and four blocks of 8 minutes at threshold, two harder days from five runs of 7 km a week. It changed its hard session every week, stairs one week and an unmeasured fartlek the next.
+- A return from injury is easy running at every level, with four weeks before the first short pick-ups and nothing harder after them. It could ask for one minute at maximum effort in its last week. The week follows what you run today, a tenth more at a time, and the long run comes back with the rest.
+- A return from injury from 0 km a week reaches thirty minutes in a row in six steps instead of ten, then goes on with easy runs over the weeks left. An eight-week plan stopped at two times 12 minutes.
+- A trail plan is written step by step too, race or base: one easy run, one long run over the hills, and hills that grow, from a minute uphill to climbs of 3, 8 then 10 minutes, on two days from five runs of 7 km a week. Its hard session changed every week, marathon tempo, stairs or a night run. A beginner runs short gentle hills and walks the climbs of the long run.
+- The long run of a trail plan is counted in time with its climb: at most 2 h 30 for up to 30 km as an intermediate (2 h 50 from 1,000 m of climb), 2 h 45 at the other levels, four hours beyond. The longest run you declare opens the plan for the same time, not the same distance, and the plan no longer warns that its long run is too short when it lasts as long as the published ones. Its climb follows the gain per kilometre of your race, no longer 80% of it, and the last one, a week before the race, stops at 1 h 30.
+- The eleven ready-made plans of the last version are redone the same way, step by step. The race and base plans say what they ask of you on the first day, 30 minutes in a row or 30 km a week for instance, and two of them last longer: eleven weeks for the 5K at intermediate level, sixteen for a first half marathon, with one more lighter week each.
+- After days off or an illness, a plan climbs back from what you ran before the break, about a tenth more each week, and takes its hard sessions up where they stopped, after a first one by feel.
+- A small pain starts with three days of rest before any cycling or swimming, and from three days on it gets three weeks to come back: the first on the flat, the first two easy. When little time is then left before the race, its hard sessions stay by feel and on the flat.
+- After a long break or a pain that ends close to the race, the preview says so: aim to finish first, without a target time.
+- Repeating a week no longer pushes the light week back: it still comes after three full weeks at most, however many times a week is repeated. After a third full week, the light one comes first, then the week again. When none is left for the end of the plan, one more is added and the end date says so.
+- Skipped sessions count in the way back after a break. Two weeks of illness after four skipped weeks are six weeks without running: the plan starts lower, takes five weeks to come back instead of three, and climbs from what was run, not from what was planned.
+- Perform now asks for more than A time above beginner level: the harder sessions run one step ahead, and the biggest week is up to 12% above, never double the first. The two choices gave the same plan nine times out of ten.
+- The week after a tune-up race of priority A has no hard session left, whatever the distance, and stays clearly lighter than the biggest week so far.
+- Too hard at the moment, said before Friday, lightens the week under way, and the next ones climb from there. Too easy, for two weeks or more, moves each hard session one step on and adds a little volume to the weeks left.
+- Around a tune-up race, easy runs stay as short as usual, 35 minutes at most in the last three days, and the week after is never the biggest so far.
+- Strength for the legs moves away from the day after a hard session, and bounds stop once the long run reaches two hours.
+- The long runs of a trail plan say to walk the steep climbs, take short steps downhill, drink and eat. On the road, those of 1 h 45 and more say to take a drink and something to eat.
+- The two ready-made plans to come back, after an injury or after a long break, start by alternating running and walking: one minute at a time after an injury, four after a break. Their first week held a run of more than an hour. Return After Long Break is now offered under Come back, not under Get started.
+- Strength above beginner is written as well: legs without equipment, then bounds once the base is over, a short core session, hips in light weeks. Box jumps could land the day after the long run.
+- A session says that its recovery comes between repetitions, in its text and in its list of steps. Three times 8 minutes then 2 minutes easy read as if two easy minutes followed the last one.
+- In these plans, a long run of more than an hour and a half takes a minute of walking every ten minutes, to drink and eat as on race day. Two long runs of close to three hours always have a shorter one between them, and whoever wants to finish a marathon no longer has marathon-pace sessions to run.
+- The weeks of these plans grow by 15% at most. Their easy runs never shrink to make room for a harder session, and the first long run takes 40% of its week at most.
+- Adapt my plan keeps to the one easy run of these plans when it lightens a week.
 - In a generated plan, race sessions are run at your race pace: your target when it is within reach, the predicted pace otherwise. They used one fixed zone per distance, 18% too fast for a half marathon at a VMA of 10 km/h, and a target time changed nothing. A long trail quality session no longer outlasts the long run of its week. The ready-made plans are regenerated with the same rules. (#355)
 - Adapt my plan replaces Unavailability and the greyed-out Reschedule in the plan menu. Days off already saved are kept and shown there. Sessions on a day off now leave the plan instead of being marked as skipped, which made the plan read a holiday as a failed week. (#301, #302)
 - The adaptation offered at the end of a week changes the sessions themselves and lists them. It only changed the week's volume figure, and the runs kept their length. (#301)
 - What can be tapped now looks like it, without hovering. Everything that folds open (the questions on the home page, where a calculator's number comes from, the plan methodology, a session's advice and studies, the library index, the race day lists) is the same full-width row with a chevron. Glossary terms and article links in a text carry a solid underline and a small `?`. Links that looked like plain text are underlined: in the calculators, the breadcrumbs, the methodology's studies, the week title of a plan and the editable paces. (#300)
+- Get started comes first when creating a plan, and the number of ready-made plans is written in full.
+- The plan wizard asks for your target time under A time, on the same screen as your level, and says so when it is out of reach, even without a VMA.
+- The weekly volume field says where your plan will start when your sessions cannot hold what you run. I don't know it explains VMA in place instead of leaving the wizard.
+- On a plan page, the first session comes before the VMA form and the storage notice, sessions to do show an empty box instead of an arrow, a week that has not started says when it starts, and each phase and the RPE scale are explained on the spot.
+- A session opened from a plan shows the plan's paces and duration in plain words, and no longer repeats VMA required on every block.
+- Search answers words such as start running or out of breath, and a duration like 40 min lists the closest sessions first.
+- The Getting Started with Running collection opens with the walk-run steps.
+- Composing a week reopens the empty week of the same Monday, and picking a level sets a matching volume when none was chosen.
+- Hill and stair sessions are described by effort instead of a pace per kilometre, and two recovery sessions have clearer names.
 
 ### Fixed
 
+- A hill session opened from a plan draws the number of climbs the plan asks for, and no longer shows a pace per kilometre next to the advice to go by effort.
+- Strength for a beginner is the same three sessions all along, legs, core and hips, with nothing to buy, and so it is after an injury, whatever the level. The level was not looked at: a beginner, even coming back from an injury, could be given box jumps or heavy barbell work. The ready-made beginner and Return from Injury plans had them.
+- A generated plan no longer puts two very long runs on consecutive days. The easy run beside the long run, or beside a key session of an hour and a half, stops at 90 minutes: an advanced marathon plan went from 32.5 km on Sunday to 29 km on Monday.
+- An easy run with strides shows its easy pace in the plan, as it does on Today. It showed the pace of the strides next to the full distance, 14.5 km at 3:10/km. The long run no longer shows its threshold pace that way either. Plans already created keep their text.
+- A made-to-measure Get started plan begins where you are. Declaring 0 km a week gave 12 km the first week, with 41 minutes in a row. Up to 9 km a week, it now starts by alternating running and walking, three outings a week, over the weeks and around the day you choose, and never climbs faster than one step a week.
+- A race plan or a return from injury also begins where you are. From 0 km a week, a first 10 km plan asked for 41 minutes in a row the first week. Up to 9 km a week, both now start by alternating running and walking (a race plan does so at the beginner level). The usual race plan takes over once you run thirty minutes in a row, if at least four weeks are left.
+- The volume of a small week keeps growing. Rounded to the kilometre, 12 km a week and 3% more stayed at 12 km for the whole plan.
+- A generated week holds one long run, and its easy sessions last two thirds of it at most. A beginner asking for three sessions got two runs of an hour and a half.
 - The long run of a generated plan grows one step at a time. It followed its own light-week calendar next to the plan's, which gave two short long runs in a row, then a jump. It also opens closer to the long run you declare. (#355, #206)
 - A long run lasts what its distance takes. Nearly half of the plans gave a duration longer than the kilometres next to it, up to twice as long. (#355)
-- With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the way back is gradual: 15% a week at most, 20% after a lightened week. The day before a tune-up race is never hard, nor is the day after. Sessions turned into easy runs are set at an easy pace. (#355)
+- An easy run no longer lasts longer than the long run a race has shortened.
+- With a tune-up race, the sessions of the weeks around it are shortened to the volume the week announces, nothing is scheduled the day after a half marathon, and the way back is gradual: 10% a week at most, 20% after a lightened week. The day before a tune-up race is never hard, nor is the day after. Sessions turned into easy runs are set at an easy pace. (#355)
 - With a race on a Monday, Tuesday or Wednesday, the long run no longer lands in the last three days, and the eve is a rest day. This holds for ready-made plans too, and the plan check now reports a long run moved too close to the race. (#355)
 - Adapt my plan updates the distance, duration and climb written in the note of a session it shortens. (#355)
 - In the race week, the race-pace reminder no longer follows a hard Sunday. (#355)
+- The plan check no longer reports a jump in volume after a first week started past its Monday.
 - Lowering your VMA no longer leaves the former race pace under the new one. (#355)
 - The number of repetitions in a session's note is the one the session shows, and minutes are no longer counted as repetitions. (#355)
 - A plan without a race no longer shows its end date as a race. West of Greenwich, the plan name no longer gives the day before the race. (#355)
@@ -35,6 +92,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - An exported plan file carries the name shown on the plan page, renamed or translated. It always took the original French name. (#306)
 - A plan without a race no longer calls its last week Race Week. (#306)
 - On a phone, the library's zone filters no longer overlap (one column up to 380px), and a taper too short for its label under the plan timeline leaves it out instead of breaking it letter by letter. (#306)
+- Without a VMA, the race pace of a half marathon or a marathon is no longer faster than the threshold pace.
+- In German, a plan that starts by walking and running has its translated name.
+- In German, runner levels are clearer, and the names, weeks and pace notes of a generated plan are translated.
+- A session without its own share card uses the library card.
+- Plurals, decimal commas, weekly units and a clipped start date on plan cards.
+- The empty plans page says there is no triathlon plan.
 
 ## [1.7.1] - 2026-12-22
 

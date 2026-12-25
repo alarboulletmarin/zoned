@@ -22,7 +22,7 @@
   "warmupTemplate.1.description": "3x30s accelerazioni progressive"
  },
  "THR-002": {
-  "$src": "21d4593e",
+  "$src": "ebf4df3f",
   "coachingTips": [
    "Mantieni lo stesso ritmo in ogni ripetuta",
    "Recupero attivo ma molto lento",
@@ -32,18 +32,18 @@
    "Partire troppo forte nella prima ripetuta",
    "Recuperare troppo a lungo"
   ],
-  "cooldownStructure.0.description": "Corsa di recupero",
-  "cooldownTemplate.0.description": "Corsa di recupero",
-  "description": "Ripetute lunghe alla soglia con recupero breve. Formato 3x8min o 4x6min.",
-  "mainSetStructure.0.between.0.description": "2min corsetta Z1",
-  "mainSetStructure.0.steps.0.description": "8min soglia",
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 8 minuti al ritmo che potresti tenere per un'ora in gara, con 2 minuti molto lenti tra uno e l'altro. Lo sforzo è sostenuto e regolare: riesci a dire qualche parola, non a conversare.",
+  "mainSetStructure.0.between.0.description": "2 min molto lentamente, sempre di corsa",
+  "mainSetStructure.0.steps.0.description": "8 min sostenuti, qualche parola ancora possibile",
   "mainSetTemplate.0.description": "3x8min soglia con 2min di recupero",
-  "mainSetTemplate.0.recovery": "2min corsetta Z1",
+  "mainSetTemplate.0.recovery": "2 min molto lentamente, sempre di corsa",
   "name": "Soglia frazionata",
-  "warmupStructure.0.description": "Corsa lenta progressiva",
-  "warmupStructure.1.description": "Andature e allunghi",
-  "warmupTemplate.0.description": "Corsa lenta progressiva",
-  "warmupTemplate.1.description": "Andature e allunghi"
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  },
  "THR-003": {
   "$src": "7fa11c83",

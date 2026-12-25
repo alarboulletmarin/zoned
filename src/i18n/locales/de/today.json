@@ -28,7 +28,9 @@
       "cycling": "Radeinheit wählen",
       "swimming": "Schwimmeinheit wählen",
       "strength": "Krafteinheit wählen"
-    }
+    },
+    "closedDone": "Erledigt, ändern",
+    "closedSkipped": "Ausgelassen, ändern"
   },
   "upcoming": {
     "plan": {
@@ -280,7 +282,8 @@
     },
     "unit": {
       "dplus": "m Anstieg"
-    }
+    },
+    "starts": "Deine Woche beginnt am {{date}}"
   },
   "following": {
     "change": "Aktive Pläne und Wochen ändern",

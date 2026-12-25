@@ -2739,6 +2739,435 @@
       },
       "weeklyFrequencyMax": 2,
       "minimumRecoveryDays": 1
+    },
+    {
+      "id": "FAR-017",
+      "name": "Accélérations : 6 fois 30 s",
+      "nameEn": "Pick-ups: 6 times 30 s",
+      "description": "Un footing facile où tu accélères 6 fois pendant 30 secondes, avec 1 min 30 très lentes entre chaque. Accélérer veut dire une foulée plus vive, pas un sprint : à la fin, tu pourrais en refaire deux. Une étape des plans sur route.",
+      "descriptionEn": "An easy run in which you pick up the pace 6 times for 30 seconds, with 1 min 30 very slow in between. Picking up means a livelier stride, not a sprint: at the end you could do two more. One step of the road plans.",
+      "category": "fartlek",
+      "sessionType": "fartlek",
+      "targetSystem": "aerobic_power",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 30,
+        "max": 31
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "30 s plus vite, sans sprinter",
+          "descriptionEn": "30 s faster, not a sprint",
+          "durationMin": 0.5,
+          "repetitions": 6,
+          "recovery": "1 min 30 très lentement, en courant ou en marchant",
+          "recoveryEn": "1 min 30 very slowly, running or walking",
+          "zone": "Z4",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 6,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "30 s plus vite, sans sprinter",
+              "descriptionEn": "30 s faster, not a sprint",
+              "durationSec": 30,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "1 min 30 très lentement, en courant ou en marchant",
+              "descriptionEn": "1 min 30 very slowly, running or walking",
+              "durationSec": 90,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Une foulée plus vive, pas un sprint : garde de la réserve à chaque fois",
+        "La dernière accélération se court à la même allure que la première",
+        "Si ton souffle ne revient pas, marche jusqu'à la suivante"
+      ],
+      "coachingTipsEn": [
+        "A livelier stride, not a sprint: keep something in reserve each time",
+        "Run the last pick-up at the same pace as the first",
+        "If your breathing does not settle, walk until the next one"
+      ],
+      "commonMistakes": [
+        "Partir à fond sur la première",
+        "Raccourcir les récupérations",
+        "Courir vite aussi entre les accélérations"
+      ],
+      "commonMistakesEn": [
+        "Going flat out on the first one",
+        "Cutting the recoveries short",
+        "Running fast between the pick-ups too"
+      ],
+      "variationIds": [
+        "FAR-018",
+        "FAR-010"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "speed-play",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "FAR-018",
+      "name": "Accélérations : 6 fois 1 min",
+      "nameEn": "Pick-ups: 6 times 1 min",
+      "description": "Un footing facile où tu accélères 6 fois pendant 1 minute, avec 2 min très lentes entre chaque. Accélérer veut dire une foulée plus vive, pas un sprint : à la fin, tu pourrais en refaire deux. Une étape des plans sur route.",
+      "descriptionEn": "An easy run in which you pick up the pace 6 times for 1 minute, with 2 min very slow in between. Picking up means a livelier stride, not a sprint: at the end you could do two more. One step of the road plans.",
+      "category": "fartlek",
+      "sessionType": "fartlek",
+      "targetSystem": "aerobic_power",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 36,
+        "max": 36
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "1 min plus vite, sans sprinter",
+          "descriptionEn": "1 min faster, not a sprint",
+          "durationMin": 1,
+          "repetitions": 6,
+          "recovery": "2 min très lentement, en courant ou en marchant",
+          "recoveryEn": "2 min very slowly, running or walking",
+          "zone": "Z4",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 6,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "1 min plus vite, sans sprinter",
+              "descriptionEn": "1 min faster, not a sprint",
+              "durationSec": 60,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min très lentement, en courant ou en marchant",
+              "descriptionEn": "2 min very slowly, running or walking",
+              "durationSec": 120,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Une foulée plus vive, pas un sprint : garde de la réserve à chaque fois",
+        "La dernière accélération se court à la même allure que la première",
+        "Si ton souffle ne revient pas, marche jusqu'à la suivante"
+      ],
+      "coachingTipsEn": [
+        "A livelier stride, not a sprint: keep something in reserve each time",
+        "Run the last pick-up at the same pace as the first",
+        "If your breathing does not settle, walk until the next one"
+      ],
+      "commonMistakes": [
+        "Partir à fond sur la première",
+        "Raccourcir les récupérations",
+        "Courir vite aussi entre les accélérations"
+      ],
+      "commonMistakesEn": [
+        "Going flat out on the first one",
+        "Cutting the recoveries short",
+        "Running fast between the pick-ups too"
+      ],
+      "variationIds": [
+        "FAR-017",
+        "FAR-019"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "speed-play",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "FAR-019",
+      "name": "Accélérations : 8 fois 1 min",
+      "nameEn": "Pick-ups: 8 times 1 min",
+      "description": "Un footing facile où tu accélères 8 fois pendant 1 minute, avec 2 min très lentes entre chaque. Accélérer veut dire une foulée plus vive, pas un sprint : à la fin, tu pourrais en refaire deux. Une étape des plans sur route.",
+      "descriptionEn": "An easy run in which you pick up the pace 8 times for 1 minute, with 2 min very slow in between. Picking up means a livelier stride, not a sprint: at the end you could do two more. One step of the road plans.",
+      "category": "fartlek",
+      "sessionType": "fartlek",
+      "targetSystem": "aerobic_power",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 42,
+        "max": 42
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "1 min plus vite, sans sprinter",
+          "descriptionEn": "1 min faster, not a sprint",
+          "durationMin": 1,
+          "repetitions": 8,
+          "recovery": "2 min très lentement, en courant ou en marchant",
+          "recoveryEn": "2 min very slowly, running or walking",
+          "zone": "Z4",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 8,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "1 min plus vite, sans sprinter",
+              "descriptionEn": "1 min faster, not a sprint",
+              "durationSec": 60,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min très lentement, en courant ou en marchant",
+              "descriptionEn": "2 min very slowly, running or walking",
+              "durationSec": 120,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Une foulée plus vive, pas un sprint : garde de la réserve à chaque fois",
+        "La dernière accélération se court à la même allure que la première",
+        "Si ton souffle ne revient pas, marche jusqu'à la suivante"
+      ],
+      "coachingTipsEn": [
+        "A livelier stride, not a sprint: keep something in reserve each time",
+        "Run the last pick-up at the same pace as the first",
+        "If your breathing does not settle, walk until the next one"
+      ],
+      "commonMistakes": [
+        "Partir à fond sur la première",
+        "Raccourcir les récupérations",
+        "Courir vite aussi entre les accélérations"
+      ],
+      "commonMistakesEn": [
+        "Going flat out on the first one",
+        "Cutting the recoveries short",
+        "Running fast between the pick-ups too"
+      ],
+      "variationIds": [
+        "FAR-018",
+        "FAR-010"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "moderate",
+        "tags": [
+          "beginner",
+          "speed-play",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
     }
   ]
 }

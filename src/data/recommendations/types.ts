@@ -1,11 +1,5 @@
 import type { WorkoutCategory } from "@/types";
 
-/** Phase of the workout timeline */
-export type RecommendationPhase = "before" | "during" | "after";
-
-/** Domain of the recommendation */
-export type RecommendationDomain = "nutrition" | "hydration" | "recovery";
-
 /** A single recommendation item with bilingual text */
 export interface RecommendationItem {
   text: string;

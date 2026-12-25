@@ -132,9 +132,11 @@
     "vmaSuggestion": "VAM {{vma}} km/h, livello consigliato: ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14.5",
-    "vmaHint": "Facoltativo. Senza, i ritmi del piano sono stimati dal tuo livello.",
+    "vmaHint": "Facoltativo. Senza, i ritmi del piano sono stimati dal tempo a cui punti o dal tuo livello.",
     "vmaIgnored": "La VAM va da 5 a 30 km/h. Questo valore non viene usato.",
-    "vmaUnknown": "Non la conosco"
+    "vmaUnknown": "Non la conosco",
+    "vmaExplain": "Nessun problema: i ritmi saranno stimati dal tempo a cui punti o dal tuo livello. La VAM è la velocità che riesci a tenere per circa sei minuti dando tutto.",
+    "vmaTest": "Misurala (nuova scheda)"
   },
   "config": {
     "title": "Configurazione",
@@ -206,7 +208,7 @@
     "prebuilt": "Pronto all'uso",
     "planEnded": "Questo piano è terminato. Resta disponibile come storico di allenamento.",
     "estimatedPacesTitle": "Ritmi stimati, non misurati",
-    "estimatedPaces": "I ritmi del piano sono stimati dal tuo livello. Inserisci la tua VAM per personalizzare le prossime sedute.",
+    "estimatedPaces": "I ritmi del piano sono stimati dal tempo a cui punti o dal tuo livello. Inserisci la tua VAM per personalizzare le prossime sedute.",
     "estimatedPacesVma": "La tua VAM",
     "estimatedPacesSubmit": "Aggiorna ritmi",
     "estimatedPacesSaved": "VAM salvata e ritmi aggiornati",
@@ -263,10 +265,12 @@
     "toggleDone": "Completa seduta",
     "completedCount": "{{done}}/{{total}} completate",
     "confirmTitle": "Chiudere questa settimana?",
-    "confirmDescription": "La settimana {{week}} ha ancora {{count}} seduta/e in sospeso. Scegli se segnarle come saltate o tornarci più tardi.",
+    "confirmDescription_one": "La settimana {{week}} contiene ancora {{count}} seduta non registrata. Scegli se segnarla come saltata o tornarci più tardi.",
+    "confirmDescription_other": "La settimana {{week}} contiene ancora {{count}} sedute non registrate. Scegli se segnarle come saltate o tornarci più tardi.",
     "markRemainingSkipped": "Segna le restanti come saltate",
     "keepForLater": "Lascia in sospeso",
-    "keptForLater": "{{count}} seduta/e restano in sospeso per dopo",
+    "keptForLater_one": "{{count}} seduta resta da registrare più tardi",
+    "keptForLater_other": "{{count}} sedute restano da registrare più tardi",
     "modifiedBadge": "Modificata",
     "saved": "Seduta salvata"
   },
@@ -290,7 +294,9 @@
     },
     "noteLabel": "Nota",
     "notePlaceholder": "Facoltativa, fatica, meteo, sensazioni…",
-    "save": "Salva"
+    "save": "Salva",
+    "rpeHint": "RPE: lo sforzo percepito, da 1 (molto facile) a 10 (al massimo).",
+    "tooHard": "Questa seduta doveva essere facile e ti è sembrata molto dura. Capita, puoi alleggerire il seguito."
   },
   "rpe": {
     "title": "RPE, Sforzo Percepito",
@@ -333,7 +339,7 @@
     "peakVolume": "Volume di picco",
     "peakLongRun": "Lungo massimo",
     "longRun": "Lungo",
-    "wk": "settimane",
+    "wk": "settimana",
     "sessionsLower": "sedute",
     "analysisFailed": "Analisi dettagliata non disponibile",
     "analysisFailedBody": "Impossibile calcolare la ripartizione per zona. Il piano e le sue sedute sono intatti. Ricarica la pagina per ripetere l'analisi.",
@@ -484,6 +490,7 @@
     "importReadError": "Impossibile leggere il file.",
     "buildArc": "Ancora nessun piano.",
     "buildArcDesc": "Un piano è la tua gara, la sua data e i giorni in cui puoi allenarti: il generatore dispone le settimane e Oggi ti serve la seduta del giorno.",
+    "noTriathlon": "Qui non c'è un piano per il triathlon. I piani preparano alla corsa, su strada e nel trail.",
     "createFirst": "Crea il mio piano",
     "deleteTitle": "Eliminare questo piano?",
     "deleteConfirm": "\"{{name}}\" sarà eliminato definitivamente. Questa azione non può essere annullata.",
@@ -709,10 +716,11 @@
       "fatigue": "Fatica",
       "fatigueHelp": "Tutte le sedute diventano facili",
       "pain": "Lieve dolore",
-      "painHelp": "Ciclismo e nuoto al posto della corsa",
+      "painHelp": "Tre giorni di riposo, poi bici o nuoto, e una ripresa graduale",
       "illness": "Malattia",
       "illnessHelp": "Nessuna seduta",
-      "care": "Se il dolore persiste o hai la febbre, consulta un medico."
+      "care": "Se il dolore persiste o hai la febbre, consulta un medico.",
+      "carePain": "Riprendi a correre solo senza dolore e fermati se ritorna. Se persiste, consulta un medico."
     },
     "since": {
       "question": "Da quando?",
@@ -738,6 +746,7 @@
       "resized": "{{from}}, {{duration}} invece di {{was}}",
       "return": "Dal {{from}} al {{to}} riprendi gradualmente.",
       "race": "La tua gara resta in data {{date}}.",
+      "goalAtRisk": "Dopo questa pausa manca poco alla tua gara: punta prima di tutto a finirla, senza obiettivo di tempo. Se i ritmi del piano ti sembrano troppo duri, corri a sensazione. Se la gara ti sembra troppo lunga, scegline una più corta.",
       "raceWeekKept": "La settimana della gara non cambia, anche se le tue date vi rientrano.",
       "undoable": "Il resto del piano resta invariato e puoi annullare subito dopo."
     }
@@ -775,9 +784,12 @@
     "title": "Coerenza del piano",
     "check": "Verifica coerenza",
     "clean": "Il piano è coerente",
-    "errors": "{{count}} errore/i",
-    "warnings": "{{count}} avviso/i",
-    "infos": "{{count}} info",
+    "errors_one": "{{count}} errore",
+    "errors_other": "{{count}} errori",
+    "warnings_one": "{{count}} avviso",
+    "warnings_other": "{{count}} avvisi",
+    "infos_one": "{{count}} informazione",
+    "infos_other": "{{count}} informazioni",
     "goToWeek": "Vai alla settimana {{week}}",
     "fix": "Correggi",
     "fixFailed": "La correzione non è stata applicata.",
@@ -1206,6 +1218,13 @@
       "end_one": "{{count}} settimana, {{km}} km, fino al {{date}}",
       "end_other": "{{count}} settimane, {{km}} km, fino al {{date}}",
       "label": "Vedi i numeri del piano"
+    },
+    "phaseHint": {
+      "base": "Base: costruisci la resistenza, soprattutto con corsa facile.",
+      "build": "Costruzione: le sedute diventano poco a poco più lunghe e veloci.",
+      "peak": "Picco: le settimane più impegnative, vicine allo sforzo della gara.",
+      "taper": "Scarico: corri di meno per arrivare fresco il giorno della gara.",
+      "recovery": "Recupero: una settimana più leggera, perché il corpo possa migliorare."
     }
   },
   "parcours": {
@@ -1215,8 +1234,8 @@
       "trail": "Trail",
       "weeksRange": "da {{min}} a {{max}} settimane",
       "upTo": "fino a {{km}} km",
-      "ready_one": "Pronto",
-      "ready_other": "{{count}} pronti",
+      "ready_one": "{{count}} piano già pronto",
+      "ready_other": "{{count}} piani già pronti",
       "readyA11y_one": "{{name}}, {{count}} piano pronto",
       "readyA11y_other": "{{name}}, {{count}} piani pronti",
       "noRace": "Nessuna gara in vista",
@@ -1295,9 +1314,13 @@
         "compete": "Più intensità, più volume."
       },
       "see": "Vedi il mio piano",
-      "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello.",
+      "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello. Non corri ancora? Scrivi 0.",
       "weeklyKmMax": "{{max}} km al massimo. Oltre, il piano parte da {{max}} km.",
+      "weeklyKmWalkRun": "Il tuo piano inizia alternando corsa e camminata: tre uscite a settimana, mai due giorni di fila.",
       "weeklyKmFloor": "Con {{sessions}} sedute, una settimana conta almeno {{km}} km: il tuo piano parte da lì, sopra quello che corri ora.",
+      "weeklyKmAbove": "Con {{sessions}} sedute, il tuo piano parte da circa {{km}} km.",
+      "weeklyKmAboveMore": "Per avvicinarti a {{km}} km, scegli più sedute.",
+      "timeOptional": "Il tempo obiettivo è facoltativo.",
       "chooseLevel": "Scegli il tuo livello per vedere il tuo piano."
     },
     "preview": {
@@ -1313,13 +1336,19 @@
       "longest": "Uscita più lunga",
       "create": "Crea il piano",
       "noVma": "Ritmi stimati dal tuo livello, senza VAM.",
+      "noVmaGoal": "Ritmi calcolati dal tuo obiettivo, senza VAM.",
+      "noVmaGoalAs5k": "Ritmi calcolati dal tuo obiettivo, come se corressi 5 km in circa {{time}}. Se è troppo veloce per te, punta più basso o inserisci la tua VAM.",
       "noVmaLink": "Impostala nel tuo profilo",
+      "goalTitle": "Obiettivo molto ambizioso",
+      "goalEstimated": "Questo tempo richiede una VAM di circa {{required}} km/h. Senza la tua, il piano si ferma ai ritmi di una VAM di {{vma}} km/h, già alta per il tuo livello. Punta più basso, o inserisci la tua VAM.",
+      "goalKnown": "Questo tempo richiede una VAM di circa {{required}} km/h, la tua è di {{vma}} km/h. Punta più basso, o datti più tempo.",
       "week1": "La tua prima settimana",
       "timeline": "Il piano, settimana per settimana"
     },
     "refine": {
       "title": "Affina",
       "summaryRoad": "potenziamento, volume attuale, ritmo, gare di preparazione",
+      "summaryTime": "forza, volume attuale, gare di preparazione",
       "summaryTrail": "potenziamento, volume attuale, terreno, gare di preparazione",
       "thisWeek": "Inizia questa settimana",
       "thisWeekHint": "La settimana 1 inizia il {{date}}; i giorni già passati restano vuoti.",
@@ -1356,5 +1385,14 @@
     "copyFailed": "Copia non riuscita, seleziona il messaggio a mano",
     "how": "Come funziona",
     "note": "Niente viene salvato finché non premi {{add}}."
+  },
+  "repeatWeek": {
+    "title": "Ripeti questa settimana",
+    "confirm": "La settimana {{week}} torna ancora una volta. Il tuo piano termina il {{date}}.",
+    "saved": "Settimana ripetuta",
+    "limit": "Il tuo piano è limitato a {{max}} settimane.",
+    "started": "Una settimana successiva è già iniziata.",
+    "unsupported": "Questo piano non permette di ripetere una settimana.",
+    "week": "Questa settimana non fa più parte del piano."
   }
 }

@@ -30,11 +30,9 @@
   flex-direction: column;
   gap: var(--sp-11);
   inline-size: 100%;
-  max-inline-size: 620px;
+  max-inline-size: var(--page-read);
   margin-inline: auto;
-  /* .zn-page already pays the side margin once. */
-  padding-inline: 0;
-  padding-block: var(--sp-14) var(--sp-16);
+  padding-block-end: var(--sp-16);
 }
 
 /* ── La réponse ─────────────────────────────────────────────────────────── */
@@ -1693,7 +1691,6 @@
 @media (max-width: 640px) {
   .zn-cockpit {
     gap: var(--sp-10);
-    padding-block-start: var(--sp-11);
   }
 
   .zn-cockpit__art {
@@ -2345,8 +2342,6 @@
      tard, et un cockpit qui s'élargit à ce moment-là déplace la figure. */
   .zn-cockpit {
     max-inline-size: none;
-    padding-inline: 0;
-    padding-block-start: var(--sp-18);
   }
 
   /* Sans semaine, la réponse reste la colonne du téléphone, au centre.
@@ -2355,7 +2350,7 @@
      reste au bord de la page, là où la semaine la posera : la déplacer
      au moment où le plan arrive ferait sauter le dessin. */
   .zn-cockpit:not(:has(.zn-cockpit__split)) .zn-cockpit__resume {
-    max-inline-size: 620px;
+    max-inline-size: var(--page-read);
     margin-inline: auto;
     inline-size: 100%;
   }
@@ -2363,11 +2358,11 @@
   /* Sans plan, deux colonnes : les choix, puis l'aperçu et son bouton. */
   .zn-cockpit:has(.zn-tup) .zn-cockpit__resume,
   .zn-cockpit:has(.zn-tempty) .zn-cockpit__resume {
-    max-inline-size: 1080px;
+    max-inline-size: var(--page-tool);
   }
 
   .zn-cockpit:not(:has(.zn-cockpit__split)):not([data-pending]) .zn-cockpit__art {
-    margin-inline-start: max(0px, calc((100% - 620px) / 2));
+    margin-inline-start: max(0px, calc((100% - var(--page-read)) / 2));
   }
 
   /* Mesuré au navigateur, 1440 px, un jour de séance, journal vide :

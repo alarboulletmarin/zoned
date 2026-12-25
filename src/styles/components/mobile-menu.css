@@ -89,10 +89,10 @@
 /* ── la fermeture, aux coordonnées exactes du déclencheur ─────────────── */
 
 /* On referme là où on a ouvert. Le déclencheur est à `--sp-4` du haut, le
-   padding vertical de la barre sous 1024px (topbar.css), et à
+   padding vertical de la barre sous 1024px (topbar.css), et son glyphe à
    `--pad-screen-x` du bord d'attaque ; cette pilule est posée aux deux mêmes
-   valeurs et fait les mêmes 44px de haut. Ouverture et fermeture occupent donc
-   la même boîte, et le doigt ne se déplace pas entre les deux.
+   valeurs et fait les mêmes 44px de haut. Elle recouvre donc le glyphe, et le
+   doigt ne se déplace pas entre les deux.
 
    EN CONTOUR : en aplat vermillon, elle était le seul objet coloré du
    panneau, donc le premier que l'oeil trouve, pour l'action qu'on veut le

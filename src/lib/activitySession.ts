@@ -114,10 +114,6 @@ export const ACTIVITY_INTENSITY_ZONE: Record<CrossTrainingIntensity, number> = {
 
 export const DEFAULT_ACTIVITY_INTENSITY: CrossTrainingIntensity = "easy";
 
-export function isActivityIntensity(value: unknown): value is CrossTrainingIntensity {
-  return value === "easy" || value === "moderate" || value === "hard";
-}
-
 /** La zone d'une activité, `null` quand elle n'en a pas (renfo, yoga, repos). */
 export function activitySessionZone(session: PlanSession): number | null {
   const meta = activityKindOf(session.workoutId);

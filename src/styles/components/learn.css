@@ -1,7 +1,7 @@
 /* Comprendre, the article index and the reading view.
  *
- * One centred column of 680px everywhere: a sheet (.zn-article), and the pages
- * that lead to sheets or hold a tool (.zn-sheetpage).
+ * The reading width everywhere (shell.css): a sheet (.zn-article), and the
+ * pages that lead to sheets or hold a tool (.zn-sheetpage).
  *
  * The half of this file that is NOT about these screens is the prose
  * treatment at the bottom. It is written as a reusable block, .zn-prose and
@@ -9,15 +9,7 @@
  * way, and none of them should re-invent a reading measure.
  */
 
-.zn-article {
-  margin-inline: calc(var(--pad-screen-x) * -1);
-}
-
 /* ══ reading ════════════════════════════════════════════════════════════ */
-
-.zn-article__head {
-  padding: var(--sp-14) var(--pad-screen-x) 0;
-}
 
 .zn-article__crumbs {
   color: var(--text-faint);
@@ -60,17 +52,12 @@
   color: var(--text-faint);
 }
 
-/* A sheet (#298): one column, centred, the title and the pager included. */
-.zn-article > section,
-.zn-article__body {
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: calc(680px + 2 * var(--pad-screen-x));
-  margin-inline: auto;
+.zn-article > section {
+  padding-inline: 0;
 }
 
 .zn-article__body {
-  padding: var(--sp-13) var(--pad-screen-x) var(--sp-15);
+  padding-block: var(--sp-13) var(--sp-15);
 }
 
 .zn-article .zn-prose {
@@ -490,13 +477,9 @@
 }
 
 /* ══ a page of sheets ═══════════════════════════════════════════════════
-   The same centred column as a sheet, for the pages that lead to them. */
+   The same column as a sheet, for the pages that lead to them. */
 .zn-sheetpage {
-  box-sizing: border-box;
-  inline-size: 100%;
-  max-inline-size: 680px;
-  margin-inline: auto;
-  padding-block: var(--sp-14) var(--sp-17);
+  padding-block-end: var(--sp-17);
 }
 
 .zn-sheetpage__head {

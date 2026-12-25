@@ -26,6 +26,7 @@
       "noAccount": "Ohne Konto"
     },
     "hero": {
+      "beginner": "Du fängst gerade an? Von null auf 30 Minuten Laufen",
       "head": "Training",
       "tail": "ohne Ballast",
       "accent": [

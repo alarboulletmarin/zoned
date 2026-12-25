@@ -118,9 +118,11 @@
   },
   "workoutBuilder": {
     "myWorkouts": "My workouts",
-    "workoutsExported": "{{count}} workout(s) exported",
+    "workoutsExported_one": "{{count}} workout exported",
+    "workoutsExported_other": "{{count}} workouts exported",
     "workoutExported": "Workout exported",
-    "workoutsImported": "{{count}} workout(s) imported",
+    "workoutsImported_one": "{{count}} workout imported",
+    "workoutsImported_other": "{{count}} workouts imported",
     "invalidFile": "Invalid file",
     "seoTitle": "My Workouts",
     "create": "Create",

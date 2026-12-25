@@ -50,10 +50,10 @@ test("week volumes, plan chart ticks and calculators localize decimals", () => {
     const separator = lang === "en" ? "." : ",";
     expect(bar).toContain(`4${separator}2 / 3${separator}5 h`);
     expect(strip).toContain(`4${separator}2/3${separator}5 h`);
-    expect(statistics).toContain(`9${separator}5`);
+    expect(statistics).toContain(`8${separator}5`);
     expect(statistics).toContain(`16${separator}5 km`);
     expect(statistics).toContain(`45${separator}5 km`);
-    expect(statistics).toContain(`11${separator}5 km`);
+    expect(statistics).toContain(`10${separator}5 km`);
     expect(calculator).toBe(`14${separator}50`);
   }
 });

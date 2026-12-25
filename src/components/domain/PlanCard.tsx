@@ -61,7 +61,7 @@ export function PlanCard({
 
   const phaseLabel = model.phaseNow ? pick(PHASE_META[model.phaseNow], "label") : null;
   const started = model.weekNow >= 1;
-  const startsOn = t("plansPage.startsOn", { date: dayLabel(model.span.start) });
+  const startsOn = t("plansPage.startsOn", { date: dayLabel(model.span.start).replace(" ", "\u00a0") });
   const weekParts = started
     ? [t("plansPage.week", { current: model.weekNow, total: model.weekTotal }), phaseLabel]
     : [startsOn];

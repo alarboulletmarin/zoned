@@ -426,56 +426,50 @@
     "warmupTemplate.0.description": "Trote muy progresivo"
   },
   "RP-017": {
-    "$src": "d835cd32",
+    "$src": "62cdb5a7",
     "coachingTips": [
-      "Ritmo de 5K = esfuerzo sostenido, pero no un esprint",
-      "Los 3min de recuperación permiten recuperarte bien entre esfuerzos",
-      "Céntrate en mantener un ritmo regular",
-      "Sesión ideal para descubrir tu velocidad específica"
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
     ],
     "commonMistakes": [
-      "Salir demasiado rápido en la primera repetición",
-      "Confundir el ritmo de 5K con un esprint",
-      "No respetar el tiempo de recuperación"
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
     ],
-    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
-    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
-    "description": "Iniciación al ritmo de 5K. Tres repeticiones cortas para familiarizarte con la intensidad de competición sin sobrecargarte.",
-    "mainSetStructure.0.between.0.description": "3min de trote en Z1-Z2",
-    "mainSetStructure.0.steps.0.description": "3min a ritmo de 5K",
-    "mainSetTemplate.0.description": "3x 3min a ritmo de 5K / 3min de trote suave de recuperación",
-    "mainSetTemplate.0.recovery": "3min de trote en Z1-Z2",
-    "name": "Iniciación al ritmo de 5K",
-    "warmupStructure.0.description": "Trote lento y progresivo",
-    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
-    "warmupTemplate.0.description": "Trote lento y progresivo",
-    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 3 minutos al ritmo que buscas en 5 km, con 3 minutos de carrera suave entre uno y otro. Es exigente, pero no es un esprint: al final podrías hacer uno más.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "3 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.description": "3 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de 5K en bloques de 3 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
   },
   "RP-018": {
-    "$src": "4883fa14",
+    "$src": "bf82e769",
     "coachingTips": [
-      "Ritmo de 10K = aprox. 85-90% de la FCmáx",
-      "Esfuerzo sostenido, pero no máximo",
-      "Los 3min de recuperación permiten recuperarte bien entre esfuerzos",
-      "Primer paso antes de sesiones específicas de 10K más largas"
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
     ],
     "commonMistakes": [
-      "Correr a ritmo de 5K en vez de a ritmo de 10K",
-      "Salir demasiado rápido y no aguantar los 5 minutos",
-      "Caminar en la recuperación en lugar de trotar"
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
     ],
-    "cooldownStructure.0.description": "Trote de recuperación y estiramientos",
-    "cooldownTemplate.0.description": "Trote de recuperación y estiramientos",
-    "description": "Introducción suave al ritmo específico de 10K. Tres bloques de 5 minutos para acostumbrar el cuerpo al esfuerzo sostenido.",
-    "mainSetStructure.0.between.0.description": "3min de trote en Z1-Z2",
-    "mainSetStructure.0.steps.0.description": "5min a ritmo de 10K",
-    "mainSetTemplate.0.description": "3x 5min a ritmo de 10K / 3min de trote suave de recuperación",
-    "mainSetTemplate.0.recovery": "3min de trote en Z1-Z2",
-    "name": "Iniciación al ritmo de 10K",
-    "warmupStructure.0.description": "Trote lento y progresivo",
-    "warmupStructure.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas",
-    "warmupTemplate.0.description": "Trote lento y progresivo",
-    "warmupTemplate.1.description": "Estiramientos dinámicos y 3x aceleraciones progresivas"
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 5 minutos al ritmo que buscas en 10 km, con 3 minutos de carrera suave entre uno y otro. El esfuerzo es sostenido y regular: todavía puedes decir algunas palabras.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "5 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.description": "5 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de 10K en bloques de 5 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
   },
   "RP-019": {
     "$src": "0c1fb2eb",
@@ -603,5 +597,189 @@
     "name": "Recordatorio de ritmo precarrera",
     "warmupStructure.0.description": "Rodaje suave",
     "warmupTemplate.0.description": "Rodaje suave"
+  },
+  "RP-024": {
+    "$src": "68926b46",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 8 minutos al ritmo que llevarás el día de la media maratón, con 3 minutos de carrera suave entre uno y otro. Es un poco más rápido que tu rodaje: todavía puedes decir una frase corta.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "8 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.description": "8 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de media maratón en bloques de 8 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-025": {
+    "$src": "82eacf35",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 8 minutos al ritmo que buscas en 10 km, con 3 minutos de carrera suave entre uno y otro. El esfuerzo es sostenido y regular: todavía puedes decir algunas palabras.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "8 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.description": "8 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de 10K en bloques de 8 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-026": {
+    "$src": "7493e1b8",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 10 minutos al ritmo que llevarás el día de la media maratón, con 3 minutos de carrera suave entre uno y otro. Es un poco más rápido que tu rodaje: todavía puedes decir una frase corta.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "10 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.description": "10 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de media maratón en bloques de 10 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-027": {
+    "$src": "52710a7f",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 10 minutos al ritmo que llevarás el día del maratón, con 3 minutos de carrera suave entre uno y otro. Es apenas más rápido que tu rodaje: todavía puedes hablar.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "10 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.description": "10 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de maratón en bloques de 10 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-028": {
+    "$src": "aea53e9f",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 15 minutos al ritmo que llevarás el día del maratón, con 3 minutos de carrera suave entre uno y otro. Es apenas más rápido que tu rodaje: todavía puedes hablar.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "15 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.description": "15 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de maratón en bloques de 15 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-029": {
+    "$src": "e1c7ec23",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 20 minutos al ritmo que llevarás el día del maratón, con 3 minutos de carrera suave entre uno y otro. Es apenas más rápido que tu rodaje: todavía puedes hablar.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "20 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.description": "20 min a ritmo de maratón, todavía puedes hablar",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de maratón en bloques de 20 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-030": {
+    "$src": "499abe56",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 15 minutos al ritmo que llevarás el día de la media maratón, con 3 minutos de carrera suave entre uno y otro. Es un poco más rápido que tu rodaje: todavía puedes decir una frase corta.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "15 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.description": "15 min a ritmo de media maratón, aún puedes decir frases cortas",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de media maratón en bloques de 15 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "RP-031": {
+    "$src": "aa0a9507",
+    "coachingTips": [
+      "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Saltarse los quince minutos suaves del principio",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 5 minutos al ritmo que buscas en 5 km, con 3 minutos de carrera suave entre uno y otro. Es exigente, pero no es un esprint: al final podrías hacer uno más.",
+    "mainSetStructure.0.between.0.description": "3 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "5 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.description": "5 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.recovery": "3 min de carrera suave",
+    "name": "Ritmo de 5K en bloques de 5 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
   }
 }

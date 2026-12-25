@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
+import { generatePlan } from "./index";
 import { applyIntermediateRaces } from "./intermediateRaceWeek";
 import type {
   PlanWeek,
@@ -374,7 +375,7 @@ describe("applyIntermediateRaces", () => {
     expect(postWeek.targetLongRunKm).toBe(16);
   });
 
-  test("P6, pre-race week caps long run at 60% for semi+ race", () => {
+  test("P6, pre-race week caps long run at 70% for semi+ race", () => {
     const weeks = Array.from({ length: 15 }, (_, i) =>
       makeWeek(i + 1, { targetLongRunKm: 20 }),
     );
@@ -388,8 +389,7 @@ describe("applyIntermediateRaces", () => {
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
     const preWeek = weeks.find((w) => w.weekNumber === 9)!;
-    // 60% of 20 = 12 (more aggressive than the old 70%)
-    expect(preWeek.targetLongRunKm).toBe(12);
+    expect(preWeek.targetLongRunKm).toBe(14);
   });
 
   // ── P7: Key sessions converted to endurance in post-race week ──
@@ -436,7 +436,7 @@ describe("applyIntermediateRaces", () => {
     expect(postWeek.isRecoveryWeek).toBe(true);
   });
 
-  test("P7, post-race key sessions NOT converted for short race", () => {
+  test.each([["A", 0], ["B", 1]] as const)("P7, after a short race of priority %s, %d key session is left", (priority, left) => {
     const weeks = Array.from({ length: 15 }, (_, i) =>
       makeWeek(i + 1, {
         sessions: [
@@ -454,16 +454,15 @@ describe("applyIntermediateRaces", () => {
     const goal: IntermediateGoal = {
       raceDistance: "5K",
       raceDate: goalDateForWeek(10),
-      priority: "A",
+      priority,
     };
     const config = makeConfig({ intermediateGoals: [goal] });
 
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
     const postWeek = weeks.find((w) => w.weekNumber === 11)!;
-    // 5K < 21.1km, so key sessions should remain
-    const keySessions = postWeek.sessions.filter((s) => s.isKeySession);
-    expect(keySessions.length).toBeGreaterThan(0);
+    expect(postWeek.sessions.filter((s) => s.isKeySession)).toHaveLength(left);
+    expect(postWeek.isRecoveryWeek).toBe(priority === "A");
   });
 
   // ── P8: S+2 adjustment for long races ──────────────────────────
@@ -485,7 +484,7 @@ describe("applyIntermediateRaces", () => {
     expect(s2Week._originalVolumePercent).toBe(85);
   });
 
-  test("P8, S+2 long run capped at 80% for semi+ race", () => {
+  test("P8, two weeks after a semi the long run takes up where it was", () => {
     const weeks = Array.from({ length: 15 }, (_, i) =>
       makeWeek(i + 1, { targetLongRunKm: 20 }),
     );
@@ -499,8 +498,7 @@ describe("applyIntermediateRaces", () => {
     applyIntermediateRaces(weeks, config, mockWorkouts);
 
     const s2Week = weeks.find((w) => w.weekNumber === 12)!;
-    // 80% of 20 = 16
-    expect(s2Week.targetLongRunKm).toBe(16);
+    expect(s2Week.targetLongRunKm).toBe(20);
   });
 
   test("P8, no S+2 adjustment for short races (spike smoother may still apply)", () => {
@@ -552,4 +550,21 @@ describe("applyIntermediateRaces", () => {
       );
     }
   });
+});
+
+test("the week after a priority A race is a light one in a generated plan, whatever the race", async () => {
+  for (const runnerLevel of ["beginner", "intermediate", "advanced"] as const) for (const daysPerWeek of [3, 5]) for (const [raceDistance, tuneUp] of [["10K", "5K"], ["semi", "10K"], ["marathon", "semi"]] as const) {
+    const plan = await generatePlan({
+      id: "x", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", raceDate: "2027-04-25", raceDistance, runnerLevel, daysPerWeek, longRunDay: 6,
+      trainingGoal: "time", planPurpose: "race", raceRecovery: false, intermediateGoals: [{ raceDistance: tuneUp, raceDate: "2027-02-28", priority: "A" }],
+    } as AssistedPlanConfig);
+    const after = plan.weeks[8];
+    const biggest = Math.max(...plan.weeks.slice(0, 7).map((w) => w.targetKm!));
+    const longest = Math.max(...plan.weeks.slice(0, 7).flatMap((w) => w.sessions).filter((s) => s.sessionType === "long_run").map((s) => s.targetDistanceKm!));
+    const label = `${runnerLevel} ${raceDistance} ${daysPerWeek}`;
+    expect(after.isRecoveryWeek).toBe(true);
+    expect(`${label} ${after.sessions.filter((s) => s.isKeySession).length}`).toBe(`${label} 0`);
+    expect(after.targetKm! / biggest).toBeLessThan(0.88);
+    expect(Math.max(0, ...after.sessions.filter((s) => s.sessionType === "long_run").map((s) => s.targetDistanceKm!))).toBeLessThanOrEqual(longest * 0.8 + 0.5);
+  }
 });

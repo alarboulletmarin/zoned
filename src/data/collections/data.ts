@@ -19,6 +19,8 @@ export const collections: Collection[] = [
     difficulty: "beginner",
     isProgression: true,
     workoutIds: [
+      // The steps of the zero to 30 minutes plan, from 1 min to 30 min nonstop.
+      ...["025", "026", "027", "028", "029", "030", "031", "032", "033", "034"].map((n) => `END-${n}`),
       "REC-002", // Recup marche-course (walk-run intro)
       "REC-001", // Footing récupération (easy jog)
       "END-001", // Endurance fondamentale

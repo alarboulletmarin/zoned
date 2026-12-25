@@ -115,7 +115,7 @@ export const MAX_LONG_RUN_MINUTES: Record<RaceDistance, number> = {
   "10K": 130,
   semi: 150,
   marathon: 195,
-  trail_short: 180,
+  trail_short: 165, // published 30 to 40 km plans stop between 2 h 15 and 2 h 45
   trail: 240,
   ultra: 300,
 };
@@ -131,7 +131,7 @@ const LONG_RUN_START_SHARE = 0.22;
 /** A long run this share of the week is within reach of whoever runs that week */
 const LONG_RUN_START_COMFORT_SHARE = 0.25;
 
-const MAX_COMFORTABLE_START: Record<Difficulty, number> = {
+export const MAX_COMFORTABLE_START: Record<Difficulty, number> = {
   beginner: 8,
   intermediate: 14,
   advanced: 18,
@@ -167,6 +167,8 @@ export function calculateLongRunProgression(
   startWeeklyKm?: number,
   /** Recovery weeks of the volume model: the long run steps back on those */
   recoveryWeeks: number[] = [],
+  maxMinutes: number = MAX_LONG_RUN_MINUTES[raceDistance],
+  declaredShare = DECLARED_LONG_RUN_SHARE,
 ): LongRunTarget[] {
   const config = LONG_RUN_CONFIG[raceDistance];
   const raceDistanceKm = getRaceDistanceKm(raceDistance);
@@ -177,7 +179,7 @@ export function calculateLongRunProgression(
   const easyPace = (paces.E.min + paces.E.max) / 2;
   const distanceTarget = raceDistanceKm * config.peakFraction;
   const volumeTarget = (peakWeeklyKm ?? 0) * LONG_RUN_VOLUME_SHARE;
-  const durationCapKm = easyPace > 0 ? MAX_LONG_RUN_MINUTES[raceDistance] / easyPace : Infinity;
+  const durationCapKm = easyPace > 0 ? maxMinutes / easyPace : Infinity;
   const peakKm = roundKm(Math.min(
     Math.max(distanceTarget, volumeTarget),
     config.absoluteMaxKm,
@@ -193,7 +195,7 @@ export function calculateLongRunProgression(
   const startKm = Math.min(
     peakKm,
     comfortCap,
-    Math.max(peakKm * config.startFraction, openingShare, (currentLongRunKm ?? 0) * DECLARED_LONG_RUN_SHARE),
+    Math.max(peakKm * config.startFraction, openingShare, (currentLongRunKm ?? 0) * declaredShare),
   );
 
   // 2. Calculate the ideal increment to reach peak exactly on time.
@@ -255,6 +257,10 @@ export function calculateLongRunProgression(
     // resume from currentKm afterwards.
     if (steppedBack.has(week)) {
       const stepBackKm = roundKm(currentKm * RECOVERY_LONG_RUN_PCT);
+      // A half marathon or more (its week and the next are both listed) is the long run of its week: it counts as a step
+      if (intermediateRaceWeeks?.includes(week) && intermediateRaceWeeks.includes(week + 1)) {
+        currentKm = Math.min(currentKm + Math.min(calibratedIncrement, maxLongRunStep(currentKm)), peakKm);
+      }
       targets.push({
         weekNumber: week,
         distanceKm: stepBackKm,
@@ -324,14 +330,14 @@ const FULL_SHARE_KM = 65;
 const FEW_DAYS_EXTRA: Record<number, number> = { 3: 0.10, 4: 0.05 };
 
 /** Largest share of a week of `weeklyKm` the long run may take */
-export function maxLongRunShare(weeklyKm: number, raceDistance: RaceDistance, daysPerWeek?: number): number {
+export function maxLongRunShare(weeklyKm: number, raceDistance: RaceDistance, daysPerWeek?: number, roadCeiling = 0.45): number {
   const { base, lowVolumeExtra } = MAX_LONG_RUN_SHARE[raceDistance];
   const t = Math.min(1, Math.max(0, (FULL_SHARE_KM - weeklyKm) / (FULL_SHARE_KM - LOW_VOLUME_KM)));
   const fewDays = daysPerWeek ? (FEW_DAYS_EXTRA[daysPerWeek] ?? 0) : 0;
   // Road plans never put more than 45 % of the week in one run (Higdon's
   // 3-day Novice 5K tops out at ~37 %); trail long runs are the specific
   // session and may go to 60 %.
-  const ceiling = raceDistance === "trail" || raceDistance === "ultra" || raceDistance === "trail_short" ? 0.60 : 0.45;
+  const ceiling = raceDistance === "trail" || raceDistance === "ultra" || raceDistance === "trail_short" ? 0.60 : roadCeiling;
   return Math.min(ceiling, base + lowVolumeExtra * t + fewDays);
 }
 
@@ -344,9 +350,10 @@ export function capLongRunToWeeklyShare(
   weeklyKm: number,
   raceDistance: RaceDistance,
   daysPerWeek?: number,
+  roadCeiling?: number,
 ): number {
   if (weeklyKm <= 0 || longRunKm <= 0) return longRunKm;
-  const cap = weeklyKm * maxLongRunShare(weeklyKm, raceDistance, daysPerWeek);
+  const cap = weeklyKm * maxLongRunShare(weeklyKm, raceDistance, daysPerWeek, roadCeiling);
   return longRunKm <= cap ? longRunKm : roundKm(cap);
 }
 

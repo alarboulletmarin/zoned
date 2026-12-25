@@ -8,7 +8,6 @@ import { restoredPositions, useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
 import {
-  ArrowRight,
   Check,
   MoreVertical,
   Plus,
@@ -21,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { planSessionWorkout } from "@/lib/planSessionWorkout";
+import { planSessionWorkout, shownRepetitions } from "@/lib/planSessionWorkout";
 import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { IntensityMeter } from "@/components/domain/StrengthWorkoutCard";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
@@ -109,7 +108,8 @@ export function SessionIcon({
 function StatusGlyph({ status }: { status: PlanWeekSession["status"] }) {
   if (status === "done") return <Check size={16} />;
   if (status === "skipped") return <X size={16} />;
-  return <ArrowRight size={16} />;
+  // À faire : la tuile reste vide, une case à cocher.
+  return null;
 }
 
 /**
@@ -178,10 +178,11 @@ export function PlanDayList({
     becameDone,
   );
 
-  const facts = (minutes: number, km: number | null) => (
+  const facts = (minutes: number, km: number | null, repeats?: string) => (
     <span className="zn-plansess__facts">
       {minutes > 0 && <span>{formatDurationMinutes(minutes)}</span>}
       {km != null && km > 0 && <span>{formatKm(km, f.locale)}</span>}
+      {repeats && <span>{repeats}</span>}
     </span>
   );
 
@@ -219,6 +220,7 @@ export function PlanDayList({
     // Une note d'allure se lit en deux morceaux, le libellé et la fourchette,
     // et la fourchette ne se coupe jamais en son milieu.
     const noteParts = notes ? /^(.*?)\s*:\s*(.+)$/.exec(notes) : null;
+    const repeats = session.scaledRepetitions && workout && !isStrengthWorkout(workout) ? pickLocale(shownRepetitions(workout, session)?.text) : undefined;
 
     return (
       <div
@@ -285,7 +287,7 @@ export function PlanDayList({
             </span>
             <span className="zn-plansess__text">
               <span className="zn-plansess__name">{name}</span>
-              {facts(slot.durationMin, slot.distanceKm)}
+              {facts(slot.durationMin, slot.distanceKm, repeats)}
               {editing && workout && <EditProfile workout={workout} session={session} />}
               {notes && (
                 <span className="zn-plansess__note">

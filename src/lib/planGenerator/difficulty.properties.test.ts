@@ -18,7 +18,8 @@ import { generatePlan } from "./index";
 import { loadAllWorkouts } from "@/data/workouts";
 import type { AssistedPlanConfig, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
-import { hardDayBudget, LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { writtenProgram } from "./progressions";
 import { isHillyTemplate, isOffDistanceLongRun, isQualityLongRun } from "./selector";
 
 const DISTANCES: RaceDistance[] = ["5K", "10K", "semi", "marathon", "trail_short", "trail", "ultra"];
@@ -107,12 +108,8 @@ describe("difficulty calibration on every profile", () => {
           (s.isKeySession && QUALITY_TYPES.has(s.sessionType))
           || (s.sessionType === "long_run" && isQualityLongRun(byId.get(s.workoutId)!)),
         ).length;
-        const budget = hardDayBudget(week.phase, c.trainingGoal, c.runnerLevel, c.daysPerWeek);
-        expect(hard, `${c.label} S${week.weekNumber} ${week.phase}`).toBeLessThanOrEqual(budget);
-        // A third hard day is for advanced runners on five days or more who asked for it
-        if (hard >= 3) {
-          expect(c.trainingGoal === "compete" && DL[c.runnerLevel] >= 3 && c.daysPerWeek >= 5, c.label).toBe(true);
-        }
+        const { second, long } = writtenProgram(c);
+        expect(hard, `${c.label} S${week.weekNumber} ${week.phase}`).toBeLessThanOrEqual(second || long ? 2 : 1);
       }
     });
   });
@@ -123,6 +120,8 @@ describe("difficulty calibration on every profile", () => {
         if (week.phase !== "base" && !week.isRecoveryWeek) continue;
         for (const s of runsOf(week)) {
           if (s.sessionType !== "long_run") continue;
+          // A marathon plan past beginner learns its pace from the first weeks, as the published ones do
+          if (/^LR-02[34]$/.test(s.workoutId) && !week.isRecoveryWeek) continue;
           expect(isQualityLongRun(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
         }
       }
@@ -243,17 +242,4 @@ describe("a declared volume is where the plan starts", () => {
       expect(plan.weeks[0].targetKm ?? 0).toBeLessThanOrEqual(Math.ceil(km * 1.15));
     });
   }
-});
-
-describe("hard-day budget", () => {
-  test("one hard day in the base, two in build and peak, three only for advanced runners who compete on 5 days or more", () => {
-    expect(hardDayBudget("base", "time", "intermediate", 4)).toBe(1);
-    expect(hardDayBudget("build", "time", "intermediate", 4)).toBe(2);
-    expect(hardDayBudget("build", "time", "intermediate", 3)).toBe(1);
-    expect(hardDayBudget("build", "finish", "intermediate", 5)).toBe(1);
-    expect(hardDayBudget("peak", "finish", "intermediate", 4)).toBe(2);
-    expect(hardDayBudget("peak", "compete", "intermediate", 6)).toBe(2);
-    expect(hardDayBudget("peak", "compete", "advanced", 5)).toBe(3);
-    expect(hardDayBudget("peak", "compete", "advanced", 4)).toBe(2);
-  });
 });

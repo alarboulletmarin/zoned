@@ -11,6 +11,9 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import { buildPlanWeekModel } from "@/lib/planWeekModel";
 import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { goalOutOfReach, planPaces } from "@/lib/planGenerator/goalCalibration";
+import { enduranceIndexFor, predictRaceMinutes } from "@/lib/racePerformance";
+import { formatDecimal } from "@/lib/i18n-utils";
 import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { FailureReason } from "@/lib/failure";
 import type { TrainingPlan } from "@/types/plan";
@@ -62,17 +65,27 @@ export function PreviewScreen(props: PreviewScreenProps) {
     if (!plan) return null;
     let peak = 0;
     let longest = 0;
+    let longestRun = 0;
     for (const week of plan.weeks) {
       let total = 0;
       for (const s of week.sessions) {
         if (!isRun(s.workoutId, s.sessionType)) continue;
         total += s.estimatedDurationMin;
+        longestRun = Math.max(longestRun, s.estimatedDurationMin);
         if (s.sessionType === "long_run") longest = Math.max(longest, s.estimatedDurationMin);
       }
       peak = Math.max(peak, total);
     }
-    return { peak, longest };
+    // A walk-run plan has no long run: its longest outing answers instead.
+    return { peak, longest: longest || longestRun };
   }, [plan]);
+
+  const reach = plan && !error ? goalOutOfReach(plan.config) : null;
+  // The 5K their goal supposes: the one figure a runner without a VMA can check.
+  const { targetPaceMinKm, raceDistance, runnerLevel } = plan?.config ?? {};
+  const as5k = targetPaceMinKm && raceDistance !== "5K" && plan
+    ? formatDurationMinutes(Math.round(predictRaceMinutes(planPaces(plan.config).vma, 5, enduranceIndexFor(runnerLevel))))
+    : null;
 
   const recovery = plan !== null && plan !== undefined && hasRaceRecovery(plan);
   const end = plan
@@ -129,10 +142,19 @@ export function PreviewScreen(props: PreviewScreenProps) {
         </dl>
       )}
 
-      {props.noVma && plan && !error && (
+      {props.noVma && plan && !error && !reach && (
         <p className="zn-pc__hint">
-          {t("parcours.preview.noVma")} <Link to="/profile">{t("parcours.preview.noVmaLink")}</Link>
+          {t(`parcours.preview.${as5k ? "noVmaGoalAs5k" : targetPaceMinKm ? "noVmaGoal" : "noVma"}`, { time: as5k })} <Link to="/profile">{t("parcours.preview.noVmaLink")}</Link>
         </p>
+      )}
+
+      {reach && (
+        <Alert kind="warning" title={t("parcours.preview.goalTitle")}>
+          {t(reach.estimated ? "parcours.preview.goalEstimated" : "parcours.preview.goalKnown", {
+            required: formatDecimal(reach.required.toFixed(1)),
+            vma: formatDecimal(String(reach.vma)),
+          })}
+        </Alert>
       )}
 
       {props.createError && !error && (

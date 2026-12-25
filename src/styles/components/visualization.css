@@ -337,7 +337,7 @@
 
 /* Une liste de barres pleine largeur : libellé et valeur sur une ligne, la
    barre en dessous. Le format empilé, plutôt que la grille en quatre colonnes
-   de .zn-zone-row, parce qu'à 390px un libellé de zone et 35 % · 12min ne
+   d'un tableau, parce qu'à 390px un libellé de zone et 35 % · 12min ne
    tiennent pas côte à côte avec une piste lisible. */
 .zn-viz-bars {
   display: flex;
@@ -400,8 +400,7 @@
 }
 
 /* La piste est cernée : une zone à 0 % dessine quand même sa boîte au lieu de
-   disparaître. Même recette que .zn-zone-row__track, en plus fin, c'est une
-   liste de proportions, pas le tableau des zones. */
+   disparaître. C'est une liste de proportions, pas le tableau des zones. */
 .zn-viz-bar__track {
   display: block;
   block-size: var(--sp-5);
@@ -426,24 +425,6 @@
   transform: scaleX(var(--pct, 0));
   transform-origin: left center;
   transition: transform var(--dur-slow) var(--ease-out);
-}
-
-/* La version carte : la même répartition en un seul filet de 4px, sans
-   libellé. Trop fine pour porter un cadre, un contour de 1,5px sur 4px de
-   haut ne laisserait rien de la donnée, donc elle se contente du papier
-   creux dessous, qui la borne. */
-.zn-viz-strip {
-  display: flex;
-  inline-size: 100%;
-  block-size: var(--sp-2);
-  overflow: hidden;
-
-  background: var(--surface-band);
-  border-radius: var(--r-pill);
-}
-
-.zn-viz-strip__seg {
-  background: var(--fill, var(--text-faint));
 }
 
 /* Le total, sous un filet : c'est une somme, pas une ligne de plus. */

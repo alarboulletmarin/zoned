@@ -22,7 +22,7 @@
     "warmupTemplate.1.description": "3x30s progressive Steigerungsläufe"
   },
   "THR-002": {
-    "$src": "21d4593e",
+    "$src": "ebf4df3f",
     "coachingTips": [
       "Jedes Intervall im gleichen Tempo laufen",
       "Aktive, aber sehr langsame Erholung",
@@ -32,18 +32,18 @@
       "Das erste Intervall zu schnell beginnen",
       "Zu lange erholen"
     ],
-    "cooldownStructure.0.description": "Regeneratives Traben",
-    "cooldownTemplate.0.description": "Regeneratives Traben",
-    "description": "Lange Schwellenintervalle mit kurzen Erholungen. Format 3x8min oder 4x6min.",
-    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
-    "mainSetStructure.0.steps.0.description": "8min an der Schwelle",
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 8 Minuten in dem Tempo, das du im Wettkampf eine Stunde halten könntest, mit 2 sehr langsamen Minuten dazwischen. Die Belastung ist hoch, aber gleichmäßig: Ein paar Worte gehen noch, ein Gespräch nicht mehr.",
+    "mainSetStructure.0.between.0.description": "2 min sehr langsam, weiter laufend",
+    "mainSetStructure.0.steps.0.description": "8 min zügig, ein paar Worte gehen noch",
     "mainSetTemplate.0.description": "3x8min an der Schwelle mit 2min Erholung",
-    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "mainSetTemplate.0.recovery": "2 min sehr langsam, weiter laufend",
     "name": "Schwellenintervalle",
-    "warmupStructure.0.description": "Progressives Traben",
-    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
-    "warmupTemplate.0.description": "Progressives Traben",
-    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "THR-003": {
     "$src": "7fa11c83",

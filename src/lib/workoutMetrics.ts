@@ -169,8 +169,3 @@ export function computeTrailMetrics(template: WorkoutTemplate, distanceKm?: numb
     verticalDensityMPerKm: computeVerticalDensity(template, totalElevationGainM, distanceKm),
   };
 }
-
-export function hasTrailData(template: WorkoutTemplate): boolean {
-  const m = computeTrailMetrics(template);
-  return m.totalElevationGainM > 0 || m.totalElevationLossM > 0 || m.dominantTerrain != null;
-}

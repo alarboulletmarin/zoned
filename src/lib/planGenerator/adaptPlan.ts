@@ -15,8 +15,11 @@ import type { Discipline } from "@/types";
 import type { AutoChange, PlanSession, PlanWeek, TrainingPlan, Unavailability } from "@/types/plan";
 import { addDaysToDate, getPlanMonday, isoDateOnly, planWeekOfDate } from "@/lib/planDates";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
-import { MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
-import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
+import { EASY_RUN, MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
+import { planPaces } from "./goalCalibration";
+import { computeBlockLoad } from "./paceEngine";
+import { BY_FEEL } from "./sessionBuilder";
+import { LONG_RUN_NEIGHBOUR_MAX_MIN, isNextDay } from "./weeklyVolumeFit";
 import { isClosed, isImpactRun } from "./raceRecovery";
 
 // ── The request ────────────────────────────────────────────────────
@@ -48,6 +51,8 @@ export interface AdaptProposal {
   returns: DateRange[];
   /** The dates asked for fall in the race week, which stays as it is. */
   raceWeekKept: boolean;
+  /** A long way back that ends close to the race: finishing comes before the time. */
+  goalAtRisk: boolean;
   /** The list of days off changes, even when no session does. */
   daysOffChanged: boolean;
 }
@@ -57,8 +62,32 @@ export interface AdaptProposal {
 /** A break this long, in days, calls for easing back in. */
 const SHORT_BREAK = 6;
 const LONG_BREAK = 14;
+/** Fewer days than this between the end of the way back and the race leave no time for the goal. */
+const GOAL_NEEDS_DAYS = 28;
 const RETURN_AFTER_SHORT = [0.7];
-const RETURN_AFTER_LONG = [0.5, 0.75];
+/** Rested legs have little to shed: the first taper week keeps at least this much of the last full week. */
+const TAPER_AFTER_RETURN = 0.85;
+const RETURN_AFTER_LONG = [0.5, 0.75, 0.9];
+/** Beyond four weeks without running, a third, a half, then three quarters, as in Daniels' layoff table. */
+const VERY_LONG_BREAK = 29;
+const RETURN_AFTER_VERY_LONG = [0.33, 0.5, 0.65, 0.8, 0.9];
+/** Whatever was skipped, the way back starts from this much of the planned weeks at least. */
+const LEAST_RUN_SHARE = 0.3;
+/** A plan never leaves this many days without a run: whoever did not run them was off. */
+const NO_RUN_DAYS = 7;
+/** Two weeks of holidays cost less than two weeks in bed. */
+const RETURN_AFTER_LONG_HOLIDAY = [0.7, 0.85, 0.95];
+/** Pain asks for a careful return sooner, and lower: the joint sets the pace, not the lungs. */
+const PAIN_BREAK = 3;
+const RETURN_AFTER_PAIN = [0.6, 0.75, 0.85];
+/** No training at all on the first days of a pain, not even on a bike. */
+const PAIN_REST_DAYS = 3;
+/** A long run grows by this much at a time on the way back, in minutes. */
+const LONG_RUN_STEP_MIN = 10;
+
+/** Six times a minute a little faster, by feel. */
+const PICK_UPS = "FAR-018";
+const PICK_UPS_MIN = 36;
 
 const EASY_RUN_MAX_MIN = 40;
 /** What is left of a long run on tired legs. */
@@ -68,7 +97,7 @@ const RUNS_PER_LIGHT_WEEK = 3;
 /** Hard sessions keep one easy day between them. */
 const HARD_SPACING_DAYS = 2;
 
-const EASIER = 1.05;
+const EASIER = 1.1;
 /** An easy run stretched further is another session. */
 const MAX_EASY_STRETCH = 1.25;
 
@@ -81,9 +110,17 @@ const NON_IMPACT: readonly [id: string, discipline: Discipline, maxMin: number][
   ["CYC-001", "cycling", 40], ["SWM-001", "swimming", 40], ["SWM-002", "swimming", 50],
 ];
 
+const IF_NO_PAIN = {
+  notes: "Facultatif, et seulement si ça ne fait pas mal",
+  notesEn: "Optional, and only if it does not hurt",
+  notesIt: "Facoltativo, e solo se non fa male",
+  notesEs: "Opcional, y solo si no duele",
+  notesDe: "Freiwillig, und nur wenn es nicht wehtut",
+};
+
 /** Every session an adaptation can put in, for the names of the preview. */
 export const ADAPT_SESSION_IDS: readonly string[] = [
-  ...EASY_RUNS.map(([id]) => id), ...MOBILITY.map(([id]) => id), ...NON_IMPACT.map(([id]) => id),
+  EASY_RUN, PICK_UPS, ...EASY_RUNS.map(([id]) => id), ...MOBILITY.map(([id]) => id), ...NON_IMPACT.map(([id]) => id),
 ];
 
 // ── Rows ───────────────────────────────────────────────────────────
@@ -107,7 +144,7 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.p
 const within = (date: string, r: DateRange) => date >= r.from && date <= r.to;
 
 function easyPaceOf(plan: TrainingPlan): number {
-  const { E } = calculateTrainingPaces(plan.config.vma, plan.config.runnerLevel);
+  const { E } = planPaces(plan.config);
   return (E.min + E.max) / 2;
 }
 
@@ -190,7 +227,9 @@ class Draft {
     const min = Math.max(Math.min(MIN_RUN_MIN, row.to.estimatedDurationMin), Math.round(minutes));
     const used = this.idsIn(row.week, row);
     const free = EASY_RUNS.filter(([id]) => !used.has(id));
-    const [id] = (free.length > 0 ? free : EASY_RUNS).reduce((a, b) => (Math.abs(b[1] - min) < Math.abs(a[1] - min) ? b : a));
+    // A written plan has one easy run: another name for the same jog would only puzzle a beginner.
+    const written = this.rows.some((r) => r.from.workoutId === EASY_RUN);
+    const [id] = written ? [EASY_RUN] : (free.length > 0 ? free : EASY_RUNS).reduce((a, b) => (Math.abs(b[1] - min) < Math.abs(a[1] - min) ? b : a));
     this.set(row, {
       dayOfWeek: row.to.dayOfWeek,
       workoutId: id,
@@ -233,6 +272,17 @@ class Draft {
   /** Running kilometres of a week, those of a session without distance read from its length. */
   km(week: number, side: "from" | "to" = "to"): number {
     return sum(this.runs(week, side).map((s) => s.targetDistanceKm ?? s.estimatedDurationMin / this.easyPace));
+  }
+
+  /**
+   * Running kilometres really run before a date, a skipped session counting for
+   * nothing. One nobody closed is taken as run: many runners never tick a box.
+   */
+  ran(week: number, before: string): number {
+    return sum(this.rows.flatMap((r) => {
+      if (r.week !== week || r.date >= before || !isRun(r.from) || r.from.status === "skipped") return [];
+      return [r.from.actualDistanceKm || r.from.targetDistanceKm || (r.from.actualDurationMin || r.from.estimatedDurationMin) / this.easyPace];
+    }));
   }
 
   /** The week with its sessions and its own figures restated, or itself when nothing moved. */
@@ -318,14 +368,17 @@ export function eachDay({ from, to }: DateRange): string[] {
   return days;
 }
 
-const returnWindows = (range: DateRange) => {
+const returnWindows = (range: DateRange, kind?: RestKind) => {
   const days = daysBetween(range.from, range.to) + 1;
-  const factors = days >= LONG_BREAK ? RETURN_AFTER_LONG : days >= SHORT_BREAK ? RETURN_AFTER_SHORT : [];
+  const factors = days >= VERY_LONG_BREAK ? RETURN_AFTER_VERY_LONG
+    : days >= LONG_BREAK ? (kind ? RETURN_AFTER_LONG : RETURN_AFTER_LONG_HOLIDAY)
+    : kind === "pain" && days >= PAIN_BREAK ? RETURN_AFTER_PAIN
+    : days >= SHORT_BREAK ? RETURN_AFTER_SHORT : [];
   return factors.map((factor, i) => ({
     from: addDaysToDate(range.to, 1 + i * 7),
     to: addDaysToDate(range.to, 7 + i * 7),
     factor,
-    easyOnly: i === 0,
+    easyOnly: i === 0 || (kind === "pain" && i === 1),
   }));
 };
 
@@ -341,26 +394,172 @@ function shorten(draft: Draft, row: Row & { to: PlanSession }, factor: number, e
   if (row.to !== row.from) row.to.fullDurationMin = full;
 }
 
+/** A hard session by feel and on the flat. */
+function pickUps(draft: Draft, row: Row & { to: PlanSession }, reason: AutoChange["reason"]): void {
+  draft.easyRun(row, Math.min(PICK_UPS_MIN, row.to.estimatedDurationMin), reason);
+  draft.set(row, { ...row.to, ...BY_FEEL, workoutId: PICK_UPS, sessionType: "fartlek", isKeySession: true }, reason);
+}
+
+/** A long way back that ends close to the race: finishing comes before the time. */
+function isGoalAtRisk(plan: TrainingPlan, { from, to }: DateRange): boolean {
+  const raceDate = plan.config.raceDate?.split("T")[0];
+  return !!raceDate && daysBetween(from, to) >= 13 && from < raceDate && daysBetween(to, raceDate) < GOAL_NEEDS_DAYS;
+}
+
+/**
+ * The break as the legs know it. Two weeks in bed after a month of skipped
+ * sessions are six weeks without running, not two: it starts after the last run.
+ */
+function realBreak(draft: Draft, { from, to }: DateRange): DateRange {
+  const before = draft.rows.filter((r) => isRun(r.from) && r.date < from);
+  const wasRun = (r: Row) => r.from.status !== "skipped" && r.to !== null;
+  const lastRun = before.filter(wasRun).map((r) => r.date).sort().at(-1) ?? "";
+  const missed = before.filter((r) => !wasRun(r) && r.date > lastRun).map((r) => r.date).sort()[0];
+  const isGap = lastRun !== "" && daysBetween(lastRun, from) > NO_RUN_DAYS;
+  return { from: isGap ? addDaysToDate(lastRun, 1) : missed ?? from, to };
+}
+
 /** Ease back in after each break. Returns the days concerned, those with sessions to run. */
-function easeBack(draft: Draft, breaks: DateRange[]): DateRange[] {
+function easeBack(draft: Draft, breaks: DateRange[], kind?: RestKind): DateRange[] {
   const out: DateRange[] = [];
-  for (const range of breaks) {
-    const windows = returnWindows(range);
+  for (const range of breaks.map((b) => realBreak(draft, b))) {
+    const windows = returnWindows(range, kind);
     let touched = false;
     for (const w of windows) {
       for (const row of draft.open((r) => within(r.date, w) && isRun(r.to!))) {
-        shorten(draft, row, w.factor, w.easyOnly, "return");
+        // The first week back leaves a day between two runs: the hard session goes rather than turning into one more
+        const beside = draft.open((r) => r !== row && isRun(r.to!) && Math.abs(daysBetween(r.date, row.date)) === 1).length > 0;
+        const isFirst = w === windows[0];
+        if (isFirst && row.to.isKeySession && beside) draft.set(row, null, "return");
+        // Trails and their descents wait for the second week when a joint hurt
+        else if (isFirst && kind === "pain" && row.to.sessionType === "long_run") draft.easyRun(row, Math.min(EASY_RUN_MAX_MIN, row.to.estimatedDurationMin * w.factor), "return");
+        else shorten(draft, row, w.factor, w.easyOnly, "return");
         touched = true;
       }
     }
     if (touched) out.push({ from: windows[0].from, to: windows.at(-1)!.to });
+    if (windows.length > 0) {
+      climbBack(draft, range.from, range.to, (n) => windows.find((w) => within(draft.weekRange(n).to, w))?.factor, "return");
+      // Little time left after a pain: nothing is worth a hill or a hard pace on that joint
+      const back = { from: windows[0].from, to: windows.at(-1)!.to };
+      if (kind === "pain" && isGoalAtRisk(draft.plan, back)) {
+        for (const row of draft.open((r) => r.date > range.to && isRun(r.to!) && r.to!.isKeySession && r.to!.sessionType !== "long_run" && r.to!.workoutId !== PICK_UPS)) pickUps(draft, row, "return");
+      }
+    }
   }
   return out;
 }
 
+/** Easy and long runs cut so that the week stays within `km`, the long run within `long` minutes. */
+function holdTo(draft: Draft, n: number, km: number, long: number, reason: AutoChange["reason"]): void {
+  const soft = draft.open((r) => r.week === n && isRun(r.to!) && !isStep(r.to));
+  const softKm = sum(soft.map((r) => r.to.targetDistanceKm ?? 0));
+  const over = draft.km(n) - km;
+  // A rounding kilometre is not a gap: the same request twice changes nothing more
+  const ratio = softKm > 0 && over > 1 ? Math.max(0.5, 1 - over / softKm) : 1;
+  for (const row of soft) {
+    const min = row.to.estimatedDurationMin * ratio;
+    const kept = row.to.sessionType === "long_run" ? Math.min(min, long) : min;
+    if (kept < row.to.estimatedDurationMin - 1) draft.set(row, resizeSession(row.to, kept), reason);
+  }
+  // The long run stays the longest
+  const runs = draft.open((r) => r.week === n && isRun(r.to!));
+  const longMin = runs.find((r) => r.to.sessionType === "long_run")?.to.estimatedDurationMin ?? Infinity;
+  for (const row of runs) {
+    if (!row.to.isKeySession && row.to.estimatedDurationMin > longMin) draft.set(row, resizeSession(row.to, longMin), reason);
+  }
+}
+
+const isStep = (s: PlanSession | null): s is PlanSession => !!s && isRun(s) && (s.isKeySession || (s.sessionType === "long_run" && !!s.scaledRepetitions));
+const nameOf = (s: PlanSession) => `${s.workoutId} x${s.scaledRepetitions ?? 1}`;
+
+/**
+ * What follows a break or a step down. The plan used to go on as if nothing had
+ * happened: 38 km before two weeks off, 51 on the third week back, with the
+ * hardest session of the plan. It now climbs from the last full week before
+ * `from`, 10% at a time, and no session comes before the one that leads to it.
+ * `share` is the part of that week still allowed in week `n`, when it is reduced.
+ */
+function climbBack(draft: Draft, from: string, to: string, share: (n: number) => number | undefined, reason: AutoChange["reason"]): void {
+  const race = raceWeekNumber(draft.plan);
+  const first = planWeekOfDate(draft.monday, from);
+  const isLoad = (w: PlanWeek) => !w.isRecoveryWeek && !w.intermediateRace && w.phase !== "taper" && w.weekNumber !== race;
+  // A plan started on a Friday has a first week of two runs: nothing to climb from
+  const start = draft.plan.config.startDate;
+  const isWhole = (w: PlanWeek) => !start || draft.weekRange(w.weekNumber).from >= start.split("T")[0];
+  const loads = draft.plan.weeks.filter((w) => isLoad(w) && isWhole(w));
+  const ranBefore = loads.filter((w) => w.weekNumber < first).slice(-3);
+  // Nothing was run before a break that swallowed the start of the plan: its first week is where the runner was
+  const isFromStart = ranBefore.length === 0 && !draft.rows.some((r) => r.date < from && isRun(r.from) && r.from.status !== "skipped") && from < draft.today;
+  const before = isFromStart ? loads.slice(0, 1) : ranBefore;
+  if (before.length === 0) return;
+  const longest = (n: number, side: "from" | "to") => Math.max(0, ...draft.rows.filter((r) => r.week === n && r[side]?.sessionType === "long_run").map((r) => r[side]!.estimatedDurationMin));
+  // What was run of these weeks, not what was planned: half of the sessions skipped is half of the legs
+  const plannedKm = sum(before.map((w) => draft.km(w.weekNumber, "from")));
+  const kept = isFromStart || plannedKm === 0 ? 1
+    : Math.min(1, Math.max(LEAST_RUN_SHARE, sum(before.map((w) => draft.ran(w.weekNumber, from))) / plannedKm));
+  let km = Math.max(...before.map((w) => draft.km(w.weekNumber, "from"))) * kept;
+  const longRuns = before.map((w) => draft.rows.filter((r) => r.week === w.weekNumber && r.from.sessionType === "long_run" && r.from.status !== "skipped").map((r) => r.from.estimatedDurationMin));
+  let long = Math.max(0, ...longRuns.flat()) || Math.max(...before.map((w) => longest(w.weekNumber, "from"))) * kept;
+
+  // The sessions, day by day of the week: each day grows its own
+  const days = new Map<number, Row[]>();
+  for (const row of draft.rows) if (isStep(row.from) && row.week !== race) days.set(row.from.dayOfWeek, [...(days.get(row.from.dayOfWeek) ?? []), row]);
+  for (const rows of days.values()) {
+    const steps: PlanSession[] = [];
+    for (const { from: s, week } of rows) {
+      const taper = draft.plan.weeks.find((w) => w.weekNumber === week)?.phase === "taper";
+      if (!taper && !steps.some((x) => nameOf(x) === nameOf(s))) steps.push(s);
+    }
+    let reached = Math.max(-1, ...rows.filter((r) => r.date < from && r.from.status !== "skipped").map((r) => steps.findIndex((x) => nameOf(x) === nameOf(r.from))));
+    let again = true;
+    for (const row of rows) {
+      if (row.date <= to || !draft.canTouch(row) || !isStep(row.to)) continue;
+      const wanted = steps.findIndex((x) => nameOf(x) === nameOf(row.from));
+      const isTaper = draft.plan.weeks.find((w) => w.weekNumber === row.week)?.phase === "taper";
+      const allowed = Math.max(0, again || isTaper ? reached : reached + 1);
+      // After a break, the first one is by feel and on the flat, whatever the plan prepares
+      if (reason === "return" && again && !isTaper && row.to.isKeySession) {
+        pickUps(draft, row as Row & { to: PlanSession }, reason);
+        again = false;
+        continue;
+      }
+      again = false;
+      if (wanted > allowed) {
+        draft.set(row, { ...steps[allowed], dayOfWeek: row.to.dayOfWeek }, reason);
+        const part = share(row.week);
+        if (part !== undefined) shorten(draft, row as Row & { to: PlanSession }, part, false, reason);
+      }
+      reached = Math.max(reached, Math.min(wanted, allowed));
+    }
+  }
+
+  const planned = Math.max(...draft.plan.weeks.filter(isLoad).map((w) => draft.km(w.weekNumber, "from")));
+  let peak = km;
+  let last: number | undefined;
+  for (const week of draft.plan.weeks) {
+    const n = week.weekNumber;
+    if (draft.weekRange(n).to <= to || n === race) continue;
+    const part = share(n);
+    // A taper is a share of the biggest week: a lower peak lowers it too
+    const most = week.phase === "taper" ? Math.max((draft.km(n, "from") / planned) * peak, reason === "return" && last ? draft.km(last) * TAPER_AFTER_RETURN : 0) : km * (part ?? 1);
+    // After "too hard", a light week stays lighter than the ones it follows. After a break it is a step up already.
+    const light = week.isRecoveryWeek && reason === "fatigue" && last ? draft.km(last) / draft.km(last, "from") : 1;
+    // Right after a break, the long run also climbs from the longest run of the week before
+    const back = reason === "return" && (part ?? share(n - 1)) !== undefined && Math.max(0, ...draft.rows.filter((r) => r.week === n - 1 && r.to && isRun(r.to)).map((r) => r.to!.estimatedDurationMin));
+    const soon = back ? back + 2 * LONG_RUN_STEP_MIN : Infinity;
+    holdTo(draft, n, Math.min(most, draft.km(n, "from") * light), Math.min(soon, long * (part ?? 1), light < 1 ? longest(n, "from") * light : Infinity), reason);
+    if (isLoad(week)) last = n;
+    if (part !== undefined || !isLoad(week)) continue;
+    peak = Math.max(peak, draft.km(n));
+    km = Math.max(km, draft.km(n)) * (1 + MAX_WEEKLY_VOLUME_INCREASE);
+    long = Math.max(long, longest(n, "to")) + LONG_RUN_STEP_MIN;
+  }
+}
+
 /** Empty the days off. A key session or a long run looks for another day of its week first. */
 function clearDays(draft: Draft, off: ReadonlySet<string>, breaks: DateRange[]): void {
-  const easing = breaks.flatMap((b) => returnWindows(b).filter((w) => w.easyOnly));
+  const easing = breaks.flatMap((b) => returnWindows(realBreak(draft, b)).filter((w) => w.easyOnly));
   const blocked = draft.open((r) => off.has(r.date), true);
   const order = (s: PlanSession) => (s.sessionType === "long_run" ? 0 : s.isKeySession ? 1 : 2);
   for (const row of blocked.sort((a, b) => order(a.from) - order(b.from))) {
@@ -432,11 +631,16 @@ function raiseWeek(draft: Draft, week: PlanWeek, asked: number): number {
   if (minutes === 0) return 1;
   const all = sum(runs.map((r) => r.to.estimatedDurationMin));
   const stretch = Math.min(MAX_EASY_STRETCH, 1 + ((factor - 1) * all) / minutes);
+  const longRun = runs.find((r) => r.to.sessionType === "long_run")?.to;
+  // Nor longer than the plan ever asks for: a bump, then back, makes no sense to whoever runs it
+  const usual = Math.max(0, ...draft.rows.filter((r) => isRun(r.from) && !isHard(r.from)).map((r) => r.from.estimatedDurationMin));
   const longest = Math.max(0, ...runs.filter((r) => r.to.sessionType === "long_run").map((r) => r.to.estimatedDurationMin));
   for (const row of carriers) {
     const min = row.to.estimatedDurationMin * stretch;
-    const cap = easy.length > 0 && longest > 0 ? Math.max(longest, row.to.estimatedDurationMin) : Infinity;
-    draft.set(row, resizeSession(row.to, Math.min(min, cap)), "capacity");
+    const beside = longRun && isNextDay(row.to.dayOfWeek, longRun.dayOfWeek);
+    const most = beside ? Math.min(longest, LONG_RUN_NEIGHBOUR_MAX_MIN) : longest;
+    const cap = easy.length > 0 && longest > 0 ? Math.max(most, row.to.estimatedDurationMin) : Infinity;
+    draft.set(row, resizeSession(row.to, Math.min(min, cap, Math.max(usual, row.to.estimatedDurationMin * EASIER))), "capacity");
   }
   return carriers.some((r) => r.to !== r.from) ? factor : 1;
 }
@@ -522,23 +726,43 @@ export function proposeAdaptation(plan: TrainingPlan, request: AdaptRequest, tod
       const range = { from: request.from, to: request.to };
       asked = [range];
       restDays(draft, range, request.kind);
-      if (request.kind !== "fatigue") returns = easeBack(draft, [range]);
+      if (request.kind !== "fatigue") returns = easeBack(draft, [range], request.kind);
       break;
     }
     case "too_hard": {
-      const weeks = loadWeeks(draft, planWeekOfDate(draft.monday, today)).slice(0, request.weeks);
+      // Said by Thursday, it changes the week itself: waiting for the next one left the runner in what hurt.
+      const now = planWeekOfDate(draft.monday, today);
+      const thisWeek = daysBetween(draft.weekRange(now).from, today) <= 3;
+      const weeks = loadWeeks(draft, thisWeek ? now - 1 : now).slice(0, request.weeks);
       (request.weeks === 1 ? [0.9] : [0.85, 0.95]).forEach((factor, i) => {
         const n = weeks[i]?.weekNumber;
         if (n !== undefined && lowerWeek(draft, n, factor)) factors.set(n, factor);
       });
+      if (factors.size > 0) {
+        const from = draft.weekRange(Math.min(...factors.keys())).from;
+        climbBack(draft, from, addDaysToDate(from, -1), (n) => factors.get(n), "fatigue");
+      }
       break;
     }
     case "too_easy": {
-      const weeks = loadWeeks(draft, planWeekOfDate(draft.monday, today)).filter((w) => w.phase !== "taper");
-      // The next block: from the first load week to the recovery week that closes it.
-      const start = weeks.findIndex((w) => !w.isRecoveryWeek);
-      const end = weeks.findIndex((w, i) => i > start && w.isRecoveryWeek);
-      for (const week of start < 0 ? [] : weeks.slice(start, end < 0 ? undefined : end)) {
+      const now = planWeekOfDate(draft.monday, today);
+      const thisWeek = request.weeks === 2 && daysBetween(draft.weekRange(now).from, today) <= 3;
+      const weeks = loadWeeks(draft, thisWeek ? now - 1 : now).filter((w) => w.phase !== "taper");
+      // Three more minutes on an easy run is nothing one feels: each hard session gives way to the next one.
+      if (request.weeks === 2) {
+        const numbers = new Set(weeks.map((w) => w.weekNumber));
+        const hard = draft.open((r) => numbers.has(r.week) && r.to!.isKeySession && isRun(r.to!));
+        for (const row of hard) {
+          const next = hard.find((r) => r.week > row.week && r.from.dayOfWeek === row.from.dayOfWeek);
+          if (!next || nameOf(next.from) === nameOf(row.from)) continue;
+          draft.set(row, { ...next.from, dayOfWeek: row.to.dayOfWeek }, "capacity");
+          const last = draft.plan.weeks.filter((w) => w.weekNumber < row.week && !w.isRecoveryWeek && !isRecoveryAfterRace(draft.plan, w) && draft.km(w.weekNumber) > 0).at(-1);
+          const peak = Math.max(...weeks.map((w) => draft.km(w.weekNumber, "from")));
+          const most = Math.min(peak, last ? draft.km(last.weekNumber) * (1 + MAX_WEEKLY_VOLUME_INCREASE) : peak);
+          holdTo(draft, row.week, Math.max(most, draft.km(row.week, "from")), Infinity, "capacity");
+        }
+      }
+      for (const week of weeks.filter((w) => !w.isRecoveryWeek)) {
         const factor = raiseWeek(draft, week, EASIER);
         if (factor > 1) factors.set(week.weekNumber, factor);
         if (factor > 1 && request.weeks === 1) break;
@@ -557,6 +781,7 @@ export function proposeAdaptation(plan: TrainingPlan, request: AdaptRequest, tod
       ? { ...result.updatedPlan, config: { ...result.updatedPlan.config, unavailabilities: daysOff } }
       : result.updatedPlan,
     returns,
+    goalAtRisk: returns.some((r) => isGoalAtRisk(plan, r)),
     raceWeekKept: race !== null && [...asked, ...returns].some((r) => r.from <= draft.weekRange(race).to && r.to >= draft.weekRange(race).from),
     daysOffChanged,
   };
@@ -592,7 +817,8 @@ function restDays(draft: Draft, range: DateRange, kind: RestKind): void {
       continue;
     } else if (kind === "pain") {
       const min = row.to.estimatedDurationMin;
-      draft.swapOrDrop(row, NON_IMPACT.map(([id, discipline, max]) => [id, () => ({ discipline, estimatedDurationMin: Math.min(max, min) })] as const), "fatigue");
+      if (daysBetween(range.from, row.date) < PAIN_REST_DAYS) draft.set(row, null, "fatigue");
+      else draft.swapOrDrop(row, NON_IMPACT.map(([id, discipline, max]) => [id, () => ({ discipline, estimatedDurationMin: Math.min(max, min), ...IF_NO_PAIN })] as const), "fatigue");
     } else if (row.to.sessionType === "long_run") {
       draft.easyRun(row, Math.min(EASED_LONG_RUN_MAX_MIN, row.to.estimatedDurationMin), "fatigue");
     } else if (row.to.isKeySession) {
