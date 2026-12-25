@@ -37,7 +37,7 @@
   /* Le padding bas était à ZÉRO parce que le filet était le bas. Sans filet,
      la bande paie la moitié d'un écart comme les autres, sinon la semelle du
      duo s'écrase sur le contenu de la bande suivante. */
-  padding: var(--sp-18) var(--pad-screen-x) calc(var(--gap-section) / 2);
+  padding: 0 var(--pad-screen-x) calc(var(--gap-section) / 2);
 }
 
 /* The duo's width. 460px is the column it is drawn for; the slot caps itself
@@ -53,21 +53,6 @@
   .zn-home__hero {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
-  }
-}
-
-/* Phone. Le duo était rétréci ici, de 240px à la colonne moins 120, pour que
-   sa boîte s'arrête avant la pastille MENU : celle-ci était fixée au coin
-   bas-droit, donc elle remontait avec un écran court et venait croiser le
-   dessin dès le premier écran d'un 375×667. Elle est en tête de barre depuis
-   le 13 septembre 2026, plus rien ne flotte au-dessus du premier écran, et le
-   duo reprend ses 240px sur tous les téléphones : c'est 40px de dessin rendus
-   sur un 375, et 25 sur un 360. Restent les 32px d'air au-dessus du héros au
-   lieu de 56, qui sont le rythme de bande du téléphone et n'ont jamais rien eu
-   à voir avec la pastille. */
-@media (max-width: 640px) {
-  .zn-home__hero {
-    padding-block-start: var(--sp-14);
   }
 }
 

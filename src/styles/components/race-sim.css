@@ -375,7 +375,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-10);
-  padding-block: var(--sp-10) var(--sp-15);
+  padding-block-end: var(--sp-15);
 }
 
 .zn-rs2__pick {
@@ -535,17 +535,30 @@
 @media (min-width: 1024px) {
   .zn-rs2 {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 248px;
+    /* Le titre part du bord de la page, au-dessus des colonnes, comme celui de
+       la bibliothèque. Les passages n'existent qu'une fois l'heure posée : la
+       colonne de droite vient avec eux, elle n'est pas réservée vide. */
+    grid-template-columns: 240px minmax(0, 1fr);
     grid-template-areas:
-      "pick head side"
-      "pick band side"
-      "mode doc side"
-      "chapters doc side"
-      ". saved side";
+      "head head"
+      "pick band"
+      "mode doc"
+      "chapters doc"
+      ". saved";
     grid-template-rows: auto auto auto 1fr auto;
     column-gap: var(--sp-15);
     row-gap: var(--sp-10);
     align-items: start;
+  }
+
+  .zn-rs2:has(> .zn-rs2__side) {
+    grid-template-columns: 240px minmax(0, 1fr) 248px;
+    grid-template-areas:
+      "head head head"
+      "pick band side"
+      "mode doc side"
+      "chapters doc side"
+      ". saved side";
   }
 
   .zn-rs2__pick { grid-area: pick; }

@@ -31,7 +31,7 @@
 .zn-wiz {
   display: flex;
   flex-direction: column;
-  padding-block: var(--sp-14) var(--sp-17);
+  padding-block-end: var(--sp-17);
 }
 
 /* Une bande de l'écran. Elle payait une marge ET un padding de 32 px autour
@@ -48,36 +48,9 @@
 
 /* A control that must not stretch to the column it sits in, the back link,
    a disclosure toggle. A stack stretches its children by default, and a ghost
-   button spanning 640px stops reading as a button. */
+   button spanning the column stops reading as a button. */
 .zn-wiz__lone {
   align-self: flex-start;
-}
-
-/* The reading column of a step: a form is answered fastest in one column, and
-   the 88px display title above it already owns the full width. */
-.zn-wiz__col {
-  max-inline-size: 640px;
-}
-
-/* Une étape de CHOIX (sept distances, trois niveaux) n'est pas un formulaire :
-   ce sont des réponses de même forme, et en une colonne de 640 px la première
-   question faisait 1600 px de haut pour moitié de largeur de page vide. Sur un
-   écran large la carte s'élargit et les réponses se posent sur deux colonnes ;
-   l'en-tête d'un groupe (Route, Trail, Pas de course en vue) reste sur toute la
-   largeur. Les étapes à CHAMPS gardent leurs 640 px : un champ de date de
-   800 px n'est pas plus lisible. `:has()` choisit la carte sur ce qu'elle
-   contient, aucune étape n'a à se déclarer. */
-@media (min-width: 900px) {
-  .zn-wiz__col:has(.zn-contrib-group) {
-    max-inline-size: 880px;
-  }
-
-  .zn-wiz__col .zn-contrib-group.zn-stack {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-5);
-    align-items: stretch;
-  }
 }
 
 /* ── an answer ────────────────────────────────────────────────────────── */
@@ -306,7 +279,7 @@
  * informations sans devoir scroller. Mesuré à 390 × 640 (la page sous la
  * barre du haut) sur l'étape niveau, qui n'a QUE quatre réponses :
  *
- *     32   la marge haute du parcours
+ *     32   la marge haute du parcours (celle de toutes les pages depuis)
  *    133   le sur-titre, la question en display-2 (38px, deux lignes) et
  *          sa phrase
  *     40   l'écart de section avant la bande
@@ -329,7 +302,7 @@
 
 @media (max-width: 640px) {
   .zn-wiz {
-    padding-block: var(--sp-6) var(--sp-14);
+    padding-block-end: var(--sp-14);
   }
 
   /* La question garde son rang de `h1`, elle perd le corps d'affiche.
@@ -348,12 +321,12 @@
   }
 
   /* La carte d'étape rend 16 px de haut et 16 px de côté. */
-  .zn-wiz__col.zn-card {
+  .zn-wiz .zn-card {
     padding-block: var(--sp-9);
   }
 
-  .zn-wiz__col .zn-card__content,
-  .zn-wiz__col .zn-card__footer {
+  .zn-wiz .zn-card__content,
+  .zn-wiz .zn-card__footer {
     padding-inline: var(--sp-9);
   }
 

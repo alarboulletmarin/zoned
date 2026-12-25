@@ -9,7 +9,7 @@
   gap: var(--sp-6);
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: var(--page-max-narrow);
+  max-inline-size: var(--page-read);
   padding: var(--sp-8);
   border: var(--border-rule);
   border-radius: var(--r-xl);

@@ -152,12 +152,10 @@ export function PrebuiltWeekDetailPage() {
       />
 
       <div className="zn-pw" data-dock="true">
-        <Button variant="ghost" size="sm" asChild className="zn-pw__back">
-          <Link to={localeTo("/weeks/new/prebuilt", lang)}>
-            <ArrowLeft size={16} />
-            {t("weekly.prebuilt.backToList")}
-          </Link>
-        </Button>
+        <Link to={localeTo("/weeks/new/prebuilt", lang)} className="zn-back zn-pw__back">
+          <ArrowLeft />
+          {t("weekly.prebuilt.backToList")}
+        </Link>
 
         <section className="zn-pw__band">
           <div className="zn-pw__head">

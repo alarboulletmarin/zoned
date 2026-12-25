@@ -27,7 +27,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-  padding-block-start: var(--sp-11);
 }
 
 .zn-lib__title {
@@ -850,7 +849,6 @@
 
   .zn-lib__head {
     grid-area: head;
-    padding-block-start: var(--sp-15);
     padding-block-end: var(--sp-14);
   }
 
@@ -1159,6 +1157,21 @@
   .zn-lib__sortdir {
     display: none;
   }
+}
+
+/* Un petit bureau : aux largeurs du dessus il restait 68 px au nom, écrit une
+   lettre par ligne. La colonne des familles et chaque colonne chiffrée en
+   rendent un peu. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zn-lib {
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: var(--sp-12);
+  }
+
+  .zn-wtable th:nth-child(2) { inline-size: 130px; }
+  .zn-wtable th:nth-child(4) { inline-size: 88px; }
+  .zn-wtable th:nth-child(5) { inline-size: 120px; }
+  .zn-wtable th:nth-child(6) { inline-size: 56px; }
 }
 
 /* ── le mouvement de la page ──────────────────────────────────────────────

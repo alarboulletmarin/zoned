@@ -21,7 +21,7 @@ export function ToolHeader({ kicker, title, lede }: { kicker: string; title: str
   const { t } = useTranslation("calculators");
   return (
     <header className="zn-calc-head">
-      <Link to="/calculators" className="zn-back zn-calc-head__back">
+      <Link to="/calculators" className="zn-back">
         <ArrowLeft size={14} />
         {t("kit.back")}
       </Link>

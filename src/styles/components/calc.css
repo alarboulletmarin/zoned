@@ -14,26 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-12);
-  max-inline-size: 640px;
-  /* Centred in the page frame. Pinned to its left edge, the column left 720px
-     of paper on the right and none on the left once the frame went to 1440px. */
-  margin-inline: auto;
-  padding-block: var(--sp-8) var(--sp-15);
-}
-
-.zn-calc--wide {
-  max-inline-size: 1072px;
-}
-
-/* The route's further-reading links (RouteHubLinks, App.tsx) follow the
-   calculator onto its column instead of starting back on the frame's edge. */
-.zn-calc ~ .zn-hub {
-  max-inline-size: 640px;
-  margin-inline: auto;
-}
-
-.zn-calc--wide ~ .zn-hub {
-  max-inline-size: 1072px;
+  padding-block-end: var(--sp-15);
 }
 
 /* ── en-tête ──────────────────────────────────────────────────────────── */
@@ -42,10 +23,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-}
-
-.zn-calc-head__back {
-  margin-block: calc(var(--sp-6) * -1) 0;
 }
 
 .zn-calc-head__kicker {
@@ -634,7 +611,6 @@ a.zn-calc-tile:hover {
 /* ── la page des calculateurs ─────────────────────────────────────────── */
 
 .zn-calc-hub {
-  max-inline-size: none;
   gap: var(--sp-15);
 }
 

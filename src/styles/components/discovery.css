@@ -27,7 +27,7 @@
 /* Kicker, title, lede, the same band the library and the calculators hub
    open on, so a reader arriving from either recognises the paper. */
 .zn-disc__head {
-  padding-block: var(--sp-10) var(--sp-13);
+  padding-block-end: var(--sp-13);
 }
 
 .zn-disc__lede {
@@ -150,7 +150,9 @@
 .zn-coll__step {
   position: absolute;
   inset-block-start: calc(var(--sp-5) * -1);
-  inset-inline-start: calc(var(--sp-5) * -1);
+  /* On the card's top edge, not over its corner: past the corner it stuck out
+     of the page's column. */
+  inset-inline-start: var(--sp-8);
   z-index: 1;
 
   display: grid;

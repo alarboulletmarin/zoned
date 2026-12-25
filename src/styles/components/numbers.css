@@ -27,7 +27,7 @@
 
 /* The band above the rule: a stack of kicker, title and lede. */
 .zn-num__head {
-  padding-block: var(--sp-10) var(--sp-13);
+  padding-block-end: var(--sp-13);
 }
 
 .zn-num__lede {

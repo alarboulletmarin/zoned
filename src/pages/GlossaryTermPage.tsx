@@ -99,7 +99,7 @@ export function GlossaryTermPage() {
           },
         ]}
       />
-      <div className="zn-ref">
+      <div className="zn-ref zn-ref--term">
         {/* 1, the way out. GlossaryDetail prints the term's own title, so
             this band carries nothing else. */}
         <div className="zn-ref__head zn-cluster">
