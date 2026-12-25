@@ -135,10 +135,12 @@ export function calculateVolumeProgression(
   // purposes scale the floor with their own multiplier.
   const distanceFloor = Math.round(WEEKLY_VOLUME_FLOOR_KM[raceDistance] * purposeVolumeMultiplier);
 
+  // Whoever wants to perform builds higher from the same start, and still never doubles it
+  const most = Math.min(maxGrowth * goalMods.growthMultiplier, Math.max(maxGrowth, 1.95));
   const adjustedPeakKm = Math.max(
     // Not a plain product: from 0 km, an unbounded growth is not a number
-    maxGrowth < Infinity ? Math.min(tablePeakKm, Math.round(startKm * maxGrowth)) : tablePeakKm,
-    Math.round(startKm * growthFactor),
+    maxGrowth < Infinity ? Math.min(tablePeakKm, Math.round(startKm * most)) : tablePeakKm,
+    Math.round(startKm * growthFactor * (maxGrowth < Infinity ? goalMods.growthMultiplier : 1)),
     volumeFloor,
     distanceFloor,
   );

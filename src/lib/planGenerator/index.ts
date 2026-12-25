@@ -11,7 +11,7 @@ import { LANGUAGES } from "@/i18n/languages";
  *   → progressions.ts (the sessions, step by step) → SessionBuilder (annotate)
  */
 
-import type { TrainingPlan, AssistedPlanConfig, PhaseRange, PlanWeek } from "@/types/plan";
+import type { TrainingPlan, AssistedPlanConfig, IntermediateGoal, PhaseRange, PlanWeek } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { loadAllWorkouts } from "@/data/workouts";
 import { calculatePhases, getPhaseForWeek } from "./phases";
@@ -453,14 +453,16 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 
   // Compute intermediate race week numbers for long run awareness
   // For long races (>= semi / 21.1km), also include week+1 to force step-back
-  const intermediateRaceWeeks = isRacePlan && config.intermediateGoals?.length
-    ? config.intermediateGoals.flatMap(g => {
-        const wk = intermediateGoalToWeekNumber(g.raceDate, config.startDate ?? config.createdAt);
-        const distKm = RACE_DISTANCE_META[g.raceDistance]?.distanceKm ?? 10;
-        // For long races, also force step-back on the week after
-        return distKm >= 21.1 ? [wk, wk + 1] : [wk];
-      })
-    : undefined;
+  const racesWithWeekAfter = (isFollowedByLight: (goal: IntermediateGoal, distKm: number) => boolean) =>
+    isRacePlan && config.intermediateGoals?.length
+      ? config.intermediateGoals.flatMap(g => {
+          const wk = intermediateGoalToWeekNumber(g.raceDate, config.startDate ?? config.createdAt);
+          return isFollowedByLight(g, RACE_DISTANCE_META[g.raceDistance]?.distanceKm ?? 10) ? [wk, wk + 1] : [wk];
+        })
+      : undefined;
+  const intermediateRaceWeeks = racesWithWeekAfter((_, distKm) => distKm >= 21.1);
+  // The week after a race of priority A has no hard session either: the steps are placed around it
+  const weeksWithoutSteps = racesWithWeekAfter((g, distKm) => distKm >= 21.1 || g.priority === "A");
 
   // Step 6: Calculate volume progression.
   // The purpose multiplier is passed in so it scales the reference table only:
@@ -520,7 +522,7 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
     (longRunMinutes * easyPace) / longRunPace,
     pastBeginner ? 1 : undefined,
   );
-  const placed = placeProgram(program, volumeProgression, phases, intermediateRaceWeeks,
+  const placed = placeProgram(program, volumeProgression, phases, weeksWithoutSteps,
     {
       runnerLevel: config.runnerLevel,
       kmPerRun: volumeProgression[0].targetKm / config.daysPerWeek,

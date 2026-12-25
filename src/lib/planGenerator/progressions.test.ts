@@ -301,7 +301,7 @@ for (const level of Object.keys(LEVELS) as PastBeginner[]) describe(`the road ra
         const step = runs(w).filter(isHard).map(stepOf).find((id) => steps.includes(id));
         if (!step) return [];
         const at = steps.indexOf(step);
-        const ok = last < 0 ? at <= (thread === 0 ? program.intro : 0) : at === last || at === last + 1;
+        const ok = last < 0 ? at <= Math.max(thread === 0 ? program.intro : 0, thread < 2 ? program.ahead ?? 0 : 0) : at === last || at === last + 1;
         last = at;
         return ok ? [] : [{ week: w.weekNumber, step }];
       });
@@ -331,9 +331,9 @@ for (const level of Object.keys(LEVELS) as PastBeginner[]) describe(`the road ra
   });
 
   test("the biggest week stays within what the level can add to the first", () => {
-    everyPlan(({ plan, distance }) => {
+    everyPlan(({ plan, distance, goal }) => {
       const [first, ...others] = plan.weeks.map(km);
-      const most = first * growth[distance === "marathon" ? 1 : 0] + 11; // below 40 km, a harder session and a long run last what they last
+      const most = first * Math.min(1.95, growth[distance === "marathon" ? 1 : 0] * (goal === "compete" ? 1.12 : 1)) + 11; // below 40 km, a harder session and a long run last what they last
       return others.filter((now) => first >= 30 && now > most).map((now) => ({ first, now }));
     }, races);
   });
@@ -370,6 +370,25 @@ for (const level of Object.keys(LEVELS) as PastBeginner[]) describe(`the road ra
       const last = runs(plan.weeks.at(-1)!).filter((s) => s.isKeySession);
       return last.length === (goal !== "finish" && before ? 1 : 0) && last.every((s) => s.scaledRepetitions === 2) ? [] : [last.map(stepOf)];
     }, races);
+  });
+});
+
+describe("performing", () => {
+  test("above beginner it asks for more than a time does, from the same volume when it is given", async () => {
+    for (const runnerLevel of ["intermediate", "advanced", "elite"] as const) for (const [raceDistance, weeks] of [["5K", 10], ["10K", 12], ["semi", 14], ["marathon", 18]] as const) {
+      for (const daysPerWeek of [3, 4, 5, 6]) for (const perRun of [undefined, 9, 12]) {
+        const of = async (trainingGoal: "time" | "compete") =>
+          (await generatePlan(configFor(raceDistance, weeks, { runnerLevel, daysPerWeek, trainingGoal, currentWeeklyKm: perRun && perRun * daysPerWeek }))).weeks;
+        const [time, compete] = [await of("time"), await of("compete")];
+        const label = `${runnerLevel} ${raceDistance} ${daysPerWeek} days ${perRun}`;
+        const all = (list: PlanWeek[]) => list.reduce((sum, w) => sum + km(w), 0);
+        const hardMin = (list: PlanWeek[]) => list.flatMap(runs).filter(isHard).reduce((sum, s) => sum + s.estimatedDurationMin, 0);
+        expect(`${label} ${all(compete) > all(time) || hardMin(compete) > hardMin(time)}`).toBe(`${label} true`);
+        // Rounded to five minutes a run, the total may lose a few kilometres to the harder sessions, no more
+        expect(all(compete) / all(time)).toBeGreaterThan(0.96);
+        if (perRun) expect(km(compete[0])).toBeLessThanOrEqual(km(time[0]) + 3);
+      }
+    }
   });
 });
 

@@ -376,6 +376,8 @@ export interface GoalModifiers {
   recoveryVolumePct: number;
   /** Long run progression increment multiplier */
   longRunIncrementMultiplier: number;
+  /** What the plan may multiply its first week by, times this: a bigger table peak alone hits the same bound */
+  growthMultiplier: number;
 }
 
 export const GOAL_MODIFIERS: Record<TrainingGoal, GoalModifiers> = {
@@ -384,18 +386,21 @@ export const GOAL_MODIFIERS: Record<TrainingGoal, GoalModifiers> = {
     basePhaseShift: 0.05,         // +5% base phase (more aerobic foundation)
     recoveryVolumePct: 0.75,      // Deeper recovery weeks
     longRunIncrementMultiplier: 0.8, // Slower long run progression
+    growthMultiplier: 1.0,
   },
   time: {
     volumeMultiplier: 1.0,        // Standard volume
     basePhaseShift: 0,            // No adjustment
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.0,
+    growthMultiplier: 1.0,
   },
   compete: {
     volumeMultiplier: 1.12,       // 12% more volume
     basePhaseShift: -0.05,        // -5% base (more time in build/peak)
     recoveryVolumePct: 0,
     longRunIncrementMultiplier: 1.15, // Faster long run progression
+    growthMultiplier: 1.12,
   },
 };
 
