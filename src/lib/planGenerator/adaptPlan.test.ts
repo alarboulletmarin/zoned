@@ -115,7 +115,8 @@ for (const [distance] of RACES) {
 
     test("holidays with a little running keep at most three easy runs of 40 min a week", () => {
       const plan = plans[distance];
-      const p = check(plan, { reason: "holiday", from: dateOf(plan, 5, 0), to: dateOf(plan, 6, 6), mode: "light" }, today);
+      const range = { from: dateOf(plan, 5, 0), to: dateOf(plan, 6, 6) };
+      const p = check(plan, { reason: "holiday", ...range, mode: "light" }, today);
       for (const n of [5, 6]) {
         const kept = week(p.updatedPlan, n).sessions;
         expect(kept.length).toBeGreaterThanOrEqual(2);
@@ -123,7 +124,9 @@ for (const [distance] of RACES) {
         expect(kept.every((s) => isRun(s) && !s.isKeySession && s.sessionType !== "long_run" && s.estimatedDurationMin <= 40)).toBe(true);
       }
       expect(p.daysOffChanged).toBe(false);
-      expect(newFindings(plan, p.updatedPlan)).toEqual([]);
+      // Easing back in costs weeks: nothing worse than the same fortnight without running
+      const off = newFindings(plan, check(plan, { reason: "holiday", ...range, mode: "none" }, today).updatedPlan);
+      expect(newFindings(plan, p.updatedPlan).filter((f) => !off.includes(f))).toEqual([]);
     });
 
     test("holidays as usual change nothing", () => {
@@ -307,6 +310,14 @@ describe("the way back", () => {
     noJump(p, 7);
   });
 
+  test("after two weeks of pain, the first run back is not much longer than the others", () => {
+    const plan = plans.semi;
+    const after = check(plan, { reason: "rest", kind: "pain", from: dateOf(plan, 5, 0), to: dateOf(plan, 6, 6) }, dateOf(plan, 5, 0)).updatedPlan;
+    const minutes = week(after, 7).sessions.filter(isRun).map((s) => s.estimatedDurationMin).sort((a, b) => a - b);
+    expect(minutes.length).toBeGreaterThan(1);
+    expect(minutes.at(-1)!).toBeLessThanOrEqual(Math.max(20, minutes.at(-2)!) * 1.5);
+  });
+
   test("after a pain the long run grows by 20 minutes a week at most, and the first week back has none", async () => {
     const plan = await generatePlan({ id: "x", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", raceDate: "2027-03-28", raceDistance: "trail_short", runnerLevel: "intermediate", daysPerWeek: 4, longRunDay: 6, planPurpose: "race", trainingGoal: "finish", currentWeeklyKm: 33, elevationGain: 1200 } as never);
     const after = proposeAdaptation(plan, { reason: "rest", from: "2027-02-10", to: "2027-02-14", kind: "pain" }, "2027-02-10").updatedPlan;
@@ -318,6 +329,38 @@ describe("the way back", () => {
     const risk = (from: string, to: string, kind: "pain" | "illness") => proposeAdaptation(plan, { reason: "rest", from, to, kind }, from).goalAtRisk;
     expect([risk("2027-02-10", "2027-02-14", "pain"), risk("2027-01-18", "2027-01-20", "pain"), risk("2027-02-08", "2027-02-14", "illness"), risk("2027-02-08", "2027-02-21", "illness")]).toEqual([true, false, false, true]);
     longest.forEach((min, i) => { if (i > 0) expect(min, `${longest}`).toBeLessThanOrEqual(longest[i - 1] + 21); });
+  });
+
+  test("light weeks ease back in too, from more than a week", () => {
+    const km = (p: TrainingPlan, n: number) => week(p, n).sessions.filter(isRun).reduce((t, s) => t + (s.targetDistanceKm ?? 0), 0);
+    const requests = [
+      ["light", (from: string, to: string): AdaptRequest => ({ reason: "holiday", from, to, mode: "light" })],
+      ["fatigue", (from: string, to: string): AdaptRequest => ({ reason: "rest", from, to, kind: "fatigue" })],
+    ] as const;
+    for (const [name, request] of requests) for (const [distance] of RACES) {
+      const plan = plans[distance];
+      const length = (days: number) => check(plan, request(dateOf(plan, 4, 0), addDaysToDate(dateOf(plan, 4, 0), days - 1)), today).returns.flatMap(eachDay).length;
+      expect([7, 8, 13, 14].map(length), `${name} ${distance}`).toEqual(name === "light" ? [0, 7, 7, 21] : [0, 7, 7, 7]);
+      for (const weeks of [2, 3]) {
+        const p = check(plan, request(dateOf(plan, 4, 0), dateOf(plan, 3 + weeks, 6)), today).updatedPlan;
+        const back = 4 + weeks;
+        // No full hard session, and neither a jump from the light weeks nor a step below them
+        expect(week(p, back).sessions.filter((s) => s.isKeySession && isRun(s) && s.workoutId !== "FAR-018"), `${name} ${distance} ${weeks}`).toEqual([]);
+        expect(km(p, back) / km(p, back - 1), `${name} ${distance} ${weeks}`).toBeLessThanOrEqual(name === "light" ? 2 : 1.15);
+        if (week(plan, back).phase !== "taper") expect(km(p, back)).toBeGreaterThanOrEqual(km(p, back - 1) * 0.85);
+        noJump(p, back);
+      }
+    }
+  });
+
+  test("the same break declared twice is eased once", () => {
+    for (const [distance] of RACES) for (const days of [3, 7, 14, 30]) for (const kind of ["illness", "pain", "fatigue", "light"] as const) for (const now of [today, dateOf(plans[distance], 5, 3)]) {
+      const plan = plans[distance];
+      const [from, to] = [dateOf(plan, 5, 0), addDaysToDate(dateOf(plan, 5, 0), days - 1)];
+      const request: AdaptRequest = kind === "light" ? { reason: "holiday", mode: "light", from, to } : { reason: "rest", kind, from, to };
+      const once = check(plan, request, now).updatedPlan;
+      expect(check(once, request, now).changes, `${distance} ${days} ${kind} ${now}`).toEqual([]);
+    }
   });
 
   test("the same days off saved again change nothing more", () => {

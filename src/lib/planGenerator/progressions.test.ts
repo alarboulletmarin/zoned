@@ -731,6 +731,38 @@ const [LEGS, CORE, HIPS] = ["STR-006", "STR-008", "STR-014"];
 /** What the levels above get instead: bounds once the base is over, a shorter core session */
 const [BOUNDS, RUNNER_CORE] = ["STR-013", "STR-010"];
 
+describe("little running, a big race", () => {
+  const load = (plan: TrainingPlan) => plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && w.phase !== "recovery");
+  const longest = (plan: TrainingPlan) => Math.max(...load(plan).flatMap((w) => w.sessions.filter((s) => s.sessionType === "long_run").map((s) => s.estimatedDurationMin)));
+
+  test("aiming at a time does not cost the long run, and still meets the pace of the race", async () => {
+    for (const [raceDistance, weeks, daysPerWeek, currentWeeklyKm] of [["semi", 10, 3, 15], ["semi", 14, 3, 15], ["marathon", 18, 5, 28]] as const) {
+      const make = (trainingGoal: "finish" | "time") => generatePlan(configFor(raceDistance, weeks, { runnerLevel: "intermediate", daysPerWeek, currentWeeklyKm, trainingGoal }));
+      const [finish, timed] = [await make("finish"), await make("time")];
+      expect(longest(timed)).toBeGreaterThanOrEqual(longest(finish) * 0.85);
+      expect(timed.weeks.flatMap((w) => w.sessions).some((s) => /^(RP|LR-023)/.test(s.workoutId) && (s.scaledRepetitions ?? 0) > 2)).toBe(true);
+    }
+  });
+
+  test("performing does not add a quarter to the second week", async () => {
+    for (const [raceDistance, runnerLevel] of [["marathon", "advanced"], ["10K", "elite"], ["semi", "intermediate"]] as const) {
+      const { weeks } = await generatePlan(configFor(raceDistance, 16, { runnerLevel, daysPerWeek: 6, currentWeeklyKm: 42, trainingGoal: "compete" }));
+      expect(weeks[1].targetKm! / weeks[0].targetKm!).toBeLessThanOrEqual(1.17);
+    }
+  });
+
+  test("two days after a tune-up race, no hard session yet", async () => {
+    for (const [raceDistance, tuneUp] of [["5K", "5K"], ["10K", "5K"], ["semi", "10K"]] as const) for (const day of [5, 6]) {
+      const config = configFor(raceDistance, 12, { runnerLevel: "advanced", daysPerWeek: 5, currentWeeklyKm: 50, trainingGoal: "time" });
+      const plan = await generatePlan({ ...config, intermediateGoals: [{ id: "t", raceDistance: tuneUp, raceDate: addDaysToDate(config.startDate!, 4 * 7 + day), priority: "B" }] });
+      const at = plan.weeks.flatMap((w) => w.sessions.map((s) => ({ s, day: w.weekNumber * 7 + s.dayOfWeek })));
+      const race = at.find(({ s }) => s.workoutId === "__intermediate_race__")!.day;
+      expect(at.filter(({ s, day: d }) => s.isKeySession && d > race && d - race <= 2)).toEqual([]);
+      expect(at.some(({ s, day: d }) => s.isKeySession && d - race > 2 && d - race <= 7)).toBe(true);
+    }
+  });
+});
+
 describe("strength is written too", () => {
   const cases: [string, AssistedPlanConfig][] = [
     ...([["5K", 8, 3], ["10K", 10, 4], ["semi", 14, 5], ["marathon", 18, 6], ["semi", 12, 7]] as const)

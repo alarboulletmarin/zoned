@@ -420,6 +420,19 @@ export function writtenWeek(program: Program, placed: Placed, weekNumber: number
   return slots.sort((a, b) => a.dayOfWeek - b.dayOfWeek);
 }
 
+/** Past the first races, with a small week: there is no room for every step of the program */
+export const runsLittle = ({ runnerLevel, currentWeeklyKm, daysPerWeek = 4 }: Partial<AssistedPlanConfig>): boolean =>
+  runnerLevel !== "beginner" && currentWeeklyKm !== undefined && currentWeeklyKm / daysPerWeek < INTERMEDIATE_KM_PER_RUN;
+
+/** Less than this of the long run the week was meant to have is another long run. A marathon learns its pace there: it gives nothing up */
+const leastOfLongRun = (raceDistance: RaceDistance) => (raceDistance === "marathon" ? 0.95 : 0.9);
+/** The harder session left the long run shorter than itself, or well short of what the week was meant to have */
+export function crowdsLongRun(sessions: PlanSession[], wantedKm: number, raceDistance: RaceDistance): boolean {
+  const longRun = sessions.find((s) => s.sessionType === "long_run")!;
+  return longRun.targetDistanceKm! < wantedKm * leastOfLongRun(raceDistance)
+    || sessions.some((s) => s.isKeySession && s !== longRun && s.estimatedDurationMin > longRun.estimatedDurationMin);
+}
+
 const MIN_RUN_MIN = 20;
 /** Light, taper and race weeks shorten the easy runs, not below this for whoever runs longer ones */
 const LIGHT_RUN_MIN = 25;

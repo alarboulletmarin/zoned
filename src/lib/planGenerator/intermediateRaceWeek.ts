@@ -229,7 +229,7 @@ function easeSessions(
  * week after the race.
  */
 function easeDaysAfterRace(week: PlanWeek, raceDay: number, distanceKm: number, jogs: WorkoutTemplate[], easyPace: number): void {
-  const easyDays = distanceKm >= 10 ? 3 : 1;
+  const easyDays = distanceKm >= 10 ? 3 : 2;
   for (const s of [...week.sessions]) {
     const days = s.dayOfWeek - raceDay;
     if (days <= 0 || s.workoutId.startsWith("__")) continue;
