@@ -69,6 +69,11 @@ export function YouScreen({ form, patch, onContinue, firstWeekKm }: YouScreenPro
         : weeklyKm !== undefined && weeklyKm < floorKm
           ? t("parcours.you.weeklyKmFloor", { sessions: form.daysPerWeek, km: floorKm })
           : (above ?? t("parcours.you.weeklyKmHint"));
+  // A beginner's plan has no pace to prepare until they name a time: say so rather than promise more intensity
+  const isFirst = isRace && form.runnerLevel === "beginner";
+  const aimHint = isFirst && form.trainingGoal === "compete" ? "firstCompete"
+    : isFirst && asksTargetTime(form) && !form.targetPace ? "firstTime" : form.trainingGoal;
+
   return (
     <>
       <ScreenHead title={t("parcours.you.title")} lede={t("parcours.you.lede")} />
@@ -193,7 +198,7 @@ export function YouScreen({ form, patch, onContinue, firstWeekKm }: YouScreenPro
             </button>
           ))}
         </div>
-        <p className="zn-pc__hint">{t(`parcours.you.aimHint.${form.trainingGoal}`)}</p>
+        <p className="zn-pc__hint">{t(`parcours.you.aimHint.${aimHint}`)}</p>
         {asksTargetTime(form) && (
           <>
             <p className="zn-pc__hint">{t("parcours.you.timeOptional")}</p>

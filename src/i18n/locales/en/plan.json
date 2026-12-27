@@ -1301,7 +1301,9 @@
       "aimHint": {
         "finish": "Gentle progression, lots of endurance.",
         "time": "Balance between quality and endurance.",
-        "compete": "More intensity, more volume."
+        "compete": "More intensity, more volume.",
+        "firstTime": "Without a target time, a first plan stays close to the one for finishing: write yours below if you have one.",
+        "firstCompete": "At your level, performing and aiming at a time give almost the same plan."
       },
       "see": "See my plan",
       "weeklyKmHint": "Your plan starts from there. Left empty, it starts from your level's usual volume. Not running yet? Enter 0.",
@@ -1329,6 +1331,8 @@
       "noVmaGoal": "Paces set from your goal, without a VMA.",
       "noVmaGoalAs5k": "Paces set from your goal, as if you ran 5 km in about {{time}}. If that is too fast for you, aim lower or enter your VMA.",
       "noVmaLink": "Set it in your profile",
+      "shortTitle": "A little short for this distance",
+      "short": "From this starting point and with this date, the plan stays below what is advised for this race. A later date, one more day a week or a shorter race would help. You can also create it as it is and expect to walk a little towards the end.",
       "goalTitle": "Very ambitious goal",
       "goalEstimated": "This time calls for a VMA of about {{required}} km/h. Without yours, the plan stops at the paces of a {{vma}} km/h VMA, already high for your level. Aim lower, or enter your VMA.",
       "goalKnown": "This time calls for a VMA of about {{required}} km/h, yours is {{vma}} km/h. Aim lower, or give yourself more time.",

@@ -1301,7 +1301,9 @@
       "aimHint": {
         "finish": "Progresión gradual, mucha resistencia.",
         "time": "Equilibrio entre calidad y resistencia.",
-        "compete": "Más intensidad, más volumen."
+        "compete": "Más intensidad, más volumen.",
+        "firstTime": "Sin un tiempo objetivo, un primer plan se parece mucho al de terminar: escribe el tuyo abajo si tienes uno.",
+        "firstCompete": "A tu nivel, rendir y buscar un tiempo dan casi el mismo plan."
       },
       "see": "Ver mi plan",
       "weeklyKmHint": "Tu plan parte de ahí. Sin respuesta, parte de la referencia de tu nivel. ¿Aún no corres? Escribe 0.",
@@ -1329,6 +1331,8 @@
       "noVmaGoal": "Ritmos calculados a partir de tu objetivo, al no tener tu VAM.",
       "noVmaGoalAs5k": "Ritmos calculados a partir de tu objetivo, como si corrieras 5 km en unos {{time}}. Si es demasiado rápido para ti, apunta más bajo o indica tu VAM.",
       "noVmaLink": "Indicarla en tu perfil",
+      "shortTitle": "Algo justo para esta distancia",
+      "short": "Con este punto de partida y esta fecha, el plan queda por debajo de lo recomendado para esta carrera. Una fecha más lejana, un día más por semana o una carrera más corta ayudarían. También puedes crearlo así y contar con caminar un poco al final.",
       "goalTitle": "Objetivo muy ambicioso",
       "goalEstimated": "Este tiempo exige una VAM de unos {{required}} km/h. Sin la tuya, el plan se queda en los ritmos de una VAM de {{vma}} km/h, ya alta para tu nivel. Apunta más bajo o indica tu VAM.",
       "goalKnown": "Este tiempo exige una VAM de unos {{required}} km/h, la tuya es de {{vma}} km/h. Apunta más bajo o date más tiempo.",

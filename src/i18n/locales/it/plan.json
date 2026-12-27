@@ -1311,7 +1311,9 @@
       "aimHint": {
         "finish": "Progressione dolce, tanta resistenza.",
         "time": "Equilibrio tra qualità e resistenza.",
-        "compete": "Più intensità, più volume."
+        "compete": "Più intensità, più volume.",
+        "firstTime": "Senza un tempo obiettivo, un primo piano resta vicino a quello per finire: scrivi qui sotto il tuo, se ne hai uno.",
+        "firstCompete": "Al tuo livello, puntare alla prestazione o a un tempo dà quasi lo stesso piano."
       },
       "see": "Vedi il mio piano",
       "weeklyKmHint": "Il tuo piano parte da lì. Se non rispondi, parte dal volume di riferimento del tuo livello. Non corri ancora? Scrivi 0.",
@@ -1339,6 +1341,8 @@
       "noVmaGoal": "Ritmi calcolati dal tuo obiettivo, senza VAM.",
       "noVmaGoalAs5k": "Ritmi calcolati dal tuo obiettivo, come se corressi 5 km in circa {{time}}. Se è troppo veloce per te, punta più basso o inserisci la tua VAM.",
       "noVmaLink": "Impostala nel tuo profilo",
+      "shortTitle": "Un po' poco per questa distanza",
+      "short": "Con questo punto di partenza e questa data, il piano resta sotto quanto consigliato per questa gara. Una data più lontana, un giorno in più a settimana o una gara più corta aiuterebbero. Puoi anche crearlo così e prevedere di camminare un po' verso la fine.",
       "goalTitle": "Obiettivo molto ambizioso",
       "goalEstimated": "Questo tempo richiede una VAM di circa {{required}} km/h. Senza la tua, il piano si ferma ai ritmi di una VAM di {{vma}} km/h, già alta per il tuo livello. Punta più basso, o inserisci la tua VAM.",
       "goalKnown": "Questo tempo richiede una VAM di circa {{required}} km/h, la tua è di {{vma}} km/h. Punta più basso, o datti più tempo.",

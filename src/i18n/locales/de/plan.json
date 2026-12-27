@@ -1301,7 +1301,9 @@
       "aimHint": {
         "finish": "Sanfte Steigerung, viel Ausdauer.",
         "time": "Gleichgewicht zwischen Intensität und Ausdauer.",
-        "compete": "Mehr Intensität, mehr Umfang."
+        "compete": "Mehr Intensität, mehr Umfang.",
+        "firstTime": "Ohne Zielzeit bleibt ein erster Plan nah an dem zum Ankommen: Trag deine unten ein, wenn du eine hast.",
+        "firstCompete": "Auf deinem Niveau ergeben Leistung und Zielzeit fast denselben Plan."
       },
       "see": "Meinen Plan ansehen",
       "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus. Du läufst noch nicht? Gib 0 ein.",
@@ -1329,6 +1331,8 @@
       "noVmaGoal": "Tempo nach deinem Ziel berechnet, ohne vVO2max.",
       "noVmaGoalAs5k": "Tempo nach deinem Ziel berechnet, als würdest du 5 km in etwa {{time}} laufen. Ist das zu schnell für dich, setz dir ein vorsichtigeres Ziel oder gib deine vVO2max ein.",
       "noVmaLink": "Im Profil eintragen",
+      "shortTitle": "Etwas knapp für diese Distanz",
+      "short": "Mit diesem Ausgangspunkt und diesem Datum bleibt der Plan unter dem, was für dieses Rennen empfohlen wird. Ein späteres Datum, ein Tag mehr pro Woche oder ein kürzeres Rennen würden helfen. Du kannst ihn auch so erstellen und damit rechnen, gegen Ende etwas zu gehen.",
       "goalTitle": "Sehr ehrgeiziges Ziel",
       "goalEstimated": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h. Ohne deine bleibt der Plan beim Tempo einer VMA von {{vma}} km/h, für dein Niveau schon hoch. Setz dir ein vorsichtigeres Ziel oder gib deine VMA ein.",
       "goalKnown": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h, deine liegt bei {{vma}} km/h. Setz dir ein vorsichtigeres Ziel oder gib dir mehr Zeit.",

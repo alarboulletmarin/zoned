@@ -1301,7 +1301,9 @@
       "aimHint": {
         "finish": "Progression douce, beaucoup d'endurance.",
         "time": "Équilibre entre qualité et endurance.",
-        "compete": "Plus d'intensité, plus de volume."
+        "compete": "Plus d'intensité, plus de volume.",
+        "firstTime": "Sans temps visé, un premier plan reste proche de celui pour finir : note ton temps ci-dessous s'il y en a un.",
+        "firstCompete": "À ton niveau, performer et viser un temps donnent presque le même plan."
       },
       "see": "Voir mon plan",
       "weeklyKmHint": "Ton plan démarre de là. Sans réponse, il part du repère de ton niveau. Tu ne cours pas encore ? Écris 0.",
@@ -1329,6 +1331,8 @@
       "noVmaGoal": "Allures calées sur ton objectif, faute de VMA.",
       "noVmaGoalAs5k": "Allures calées sur ton objectif, comme si tu courais 5 km en {{time}} environ. Si c'est trop rapide pour toi, vise plus prudent ou donne ta VMA.",
       "noVmaLink": "La poser dans ton profil",
+      "shortTitle": "Un peu juste pour cette distance",
+      "short": "Avec ce point de départ et cette date, le plan reste sous ce qui est conseillé pour cette course. Une date plus lointaine, un jour de plus par semaine ou une course plus courte t'aideraient. Tu peux aussi le créer ainsi et prévoir de marcher un peu sur la fin.",
       "goalTitle": "Objectif très ambitieux",
       "goalEstimated": "Ce temps demande une VMA d'environ {{required}} km/h. Sans la tienne, le plan s'arrête aux allures d'une VMA de {{vma}} km/h, déjà élevée pour ton niveau. Vise plus prudent, ou renseigne ta VMA.",
       "goalKnown": "Ce temps demande une VMA d'environ {{required}} km/h, la tienne est de {{vma}} km/h. Vise plus prudent, ou donne-toi plus de temps.",

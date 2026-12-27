@@ -11,6 +11,7 @@ import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import { buildPlanWeekModel } from "@/lib/planWeekModel";
 import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
+import { auditPlan } from "@/lib/planGenerator/audit";
 import { goalOutOfReach, planPaces } from "@/lib/planGenerator/goalCalibration";
 import { enduranceIndexFor, predictRaceMinutes } from "@/lib/racePerformance";
 import { formatDecimal } from "@/lib/i18n-utils";
@@ -41,6 +42,9 @@ interface PreviewScreenProps {
   createError: FailureReason | null;
   refine?: ReactNode;
 }
+
+/** Said before the plan is created: a page later, the runner has already committed to it */
+const SHORT_OF_THE_RACE = ["PLAN_TOO_SHORT_FOR_DISTANCE", "WEEKLY_VOLUME_TOO_LOW_FOR_DISTANCE", "LONG_RUN_TOO_SHORT_FOR_DISTANCE"];
 
 const isRun = (workoutId: string, sessionType: string) =>
   workoutId !== "__race_day__" && workoutId !== "__intermediate_race__" && sessionType !== "strength";
@@ -80,6 +84,7 @@ export function PreviewScreen(props: PreviewScreenProps) {
     return { peak, longest: longest || longestRun };
   }, [plan]);
 
+  const isShort = useMemo(() => !!plan && auditPlan(plan).some((f) => SHORT_OF_THE_RACE.includes(f.code)), [plan]);
   const reach = plan && !error ? goalOutOfReach(plan.config) : null;
   // The 5K their goal supposes: the one figure a runner without a VMA can check.
   const { targetPaceMinKm, raceDistance, runnerLevel } = plan?.config ?? {};
@@ -155,6 +160,10 @@ export function PreviewScreen(props: PreviewScreenProps) {
             vma: formatDecimal(String(reach.vma)),
           })}
         </Alert>
+      )}
+
+      {isShort && !error && (
+        <Alert kind="warning" title={t("parcours.preview.shortTitle")}>{t("parcours.preview.short")}</Alert>
       )}
 
       {props.createError && !error && (
