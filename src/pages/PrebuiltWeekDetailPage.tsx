@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useMemo } from "react";
@@ -152,10 +153,12 @@ export function PrebuiltWeekDetailPage() {
       />
 
       <div className="zn-pw" data-dock="true">
-        <Link to={localeTo("/weeks/new/prebuilt", lang)} className="zn-back zn-pw__back">
-          <ArrowLeft />
-          {t("weekly.prebuilt.backToList")}
-        </Link>
+        <PageLine>
+          <Link to={localeTo("/weeks/new/prebuilt", lang)} className="zn-back">
+            <ArrowLeft />
+            {t("weekly.prebuilt.backToList")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           <div className="zn-pw__head">
@@ -163,12 +166,12 @@ export function PrebuiltWeekDetailPage() {
               className="zn-stack zn-pw__headtext"
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
-              <span className="zn-kicker">{kicker}</span>
               <FallbackRow mark={title.mark} below>
-                <h1 className="zn-display" data-level="2" lang={title.lang}>
+                <h1 className="zn-display" data-level="3" lang={title.lang}>
                   {name}
                 </h1>
               </FallbackRow>
+              <span className="zn-kicker">{kicker}</span>
               <p className="zn-body zn-body--lead zn-pw__lede"><LocalText of={week} field="description" /></p>
             </div>
 

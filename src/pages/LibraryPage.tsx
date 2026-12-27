@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
@@ -430,11 +431,13 @@ export function LibraryPage() {
       <div className="zn-lib">
         {/* 1, le catalogue, nommé et compté, et les pages voisines */}
         <header className="zn-lib__head">
-          <span className="zn-kicker">
-            {stats.workouts > 0
-              ? t("catalogueFamilies", { workouts: stats.workouts, families: categories.length })
-              : "\u00a0"}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {stats.workouts > 0
+                ? t("catalogueFamilies", { workouts: stats.workouts, families: categories.length })
+                : "\u00a0"}
+            </span>
+          </PageLine>
           <h1 className="zn-display zn-lib__title" data-level="2">
             {t("title")}
           </h1>

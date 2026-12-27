@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useId, useState, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -136,18 +137,20 @@ export function FreePlanCreatePage() {
 
       <div className="zn-wiz">
         <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
-          <Link to="/plan/new" className="zn-back zn-wiz__lone">
-            <ArrowLeft />
-            {t("freePlan.back")}
-          </Link>
+          <PageLine>
+            <Link to="/plan/new" className="zn-back">
+              <ArrowLeft />
+              {t("freePlan.back")}
+            </Link>
+          </PageLine>
 
           <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+            <h1 className="zn-display" data-level="3">
+              {t("freePlan.heading")}
+            </h1>
             <span className="zn-kicker">
               {t("freePlan.kicker", { min: MIN_WEEKS, max: MAX_WEEKS })}
             </span>
-            <h1 className="zn-display" data-level="2">
-              {t("freePlan.heading")}
-            </h1>
             <p
               className="zn-body zn-body--lead zn-measure"
               style={{ "--measure": "54ch" } as CSSProperties}

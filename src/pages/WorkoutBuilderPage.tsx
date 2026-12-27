@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { renameCustomWorkout } from "@/lib/customWorkoutStorage";
 import { getLanguage } from "@/lib/i18n-utils";
 import { useState, useCallback, useReducer, useRef, useEffect, useMemo, type CSSProperties } from "react";
@@ -116,9 +117,11 @@ function WorkoutListView() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <span className="zn-kicker">
-            {t("calculators:workoutBuilder.listKicker", { count: workouts.length })}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {t("calculators:workoutBuilder.listKicker", { count: workouts.length })}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("calculators:workoutBuilder.myWorkouts")}
           </h1>

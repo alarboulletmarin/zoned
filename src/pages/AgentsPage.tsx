@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { useLanguage, usePickLocale } from "@/lib/i18n-utils";
 import { type CSSProperties } from "react";
@@ -77,8 +78,10 @@ export function AgentsPage() {
 
       <div className="zn-agents">
         <section className="zn-section">
-          <div className="zn-stack" style={{ "--gap": "var(--sp-10)" } as CSSProperties}>
-            <span className="zn-kicker">{t("agentsPage.kicker")}</span>
+          <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+            <PageLine>
+              <span className="zn-kicker">{t("agentsPage.kicker")}</span>
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("agentsPage.title")}
             </h1>

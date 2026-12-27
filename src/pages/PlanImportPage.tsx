@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -113,6 +114,10 @@ export function PlanImportPage() {
         {head(t("import.title"))}
         <div className="zn-planshared">
           <section className="zn-planshared__head">
+            <PageLine />
+            <h1 className="zn-display" data-level="3">
+              {t("import.title")}
+            </h1>
             <Spinner size={22} label={t("import.loading")} />
           </section>
         </div>
@@ -128,6 +133,10 @@ export function PlanImportPage() {
         {head(t("import.title"))}
         <div className="zn-planshared">
           <section className="zn-planshared__head">
+            <PageLine />
+            <h1 className="zn-display" data-level="3">
+              {t("import.title")}
+            </h1>
             <Alert kind="error" title={t("import.failedTitle")} action={back}>
               {message}
             </Alert>
@@ -151,8 +160,10 @@ export function PlanImportPage() {
         {head(t("import.title"))}
         <div className="zn-planshared">
           <section className="zn-planshared__head">
-            <span className="zn-kicker">{t("import.invalidKicker", { count: state.errors.length })}</span>
-            <h1 className="zn-display" data-level="2">
+            <PageLine>
+              <span className="zn-kicker">{t("import.invalidKicker", { count: state.errors.length })}</span>
+            </PageLine>
+            <h1 className="zn-display" data-level="3">
               {t("import.invalidTitle")}
             </h1>
             <p className="zn-body zn-body--lead zn-measure">{t("import.invalidLead")}</p>
@@ -206,8 +217,10 @@ export function PlanImportPage() {
       {head(planName)}
       <div className="zn-planshared">
         <section className="zn-planshared__head">
-          <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
-          <h1 className="zn-display" data-level="2">
+          <PageLine>
+            <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
+          </PageLine>
+          <h1 className="zn-display" data-level="3">
             {planName}
           </h1>
           <p className="zn-body zn-body--lead zn-measure">

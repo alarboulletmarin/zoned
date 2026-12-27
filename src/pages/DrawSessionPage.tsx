@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { IconProps } from "@/components/icons";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
@@ -306,15 +307,17 @@ export function DrawSessionPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <span className="zn-kicker">
-            {catalog.length > 0
-              ? t("catalogue", {
-                  workouts: catalog.length,
-                  categories: categories.length,
-                  disciplines: DISCIPLINES.length,
-                })
-              : " "}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {catalog.length > 0
+                ? t("catalogue", {
+                    workouts: catalog.length,
+                    categories: categories.length,
+                    disciplines: DISCIPLINES.length,
+                  })
+                : " "}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("draw.title")}
           </h1>

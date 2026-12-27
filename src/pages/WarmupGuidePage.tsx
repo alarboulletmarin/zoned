@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -135,11 +136,13 @@ export function WarmupGuidePage() {
 
       <div className="zn-sheetpage">
         <header className="zn-sheetpage__head">
-          <Link to="/guides" className="zn-back">
-            <ArrowLeft />
-            {t("backToGuides")}
-          </Link>
-          <h1 className="zn-display" data-level="2">
+          <PageLine>
+            <Link to="/guides" className="zn-back">
+              <ArrowLeft />
+              {t("backToGuides")}
+            </Link>
+          </PageLine>
+          <h1 className="zn-display" data-level="3">
             {t("warmup.title")}
           </h1>
           <p className="zn-body zn-body--lead">{t("warmup.subtitle")}</p>

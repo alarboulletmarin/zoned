@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useMemo, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -48,16 +49,18 @@ export function FavoritesPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <span className="zn-kicker">
-            {/* useAppStats counts the whole catalogue behind two extra chunk
-                loads, so the total is 0 for a beat after this page is ready. */}
-            {stats.workouts > 0
-              ? t("common:favorites.kicker", {
-                  count: favoriteWorkouts.length,
-                  total: stats.workouts,
-                })
-              : " "}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {/* useAppStats counts the whole catalogue behind two extra chunk
+                  loads, so the total is 0 for a beat after this page is ready. */}
+              {stats.workouts > 0
+                ? t("common:favorites.kicker", {
+                    count: favoriteWorkouts.length,
+                    total: stats.workouts,
+                  })
+                : " "}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("common:favorites.title")}
           </h1>

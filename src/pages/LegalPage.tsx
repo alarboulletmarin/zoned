@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { Trans, useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { CODE_LICENSE, CONTENT_LICENSE } from "@/lib/agentApi/constants";
@@ -8,6 +9,7 @@ export function LegalPage() {
     <div className="zn-legal">
       <SEOHead title={t("legal.title")} description={t("legal.description")} canonical="/legal" />
       <section className="zn-section zn-stack">
+        <PageLine />
         <h1 className="zn-display" data-level="2">{t("legal.title")}</h1>
         <p className="zn-body zn-measure">{t("legal.publisher")}</p>
         <h2 className="zn-title" data-level="3">{t("legal.host")}</h2>

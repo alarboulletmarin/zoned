@@ -371,10 +371,8 @@ export function HomePage() {
           palette. */}
 
       <section
-        className="zn-section zn-split zn-home__week"
-        style={
-          { "--split": "340px 1fr", "--gap": "var(--sp-18)" } as CSSProperties
-        }
+        className="zn-section zn-stack"
+        style={{ "--gap": "var(--sp-12)" } as CSSProperties}
         aria-labelledby="home-week-title"
       >
         <SectionHead
@@ -383,8 +381,8 @@ export function HomePage() {
           title={t("homepage:home.s02.title")}
           body={t("homepage:home.s02.body")}
         />
-        {/* --gap is re-stated here: the section sets one for its own two
-            columns, and custom properties inherit. */}
+        {/* --gap is re-stated here: the section sets its own, and custom
+            properties inherit. */}
         <div className="zn-grid" style={{ "--gap": "var(--gap-grid)" } as CSSProperties}>
           {suggested.map(({ sport, workout, Icon }) => (
             <div

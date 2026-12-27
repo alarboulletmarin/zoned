@@ -114,16 +114,3 @@
   overflow-wrap: anywhere;
 }
 
-/* ── the week's three sessions ────────────────────────────────────────── */
-
-/* .zn-split stacks at 900px, which is the right line for a two-column band of
-   prose. It is the wrong one here: this split puts a 340px title column and a
-   72px gap in front of a THREE-card grid, so between 901 and 1200 the cards
-   are 142px wide, a name, a profile and a fact line crushed into a strip.
-   The band stacks until the grid can hold three readable columns. */
-@media (max-width: 1200px) {
-  .zn-home__week {
-    grid-template-columns: minmax(0, 1fr);
-    --gap: var(--sp-13);
-  }
-}

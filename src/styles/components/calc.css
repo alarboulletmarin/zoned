@@ -14,7 +14,45 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-12);
-  padding-block-end: var(--sp-15);
+}
+
+/* Sur ordinateur, la saisie et sa réponse à gauche, le tableau à droite, comme
+   la page de séance. Le tableau enjambe toutes les rangées de gauche ; la
+   dernière prend le reste, et une rangée vide ne coûte rien : l'écart est une
+   marge, pas un `row-gap`. */
+@media (min-width: 1024px) {
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: repeat(9, auto) 1fr;
+    gap: 0 var(--sp-15);
+  }
+
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) > * {
+    grid-column: 1;
+    margin-block-start: var(--sp-12);
+  }
+
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) > :is(.zn-calc-head, .zn-calc-why, .zn-calc-next) {
+    grid-column: 1 / -1;
+  }
+
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) > .zn-calc-head {
+    margin-block-start: 0;
+  }
+
+  .zn-calc > .zn-calc-section:has(> .zn-calc-tablebox) {
+    grid-column: 2;
+    grid-row: 2 / 11;
+  }
+
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) > .zn-calc-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zn-calc:has(> .zn-calc-section > .zn-calc-tablebox) .zn-zfig__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* ── en-tête ──────────────────────────────────────────────────────────── */
@@ -22,7 +60,7 @@
 .zn-calc-head {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-6);
 }
 
 .zn-calc-head__kicker {
@@ -530,6 +568,12 @@
   color: var(--text-faint);
 }
 
+/* À trois de front, un mot (à poser) au corps d'un chiffre se coupait. */
+.zn-calc-tiles[data-cols="3"] > [data-empty] .zn-calc-tile__value {
+  font-size: var(--fs-body);
+  overflow-wrap: normal;
+}
+
 .zn-calc-tile[data-empty] .zn-calc-tile__foot {
   color: var(--text-body);
   font-weight: var(--fw-medium);
@@ -617,7 +661,7 @@ a.zn-calc-tile:hover {
 .zn-calc-hub__head {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-5);
+  gap: var(--sp-6);
 }
 
 .zn-calc-hub__titles {
@@ -634,7 +678,7 @@ a.zn-calc-tile:hover {
   .zn-calc-hub__titles {
     flex-direction: row;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: var(--sp-15);
   }
 

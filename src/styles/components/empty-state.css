@@ -5,17 +5,16 @@
    either (docs/doodles.md, Plus aucune ligne): its vermillon sole says the
    contact on its own.
 
-   Centred, at every width: the figure, then the title, the cause and the
-   action under it. It was left-aligned, the words beside the figure on a wide
-   screen, and read as a block forgotten in the corner of an empty page. The
-   lines are balanced, so a sentence breaks into even lines instead of leaving
-   two words alone on the last one. */
+   On the page's left edge, at every width, like the title above it: the
+   figure, then the title, the cause and the action under it. Centred, it made
+   a second axis on a page where everything else starts at the left. The lines
+   are balanced, so a sentence breaks into even lines instead of leaving two
+   words alone on the last one. */
 
 .zn-empty {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
 }
 
 /* The scene: the figure, aligned on its sole. */
@@ -60,7 +59,7 @@
 .zn-empty__body {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--sp-4);
   min-inline-size: 0;
   padding-block-start: var(--sp-10);

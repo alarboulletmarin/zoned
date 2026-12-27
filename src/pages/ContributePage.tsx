@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -39,9 +40,11 @@ export function ContributePage() {
         <section className="zn-section">
           <div
             className="zn-stack"
-            style={{ "--gap": "var(--sp-10)" } as CSSProperties}
+            style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
-            <span className="zn-kicker">{t(mode === "translation" ? "translation.kicker" : "kicker")}</span>
+            <PageLine>
+              <span className="zn-kicker">{t(mode === "translation" ? "translation.kicker" : "kicker")}</span>
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("title")}
             </h1>

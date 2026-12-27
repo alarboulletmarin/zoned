@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import {
   useCallback,
   useEffect,
@@ -801,10 +802,12 @@ export function WeekViewPage() {
       <SEOHead noindex title={displayName} canonical={`/weeks/${plan.id}`} />
 
       <div className="zn-pw" data-dock="true">
-        <Link to="/weeks" className="zn-back zn-pw__back">
-          <ArrowLeft size={16} />
-          {t("library:weekly.list.title")}
-        </Link>
+        <PageLine>
+          <Link to="/weeks" className="zn-back">
+            <ArrowLeft size={16} />
+            {t("library:weekly.list.title")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           {/* The board takes the whole column. A tool, the generator or the

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
@@ -88,12 +89,14 @@ export function CollectionsPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <span className="zn-kicker">
-            {t("collections.kicker", {
-              collections: collections.length,
-              groups: COLLECTION_GROUPS.length,
-            })}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {t("collections.kicker", {
+                collections: collections.length,
+                groups: COLLECTION_GROUPS.length,
+              })}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("collections.title")}
           </h1>

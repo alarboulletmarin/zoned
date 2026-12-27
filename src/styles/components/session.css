@@ -26,8 +26,9 @@
 
 /* Back, then the trail. Mono, because a breadcrumb is a path and not prose. */
 .zn-session__trail {
+  block-size: var(--sp-14);
+  margin-block-end: calc(-1 * var(--sp-2));
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-4) var(--sp-6);
   padding-inline: var(--pad-screen-x);
@@ -102,7 +103,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-18);
   align-items: start;
-  padding: var(--sp-17) var(--pad-screen-x) var(--hero-pad-end);
+  padding: var(--sp-6) var(--pad-screen-x) var(--hero-pad-end);
 }
 
 .zn-session__hero:has(> .zn-slot) {
@@ -152,7 +153,6 @@
   .zn-session__hero {
     --hero-pad-end: var(--sp-14);
     gap: var(--sp-12);
-    padding-block-start: var(--sp-13);
   }
 
   /* "Structure de la séance" at h1 is the page's second h1-sized thing, under
@@ -541,7 +541,7 @@
 .zn-shared__head {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-11);
+  gap: var(--sp-6);
 }
 
 /* Les bandes se séparent par l'espace seul. Celle-ci payait 44 px de marge ET
@@ -618,10 +618,6 @@
    profile starts within the first screen instead of 200px below it. */
 @media (max-width: 640px) {
   /* One line of 11px mono under a 24px gap, to say where you came from. */
-  .zn-session__trail {
-    padding-block-start: var(--sp-5);
-  }
-
   /* The facts are the session in four words: they earn their place above the
      fold, not their desk padding. */
   .zn-session__fact {
@@ -635,8 +631,7 @@
    page is ink: the code, the marks, the links, the VMA line, the related
    sessions. See docs/seance.md.
 
-   One column up to 1023px, a reading measure wide (--page-tool, shell.css). Up
-   to 640px the actions are docked to the floor, beyond they sit under the
+   One column up to 1023px. Up to 640px the actions are docked to the floor, beyond they sit under the
    title. */
 
 .zn-session__column {
@@ -874,9 +869,9 @@
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    min-block-size: 56px;
+    block-size: var(--sp-14);
+    margin-block-end: calc(-1 * var(--sp-2));
     padding-inline: var(--sp-4);
-    padding-block-start: var(--sp-2);
   }
 
   .zn-session__bar .zn-btn {
@@ -890,16 +885,9 @@
     gap: var(--sp-2);
   }
 
-  .zn-session--run .zn-session__header > h1 {
-    font-size: 26px;
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
   .zn-session__column {
     gap: var(--sp-8);
-    padding: 0 var(--pad-screen-x) var(--sp-17);
+    padding: var(--sp-6) var(--pad-screen-x) var(--sp-17);
   }
 
   .zn-session__h2 {
@@ -908,15 +896,6 @@
 
   .zn-session__meta--fold {
     display: block;
-  }
-}
-
-/* Between the phone and the desk the title kept the 68px of a page's opening,
-   larger than on either of them. */
-@media (min-width: 641px) {
-  .zn-session--run .zn-session__header > h1 {
-    font-size: 44px;
-    line-height: 1.05;
   }
 }
 

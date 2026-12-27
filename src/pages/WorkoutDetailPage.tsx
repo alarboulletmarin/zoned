@@ -643,13 +643,13 @@ export function WorkoutDetailPage() {
         <div className="zn-session__column">
           {/* 1, what the session is, and what to do with it */}
           <header className="zn-session__header">
-            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" data-level="3" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
               {figures.map((figure) => `, ${figure}`)}
             </p>
+            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {workout.sourceWorkoutId && (
               <WorkoutProvenance sourceId={workout.sourceWorkoutId} />
             )}
@@ -1024,6 +1024,9 @@ function StrengthWorkoutDetail({
             className="zn-stack"
             style={{ "--gap": "var(--sp-12)" } as CSSProperties}
           >
+            {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" data-level="3" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
+
             <div
               className="zn-cluster"
               style={{ "--gap": "var(--sp-5)" } as CSSProperties}
@@ -1038,9 +1041,6 @@ function StrengthWorkoutDetail({
                 {tLib("activityToggle.strength")}
               </Badge>
             </div>
-
-            {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
 
             <p className="zn-body zn-body--lead zn-session__lede">
               <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />

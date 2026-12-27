@@ -29,6 +29,15 @@
   margin-inline: calc(var(--pad-screen-x) * -1);
 }
 
+.zn-legal > .zn-section {
+  --gap: var(--sp-6);
+}
+
+/* Two figures side by side are one height, footnote or not. */
+.zn-set__stats {
+  align-items: stretch;
+}
+
 /* A heading inside a band stands off the paragraph it follows. */
 .zn-legal .zn-body + .zn-title {
   margin-block-start: var(--sp-10);

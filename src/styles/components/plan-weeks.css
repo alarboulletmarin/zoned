@@ -46,13 +46,7 @@
   padding-block-start: 0;
 }
 
-/* The back link is chrome, not a band: it sits above the title with no rule
-   of its own. */
-.zn-pw__back {
-  align-self: flex-start;
-}
-
-.zn-pw__back + .zn-pw__band {
+.zn-pageline + .zn-pw__band {
   padding-block-start: var(--sp-6);
 }
 

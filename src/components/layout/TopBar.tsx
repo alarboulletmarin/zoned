@@ -151,13 +151,10 @@ export function TopBar() {
           type="button"
           onClick={openPalette}
           aria-label={t("actions.search")}
+          title={mac ? "⌘K" : "Ctrl+K"}
           className="zn-topbar__tool zn-topbar__tool--search"
         >
           <Search />
-          <span className="zn-topbar__search-text">{t("actions.search")}</span>
-          <span className="zn-topbar__search-hint" aria-hidden>
-            {mac ? "⌘K" : "Ctrl+K"}
-          </span>
         </button>
 
         <DropdownMenu onOpenChange={(open) => {

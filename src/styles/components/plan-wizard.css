@@ -49,10 +49,6 @@
 /* A control that must not stretch to the column it sits in, the back link,
    a disclosure toggle. A stack stretches its children by default, and a ghost
    button spanning the column stops reading as a button. */
-.zn-wiz__lone {
-  align-self: flex-start;
-}
-
 /* ── an answer ────────────────────────────────────────────────────────── */
 
 /* One option in a question: a real radio, drawn.
@@ -303,16 +299,6 @@
 @media (max-width: 640px) {
   .zn-wiz {
     padding-block-end: var(--sp-14);
-  }
-
-  /* La question garde son rang de `h1`, elle perd le corps d'affiche.
-     Dans quel état d'esprit es-tu ? au pas display-2 tenait sur deux
-     lignes de 38 px, soit 70 px ; au pas h2 (22 px depuis le même lot) elle
-     tient sur une ligne de 22. C'est la même phrase, au même rang. */
-  .zn-wiz .zn-display[data-level="2"] {
-    font-size: var(--fs-h2);
-    line-height: var(--lh-h2);
-    letter-spacing: var(--ls-h2);
   }
 
   .zn-wiz__band {

@@ -17,14 +17,12 @@
      to 2560px is no easier to scan) and the contents of the top bar and of the
      footer stop with it, so the logo and the page title stay on one vertical.
 
-     A page has one of three widths, all centred:
-       the frame   1360px, lists, grids and dashboards, the default;
-       a tool      1120px, one thing to do or to read beside its controls;
-       reading     720px, text, a form, a calculator.
-     The width belongs to the page, never to a block inside it: see "content
-     column" below. These two are content widths, without the margins. */
-  --page-max: 1440px;
-  --page-tool: 1120px;
+     Every page has that one width, 1120px of content between its margins,
+     and so do the bar and the footer: the title starts under the logo on
+     every page. There were three widths, each centred, and the title jumped
+     by 120 or 320px from a list to the page it opened.
+     --page-read is a cap for text inside the page, never a page width. */
+  --page-max: 1200px;
   --page-read: 720px;
 
   /* Between the header rule and the first thing on the page. No page adds its
@@ -34,7 +32,6 @@
 
 @media (max-width: 1023px) {
   :root {
-    --page-tool: var(--page-read);
     --page-top: var(--sp-14);
   }
 }
@@ -76,13 +73,9 @@
 /* ── content column ───────────────────────────────────────────────────── */
 
 /* The screen's centred measure plus its side margins, straight off
-   --pad-screen-x.
-
-   The narrow pages are named here and nowhere else, by the root class they
-   already carry. It is the column that narrows, not the page's own block:
-   everything the shell adds around it (the links at the foot of the page, the
-   notice of a missing translation) then starts on the same edge as the title.
-   A page's sheet therefore never sets a width or an auto margin on its root. */
+   --pad-screen-x. A page's sheet never sets a width or an auto margin on its
+   root: everything the shell adds around it (the links at the foot of the
+   page, the notice of a missing translation) starts on the title's edge. */
 .zn-page {
   inline-size: 100%;
   max-inline-size: var(--page-max);
@@ -90,24 +83,47 @@
   padding-inline: var(--pad-screen-x);
 }
 
-.zn-page:has(
-    > .zn-article,
-    > .zn-sheetpage,
-    > .zn-calc:not(.zn-calc-hub),
-    > .zn-ref--term,
-    > .zn-agents,
-    > .zn-legal,
-    > .zn-contrib-page,
-    > .zn-wiz,
-    > .zn-planshared,
-    > .zn-shared,
-    > .zn-session__missing
-  ) {
-  max-inline-size: calc(var(--page-read) + 2 * var(--pad-screen-x));
+/* Running text stops at a reading measure, on the left of the page. */
+.zn-article > *,
+.zn-ref--term > *,
+.zn-legal > .zn-section > * {
+  max-inline-size: var(--page-read);
 }
 
-.zn-page:has(> .zn-session, > .zn-pc) {
-  max-inline-size: calc(var(--page-tool) + 2 * var(--pad-screen-x));
+/* The line above the title (PageLine): the way back, a kicker, or nothing.
+   Its height is fixed, so the title is at one height on every page. The back
+   link keeps its 44px target, which overflows the line evenly. The title
+   block's own gap is --sp-6 everywhere, less these 4px. */
+.zn-pageline {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  block-size: var(--sp-14);
+  margin-block-end: calc(-1 * var(--sp-2));
+  min-inline-size: 0;
+}
+
+.zn-pageline > * {
+  flex: 0 0 auto;
+}
+
+.zn-pageline > .zn-kicker {
+  margin: 0;
+}
+
+:is(.zn-pageline, .zn-session__trail, .zn-pc__bar) > .zn-back {
+  align-self: center;
+}
+
+/* Beside a way back, the kicker is what gives when the line runs out. */
+.zn-pageline > .zn-back + .zn-kicker,
+.zn-pageline > .zn-kicker:only-child,
+.zn-pageline > nav {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The reserve a lazy route holds while it loads. It is a viewport tall for one

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 // src/pages/GlossaryTermPage.tsx
@@ -102,7 +103,7 @@ export function GlossaryTermPage() {
       <div className="zn-ref zn-ref--term">
         {/* 1, the way out. GlossaryDetail prints the term's own title, so
             this band carries nothing else. */}
-        <div className="zn-ref__head zn-cluster">
+        <PageLine>
           {canGoBack && (
             <button
               type="button"
@@ -117,7 +118,7 @@ export function GlossaryTermPage() {
             <Book />
             {t("backToGlossary")}
           </Link>
-        </div>
+        </PageLine>
 
         {/* 2, the term itself, in a reading column */}
         <div className="zn-ref__column">

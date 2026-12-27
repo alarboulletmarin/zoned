@@ -3,9 +3,7 @@
    et le plan qui se dessine à droite (dates, choix, toi et ta semaine), toute la
    largeur pour l'objectif et l'aperçu. */
 .zn-pc {
-  /* La colonne d'une question, et le calendrier. La largeur de la page est
-     celle d'un outil (shell.css) : la barre, le titre et les réponses partent
-     du même bord. */
+  /* La colonne d'une question, et le calendrier. */
   --zn-pc-question: 600px;
   --zn-pc-calendar: 420px;
 
@@ -17,6 +15,8 @@
 
 /* La barre : retour à gauche, la progression à droite. */
 .zn-pc__bar {
+  block-size: var(--sp-14);
+  margin-block-end: calc(-1 * var(--sp-6));
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -485,7 +485,7 @@
 .zn-sheetpage__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-8);
+  gap: var(--sp-6);
   margin-block-end: var(--sp-11);
 }
 

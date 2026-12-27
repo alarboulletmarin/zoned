@@ -99,6 +99,13 @@ button.zn-calc-tile:hover {
   }
 }
 
+/* Four levels, whole, in a phone's card. */
+@media (max-width: 400px) {
+  .zn-num__field .zn-segmented__item {
+    padding-inline: var(--sp-4);
+  }
+}
+
 /* A label, its control, and the line that says what is wrong with it. */
 .zn-num__field {
   display: flex;

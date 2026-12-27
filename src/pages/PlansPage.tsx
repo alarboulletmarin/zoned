@@ -1,8 +1,9 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { AssistantPrompt } from "@/components/domain/plan/AssistantPrompt";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Calendar, Plus, ArrowRight, Trash2, Upload, FlaskConical } from "@/components/icons";
+import { Calendar, Plus, ArrowRight, Trash2, Upload } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
@@ -195,12 +196,14 @@ export function PlansPage() {
       <div className="zn-plans">
         <section className="zn-plans__head">
           <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}>
-            {planCount > 0 && (
-              <span className="zn-kicker">
-                {t("plansPage.headCount", { count: planCount })}, {" "}
-                {t("plansPage.headActive", { count: activePlans.length })}
-              </span>
-            )}
+            <PageLine>
+              {planCount > 0 && (
+                <span className="zn-kicker">
+                  {t("plansPage.headCount", { count: planCount })}, {" "}
+                  {t("plansPage.headActive", { count: activePlans.length })}
+                </span>
+              )}
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("plansPage.title")}
             </h1>
@@ -216,9 +219,9 @@ export function PlansPage() {
 
           <div className="zn-plans__actions">
             {/* L'import reste en tête même à zéro plan : c'est la voie de
-                quelqu'un qui arrive avec un fichier. Il est discret, la
-                création est le seul aplat de l'écran. */}
-            <Button variant="ghost" onClick={handleImport}>
+                quelqu'un qui arrive avec un fichier. Il est au
+                contour, la création est le seul aplat de l'écran. */}
+            <Button variant="outline" onClick={handleImport}>
               <Upload />
               {t("plansPage.import")}
             </Button>
@@ -288,12 +291,9 @@ export function PlansPage() {
               hint={
                 // La science vient APRÈS le seul bouton qui compte : posée
                 // avant, elle le repoussait sous le pli.
-                <Button variant="ghost" size="sm" asChild>
-                  <Link to="/plans/methodology">
-                    <FlaskConical />
-                    {t("plansPage.science")}
-                  </Link>
-                </Button>
+                <Link to="/plans/methodology" className="zn-inline-link">
+                  {t("plansPage.science")}
+                </Link>
               }
             />
             {/* Said outright: a triathlete otherwise searches for it. */}

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -76,9 +77,11 @@ export function AboutPage() {
         <section className="zn-section">
           <div
             className="zn-stack"
-            style={{ "--gap": "var(--sp-10)" } as CSSProperties}
+            style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
-            <span className="zn-kicker">{t("content:aboutPage.kicker")}</span>
+            <PageLine>
+              <span className="zn-kicker">{t("content:aboutPage.kicker")}</span>
+            </PageLine>
             <h1 className="zn-display" data-level="2" style={{ maxInlineSize: "18ch" }}>
               {t("content:about.title")}
             </h1>
@@ -174,7 +177,7 @@ export function AboutPage() {
         <section className="zn-section" aria-labelledby="about-support-title">
           <div
             className="zn-stack"
-            style={{ "--gap": "var(--sp-10)" } as CSSProperties}
+            style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
             <h2 id="about-support-title" className="zn-title" data-level="3">
               {t("donate.title")}
