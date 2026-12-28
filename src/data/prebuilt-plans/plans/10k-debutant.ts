@@ -431,15 +431,17 @@ export const plan10kDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 3,
-          "workoutId": "FAR-017",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 31,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 60 m",
           "targetDurationMin": 31,
           "loadScore": 39.1,
-          "targetDistanceKm": 4
+          "scaledRepetitions": 6,
+          "targetDistanceKm": 4,
+          "standsFor": "FAR-017"
         },
         {
           "dayOfWeek": 4,
@@ -686,15 +688,17 @@ export const plan10kDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 3,
-          "workoutId": "FAR-018",
+          "workoutId": "FAR-010",
           "sessionType": "fartlek",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
+          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
           "targetDurationMin": 36,
           "loadScore": 44.2,
-          "targetDistanceKm": 4.5
+          "scaledRepetitions": 8,
+          "targetDistanceKm": 4.5,
+          "standsFor": "FAR-018"
         },
         {
           "dayOfWeek": 4,

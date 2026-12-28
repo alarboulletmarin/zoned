@@ -16,10 +16,10 @@
 import { describe, expect, test } from "bun:test";
 import { generatePlan } from "./index";
 import { loadAllWorkouts } from "@/data/workouts";
-import type { AssistedPlanConfig, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
+import type { AssistedPlanConfig, PlanSession, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
 import { LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
-import { writtenProgram } from "./progressions";
+import { stepOf, writtenProgram } from "./progressions";
 import { isHillyTemplate, isOffDistanceLongRun, isQualityLongRun } from "./selector";
 
 const DISTANCES: RaceDistance[] = ["5K", "10K", "semi", "marathon", "trail_short", "trail", "ultra"];
@@ -128,14 +128,19 @@ describe("difficulty calibration on every profile", () => {
     });
   });
 
-  test("a road plan keeps its hills in its hill sessions", async () => {
+  test("a road plan holds one hilly easy run every other week at most, never the long run, a light week nor the taper", async () => {
     await each((c, plan, byId) => {
       if (!ROAD.has(c.raceDistance)) return;
+      let last = -1;
       for (const week of plan.weeks) {
-        for (const s of runsOf(week)) {
-          if (s.isKeySession) continue;
-          expect(isHillyTemplate(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
+        const hilly = runsOf(week).filter((s) => !s.isKeySession && isHillyTemplate(byId.get(s.workoutId)!));
+        expect(hilly.some((s) => s.sessionType === "long_run"), `${c.label} S${week.weekNumber}`).toBe(false);
+        if (hilly.length > 0) {
+          expect(week.weekNumber - last, `${c.label} S${week.weekNumber}`).toBeGreaterThan(1);
+          last = week.weekNumber;
         }
+        const isLight = week.isRecoveryWeek || week.phase === "taper" || c.runnerLevel === "beginner";
+        expect(hilly.length, `${c.label} S${week.weekNumber}`).toBeLessThanOrEqual(isLight ? 0 : 1);
       }
     });
   });
@@ -219,16 +224,14 @@ describe("difficulty calibration on every profile", () => {
     });
   });
 
-  test("beginners and intermediates meet the same key session two weeks running", async () => {
+  test("beginners and intermediates work on the same step two weeks running, never on the same session three times", async () => {
     await each((c, plan) => {
       if (DL[c.runnerLevel] > DL.intermediate) return;
       const loadWeeks = plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper");
-      let repeats = 0;
-      for (let i = 1; i < loadWeeks.length; i++) {
-        const before = new Set(runsOf(loadWeeks[i - 1]).filter((s) => s.isKeySession).map((s) => s.workoutId));
-        if (runsOf(loadWeeks[i]).some((s) => s.isKeySession && before.has(s.workoutId))) repeats++;
-      }
-      expect(repeats, c.label).toBeGreaterThan(0);
+      const keys = loadWeeks.map((w) => runsOf(w).filter((s) => s.isKeySession));
+      const step = (s: PlanSession) => (s.standsFor ?? stepOf(s)).split(" x")[0];
+      expect(keys.some((now, i) => i > 0 && now.some((s) => keys[i - 1].some((b) => step(b) === step(s)))), c.label).toBe(true);
+      expect(keys.some((now, i) => i > 1 && now.some((s) => [1, 2].every((n) => keys[i - n].some((b) => stepOf(b) === stepOf(s))))), c.label).toBe(false);
     });
   });
 });

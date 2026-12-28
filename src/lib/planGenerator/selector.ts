@@ -38,7 +38,7 @@ export const RACE_SPECIFIC_FALLBACK: Record<DistanceProfile, WorkoutCategory[]> 
   trail: ["trail", "hills"],
 };
 
-const DIFFICULTY_LEVELS: Record<Difficulty, number> = {
+export const DIFFICULTY_LEVELS: Record<Difficulty, number> = {
   beginner: 1,
   intermediate: 2,
   advanced: 3,

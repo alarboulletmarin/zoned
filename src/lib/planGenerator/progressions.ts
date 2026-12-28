@@ -161,7 +161,7 @@ const INTERMEDIATE_KM_PER_RUN = 7;
 
 const idOf = (step: string) => step.split(" x")[0];
 
-const stepSlot = (step: string, dayOfWeek: number): WeekSlot =>
+export const stepSlot = (step: string, dayOfWeek: number): WeekSlot =>
   ({ dayOfWeek, slotType: "key_quality", workoutId: idOf(step), repetitions: Number(step.split(" x")[1]) || undefined });
 
 /** The step a session of the plan stands for */
@@ -440,6 +440,8 @@ const LIGHT_RUN_MIN = 25;
 const maxEasyMin = (level: Difficulty, easyRuns: number) => (level === "elite" ? 80 : level === "beginner" || level === "advanced" || easyRuns < 2 ? 75 : 60);
 /** Next to a harder session, an easy run stays well short of the long one */
 const EASY_SHARE_OF_LONG = 0.6;
+/** And in any week, an easy run is clearly shorter than the long one */
+const MOST_OF_LONG = 0.8;
 /** The most a full week holds of the biggest one so far, and a light or taper one */
 const fullWeekShare = (level: Difficulty) => (level === "beginner" ? 1.15 : level === "intermediate" ? 1.1 : 1.07);
 const LIGHT_WEEK_SHARE = 0.8;
@@ -469,8 +471,9 @@ export interface WeeksBefore {
  * From 40 km a week the easy runs give way first, by a fifth at most: a marathon
  * needs its long run more than ten minutes of each of them.
  */
-export function fitWrittenWeek(sessions: PlanSession[], targetKm: number, easyPace: number, isFullWeek: boolean, before?: WeeksBefore, level: Difficulty = "beginner", longRunPace = easyPace): void {
+export function fitWrittenWeek(sessions: PlanSession[], targetKm: number, easyPace: number, isFullWeek: boolean, before?: WeeksBefore, level: Difficulty = "beginner", longRunPace = easyPace, longestMin = Infinity): void {
   const longRun = sessions.find((s) => s.sessionType === "long_run")!;
+  const wantedKm = longRun.targetDistanceKm!;
   const easy = sessions.filter((s) => s.workoutId === EASY_RUN);
   const stepKm = sessions.reduce((sum, s) => sum + (s.isKeySession ? s.targetDistanceKm! : 0), 0);
   const minutesOf = (km: number) => Math.max(MIN_RUN_MIN, toFive(km * longRunPace));
@@ -494,6 +497,14 @@ export function fitWrittenWeek(sessions: PlanSession[], targetKm: number, easyPa
     const blocksKm = longRun.scaledRepetitions ? (minutesWithBlocks(stepOf(longRun)) - SHORTER_EASY_ENDS) / easyPace : 0;
     const floor = Math.max(isFullWeek ? before.longRunKm : 0, easyFor(minutes, easyPace).targetDistanceKm!, Math.ceil(blocksKm * 2) / 2);
     if (tooMuch > 0) longRun.targetDistanceKm = Math.min(longRun.targetDistanceKm!, Math.max(floor, Math.floor((longRun.targetDistanceKm! - tooMuch) * 2) / 2));
+  }
+  // The longest run of the week has to feel like it: it takes over what the easy runs give up, up to its own limit
+  while (easy.length && minutes > minutesOf(longRun.targetDistanceKm!) * MOST_OF_LONG) {
+    const clearKm = Math.ceil((Math.ceil(Math.max(MIN_RUN_MIN, minutes - 5) / MOST_OF_LONG / 5) * 5 / longRunPace) * 2) / 2;
+    if (minutes === MIN_RUN_MIN) { longRun.targetDistanceKm = clearKm; break; }
+    const spareKm = easy.length * (easyFor(minutes, easyPace).targetDistanceKm! - easyFor(minutes - 5, easyPace).targetDistanceKm!);
+    minutes -= 5;
+    longRun.targetDistanceKm = Math.max(longRun.targetDistanceKm!, Math.min(longRun.targetDistanceKm! + spareKm, clearKm, Math.max(wantedKm, Math.floor((longestMin / longRunPace) * 2) / 2)));
   }
   longRun.estimatedDurationMin = longRun.targetDurationMin = minutesOf(longRun.targetDistanceKm!);
   if (level === "beginner" && longRun.workoutId === LONG_RUN && longRun.estimatedDurationMin > WALK_BREAKS_OVER_MIN) longRun.workoutId = LONG_RUN_WALK;
@@ -521,7 +532,7 @@ const { steady, steadyBlocks, hour, race, reminder, fast } = BY_EFFORT_ALONE;
 const EFFORT_OF: Record<string, typeof steady> = {
   "RP-024": steady, "RP-026": steady, "RP-030": steady, "RP-027": steady, "RP-028": steady, "RP-029": steady,
   "RP-017": race, "RP-018": race, "RP-025": race, "RP-031": race,
-  "LR-023": steadyBlocks, "LR-024": steadyBlocks, "THR-002": hour, "VMA-006": fast,
+  "LR-023": steadyBlocks, "LR-024": steadyBlocks, "THR-002": hour, "THR-022": hour, "THR-023": hour, "VMA-006": fast, "VMA-001": fast, "VMA-013": fast, "TMP-012": steady,
 };
 
 /**
@@ -530,7 +541,7 @@ const EFFORT_OF: Record<string, typeof steady> = {
  * number on the page reads as an order.
  */
 export function runByEffort(s: PlanSession, knowsPace: boolean, isRaceWeek = false): PlanSession {
-  const effort = PICK_UPS.includes(s.workoutId) ? BY_FEEL : knowsPace ? undefined : EFFORT_OF[s.workoutId];
+  const effort = PICK_UPS.includes(s.workoutId) || s.workoutId === "FAR-010" ? BY_FEEL : knowsPace ? undefined : EFFORT_OF[s.workoutId];
   return effort ? { ...s, ...(isRaceWeek && effort === race ? reminder : effort) } : s;
 }
 

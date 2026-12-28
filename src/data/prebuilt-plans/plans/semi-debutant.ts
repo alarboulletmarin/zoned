@@ -479,15 +479,17 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-017",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 31,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 60 m",
           "targetDurationMin": 31,
           "loadScore": 39.1,
-          "targetDistanceKm": 4
+          "scaledRepetitions": 6,
+          "targetDistanceKm": 4,
+          "standsFor": "FAR-017"
         },
         {
           "dayOfWeek": 4,
@@ -876,15 +878,17 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-018",
+          "workoutId": "FAR-010",
           "sessionType": "fartlek",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
+          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
           "targetDurationMin": 36,
           "loadScore": 44.2,
-          "targetDistanceKm": 4.5
+          "scaledRepetitions": 8,
+          "targetDistanceKm": 4.5,
+          "standsFor": "FAR-018"
         },
         {
           "dayOfWeek": 4,
@@ -1177,16 +1181,17 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "RP-024",
+          "workoutId": "RP-026",
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 8 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 10 min",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 10 min",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "scaledRepetitions": 2,
-          "targetDistanceKm": 5.5
+          "targetDistanceKm": 5.5,
+          "standsFor": "RP-024 x2"
         },
         {
           "dayOfWeek": 4,

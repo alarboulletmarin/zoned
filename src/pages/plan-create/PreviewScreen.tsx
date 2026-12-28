@@ -16,6 +16,7 @@ import { goalOutOfReach, planPaces } from "@/lib/planGenerator/goalCalibration";
 import { enduranceIndexFor, predictRaceMinutes } from "@/lib/racePerformance";
 import { formatDecimal } from "@/lib/i18n-utils";
 import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
+import { preparationWeeks } from "@/lib/planUtils";
 import type { FailureReason } from "@/lib/failure";
 import type { TrainingPlan } from "@/types/plan";
 import { usePlanTemplates } from "./useLivePlan";
@@ -94,7 +95,7 @@ export function PreviewScreen(props: PreviewScreenProps) {
 
   const recovery = plan !== null && plan !== undefined && hasRaceRecovery(plan);
   const end = plan
-    ? (recovery ? undefined : raceDate) ?? addDaysToDate(isoDateOnly(getPlanMonday(plan)), plan.totalWeeks * 7 - 1)
+    ? raceDate ?? addDaysToDate(isoDateOnly(getPlanMonday(plan)), plan.totalWeeks * 7 - 1)
     : null;
 
   return (
@@ -106,9 +107,10 @@ export function PreviewScreen(props: PreviewScreenProps) {
           plan && end ? (
             <>
               {prebuiltName ? `${prebuiltName}, ` : null}
-              <strong>{t("parcours.date.weeks", { count: plan.totalWeeks })}</strong>
+              <strong>{t("parcours.date.weeks", { count: preparationWeeks(plan) })}</strong>
               {t("parcours.preview.range", { start: f.dayDate(start), end: f.dayDate(end) })}
-              {recovery ? t("raceRecovery.included") : raceDate ? t("parcours.preview.raceDay") : null}
+              {raceDate ? t("parcours.preview.raceDay") : null}
+              {recovery ? t("raceRecovery.included", { count: plan.totalWeeks - preparationWeeks(plan) }) : null}
             </>
           ) : undefined
         }

@@ -755,5 +755,25 @@
   "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
   "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
   "name": "Corsa facile"
+ },
+ "END-036": {
+  "$src": "1d451265",
+  "coachingTips": [
+   "Accelera poco a poco, senza mai sprintare",
+   "Rilassa spalle e mani in ogni allungo",
+   "Se hai le gambe pesanti, salta gli allunghi e finisci di corsa facile"
+  ],
+  "commonMistakes": [
+   "Correre tutta la parte facile più forte perché ci sono gli allunghi",
+   "Ripartire prima di aver ripreso fiato"
+  ],
+  "description": "La tua corsa facile, con cinque allunghi di 20 secondi alla fine. Risvegliano le gambe senza affaticarle: acceleri in scioltezza, poi cammini o corricchi per un minuto.",
+  "mainSetStructure.0.description": "Corsa facile, riesci a parlare",
+  "mainSetStructure.1.between.0.description": "1 min camminando o corricchiando",
+  "mainSetStructure.1.steps.0.description": "20 s di accelerazione sciolta, senza sprintare",
+  "mainSetTemplate.0.description": "Corsa facile, riesci a parlare",
+  "mainSetTemplate.1.description": "20 s di accelerazione sciolta, senza sprintare",
+  "mainSetTemplate.1.recovery": "1 min camminando o corricchiando",
+  "name": "Corsa facile con allunghi"
  }
 }

@@ -809,7 +809,7 @@ export function PlanViewPage() {
             </Button>
           </div>
         )}
-        {!editing && week && <p className="zn-planpage__phasehint">{t(`page.phaseHint.${model.phase}`)}</p>}
+        {!editing && week && <p className="zn-planpage__phasehint">{t(`page.phaseHint.${isRecoveryAfterRace(plan, week) ? "afterRace" : model.phase}`)}</p>}
         {recovery && (
           <RaceRecoveryPanel
             plan={plan}

@@ -28,7 +28,7 @@ describe("PlanSummaryRow", () => {
   test("semaines, kilomètres et course, puis la porte des chiffres", () => {
     const html = render(plan);
     expect(km).toBeGreaterThan(0);
-    expect(html).toContain(`${plan.totalWeeks} semaines, ${km} km, course le `);
+    expect(html).toContain(`${plan.totalWeeks - 1} semaines, ${km} km, course le `);
     expect(html).toContain("Chiffres");
     expect(html).toContain("Voir les chiffres du plan");
   });
@@ -40,6 +40,6 @@ describe("PlanSummaryRow", () => {
     const empty = { ...plan, weeks: plan.weeks.map((w) => ({ ...w, sessions: [], targetKm: undefined })) } as TrainingPlan;
     const html = render(empty);
     expect(html).not.toContain(" km");
-    expect(html).toContain(`${plan.totalWeeks} semaines, course le `);
+    expect(html).toContain(`${plan.totalWeeks - 1} semaines, course le `);
   });
 });

@@ -218,7 +218,7 @@
     "warmupTemplate.0.description": "Progressives Traben"
   },
   "FAR-010": {
-    "$src": "35ea4012",
+    "$src": "3f31972f",
     "coachingTips": [
       "Die Steigerungen sind moderat, keine Sprints",
       "Sichtbare Orientierungspunkte wie Laternen oder Bäume nutzen",
@@ -233,10 +233,10 @@
     "cooldownStructure.0.description": "Regeneratives Traben und Dehnen",
     "cooldownTemplate.0.description": "Regeneratives Traben und Dehnen",
     "description": "Zugängliches Fahrtspiel für Anfänger. Acht kurze Steigerungen von 30 Sekunden mit großzügiger Erholung. Spielerisches Tempotraining.",
-    "mainSetStructure.0.between.0.description": "90s traben in Z1-Z2",
-    "mainSetStructure.0.steps.0.description": "30s schneller (Z3-Z4)",
-    "mainSetTemplate.0.description": "8x 30s schneller (Z3-Z4) / 90s lockeres Erholungstraben (Z1-Z2)",
-    "mainSetTemplate.0.recovery": "90s traben in Z1-Z2",
+    "mainSetStructure.0.between.0.description": "90s traben",
+    "mainSetStructure.0.steps.0.description": "30s schneller",
+    "mainSetTemplate.0.description": "8x 30s schneller / 90s lockeres Erholungstraben",
+    "mainSetTemplate.0.recovery": "90s traben",
     "name": "Einstieg ins Fahrtspiel",
     "warmupStructure.0.description": "Langsames progressives Traben",
     "warmupStructure.1.description": "Dynamisches Dehnen",

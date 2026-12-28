@@ -12,11 +12,11 @@ Kept in English because it names code, and shared by both halves of [CONTRIBUTIN
 
 | Path | Root shape | Files | Templates |
 |---|---|---|---|
-| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 263 |
+| `src/data/workouts/<category>.json` | `{ "category": WorkoutCategory, "templates": WorkoutTemplate[] }` | 12 | 266 |
 | `src/data/workouts/{cycling,swimming}.json` | `{ "discipline": Discipline, "templates": WorkoutTemplate[] }` | 2 | 20 |
 | `src/data/strength/sessions/*.json` | `{ "category": StrengthCategory, "templates": StrengthWorkoutTemplate[] }` | 5 | 17 |
 
-That is 300 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
+That is 303 templates across 19 files. The validator reports reading 24 files, because it also loads the 5 exercise-library files under `src/data/strength/exercises/` (`{ "category": StrengthCategory, "exercises": StrengthExercise[] }`). Those hold no templates; strength blocks reference them by id.
 
 Which schema a template is held to is decided by the file's **location**, not by the template's own `kind`. `src/data/strength/sessions/` is the strength schema, `src/data/workouts/` the running one.
 
@@ -31,9 +31,9 @@ Every template has a unique id shaped `PREFIX-NNN`. The prefix is registered per
 | `category` (or discipline) | File | Prefix | Highest id today |
 |---|---|---|---|
 | `recovery` | `recovery.json` | `REC` | `REC-018` |
-| `endurance` | `endurance.json` | `END` | `END-035` |
+| `endurance` | `endurance.json` | `END` | `END-036` |
 | `tempo` | `tempo.json` | `TMP` | `TMP-020` |
-| `threshold` | `threshold.json` | `THR` | `THR-021` |
+| `threshold` | `threshold.json` | `THR` | `THR-023` |
 | `vma_intervals` | `vma.json` | `VMA` | `VMA-033` |
 | `long_run` | `long_run.json` | `SL` and `LR` | `LR-024` |
 | `hills` | `hills.json` | `HIL` | `HIL-021` |

@@ -874,7 +874,8 @@
     "menuRemove": "Remove recovery",
     "added": "Recovery added after the race",
     "removed": "Recovery removed from the plan",
-    "included": ", recovery included",
+    "included_one": ", then {{count}} week of recovery",
+    "included_other": ", then {{count}} weeks of recovery",
     "refineHint_one": "{{count}} light week after the race, which your debrief then adjusts.",
     "refineHint_other": "{{count}} light weeks after the race, which your debrief then adjusts.",
     "refine": "Recovery after the race"
@@ -1214,7 +1215,8 @@
       "build": "Build: sessions gradually get longer and faster.",
       "peak": "Peak: the most demanding weeks, close to your race effort.",
       "taper": "Taper: you run less so you arrive fresh on race day.",
-      "recovery": "Recovery: a lighter week, so your body can improve."
+      "recovery": "Recovery: a lighter week, so your body can improve.",
+      "afterRace": "After the race: rest first, then come back with very easy runs. A walk or a gentle bike ride if you feel like it, nothing you have to do."
     }
   },
   "parcours": {

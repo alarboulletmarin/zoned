@@ -755,5 +755,25 @@
     "mainSetStructure.0.description": "Carrera suave, puedes hablar",
     "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
     "name": "Rodaje suave"
+  },
+  "END-036": {
+    "$src": "1d451265",
+    "coachingTips": [
+      "Acelera poco a poco, sin llegar nunca al esprint",
+      "Relaja los hombros y las manos en cada recta",
+      "Si tienes las piernas pesadas, deja las rectas y termina rodando suave"
+    ],
+    "commonMistakes": [
+      "Correr todo el rodaje más rápido porque hay aceleraciones",
+      "Volver a arrancar antes de recuperar el aliento"
+    ],
+    "description": "Tu rodaje suave, con cinco aceleraciones de 20 segundos al final. Despiertan las piernas sin cansarlas: aceleras con soltura y luego caminas o trotas un minuto.",
+    "mainSetStructure.0.description": "Carrera suave, puedes hablar",
+    "mainSetStructure.1.between.0.description": "1 min caminando o trotando",
+    "mainSetStructure.1.steps.0.description": "20 s acelerando con soltura, sin esprintar",
+    "mainSetTemplate.0.description": "Carrera suave, puedes hablar",
+    "mainSetTemplate.1.description": "20 s acelerando con soltura, sin esprintar",
+    "mainSetTemplate.1.recovery": "1 min caminando o trotando",
+    "name": "Rodaje con rectas"
   }
 }

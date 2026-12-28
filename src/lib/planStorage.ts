@@ -276,6 +276,7 @@ export function updatePlanSession(
   // the new workout's structure and the substituted discipline's pace engine.
   session.loadScore = undefined;
   session.scaledRepetitions = undefined;
+  session.standsFor = undefined;
   session.paceNotes = undefined;
   session.targetDistanceKm = undefined;
   session.targetDurationMin = undefined;

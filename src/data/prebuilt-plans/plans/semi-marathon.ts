@@ -94,7 +94,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -111,7 +111,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 6,
@@ -182,24 +183,16 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -267,19 +260,21 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-018",
+          "workoutId": "FAR-010",
           "sessionType": "fartlek",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
+          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
           "targetDurationMin": 36,
           "loadScore": 44.2,
-          "targetDistanceKm": 5.5
+          "scaledRepetitions": 8,
+          "targetDistanceKm": 5.5,
+          "standsFor": "FAR-018"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -296,7 +291,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -483,24 +479,16 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -581,7 +569,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -598,7 +586,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -666,37 +655,30 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "RP-024",
-          "sessionType": "race_specific",
+          "workoutId": "THR-022",
+          "sessionType": "threshold",
           "isKeySession": true,
           "estimatedDurationMin": 55,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min",
+          "notes": "Soutenu et régulier : l'allure que tu pourrais tenir une heure\n6 fois 4 min",
+          "notesEn": "Hard but even: the pace you could hold for an hour\n6 times 4 min",
           "targetDurationMin": 55,
           "loadScore": 63.7,
-          "scaledRepetitions": 3,
-          "targetDistanceKm": 9
+          "scaledRepetitions": 6,
+          "targetDistanceKm": 9,
+          "standsFor": "RP-024 x3"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -883,7 +865,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -900,7 +882,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -981,24 +964,16 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -1066,20 +1041,21 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "RP-026",
+          "workoutId": "RP-024",
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 74,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n4 fois 10 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n4 times 10 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n5 fois 8 min",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n5 times 8 min",
           "targetDurationMin": 74,
           "loadScore": 84.5,
-          "scaledRepetitions": 4,
-          "targetDistanceKm": 12
+          "scaledRepetitions": 5,
+          "targetDistanceKm": 12,
+          "standsFor": "RP-026 x4"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 50,
@@ -1096,7 +1072,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7.5
+          "targetDistanceKm": 7.5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -1177,24 +1154,16 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,

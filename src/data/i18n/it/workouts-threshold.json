@@ -522,5 +522,53 @@
   "warmupStructure.1.description": "Andature e 3× allunghi",
   "warmupTemplate.0.description": "Corsa lenta progressiva",
   "warmupTemplate.1.description": "Andature e 3× allunghi"
+ },
+ "THR-022": {
+  "$src": "89c5a3e9",
+  "coachingTips": [
+   "Tieni il ritmo dei blocchi di 8 minuti, non più veloce solo perché sono brevi",
+   "Riparti dopo 2 minuti, anche se ti senti fresco",
+   "L'ultimo blocco deve somigliare al primo"
+  ],
+  "commonMistakes": [
+   "Trasformare i blocchi brevi in una seduta di velocità",
+   "Fermarsi durante il recupero invece di corricchiare"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 4 minuti al ritmo che potresti tenere per un'ora in gara, con 2 minuti molto lenti tra l'uno e l'altro. Lo stesso sforzo dei blocchi di 8 minuti, diviso in parti più piccole: il ritmo si tiene più facilmente fino alla fine.",
+  "mainSetStructure.0.between.0.description": "2 min molto lentamente, sempre di corsa",
+  "mainSetStructure.0.steps.0.description": "4 min sostenuti, qualche parola ancora possibile",
+  "mainSetTemplate.0.description": "6x4min in soglia con 2min di recupero",
+  "mainSetTemplate.0.recovery": "2 min molto lentamente, sempre di corsa",
+  "name": "Soglia a blocchi di 4 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
+ },
+ "THR-023": {
+  "$src": "f06151fa",
+  "coachingTips": [
+   "Parti un po' sotto il ritmo previsto: arriva da solo dopo 2 minuti",
+   "Ascolta il respiro più che l'orologio",
+   "Se il ritmo cala nettamente, fermati a quel blocco"
+  ],
+  "commonMistakes": [
+   "Correre il primo blocco al ritmo dei 5 km",
+   "Allungare il recupero dopo ogni blocco"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 10 minuti al ritmo che potresti tenere per un'ora in gara, con 2 minuti molto lenti tra l'uno e l'altro. Meno pause rispetto ai blocchi di 8 minuti: impari a restare regolare più a lungo.",
+  "mainSetStructure.0.between.0.description": "2 min molto lentamente, sempre di corsa",
+  "mainSetStructure.0.steps.0.description": "10 min sostenuti, qualche parola ancora possibile",
+  "mainSetTemplate.0.description": "3x10min in soglia con 2min di recupero",
+  "mainSetTemplate.0.recovery": "2 min molto lentamente, sempre di corsa",
+  "name": "Soglia a blocchi di 10 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  }
 }

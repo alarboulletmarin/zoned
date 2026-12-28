@@ -218,7 +218,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-010": {
-  "$src": "35ea4012",
+  "$src": "3f31972f",
   "coachingTips": [
    "Le accelerazioni sono moderate, non sprint",
    "Usa riferimenti visivi (lampioni, alberi)",
@@ -233,10 +233,10 @@
   "cooldownStructure.0.description": "Corsa di recupero e stretching",
   "cooldownTemplate.0.description": "Corsa di recupero e stretching",
   "description": "Fartlek accessibile per principianti. Otto brevi accelerazioni di 30 secondi con recupero ampio. Gioco di velocità divertente.",
-  "mainSetStructure.0.between.0.description": "90s corsa lenta Z1-Z2",
-  "mainSetStructure.0.steps.0.description": "30s più veloci (Z3-Z4)",
-  "mainSetTemplate.0.description": "8x 30s più veloci (Z3-Z4) / 90s corsa lenta facile di recupero (Z1-Z2)",
-  "mainSetTemplate.0.recovery": "90s corsa lenta Z1-Z2",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta",
+  "mainSetStructure.0.steps.0.description": "30s più veloci",
+  "mainSetTemplate.0.description": "8x 30s più veloci / 90s corsa lenta facile di recupero",
+  "mainSetTemplate.0.recovery": "90s corsa lenta",
   "name": "Fartlek introduttivo",
   "warmupStructure.0.description": "Corsa lenta progressiva",
   "warmupStructure.1.description": "Stretching dinamico",

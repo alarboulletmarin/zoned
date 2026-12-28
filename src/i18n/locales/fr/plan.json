@@ -874,7 +874,8 @@
     "menuRemove": "Retirer la récupération",
     "added": "Récupération ajoutée après la course",
     "removed": "Récupération retirée du plan",
-    "included": ", récupération comprise",
+    "included_one": ", puis {{count}} semaine de récupération",
+    "included_other": ", puis {{count}} semaines de récupération",
     "refineHint_one": "{{count}} semaine légère après la course, que ton bilan règle ensuite.",
     "refineHint_other": "{{count}} semaines légères après la course, que ton bilan règle ensuite.",
     "refine": "Récupération après la course"
@@ -1214,7 +1215,8 @@
       "build": "Construction : les séances deviennent peu à peu plus longues et plus rapides.",
       "peak": "Pic : les semaines les plus exigeantes, proches de l'effort de ta course.",
       "taper": "Affûtage : tu cours moins pour arriver reposé le jour J.",
-      "recovery": "Récupération : une semaine plus légère, pour que ton corps progresse."
+      "recovery": "Récupération : une semaine plus légère, pour que ton corps progresse.",
+      "afterRace": "Après la course : repose-toi d'abord, puis reprends par des footings très faciles. Une marche ou un peu de vélo si tu en as envie, rien d'obligatoire."
     }
   },
   "parcours": {

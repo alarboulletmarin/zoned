@@ -522,5 +522,53 @@
     "warmupStructure.1.description": "Técnica de carrera y 3× aceleraciones",
     "warmupTemplate.0.description": "Trote progresivo",
     "warmupTemplate.1.description": "Técnica de carrera y 3× aceleraciones"
+  },
+  "THR-022": {
+    "$src": "89c5a3e9",
+    "coachingTips": [
+      "Mantén el ritmo de los bloques de 8 minutos, no más rápido porque sean cortos",
+      "Vuelve a arrancar a los 2 minutos, aunque te sientas fresco",
+      "El último bloque debe parecerse al primero"
+    ],
+    "commonMistakes": [
+      "Convertir los bloques cortos en una sesión de velocidad",
+      "Pararse durante la recuperación en lugar de trotar"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 4 minutos al ritmo que podrías mantener una hora en carrera, con 2 minutos muy lentos entre cada uno. El mismo esfuerzo que los bloques de 8 minutos, más repartido: el ritmo se aguanta mejor hasta el final.",
+    "mainSetStructure.0.between.0.description": "2 min muy despacio, sin dejar de correr",
+    "mainSetStructure.0.steps.0.description": "4 min exigentes, todavía puedes decir unas palabras",
+    "mainSetTemplate.0.description": "6x4min a umbral con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2 min muy despacio, sin dejar de correr",
+    "name": "Umbral en bloques de 4 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
+  },
+  "THR-023": {
+    "$src": "f06151fa",
+    "coachingTips": [
+      "Empieza un poco por debajo del ritmo previsto: llega solo a los 2 minutos",
+      "Fíjate en tu respiración más que en el reloj",
+      "Si el ritmo baja claramente, para en ese bloque"
+    ],
+    "commonMistakes": [
+      "Correr el primer bloque a ritmo de 5 km",
+      "Alargar la recuperación después de cada bloque"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 10 minutos al ritmo que podrías mantener una hora en carrera, con 2 minutos muy lentos entre cada uno. Menos pausas que con los bloques de 8 minutos: aprendes a mantener un ritmo regular durante más tiempo.",
+    "mainSetStructure.0.between.0.description": "2 min muy despacio, sin dejar de correr",
+    "mainSetStructure.0.steps.0.description": "10 min exigentes, todavía puedes decir unas palabras",
+    "mainSetTemplate.0.description": "3x10min a umbral con 2min de recuperación",
+    "mainSetTemplate.0.recovery": "2 min muy despacio, sin dejar de correr",
+    "name": "Umbral en bloques de 10 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   }
 }

@@ -15,6 +15,8 @@ import type { TrainingPlan, AssistedPlanConfig, IntermediateGoal, PhaseRange, Pl
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { loadAllWorkouts } from "@/data/workouts";
 import { calculatePhases, getPhaseForWeek } from "./phases";
+import { DIFFICULTY_LEVELS } from "./selector";
+import { varyWritten } from "./variety";
 import { calculateVolumeProgression } from "./volume";
 import { easeWeekBeforeRace, generateRaceWeek, plainJogs, SHARPENER_MIN_DAYS_BEFORE_RACE, spaceSharpener } from "./raceWeek";
 import {
@@ -55,6 +57,7 @@ import {
   runByEffort,
   placeProgram,
   stepOf,
+  stepSlot,
   writtenRaceWeek,
   writtenProgram,
   writtenWeek,
@@ -712,7 +715,7 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
 
     const fitted = () => {
       const list = build();
-      fitWrittenWeek(list, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace);
+      fitWrittenWeek(list, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace, longRunMinutes);
       return list;
     };
     const planned = program.main.indexOf(placed.main.get(weekNum) ?? "");
@@ -802,6 +805,15 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
   }
 
   keepWritten(weeks, program, placed, built, easyPace);
+  const withinLevel = allWorkouts.filter((w) => DIFFICULTY_LEVELS[w.difficulty] <= DIFFICULTY_LEVELS[config.runnerLevel]);
+  varyWritten(weeks, config, program, (step, slotType, dayOfWeek) => buildSession({
+    slot: { ...stepSlot(step, dayOfWeek), slotType },
+    raceDistance: effectiveDistance,
+    allWorkouts: withinLevel,
+    paces,
+    racePace,
+    elevationGain: config.elevationGain,
+  }));
 
   const templates = new Map(allWorkouts.map((w) => [w.id, w]));
   for (const week of weeks) {

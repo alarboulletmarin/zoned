@@ -1425,12 +1425,12 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "8x 30s plus rapide (Z3-Z4) / 90s récup footing facile (Z1-Z2)",
-          "descriptionEn": "8x 30s faster (Z3-Z4) / 90s easy recovery jog (Z1-Z2)",
+          "description": "8x 30s plus rapide / 90s récup footing facile",
+          "descriptionEn": "8x 30s faster / 90s easy recovery jog",
           "zone": "Z3-Z4",
           "repetitions": 8,
-          "recovery": "90s footing Z1-Z2",
-          "recoveryEn": "90s jog Z1-Z2",
+          "recovery": "90s footing",
+          "recoveryEn": "90s jog",
           "intensityType": "T"
         }
       ],
@@ -1442,8 +1442,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "30s plus rapide (Z3-Z4)",
-              "descriptionEn": "30s faster (Z3-Z4)",
+              "description": "30s plus rapide",
+              "descriptionEn": "30s faster",
               "durationSec": 30,
               "zone": "Z3-Z4",
               "intensityType": "T",
@@ -1453,8 +1453,8 @@
           "between": [
             {
               "kind": "segment",
-              "description": "90s footing Z1-Z2",
-              "descriptionEn": "90s jog Z1-Z2",
+              "description": "90s footing",
+              "descriptionEn": "90s jog",
               "durationSec": 90,
               "zone": "Z1-Z2",
               "role": "recovery"

@@ -874,7 +874,8 @@
     "menuRemove": "Rimuovi il recupero",
     "added": "Recupero aggiunto dopo la gara",
     "removed": "Recupero rimosso dal piano",
-    "included": ", recupero compreso",
+    "included_one": ", poi {{count}} settimana di recupero",
+    "included_other": ", poi {{count}} settimane di recupero",
     "refineHint_one": "{{count}} settimana leggera dopo la gara, che il tuo bilancio adatterà in seguito.",
     "refineHint_other": "{{count}} settimane leggere dopo la gara, che il tuo bilancio adatterà in seguito.",
     "refine": "Recupero dopo la gara"
@@ -1224,7 +1225,8 @@
       "build": "Costruzione: le sedute diventano poco a poco più lunghe e veloci.",
       "peak": "Picco: le settimane più impegnative, vicine allo sforzo della gara.",
       "taper": "Scarico: corri di meno per arrivare fresco il giorno della gara.",
-      "recovery": "Recupero: una settimana più leggera, perché il corpo possa migliorare."
+      "recovery": "Recupero: una settimana più leggera, perché il corpo possa migliorare.",
+      "afterRace": "Dopo la gara: prima riposati, poi riprendi con corse molto facili. Una camminata o un giro tranquillo in bici se ne hai voglia, niente di obbligatorio."
     }
   },
   "parcours": {

@@ -18,6 +18,7 @@ import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
 import { EASY_RUN, MAX_WEEKLY_VOLUME_INCREASE } from "./constants";
 import { planPaces } from "./goalCalibration";
 import { computeBlockLoad } from "./paceEngine";
+import { LONG_RUN, stepOf } from "./progressions";
 import { BY_FEEL } from "./sessionBuilder";
 import { LONG_RUN_NEIGHBOUR_MAX_MIN, isNextDay } from "./weeklyVolumeFit";
 import { isClosed, isImpactRun } from "./raceRecovery";
@@ -399,8 +400,15 @@ function shorten(draft: Draft, row: Row & { to: PlanSession }, factor: number, e
   const full = Math.max(row.to.fullDurationMin ?? 0, row.to.estimatedDurationMin);
   const min = Math.min(row.to.estimatedDurationMin, full * factor);
   if (easyOnly && row.to.isKeySession) draft.easyRun(row, Math.min(EASY_RUN_MAX_MIN, min), reason);
-  else draft.set(row, resizeSession(row.to, min), reason);
+  else draft.set(row, resizeSession(easyOnly ? plain(row.to) : row.to, min), reason);
   if (row.to !== row.from) row.to.fullDurationMin = full;
+}
+
+/** Hills, strides and a faster finish are left out: the same run, easy all the way. */
+function plain(s: PlanSession): PlanSession {
+  if (s.standsFor !== EASY_RUN && s.standsFor !== LONG_RUN) return s;
+  const { standsFor, scaledRepetitions: _, paceNotes: _p, notes: _n, notesEn: _e, notesIt: _i, notesEs: _s, notesDe: _d, ...rest } = s;
+  return { ...rest, workoutId: standsFor, sessionType: standsFor === LONG_RUN ? "long_run" : "endurance" };
 }
 
 /** A hard session by feel and on the flat. */
@@ -462,6 +470,8 @@ function easeBack(draft: Draft, breaks: DateRange[], kind?: BreakKind): DateRang
         touched = true;
       }
     }
+    // Hills and strides wait until the way back is over
+    for (const row of draft.open((r) => windows.some((w) => within(r.date, w)))) if (plain(row.to) !== row.to) draft.set(row, plain(row.to), "return");
     if (touched) out.push({ from: windows[0].from, to: windows.at(-1)!.to });
     if (windows.length > 0) {
       climbBack(draft, range.from, range.to, (n) => windows.find((w) => within(draft.weekRange(n).to, w))?.factor, "return", kind);
@@ -469,6 +479,7 @@ function easeBack(draft: Draft, breaks: DateRange[], kind?: BreakKind): DateRang
       const back = { from: windows[0].from, to: windows.at(-1)!.to };
       if (kind === "pain" && isGoalAtRisk(draft.plan, back)) {
         for (const row of draft.open((r) => r.date > range.to && isRun(r.to!) && r.to!.isKeySession && r.to!.sessionType !== "long_run" && r.to!.workoutId !== PICK_UPS)) pickUps(draft, row, "return");
+        for (const row of draft.open((r) => r.date > range.to && plain(r.to!) !== r.to)) draft.set(row, plain(row.to), "return");
       }
     }
   }
@@ -496,7 +507,7 @@ function holdTo(draft: Draft, n: number, km: number, long: number, reason: AutoC
 }
 
 const isStep = (s: PlanSession | null): s is PlanSession => !!s && isRun(s) && (s.isKeySession || (s.sessionType === "long_run" && !!s.scaledRepetitions));
-const nameOf = (s: PlanSession) => `${s.workoutId} x${s.scaledRepetitions ?? 1}`;
+const nameOf = (s: PlanSession) => s.standsFor ?? stepOf(s);
 
 /**
  * What follows a break or a step down. The plan used to go on as if nothing had
@@ -828,7 +839,7 @@ function lightDays(draft: Draft, range: DateRange): void {
     last = row.date;
     const min = Math.min(EASY_RUN_MAX_MIN, row.to.estimatedDurationMin);
     if (isHard(row.to)) draft.easyRun(row, min, "unavailability");
-    else draft.set(row, resizeSession(row.to, min), "unavailability");
+    else draft.set(row, resizeSession(plain(row.to), min), "unavailability");
   }
 }
 
@@ -850,6 +861,8 @@ function restDays(draft: Draft, range: DateRange, kind: RestKind): void {
       draft.easyRun(row, Math.min(EASED_LONG_RUN_MAX_MIN, row.to.estimatedDurationMin), "fatigue");
     } else if (row.to.isKeySession) {
       draft.easyRun(row, Math.min(EASY_RUN_MAX_MIN, row.to.estimatedDurationMin), "fatigue");
+    } else if (plain(row.to) !== row.to) {
+      draft.set(row, plain(row.to), "fatigue");
     }
   }
 }

@@ -45,15 +45,15 @@ export function raceRecoveryProfile(distance: RaceDistance): RecoveryProfile {
   }
 }
 
-type Slot = { day: number; kind: "run" | "mobility" | "bike"; min: number };
+type Slot = { day: number; kind: "run" | "mobility"; min: number };
 const run = (day: number, min: number): Slot => ({ day, kind: "run", min });
 const mobility = (day: number, min: number): Slot => ({ day, kind: "mobility", min });
-const bike = (day: number, min: number): Slot => ({ day, kind: "bike", min });
 
 /**
  * 0 = Monday. At most three runs a week, the fewest a plan can hold. First jog
  * on day 3 after a 5K, day 4 after a 10K or a half. After a marathon it comes
  * on day 9: two weeks without a run would leave the debrief nothing to decide.
+ * The first week is rest: a bike ride planned there read as one more session to do.
  */
 function recoverySlots(distance: RaceDistance): Slot[][] {
   switch (distance) {
@@ -66,7 +66,7 @@ function recoverySlots(distance: RaceDistance): Slot[][] {
     case "marathon":
     case "trail":
       return [
-        [mobility(2, 20), bike(5, 35)],
+        [mobility(2, 20)],
         [run(1, 25), mobility(2, 30), run(4, 30), run(6, 40)],
       ];
     case "ultra":
@@ -160,7 +160,6 @@ function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: Recover
 
     const used = new Set<string>();
     return slots.flatMap(({ day, kind, min }): PlanSession[] => {
-      if (kind === "bike") return [nonImpact(day, 0)];
       if (kind === "mobility") {
         return [{
           dayOfWeek: day,

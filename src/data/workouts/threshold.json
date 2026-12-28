@@ -3333,6 +3333,322 @@
       },
       "weeklyFrequencyMax": 2,
       "minimumRecoveryDays": 1
+    },
+    {
+      "id": "THR-022",
+      "name": "Seuil par blocs de 4 min",
+      "nameEn": "Threshold in 4-Minute Blocks",
+      "description": "Des blocs de 4 minutes à l'allure que tu pourrais tenir une heure en course, avec 2 minutes très lentes entre chaque. Le même effort que les blocs de 8 minutes, coupé plus fin : l'allure est plus facile à tenir jusqu'au bout.",
+      "descriptionEn": "Blocks of 4 minutes at the pace you could race for an hour, with 2 very slow minutes in between. The same effort as the 8-minute blocks, cut finer: the pace is easier to hold to the end.",
+      "category": "threshold",
+      "sessionType": "threshold",
+      "targetSystem": "aerobic_threshold",
+      "difficulty": "intermediate",
+      "typicalDuration": {
+        "min": 50,
+        "max": 80
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z1-Z2",
+          "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z1-Z2",
+          "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "6x4min seuil avec 2min récup",
+          "descriptionEn": "6x4min threshold with 2min recovery",
+          "durationMin": 4,
+          "zone": "Z4",
+          "repetitions": 6,
+          "recovery": "2 min très lentement, en courant",
+          "recoveryEn": "2 min very slowly, still running",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 6,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "4 min soutenues, quelques mots possibles",
+              "descriptionEn": "4 min hard but even, a few words still possible",
+              "durationSec": 240,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min très lentement, en courant",
+              "descriptionEn": "2 min very slowly, still running",
+              "durationSec": 120,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z1",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z1",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Garde l'allure des blocs de 8 minutes, pas plus vite parce que c'est court",
+        "Repars au bout de 2 minutes, même si tu te sens frais",
+        "Le dernier bloc doit ressembler au premier"
+      ],
+      "coachingTipsEn": [
+        "Keep the pace of the 8-minute blocks, no faster because they are short",
+        "Start again after 2 minutes, even if you feel fresh",
+        "The last block should look like the first"
+      ],
+      "commonMistakes": [
+        "Transformer les blocs courts en séance de vitesse",
+        "S'arrêter pendant la récupération au lieu de trottiner"
+      ],
+      "commonMistakesEn": [
+        "Turning the short blocks into a speed session",
+        "Standing still during the recovery instead of jogging"
+      ],
+      "variationIds": [
+        "THR-002",
+        "THR-023"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "hard",
+        "tags": [
+          "threshold",
+          "intervals",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "scaling": {
+        "progressionType": "reps",
+        "minValue": 4,
+        "maxValue": 12,
+        "stepSize": 1
+      },
+      "weeklyFrequencyMax": 2,
+      "minimumRecoveryDays": 1
+    },
+    {
+      "id": "THR-023",
+      "name": "Seuil par blocs de 10 min",
+      "nameEn": "Threshold in 10-Minute Blocks",
+      "description": "Des blocs de 10 minutes à l'allure que tu pourrais tenir une heure en course, avec 2 minutes très lentes entre chaque. Moins de coupures que les blocs de 8 minutes : tu apprends à rester régulier plus longtemps.",
+      "descriptionEn": "Blocks of 10 minutes at the pace you could race for an hour, with 2 very slow minutes in between. Fewer breaks than the 8-minute blocks: you learn to stay even for longer.",
+      "category": "threshold",
+      "sessionType": "threshold",
+      "targetSystem": "aerobic_threshold",
+      "difficulty": "intermediate",
+      "typicalDuration": {
+        "min": 55,
+        "max": 95
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 15,
+          "zone": "Z1-Z2",
+          "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 900,
+          "zone": "Z1-Z2",
+          "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "3x10min seuil avec 2min récup",
+          "descriptionEn": "3x10min threshold with 2min recovery",
+          "durationMin": 10,
+          "zone": "Z4",
+          "repetitions": 3,
+          "recovery": "2 min très lentement, en courant",
+          "recoveryEn": "2 min very slowly, still running",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 3,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "10 min soutenues, quelques mots possibles",
+              "descriptionEn": "10 min hard but even, a few words still possible",
+              "durationSec": 600,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min très lentement, en courant",
+              "descriptionEn": "2 min very slowly, still running",
+              "durationSec": 120,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z1",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z1",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Pars un peu en dessous de l'allure visée : elle vient seule après 2 minutes",
+        "Regarde ton souffle plutôt que ta montre",
+        "Si l'allure baisse nettement, arrête-toi à ce bloc"
+      ],
+      "coachingTipsEn": [
+        "Start a little below the target pace: it comes on its own after 2 minutes",
+        "Watch your breathing rather than your watch",
+        "If the pace clearly drops, stop after that block"
+      ],
+      "commonMistakes": [
+        "Courir le premier bloc à l'allure d'un 5 km",
+        "Allonger la récupération à chaque bloc"
+      ],
+      "commonMistakesEn": [
+        "Running the first block at 5K pace",
+        "Making the recovery longer after each block"
+      ],
+      "variationIds": [
+        "THR-002",
+        "THR-022"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "hard",
+        "tags": [
+          "threshold",
+          "intervals",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "scaling": {
+        "progressionType": "reps",
+        "minValue": 2,
+        "maxValue": 5,
+        "stepSize": 1
+      },
+      "weeklyFrequencyMax": 2,
+      "minimumRecoveryDays": 1
     }
   ]
 }

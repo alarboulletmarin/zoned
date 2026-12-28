@@ -755,5 +755,25 @@
     "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
     "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
     "name": "Lockerer Lauf"
+  },
+  "END-036": {
+    "$src": "1d451265",
+    "coachingTips": [
+      "Werde nach und nach schneller, nie bis zum Sprint",
+      "Halte Schultern und Hände bei jeder Steigerung locker",
+      "Wenn deine Beine schwer sind, lass die Steigerungen weg und lauf locker zu Ende"
+    ],
+    "commonMistakes": [
+      "Den ganzen lockeren Teil schneller laufen, weil Steigerungen dabei sind",
+      "Weiterlaufen, bevor du wieder ruhig atmest"
+    ],
+    "description": "Dein lockerer Lauf mit fünf Steigerungen von 20 Sekunden am Ende. Sie wecken die Beine, ohne zu ermüden: Du wirst locker schneller und gehst oder trabst dann eine Minute.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetStructure.1.between.0.description": "1 min gehen oder traben",
+    "mainSetStructure.1.steps.0.description": "20 s locker schneller werden, ohne zu sprinten",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.1.description": "20 s locker schneller werden, ohne zu sprinten",
+    "mainSetTemplate.1.recovery": "1 min gehen oder traben",
+    "name": "Lockerer Lauf mit Steigerungen"
   }
 }

@@ -94,7 +94,7 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -111,7 +111,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 6,
@@ -174,24 +175,16 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -250,20 +243,21 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "TRL-002",
+          "workoutId": "HIL-002",
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 41,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 1 min",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 1 min",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 250 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 250 m",
           "targetDurationMin": 41,
           "loadScore": 46.8,
           "scaledRepetitions": 6,
-          "targetDistanceKm": 6.5
+          "targetDistanceKm": 6.5,
+          "standsFor": "TRL-002 x6"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -280,7 +274,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -449,24 +444,16 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -538,7 +525,7 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -555,7 +542,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -614,37 +602,30 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "TRL-003",
+          "workoutId": "TRL-002",
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 46,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n4 fois 3 min",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n4 times 3 min",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n10 fois 1 min",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n10 times 1 min",
           "targetDurationMin": 46,
           "loadScore": 48.1,
-          "scaledRepetitions": 4,
-          "targetDistanceKm": 7.5
+          "scaledRepetitions": 10,
+          "targetDistanceKm": 7.5,
+          "standsFor": "TRL-003 x4"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -813,7 +794,7 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -830,7 +811,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -902,24 +884,16 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -978,20 +952,21 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "TRL-019",
+          "workoutId": "TRL-003",
           "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 58,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n2 fois 10 min",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n2 times 10 min",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 3 min",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 3 min",
           "targetDurationMin": 58,
           "loadScore": 67.6,
-          "scaledRepetitions": 2,
-          "targetDistanceKm": 9
+          "scaledRepetitions": 6,
+          "targetDistanceKm": 9,
+          "standsFor": "TRL-019 x2"
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 55,
@@ -1008,7 +983,8 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 8.5
+          "targetDistanceKm": 8.5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -1080,24 +1056,16 @@ export const planTrailCourtIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-004",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,

@@ -431,15 +431,17 @@ export const plan5kDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 3,
-          "workoutId": "FAR-017",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 31,
-          "notes": "Plus vif que ton footing, sans sprinter",
-          "notesEn": "Livelier than your easy run, not a sprint",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n6 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n6 times 60 m",
           "targetDurationMin": 31,
           "loadScore": 39.1,
-          "targetDistanceKm": 4
+          "scaledRepetitions": 6,
+          "targetDistanceKm": 4,
+          "standsFor": "FAR-017"
         },
         {
           "dayOfWeek": 4,

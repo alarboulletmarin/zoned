@@ -874,7 +874,8 @@
     "menuRemove": "Erholung entfernen",
     "added": "Erholung nach dem Wettkampf hinzugefügt",
     "removed": "Erholung aus dem Plan entfernt",
-    "included": ", Erholung inbegriffen",
+    "included_one": ", danach {{count}} Woche Erholung",
+    "included_other": ", danach {{count}} Wochen Erholung",
     "refineHint_one": "{{count}} lockere Woche nach dem Wettkampf, die deine Bilanz danach anpasst.",
     "refineHint_other": "{{count}} lockere Wochen nach dem Wettkampf, die deine Bilanz danach anpasst.",
     "refine": "Erholung nach dem Wettkampf"
@@ -1214,7 +1215,8 @@
       "build": "Aufbau: Die Einheiten werden nach und nach länger und schneller.",
       "peak": "Spitze: die anspruchsvollsten Wochen, nah an der Belastung im Rennen.",
       "taper": "Tapering: Du läufst weniger, um am Renntag frisch zu sein.",
-      "recovery": "Erholung: eine leichtere Woche, damit dein Körper Fortschritte macht."
+      "recovery": "Erholung: eine leichtere Woche, damit dein Körper Fortschritte macht.",
+      "afterRace": "Nach dem Wettkampf: Ruh dich erst aus, dann steig mit sehr lockeren Läufen wieder ein. Ein Spaziergang oder eine ruhige Radrunde, wenn du Lust hast, nichts davon ist Pflicht."
     }
   },
   "parcours": {

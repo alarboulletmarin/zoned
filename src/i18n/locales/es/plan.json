@@ -874,7 +874,8 @@
     "menuRemove": "Quitar la recuperación",
     "added": "Recuperación añadida después de la carrera",
     "removed": "Recuperación retirada del plan",
-    "included": ", recuperación incluida",
+    "included_one": ", y después {{count}} semana de recuperación",
+    "included_other": ", y después {{count}} semanas de recuperación",
     "refineHint_one": "{{count}} semana suave después de la carrera, que tu balance ajustará después.",
     "refineHint_other": "{{count}} semanas suaves después de la carrera, que tu balance ajustará después.",
     "refine": "Recuperación después de la carrera"
@@ -1214,7 +1215,8 @@
       "build": "Construcción: las sesiones se van haciendo más largas y rápidas.",
       "peak": "Pico: las semanas más exigentes, cercanas al esfuerzo de la carrera.",
       "taper": "Puesta a punto: corres menos para llegar descansado el día de la carrera.",
-      "recovery": "Recuperación: una semana más ligera, para que tu cuerpo mejore."
+      "recovery": "Recuperación: una semana más ligera, para que tu cuerpo mejore.",
+      "afterRace": "Después de la carrera: primero descansa y luego vuelve con rodajes muy suaves. Un paseo o un poco de bici si te apetece, nada es obligatorio."
     }
   },
   "parcours": {

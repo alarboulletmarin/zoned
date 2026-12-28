@@ -7,12 +7,25 @@ import type { Difficulty } from "@/types";
 import type { AssistedPlanConfig, PlanPurpose, PlanSession, PlanWeek, RaceDistance, TrainingPlan } from "@/types/plan";
 import { auditPlan } from "./audit";
 import { EASY_RUN } from "./constants";
-import { generatePlan } from "./index";
+import { generatePlan as generate } from "./index";
 import { LONG_RUN, LONG_RUN_WALK, fitWrittenWeek, stepOf, writtenProgram } from "./progressions";
 import { applyPlanVma } from "./sessionBuilder";
 
 const START = "2027-01-04";
 const byId = new Map((await loadAllWorkouts()).map((w) => [w.id, w]));
+
+/** The plan as it is written, each session back to the step it stands for: variety.test.ts looks at the forms they take */
+async function generatePlan(config: AssistedPlanConfig): Promise<TrainingPlan> {
+  const [plan, sample] = [await generate(config), new Map<string, PlanSession>()];
+  const all = plan.weeks.flatMap((w) => w.sessions);
+  for (const s of all) if (!s.standsFor && !sample.has(stepOf(s))) sample.set(stepOf(s), s);
+  for (const w of plan.weeks) w.sessions = w.sessions.map((s) => {
+    if (!s.standsFor) return s;
+    const { workoutId, sessionType, scaledRepetitions, paceNotes, notes, notesEn, notesIt, notesEs, notesDe } = sample.get(s.standsFor)!;
+    return { ...s, workoutId, sessionType, scaledRepetitions, paceNotes, notes, notesEn, notesIt, notesEs, notesDe, standsFor: undefined };
+  });
+  return plan;
+}
 
 function configFor(raceDistance: RaceDistance, weeks: number, over: Partial<AssistedPlanConfig> = {}): AssistedPlanConfig {
   return {
@@ -730,6 +743,22 @@ describe("what the goal changes", () => {
 const [LEGS, CORE, HIPS] = ["STR-006", "STR-008", "STR-014"];
 /** What the levels above get instead: bounds once the base is over, a shorter core session */
 const [BOUNDS, RUNNER_CORE] = ["STR-013", "STR-010"];
+
+describe("the long run is the longest", () => {
+  test("no easy run comes close to it, in any week", async () => {
+    const close: string[] = [];
+    for (const raceDistance of ["5K", "10K", "semi", "marathon"] as const) for (const weeks of [12, 25]) for (const runnerLevel of ["beginner", "intermediate", "advanced", "elite"] as const)
+      for (const daysPerWeek of [3, 4, 6]) for (const currentWeeklyKm of [15, 30, 50]) for (const trainingGoal of ["finish", "compete"] as const) {
+        const plan = await generatePlan(configFor(raceDistance, weeks, { runnerLevel, daysPerWeek, currentWeeklyKm, trainingGoal }));
+        for (const w of plan.weeks) {
+          const longRun = w.sessions.find((s) => s.sessionType === "long_run");
+          const easy = Math.max(0, ...w.sessions.filter((s) => s.workoutId === "END-035").map((s) => s.estimatedDurationMin));
+          if (longRun && easy > longRun.estimatedDurationMin * 0.8) close.push(`${raceDistance} ${weeks} ${runnerLevel} ${daysPerWeek}d ${currentWeeklyKm}km ${trainingGoal} W${w.weekNumber}: ${easy} / ${longRun.estimatedDurationMin}`);
+        }
+      }
+    expect(close).toEqual([]);
+  });
+});
 
 describe("little running, a big race", () => {
   const load = (plan: TrainingPlan) => plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && w.phase !== "recovery");
