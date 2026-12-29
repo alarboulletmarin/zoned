@@ -109,6 +109,16 @@ const WORDS: Record<Lang, Words> = {
     atWord: "a",
     of: /^(calentamiento|caminata|carrera|descanso|ejercicios|estiramientos|recuperación|rodaje|técnica|trote)(?=\s|$)/iu,
   },
+  pt: {
+    colon: ": ",
+    then: ", depois ",
+    zone: " em ",
+    with: ", com ",
+    between: { reps: "entre as repetições", sets: "entre as séries", blocks: "entre os blocos" },
+    direct: /^(a|à|ao|de|em|na|no|por)\s/iu,
+    atWord: "a",
+    of: /^(alongamento|aquecimento|caminhada|corrida|desaquecimento|descanso|educativos|recuperação|rodagem|trote)(?=\s|$)/iu,
+  },
 };
 
 function plural(count: number, one: string, many: string): string {
@@ -116,14 +126,15 @@ function plural(count: number, one: string, many: string): string {
 }
 
 function countLabel(count: number, unit: WorkoutRepeatUnit | undefined, lang: Lang): string {
-  if (unit === "sets") return plural(count, pickLocaleValue({ fr: "série", en: "set", it: "serie", de: "Serie", es: "serie" }, lang), pickLocaleValue({ fr: "séries", en: "sets", it: "serie", de: "Serien", es: "series" }, lang));
-  if (unit === "blocks") return plural(count, pickLocaleValue({ fr: "bloc", en: "block", it: "blocco", de: "Block", es: "bloque" }, lang), pickLocaleValue({ fr: "blocs", en: "blocks", it: "blocchi", de: "Blöcke", es: "bloques" }, lang));
+  if (unit === "sets") return plural(count, pickLocaleValue({ fr: "série", en: "set", it: "serie", de: "Serie", es: "serie", pt: "série" }, lang), pickLocaleValue({ fr: "séries", en: "sets", it: "serie", de: "Serien", es: "series", pt: "séries" }, lang));
+  if (unit === "blocks") return plural(count, pickLocaleValue({ fr: "bloc", en: "block", it: "blocco", de: "Block", es: "bloque", pt: "bloco" }, lang), pickLocaleValue({ fr: "blocs", en: "blocks", it: "blocchi", de: "Blöcke", es: "bloques", pt: "blocos" }, lang));
   return pickLocaleValue({
     fr: `${count}\u00a0fois`,
     en: count > 1 ? `${count}\u00a0times` : "once",
     it: plural(count, "volta", "volte"),
     de: count > 1 ? `${count}-mal` : "einmal",
     es: plural(count, "vez", "veces"),
+    pt: plural(count, "vez", "vezes"),
   }, lang);
 }
 
@@ -165,7 +176,7 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
   const code = zoneCode(step.zone);
   let zone = code;
   if (code && /\bZ[1-6]/.test(label)) {
-    const trimmed = label.replace(new RegExp(`\\s*(?:\\b(?:en|in|di)\\s+)?\\(?\\b${code}\\)?$`, "i"), "");
+    const trimmed = label.replace(new RegExp(`\\s*(?:\\b(?:en|in|di|em)\\s+)?\\(?\\b${code}\\)?$`, "i"), "");
     if (trimmed === label) zone = null;
     else label = trimmed;
   }
@@ -183,6 +194,7 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
       it: `${size} di ${label}`,
       de: `${size} ${label}`,
       es: `${size} de ${label}`,
+      pt: `${size} de ${label}`,
     }, lang);
   } else head = `${size}${words.colon}${label}`;
 
@@ -191,7 +203,7 @@ function clause(step: WorkoutStepSegment, { lang, userZones }: Options, paces: b
   const target = stepTarget(step.zone, userZones, { paces });
   if (target) {
     const range = /^(\S+) → (\S+) \/km$/.exec(target);
-    if (range) head += pickLocaleValue({ fr: `, de ${range[1]} à ${range[2]} /km`, en: `, from ${range[1]} to ${range[2]} /km`, it: `, da ${range[1]} a ${range[2]} /km`, de: `, ${range[1]} bis ${range[2]} /km`, es: `, de ${range[1]} a ${range[2]} /km` }, lang);
+    if (range) head += pickLocaleValue({ fr: `, de ${range[1]} à ${range[2]} /km`, en: `, from ${range[1]} to ${range[2]} /km`, it: `, da ${range[1]} a ${range[2]} /km`, de: `, ${range[1]} bis ${range[2]} /km`, es: `, de ${range[1]} a ${range[2]} /km`, pt: `, de ${range[1]} a ${range[2]} /km` }, lang);
     else head += `, ${words.atWord} ${target}`;
   }
   if (step.elevationGainM != null && step.elevationGainM > 0) head += `, +${step.elevationGainM}\u00a0m D+`;
@@ -207,7 +219,7 @@ function repeatParts(step: WorkoutStepRepeat, options: Options, paces: boolean) 
   let lead = countLabel(step.count, step.unit, lang);
   if (merged) {
     lead +=
-      pickLocaleValue({ fr: ` de ${countLabel(merged.count, "reps", lang)}`, en: ` of ${plural(merged.count, "rep", "reps")}`, it: ` di ${plural(merged.count, "ripetizione", "ripetizioni")}`, de: ` mit ${plural(merged.count, "Wiederholung", "Wiederholungen")}`, es: ` de ${plural(merged.count, "repetición", "repeticiones")}` }, lang);
+      pickLocaleValue({ fr: ` de ${countLabel(merged.count, "reps", lang)}`, en: ` of ${plural(merged.count, "rep", "reps")}`, it: ` di ${plural(merged.count, "ripetizione", "ripetizioni")}`, de: ` mit ${plural(merged.count, "Wiederholung", "Wiederholungen")}`, es: ` de ${plural(merged.count, "repetición", "repeticiones")}`, pt: ` de ${plural(merged.count, "repetição", "repetições")}` }, lang);
   }
   const inner = merged ?? step;
   const grouped = step.unit === "sets" || step.unit === "blocks";

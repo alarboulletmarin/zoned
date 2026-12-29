@@ -23,6 +23,11 @@ function render(language = "fr") {
   return renderToStaticMarkup(<I18nextProvider i18n={i18n}><MemoryRouter><TranslationHelp /></MemoryRouter></I18nextProvider>);
 }
 
+/** A language still being translated must not decide what these tests see. */
+function allComplete() {
+  for (const code of Object.keys(measured)) measured[code] = { ...complete };
+}
+
 afterEach(() => {
   for (const code of LANGUAGE_CODES) if (!originalCodes.includes(code)) delete registry[code];
   LANGUAGE_CODES.splice(0, LANGUAGE_CODES.length, ...originalCodes);
@@ -32,7 +37,7 @@ afterEach(() => {
 });
 
 test("one partial language has one area list and no selector", () => {
-  measured.it = { ...complete };
+  allComplete();
   measured.de = { ...complete, overall: 99, interface: 99 };
   const html = render();
   expect(html.match(/class="zn-contrib-tr__areas"/g)).toHaveLength(1);
@@ -57,8 +62,7 @@ test("15 languages with 12 partial languages have one selectable area list", () 
 });
 
 test("complete languages have neither area list nor missing-text download", () => {
-  measured.it = { ...complete };
-  measured.de = { ...complete };
+  allComplete();
   const html = render();
   expect(html).not.toContain('class="zn-contrib-tr__areas"');
   expect(html).not.toContain('/i18n/missing/');

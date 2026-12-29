@@ -46,8 +46,9 @@ test("every code has a sample", () => {
   expect(Object.keys(SAMPLES).sort()).toEqual(cases.sort());
 });
 
-// German has no sentences here yet and reads English.
-test.each(LANGUAGE_CODES.filter((code) => code !== "en" && code !== "de"))("every import issue has its own sentence in %s", (lang) => {
+// German has no sentences here yet and reads English. Portuguese too, while it is
+// being translated: take "pt" out before the language merges (#316).
+test.each(LANGUAGE_CODES.filter((code) => !["en", "de", "pt"].includes(code)))("every import issue has its own sentence in %s", (lang) => {
   for (const issue of issues) {
     const text = describeIssue(issue, lang);
     expect(text).not.toBe(describeIssue(issue, "en"));

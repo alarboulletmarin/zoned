@@ -19,7 +19,8 @@
     { "source": "/_en/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" },
     { "source": "/_it/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" },
     { "source": "/_de/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" },
-    { "source": "/_es/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" }
+    { "source": "/_es/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" },
+    { "source": "/_pt/(today|activities|favorites|profile|settings|quiz|plans|library/weekly|weeks|weeks/new|weeks/shared|weeks/[^/]+|workout/builder|workout/builder/[^/]+|workout/shared|plan/new/assisted|plan/new/free|plan/new/mode|plan/shared|plan/[^/]+|race-simulator/shared)", "destination": "/" }
   ],
   "routes": [
     {
@@ -28,7 +29,7 @@
       "dest": "/_en"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|_pt(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "en" }],
       "dest": "/_en/$1"
     },
@@ -38,7 +39,7 @@
       "dest": "/_it"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|_pt(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "it" }],
       "dest": "/_it/$1"
     },
@@ -48,7 +49,7 @@
       "dest": "/_de"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|_pt(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "de" }],
       "dest": "/_de/$1"
     },
@@ -58,9 +59,19 @@
       "dest": "/_es"
     },
     {
-      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|_pt(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
       "has": [{ "type": "query", "key": "lang", "value": "es" }],
       "dest": "/_es/$1"
+    },
+    {
+      "src": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "pt" }],
+      "dest": "/_pt"
+    },
+    {
+      "src": "/((?!_en(?:/|$)|_it(?:/|$)|_de(?:/|$)|_es(?:/|$)|_pt(?:/|$)|spa\\.html$|api(?:/|$)|(?:routes(?:/.*)?|calculators/(?:what-if|age-graded|equivalence|convertisseur)|collections/objectif-ultra|my-zones|guides/nutrition|learn/nutrition)$)[^.]*)",
+      "has": [{ "type": "query", "key": "lang", "value": "pt" }],
+      "dest": "/_pt/$1"
     }
   ],
   "headers": [

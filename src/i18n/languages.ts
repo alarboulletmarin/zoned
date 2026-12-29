@@ -7,6 +7,7 @@ export const LANGUAGES = {
   it: { label: "Italiano", suffix: "It", dateLocale: "it-IT", hreflang: "it-IT", ogLocale: "it_IT", decimalComma: true, required: false, translators: ["gabrielestenico"], review: ["terms", "address", "warnings"] },
   de: { label: "Deutsch", suffix: "De", dateLocale: "de-DE", hreflang: "de-DE", ogLocale: "de_DE", decimalComma: true, required: false, translators: ["alarboulletmarin"], review: ["terms"] },
   es: { label: "Español", suffix: "Es", dateLocale: "es-ES", hreflang: "es-ES", ogLocale: "es_ES", decimalComma: true, required: false, translators: ["alarboulletmarin"], review: ["terms"] },
+  pt: { label: "Português", suffix: "Pt", dateLocale: "pt-BR", hreflang: "pt-BR", ogLocale: "pt_BR", decimalComma: true, required: false, translators: ["eudeferraz"] },
 } as const;
 
 export type SupportedLanguage = keyof typeof LANGUAGES;

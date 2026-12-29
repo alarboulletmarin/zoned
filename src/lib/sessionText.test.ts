@@ -16,7 +16,7 @@ const jog = seg("30s footing Z1", "30s jog Z1", { zone: "Z1" });
 const of = (main: WorkoutStep[]) =>
   ({ warmupTemplate: [], mainSetTemplate: [], cooldownTemplate: [], mainSetStructure: main }) as unknown as WorkoutTemplate;
 /** Les phrases du corps, espaces insécables ramenées à des espaces. */
-const say = (main: WorkoutStep[], lang: "fr" | "en" | "it" | "de" | "es" = "fr", userZones?: ReturnType<typeof calculateAllZones>) =>
+const say = (main: WorkoutStep[], lang: "fr" | "en" | "it" | "de" | "es" | "pt" = "fr", userZones?: ReturnType<typeof calculateAllZones>) =>
   (sessionText(of(main), { lang, userZones })[0]?.sentences ?? []).map((s) =>
     `${s.strong ?? ""}${s.text}`.replace(/\u00a0/g, " "),
   );
@@ -86,6 +86,23 @@ describe("sessionText", () => {
     ]);
     expect(say([{ kind: "repeat", count: 1, unit: "reps", steps: [easy] }], "es")).toEqual(["1 vez: 30 s de trote en Z1."]);
     expect(say([quick], "es", calculateAllZones({ vma: 15 }))[0]).toMatch(/^30 s a VAM en Z5, de \d:\d\d a \d:\d\d \/km\.$/);
+  });
+
+  test("en portugais, les mots de liaison suivent la langue", () => {
+    const hard = seg("30s allure rapide", "30s fast", { zone: "Z5", descriptionPt: "30s em ritmo forte em Z5" });
+    const easy = seg("30s footing", "30s jog", { zone: "Z1", descriptionPt: "30s de trote" });
+    const jog = seg("3min footing", "3min jog", { durationSec: 180, descriptionPt: "3min Trote leve" });
+    const set: WorkoutStep = {
+      kind: "repeat", count: 2, unit: "sets",
+      steps: [{ kind: "repeat", count: 12, unit: "reps", steps: [hard], between: [easy] }],
+      between: [jog],
+    };
+    expect(say([set], "pt")).toEqual([
+      "2 séries de 12 repetições: 30 s em ritmo forte em Z5, depois 30 s de trote em Z1 entre as repetições.",
+      "3 min de trote leve entre as séries.",
+    ]);
+    expect(say([{ kind: "repeat", count: 1, unit: "reps", steps: [easy] }], "pt")).toEqual(["1 vez: 30 s de trote em Z1."]);
+    expect(say([easy], "pt", calculateAllZones({ vma: 15 }))[0]).toMatch(/^30 s de trote em Z1, (de \d+:\d\d a|a) .*\/km\.$/);
   });
 
   test("une seule répétition : au singulier, sans récupération", () => {

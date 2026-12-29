@@ -23,6 +23,13 @@ test("Spanish uses Spain's locale and the optional-language fallback chain", () 
   expect(fallbackChain(lang)).toEqual(["es", "en", "fr"]);
   expect(localePath("/library", lang)).toBe("/library?lang=es");
 });
+test("Portuguese uses Brazil's locale, and pt-PT reads it too", () => {
+  expect(parseLanguage("pt-BR")).toBe("pt");
+  expect(parseLanguage("pt-PT")).toBe("pt");
+  expect(LANGUAGES.pt.dateLocale).toBe("pt-BR");
+  expect(LANGUAGES.pt.decimalComma).toBe(true);
+  expect(fallbackChain("pt")).toEqual(["pt", "en", "fr"]);
+});
 test("paths and prerender prefixes", () => {
   expect(localePath("/x", "fr")).toBe("/x");
   expect(localePath("/x", "en")).toBe("/x?lang=en");

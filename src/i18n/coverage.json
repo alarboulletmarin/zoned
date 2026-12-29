@@ -22,5 +22,13 @@
     "plans": 100,
     "glossary": 100,
     "articles": 100
+  },
+  "pt": {
+    "overall": 0,
+    "interface": 0,
+    "sessions": 0,
+    "plans": 0,
+    "glossary": 0,
+    "articles": 0
   }
 }
