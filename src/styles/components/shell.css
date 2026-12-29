@@ -1,6 +1,6 @@
 /* App shell, the page frame every route is drawn inside: the skip link, the
    flex column that pins the footer to the bottom, and the centred content
-   column that `PageContainer` also emits.
+   column shared by every route.
 
    The header is IN FLOW here, not fixed: the redesign's bar is opaque cream on
    a full-width ink rule, and 80px of permanently occluded page is a price the
@@ -14,14 +14,32 @@
      in. It was held at 1152px so that moving the frame onto this vocabulary
      re-flowed nothing, and the margins it left on every page read as wasted
      room. Beyond 1440px the column stops growing (a table or a grid stretched
-     to 2560px is no easier to scan) and the top bar's contents stop with it
-     (topbar.css), so the logo and the page title stay on one vertical.
-     Reading pages keep their own narrow measure (`--page-max-narrow`, a line
-     of prose). "wide" equals the default now; it stays a name so the few
-     pages that ask for it keep saying so. */
-  --page-max: 1440px;
-  --page-max-narrow: 768px;
-  --page-max-wide: 1440px;
+     to 2560px is no easier to scan) and the contents of the top bar and of the
+     footer stop with it, so the logo and the page title stay on one vertical.
+
+     Every page has that one width, 1120px of content between its margins,
+     and so do the bar and the footer: the title starts under the logo on
+     every page. There were three widths, each centred, and the title jumped
+     by 120 or 320px from a list to the page it opened.
+     --page-read is a cap for text inside the page, never a page width. */
+  --page-max: 1200px;
+  --page-read: 720px;
+
+  /* Between the header rule and the first thing on the page. No page adds its
+     own on top: that is what made titles start anywhere from 34 to 154px. */
+  --page-top: var(--sp-15);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --page-top: var(--sp-14);
+  }
+}
+
+/* On a phone, it is taken from the ~700px a reader gets before the first
+   scroll. */
+@media (max-width: 640px) {
+  :root { --page-top: var(--sp-12); }
 }
 
 /* ── frame ────────────────────────────────────────────────────────────── */
@@ -49,23 +67,15 @@
 
 .zn-main {
   flex: 1;
-  padding-block: var(--sp-12) var(--sp-8);
-}
-
-/* The gap between the header rule and the first thing on the page. 24px is
-   right where a page opens on a title; on a phone it is 24px of the ~700 a
-   reader gets before the first scroll. */
-@media (max-width: 640px) {
-  .zn-main {
-    padding-block-start: var(--sp-7);
-  }
+  padding-block: var(--page-top) var(--sp-8);
 }
 
 /* ── content column ───────────────────────────────────────────────────── */
 
-/* The screen's centred measure plus its side margins, 40px, 20px on mobile,
-   straight off --pad-screen-x. Width is chosen with data-width so the
-   component keeps its four-value prop API. */
+/* The screen's centred measure plus its side margins, straight off
+   --pad-screen-x. A page's sheet never sets a width or an auto margin on its
+   root: everything the shell adds around it (the links at the foot of the
+   page, the notice of a missing translation) starts on the title's edge. */
 .zn-page {
   inline-size: 100%;
   max-inline-size: var(--page-max);
@@ -73,27 +83,47 @@
   padding-inline: var(--pad-screen-x);
 }
 
-.zn-page[data-width="narrow"] {
-  max-inline-size: var(--page-max-narrow);
+/* Running text stops at a reading measure, on the left of the page. */
+.zn-article > *,
+.zn-ref--term > *,
+.zn-legal > .zn-section > * {
+  max-inline-size: var(--page-read);
 }
 
-.zn-page[data-width="wide"] {
-  max-inline-size: var(--page-max-wide);
+/* The line above the title (PageLine): the way back, a kicker, or nothing.
+   Its height is fixed, so the title is at one height on every page. The back
+   link keeps its 44px target, which overflows the line evenly. The title
+   block's own gap is --sp-6 everywhere, less these 4px. */
+.zn-pageline {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  block-size: var(--sp-14);
+  margin-block-end: calc(-1 * var(--sp-2));
+  min-inline-size: 0;
 }
 
-.zn-page[data-width="full"] {
-  max-inline-size: none;
+.zn-pageline > * {
+  flex: 0 0 auto;
 }
 
-/* A page that draws its own edges, a map, a canvas. */
-.zn-page[data-flush="true"] {
-  padding-inline: 0;
+.zn-pageline > .zn-kicker {
+  margin: 0;
 }
 
-/* A route that wraps its own body in a PageContainer sits inside the shell's
-   column already: the margin is the outer one's, not paid for twice. */
-.zn-page .zn-page {
-  padding-inline: 0;
+:is(.zn-pageline, .zn-session__trail, .zn-pc__bar) > .zn-back {
+  align-self: center;
+}
+
+/* Beside a way back, the kicker is what gives when the line runs out. */
+.zn-pageline > .zn-back + .zn-kicker,
+.zn-pageline > .zn-kicker:only-child,
+.zn-pageline > nav {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The reserve a lazy route holds while it loads. It is a viewport tall for one

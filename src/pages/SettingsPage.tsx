@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -218,7 +219,9 @@ export function SettingsPage() {
             className="zn-stack"
             style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
-            <span className="zn-kicker">{t("settingsPage.kicker")}</span>
+            <PageLine>
+              <span className="zn-kicker">{t("settingsPage.kicker")}</span>
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("settings.title")}
             </h1>

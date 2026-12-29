@@ -139,10 +139,6 @@ export function formatWeekday(date: Date | string): string {
   return formatDate(date, { weekday: "long" });
 }
 
-export function getDateInputLang(): string {
-  return getLanguage();
-}
-
 /** A name typed by the runner is the same in every language. */
 /** `{ labelEs: text }` for a Spanish reader: a stored text only their language bundle can give. */
 export function inReaderLanguage<F extends string>(field: F, text: string): Record<`${F}${string}`, string> {

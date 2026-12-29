@@ -22,7 +22,7 @@
     "warmupTemplate.1.description": "3x30s progressive Steigerungsläufe"
   },
   "THR-002": {
-    "$src": "21d4593e",
+    "$src": "ebf4df3f",
     "coachingTips": [
       "Jedes Intervall im gleichen Tempo laufen",
       "Aktive, aber sehr langsame Erholung",
@@ -32,18 +32,18 @@
       "Das erste Intervall zu schnell beginnen",
       "Zu lange erholen"
     ],
-    "cooldownStructure.0.description": "Regeneratives Traben",
-    "cooldownTemplate.0.description": "Regeneratives Traben",
-    "description": "Lange Schwellenintervalle mit kurzen Erholungen. Format 3x8min oder 4x6min.",
-    "mainSetStructure.0.between.0.description": "2min Joggen in Z1",
-    "mainSetStructure.0.steps.0.description": "8min an der Schwelle",
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 8 Minuten in dem Tempo, das du im Wettkampf eine Stunde halten könntest, mit 2 sehr langsamen Minuten dazwischen. Die Belastung ist hoch, aber gleichmäßig: Ein paar Worte gehen noch, ein Gespräch nicht mehr.",
+    "mainSetStructure.0.between.0.description": "2 min sehr langsam, weiter laufend",
+    "mainSetStructure.0.steps.0.description": "8 min zügig, ein paar Worte gehen noch",
     "mainSetTemplate.0.description": "3x8min an der Schwelle mit 2min Erholung",
-    "mainSetTemplate.0.recovery": "2min Joggen in Z1",
+    "mainSetTemplate.0.recovery": "2 min sehr langsam, weiter laufend",
     "name": "Schwellenintervalle",
-    "warmupStructure.0.description": "Progressives Traben",
-    "warmupStructure.1.description": "Lauf-ABC und Steigerungsläufe",
-    "warmupTemplate.0.description": "Progressives Traben",
-    "warmupTemplate.1.description": "Lauf-ABC und Steigerungsläufe"
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "THR-003": {
     "$src": "7fa11c83",
@@ -522,5 +522,53 @@
     "warmupStructure.1.description": "Lauf-ABC und 3× Beschleunigungen",
     "warmupTemplate.0.description": "Progressives Traben",
     "warmupTemplate.1.description": "Lauf-ABC und 3× Beschleunigungen"
+  },
+  "THR-022": {
+    "$src": "89c5a3e9",
+    "coachingTips": [
+      "Bleib beim Tempo der 8-Minuten-Blöcke, nicht schneller, nur weil sie kurz sind",
+      "Lauf nach 2 Minuten weiter, auch wenn du dich frisch fühlst",
+      "Der letzte Block sollte sein wie der erste"
+    ],
+    "commonMistakes": [
+      "Aus den kurzen Blöcken eine Tempoeinheit machen",
+      "In der Erholung stehen bleiben, statt zu traben"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 4 Minuten in dem Tempo, das du im Wettkampf eine Stunde halten könntest, mit 2 sehr langsamen Minuten dazwischen. Dieselbe Belastung wie bei den 8-Minuten-Blöcken, nur feiner aufgeteilt: Das Tempo lässt sich leichter bis zum Ende halten.",
+    "mainSetStructure.0.between.0.description": "2 min sehr langsam, weiter laufend",
+    "mainSetStructure.0.steps.0.description": "4 min zügig, ein paar Worte gehen noch",
+    "mainSetTemplate.0.description": "6x4min an der Schwelle mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2 min sehr langsam, weiter laufend",
+    "name": "Schwelle in 4-Minuten-Blöcken",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
+  },
+  "THR-023": {
+    "$src": "f06151fa",
+    "coachingTips": [
+      "Lauf etwas langsamer als das Zieltempo an: Nach 2 Minuten kommt es von selbst",
+      "Achte auf deinen Atem statt auf die Uhr",
+      "Wenn das Tempo deutlich nachlässt, hör nach diesem Block auf"
+    ],
+    "commonMistakes": [
+      "Den ersten Block im 5-km-Tempo laufen",
+      "Die Erholung nach jedem Block verlängern"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 10 Minuten in dem Tempo, das du im Wettkampf eine Stunde halten könntest, mit 2 sehr langsamen Minuten dazwischen. Weniger Pausen als bei den 8-Minuten-Blöcken: Du lernst, länger gleichmäßig zu bleiben.",
+    "mainSetStructure.0.between.0.description": "2 min sehr langsam, weiter laufend",
+    "mainSetStructure.0.steps.0.description": "10 min zügig, ein paar Worte gehen noch",
+    "mainSetTemplate.0.description": "3x10min an der Schwelle mit 2min Erholung",
+    "mainSetTemplate.0.recovery": "2 min sehr langsam, weiter laufend",
+    "name": "Schwelle in 10-Minuten-Blöcken",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   }
 }

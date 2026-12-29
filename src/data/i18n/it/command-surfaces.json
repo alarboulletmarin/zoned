@@ -1,4 +1,14 @@
 {
+ "beginner-start": {
+  "$src": "4eaa67dd",
+  "title": "Da zero a 30 minuti",
+  "subtitle": "Inizi ora: un piano che alterna camminata e corsa"
+ },
+ "out-of-breath": {
+  "$src": "33c096f9",
+  "title": "Hai il fiatone? Rallenta",
+  "subtitle": "La resistenza di base, il ritmo a cui riesci ancora a parlare"
+ },
  "calculators": {
   "$src": "2b3b7ced",
   "title": "Calcolatori",

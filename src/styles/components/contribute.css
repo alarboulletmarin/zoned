@@ -423,12 +423,6 @@ textarea.zn-contrib-input {
 
 /* ── A translation: where each language stands and how to help ────────── */
 
-.zn-contrib-page__column {
-  inline-size: 100%;
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-}
-
 .zn-contrib-page__mode {
   align-self: flex-start;
   inline-size: min(100%, 26rem);

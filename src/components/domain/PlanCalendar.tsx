@@ -11,6 +11,7 @@ import { Star, Clock, Trash2, Eye, Dumbbell } from "@/components/icons";
 import { PHASE_META, RACE_DISTANCE_META } from "@/types/plan";
 import type { TrainingPlan, PlanSession, IntermediateGoal } from "@/types/plan";
 import { computeWeekKm, computeWeekDuration } from "@/lib/planStats";
+import { raceDayAdvice } from "@/lib/planUtils";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { ZoneScale } from "@/components/visualization";
 import { formatDecimal, usePickLang } from "@/lib/i18n-utils";
@@ -802,7 +803,7 @@ const SessionCell = memo(function SessionCell({
   const justDone = stamped.keys.has(stampKey);
   if (isRaceDay) {
     return (
-      <div className="zn-sess" data-kind="race">
+      <div className="zn-sess" data-kind="race" title={raceDayAdvice(pick(session, "notes")).join("\n") || undefined}>
         <FinishIcon className="zn-sess__flag" />
         <span className="zn-sess__race-label">{t("calendar.race")}</span>
       </div>

@@ -218,7 +218,7 @@
   "warmupTemplate.0.description": "Corsa lenta progressiva"
  },
  "FAR-010": {
-  "$src": "35ea4012",
+  "$src": "3f31972f",
   "coachingTips": [
    "Le accelerazioni sono moderate, non sprint",
    "Usa riferimenti visivi (lampioni, alberi)",
@@ -233,10 +233,10 @@
   "cooldownStructure.0.description": "Corsa di recupero e stretching",
   "cooldownTemplate.0.description": "Corsa di recupero e stretching",
   "description": "Fartlek accessibile per principianti. Otto brevi accelerazioni di 30 secondi con recupero ampio. Gioco di velocità divertente.",
-  "mainSetStructure.0.between.0.description": "90s corsa lenta Z1-Z2",
-  "mainSetStructure.0.steps.0.description": "30s più veloci (Z3-Z4)",
-  "mainSetTemplate.0.description": "8x 30s più veloci (Z3-Z4) / 90s corsa lenta facile di recupero (Z1-Z2)",
-  "mainSetTemplate.0.recovery": "90s corsa lenta Z1-Z2",
+  "mainSetStructure.0.between.0.description": "90s corsa lenta",
+  "mainSetStructure.0.steps.0.description": "30s più veloci",
+  "mainSetTemplate.0.description": "8x 30s più veloci / 90s corsa lenta facile di recupero",
+  "mainSetTemplate.0.recovery": "90s corsa lenta",
   "name": "Fartlek introduttivo",
   "warmupStructure.0.description": "Corsa lenta progressiva",
   "warmupStructure.1.description": "Stretching dinamico",
@@ -427,5 +427,74 @@
   "name": "Fartlek multi-ritmo Hudson (1-2-3-2-1)",
   "warmupStructure.0.description": "Corsa lenta progressiva",
   "warmupTemplate.0.description": "Corsa lenta progressiva"
+ },
+ "FAR-017": {
+  "$src": "87995513",
+  "coachingTips": [
+   "Una falcata più vivace, non uno sprint: tieni sempre un po' di riserva",
+   "L'ultima accelerazione si corre allo stesso ritmo della prima",
+   "Se il respiro non torna, cammina fino alla successiva"
+  ],
+  "commonMistakes": [
+   "Dare tutto sulla prima",
+   "Accorciare i recuperi",
+   "Correre forte anche tra un'accelerazione e l'altra"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Una corsa facile in cui acceleri 6 volte per 30 secondi, con 1 min 30 molto lenti tra una e l'altra. Accelerare vuol dire una falcata più vivace, non uno sprint: alla fine potresti farne altre due. Una tappa dei piani su strada.",
+  "mainSetStructure.0.between.0.description": "1 min 30 molto lentamente, correndo o camminando",
+  "mainSetStructure.0.steps.0.description": "30 s più veloce, senza sprintare",
+  "mainSetTemplate.0.description": "30 s più veloce, senza sprintare",
+  "mainSetTemplate.0.recovery": "1 min 30 molto lentamente, correndo o camminando",
+  "name": "Accelerazioni: 6 volte 30 s",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "FAR-018": {
+  "$src": "f22dd870",
+  "coachingTips": [
+   "Una falcata più vivace, non uno sprint: tieni sempre un po' di riserva",
+   "L'ultima accelerazione si corre allo stesso ritmo della prima",
+   "Se il respiro non torna, cammina fino alla successiva"
+  ],
+  "commonMistakes": [
+   "Dare tutto sulla prima",
+   "Accorciare i recuperi",
+   "Correre forte anche tra un'accelerazione e l'altra"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Una corsa facile in cui acceleri 6 volte per 1 minuto, con 2 min molto lenti tra una e l'altra. Accelerare vuol dire una falcata più vivace, non uno sprint: alla fine potresti farne altre due. Una tappa dei piani su strada.",
+  "mainSetStructure.0.between.0.description": "2 min molto lentamente, correndo o camminando",
+  "mainSetStructure.0.steps.0.description": "1 min più veloce, senza sprintare",
+  "mainSetTemplate.0.description": "1 min più veloce, senza sprintare",
+  "mainSetTemplate.0.recovery": "2 min molto lentamente, correndo o camminando",
+  "name": "Accelerazioni: 6 volte 1 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
+ },
+ "FAR-019": {
+  "$src": "06c20cec",
+  "coachingTips": [
+   "Una falcata più vivace, non uno sprint: tieni sempre un po' di riserva",
+   "L'ultima accelerazione si corre allo stesso ritmo della prima",
+   "Se il respiro non torna, cammina fino alla successiva"
+  ],
+  "commonMistakes": [
+   "Dare tutto sulla prima",
+   "Accorciare i recuperi",
+   "Correre forte anche tra un'accelerazione e l'altra"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Una corsa facile in cui acceleri 8 volte per 1 minuto, con 2 min molto lenti tra una e l'altra. Accelerare vuol dire una falcata più vivace, non uno sprint: alla fine potresti farne altre due. Una tappa dei piani su strada.",
+  "mainSetStructure.0.between.0.description": "2 min molto lentamente, correndo o camminando",
+  "mainSetStructure.0.steps.0.description": "1 min più veloce, senza sprintare",
+  "mainSetTemplate.0.description": "1 min più veloce, senza sprintare",
+  "mainSetTemplate.0.recovery": "2 min molto lentamente, correndo o camminando",
+  "name": "Accelerazioni: 8 volte 1 min",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile"
  }
 }

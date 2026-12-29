@@ -145,8 +145,7 @@
     "crossDisciplineNote": "Raccomandazioni scritte per la corsa. I principi aerobici si trasferiscono a ciclismo e nuoto; i dettagli specifici (rifornimento uscite lunghe in bici, idratazione in piscina) arriveranno."
   },
   "planContext": {
-    "banner": "Settimana {{week}}, Adattata al volume ({{volume}}%): ~{{duration}} min",
-    "bannerNoVolume": "Settimana {{week}}: ~{{duration}} min",
+    "duration": "Durata impostata per il tuo piano: {{duration}}",
     "fullSession": "(versione completa: {{duration}} min)",
     "longRunBanner": "Settimana {{week}}, Lungo target: {{distance}} km (~{{duration}} min al tuo ritmo)",
     "longRunStructure": "La struttura qui sotto è la traccia di base ({{duration}} min)"
@@ -195,9 +194,8 @@
     "quality": "Qualità",
     "intensityLabel": "Intensità: resistenza {{endurance}}, qualità {{quality}}",
     "intensityPeak": ", picco in zona {{zone}}",
-    "distanceNeedsVma": "distanza con la tua VAM",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Ritmo, VAM necessaria",
+    "planPaces": "Andature del tuo piano: {{paces}}",
     "vmaPrompt": "Mostra i tuoi ritmi su ogni blocco",
     "vmaSubmit": "Mostra",
     "zonesForVma": "Ritmi per una VAM di {{vma}} km/h",

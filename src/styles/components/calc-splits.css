@@ -45,7 +45,11 @@
   font-family: var(--font-mono);
 }
 
-.zn-splits__start { max-inline-size: 320px; }
+/* As wide as a field of the row above. */
+@media (min-width: 561px) {
+  .zn-splits__start { max-inline-size: calc((100% - var(--sp-6)) / 2); }
+  .zn-splits:has(.zn-calc-tablebox) > .zn-splits__start { max-inline-size: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .zn-splits__bars[data-animate] .zn-splits__bar { transition: none; }
@@ -64,24 +68,4 @@
   pointer-events: none;
   color: var(--text-body);
   font: var(--fw-medium) var(--fs-h3) / 1.2 var(--font-mono);
-}
-
-/* Keep the goal readable beside the distance at phone widths. */
-@media (max-width: 480px) {
-  .zn-splits .zn-calc-fields .zn-calc-step {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .zn-splits .zn-calc-fields .zn-calc-step__input {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    padding-inline: var(--sp-3);
-    font-size: var(--fs-body);
-  }
-  .zn-splits .zn-calc-fields .zn-calc-step__btn { inline-size: 100%; }
-  .zn-splits .zn-calc-fields .zn-calc-step__unit {
-    inset-block-end: auto;
-    block-size: var(--hit-min);
-    inset-inline-end: var(--sp-3);
-  }
 }

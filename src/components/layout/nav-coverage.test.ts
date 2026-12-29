@@ -13,6 +13,8 @@ import {
   TOOLS_NAV,
 } from "./navigation";
 import { COMMAND_SURFACES } from "@/data/command-surfaces";
+import { zonesTerms } from "@/data/glossary/terms/zones";
+import { getPrebuiltBySlug } from "@/data/prebuilt-plans";
 
 /**
  * Le garde-fou de la relégation.
@@ -84,6 +86,14 @@ function reachableFromPalette(): Set<string> {
   return new Set(COMMAND_SURFACES.map((s) => s.url));
 }
 
+/** A palette entry may also open one piece of content, as long as it exists. */
+function contentExists(to: string): boolean {
+  const [, plan] = to.match(/^\/plan\/prebuilt\/(.+)$/) ?? [];
+  if (plan) return !!getPrebuiltBySlug(plan);
+  const [, term] = to.match(/^\/glossary\/(.+)$/) ?? [];
+  return zonesTerms.some((t) => t.id === term);
+}
+
 describe("les routes du routeur", () => {
   test("le test lit bien App.tsx", () => {
     // Si la regex cesse de trouver les routes, tous les tests ci-dessous
@@ -113,7 +123,7 @@ describe("les routes du routeur", () => {
       ...reachableFromNav(),
       ...reachableFromFooter(),
       ...reachableFromPalette(),
-    ].filter((to) => !declared.has(to));
+    ].filter((to) => !declared.has(to) && !contentExists(to));
 
     expect(dangling).toEqual([]);
   });

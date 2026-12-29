@@ -19,16 +19,6 @@ export function convertDistance(km: number, unit: UnitSystem): number {
 }
 
 /**
- * Convert distance in meters to the target unit system (yards for imperial)
- */
-export function convertMeters(meters: number, unit: UnitSystem): number {
-  if (unit === "imperial") {
-    return meters * METERS_TO_YARDS;
-  }
-  return meters;
-}
-
-/**
  * Convert pace (min/km) to target unit system (min/mile for imperial)
  */
 export function convertPace(minPerKm: number, unit: UnitSystem): number {
@@ -50,20 +40,6 @@ export function convertSpeed(kmh: number, unit: UnitSystem): number {
 }
 
 /**
- * Format pace with unit suffix
- * @param minPerKm - Pace in minutes per kilometer
- * @param unit - Target unit system
- * @returns Formatted string like "4:30/km" or "7:14/mi"
- */
-export function formatPaceWithUnit(minPerKm: number, unit: UnitSystem): string {
-  const pace = convertPace(minPerKm, unit);
-  const minutes = Math.floor(pace);
-  const seconds = Math.round((pace - minutes) * 60);
-  const suffix = unit === "imperial" ? "/mi" : "/km";
-  return `${minutes}:${seconds.toString().padStart(2, "0")}${suffix}`;
-}
-
-/**
  * Format speed with unit suffix
  * @param kmh - Speed in km/h
  * @param unit - Target unit system
@@ -80,13 +56,6 @@ export function formatSpeedWithUnit(kmh: number, unit: UnitSystem): string {
  */
 export function getPaceUnit(unit: UnitSystem): string {
   return unit === "imperial" ? "/mi" : "/km";
-}
-
-/**
- * Get speed unit label
- */
-export function getSpeedUnit(unit: UnitSystem): string {
-  return unit === "imperial" ? "mph" : "km/h";
 }
 
 /**

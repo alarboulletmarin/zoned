@@ -1,4 +1,4 @@
-export { ZoneDistribution, SessionIntensityBar } from "./ZoneDistribution";
+export { ZoneDistribution } from "./ZoneDistribution";
 export { SessionTimeline } from "./SessionTimeline";
 export { MiniSessionTimeline } from "./MiniSessionTimeline";
 export { MiniElevationProfile } from "./MiniElevationProfile";

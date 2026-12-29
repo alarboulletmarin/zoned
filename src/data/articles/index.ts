@@ -12,12 +12,8 @@ export {
   getAdjacentArticleMeta,
 } from "./metadata";
 
-import type { Article, ArticleContent, ArticleMeta } from "./types";
-import {
-  articleMetadata,
-  getArticleMetaBySlug,
-  getAdjacentArticleMeta,
-} from "./metadata";
+import type { Article, ArticleContent } from "./types";
+import { articleMetadata, getArticleMetaBySlug } from "./metadata";
 
 // ============================================================
 // Lazy Loading API with Code-Splitting
@@ -129,28 +125,10 @@ export function getArticleBySlugSync(slug: string): Article | null {
 }
 
 /**
- * Get adjacent articles for navigation (sync metadata only)
- */
-export function getAdjacentArticles(
-  slug: string
-): { prev: ArticleMeta | null; next: ArticleMeta | null } {
-  return getAdjacentArticleMeta(slug);
-}
-
-/**
  * Check if article content is loaded in cache
  */
 export function isArticleContentLoaded(slug: string): boolean {
   return contentCache.has(slug);
-}
-
-/**
- * Preload article content (useful for hover preloading)
- */
-export function preloadArticleContent(slug: string): void {
-  if (!contentCache.has(slug) && !contentLoadingPromises.has(slug)) {
-    loadArticleContent(slug);
-  }
 }
 
 // ============================================================

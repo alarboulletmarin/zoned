@@ -15,6 +15,11 @@
 /* La moitié de l'écart de section : <main> paie déjà sous son contenu, et le
    passage au papier d'encre fait le reste du travail de frontière. */
 .zn-footer {
+  --zn-footer-x: max(
+    var(--pad-screen-x),
+    calc((100% - var(--page-max)) / 2 + var(--pad-screen-x))
+  );
+
   margin-block-start: calc(var(--gap-section) / 2);
   background: var(--surface-inverse);
   color: var(--text-inverse);
@@ -36,7 +41,10 @@
   /* Repliée, la ligne est un ours d'imprimeur : les rangées serrées, les
      colonnes écartées. */
   gap: var(--sp-2) var(--sp-8);
-  padding: var(--sp-6) var(--pad-screen-x);
+  /* L'aplat va d'un bord à l'autre, son contenu s'arrête où s'arrête la page
+     (--page-max, shell.css), comme celui de la barre du haut. */
+  padding-block: var(--sp-6);
+  padding-inline: var(--zn-footer-x);
   /* L'encre touche le sol du document : l'encoche du téléphone se paie ici ou
      la dernière rangée passe sous la barre d'accueil. */
   padding-block-end: calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
@@ -179,10 +187,9 @@
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: var(--sp-10) var(--sp-12);
 
-  /* Même marge d'écran que la ligne, et pas de colonne centrée : les deux
-     blocs sont le même aplat d'encre, leurs bords de début doivent tomber au
-     même endroit. */
-  padding: var(--sp-12) var(--pad-screen-x) var(--sp-15);
+  /* Même marge que la ligne : les deux blocs sont le même aplat d'encre, leurs
+     bords de début doivent tomber au même endroit. */
+  padding: var(--sp-12) var(--zn-footer-x) var(--sp-15);
 
   /* Le filet qui sépare la ligne de son plan : un trait de la couleur du
      texte, très pâle. C'est le seul moyen de dessiner une frontière sur un

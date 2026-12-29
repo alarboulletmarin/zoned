@@ -55,19 +55,6 @@ const BY_THEME: Record<ThemeMode, ZoneHexMap> = {
   dark: ZONE_HEX_DARK,
 };
 
-/**
- * Literal hex for a zone. Use in exports; in the DOM prefer `var(--zone-N)`.
- * `discipline` is accepted and ignored: the three disciplines share one ramp.
- * The parameter stays so no call site has to change.
- */
-export function getZoneHex(
-  zone: ZoneNumber,
-  { theme = "light", discipline = "running" }: { theme?: ThemeMode; discipline?: Discipline } = {},
-): string {
-  void discipline;
-  return BY_THEME[theme][zone];
-}
-
 /** Whole ramp, for renderers that need to build their own lookup. */
 export function getZoneHexMap(
   { theme = "light", discipline = "running" }: { theme?: ThemeMode; discipline?: Discipline } = {},
@@ -83,31 +70,3 @@ export function getZoneHexMap(
  * falls back to the sunken paper it would be cut out of.
  */
 export const UNZONED_HEX = "#efeeea";
-
-/**
- * Tailwind classes per zone, written out in full.
- *
- * `ZONE_META[n].color` holds the string "zone-3", and call sites interpolated
- * it: `bg-${meta.color}`, `border-${meta.color}`. Tailwind only generates the
- * classes it can find as literal text, so those never made it into the
- * stylesheet reliably, `border-zone-3` was missing from the production CSS
- * entirely, silently dropping the border it was meant to draw.
- */
-const ZONE_CLASS_TABLE = {
-  bg: { 1: "bg-zone-1", 2: "bg-zone-2", 3: "bg-zone-3", 4: "bg-zone-4", 5: "bg-zone-5", 6: "bg-zone-6" },
-  bgSoft: {
-    1: "bg-zone-1/10", 2: "bg-zone-2/10", 3: "bg-zone-3/10",
-    4: "bg-zone-4/10", 5: "bg-zone-5/10", 6: "bg-zone-6/10",
-  },
-  text: { 1: "text-zone-1", 2: "text-zone-2", 3: "text-zone-3", 4: "text-zone-4", 5: "text-zone-5", 6: "text-zone-6" },
-  border: {
-    1: "border-zone-1", 2: "border-zone-2", 3: "border-zone-3",
-    4: "border-zone-4", 5: "border-zone-5", 6: "border-zone-6",
-  },
-} as const satisfies Record<string, Record<ZoneNumber, string>>;
-
-export type ZoneClassVariant = keyof typeof ZONE_CLASS_TABLE;
-
-export function zoneClass(zone: ZoneNumber, variant: ZoneClassVariant): string {
-  return ZONE_CLASS_TABLE[variant][zone];
-}

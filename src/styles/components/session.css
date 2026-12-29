@@ -26,11 +26,12 @@
 
 /* Back, then the trail. Mono, because a breadcrumb is a path and not prose. */
 .zn-session__trail {
+  block-size: var(--sp-14);
+  margin-block-end: calc(-1 * var(--sp-2));
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-4) var(--sp-6);
-  padding: var(--sp-8) var(--pad-screen-x) 0;
+  padding-inline: var(--pad-screen-x);
 }
 
 .zn-session__crumbs {
@@ -102,7 +103,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-18);
   align-items: start;
-  padding: var(--sp-17) var(--pad-screen-x) var(--hero-pad-end);
+  padding: var(--sp-6) var(--pad-screen-x) var(--hero-pad-end);
 }
 
 .zn-session__hero:has(> .zn-slot) {
@@ -152,7 +153,6 @@
   .zn-session__hero {
     --hero-pad-end: var(--sp-14);
     gap: var(--sp-12);
-    padding-block-start: var(--sp-13);
   }
 
   /* "Structure de la séance" at h1 is the page's second h1-sized thing, under
@@ -523,9 +523,7 @@
 /* ── a dead end, and the way out of it ────────────────────────────────── */
 
 .zn-session__missing {
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-  padding-block: var(--sp-19);
+  padding-block-end: var(--sp-19);
 }
 
 /* ══ shared session ══════════════════════════════════════════════════════
@@ -537,15 +535,13 @@
 .zn-shared {
   display: flex;
   flex-direction: column;
-  max-inline-size: var(--page-max-narrow);
-  margin-inline: auto;
-  padding-block: var(--sp-15) var(--sp-19);
+  padding-block-end: var(--sp-19);
 }
 
 .zn-shared__head {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-11);
+  gap: var(--sp-6);
 }
 
 /* Les bandes se séparent par l'espace seul. Celle-ci payait 44 px de marge ET
@@ -622,10 +618,6 @@
    profile starts within the first screen instead of 200px below it. */
 @media (max-width: 640px) {
   /* One line of 11px mono under a 24px gap, to say where you came from. */
-  .zn-session__trail {
-    padding-block-start: var(--sp-5);
-  }
-
   /* The facts are the session in four words: they earn their place above the
      fold, not their desk padding. */
   .zn-session__fact {
@@ -639,15 +631,8 @@
    page is ink: the code, the marks, the links, the VMA line, the related
    sessions. See docs/seance.md.
 
-   One column at every width, a reading measure wide. Up to 640px the actions
-   are docked to the floor, beyond they sit under the title. */
-
-.zn-session--run > .zn-session__trail,
-.zn-session__column {
-  inline-size: 100%;
-  max-inline-size: calc(760px + 2 * var(--pad-screen-x));
-  margin-inline: auto;
-}
+   One column up to 1023px. Up to 640px the actions are docked to the floor, beyond they sit under the
+   title. */
 
 .zn-session__column {
   display: flex;
@@ -707,12 +692,6 @@
 .zn-sfacts strong {
   font-weight: var(--fw-semibold);
   color: var(--text-body);
-}
-
-/* The full-length duration a plan scaled down. */
-.zn-sfacts__was {
-  margin-inline-start: var(--sp-3);
-  color: var(--text-faint);
 }
 
 /* ── actions, in the page ─────────────────────────────────────────────── */
@@ -890,9 +869,9 @@
     display: flex;
     align-items: center;
     gap: var(--sp-2);
-    min-block-size: 56px;
+    block-size: var(--sp-14);
+    margin-block-end: calc(-1 * var(--sp-2));
     padding-inline: var(--sp-4);
-    padding-block-start: var(--sp-2);
   }
 
   .zn-session__bar .zn-btn {
@@ -906,16 +885,9 @@
     gap: var(--sp-2);
   }
 
-  .zn-session--run .zn-session__header > h1 {
-    font-size: 26px;
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
   .zn-session__column {
     gap: var(--sp-8);
-    padding: 0 var(--pad-screen-x) var(--sp-17);
+    padding: var(--sp-6) var(--pad-screen-x) var(--sp-17);
   }
 
   .zn-session__h2 {
@@ -932,11 +904,6 @@
 /* Deux colonnes : le profil, haut et collant, à gauche, la structure à droite ;
    le titre porte les actions. La séance tient dans un écran de bureau. */
 @media (min-width: 1024px) {
-  .zn-session--run > .zn-session__trail,
-  .zn-session__column {
-    max-inline-size: calc(1120px + 2 * var(--pad-screen-x));
-  }
-
   .zn-session--run .zn-session__header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -946,11 +913,6 @@
 
   .zn-session--run .zn-session__header > * {
     grid-column: 1;
-  }
-
-  .zn-session--run .zn-session__header > h1 {
-    font-size: 44px;
-    line-height: 1.05;
   }
 
   .zn-session--run .zn-session__header > .zn-session__actions {

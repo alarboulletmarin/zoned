@@ -8,6 +8,7 @@
  * 6. l'outil suivant de la chaîne (`NextSteps`).
  * Une seule implémentation de chaque, la peinture est dans `calc.css`.
  */
+import { PageLine } from "@/components/layout/PageLine";
 import { formatDecimal as localizeDecimal } from "@/lib/i18n-utils";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -21,11 +22,13 @@ export function ToolHeader({ kicker, title, lede }: { kicker: string; title: str
   const { t } = useTranslation("calculators");
   return (
     <header className="zn-calc-head">
-      <Link to="/calculators" className="zn-back zn-calc-head__back">
-        <ArrowLeft size={14} />
-        {t("kit.back")}
-      </Link>
-      <p className="zn-kicker zn-calc-head__kicker">{kicker}</p>
+      <PageLine>
+        <Link to="/calculators" className="zn-back">
+          <ArrowLeft size={14} />
+          {t("kit.back")}
+        </Link>
+        <p className="zn-kicker zn-calc-head__kicker">{kicker}</p>
+      </PageLine>
       <h1 className="zn-display zn-calc-head__title" data-level="3">
         {title}
       </h1>

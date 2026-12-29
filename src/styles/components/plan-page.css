@@ -57,11 +57,12 @@
 .zn-planpage {
   /* Rien ne peut élargir la page, pas même une carte qu'on glisse. */
   overflow-x: clip;
-  inline-size: 100%;
-  max-inline-size: var(--page-max);
-  margin-inline: auto;
+  /* La page reprend la marge d'écran de .zn-page et la repose elle-même : la
+     frise et la piste vont d'un bord à l'autre, le texte garde le sien. */
+  inline-size: calc(100% + 2 * var(--pad-screen-x));
+  margin-inline: calc(-1 * var(--pad-screen-x));
   box-sizing: border-box;
-  padding: var(--sp-8) var(--pad-screen-x) var(--sp-19);
+  padding: 0 var(--pad-screen-x) var(--sp-19);
   display: flex;
   flex-direction: column;
   gap: var(--sp-10);
@@ -278,14 +279,7 @@
   scroll-margin-block-start: calc(var(--zn-weekbar-h) + var(--zn-tools-h) + var(--sp-4));
 }
 
-/* Sous 1024 px, la page reprend la marge d'écran de .zn-page, qui la comptait
-   une seconde fois : la frise et la piste vont d'un bord à l'autre. */
 @media (max-width: 1023.98px) {
-  .zn-planpage {
-    inline-size: calc(100% + 2 * var(--pad-screen-x));
-    margin-inline: calc(-1 * var(--pad-screen-x));
-  }
-
   .zn-planpage__grid {
     margin-block-start: calc(-1 * var(--sp-2));
   }
@@ -409,7 +403,7 @@
   align-content: start;
   /* D'un bord à l'autre de l'écran, la dernière semaine garde une marge. */
   margin-inline: calc(-1 * var(--pad-screen-x));
-  padding-inline: var(--sp-4);
+  padding-inline: var(--pad-screen-x);
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -597,18 +591,37 @@
 @media (min-width: 1024px) {
   .zn-plantitle {
     flex: 1;
+    /* Une ligne : la rangée colle à une hauteur fixe, un second rang sortait
+       par le haut. Le nom entier reste dans son titre au survol. */
+    flex-wrap: nowrap;
     gap: var(--sp-8);
     margin-block: 0;
   }
 
   .zn-plantitle__name {
-    flex-basis: auto;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 28px;
   }
 
   /* Titre, J-N, puis Cette semaine : les outils seuls vont à droite. */
   .zn-plantitle .zn-weektoday {
     margin-inline-start: 0;
+  }
+}
+
+/* Sur un petit bureau, le nom prend deux lignes plus petites, qui tiennent dans
+   la même hauteur : coupé, il perdait la course. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zn-plantitle__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    font-size: 20px;
+    line-height: 1.15;
   }
 }
 
@@ -1640,6 +1653,11 @@ span.zn-plansess__state {
   margin-block-start: calc(-2 * var(--sp-2));
 }
 .zn-planpage__notes:empty { display: none; }
+.zn-planpage__phasehint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
 
 /* Les semaines après la course : le bilan au-dessus des jours, les conseils
    et la suite en dessous (RaceRecoveryPanel). */

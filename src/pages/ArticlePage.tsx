@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { localeTo } from "@/lib/seo/locale-to";
 import { LANGUAGES } from "@/i18n/languages";
 import type { CSSProperties } from "react";
@@ -171,33 +172,41 @@ export function ArticlePage() {
         {/* 1, where you are, what this is, and what it is called */}
         <section
           className="zn-stack zn-article__head"
-          style={{ "--gap": "var(--sp-10)" } as CSSProperties}
+          style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <nav
-            aria-label={t("content:article.breadcrumb")}
-            className="zn-row zn-article__crumbs"
-            style={{ "--gap": "var(--sp-4)" } as CSSProperties}
-          >
-            <Link
-              to="/"
-              state={HOME_LINK_STATE}
-              aria-label={t("content:article.home")}
-              className="zn-article__crumb"
+          <PageLine>
+            <nav
+              aria-label={t("content:article.breadcrumb")}
+              className="zn-row zn-article__crumbs"
+              style={{ "--gap": "var(--sp-4)" } as CSSProperties}
             >
-              <Home size={15} />
-            </Link>
-            <ChevronRight size={13} />
-            <Link to={localeTo("/learn", lang)} className="zn-body zn-body--sm zn-article__crumb">
-              {t("content:learn.title")}
-            </Link>
-            <ChevronRight size={13} />
-            <span
-              className="zn-body zn-body--sm zn-fill zn-truncate"
-              aria-current="page"
-            >
+              <Link
+                to="/"
+                state={HOME_LINK_STATE}
+                aria-label={t("content:article.home")}
+                className="zn-article__crumb"
+              >
+                <Home size={15} />
+              </Link>
+              <ChevronRight size={13} />
+              <Link to={localeTo("/learn", lang)} className="zn-body zn-body--sm zn-article__crumb">
+                {t("content:learn.title")}
+              </Link>
+              <ChevronRight size={13} />
+              <span
+                className="zn-body zn-body--sm zn-fill zn-truncate"
+                aria-current="page"
+              >
+                {title}
+              </span>
+            </nav>
+          </PageLine>
+
+          <FallbackRow mark={heading.mark} below>
+            <h1 className="zn-display zn-article__title" data-level="3" lang={heading.lang}>
               {title}
-            </span>
-          </nav>
+            </h1>
+          </FallbackRow>
 
           <div
             className="zn-cluster"
@@ -210,12 +219,6 @@ export function ArticlePage() {
               {t("content:article.updatedOn", { date: updatedLabel })}
             </span>
           </div>
-
-          <FallbackRow mark={heading.mark} below>
-            <h1 className="zn-display zn-article__title" data-level="2" lang={heading.lang}>
-              {title}
-            </h1>
-          </FallbackRow>
 
           <p className="zn-body zn-body--lead zn-article__lede">
             <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />

@@ -103,6 +103,10 @@ export function formatTimeDigits(digits: string): string {
 const PLAUSIBLE_PACE_MIN = 150;
 const PLAUSIBLE_PACE_MAX = 900;
 
+/** Faux tant qu'on tape : le premier chiffre de 55:00 se lit 0:05. */
+export const isPlausiblePace = (seconds: number) =>
+  seconds >= PLAUSIBLE_PACE_MIN && seconds <= PLAUSIBLE_PACE_MAX;
+
 /**
  * Le chrono en secondes, ou `undefined` si rien n'est saisi.
  *
@@ -130,10 +134,7 @@ export function timeDigitsToSeconds(digits: string, distanceKm: number): number 
   // Sans distance, la lecture du chronomètre : deux groupes sont m:ss, comme
   // le masque les affiche (une durée d'intervalle, un temps sans course).
   if (!(distanceKm > 0)) return asMinutes;
-  const plausible = (seconds: number) => {
-    const pace = seconds / distanceKm;
-    return pace >= PLAUSIBLE_PACE_MIN && pace <= PLAUSIBLE_PACE_MAX;
-  };
+  const plausible = (seconds: number) => isPlausiblePace(seconds / distanceKm);
   const hoursOk = plausible(asHours);
   const minutesOk = plausible(asMinutes);
   if (hoursOk && !minutesOk) return asHours;

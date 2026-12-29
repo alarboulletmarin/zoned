@@ -9,7 +9,6 @@ import { getWorkoutDiscipline } from "@/types";
 import { transformSessionBlocks, formatDurationMinutes } from "./transforms";
 import { useZoneColors } from "@/hooks/useZoneColors";
 import { useLanguage } from "@/lib/i18n-utils";
-import { cn } from "@/lib/utils";
 
 interface ZoneDistributionProps {
   workout: WorkoutTemplate;
@@ -68,45 +67,6 @@ export function ZoneDistribution({ workout, className }: ZoneDistributionProps) 
       <div className="zn-viz-total">
         Total: {formatDurationMinutes(totalDurationMin)}
       </div>
-    </div>
-  );
-}
-
-/**
- * Mini bar for cards - shows zone proportions without labels
- */
-interface SessionIntensityBarProps {
-  workout: WorkoutTemplate;
-  className?: string;
-}
-
-export function SessionIntensityBar({ workout, className }: SessionIntensityBarProps) {
-  // Same reason as in ZoneDistribution above.
-  const lang = useLanguage();
-  const { zoneBreakdown } = useMemo(() => {
-    return transformSessionBlocks(workout);
-  }, [workout, lang]);
-  const zoneColors = useZoneColors(getWorkoutDiscipline(workout));
-
-  if (zoneBreakdown.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={cn("zn-viz-strip", className)}>
-      {zoneBreakdown.map((item) => (
-        <div
-          key={item.zone ?? "unzoned"}
-          className="zn-viz-strip__seg"
-          style={
-            {
-              flex: item.percent,
-              "--fill":
-                item.zone != null ? zoneColors[item.zone] : "var(--text-faint)",
-            } as CSSProperties
-          }
-        />
-      ))}
     </div>
   );
 }

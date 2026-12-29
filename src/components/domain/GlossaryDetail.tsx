@@ -48,17 +48,17 @@ export function GlossaryDetail({ term, className }: GlossaryDetailProps) {
     >
       {/* Header */}
       <div className="zn-stack" style={BLOCK_GAP}>
-        <div className="zn-cluster">
-          <Badge variant="outline">{categoryLabel}</Badge>
-          {term.zone && <ZoneBadge zone={term.zone} size="md" showLabel />}
-        </div>
         <FallbackRow mark={title.mark} below>
-          <h1 className="zn-title" data-level="1">
+          <h1 className="zn-display" data-level="3">
             {acronym && acronym !== displayTerm && <span className="zn-accent">{acronym}</span>}
             {acronym && acronym !== displayTerm && ", "}
             {title.lang ? <span lang={title.lang}>{displayTerm}</span> : displayTerm}
           </h1>
         </FallbackRow>
+        <div className="zn-cluster">
+          <Badge variant="outline">{categoryLabel}</Badge>
+          {term.zone && <ZoneBadge zone={term.zone} size="md" showLabel />}
+        </div>
       </div>
 
       {/* Definition */}

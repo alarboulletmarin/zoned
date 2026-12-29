@@ -307,6 +307,17 @@ html {
   transition: background var(--dur-fast) var(--ease-out);
 }
 
+/* The glyph, not its padding, sits on the page's margin: without this the menu
+   glyph and the last tool stood 16px inside the edge every title starts on.
+   The 44px target keeps its size and runs into the margin. */
+.zn-topbar > .zn-menu-trigger {
+  margin-inline-start: calc(var(--sp-8) * -1);
+}
+
+.zn-topbar__tools {
+  margin-inline-end: calc(var(--sp-8) * -1);
+}
+
 /* The hairline between two neighbours. Inset from the top and bottom so it
    reads as a printed rule, not as a border on a box. */
 .zn-topbar__tool + .zn-topbar__tool::before {
@@ -345,33 +356,11 @@ html {
   flex: none;
 }
 
-/* The search reads as a field on a wide screen, the label and the shortcut
-   are what tell you the palette exists at all. */
+/* The bar is as wide as the page: the doors and a written-out search do not
+   share 1120px, so the search is its glyph. The button keeps its aria-label. */
 .zn-topbar__tool--search > svg {
   inline-size: 16px;
   block-size: 16px;
-}
-
-.zn-topbar__search-text {
-  color: var(--text-faint);
-}
-
-/* The keyboard shortcut is data, so it is mono. */
-.zn-topbar__search-hint {
-  margin-inline-start: var(--sp-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
-  letter-spacing: var(--ls-mono);
-  color: var(--text-faint);
-}
-
-/* Below 1440 the doors, Learn and a written-out search no longer share the bar,
-   so the search falls back to its glyph. The button keeps its aria-label. */
-@media (max-width: 1439px) {
-  .zn-topbar__search-text,
-  .zn-topbar__search-hint {
-    display: none;
-  }
 }
 
 .zn-topbar__tool--lang {

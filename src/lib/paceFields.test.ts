@@ -13,6 +13,7 @@ import {
   timeDigitsToSeconds,
   vmaInput,
   vmaToInput,
+  isPlausiblePace,
 } from "./paceFields";
 
 describe("allure, les chiffres entrent par la droite", () => {
@@ -103,6 +104,10 @@ describe("chrono, le rangement à la sortie", () => {
     expect(normalizeTimeDigits("", 10)).toBe("");
     expect(secondsToTimeDigits(0, 10)).toBe("");
   });
+});
+
+test("une frappe en cours n'est pas une allure", () => {
+  expect([1, 149, 150, 330, 900, 901].map(isPlausiblePace)).toEqual([false, false, true, true, true, false]);
 });
 
 describe("VMA", () => {

@@ -29,6 +29,29 @@ export function GoalScreen({ goal, presetPractice, onPick }: GoalScreenProps) {
     (o): o is (typeof PURPOSE_OPTIONS)[number] & { value: OpenPurpose } => o.value !== "race",
   );
 
+  const purposeRow = (o: (typeof purposes)[number]) => {
+    const hint = t(`parcours.goal.purposeHint.${o.value}`);
+    const ready = matchingPrebuilts({ kind: "open", purpose: o.value }).length > 0;
+    return (
+      <button
+        key={o.value}
+        type="button"
+        className="zn-pc__row"
+        aria-pressed={goal?.kind === "open" && goal.purpose === o.value}
+        onClick={() => onPick({ kind: "open", purpose: o.value })}
+      >
+        <o.icon size={20} />
+        <span className="zn-pc__row-text">
+          <span className="zn-pc__row-name">{t(`parcours.goal.purpose.${o.value}`)}</span>
+          <span className="zn-pc__tile-sub">
+            {ready ? t("parcours.goal.readyAvailable", { hint }) : hint}
+          </span>
+        </span>
+        <ArrowRight size={18} />
+      </button>
+    );
+  };
+
   const tileContext = (d: RaceDistance) =>
     d === "trail_short" || d === "trail"
       ? t("parcours.goal.upTo", { km: RACE_DISTANCE_META[d].distanceKm })
@@ -37,6 +60,12 @@ export function GoalScreen({ goal, presetPractice, onPick }: GoalScreenProps) {
   return (
     <>
       <ScreenHead title={t("parcours.goal.title")} />
+
+      {/* Someone starting out knows none of the distances below: their answer
+          comes first, above the fold. */}
+      <div className="zn-pc__rows">
+        {purposes.filter((o) => o.value === "beginner_start").map(purposeRow)}
+      </div>
 
       {practices.map((practice) => (
         <section key={practice} className="zn-pc__group" aria-labelledby={`zn-pc-g-${practice}`}>
@@ -81,28 +110,7 @@ export function GoalScreen({ goal, presetPractice, onPick }: GoalScreenProps) {
           {t("parcours.goal.noRace")}
         </h2>
         <div className="zn-pc__rows">
-          {purposes.map((o) => {
-            const hint = t(`parcours.goal.purposeHint.${o.value}`);
-            const ready = matchingPrebuilts({ kind: "open", purpose: o.value }).length > 0;
-            return (
-              <button
-                key={o.value}
-                type="button"
-                className="zn-pc__row"
-                aria-pressed={goal?.kind === "open" && goal.purpose === o.value}
-                onClick={() => onPick({ kind: "open", purpose: o.value })}
-              >
-                <o.icon size={20} />
-                <span className="zn-pc__row-text">
-                  <span className="zn-pc__row-name">{t(`parcours.goal.purpose.${o.value}`)}</span>
-                  <span className="zn-pc__tile-sub">
-                    {ready ? t("parcours.goal.readyAvailable", { hint }) : hint}
-                  </span>
-                </span>
-                <ArrowRight size={18} />
-              </button>
-            );
-          })}
+          {purposes.filter((o) => o.value !== "beginner_start").map(purposeRow)}
         </div>
       </section>
 

@@ -21,6 +21,7 @@ import {
 import { usePlanExport } from "@/components/domain/PlanExportMenu";
 import { PlanFormatGrid } from "@/components/domain/PlanFormatGrid";
 import { canAddRaceRecovery, hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
+import { repeatWeekLimit, repeatWeekReason } from "@/lib/planGenerator/repeatWeek";
 import { isPlanEnded } from "@/lib/planUtils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan } from "@/types/plan";
@@ -32,6 +33,8 @@ interface PlanMenuProps {
   workoutTemplates: Record<string, AnyWorkoutTemplate>;
   onEditDates: () => void;
   onAdapt: () => void;
+  selectedWeek: number;
+  onRepeatWeek: () => void;
   onAddWeek: () => void;
   /** Ajouter ou retirer les semaines de récupération, sur un plan de course. */
   onRaceRecovery: (on: boolean) => void;
@@ -58,6 +61,8 @@ export function PlanMenu({
   workoutTemplates,
   onEditDates,
   onAdapt,
+  selectedWeek,
+  onRepeatWeek,
   onAddWeek,
   onRaceRecovery,
   onDuplicate,
@@ -68,6 +73,7 @@ export function PlanMenu({
   const { t } = useTranslation(["plan", "common"]);
   const exports = usePlanExport(plan, workoutNames, workoutTemplates);
   const recovery = hasRaceRecovery(plan);
+  const repeatReason = repeatWeekReason(plan, selectedWeek);
 
   return (
     <DropdownMenu modal={false}>
@@ -94,6 +100,15 @@ export function PlanMenu({
             <Shuffle />
             {t("adaptPlan.title")}
           </DropdownMenuItem>
+        )}
+        {repeatReason !== "unsupported" && repeatReason !== "week" && (
+          <>
+            <DropdownMenuItem onSelect={onRepeatWeek} disabled={repeatReason !== null} aria-describedby={repeatReason ? "repeat-week-reason" : undefined}>
+              <Copy />
+              {t("repeatWeek.title")}
+            </DropdownMenuItem>
+            {repeatReason && <p id="repeat-week-reason" className="zn-more__note">{t(`repeatWeek.${repeatReason}`, { max: repeatWeekLimit(plan) })}</p>}
+          </>
         )}
         {!plan.config.isSingleWeek && (
           <DropdownMenuItem onSelect={onAddWeek}>

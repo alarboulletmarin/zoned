@@ -6,7 +6,6 @@ import {
   isSessionSubstitutable,
   estimatePlannedSessionTss,
   rankSubstitutionCandidates,
-  findEquivalentWorkout,
 } from "./substitute";
 
 // ── Helpers ────────────────────────────────────────────────────────
@@ -200,54 +199,5 @@ describe("rankSubstitutionCandidates", () => {
       candidates: [lowPriority, highPriority],
     });
     expect(ranked[0].workout.id).toBe("CYC-HIGH");
-  });
-});
-
-// ── High-level helper ──────────────────────────────────────────────
-
-describe("findEquivalentWorkout", () => {
-  test("returns null for quality sessions", () => {
-    const result = findEquivalentWorkout({
-      plannedSession: makeSession({ sessionType: "threshold" }),
-      targetDiscipline: "cycling",
-      candidates: [
-        makeTemplate({ id: "CYC-X", discipline: "cycling", sessionType: "endurance" }),
-      ],
-    });
-    expect(result).toBeNull();
-  });
-
-  test("returns null when no candidate lies within tolerance", () => {
-    const result = findEquivalentWorkout({
-      plannedSession: makeSession({ sessionType: "endurance", estimatedDurationMin: 45 }),
-      targetDiscipline: "cycling",
-      candidates: [
-        makeTemplate({
-          id: "CYC-MEGA",
-          discipline: "cycling",
-          sessionType: "vo2max",
-          typicalDuration: { min: 150, max: 180 },
-        }),
-      ],
-    });
-    expect(result).toBeNull();
-  });
-
-  test("picks the best match for an easy endurance run", () => {
-    const result = findEquivalentWorkout({
-      plannedSession: makeSession({ sessionType: "endurance", estimatedDurationMin: 60 }),
-      targetDiscipline: "cycling",
-      candidates: [
-        makeTemplate({
-          id: "CYC-OK",
-          discipline: "cycling",
-          sessionType: "endurance",
-          typicalDuration: { min: 55, max: 65 },
-        }),
-      ],
-    });
-    expect(result).not.toBeNull();
-    expect(result!.workout.id).toBe("CYC-OK");
-    expect(result!.matchDistance).toBeLessThan(0.2);
   });
 });

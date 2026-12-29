@@ -5,6 +5,5 @@
 export { TopBar } from "./TopBar";
 export { Footer } from "./Footer";
 export { HubNav } from "./HubNav";
-export { PageContainer } from "./PageContainer";
 export { Wordmark } from "./Wordmark";
 export { navSection } from "./navigation";

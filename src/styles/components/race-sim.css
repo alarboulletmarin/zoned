@@ -365,9 +365,9 @@
 
 /* ══ Jour de course, depuis le 24 novembre 2026 ══════════════════════════
  *
- * Une page, trois colonnes sur bureau (le choix de la course, le mode et les
- * chapitres à gauche ; le document au milieu ; les passages et les actions à
- * droite), une seule sur téléphone, dans l'ordre de lecture du DOM. La grille
+ * Une page. Sur bureau, le titre, le choix de la course et ses réglages en
+ * tête, puis le mode et les chapitres à gauche, le document au milieu, les
+ * passages et les actions à droite ; une seule colonne sur téléphone, dans l'ordre de lecture du DOM. La grille
  * place chaque bloc par son aire ; sur téléphone tout s'empile.
  */
 
@@ -375,17 +375,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-10);
-  padding-block: var(--sp-10) var(--sp-15);
-}
-
-.zn-rs2__pick {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-}
-
-.zn-rs2__pick .zn-kicker {
-  color: var(--text-muted);
+  padding-block-end: var(--sp-15);
 }
 
 .zn-rs2__chips {
@@ -423,7 +413,7 @@
 .zn-rs2__head {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-6);
 }
 
 .zn-rs2__head h1 {
@@ -535,22 +525,33 @@
 @media (min-width: 1024px) {
   .zn-rs2 {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 248px;
+    /* Le titre part du bord de la page, au-dessus des colonnes, comme celui de
+       la bibliothèque. Les passages n'existent qu'une fois l'heure posée : la
+       colonne de droite vient avec eux, elle n'est pas réservée vide. */
+    grid-template-columns: 240px minmax(0, 1fr);
     grid-template-areas:
-      "pick head side"
-      "pick band side"
-      "mode doc side"
-      "chapters doc side"
-      ". saved side";
+      "head head"
+      "band band"
+      "mode doc"
+      "chapters doc"
+      ". saved";
     grid-template-rows: auto auto auto 1fr auto;
     column-gap: var(--sp-15);
     row-gap: var(--sp-10);
     align-items: start;
   }
 
-  .zn-rs2__pick { grid-area: pick; }
+  .zn-rs2:has(> .zn-rs2__side) {
+    grid-template-columns: 240px minmax(0, 1fr) 248px;
+    grid-template-areas:
+      "head head head"
+      "band band side"
+      "mode doc side"
+      "chapters doc side"
+      ". saved side";
+  }
+
   .zn-rs2__head { grid-area: head; }
-  .zn-rs2__banner { grid-column: 2; }
   .zn-rs2__band { grid-area: band; }
   .zn-rs2__mode { grid-area: mode; }
   .zn-rs2__doc { grid-area: doc; }
@@ -560,16 +561,6 @@
     grid-area: side;
     position: sticky;
     top: calc(var(--topbar-h, 0px) + var(--sp-10));
-  }
-
-  .zn-rs2__chips {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .zn-rs2__chip {
-    justify-content: space-between;
-    border-radius: var(--r-lg);
   }
 
   .zn-rs2__chapters {

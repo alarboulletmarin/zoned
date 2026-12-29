@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { useLanguage, usePickLocale } from "@/lib/i18n-utils";
 import { type CSSProperties } from "react";
@@ -77,8 +78,10 @@ export function AgentsPage() {
 
       <div className="zn-agents">
         <section className="zn-section">
-          <div className="zn-stack" style={{ "--gap": "var(--sp-10)" } as CSSProperties}>
-            <span className="zn-kicker">{t("agentsPage.kicker")}</span>
+          <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+            <PageLine>
+              <span className="zn-kicker">{t("agentsPage.kicker")}</span>
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("agentsPage.title")}
             </h1>
@@ -87,12 +90,12 @@ export function AgentsPage() {
         </section>
 
         {/* For people first: everything below is written for the assistant. */}
-        <section className="zn-section zn-agents__people">
+        <section className="zn-section">
           <AssistantPrompt howLink={false} />
         </section>
 
         <section className="zn-section">
-          <article className="zn-prose zn-agents__body">
+          <article className="zn-prose">
             <aside className="zn-prose__callout" data-kind="warning">
               <span className="zn-kicker zn-prose__callout-label">{t("agentsPage.directiveLabel")}</span>
               <p className="zn-prose__p">

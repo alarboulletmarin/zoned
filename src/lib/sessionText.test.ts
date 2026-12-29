@@ -73,15 +73,15 @@ describe("sessionText", () => {
       between: [seg("3min footing", "3min jog", { durationSec: 180, ...words("3min di corsa lenta", "3min Lockeres Traben", "3min de trote suave") })],
     };
     expect(say([set], "es")).toEqual([
-      "2 series de 12 repeticiones: 30 s a VAM en Z5, después 30 s de trote en Z1.",
+      "2 series de 12 repeticiones: 30 s a VAM en Z5, después 30 s de trote en Z1 entre repeticiones.",
       "3 min de trote suave entre las series.",
     ]);
     expect(say([set], "it")).toEqual([
-      "2 serie di 12 ripetizioni: 30 s a VAM in Z5, poi 30 s di corsa lenta in Z1.",
+      "2 serie di 12 ripetizioni: 30 s a VAM in Z5, poi 30 s di corsa lenta in Z1 tra una ripetizione e l'altra.",
       "3 min di corsa lenta tra le serie.",
     ]);
     expect(say([set], "de")).toEqual([
-      "2 Serien mit 12 Wiederholungen: 30 s: VO2max in Z5, dann 30 s Traben in Z1.",
+      "2 Serien mit 12 Wiederholungen: 30 s: VO2max in Z5, dann 30 s Traben in Z1 zwischen den Wiederholungen.",
       "3 min: Lockeres Traben zwischen den Serien.",
     ]);
     expect(say([{ kind: "repeat", count: 1, unit: "reps", steps: [easy] }], "es")).toEqual(["1 vez: 30 s de trote en Z1."]);
@@ -94,18 +94,18 @@ describe("sessionText", () => {
   });
 
   test("des répétitions avec leur récupération", () => {
-    expect(say([reps(12)])).toEqual(["12 fois : 30 s à VMA en Z5, puis 30 s de footing en Z1."]);
+    expect(say([reps(12)])).toEqual(["12 fois : 30 s à VMA en Z5, puis 30 s de footing en Z1 entre chaque."]);
   });
 
   test("des séries de répétitions, la récupération entre séries à part", () => {
     const steps: WorkoutStep[] = [{ kind: "repeat", count: 2, unit: "sets", steps: [reps(12)],
       between: [seg("3min footing Z1", "3min jog Z1", { durationSec: 180, zone: "Z1" })] }];
     expect(say(steps)).toEqual([
-      "2 séries de 12 fois : 30 s à VMA en Z5, puis 30 s de footing en Z1.",
+      "2 séries de 12 fois : 30 s à VMA en Z5, puis 30 s de footing en Z1 entre chaque.",
       "3 min de footing en Z1 entre les séries.",
     ]);
     expect(say(steps, "en")).toEqual([
-      "2 sets of 12 reps: 30 s at VO2max in Z5, then 30 s of jog in Z1.",
+      "2 sets of 12 reps: 30 s at VO2max in Z5, then 30 s of jog in Z1 between reps.",
       "3 min of jog in Z1 between sets.",
     ]);
   });
@@ -132,7 +132,7 @@ describe("sessionText", () => {
     const steps: WorkoutStep[] = [{ kind: "repeat", count: 3, unit: "blocks", between: [jog],
       steps: [{ kind: "repeat", count: 2, unit: "sets", between: [jog], steps: [reps(4)] }] }];
     expect(say(steps)).toEqual([
-      "3 blocs : 2 séries de 4 fois (30 s à VMA en Z5, puis 30 s de footing en Z1, avec 30 s de footing en Z1 entre les séries).",
+      "3 blocs : 2 séries de 4 fois (30 s à VMA en Z5, puis 30 s de footing en Z1 entre chaque, avec 30 s de footing en Z1 entre les séries).",
       "30 s de footing en Z1 entre les blocs.",
     ]);
   });

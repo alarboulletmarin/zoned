@@ -107,8 +107,7 @@
     "crossDisciplineNote": "Recomendaciones redactadas para correr. Los principios aeróbicos se aplican al ciclismo y a la natación, con particularidades (avituallamiento en salidas largas, hidratación en piscina) aún por completar."
   },
   "planContext": {
-    "banner": "Semana {{week}}, sesión adaptada al volumen ({{volume}} %): ~{{duration}} min",
-    "bannerNoVolume": "Semana {{week}}: ~{{duration}} min",
+    "duration": "Duración ajustada a tu plan: {{duration}}",
     "fullSession": "(versión completa: {{duration}} min)",
     "longRunBanner": "Semana {{week}}, objetivo de tirada larga: {{distance}} km (~{{duration}} min a tu ritmo)",
     "longRunStructure": "La estructura de abajo es la guía base ({{duration}} min)"
@@ -149,9 +148,8 @@
   },
   "page": {
     "structureTitle": "Estructura",
-    "distanceNeedsVma": "distancia con tu VAM",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Ritmo, falta tu VAM",
+    "planPaces": "Ritmos de tu plan: {{paces}}",
     "vmaPrompt": "Muestra tus ritmos en cada bloque",
     "vmaSubmit": "Mostrar",
     "zonesForVma": "Ritmos para una VAM de {{vma}} km/h",

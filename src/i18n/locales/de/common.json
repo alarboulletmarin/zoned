@@ -376,7 +376,7 @@
       "duration": "Dauer",
       "weeks": "Wochen",
       "peakVolume": "Spitzenumfang",
-      "wk": "Wo",
+      "wk": "Woche",
       "raceName": "Name des Rennens",
       "target": "Ziel",
       "sessionsPerWeek": "Einheiten/Woche",
@@ -829,8 +829,8 @@
     },
     "difficulty": {
       "beginner": "Einsteiger",
-      "intermediate": "Fortgeschritten",
-      "advanced": "Erfahren"
+      "intermediate": "Geübt",
+      "advanced": "Fortgeschritten"
     },
     "kicker": "{{collections}} Sammlungen, {{groups}} Themen",
     "groupCount_one": "{{count}} Sammlung",

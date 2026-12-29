@@ -28,7 +28,9 @@
       "cycling": "Elegir una sesión de ciclismo",
       "swimming": "Elegir una sesión de natación",
       "strength": "Elegir una sesión de fuerza"
-    }
+    },
+    "closedDone": "Hecha, editar",
+    "closedSkipped": "Omitida, editar"
   },
   "upcoming": {
     "plan": {
@@ -280,7 +282,8 @@
     },
     "unit": {
       "dplus": "m D+"
-    }
+    },
+    "starts": "Tu semana empieza el {{date}}"
   },
   "following": {
     "change": "Cambiar lo que sigo",

@@ -218,7 +218,7 @@
     "warmupTemplate.0.description": "Rodaje progresivo"
   },
   "FAR-010": {
-    "$src": "35ea4012",
+    "$src": "3f31972f",
     "coachingTips": [
       "Las aceleraciones son moderadas, no son esprints",
       "Usa referencias visuales (farolas, árboles)",
@@ -233,10 +233,10 @@
     "cooldownStructure.0.description": "Rodaje de recuperación y estiramientos",
     "cooldownTemplate.0.description": "Rodaje de recuperación y estiramientos",
     "description": "Fartlek accesible para principiantes. Ocho aceleraciones cortas de 30 segundos con recuperación generosa. Un juego de velocidad divertido.",
-    "mainSetStructure.0.between.0.description": "90 s de rodaje Z1-Z2",
-    "mainSetStructure.0.steps.0.description": "30 s más rápidos (Z3-Z4)",
-    "mainSetTemplate.0.description": "8x 30 s más rápidos (Z3-Z4) / 90 s de recuperación con rodaje fácil (Z1-Z2)",
-    "mainSetTemplate.0.recovery": "90 s de rodaje Z1-Z2",
+    "mainSetStructure.0.between.0.description": "90 s de rodaje",
+    "mainSetStructure.0.steps.0.description": "30 s más rápidos",
+    "mainSetTemplate.0.description": "8x 30 s más rápidos / 90 s de recuperación con rodaje fácil",
+    "mainSetTemplate.0.recovery": "90 s de rodaje",
     "name": "Iniciación al fartlek",
     "warmupStructure.0.description": "Rodaje lento progresivo",
     "warmupStructure.1.description": "Estiramientos dinámicos",
@@ -427,5 +427,74 @@
     "name": "Fartlek multirritmo Hudson (1-2-3-2-1)",
     "warmupStructure.0.description": "Rodaje progresivo",
     "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "FAR-017": {
+    "$src": "87995513",
+    "coachingTips": [
+      "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
+      "La última aceleración se corre al mismo ritmo que la primera",
+      "Si no recuperas el aliento, camina hasta la siguiente"
+    ],
+    "commonMistakes": [
+      "Darlo todo en la primera",
+      "Acortar las recuperaciones",
+      "Correr rápido también entre las aceleraciones"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Un rodaje suave en el que aceleras 6 veces durante 30 segundos, con 1 min 30 muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
+    "mainSetStructure.0.between.0.description": "1 min 30 muy despacio, corriendo o caminando",
+    "mainSetStructure.0.steps.0.description": "30 s más rápido, sin esprintar",
+    "mainSetTemplate.0.description": "30 s más rápido, sin esprintar",
+    "mainSetTemplate.0.recovery": "1 min 30 muy despacio, corriendo o caminando",
+    "name": "Aceleraciones: 6 veces 30 s",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "FAR-018": {
+    "$src": "f22dd870",
+    "coachingTips": [
+      "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
+      "La última aceleración se corre al mismo ritmo que la primera",
+      "Si no recuperas el aliento, camina hasta la siguiente"
+    ],
+    "commonMistakes": [
+      "Darlo todo en la primera",
+      "Acortar las recuperaciones",
+      "Correr rápido también entre las aceleraciones"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Un rodaje suave en el que aceleras 6 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
+    "mainSetStructure.0.between.0.description": "2 min muy despacio, corriendo o caminando",
+    "mainSetStructure.0.steps.0.description": "1 min más rápido, sin esprintar",
+    "mainSetTemplate.0.description": "1 min más rápido, sin esprintar",
+    "mainSetTemplate.0.recovery": "2 min muy despacio, corriendo o caminando",
+    "name": "Aceleraciones: 6 veces 1 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
+  },
+  "FAR-019": {
+    "$src": "06c20cec",
+    "coachingTips": [
+      "Una zancada más viva, no un esprint: guarda siempre algo de reserva",
+      "La última aceleración se corre al mismo ritmo que la primera",
+      "Si no recuperas el aliento, camina hasta la siguiente"
+    ],
+    "commonMistakes": [
+      "Darlo todo en la primera",
+      "Acortar las recuperaciones",
+      "Correr rápido también entre las aceleraciones"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Un rodaje suave en el que aceleras 8 veces durante 1 minuto, con 2 min muy lentos entre una y otra. Acelerar significa una zancada más viva, no un esprint: al final podrías hacer dos más. Una etapa de los planes de asfalto.",
+    "mainSetStructure.0.between.0.description": "2 min muy despacio, corriendo o caminando",
+    "mainSetStructure.0.steps.0.description": "1 min más rápido, sin esprintar",
+    "mainSetTemplate.0.description": "1 min más rápido, sin esprintar",
+    "mainSetTemplate.0.recovery": "2 min muy despacio, corriendo o caminando",
+    "name": "Aceleraciones: 8 veces 1 min",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave"
   }
 }

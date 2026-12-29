@@ -14,7 +14,6 @@ export { useNowMinutes } from "./useNowMinutes";
 export {
   exerciseSeconds,
   formatReadableTime,
-  formatShortDuration,
   minutesToTime,
   timeToMinutes,
 } from "./utils";

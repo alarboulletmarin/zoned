@@ -27,9 +27,8 @@
  * ou à défaut dans la précédente, et la durée comparée est celle que la
  * séance aura une fois posée (`placedDurationFor`).
  *
- * ponytail: le but d'entraînement du plan (`getGoalModifiers`) et le budget
- * de jours durs ne sont pas relus ; ils ne font que baisser le plafond, à
- * reprendre si une suggestion de qualité dépasse ce que le plan a prévu.
+ * ponytail: ce que le plan a écrit pour la suite (`progressions.ts`) n'est pas
+ * relu ; à reprendre si une suggestion de qualité dépasse ce qu'il a prévu.
  */
 
 import type { Difficulty, SessionType, TrainingPhase, WorkoutTemplate } from "@/types";

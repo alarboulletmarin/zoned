@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useMemo, type CSSProperties } from "react";
 import { useJustAdded } from "@/hooks/useJustChanged";
@@ -154,9 +155,11 @@ export function ActivitiesPage() {
               className="zn-stack zn-acts__headtext"
               style={{ "--gap": "var(--sp-6)" } as CSSProperties}
             >
-              <span className="zn-kicker">
-                {t("activity:page.kicker", { count: activities.length })}
-              </span>
+              <PageLine>
+                <span className="zn-kicker">
+                  {t("activity:page.kicker", { count: activities.length })}
+                </span>
+              </PageLine>
               <h1 className="zn-display" data-level="2">
                 {t("activity:page.title")}
               </h1>

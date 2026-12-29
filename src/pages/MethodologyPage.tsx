@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
@@ -32,7 +33,8 @@ export function MethodologyPage() {
       />
 
       <div className="zn-article">
-        <section className="zn-stack zn-article__head" style={{ "--gap": "var(--sp-8)" } as CSSProperties}>
+        <section className="zn-stack zn-article__head" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+          <PageLine />
           <h1 className="zn-display zn-article__title" data-level="2">
             {t("content:methodology.heading")}
           </h1>

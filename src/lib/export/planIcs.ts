@@ -13,7 +13,7 @@ import { RACE_DISTANCE_META } from "@/types/plan";
 import { DAY_LABELS } from "@/lib/planGenerator/constants";
 import i18n from "@/i18n";
 import { withSport } from "@/data/race-recovery";
-import { isRecoveryAfterRace } from "@/lib/planUtils";
+import { isRecoveryAfterRace, raceDayAdvice } from "@/lib/planUtils";
 import { getLanguage, pickLang, pickLangArray, pickLocaleValue } from "@/lib/i18n-utils";
 import { activityKindOf, activitySessionZone } from "@/lib/activitySession";
 import { triggerDownload } from "./download";
@@ -87,9 +87,10 @@ export function exportPlanToICS(
               sessionDate.getDate(),
             ],
             title: `${t("raceDay")} - ${raceName}`,
-            description: plan.raceTimePrediction
-              ? `${t("targetTime")}: ${plan.raceTimePrediction}`
-              : "",
+            description: [
+              ...(plan.raceTimePrediction ? [`${t("targetTime")}: ${plan.raceTimePrediction}`] : []),
+              ...raceDayAdvice(pickLang(session, "notes")),
+            ].join("\n"),
             categories: ["Running", "Race"],
             status: "CONFIRMED" as const,
             transp: "TRANSPARENT" as const,

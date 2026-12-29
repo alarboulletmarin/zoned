@@ -24,7 +24,7 @@
     "warmupTemplate.1.description": "Ejercicios de técnica y 2-3 cuestas de calentamiento"
   },
   "HIL-002": {
-    "$src": "6ef309bd",
+    "$src": "a2de28c5",
     "coachingTips": [
       "Ritmo vivo, sin esprintar",
       "Mantén la técnica hasta arriba",
@@ -38,8 +38,8 @@
     "cooldownTemplate.0.description": "Rodaje de recuperación",
     "description": "Repeticiones en cuestas de 200-300 m. Equilibrio entre potencia y resistencia.",
     "mainSetStructure.0.between.0.description": "1-2 min bajando al trote",
-    "mainSetStructure.0.steps.0.description": "250 m en cuesta al 90-95%",
-    "mainSetTemplate.0.description": "6x250 m en cuesta al 90-95%",
+    "mainSetStructure.0.steps.0.description": "250 m en cuesta, fuerte pero regular, sin esprintar",
+    "mainSetTemplate.0.description": "6x250 m en cuesta, fuerte pero regular, sin esprintar",
     "mainSetTemplate.0.recovery": "1-2 min bajando al trote",
     "name": "Cuestas medias",
     "warmupStructure.0.description": "Rodaje progresivo",
@@ -178,7 +178,7 @@
     "warmupTemplate.0.description": "Rodaje progresivo"
   },
   "HIL-008": {
-    "$src": "ce449fc8",
+    "$src": "87d94868",
     "coachingTips": [
       "Elige una pendiente suave (4-6%)",
       "Esfuerzo sostenido, sin llegar al máximo",
@@ -191,10 +191,10 @@
     "cooldownStructure.0.description": "Rodaje lento",
     "cooldownTemplate.0.description": "Rodaje lento",
     "description": "Introducción a las cuestas. Pendiente moderada, intensidad controlada.",
-    "mainSetStructure.0.between.0.description": "1-2 min bajando a pie",
+    "mainSetStructure.0.between.0.description": "1 min bajando a pie",
     "mainSetStructure.0.steps.0.description": "60 m en cuesta moderada",
     "mainSetTemplate.0.description": "5x60 m en cuesta moderada",
-    "mainSetTemplate.0.recovery": "1-2 min bajando a pie",
+    "mainSetTemplate.0.recovery": "1 min bajando a pie",
     "name": "Cuestas para principiantes",
     "warmupStructure.0.description": "Rodaje muy progresivo",
     "warmupTemplate.0.description": "Rodaje muy progresivo"

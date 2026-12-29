@@ -283,7 +283,7 @@ function AdaptSteps({ plan, onChanged, close }: Pick<Props, "plan" | "onChanged"
                 helpOf={(kind) => t(`adaptPlan.rest.${kind}Help`)}
               />
               <DateRangeFields value={rest} onChange={(next) => setRest({ ...rest, ...next })} />
-              {rest.kind !== "fatigue" && <p className="zn-adapt__note">{t("adaptPlan.rest.care")}</p>}
+              {rest.kind !== "fatigue" && <p className="zn-adapt__note">{t(rest.kind === "pain" ? "adaptPlan.rest.carePain" : "adaptPlan.rest.care")}</p>}
             </>
           )}
 
@@ -366,6 +366,7 @@ function AdaptSteps({ plan, onChanged, close }: Pick<Props, "plan" | "onChanged"
         </p>
       ))}
       {count > 0 && raceDate && <p className="zn-adapt__note">{t("adaptPlan.change.race", { date: formatDateMedium(raceDate) })}</p>}
+      {proposal.goalAtRisk && <p className="zn-adapt__note">{t("adaptPlan.change.goalAtRisk")}</p>}
       {proposal.raceWeekKept && <p className="zn-adapt__note">{t("adaptPlan.change.raceWeekKept")}</p>}
       {count > 0 && <p className="zn-adapt__note">{t("adaptPlan.change.undoable")}</p>}
       <div className="zn-adapt__actions">

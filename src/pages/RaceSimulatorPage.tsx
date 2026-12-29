@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -18,7 +19,6 @@ import {
 } from "@/components/ui/dialog";
 import { SEOHead } from "@/components/seo";
 import { Alert } from "@/components/ui/alert";
-import { PageContainer } from "@/components/layout/PageContainer";
 import { StepChrono, Wristband, printWristband } from "@/components/calc";
 import {
   DEFAULT_SETTINGS,
@@ -421,10 +421,19 @@ export function RaceSimulatorPage() {
           },
         ]}
       />
-      <PageContainer width="wide" className="zn-rs2">
+      <div className="zn-rs2">
         {/* Choisir la course : celles du plan, puis Autre. */}
-        <div className="zn-rs2__pick">
-          <p className="zn-kicker">{t("kicker")}</p>
+        <header className="zn-rs2__head">
+          <PageLine>
+            <p className="zn-kicker">{t("kicker")}</p>
+          </PageLine>
+          <h1 className="zn-display" data-level="2">
+            {title}
+          </h1>
+          {subline && <p className="zn-body zn-muted">{subline}</p>}
+          {!race && !plan && (
+            <p className="zn-body zn-muted">{t(numbers.races.length > 0 ? "descriptionShort" : "descriptionNoPlan")}</p>
+          )}
           {/* Sans course dans le plan, Autre serait seul et déjà choisi : pas de choix à montrer. */}
           {numbers.races.length > 0 && (
             <div className="zn-rs2__chips" role="radiogroup" aria-label={t("pick.label")}>
@@ -455,23 +464,12 @@ export function RaceSimulatorPage() {
               </button>
             </div>
           )}
-        </div>
-
-        <header className="zn-rs2__head">
-          <h1 className="zn-display" data-level="2">
-            {title}
-          </h1>
-          {subline && <p className="zn-body zn-muted">{subline}</p>}
-          {!race && !plan && (
-            <p className="zn-body zn-muted">{t(numbers.races.length > 0 ? "descriptionShort" : "descriptionNoPlan")}</p>
+          {isShared && (
+            <Alert kind="info">
+              {t("shared.banner")}
+            </Alert>
           )}
         </header>
-
-        {isShared && (
-          <Alert kind="info" className="zn-rs2__banner">
-            {t("shared.banner")}
-          </Alert>
-        )}
 
         <div className="zn-rs2__band">
           {race ? (
@@ -638,7 +636,7 @@ export function RaceSimulatorPage() {
             </ul>
           </section>
         )}
-      </PageContainer>
+      </div>
 
       <Dialog open={deleteTarget !== null} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent>

@@ -25,6 +25,17 @@ const MIN_MAX_EASY_KM = 18;
  */
 const MAX_STRETCH = 1.3;
 const MAX_SHRINK = 0.7;
+/**
+ * Longest easy run the day before or after the long run, or beside a key
+ * session at least this long. Advanced marathon plans put 29 km on the Monday
+ * after a 32.5 km Sunday.
+ */
+export const LONG_RUN_NEIGHBOUR_MAX_MIN = 90;
+
+/** Whether two weekdays touch, Sunday and Monday included. */
+export function isNextDay(a: number, b: number): boolean {
+  return Math.abs(a - b) === 1 || Math.abs(a - b) === 6;
+}
 
 /** Reference duration bounds per workout id, used to keep sessions recognisable */
 export type DurationBounds = (workoutId: string) => { min: number; max: number } | undefined;
@@ -82,9 +93,17 @@ export function fitWeeklyVolume(
   // Per-session km window: a session stays within reach of its own reference
   // duration, so the week's volume never rewrites what the session is.
   const longRunCapKm = maxEasyMin && maxEasyMin > 0 ? maxEasyMin / easyPaceMinKm : Infinity;
+  const bigDays = sessions
+    .filter((s) => s.sessionType === "long_run"
+      || (!adjustableSet.has(s) && s.estimatedDurationMin >= LONG_RUN_NEIGHBOUR_MAX_MIN))
+    .map((s) => s.dayOfWeek);
+  const capKmOf = (s: PlanSession): number =>
+    bigDays.some((day) => isNextDay(s.dayOfWeek, day))
+      ? Math.min(longRunCapKm, LONG_RUN_NEIGHBOUR_MAX_MIN / easyPaceMinKm)
+      : longRunCapKm;
   const windowOf = (s: PlanSession): { lo: number; hi: number } => {
     const ref = bounds?.(s.workoutId);
-    const ceiling = Math.min(maxEasyKm, longRunCapKm);
+    const ceiling = Math.min(maxEasyKm, capKmOf(s));
     if (!ref) return { lo: Math.min(MIN_EASY_KM, ceiling), hi: ceiling };
     const lo = Math.max(MIN_EASY_KM, (ref.min * MAX_SHRINK) / easyPaceMinKm);
     const hi = Math.min(ceiling, (ref.max * MAX_STRETCH) / easyPaceMinKm);
@@ -122,7 +141,7 @@ export function fitWeeklyVolume(
   }
 
   for (const s of adjustable) {
-    const km = Math.min(roundHalf(assigned.get(s) ?? 0), Math.floor(longRunCapKm * 2) / 2);
+    const km = Math.min(roundHalf(assigned.get(s) ?? 0), Math.floor(capKmOf(s) * 2) / 2);
     const previousKm = s.targetDistanceKm ?? 0;
     const durationMin = Math.max(20, Math.round(km * easyPaceMinKm));
 

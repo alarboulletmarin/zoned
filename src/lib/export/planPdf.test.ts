@@ -640,6 +640,12 @@ describe("exportPlanToPDF: totals across the three kinds", () => {
   });
 });
 
+test("race day prints its advice", async () => {
+  const { joined } = await runExport(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific", notes: "Jour de course - 10K\nPars doucement.\nBois et mange." })]), {}, templates);
+  expect(joined).toContain("Pars doucement.");
+  expect(joined).toContain("Bois et mange.");
+});
+
 describe("recovery weeks after the goal race (#297)", () => {
   test("the document names the phase and prints its sessions", async () => {
     const plan = addRaceRecovery(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" })]));

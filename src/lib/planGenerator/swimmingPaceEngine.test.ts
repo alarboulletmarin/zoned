@@ -6,7 +6,6 @@ import {
   swimmingSessionTypeToZone,
   formatSwimPace,
   formatSwimPaceRange,
-  estimateSwimDuration,
   SWIM_ZONE_INTENSITY_FACTORS,
 } from "./swimmingPaceEngine";
 
@@ -80,21 +79,6 @@ describe("pace formatting", () => {
     expect(
       formatSwimPaceRange({ minSecPer100m: 98, maxSecPer100m: 102 }),
     ).toBe("1:38-1:42");
-  });
-});
-
-describe("estimateSwimDuration", () => {
-  test("1500m at Z2 with CSS 100s/100m ≈ 27.5 min", () => {
-    const zones = calculateSwimmingZones({ cssSecPer100m: 100 });
-    // Z2 average pace = (105 + 110) / 2 = 107.5s/100m → 1500m → 1612.5s → 26.9min
-    const duration = estimateSwimDuration(1500, "Z2", zones);
-    expect(duration).toBeGreaterThan(25);
-    expect(duration).toBeLessThan(30);
-  });
-
-  test("returns 0 for zero distance", () => {
-    const zones = calculateSwimmingZones({ cssSecPer100m: 100 });
-    expect(estimateSwimDuration(0, "Z2", zones)).toBe(0);
   });
 });
 

@@ -16,9 +16,11 @@
 import { describe, expect, test } from "bun:test";
 import { generatePlan } from "./index";
 import { loadAllWorkouts } from "@/data/workouts";
-import type { AssistedPlanConfig, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
+import type { AssistedPlanConfig, PlanSession, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
-import { hardDayBudget, LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { SAME_EFFORT } from "./variety";
+import { stepOf, writtenProgram } from "./progressions";
 import { isHillyTemplate, isOffDistanceLongRun, isQualityLongRun } from "./selector";
 
 const DISTANCES: RaceDistance[] = ["5K", "10K", "semi", "marathon", "trail_short", "trail", "ultra"];
@@ -107,12 +109,8 @@ describe("difficulty calibration on every profile", () => {
           (s.isKeySession && QUALITY_TYPES.has(s.sessionType))
           || (s.sessionType === "long_run" && isQualityLongRun(byId.get(s.workoutId)!)),
         ).length;
-        const budget = hardDayBudget(week.phase, c.trainingGoal, c.runnerLevel, c.daysPerWeek);
-        expect(hard, `${c.label} S${week.weekNumber} ${week.phase}`).toBeLessThanOrEqual(budget);
-        // A third hard day is for advanced runners on five days or more who asked for it
-        if (hard >= 3) {
-          expect(c.trainingGoal === "compete" && DL[c.runnerLevel] >= 3 && c.daysPerWeek >= 5, c.label).toBe(true);
-        }
+        const { second, long } = writtenProgram(c);
+        expect(hard, `${c.label} S${week.weekNumber} ${week.phase}`).toBeLessThanOrEqual(second || long ? 2 : 1);
       }
     });
   });
@@ -123,20 +121,27 @@ describe("difficulty calibration on every profile", () => {
         if (week.phase !== "base" && !week.isRecoveryWeek) continue;
         for (const s of runsOf(week)) {
           if (s.sessionType !== "long_run") continue;
+          // A marathon plan past beginner learns its pace from the first weeks, as the published ones do
+          if (/^LR-02[345]$/.test(s.workoutId) && !week.isRecoveryWeek) continue;
           expect(isQualityLongRun(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
         }
       }
     });
   });
 
-  test("a road plan keeps its hills in its hill sessions", async () => {
+  test("a road plan holds one hilly easy run every other week at most, never the long run, a light week nor the taper", async () => {
     await each((c, plan, byId) => {
       if (!ROAD.has(c.raceDistance)) return;
+      let last = -1;
       for (const week of plan.weeks) {
-        for (const s of runsOf(week)) {
-          if (s.isKeySession) continue;
-          expect(isHillyTemplate(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
+        const hilly = runsOf(week).filter((s) => !s.isKeySession && isHillyTemplate(byId.get(s.workoutId)!));
+        expect(hilly.some((s) => s.sessionType === "long_run"), `${c.label} S${week.weekNumber}`).toBe(false);
+        if (hilly.length > 0) {
+          expect(week.weekNumber - last, `${c.label} S${week.weekNumber}`).toBeGreaterThan(1);
+          last = week.weekNumber;
         }
+        const isLight = week.isRecoveryWeek || week.phase === "taper" || c.runnerLevel === "beginner";
+        expect(hilly.length, `${c.label} S${week.weekNumber}`).toBeLessThanOrEqual(isLight ? 0 : 1);
       }
     });
   });
@@ -220,16 +225,15 @@ describe("difficulty calibration on every profile", () => {
     });
   });
 
-  test("beginners and intermediates meet the same key session two weeks running", async () => {
-    await each((c, plan) => {
+  test("beginners and intermediates repeat a step, varying it when a safe alternative suits their level", async () => {
+    await each((c, plan, byId) => {
       if (DL[c.runnerLevel] > DL.intermediate) return;
       const loadWeeks = plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper");
-      let repeats = 0;
-      for (let i = 1; i < loadWeeks.length; i++) {
-        const before = new Set(runsOf(loadWeeks[i - 1]).filter((s) => s.isKeySession).map((s) => s.workoutId));
-        if (runsOf(loadWeeks[i]).some((s) => s.isKeySession && before.has(s.workoutId))) repeats++;
-      }
-      expect(repeats, c.label).toBeGreaterThan(0);
+      const keys = loadWeeks.map((w) => runsOf(w).filter((s) => s.isKeySession));
+      const step = (s: PlanSession) => (s.standsFor ?? stepOf(s)).split(" x")[0];
+      expect(keys.some((now, i) => i > 0 && now.some((s) => keys[i - 1].some((b) => step(b) === step(s)))), c.label).toBe(true);
+      const canVary = (s: PlanSession) => SAME_EFFORT[s.standsFor ?? stepOf(s)]?.some((form) => form !== (s.standsFor ?? stepOf(s)) && DL[byId.get(form.split(" x")[0])!.difficulty] <= DL[c.runnerLevel]);
+      expect(keys.some((now, i) => i > 1 && now.some((s) => canVary(s) && [1, 2].every((n) => keys[i - n].some((b) => stepOf(b) === stepOf(s))))), c.label).toBe(false);
     });
   });
 });
@@ -243,17 +247,4 @@ describe("a declared volume is where the plan starts", () => {
       expect(plan.weeks[0].targetKm ?? 0).toBeLessThanOrEqual(Math.ceil(km * 1.15));
     });
   }
-});
-
-describe("hard-day budget", () => {
-  test("one hard day in the base, two in build and peak, three only for advanced runners who compete on 5 days or more", () => {
-    expect(hardDayBudget("base", "time", "intermediate", 4)).toBe(1);
-    expect(hardDayBudget("build", "time", "intermediate", 4)).toBe(2);
-    expect(hardDayBudget("build", "time", "intermediate", 3)).toBe(1);
-    expect(hardDayBudget("build", "finish", "intermediate", 5)).toBe(1);
-    expect(hardDayBudget("peak", "finish", "intermediate", 4)).toBe(2);
-    expect(hardDayBudget("peak", "compete", "intermediate", 6)).toBe(2);
-    expect(hardDayBudget("peak", "compete", "advanced", 5)).toBe(3);
-    expect(hardDayBudget("peak", "compete", "advanced", 4)).toBe(2);
-  });
 });

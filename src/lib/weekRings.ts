@@ -1,4 +1,5 @@
 import type { PlanSession } from "@/types/plan";
+import { isoDateOnly } from "@/lib/planDates";
 import type { AnyWorkoutTemplate, WorkoutTemplate } from "@/types";
 import { getPeakZone, getZoneNumber, isRunningWorkout, isStrengthWorkout } from "@/types";
 import type { Practice } from "@/types/practice";
@@ -165,6 +166,8 @@ export interface WeekRingsModel {
   range: DateRange;
   /** 0 = lundi, l'index du jour de référence dans la semaine. */
   dayIndex: number;
+  /** La semaine montrée n'a pas commencé. */
+  upcoming: boolean;
   reference: RingReference;
   endurance: ZoneRingData;
   quality: ZoneRingData;
@@ -491,6 +494,7 @@ export function buildWeekRings(input: {
   return {
     range: input.range,
     dayIndex: dayIndexIn(input.range, input.today),
+    upcoming: input.range.from > isoDateOnly(input.today),
     reference,
     endurance,
     quality,

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
@@ -64,13 +65,15 @@ export function ChangelogPage() {
         <section className="zn-section">
           <div
             className="zn-stack"
-            style={{ "--gap": "var(--sp-10)" } as CSSProperties}
+            style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
-            <span className="zn-kicker">
-              {t("content:changelogPage.releases", {
-                n: changelogVersions.length,
-              })}
-            </span>
+            <PageLine>
+              <span className="zn-kicker">
+                {t("content:changelogPage.releases", {
+                  n: changelogVersions.length,
+                })}
+              </span>
+            </PageLine>
             <h1 className="zn-display" data-level="2">
               {t("content:changelog.title")}
             </h1>

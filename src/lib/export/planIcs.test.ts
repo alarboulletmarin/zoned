@@ -25,6 +25,7 @@
 
 import { beforeAll, describe, expect, mock, test } from "bun:test";
 
+import { repeatWeek } from "@/lib/planGenerator/repeatWeek";
 import { addRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { PlanSession, TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate, WorkoutTemplate } from "@/types";
@@ -471,6 +472,13 @@ describe("exportPlanToICS: activities placed in a week", () => {
   });
 });
 
+test("race day carries its advice, without the line that names it", async () => {
+  const { ics } = await runExport(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific", notes: "Jour de course - 10K\nPars doucement.\nBois et mange." })]), {}, {});
+  const description = prop(events(ics)[0], "DESCRIPTION")!;
+  expect(description).toContain("Pars doucement.\nBois et mange.");
+  expect(description).not.toContain("Jour de course");
+});
+
 describe("recovery weeks after the goal race (#297)", () => {
   test("the calendar holds every recovery session, at its date after the race", async () => {
     const plan = addRaceRecovery(makePlan([session({ dayOfWeek: 6, workoutId: "__race_day__", sessionType: "race_specific" })]));
@@ -500,4 +508,15 @@ describe("bike and pool after the race (#297)", () => {
     expect(titles[0]).toStartWith("Sortie");
     expect(titles[2]).toStartWith("plan:crossTraining.swimming, Technique");
   });
+});
+
+
+test("a repeated week exports its real sessions on the extended calendar", async () => {
+  const plan = makePlan([session({ dayOfWeek: 1, workoutId: RUNNING_ID })]);
+  const repeated = repeatWeek(plan, 1);
+  const result = await runExport(repeated, { [RUNNING_ID]: "Run" }, {});
+  const entries = events(result.ics);
+  expect(entries).toHaveLength(2);
+  expect(entries[0]).toContain("DTSTART;VALUE=DATE:20260106");
+  expect(entries[1]).toContain("DTSTART;VALUE=DATE:20260113");
 });

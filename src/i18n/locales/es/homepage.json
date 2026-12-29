@@ -20,6 +20,7 @@
     "browseByCategory": "Explorar por categoría",
     "masthead": { "volume": "Vol.", "issue": "N.º", "openSource": "Código abierto", "local": "100 % local", "noAccount": "Sin cuenta" },
     "hero": {
+      "beginner": "¿Estás empezando? Pasa de cero a 30 minutos corriendo",
       "head": "Entrenamiento",
       "tail": "sin ruido",
       "accent": ["estructurado", "legible", "equipado", "documentado"],

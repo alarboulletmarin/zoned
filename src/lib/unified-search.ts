@@ -60,6 +60,22 @@ const emptyResults = (): UnifiedSearchResults => ({
   total: 0,
 });
 
+/** "40 min" asks for a length, not for those characters. */
+export function durationQuery(query: string): number | null {
+  const match = /^(\d{1,3}) ?(min|mins|minutes?|minuten|minutos?|minuti)$/i.exec(query.trim());
+  return match ? Number(match[1]) : null;
+}
+
+/** Nearest first: ranges holding `minutes`, then by distance to their middle. */
+export function byNearestDuration<T extends { typicalDuration: { min: number; max: number } }>(
+  workouts: T[],
+  minutes: number,
+): T[] {
+  const gap = ({ typicalDuration: { min, max } }: T) => Math.max(min - minutes, minutes - max, 0);
+  const offMiddle = ({ typicalDuration: { min, max } }: T) => Math.abs((min + max) / 2 - minutes);
+  return [...workouts].sort((a, b) => gap(a) - gap(b) || offMiddle(a) - offMiddle(b));
+}
+
 /** A result's two lines in `lang`, and the language each one fell back to. */
 export function resultText(obj: object, titleField: string, subtitleField: string, lang: string) {
   return {
@@ -82,17 +98,21 @@ export async function unifiedSearch(
 
   const lowerQuery = normalizeSearch(trimmed);
 
-  // Run all searches in parallel
+  const minutes = durationQuery(trimmed);
+
+  // Run all searches in parallel. A length is matched against every session.
   const [workoutResults, strengthResults, glossaryTerms] = await Promise.all([
-    searchWorkouts(trimmed),
-    searchStrengthSessions(trimmed),
+    searchWorkouts(minutes === null ? trimmed : ""),
+    searchStrengthSessions(minutes === null ? trimmed : ""),
     loadAllTerms(),
   ]);
 
   // --- Workouts (running + strength merged) ---
   const allWorkoutResults = [...workoutResults, ...strengthResults];
 
-  const workouts: UnifiedSearchResult[] = allWorkoutResults
+  const workouts: UnifiedSearchResult[] = (
+    minutes === null ? allWorkoutResults : byNearestDuration(allWorkoutResults, minutes)
+  )
     .slice(0, maxPerType)
     .map((w) => ({
       type: "workout" as const,

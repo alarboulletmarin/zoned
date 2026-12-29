@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
@@ -33,9 +34,11 @@ export function CompareHubPage() {
       <div className="zn-ref">
         {/* 1, what this is, counted */}
         <section className="zn-ref__head zn-stack" style={HEAD_GAP}>
-          <span className="zn-kicker">
-            {t("compare.hub.kicker", { count: competitors.length })}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {t("compare.hub.kicker", { count: competitors.length })}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {title}
           </h1>
@@ -67,7 +70,7 @@ export function CompareHubPage() {
 
         {/* 3, why the page exists, as a footnote to it */}
         <section className="zn-ref__section">
-          <div className="zn-ref__note zn-ref__column">
+          <div className="zn-ref__note">
             <span className="zn-kicker zn-kicker--inline">
               {t("compare.hub.noteKicker")}
             </span>

@@ -46,7 +46,7 @@ interface Words {
   then: string;
   zone: string;
   with: string;
-  between: { sets: string; blocks: string };
+  between: { reps: string; sets: string; blocks: string };
   /** Labels that already open on a preposition. */
   direct: RegExp;
   at?: RegExp;
@@ -60,7 +60,7 @@ const WORDS: Record<Lang, Words> = {
     then: ", puis ",
     zone: " en ",
     with: ", avec ",
-    between: { sets: "entre les séries", blocks: "entre les blocs" },
+    between: { reps: "entre chaque", sets: "entre les séries", blocks: "entre les blocs" },
     direct: /^(à|au|aux|en)\s/iu,
     at: /^(vma)(?=\s|$)/iu,
     atWord: "à",
@@ -71,7 +71,7 @@ const WORDS: Record<Lang, Words> = {
     then: ", then ",
     zone: " in ",
     with: ", with ",
-    between: { sets: "between sets", blocks: "between blocks" },
+    between: { reps: "between reps", sets: "between sets", blocks: "between blocks" },
     direct: /^(at|in|on)\s/i,
     at: /^(vo2max|vma)(?=\s|$)/i,
     atWord: "at",
@@ -82,7 +82,7 @@ const WORDS: Record<Lang, Words> = {
     then: ", poi ",
     zone: " in ",
     with: ", con ",
-    between: { sets: "tra le serie", blocks: "tra i blocchi" },
+    between: { reps: "tra una ripetizione e l'altra", sets: "tra le serie", blocks: "tra i blocchi" },
     direct: /^(a|al|alla|di|in|per)\s/iu,
     at: /^(vam)(?=\s|$)/iu,
     atWord: "a",
@@ -93,7 +93,7 @@ const WORDS: Record<Lang, Words> = {
     then: ", dann ",
     zone: " in ",
     with: ", mit ",
-    between: { sets: "zwischen den Serien", blocks: "zwischen den Blöcken" },
+    between: { reps: "zwischen den Wiederholungen", sets: "zwischen den Serien", blocks: "zwischen den Blöcken" },
     direct: /^(an|auf|bei|im|in|mit)\s/iu,
     atWord: "bei",
     of: /^(auslaufen|einlaufen|erholung|erholungsjoggen|erholungstraben|gehen|joggen|lauf-abc|laufen|pause|traben)(?=\s|$)/iu,
@@ -103,7 +103,7 @@ const WORDS: Record<Lang, Words> = {
     then: ", después ",
     zone: " en ",
     with: ", con ",
-    between: { sets: "entre las series", blocks: "entre los bloques" },
+    between: { reps: "entre repeticiones", sets: "entre las series", blocks: "entre los bloques" },
     direct: /^(a|al|de|en|por)\s/iu,
     at: /^(vam)(?=\s|$)/iu,
     atWord: "a",
@@ -213,8 +213,10 @@ function repeatParts(step: WorkoutStepRepeat, options: Options, paces: boolean) 
   const grouped = step.unit === "sets" || step.unit === "blocks";
   // Entre deux tours : rien à dire quand il n'y a qu'un tour.
   const reps = merged ? merged : grouped ? null : step;
-  const chain = [...inner.steps, ...(reps && reps.count > 1 ? (reps.between ?? []) : [])];
-  const body = chain.map((child) => inline(child, options, paces)).join(words.then);
+  const recovery = reps && reps.count > 1 ? (reps.between ?? []) : [];
+  let body = [...inner.steps, ...recovery].map((child) => inline(child, options, paces)).join(words.then);
+  // Said once per round it reads as one more after the last: the session is that much shorter
+  if (recovery.length && !/entre |between |(tra|fra) |zwischen /i.test(recovery.map((child) => inline(child, options, paces)).join())) body += ` ${words.between.reps}`;
 
   let between: string | null = null;
   if (grouped && step.count > 1 && step.between?.length) {

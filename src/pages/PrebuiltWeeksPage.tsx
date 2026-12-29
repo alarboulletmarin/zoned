@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "@/components/icons";
@@ -37,22 +38,24 @@ export function PrebuiltWeeksPage() {
       />
 
       <div className="zn-pw">
-        <Link to="/weeks/new" className="zn-back zn-pw__back">
-          <ArrowLeft size={16} />
-          {t("weekly.prebuilt.back")}
-        </Link>
+        <PageLine>
+          <Link to="/weeks/new" className="zn-back">
+            <ArrowLeft size={16} />
+            {t("weekly.prebuilt.back")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           <div
             className="zn-stack"
             style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
           >
+            <h1 className="zn-display" data-level="3">
+              {t("weekly.prebuilt.title")}
+            </h1>
             <span className="zn-kicker">
               {t("weekly.prebuilt.available", { count: weeks.length })}
             </span>
-            <h1 className="zn-display" data-level="2">
-              {t("weekly.prebuilt.title")}
-            </h1>
             <p className="zn-body zn-body--lead zn-pw__lede">
               {t("weekly.prebuilt.subtitle")}
             </p>

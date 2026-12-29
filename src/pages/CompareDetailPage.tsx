@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { CSSProperties, ReactNode } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -194,14 +195,16 @@ export function CompareDetailPage() {
       <div className="zn-ref">
         {/* 1, the way out, then what this page compares */}
         <section className="zn-ref__head zn-stack" style={HEAD_GAP}>
-          <Link to="/compare" className="zn-back">
-            <ArrowLeft />
-            {t("compare.backToCompare")}
-          </Link>
-          <span className="zn-kicker">{t("compare.subtitle")}</span>
-          <h1 className="zn-display" data-level="2">
+          <PageLine>
+            <Link to="/compare" className="zn-back">
+              <ArrowLeft />
+              {t("compare.backToCompare")}
+            </Link>
+          </PageLine>
+          <h1 className="zn-display" data-level="3">
             {title}
           </h1>
+          <span className="zn-kicker">{t("compare.subtitle")}</span>
           <p className="zn-body zn-body--lead zn-ref__lede">{tagline}</p>
           <div className="zn-cluster">
             {[t("comparePage.badgeFree"), t("comparePage.badgeNoAccount"), "Open Source"].map(
@@ -231,7 +234,7 @@ export function CompareDetailPage() {
             caption={t("comparePage.featureComparison")}
             mobileCardTitle={(criterion) => pickLang(criterion, "label")}
           />
-          <div className="zn-ref__note zn-ref__column" style={NOTE_GAP}>
+          <div className="zn-ref__note" style={NOTE_GAP}>
             <p className="zn-body zn-body--sm">
               {t("compare.checkedOn", { date: formatDate(competitor.checkedAt) })}
             </p>

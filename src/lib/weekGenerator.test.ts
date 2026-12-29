@@ -6,7 +6,7 @@ import { describe, expect, mock, test } from "bun:test";
 mock.module("@/i18n", () => ({ default: { language: "fr" } }));
 
 const { loadAllWorkouts, loadDisciplineWorkouts } = await import("@/data/workouts");
-const { generateWeek, redrawSlot } = await import("./weekGenerator");
+const { EASY_SHARE_OF_LONG, generateWeek, redrawSlot } = await import("./weekGenerator");
 const { getAnyWorkoutDuration, getDrawDiscipline } = await import("./workoutFilters");
 const { DEFAULT_WEEK_SETTINGS } = await import("@/types/week");
 
@@ -100,4 +100,31 @@ describe("redrawSlot", () => {
   test("returns null on a rest slot", () => {
     expect(redrawSlot(DEFAULT_WEEK_SETTINGS, catalog, "rest")).toBeNull();
   });
+});
+
+describe("generateWeek, one long run", () => {
+  const cases = [
+    { sessions: 3, targetVolumeH: 6, levels: ["beginner"] },
+    { sessions: 3, targetVolumeH: 3, levels: ["beginner"] },
+    { sessions: 6, targetVolumeH: 12, levels: [] },
+    { sessions: 6, targetVolumeH: 6, levels: ["elite"] },
+  ] as const;
+  for (const c of cases) {
+    test(`${c.sessions} sessions, ${c.targetVolumeH} h, ${c.levels[0] ?? "all levels"}`, () => {
+      const { slots } = generateWeek({ ...DEFAULT_WEEK_SETTINGS, ...c, levels: [...c.levels] }, catalog);
+      expect(slots.map((s) => s.day)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+      const filled = slots.filter((s) => s.workout);
+      expect(filled).toHaveLength(c.sessions);
+      const long = filled.filter((s) => s.kind === "long");
+      expect(long).toHaveLength(1);
+      expect(new Set(filled.map((s) => s.workout!.id)).size, "no session twice").toBe(c.sessions);
+      for (const s of filled) {
+        if (s.kind === "long") continue;
+        expect((s.workout as { category?: string }).category).not.toBe("long_run");
+        if (s.kind === "easy") {
+          expect(getAnyWorkoutDuration(s.workout!)).toBeLessThanOrEqual(getAnyWorkoutDuration(long[0].workout!) * EASY_SHARE_OF_LONG);
+        }
+      }
+    }, 30_000);
+  }
 });

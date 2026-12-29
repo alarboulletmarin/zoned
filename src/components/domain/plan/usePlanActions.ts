@@ -17,6 +17,7 @@ import {
   withUndoSnapshot,
   type SessionCompletionData,
 } from "@/lib/planStorage";
+import { repeatWeek } from "@/lib/planGenerator/repeatWeek";
 import { computeAdaptation, type AdaptationPreview } from "@/lib/planGenerator/adapt";
 import { adaptRaceRecovery, addRaceRecovery, applyRaceRecovery, mergeDebrief, recoveryMode, removeRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import { applyAuditFix } from "@/lib/planGenerator/auditFix";
@@ -291,6 +292,25 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     [planId, reload, t],
   );
 
+  const repeatDisplayedWeek = useCallback((weekNumber: number): boolean => {
+    if (!planId) return false;
+    const ok = withUndoSnapshot(planId, "adaptation", t("repeatWeek.saved", { lng: "fr" }), t("repeatWeek.saved", { lng: "en" }), fresh => {
+      Object.assign(fresh, repeatWeek(fresh, weekNumber));
+      return [];
+    }, {
+      labelIt: t("repeatWeek.saved", { lng: "it" }),
+      labelEs: t("repeatWeek.saved", { lng: "es" }),
+      labelDe: t("repeatWeek.saved", { lng: "de" }),
+    });
+    if (!ok) {
+      toast.failure(t("errors.planSaveFailed"));
+      return false;
+    }
+    reload();
+    undoToast("repeatWeek.saved", "adaptation.undo", "lastChange.undone");
+    return true;
+  }, [planId, reload, t, undoToast]);
+
   const applyAdaptation = useCallback(() => {
     if (!planId || !adaptationPreview) return;
     const { weekNumber } = adaptationPreview;
@@ -508,6 +528,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     adaptationPreview,
     setAdaptationPreview,
     applyAdaptation,
+    repeatDisplayedWeek,
     saveDebrief,
     setPainGone,
     recoverySummaryMode: recoveryMode(recoveryPreview?.updatedPlan.raceDebrief),

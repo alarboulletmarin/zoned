@@ -223,8 +223,8 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "6x250m côte à 90-95%",
-          "descriptionEn": "6x250m hill at 90-95%",
+          "description": "6x250m en côte, fort mais régulier, sans sprinter",
+          "descriptionEn": "6x250m uphill, hard but even, not a sprint",
           "distanceM": 250,
           "zone": "Z4-Z5",
           "repetitions": 6,
@@ -244,8 +244,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "250m côte à 90-95%",
-              "descriptionEn": "250m hill at 90-95%",
+              "description": "250m en côte, fort mais régulier, sans sprinter",
+              "descriptionEn": "250m uphill, hard but even, not a sprint",
               "distanceM": 250,
               "zone": "Z4-Z5",
               "intensityType": "I",
@@ -1189,8 +1189,8 @@
           "distanceM": 60,
           "zone": "Z3-Z4",
           "repetitions": 5,
-          "recovery": "1-2 min marche descente",
-          "recoveryEn": "1-2 min walk down",
+          "recovery": "1 min marche descente",
+          "recoveryEn": "1 min walk down",
           "intensityType": "T",
           "elevationGainM": 3,
           "gradientPercent": 5,
@@ -1219,8 +1219,8 @@
           "between": [
             {
               "kind": "segment",
-              "description": "1-2 min marche descente",
-              "descriptionEn": "1-2 min walk down",
+              "description": "1 min marche descente",
+              "descriptionEn": "1 min walk down",
               "durationSec": 60,
               "zone": "Z1",
               "role": "recovery"
