@@ -59,13 +59,19 @@ const MAX_FREQUENCY: Record<TrainingPhase, number> = { base: 3, build: 2, peak: 
  * long run. Bounds come after the base, on rested legs: Blagrove (2018) runs
  * plyometrics over 6 to 14 weeks, so they start before the peak.
  */
-const LEGS = "STR-006", BOUNDS = "STR-013", CORE = "STR-008", RUNNER_CORE = "STR-010", HIPS = "STR-014";
-function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean, tiredLegs: boolean, longRunIsNear: boolean): string[] {
+/** Nor within two days of a long run this long, in minutes */
+const NO_BOUNDS_BEFORE_MIN = 90;
+/** Nor strength for the legs before one this long: 48 hours do not clear it */
+const NO_LEGS_BEFORE_MIN = 120;
+export const LEGS = "STR-006", BOUNDS = "STR-013";
+const CORE = "STR-008", RUNNER_CORE = "STR-010", HIPS = "STR-014";
+function writtenStrength(level: Difficulty, phase: TrainingPhase, light: boolean, tiredLegs: boolean, nearLongMin: number): string[] {
   if (light) return [HIPS];
   const core = level === "beginner" ? CORE : RUNNER_CORE;
-  const legs = level === "beginner" || phase === "base" ? LEGS : BOUNDS;
-  // Nor two days before a run of two hours
-  return tiredLegs || (legs === BOUNDS && longRunIsNear) ? [core, HIPS] : [legs, core, HIPS];
+  if (tiredLegs) return [core, HIPS];
+  if (level === "beginner" || phase === "base") return [LEGS, core, HIPS];
+  // What the bounds built is kept with the plain session, as long as the long run leaves room for it
+  return nearLongMin >= NO_LEGS_BEFORE_MIN ? [core, HIPS] : [nearLongMin >= NO_BOUNDS_BEFORE_MIN ? LEGS : BOUNDS, core, HIPS];
 }
 
 // ── Day Placement ───────────────────────────────────────────────
@@ -76,8 +82,10 @@ export interface StrengthDay {
   beforeHardDay: boolean;
   /** The day after a hard session, the long run or a race */
   tiredLegs: boolean;
-  /** Two hours or more to run within two days */
-  longRunIsNear: boolean;
+  /** Of those, the day after a hard session on a weekday */
+  afterQuality: boolean;
+  /** Minutes of the long run that comes within two days, 0 without one */
+  nearLongMin: number;
 }
 
 /**
@@ -172,7 +180,7 @@ function findStrengthDays(
 
   return selected
     .sort((a, b) => a - b)
-    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek), tiredLegs: hasTiredLegs(dayOfWeek), longRunIsNear: [1, 2].some((d) => on(dayOfWeek + d).some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= 120)) }));
+    .map((dayOfWeek) => ({ dayOfWeek, beforeHardDay: isBeforeHard(dayOfWeek), tiredLegs: hasTiredLegs(dayOfWeek), afterQuality: on(dayOfWeek - 1).some((s) => s.isKeySession && s.sessionType !== "long_run"), nearLongMin: Math.max(0, ...[1, 2].flatMap((d) => on(dayOfWeek + d).filter((s) => s.sessionType === "long_run").map((s) => s.estimatedDurationMin))) }));
 }
 
 // ── Main Integration Function ───────────────────────────────────
@@ -212,8 +220,14 @@ export async function addStrengthSuggestions(
     // The first week of a phase brings its new runs: the bounds wait for the next one
     const lastFull = weeks.slice(0, i).reverse().find((w) => !w.isRecoveryWeek);
     const phase = week.phase === "build" && lastFull?.phase === "base" ? "base" : week.phase;
-    for (const { dayOfWeek, beforeHardDay, tiredLegs, longRunIsNear } of findStrengthDays(week.sessions, count, { before, after })) {
-      const id = writtenStrength(level, phase, light, beforeHardDay || tiredLegs, longRunIsNear).find((x) => !weekIds.has(x));
+    const days = findStrengthDays(week.sessions, count, { before, after });
+    // Two hard days a week leave no fresh legs: two sessions of strength then put the plain one, never the
+    // bounds, after the last of them, away from the long run and from the race
+    const onTiredLegs = level !== "beginner" && !light && count > 1 && i < weeks.length - 3 && days.every((d) => d.beforeHardDay || d.tiredLegs)
+      ? [...days].reverse().find((d) => d.afterQuality && !d.beforeHardDay) : undefined;
+    for (const day of days) {
+      const { dayOfWeek, beforeHardDay, tiredLegs, nearLongMin } = day;
+      const id = day === onTiredLegs ? LEGS : writtenStrength(level, phase, light, beforeHardDay || tiredLegs, weeks[i + 1]?.phase === "taper" ? Infinity : nearLongMin).find((x) => !weekIds.has(x));
       const template = allSessions.find((s) => s.id === id);
       if (!template) continue;
       weekIds.add(template.id);
@@ -239,5 +253,13 @@ export async function addStrengthSuggestions(
         week.weeklyLoadScore += strengthSession.loadScore ?? 0;
       }
     }
+  }
+
+  // Bounds done once are sore legs for nothing: the plain session, as in the other weeks
+  const bounds = weeks.flatMap((w) => w.sessions.filter((s) => s.workoutId === BOUNDS));
+  const plain = allSessions.find((s) => s.id === LEGS);
+  if (bounds.length === 1 && plain) {
+    const min = Math.round((plain.typicalDuration.min + plain.typicalDuration.max) / 2);
+    Object.assign(bounds[0], { workoutId: LEGS, estimatedDurationMin: min, loadScore: computeStrengthLoad(min, plain.intensity) });
   }
 }

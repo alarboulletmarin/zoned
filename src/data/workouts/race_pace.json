@@ -2706,9 +2706,14 @@
         {
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationMin": 15,
+          "durationMin": 10,
           "zone": "Z2",
           "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
         }
       ],
       "warmupStructure": [
@@ -2716,9 +2721,16 @@
           "kind": "segment",
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationSec": 900,
+          "durationSec": 600,
           "zone": "Z2",
           "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
           "role": "effort"
         }
       ],
@@ -2794,12 +2806,12 @@
       ],
       "commonMistakes": [
         "Partir trop vite et finir le bloc essoufflé",
-        "Sauter les quinze minutes faciles du début",
+        "Raccourcir l'échauffement",
         "Vouloir faire mieux que l'allure prévue"
       ],
       "commonMistakesEn": [
         "Starting too fast and ending the block out of breath",
-        "Skipping the easy fifteen minutes at the start",
+        "Cutting the warm-up short",
         "Trying to beat the planned pace"
       ],
       "variationIds": [
@@ -2847,9 +2859,14 @@
         {
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationMin": 15,
+          "durationMin": 10,
           "zone": "Z2",
           "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
         }
       ],
       "warmupStructure": [
@@ -2857,9 +2874,16 @@
           "kind": "segment",
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationSec": 900,
+          "durationSec": 600,
           "zone": "Z2",
           "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
           "role": "effort"
         }
       ],
@@ -2935,12 +2959,12 @@
       ],
       "commonMistakes": [
         "Partir trop vite et finir le bloc essoufflé",
-        "Sauter les quinze minutes faciles du début",
+        "Raccourcir l'échauffement",
         "Vouloir faire mieux que l'allure prévue"
       ],
       "commonMistakesEn": [
         "Starting too fast and ending the block out of breath",
-        "Skipping the easy fifteen minutes at the start",
+        "Cutting the warm-up short",
         "Trying to beat the planned pace"
       ],
       "variationIds": [
@@ -3913,9 +3937,14 @@
         {
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationMin": 15,
+          "durationMin": 10,
           "zone": "Z2",
           "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
         }
       ],
       "warmupStructure": [
@@ -3923,9 +3952,16 @@
           "kind": "segment",
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationSec": 900,
+          "durationSec": 600,
           "zone": "Z2",
           "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
           "role": "effort"
         }
       ],
@@ -4001,12 +4037,12 @@
       ],
       "commonMistakes": [
         "Partir trop vite et finir le bloc essoufflé",
-        "Sauter les quinze minutes faciles du début",
+        "Raccourcir l'échauffement",
         "Vouloir faire mieux que l'allure prévue"
       ],
       "commonMistakesEn": [
         "Starting too fast and ending the block out of breath",
-        "Skipping the easy fifteen minutes at the start",
+        "Cutting the warm-up short",
         "Trying to beat the planned pace"
       ],
       "variationIds": [
@@ -4771,9 +4807,14 @@
         {
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationMin": 15,
+          "durationMin": 10,
           "zone": "Z2",
           "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
         }
       ],
       "warmupStructure": [
@@ -4781,9 +4822,16 @@
           "kind": "segment",
           "description": "Course facile",
           "descriptionEn": "Easy running",
-          "durationSec": 900,
+          "durationSec": 600,
           "zone": "Z2",
           "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
           "role": "effort"
         }
       ],
@@ -4859,12 +4907,12 @@
       ],
       "commonMistakes": [
         "Partir trop vite et finir le bloc essoufflé",
-        "Sauter les quinze minutes faciles du début",
+        "Raccourcir l'échauffement",
         "Vouloir faire mieux que l'allure prévue"
       ],
       "commonMistakesEn": [
         "Starting too fast and ending the block out of breath",
-        "Skipping the easy fifteen minutes at the start",
+        "Cutting the warm-up short",
         "Trying to beat the planned pace"
       ],
       "variationIds": [
@@ -4889,6 +4937,314 @@
         "priorityScore": 50
       },
       "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-032",
+      "name": "Allure 5K, récupération courte",
+      "nameEn": "5K Pace, Short Recovery",
+      "description": "Des blocs de 3 minutes à l'allure que tu vises sur 5 km, avec seulement 2 minutes de course facile entre chaque. L'allure ne change pas, c'est la récupération qui raccourcit : tu te rapproches de l'effort continu de la course.",
+      "descriptionEn": "Blocks of 3 minutes at the pace you are aiming for over 5 km, with only 2 minutes of easy running in between. The pace stays the same, the recovery gets shorter: you come closer to the unbroken effort of the race.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "vo2max",
+      "difficulty": "intermediate",
+      "typicalDuration": {
+        "min": 45,
+        "max": 60
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "3 min à l'allure du 5 km, soutenu mais sans sprinter",
+          "descriptionEn": "3 min at 5K pace, hard but not a sprint",
+          "durationMin": 3,
+          "repetitions": 6,
+          "recovery": "2 min de course facile",
+          "recoveryEn": "2 min of easy running",
+          "zone": "Z4-Z5",
+          "intensityType": "I"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 6,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "3 min à l'allure du 5 km, soutenu mais sans sprinter",
+              "descriptionEn": "3 min at 5K pace, hard but not a sprint",
+              "durationSec": 180,
+              "zone": "Z4-Z5",
+              "intensityType": "I",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min de course facile",
+              "descriptionEn": "2 min of easy running",
+              "durationSec": 120,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Garde l'allure des séances précédentes : la difficulté vient de la récupération, pas de la vitesse",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "Keep the pace of the earlier sessions: the recovery makes it harder, not the speed",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Raccourcir l'échauffement",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Cutting the warm-up short",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-017",
+        "RP-031"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "hard",
+        "tags": [
+          "5k",
+          "specific",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 2,
+      "minimumRecoveryDays": 2
+    },
+    {
+      "id": "RP-033",
+      "name": "Allure 10K, récupération courte",
+      "nameEn": "10K Pace, Short Recovery",
+      "description": "Des blocs de 5 minutes à l'allure que tu vises sur 10 km, avec seulement 2 minutes de course facile entre chaque. L'allure ne change pas, c'est la récupération qui raccourcit : tu te rapproches de l'effort continu de la course.",
+      "descriptionEn": "Blocks of 5 minutes at the pace you are aiming for over 10 km, with only 2 minutes of easy running in between. The pace stays the same, the recovery gets shorter: you come closer to the unbroken effort of the race.",
+      "category": "race_pace",
+      "sessionType": "race_specific",
+      "targetSystem": "lactate_threshold",
+      "difficulty": "intermediate",
+      "typicalDuration": {
+        "min": 50,
+        "max": 65
+      },
+      "environment": {
+        "requiresHills": false,
+        "requiresTrack": false,
+        "prefersFlat": true
+      },
+      "warmupTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        },
+        {
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationMin": 5
+        }
+      ],
+      "warmupStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        },
+        {
+          "kind": "segment",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
+          "durationSec": 300,
+          "role": "effort"
+        }
+      ],
+      "mainSetTemplate": [
+        {
+          "description": "5 min à l'allure du 10 km, quelques mots possibles",
+          "descriptionEn": "5 min at 10K pace, a few words still possible",
+          "durationMin": 5,
+          "repetitions": 5,
+          "recovery": "2 min de course facile",
+          "recoveryEn": "2 min of easy running",
+          "zone": "Z4",
+          "intensityType": "T"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "repeat",
+          "count": 5,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "5 min à l'allure du 10 km, quelques mots possibles",
+              "descriptionEn": "5 min at 10K pace, a few words still possible",
+              "durationSec": 300,
+              "zone": "Z4",
+              "intensityType": "T",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "2 min de course facile",
+              "descriptionEn": "2 min of easy running",
+              "durationSec": 120,
+              "zone": "Z2",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationMin": 10,
+          "zone": "Z2",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
+          "durationSec": 600,
+          "zone": "Z2",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Garde l'allure des séances précédentes : la difficulté vient de la récupération, pas de la vitesse",
+        "Le dernier bloc se court comme le premier, pas plus vite",
+        "Retiens cette sensation : c'est à cette allure que tu partiras le jour de la course"
+      ],
+      "coachingTipsEn": [
+        "Keep the pace of the earlier sessions: the recovery makes it harder, not the speed",
+        "Run the last block like the first, not faster",
+        "Remember this feeling: it is the pace you will start at on race day"
+      ],
+      "commonMistakes": [
+        "Partir trop vite et finir le bloc essoufflé",
+        "Raccourcir l'échauffement",
+        "Vouloir faire mieux que l'allure prévue"
+      ],
+      "commonMistakesEn": [
+        "Starting too fast and ending the block out of breath",
+        "Cutting the warm-up short",
+        "Trying to beat the planned pace"
+      ],
+      "variationIds": [
+        "RP-018",
+        "RP-025"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid"
+        ],
+        "relativeLoad": "hard",
+        "tags": [
+          "10k",
+          "specific",
+          "program-step"
+        ],
+        "priorityScore": 50
+      },
+      "weeklyFrequencyMax": 2,
       "minimumRecoveryDays": 2
     }
   ]

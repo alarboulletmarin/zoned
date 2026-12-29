@@ -25,7 +25,7 @@
     "warmupTemplate.1.description": "Lauf-ABC + 2 kurze Steigerungen am Berg"
   },
   "TRL-002": {
-    "$src": "3048ffb4",
+    "$src": "f55abfc8",
     "coachingTips": [
       "Einen gleichmäßigen Anstieg von 250-300m mit 6-7 % Steigung wählen",
       "Belastung: hart, aber bis zur letzten Wiederholung durchhaltbar",
@@ -40,8 +40,8 @@
     "cooldownTemplate.0.description": "Locker joggen zum Auslaufen",
     "description": "Kurze VO2max-Intervalle (60s) an einer mäßigen Steigung von 5-8 %. Zielt auf trailspezifische aerobe Leistung bei einer wettkampfähnlichen muskulären Belastung ab.",
     "mainSetStructure.0.between.0.description": "60s hinunterjoggen",
-    "mainSetStructure.0.steps.0.description": "60s bergauf, schnell, aber kein Sprint (~95-100 % VO2max)",
-    "mainSetTemplate.0.description": "8×60s bergauf, schnell, aber kein Sprint (~95-100 % VO2max), anschließend 60s Erholung beim Hinunterjoggen",
+    "mainSetStructure.0.steps.0.description": "60s bergauf, kräftig, aber gleichmäßig, kein Sprint",
+    "mainSetTemplate.0.description": "8×60s bergauf, kräftig, aber gleichmäßig, kein Sprint, anschließend 60s Erholung beim Hinunterjoggen",
     "mainSetTemplate.0.recovery": "60s hinunterjoggen",
     "name": "VO2max-Bergläufe",
     "warmupStructure.0.description": "Einlaufen",
@@ -336,7 +336,7 @@
     "warmupTemplate.0.description": "20min locker, erste Verpflegung bei Minute 20"
   },
   "TRL-019": {
-    "$src": "77dc680f",
+    "$src": "06e4e6fb",
     "coachingTips": [
       "Orientiere dich an deiner Atmung, nicht an der Uhr: Du solltest einen kurzen Satz, aber kein Gespräch schaffen",
       "Für jede Wiederholung dieselbe Steigung wählen: Eine andere Steigung ergibt eine andere Einheit und macht den Vergleich wertlos",
@@ -348,16 +348,16 @@
       "Eine zu steile Steigung wählen und die Einheit so in getarntes Kraftwandern verwandeln",
       "Die Abstiege abkürzen und Ermüdung anhäufen, statt die Qualität zu wiederholen"
     ],
-    "cooldownStructure.0.description": "12min auf flacher Strecke joggen",
-    "cooldownTemplate.0.description": "12min auf flacher Strecke joggen",
+    "cooldownStructure.0.description": "10min auf flacher Strecke joggen",
+    "cooldownTemplate.0.description": "10min auf flacher Strecke joggen",
     "description": "Zehnminütige Anstiege als Tempodauerlauf an einer gleichmäßigen, gut laufbaren Steigung. Das ist Ultra-Intensität: weder VO2max-Training noch Joggen, sondern die Anstrengung bergauf, die du stundenlang halten kannst, ohne zu überziehen.",
-    "mainSetStructure.0.between.0.description": "6min locker hinunterjoggen",
+    "mainSetStructure.0.between.0.description": "8min locker hinunterjoggen",
     "mainSetStructure.0.steps.0.description": "10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf",
     "mainSetTemplate.0.description": "4×10min an einem gleichmäßigen Anstieg (6-10 %) im Tempodauerlauf",
-    "mainSetTemplate.0.recovery": "6min locker hinunterjoggen",
+    "mainSetTemplate.0.recovery": "8min locker hinunterjoggen",
     "name": "Zehnminütige Anstiege",
-    "warmupStructure.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s",
-    "warmupTemplate.0.description": "20min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s"
+    "warmupStructure.0.description": "18min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s",
+    "warmupTemplate.0.description": "18min joggen mit drei progressiven bergauf gelaufenen Beschleunigungen von 30s"
   },
   "TRL-020": {
     "$src": "1083bddf",
@@ -382,5 +382,28 @@
     "name": "Doppeltag",
     "warmupStructure.0.description": "10min allmählich einlaufen, vor jedem der beiden Läufe wiederholen",
     "warmupTemplate.0.description": "10min allmählich einlaufen, vor jedem der beiden Läufe wiederholen"
+  },
+  "TRL-021": {
+    "$src": "5268baab",
+    "coachingTips": [
+      "Wähle einen sanften, gleichmäßigen Hang mit 5 bis 8 % Gefälle auf einem Weg ohne Steine",
+      "Kurze schnelle Schritte, der Fuß setzt unter dir auf, die Arme etwas breiter für das Gleichgewicht",
+      "Schau drei oder vier Meter voraus, nicht auf deine Füße",
+      "Etwas steife Oberschenkel am nächsten Tag sind normal: Halte den nächsten Lauf locker"
+    ],
+    "commonMistakes": [
+      "Mit der Ferse und gestrecktem Bein bremsen, statt den Schritt zu verkürzen",
+      "Schnell hinunterlaufen: Hier geht es um Lockerheit, nicht um Tempo"
+    ],
+    "cooldownStructure.0.description": "Lockerer Lauf nach Hause, im Flachen",
+    "cooldownTemplate.0.description": "Lockerer Lauf nach Hause, im Flachen",
+    "description": "Ein lockerer Lauf mit sechs Bergabstücken von 45 Sekunden an einem sanften Hang, hinauf wird gegangen. Sie gewöhnen Oberschenkel und Füße nach und nach ans Bergablaufen, damit die Abstiege im Wettkampf nichts Neues sind.",
+    "mainSetStructure.0.description": "Lockeres Laufen, du kannst dich unterhalten",
+    "mainSetStructure.1.between.0.description": "1 min 30 bergauf gehen",
+    "mainSetStructure.1.steps.0.description": "45 s locker bergab, kurze schnelle Schritte, ohne zu bremsen",
+    "mainSetTemplate.0.description": "Lockeres Laufen, du kannst dich unterhalten",
+    "mainSetTemplate.1.description": "6×45 s locker bergab, kurze schnelle Schritte, ohne zu bremsen",
+    "mainSetTemplate.1.recovery": "1 min 30 bergauf gehen",
+    "name": "Lockerer Lauf mit sanften Bergabstücken"
   }
 }

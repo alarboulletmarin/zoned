@@ -143,9 +143,9 @@ describe("le catalogue réel", () => {
     ]);
     const counts = countByPractice([...run, ...bike, ...swim, ...strength]);
 
-    expect(run).toHaveLength(266);
-    expect(counts.road).toBe(233);
-    expect(counts.trail).toBe(33);
+    expect(run).toHaveLength(270);
+    expect(counts.road).toBe(236);
+    expect(counts.trail).toBe(34);
     expect(Object.keys(counts).sort()).toEqual(["road", "trail"]);
 
     // Route + trail partitionnent la course : une séance est sur l'un ou

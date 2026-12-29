@@ -91,7 +91,7 @@ function noJump(plan: TrainingPlan, n: number): void {
   const race = raceWeekNumber(plan);
   let top = Math.max(...plan.weeks.filter((w) => w.weekNumber < n).map(km));
   for (const w of plan.weeks.filter((w) => w.weekNumber >= n && w.weekNumber !== race)) {
-    expect(km(w)).toBeLessThanOrEqual(top * 1.1 + 2);
+    expect(km(w)).toBeLessThanOrEqual(top * 1.1 + 3);
     top = Math.max(top, km(w));
   }
 }

@@ -792,7 +792,7 @@ export function proposeAdaptation(plan: TrainingPlan, request: AdaptRequest, tod
         const hard = draft.open((r) => numbers.has(r.week) && r.to!.isKeySession && isRun(r.to!));
         for (const row of hard) {
           const next = hard.find((r) => r.week > row.week && r.from.dayOfWeek === row.from.dayOfWeek);
-          if (!next || nameOf(next.from) === nameOf(row.from)) continue;
+          if (!next || nameOf(next.from) === nameOf(row.from) || next.from.estimatedDurationMin < row.from.estimatedDurationMin) continue;
           draft.set(row, { ...next.from, dayOfWeek: row.to.dayOfWeek }, "capacity");
           const last = draft.plan.weeks.filter((w) => w.weekNumber < row.week && !w.isRecoveryWeek && !isRecoveryAfterRace(draft.plan, w) && draft.km(w.weekNumber) > 0).at(-1);
           const peak = Math.max(...weeks.map((w) => draft.km(w.weekNumber, "from")));

@@ -426,7 +426,7 @@
   "warmupTemplate.0.description": "Corsa lenta molto progressiva"
  },
  "RP-017": {
-  "$src": "62cdb5a7",
+  "$src": "6bc17cec",
   "coachingTips": [
    "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
    "L'ultimo blocco si corre come il primo, non più forte",
@@ -434,7 +434,7 @@
   ],
   "commonMistakes": [
    "Partire troppo forte e finire il blocco senza fiato",
-   "Saltare i quindici minuti facili all'inizio",
+   "Accorciare il riscaldamento",
    "Voler fare meglio del ritmo previsto"
   ],
   "cooldownStructure.0.description": "Corsa facile",
@@ -446,10 +446,12 @@
   "mainSetTemplate.0.recovery": "3 min di corsa facile",
   "name": "Ritmo 5K a blocchi di 3 min",
   "warmupStructure.0.description": "Corsa facile",
-  "warmupTemplate.0.description": "Corsa facile"
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  },
  "RP-018": {
-  "$src": "bf82e769",
+  "$src": "ca05cac2",
   "coachingTips": [
    "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
    "L'ultimo blocco si corre come il primo, non più forte",
@@ -457,7 +459,7 @@
   ],
   "commonMistakes": [
    "Partire troppo forte e finire il blocco senza fiato",
-   "Saltare i quindici minuti facili all'inizio",
+   "Accorciare il riscaldamento",
    "Voler fare meglio del ritmo previsto"
   ],
   "cooldownStructure.0.description": "Corsa facile",
@@ -469,7 +471,9 @@
   "mainSetTemplate.0.recovery": "3 min di corsa facile",
   "name": "Ritmo 10K a blocchi di 5 min",
   "warmupStructure.0.description": "Corsa facile",
-  "warmupTemplate.0.description": "Corsa facile"
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  },
  "RP-019": {
   "$src": "0c1fb2eb",
@@ -622,7 +626,7 @@
   "warmupTemplate.0.description": "Corsa facile"
  },
  "RP-025": {
-  "$src": "82eacf35",
+  "$src": "90bcc1be",
   "coachingTips": [
    "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
    "L'ultimo blocco si corre come il primo, non più forte",
@@ -630,7 +634,7 @@
   ],
   "commonMistakes": [
    "Partire troppo forte e finire il blocco senza fiato",
-   "Saltare i quindici minuti facili all'inizio",
+   "Accorciare il riscaldamento",
    "Voler fare meglio del ritmo previsto"
   ],
   "cooldownStructure.0.description": "Corsa facile",
@@ -642,7 +646,9 @@
   "mainSetTemplate.0.recovery": "3 min di corsa facile",
   "name": "Ritmo 10K a blocchi di 8 min",
   "warmupStructure.0.description": "Corsa facile",
-  "warmupTemplate.0.description": "Corsa facile"
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  },
  "RP-026": {
   "$src": "7493e1b8",
@@ -760,7 +766,7 @@
   "warmupTemplate.0.description": "Corsa facile"
  },
  "RP-031": {
-  "$src": "aa0a9507",
+  "$src": "f968719c",
   "coachingTips": [
    "Se non conosci il tuo ritmo gara, cerca uno sforzo un po' più sostenuto della corsa facile, senza mai restare senza fiato",
    "L'ultimo blocco si corre come il primo, non più forte",
@@ -768,7 +774,7 @@
   ],
   "commonMistakes": [
    "Partire troppo forte e finire il blocco senza fiato",
-   "Saltare i quindici minuti facili all'inizio",
+   "Accorciare il riscaldamento",
    "Voler fare meglio del ritmo previsto"
   ],
   "cooldownStructure.0.description": "Corsa facile",
@@ -780,6 +786,58 @@
   "mainSetTemplate.0.recovery": "3 min di corsa facile",
   "name": "Ritmo 5K a blocchi di 5 min",
   "warmupStructure.0.description": "Corsa facile",
-  "warmupTemplate.0.description": "Corsa facile"
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
+ },
+ "RP-032": {
+  "$src": "4c6e869c",
+  "coachingTips": [
+   "Mantieni il ritmo delle sedute precedenti: la difficoltà viene dal recupero, non dalla velocità",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Accorciare il riscaldamento",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 3 minuti al ritmo a cui punti sui 5 km, con solo 2 minuti di corsa facile tra uno e l'altro. Il ritmo non cambia, è il recupero che si accorcia: ti avvicini allo sforzo continuo della gara.",
+  "mainSetStructure.0.between.0.description": "2 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "3 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.description": "3 min al ritmo dei 5 km, impegnativo ma senza sprintare",
+  "mainSetTemplate.0.recovery": "2 min di corsa facile",
+  "name": "Ritmo 5K con recupero breve",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
+ },
+ "RP-033": {
+  "$src": "d0c4d4e6",
+  "coachingTips": [
+   "Mantieni il ritmo delle sedute precedenti: la difficoltà viene dal recupero, non dalla velocità",
+   "L'ultimo blocco si corre come il primo, non più forte",
+   "Ricorda questa sensazione: è il ritmo con cui partirai il giorno della gara"
+  ],
+  "commonMistakes": [
+   "Partire troppo forte e finire il blocco senza fiato",
+   "Accorciare il riscaldamento",
+   "Voler fare meglio del ritmo previsto"
+  ],
+  "cooldownStructure.0.description": "Corsa facile",
+  "cooldownTemplate.0.description": "Corsa facile",
+  "description": "Blocchi di 5 minuti al ritmo a cui punti sui 10 km, con solo 2 minuti di corsa facile tra uno e l'altro. Il ritmo non cambia, è il recupero che si accorcia: ti avvicini allo sforzo continuo della gara.",
+  "mainSetStructure.0.between.0.description": "2 min di corsa facile",
+  "mainSetStructure.0.steps.0.description": "5 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.description": "5 min al ritmo dei 10 km, qualche parola ancora possibile",
+  "mainSetTemplate.0.recovery": "2 min di corsa facile",
+  "name": "Ritmo 10K con recupero breve",
+  "warmupStructure.0.description": "Corsa facile",
+  "warmupTemplate.0.description": "Corsa facile",
+  "warmupTemplate.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi",
+  "warmupStructure.1.description": "Ginocchia alte, calciata dietro e 3 allunghi brevi"
  }
 }

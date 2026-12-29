@@ -80,6 +80,7 @@ function recoverySlots(distance: RaceDistance): Slot[][] {
 
 /** The catalogue sessions these weeks are made of, and nothing else. No week repeats one. */
 const FIRST_RUN = "REC-003";
+const FIRST_RUN_STRETCHING_MIN = 5;
 /** By length, 35 min and more from the second on. */
 const EASY_RUNS = ["REC-001", "REC-004", "END-008"];
 const NORMAL_RUNS = ["END-014", "END-001"];
@@ -189,7 +190,8 @@ function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: Recover
         sessionType: normal ? "endurance" : "recovery",
         isKeySession: false,
         estimatedDurationMin: minutes,
-        targetDistanceKm: Math.round((minutes / easyPace) * 2) / 2,
+        // Slower than any easy run, and the stretching at the end covers no ground
+        targetDistanceKm: (normal ? Math.round : Math.floor)(((minutes - (nth === 0 ? FIRST_RUN_STRETCHING_MIN : 0)) / easyPace) * 2) / 2,
         loadScore: computeBlockLoad(minutes, normal ? 2 : 1),
       }];
     }).map((session) => {

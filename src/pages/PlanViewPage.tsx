@@ -315,6 +315,7 @@ export function PlanViewPage() {
         scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
         paceNotes: session.paceNotes,
+        session,
         scrollY: window.scrollY,
       };
       transitionFrom(origin, "wk", session.workoutId, ".zn-plansess__name", () => {

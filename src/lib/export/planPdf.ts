@@ -31,7 +31,7 @@ import { triggerDownload } from "./download";
 import { planFilename } from "./planFilename";
 import { exportSessionName } from "./sessionName";
 import { withSport } from "@/data/race-recovery";
-import { isRecoveryAfterRace, raceDateOf } from "@/lib/planUtils";
+import { isRecoveryAfterRace, raceDateOf, raceDayAdvice } from "@/lib/planUtils";
 import { COLUMN_WORDS, INK, INK_2, INK_PALE, createHouse, preparePdfMake, type House } from "./pdfHouse";
 import type { TOptions } from "i18next";
 
@@ -483,6 +483,8 @@ export async function exportPlanToPDF(
             { text: label, bold: true, fontSize: 9, color: INK, colSpan: SESSION_COLUMNS - 1 },
             ...Array.from({ length: SESSION_COLUMNS - 2 }, () => ({}) as TableCell),
           ]);
+          const advice = isRaceDay ? raceDayAdvice(pickLang(session, "notes")).join("\n") : "";
+          if (advice) paceNoteRows.push({ afterIndex: rows.length - 1, text: advice });
           continue;
         }
 

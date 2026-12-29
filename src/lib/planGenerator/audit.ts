@@ -1,12 +1,14 @@
 import { isoDayOfWeek } from "@/lib/planDates";
 import { preparationWeeks } from "@/lib/planUtils";
-import type { TrainingPlan, RaceDistance } from "@/types/plan";
+import type { PlanSession, TrainingPlan, RaceDistance } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { getRaceLabel } from "./raceWeek";
 import { RECOMMENDED_PLAN_WEEKS, WEEKLY_VOLUME_FLOOR_KM } from "./constants";
 import {
   goalOutOfReach,
+  planPaces,
 } from "./goalCalibration";
+import { climbMinutesPerKm } from "./sessionBuilder";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -34,6 +36,20 @@ const DAY_NAMES_FR = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 const TAPER_MAX_SHARE_PCT = 85;
 const DAY_NAMES_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_NAMES_ES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+
+/**
+ * The long runs of a trail plan get steeper for the same time, and give up
+ * kilometres for it. Judged on kilometres, their weeks are worth what they
+ * would be on the slope of the race. Zero on the road.
+ */
+function kmGivenUpToClimb(plan: TrainingPlan, sessions: PlanSession[]): number {
+  const { raceDistance, elevationGain } = plan.config;
+  const climbPace = raceDistance ? climbMinutesPerKm(raceDistance, elevationGain) : 0;
+  if (climbPace === 0) return 0;
+  const { E } = planPaces(plan.config);
+  return sessions.filter((s) => s.sessionType === "long_run" && s.targetDistanceKm)
+    .reduce((sum, s) => sum + Math.max(0, s.estimatedDurationMin / ((E.min + E.max) / 2 + climbPace) - s.targetDistanceKm!), 0);
+}
 
 // ── Volume metric ────────────────────────────────────────────────────
 // Progression checks must run on the km the runner actually covers.
@@ -105,7 +121,7 @@ export function duplicateReplacement(
  * From Zero to 30 Minutes and what a road beginner runs (progressions.ts). The
  * same one three times a week is the plan.
  */
-export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-6])|THR-02[23]|LR-02[1-4]|FAR-01[7-9]|RP-02[4-9]|RP-03[01])$/;
+export const PROGRAM_STEP = /^(END-0(2[5-9]|3[0-6])|THR-02[23]|LR-02[1-5]|FAR-01[7-9]|RP-02[4-9]|RP-03[0-3]|TRL-021)$/;
 
 export function auditPlan(plan: TrainingPlan): PlanFinding[] {
   const findings: PlanFinding[] = [];
@@ -220,7 +236,7 @@ export function auditPlan(plan: TrainingPlan): PlanFinding[] {
 
   // ── Per-week checks (3-8) ──────────────────────────────────────────
   // Taper is judged against the plan's own peak, not against a model percentage
-  const peakKm = Math.max(0, ...plan.weeks.map((w) => w.targetKm ?? 0));
+  const peakKm = Math.max(0, ...plan.weeks.map((w) => (w.targetKm ?? 0) + kmGivenUpToClimb(plan, w.sessions)));
 
   for (let i = 0; i < plan.weeks.length; i++) {
     const week = plan.weeks[i];
@@ -530,7 +546,7 @@ function auditGoalFeasibility(
   // ── WEEKLY_VOLUME_TOO_LOW_FOR_DISTANCE ─────────────────────────────
   // The volume model aims at this very floor: a rounding kilometre is not a gap.
   const volumeFloor = WEEKLY_VOLUME_FLOOR_KM[distance];
-  if (peakWeeklyKm > 0 && peakWeeklyKm < volumeFloor * 0.95) {
+  if (peakWeeklyKm > 0 && Math.max(...plan.weeks.map((w) => (w.targetKm ?? 0) + kmGivenUpToClimb(plan, w.sessions))) < volumeFloor * 0.95) {
     out.push({
       id: nextId(),
       severity: "warning",
@@ -549,7 +565,7 @@ function auditGoalFeasibility(
   const longRunFloor = LONG_RUN_TARGET_KM[distance];
   const lastsLongEnough = plan.weeks.some((w) =>
     w.sessions.some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= (LONG_RUN_TARGET_MIN[distance] ?? Infinity)));
-  if (peakLongRunKm > 0 && peakLongRunKm < longRunFloor * 0.85 && !lastsLongEnough) {
+  if (peakLongRunKm > 0 && Math.max(...plan.weeks.flatMap((w) => w.sessions.map((s) => (s.targetDistanceKm ?? 0) + kmGivenUpToClimb(plan, [s])))) < longRunFloor * 0.85 && !lastsLongEnough) {
     out.push({
       id: nextId(),
       severity: "warning",

@@ -39,7 +39,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 1,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 42,
+      "volumePercent": 43,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -145,7 +145,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 2,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 47,
+      "volumePercent": 49,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -251,7 +251,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 3,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 53,
+      "volumePercent": 54,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -348,7 +348,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 4,
       "phase": "base",
       "isRecoveryWeek": true,
-      "volumePercent": 42,
+      "volumePercent": 43,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -454,7 +454,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 5,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 56,
+      "volumePercent": 57,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -553,7 +553,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 6,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 61,
+      "volumePercent": 63,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -624,8 +624,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 90,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 11 km (~90 min)",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 11 km (~90 min)",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 11 km (~90 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 11 km (~90 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 90,
           "loadScore": 63,
           "paceNotes": [
@@ -650,7 +650,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 7,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 67,
+      "volumePercent": 69,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -721,8 +721,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 100,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 12 km (~100 min)",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 12 km (~100 min)",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 12 km (~100 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 12 km (~100 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 100,
           "loadScore": 68.6,
           "paceNotes": [
@@ -747,7 +747,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 8,
       "phase": "build",
       "isRecoveryWeek": true,
-      "volumePercent": 50,
+      "volumePercent": 51,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -853,7 +853,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 9,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 75,
+      "volumePercent": 77,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -878,12 +878,12 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-010",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
-          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n8 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n8 times 60 m",
           "targetDurationMin": 36,
           "loadScore": 44.2,
           "scaledRepetitions": 8,
@@ -926,8 +926,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 105,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 13 km (~105 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 13 km (~105 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 13 km (~105 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 13 km (~105 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 105,
           "loadScore": 74.2,
           "paceNotes": [
@@ -952,7 +952,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 10,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 81,
+      "volumePercent": 83,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -981,8 +981,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 8 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 8 min\nCes blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 8 min\nThese blocks are training. On race day, start at the pace of your long runs",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "scaledRepetitions": 2,
@@ -1024,8 +1024,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 120,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 14.5 km (~120 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 14.5 km (~120 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 14.5 km (~120 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 14.5 km (~120 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 120,
           "loadScore": 82.6,
           "paceNotes": [
@@ -1050,7 +1050,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 11,
       "phase": "build",
       "isRecoveryWeek": true,
-      "volumePercent": 58,
+      "volumePercent": 60,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1156,7 +1156,7 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekNumber": 12,
       "phase": "peak",
       "isRecoveryWeek": false,
-      "volumePercent": 92,
+      "volumePercent": 94,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1184,13 +1184,13 @@ export const planSemiDebutant: PrebuiltPlan = {
           "workoutId": "RP-026",
           "sessionType": "race_specific",
           "isKeySession": true,
-          "estimatedDurationMin": 44,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 10 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 10 min",
-          "targetDurationMin": 44,
-          "loadScore": 53.3,
+          "estimatedDurationMin": 48,
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 10 min\nCes blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 10 min\nThese blocks are training. On race day, start at the pace of your long runs",
+          "targetDurationMin": 48,
+          "loadScore": 58.5,
           "scaledRepetitions": 2,
-          "targetDistanceKm": 5.5,
+          "targetDistanceKm": 6,
           "standsFor": "RP-024 x2"
         },
         {
@@ -1229,8 +1229,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 130,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 16 km (~130 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 16 km (~130 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 16 km (~130 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 16 km (~130 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 130,
           "loadScore": 91.7,
           "paceNotes": [
@@ -1249,13 +1249,13 @@ export const planSemiDebutant: PrebuiltPlan = {
       "weekLabelEn": "W12",
       "targetKm": 33,
       "targetLongRunKm": 16,
-      "weeklyLoadScore": 226
+      "weeklyLoadScore": 231
     },
     {
       "weekNumber": 13,
       "phase": "peak",
       "isRecoveryWeek": false,
-      "volumePercent": 94,
+      "volumePercent": 97,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1284,8 +1284,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 55,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min\nCes blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min\nThese blocks are training. On race day, start at the pace of your long runs",
           "targetDurationMin": 55,
           "loadScore": 63.7,
           "scaledRepetitions": 3,
@@ -1327,8 +1327,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 135,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 16.5 km (~135 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 16.5 km (~135 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 16.5 km (~135 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 16.5 km (~135 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 135,
           "loadScore": 94.5,
           "paceNotes": [
@@ -1360,11 +1360,11 @@ export const planSemiDebutant: PrebuiltPlan = {
           "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 45,
+          "estimatedDurationMin": 40,
           "notes": "Allure endurance : 7:31 - 8:47/km",
           "notesEn": "Easy pace: 7:31 - 8:47/km",
-          "targetDurationMin": 45,
-          "loadScore": 31.5,
+          "targetDurationMin": 40,
+          "loadScore": 28,
           "paceNotes": [
             {
               "zone": "E",
@@ -1374,7 +1374,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5
+          "targetDistanceKm": 5
         },
         {
           "dayOfWeek": 2,
@@ -1382,8 +1382,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 55,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min\nCes blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min\nThese blocks are training. On race day, start at the pace of your long runs",
           "targetDurationMin": 55,
           "loadScore": 63.7,
           "scaledRepetitions": 3,
@@ -1394,11 +1394,11 @@ export const planSemiDebutant: PrebuiltPlan = {
           "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 45,
+          "estimatedDurationMin": 40,
           "notes": "Allure endurance : 7:31 - 8:47/km",
           "notesEn": "Easy pace: 7:31 - 8:47/km",
-          "targetDurationMin": 45,
-          "loadScore": 31.5,
+          "targetDurationMin": 40,
+          "loadScore": 28,
           "paceNotes": [
             {
               "zone": "E",
@@ -1408,7 +1408,7 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5
+          "targetDistanceKm": 5
         },
         {
           "dayOfWeek": 4,
@@ -1425,8 +1425,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 145,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 17.5 km (~145 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 17.5 km (~145 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 17.5 km (~145 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 17.5 km (~145 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 145,
           "loadScore": 100.1,
           "paceNotes": [
@@ -1443,15 +1443,15 @@ export const planSemiDebutant: PrebuiltPlan = {
       ],
       "weekLabel": "S14",
       "weekLabelEn": "W14",
-      "targetKm": 36,
+      "targetKm": 35,
       "targetLongRunKm": 17.5,
-      "weeklyLoadScore": 245
+      "weeklyLoadScore": 238
     },
     {
       "weekNumber": 15,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 69,
+      "volumePercent": 66,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1480,8 +1480,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 44,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 8 min",
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n2 fois 8 min\nCes blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n2 times 8 min\nThese blocks are training. On race day, start at the pace of your long runs",
           "targetDurationMin": 44,
           "loadScore": 53.3,
           "scaledRepetitions": 2,
@@ -1519,14 +1519,14 @@ export const planSemiDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 6,
-          "workoutId": "LR-022",
+          "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 100,
-          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 12.5 km (~100 min)",
-          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 12.5 km (~100 min)",
-          "targetDurationMin": 100,
-          "loadScore": 71.4,
+          "estimatedDurationMin": 80,
+          "notes": "Allure endurance : 7:31 - 8:47/km\nSortie longue : 10 km (~80 min)",
+          "notesEn": "Easy pace: 7:31 - 8:47/km\nLong run: 10 km (~80 min)",
+          "targetDurationMin": 80,
+          "loadScore": 56,
           "paceNotes": [
             {
               "zone": "E",
@@ -1536,20 +1536,20 @@ export const planSemiDebutant: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 12.5
+          "targetDistanceKm": 10
         }
       ],
       "weekLabel": "S15",
       "weekLabelEn": "W15",
-      "targetKm": 25,
+      "targetKm": 23,
       "targetLongRunKm": 12.5,
-      "weeklyLoadScore": 174
+      "weeklyLoadScore": 158
     },
     {
       "weekNumber": 16,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 28,
+      "volumePercent": 29,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1602,8 +1602,8 @@ export const planSemiDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 0,
-          "notes": "Jour de course - Semi-marathon",
-          "notesEn": "Race day - Half Marathon"
+          "notes": "Jour de course - Semi-marathon\nPars plus lentement que tu n'en as envie. Accélère seulement après le 16e km, si tu te sens bien.\nMarche une minute toutes les dix minutes dès les premiers kilomètres, comme dans tes sorties longues, et profites-en pour boire et manger comme à l'entraînement.",
+          "notesEn": "Race day - Half Marathon\nStart slower than you feel like. Speed up only after km 16, if you feel good.\nWalk for a minute every ten minutes from the first kilometres, as in your long runs, and use it to drink and eat as in training."
         }
       ],
       "weekLabel": "Semaine de course",
@@ -1620,6 +1620,6 @@ export const planSemiDebutant: PrebuiltPlan = {
   "version": 2,
   "planPurpose": "race",
   "trainingGoal": "finish",
-  "peakWeeklyKm": 36,
+  "peakWeeklyKm": 35,
   "peakLongRunKm": 17.5
 };

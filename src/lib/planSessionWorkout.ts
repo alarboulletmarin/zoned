@@ -35,6 +35,8 @@ function resize(step: WorkoutStepSegment, seconds: number): WorkoutStepSegment {
   return {
     ...step,
     durationSec: seconds,
+    // Le dénivelé du catalogue vaut pour la durée du catalogue : le plan donne le sien
+    elevationGainM: undefined,
     description: relabel(step.description),
     ...Object.fromEntries(Object.entries(copyLanguages(step, "description", "description", Boolean))
       .map(([key, text]) => [key, relabel(text as string)])),
@@ -177,5 +179,13 @@ export function shownRepetitions(workout: WorkoutTemplate, session: Sized) {
   const text = size
     ? { fr: `${count} fois ${size}`, en: `${count} times ${size}`, it: `${count} volte ${size}`, es: `${count} veces ${size}`, de: `${count}-mal ${size}` }
     : { fr: `${count} répétitions`, en: `${count} repetitions`, it: `${count} ripetute`, es: `${count} repeticiones`, de: `${count} Wiederholungen` };
+  const sets = repeats[0] !== innerRepeat(repeats[0]) ? repeats[0].count : 1;
+  if (sets > 1) {
+    text.fr = `${sets} séries de ${text.fr}`;
+    text.en = `${sets} sets of ${text.en}`;
+    text.it = `${sets} serie di ${text.it}`;
+    text.es = `${sets} series de ${text.es}`;
+    text.de = `${sets} Serien mit ${text.de}`;
+  }
   return { count, text };
 }

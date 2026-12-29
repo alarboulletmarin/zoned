@@ -19,6 +19,7 @@ import { loadAllWorkouts } from "@/data/workouts";
 import type { AssistedPlanConfig, PlanSession, RaceDistance, TrainingGoal, TrainingPlan } from "@/types/plan";
 import type { Difficulty, WorkoutTemplate } from "@/types";
 import { LEVEL_TYPICAL_WEEKLY_KM } from "./constants";
+import { SAME_EFFORT } from "./variety";
 import { stepOf, writtenProgram } from "./progressions";
 import { isHillyTemplate, isOffDistanceLongRun, isQualityLongRun } from "./selector";
 
@@ -121,7 +122,7 @@ describe("difficulty calibration on every profile", () => {
         for (const s of runsOf(week)) {
           if (s.sessionType !== "long_run") continue;
           // A marathon plan past beginner learns its pace from the first weeks, as the published ones do
-          if (/^LR-02[34]$/.test(s.workoutId) && !week.isRecoveryWeek) continue;
+          if (/^LR-02[345]$/.test(s.workoutId) && !week.isRecoveryWeek) continue;
           expect(isQualityLongRun(byId.get(s.workoutId)!), `${c.label} S${week.weekNumber} ${s.workoutId}`).toBe(false);
         }
       }
@@ -224,14 +225,15 @@ describe("difficulty calibration on every profile", () => {
     });
   });
 
-  test("beginners and intermediates work on the same step two weeks running, never on the same session three times", async () => {
-    await each((c, plan) => {
+  test("beginners and intermediates repeat a step, varying it when a safe alternative suits their level", async () => {
+    await each((c, plan, byId) => {
       if (DL[c.runnerLevel] > DL.intermediate) return;
       const loadWeeks = plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper");
       const keys = loadWeeks.map((w) => runsOf(w).filter((s) => s.isKeySession));
       const step = (s: PlanSession) => (s.standsFor ?? stepOf(s)).split(" x")[0];
       expect(keys.some((now, i) => i > 0 && now.some((s) => keys[i - 1].some((b) => step(b) === step(s)))), c.label).toBe(true);
-      expect(keys.some((now, i) => i > 1 && now.some((s) => [1, 2].every((n) => keys[i - n].some((b) => stepOf(b) === stepOf(s))))), c.label).toBe(false);
+      const canVary = (s: PlanSession) => SAME_EFFORT[s.standsFor ?? stepOf(s)]?.some((form) => form !== (s.standsFor ?? stepOf(s)) && DL[byId.get(form.split(" x")[0])!.difficulty] <= DL[c.runnerLevel]);
+      expect(keys.some((now, i) => i > 1 && now.some((s) => canVary(s) && [1, 2].every((n) => keys[i - n].some((b) => stepOf(b) === stepOf(s))))), c.label).toBe(false);
     });
   });
 });

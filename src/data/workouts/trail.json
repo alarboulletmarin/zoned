@@ -198,12 +198,11 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "8×60s en côte, vite mais sans sprinter (~95-100 % VMA), récup descente trottée 60s",
-          "descriptionEn": "8×60s uphill, fast but not a sprint (~95-100% VO2max), jog down 60s recovery",
+          "description": "8×60s en côte, fort mais régulier, sans sprinter, récup descente trottée 60s",
+          "descriptionEn": "8×60s uphill, hard but even, not a sprint, jog down 60s recovery",
           "durationMin": 1,
           "repetitions": 8,
           "zone": "Z5",
-          "vmaPercent": 98,
           "recovery": "60s descente trottée",
           "recoveryEn": "60s jog down",
           "elevationGainM": 18,
@@ -219,11 +218,10 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "60s en côte, vite mais sans sprinter (~95-100 % VMA)",
-              "descriptionEn": "60s uphill, fast but not a sprint (~95-100% VO2max)",
+              "description": "60s en côte, fort mais régulier, sans sprinter",
+              "descriptionEn": "60s uphill, hard but even, not a sprint",
               "durationSec": 60,
               "zone": "Z5",
-              "vmaPercent": 98,
               "elevationGainM": 18,
               "gradientPercent": 7,
               "terrainType": "trail_runnable",
@@ -1900,8 +1898,8 @@
       "targetSystem": "aerobic_threshold",
       "difficulty": "intermediate",
       "typicalDuration": {
-        "min": 80,
-        "max": 100
+        "min": 85,
+        "max": 105
       },
       "environment": {
         "requiresHills": true,
@@ -1910,9 +1908,9 @@
       },
       "warmupTemplate": [
         {
-          "description": "20min trottées avec trois montées de 30s en accélération progressive",
-          "descriptionEn": "20min jog with three 30s progressive uphill accelerations",
-          "durationMin": 20,
+          "description": "18min trottées avec trois montées de 30s en accélération progressive",
+          "descriptionEn": "18min jog with three 30s progressive uphill accelerations",
+          "durationMin": 18,
           "zone": "Z1-Z2",
           "terrainType": "trail_runnable"
         }
@@ -1920,9 +1918,9 @@
       "warmupStructure": [
         {
           "kind": "segment",
-          "description": "20min trottées avec trois montées de 30s en accélération progressive",
-          "descriptionEn": "20min jog with three 30s progressive uphill accelerations",
-          "durationSec": 1200,
+          "description": "18min trottées avec trois montées de 30s en accélération progressive",
+          "descriptionEn": "18min jog with three 30s progressive uphill accelerations",
+          "durationSec": 1080,
           "zone": "Z1-Z2",
           "terrainType": "trail_runnable",
           "role": "effort"
@@ -1935,8 +1933,8 @@
           "durationMin": 10,
           "zone": "Z3",
           "repetitions": 4,
-          "recovery": "6min de redescente trottée souple",
-          "recoveryEn": "6min relaxed jog back down",
+          "recovery": "8min de redescente trottée souple",
+          "recoveryEn": "8min relaxed jog back down",
           "gradientPercent": 8,
           "elevationGainM": 130,
           "terrainType": "trail_runnable"
@@ -1963,9 +1961,9 @@
           "between": [
             {
               "kind": "segment",
-              "description": "6min de redescente trottée souple",
-              "descriptionEn": "6min relaxed jog back down",
-              "durationSec": 360,
+              "description": "8min de redescente trottée souple",
+              "descriptionEn": "8min relaxed jog back down",
+              "durationSec": 480,
               "zone": "Z1",
               "role": "recovery"
             }
@@ -1974,18 +1972,18 @@
       ],
       "cooldownTemplate": [
         {
-          "description": "12min trottées sur le plat",
-          "descriptionEn": "12min jog on the flat",
-          "durationMin": 12,
+          "description": "10min trottées sur le plat",
+          "descriptionEn": "10min jog on the flat",
+          "durationMin": 10,
           "zone": "Z1"
         }
       ],
       "cooldownStructure": [
         {
           "kind": "segment",
-          "description": "12min trottées sur le plat",
-          "descriptionEn": "12min jog on the flat",
-          "durationSec": 720,
+          "description": "10min trottées sur le plat",
+          "descriptionEn": "10min jog on the flat",
+          "durationSec": 600,
           "zone": "Z1",
           "role": "effort"
         }
@@ -2184,6 +2182,155 @@
           "situational"
         ],
         "priorityScore": 82
+      },
+      "weeklyFrequencyMax": 1,
+      "minimumRecoveryDays": 1
+    },
+    {
+      "id": "TRL-021",
+      "name": "Footing avec descentes souples",
+      "nameEn": "Easy Run with Relaxed Downhills",
+      "description": "Un footing facile avec six descentes de 45 secondes sur une pente douce, remontées en marchant. Elles habituent les cuisses et les pieds à descendre, petit à petit, pour que les descentes de la course ne soient pas une découverte.",
+      "descriptionEn": "An easy run with six 45-second descents on a gentle slope, walking back up. They get your thighs and feet used to going down, little by little, so the descents of the race are nothing new.",
+      "category": "trail",
+      "sessionType": "endurance",
+      "targetSystem": "aerobic_base",
+      "difficulty": "beginner",
+      "typicalDuration": {
+        "min": 40,
+        "max": 50
+      },
+      "environment": {
+        "requiresHills": true,
+        "requiresTrack": false,
+        "prefersSoft": true
+      },
+      "warmupTemplate": [],
+      "warmupStructure": [],
+      "mainSetTemplate": [
+        {
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationMin": 20,
+          "zone": "Z2",
+          "intensityType": "E",
+          "terrainType": "trail_runnable"
+        },
+        {
+          "description": "6×45 s de descente souple, petits pas rapides, sans freiner",
+          "descriptionEn": "6×45 s of relaxed downhill, short quick steps, no braking",
+          "durationMin": 0.75,
+          "repetitions": 6,
+          "recovery": "1 min 30 de remontée en marchant",
+          "recoveryEn": "1 min 30 walking back up",
+          "zone": "Z2",
+          "intensityType": "E",
+          "gradientPercent": -6,
+          "terrainType": "trail_runnable"
+        }
+      ],
+      "mainSetStructure": [
+        {
+          "kind": "segment",
+          "description": "Course facile, tu peux parler",
+          "descriptionEn": "Easy running, you can talk",
+          "durationSec": 1200,
+          "zone": "Z2",
+          "intensityType": "E",
+          "terrainType": "trail_runnable",
+          "role": "effort"
+        },
+        {
+          "kind": "repeat",
+          "count": 6,
+          "unit": "reps",
+          "steps": [
+            {
+              "kind": "segment",
+              "description": "45 s de descente souple, petits pas rapides, sans freiner",
+              "descriptionEn": "45 s of relaxed downhill, short quick steps, no braking",
+              "durationSec": 45,
+              "zone": "Z2",
+              "intensityType": "E",
+              "gradientPercent": -6,
+              "terrainType": "trail_runnable",
+              "role": "effort"
+            }
+          ],
+          "between": [
+            {
+              "kind": "segment",
+              "description": "1 min 30 de remontée en marchant",
+              "descriptionEn": "1 min 30 walking back up",
+              "durationSec": 90,
+              "zone": "Z1",
+              "role": "recovery"
+            }
+          ]
+        }
+      ],
+      "cooldownTemplate": [
+        {
+          "description": "Footing facile pour rentrer, sur le plat",
+          "descriptionEn": "Easy run home, on the flat",
+          "durationMin": 13,
+          "zone": "Z1",
+          "intensityType": "E"
+        }
+      ],
+      "cooldownStructure": [
+        {
+          "kind": "segment",
+          "description": "Footing facile pour rentrer, sur le plat",
+          "descriptionEn": "Easy run home, on the flat",
+          "durationSec": 780,
+          "zone": "Z1",
+          "intensityType": "E",
+          "role": "effort"
+        }
+      ],
+      "coachingTips": [
+        "Choisis une pente douce et régulière, 5 à 8 %, sur un chemin sans pierres",
+        "Des petits pas rapides, le pied qui se pose sous toi, les bras un peu écartés pour l'équilibre",
+        "Regarde trois ou quatre mètres devant toi, pas tes pieds",
+        "Des cuisses un peu raides le lendemain, c'est normal : garde la sortie suivante facile"
+      ],
+      "coachingTipsEn": [
+        "Pick a gentle, even slope, 5 to 8%, on a path without rocks",
+        "Short quick steps, your foot landing under you, arms a little wide for balance",
+        "Look three or four metres ahead, not at your feet",
+        "Slightly stiff thighs the next day are normal: keep the next run easy"
+      ],
+      "commonMistakes": [
+        "Freiner du talon, jambe tendue, au lieu de raccourcir le pas",
+        "Descendre vite : c'est la souplesse qu'on travaille, pas la vitesse"
+      ],
+      "commonMistakesEn": [
+        "Braking with the heel and a straight leg instead of shortening your step",
+        "Going down fast: this is about staying relaxed, not about speed"
+      ],
+      "variationIds": [
+        "TRL-005",
+        "END-004"
+      ],
+      "selectionCriteria": {
+        "phases": [
+          "base",
+          "build",
+          "peak"
+        ],
+        "weekPositions": [
+          "mid",
+          "late"
+        ],
+        "relativeLoad": "light",
+        "tags": [
+          "trail",
+          "downhill",
+          "easy",
+          "program-step"
+        ],
+        "priorityScore": 50
       },
       "weeklyFrequencyMax": 1,
       "minimumRecoveryDays": 1

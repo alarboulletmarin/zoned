@@ -1,10 +1,26 @@
 import { expect, test } from "bun:test";
 import { loadAllWorkouts } from "@/data/workouts";
 import { calculateTrainingPaces } from "./paceEngine";
-import { applyPlanVma, buildSession } from "./sessionBuilder";
+import { applyPlanVma, buildSession, withFinalNotes } from "./sessionBuilder";
+import { withRepetitions } from "@/lib/planSessionWorkout";
+import { getWorkoutPhaseSteps, getStructuredWorkoutDurationMinutes } from "@/lib/workoutStructure";
 import type { TrainingPlan } from "@/types/plan";
 
 const workouts = await loadAllWorkouts();
+
+test("notes announce all sets and repetitions in every language", () => {
+  const nested = workouts.filter((w) => getWorkoutPhaseSteps(w, "main").some((s) => s.kind === "repeat" && s.unit === "sets" && s.steps.length === 1 && s.steps[0].kind === "repeat"));
+  expect(nested.some((w) => w.id === "VMA-001")).toBe(true);
+  for (const workout of nested) {
+    const outer = getWorkoutPhaseSteps(workout, "main").find((s) => s.kind === "repeat")!;
+    if (outer.kind !== "repeat" || outer.steps[0].kind !== "repeat") continue;
+    for (const count of [1, 10, outer.steps[0].count]) {
+      const session = withFinalNotes({ dayOfWeek: 1, workoutId: workout.id, sessionType: "vma", isKeySession: true, estimatedDurationMin: getStructuredWorkoutDurationMinutes(withRepetitions(workout, count)), scaledRepetitions: count }, workout, "10K");
+      expect(session.scaledRepetitions).toBe(count);
+      for (const key of ["notes", "notesEn", "notesDe", "notesEs", "notesIt"] as const) expect(session[key], `${workout.id} ${key}`).toMatch(new RegExp(`${outer.count}.*${count}`));
+    }
+  }
+});
 
 for (const id of ["HIL-018", "HIL-001"]) {
   test(`${id} prescribes effort in every language and keeps it after a pace update`, () => {

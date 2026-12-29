@@ -275,7 +275,7 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
@@ -292,8 +292,7 @@ export const planBaseBuilding: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
@@ -467,12 +466,12 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-010",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
-          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n8 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n8 times 60 m",
           "targetDurationMin": 36,
           "loadScore": 44.2,
           "scaledRepetitions": 8,
@@ -481,16 +480,24 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 35,
           "loadScore": 24.5,
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
@@ -571,7 +578,7 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
@@ -588,8 +595,7 @@ export const planBaseBuilding: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
@@ -661,8 +667,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "vo2max",
           "isKeySession": true,
           "estimatedDurationMin": 45,
-          "notes": "Vite, mais au même rythme de la première à la dernière\n8 répétitions",
-          "notesEn": "Fast, but at the same pace from the first one to the last\n8 repetitions",
+          "notes": "Vite, mais au même rythme de la première à la dernière\n2 séries de 8 répétitions",
+          "notesEn": "Fast, but at the same pace from the first one to the last\n2 sets of 8 repetitions",
           "targetDurationMin": 45,
           "loadScore": 64.6,
           "scaledRepetitions": 8,
@@ -671,16 +677,24 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 35,
           "loadScore": 24.5,
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
@@ -867,7 +881,7 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
@@ -884,8 +898,7 @@ export const planBaseBuilding: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
@@ -902,8 +915,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 90,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14 km (~90 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14 km (~90 min)",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14 km (~90 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14 km (~90 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour",
           "targetDurationMin": 90,
           "loadScore": 64.4,
           "paceNotes": [
@@ -967,25 +980,33 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 35,
           "loadScore": 24.5,
-          "targetDistanceKm": 5.5,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "STR-013",
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
@@ -993,8 +1014,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 95,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour",
           "targetDurationMin": 95,
           "loadScore": 66.5,
           "paceNotes": [
@@ -1013,7 +1034,7 @@ export const planBaseBuilding: PrebuiltPlan = {
       "weekLabelEn": "W10",
       "targetKm": 34,
       "targetLongRunKm": 14.5,
-      "weeklyLoadScore": 199
+      "weeklyLoadScore": 193
     },
     {
       "weekNumber": 11,
@@ -1074,7 +1095,7 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
@@ -1091,7 +1112,8 @@ export const planBaseBuilding: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5.5
+          "targetDistanceKm": 5.5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 6,
@@ -1184,12 +1206,12 @@ export const planBaseBuilding: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "STR-013",
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
@@ -1197,8 +1219,8 @@ export const planBaseBuilding: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 95,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour",
           "targetDurationMin": 95,
           "loadScore": 66.5,
           "paceNotes": [
@@ -1217,7 +1239,7 @@ export const planBaseBuilding: PrebuiltPlan = {
       "weekLabelEn": "W12",
       "targetKm": 36,
       "targetLongRunKm": 14.5,
-      "weeklyLoadScore": 217
+      "weeklyLoadScore": 211
     }
   ],
   "tags": [

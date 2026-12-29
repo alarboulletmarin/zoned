@@ -426,7 +426,7 @@
     "warmupTemplate.0.description": "Trote muy progresivo"
   },
   "RP-017": {
-    "$src": "62cdb5a7",
+    "$src": "6bc17cec",
     "coachingTips": [
       "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
       "El último bloque se corre como el primero, no más rápido",
@@ -434,7 +434,7 @@
     ],
     "commonMistakes": [
       "Empezar demasiado rápido y terminar el bloque sin aliento",
-      "Saltarse los quince minutos suaves del principio",
+      "Acortar el calentamiento",
       "Querer ir más rápido que el ritmo previsto"
     ],
     "cooldownStructure.0.description": "Carrera suave",
@@ -446,10 +446,12 @@
     "mainSetTemplate.0.recovery": "3 min de carrera suave",
     "name": "Ritmo de 5K en bloques de 3 min",
     "warmupStructure.0.description": "Carrera suave",
-    "warmupTemplate.0.description": "Carrera suave"
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   },
   "RP-018": {
-    "$src": "bf82e769",
+    "$src": "ca05cac2",
     "coachingTips": [
       "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
       "El último bloque se corre como el primero, no más rápido",
@@ -457,7 +459,7 @@
     ],
     "commonMistakes": [
       "Empezar demasiado rápido y terminar el bloque sin aliento",
-      "Saltarse los quince minutos suaves del principio",
+      "Acortar el calentamiento",
       "Querer ir más rápido que el ritmo previsto"
     ],
     "cooldownStructure.0.description": "Carrera suave",
@@ -469,7 +471,9 @@
     "mainSetTemplate.0.recovery": "3 min de carrera suave",
     "name": "Ritmo de 10K en bloques de 5 min",
     "warmupStructure.0.description": "Carrera suave",
-    "warmupTemplate.0.description": "Carrera suave"
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   },
   "RP-019": {
     "$src": "0c1fb2eb",
@@ -622,7 +626,7 @@
     "warmupTemplate.0.description": "Carrera suave"
   },
   "RP-025": {
-    "$src": "82eacf35",
+    "$src": "90bcc1be",
     "coachingTips": [
       "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
       "El último bloque se corre como el primero, no más rápido",
@@ -630,7 +634,7 @@
     ],
     "commonMistakes": [
       "Empezar demasiado rápido y terminar el bloque sin aliento",
-      "Saltarse los quince minutos suaves del principio",
+      "Acortar el calentamiento",
       "Querer ir más rápido que el ritmo previsto"
     ],
     "cooldownStructure.0.description": "Carrera suave",
@@ -642,7 +646,9 @@
     "mainSetTemplate.0.recovery": "3 min de carrera suave",
     "name": "Ritmo de 10K en bloques de 8 min",
     "warmupStructure.0.description": "Carrera suave",
-    "warmupTemplate.0.description": "Carrera suave"
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   },
   "RP-026": {
     "$src": "7493e1b8",
@@ -760,7 +766,7 @@
     "warmupTemplate.0.description": "Carrera suave"
   },
   "RP-031": {
-    "$src": "aa0a9507",
+    "$src": "f968719c",
     "coachingTips": [
       "Si no conoces tu ritmo de carrera, busca un esfuerzo algo mayor que el del rodaje, sin quedarte nunca sin aliento",
       "El último bloque se corre como el primero, no más rápido",
@@ -768,7 +774,7 @@
     ],
     "commonMistakes": [
       "Empezar demasiado rápido y terminar el bloque sin aliento",
-      "Saltarse los quince minutos suaves del principio",
+      "Acortar el calentamiento",
       "Querer ir más rápido que el ritmo previsto"
     ],
     "cooldownStructure.0.description": "Carrera suave",
@@ -780,6 +786,58 @@
     "mainSetTemplate.0.recovery": "3 min de carrera suave",
     "name": "Ritmo de 5K en bloques de 5 min",
     "warmupStructure.0.description": "Carrera suave",
-    "warmupTemplate.0.description": "Carrera suave"
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
+  },
+  "RP-032": {
+    "$src": "4c6e869c",
+    "coachingTips": [
+      "Mantén el ritmo de las sesiones anteriores: la dificultad viene de la recuperación, no de la velocidad",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Acortar el calentamiento",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 3 minutos al ritmo que buscas en 5 km, con solo 2 minutos de carrera suave entre uno y otro. El ritmo no cambia, lo que se acorta es la recuperación: te acercas al esfuerzo continuo de la carrera.",
+    "mainSetStructure.0.between.0.description": "2 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "3 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.description": "3 min a ritmo de 5 km, exigente pero sin esprintar",
+    "mainSetTemplate.0.recovery": "2 min de carrera suave",
+    "name": "Ritmo de 5K con recuperación corta",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
+  },
+  "RP-033": {
+    "$src": "d0c4d4e6",
+    "coachingTips": [
+      "Mantén el ritmo de las sesiones anteriores: la dificultad viene de la recuperación, no de la velocidad",
+      "El último bloque se corre como el primero, no más rápido",
+      "Recuerda esta sensación: es el ritmo al que saldrás el día de la carrera"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado rápido y terminar el bloque sin aliento",
+      "Acortar el calentamiento",
+      "Querer ir más rápido que el ritmo previsto"
+    ],
+    "cooldownStructure.0.description": "Carrera suave",
+    "cooldownTemplate.0.description": "Carrera suave",
+    "description": "Bloques de 5 minutos al ritmo que buscas en 10 km, con solo 2 minutos de carrera suave entre uno y otro. El ritmo no cambia, lo que se acorta es la recuperación: te acercas al esfuerzo continuo de la carrera.",
+    "mainSetStructure.0.between.0.description": "2 min de carrera suave",
+    "mainSetStructure.0.steps.0.description": "5 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.description": "5 min a ritmo de 10 km, aún puedes decir algunas palabras",
+    "mainSetTemplate.0.recovery": "2 min de carrera suave",
+    "name": "Ritmo de 10K con recuperación corta",
+    "warmupStructure.0.description": "Carrera suave",
+    "warmupTemplate.0.description": "Carrera suave",
+    "warmupTemplate.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas",
+    "warmupStructure.1.description": "Rodillas arriba, talones al glúteo y 3 aceleraciones cortas"
   }
 }

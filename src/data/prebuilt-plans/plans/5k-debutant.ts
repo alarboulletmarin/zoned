@@ -695,8 +695,8 @@ export const plan5kDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 0,
-          "notes": "Jour de course - 5K",
-          "notesEn": "Race day - 5K"
+          "notes": "Jour de course - 5K\nPars plus lentement que tu n'en as envie. Accélère seulement après le 3e km, si tu te sens bien.",
+          "notesEn": "Race day - 5K\nStart slower than you feel like. Speed up only after km 3, if you feel good."
         }
       ],
       "weekLabel": "Semaine de course",

@@ -82,7 +82,8 @@ import { useLanguage, usePickLang, getDateLocale } from "@/lib/i18n-utils";
 import { useSettings } from "@/hooks/useSettings";
 import { formatPace } from "@/lib/planGenerator/paceEngine";
 import { convertPace, getPaceUnit } from "@/lib/units";
-import type { PaceNote } from "@/types/plan";
+import type { PaceNote, PlanSession } from "@/types/plan";
+import { sessionAdvice } from "@/lib/planUtils";
 import { useLocalize, FallbackRow, type Localized } from "@/components/domain/translate";
 import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
@@ -137,6 +138,7 @@ export function WorkoutDetailPage() {
     scaledRepetitions?: number;
     targetDistanceKm?: number;
     paceNotes?: PaceNote[];
+    session?: PlanSession;
     scrollY?: number;
     collectionSlug?: string;
     collectionName?: string;
@@ -396,6 +398,10 @@ export function WorkoutDetailPage() {
           })
           .join(", ")
       : undefined;
+
+  const advice = locationState?.from === "plan" && locationState.session
+    ? sessionAdvice(pick(locationState.session, "notes"), !!locationState.paceNotes?.length)
+    : [];
 
   // The menu behind the dots: everything that is not the primary action.
   const moreMenu = (
@@ -664,6 +670,11 @@ export function WorkoutDetailPage() {
           {/* Les allures du plan, tant que les blocs n'ont pas les leurs. */}
           {planPaces && userZones.length === 0 && (
             <p className="zn-body zn-body--sm">{t("session:page.planPaces", { paces: planPaces })}</p>
+          )}
+          {advice.length > 0 && (
+            <div className="zn-stack" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
+              {advice.map((line) => <p key={line} className="zn-body zn-body--sm">{line}</p>)}
+            </div>
           )}
 
           {/* 2, the session itself: profile, then phase by phase */}

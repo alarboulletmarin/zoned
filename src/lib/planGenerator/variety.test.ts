@@ -4,12 +4,13 @@ import { addDaysToDate, getPlanMonday, isoDateOnly } from "@/lib/planDates";
 import { planSessionWorkout } from "@/lib/planSessionWorkout";
 import { normalizeStoredPlan } from "@/lib/planSchema";
 import { getStructuredWorkoutDurationSeconds } from "@/lib/workoutStructure";
-import type { AssistedPlanConfig, PlanSession, TrainingPlan } from "@/types/plan";
+import type { AssistedPlanConfig, PlanSession, PlanWeek, TrainingPlan } from "@/types/plan";
 import { proposeAdaptation } from "./adaptPlan";
 import { EASY_RUN } from "./constants";
 import { generatePlan } from "./index";
 import { LONG_RUN, stepOf } from "./progressions";
-import { SAME_EFFORT } from "./variety";
+import { SAME_EFFORT, varyWritten } from "./variety";
+import { parseZoneSpan } from "@/types";
 
 const START = "2027-01-04";
 const byId = new Map((await loadAllWorkouts()).map((w) => [w.id, w]));
@@ -25,6 +26,37 @@ const every = (rule: (plan: TrainingPlan) => unknown[]) => expect(plans.flatMap(
 const full = (plan: TrainingPlan) => plan.weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && w.phase !== "recovery");
 
 describe("the same effort in another form", () => {
+  test("a varied easy run uses another eligible day before giving up variety", () => {
+    const easy = (dayOfWeek: number): PlanSession => ({ dayOfWeek, workoutId: EASY_RUN, sessionType: "endurance", isKeySession: false, estimatedDurationMin: 40 });
+    const weeks = [{ weekNumber: 1, phase: "base", sessions: [easy(0), easy(2), { ...easy(2), workoutId: "STR-006", sessionType: "strength" }] }, { weekNumber: 2, phase: "taper", sessions: [] }] as PlanWeek[];
+    varyWritten(weeks, { runnerLevel: "intermediate" }, { main: [], intro: 0 }, (step, _slot, day) => ({ ...easy(day), workoutId: step }));
+    expect(weeks[0].sessions.map((s) => [s.dayOfWeek, s.workoutId])).toEqual([[0, "END-036"], [2, EASY_RUN], [2, "STR-006"]]);
+  });
+
+  test("every alternative stays within half a zone of its original effort", () => {
+    const intensity = (step: string) => {
+      const zone = parseZoneSpan(byId.get(step.split(" x")[0])!.mainSetTemplate[0].zone);
+      expect(zone, step).not.toBeNull();
+      return (zone!.min + zone!.max) / 2;
+    };
+    const wrong = Object.entries(SAME_EFFORT).flatMap(([step, forms]) => forms.filter((form) => Math.abs(intensity(form) - intensity(step)) > 0.5).map((form) => `${step} -> ${form}`));
+    expect(wrong).toEqual([]);
+  });
+
+  test("strength keeps its sessions without sharing strides or hilly easy runs", async () => {
+    const wrong: string[] = [];
+    for (const { config } of plans) {
+      const plan = await generatePlan({ ...config, includeStrength: true });
+      for (const week of plan.weeks.filter((w) => !w.isRecoveryWeek && ["base", "build", "peak"].includes(w.phase))) {
+        expect(week.sessions.filter((s) => s.sessionType === "strength")).toHaveLength(2);
+      }
+      for (const week of plan.weeks) for (const s of week.sessions) {
+        if (["END-036", "END-004"].includes(s.workoutId) && week.sessions.some((x) => ["STR-006", "STR-013"].includes(x.workoutId) && x.dayOfWeek === s.dayOfWeek)) wrong.push(`${config.raceDistance} ${week.weekNumber}`);
+      }
+    }
+    expect(wrong.slice(0, 5)).toEqual([]);
+  });
+
   test("no form of a road session takes the work back by more than a tenth, a quarter the third time", () => {
     const minutes = (step: string) => {
       const [id, reps] = step.split(" x");
@@ -35,9 +67,12 @@ describe("the same effort in another form", () => {
     }
   });
 
-  test("the same hard session never comes three times in a row", () => {
+  test("the same hard session never comes three times in a row when an alternative suits the runner", () => {
     every((plan) => {
-      const names = full(plan).map((w) => w.sessions.filter((s) => s.isKeySession).map(stepOf));
+      const levels = ["beginner", "intermediate", "advanced", "elite"];
+      // Some trail alternatives are above the runner's level; keep the safe original.
+      const available = (step: string) => SAME_EFFORT[step]?.some((form) => form !== step && levels.indexOf(byId.get(form.split(" x")[0])!.difficulty) <= levels.indexOf(plan.config.runnerLevel!));
+      const names = full(plan).map((w) => w.sessions.filter((s) => s.isKeySession).map(stepOf).filter(available));
       return names.flatMap((now, i) => (i > 1 ? now.filter((x) => names[i - 1].includes(x) && names[i - 2].includes(x)) : []));
     });
   });
@@ -52,7 +87,9 @@ describe("the same effort in another form", () => {
   test("light weeks and the taper stay as they were, and a week holds one varied easy run at most", () => {
     every((plan) => plan.weeks.flatMap((w) => {
       const varied = w.sessions.filter((s) => s.standsFor);
-      if (w.isRecoveryWeek || w.phase === "taper") return varied;
+      // Strides stay in the taper of whoever aims at a time, and one light week may hold the test of the VMA
+      if (w.isRecoveryWeek) return varied.filter((s) => s.workoutId !== "ASS-001" && !(s.workoutId === "END-036" && plan.config.raceDistance === "5K" && plan.config.trainingGoal !== "finish" && plan.config.runnerLevel !== "beginner"));
+      if (w.phase === "taper") return varied.filter((s, i) => i > 0 || s.workoutId !== "END-036" || plan.config.trainingGoal === "finish" || plan.config.runnerLevel === "beginner");
       return varied.filter((s) => s.standsFor === EASY_RUN).slice(1);
     }));
   });

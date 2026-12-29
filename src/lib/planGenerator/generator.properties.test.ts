@@ -322,7 +322,7 @@ describe("edge cases", () => {
           expect(race).toBeDefined();
           expect(race!.dayOfWeek).toBe(longRunDay);
           const eve = (longRunDay + 6) % 7;
-          expect(w.sessions.some((s) => s.dayOfWeek === eve && s.sessionType !== "strength")).toBe(false);
+          if (plan.config.daysPerWeek < 5) expect(w.sessions.some((s) => s.dayOfWeek === eve && s.sessionType !== "strength")).toBe(false);
         }
       }
       if (!isRace) expect(plan.phases.some((p) => p.phase === "taper")).toBe(false);
@@ -419,7 +419,8 @@ describe("what the plan prescribes (#355)", () => {
           const days = daysBeforeRace(plan, week.weekNumber, s.dayOfWeek);
           if (days < 1) continue;
           if (s.sessionType === "long_run") expect(days).toBeGreaterThanOrEqual(4);
-          if (day < 8) expect(days).not.toBe(1);
+          if (day < 8 && plan.config.daysPerWeek < 5) expect(days).not.toBe(1);
+          if (days === 1 && s.sessionType !== "strength") expect(s.estimatedDurationMin).toBeLessThanOrEqual(25);
         }
       }
       expect(auditPlan(plan).map((f) => f.code)).not.toContain("LONG_RUN_TOO_CLOSE_TO_RACE");

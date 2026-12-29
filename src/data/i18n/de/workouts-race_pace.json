@@ -426,7 +426,7 @@
     "warmupTemplate.0.description": "Sehr lockeres, progressives Joggen"
   },
   "RP-017": {
-    "$src": "62cdb5a7",
+    "$src": "6bc17cec",
     "coachingTips": [
       "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
       "Lauf den letzten Block wie den ersten, nicht schneller",
@@ -434,7 +434,7 @@
     ],
     "commonMistakes": [
       "Zu schnell anfangen und den Block außer Atem beenden",
-      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Das Aufwärmen verkürzen",
       "Schneller sein wollen als das geplante Tempo"
     ],
     "cooldownStructure.0.description": "Locker laufen",
@@ -446,10 +446,12 @@
     "mainSetTemplate.0.recovery": "3 min locker laufen",
     "name": "5-km-Tempo in 3-Minuten-Blöcken",
     "warmupStructure.0.description": "Locker laufen",
-    "warmupTemplate.0.description": "Locker laufen"
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "RP-018": {
-    "$src": "bf82e769",
+    "$src": "ca05cac2",
     "coachingTips": [
       "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
       "Lauf den letzten Block wie den ersten, nicht schneller",
@@ -457,7 +459,7 @@
     ],
     "commonMistakes": [
       "Zu schnell anfangen und den Block außer Atem beenden",
-      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Das Aufwärmen verkürzen",
       "Schneller sein wollen als das geplante Tempo"
     ],
     "cooldownStructure.0.description": "Locker laufen",
@@ -469,7 +471,9 @@
     "mainSetTemplate.0.recovery": "3 min locker laufen",
     "name": "10-km-Tempo in 5-Minuten-Blöcken",
     "warmupStructure.0.description": "Locker laufen",
-    "warmupTemplate.0.description": "Locker laufen"
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "RP-019": {
     "$src": "0c1fb2eb",
@@ -622,7 +626,7 @@
     "warmupTemplate.0.description": "Locker laufen"
   },
   "RP-025": {
-    "$src": "82eacf35",
+    "$src": "90bcc1be",
     "coachingTips": [
       "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
       "Lauf den letzten Block wie den ersten, nicht schneller",
@@ -630,7 +634,7 @@
     ],
     "commonMistakes": [
       "Zu schnell anfangen und den Block außer Atem beenden",
-      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Das Aufwärmen verkürzen",
       "Schneller sein wollen als das geplante Tempo"
     ],
     "cooldownStructure.0.description": "Locker laufen",
@@ -642,7 +646,9 @@
     "mainSetTemplate.0.recovery": "3 min locker laufen",
     "name": "10-km-Tempo in 8-Minuten-Blöcken",
     "warmupStructure.0.description": "Locker laufen",
-    "warmupTemplate.0.description": "Locker laufen"
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   },
   "RP-026": {
     "$src": "7493e1b8",
@@ -760,7 +766,7 @@
     "warmupTemplate.0.description": "Locker laufen"
   },
   "RP-031": {
-    "$src": "aa0a9507",
+    "$src": "f968719c",
     "coachingTips": [
       "Wenn du dein Wettkampftempo nicht kennst, such eine Anstrengung, die etwas höher ist als beim lockeren Lauf, ohne je außer Atem zu kommen",
       "Lauf den letzten Block wie den ersten, nicht schneller",
@@ -768,7 +774,7 @@
     ],
     "commonMistakes": [
       "Zu schnell anfangen und den Block außer Atem beenden",
-      "Die fünfzehn lockeren Minuten am Anfang auslassen",
+      "Das Aufwärmen verkürzen",
       "Schneller sein wollen als das geplante Tempo"
     ],
     "cooldownStructure.0.description": "Locker laufen",
@@ -780,6 +786,58 @@
     "mainSetTemplate.0.recovery": "3 min locker laufen",
     "name": "5-km-Tempo in 5-Minuten-Blöcken",
     "warmupStructure.0.description": "Locker laufen",
-    "warmupTemplate.0.description": "Locker laufen"
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
+  },
+  "RP-032": {
+    "$src": "4c6e869c",
+    "coachingTips": [
+      "Halte das Tempo der früheren Einheiten: Die kürzere Erholung macht es schwerer, nicht die Geschwindigkeit",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Das Aufwärmen verkürzen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 3 Minuten in dem Tempo, das du über 5 km anstrebst, mit nur 2 Minuten lockerem Laufen dazwischen. Das Tempo bleibt gleich, die Erholung wird kürzer: So kommst du der durchgehenden Belastung des Wettkampfs näher.",
+    "mainSetStructure.0.between.0.description": "2 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "3 min im 5-km-Tempo, fordernd, aber kein Sprint",
+    "mainSetTemplate.0.description": "3 min im 5-km-Tempo, fordernd, aber kein Sprint",
+    "mainSetTemplate.0.recovery": "2 min locker laufen",
+    "name": "5-km-Tempo mit kurzer Erholung",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
+  },
+  "RP-033": {
+    "$src": "d0c4d4e6",
+    "coachingTips": [
+      "Halte das Tempo der früheren Einheiten: Die kürzere Erholung macht es schwerer, nicht die Geschwindigkeit",
+      "Lauf den letzten Block wie den ersten, nicht schneller",
+      "Merk dir dieses Gefühl: In diesem Tempo läufst du am Wettkampftag los"
+    ],
+    "commonMistakes": [
+      "Zu schnell anfangen und den Block außer Atem beenden",
+      "Das Aufwärmen verkürzen",
+      "Schneller sein wollen als das geplante Tempo"
+    ],
+    "cooldownStructure.0.description": "Locker laufen",
+    "cooldownTemplate.0.description": "Locker laufen",
+    "description": "Blöcke von 5 Minuten in dem Tempo, das du über 10 km anstrebst, mit nur 2 Minuten lockerem Laufen dazwischen. Das Tempo bleibt gleich, die Erholung wird kürzer: So kommst du der durchgehenden Belastung des Wettkampfs näher.",
+    "mainSetStructure.0.between.0.description": "2 min locker laufen",
+    "mainSetStructure.0.steps.0.description": "5 min im 10-km-Tempo, ein paar Worte sind noch möglich",
+    "mainSetTemplate.0.description": "5 min im 10-km-Tempo, ein paar Worte sind noch möglich",
+    "mainSetTemplate.0.recovery": "2 min locker laufen",
+    "name": "10-km-Tempo mit kurzer Erholung",
+    "warmupStructure.0.description": "Locker laufen",
+    "warmupTemplate.0.description": "Locker laufen",
+    "warmupTemplate.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen",
+    "warmupStructure.1.description": "Kniehebelauf, Anfersen und 3 kurze Steigerungen"
   }
 }

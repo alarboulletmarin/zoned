@@ -24,7 +24,7 @@
     "warmupTemplate.1.description": "Lauf-ABC und 2-3 Aufwärm-Bergläufe"
   },
   "HIL-002": {
-    "$src": "6ef309bd",
+    "$src": "a2de28c5",
     "coachingTips": [
       "Gleichmäßiges Tempo halten, aber nicht sprinten",
       "Bis zum Gipfel auf die Technik achten",
@@ -38,8 +38,8 @@
     "cooldownTemplate.0.description": "Regeneratives Traben",
     "description": "Bergwiederholungen über 200-300m. Ausgewogenes Training von Kraft und Ausdauer.",
     "mainSetStructure.0.between.0.description": "1-2 min hinuntertraben",
-    "mainSetStructure.0.steps.0.description": "250m bergauf bei 90-95 %",
-    "mainSetTemplate.0.description": "6x250m bergauf bei 90-95 %",
+    "mainSetStructure.0.steps.0.description": "250m bergauf, kräftig, aber gleichmäßig, kein Sprint",
+    "mainSetTemplate.0.description": "6x250m bergauf, kräftig, aber gleichmäßig, kein Sprint",
     "mainSetTemplate.0.recovery": "1-2 min hinuntertraben",
     "name": "Mittlere Bergwiederholungen",
     "warmupStructure.0.description": "Progressives Traben",

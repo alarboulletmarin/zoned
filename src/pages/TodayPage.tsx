@@ -389,6 +389,7 @@ export function TodayPage() {
         scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
         paceNotes: session.paceNotes,
+        session,
       };
     },
     [focus.sources, selected.weekNumber, lang],

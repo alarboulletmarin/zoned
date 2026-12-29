@@ -54,6 +54,13 @@ export function isPlanEnded(plan: TrainingPlan, now: Date = new Date()): boolean
   );
 }
 
+/** How to run the race, from the notes of race day: what follows its first line, which names it. */
+export const raceDayAdvice = (notes: string): string[] => notes.split("\n").slice(1).filter(Boolean);
+
+/** What the notes of a session advise, without what its page already shows: the paces, the repetitions, the size of a long run. */
+export const sessionAdvice = (notes: string | undefined, hasPaces: boolean): string[] =>
+  (notes ?? "").split("\n").slice(hasPaces ? 1 : 0).filter((line) => line && !/^\d+[ -]\D|\(~\d+ min\)$/.test(line));
+
 /**
  * The day of the goal race. A plan without a race (base building, return from
  * injury, first runs) stores its end date in `config.raceDate`: every screen

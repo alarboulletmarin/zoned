@@ -500,5 +500,28 @@
     "mainSetTemplate.1.recovery": "5 min locker laufen",
     "mainSetTemplate.2.description": "Locker laufen",
     "name": "Langer Lauf mit langen Marathonblöcken"
+  },
+  "LR-025": {
+    "$src": "3a646cca",
+    "coachingTips": [
+      "Lauf die ersten vierzig Minuten wirklich locker: Sie machen die Beine etwas müde, und genau darum geht es",
+      "Trink und iss wie im Wettkampf, zu den gleichen Zeitpunkten",
+      "Wenn dir das Tempo im letzten Block entgleitet, lauf locker zu Ende: Die Einheit hat schon gewirkt"
+    ],
+    "commonMistakes": [
+      "Die Blöcke schneller laufen als geplant, weil die Beine frisch sind",
+      "Zwei Tage später schon die nächste harte Einheit laufen",
+      "Ohne Getränk und ohne Essen loslaufen"
+    ],
+    "description": "Ein langer Lauf, etwas kürzer als der letzte, mit drei Blöcken von 20 Minuten in dem Tempo, das du beim Marathon laufen willst, und 5 lockeren Minuten dazwischen. Das ist eine Stunde in diesem Tempo, mit schon müden Beinen: die größte Generalprobe vor dem Wettkampf.",
+    "mainSetStructure.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetStructure.1.between.0.description": "5 min locker laufen",
+    "mainSetStructure.1.steps.0.description": "20 min im Marathontempo",
+    "mainSetStructure.2.description": "Locker laufen",
+    "mainSetTemplate.0.description": "Locker laufen, du kannst dabei reden",
+    "mainSetTemplate.1.description": "20 min im Marathontempo",
+    "mainSetTemplate.1.recovery": "5 min locker laufen",
+    "mainSetTemplate.2.description": "Locker laufen",
+    "name": "Langer Lauf mit Marathonblöcken von 20 min"
   }
 }

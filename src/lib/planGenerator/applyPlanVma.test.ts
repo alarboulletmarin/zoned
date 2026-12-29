@@ -69,7 +69,7 @@ describe("applyPlanVma", () => {
       const ready = getAllPrebuiltPlans().find((p) => p.slug === slug)!;
       const plan = { ...createFreePlan("Test", 1), weeks: structuredClone(ready.weeks) };
       plan.config = { ...plan.config, raceDistance: ready.raceDistance, runnerLevel: ready.difficulty };
-      const hard = applyPlanVma(plan, 14, "2000-01-01").weeks.flatMap((w) => w.sessions).filter((s) => /^(RP|THR|VMA|LR-02[34])/.test(s.workoutId));
+      const hard = applyPlanVma(plan, 14, "2000-01-01").weeks.flatMap((w) => w.sessions).filter((s) => /^(RP|THR|VMA|LR-02[345])/.test(s.workoutId));
       expect(hard.length).toBeGreaterThan(0);
       for (const s of hard) {
         expect(s.notes).toMatch(/^Allure (course|marathon|seuil|VMA) : \d:\d\d - \d:\d\d\/km/);

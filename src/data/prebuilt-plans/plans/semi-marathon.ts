@@ -183,16 +183,24 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
@@ -260,12 +268,12 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-010",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
-          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n8 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n8 times 60 m",
           "targetDurationMin": 36,
           "loadScore": 44.2,
           "scaledRepetitions": 8,
@@ -274,7 +282,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -291,8 +299,7 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
@@ -360,24 +367,16 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "END-035",
-          "sessionType": "endurance",
+          "workoutId": "ASS-001",
+          "sessionType": "vo2max",
           "isKeySession": false,
-          "estimatedDurationMin": 35,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 35,
-          "loadScore": 24.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 5.5
+          "estimatedDurationMin": 31,
+          "notes": "Cours 6 min aussi loin que tu peux, à effort régulier, et note la distance : divisée par 100, elle donne ta VMA en km/h. Entre-la dans l'application pour avoir tes allures",
+          "notesEn": "Run as far as you can in 6 min, at an even effort, and note the distance: divided by 100, it gives your VMA in km/h. Enter it in the app to get your paces",
+          "targetDurationMin": 31,
+          "loadScore": 52.7,
+          "targetDistanceKm": 5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 3,
@@ -435,7 +434,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabelEn": "Recovery Week",
       "targetKm": 25,
       "targetLongRunKm": 8,
-      "weeklyLoadScore": 120
+      "weeklyLoadScore": 148
     },
     {
       "weekNumber": 5,
@@ -479,16 +478,24 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
@@ -569,7 +576,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -586,8 +593,7 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
@@ -604,8 +610,8 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 90,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 13.5 km (~90 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 13.5 km (~90 min)",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 13.5 km (~90 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 13.5 km (~90 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 90,
           "loadScore": 62.3,
           "paceNotes": [
@@ -655,39 +661,46 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "THR-022",
+          "workoutId": "THR-002",
           "sessionType": "threshold",
           "isKeySession": true,
-          "estimatedDurationMin": 55,
-          "notes": "Soutenu et régulier : l'allure que tu pourrais tenir une heure\n6 fois 4 min",
-          "notesEn": "Hard but even: the pace you could hold for an hour\n6 times 4 min",
-          "targetDurationMin": 55,
-          "loadScore": 63.7,
-          "scaledRepetitions": 6,
-          "targetDistanceKm": 9,
-          "standsFor": "RP-024 x3"
+          "estimatedDurationMin": 58,
+          "notes": "Soutenu et régulier : l'allure que tu pourrais tenir une heure\n3 fois 8 min",
+          "notesEn": "Hard but even: the pace you could hold for an hour\n3 times 8 min",
+          "targetDurationMin": 58,
+          "loadScore": 70.2,
+          "scaledRepetitions": 3,
+          "targetDistanceKm": 9.5
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "STR-013",
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
@@ -695,8 +708,8 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 95,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 14.5 km (~95 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 14.5 km (~95 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 95,
           "loadScore": 66.5,
           "paceNotes": [
@@ -715,7 +728,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabelEn": "W7",
       "targetKm": 38,
       "targetLongRunKm": 14.5,
-      "weeklyLoadScore": 217
+      "weeklyLoadScore": 218
     },
     {
       "weekNumber": 8,
@@ -865,7 +878,7 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-036",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
@@ -882,17 +895,16 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "STR-013",
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
@@ -900,8 +912,8 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 105,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 16 km (~105 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 16 km (~105 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 16 km (~105 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 16 km (~105 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 105,
           "loadScore": 73.5,
           "paceNotes": [
@@ -920,7 +932,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabelEn": "W9",
       "targetKm": 41,
       "targetLongRunKm": 16,
-      "weeklyLoadScore": 235
+      "weeklyLoadScore": 229
     },
     {
       "weekNumber": 10,
@@ -964,25 +976,33 @@ export const planSemiMarathon: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-004",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 45,
-          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
-          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
           "targetDurationMin": 45,
           "loadScore": 31.5,
-          "targetDistanceKm": 7,
-          "standsFor": "END-035"
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "STR-013",
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 24
+          "estimatedDurationMin": 35,
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
@@ -990,8 +1010,8 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 110,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 17 km (~110 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 17 km (~110 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 17 km (~110 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 17 km (~110 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 110,
           "loadScore": 78.4,
           "paceNotes": [
@@ -1010,7 +1030,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabelEn": "W10",
       "targetKm": 43,
       "targetLongRunKm": 17,
-      "weeklyLoadScore": 250
+      "weeklyLoadScore": 244
     },
     {
       "weekNumber": 11,
@@ -1044,13 +1064,13 @@ export const planSemiMarathon: PrebuiltPlan = {
           "workoutId": "RP-024",
           "sessionType": "race_specific",
           "isKeySession": true,
-          "estimatedDurationMin": 74,
+          "estimatedDurationMin": 77,
           "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n5 fois 8 min",
           "notesEn": "A little faster than your easy run: you can still say a short sentence\n5 times 8 min",
-          "targetDurationMin": 74,
+          "targetDurationMin": 77,
           "loadScore": 84.5,
           "scaledRepetitions": 5,
-          "targetDistanceKm": 12,
+          "targetDistanceKm": 12.5,
           "standsFor": "RP-026 x4"
         },
         {
@@ -1090,8 +1110,8 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "long_run",
           "isKeySession": false,
           "estimatedDurationMin": 120,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 18 km (~120 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 18 km (~120 min)\nTake a drink and a little to eat, as on race day",
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 18 km (~120 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 18 km (~120 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
           "targetDurationMin": 120,
           "loadScore": 83.3,
           "paceNotes": [
@@ -1116,7 +1136,7 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekNumber": 12,
       "phase": "peak",
       "isRecoveryWeek": false,
-      "volumePercent": 100,
+      "volumePercent": 96,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1179,11 +1199,11 @@ export const planSemiMarathon: PrebuiltPlan = {
           "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 120,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 18 km (~120 min)\nEmporte à boire et de quoi manger un peu, comme le jour de la course",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 18 km (~120 min)\nTake a drink and a little to eat, as on race day",
-          "targetDurationMin": 120,
-          "loadScore": 83.3,
+          "estimatedDurationMin": 105,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 16 km (~105 min)\nEmporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 16 km (~105 min)\nTake a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
+          "targetDurationMin": 105,
+          "loadScore": 73.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -1193,14 +1213,14 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 18
+          "targetDistanceKm": 16
         }
       ],
       "weekLabel": "S12",
       "weekLabelEn": "W12",
-      "targetKm": 45,
-      "targetLongRunKm": 18,
-      "weeklyLoadScore": 249
+      "targetKm": 43,
+      "targetLongRunKm": 16,
+      "weeklyLoadScore": 240
     },
     {
       "weekNumber": 13,
@@ -1213,11 +1233,11 @@ export const planSemiMarathon: PrebuiltPlan = {
           "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 30,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 30,
-          "loadScore": 21,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -1227,31 +1247,31 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 4.5
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 2,
           "workoutId": "RP-024",
           "sessionType": "race_specific",
           "isKeySession": true,
-          "estimatedDurationMin": 66,
-          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n4 fois 8 min",
-          "notesEn": "A little faster than your easy run: you can still say a short sentence\n4 times 8 min",
-          "targetDurationMin": 66,
-          "loadScore": 74.1,
-          "scaledRepetitions": 4,
-          "targetDistanceKm": 11
+          "estimatedDurationMin": 55,
+          "notes": "Un peu plus vite que ton footing : tu peux encore dire une phrase courte\n3 fois 8 min",
+          "notesEn": "A little faster than your easy run: you can still say a short sentence\n3 times 8 min",
+          "targetDurationMin": 55,
+          "loadScore": 63.7,
+          "scaledRepetitions": 3,
+          "targetDistanceKm": 9
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-035",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 30,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 30,
-          "loadScore": 21,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -1261,7 +1281,8 @@ export const planSemiMarathon: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 4.5
+          "targetDistanceKm": 5.5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 4,
@@ -1298,13 +1319,13 @@ export const planSemiMarathon: PrebuiltPlan = {
       "weekLabelEn": "W13",
       "targetKm": 32,
       "targetLongRunKm": 12,
-      "weeklyLoadScore": 178
+      "weeklyLoadScore": 175
     },
     {
       "weekNumber": 14,
       "phase": "taper",
       "isRecoveryWeek": false,
-      "volumePercent": 36,
+      "volumePercent": 38,
       "sessions": [
         {
           "dayOfWeek": 1,
@@ -1324,10 +1345,10 @@ export const planSemiMarathon: PrebuiltPlan = {
           "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 30,
-          "targetDurationMin": 30,
-          "targetDistanceKm": 4.5,
-          "loadScore": 21,
+          "estimatedDurationMin": 35,
+          "targetDurationMin": 35,
+          "targetDistanceKm": 5.5,
+          "loadScore": 24.5,
           "notes": "Footing léger - semaine de course",
           "notesEn": "Easy jog - race week"
         },
@@ -1358,14 +1379,14 @@ export const planSemiMarathon: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 0,
-          "notes": "Jour de course - Semi-marathon",
-          "notesEn": "Race day - Half Marathon"
+          "notes": "Jour de course - Semi-marathon\nPars à l'allure préparée à l'entraînement, pas plus vite, même si le début semble facile. Après le 16e km, accélère si tu te sens bien.\nBois et mange comme à l'entraînement, dès la première demi-heure, sans rien essayer de nouveau.",
+          "notesEn": "Race day - Half Marathon\nStart at the pace you trained for, no faster, even if it feels easy at first. After km 16, speed up if you feel good.\nDrink and eat as in training, from the first half hour, and try nothing new."
         }
       ],
       "weekLabel": "Semaine de course",
       "weekLabelEn": "Race week",
-      "targetKm": 16,
-      "weeklyLoadScore": 99
+      "targetKm": 17,
+      "weeklyLoadScore": 102
     }
   ],
   "tags": [

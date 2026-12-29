@@ -21,8 +21,9 @@ import type {
   WorkoutTemplate,
   WorkoutBlock,
   SessionType,
+  Difficulty,
 } from "@/types";
-import type { RaceDistance, PlanSession, PaceNote, TrainingPlan } from "@/types/plan";
+import type { AssistedPlanConfig, RaceDistance, PlanSession, PlanWeek, PaceNote, TrainingPlan } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { practiceFromRaceDistance } from "@/types/practice";
 import { parseZoneSpan } from "@/types";
@@ -154,18 +155,45 @@ export const BY_EFFORT_ALONE = {
   },
 };
 
+/** An easy run whose descents are the point: no pace to hold on either */
+export const DOWNHILL = {
+  paceNotes: undefined,
+  notes: "En descente : petits pas rapides, en souplesse, sans freiner. Le reste en footing facile",
+  notesEn: "Downhill: short quick steps, relaxed, no braking. The rest at an easy pace",
+  notesIt: "In discesa: passi brevi e rapidi, sciolti, senza frenare. Il resto in corsa facile",
+  notesEs: "En bajada: pasos cortos y rápidos, con soltura, sin frenar. El resto, a ritmo suave",
+  notesDe: "Bergab: kurze schnelle Schritte, locker, ohne zu bremsen. Der Rest im lockeren Tempo",
+};
+
+/** Six minutes to find the VMA: no pace to hold either */
+export const TEST_NOTES = {
+  notes: "Cours 6 min aussi loin que tu peux, à effort régulier, et note la distance : divisée par 100, elle donne ta VMA en km/h. Entre-la dans l'application pour avoir tes allures",
+  notesEn: "Run as far as you can in 6 min, at an even effort, and note the distance: divided by 100, it gives your VMA in km/h. Enter it in the app to get your paces",
+  notesIt: "Corri il più lontano possibile in 6 min, a sforzo regolare, e annota la distanza: divisa per 100 dà la tua VAM in km/h. Inseriscila nell'app per avere i tuoi ritmi",
+  notesEs: "Corre lo más lejos que puedas en 6 min, con esfuerzo regular, y anota la distancia: dividida entre 100 da tu VAM en km/h. Introdúcela en la app para tener tus ritmos",
+  notesDe: "Lauf 6 min lang so weit du kannst, gleichmäßig, und notiere die Distanz: Geteilt durch 100 ergibt sie deine vVO2max in km/h. Trag sie in der App ein, um deine Tempos zu erhalten",
+};
+
+/** One or two minutes, and half minutes. An elite runner races 5 km at 95 to 97 % of VMA: for a 5K these go a little faster than the race */
+const MINUTE_REPS = ["VMA-006", "VMA-001", "VMA-013"];
+const minutePaces = (workoutId: string, paces: TrainingPaces, raceDistance?: RaceDistance): TrainingPaces =>
+  (raceDistance === "5K" && MINUTE_REPS.includes(workoutId) ? { ...paces, I: { min: paces.I.min / 1.05, max: paces.I.min } } : paces);
+
 /** How the notes of a session run by effort start: a new VMA gives it no pace. */
-const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes];
+const BY_EFFORT = ["Effort en montée :", BY_FEEL.notes, DOWNHILL.notes, TEST_NOTES.notes];
 
 /** Met à jour les allures prescrites sans déplacer les séances ni refaire le plan. */
 export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, registry: LanguageRegistry = LANGUAGES): TrainingPlan {
-  const paces = planPaces({ ...plan.config, vma });
+  const planned = planPaces({ ...plan.config, vma });
   const { raceDistance, runnerLevel, targetPaceMinKm } = plan.config;
-  const racePace = raceDistance && racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm);
+  const racePace = raceDistance && racePaceFor(planned, raceDistance, runnerLevel, targetPaceMinKm);
   const monday = getPlanMonday(plan);
   const weeks = plan.weeks.map((week) => ({
     ...week,
     sessions: week.sessions.map((session) => {
+      if (session.workoutId === "__race_day__" && session.notes?.startsWith("Jour de course - ") && (session.status ?? "planned") === "planned") {
+        return withRaceDayAdvice(session, { ...plan.config, vma }, session.notes.includes(RACE_DAY.walkBreaks.notes));
+      }
       if (
         (session.status && session.status !== "planned") ||
         session.workoutId.startsWith("__") ||
@@ -175,6 +203,7 @@ export function applyPlanVma(plan: TrainingPlan, vma: number, today: string, reg
 
       if (BY_EFFORT.some((start) => session.notes?.startsWith(start))) return session;
 
+      const paces = minutePaces(session.workoutId, planned, raceDistance);
       // Run by effort for want of a VMA: here it is
       const effort = (Object.keys(BY_EFFORT_ALONE) as (keyof typeof BY_EFFORT_ALONE)[]).find((key) => session.notes?.startsWith(BY_EFFORT_ALONE[key].notes));
       if (effort) {
@@ -262,7 +291,7 @@ export function buildSession(ctx: SessionBuildContext): PlanSession | null {
     || (ctx.raceDistance === "marathon" && ctx.slot.slotType === "long_run")
     ? ctx.racePace
     : undefined;
-  const paces = racePace ? { ...ctx.paces, [racePace.intensity]: racePace } : ctx.paces;
+  const paces = racePace ? { ...ctx.paces, [racePace.intensity]: racePace } : minutePaces(template.id, ctx.paces, ctx.raceDistance);
 
   // The session is run whole, with the breaks the block estimate leaves out
   const dur = estimatePaceAwareEffort(workout, paces);
@@ -496,6 +525,13 @@ function estimateBlocksEffort(
 }
 
 /**
+ * The same effort uphill, for each percent of the slope: about one and a half
+ * times the pace of the flat at 8 % (Minetti 2002). Without it an hour of hills
+ * said more kilometres than an hour of easy running.
+ */
+const SLOWER_PER_PERCENT = 0.055;
+
+/**
  * Estimate duration and distance of a single block using pace-aware calculations.
  */
 function estimateSingleBlockEffort(
@@ -509,7 +545,7 @@ function estimateSingleBlockEffort(
   // Duration-based blocks (steady-state efforts)
   if (block.durationMin) {
     const min = block.durationMin * reps * sets;
-    return { min, km: min / getPaceForBlock(block, paces) };
+    return { min, km: min / (getPaceForBlock(block, paces) * (1 + SLOWER_PER_PERCENT * Math.max(0, block.gradientPercent ?? 0))) };
   }
 
   // Distance-based blocks (intervals), use pace-aware estimation
@@ -772,22 +808,184 @@ function buildSessionNotes(
   };
 }
 
-/** Past this, in minutes, a long run on the road is also where drinking and eating are practised. */
-const FUELLED_LONG_RUN_MIN = 105;
+/** The biggest climb of a long run, as a share of the race's, two to three weeks before it */
+const CLIMB_SHARE = 0.8;
+/** The least such a run keeps of its distance: a slope is not learnt on half a long run */
+const LEAST_OF_DISTANCE = 0.8;
+/** Metres of climb per km it may ask for, unless the race itself is steeper */
+const MAX_CLIMB_PER_KM: Record<Difficulty, number> = { beginner: 60, intermediate: 80, advanced: 100, elite: 100 };
+
+/**
+ * The long runs of a trail plan get steeper from one full week to the next, for
+ * the same time: the distance gives way. The first one, the light weeks and the
+ * taper keep the slope of the race. Returns the climb of each week it changed.
+ */
+export function steepenLongRuns(
+  weeks: PlanWeek[],
+  { raceDistance, elevationGain = 0, runnerLevel }: Pick<AssistedPlanConfig, "raceDistance" | "elevationGain" | "runnerLevel">,
+  easyPace: number,
+): Map<number, number> {
+  const climbs = new Map<number, number>();
+  if (!isTrailDistance(raceDistance) || elevationGain <= 0) return climbs;
+  const raceRate = elevationGain / RACE_DISTANCE_META[raceDistance].distanceKm;
+  const full = weeks.flatMap((week) => {
+    const run = week.sessions.find((s) => s.sessionType === "long_run" && s.targetDistanceKm);
+    return run && !week.isRecoveryWeek && !week.intermediateRace && week.phase !== "taper" && week.phase !== "recovery" ? [{ week, run }] : [];
+  });
+  const lastTwo = full.slice(-2);
+  const peak = full.lastIndexOf(lastTwo.reduce((a, b) => (b.run.estimatedDurationMin >= a.run.estimatedDurationMin ? b : a), lastTwo[0]));
+  if (peak < 1) return climbs;
+  const kmIn = (minutes: number, rate: number) => minutes / (easyPace + (rate * MINUTES_PER_100M_CLIMB) / 100);
+  const wantedM = elevationGain * CLIMB_SHARE;
+  const flatMin = full[peak].run.estimatedDurationMin - (wantedM * MINUTES_PER_100M_CLIMB) / 100;
+  const wantedRate = flatMin > 0 ? wantedM / (flatMin / easyPace) : Infinity;
+  const peakRate = Math.max(raceRate, Math.min(wantedRate, MAX_CLIMB_PER_KM[runnerLevel]));
+  full.forEach(({ week, run }, i) => {
+    const rate = raceRate + (peakRate - raceRate) * Math.min(1, i / peak);
+    if (rate === raceRate) return;
+    const wasKm = run.targetDistanceKm!;
+    const km = Math.max(wasKm * LEAST_OF_DISTANCE, Math.min(wasKm, kmIn(run.estimatedDurationMin, rate)));
+    run.targetDistanceKm = Math.round(km * 2) / 2;
+    // The same time, whatever the slope: what the distance gives up goes into the climb
+    const climbM = Math.min(km * rate, ((run.estimatedDurationMin - km * easyPace) / MINUTES_PER_100M_CLIMB) * 100);
+    climbs.set(week.weekNumber, Math.max(Math.round((wasKm * raceRate) / 50), Math.round(climbM / 50)) * 50);
+    week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    week.targetLongRunKm = run.targetDistanceKm;
+  });
+  return climbs;
+}
+
+/** From this long, in minutes, a long run is also where drinking and eating are practised: one try is not enough to know what the stomach takes */
+const FUELLED_LONG_RUN_MIN = 90;
 const FUEL_ADVICE = {
-  notes: "Emporte à boire et de quoi manger un peu, comme le jour de la course",
-  notesEn: "Take a drink and a little to eat, as on race day",
-  notesIt: "Porta da bere e qualcosa da mangiare, come il giorno della gara",
-  notesEs: "Lleva bebida y algo de comer, como el día de la carrera",
-  notesDe: "Nimm etwas zu trinken und zu essen mit, wie am Wettkampftag",
+  notes: "Emporte à boire et de quoi manger : une petite portion (20 à 25 g de glucides, boisson comprise) toutes les 30 à 40 min, dès la première demi-heure, la même que le jour de la course",
+  notesEn: "Take a drink and something to eat: a small portion (20 to 25 g of carbohydrate, drink included) every 30 to 40 min, from the first half hour, the same as on race day",
+  notesIt: "Porta da bere e da mangiare: una piccola porzione (20-25 g di carboidrati, bevanda compresa) ogni 30-40 min, dalla prima mezz'ora, la stessa del giorno della gara",
+  notesEs: "Lleva bebida y comida: una pequeña porción (20 a 25 g de carbohidratos, bebida incluida) cada 30 a 40 min, desde la primera media hora, la misma que el día de la carrera",
+  notesDe: "Nimm etwas zu trinken und zu essen mit: alle 30 bis 40 min eine kleine Portion (20 bis 25 g Kohlenhydrate, Getränk mitgezählt), ab der ersten halben Stunde, dieselbe wie am Wettkampftag",
 };
+/** Three hours and more at marathon pace burn more than a small portion brings back: about 60 g an hour, the same dose on every fuelled long run as on race day */
+const FUEL_ADVICE_FOR_A_TIME: typeof FUEL_ADVICE = {
+  notes: "Emporte à boire et de quoi manger : 25 à 30 g de glucides, boisson comprise, toutes les 25 à 30 min, dès la première demi-heure, comme le jour de la course",
+  notesEn: "Take a drink and something to eat: 25 to 30 g of carbohydrate, drink included, every 25 to 30 min, from the first half hour, as on race day",
+  notesIt: "Porta da bere e da mangiare: 25-30 g di carboidrati, bevanda compresa, ogni 25-30 min, dalla prima mezz'ora, come il giorno della gara",
+  notesEs: "Lleva bebida y comida: 25 a 30 g de carbohidratos, bebida incluida, cada 25 a 30 min, desde la primera media hora, como el día de la carrera",
+  notesDe: "Nimm etwas zu trinken und zu essen mit: 25 bis 30 g Kohlenhydrate, Getränk mitgezählt, alle 25 bis 30 min, ab der ersten halben Stunde, wie am Wettkampftag",
+};
+/** Two long runs of a trail plan for a time hold the effort of the race, on tired legs: twice this many minutes */
+const climbsAtRaceEffort = (min: number): typeof FUEL_ADVICE => ({
+  notes: `Dans la deuxième moitié, cours ${min} min de montée à l'effort de ta course, deux fois : tu dois pouvoir dire une phrase. Le reste est facile`,
+  notesEn: `In the second half, take ${min} min of climbing at the effort of your race, twice: you can still say a sentence. The rest is easy`,
+  notesIt: `Nella seconda metà, corri ${min} min di salita allo sforzo della tua gara, due volte: riesci ancora a dire una frase. Il resto è facile`,
+  notesEs: `En la segunda mitad, haz ${min} min de subida al esfuerzo de tu carrera, dos veces: debes poder decir una frase. El resto es suave`,
+  notesDe: `Lauf in der zweiten Hälfte zweimal ${min} min bergauf mit der Anstrengung deines Wettkampfs: Ein Satz muss noch gehen. Der Rest ist locker`,
+});
+/** Blocks livelier than the pace a beginner will finish at: named after the race, they said how to start it too fast */
+const START_LIKE_A_LONG_RUN: typeof FUEL_ADVICE = {
+  notes: "Ces blocs t'entraînent. Le jour de la course, pars à l'allure de tes sorties longues",
+  notesEn: "These blocks are training. On race day, start at the pace of your long runs",
+  notesIt: "Questi blocchi servono ad allenarti. Il giorno della gara, parti al ritmo dei tuoi lunghi",
+  notesEs: "Estos bloques son para entrenar. El día de la carrera, sal al ritmo de tus tiradas largas",
+  notesDe: "Diese Blöcke sind Training. Lauf am Wettkampftag im Tempo deiner langen Läufe los",
+};
+/** Nobody eats during a 10K, and a base has no race: the advice stops before that */
+const FUEL_ADVICE_SHORT_RACE = Object.fromEntries(Object.entries(FUEL_ADVICE).map(([key, text]) => [key, text.slice(0, text.lastIndexOf(", "))])) as typeof FUEL_ADVICE;
 const TRAIL_LONG_RUN_ADVICE = {
-  notes: "Marche les montées raides, descends à petits pas et en souplesse, bois et mange comme en course",
-  notesEn: "Walk the steep climbs, take short, relaxed steps downhill, drink and eat as in the race",
-  notesIt: "Cammina nelle salite ripide, scendi a piccoli passi sciolti, bevi e mangia come in gara",
-  notesEs: "Camina en las subidas fuertes, baja con pasos cortos y sueltos, bebe y come como en carrera",
-  notesDe: "Geh die steilen Anstiege, lauf bergab mit kurzen, lockeren Schritten, trink und iss wie im Wettkampf",
+  notes: "Marche les montées raides, descends à petits pas et en souplesse",
+  notesEn: "Walk the steep climbs, take short, relaxed steps downhill",
+  notesIt: "Cammina nelle salite ripide, scendi a piccoli passi sciolti",
+  notesEs: "Camina en las subidas fuertes, baja con pasos cortos y sueltos",
+  notesDe: "Geh die steilen Anstiege, lauf bergab mit kurzen, lockeren Schritten",
 };
+
+type Notes = Record<"notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe", string>;
+const NOTE_KEYS = ["notes", "notesEn", "notesIt", "notesEs", "notesDe"] as const;
+
+/** On the road, the kilometre from which there is something left to give, or not */
+const SPEED_UP_AFTER_KM: Partial<Record<RaceDistance, number>> = { "5K": 3, "10K": 7, semi: 16, marathon: 35 };
+const RACE_DAY = {
+  toFinish: (km: number): Notes => ({
+    notes: `Pars plus lentement que tu n'en as envie. Accélère seulement après le ${km}e km, si tu te sens bien.`,
+    notesEn: `Start slower than you feel like. Speed up only after km ${km}, if you feel good.`,
+    notesIt: `Parti più piano di quanto vorresti. Accelera solo dopo il km ${km}, se ti senti bene.`,
+    notesEs: `Sal más despacio de lo que te apetece. Acelera solo después del km ${km}, si te sientes bien.`,
+    notesDe: `Lauf langsamer los, als du möchtest. Werde erst nach Kilometer ${km} schneller, wenn du dich gut fühlst.`,
+  }),
+  forATime: (km: number): Notes => ({
+    notes: `Pars à l'allure préparée à l'entraînement, pas plus vite, même si le début semble facile. Après le ${km}e km, accélère si tu te sens bien.`,
+    notesEn: `Start at the pace you trained for, no faster, even if it feels easy at first. After km ${km}, speed up if you feel good.`,
+    notesIt: `Parti al ritmo preparato in allenamento, non più forte, anche se all'inizio sembra facile. Dopo il km ${km}, accelera se ti senti bene.`,
+    notesEs: `Sal al ritmo que has preparado, no más rápido, aunque al principio parezca fácil. Después del km ${km}, acelera si te sientes bien.`,
+    notesDe: `Lauf im trainierten Tempo los, nicht schneller, auch wenn es sich anfangs leicht anfühlt. Nach Kilometer ${km} kannst du zulegen, wenn du dich gut fühlst.`,
+  }),
+  toTheEnd: {
+    notes: "Pars plus lentement que tu n'en as envie et garde ce rythme jusqu'au bout. Marcher davantage sur la fin est normal.",
+    notesEn: "Start slower than you feel like and keep that effort to the end. Walking more towards the finish is normal.",
+    notesIt: "Parti più piano di quanto vorresti e mantieni questo sforzo fino alla fine. Camminare di più verso il finale è normale.",
+    notesEs: "Sal más despacio de lo que te apetece y mantén ese esfuerzo hasta el final. Caminar más hacia el final es normal.",
+    notesDe: "Lauf langsamer los, als du möchtest, und halte diese Anstrengung bis zum Schluss. Gegen Ende mehr zu gehen ist normal.",
+  },
+  trailToFinish: {
+    notes: "Pars plus lentement que tu n'en as envie et n'accélère que dans le dernier tiers, si tu te sens bien.",
+    notesEn: "Start slower than you feel like and speed up only in the last third, if you feel good.",
+    notesIt: "Parti più piano di quanto vorresti e accelera solo nell'ultimo terzo, se ti senti bene.",
+    notesEs: "Sal más despacio de lo que te apetece y acelera solo en el último tercio, si te sientes bien.",
+    notesDe: "Lauf langsamer los, als du möchtest, und werde erst im letzten Drittel schneller, wenn du dich gut fühlst.",
+  },
+  trailForATime: {
+    notes: "Pars en retenue, surtout dans la première montée, et n'accélère que dans le dernier tiers, si tu te sens bien.",
+    notesEn: "Hold back at the start, above all on the first climb, and speed up only in the last third, if you feel good.",
+    notesIt: "Parti con prudenza, soprattutto nella prima salita, e accelera solo nell'ultimo terzo, se ti senti bene.",
+    notesEs: "Sal con prudencia, sobre todo en la primera subida, y acelera solo en el último tercio, si te sientes bien.",
+    notesDe: "Halte dich am Start zurück, vor allem am ersten Anstieg, und werde erst im letzten Drittel schneller, wenn du dich gut fühlst.",
+  },
+  hills: {
+    notes: "Marche les montées raides et descends à petits pas, sans freiner fort.",
+    notesEn: "Walk the steep climbs and take short steps downhill, without braking hard.",
+    notesIt: "Cammina nelle salite ripide e scendi a piccoli passi, senza frenare forte.",
+    notesEs: "Camina en las subidas fuertes y baja con pasos cortos, sin frenar fuerte.",
+    notesDe: "Geh die steilen Anstiege und lauf bergab mit kurzen Schritten, ohne stark zu bremsen.",
+  },
+  walkBreaks: {
+    notes: "Marche une minute toutes les dix minutes dès les premiers kilomètres, comme dans tes sorties longues, et profites-en pour boire et manger comme à l'entraînement.",
+    notesEn: "Walk for a minute every ten minutes from the first kilometres, as in your long runs, and use it to drink and eat as in training.",
+    notesIt: "Cammina un minuto ogni dieci fin dai primi chilometri, come nei tuoi lunghi, e approfittane per bere e mangiare come in allenamento.",
+    notesEs: "Camina un minuto cada diez desde los primeros kilómetros, como en tus tiradas largas, y aprovecha para beber y comer como en los entrenamientos.",
+    notesDe: "Geh von den ersten Kilometern an alle zehn Minuten eine Minute, wie in deinen langen Läufen, und nutze sie, um wie im Training zu trinken und zu essen.",
+  },
+  fuel: {
+    notes: "Bois et mange comme à l'entraînement, dès la première demi-heure, sans rien essayer de nouveau.",
+    notesEn: "Drink and eat as in training, from the first half hour, and try nothing new.",
+    notesIt: "Bevi e mangia come in allenamento, dalla prima mezz'ora, senza provare nulla di nuovo.",
+    notesEs: "Bebe y come como en los entrenamientos, desde la primera media hora, sin probar nada nuevo.",
+    notesDe: "Trink und iss wie im Training, ab der ersten halben Stunde, und probiere nichts Neues aus.",
+  },
+};
+
+/** Race day says how to run it, under its first line: the pace when it is known, the start, the walking, the food. */
+export function withRaceDayAdvice(session: PlanSession, config: Partial<AssistedPlanConfig>, trainedWithWalks: boolean): PlanSession {
+  const { raceDistance = "10K", runnerLevel, trainingGoal, targetPaceMinKm, vma } = config;
+  const isBeginner = runnerLevel === "beginner";
+  // As in the program: "a time" is the default of the form, a beginner without one runs to finish
+  const forATime = trainingGoal !== "finish" && (!isBeginner || !!targetPaceMinKm);
+  const lines: Notes[] = [];
+  if (isTrailDistance(raceDistance)) {
+    lines.push(forATime ? RACE_DAY.trailForATime : RACE_DAY.trailToFinish, RACE_DAY.hills, RACE_DAY.fuel);
+  } else {
+    const walks = isBeginner && trainedWithWalks && (raceDistance === "semi" || raceDistance === "marathon");
+    // A first marathon to finish is run at the pace of the long runs, not at the one a VMA predicts
+    if ((vma || targetPaceMinKm) && (forATime || !walks)) {
+      const paces = planPaces(config);
+      const pace = `${formatPaceRange(racePaceFor(paces, raceDistance, runnerLevel, targetPaceMinKm) ?? paces.M)}/km`;
+      const { fr, en, it, es, de } = RACE_PACE_LABEL;
+      lines.push({ notes: `${fr} : ${pace}`, notesEn: `${en}: ${pace}`, notesIt: `${it}: ${pace}`, notesEs: `${es}: ${pace}`, notesDe: `${de}: ${pace}` });
+    }
+    lines.push(walks && raceDistance === "marathon" ? RACE_DAY.toTheEnd : (forATime ? RACE_DAY.forATime : RACE_DAY.toFinish)(SPEED_UP_AFTER_KM[raceDistance]!));
+    if (walks) lines.push(RACE_DAY.walkBreaks);
+    else if (raceDistance === "semi" || raceDistance === "marathon") lines.push(RACE_DAY.fuel);
+  }
+  return { ...session, ...Object.fromEntries(NOTE_KEYS.map((key) => [key, [session[key]?.split("\n")[0], ...lines.map((line) => line[key])].filter(Boolean).join("\n")])) };
+}
 
 /**
  * What the session finally asks for: its repetitions, or the length and climb
@@ -799,28 +997,33 @@ export function withFinalNotes(
   workout: WorkoutTemplate | undefined,
   raceDistance: RaceDistance,
   elevationGain?: number,
+  /** Climb of the long run, when it is not the one of the race for that distance */
+  climbM = trailLongRunClimb(raceDistance, elevationGain, session.targetDistanceKm ?? 0)?.gainM,
+  { isForATime = false, raceEffortMin = 0, isToFinish = false } = {},
 ): PlanSession {
-  const lines: Record<"notes" | "notesEn" | "notesIt" | "notesEs" | "notesDe", string>[] = [];
+  const lines: Notes[] = [];
   let scaledRepetitions = session.scaledRepetitions;
   if (workout && scaledRepetitions) {
     const shown = shownRepetitions(workout, session);
     scaledRepetitions = shown?.count;
-    if (shown && shown.count > 1) {
+    if (shown) {
       const { fr, en, it, es, de } = shown.text;
       lines.push({ notes: fr, notesEn: en, notesIt: it, notesEs: es, notesDe: de });
     }
   }
+  if (isToFinish && raceDistance === "semi" && session.workoutId.startsWith("RP-")) lines.push(START_LIKE_A_LONG_RUN);
   const km = session.targetDistanceKm;
   if (session.sessionType === "long_run" && km) {
     const size = `${km} km (~${session.estimatedDurationMin} min)`;
     lines.push({ notes: `Sortie longue : ${size}`, notesEn: `Long run: ${size}`, notesIt: `Lungo: ${size}`, notesEs: `Tirada larga: ${size}`, notesDe: `Langer Lauf: ${size}` });
-    const climb = trailLongRunClimb(raceDistance, elevationGain, km);
-    if (climb) {
-      const gain = `~${climb.gainM} m D+`;
+    if (climbM) {
+      const gain = `~${climbM} m D+`;
       lines.push({ notes: `Dénivelé : ${gain}`, notesEn: `Climb: ${gain}`, notesIt: `Dislivello: ${gain}`, notesEs: `Desnivel: ${gain}`, notesDe: `Anstieg: ${gain}` });
     }
+    if (raceEffortMin) lines.push(climbsAtRaceEffort(raceEffortMin));
     if (isTrailDistance(raceDistance)) lines.push(TRAIL_LONG_RUN_ADVICE);
-    else if (session.estimatedDurationMin >= FUELLED_LONG_RUN_MIN) lines.push(FUEL_ADVICE);
+    if (session.estimatedDurationMin >= FUELLED_LONG_RUN_MIN) lines.push(raceDistance === "5K" || raceDistance === "10K" ? FUEL_ADVICE_SHORT_RACE
+      : (raceDistance === "marathon" || isTrailDistance(raceDistance)) && isForATime ? FUEL_ADVICE_FOR_A_TIME : FUEL_ADVICE);
   }
   const add = (key: keyof (typeof lines)[number]) =>
     [session[key], ...lines.map((line) => line[key])].filter(Boolean).join("\n") || undefined;

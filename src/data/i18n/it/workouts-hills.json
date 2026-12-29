@@ -24,7 +24,7 @@
   "warmupTemplate.1.description": "Andature e 2-3 salite di riscaldamento"
  },
  "HIL-002": {
-  "$src": "6ef309bd",
+  "$src": "a2de28c5",
   "coachingTips": [
    "Ritmo sostenuto ma non sprint",
    "Mantieni la tecnica fino in cima",
@@ -38,8 +38,8 @@
   "cooldownTemplate.0.description": "Corsa di recupero",
   "description": "Ripetute in salita di 200-300m. Equilibrio tra potenza e resistenza.",
   "mainSetStructure.0.between.0.description": "1-2 min di discesa in corsetta",
-  "mainSetStructure.0.steps.0.description": "250m in salita al 90-95%",
-  "mainSetTemplate.0.description": "6x250m in salita al 90-95%",
+  "mainSetStructure.0.steps.0.description": "250m in salita, forti ma regolari, senza sprintare",
+  "mainSetTemplate.0.description": "6x250m in salita, forti ma regolari, senza sprintare",
   "mainSetTemplate.0.recovery": "1-2 min di discesa in corsetta",
   "name": "Salite medie",
   "warmupStructure.0.description": "Corsa lenta progressiva",

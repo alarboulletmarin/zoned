@@ -11,12 +11,12 @@ import { LANGUAGES } from "@/i18n/languages";
  *   → progressions.ts (the sessions, step by step) → SessionBuilder (annotate)
  */
 
-import type { TrainingPlan, AssistedPlanConfig, IntermediateGoal, PhaseRange, PlanWeek } from "@/types/plan";
+import type { TrainingPlan, PlanSession, AssistedPlanConfig, IntermediateGoal, PhaseRange, PlanWeek } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { loadAllWorkouts } from "@/data/workouts";
 import { calculatePhases, getPhaseForWeek } from "./phases";
 import { DIFFICULTY_LEVELS } from "./selector";
-import { varyWritten } from "./variety";
+import { placeDescents, placeTest, varyWritten } from "./variety";
 import { calculateVolumeProgression } from "./volume";
 import { easeWeekBeforeRace, generateRaceWeek, plainJogs, SHARPENER_MIN_DAYS_BEFORE_RACE, spaceSharpener } from "./raceWeek";
 import {
@@ -29,7 +29,7 @@ import {
   getGoalModifiers,
   EASY_RUN,
 } from "./constants";
-import { predictRaceTime } from "./paceEngine";
+import { computeBlockLoad, predictRaceTime } from "./paceEngine";
 import {
   calculateLongRunProgression,
   capLongRunToWeeklyShare,
@@ -37,7 +37,7 @@ import {
   MAX_COMFORTABLE_START,
   MAX_LONG_RUN_MINUTES,
 } from "./longRunProgression";
-import { buildSession, climbMinutesPerKm, isTrailDistance, withFinalNotes } from "./sessionBuilder";
+import { buildSession, climbMinutesPerKm, isTrailDistance, steepenLongRuns, withFinalNotes, withRaceDayAdvice } from "./sessionBuilder";
 import { getRaceLabel } from "./raceWeek";
 import { addRaceRecovery } from "./raceRecovery";
 import { buildWalkRunWeeks, RETURN_STEPS, usedToRun, walkRunEntry, WALK_RUN_DONE_KM, WALK_RUN_SESSIONS, WALK_RUN_STEPS } from "./walkRun";
@@ -46,12 +46,24 @@ import {
   firstStepWeek,
   writtenLongRunShare,
   maxGrowthOf,
-  hasRoomFor,
   fitWrittenWeek,
   crowdsLongRun,
+  growWithLongRun,
+  hasRoomFor,
+  supportLongRun,
+  taperRacePace,
+  LONGEST_LONG_RUN_KM,
+  racePaceMinutes,
+  BEGINNER_LONG_RUN_MIN,
   runsLittle,
   growOneByOne,
   keepWritten,
+  LONG_RUN,
+  LONG_RUN_WALK,
+  aimsAtTime,
+  MOST_OF_LONG,
+  EASY_SHARE_OF_LONG,
+  WALK_BREAKS_OVER_MIN,
   paceReminder,
   postponeBlocks,
   runByEffort,
@@ -69,6 +81,7 @@ import {
   racePaceLongRunKm,
   WRITTEN_LONG_RUN_SHARE,
   type WeeksBefore,
+  blockMinutes,
 } from "./progressions";
 import { addDaysToDate, calculatePlanWeekCount, isoDayOfWeek, mondayOfDate, planWeekOfDate } from "@/lib/planDates";
 import { intermediateGoalToWeekNumber } from "@/lib/intermediateGoalValidation";
@@ -377,6 +390,15 @@ export async function generatePlan(config: AssistedPlanConfig): Promise<Training
 const longestRunMin = (plan: TrainingPlan) =>
   Math.max(0, ...plan.weeks.flatMap((w) => w.sessions.filter((s) => s.sessionType === "long_run").map((s) => s.estimatedDurationMin)));
 
+/** Minutes of long run past which the easy runs of a marathon no longer grow */
+const LONG_ENOUGH_ALONE_MIN = 150;
+
+function resize(s: PlanSession, minutes: number, pace: number): void {
+  s.estimatedDurationMin = s.targetDurationMin = minutes;
+  s.targetDistanceKm = Math.round((minutes / pace) * 2) / 2;
+  s.loadScore = computeBlockLoad(minutes, 2);
+}
+
 async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise<TrainingPlan> {
 
   const purpose = config.planPurpose ?? "race";
@@ -540,16 +562,36 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
     (longRunMinutes * easyPace) / longRunPace,
     pastBeginner ? 1 : undefined,
   );
+  const isLoadWeek = (week: number) =>
+    volumeProgression.some((v) => v.weekNumber === week && !v.isRecoveryWeek) && getPhaseForWeek(week, phases) !== "taper";
+  const isMarathon = isRacePlan && effectiveDistance === "marathon";
+  const isFirstMarathon = isMarathon && config.runnerLevel === "beginner";
+  // Past two and a half hours, a beginner's long run is the hard session of its week. The pick-ups stop there; a pace to learn goes on in the weeks whose long run is shorter
+  const easyWeeks: number[] = [];
+  if (isFirstMarathon) {
+    let last = 0;
+    for (const { weekNumber, targetKm } of volumeProgression.filter((v) => isLoadWeek(v.weekNumber))) {
+      const minutes = Math.round((longRunPace * capLongRunToWeeklyShare(longRunTargets[weekNumber - 1].distanceKm, targetKm, effectiveDistance, config.daysPerWeek, WRITTEN_LONG_RUN_SHARE[effectiveDistance])) / 5) * 5;
+      const isShorter = last >= LONG_LONG_RUN_MIN && isLoadWeek(weekNumber - 1) && isLoadWeek(weekNumber + 1);
+      const isPickUps = !program.main.some((step) => racePaceMinutes(step) > 0);
+      if (minutes >= BEGINNER_LONG_RUN_MIN && (!isShorter || isPickUps)) easyWeeks.push(weekNumber);
+      last = isShorter ? 0 : minutes;
+    }
+  }
+  const plannedLongRunKm = ({ weekNumber, targetKm }: { weekNumber: number; targetKm: number }) =>
+    Math.min(longRunTargets[weekNumber - 1].distanceKm, targetKm * writtenLongRunShare(effectiveDistance, config.daysPerWeek));
   const placed = placeProgram(program, volumeProgression, phases, weeksWithoutSteps,
     {
       runnerLevel: config.runnerLevel,
       kmPerRun: volumeProgression[0].targetKm / config.daysPerWeek,
       firstWeek: purposeConfig ? Math.max(3, purposeConfig.firstKeySessionWeek) : firstStepWeek(config),
+      easyWeeks,
+      firstLongest: volumeProgression.find((v) => isLoadWeek(v.weekNumber)
+        && plannedLongRunKm(v) >= Math.min(LONGEST_LONG_RUN_KM, Math.max(...volumeProgression.map(plannedLongRunKm)) * 0.88))?.weekNumber,
     },
     (week) => {
-      if (getPhaseForWeek(week, phases) === "taper") return easyPace * longRunTargets[week - 1].distanceKm;
-      const [longRun, volume] = [longRunTargets[week - 2], volumeProgression[week - 2]];
-      return easyPace * racePaceLongRunKm(Math.min(longRun.distanceKm, volume.targetKm * writtenLongRunShare(effectiveDistance, config.daysPerWeek)), easyPace);
+      // The longest one so far: the week before may be a light one
+      return easyPace * racePaceLongRunKm(Math.max(...volumeProgression.slice(0, week - 1).map(plannedLongRunKm)), easyPace);
     });
   const racePace = isRacePlan
     ? racePaceFor(paces, effectiveDistance, config.runnerLevel, config.targetPaceMinKm)
@@ -574,8 +616,6 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
   let stepReached = -1;
   let stepWaited = false;
   let justWaited = false;
-  const isLoadWeek = (week: number) =>
-    volumeProgression.some((v) => v.weekNumber === week && !v.isRecoveryWeek) && getPhaseForWeek(week, phases) !== "taper";
 
   for (let weekNum = 1; weekNum <= totalWeeks; weekNum++) {
     const phase = getPhaseForWeek(weekNum, phases);
@@ -609,6 +649,8 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
               ),
             isShorterLongRun ? (placed.long.has(weekNum) ? racePaceLongRunKm(peakLongRunKm, easyPace) : peakLongRunKm * RECOVERY_LONG_RUN_PCT)
               : peakLongRunKm > 0 ? peakLongRunKm + maxLongRunStep(peakLongRunKm) : Infinity,
+            // Two weeks before a marathon, the longest one is behind
+            isMarathon && phase === "taper" ? racePaceLongRunKm(peakLongRunKm, easyPace) : Infinity,
             isTrailDistance(effectiveDistance) ? (isRacePlan && weekNum === totalWeeks - 1 ? LAST_TRAIL_LONG_RUN_MIN : longRunMinutes) / longRunPace : Infinity,
           ));
           const ratio = rawLongRunTarget.distanceKm > 0
@@ -625,11 +667,14 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
 
     // The long run did not grow enough for its blocks: it stays easy, and they come at the next one
     const blocks = placed.long.get(weekNum);
-    if (blocks && longRunTarget && !hasRoomFor(blocks, longRunTarget.distanceKm * easyPace)) {
-      // Before the taper there is a next one. In the taper, fewer blocks in the long run rather than all of them on a weekday, longer than it
-      const fewer = phase === "taper" && stepsWait && program.long?.slice(0, program.long.indexOf(blocks)).reverse().find((step) => hasRoomFor(step, longRunTarget.distanceKm * easyPace));
-      if (fewer) placed.long.set(weekNum, fewer);
-      else postponeBlocks(placed, weekNum, phase === "taper");
+    if (blocks && longRunTarget && !hasRoomFor(blocks, longRunTarget.distanceKm * easyPace)) postponeBlocks(placed, weekNum, longRunTarget.distanceKm * easyPace);
+    // What the estimate missed: beside a new longest run of a beginner, the harder session goes, and the next ones wait their turn
+    if (isFirstMarathon && isLoadWeek(weekNum) && !isShorterLongRun && longRunTarget && Math.round((longRunTarget.distanceKm * longRunPace) / 5) * 5 >= BEGINNER_LONG_RUN_MIN && placed.main.delete(weekNum)) stepWaited = true;
+    const tapersRacePace = phase === "taper" && weekNum < totalWeeks && weeks.some((w) => placed.long.has(w.weekNumber));
+    if (tapersRacePace && longRunTarget) {
+      const most = Math.max(...weeks.flatMap((w) => w.sessions.map((s) => racePaceMinutes(stepOf(s)))));
+      const index = weekNum - (totalWeeks - taperWeekCount) - 1;
+      taperRacePace(placed, program.long!, most, weekNum, index, longRunTarget.distanceKm * easyPace, config.runnerLevel);
     }
 
     // Track peaks (will be recalculated from actual sessions below)
@@ -716,12 +761,34 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
     const fitted = () => {
       const list = build();
       fitWrittenWeek(list, fitTargetKm, easyPace, isLoadWeek(weekNum), before, config.runnerLevel, longRunPace, longRunMinutes);
+      if (isMarathon && pastBeginner && config.daysPerWeek === 4 && before && isLoadWeek(weekNum)) growWithLongRun(list, before, easyPace, pastBeginner);
+      if (isFirstMarathon) {
+        const spareKm = (before ? before.weekKm * 1.15 : 0) - list.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
+        const leastKm = isLoadWeek(weekNum) && !isShorterLongRun ? before?.longRunKm ?? Infinity : 0;
+        supportLongRun(list, lastLongRun?.estimatedDurationMin ?? 0, config.longRunDay, spareKm, leastKm, easyPace, longRunPace);
+        // The last long run is a rehearsal of the race, walk breaks included
+        const longRun = list.find((s) => s.sessionType === "long_run")!;
+        if (weekNum === totalWeeks - 1 && weeks.some((w) => w.sessions.some((s) => s.workoutId === LONG_RUN_WALK))) longRun.workoutId = LONG_RUN_WALK;
+      }
+      if (isRacePlan && effectiveDistance === "10K" && program.taper && before) {
+        const long = list.find((s) => s.sessionType === "long_run")!;
+        // A shorter specific session also means a shorter taper, not more easy volume around it.
+        const most = Math.min(Math.round(before.longRunKm * longRunPace / 5) * 5 + 10,
+          phase === "taper" && placed.main.get(weekNum) === "RP-018 x4" ? Math.max(35, long.estimatedDurationMin - 10) : Infinity);
+        if (long.estimatedDurationMin > most) {
+          long.estimatedDurationMin = long.targetDurationMin = most;
+          long.targetDistanceKm = Math.floor(most / longRunPace * 2) / 2;
+          long.loadScore = computeBlockLoad(most, 2);
+          if (long.workoutId === LONG_RUN_WALK && most <= 90) long.workoutId = LONG_RUN;
+        }
+        if (long.estimatedDurationMin >= longRunMinutes) long.targetDistanceKm = Math.min(long.targetDistanceKm!, Math.floor(long.estimatedDurationMin / longRunPace * 2) / 2);
+      }
       return list;
     };
     const planned = program.main.indexOf(placed.main.get(weekNum) ?? "");
     const hold = (at: number) => placed.main.set(weekNum, program.main[at]);
     // One step at a time: once one waited, the next ones wait too
-    if (stepWaited && planned > stepReached) hold(isLoadWeek(weekNum) ? stepReached + 1 : stepReached);
+    if (stepWaited && planned > stepReached && !tapersRacePace) hold(isLoadWeek(weekNum) ? stepReached + 1 : stepReached);
     let sessions = fitted();
     // Performing opens a step further on: on a small week that alone was a quarter more
     const kmOf = (list: typeof sessions) => list.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
@@ -732,8 +799,9 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
     }
     // Aiming at a time took half an hour off the longest run of whoever runs little: the harder session gives way first
     // Never twice in a row: the pace of the race still has to be met before it.
+    const hasComeEnough = weeks.filter((w) => isLoadWeek(w.weekNumber) && placed.main.get(w.weekNumber) === program.main[stepReached]).length >= (program.weeksPerStep ?? Infinity);
     if (stepsWait && isLoadWeek(weekNum) && planned > stepReached && stepReached >= 0
-      && !justWaited && rawLongRunTarget && !isShorterLongRun
+      && !justWaited && !hasComeEnough && rawLongRunTarget && !isShorterLongRun
       && crowdsLongRun(sessions, Math.min(rawLongRunTarget.distanceKm, fitTargetKm * writtenLongRunShare(effectiveDistance, config.daysPerWeek)), effectiveDistance)) {
       hold(stepReached);
       stepWaited = justWaited = true;
@@ -805,21 +873,289 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
   }
 
   keepWritten(weeks, program, placed, built, easyPace);
+  // Move a little easy running onto a weekday without changing the next long run's progression.
+  if (isRacePlan && effectiveDistance === "semi" && config.runnerLevel !== "beginner") {
+    const usual = weeks[0].sessions.find((s) => s.workoutId === EASY_RUN)?.estimatedDurationMin ?? 0;
+    for (const week of weeks.slice(1, -1)) {
+      const long = week.sessions.find((s) => s.sessionType === "long_run");
+      const easy = week.sessions.filter((s) => s.workoutId === EASY_RUN);
+      if (usual > 40 || !long || long.scaledRepetitions || week.isRecoveryWeek || week.phase === "taper" || week.intermediateRace || easy.length < 2 || long.estimatedDurationMin < 85) continue;
+      const extra = Math.min(10, 5 * Math.floor((long.estimatedDurationMin - 70) / 15));
+      const jog = easy.at(-1)!;
+      // Nor a longer step up to the next full week
+      const next = weeks.find((w) => w.weekNumber > week.weekNumber && !w.isRecoveryWeek)?.sessions.find((s) => s.sessionType === "long_run");
+      if (next && next.estimatedDurationMin - (long.estimatedDurationMin - extra) > 15) continue;
+      if (jog.estimatedDurationMin + extra > Math.min(50, (long.estimatedDurationMin - extra) * 0.8)) continue;
+      for (const [session, minutes] of [[long, long.estimatedDurationMin - extra], [jog, jog.estimatedDurationMin + extra]] as const) {
+        session.estimatedDurationMin = session.targetDurationMin = minutes;
+        session.targetDistanceKm = Math.round(minutes / easyPace * 2) / 2;
+        session.loadScore = computeBlockLoad(minutes, 2);
+      }
+      week.targetLongRunKm = long.targetDistanceKm;
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // A 5K grows its long run slowly; the extra threshold work stays on weekdays.
+  if (isRacePlan && effectiveDistance === "5K" && program.second?.some((step) => step.startsWith("THR-"))) {
+    const first = weeks[0].sessions.find((s) => s.sessionType === "long_run")!.estimatedDurationMin;
+    for (const week of weeks.slice(1, -1)) {
+      const long = week.sessions.find((s) => s.sessionType === "long_run");
+      const most = first + Math.floor((week.weekNumber - 1) / 2) * 5;
+      if (!long || long.estimatedDurationMin <= most) continue;
+      const distance = Math.floor(most / longRunPace * 2) / 2;
+      let spare = long.targetDistanceKm! - distance;
+      long.estimatedDurationMin = long.targetDurationMin = most;
+      long.targetDistanceKm = distance;
+      long.loadScore = computeBlockLoad(most, 2);
+      for (const jog of week.sessions.filter((s) => s.workoutId === EASY_RUN)) {
+        while (spare > 0.5 && jog.estimatedDurationMin + 5 <= most * 0.8) {
+          const minutes = jog.estimatedDurationMin + 5;
+          const km = Math.round(minutes / easyPace * 2) / 2;
+          spare -= km - jog.targetDistanceKm!;
+          jog.estimatedDurationMin = jog.targetDurationMin = minutes;
+          jog.targetDistanceKm = km;
+          jog.loadScore = computeBlockLoad(minutes, 2);
+        }
+      }
+      week.targetLongRunKm = distance;
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // Keep the specific peak in its week. Speed replaces an earlier repetition,
+  // preferably just after a light week, and never the final race-pace session.
+  if (program.faster) {
+    const specific = weeks.slice(0, -1).flatMap((week, i) => {
+      const session = week.sessions.find((s) => /^RP-(018|025)$/.test(s.workoutId));
+      return session ? [{ week, session, otherQuality: week.sessions.some((s) => s !== session && s.isKeySession), afterLight: !!weeks[i - 1]?.isRecoveryWeek }] : [];
+    });
+    const effort = (s: PlanSession) => (s.workoutId === "RP-018" ? 5 : 8) * (s.scaledRepetitions ?? 1);
+    const peak = Math.max(0, ...specific.map(({ session }) => effort(session)));
+    const firstPeak = specific.findIndex(({ session }) => effort(session) === peak);
+    let consecutive = 0;
+    for (let i = 0; i < specific.length; i++) {
+      const current = specific[i];
+      consecutive++;
+      if (current.otherQuality && consecutive <= 3) { consecutive = 0; continue; }
+      if (!(current.afterLight && consecutive >= 2 && i < specific.length - 1) && consecutive <= 3) continue;
+      let at = current.otherQuality || i === specific.length - 1 || stepOf(current.session) === program.main.at(-1) ? i - 1 : i;
+      if (at === firstPeak) at--;
+      if (at < 0) continue;
+      const { week, session } = specific[at];
+      const faster = buildSession({ slot: stepSlot(program.faster, session.dayOfWeek), raceDistance: effectiveDistance, allWorkouts, paces, racePace });
+      if (faster) {
+        week.sessions = week.sessions.map((s) => s === session ? faster : s);
+        // The faster work is shorter. Its spare kilometres stay easy.
+        let spare = (session.targetDistanceKm ?? 0) - (faster.targetDistanceKm ?? 0);
+        const long = week.sessions.find((s) => s.sessionType === "long_run")!;
+        const lastFull = [...weeks].reverse().find((w) => w.weekNumber < week.weekNumber && !w.isRecoveryWeek);
+        const usual = lastFull?.sessions.find((s) => s.workoutId === EASY_RUN)?.estimatedDurationMin ?? 0;
+        for (const jog of week.sessions.filter((s) => s.workoutId === EASY_RUN)) {
+          while (spare > 0.5 && jog.estimatedDurationMin + 5 <= Math.min(usual + 5, long.estimatedDurationMin * 0.8)) {
+            const minutes = jog.estimatedDurationMin + 5;
+            const distance = Math.round(minutes / easyPace * 2) / 2;
+            spare -= distance - (jog.targetDistanceKm ?? 0);
+            jog.estimatedDurationMin = jog.targetDurationMin = minutes;
+            jog.targetDistanceKm = distance;
+            jog.loadScore = computeBlockLoad(minutes, 2);
+          }
+        }
+        week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+        consecutive = current.otherQuality ? 0 : i - at;
+      }
+    }
+  }
+  // On a 10K, the easy runs grow by five minutes at most from one full week to the next
+  if (isRacePlan && effectiveDistance === "10K" && program.faster) {
+    let usual = Infinity, longest = Infinity, km = Infinity;
+    for (const week of weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1))) {
+      const easy = week.sessions.filter((s) => s.workoutId === EASY_RUN);
+      const long = week.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? 0;
+      // When the long run takes a real step and the week a tenth more, the easy runs wait for the next one
+      const most = long >= longest + 10 && week.targetKm! > km * 1.1 ? usual : usual + 5;
+      for (const s of easy) if (s.estimatedDurationMin > most) resize(s, most, easyPace);
+      longest = long;
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+      km = week.targetKm;
+      usual = Math.max(0, ...easy.map((s) => s.estimatedDurationMin)) || usual;
+    }
+  }
+  // Two weeks before the race, the hard session is what counts: the easy runs stop growing, and a long run already done is not done again
+  if (isRacePlan && effectiveDistance !== "marathon") {
+    const full = weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1));
+    const last = full.at(-1), before = full.at(-2);
+    if (last && before && last.weekNumber === weeks.length - 2 && full.length > 3) {
+      const easyOf = (w: PlanWeek) => w.sessions.filter((s) => s.workoutId === EASY_RUN);
+      const usual = Math.max(0, ...easyOf(before).map((s) => s.estimatedDurationMin));
+      for (const s of easyOf(last)) if (usual && s.estimatedDurationMin > usual) resize(s, usual, easyPace);
+      const long = last.sessions.find((s) => s.sessionType === "long_run" && !s.scaledRepetitions);
+      const longest = Math.max(0, ...full.slice(0, -1).flatMap((w) => w.sessions.filter((s) => s.sessionType === "long_run").map((s) => s.estimatedDurationMin)));
+      if (long && longest >= 75 && (config.runnerLevel !== "beginner" || effectiveDistance === "semi")) {
+        const hardest = Math.max(0, ...last.sessions.filter((s) => s.isKeySession).map((s) => s.estimatedDurationMin));
+        const most = Math.max(usual / (hardest && config.runnerLevel === "beginner" ? EASY_SHARE_OF_LONG : MOST_OF_LONG), hardest + 5, long.estimatedDurationMin <= longest ? longest * 0.85 : effectiveDistance === "semi" || isTrailDistance(effectiveDistance) ? Infinity : longest);
+        if (long.estimatedDurationMin > most) resize(long, Math.ceil(most / 5) * 5, longRunPace);
+        if (long.workoutId === LONG_RUN_WALK && long.estimatedDurationMin <= WALK_BREAKS_OVER_MIN) long.workoutId = LONG_RUN;
+      }
+      const taper = weeks[weeks.length - 2].sessions.find((s) => s.sessionType === "long_run");
+      if (taper && config.runnerLevel === "beginner" && effectiveDistance === "semi" && taper.estimatedDurationMin > longest * 0.6) resize(taper, Math.round((longest * 0.6) / 5) * 5, longRunPace);
+      if (taper?.workoutId === LONG_RUN_WALK && taper.estimatedDurationMin <= WALK_BREAKS_OVER_MIN) taper.workoutId = LONG_RUN;
+      last.targetLongRunKm = last.sessions.find((s) => s.sessionType === "long_run")?.targetDistanceKm ?? last.targetLongRunKm;
+      last.targetKm = Math.round(last.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // The easy runs of the last two weeks are shorter than those of the last full one
+  if (isRacePlan) {
+    const lastFull = [...weeks].reverse().find((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1));
+    const usual = Math.max(0, ...(lastFull?.sessions ?? []).filter((s) => s.workoutId === EASY_RUN).map((s) => s.estimatedDurationMin));
+    for (const week of usual ? weeks.slice(-2).filter((w) => w !== lastFull) : []) {
+      const most = week === weeks.at(-1) ? Math.min(35, usual) : Math.max(25, usual - 5);
+      for (const s of week.sessions) if (s.workoutId === EASY_RUN && s.estimatedDurationMin > most) resize(s, most, easyPace);
+      // Whoever runs an hour a day loses the feel of it on twenty minutes: before a 5K, only the last jog is that short
+      const race = week === weeks.at(-1) && effectiveDistance === "5K" && (config.runnerLevel === "advanced" || config.runnerLevel === "elite") ? week.sessions.find((s) => s.workoutId === "__race_day__")?.dayOfWeek : undefined;
+      const least = Math.min(most, Math.floor((usual * 0.6) / 5) * 5);
+      if (race !== undefined) for (const s of week.sessions) if (s.workoutId === EASY_RUN && race - s.dayOfWeek > 1 && s.estimatedDurationMin < least) resize(s, least, easyPace);
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // Every hard session of the last full week of a trail plan was done before: one step less, the race is two weeks away
+  if (isRacePlan && isTrailDistance(effectiveDistance) && config.runnerLevel !== "beginner") {
+    const full = weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1));
+    const last = full.at(-1);
+    const isHill = (s: PlanSession) => s.isKeySession && s.sessionType !== "long_run";
+    const done = new Set(full.slice(0, -1).flatMap((w) => w.sessions.filter(isHill).map(stepOf)));
+    if (last && full.length > 5 && last.sessions.filter(isHill).every((s) => done.has(stepOf(s)))) {
+      last.sessions = last.sessions.map((s) => {
+        const steps = isHill(s) ? [program.main, program.second ?? []].find((list) => list.includes(stepOf(s))) : undefined;
+        const easier = steps?.[steps.indexOf(stepOf(s)) - 1];
+        return (easier && buildSession({ slot: stepSlot(easier, s.dayOfWeek), raceDistance: effectiveDistance, allWorkouts, paces, racePace, elevationGain: config.elevationGain })) || s;
+      });
+      last.targetKm = Math.round(last.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // Once the long run of a marathon reaches two and a half hours, it alone grows
+  if (isRacePlan && effectiveDistance === "marathon" && config.daysPerWeek >= 5) {
+    let most = 0, usual = 0;
+    for (const week of weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1))) {
+      const easy = week.sessions.filter((s) => s.workoutId === EASY_RUN);
+      const long = week.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? 0;
+      if (most >= LONG_ENOUGH_ALONE_MIN && usual) for (const s of easy) if (s.estimatedDurationMin > usual) resize(s, usual, easyPace);
+      if (most < LONG_ENOUGH_ALONE_MIN) usual = Math.max(0, ...easy.map((s) => s.estimatedDurationMin));
+      most = Math.max(most, long);
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // An advanced 5K keeps some speed in its taper: six fast minutes on the second hard day
+  if (isRacePlan && effectiveDistance === "5K" && program.second && config.runnerLevel !== "intermediate") {
+    const week = weeks.at(-2), before = weeks.at(-3);
+    const day = before?.sessions.filter((s) => s.isKeySession && s.sessionType !== "long_run").at(-1)?.dayOfWeek;
+    const jog = week?.phase === "taper" && !week.isRecoveryWeek ? week.sessions.find((s) => s.workoutId === EASY_RUN && s.dayOfWeek === day) : undefined;
+    const isClear = jog && !week!.sessions.some((s) => s !== jog && (s.isKeySession || s.sessionType === "long_run") && Math.abs(s.dayOfWeek - jog.dayOfWeek) <= 1);
+    const fast = isClear && buildSession({ slot: stepSlot("VMA-006 x6", jog.dayOfWeek), raceDistance: effectiveDistance, allWorkouts, paces, racePace });
+    if (fast) {
+      week!.sessions = week!.sessions.map((s) => (s === jog ? fast : s));
+      week!.targetKm = Math.round(week!.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // More than three full weeks in a row before a marathon: the week whose long run holds the race pace breathes on its easy runs
+  if (isRacePlan && effectiveDistance === "marathon" && config.daysPerWeek >= 5) {
+    const isFullWeek = (w?: PlanWeek) => !!w && !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace && w !== weeks.at(-1);
+    weeks.forEach((week, i) => {
+      if (!isFullWeek(week) || !isFullWeek(weeks[i - 1]) || !week.sessions.some((s) => s.sessionType === "long_run" && s.scaledRepetitions)) return;
+      let from = i, to = i;
+      while (isFullWeek(weeks[from - 1])) from--;
+      while (isFullWeek(weeks[to + 1])) to++;
+      if (to - from + 1 <= 3) return;
+      // A second hard session leaves less room: its easy runs give up ten minutes
+      const less = week.sessions.some((s) => s.isKeySession && s.sessionType !== "long_run") ? 10 : 5;
+      for (const s of week.sessions) if (s.workoutId === EASY_RUN && s.estimatedDurationMin >= 45) resize(s, s.estimatedDurationMin - less, easyPace);
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    });
+  }
+  // A half marathon stays at race pace for weeks: one of them goes to the threshold
+  if (isRacePlan && effectiveDistance === "semi" && !program.second && aimsAtTime(config) && config.runnerLevel !== "beginner") {
+    const atRacePace = weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && w !== weeks.at(-1)).flatMap((week) => week.sessions.filter((s) => s.workoutId.startsWith("RP-")).map((s) => ({ week, s })));
+    // The one that would repeat the week before it: every step is still climbed
+    const repeated = atRacePace.find(({ s }, i) => i > 0 && stepOf(s) === stepOf(atRacePace[i - 1].s));
+    if (atRacePace.length >= 5 && repeated) {
+      const { week, s } = repeated;
+      const threshold = buildSession({ slot: stepSlot("THR-002 x3", s.dayOfWeek), raceDistance: effectiveDistance, allWorkouts, paces, racePace });
+      if (threshold) week.sessions = week.sessions.map((x) => (x === s ? threshold : x));
+      week.targetKm = Math.round(week.sessions.reduce((sum, x) => sum + (x.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // The taper of a first marathon goes down by steps: its first long run keeps seven tenths of the longest
+  if (isRacePlan && effectiveDistance === "marathon" && config.runnerLevel === "beginner") {
+    const at = weeks.findIndex((w) => w.phase === "taper");
+    const taper = weeks[at], before = weeks[at - 1];
+    const long = taper?.sessions.find((s) => s.sessionType === "long_run");
+    if (long && before && at < weeks.length - 2 && !taper.isRecoveryWeek && !taper.intermediateRace && !before.isRecoveryWeek && !before.intermediateRace && taper.targetKm! < before.targetKm! * 0.65) {
+      const longest = before.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? 0;
+      const gentler = Math.floor((longest * 0.7) / 5) * 5;
+      if (gentler > long.estimatedDurationMin) resize(long, gentler, longRunPace);
+      taper.targetLongRunKm = long.targetDistanceKm;
+      taper.targetKm = Math.round(taper.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
   const withinLevel = allWorkouts.filter((w) => DIFFICULTY_LEVELS[w.difficulty] <= DIFFICULTY_LEVELS[config.runnerLevel]);
-  varyWritten(weeks, config, program, (step, slotType, dayOfWeek) => buildSession({
+  const buildForm = (step: string, slotType: "key_quality" | "easy" | "long_run", dayOfWeek: number) => buildSession({
     slot: { ...stepSlot(step, dayOfWeek), slotType },
     raceDistance: effectiveDistance,
     allWorkouts: withinLevel,
     paces,
     racePace,
     elevationGain: config.elevationGain,
-  }));
+  });
+  const descents = placeDescents(weeks, config, buildForm);
+  // Descents are hard on the thighs: the strength keeps away from them as from a hard day
+  for (const s of descents) s.isKeySession = true;
+  // Reserve strength days before choosing the varied easy run.
+  // Evidence: Ronnestad et al. (2014), periodized strength training alongside
+  // endurance improves performance more than endurance alone.
+  if (config.includeStrength) {
+    const { addStrengthSuggestions } = await import("./strengthIntegration");
+    // Jumps and heavy bars have no place in the weeks after an injury, whatever the level
+    await addStrengthSuggestions(weeks, config.strengthFrequency ?? 2, purpose === "return_from_injury" ? "beginner" : config.runnerLevel);
+  }
+
+  for (const s of descents) s.isKeySession = false;
+
+  varyWritten(weeks, config, program, buildForm);
+  if (isRacePlan && !isTrailDistance(effectiveDistance)) placeTest(weeks, config, buildForm);
+  // One record at a time: beside each new longest run of an intermediate's marathon, less threshold
+  if (isRacePlan && effectiveDistance === "marathon" && !program.second && config.runnerLevel === "intermediate") {
+    let longest = 0;
+    const shorter = ["THR-023 x2", "THR-022 x5"]; // 20 minutes instead of 32
+    for (const week of weeks.filter((w) => !w.isRecoveryWeek && w.phase !== "taper" && !w.intermediateRace)) {
+      const long = week.sessions.find((s) => s.sessionType === "long_run")?.estimatedDurationMin ?? 0;
+      const hard = long > longest && long >= LONG_ENOUGH_ALONE_MIN ? week.sessions.find((s) => /^THR-0(02 x4|22 x8)$/.test(stepOf(s))) : undefined;
+      longest = Math.max(longest, long);
+      const form = hard && shorter[0] ? buildForm(shorter.shift()!, "key_quality", hard.dayOfWeek) : null;
+      if (!hard || !form) continue;
+      week.sessions = week.sessions.map((s) => (s === hard ? { ...form, standsFor: hard.standsFor ?? stepOf(hard) } : s));
+      week.targetKm = Math.round(week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0));
+    }
+  }
+  // The marathon blocks of a long run cover more ground than its easy minutes
+  for (const week of weeks) for (const s of week.sessions) {
+    const pace = s.sessionType === "long_run" && s.paceNotes?.find((note) => note.zone === "M");
+    const fast = blockMinutes(stepOf(s)) * (s.scaledRepetitions ?? 0);
+    if (!pace || !fast) continue;
+    s.targetDistanceKm = Math.max(s.targetDistanceKm!, Math.round(((s.estimatedDurationMin - fast) / longRunPace + (2 * fast) / (pace.paceMinKm + pace.paceMaxKm)) * 2) / 2);
+    week.targetLongRunKm = s.targetDistanceKm;
+    week.targetKm = Math.round(week.sessions.reduce((sum, x) => sum + (x.targetDistanceKm ?? 0), 0));
+  }
+  const climbs = steepenLongRuns(weeks, { ...config, raceDistance: effectiveDistance }, easyPace);
+
+  // Three to five weeks before a trail race for a time, one long run rehearses its effort, and a shorter share of it two weeks or more before
+  const isRehearsal = (w: PlanWeek) => !w.isRecoveryWeek && !w.intermediateRace && w.phase !== "taper" && w.sessions.some((s) => s.sessionType === "long_run" && s.estimatedDurationMin >= 120);
+  const withRaceEffort = isRacePlan && isTrailDistance(effectiveDistance) && config.runnerLevel !== "beginner" && aimsAtTime(config)
+    ? weeks.slice(-6, -3).filter(isRehearsal).at(-1) : undefined;
+  const firstTry = withRaceEffort && weeks.slice(-8).filter((w) => w.weekNumber <= withRaceEffort.weekNumber - 2 && isRehearsal(w)).at(-1);
 
   const templates = new Map(allWorkouts.map((w) => [w.id, w]));
   for (const week of weeks) {
     week.sessions = week.sessions.map((s) => runByEffort(s, !!(config.vma || config.targetPaceMinKm), !!config.raceDate && week === weeks.at(-1)));
-    week.sessions = week.sessions.map((s) =>
-      withFinalNotes(s, templates.get(s.workoutId), effectiveDistance, config.elevationGain));
+    week.sessions = week.sessions.map((s) => s.workoutId === "__race_day__" ? withRaceDayAdvice(s, config, weeks.some((w) => w.weekNumber >= weeks.length - 5 && w.sessions.some((x) => x.workoutId === LONG_RUN_WALK)))
+      : withFinalNotes(s, templates.get(s.workoutId), effectiveDistance, config.elevationGain, climbs.get(week.weekNumber), { isForATime: aimsAtTime(config), raceEffortMin: s.sessionType !== "long_run" ? 0 : week === withRaceEffort ? 15 : week === firstTry ? 10 : 0, isToFinish: config.runnerLevel === "beginner" && !aimsAtTime(config) }));
     week.weeklyLoadScore = Math.round(week.sessions.reduce((sum, s) => sum + (s.loadScore ?? 0), 0));
   }
   peakLongRunKm = Math.max(0, ...weeks.flatMap((w) =>
@@ -851,15 +1187,6 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
     ? generatePlanName(config)
     : generateNonRacePlanName(purpose, totalWeeks);
 
-  // Step 12b: Add strength training suggestions (if enabled)
-  // Evidence: Ronnestad et al. (2014), periodized strength training alongside
-  // endurance improves performance more than endurance alone.
-  if (config.includeStrength) {
-    const { addStrengthSuggestions } = await import("./strengthIntegration");
-    // Jumps and heavy bars have no place in the weeks after an injury, whatever the level
-    await addStrengthSuggestions(weeks, config.strengthFrequency ?? 2, purpose === "return_from_injury" ? "beginner" : config.runnerLevel);
-  }
-
   // Step 12c: Rien après la course dans sa semaine. Le renfo se posait sur
   // n'importe quel jour libre, y compris le lendemain d'une course du mardi.
   if (isRacePlan) {
@@ -867,6 +1194,10 @@ async function buildPlan(config: AssistedPlanConfig, stepsWait = false): Promise
     const race = raceWeek?.sessions.find((s) => s.workoutId === "__race_day__");
     if (race) {
       raceWeek.sessions = raceWeek.sessions.filter((s) => s.dayOfWeek <= race.dayOfWeek);
+      if (config.runnerLevel === "beginner" || config.runnerLevel === "intermediate") {
+        const rest = [1, 2, 3].map((gap) => race.dayOfWeek - gap).find((day) => day >= 0 && !raceWeek.sessions.some((s) => s.dayOfWeek === day && s.sessionType !== "strength"));
+        if (rest !== undefined) raceWeek.sessions = raceWeek.sessions.filter((s) => s.dayOfWeek !== rest);
+      }
       const before = weeks.at(-2);
       if (before) {
         before.sessions = before.sessions.filter((s) => s.sessionType !== "strength" || race.dayOfWeek + 7 - s.dayOfWeek > 2);

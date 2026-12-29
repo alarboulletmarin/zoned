@@ -223,8 +223,8 @@
       ],
       "mainSetTemplate": [
         {
-          "description": "6x250m côte à 90-95%",
-          "descriptionEn": "6x250m hill at 90-95%",
+          "description": "6x250m en côte, fort mais régulier, sans sprinter",
+          "descriptionEn": "6x250m uphill, hard but even, not a sprint",
           "distanceM": 250,
           "zone": "Z4-Z5",
           "repetitions": 6,
@@ -244,8 +244,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "250m côte à 90-95%",
-              "descriptionEn": "250m hill at 90-95%",
+              "description": "250m en côte, fort mais régulier, sans sprinter",
+              "descriptionEn": "250m uphill, hard but even, not a sprint",
               "distanceM": 250,
               "zone": "Z4-Z5",
               "intensityType": "I",

@@ -32,6 +32,7 @@ import { PlanStatsSection } from "@/components/domain/PlanStatsSection";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useLanguage, usePickLang, usePickLocale, copyLanguages } from "@/lib/i18n-utils";
+import { raceDayAdvice } from "@/lib/planUtils";
 import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 
 /**
@@ -463,6 +464,9 @@ export function PrebuiltPlanDetailPage() {
                                           session.workoutId}
                                       </span>
                                     )}
+                                    {isRaceDay && raceDayAdvice(pick(session, "notes")).map((line) => (
+                                      <span key={line} className="zn-pw__sess-why">{line}</span>
+                                    ))}
                                   </div>
 
                                   <span className="zn-mono zn-pw__sess-marks">

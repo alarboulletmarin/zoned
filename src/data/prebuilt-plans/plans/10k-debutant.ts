@@ -688,12 +688,12 @@ export const plan10kDebutant: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 3,
-          "workoutId": "FAR-010",
-          "sessionType": "fartlek",
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
           "isKeySession": true,
           "estimatedDurationMin": 36,
-          "notes": "Plus vif que ton footing, sans sprinter\n8 fois 30 s",
-          "notesEn": "Livelier than your easy run, not a sprint\n8 times 30 s",
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n8 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n8 times 60 m",
           "targetDurationMin": 36,
           "loadScore": 44.2,
           "scaledRepetitions": 8,
@@ -867,8 +867,8 @@ export const plan10kDebutant: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 0,
-          "notes": "Jour de course - 10K",
-          "notesEn": "Race day - 10K"
+          "notes": "Jour de course - 10K\nPars plus lentement que tu n'en as envie. Accélère seulement après le 7e km, si tu te sens bien.",
+          "notesEn": "Race day - 10K\nStart slower than you feel like. Speed up only after km 7, if you feel good."
         }
       ],
       "weekLabel": "Semaine de course",

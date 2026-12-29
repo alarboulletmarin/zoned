@@ -30,6 +30,7 @@ import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { IntermediateGoal, PlanSession } from "@/types/plan";
 import { activityKindOf } from "@/lib/activitySession";
 import { sessionDiscipline } from "@/lib/planStats";
+import { raceDayAdvice } from "@/lib/planUtils";
 import type { PlanWeekModel, PlanWeekSession } from "@/lib/planWeekModel";
 import type { usePlanDrag } from "./usePlanDrag";
 import { usePlanFormats } from "./planFormat";
@@ -201,6 +202,9 @@ export function PlanDayList({
             <span className="zn-plansess__racename">
               <span>{intermediate ? t("page.race.intermediate") : t("page.race.title")}</span>
               {sub && <span className="zn-plansess__racesub">{sub}</span>}
+              {!intermediate && raceDayAdvice(pickLang(session, "notes")).map((line) => (
+                <span key={line} className="zn-plansess__racesub">{line}</span>
+              ))}
             </span>
           </div>
         </div>
