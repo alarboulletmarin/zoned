@@ -132,8 +132,11 @@
     "vmaSuggestion": "vVO2max {{vma}} km/h, empfohlenes Niveau: ",
     "vmaSuggestionSuffix": ".",
     "vmaPlaceholder": "14,5",
-    "vmaHint": "Optional. Ohne diesen Wert wird das Tempo im Plan anhand deines Niveaus geschätzt.",
-    "vmaUnknown": "Ich kenne sie nicht"
+    "vmaHint": "Optional. Ohne diesen Wert wird das Tempo im Plan anhand deiner Zielzeit oder deines Niveaus geschätzt.",
+    "vmaIgnored": "Die vVO2max liegt zwischen 5 und 30 km/h. Dieser Wert wird nicht verwendet.",
+    "vmaUnknown": "Ich kenne sie nicht",
+    "vmaExplain": "Kein Problem: Deine Tempi werden nach deiner Zielzeit oder deinem Niveau geschätzt. Die VMA ist das Tempo, das du bei vollem Einsatz etwa sechs Minuten halten kannst.",
+    "vmaTest": "Messen (neuer Tab)"
   },
   "config": {
     "title": "Konfiguration",
@@ -205,7 +208,7 @@
     "prebuilt": "Vorlage",
     "planEnded": "Dieser Plan ist beendet. Er bleibt als Trainingsverlauf verfügbar.",
     "estimatedPacesTitle": "Geschätzte, nicht gemessene Tempowerte",
-    "estimatedPaces": "Das Tempo in deinem Plan wurde anhand deines Niveaus geschätzt. Gib deine vVO2max ein, um kommende Einheiten zu personalisieren.",
+    "estimatedPaces": "Das Tempo in deinem Plan wurde anhand deiner Zielzeit oder deines Niveaus geschätzt. Gib deine vVO2max ein, um kommende Einheiten zu personalisieren.",
     "estimatedPacesVma": "Deine vVO2max",
     "estimatedPacesSubmit": "Tempo aktualisieren",
     "estimatedPacesSaved": "vVO2max gespeichert und Tempo aktualisiert",
@@ -262,10 +265,12 @@
     "toggleDone": "Einheit abschließen",
     "completedCount": "{{done}}/{{total}} erledigt",
     "confirmTitle": "Diese Woche abschließen?",
-    "confirmDescription": "In Woche {{week}} sind noch {{count}} Einheiten offen. Markiere sie ausdrücklich als ausgelassen oder komme später darauf zurück.",
+    "confirmDescription_one": "Woche {{week}} hat noch {{count}} nicht erfasste Einheit. Wähle, ob du sie als ausgelassen markierst oder später zurückkommst.",
+    "confirmDescription_other": "Woche {{week}} hat noch {{count}} nicht erfasste Einheiten. Wähle, ob du sie als ausgelassen markierst oder später zurückkommst.",
     "markRemainingSkipped": "Offene als ausgelassen markieren",
     "keepForLater": "Offen lassen",
-    "keptForLater": "{{count}} Einheiten bleiben für später offen",
+    "keptForLater_one": "{{count}} Einheit bleibt für später offen",
+    "keptForLater_other": "{{count}} Einheiten bleiben für später offen",
     "modifiedBadge": "Angepasst",
     "saved": "Einheit gespeichert"
   },
@@ -289,7 +294,9 @@
     },
     "noteLabel": "Notiz",
     "notePlaceholder": "Optional: Müdigkeit, Wetter, Gefühl…",
-    "save": "Speichern"
+    "save": "Speichern",
+    "rpeHint": "RPE: die gefühlte Anstrengung, von 1 (sehr leicht) bis 10 (alles gegeben).",
+    "tooHard": "Diese Einheit sollte locker sein und war für dich sehr hart. Das passiert, du kannst den Rest leichter machen."
   },
   "rpe": {
     "title": "RPE, subjektives Belastungsempfinden",
@@ -483,6 +490,7 @@
     "importReadError": "Die Datei konnte nicht gelesen werden.",
     "buildArc": "Noch kein Plan.",
     "buildArcDesc": "Ein Plan verbindet deinen Wettkampf, sein Datum und deine Trainingstage. Der Generator gestaltet die Wochen, das Cockpit zeigt dir die heutige Einheit.",
+    "noTriathlon": "Hier gibt es keinen Triathlonplan. Die Pläne bereiten auf das Laufen vor, auf der Straße und im Trail.",
     "createFirst": "Meinen Plan erstellen",
     "deleteTitle": "Diesen Plan löschen?",
     "deleteConfirm": "„{{name}}“ wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
@@ -584,8 +592,8 @@
     "sessionsCount": "{{count}} Einheiten",
     "difficulty": {
       "beginner": "Einsteiger",
-      "intermediate": "Fortgeschritten",
-      "advanced": "Erfahren",
+      "intermediate": "Geübt",
+      "advanced": "Fortgeschritten",
       "elite": "Elite"
     },
     "day": {
@@ -647,7 +655,6 @@
     "cross_training": "Aktivitäten"
   },
   "unavailability": {
-    "title": "Abwesenheiten",
     "add": "Hinzufügen",
     "addTitle": "Abwesenheit hinzufügen",
     "singleDay": "Einzelner Tag",
@@ -662,25 +669,90 @@
     "reasonOther": "Sonstiges",
     "note": "Notiz",
     "blocked": "Gesperrt",
-    "empty": "Keine Abwesenheiten",
-    "delete": "Löschen"
+    "empty": "Keine Abwesenheiten"
+  },
+  "adaptPlan": {
+    "title": "Meinen Plan anpassen",
+    "help": "Erst wenn du zustimmst, ändert sich etwas.",
+    "back": "Zurück",
+    "preview": "Änderungen ansehen",
+    "apply": "Anwenden",
+    "keep": "Aktuellen Plan behalten",
+    "suggested": "Anhand deiner letzten Einheiten",
+    "stale": "Dein Plan hat sich inzwischen geändert. Hier ist die aktualisierte Vorschau.",
+    "reason": {
+      "holiday": {
+        "title": "Urlaub",
+        "help": "Gar nicht, wenig oder wie gewohnt laufen"
+      },
+      "unavailable": {
+        "title": "Nicht verfügbar",
+        "help": "Tage, an denen du nicht laufen kannst"
+      },
+      "rest": {
+        "title": "Ruhe nötig",
+        "help": "Ermüdung, leichte Schmerzen, Krankheit"
+      },
+      "too_easy": {
+        "title": "Zurzeit zu leicht",
+        "help": "Etwas mehr laufen"
+      },
+      "too_hard": {
+        "title": "Zurzeit zu hart",
+        "help": "Die nächsten Einheiten leichter machen"
+      }
+    },
+    "holiday": {
+      "question": "Wirst du laufen?",
+      "none": "Gar nicht",
+      "noneHelp": "Die Einheiten an diesen Tagen werden entfernt",
+      "light": "Ein wenig",
+      "lightHelp": "Drei lockere Läufe pro Woche, jeweils höchstens 40 min",
+      "usual": "Wie gewohnt",
+      "usualHelp": "Die gleichen Einheiten, an einem anderen Ort"
+    },
+    "rest": {
+      "question": "Was ist los?",
+      "fatigue": "Ermüdung",
+      "fatigueHelp": "Alle Einheiten werden locker",
+      "pain": "Leichte Schmerzen",
+      "painHelp": "Drei Tage Ruhe, dann Rad oder Schwimmen und ein sanfter Wiedereinstieg",
+      "illness": "Krankheit",
+      "illnessHelp": "Keine Einheiten",
+      "care": "Lass anhaltende Schmerzen oder Fieber ärztlich abklären.",
+      "carePain": "Lauf erst wieder, wenn nichts wehtut, und hör auf, wenn der Schmerz zurückkommt. Hält er an, lass ihn ärztlich abklären."
+    },
+    "since": {
+      "question": "Seit wann?",
+      "1": "Seit dieser Woche",
+      "2": "Seit zwei Wochen oder länger"
+    },
+    "daysOff": {
+      "list": "Deine Abwesenheiten",
+      "remove": "{{dates}} entfernen",
+      "removeNote": "Wenn du ein Datum entfernst, kommen bereits entfernte Einheiten nicht zurück."
+    },
+    "change": {
+      "count_one": "{{count}} Einheit ändert sich",
+      "count_other": "{{count}} Einheiten ändern sich",
+      "none": "Keine Einheit ändert sich.",
+      "noneEasy": "In den nächsten Wochen lässt sich nichts ohne Risiko hinzufügen.",
+      "noneHard": "In den nächsten Wochen gibt es nichts zu erleichtern.",
+      "datesOnly": "Keine Einheit ändert sich. Deine Tage werden gespeichert.",
+      "removed": "{{from}} entfällt",
+      "moved": "{{from}}, verschoben auf {{day}}",
+      "swapped": "{{from}} wird zu {{to}}, {{duration}}",
+      "swappedMoved": "{{from}} wird zu {{to}}, {{duration}}, am {{day}}",
+      "resized": "{{from}}, {{duration}} statt {{was}}",
+      "return": "Vom {{from}} bis zum {{to}} steigst du sanft wieder ein.",
+      "race": "Dein Wettkampf bleibt am {{date}}.",
+      "goalAtRisk": "Nach dieser Pause bleibt bis zu deinem Wettkampf wenig Zeit: Nimm dir zuerst vor, ins Ziel zu kommen, ohne Zielzeit. Wirken die Tempi des Plans zu hart, lauf nach Gefühl. Wirkt der Wettkampf zu lang, wähle einen kürzeren.",
+      "raceWeekKept": "Die Wettkampfwoche bleibt unverändert, auch wenn deine Tage in diese Woche fallen.",
+      "undoable": "Der übrige Plan bleibt erhalten. Du kannst die Änderung direkt danach rückgängig machen."
+    }
   },
   "reschedule": {
-    "button": "Neu planen",
-    "title": "Automatische Neuplanung",
-    "description": "Geplante Einheiten an gesperrten Tagen werden als ausgelassen markiert",
-    "windowLabel": "Zeitraum",
-    "windowWeeks": "{{count}} Wochen",
-    "preview": "Änderungsvorschau",
-    "noChanges": "Keine Änderungen nötig",
-    "skippedSession": "Ausgelassen",
-    "skippedCount": "{{count}} Einheiten werden als ausgelassen markiert",
-    "apply": "Anwenden",
-    "applied": "Neuplanung angewendet",
-    "undo": "Rückgängig",
-    "undone": "Neuplanung rückgängig gemacht",
-    "blockedDrop": "An diesem Tag bist du nicht verfügbar",
-    "skippedIntact": "Der übrige Plan bleibt erhalten. Du kannst die Änderung direkt danach rückgängig machen."
+    "blockedDrop": "An diesem Tag bist du nicht verfügbar"
   },
   "crossTraining": {
     "cycling": "Radfahren",
@@ -712,9 +784,12 @@
     "title": "Stimmigkeit des Plans",
     "check": "Stimmigkeit prüfen",
     "clean": "Der Plan ist stimmig",
-    "errors": "{{count}} Fehler",
-    "warnings": "{{count}} Warnungen",
-    "infos": "{{count}} Hinweise",
+    "errors_one": "{{count}} Fehler",
+    "errors_other": "{{count}} Fehler",
+    "warnings_one": "{{count}} Warnung",
+    "warnings_other": "{{count}} Warnungen",
+    "infos_one": "{{count}} Hinweis",
+    "infos_other": "{{count}} Hinweise",
     "goToWeek": "Zu Woche {{week}}",
     "fix": "Korrigieren",
     "fixFailed": "Die Korrektur wurde nicht angewendet.",
@@ -731,13 +806,7 @@
     "applied": "Anpassung angewendet",
     "undo": "Rückgängig",
     "undone": "Anpassung rückgängig gemacht",
-    "volumeReduced": "Umfang reduziert",
-    "volumeIncreased": "Umfang erhöht",
-    "recoveryInserted": "Erholungswoche eingefügt",
-    "missedKey": "Schlüsseleinheit verpasst",
-    "weekN": "Woche {{week}}",
-    "fatigue": "Ermüdung",
-    "capacity": "Gute Form"
+    "weekN": "Woche {{week}}"
   },
   "raceRecovery": {
     "title": "Wettkampfbilanz",
@@ -805,7 +874,8 @@
     "menuRemove": "Erholung entfernen",
     "added": "Erholung nach dem Wettkampf hinzugefügt",
     "removed": "Erholung aus dem Plan entfernt",
-    "included": ", Erholung inbegriffen",
+    "included_one": ", danach {{count}} Woche Erholung",
+    "included_other": ", danach {{count}} Wochen Erholung",
     "refineHint_one": "{{count}} lockere Woche nach dem Wettkampf, die deine Bilanz danach anpasst.",
     "refineHint_other": "{{count}} lockere Wochen nach dem Wettkampf, die deine Bilanz danach anpasst.",
     "refine": "Erholung nach dem Wettkampf"
@@ -1139,6 +1209,14 @@
       "end_one": "{{count}} Woche, {{km}} km, bis {{date}}",
       "end_other": "{{count}} Wochen, {{km}} km, bis {{date}}",
       "label": "Die Zahlen des Plans ansehen"
+    },
+    "phaseHint": {
+      "base": "Basis: Du baust Ausdauer auf, vor allem mit lockerem Laufen.",
+      "build": "Aufbau: Die Einheiten werden nach und nach länger und schneller.",
+      "peak": "Spitze: die anspruchsvollsten Wochen, nah an der Belastung im Rennen.",
+      "taper": "Tapering: Du läufst weniger, um am Renntag frisch zu sein.",
+      "recovery": "Erholung: eine leichtere Woche, damit dein Körper Fortschritte macht.",
+      "afterRace": "Nach dem Wettkampf: Ruh dich erst aus, dann steig mit sehr lockeren Läufen wieder ein. Ein Spaziergang oder eine ruhige Radrunde, wenn du Lust hast, nichts davon ist Pflicht."
     }
   },
   "parcours": {
@@ -1148,8 +1226,8 @@
       "trail": "Trail",
       "weeksRange": "{{min}} bis {{max}} Wochen",
       "upTo": "bis {{km}} km",
-      "ready_one": "Fertig",
-      "ready_other": "{{count}} fertig",
+      "ready_one": "{{count}} fertiger Plan",
+      "ready_other": "{{count}} fertige Pläne",
       "readyA11y_one": "{{name}}, {{count}} fertiger Plan",
       "readyA11y_other": "{{name}}, {{count}} fertige Pläne",
       "noRace": "Kein Wettkampf in Sicht",
@@ -1225,10 +1303,18 @@
       "aimHint": {
         "finish": "Sanfte Steigerung, viel Ausdauer.",
         "time": "Gleichgewicht zwischen Intensität und Ausdauer.",
-        "compete": "Mehr Intensität, mehr Umfang."
+        "compete": "Mehr Intensität, mehr Umfang.",
+        "firstTime": "Ohne Zielzeit bleibt ein erster Plan nah an dem zum Ankommen: Trag deine unten ein, wenn du eine hast.",
+        "firstCompete": "Auf deinem Niveau ergeben Leistung und Zielzeit fast denselben Plan."
       },
       "see": "Meinen Plan ansehen",
-      "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus.",
+      "weeklyKmHint": "Dein Plan beginnt auf dieser Grundlage. Ohne Angabe startet er mit dem üblichen Umfang deines Niveaus. Du läufst noch nicht? Gib 0 ein.",
+      "weeklyKmMax": "Höchstens {{max}} km. Darüber startet der Plan bei {{max}} km.",
+      "weeklyKmWalkRun": "Dein Plan beginnt mit Laufen und Gehen im Wechsel: drei Läufe pro Woche, nie an zwei Tagen hintereinander.",
+      "weeklyKmFloor": "Bei {{sessions}} Einheiten hat eine Woche mindestens {{km}} km: Dein Plan beginnt dort, über deinem jetzigen Umfang.",
+      "weeklyKmAbove": "Mit {{sessions}} Einheiten startet dein Plan bei etwa {{km}} km.",
+      "weeklyKmAboveMore": "Um näher an {{km}} km zu kommen, wähle mehr Einheiten.",
+      "timeOptional": "Die Zielzeit ist freiwillig.",
       "chooseLevel": "Wähle dein Niveau, um deinen Plan zu sehen."
     },
     "preview": {
@@ -1244,13 +1330,21 @@
       "longest": "Längster Lauf",
       "create": "Plan erstellen",
       "noVma": "Tempo anhand deines Niveaus geschätzt, ohne vVO2max.",
+      "noVmaGoal": "Tempo nach deinem Ziel berechnet, ohne vVO2max.",
+      "noVmaGoalAs5k": "Tempo nach deinem Ziel berechnet, als würdest du 5 km in etwa {{time}} laufen. Ist das zu schnell für dich, setz dir ein vorsichtigeres Ziel oder gib deine vVO2max ein.",
       "noVmaLink": "Im Profil eintragen",
+      "shortTitle": "Etwas knapp für diese Distanz",
+      "short": "Mit diesem Ausgangspunkt und diesem Datum bleibt der Plan unter dem, was für dieses Rennen empfohlen wird. Ein späteres Datum, ein Tag mehr pro Woche oder ein kürzeres Rennen würden helfen. Du kannst ihn auch so erstellen und damit rechnen, gegen Ende etwas zu gehen.",
+      "goalTitle": "Sehr ehrgeiziges Ziel",
+      "goalEstimated": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h. Ohne deine bleibt der Plan beim Tempo einer VMA von {{vma}} km/h, für dein Niveau schon hoch. Setz dir ein vorsichtigeres Ziel oder gib deine VMA ein.",
+      "goalKnown": "Diese Zeit verlangt eine VMA von etwa {{required}} km/h, deine liegt bei {{vma}} km/h. Setz dir ein vorsichtigeres Ziel oder gib dir mehr Zeit.",
       "week1": "Deine erste Woche",
       "timeline": "Der Plan, Woche für Woche"
     },
     "refine": {
       "title": "Verfeinern",
       "summaryRoad": "Krafttraining, aktueller Umfang, Tempo, Vorbereitungswettkämpfe",
+      "summaryTime": "Kraft, aktueller Umfang, Vorbereitungsrennen",
       "summaryTrail": "Krafttraining, aktueller Umfang, Gelände, Vorbereitungswettkämpfe",
       "thisWeek": "Diese Woche starten",
       "thisWeekHint": "Woche 1 beginnt am {{date}}. Bereits vergangene Tage bleiben leer.",
@@ -1287,5 +1381,14 @@
     "copyFailed": "Kopieren fehlgeschlagen. Markiere die Nachricht von Hand.",
     "how": "So funktioniert es",
     "note": "Zoned speichert deine Daten erst, wenn du auf {{add}} tippst."
+  },
+  "repeatWeek": {
+    "title": "Diese Woche wiederholen",
+    "confirm": "Woche {{week}} kommt noch einmal. Dein Plan endet am {{date}}.",
+    "saved": "Woche wiederholt",
+    "limit": "Dein Plan ist auf {{max}} Wochen begrenzt.",
+    "started": "Eine spätere Woche hat bereits begonnen.",
+    "unsupported": "In diesem Plan kannst du keine Woche wiederholen.",
+    "week": "Diese Woche gehört nicht mehr zum Plan."
   }
 }

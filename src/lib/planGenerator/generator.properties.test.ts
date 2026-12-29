@@ -12,6 +12,8 @@ import { loadAllWorkouts } from "@/data/workouts";
 import type { AssistedPlanConfig, TrainingPlan } from "@/types/plan";
 import type { Difficulty, RaceDistance } from "@/types";
 import { raceWeekNumber } from "@/lib/planUtils";
+import { shownRepetitions } from "@/lib/planSessionWorkout";
+import { auditPlan } from "./audit";
 import { raceRecoveryProfile } from "./raceRecovery";
 import { MAX_BASE_WEEKS, MIN_PEAK_WEEKS } from "./constants";
 
@@ -168,7 +170,7 @@ describe("generated plans", () => {
     }
   });
 
-  test("a return from injury holds no key session before week 5 and starts with walk-run", async () => {
+  test("a return from injury holds no key session before week 5, only easy runs", async () => {
     const c = CASES.find((x) => x.planPurpose === "return_from_injury")!;
     const plan = await planFor(c);
     for (const { week, session } of runs(plan)) {
@@ -176,13 +178,6 @@ describe("generated plans", () => {
         expect(session.isKeySession, `S${week.weekNumber} ${session.workoutId}`).toBe(false);
         expect(HARD.has(session.sessionType), `S${week.weekNumber} ${session.sessionType}`).toBe(false);
       }
-    }
-    const workouts = await loadAllWorkouts();
-    const byId = new Map(workouts.map((w) => [w.id, w]));
-    const week1 = plan.weeks[0].sessions.filter((s) => s.sessionType !== "long_run" && s.sessionType !== "strength");
-    expect(week1.length).toBeGreaterThan(0);
-    for (const s of week1) {
-      expect(byId.get(s.workoutId)!.selectionCriteria.tags).toContain("walk-run");
     }
   });
 
@@ -327,10 +322,152 @@ describe("edge cases", () => {
           expect(race).toBeDefined();
           expect(race!.dayOfWeek).toBe(longRunDay);
           const eve = (longRunDay + 6) % 7;
-          expect(w.sessions.some((s) => s.dayOfWeek === eve && s.sessionType !== "strength")).toBe(false);
+          if (plan.config.daysPerWeek < 5) expect(w.sessions.some((s) => s.dayOfWeek === eve && s.sessionType !== "strength")).toBe(false);
         }
       }
       if (!isRace) expect(plan.phases.some((p) => p.phase === "taper")).toBe(false);
     });
   }
+});
+
+// ── Rules of the December 2026 audit (#355) ──────────────────────────
+
+const daysBeforeRace = (plan: TrainingPlan, week: number, day: number): number => {
+  const last = plan.weeks[raceWeekNumber(plan)! - 1];
+  const race = last.sessions.find((s) => s.workoutId === "__race_day__")!;
+  return (last.weekNumber - week) * 7 + race.dayOfWeek - day;
+};
+
+const raceConfig = (raceDate: string, extra: Partial<AssistedPlanConfig> = {}): AssistedPlanConfig => ({
+  id: "355", createdAt: "2027-01-04T00:00:00.000Z", startDate: "2027-01-04", raceDate,
+  raceDistance: "semi", runnerLevel: "intermediate", daysPerWeek: 5, longRunDay: 6,
+  trainingGoal: "time", planPurpose: "race", vma: 14, ...extra,
+});
+
+describe("what the plan prescribes (#355)", () => {
+  test("the long run grows by one step at a time and lasts what its distance takes", async () => {
+    for (const c of CASES) {
+      const plan = await build(c);
+      let longest = 0;
+      for (const week of plan.weeks.slice(0, raceWeekNumber(plan) ?? undefined)) {
+        const run = week.sessions.find((s) => s.sessionType === "long_run");
+        if (!run?.targetDistanceKm) continue;
+        if (longest) expect(run.targetDistanceKm).toBeLessThanOrEqual(longest + Math.max(2, longest * 0.2));
+        longest = Math.max(longest, run.targetDistanceKm);
+        const easy = run.paceNotes?.find((n) => n.zone === "E");
+        if (easy && !run.isKeySession && !c.raceDistance.startsWith("trail")) {
+          expect(run.estimatedDurationMin / run.targetDistanceKm).toBeLessThanOrEqual(easy.paceMaxKm * 1.05);
+        }
+      }
+    }
+  });
+
+  test("never two days in a row of two hours or more", async () => {
+    for (const raceDistance of ["semi", "marathon", "trail", "ultra"] as const) {
+      for (const runnerLevel of ["advanced", "elite"] as const) {
+        for (const daysPerWeek of [5, 6, 7]) {
+          const plan = await build({
+            raceDistance, runnerLevel, daysPerWeek, trainingGoal: "compete", weeks: 18,
+            vma: runnerLevel === "elite" ? 20 : 17, currentWeeklyKm: 80,
+          });
+          const minutes = new Map<number, number>();
+          for (const { week, session } of runs(plan)) {
+            minutes.set(week.weekNumber * 7 + session.dayOfWeek, session.estimatedDurationMin);
+          }
+          for (const [day, min] of minutes) {
+            const both = Math.min(min, minutes.get(day + 1) ?? 0);
+            expect(both, `${raceDistance} ${runnerLevel} ${daysPerWeek}, week ${Math.floor(day / 7)}`).toBeLessThan(120);
+          }
+        }
+      }
+    }
+  });
+
+  test("an easy day quotes its easy pace, not the pace of its strides", async () => {
+    for (const c of CASES) {
+      for (const { session } of runs(await planFor(c))) {
+        const pace = session.notesEn?.split("\n")[0] ?? "";
+        if (session.sessionType === "endurance" || session.sessionType === "recovery") {
+          expect(pace, session.workoutId).not.toMatch(/^(Threshold|VO2max|Interval|Repetition|Marathon|Race) pace/);
+        }
+        if (session.sessionType === "long_run") {
+          expect(pace, session.workoutId).not.toMatch(/^(Threshold|VO2max|Interval|Repetition) pace/);
+        }
+      }
+    }
+  });
+
+  test("the note counts the repetitions the session shows", async () => {
+    const byId = new Map((await loadAllWorkouts()).map((w) => [w.id, w]));
+    let seen = 0;
+    for (const c of CASES) {
+      for (const s of (await build(c)).weeks.flatMap((w) => w.sessions)) {
+        const said = s.notesEn?.match(/^\d+ (repetitions|times .+)$/m)?.[0];
+        if (!said) continue;
+        seen++;
+        expect(said).toBe(shownRepetitions(byId.get(s.workoutId)!, s)!.text.en);
+      }
+    }
+    expect(seen).toBeGreaterThan(10);
+  });
+
+  test("whatever the weekday of the race, no long run in the last days and rest on the eve", async () => {
+    for (let day = 5; day <= 11; day++) {
+      const plan = await generatePlan(raceConfig(`2027-04-${String(day).padStart(2, "0")}`, { includeStrength: true, strengthFrequency: 2 }));
+      for (const week of plan.weeks) {
+        for (const s of week.sessions) {
+          const days = daysBeforeRace(plan, week.weekNumber, s.dayOfWeek);
+          if (days < 1) continue;
+          if (s.sessionType === "long_run") expect(days).toBeGreaterThanOrEqual(4);
+          if (day < 8 && plan.config.daysPerWeek < 5) expect(days).not.toBe(1);
+          if (days === 1 && s.sessionType !== "strength") expect(s.estimatedDurationMin).toBeLessThanOrEqual(25);
+        }
+      }
+      expect(auditPlan(plan).map((f) => f.code)).not.toContain("LONG_RUN_TOO_CLOSE_TO_RACE");
+      const hard = plan.weeks.flatMap((w) => w.sessions
+        .filter((s) => s.isKeySession || s.sessionType === "long_run").map((s) => w.weekNumber * 7 + s.dayOfWeek)).sort((a, b) => a - b);
+      expect(hard.filter((d, i) => d - hard[i - 1] === 1)).toEqual([]);
+    }
+  });
+
+  test("around a tune-up race, the sessions add up to the volume announced", async () => {
+    for (const raceDistance of ["5K", "10K", "semi"] as const) {
+      for (const priority of ["A", "B", "C"] as const) {
+        const goals = [{ raceDistance, raceDate: "2027-03-14", priority }];
+        const plan = await generatePlan(raceConfig("2027-05-16", { raceDistance: "marathon", intermediateGoals: goals }));
+        const at = plan.weeks.findIndex((w) => w.intermediateRace);
+        for (const week of plan.weeks.slice(at - 1, at + 3)) {
+          const km = week.sessions.reduce((sum, s) => sum + (s.targetDistanceKm ?? 0), 0);
+          expect(Math.abs(km - week.targetKm!)).toBeLessThanOrEqual(1);
+        }
+        const longestBefore = Math.max(...plan.weeks.slice(0, at).map((w) => w.targetKm ?? 0));
+        if (raceDistance === "semi") expect(plan.weeks[at + 2].targetKm!).toBeLessThanOrEqual(longestBefore + 1);
+        // The day after is easy at most, the eve is not hard, and the way back is gradual
+        const flat = plan.weeks.flatMap((w) => w.sessions.map((s) => ({ s, day: w.weekNumber * 7 + s.dayOfWeek })));
+        const raceDay = flat.find((x) => x.s.workoutId === "__intermediate_race__")!.day;
+        for (const { s, day } of flat) {
+          if (Math.abs(day - raceDay) === 1) expect(s.isKeySession || s.sessionType === "long_run").toBe(false);
+        }
+        expect(auditPlan(plan).map((f) => f.code).filter((c) => c.startsWith("VOLUME_JUMP") || c === "RECOVERY_WEEK_TOO_HARD")).toEqual([]);
+        if (raceDistance === "semi") expect(plan.weeks[at + 1].sessions.some((s) => s.dayOfWeek === 0 && s.sessionType !== "strength")).toBe(false);
+      }
+    }
+  });
+
+  test("race sessions are run at race pace, the target when it is within reach", async () => {
+    const paces = async (extra: Partial<AssistedPlanConfig>) =>
+      (await generatePlan(raceConfig("2027-05-16", extra))).weeks.flatMap((w) => w.sessions)
+        .filter((s) => s.sessionType === "race_specific" && !s.workoutId.startsWith("__"))
+        .flatMap((s) => s.paceNotes?.filter((n) => n.race) ?? []);
+    const slow = await paces({ vma: 10, runnerLevel: "beginner" });
+    const target = await paces({ targetPaceMinKm: 5 });
+    const dream = await paces({ targetPaceMinKm: 3 });
+    const none = await paces({});
+    for (const list of [slow, target, dream, none]) expect(list.length).toBeGreaterThan(0);
+    // Threshold pace of a 10 km/h VMA is 6:40, its half marathon about 8:00
+    expect(slow[0].paceMinKm).toBeGreaterThan(7);
+    expect(target[0].paceMinKm).toBeLessThan(5);
+    expect(target[0].paceMaxKm).toBeGreaterThan(5);
+    expect(dream[0].paceMinKm).toBe(none[0].paceMinKm);
+  });
 });

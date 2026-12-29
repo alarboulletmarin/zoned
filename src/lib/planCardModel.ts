@@ -3,7 +3,7 @@ import type { PlanSession, RaceDistance, TrainingPlan } from "@/types/plan";
 import { RACE_DISTANCE_META } from "@/types/plan";
 import { PRACTICE_META, practiceFromRaceDistance, type Practice } from "@/types/practice";
 import { dateToWeekAndDay, getPlanMonday, getSessionCalendarDate, isoDateOnly } from "@/lib/planDates";
-import { getCurrentWeek, isPlanEnded } from "@/lib/planUtils";
+import { getCurrentWeek, isPlanEnded, raceDateOf } from "@/lib/planUtils";
 import { plannedMinutesOf } from "@/lib/weekRings";
 
 /**
@@ -172,8 +172,9 @@ export function buildPlanCardModel(
   for (const week of plan.weeks) {
     if (week.sessions.some((s) => s.workoutId === RACE_DAY)) raceWeek = week.weekNumber;
   }
-  if (raceWeek === null && plan.config.raceDate) {
-    raceWeek = dateToWeekAndDay(monday, localDate(plan.config.raceDate))?.weekNumber ?? null;
+  const raceDate = raceDateOf(plan);
+  if (raceWeek === null && raceDate) {
+    raceWeek = dateToWeekAndDay(monday, localDate(raceDate))?.weekNumber ?? null;
   }
   // Le générateur peut poser la course au-delà de la dernière semaine du
   // plan : le drapeau va alors sur la dernière, celle qui y mène.
@@ -265,7 +266,6 @@ export function buildPlanCardModel(
 
   let countdown: PlanCountdown | null = null;
   if (!ended) {
-    const raceDate = plan.config.raceDate?.split("T")[0];
     const endDate = plan.config.endDate?.split("T")[0];
     const target = raceDate
       ? { kind: "race" as const, date: raceDate }

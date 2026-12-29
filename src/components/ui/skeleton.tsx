@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { type CSSProperties, type ReactNode } from "react";
 
 interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "zone-shimmer";
@@ -30,37 +29,5 @@ export function Skeleton({
       className={cn("zn-skeleton", className)}
       {...props}
     />
-  );
-}
-
-interface SkeletonGroupProps {
-  /** Optional theme overrides shared across nested skeletons. */
-  baseColor?: string;
-  highlightColor?: string;
-  children: ReactNode;
-}
-
-/**
- * SkeletonGroup, gives descendant skeletons a shared fill, for a section that
- * needs a different tone than the page (skeletons on a tinted card need a
- * softer base to stay visible).
- *
- * Renders `display: contents`, so it adds no box to the layout: the colour
- * travels down as a custom property. `highlightColor` is accepted and ignored,
- * there is no sweep left to highlight.
- */
-export function SkeletonGroup({
-  baseColor = "var(--muted)",
-  highlightColor = "color-mix(in srgb, var(--muted) 70%, var(--background))",
-  children,
-}: SkeletonGroupProps) {
-  void highlightColor;
-  return (
-    <div
-      className="zn-skeleton-group"
-      style={{ "--zn-skeleton-fill": baseColor } as CSSProperties}
-    >
-      {children}
-    </div>
   );
 }

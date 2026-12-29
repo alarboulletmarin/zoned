@@ -1,7 +1,5 @@
 export { getRecommendations } from "./engine";
 export type {
-  RecommendationPhase,
-  RecommendationDomain,
   RecommendationItem,
   PhaseRecommendations,
   WorkoutRecommendations,

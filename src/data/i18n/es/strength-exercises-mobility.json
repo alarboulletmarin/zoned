@@ -1,0 +1,98 @@
+{
+  "EX-MO-001": {
+    "$src": "7cd2e906",
+    "description": "Sentado con ambas piernas a 90 grados, alterna la rotación interna y externa de cadera. Ejercicio básico de movilidad que trabaja la rotación de cadera, a menudo limitada en corredores. Una buena rotación de cadera es esencial para una zancada fluida y sin compensaciones.",
+    "formCues": [
+      "Siéntate en el suelo con la pierna delantera a 90 grados hacia delante y la trasera a 90 grados hacia un lado",
+      "Apoya la rodilla y el tobillo delanteros en el suelo, en rotación externa",
+      "Apoya la rodilla y el tobillo traseros en el suelo, en rotación interna",
+      "Mantén el tronco erguido e inclínate suavemente hacia la rodilla delantera",
+      "Alterna de lado girando ambas piernas a la vez"
+    ],
+    "name": "Apertura de cadera 90/90"
+  },
+  "EX-MO-002": {
+    "$src": "172f9914",
+    "description": "Movilización de la dorsiflexión del tobillo frente a una pared. Una dorsiflexión limitada es una causa frecuente de lesiones en corredores: fascitis plantar, tendinopatía de Aquiles y dolor de rodilla. Este ejercicio mejora progresivamente la amplitud de movimiento del tobillo.",
+    "formCues": [
+      "Colócate frente a una pared, con un pie adelantado y la punta a pocos centímetros de ella",
+      "Lleva la rodilla hacia delante, en dirección a la pared",
+      "Mantén el talón apoyado en el suelo durante todo el movimiento",
+      "Aumenta la distancia entre el pie y la pared para progresar",
+      "Haz pequeños movimientos de vaivén"
+    ],
+    "name": "Movilidad de tobillo"
+  },
+  "EX-MO-003": {
+    "$src": "da5c60f4",
+    "description": "Estiramiento del psoas y el recto femoral en posición de zancada con una rodilla apoyada. Los flexores de cadera suelen estar acortados en corredores y personas sedentarias. Un psoas acortado limita la extensión de cadera y reduce la longitud de zancada y la eficiencia al correr.",
+    "formCues": [
+      "Apoya una rodilla en el suelo y el otro pie plano por delante",
+      "Mantén el tronco erguido y lleva ligeramente la pelvis a retroversión",
+      "Desplaza suavemente las caderas hacia delante",
+      "Siente el estiramiento en la parte anterior de la cadera de la pierna trasera",
+      "No arquees la espalda y mantén el core activo"
+    ],
+    "name": "Estiramiento del psoas de rodillas"
+  },
+  "EX-MO-004": {
+    "$src": "217e6ba3",
+    "description": "Zancada hacia delante con rotación del tronco hacia la pierna delantera. Combina movilidad de cadera, estiramiento del psoas y movilidad torácica en un solo movimiento. La rotación torácica suele estar limitada en corredores y reduce la eficiencia del braceo.",
+    "formCues": [
+      "Da un paso amplio hacia delante hasta la posición de zancada",
+      "Baja la rodilla trasera hacia el suelo",
+      "Gira el tronco hacia la pierna delantera, con los brazos extendidos o las manos juntas",
+      "Mantén las caderas orientadas hacia delante, solo gira el tronco",
+      "Vuelve al centro y alterna de lado"
+    ],
+    "name": "Zancada con rotación"
+  },
+  "EX-MO-005": {
+    "$src": "47e391e5",
+    "description": "Automasaje de los isquiotibiales con un rodillo de espuma. Reduce la tensión muscular y las adherencias fasciales acumuladas por el entrenamiento repetido. Mejora la calidad de los tejidos y la tolerancia al estiramiento de los isquiotibiales, a menudo tensos en corredores.",
+    "formCues": [
+      "Siéntate en el suelo con el rodillo bajo los isquiotibiales",
+      "Apoya las manos en el suelo detrás de ti",
+      "Rueda despacio desde justo por encima de la rodilla hasta los glúteos",
+      "Detente 20-30 segundos en los puntos sensibles o puntos gatillo",
+      "Gira ligeramente la pierna para trabajar la parte interna y externa de los isquiotibiales"
+    ],
+    "name": "Automasaje de isquiotibiales con rodillo"
+  },
+  "EX-MO-006": {
+    "$src": "8e309049",
+    "description": "Automasaje de los cuádriceps con un rodillo de espuma. Libera la tensión acumulada en los cuádriceps, que soportan carga en cada fase de recepción al correr. Trabaja especialmente el vasto lateral y el recto femoral, a menudo sobrecargados en corredores.",
+    "formCues": [
+      "Colócate boca abajo en plancha sobre los antebrazos, con el rodillo bajo los muslos",
+      "Rueda despacio desde la parte superior de la rodilla hasta la cadera",
+      "Detente 20-30 segundos en los puntos sensibles",
+      "Flexiona y extiende la rodilla sobre un punto sensible para liberar más tensión",
+      "Gira ligeramente el cuerpo para trabajar la parte interna y externa del muslo"
+    ],
+    "name": "Automasaje de cuádriceps con rodillo"
+  },
+  "EX-MO-007": {
+    "$src": "f344d476",
+    "description": "Automasaje de la cintilla iliotibial con un rodillo de espuma. La cintilla suele ser fuente de dolor en la cara externa de la rodilla en corredores (síndrome de la cintilla iliotibial). El rodillo trabaja las tensiones del vasto lateral y del tensor de la fascia lata que tiran de ella.",
+    "formCues": [
+      "Túmbate de lado con el rodillo bajo la cara externa del muslo",
+      "Apoya el brazo en el suelo y coloca la pierna superior por delante para controlar la presión",
+      "Rueda despacio desde la cadera hasta justo por encima de la rodilla",
+      "Detente 20-30 segundos en los puntos sensibles",
+      "Mantén una intensidad moderada: puede doler, no fuerces"
+    ],
+    "name": "Automasaje de la cintilla iliotibial con rodillo"
+  },
+  "EX-MO-008": {
+    "$src": "f8fa9501",
+    "description": "Estiramiento profundo de cadera en la postura de la paloma. Trabaja el piriforme y los rotadores externos de cadera, a menudo tensos en corredores. Alivia la tensión profunda de cadera y puede ayudar a prevenir el síndrome del piriforme, una causa habitual de dolor ciático en corredores.",
+    "formCues": [
+      "Desde la cuadrupedia, lleva una rodilla hacia delante",
+      "Coloca la tibia delantera en diagonal, sin necesidad de que quede paralela al borde de la esterilla",
+      "Extiende la pierna trasera hacia atrás, con el empeine apoyado en el suelo",
+      "Inclínate suavemente hacia delante sobre la pierna delantera",
+      "Respira profundamente y mantén 30-60 segundos por lado"
+    ],
+    "name": "Estiramiento de la paloma"
+  }
+}

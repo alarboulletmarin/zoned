@@ -1,0 +1,297 @@
+{
+  "title": "Simulador del día de carrera",
+  "kicker": "Día de carrera",
+  "description": "Genera tu plan completo para el día de la carrera: ritmos por kilómetro, nutrición, calentamiento, horarios y lista de comprobación.",
+  "inputs": {
+    "title": "Parámetros de carrera",
+    "distance": "Distancia",
+    "targetTime": "Tiempo objetivo",
+    "startTime": "Hora de salida",
+    "strategy": "Estrategia de ritmo",
+    "weight": "Peso (opcional)",
+    "weightUnit": "kg",
+    "weightHint": "Sirve para ajustar la nutrición y la hidratación.",
+    "timeHint": "Escribe las cifras, se ordenan solas: 4500 da 45:00, 33000 da 3:30:00.",
+    "timeInvalid": "No se puede interpretar este tiempo. Prueba 4500 para 45:00.",
+    "timeReading": "Es decir, {{time}}, {{pace}}",
+    "startInvalid": "Introduce una hora de salida entre 0:00 y 23:59, por ejemplo 830 para 8:30.",
+    "generate": "Generar mi plan de carrera",
+    "regenerate": "Volver a generar el plan",
+    "adjust": "Ajustar",
+    "close": "Ocultar los parámetros",
+    "custom": "Otra distancia",
+    "even": "Constante",
+    "negative": "Negativo",
+    "positive": "Positivo",
+    "evenDesc": "Todos los tramos al mismo ritmo.",
+    "negativeDesc": "Salida más lenta, llegada más rápida.",
+    "positiveDesc": "Salida más rápida, llegada más lenta.",
+    "unset": "por definir"
+  },
+  "view": {
+    "label": "Modo de visualización",
+    "prepare": "Preparar",
+    "raceDay": "Día de carrera",
+    "prepareHint": "El plan completo, para leer con calma.",
+    "raceDayHint": "Lo esencial, en orden y con horarios."
+  },
+  "nav": {
+    "title": "El plan",
+    "expandAll": "Desplegar todo",
+    "collapseAll": "Plegar todo",
+    "timeline": "Horarios",
+    "dayBefore": "La víspera",
+    "packing": "La mochila",
+    "morning": "La mañana",
+    "warmup": "Calentamiento",
+    "race": "La carrera",
+    "nutrition": "Nutrición",
+    "mental": "Mental",
+    "recovery": "Después"
+  },
+  "sections": {
+    "dayBefore": "La víspera",
+    "packing": "Mochila y logística",
+    "morning": "La mañana",
+    "warmup": "Calentamiento",
+    "race": "La carrera: estrategia de ritmo",
+    "nutrition": "Nutrición durante la carrera",
+    "mental": "Consignas mentales",
+    "recovery": "Después de la carrera",
+    "timeline": "Horarios del día",
+    "checklist": "Lista de comprobación",
+    "splits": "Tabla de ritmos por tramo"
+  },
+  "labels": {
+    "wakeUp": "Despertar",
+    "breakfast": "Desayuno",
+    "warmupStart": "Inicio del calentamiento",
+    "raceStart": "Salida",
+    "estimatedFinish": "Llegada estimada",
+    "targetPace": "Ritmo objetivo",
+    "perKm": "/km",
+    "km": "km",
+    "total": "Total",
+    "split": "Ritmo por tramo",
+    "pace": "Ritmo",
+    "cumulative": "Acumulado",
+    "dist": "Distancia"
+  },
+  "summary": {
+    "startAt": "salida {{time}}"
+  },
+  "timeline": {
+    "now": "Ahora"
+  },
+  "meta": {
+    "items_one": "{{count}} punto",
+    "items_other": "{{count}} puntos",
+    "segments_one": "{{count}} segmento",
+    "segments_other": "{{count}} segmentos",
+    "carbs": "{{amount}} g de hidratos de carbono",
+    "hydrationOnly": "solo hidratación"
+  },
+  "splits": {
+    "evenSummary": "Ritmo constante: {{pace}}, de la salida a la meta.",
+    "negativeSummary": "Aceleras: {{first}} en el primer tramo, {{last}} en el último.",
+    "positiveSummary": "Reduces el ritmo: {{first}} en el primer tramo, {{last}} en el último.",
+    "showTable": "Ver el detalle por tramos",
+    "hideTable": "Ocultar el detalle",
+    "curve": "Curva de ritmo",
+    "curveAria": "Curva de ritmo, de {{fastest}} a {{slowest}}",
+    "curveStart": "Salida",
+    "curveEnd": "Meta",
+    "curveFaster": "↑ más rápido"
+  },
+  "warmup": {
+    "window": "{{start}} → {{end}}, {{minutes}} min en total"
+  },
+  "raceDay": {
+    "nextUp": "Siguiente paso",
+    "notToday": "No es el día de la carrera",
+    "startsAt": "El plan empieza a las {{time}}.",
+    "inNow": "ahora",
+    "inMin": "dentro de {{min}} min",
+    "inH": "dentro de {{h}} h",
+    "inHM": "dentro de {{h}} h {{min}}"
+  },
+  "shared": {
+    "banner": "Han compartido esta simulación contigo. Modifica los parámetros para adaptarla a tu carrera.",
+    "invalid": "Este enlace para compartir no es válido o está incompleto."
+  },
+  "actions": {
+    "share": "Compartir",
+    "save": "Guardar",
+    "exportPdf": "Exportar en PDF",
+    "delete": "Eliminar",
+    "load": "Cargar",
+    "newSimulation": "Nueva simulación",
+    "deleteMenu": "Eliminar…",
+    "wristband": "Pulsera de ritmos"
+  },
+  "saved": {
+    "title": "Simulaciones guardadas",
+    "empty": "No hay simulaciones guardadas",
+    "maxReached": "Has alcanzado el máximo de 10 simulaciones",
+    "saveFailed": "No se ha guardado la simulación.",
+    "actionsLabel": "Acciones de la simulación {{name}}",
+    "done": "Simulación guardada."
+  },
+  "nutrition": {
+    "carbsPerHour": "Hidratos de carbono/hora",
+    "fluidPerHour": "Líquidos/hora",
+    "gelCount": "Número de geles",
+    "gelFrequency": "Frecuencia de los geles",
+    "everyMin": "cada {{min}} min",
+    "totalCarbs": "{{total}} g en total",
+    "totalFluid": "{{total}} ml en total",
+    "noCarbs": "En {{duration}} de esfuerzo no es necesario aportar hidratos de carbono. Céntrate en la hidratación.",
+    "toThirst": "Según la sed, sin forzar.",
+    "durationMin": "{{min}} min",
+    "durationH": "{{h}} h",
+    "durationHM": "{{h}} h {{min}}",
+    "tips": "Consejos de nutrición"
+  },
+  "empty": "Introduce los parámetros de tu carrera para generar tu plan.",
+  "emptyState": {
+    "timeline": "Los horarios del día, desde que te levantas hasta la meta",
+    "splits": "Tus ritmos, tramo a tramo",
+    "nutrition": "Qué bebes y comes, y en qué momento",
+    "mental": "Referencias mentales para cada segmento"
+  },
+  "titleOther": "Una carrera",
+  "descriptionShort": "Elige una carrera de tu plan o describe una: el día se organiza en torno a ella, desde la víspera hasta la meta.",
+  "pick": {
+    "label": "Carrera",
+    "fromPlan": "de tu plan",
+    "daysLeft_one": "dentro de {{count}} día",
+    "daysLeft_other": "dentro de {{count}} días",
+    "other": "Otra"
+  },
+  "band": {
+    "target": "Objetivo",
+    "pace": "Ritmo",
+    "start": "Salida",
+    "missing": "Define el objetivo y la hora de salida: todo el día se organiza en torno a ellos.",
+    "saveFailed": "Tus horarios no se han guardado en este dispositivo.",
+    "missingStart": "Define la hora de salida: todo el día se organiza en torno a ella."
+  },
+  "doc": {
+    "chapters": "Capítulos",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "eve": {
+      "name": "La víspera",
+      "dayBefore": "La víspera",
+      "title": "Preparar la mochila, dormir",
+      "bag_one": "La mochila, {{count}} punto",
+      "bag_other": "La mochila, {{count}} puntos"
+    },
+    "morning": {
+      "name": "La mañana",
+      "title": "Comer pronto, llegar con margen",
+      "wake": "Despertar",
+      "breakfast": "Desayuno",
+      "venue": "En el recinto, recoger el dorsal y localizar el cajón de salida"
+    },
+    "warmup": {
+      "name": "Calentamiento",
+      "title_one": "{{minutes}} min, en {{count}} fase",
+      "title_other": "{{minutes}} min, en {{count}} fases",
+      "jog": "Rodaje suave",
+      "drills": "Ejercicios de técnica: {{list}}",
+      "strides": "De 4 a 6 rectas a {{pace}}",
+      "rest": "En el cajón, respiración lenta",
+      "stridesTrail": "De 4 a 6 rectas, sin forzar"
+    },
+    "race": {
+      "name": "La carrera",
+      "titleTrail": "Objetivo {{time}}",
+      "titleEven": "Mantener {{pace}} de principio a fin",
+      "titleSplit": "Salir a {{first}}, terminar a {{last}}",
+      "chart": "Ritmo por kilómetro, de {{first}} a {{last}}",
+      "halfway": "mitad de carrera",
+      "trailSoon": "En trail, los ritmos por kilómetro llegarán pronto: el desnivel lo determina todo y aún no los dividimos por tramos.",
+      "fuel": "Avituallamiento: {{carbs}} g de hidratos de carbono por hora, {{gels}} geles, uno cada {{every}} min, y {{fluid}} ml de agua por hora.",
+      "fuelWater": "Avituallamiento: agua según la sed, nada más durante {{minutes}} min.",
+      "passages_one": "El paso",
+      "passages_other": "Los {{count}} pasos"
+    },
+    "after": {
+      "name": "Después",
+      "title": "Caminar, beber, comer",
+      "body": "En las 2 h siguientes: hidratos de carbono y proteínas, al menos 200 ml de agua."
+    },
+    "table": {
+      "km": "Km",
+      "split": "Ritmo por tramo",
+      "passage": "Paso",
+      "clock": "Hora"
+    },
+    "passagesTitle": "Pasos, {{strategy}}",
+    "passagesHint": "Hora de paso, salida a las {{time}}."
+  },
+  "day": {
+    "rehearsal": "Ensayo.",
+    "rehearsalIn_one": "Tu carrera es mañana. Desliza la hora para ver lo que te espera; el {{date}}, el reloj marcará la hora real.",
+    "rehearsalIn_other": "Tu carrera es dentro de {{count}} días. Desliza la hora para ver lo que te espera; el {{date}}, el reloj marcará la hora real.",
+    "rehearsalNoDate": "Sin fecha de carrera, el reloj nunca marcará la hora real: desliza la hora para recorrer el día.",
+    "itIs": "Son las",
+    "now": "Ahora",
+    "next": "Después",
+    "notStarted": "El día no ha empezado",
+    "startsAt": "Empieza a las {{time}}.",
+    "left_one": "quedan {{count}} min",
+    "left_other": "quedan {{count}} min",
+    "over": "has terminado, enhorabuena",
+    "kmNow": "km {{km}}, busca {{pace}}",
+    "passage": "paso por el km {{km}} a las {{time}}",
+    "done": "Hecho",
+    "doneDone": "Hecho",
+    "nothingElse": "Nada más por hoy",
+    "inMin_one": "dentro de {{count}} min",
+    "inMin_other": "dentro de {{count}} min",
+    "list": "El día",
+    "lastSip": "Último sorbo hacia las {{time}}.",
+    "steps": {
+      "wake": {
+        "title": "Despertar",
+        "detail": "Un vaso de agua, levántate sin entretenerte."
+      },
+      "breakfast": {
+        "title": "Desayuno",
+        "detail": ""
+      },
+      "venue": {
+        "title": "En el recinto",
+        "detail": "Recoger el dorsal y localizar el cajón de salida y los baños."
+      },
+      "jog": {
+        "title": "Rodaje suave",
+        "detail": "10 min muy suaves para entrar en calor."
+      },
+      "drills": {
+        "title": "Ejercicios de técnica",
+        "detail": ""
+      },
+      "strides": {
+        "title": "Rectas",
+        "detail": "De 4 a 6 aceleraciones de 80 m a {{pace}}, vuelta caminando.",
+        "detailTrail": "De 4 a 6 aceleraciones de 80 m, sin forzar, vuelta caminando."
+      },
+      "rest": {
+        "title": "En el cajón de salida",
+        "detail": "Descansa caminando, respira despacio. Reloj listo."
+      },
+      "race": {
+        "title": "La carrera",
+        "detail": "Sal a tu ritmo, no al de los demás."
+      },
+      "finish": {
+        "title": "Meta",
+        "detail": "Camina, estira suavemente y bebe. Come en las 2 horas siguientes."
+      }
+    }
+  },
+  "descriptionNoPlan": "Describe tu carrera: todo el día se organiza en torno a ella, desde la víspera hasta la meta."
+}

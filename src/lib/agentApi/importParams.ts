@@ -51,9 +51,12 @@ export interface ImportParamSpec {
   format: string;
   /** Used when the parameter is absent, and reported as a warning. */
   default?: string;
-  /** What it is for, English then French: the docs page ships both. */
+  /** What it is for: `note` is the English the API serves, the docs page ships every language. */
   note: string;
   noteFr: string;
+  noteIt: string;
+  noteDe: string;
+  noteEs: string;
 }
 
 /** Day names an agent may write for `longrun`, English and French. */
@@ -99,6 +102,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "5K | 10K | semi | marathon | trail_short | trail",
     note: "half and 21k mean semi, 42k means marathon",
     noteFr: "half et 21k valent semi, 42k vaut marathon",
+    noteIt: "half e 21k valgono semi, 42k vale marathon",
+    noteDe: "half und 21k bedeuten semi, 42k bedeutet marathon",
+    noteEs: "half y 21k equivalen a semi, 42k equivale a marathon",
   },
   {
     key: "date",
@@ -107,6 +113,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "YYYY-MM-DD",
     note: `race day, ${L.configWeeks.min} to ${L.configWeeks.max} weeks after the start. Recommended at least ${RECOMMENDED_MIN_WEEKS_TEXT} weeks; shorter still builds a plan, with a warning`,
     noteFr: `jour de la course, ${L.configWeeks.min} à ${L.configWeeks.max} semaines après le début. Recommandé au moins ${RECOMMENDED_MIN_WEEKS_TEXT} semaines ; plus court, le plan est construit avec un avertissement`,
+    noteIt: `giorno della gara, da ${L.configWeeks.min} a ${L.configWeeks.max} settimane dopo l'inizio. Consigliate almeno ${RECOMMENDED_MIN_WEEKS_TEXT} settimane; se sono meno, il piano viene creato con un avviso`,
+    noteDe: `Renntag, ${L.configWeeks.min} bis ${L.configWeeks.max} Wochen nach dem Start. Empfohlen sind mindestens ${RECOMMENDED_MIN_WEEKS_TEXT} Wochen; bei weniger wird der Plan mit einer Warnung erstellt`,
+    noteEs: `día de la carrera, de ${L.configWeeks.min} a ${L.configWeeks.max} semanas después del inicio. Se recomiendan al menos ${RECOMMENDED_MIN_WEEKS_TEXT} semanas; con menos, el plan se crea con un aviso`,
   },
   {
     key: "days",
@@ -115,6 +124,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `integer ${L.daysPerWeek.min}-${L.daysPerWeek.max}`,
     note: "runs per week",
     noteFr: "séances par semaine",
+    noteIt: "sedute a settimana",
+    noteDe: "Läufe pro Woche",
+    noteEs: "sesiones por semana",
   },
   {
     key: "level",
@@ -124,6 +136,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     default: DEFAULT_LEVEL,
     note: "the runner, not the goal",
     noteFr: "le niveau du coureur, pas l'objectif",
+    noteIt: "il livello del corridore, non l'obiettivo",
+    noteDe: "das Niveau des Läufers, nicht das Ziel",
+    noteEs: "el nivel del corredor, no el objetivo",
   },
   {
     key: "longrun",
@@ -133,6 +148,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     default: "sun",
     note: "day of the long run",
     noteFr: "jour de la sortie longue",
+    noteIt: "giorno del lungo",
+    noteDe: "Tag des langen Laufs",
+    noteEs: "día de la tirada larga",
   },
   {
     key: "time",
@@ -141,6 +159,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "H:MM:SS",
     note: "target finish time, road distances only; Zoned derives the pace. Implies goal=time",
     noteFr: "temps visé, distances sur route seulement, Zoned en déduit l'allure. Implique goal=time",
+    noteIt: "tempo obiettivo, solo per le distanze su strada; Zoned ne ricava il ritmo. Implica goal=time",
+    noteDe: "Zielzeit, nur für Straßendistanzen; Zoned leitet daraus das Tempo ab. Setzt goal=time",
+    noteEs: "tiempo objetivo, solo en distancias de asfalto; Zoned deduce el ritmo. Implica goal=time",
   },
   {
     key: "pace",
@@ -149,6 +170,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "M:SS per km",
     note: `target race pace, ${L.targetPaceMinKm.min}-${L.targetPaceMinKm.max} min/km; give time or pace, not both. Implies goal=time`,
     noteFr: `allure de course visée, ${L.targetPaceMinKm.min}-${L.targetPaceMinKm.max} min/km, time ou pace mais pas les deux. Implique goal=time`,
+    noteIt: `ritmo gara obiettivo, ${L.targetPaceMinKm.min}-${L.targetPaceMinKm.max} min/km; time o pace, non entrambi. Implica goal=time`,
+    noteDe: `angestrebtes Renntempo, ${L.targetPaceMinKm.min}-${L.targetPaceMinKm.max} min/km; time oder pace, nicht beides. Setzt goal=time`,
+    noteEs: `ritmo de carrera objetivo, ${L.targetPaceMinKm.min}-${L.targetPaceMinKm.max} min/km; time o pace, pero no ambos. Implica goal=time`,
   },
   {
     key: "goal",
@@ -157,6 +181,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "finish | time | compete",
     note: "finish when there is no target",
     noteFr: "finish quand il n'y a pas d'objectif chiffré",
+    noteIt: "finish quando non c'è un obiettivo di tempo",
+    noteDe: "finish, wenn es kein Zeitziel gibt",
+    noteEs: "finish cuando no hay un objetivo de tiempo",
   },
   {
     key: "vma",
@@ -165,6 +192,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `km/h, ${L.vma.min}-${L.vma.max}`,
     note: "maximal aerobic speed, if known",
     noteFr: "vitesse maximale aérobie, si elle est connue",
+    noteIt: "velocità aerobica massima, se nota",
+    noteDe: "maximale aerobe Geschwindigkeit, falls bekannt",
+    noteEs: "velocidad aeróbica máxima, si se conoce",
   },
   {
     key: "start",
@@ -173,6 +203,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "YYYY-MM-DD",
     note: "first day of the plan, defaults to today",
     noteFr: "premier jour du plan, par défaut aujourd'hui",
+    noteIt: "primo giorno del piano, oggi se non indicato",
+    noteDe: "erster Tag des Plans, standardmäßig heute",
+    noteEs: "primer día del plan, por defecto hoy",
   },
   {
     key: "name",
@@ -181,6 +214,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `text, ${L.nameMax} characters max`,
     note: "percent-encode spaces as %20",
     noteFr: "espaces encodées en %20",
+    noteIt: "spazi codificati come %20",
+    noteDe: "Leerzeichen als %20 kodieren",
+    noteEs: "espacios codificados como %20",
   },
   {
     key: "elevation",
@@ -189,6 +225,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `metres, ${L.elevationGain.min}-${L.elevationGain.max}`,
     note: "race elevation gain, for trail",
     noteFr: "dénivelé positif de la course, pour le trail",
+    noteIt: "dislivello positivo della gara, per il trail",
+    noteDe: "Höhenmeter des Rennens, für Trail",
+    noteEs: "desnivel positivo de la carrera, para trail",
   },
   {
     key: "weeklykm",
@@ -197,6 +236,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `km, ${L.weeklyKm.min}-${L.weeklyKm.max}`,
     note: "current weekly volume",
     noteFr: "volume hebdomadaire actuel",
+    noteIt: "volume settimanale attuale",
+    noteDe: "aktueller Wochenumfang",
+    noteEs: "volumen semanal actual",
   },
   {
     key: "longrunkm",
@@ -205,6 +247,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: `km, ${L.longRunKm.min}-${L.longRunKm.max}`,
     note: "current longest run",
     noteFr: "plus longue sortie actuelle",
+    noteIt: "corsa più lunga attuale",
+    noteDe: "aktuell längster Lauf",
+    noteEs: "tirada más larga actual",
   },
   {
     key: "strength",
@@ -213,6 +258,9 @@ export const IMPORT_PARAMS: readonly ImportParamSpec[] = [
     format: "integer 0-3",
     note: "strength sessions per week, 0 for none",
     noteFr: "séances de renforcement par semaine, 0 pour aucune",
+    noteIt: "sedute di forza a settimana, 0 per nessuna",
+    noteDe: "Krafteinheiten pro Woche, 0 für keine",
+    noteEs: "sesiones de fuerza por semana, 0 para ninguna",
   },
 ];
 

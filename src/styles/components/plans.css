@@ -65,7 +65,7 @@
 }
 
 @media (min-width: 640px) {
-  .zn-plans__grid {
+  .zn-plans__grid:has(> :nth-child(2)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -283,6 +283,8 @@ a.zn-plancard__open:hover .zn-plancard__name {
   justify-self: end;
   max-inline-size: 18ch;
 }
+/* Commence lun. 28 passe à la ligne plutôt que d'être coupé. */
+.zn-plancard__weeklabel .zn-segs__part { white-space: normal; }
 
 /* Sans compte à rebours ni semaine, la colonne de droite prend tout. */
 .zn-plancard__count .zn-plancard__weeklabel:first-child {
@@ -665,6 +667,12 @@ a.zn-plancard__open:hover .zn-plancard__name {
    on a phone, which then broke letter by letter. The week title names it. */
 @container (max-width: 72px) {
   .zn-planline__phase[data-phase="recovery"] .zn-planline__phase-label { display: none; }
+}
+
+/* Same for a taper of one to three weeks: "Affûtage" needs 48px, and
+   "Puesta a punto" broke into four lines. */
+@container (max-width: 47px) {
+  .zn-planline__phase[data-phase="taper"] .zn-planline__phase-label { display: none; }
 }
 
 /* The mini timeline of a history row: bars only, a hair outline. */

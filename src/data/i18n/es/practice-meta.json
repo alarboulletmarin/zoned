@@ -1,0 +1,12 @@
+{
+  "road": {
+    "$src": "83f755ca",
+    "value.blurb": "De los 5 km al maratón, en asfalto.",
+    "value.label": "Asfalto"
+  },
+  "trail": {
+    "$src": "8440e67e",
+    "value.blurb": "Del trail corto a los 60 km: desnivel, terreno y bajadas.",
+    "value.label": "Trail"
+  }
+}

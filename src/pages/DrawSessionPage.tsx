@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import type { IconProps } from "@/components/icons";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
@@ -289,7 +290,7 @@ export function DrawSessionPage() {
 
   const resetFilters = () => setFilters(defaultFilters);
 
-  const seoDescription = pickLocale({ en: "Let chance pick your next training session. Filter by discipline, zone, duration and level, then draw from the catalogue.", fr: "Laisse le hasard choisir ta prochaine séance. Filtre par discipline, zone, durée et niveau, puis tire dans le catalogue." });
+  const seoDescription = pickLocale({ en: "Let chance pick your next training session. Filter by discipline, zone, duration and level, then draw from the catalogue.", fr: "Laisse le hasard choisir ta prochaine séance. Filtre par discipline, zone, durée et niveau, puis tire dans le catalogue.", it: "Lascia che sia il caso a scegliere la tua prossima seduta. Filtra per disciplina, zona, durata e livello, poi pesca dal catalogo.", de: "Lass den Zufall deine nächste Einheit wählen. Filtere nach Disziplin, Zone, Dauer und Niveau und ziehe dann aus dem Katalog.", es: "Deja que el azar elija tu próxima sesión. Filtra por disciplina, zona, duración y nivel, y sortea en el catálogo." });
 
   // ── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -306,15 +307,17 @@ export function DrawSessionPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <span className="zn-kicker">
-            {catalog.length > 0
-              ? t("catalogue", {
-                  workouts: catalog.length,
-                  categories: categories.length,
-                  disciplines: DISCIPLINES.length,
-                })
-              : " "}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {catalog.length > 0
+                ? t("catalogue", {
+                    workouts: catalog.length,
+                    categories: categories.length,
+                    disciplines: DISCIPLINES.length,
+                  })
+                : " "}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("draw.title")}
           </h1>

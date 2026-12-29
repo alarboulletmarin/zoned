@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useLanguage } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
@@ -30,6 +31,7 @@ export function PlanMethodologyPage() {
 
       <div className="zn-sheetpage">
         <header className="zn-sheetpage__head">
+          <PageLine />
           <h1 className="zn-display" data-level="2">
             {t("content:planMethodology.heading")}
           </h1>

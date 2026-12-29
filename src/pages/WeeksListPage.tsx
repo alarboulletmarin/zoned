@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -273,9 +274,11 @@ export function WeeksListPage() {
               className="zn-stack zn-pw__headtext"
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
-              <span className="zn-kicker">
-                {t("weekly.list.saved", { count: weeks.length })}
-              </span>
+              <PageLine>
+                <span className="zn-kicker">
+                  {t("weekly.list.saved", { count: weeks.length })}
+                </span>
+              </PageLine>
               <h1 className="zn-display" data-level="2">
                 {t("weekly.list.title")}
               </h1>

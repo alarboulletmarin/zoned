@@ -127,15 +127,3 @@ export function useAdjacentArticles(
   }
   return getAdjacentArticleMeta(slug);
 }
-
-/**
- * Hook to preload article content on hover
- * Useful for prefetching content before navigation
- */
-export function useArticlePreload(): (slug: string) => void {
-  return (slug: string) => {
-    if (!isArticleContentLoaded(slug)) {
-      loadArticleContent(slug);
-    }
-  };
-}

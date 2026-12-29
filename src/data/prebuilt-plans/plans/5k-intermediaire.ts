@@ -5,33 +5,33 @@ export const plan5kIntermediaire: PrebuiltPlan = {
   "slug": "5k-intermediaire",
   "name": "5K intermédiaire",
   "nameEn": "5K Intermediate",
-  "description": "Plan de 10 semaines pour améliorer ton temps sur 5K. Séances de qualité incluses.",
-  "descriptionEn": "10-week plan to improve your 5K time. Quality sessions included.",
+  "description": "Plan de 11 semaines pour améliorer ton temps sur 5 km. Une séance soutenue par semaine, surtout à ton allure 5 km. Commence à 23 km par semaine.",
+  "descriptionEn": "11-week plan to improve your 5K time. One harder session a week, mostly at your 5K pace. Starts at 23 km a week.",
   "icon": "Zap",
   "difficulty": "intermediate",
   "raceDistance": "5K",
   "sessionsPerWeek": 4,
-  "totalWeeks": 10,
+  "totalWeeks": 11,
   "phases": [
     {
       "phase": "base",
       "startWeek": 1,
-      "endWeek": 2
+      "endWeek": 3
     },
     {
       "phase": "build",
-      "startWeek": 3,
-      "endWeek": 6
+      "startWeek": 4,
+      "endWeek": 7
     },
     {
       "phase": "peak",
-      "startWeek": 7,
-      "endWeek": 9
+      "startWeek": 8,
+      "endWeek": 10
     },
     {
       "phase": "taper",
-      "startWeek": 10,
-      "endWeek": 10
+      "startWeek": 11,
+      "endWeek": 11
     }
   ],
   "weeks": [
@@ -39,18 +39,18 @@ export const plan5kIntermediaire: PrebuiltPlan = {
       "weekNumber": 1,
       "phase": "base",
       "isRecoveryWeek": false,
-      "volumePercent": 65,
+      "volumePercent": 66,
       "sessions": [
         {
-          "dayOfWeek": 0,
-          "workoutId": "END-014",
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 36,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 36,
-          "loadScore": 38.5,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -64,44 +64,14 @@ export const plan5kIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-010",
-          "sessionType": "fartlek",
-          "isKeySession": true,
-          "estimatedDurationMin": 34,
-          "notes": "Allure seuil : 5:08 - 5:22/km",
-          "notesEn": "Threshold pace: 5:08 - 5:22/km",
-          "targetDurationMin": 41,
-          "loadScore": 69.7,
-          "paceNotes": [
-            {
-              "zone": "T",
-              "paceMinKm": 5.13,
-              "paceMaxKm": 5.37,
-              "description": "Allure seuil",
-              "descriptionEn": "Threshold pace"
-            }
-          ],
-          "targetDistanceKm": 5.5
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-016",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 33,
-          "loadScore": 10
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "END-023",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 36,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 36,
-          "loadScore": 38.5,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -114,14 +84,241 @@ export const plan5kIntermediaire: PrebuiltPlan = {
           "targetDistanceKm": 5.5
         },
         {
+          "dayOfWeek": 3,
+          "workoutId": "STR-006",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-036",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5,
+          "standsFor": "END-035"
+        },
+        {
           "dayOfWeek": 6,
-          "workoutId": "LR-017",
+          "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 56,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 7 km (~46 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 7 km (~46 min)",
-          "targetDurationMin": 46,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 6.5 km (~45 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 6.5 km (~45 min)",
+          "targetDurationMin": 45,
+          "loadScore": 30.1,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 6.5
+        }
+      ],
+      "weekLabel": "S1",
+      "weekLabelEn": "W1",
+      "targetKm": 23,
+      "targetLongRunKm": 6.5,
+      "weeklyLoadScore": 122
+    },
+    {
+      "weekNumber": 2,
+      "phase": "base",
+      "isRecoveryWeek": false,
+      "volumePercent": 69,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "FAR-018",
+          "sessionType": "fartlek",
+          "isKeySession": true,
+          "estimatedDurationMin": 36,
+          "notes": "Plus vif que ton footing, sans sprinter",
+          "notesEn": "Livelier than your easy run, not a sprint",
+          "targetDurationMin": 36,
+          "loadScore": 44.2,
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-006",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 50,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 7.5 km (~50 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 7.5 km (~50 min)",
+          "targetDurationMin": 50,
+          "loadScore": 34.3,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7.5
+        }
+      ],
+      "weekLabel": "S2",
+      "weekLabelEn": "W2",
+      "targetKm": 24,
+      "targetLongRunKm": 7.5,
+      "weeklyLoadScore": 146
+    },
+    {
+      "weekNumber": 3,
+      "phase": "base",
+      "isRecoveryWeek": false,
+      "volumePercent": 71,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "HIL-008",
+          "sessionType": "hills",
+          "isKeySession": true,
+          "estimatedDurationMin": 36,
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre\n8 fois 60 m",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre\n8 times 60 m",
+          "targetDurationMin": 36,
+          "loadScore": 44.2,
+          "scaledRepetitions": 8,
+          "targetDistanceKm": 5.5,
+          "standsFor": "FAR-018"
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-006",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 35,
+          "loadScore": 18
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 55,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 8.5 km (~55 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 8.5 km (~55 min)",
+          "targetDurationMin": 55,
           "loadScore": 39.2,
           "paceNotes": [
             {
@@ -132,31 +329,31 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
+          "targetDistanceKm": 8.5
         }
       ],
-      "weekLabel": "S1",
-      "weekLabelEn": "W1",
-      "targetKm": 24,
-      "targetLongRunKm": 7,
-      "weeklyLoadScore": 196
+      "weekLabel": "S3",
+      "weekLabelEn": "W3",
+      "targetKm": 25,
+      "targetLongRunKm": 8.5,
+      "weeklyLoadScore": 150
     },
     {
-      "weekNumber": 2,
-      "phase": "base",
-      "isRecoveryWeek": false,
-      "volumePercent": 70,
+      "weekNumber": 4,
+      "phase": "build",
+      "isRecoveryWeek": true,
+      "volumePercent": 57,
       "sessions": [
         {
-          "dayOfWeek": 0,
-          "workoutId": "END-014",
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 33,
+          "estimatedDurationMin": 30,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 33,
-          "loadScore": 31.5,
+          "targetDurationMin": 30,
+          "loadScore": 21,
           "paceNotes": [
             {
               "zone": "E",
@@ -166,28 +363,28 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5
+          "targetDistanceKm": 4.5
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "HIL-014",
-          "sessionType": "hills",
-          "isKeySession": true,
-          "estimatedDurationMin": 46,
-          "notes": "Allure marathon : 5:53 - 6:07/km",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km",
-          "targetDurationMin": 60,
-          "loadScore": 78,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 30,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 30,
+          "loadScore": 21,
           "paceNotes": [
             {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7.5
+          "targetDistanceKm": 4.5
         },
         {
           "dayOfWeek": 3,
@@ -200,14 +397,14 @@ export const plan5kIntermediaire: PrebuiltPlan = {
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-023",
+          "workoutId": "END-036",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 33,
+          "estimatedDurationMin": 30,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 33,
-          "loadScore": 31.5,
+          "targetDurationMin": 30,
+          "loadScore": 21,
           "paceNotes": [
             {
               "zone": "E",
@@ -217,18 +414,19 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 5
+          "targetDistanceKm": 4.5,
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 6,
-          "workoutId": "LR-017",
+          "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 60,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 8 km (~53 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 8 km (~53 min)",
-          "targetDurationMin": 53,
-          "loadScore": 42,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 6.5 km (~45 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 6.5 km (~45 min)",
+          "targetDurationMin": 45,
+          "loadScore": 30.1,
           "paceNotes": [
             {
               "zone": "E",
@@ -238,31 +436,31 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 8
+          "targetDistanceKm": 6.5
         }
       ],
-      "weekLabel": "S2",
-      "weekLabelEn": "W2",
-      "targetKm": 26,
-      "targetLongRunKm": 8,
-      "weeklyLoadScore": 190
+      "weekLabel": "Semaine de récupération",
+      "weekLabelEn": "Recovery Week",
+      "targetKm": 20,
+      "targetLongRunKm": 6.5,
+      "weeklyLoadScore": 100
     },
     {
-      "weekNumber": 3,
+      "weekNumber": 5,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 73,
+      "volumePercent": 80,
       "sessions": [
         {
-          "dayOfWeek": 0,
-          "workoutId": "END-005",
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 53,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 53,
-          "loadScore": 43.1,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -272,68 +470,60 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 8
+          "targetDistanceKm": 5.5
         },
         {
-          "dayOfWeek": 0,
-          "workoutId": "STR-009",
+          "dayOfWeek": 2,
+          "workoutId": "VMA-006",
+          "sessionType": "vo2max",
+          "isKeySession": true,
+          "estimatedDurationMin": 45,
+          "notes": "Vite, mais au même rythme de la première à la dernière\n8 fois 1 min",
+          "notesEn": "Fast, but at the same pace from the first one to the last\n8 times 1 min",
+          "targetDurationMin": 45,
+          "loadScore": 64.6,
+          "scaledRepetitions": 8,
+          "targetDistanceKm": 7.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-006",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
           "estimatedDurationMin": 35,
-          "loadScore": 25
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "THR-019",
-          "sessionType": "threshold",
-          "isKeySession": true,
-          "estimatedDurationMin": 35,
-          "notes": "Allure seuil : 5:08 - 5:22/km",
-          "notesEn": "Threshold pace: 5:08 - 5:22/km",
-          "targetDurationMin": 40,
-          "loadScore": 52,
-          "paceNotes": [
-            {
-              "zone": "T",
-              "paceMinKm": 5.13,
-              "paceMaxKm": 5.37,
-              "description": "Allure seuil",
-              "descriptionEn": "Threshold pace"
-            }
-          ],
-          "targetDistanceKm": 6
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "FAR-006",
-          "sessionType": "fartlek",
-          "isKeySession": true,
-          "estimatedDurationMin": 37,
-          "notes": "Allure marathon : 5:53 - 6:07/km",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km",
-          "targetDurationMin": 43,
-          "loadScore": 73.1,
-          "paceNotes": [
-            {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
-            }
-          ],
-          "targetDistanceKm": 6
+          "loadScore": 18
         },
         {
           "dayOfWeek": 6,
-          "workoutId": "LR-017",
+          "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 63,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 7 km (~46 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 7 km (~46 min)",
-          "targetDurationMin": 46,
+          "estimatedDurationMin": 60,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 9 km (~60 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 9 km (~60 min)",
+          "targetDurationMin": 60,
           "loadScore": 44.1,
           "paceNotes": [
             {
@@ -344,250 +534,31 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 7
-        }
-      ],
-      "weekLabel": "S3",
-      "weekLabelEn": "W3",
-      "targetKm": 27,
-      "targetLongRunKm": 7,
-      "weeklyLoadScore": 237
-    },
-    {
-      "weekNumber": 4,
-      "phase": "build",
-      "isRecoveryWeek": true,
-      "volumePercent": 59,
-      "sessions": [
-        {
-          "dayOfWeek": 0,
-          "workoutId": "END-014",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 30,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 30,
-          "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 4.5
-        },
-        {
-          "dayOfWeek": 1,
-          "workoutId": "STR-015",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 25,
-          "loadScore": 8
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "END-023",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 30,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 30,
-          "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 4.5
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "END-005",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 40,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 40,
-          "loadScore": 35,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 6
-        },
-        {
-          "dayOfWeek": 6,
-          "workoutId": "LR-017",
-          "sessionType": "long_run",
-          "isKeySession": false,
-          "estimatedDurationMin": 54,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 7 km (~44 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 7 km (~44 min)",
-          "targetDurationMin": 44,
-          "loadScore": 37.8,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
-        }
-      ],
-      "weekLabel": "Semaine de récupération",
-      "weekLabelEn": "Recovery Week",
-      "targetKm": 22,
-      "targetLongRunKm": 7,
-      "weeklyLoadScore": 144
-    },
-    {
-      "weekNumber": 5,
-      "phase": "build",
-      "isRecoveryWeek": false,
-      "volumePercent": 78,
-      "sessions": [
-        {
-          "dayOfWeek": 0,
-          "workoutId": "END-005",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 46,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 46,
-          "loadScore": 37.7,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 7
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "FAR-006",
-          "sessionType": "fartlek",
-          "isKeySession": true,
-          "estimatedDurationMin": 38,
-          "notes": "Allure marathon : 5:53 - 6:07/km",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km",
-          "targetDurationMin": 43,
-          "loadScore": 73.1,
-          "paceNotes": [
-            {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
-            }
-          ],
-          "targetDistanceKm": 6
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-005",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 41
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "END-023",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 36,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 36,
-          "loadScore": 31.5,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 5.5
-        },
-        {
-          "dayOfWeek": 6,
-          "workoutId": "LR-019",
-          "sessionType": "long_run",
-          "isKeySession": false,
-          "estimatedDurationMin": 72,
-          "notes": "Allure marathon : 5:53 - 6:07/km\nSortie longue : 10.5 km (~69 min)",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km\nLong run: 10.5 km (~69 min)",
-          "targetDurationMin": 69,
-          "loadScore": 50.4,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            },
-            {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
-            }
-          ],
-          "targetDistanceKm": 10.5
+          "targetDistanceKm": 9
         }
       ],
       "weekLabel": "S5",
       "weekLabelEn": "W5",
-      "targetKm": 29,
-      "targetLongRunKm": 10.5,
-      "weeklyLoadScore": 234
+      "targetKm": 28,
+      "targetLongRunKm": 9,
+      "weeklyLoadScore": 176
     },
     {
       "weekNumber": 6,
       "phase": "build",
       "isRecoveryWeek": false,
-      "volumePercent": 86,
+      "volumePercent": 83,
       "sessions": [
         {
-          "dayOfWeek": 0,
-          "workoutId": "END-005",
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 59,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 59,
-          "loadScore": 45,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -597,163 +568,31 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "descriptionEn": "Easy pace"
             }
           ],
-          "targetDistanceKm": 9
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-002",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 45,
-          "loadScore": 31
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "FAR-003",
-          "sessionType": "fartlek",
+          "workoutId": "RP-017",
+          "sessionType": "race_specific",
           "isKeySession": true,
-          "estimatedDurationMin": 39,
-          "notes": "Allure seuil : 5:08 - 5:22/km",
-          "notesEn": "Threshold pace: 5:08 - 5:22/km",
-          "targetDurationMin": 42,
-          "loadScore": 71.4,
-          "paceNotes": [
-            {
-              "zone": "T",
-              "paceMinKm": 5.13,
-              "paceMaxKm": 5.37,
-              "description": "Allure seuil",
-              "descriptionEn": "Threshold pace"
-            },
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 6
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "VMA-006",
-          "sessionType": "vo2max",
-          "isKeySession": true,
-          "estimatedDurationMin": 53,
-          "notes": "Allure VMA : 4:37 - 4:52/km\n14 répétitions",
-          "notesEn": "VO2max pace: 4:37 - 4:52/km\n14 repetitions",
-          "targetDurationMin": 58,
-          "loadScore": 98.6,
-          "paceNotes": [
-            {
-              "zone": "I",
-              "paceMinKm": 4.62,
-              "paceMaxKm": 4.86,
-              "description": "Allure VMA",
-              "descriptionEn": "VO2max pace"
-            }
-          ],
-          "scaledRepetitions": 14,
-          "targetDistanceKm": 8.5
-        },
-        {
-          "dayOfWeek": 6,
-          "workoutId": "LR-017",
-          "sessionType": "long_run",
-          "isKeySession": false,
-          "estimatedDurationMin": 72,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 8.5 km (~56 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 8.5 km (~56 min)",
-          "targetDurationMin": 56,
-          "loadScore": 50.4,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 8.5
-        }
-      ],
-      "weekLabel": "S6",
-      "weekLabelEn": "W6",
-      "targetKm": 32,
-      "targetLongRunKm": 8.5,
-      "weeklyLoadScore": 296
-    },
-    {
-      "weekNumber": 7,
-      "phase": "peak",
-      "isRecoveryWeek": false,
-      "volumePercent": 95,
-      "sessions": [
-        {
-          "dayOfWeek": 0,
-          "workoutId": "END-014",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 56,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 56,
-          "loadScore": 41.2,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 8.5
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "VMA-006",
-          "sessionType": "vo2max",
-          "isKeySession": true,
-          "estimatedDurationMin": 44,
-          "notes": "Allure VMA : 4:37 - 4:52/km\n8 répétitions",
-          "notesEn": "VO2max pace: 4:37 - 4:52/km\n8 repetitions",
+          "estimatedDurationMin": 46,
+          "notes": "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante\n4 fois 3 min",
+          "notesEn": "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time\n4 times 3 min",
           "targetDurationMin": 46,
-          "loadScore": 78.2,
-          "paceNotes": [
-            {
-              "zone": "I",
-              "paceMinKm": 4.62,
-              "paceMaxKm": 4.86,
-              "description": "Allure VMA",
-              "descriptionEn": "VO2max pace"
-            }
-          ],
-          "scaledRepetitions": 8,
-          "targetDistanceKm": 7
-        },
-        {
-          "dayOfWeek": 3,
-          "workoutId": "STR-010",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 23,
-          "loadScore": 12
+          "loadScore": 62.9,
+          "scaledRepetitions": 4,
+          "targetDistanceKm": 7.5
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "END-023",
+          "workoutId": "END-035",
           "sessionType": "endurance",
           "isKeySession": false,
-          "estimatedDurationMin": 56,
+          "estimatedDurationMin": 35,
           "notes": "Allure endurance : 6:04 - 7:06/km",
           "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 56,
-          "loadScore": 41.2,
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
           "paceNotes": [
             {
               "zone": "E",
@@ -761,202 +600,12 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "paceMaxKm": 7.1,
               "description": "Allure endurance",
               "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 8.5
-        },
-        {
-          "dayOfWeek": 6,
-          "workoutId": "LR-019",
-          "sessionType": "long_run",
-          "isKeySession": false,
-          "estimatedDurationMin": 83,
-          "notes": "Allure marathon : 5:53 - 6:07/km\nSortie longue : 11 km (~72 min)",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km\nLong run: 11 km (~72 min)",
-          "targetDurationMin": 72,
-          "loadScore": 58.1,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            },
-            {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
-            }
-          ],
-          "targetDistanceKm": 11
-        }
-      ],
-      "weekLabel": "S7",
-      "weekLabelEn": "W7",
-      "targetKm": 35,
-      "targetLongRunKm": 11,
-      "weeklyLoadScore": 231
-    },
-    {
-      "weekNumber": 8,
-      "phase": "peak",
-      "isRecoveryWeek": false,
-      "volumePercent": 97,
-      "sessions": [
-        {
-          "dayOfWeek": 0,
-          "workoutId": "END-014",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 59,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 59,
-          "loadScore": 43.6,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 9
-        },
-        {
-          "dayOfWeek": 0,
-          "workoutId": "STR-008",
-          "sessionType": "strength",
-          "isKeySession": false,
-          "isSuggestion": true,
-          "estimatedDurationMin": 28,
-          "loadScore": 14
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "VMA-001",
-          "sessionType": "vo2max",
-          "isKeySession": true,
-          "estimatedDurationMin": 55,
-          "notes": "Allure VMA : 4:37 - 4:52/km\n12 répétitions",
-          "notesEn": "VO2max pace: 4:37 - 4:52/km\n12 repetitions",
-          "targetDurationMin": 57,
-          "loadScore": 96.9,
-          "paceNotes": [
-            {
-              "zone": "I",
-              "paceMinKm": 4.62,
-              "paceMaxKm": 4.86,
-              "description": "Allure VMA",
-              "descriptionEn": "VO2max pace"
-            }
-          ],
-          "scaledRepetitions": 12,
-          "targetDistanceKm": 9
-        },
-        {
-          "dayOfWeek": 4,
-          "workoutId": "RP-017",
-          "sessionType": "race_specific",
-          "isKeySession": true,
-          "estimatedDurationMin": 33,
-          "notes": "Allure VMA : 4:37 - 4:52/km",
-          "notesEn": "VO2max pace: 4:37 - 4:52/km",
-          "targetDurationMin": 34,
-          "loadScore": 57.8,
-          "paceNotes": [
-            {
-              "zone": "I",
-              "paceMinKm": 4.62,
-              "paceMaxKm": 4.86,
-              "description": "Allure VMA",
-              "descriptionEn": "VO2max pace"
             }
           ],
           "targetDistanceKm": 5.5
         },
         {
-          "dayOfWeek": 6,
-          "workoutId": "LR-017",
-          "sessionType": "long_run",
-          "isKeySession": false,
-          "estimatedDurationMin": 82,
-          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 12.5 km (~82 min)",
-          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 12.5 km (~82 min)",
-          "targetDurationMin": 82,
-          "loadScore": 57.4,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 12.5
-        }
-      ],
-      "weekLabel": "S8",
-      "weekLabelEn": "W8",
-      "targetKm": 36,
-      "targetLongRunKm": 12.5,
-      "weeklyLoadScore": 270
-    },
-    {
-      "weekNumber": 9,
-      "phase": "peak",
-      "isRecoveryWeek": false,
-      "volumePercent": 100,
-      "sessions": [
-        {
-          "dayOfWeek": 0,
-          "workoutId": "END-005",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 72,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 72,
-          "loadScore": 51.3,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 11
-        },
-        {
-          "dayOfWeek": 2,
-          "workoutId": "RP-017",
-          "sessionType": "race_specific",
-          "isKeySession": true,
-          "estimatedDurationMin": 34,
-          "notes": "Allure VMA : 4:37 - 4:52/km",
-          "notesEn": "VO2max pace: 4:37 - 4:52/km",
-          "targetDurationMin": 34,
-          "loadScore": 57.8,
-          "paceNotes": [
-            {
-              "zone": "I",
-              "paceMinKm": 4.62,
-              "paceMaxKm": 4.86,
-              "description": "Allure VMA",
-              "descriptionEn": "VO2max pace"
-            }
-          ],
-          "targetDistanceKm": 5.5
-        },
-        {
-          "dayOfWeek": 3,
+          "dayOfWeek": 4,
           "workoutId": "STR-013",
           "sessionType": "strength",
           "isKeySession": false,
@@ -965,36 +614,15 @@ export const plan5kIntermediaire: PrebuiltPlan = {
           "loadScore": 24
         },
         {
-          "dayOfWeek": 4,
-          "workoutId": "END-014",
-          "sessionType": "endurance",
-          "isKeySession": false,
-          "estimatedDurationMin": 66,
-          "notes": "Allure endurance : 6:04 - 7:06/km",
-          "notesEn": "Easy pace: 6:04 - 7:06/km",
-          "targetDurationMin": 66,
-          "loadScore": 45,
-          "paceNotes": [
-            {
-              "zone": "E",
-              "paceMinKm": 6.07,
-              "paceMaxKm": 7.1,
-              "description": "Allure endurance",
-              "descriptionEn": "Easy pace"
-            }
-          ],
-          "targetDistanceKm": 10
-        },
-        {
           "dayOfWeek": 6,
-          "workoutId": "SL-001",
+          "workoutId": "LR-021",
           "sessionType": "long_run",
           "isKeySession": false,
-          "estimatedDurationMin": 100,
-          "notes": "Allure marathon : 5:53 - 6:07/km\nSortie longue : 10.5 km (~69 min)",
-          "notesEn": "Marathon pace: 5:53 - 6:07/km\nLong run: 10.5 km (~69 min)",
-          "targetDurationMin": 69,
-          "loadScore": 70,
+          "estimatedDurationMin": 70,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 10.5 km (~70 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 10.5 km (~70 min)",
+          "targetDurationMin": 70,
+          "loadScore": 48.3,
           "paceNotes": [
             {
               "zone": "E",
@@ -1002,71 +630,471 @@ export const plan5kIntermediaire: PrebuiltPlan = {
               "paceMaxKm": 7.1,
               "description": "Allure endurance",
               "descriptionEn": "Easy pace"
-            },
-            {
-              "zone": "M",
-              "paceMinKm": 5.88,
-              "paceMaxKm": 6.11,
-              "description": "Allure marathon",
-              "descriptionEn": "Marathon pace"
             }
           ],
           "targetDistanceKm": 10.5
         }
       ],
-      "weekLabel": "S9",
-      "weekLabelEn": "W9",
-      "targetKm": 37,
+      "weekLabel": "S6",
+      "weekLabelEn": "W6",
+      "targetKm": 29,
       "targetLongRunKm": 10.5,
-      "weeklyLoadScore": 248
+      "weeklyLoadScore": 184
     },
     {
-      "weekNumber": 10,
-      "phase": "taper",
-      "isRecoveryWeek": false,
-      "volumePercent": 41,
+      "weekNumber": 7,
+      "phase": "build",
+      "isRecoveryWeek": true,
+      "volumePercent": 66,
       "sessions": [
         {
-          "dayOfWeek": 0,
-          "workoutId": "RP-008",
-          "sessionType": "race_specific",
-          "isKeySession": true,
-          "estimatedDurationMin": 35,
-          "notes": "Rappel d'allure : quelques minutes à l'allure de course, rien de plus",
-          "notesEn": "Pace reminder: a few minutes at race pace, nothing more",
-          "targetDistanceKm": 5.5,
-          "loadScore": 59.5
-        },
-        {
           "dayOfWeek": 1,
-          "workoutId": "REC-001",
-          "sessionType": "recovery",
+          "workoutId": "END-035",
+          "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 35,
-          "notes": "Footing léger - semaine de course",
-          "notesEn": "Easy jog - race week",
-          "targetDistanceKm": 5.5,
-          "loadScore": 24.5
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
         },
         {
           "dayOfWeek": 2,
-          "workoutId": "STR-017",
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 3,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-036",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5,
+          "standsFor": "END-035"
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 6.5 km (~45 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 6.5 km (~45 min)",
+          "targetDurationMin": 45,
+          "loadScore": 37.1,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 6.5
+        }
+      ],
+      "weekLabel": "Semaine de récupération",
+      "weekLabelEn": "Recovery Week",
+      "targetKm": 23,
+      "targetLongRunKm": 6.5,
+      "weeklyLoadScore": 118
+    },
+    {
+      "weekNumber": 8,
+      "phase": "peak",
+      "isRecoveryWeek": false,
+      "volumePercent": 89,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "RP-017",
+          "sessionType": "race_specific",
+          "isKeySession": true,
+          "estimatedDurationMin": 52,
+          "notes": "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante\n5 fois 3 min",
+          "notesEn": "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time\n5 times 3 min",
+          "targetDurationMin": 52,
+          "loadScore": 68,
+          "scaledRepetitions": 5,
+          "targetDistanceKm": 8.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 35,
+          "loadScore": 24.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-013",
           "sessionType": "strength",
           "isKeySession": false,
           "isSuggestion": true,
           "estimatedDurationMin": 28,
-          "loadScore": 14
+          "loadScore": 24
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 75,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 11.5 km (~75 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 11.5 km (~75 min)",
+          "targetDurationMin": 75,
+          "loadScore": 53.2,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 11.5
+        }
+      ],
+      "weekLabel": "S8",
+      "weekLabelEn": "W8",
+      "targetKm": 31,
+      "targetLongRunKm": 11.5,
+      "weeklyLoadScore": 194
+    },
+    {
+      "weekNumber": 9,
+      "phase": "peak",
+      "isRecoveryWeek": false,
+      "volumePercent": 97,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 45,
+          "loadScore": 31.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "RP-031",
+          "sessionType": "race_specific",
+          "isKeySession": true,
+          "estimatedDurationMin": 46,
+          "notes": "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante\n3 fois 5 min",
+          "notesEn": "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time\n3 times 5 min",
+          "targetDurationMin": 46,
+          "loadScore": 68,
+          "scaledRepetitions": 3,
+          "targetDistanceKm": 7.5
         },
         {
           "dayOfWeek": 4,
-          "workoutId": "REC-011",
-          "sessionType": "recovery",
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 45,
+          "loadScore": 31.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-013",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 28,
+          "loadScore": 24
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 80,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 12 km (~80 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 12 km (~80 min)",
+          "targetDurationMin": 80,
+          "loadScore": 55.3,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 12
+        }
+      ],
+      "weekLabel": "S9",
+      "weekLabelEn": "W9",
+      "targetKm": 34,
+      "targetLongRunKm": 12,
+      "weeklyLoadScore": 210
+    },
+    {
+      "weekNumber": 10,
+      "phase": "peak",
+      "isRecoveryWeek": false,
+      "volumePercent": 100,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 45,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "targetDurationMin": 45,
+          "loadScore": 31.5,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 7
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "RP-031",
+          "sessionType": "race_specific",
+          "isKeySession": true,
+          "estimatedDurationMin": 54,
+          "notes": "Dur mais régulier, du premier au dernier bloc. Note ton allure : c'est ton repère pour la fois suivante\n4 fois 5 min",
+          "notesEn": "Hard but even, from the first block to the last. Write your pace down: it is your guide for next time\n4 times 5 min",
+          "targetDurationMin": 54,
+          "loadScore": 76.5,
+          "scaledRepetitions": 4,
+          "targetDistanceKm": 9
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-004",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 45,
+          "notes": "Effort en montée : suis l'intensité de la séance, sans viser d'allure au kilomètre",
+          "notesEn": "Uphill effort: follow the session intensity without targeting a pace per kilometre",
+          "targetDurationMin": 45,
+          "loadScore": 31.5,
+          "targetDistanceKm": 7,
+          "standsFor": "END-035"
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "STR-010",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 12
+        },
+        {
+          "dayOfWeek": 6,
+          "workoutId": "LR-021",
+          "sessionType": "long_run",
+          "isKeySession": false,
+          "estimatedDurationMin": 80,
+          "notes": "Allure endurance : 6:04 - 7:06/km\nSortie longue : 12 km (~80 min)",
+          "notesEn": "Easy pace: 6:04 - 7:06/km\nLong run: 12 km (~80 min)",
+          "targetDurationMin": 80,
+          "loadScore": 55.3,
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "targetDistanceKm": 12
+        }
+      ],
+      "weekLabel": "S10",
+      "weekLabelEn": "W10",
+      "targetKm": 35,
+      "targetLongRunKm": 12,
+      "weeklyLoadScore": 207
+    },
+    {
+      "weekNumber": 11,
+      "phase": "taper",
+      "isRecoveryWeek": false,
+      "volumePercent": 43,
+      "sessions": [
+        {
+          "dayOfWeek": 1,
+          "workoutId": "RP-017",
+          "sessionType": "race_specific",
+          "isKeySession": true,
+          "estimatedDurationMin": 34,
+          "notes": "Au rythme de tes dernières séances, sans forcer : c'est un simple rappel avant la course\n2 fois 3 min",
+          "notesEn": "At the pace of your last sessions, without pushing: a simple reminder before the race\n2 times 3 min",
+          "targetDurationMin": 34,
+          "loadScore": 52.7,
+          "scaledRepetitions": 2,
+          "targetDistanceKm": 5.5
+        },
+        {
+          "dayOfWeek": 2,
+          "workoutId": "END-035",
+          "sessionType": "endurance",
+          "isKeySession": false,
+          "estimatedDurationMin": 35,
+          "targetDurationMin": 35,
+          "targetDistanceKm": 5.5,
+          "loadScore": 24.5,
+          "notes": "Footing léger - semaine de course",
+          "notesEn": "Easy jog - race week"
+        },
+        {
+          "dayOfWeek": 3,
+          "workoutId": "STR-014",
+          "sessionType": "strength",
+          "isKeySession": false,
+          "isSuggestion": true,
+          "estimatedDurationMin": 23,
+          "loadScore": 7
+        },
+        {
+          "dayOfWeek": 4,
+          "workoutId": "END-036",
+          "sessionType": "endurance",
           "isKeySession": false,
           "estimatedDurationMin": 25,
-          "notes": "Activation pré-course : footing léger + quelques accélérations",
-          "notesEn": "Pre-race activation: easy jog + a few strides",
+          "targetDurationMin": 25,
           "targetDistanceKm": 4,
-          "loadScore": 17.5
+          "loadScore": 17.5,
+          "notes": "Allure endurance : 6:04 - 7:06/km",
+          "notesEn": "Easy pace: 6:04 - 7:06/km",
+          "paceNotes": [
+            {
+              "zone": "E",
+              "paceMinKm": 6.07,
+              "paceMaxKm": 7.1,
+              "description": "Allure endurance",
+              "descriptionEn": "Easy pace"
+            }
+          ],
+          "standsFor": "END-035"
         },
         {
           "dayOfWeek": 6,
@@ -1074,14 +1102,14 @@ export const plan5kIntermediaire: PrebuiltPlan = {
           "sessionType": "race_specific",
           "isKeySession": true,
           "estimatedDurationMin": 0,
-          "notes": "Jour de course - 5K",
-          "notesEn": "Race day - 5K"
+          "notes": "Jour de course - 5K\nPars à l'allure préparée à l'entraînement, pas plus vite, même si le début semble facile. Après le 3e km, accélère si tu te sens bien.",
+          "notesEn": "Race day - 5K\nStart at the pace you trained for, no faster, even if it feels easy at first. After km 3, speed up if you feel good."
         }
       ],
       "weekLabel": "Semaine de course",
       "weekLabelEn": "Race week",
       "targetKm": 15,
-      "weeklyLoadScore": 116
+      "weeklyLoadScore": 102
     }
   ],
   "tags": [
@@ -1092,6 +1120,6 @@ export const plan5kIntermediaire: PrebuiltPlan = {
   "version": 2,
   "planPurpose": "race",
   "trainingGoal": "time",
-  "peakWeeklyKm": 37,
-  "peakLongRunKm": 12.5
+  "peakWeeklyKm": 35,
+  "peakLongRunKm": 12
 };

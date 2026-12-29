@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useId, useState, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -135,19 +136,21 @@ export function FreePlanCreatePage() {
       />
 
       <div className="zn-wiz">
-        <div className="zn-stack" style={{ "--gap": "var(--sp-11)" } as CSSProperties}>
-          <Link to="/plan/new" className="zn-back zn-wiz__lone">
-            <ArrowLeft />
-            {t("freePlan.back")}
-          </Link>
+        <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+          <PageLine>
+            <Link to="/plan/new" className="zn-back">
+              <ArrowLeft />
+              {t("freePlan.back")}
+            </Link>
+          </PageLine>
 
           <div className="zn-stack" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
+            <h1 className="zn-display" data-level="3">
+              {t("freePlan.heading")}
+            </h1>
             <span className="zn-kicker">
               {t("freePlan.kicker", { min: MIN_WEEKS, max: MAX_WEEKS })}
             </span>
-            <h1 className="zn-display" data-level="2">
-              {t("freePlan.heading")}
-            </h1>
             <p
               className="zn-body zn-body--lead zn-measure"
               style={{ "--measure": "54ch" } as CSSProperties}
@@ -158,7 +161,7 @@ export function FreePlanCreatePage() {
         </div>
 
         <section className="zn-wiz__band">
-          <Card className="zn-wiz__col">
+          <Card>
             <CardContent
               className="zn-stack"
               style={{ "--gap": "var(--sp-11)" } as CSSProperties}
@@ -368,7 +371,7 @@ export function FreePlanCreatePage() {
 
           {/* The screen's single vermillon fill. */}
           <div
-            className="zn-cluster zn-wiz__col"
+            className="zn-cluster"
             style={{ "--gap": "var(--sp-6)" } as CSSProperties}
           >
             <Button size="lg" onClick={handleSubmit} disabled={!isValid}>

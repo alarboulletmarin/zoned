@@ -19,7 +19,8 @@ import {
   isoDateOnly,
 } from "@/lib/planDates";
 import { isRecoveryAfterRace, raceWeekNumber } from "@/lib/planUtils";
-import { calculateTrainingPaces, computeBlockLoad } from "./paceEngine";
+import { planPaces } from "./goalCalibration";
+import { computeBlockLoad } from "./paceEngine";
 
 interface RecoveryProfile {
   weeks: 1 | 2 | 3;
@@ -44,15 +45,15 @@ export function raceRecoveryProfile(distance: RaceDistance): RecoveryProfile {
   }
 }
 
-type Slot = { day: number; kind: "run" | "mobility" | "bike"; min: number };
+type Slot = { day: number; kind: "run" | "mobility"; min: number };
 const run = (day: number, min: number): Slot => ({ day, kind: "run", min });
 const mobility = (day: number, min: number): Slot => ({ day, kind: "mobility", min });
-const bike = (day: number, min: number): Slot => ({ day, kind: "bike", min });
 
 /**
  * 0 = Monday. At most three runs a week, the fewest a plan can hold. First jog
  * on day 3 after a 5K, day 4 after a 10K or a half. After a marathon it comes
  * on day 9: two weeks without a run would leave the debrief nothing to decide.
+ * The first week is rest: a bike ride planned there read as one more session to do.
  */
 function recoverySlots(distance: RaceDistance): Slot[][] {
   switch (distance) {
@@ -65,7 +66,7 @@ function recoverySlots(distance: RaceDistance): Slot[][] {
     case "marathon":
     case "trail":
       return [
-        [mobility(2, 20), bike(5, 35)],
+        [mobility(2, 20)],
         [run(1, 25), mobility(2, 30), run(4, 30), run(6, 40)],
       ];
     case "ultra":
@@ -79,6 +80,7 @@ function recoverySlots(distance: RaceDistance): Slot[][] {
 
 /** The catalogue sessions these weeks are made of, and nothing else. No week repeats one. */
 const FIRST_RUN = "REC-003";
+const FIRST_RUN_STRETCHING_MIN = 5;
 /** By length, 35 min and more from the second on. */
 const EASY_RUNS = ["REC-001", "REC-004", "END-008"];
 const NORMAL_RUNS = ["END-014", "END-001"];
@@ -132,7 +134,7 @@ function usualEasyRunMin(plan: TrainingPlan): number {
 /** `fromDay`: the runs before it (0 = the Monday after the race) are gone, the next one is the first. */
 function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: RecoveryMode, fromDay = 0): PlanSession[][] {
   const { normalRunFromDay } = raceRecoveryProfile(distance);
-  const { E } = calculateTrainingPaces(plan.config.vma, plan.config.runnerLevel);
+  const { E } = planPaces(plan.config);
   const easyPace = (E.min + E.max) / 2;
   const usualMin = usualEasyRunMin(plan);
   const maxRunMin = peakKmOf(plan) * MAX_SHARE_OF_PEAK * easyPace;
@@ -159,7 +161,6 @@ function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: Recover
 
     const used = new Set<string>();
     return slots.flatMap(({ day, kind, min }): PlanSession[] => {
-      if (kind === "bike") return [nonImpact(day, 0)];
       if (kind === "mobility") {
         return [{
           dayOfWeek: day,
@@ -189,7 +190,8 @@ function buildSessions(plan: TrainingPlan, distance: RaceDistance, mode: Recover
         sessionType: normal ? "endurance" : "recovery",
         isKeySession: false,
         estimatedDurationMin: minutes,
-        targetDistanceKm: Math.round((minutes / easyPace) * 2) / 2,
+        // Slower than any easy run, and the stretching at the end covers no ground
+        targetDistanceKm: (normal ? Math.round : Math.floor)(((minutes - (nth === 0 ? FIRST_RUN_STRETCHING_MIN : 0)) / easyPace) * 2) / 2,
         loadScore: computeBlockLoad(minutes, normal ? 2 : 1),
       }];
     }).map((session) => {
@@ -251,6 +253,7 @@ export function addRaceRecovery(plan: TrainingPlan): TrainingPlan {
       weekLabelEn: "Recovery after the race",
       weekLabelIt: "Recupero dopo la gara",
       weekLabelDe: "Erholung nach dem Rennen",
+      weekLabelEs: "Recuperación después de la carrera",
     }, peakKm),
   );
   const totalWeeks = last + added.length;
@@ -287,7 +290,7 @@ export function removeRaceRecovery(plan: TrainingPlan): TrainingPlan {
   };
 }
 
-const isClosed = (s: PlanSession) =>
+export const isClosed = (s: PlanSession) =>
   s.status === "completed" || s.status === "modified" || s.status === "skipped";
 
 /**

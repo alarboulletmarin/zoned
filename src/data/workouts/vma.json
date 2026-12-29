@@ -827,8 +827,8 @@
       "id": "VMA-006",
       "name": "1min/1min",
       "nameEn": "1min/1min intervals",
-      "description": "Alternance 1 minute vite / 1 minute lent. Excellent compromis intensité/volume.",
-      "descriptionEn": "Alternating 1 minute fast / 1 minute slow. Excellent intensity/volume balance.",
+      "description": "1 minute vite, 1 minute très lente, et tu recommences. Vite, c'est ton allure de VMA, celle que tu pourrais tenir environ six minutes : la dernière minute se court comme la première.",
+      "descriptionEn": "1 minute fast, 1 minute very slow, and again. Fast means your VO2max pace, the one you could hold for about six minutes: run the last minute like the first.",
       "category": "vma_intervals",
       "sessionType": "vo2max",
       "targetSystem": "vo2max",
@@ -844,23 +844,23 @@
       },
       "warmupTemplate": [
         {
-          "description": "Footing progressif",
-          "descriptionEn": "Progressive jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationMin": 15,
           "zone": "Z1-Z2",
           "intensityType": "E"
         },
         {
-          "description": "Gammes",
-          "descriptionEn": "Drills",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
           "durationMin": 5
         }
       ],
       "warmupStructure": [
         {
           "kind": "segment",
-          "description": "Footing progressif",
-          "descriptionEn": "Progressive jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationSec": 900,
           "zone": "Z1-Z2",
           "intensityType": "E",
@@ -868,8 +868,8 @@
         },
         {
           "kind": "segment",
-          "description": "Gammes",
-          "descriptionEn": "Drills",
+          "description": "Montées de genoux, talons-fesses et 3 accélérations courtes",
+          "descriptionEn": "High knees, heel flicks and 3 short accelerations",
           "durationSec": 300,
           "role": "effort"
         }
@@ -880,8 +880,8 @@
           "descriptionEn": "12x(1min VO2max / 1min recovery)",
           "zone": "Z5",
           "repetitions": 12,
-          "recovery": "1min footing Z1",
-          "recoveryEn": "1min jog Z1",
+          "recovery": "1 min très lentement, en courant ou en marchant",
+          "recoveryEn": "1 min very slowly, running or walking",
           "intensityType": "I"
         }
       ],
@@ -893,8 +893,8 @@
           "steps": [
             {
               "kind": "segment",
-              "description": "1min VMA",
-              "descriptionEn": "1min VO2max",
+              "description": "1 min vite, toujours à la même allure",
+              "descriptionEn": "1 min fast, always at the same pace",
               "durationSec": 60,
               "zone": "Z5",
               "role": "effort"
@@ -903,8 +903,8 @@
           "between": [
             {
               "kind": "segment",
-              "description": "1min footing Z1",
-              "descriptionEn": "1min jog Z1",
+              "description": "1 min très lentement, en courant ou en marchant",
+              "descriptionEn": "1 min very slowly, running or walking",
               "durationSec": 60,
               "zone": "Z1",
               "role": "recovery"
@@ -914,8 +914,8 @@
       ],
       "cooldownTemplate": [
         {
-          "description": "Footing de récupération",
-          "descriptionEn": "Recovery jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationMin": 10,
           "zone": "Z1",
           "intensityType": "E"
@@ -924,8 +924,8 @@
       "cooldownStructure": [
         {
           "kind": "segment",
-          "description": "Footing de récupération",
-          "descriptionEn": "Recovery jog",
+          "description": "Course facile",
+          "descriptionEn": "Easy running",
           "durationSec": 600,
           "zone": "Z1",
           "intensityType": "E",

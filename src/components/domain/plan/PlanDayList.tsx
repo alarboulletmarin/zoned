@@ -8,7 +8,6 @@ import { restoredPositions, useJustChanged } from "@/hooks/useJustChanged";
 import { becameDone } from "@/lib/cockpitRail";
 import { useTranslation } from "react-i18next";
 import {
-  ArrowRight,
   Check,
   MoreVertical,
   Plus,
@@ -21,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { planSessionWorkout } from "@/lib/planSessionWorkout";
+import { planSessionWorkout, shownRepetitions } from "@/lib/planSessionWorkout";
 import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
 import { IntensityMeter } from "@/components/domain/StrengthWorkoutCard";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
@@ -31,6 +30,7 @@ import { purposeLabelKey, type ComplementaryActivity } from "@/types/activity";
 import type { IntermediateGoal, PlanSession } from "@/types/plan";
 import { activityKindOf } from "@/lib/activitySession";
 import { sessionDiscipline } from "@/lib/planStats";
+import { raceDayAdvice } from "@/lib/planUtils";
 import type { PlanWeekModel, PlanWeekSession } from "@/lib/planWeekModel";
 import type { usePlanDrag } from "./usePlanDrag";
 import { usePlanFormats } from "./planFormat";
@@ -109,7 +109,8 @@ export function SessionIcon({
 function StatusGlyph({ status }: { status: PlanWeekSession["status"] }) {
   if (status === "done") return <Check size={16} />;
   if (status === "skipped") return <X size={16} />;
-  return <ArrowRight size={16} />;
+  // À faire : la tuile reste vide, une case à cocher.
+  return null;
 }
 
 /**
@@ -178,10 +179,11 @@ export function PlanDayList({
     becameDone,
   );
 
-  const facts = (minutes: number, km: number | null) => (
+  const facts = (minutes: number, km: number | null, repeats?: string) => (
     <span className="zn-plansess__facts">
       {minutes > 0 && <span>{formatDurationMinutes(minutes)}</span>}
       {km != null && km > 0 && <span>{formatKm(km, f.locale)}</span>}
+      {repeats && <span>{repeats}</span>}
     </span>
   );
 
@@ -200,6 +202,9 @@ export function PlanDayList({
             <span className="zn-plansess__racename">
               <span>{intermediate ? t("page.race.intermediate") : t("page.race.title")}</span>
               {sub && <span className="zn-plansess__racesub">{sub}</span>}
+              {!intermediate && raceDayAdvice(pickLang(session, "notes")).map((line) => (
+                <span key={line} className="zn-plansess__racesub">{line}</span>
+              ))}
             </span>
           </div>
         </div>
@@ -219,6 +224,7 @@ export function PlanDayList({
     // Une note d'allure se lit en deux morceaux, le libellé et la fourchette,
     // et la fourchette ne se coupe jamais en son milieu.
     const noteParts = notes ? /^(.*?)\s*:\s*(.+)$/.exec(notes) : null;
+    const repeats = session.scaledRepetitions && workout && !isStrengthWorkout(workout) ? pickLocale(shownRepetitions(workout, session)?.text) : undefined;
 
     return (
       <div
@@ -285,14 +291,14 @@ export function PlanDayList({
             </span>
             <span className="zn-plansess__text">
               <span className="zn-plansess__name">{name}</span>
-              {facts(slot.durationMin, slot.distanceKm)}
+              {facts(slot.durationMin, slot.distanceKm, repeats)}
               {editing && workout && <EditProfile workout={workout} session={session} />}
               {notes && (
                 <span className="zn-plansess__note">
                   {noteParts ? (
                     <>
                       {noteParts[1]}
-                      {pickLocale({ fr: "\u00a0: ", en: "\u00a0: ", it: ": " })}
+                      {pickLocale({ fr: "\u00a0: ", en: "\u00a0: ", it: ": ", de: ": ", es: ": " })}
                       <span className="zn-plansess__pace">{noteParts[2]}</span>
                     </>
                   ) : (

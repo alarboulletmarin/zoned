@@ -30,6 +30,31 @@ export interface CommandSurface {
 }
 
 export const COMMAND_SURFACES: CommandSurface[] = [
+  // --- Answers to a beginner's words ---
+  {
+    id: "beginner-start",
+    section: "page",
+    title: "De zéro à 30 minutes",
+    titleEn: "From zero to 30 minutes",
+    subtitle: "Tu débutes : un plan qui alterne marche et course",
+    subtitleEn: "New to running: a plan that alternates walking and running",
+    url: "/plan/prebuilt/zero-a-30-minutes",
+    keywords: ["commencer à courir", "commencer la course", "débuter", "débutant", "perdre du poids", "start running", "beginner", "lose weight",
+      "iniziare a correre", "principiante", "dimagrire", "perdere peso", "empezar a correr", "adelgazar", "perder peso",
+      "anfangen zu laufen", "mit dem laufen anfangen", "laufanfänger", "einsteiger", "abnehmen"],
+  },
+  {
+    id: "out-of-breath",
+    section: "page",
+    title: "Essoufflé ? Ralentis",
+    titleEn: "Out of breath? Slow down",
+    subtitle: "L'endurance fondamentale, l'allure où tu peux encore parler",
+    subtitleEn: "Fundamental endurance, the pace at which you can still talk",
+    url: "/glossary/endurance-fondamentale",
+    keywords: ["essoufflé", "essoufflement", "à bout de souffle", "out of breath", "breathless",
+      "fiatone", "senza fiato", "sin aliento", "ahogo", "außer atem", "atemlos"],
+  },
+
   // --- Calculateurs (titles mirror CALCULATEURS in CalculateursPage) ---
   {
     id: "calculators",

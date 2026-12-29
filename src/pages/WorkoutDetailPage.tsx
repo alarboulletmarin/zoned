@@ -1,3 +1,4 @@
+import { workoutImage } from "@/lib/workoutImage";
 import { strengthDurationMinutes } from "@/lib/strengthMetrics";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
@@ -78,6 +79,11 @@ import { isRunningWorkout, isStrengthWorkout } from "@/lib/workoutTemplate";
 import type { StrengthWorkoutTemplate } from "@/types/strength";
 import { IntensityBadge } from "@/components/domain/IntensityBadge";
 import { useLanguage, usePickLang, getDateLocale } from "@/lib/i18n-utils";
+import { useSettings } from "@/hooks/useSettings";
+import { formatPace } from "@/lib/planGenerator/paceEngine";
+import { convertPace, getPaceUnit } from "@/lib/units";
+import type { PaceNote, PlanSession } from "@/types/plan";
+import { sessionAdvice } from "@/lib/planUtils";
 import { useLocalize, FallbackRow, type Localized } from "@/components/domain/translate";
 import { estimateDistanceKm, peakOf } from "@/lib/sessionFacts";
 import { computeTrailMetrics } from "@/lib/workoutMetrics";
@@ -91,6 +97,8 @@ import {
 } from "@/lib/customWorkoutStorage";
 import { publicWorkoutUrl } from "@/lib/share/workoutShare";
 import { pointScene } from "@/components/domain/PointScene";
+
+const workoutImages = Object.keys(import.meta.glob("/public/og/workout/*.png", { eager: true, query: "?url", import: "default" }));
 
 const Plank = pointScene("plank", plankRaw);
 
@@ -114,6 +122,7 @@ export function WorkoutDetailPage() {
   const { t } = useTranslation(["session", "library", "common"]);
   const pick = usePickLang();
   const localize = useLocalize();
+  const { settings } = useSettings();
   // 640px, the line every mobile rule on this page uses. Read here, above the
   // loading and not-found returns: a hook after an early return is a hook that
   // does not run on every render.
@@ -128,6 +137,8 @@ export function WorkoutDetailPage() {
     estimatedDurationMin?: number;
     scaledRepetitions?: number;
     targetDistanceKm?: number;
+    paceNotes?: PaceNote[];
+    session?: PlanSession;
     scrollY?: number;
     collectionSlug?: string;
     collectionName?: string;
@@ -252,8 +263,6 @@ export function WorkoutDetailPage() {
   const isOwnWorkout = isCustomWorkoutId(workout.id);
   const canAdjust = !isOwnWorkout && hasAdjustableParams(workout);
   // Plan context: duration from plan generation (volume-scaled, may differ for long runs)
-  const planWeekNumber = locationState?.weekNumber;
-  const planVolumePercent = locationState?.volumePercent;
   const planEstimatedDuration = locationState?.estimatedDurationMin;
   const planTargetDistanceKm = locationState?.targetDistanceKm;
   const hasPlanContext =
@@ -270,7 +279,7 @@ export function WorkoutDetailPage() {
     cooldownStructure: session.cooldownStructure,
     discipline: session.discipline,
   });
-  // The template's own duration, crossed out when the plan shortens it.
+  // The template's own duration, outside a plan.
   const baseDuration = Math.round(getStructuredWorkoutDurationMinutes(workout));
 
   // Always use plan duration when coming from a plan, it's the authoritative value
@@ -365,17 +374,10 @@ export function WorkoutDetailPage() {
   const kmFormat = new Intl.NumberFormat(getDateLocale(), {
     maximumFractionDigits: 1,
   });
-  const wasDuration =
-    hasPlanContext && duration < baseDuration - 3
-      ? formatDurationMinutes(baseDuration)
-      : null;
   const figures = [
     estimatedKm != null && estimatedKm > 0
       ? t("session:page.distanceEstimate", { km: kmFormat.format(estimatedKm) })
-      : // A VMA says nothing of a ride or a swim.
-        workoutDiscipline === "running"
-        ? t("session:page.distanceNeedsVma")
-        : null,
+      : null,
     peak == null
       ? null
       : peak.seconds > 0
@@ -385,6 +387,21 @@ export function WorkoutDetailPage() {
           })
         : `Z${peak.zone}`,
   ].filter(Boolean);
+
+  const planPaces =
+    locationState?.from === "plan"
+      ? locationState.paceNotes
+          ?.map((note) => {
+            const fast = formatPace(convertPace(note.paceMinKm, settings.unitSystem));
+            const slow = formatPace(convertPace(note.paceMaxKm, settings.unitSystem));
+            return `${pick(note, "description")} ${fast} - ${slow}${getPaceUnit(settings.unitSystem)}`;
+          })
+          .join(", ")
+      : undefined;
+
+  const advice = locationState?.from === "plan" && locationState.session
+    ? sessionAdvice(pick(locationState.session, "notes"), !!locationState.paceNotes?.length)
+    : [];
 
   // The menu behind the dots: everything that is not the primary action.
   const moreMenu = (
@@ -498,7 +515,7 @@ export function WorkoutDetailPage() {
         canonical={`/workout/${workout.id}`}
         // Painted per session by scripts/generate-og-workouts.ts, and kept in
         // step with the static shell that generate-route-meta.ts writes.
-        ogImage={`/og/workout/${workout.id}.png`}
+        ogImage={`/${workoutImage(workout.id, workoutImages)}`}
         ogType="article"
         jsonLd={[
           {
@@ -632,28 +649,33 @@ export function WorkoutDetailPage() {
         <div className="zn-session__column">
           {/* 1, what the session is, and what to do with it */}
           <header className="zn-session__header">
-            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" data-level="3" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
             <p className="zn-sfacts">
               <strong>{formatDurationMinutes(duration)}</strong>
-              {wasDuration && <s className="zn-sfacts__was">{wasDuration}</s>}
               {figures.map((figure) => `, ${figure}`)}
             </p>
+            <p className="zn-session__meta zn-category-label"><CategoryIcon category={workout.category} size="sm" />{metaParts.join(", ")}</p>
             {workout.sourceWorkoutId && (
               <WorkoutProvenance sourceId={workout.sourceWorkoutId} />
             )}
             {hasPlanContext && (
               <p className="zn-mono zn-faint">
-                {t(planVolumePercent ? "session:planContext.banner" : "session:planContext.bannerNoVolume", {
-                  week: planWeekNumber,
-                  volume: planVolumePercent,
-                  duration,
-                })}
+                {t("session:planContext.duration", { duration: formatDurationMinutes(duration) })}
               </p>
             )}
             {!isPhone && actionCluster}
           </header>
+
+          {/* Les allures du plan, tant que les blocs n'ont pas les leurs. */}
+          {planPaces && userZones.length === 0 && (
+            <p className="zn-body zn-body--sm">{t("session:page.planPaces", { paces: planPaces })}</p>
+          )}
+          {advice.length > 0 && (
+            <div className="zn-stack" style={{ "--gap": "var(--sp-4)" } as CSSProperties}>
+              {advice.map((line) => <p key={line} className="zn-body zn-body--sm">{line}</p>)}
+            </div>
+          )}
 
           {/* 2, the session itself: profile, then phase by phase */}
           <SessionStructure
@@ -679,7 +701,7 @@ export function WorkoutDetailPage() {
                 {t("session:titles.trailProfile")}
               </h2>
               <div className="zn-session__elevation">
-                <MiniElevationProfile workout={workout} height={72} />
+                <MiniElevationProfile workout={sessionWorkout ?? workout} height={72} />
               </div>
               <p className="zn-mono zn-faint">
                 {[
@@ -703,7 +725,7 @@ export function WorkoutDetailPage() {
           )}
 
           {/* 4, everything else, in one fold: closed, but in the DOM */}
-          <div className="zn-session__folds">
+          <div>
             <Section collapsible title={t("session:page.foldTitle")}>
               <div className="zn-session__more">
                 <p className="zn-session__meta zn-session__meta--fold">{metaParts.join(", ")}</p>
@@ -1013,6 +1035,9 @@ function StrengthWorkoutDetail({
             className="zn-stack"
             style={{ "--gap": "var(--sp-12)" } as CSSProperties}
           >
+            {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
+            <FallbackRow mark={title.mark} below><h1 className="zn-display" data-level="3" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
+
             <div
               className="zn-cluster"
               style={{ "--gap": "var(--sp-5)" } as CSSProperties}
@@ -1027,9 +1052,6 @@ function StrengthWorkoutDetail({
                 {tLib("activityToggle.strength")}
               </Badge>
             </div>
-
-            {/* Origine : le titre conserve son identité depuis la carte ou le héros. */}
-            <FallbackRow mark={title.mark} below><h1 className="zn-display" lang={title.lang} style={{ viewTransitionName: sharedTransitionName("wk", workout.id, "title") }}>{workoutName}</h1></FallbackRow>
 
             <p className="zn-body zn-body--lead zn-session__lede">
               <GlossaryLinkedText text={description} lang={lede.lang} after={lede.mark} />
@@ -1143,7 +1165,7 @@ function StrengthWorkoutDetail({
         </section>
 
         <section className="zn-section">
-          <div className="zn-session__folds">
+          <div>
             <Section collapsible title={tSession("titles.equipment")}>
               {hasEquipment ? (
                 <div className="zn-cluster">

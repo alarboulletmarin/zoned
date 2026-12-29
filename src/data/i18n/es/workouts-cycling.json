@@ -1,0 +1,214 @@
+{
+  "CYC-001": {
+    "$src": "819bb418",
+    "coachingTips": [
+      "Desarrollo corto, cadencia alta, sin forzar las piernas",
+      "Respira por la nariz para mantener la intensidad al mínimo",
+      "Carretera llana, sin aceleraciones"
+    ],
+    "commonMistakes": [
+      "Pedalear demasiado fuerte en cuanto empieza una subida",
+      "Convertir la sesión en Z3 sin darte cuenta"
+    ],
+    "description": "Salida en bicicleta muy suave en Z1-Z2 para activar la recuperación, favorecer el retorno venoso y soltar las piernas sin añadir fatiga.",
+    "mainSetStructure.0.description": "Pedaleo suave en Z1, cadencia de 90-100 rpm",
+    "mainSetTemplate.0.description": "Pedaleo suave en Z1, cadencia de 90-100 rpm",
+    "name": "Salida de recuperación"
+  },
+  "CYC-002": {
+    "$src": "58a2c9fa",
+    "coachingTips": [
+      "Mantente en la parte baja de la zona, sin pasar a Z3",
+      "Cadencia estable, ritmo regular, puedes mantener una conversación",
+      "Hidrátate desde los 45 minutos y toma alimento después de los 90 minutos"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y acumular fatiga innecesaria",
+      "Descuidar la cadencia y pedalear con un desarrollo demasiado duro"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma en Z1",
+    "cooldownTemplate.0.description": "Vuelta a la calma en Z1",
+    "description": "Salida aeróbica continua en Z2. Desarrolla la base aeróbica, la economía de pedaleo y la capacidad de oxidar grasas. Cadencia natural de 85-95 rpm.",
+    "mainSetStructure.0.description": "Resistencia continua en Z2, cadencia de 85-95 rpm",
+    "mainSetTemplate.0.description": "Resistencia continua en Z2, cadencia de 85-95 rpm",
+    "name": "Resistencia de base",
+    "warmupStructure.0.description": "Inicio progresivo",
+    "warmupTemplate.0.description": "Inicio progresivo"
+  },
+  "CYC-003": {
+    "$src": "6a3bbbdb",
+    "coachingTips": [
+      "Busca una intensidad \"cómodamente exigente\", sin llegar a Z4 plena",
+      "Cadencia de 85-95 rpm, mantén la respiración controlada",
+      "Si el segundo bloque se descompone, baja la potencia en lugar de abandonar"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado fuerte en el primer bloque",
+      "Confundir sweet spot con umbral, mantente por debajo del FTP"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Sesión de tempo alto / umbral bajo. Dos bloques de 15 minutos al 88-94 % del FTP, con 8 minutos de recuperación entre ellos. Desarrolla la potencia aeróbica sostenible.",
+    "mainSetStructure.0.between.0.description": "8 min Z1",
+    "mainSetStructure.0.steps.0.description": "15' en sweet spot (88-94 % del FTP, Z3 alta / Z4 baja)",
+    "mainSetTemplate.0.description": "2×15' en sweet spot (88-94 % del FTP, Z3 alta / Z4 baja), recuperación de 8' en Z1 entre bloques",
+    "mainSetTemplate.0.recovery": "8 min Z1",
+    "name": "Sweet spot 2×15'",
+    "warmupStructure.0.description": "Calentamiento progresivo + 3×1' en Z3 para activar",
+    "warmupTemplate.0.description": "Calentamiento progresivo + 3×1' en Z3 para activar"
+  },
+  "CYC-004": {
+    "$src": "b840fb63",
+    "coachingTips": [
+      "Primer minuto en el umbral bajo, último minuto en el umbral alto",
+      "Si la potencia del último intervalo cae más de un 5 %, la carga es demasiado alta",
+      "Pedalea de forma fluida: evita forzar al final de los intervalos"
+    ],
+    "commonMistakes": [
+      "Empezar por encima del umbral y hundirse en el tercer intervalo",
+      "Acortar las recuperaciones para \"ir más rápido\""
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Intervalos en el umbral. Cuatro bloques de 8 minutos al 95-102 % del FTP, con 4 minutos de recuperación entre ellos. Un clásico para elevar el umbral de lactato.",
+    "mainSetStructure.0.between.0.description": "4 min Z1",
+    "mainSetStructure.0.steps.0.description": "8' en el umbral (95-102 % del FTP)",
+    "mainSetTemplate.0.description": "4×8' en el umbral (95-102 % del FTP), recuperación de 4' en Z1",
+    "mainSetTemplate.0.recovery": "4 min Z1",
+    "name": "Umbral 4×8'",
+    "warmupStructure.0.description": "Calentamiento + 3×30\" en Z5 para activar",
+    "warmupTemplate.0.description": "Calentamiento + 3×30\" en Z5 para activar"
+  },
+  "CYC-005": {
+    "$src": "b96fa474",
+    "coachingTips": [
+      "Aumenta la potencia progresivamente durante los primeros 45 segundos",
+      "Cadencia alta (95-105 rpm) para reducir la carga muscular",
+      "Es normal alcanzar la ventilación máxima hacia el segundo minuto"
+    ],
+    "commonMistakes": [
+      "Hundirse en el primer intervalo y arruinar los cuatro siguientes",
+      "Cortar la recuperación antes de tiempo"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Intervalos clásicos de VO2máx. Cinco bloques de 3 minutos al 110-120 % del FTP, con 3 minutos de recuperación. Estimula el consumo máximo de oxígeno.",
+    "mainSetStructure.0.between.0.description": "3 min Z1",
+    "mainSetStructure.0.steps.0.description": "3' en Z5 (110-120 % del FTP)",
+    "mainSetTemplate.0.description": "5×3' en Z5 (110-120 % del FTP), recuperación de 3' en Z1",
+    "mainSetTemplate.0.recovery": "3 min Z1",
+    "name": "VO2máx 5×3'",
+    "warmupStructure.0.description": "Calentamiento progresivo + 2×1' Z4 + 2×30\" Z5",
+    "warmupTemplate.0.description": "Calentamiento progresivo + 2×1' Z4 + 2×30\" Z5"
+  },
+  "CYC-006": {
+    "$src": "51ce6667",
+    "coachingTips": [
+      "Come cada 45 minutos, al menos 60 g de hidratos de carbono por hora",
+      "Bebe 500-750 ml/hora según el calor",
+      "Cadencia estable de 85-90 rpm de media, sin bajar de ahí en llano"
+    ],
+    "commonMistakes": [
+      "Empezar demasiado fuerte en los primeros 30 minutos",
+      "Saltarse los avituallamientos después de 90 minutos"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma en Z1",
+    "cooldownTemplate.0.description": "Vuelta a la calma en Z1",
+    "description": "Salida larga a intensidad moderada. Se organiza en torno a un bloque prolongado en Z2 que desarrolla la capilarización, la oxidación de grasas y la resistencia aeróbica de base. Ideal para el fin de semana.",
+    "mainSetStructure.0.description": "Resistencia continua en Z2 con algunas aceleraciones en Z3 si el terreno lo permite",
+    "mainSetTemplate.0.description": "Resistencia continua en Z2 con algunas aceleraciones en Z3 si el terreno lo permite",
+    "name": "Salida larga de resistencia",
+    "warmupStructure.0.description": "Inicio progresivo en Z1",
+    "warmupTemplate.0.description": "Inicio progresivo en Z1"
+  },
+  "CYC-007": {
+    "$src": "77d729d0",
+    "coachingTips": [
+      "Si la potencia se desvía más de un 5 % en el último bloque, la sesión ha sido excesiva",
+      "Cadencia estable en torno a 90 rpm",
+      "Come algo entre bloques si la sesión supera los 75 minutos"
+    ],
+    "commonMistakes": [
+      "Confundir sweet spot con umbral y tender a subir demasiado",
+      "Acortar la recuperación para terminar antes"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Variante de sweet spot con más volumen. Tres bloques de 12 minutos al 90-94 % del FTP, con 6 minutos de recuperación. Desarrolla la capacidad aeróbica sostenible sin acumular fatiga láctica.",
+    "mainSetStructure.0.between.0.description": "6 min Z1",
+    "mainSetStructure.0.steps.0.description": "12' en sweet spot (90-94 % del FTP)",
+    "mainSetTemplate.0.description": "3×12' en sweet spot (90-94 % del FTP), recuperación de 6' Z1",
+    "mainSetTemplate.0.recovery": "6 min Z1",
+    "name": "Sweet spot 3×12'",
+    "warmupStructure.0.description": "Calentamiento progresivo + 2×1' en Z3 para activar",
+    "warmupTemplate.0.description": "Calentamiento progresivo + 2×1' en Z3 para activar"
+  },
+  "CYC-008": {
+    "$src": "542e97d4",
+    "coachingTips": [
+      "Recuperación COMPLETA entre esfuerzos, se busca calidad, no volumen",
+      "Arranca de pie sobre los pedales para conseguir el máximo par",
+      "Si la potencia máxima cae más de un 10 % entre la primera y la octava, detente en 6 repeticiones"
+    ],
+    "commonMistakes": [
+      "Reducir la recuperación para ganar tiempo anula los beneficios",
+      "Hacer la sesión con fatiga impide la adaptación neural"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Sesión de activación neuromuscular. Ocho esprints de 30 segundos al máximo (Z6+, ≥150 % del FTP), con recuperación completa de 4 minutos. Mejora la potencia máxima y el reclutamiento muscular sin una carga cardíaca importante.",
+    "mainSetStructure.0.between.0.description": "4 min Z1",
+    "mainSetStructure.0.steps.0.description": "30\" de esprint máximo",
+    "mainSetTemplate.0.description": "8×30\" de esprint máximo, recuperación completa de 4' Z1",
+    "mainSetTemplate.0.recovery": "4 min Z1",
+    "name": "Esprints neuromusculares 8×30\"",
+    "warmupStructure.0.description": "Calentamiento completo + 3×10\" de aceleración",
+    "warmupTemplate.0.description": "Calentamiento completo + 3×10\" de aceleración"
+  },
+  "CYC-009": {
+    "$src": "fdf53eb5",
+    "coachingTips": [
+      "Z5 = 110-120 % del FTP, Z2 = 65-75 % del FTP, ni demasiado bajo ni demasiado alto",
+      "La frecuencia cardíaca no baja entre esfuerzos, es intencionado",
+      "Cadencia alta (95-105 rpm) para reducir la exigencia muscular"
+    ],
+    "commonMistakes": [
+      "Recuperar a una intensidad demasiado baja (Z1) entre esfuerzos cambia el estímulo",
+      "Confundir Z5 con Z6, sin esprintar, solo esfuerzo sostenido"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Adaptación al ciclismo del protocolo Bangsbo: alternancia de esfuerzos cortos de alta intensidad y recuperación activa. Dos bloques de 10 repeticiones, con 5 minutos de recuperación entre bloques.",
+    "mainSetStructure.0.between.0.description": "5 min Z1",
+    "mainSetStructure.0.steps.0.between.0.description": "30 s Z2",
+    "mainSetStructure.0.steps.0.steps.0.description": "(10×(30\" Z5",
+    "mainSetTemplate.0.description": "2×(10×(30\" Z5 / 30\" Z2)), recuperación de 5' Z1 entre bloques",
+    "mainSetTemplate.0.recovery": "30 s Z2",
+    "mainSetTemplate.0.restBetweenSets": "5 min Z1",
+    "name": "30/30 en bicicleta Bangsbo",
+    "warmupStructure.0.description": "Calentamiento progresivo + 2×30\" Z5",
+    "warmupTemplate.0.description": "Calentamiento progresivo + 2×30\" Z5"
+  },
+  "CYC-010": {
+    "$src": "1f27b5c7",
+    "coachingTips": [
+      "Mantén estrictamente una cadencia baja, el objetivo es la fuerza",
+      "Tronco erguido, sin tirar del manillar de pie salvo al acelerar",
+      "Si la cadencia supera las 80 rpm, usa un desarrollo más duro"
+    ],
+    "commonMistakes": [
+      "Elegir una cuesta demasiado corta que obligue a pedalear en llano",
+      "Pedalear siempre de pie, no es el objetivo"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Sesión de fuerza específica en subida. Seis repeticiones de 4 minutos al 100-110 % del FTP con cadencia baja (60-70 rpm) en cuesta, con 4 minutos de recuperación al bajar. Desarrolla la fuerza resistencia y la capacidad de subir.",
+    "mainSetStructure.0.between.0.description": "4 min Z1",
+    "mainSetStructure.0.steps.0.description": "4' en subida al 100-110 % del FTP, cadencia de 60-70 rpm",
+    "mainSetTemplate.0.description": "6×4' en subida al 100-110 % del FTP, cadencia de 60-70 rpm, recuperación de 4' Z1 al bajar",
+    "mainSetTemplate.0.recovery": "4 min Z1",
+    "name": "Cuestas 6×4'",
+    "warmupStructure.0.description": "Calentamiento progresivo + 2×30\" Z4 en subida",
+    "warmupTemplate.0.description": "Calentamiento progresivo + 2×30\" Z4 en subida"
+  }
+}

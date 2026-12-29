@@ -182,10 +182,3 @@ export function loadUserZonePrefs(): UserZonePreferences | null {
     return null;
   }
 }
-
-/**
- * Clear user zone preferences
- */
-export function clearUserZonePrefs(): void {
-  localStorage.removeItem(STORAGE_KEY);
-}

@@ -1,0 +1,74 @@
+{
+ "short-1": {
+  "$src": "98d97281",
+  "text": "Hoy no corras; camina un poco si te apetece. Come lo que te pida el cuerpo, bebe con regularidad y acuéstate pronto."
+ },
+ "short-2": {
+  "$src": "9af796fa",
+  "text": "Las piernas pesadas o las agujetas son normales, a menudo más fuertes el segundo día. Muévete con suavidad y no estires con fuerza lo que tira."
+ },
+ "short-3": {
+  "$src": "d52f3481",
+  "text": "Corre solo los días que tengas una sesión de carrera prevista, a un ritmo en el que puedas hablar sin esfuerzo. Si las piernas aún tiran, acorta o camina: en una semana no se pierde nada."
+ },
+ "short-4": {
+  "$src": "19ab945c",
+  "text": "Las ganas de acelerar vuelven antes de que el cuerpo esté listo. Las sesiones duras pueden esperar a la semana que viene."
+ },
+ "long-1": {
+  "$src": "3b0a33c2",
+  "text": "Descansa de verdad. Camina unos minutos para soltar las piernas, come lo que te pida el cuerpo y bebe con regularidad."
+ },
+ "long-2": {
+  "$src": "f60188cb",
+  "text": "Las agujetas suelen estar ahora en su punto máximo. Duerme más de lo habitual, baja las escaleras con calma y no fuerces ningún estiramiento."
+ },
+ "long-3": {
+  "$src": "ad2e81a8",
+  "text": "Las agujetas se van antes que la fatiga: sentirte mejor no significa que hayas recuperado. No corras todavía; basta con un paseo o una salida tranquila en bici."
+ },
+ "marathon-1": {
+  "$src": "7e5ca24c",
+  "text": "El primer rodaje es corto y lento, a un ritmo en el que puedas hablar. Camina si algo te tira."
+ },
+ "marathon-2": {
+  "$src": "83c5ae12",
+  "text": "Corre como mucho un día sí y otro no, sin sesiones duras. Espera a dormir bien y a tener ganas de correr otra vez antes de retomarlas."
+ },
+ "ultra-1": {
+  "$src": "961b3dc4",
+  "text": "Después de un ultra, es normal un cansancio que va y viene. Sigue durmiendo más y caminando; el primer rodaje no corre prisa."
+ },
+ "ultra-2": {
+  "$src": "b9cf3573",
+  "text": "Los primeros rodajes son cortos y lentos, en llano si es posible. Si notas las piernas pesadas desde el principio, vuelve caminando."
+ },
+ "ultra-3": {
+  "$src": "f2e27c32",
+  "text": "Deja un día sin correr entre dos rodajes. Los tobillos y las rodillas se recuperan más despacio que la respiración."
+ },
+ "ultra-4": {
+  "$src": "7044b56e",
+  "text": "Puedes alargar un poco si todo va bien, sin subidas empinadas ni sesiones duras. Espera a dormir bien y a tener ganas de correr otra vez antes de retomarlas."
+ },
+ "pain-rest": {
+  "$src": "c85c7125",
+  "text": "No corras mientras haya dolor, ni siquiera un poco. La bici tranquila o la piscina mantienen la forma, siempre que no lo despierten."
+ },
+ "pain-gone": {
+  "$src": "69e8111a",
+  "text": "Se ha ido cuando caminas, subes una escalera y das saltitos en el sitio sin notarlo, dos días seguidos."
+ },
+ "doctor": {
+  "$src": "19a9110e",
+  "text": "Pide cita si te duele al presionar un punto concreto del hueso, si cojeas, si hay hinchazón, si el dolor te despierta por la noche o si no ha disminuido claramente en una semana."
+ },
+ "emergency": {
+  "$src": "662c52a2",
+  "text": "Llama a emergencias sin esperar si tienes dolor en el pecho, dificultad para respirar o la orina muy oscura."
+ },
+ "stop": {
+  "$src": "f2e18acf",
+  "text": "Si un dolor concreto aparece o vuelve mientras corres, detente, vuelve caminando e indícalo en el balance."
+ }
+}

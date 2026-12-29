@@ -14,6 +14,15 @@ test("optional languages fall back to English, then French", () => {
   expect(fallbackChain("en")).toEqual(["en", "fr"]);
   expect(fallbackChain("de")).toEqual(["de", "en", "fr"]);
 });
+
+test("Spanish uses Spain's locale and the optional-language fallback chain", () => {
+  const lang = parseLanguage("es-ES");
+  expect(lang).toBe("es");
+  expect(LANGUAGES[lang].dateLocale).toBe("es-ES");
+  expect(LANGUAGES[lang].decimalComma).toBe(true);
+  expect(fallbackChain(lang)).toEqual(["es", "en", "fr"]);
+  expect(localePath("/library", lang)).toBe("/library?lang=es");
+});
 test("paths and prerender prefixes", () => {
   expect(localePath("/x", "fr")).toBe("/x");
   expect(localePath("/x", "en")).toBe("/x?lang=en");

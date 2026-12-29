@@ -12,11 +12,12 @@
  * que si le plan n'a pas de nom, ce que le modele autorise.
  */
 
+import { pickLang } from "@/lib/i18n-utils";
 import type { TrainingPlan } from "@/types/plan";
 
 /** Ce que les trois exports lisent d'un plan. Rien de plus n'est requis. */
 type NamedPlan = Pick<TrainingPlan, "id" | "name"> & {
-  config?: { raceDistance?: string };
+  config?: { raceDistance?: string; planName?: string };
 };
 
 /**
@@ -25,6 +26,6 @@ type NamedPlan = Pick<TrainingPlan, "id" | "name"> & {
  */
 export function planFilename(plan: NamedPlan, extension: string): string {
   const distance = plan.config?.raceDistance ?? "free";
-  const label = plan.name?.trim() || plan.id;
+  const label = plan.config?.planName?.trim() || pickLang(plan, "name").trim() || plan.id;
   return `plan-${distance}-${label}.${extension}`;
 }

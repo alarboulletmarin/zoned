@@ -1,0 +1,113 @@
+{
+  "page": {
+    "title": "Actividades complementarias",
+    "description": "Lo que haces además de tu plan: ir al trabajo en bici, desplazamientos, sesiones fuera del plan.",
+    "kicker_one": "{{count}} actividad registrada",
+    "kicker_other": "{{count}} actividades registradas",
+    "lede": "Los trayectos al trabajo en bici, los desplazamientos y las sesiones que tu plan no conoce. Anótalos aquí y tu volumen reflejará lo que haces.",
+    "add": "Añadir una actividad",
+    "added": "Actividad añadida",
+    "edit": "Editar esta actividad",
+    "back": "Volver",
+    "allTime": "Desde el principio",
+    "softLimitTitle": "El diario empieza a ser largo",
+    "softLimit": "Te acercas a las {{limit}} actividades. No se pierde nada, pero la lista resulta difícil de repasar: considera hacer una copia de seguridad desde los ajustes."
+  },
+  "empty": {
+    "title": "Nada extra, de momento",
+    "description": "Si vas al trabajo en bici, usas la bici para desplazarte o haces una sesión fuera de tu plan, anótala aquí. Basta con la duración."
+  },
+  "discipline": {
+    "cycling": "Ciclismo",
+    "running": "Carrera",
+    "swimming": "Natación",
+    "other": "Otra"
+  },
+  "purpose": {
+    "commute": "Trayecto al trabajo",
+    "commuteCycling": "Al trabajo en bici",
+    "transport": "Desplazamiento",
+    "training": "Entrenamiento"
+  },
+  "purposeHint": {
+    "commute": "El trayecto habitual entre casa y el trabajo",
+    "commuteCycling": "El trayecto habitual en bici entre casa y el trabajo",
+    "transport": "Cualquier desplazamiento: la compra, la estación",
+    "training": "Una sesión de entrenamiento fuera de tu plan"
+  },
+  "form": {
+    "title": "Registrar una actividad",
+    "editTitle": "Editar la actividad",
+    "sub": "Solo la duración es obligatoria. El resto añade detalles, sin compromiso.",
+    "date": "Fecha",
+    "discipline": "Disciplina",
+    "purpose": "Motivo",
+    "duration": "Duración (h:min)",
+    "durationPlaceholder": "0:00",
+    "more": "Añadir detalles",
+    "moreNote": "Añadir una nota",
+    "distanceKm": "Distancia (km)",
+    "distanceMeters": "Distancia (m)",
+    "elevation": "Desnivel + (m)",
+    "watts": "Vatios medios",
+    "rpe": "Esfuerzo percibido",
+    "note": "Nota",
+    "notePlaceholder": "Viento de cara, mochila cargada…",
+    "save": "Guardar",
+    "delete": "Eliminar"
+  },
+  "summary": {
+    "time": "Tiempo",
+    "load": "Carga",
+    "loadUnit": "duración x esfuerzo",
+    "elevation": "Desnivel +",
+    "share": "Del volumen",
+    "shareFoot": "parte del tiempo total",
+    "activities_one": "{{count}} actividad",
+    "activities_other": "{{count}} actividades",
+    "split": "De los cuales {{travel}} de desplazamiento y {{training}} de entrenamiento."
+  },
+  "review": {
+    "kicker": "Balance de la semana",
+    "kickerWeek": "Balance de la semana {{n}}",
+    "headDone": "sesiones hechas",
+    "headPlanned": "sesiones previstas",
+    "headExtra": "además del plan",
+    "noPlan": "Sin plan esta semana. Lo que has hecho cuenta igualmente.",
+    "nothingClosed": "No hay sesiones cerradas. Indica qué has hecho en tus sesiones para que el balance pueda decirte algo.",
+    "barDone": "{{time}} del plan",
+    "barExtra": "{{time}} complementarios",
+    "barPlanned": "{{time}} previstos",
+    "legendDone": "del plan",
+    "legendExtra": "complementario",
+    "legendPlanned": "previsto",
+    "total": "total",
+    "keySessions": "clave",
+    "km": "km",
+    "kmRun": "km de carrera",
+    "runDistance": "{{done}} km corridos de {{planned}} previstos",
+    "sport": "Deporte",
+    "colTime": "Tiempo",
+    "colDistance": "Distancia",
+    "colElevation": "D+",
+    "ofWhichExtra": "de los cuales {{time}} complementarios",
+    "skipped": "omitidas",
+    "avgRpe": "RPE",
+    "pending_one": "Una sesión sigue sin cerrar.",
+    "pending_other": "{{count}} sesiones siguen sin cerrar."
+  },
+  "cockpit": {
+    "add": "He hecho otra cosa",
+    "journal": "Mi diario",
+    "reviewLink": "Ver el diario",
+    "dayExtra": "{{minutes}} además del plan"
+  },
+  "toast": {
+    "saveFailed": "No se puede guardar la actividad"
+  },
+  "plan": {
+    "title": "Actividades complementarias",
+    "note": "Lo que has hecho además de este plan, durante sus fechas. El tiempo se suma al volumen, los kilómetros se quedan en su disciplina.",
+    "empty": "No hay actividades complementarias durante las fechas de este plan."
+  }
+}

@@ -72,7 +72,6 @@
 @import "./components/home.css" layer(components);
 @import "./components/hub-nav.css" layer(components);
 @import "./components/zone-figures.css" layer(components);
-@import "./components/annotation.css" layer(components);
 @import "./components/illustration-slot.css" layer(components);
 @import "./components/learn.css" layer(components);
 @import "./components/hub-links.css" layer(components);
@@ -83,6 +82,7 @@
 @import "./components/page-loader.css" layer(components);
 @import "./components/plan-calendar.css" layer(components);
 @import "./components/plan-panels.css" layer(components);
+@import "./components/adapt-plan.css" layer(components);
 @import "./components/plan-view.css" layer(components);
 @import "./components/plans.css" layer(components);
 @import "./components/plan-page.css" layer(components);
@@ -122,7 +122,6 @@
 @import "./components/wordmark.css" layer(components);
 @import "./components/workout-card.css" layer(components);
 @import "./components/workout.css" layer(components);
-@import "./components/zone-row.css" layer(components);
 @import "./components/zone.css" layer(components);
 @import "./animations.css";
 @import "./overrides.css";

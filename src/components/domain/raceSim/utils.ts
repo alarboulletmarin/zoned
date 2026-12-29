@@ -8,14 +8,6 @@ export function exerciseSeconds(ex: Exercise): number | null {
   return ex.durationSeconds * (ex.sets ?? ex.repetitions ?? 1);
 }
 
-/** "10 min" / "45 s" / "2 min 30", compact enough for a chip. */
-export function formatShortDuration(seconds: number): string {
-  if (seconds < 60) return `${seconds} s`;
-  const min = Math.floor(seconds / 60);
-  const rest = seconds % 60;
-  return rest === 0 ? `${min} min` : `${min} min ${rest}`;
-}
-
 /** "HH:mm" -> minutes since midnight. */
 export function timeToMinutes(time: string): number {
   const [h, m] = time.split(":").map(Number);

@@ -11,6 +11,7 @@ import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { TrainingPlan } from "@/types/plan";
 import { useQuietInitialFocus } from "@/hooks/useQuietInitialFocus";
 import { usePlanFormats } from "./planFormat";
+import { preparationWeeks, raceDateOf } from "@/lib/planUtils";
 
 export type PlanSheetSegment = "weeks" | "numbers";
 type Segment = PlanSheetSegment;
@@ -78,10 +79,11 @@ export function PlanSheet({
     return () => window.cancelAnimationFrame(id);
   }, [open, segment]);
 
-  const raceDate = plan.config.raceDate?.split("T")[0];
+  const raceDate = raceDateOf(plan);
+  const weeks = preparationWeeks(plan);
   const subtitle = raceDate
-    ? t("page.sheet.subtitleRace", { count: plan.totalWeeks, date: f.dayDate(raceDate) })
-    : t("page.sheet.subtitle", { count: plan.totalWeeks, date: f.dayDate(model.span.end) });
+    ? t("page.sheet.subtitleRace", { count: weeks, date: f.dayDate(raceDate) })
+    : t("page.sheet.subtitle", { count: weeks, date: f.dayDate(model.span.end) });
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -90,7 +92,7 @@ export function PlanSheet({
           <SheetTitle className="zn-plansheet__title">{t("page.sheet.title")}</SheetTitle>
           <SheetDescription className="zn-plansheet__sub">
             {subtitle}
-            {hasRaceRecovery(plan) && t("raceRecovery.included")}
+            {hasRaceRecovery(plan) && t("raceRecovery.included", { count: plan.totalWeeks - weeks })}
             {plan.raceTimePrediction && (
               <>
                 {", "}

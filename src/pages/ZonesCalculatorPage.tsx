@@ -114,57 +114,59 @@ export function ZonesCalculatorPage() {
 
         <ZoneBand active={open} />
 
-        <div className="zn-calc-tablebox">
-          <table className="zn-calc-table">
-            <thead>
-              <tr>
-                <th scope="col">{t("tools.zones.colZone")}</th>
-                <th scope="col">{t("tools.zones.colPace", { unit: paceUnit })}</th>
-                <th scope="col">{t("tools.zones.colHr")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {([1, 2, 3, 4, 5, 6] as ZoneNumber[]).map((n) => {
-                const z = zones.find((r) => r.zone === n);
-                const meta = ZONE_META[n];
-                const isOpen = open === n;
-                return (
-                  <tr key={n} data-ref={isOpen || undefined}>
-                    <th scope="row">
-                      <button
-                        type="button"
-                        className="zn-zonerow__btn"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpen(n)}
-                      >
-                        <span className="zn-zonerow__code" data-zone={n}>Z{n}</span> {pickLang(meta, "label")}
-                      </button>
-                    </th>
-                    <td>
-                      {z?.paceMinPerKm !== undefined && z.paceMaxPerKm !== undefined ? (
-                        `${pace(z.paceMinPerKm)}-${pace(z.paceMaxPerKm)}`
-                      ) : (
-                        <span className="zn-calc-table__muted" aria-label={t("tools.zones.notSet")}>-</span>
-                      )}
-                    </td>
-                    <td>
-                      {z?.hrMin !== undefined ? (
-                        `${z.hrMin}-${z.hrMax}`
-                      ) : (
-                        <span className="zn-calc-table__muted" aria-label={t("tools.zones.notSet")}>-</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <section className="zn-calc-section">
+          <div className="zn-calc-tablebox">
+            <table className="zn-calc-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("tools.zones.colZone")}</th>
+                  <th scope="col">{t("tools.zones.colPace", { unit: paceUnit })}</th>
+                  <th scope="col">{t("tools.zones.colHr")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {([1, 2, 3, 4, 5, 6] as ZoneNumber[]).map((n) => {
+                  const z = zones.find((r) => r.zone === n);
+                  const meta = ZONE_META[n];
+                  const isOpen = open === n;
+                  return (
+                    <tr key={n} data-ref={isOpen || undefined}>
+                      <th scope="row">
+                        <button
+                          type="button"
+                          className="zn-zonerow__btn"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpen(n)}
+                        >
+                          <span className="zn-zonerow__code" data-zone={n}>Z{n}</span> {pickLang(meta, "label")}
+                        </button>
+                      </th>
+                      <td>
+                        {z?.paceMinPerKm !== undefined && z.paceMaxPerKm !== undefined ? (
+                          `${pace(z.paceMinPerKm)}-${pace(z.paceMaxPerKm)}`
+                        ) : (
+                          <span className="zn-calc-table__muted" aria-label={t("tools.zones.notSet")}>-</span>
+                        )}
+                      </td>
+                      <td>
+                        {z?.hrMin !== undefined ? (
+                          `${z.hrMin}-${z.hrMax}`
+                        ) : (
+                          <span className="zn-calc-table__muted" aria-label={t("tools.zones.notSet")}>-</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
 
-        <p className="zn-calc-hint">
-          {t("tools.zones.openSay", { zone: open, say: pickLang(openMeta, "benefit") })}{", "}
-          <Link to={`/library?peak=${open}`}>{t("tools.zones.libraryLink", { zone: open })}</Link>
-        </p>
+          <p className="zn-calc-hint">
+            {t("tools.zones.openSay", { zone: open, say: pickLang(openMeta, "benefit") })}{", "}
+            <Link className="zn-inline-link" to={`/library?peak=${open}`}>{t("tools.zones.libraryLink", { zone: open })}</Link>
+          </p>
+        </section>
 
         {hasValues &&
           (dirty ? (

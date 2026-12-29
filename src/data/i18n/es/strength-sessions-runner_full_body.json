@@ -1,0 +1,100 @@
+{
+  "STR-001": {
+    "$src": "fc906e1e",
+    "coachingTips": [
+      "Prioriza la calidad del movimiento sobre la carga: empieza con poco peso y aumenta progresivamente",
+      "Respira con naturalidad y espira durante el esfuerzo concéntrico",
+      "Programa esta sesión al menos 48 horas antes de una sesión intensa de carrera",
+      "Mantén un ritmo controlado: 2 segundos al subir y 2 al bajar"
+    ],
+    "commonMistakes": [
+      "Empezar con demasiado peso y deteriorar la técnica",
+      "Saltarte el calentamiento y pasar directamente a los ejercicios principales",
+      "Bloquear las rodillas en hiperextensión durante el puente de glúteos"
+    ],
+    "cooldownBlocks.0.notes": "30 segundos por lado, estiramiento suave del psoas",
+    "cooldownBlocks.1.notes": "30 segundos por lado para liberar la tensión profunda de los glúteos",
+    "description": "Sesión completa de fuerza diseñada para corredores principiantes. Ejercicios básicos con muchas repeticiones y cargas ligeras para desarrollar la resistencia muscular y la propiocepción sin fatiga excesiva.",
+    "mainBlocks.0.notes": "Sujeta la mancuerna a la altura del pecho y baja hasta que los muslos queden paralelos al suelo",
+    "mainBlocks.1.notes": "10 repeticiones por pierna, la rodilla trasera roza el suelo, tronco erguido",
+    "mainBlocks.2.notes": "Mantén el cuerpo alineado de la cabeza a los talones y activa abdominales y glúteos",
+    "mainBlocks.3.notes": "Recorrido completo, el pecho roza el suelo. Apoya las rodillas si lo necesitas",
+    "mainBlocks.4.notes": "Pies a la anchura de las caderas, contrae los glúteos arriba y haz una pausa de 1 segundo",
+    "name": "Cuerpo completo para principiantes",
+    "warmupBlocks.0.notes": "Activación de glúteos, movimiento controlado sin banda",
+    "warmupBlocks.1.notes": "Extiende despacio el brazo y la pierna contrarios, manteniendo la pelvis estable"
+  },
+  "STR-002": {
+    "$src": "c6277d47",
+    "coachingTips": [
+      "Aumenta las cargas un 5 % cuando completes todas las repeticiones con buena técnica",
+      "La sentadilla con barra trasera y el peso muerto rumano son los pilares de esta sesión: concentra ahí tu energía",
+      "Separa esta sesión de las sesiones de series, idealmente 48-72 horas",
+      "Hidrátate entre series y ten agua cerca"
+    ],
+    "commonMistakes": [
+      "Redondear la espalda en el peso muerto rumano: mantén la columna neutra",
+      "Empujar con el antepié al subir al cajón en lugar de hacerlo con el talón",
+      "Reducir la profundidad de la sentadilla para compensar una carga excesiva"
+    ],
+    "cooldownBlocks.0.notes": "Rueda despacio sobre los isquiotibiales, insistiendo en los puntos sensibles",
+    "cooldownBlocks.1.notes": "Rueda sobre los cuádriceps, evitando pasar directamente sobre la rodilla",
+    "description": "Sesión completa de fuerza para corredores de nivel intermedio. Cargas moderadas con ejercicios bilaterales y unilaterales para corregir desequilibrios musculares y mejorar la economía de carrera.",
+    "mainBlocks.0.notes": "Bajada controlada, muslos al menos paralelos al suelo. Carga moderada, la técnica es lo primero",
+    "mainBlocks.1.notes": "Bisagra de cadera, mancuernas junto a las piernas, siente el estiramiento de los isquiotibiales",
+    "mainBlocks.2.notes": "8 repeticiones por pierna, empuja con el talón, cajón de 40-50 cm de altura",
+    "mainBlocks.3.notes": "Resiste la rotación con los brazos extendidos delante, banda o polea a la altura del pecho",
+    "mainBlocks.4.notes": "Lleva los codos hacia atrás, junta las escápulas y mantén el tronco estable",
+    "name": "Cuerpo completo intermedio",
+    "warmupBlocks.0.notes": "Con banda elástica por encima de las rodillas, da pasos laterales controlados",
+    "warmupBlocks.1.notes": "Mantén la zona lumbar presionada contra el suelo y extiende despacio"
+  },
+  "STR-003": {
+    "$src": "f4bc0a19",
+    "coachingTips": [
+      "Las series de sentadilla a RPE 8 significan que te quedan unas 2 repeticiones en reserva",
+      "Calienta progresivamente: barra vacía y después el 50 %, 70 % y 85 % de la carga prevista",
+      "Separa esta sesión al menos 72 horas de una sesión clave de carrera",
+      "Si la técnica se deteriora antes de la quinta repetición, reduce la carga un 5 %"
+    ],
+    "commonMistakes": [
+      "No calentar lo suficiente antes de las cargas altas: riesgo de lesión",
+      "Programar esta sesión la víspera de una sesión de series de VAM",
+      "Compensar la falta de movilidad de tobillo inclinando demasiado el tronco en la sentadilla"
+    ],
+    "cooldownBlocks.0.notes": "Rodillo de espuma sobre los isquiotibiales tras el trabajo con cargas altas",
+    "cooldownBlocks.1.notes": "Estiramiento del psoas, 30 segundos por lado",
+    "description": "Sesión de fuerza máxima para corredores experimentados. Cargas altas y pocas repeticiones para maximizar el reclutamiento neuromuscular y la economía de carrera, siguiendo el protocolo de Beattie et al. (2017).",
+    "mainBlocks.0.notes": "Carga alta, 4-5 RM. Técnica impecable, para de inmediato si se deteriora",
+    "mainBlocks.1.notes": "Apoya bien la espalda en el banco y contrae los glúteos durante 2 segundos arriba",
+    "mainBlocks.2.notes": "6 repeticiones por pierna, pie trasero en el banco, bajada controlada de 3 segundos",
+    "mainBlocks.3.notes": "Boca abajo, eleva los brazos en forma de Y y junta las escápulas",
+    "mainBlocks.4.notes": "30 segundos por lado, cuerpo perfectamente alineado, sin rotación de pelvis",
+    "name": "Cuerpo completo avanzado",
+    "warmupBlocks.0.notes": "Activación progresiva de glúteos, recorrido completo",
+    "warmupBlocks.1.notes": "Activación del core antes de las cargas altas, con una plancha estricta"
+  },
+  "STR-004": {
+    "$src": "03268370",
+    "coachingTips": [
+      "El objetivo es mantener, no progresar: conserva el 70-80 % de tu carga habitual",
+      "Ideal 3-5 días antes de competir para mantener el tono muscular",
+      "Duración corta para minimizar las agujetas durante la puesta a punto",
+      "Escucha a tu cuerpo: reduce aún más si notas fatiga residual"
+    ],
+    "commonMistakes": [
+      "Aumentar las cargas durante la puesta a punto en lugar de reducirlas",
+      "Abandonar por completo la fuerza durante la puesta a punto y perder las adaptaciones",
+      "Añadir ejercicios por costumbre"
+    ],
+    "cooldownBlocks.0.notes": "Estiramiento suave del piriforme, 30 segundos por lado",
+    "description": "Sesión reducida de mantenimiento para conservar las mejoras de fuerza durante la puesta a punto o los periodos de recuperación. Volumen mínimo para mantener la fuerza sin generar fatiga adicional antes de competir.",
+    "mainBlocks.0.notes": "Carga moderada, mantén la calidad. No hace falta buscar la fatiga",
+    "mainBlocks.1.notes": "8 repeticiones por pierna, mancuerna opcional, prioriza el equilibrio y el control",
+    "mainBlocks.2.notes": "Mantén la posición estricta, con el cuerpo alineado",
+    "mainBlocks.3.notes": "Flexiones normales o con rodillas apoyadas, recorrido completo",
+    "name": "Cuerpo completo de mantenimiento",
+    "warmupBlocks.0.notes": "Movilidad breve de cadera 90/90 para preparar los movimientos",
+    "warmupBlocks.1.notes": "Movilidad de tobillo, llevando la rodilla hacia delante más allá de la punta del pie"
+  }
+}

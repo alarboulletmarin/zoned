@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useLanguage, usePickLang, extraLanguages } from "@/lib/i18n-utils";
 // src/pages/GlossaryPage.tsx
 // Full glossary page with search and category filtering
@@ -150,14 +151,16 @@ export function GlossaryPage() {
       <div className="zn-ref">
         {/* 1, the glossary, named and counted */}
         <section className="zn-ref__head zn-stack" style={HEAD_GAP}>
-          <span className="zn-kicker">
-            {totalCount > 0
-              ? t("catalogue", {
-                  terms: totalCount,
-                  categories: categories.length,
-                })
-              : " "}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {totalCount > 0
+                ? t("catalogue", {
+                    terms: totalCount,
+                    categories: categories.length,
+                  })
+                : " "}
+            </span>
+          </PageLine>
           <h1 className="zn-display" data-level="2">
             {t("title")}
           </h1>

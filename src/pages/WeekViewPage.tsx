@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import {
   useCallback,
   useEffect,
@@ -99,7 +100,7 @@ import {
 } from "@/lib/todayComposition";
 import { isoDateOnly } from "@/lib/planDates";
 import { buildScanSchedule } from "@/lib/scanSchedule";
-import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage } from "@/lib/i18n-utils";
+import { usePickLang, useLanguage, getDateLocale, formatDecimal, everyLanguage, inReaderLanguage } from "@/lib/i18n-utils";
 import type { AnyWorkoutTemplate } from "@/types";
 import { getPeakZone, isStrengthWorkout } from "@/types";
 import { WEEK_CATEGORIES, type WeekCategory } from "@/types/plan";
@@ -228,6 +229,7 @@ export function WeekViewPage() {
     ...DEFAULT_WEEK_SETTINGS,
     longRunDay: (plan?.config.longRunDay ?? 5) as DayIndex,
     targetVolumeH: plan?.config.targetVolumeH ?? DEFAULT_WEEK_SETTINGS.targetVolumeH,
+    volumeChosen: plan?.config.targetVolumeH != null,
   });
   // The plan arrives after the first render, so the initial state above only
   // holds the defaults: once, when it lands, the generator takes the week's
@@ -240,6 +242,7 @@ export function WeekViewPage() {
       ...s,
       longRunDay: (plan.config.longRunDay ?? s.longRunDay) as DayIndex,
       targetVolumeH: plan.config.targetVolumeH ?? s.targetVolumeH,
+      volumeChosen: plan.config.targetVolumeH != null,
     }));
   }, [plan]);
 
@@ -685,7 +688,7 @@ export function WeekViewPage() {
       if (hours === undefined) delete fresh.config.targetVolumeH;
       else fresh.config.targetVolumeH = hours;
       if (!persist(fresh)) return;
-      if (hours !== undefined) setSettings((s) => ({ ...s, targetVolumeH: hours }));
+      if (hours !== undefined) setSettings((s) => ({ ...s, targetVolumeH: hours, volumeChosen: true }));
       reload();
     },
     [plan, reload, persist],
@@ -756,6 +759,7 @@ export function WeekViewPage() {
     const ok = mergeWeekIntoPlan(mergeTarget.plan.id, mergeTarget.weekNumber, plan.id, mode, {
       label: t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber, lng: "fr" }),
       labelEn: t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber, lng: "en" }),
+      ...inReaderLanguage("label", t("library:weekly.merge.label", { week: displayName, n: mergeTarget.weekNumber })),
     });
     if (!ok) {
       toast.error(t("library:weekly.merge.failed"));
@@ -798,10 +802,12 @@ export function WeekViewPage() {
       <SEOHead noindex title={displayName} canonical={`/weeks/${plan.id}`} />
 
       <div className="zn-pw" data-dock="true">
-        <Link to="/weeks" className="zn-back zn-pw__back">
-          <ArrowLeft size={16} />
-          {t("library:weekly.list.title")}
-        </Link>
+        <PageLine>
+          <Link to="/weeks" className="zn-back">
+            <ArrowLeft size={16} />
+            {t("library:weekly.list.title")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           {/* The board takes the whole column. A tool, the generator or the

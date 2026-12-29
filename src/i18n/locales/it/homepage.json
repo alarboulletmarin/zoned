@@ -26,6 +26,7 @@
       "noAccount": "Senza account"
     },
     "hero": {
+      "beginner": "Inizi ora? Passa da zero a 30 minuti di corsa",
       "head": "Allenamento",
       "tail": "senza rumore",
       "accent": [

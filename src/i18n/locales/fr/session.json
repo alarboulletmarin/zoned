@@ -144,8 +144,7 @@
     "crossDisciplineNote": "Recommandations rédigées pour la course à pied. Les principes aérobies s'appliquent au vélo et à la natation, avec des spécificités (ravitaillement long ride, hydratation chlorée) à enrichir."
   },
   "planContext": {
-    "banner": "Semaine {{week}}, Séance adaptée au volume ({{volume}}%) : ~{{duration}} min",
-    "bannerNoVolume": "Semaine {{week}} : ~{{duration}} min",
+    "duration": "Durée réglée pour ton plan : {{duration}}",
     "fullSession": "(version complète : {{duration}} min)",
     "longRunBanner": "Semaine {{week}}, Objectif sortie longue : {{distance}} km (~{{duration}} min à ton allure)",
     "longRunStructure": "La structure ci-dessous est le guide de base ({{duration}} min)"
@@ -188,9 +187,8 @@
   },
   "page": {
     "structureTitle": "Structure",
-    "distanceNeedsVma": "distance avec ta VMA",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Allure, VMA requise",
+    "planPaces": "Allures de ton plan : {{paces}}",
     "vmaPrompt": "Affiche tes allures sur chaque bloc",
     "vmaSubmit": "Afficher",
     "zonesForVma": "Allures pour une VMA de {{vma}} km/h",

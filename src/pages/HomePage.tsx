@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ChevronDown } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
 import { useWorkouts } from "@/hooks";
@@ -9,7 +10,7 @@ import { useAppStats } from "@/hooks/useAppStats";
 import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
 import { useIdleAfterLoad } from "@/hooks/useIdleAfterLoad";
 import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
-import { getISOWeek, pickRandomWorkouts } from "@/lib/landing-stats";
+import { getISOWeek, isWelcomingPick, pickRandomWorkouts } from "@/lib/landing-stats";
 import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
@@ -111,11 +112,12 @@ export function HomePage() {
   const suggested = useMemo(() => {
     const running = pickRandomWorkouts(
       runWorkouts,
-      (w) => (w.discipline ?? "running") === "running" && w.category !== "recovery",
+      (w) =>
+        (w.discipline ?? "running") === "running" && w.category !== "recovery" && isWelcomingPick(w),
       1,
     )[0];
-    const cycling = pickRandomWorkouts(cyclingWorkouts, () => true, 1)[0];
-    const swimming = pickRandomWorkouts(swimWorkouts, () => true, 1)[0];
+    const cycling = pickRandomWorkouts(cyclingWorkouts, isWelcomingPick, 1)[0];
+    const swimming = pickRandomWorkouts(swimWorkouts, isWelcomingPick, 1)[0];
     return [
       running && { sport: "running" as const, workout: running },
       cycling && { sport: "cycling" as const, workout: cycling },
@@ -167,7 +169,7 @@ export function HomePage() {
         priceCurrency: "EUR",
       },
       featureList: [
-        "274 science-based workouts: running, trail, cycling, swimming, strength",
+        "307 science-based workouts: running, trail, cycling, swimming, strength",
         "6-zone training system",
         "Personalised training plans",
         "VMA / HRmax / pace calculators",
@@ -264,6 +266,13 @@ export function HomePage() {
               plans: prebuiltPlans.length,
               calculators: CALCULATORS.length,
             })}
+          </p>
+          {/* The way in for someone who has never run: the ready plan, its goal
+              already answered. */}
+          <p className="zn-body">
+            <Link to="/plan/new?prebuilt=zero-a-30-minutes" className="zn-inline-link">
+              {t("homepage:home.hero.beginner")}
+            </Link>
           </p>
           {/* The screen's single vermillon fill lives here and nowhere else.
 
@@ -362,10 +371,8 @@ export function HomePage() {
           palette. */}
 
       <section
-        className="zn-section zn-split zn-home__week"
-        style={
-          { "--split": "340px 1fr", "--gap": "var(--sp-18)" } as CSSProperties
-        }
+        className="zn-section zn-stack"
+        style={{ "--gap": "var(--sp-12)" } as CSSProperties}
         aria-labelledby="home-week-title"
       >
         <SectionHead
@@ -374,8 +381,8 @@ export function HomePage() {
           title={t("homepage:home.s02.title")}
           body={t("homepage:home.s02.body")}
         />
-        {/* --gap is re-stated here: the section sets one for its own two
-            columns, and custom properties inherit. */}
+        {/* --gap is re-stated here: the section sets its own, and custom
+            properties inherit. */}
         <div className="zn-grid" style={{ "--gap": "var(--gap-grid)" } as CSSProperties}>
           {suggested.map(({ sport, workout, Icon }) => (
             <div
@@ -426,18 +433,21 @@ export function HomePage() {
             kicker={t("homepage:home.s09.kicker")}
             title={t("homepage:home.s09.title")}
           />
-          <div className="zn-home__faq">
+          <div>
             {FAQ_IDS.map((id, i) => (
-              <details key={id} className="zn-home__faq-item">
-                <summary className="zn-home__faq-q">
-                  <span className="zn-mono zn-faint zn-home__faq-index">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="zn-title" data-level="4">
-                    {t(`homepage:home.s09.q.${id}.q`)}
-                  </span>
-                  <ChevronDown className="zn-home__faq-chevron" />
-                </summary>
+              <Disclosure
+                key={id}
+                label={
+                  <>
+                    <span className="zn-mono zn-faint zn-home__faq-index">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="zn-title" data-level="4">
+                      {t(`homepage:home.s09.q.${id}.q`)}
+                    </span>
+                  </>
+                }
+              >
                 <p className="zn-body zn-home__faq-a">
                   {t(`homepage:home.s09.q.${id}.a`)}
                   {FAQ_LINKS[id] && (
@@ -449,7 +459,7 @@ export function HomePage() {
                     </>
                   )}
                 </p>
-              </details>
+              </Disclosure>
             ))}
           </div>
         </div>

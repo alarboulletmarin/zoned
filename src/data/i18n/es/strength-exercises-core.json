@@ -1,0 +1,122 @@
+{
+  "EX-CO-001": {
+    "$src": "620f3521",
+    "description": "Plancha mantenida sobre los antebrazos. Ejercicio fundamental contra la extensión que refuerza la pared abdominal en su función principal: estabilizar el tronco durante la carrera. Un core sólido evita pérdidas de energía laterales y de rotación en cada zancada.",
+    "formCues": [
+      "Apoya los antebrazos en el suelo, con los codos bajo los hombros",
+      "Mantén el cuerpo en línea recta de la cabeza a los talones",
+      "Contrae los glúteos y lleva la pelvis ligeramente hacia atrás, en retroversión",
+      "Evita que las caderas se hundan o se eleven demasiado",
+      "Respira con normalidad, sin contener la respiración"
+    ],
+    "name": "Plancha frontal"
+  },
+  "EX-CO-002": {
+    "$src": "75076edf",
+    "description": "Plancha lateral mantenida sobre un antebrazo. Ejercicio contra la flexión lateral que refuerza los oblicuos y el cuadrado lumbar. Es esencial para corredores porque evita la caída de la pelvis (signo de Trendelenburg) durante el apoyo sobre una pierna al correr.",
+    "formCues": [
+      "Apoya el antebrazo en el suelo, con el codo bajo el hombro",
+      "Mantén el cuerpo en línea recta y las caderas una sobre otra",
+      "Empuja el suelo con el antebrazo para no hundirte",
+      "Coloca el pie superior delante del inferior o encima de él",
+      "Mantén las caderas elevadas, sin dejarlas caer"
+    ],
+    "name": "Plancha lateral"
+  },
+  "EX-CO-003": {
+    "$src": "69217e0e",
+    "description": "Extensión de brazo y pierna contrarios en cuadrupedia. Ejercicio muy específico para la carrera que reproduce el patrón cruzado de brazos y piernas de la zancada. Refuerza la estabilidad lumbopélvica y trabaja la coordinación contralateral, fundamental al correr.",
+    "formCues": [
+      "En cuadrupedia, coloca las manos bajo los hombros y las rodillas bajo las caderas",
+      "Extiende a la vez el brazo derecho y la pierna izquierda",
+      "Mantén la espalda plana, sin arquear la zona lumbar",
+      "Mantén las caderas al mismo nivel, sin girar la pelvis",
+      "Vuelve despacio y con control, y alterna de lado"
+    ],
+    "name": "Bird dog"
+  },
+  "EX-CO-004": {
+    "$src": "3d7d6eac",
+    "description": "Tumbado boca arriba, con los brazos y las piernas elevados, extiende de forma alterna un brazo y la pierna contraria. Ejercicio dinámico contra la extensión que enseña al core a mantenerse estable mientras se mueven las extremidades, igual que durante la carrera.",
+    "formCues": [
+      "Túmbate boca arriba con los brazos extendidos hacia el techo",
+      "Coloca las rodillas a 90 grados sobre las caderas",
+      "Presiona la zona lumbar contra el suelo",
+      "Baja despacio un brazo y la pierna contraria",
+      "La zona lumbar NUNCA debe despegarse del suelo"
+    ],
+    "name": "Dead bug"
+  },
+  "EX-CO-005": {
+    "$src": "4134bf2a",
+    "description": "Ejercicio contra la rotación con banda elástica o polea. Resiste la rotación del tronco, que es precisamente la función del core al correr: evitar giros excesivos de la pelvis y los hombros. Refuerza de forma funcional los oblicuos y el transverso del abdomen.",
+    "formCues": [
+      "Fija la banda a la altura del pecho y colócate perpendicular a ella",
+      "Sujeta la banda con ambas manos contra el pecho",
+      "Empuja las manos hacia delante extendiendo los brazos",
+      "Resiste la tracción de la banda que intenta hacerte girar",
+      "Mantén las caderas y los hombros orientados hacia delante durante todo el movimiento"
+    ],
+    "name": "Press Pallof"
+  },
+  "EX-CO-006": {
+    "$src": "fbd0cbe0",
+    "description": "Rotación del tronco sentado, con o sin carga. Refuerza los oblicuos en rotación, útil para el braceo y la disociación entre el tren superior y el inferior al correr. Hazlo con control para evitar una carga excesiva sobre la columna lumbar.",
+    "formCues": [
+      "Siéntate en el suelo con las rodillas flexionadas y los pies ligeramente elevados",
+      "Inclina el tronco hacia atrás unos 45 grados",
+      "Gira el tronco hacia un lado y después hacia el otro",
+      "El movimiento nace de la rotación del tronco, no de los brazos",
+      "Mantén la espalda recta, sin encorvarte"
+    ],
+    "name": "Giro ruso"
+  },
+  "EX-CO-007": {
+    "$src": "ba092a6f",
+    "description": "Tumbado boca abajo, eleva a la vez los brazos y las piernas del suelo. Refuerza la cadena posterior del tronco (erectores espinales y multífidos), a menudo descuidada. Es fundamental para mantener una postura erguida al correr, sobre todo al final de la sesión cuando aparece la fatiga.",
+    "formCues": [
+      "Túmbate boca abajo con los brazos extendidos hacia delante",
+      "Eleva a la vez los brazos, el pecho y las piernas del suelo",
+      "Contrae los glúteos para proteger la zona lumbar",
+      "Mira hacia el suelo, sin levantar la cabeza",
+      "Mantén la posición o haz repeticiones lentas"
+    ],
+    "name": "Superman isométrico"
+  },
+  "EX-CO-008": {
+    "$src": "d3f08de2",
+    "description": "Plancha lateral con elevación y descenso de la cadera. Progresión de la plancha lateral estática que añade un componente dinámico. Refuerza los oblicuos y el glúteo medio en movimiento, con mayor transferencia a la carrera que el trabajo estático por sí solo.",
+    "formCues": [
+      "Colócate en plancha lateral sobre el antebrazo",
+      "Baja la cadera hacia el suelo sin tocarlo",
+      "Eleva la cadera por encima de la línea del cuerpo",
+      "Haz el movimiento despacio y con control en todo el recorrido",
+      "Mantén el hombro sobre el codo y los pies estables"
+    ],
+    "name": "Plancha lateral dinámica"
+  },
+  "EX-CO-009": {
+    "$src": "8f38de14",
+    "description": "Abdominal con rotación alterna del codo hacia la rodilla contraria. Combina flexión y rotación del tronco para trabajar el recto abdominal y los oblicuos. El pedaleo de las piernas también refuerza los flexores de cadera, activos durante la fase de oscilación de la zancada.",
+    "formCues": [
+      "Túmbate boca arriba con las manos detrás de la cabeza, sin tirar del cuello",
+      "Eleva los hombros del suelo y mantenlos elevados",
+      "Acerca el codo derecho a la rodilla izquierda girando el tronco",
+      "Extiende la pierna contraria sin tocar el suelo",
+      "Alterna con fluidez, como si pedalearas"
+    ],
+    "name": "Abdominal bicicleta"
+  },
+  "EX-CO-010": {
+    "$src": "8a8dfc67",
+    "description": "Elevación de rodillas colgado de una barra. Ejercicio avanzado para reforzar el recto abdominal y los flexores de cadera. La suspensión también descomprime la columna, algo beneficioso para corredores que acumulan impactos.",
+    "formCues": [
+      "Cuélgate de una barra con un agarre a la anchura de los hombros",
+      "Eleva las rodillas hacia el pecho basculando la pelvis",
+      "Evita balancearte: inicia el movimiento con los abdominales",
+      "Baja las piernas despacio, controlando la fase excéntrica",
+      "Para aumentar la dificultad, mantén las piernas rectas en lugar de flexionadas"
+    ],
+    "name": "Elevación de rodillas en suspensión"
+  }
+}

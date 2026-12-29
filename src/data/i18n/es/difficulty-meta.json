@@ -1,0 +1,22 @@
+{
+  "beginner": {
+    "$src": "0b4e878a",
+    "value.desc": "1-2 salidas por semana, menos de 15 km por semana",
+    "value.label": "Principiante"
+  },
+  "intermediate": {
+    "$src": "9c36009f",
+    "value.desc": "3-4 salidas por semana, 20-40 km por semana",
+    "value.label": "Intermedio"
+  },
+  "advanced": {
+    "$src": "6fa4002c",
+    "value.desc": "4-5 salidas por semana, 40-70 km por semana",
+    "value.label": "Avanzado"
+  },
+  "elite": {
+    "$src": "aacfd956",
+    "value.desc": "5-7 salidas por semana, 70 km o más por semana",
+    "value.label": "Élite"
+  }
+}

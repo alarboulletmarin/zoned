@@ -301,7 +301,7 @@ Le reste passe derrière trois boutons en haut de page :
 |---|---|
 | calendrier | la feuille Le plan (`?sheet=plan`) : la frise et la liste des semaines, puis les chiffres (`PlanStatsSection`) |
 | crayon | le mode Modifier (`?mode=edit`) : glisser, déplacer au clavier, changer, tirer, dupliquer, retirer, ajouter ; un brouillon enregistré en un seul changement annulable |
-| ··· | exporter et partager, les dates, les indisponibilités et la réorganisation, ajouter une semaine, dupliquer, renommer, supprimer |
+| ··· | exporter et partager, les dates, adapter mon plan, ajouter une semaine, dupliquer, renommer, supprimer |
 
 Ont quitté la page : le cockpit Cette semaine, les vues liste, calendrier
 et mois, les onglets Programme et Statistiques, la frise des phases et sa

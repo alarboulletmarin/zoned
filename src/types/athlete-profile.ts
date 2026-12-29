@@ -1,5 +1,5 @@
 import type { Discipline } from "@/types";
-import type { RunnerProfile, BenchmarkEntry, PersonalRecord } from "@/types/runner-profile";
+import type { RunnerProfile, PersonalRecord } from "@/types/runner-profile";
 
 /**
  * Multi-discipline athlete profile.
@@ -123,6 +123,5 @@ export interface AthleteProfile {
 // ── Re-exports for consumers that only need the base entries ────────
 export type {
   RunnerProfile,
-  BenchmarkEntry as RunningBenchmarkEntry,
   PersonalRecord,
 };

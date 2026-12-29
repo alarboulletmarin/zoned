@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
 import { useMemo, type CSSProperties } from "react";
 import { useJustAdded } from "@/hooks/useJustChanged";
@@ -154,9 +155,11 @@ export function ActivitiesPage() {
               className="zn-stack zn-acts__headtext"
               style={{ "--gap": "var(--sp-6)" } as CSSProperties}
             >
-              <span className="zn-kicker">
-                {t("activity:page.kicker", { count: activities.length })}
-              </span>
+              <PageLine>
+                <span className="zn-kicker">
+                  {t("activity:page.kicker", { count: activities.length })}
+                </span>
+              </PageLine>
               <h1 className="zn-display" data-level="2">
                 {t("activity:page.title")}
               </h1>
@@ -237,7 +240,7 @@ export function ActivitiesPage() {
                           onClick={() => log.edit(activity)}
                         >
                           <span className="zn-acts__date zn-mono">
-                            {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}` })}
+                            {pickLocale({ en: `${m}/${d}`, fr: `${d}/${m}`, it: `${d}/${m}`, de: `${d}.${m}.`, es: `${d}/${m}` })}
                           </span>
                           <Icon size={20} className="zn-acts__icon" />
                           <span className="zn-acts__what">

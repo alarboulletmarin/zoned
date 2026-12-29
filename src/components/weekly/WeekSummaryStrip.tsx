@@ -1,6 +1,7 @@
 import { formatDecimal } from "@/lib/i18n-utils";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Check, ChevronDown } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { polarisationStatus } from "@/components/weekly/PolarizationGauge";
 import { WeekRhythmChart } from "@/components/weekly/WeekRhythmChart";
 import { WeekSummaryBar } from "@/components/weekly/WeekSummaryBar";
@@ -43,36 +44,39 @@ export function WeekSummaryStrip({
   const pct = (n: number) => Math.round(n * 100);
 
   return (
-    <details className={cn("zn-disclosure zn-pw__summary-strip", className)}>
-      <summary className="zn-disclosure__summary">
-        <span className="zn-pw__summary-line">
-          <span className="zn-pw__summary-figures">{figures}</span>
-          {status && (
-            <span
-              className={cn(
-                "zn-wk-gauge__verdict",
-                status === "balanced" && "zn-wk-gauge__verdict--ok",
-              )}
-              title={t(`weekly.gauge.${status}`)}
-            >
-              {status === "balanced" ? <Check /> : <AlertTriangle />}
-              <span className="zn-mono">
-                {pct(lowShare)} / {pct(midShare + highShare)}
+    <Disclosure
+      bare
+      className={cn("zn-pw__summary-strip", className)}
+      label={
+        <>
+          <span className="zn-pw__summary-line">
+            <span className="zn-pw__summary-figures">{figures}</span>
+            {status && (
+              <span
+                className={cn(
+                  "zn-wk-gauge__verdict",
+                  status === "balanced" && "zn-wk-gauge__verdict--ok",
+                )}
+                title={t(`weekly.gauge.${status}`)}
+              >
+                {status === "balanced" ? <Check /> : <AlertTriangle />}
+                <span className="zn-mono">
+                  {pct(lowShare)} / {pct(midShare + highShare)}
+                </span>
               </span>
-            </span>
-          )}
-        </span>
-        <span className="zn-pw__summary-foot">
-          <WeekRhythmChart slots={slots} compact />
-          <span className="zn-kicker zn-kicker--xs zn-pw__summary-more">
-            {t("weekly.summary.details")}
-            <ChevronDown className="zn-disclosure__chevron" />
+            )}
           </span>
-        </span>
-      </summary>
-      <div className="zn-disclosure__panel">
-        <WeekSummaryBar stats={stats} slots={slots} targetVolumeH={targetVolumeH} recovery={recovery} />
-      </div>
-    </details>
+          <span className="zn-pw__summary-foot">
+            <WeekRhythmChart slots={slots} compact />
+            <span className="zn-kicker zn-kicker--xs zn-pw__summary-more">
+              {t("weekly.summary.details")}
+              <ChevronDown className="zn-disclosure__chevron" />
+            </span>
+          </span>
+        </>
+      }
+    >
+      <WeekSummaryBar stats={stats} slots={slots} targetVolumeH={targetVolumeH} recovery={recovery} />
+    </Disclosure>
   );
 }

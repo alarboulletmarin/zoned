@@ -26,15 +26,18 @@ import {
   Plus,
   Pool,
   Run,
+  Shuffle,
   type IconProps,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { PlanWorkoutPanel, type AddSessionContext } from "@/components/domain/PlanWorkoutPanel";
 import { TodayAddSheet, type AddTarget, type AddTargetWeek } from "@/components/domain/TodayAddSheet";
+import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
 import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
 import { SessionCompletionPanel } from "@/components/domain/SessionCompletionPanel";
 import { SEOHead } from "@/components/seo";
+import { isPlanEnded } from "@/lib/planUtils";
 import { usePlans } from "@/hooks/usePlans";
 import { useWorkout } from "@/hooks/useWorkouts";
 import { Stamp } from "@/components/ui/stamp";
@@ -117,6 +120,7 @@ import { isoDateOnly } from "@/lib/planDates";
 import { buildWeekReview, calendarWeekRange, hasSomethingToReview } from "@/lib/weekReview";
 import { getWorkoutPhaseSteps, summarizeWorkoutSteps } from "@/lib/workoutStructure";
 import { formatPace } from "@/lib/planGenerator/paceEngine";
+import { feltTooHard } from "@/lib/feltTooHard";
 import {
   convertDistance,
   convertPace,
@@ -135,6 +139,7 @@ import type { UnitSystem } from "@/types/settings";
 import trailRaw from "@/assets/doodles/trail.svg?raw";
 import { shortSourceName } from "@/lib/todayComposeTimeline";
 import { pointScene } from "@/components/domain/PointScene";
+import { raceDateOf } from "@/lib/planUtils";
 
 const Trail = pointScene("trail", trailRaw);
 
@@ -383,6 +388,8 @@ export function TodayPage() {
         estimatedDurationMin: session.estimatedDurationMin,
         scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
+        paceNotes: session.paceNotes,
+        session,
       };
     },
     [focus.sources, selected.weekNumber, lang],
@@ -396,6 +403,10 @@ export function TodayPage() {
      séance d'un autre jour que celui-ci. La SEMAINE est celle du jour choisi,
      pas celle qu'on vit : depuis la grille du mois, ce sont deux semaines
      différentes. */
+  const [adaptOpen, setAdaptOpen] = useState(false);
+  // The followed plan, when it can still be adapted: the same for every picked day.
+  const adaptable = focus.plan && !focus.plan.config.isSingleWeek && !isPlanEnded(focus.plan, now) ? focus.plan : null;
+
   const handleClose = useCallback(
     (ref: SessionRef, data: SessionCompletionData) => {
       const saved = updateSessionCompletion(ref.planId, ref.weekNumber, ref.index, data);
@@ -414,8 +425,18 @@ export function TodayPage() {
       // bande comme la ligne de clôture suivent sans rien de plus. La ligne
       // de clôture EST la confirmation : pas de toast par-dessus.
       reload();
+      const closed = selected.sessions[rank];
+      if (closed && feltTooHard(closed, data.rpe)) {
+        toast.info(t("plan:sessionCompletion.tooHard"), {
+          duration: 12_000,
+          action:
+            ref.planId === adaptable?.id
+              ? { label: t("plan:adaptPlan.title"), onClick: () => setAdaptOpen(true) }
+              : undefined,
+        });
+      }
     },
-    [reload, t, selected.refs, dayIso],
+    [reload, t, selected.refs, selected.sessions, dayIso, adaptable],
   );
 
   /* ── Ajouter une séance, DANS une source ──────────────────────────────
@@ -1024,10 +1045,18 @@ export function TodayPage() {
       )}
 
       {!isLoading && dayState !== "none" && !upcoming && (
-        <Button type="button" variant="outline" className="zn-cockpit__add" onClick={() => setAddOpen(true)}>
-          <Plus size={16} />
-          {t("today:add.toDay")}
-        </Button>
+        <div className="zn-cockpit__add">
+          <Button type="button" variant="outline" onClick={() => setAddOpen(true)}>
+            <Plus size={16} />
+            {t("today:add.toDay")}
+          </Button>
+          {adaptable && (
+            <Button type="button" variant="outline" onClick={() => setAdaptOpen(true)}>
+              <Shuffle size={16} />
+              {t("plan:adaptPlan.title")}
+            </Button>
+          )}
+        </div>
       )}
 
       {plans.length > 0 && (
@@ -1051,11 +1080,12 @@ export function TodayPage() {
               const end = shiftDays(source.monday, source.plan.totalWeeks * 7);
               const gap = !position && source.monday > coveredUntil ? { from: shortDate(coveredUntil), to: shortDate(shiftDays(source.monday, -1)), past: coveredUntil <= now } : null;
               if (end > coveredUntil) coveredUntil = end;
-              const race = source.plan.config.raceDate ? dateFromIso(source.plan.config.raceDate.split("T")[0]) : shiftDays(end, -1);
+              const raceDate = raceDateOf(source.plan);
+              const race = raceDate ? dateFromIso(raceDate) : shiftDays(end, -1);
               const meta = position
                 ? source.isWeek
                   ? t("today:following.thisWeek", { from: shortDate(source.monday), to: shortDate(shiftDays(source.monday, 6)) })
-                  : t(source.plan.config.raceDate && race >= dateFromIso(isoDateOnly(now)) ? "today:following.planRace" : "today:following.plan", {
+                  : t(raceDate && race >= dateFromIso(isoDateOnly(now)) ? "today:following.planRace" : "today:following.plan", {
                       n: position.weekNumber,
                       total: source.plan.totalWeeks,
                       date: shortDate(race),
@@ -1306,6 +1336,10 @@ export function TodayPage() {
         onPick={setAddTarget}
         onLog={() => log.logOn(dayIso)}
       />
+
+      {adaptable && (
+        <AdaptPlanSheet plan={adaptable} open={adaptOpen} onOpenChange={setAdaptOpen} onChanged={reload} />
+      )}
 
       <TodayComposePanel
         open={composeOpen}
@@ -1640,7 +1674,13 @@ function CockpitSession({
             }}
           >
             <Check size={18} />
-            {t("today:resume.close")}
+            {t(
+              status === "skipped"
+                ? "today:resume.closedSkipped"
+                : isResolved
+                  ? "today:resume.closedDone"
+                  : "today:resume.close",
+            )}
             {/* Le tampon : l'encre remplit le bouton depuis le centre, puis la
                 coche se trace. Monté le temps d'un seul passage. */}
             {justDone && <Stamp />}

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { getLanguage, pickLang, getDateLocale } from "@/lib/i18n-utils";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -173,9 +174,11 @@ export function CalculateursPage() {
         ]}
       />
 
-      <div className="zn-calc zn-calc--wide zn-calc-hub">
+      <div className="zn-calc zn-calc-hub">
         <header className="zn-calc-hub__head">
-          <p className="zn-kicker zn-calc-head__kicker">{t("hub.kicker", { count: CALCULATEURS.length })}</p>
+          <PageLine>
+            <p className="zn-kicker zn-calc-head__kicker">{t("hub.kicker", { count: CALCULATEURS.length })}</p>
+          </PageLine>
           <div className="zn-calc-hub__titles">
             <h1 className="zn-display" data-level="2">
               {t("calculateurs.title")}

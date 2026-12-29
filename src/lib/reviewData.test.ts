@@ -31,7 +31,7 @@ test("trail density uses the distance displayed for the athlete", () => {
 
 test("plans without a race carry no race distance", () => {
   const plans = getAllPrebuiltPlans().filter((p) => p.planPurpose && p.planPurpose !== "race");
-  expect(plans).toHaveLength(3);
+  expect(plans).toHaveLength(4);
   for (const plan of plans) expect(plan.raceDistance).toBeUndefined();
 });
 

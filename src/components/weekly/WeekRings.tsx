@@ -2,6 +2,7 @@ import { getDateLocale } from "@/lib/i18n-utils";
 import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, Check, ChevronDown } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { Segmented } from "@/components/ui/segmented";
 import { formatDurationMinutes } from "@/components/visualization";
 import { cn } from "@/lib/utils";
@@ -318,12 +319,15 @@ export function WeekRings({
     today.setDate(monday.getDate() + model.dayIndex);
     const short = today.toLocaleDateString(locale, { weekday: "short" });
     const dayName = short.charAt(0).toUpperCase() + short.slice(1);
+    const starts = model.upcoming
+      ? t("rings.starts", { date: monday.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" }) })
+      : null;
     return {
       week: t("rings.week", { n: isoWeekNumber(monday), dates }),
-      day: t("rings.day", { day: dayName, n: model.dayIndex + 1 }),
-      strip: t("rings.strip", { n: model.dayIndex + 1 }),
+      day: starts ?? t("rings.day", { day: dayName, n: model.dayIndex + 1 }),
+      strip: starts ?? t("rings.strip", { n: model.dayIndex + 1 }),
     };
-  }, [monday, model.range.to, model.dayIndex, locale, t]);
+  }, [monday, model.range.to, model.dayIndex, model.upcoming, locale, t]);
 
   const body = (
     <CardBody
@@ -338,42 +342,47 @@ export function WeekRings({
 
   if (variant === "strip") {
     return (
-      <details className={cn("zn-disclosure zn-rings zn-rings--strip", className)}>
-        <summary className="zn-disclosure__summary zn-rings__summary">
-          <span className="zn-rings__summary-line">
-            <span className="zn-rings__kicker">{head.strip}</span>
-            <span className="zn-rings__more zn-rings__kicker">
-              <span className="zn-rings__more-closed">{t("rings.details")}</span>
-              <span className="zn-rings__more-open">{t("rings.fold")}</span>
-              <ChevronDown className="zn-disclosure__chevron" />
-            </span>
-          </span>
-          <span className="zn-rings__mini-row">
-            {views.map((view) => (
-              <span key={view.kind} role="img" aria-label={view.aria} className="zn-rings__mini" data-kind={view.kind}>
-                <WeekRing
-                  kind={view.kind}
-                  state={view.state}
-                  reference={model.reference}
-                  segments={view.segments}
-                  size="strip"
-                  justDone={justDone}
-                  className="zn-rings__mini-ring"
-                />
-                <span className="zn-rings__mini-text">
-                  <span className="zn-rings__mini-label">
-                    {view.short}
-                    {view.state.warn && <AlertTriangle className="zn-rings__glyph zn-rings__glyph--warn" />}
-                    {view.state.complete && <Check className="zn-rings__glyph" />}
-                  </span>
-                  <span className="zn-rings__mini-value">{view.center}</span>
-                </span>
+      <Disclosure
+        bare
+        className={cn("zn-rings zn-rings--strip", className)}
+        label={
+          <>
+            <span className="zn-rings__summary-line">
+              <span className="zn-rings__kicker">{head.strip}</span>
+              <span className="zn-rings__more zn-rings__kicker">
+                <span className="zn-rings__more-closed">{t("rings.details")}</span>
+                <span className="zn-rings__more-open">{t("rings.fold")}</span>
+                <ChevronDown className="zn-disclosure__chevron" />
               </span>
-            ))}
-          </span>
-        </summary>
-        <div className="zn-disclosure__panel zn-rings__panel">{body}</div>
-      </details>
+            </span>
+            <span className="zn-rings__mini-row">
+              {views.map((view) => (
+                <span key={view.kind} role="img" aria-label={view.aria} className="zn-rings__mini" data-kind={view.kind}>
+                  <WeekRing
+                    kind={view.kind}
+                    state={view.state}
+                    reference={model.reference}
+                    segments={view.segments}
+                    size="strip"
+                    justDone={justDone}
+                    className="zn-rings__mini-ring"
+                  />
+                  <span className="zn-rings__mini-text">
+                    <span className="zn-rings__mini-label">
+                      {view.short}
+                      {view.state.warn && <AlertTriangle className="zn-rings__glyph zn-rings__glyph--warn" />}
+                      {view.state.complete && <Check className="zn-rings__glyph" />}
+                    </span>
+                    <span className="zn-rings__mini-value">{view.center}</span>
+                  </span>
+                </span>
+              ))}
+            </span>
+          </>
+        }
+      >
+        {body}
+      </Disclosure>
     );
   }
 

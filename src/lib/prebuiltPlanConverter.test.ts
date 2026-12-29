@@ -104,6 +104,23 @@ describe("anchorPrebuilt, avec une course", () => {
   });
 });
 
+describe("anchorPrebuilt, course en début de semaine (#355)", () => {
+  test("ni sortie longue dans les derniers jours, ni séance la veille", () => {
+    for (const prebuilt of racePlans) {
+      for (let day = 0; day < 7; day++) {
+        const result = anchorPrebuilt(prebuilt, { raceDate: addDaysToDate("2027-08-02", day), today: "2026-12-23" });
+        if (!result.ok) throw new Error(prebuilt.slug);
+        const at = result.plan.weeks.findIndex((w) => w.sessions.some((s) => s.workoutId === "__race_day__"));
+        for (const s of result.plan.weeks[at - 1].sessions) {
+          const days = 7 + day - s.dayOfWeek;
+          expect(days).toBeGreaterThan(1);
+          if (s.sessionType === "long_run") expect(days).toBeGreaterThanOrEqual(5);
+        }
+      }
+    }
+  });
+});
+
 describe("anchorPrebuilt, sans course", () => {
   for (const p of openPlans) {
     for (let t = 0; t < 7; t++) {

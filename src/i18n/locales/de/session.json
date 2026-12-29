@@ -144,8 +144,7 @@
     "crossDisciplineNote": "Die Empfehlungen beziehen sich auf das Laufen. Aerobe Prinzipien lassen sich auf Radfahren und Schwimmen übertragen. Sportspezifische Ergänzungen (Verpflegung auf langen Radtouren, Trinken im Schwimmbad) folgen noch."
   },
   "planContext": {
-    "banner": "Woche {{week}}, an den Umfang angepasst ({{volume}} %): ~{{duration}} min",
-    "bannerNoVolume": "Woche {{week}}: ~{{duration}} min",
+    "duration": "Dauer für deinen Plan angepasst: {{duration}}",
     "fullSession": "(vollständige Version: {{duration}} min)",
     "longRunBanner": "Woche {{week}}, Ziel für den langen Lauf: {{distance}} km (~{{duration}} min in deinem Tempo)",
     "longRunStructure": "Der folgende Aufbau dient als Grundlage ({{duration}} min)"
@@ -188,9 +187,8 @@
   },
   "page": {
     "structureTitle": "Aufbau",
-    "distanceNeedsVma": "Distanz mit deiner vVO2max",
     "distanceEstimate": "≈ {{km}} km",
-    "paceNeeded": "Tempo, vVO2max erforderlich",
+    "planPaces": "Tempos aus deinem Plan: {{paces}}",
     "vmaPrompt": "Zeige dein Tempo für jeden Block",
     "vmaSubmit": "Anzeigen",
     "zonesForVma": "Tempo bei einer vVO2max von {{vma}} km/h",

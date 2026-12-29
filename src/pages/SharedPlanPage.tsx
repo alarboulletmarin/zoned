@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -26,8 +27,8 @@ export function SharedPlanPage() {
     [encoded],
   );
 
-  // The link carries the config, not the plan, rebuild it here. Seeded
-  // generation guarantees this matches what the sender sees.
+  // The link carries the config, not the plan, rebuild it here. Nothing
+  // is drawn at random, so this matches what the sender sees.
   const [plan, setPlan] = useState<TrainingPlan | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -117,8 +118,10 @@ export function SharedPlanPage() {
       <div className="zn-planshared">
         {/* 1, what was shared, counted, and the one call */}
         <section className="zn-planshared__head">
-          <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
-          <h1 className="zn-display" data-level="2">
+          <PageLine>
+            <span className="zn-kicker zn-facts">{shape.map((fact) => <span key={fact}>{fact}</span>)}</span>
+          </PageLine>
+          <h1 className="zn-display" data-level="3">
             {planName}
           </h1>
           <p className="zn-body zn-body--lead zn-measure">

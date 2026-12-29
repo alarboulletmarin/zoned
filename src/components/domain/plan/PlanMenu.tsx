@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import {
   Calendar,
-  CalendarOff,
   Copy,
   Loader2,
   Moon,
@@ -22,6 +21,8 @@ import {
 import { usePlanExport } from "@/components/domain/PlanExportMenu";
 import { PlanFormatGrid } from "@/components/domain/PlanFormatGrid";
 import { canAddRaceRecovery, hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
+import { repeatWeekLimit, repeatWeekReason } from "@/lib/planGenerator/repeatWeek";
+import { isPlanEnded } from "@/lib/planUtils";
 import type { AnyWorkoutTemplate } from "@/types";
 import type { TrainingPlan } from "@/types/plan";
 
@@ -31,8 +32,9 @@ interface PlanMenuProps {
   workoutNames: Record<string, string>;
   workoutTemplates: Record<string, AnyWorkoutTemplate>;
   onEditDates: () => void;
-  onUnavailability: () => void;
-  onReschedule: () => void;
+  onAdapt: () => void;
+  selectedWeek: number;
+  onRepeatWeek: () => void;
   onAddWeek: () => void;
   /** Ajouter ou retirer les semaines de récupération, sur un plan de course. */
   onRaceRecovery: (on: boolean) => void;
@@ -45,8 +47,8 @@ interface PlanMenuProps {
 /**
  * Le menu ··· de la page d'un plan : les gestes nécessaires, jamais
  * quotidiens. Exporter et partager en une rangée de formats, comme le menu
- * d'une carte de /plans (`PlanActionsMenu`), puis les dates, les
- * indisponibilités et la réorganisation, l'ajout d'une semaine, dupliquer et
+ * d'une carte de /plans (`PlanActionsMenu`), puis les dates, Adapter
+ * mon plan, l'ajout d'une semaine, dupliquer et
  * renommer, et Supprimer en dernier.
  *
  * Exporter n'est plus l'aplat vermillon de l'écran : sur cette page, le seul
@@ -58,8 +60,9 @@ export function PlanMenu({
   workoutNames,
   workoutTemplates,
   onEditDates,
-  onUnavailability,
-  onReschedule,
+  onAdapt,
+  selectedWeek,
+  onRepeatWeek,
   onAddWeek,
   onRaceRecovery,
   onDuplicate,
@@ -70,7 +73,7 @@ export function PlanMenu({
   const { t } = useTranslation(["plan", "common"]);
   const exports = usePlanExport(plan, workoutNames, workoutTemplates);
   const recovery = hasRaceRecovery(plan);
-  const hasUnavailability = (plan.config.unavailabilities ?? []).length > 0;
+  const repeatReason = repeatWeekReason(plan, selectedWeek);
 
   return (
     <DropdownMenu modal={false}>
@@ -92,14 +95,21 @@ export function PlanMenu({
           <Calendar />
           {plan.config.startDate ? t("page.menu.editDates") : t("page.menu.addDates")}
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={onUnavailability}>
-          <CalendarOff />
-          {t("unavailability.title")}
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled={!hasUnavailability} onSelect={onReschedule}>
-          <Shuffle />
-          {t("reschedule.button")}
-        </DropdownMenuItem>
+        {!plan.config.isSingleWeek && !isPlanEnded(plan) && (
+          <DropdownMenuItem onSelect={onAdapt}>
+            <Shuffle />
+            {t("adaptPlan.title")}
+          </DropdownMenuItem>
+        )}
+        {repeatReason !== "unsupported" && repeatReason !== "week" && (
+          <>
+            <DropdownMenuItem onSelect={onRepeatWeek} disabled={repeatReason !== null} aria-describedby={repeatReason ? "repeat-week-reason" : undefined}>
+              <Copy />
+              {t("repeatWeek.title")}
+            </DropdownMenuItem>
+            {repeatReason && <p id="repeat-week-reason" className="zn-more__note">{t(`repeatWeek.${repeatReason}`, { max: repeatWeekLimit(plan) })}</p>}
+          </>
+        )}
         {!plan.config.isSingleWeek && (
           <DropdownMenuItem onSelect={onAddWeek}>
             <Plus />

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { localeTo } from "@/lib/seo/locale-to";
 import { useState, useEffect, useMemo } from "react";
@@ -31,6 +32,7 @@ import { PlanStatsSection } from "@/components/domain/PlanStatsSection";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useLanguage, usePickLang, usePickLocale, copyLanguages } from "@/lib/i18n-utils";
+import { raceDayAdvice } from "@/lib/planUtils";
 import { useLocalize, FallbackRow, LocalText } from "@/components/domain/translate";
 
 /**
@@ -64,8 +66,8 @@ export function PrebuiltPlanDetailPage() {
      par jour et le titre se réduit à une lettre par ligne. La liste dit les
      mêmes séances en toutes lettres, donc c'est elle. Valeur DÉRIVÉE, jamais
      figée dans le useState : une rotation en paysage rend le calendrier au
-     lieu de laisser un radiogroup dont plus rien n'est coché. Même motif que
-     usePlanViewMode, et le seuil a un seul propriétaire : useIsMobile. */
+     lieu de laisser un radiogroup dont plus rien n'est coché. Le seuil a un seul
+     propriétaire : useIsMobile. */
   const isMobile = useIsMobile();
   const viewMode = isMobile ? "list" : preferredView;
 
@@ -237,10 +239,12 @@ export function PrebuiltPlanDetailPage() {
       />
 
       <div className="zn-pw">
-        <Link to={localeTo("/plan/new/prebuilt", lang)} className="zn-back zn-pw__back">
-          <ArrowLeft size={16} />
-          {t("prebuilt.backToPlans")}
-        </Link>
+        <PageLine>
+          <Link to={localeTo("/plan/new/prebuilt", lang)} className="zn-back">
+            <ArrowLeft size={16} />
+            {t("prebuilt.backToPlans")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           <div className="zn-pw__head">
@@ -248,12 +252,12 @@ export function PrebuiltPlanDetailPage() {
               className="zn-stack zn-pw__headtext"
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
-              <span className="zn-kicker">{kicker}</span>
               <FallbackRow mark={title.mark} below>
-                <h1 className="zn-display" data-level="2" lang={title.lang}>
+                <h1 className="zn-display" data-level="3" lang={title.lang}>
                   {name}
                 </h1>
               </FallbackRow>
+              <span className="zn-kicker">{kicker}</span>
               <p className="zn-body zn-body--lead zn-pw__lede"><LocalText of={prebuilt} field="description" /></p>
             </div>
 
@@ -309,8 +313,7 @@ export function PrebuiltPlanDetailPage() {
                       aria-hidden="true"
                     />
                     <span>
-                      {pick(PHASE_META[segment.phase], "label")}, {segment.weeks}{" "}
-                      {t("prebuilt.weeksShort")}
+                      {pick(PHASE_META[segment.phase], "label")}, {t("shared.weeks", { count: segment.weeks })}
                     </span>
                   </li>
                 ))}
@@ -381,7 +384,7 @@ export function PrebuiltPlanDetailPage() {
               >
                 {prebuilt.weeks.map((week) => {
                   const isExpanded = expandedWeeks.has(week.weekNumber);
-                  const weekLabel = pick(week, "weekLabel") || pickLocale({ en: `W${week.weekNumber}`, fr: `S${week.weekNumber}` });
+                  const weekLabel = pick(week, "weekLabel") || pickLocale({ en: `W${week.weekNumber}`, fr: `S${week.weekNumber}`, it: `S${week.weekNumber}`, de: `W${week.weekNumber}`, es: `S${week.weekNumber}` });
 
                   return (
                     <div key={week.weekNumber} className="zn-pw__wk">
@@ -461,6 +464,9 @@ export function PrebuiltPlanDetailPage() {
                                           session.workoutId}
                                       </span>
                                     )}
+                                    {isRaceDay && raceDayAdvice(pick(session, "notes")).map((line) => (
+                                      <span key={line} className="zn-pw__sess-why">{line}</span>
+                                    ))}
                                   </div>
 
                                   <span className="zn-mono zn-pw__sess-marks">

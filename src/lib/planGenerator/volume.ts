@@ -32,6 +32,7 @@ import {
   TAPER_VOLUME_PCT,
   RACE_WEEK_VOLUME_PCT,
   getGoalModifiers,
+  weeklyFloorKm,
 } from "./constants";
 
 // ── Types ──────────────────────────────────────────────────────
@@ -83,6 +84,8 @@ export function calculateVolumeProgression(
    * drop-back on it or right after it, and the load count restarts there.
    */
   intermediateRaceWeeks: number[] = [],
+  /** Most the plan multiplies its first week by, the floors aside */
+  maxGrowth = Infinity,
 ): WeekVolume[] {
   const raceWeeks = new Set(intermediateRaceWeeks);
   const goalMods = getGoalModifiers(trainingGoal);
@@ -124,10 +127,7 @@ export function calculateVolumeProgression(
     ? 1.10                              // already at or above target: hold and nudge
     : (totalWeeks >= 8 ? 1.30 : 1.15);  // room to build
 
-  // Every scheduled day has to be worth running. Spreading 15km over 5 days
-  // yields 3km sessions, which the plan then cannot honour.
-  const MIN_KM_PER_SESSION = 3.5;
-  const volumeFloor = Math.round(daysPerWeek * MIN_KM_PER_SESSION);
+  const volumeFloor = weeklyFloorKm(daysPerWeek);
 
   // The distance itself sets a floor: fewer training days and a "finish" goal
   // lower the ceiling, but not below what the race needs (a 4-day marathon
@@ -135,9 +135,12 @@ export function calculateVolumeProgression(
   // purposes scale the floor with their own multiplier.
   const distanceFloor = Math.round(WEEKLY_VOLUME_FLOOR_KM[raceDistance] * purposeVolumeMultiplier);
 
+  // Whoever wants to perform builds higher from the same start, and still never doubles it
+  const most = Math.min(maxGrowth * goalMods.growthMultiplier, Math.max(maxGrowth, 1.95));
   const adjustedPeakKm = Math.max(
-    tablePeakKm,
-    Math.round(startKm * growthFactor),
+    // Not a plain product: from 0 km, an unbounded growth is not a number
+    maxGrowth < Infinity ? Math.min(tablePeakKm, Math.round(startKm * most)) : tablePeakKm,
+    Math.round(startKm * growthFactor * (maxGrowth < Infinity ? goalMods.growthMultiplier : 1)),
     volumeFloor,
     distanceFloor,
   );
@@ -147,9 +150,7 @@ export function calculateVolumeProgression(
   const peakPhase = phases.find(p => p.phase === "peak");
   const peakStart = peakPhase?.startWeek ?? taperStart;
 
-  const maxLoadWeeks = goalMods.recoveryFrequency > 0
-    ? goalMods.recoveryFrequency
-    : MAX_CONSECUTIVE_LOAD_WEEKS;
+  const maxLoadWeeks = MAX_CONSECUTIVE_LOAD_WEEKS;
   const recoveryPct = goalMods.recoveryVolumePct > 0
     ? goalMods.recoveryVolumePct
     : RECOVERY_WEEK_VOLUME_PCT;
@@ -158,8 +159,10 @@ export function calculateVolumeProgression(
   // Applying the 10 % ceiling as the slope put every plan at its peak by
   // mid-plan, then flat. The slope is what gets from start to peak in the
   // load weeks available; the ceiling only binds when that is too steep.
+  // With a bounded growth, the week climbs with its steps up to the last one:
+  // reached early, the peak left the easy runs to shrink as the rest grew.
   const peakTargetWeek = taperPhase
-    ? Math.max(2, taperStart - PEAK_WEEKS_BEFORE_TAPER[raceDistance])
+    ? Math.max(2, taperStart - (maxGrowth < Infinity ? 1 : PEAK_WEEKS_BEFORE_TAPER[raceDistance]))
     : Math.max(2, totalWeeks - 1);
   const weeksToPeak = peakTargetWeek - 1;
   const recoveryWeeksBeforePeak = Math.floor(weeksToPeak / (maxLoadWeeks + 1));
@@ -235,9 +238,10 @@ export function calculateVolumeProgression(
 
     // ── Normal build week ──
     if (w > 1) {
-      const prevNonRecovery = weeks.filter(wk => !wk.isRecoveryWeek).at(-1);
-      const prevKm = prevNonRecovery?.targetKm ?? firstKm;
-      currentKm = Math.min(adjustedPeakKm, prevKm * (1 + increaseRate));
+      const prevKm = weeks.filter(wk => !wk.isRecoveryWeek).at(-1)?.targetKm ?? firstKm;
+      const nextKm = prevKm * (1 + increaseRate);
+      // 12 km and 3 % more, rounded, stayed 12 km to the end: the exact figure goes on instead
+      currentKm = Math.min(adjustedPeakKm, Math.round(nextKm) > prevKm ? nextKm : currentKm * (1 + increaseRate));
     }
 
     // Micro-undulation at plateau: alternate 100 % / 93 % to avoid monotony

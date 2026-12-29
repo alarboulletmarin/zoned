@@ -136,6 +136,11 @@
   color: var(--text-faint);
 }
 
+.zn-source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* A link inside running text, in ink: underlined, never vermillon, so a
    secondary pointer does not spend the screen's one accent. */
 .zn-inline-link {

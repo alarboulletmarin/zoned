@@ -1,0 +1,148 @@
+/* Adapt my plan: the sheet (AdaptPlanSheet) and the list of changes
+   (PlanChangeList), which the end of week dialog shows too. */
+
+.zn-adapt > * {
+  flex-shrink: 0;
+}
+
+.zn-adapt__suggested {
+  font: var(--type-caption);
+  font-weight: var(--fw-bold);
+  color: var(--text-body);
+}
+
+.zn-adapt__form,
+.zn-adapt__add {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.zn-adapt__heading {
+  margin: 0;
+  font: var(--fw-semibold) var(--fs-h4) / 1.2 var(--font-display);
+}
+
+.zn-adapt__set {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zn-adapt__set > legend {
+  margin-block-end: var(--sp-4);
+  padding: 0;
+  font: var(--type-label);
+}
+
+.zn-adapt__option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  min-block-size: var(--hit-min);
+  padding-block: var(--sp-3);
+  font: var(--type-body);
+  cursor: pointer;
+}
+
+.zn-adapt__option > input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--ink-1);
+}
+
+.zn-adapt__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-6);
+}
+
+.zn-adapt__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+
+/* DateInput renders a Button; it has to fill its column. */
+.zn-adapt__field .zn-date-input {
+  inline-size: 100%;
+}
+
+.zn-adapt__off {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding-block: var(--sp-4);
+}
+
+.zn-adapt__offnote {
+  display: block;
+}
+
+.zn-adapt__note {
+  display: flex;
+  gap: var(--sp-4);
+  margin: 0;
+  font: var(--type-body-sm);
+  color: var(--text-muted);
+}
+
+.zn-adapt__note > svg {
+  flex: none;
+}
+
+.zn-adapt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-5);
+}
+
+@media (pointer: coarse) {
+  .zn-adapt .zn-btn,
+  .zn-adapt .zn-pfield {
+    min-block-size: var(--hit-min);
+  }
+
+  .zn-adapt__off > .zn-btn {
+    min-inline-size: var(--hit-min);
+  }
+}
+
+.zn-changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.zn-changes__week {
+  margin: 0 0 var(--sp-3);
+}
+
+.zn-changes__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zn-changes__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-block: var(--sp-4);
+  font: var(--type-body-sm);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.zn-changes__item + .zn-changes__item {
+  border-block-start: var(--border-divider);
+}
+
+.zn-changes__day {
+  font: var(--type-caption);
+  color: var(--text-muted);
+}

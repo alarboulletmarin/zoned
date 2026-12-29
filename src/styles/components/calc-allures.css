@@ -19,15 +19,13 @@
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   cursor: text;
+  /* The same rule at rest and while typing: the number is a field. */
+  border-block-end: 2px solid var(--text-body);
 }
 
 .zn-allures-val:focus-visible {
   outline: 2px solid var(--text-body);
   outline-offset: 2px;
-}
-
-input.zn-allures-val {
-  border-block-end: 2px solid var(--text-body);
 }
 
 .zn-allures-tablelink {
@@ -36,6 +34,8 @@ input.zn-allures-val {
   min-block-size: 44px;
   margin-top: var(--sp-5);
   color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Table page */

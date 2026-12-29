@@ -11,7 +11,7 @@ import {
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { StatBlock } from "@/components/domain/StatBlock";
 import { calculateFueling } from "@/data/guides/nutrition/calculator";
-import { useLanguage } from "@/lib/i18n-utils";
+import { useLanguage, usePickLang } from "@/lib/i18n-utils";
 import { LocalText } from "@/components/domain/translate";
 import { StepChrono, StepField } from "@/components/calc";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
@@ -25,14 +25,9 @@ import { convertDistance } from "@/lib/units";
 const PRESETS = [
   { label: "5K", km: 5 },
   { label: "10K", km: 10 },
-  { label: "Semi", km: 21.1 },
-  { label: "Marathon", km: 42.195 },
+  { label: "Semi", labelEs: "Media", km: 21.1 },
+  { label: "Marathon", labelEs: "Maratón", km: 42.195 },
 ] as const;
-
-const PRESET_OPTIONS: SegmentedOption<string>[] = PRESETS.map((p) => ({
-  value: p.label,
-  label: p.label,
-}));
 
 const MI_PER_KM = convertDistance(1, "imperial");
 const LB_PER_KG = 2.20462;
@@ -42,6 +37,7 @@ const ML_PER_FL_OZ = 29.5735;
 export function FuelingCalculator() {
   const { t } = useTranslation(["guides", "simulator"]);
   const lang = useLanguage();
+  const pickLang = usePickLang();
   const imperial = useSettings().settings.unitSystem === "imperial";
   const { numbers, ready } = useMyNumbers();
   const [params] = useSearchParams();
@@ -69,6 +65,10 @@ export function FuelingCalculator() {
     km && seconds
       ? calculateFueling({ distanceKm: km, durationMin: Math.round(seconds / 60), bodyWeightKg: weightKg })
       : null;
+  const presetOptions: SegmentedOption<string>[] = PRESETS.map((p) => ({
+    value: p.label,
+    label: pickLang(p, "label"),
+  }));
   const preset = PRESETS.find((p) => p.km === km)?.label ?? "";
   const fluid = (ml: number) =>
     imperial ? `${Math.round(ml / ML_PER_FL_OZ)} fl oz` : `${ml} ml`;
@@ -114,7 +114,7 @@ export function FuelingCalculator() {
             label={t("nutrition.presetsLabel")}
             value={preset}
             onChange={(label) => setKmEdit(PRESETS.find((p) => p.label === label)?.km)}
-            options={PRESET_OPTIONS}
+            options={presetOptions}
           />
         )}
 

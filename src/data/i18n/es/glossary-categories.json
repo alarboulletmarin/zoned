@@ -1,0 +1,47 @@
+{
+  "metrics": {
+    "$src": "4e5f8c9e",
+    "description": "Siglas e indicadores de rendimiento",
+    "label": "Métricas"
+  },
+  "periodization": {
+    "$src": "b49bcc25",
+    "description": "Ciclos y fases de entrenamiento",
+    "label": "Periodización"
+  },
+  "sessions": {
+    "$src": "80b8f608",
+    "description": "Tipos de sesiones de entrenamiento",
+    "label": "Sesiones"
+  },
+  "zones": {
+    "$src": "21bad1cf",
+    "description": "Intensidades del esfuerzo",
+    "label": "Zonas"
+  },
+  "physiology": {
+    "$src": "2bbd4f48",
+    "description": "Mecanismos del cuerpo",
+    "label": "Fisiología"
+  },
+  "recovery": {
+    "$src": "a01a212b",
+    "description": "Descanso y adaptación",
+    "label": "Recuperación"
+  },
+  "biomechanics": {
+    "$src": "9877593e",
+    "description": "Mecánica de la zancada y postura",
+    "label": "Biomecánica"
+  },
+  "injuries": {
+    "$src": "dba55a36",
+    "description": "Lesiones frecuentes y cómo prevenirlas",
+    "label": "Lesiones y prevención"
+  },
+  "nutrition": {
+    "$src": "4957b7e8",
+    "description": "Alimentación e hidratación del corredor",
+    "label": "Nutrición"
+  }
+}

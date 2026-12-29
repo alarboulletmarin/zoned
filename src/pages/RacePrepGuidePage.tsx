@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -103,11 +104,13 @@ export function RacePrepGuidePage() {
 
       <div className="zn-sheetpage">
         <header className="zn-sheetpage__head">
-          <Link to="/guides" className="zn-back">
-            <ArrowLeft />
-            {t("backToGuides")}
-          </Link>
-          <h1 className="zn-display" data-level="2">
+          <PageLine>
+            <Link to="/guides" className="zn-back">
+              <ArrowLeft />
+              {t("backToGuides")}
+            </Link>
+          </PageLine>
+          <h1 className="zn-display" data-level="3">
             {t("racePrep.title")}
           </h1>
           <p className="zn-body zn-body--lead">{t("racePrep.subtitle")}</p>

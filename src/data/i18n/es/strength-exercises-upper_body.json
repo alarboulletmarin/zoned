@@ -1,0 +1,62 @@
+{
+  "EX-UB-001": {
+    "$src": "ab1753eb",
+    "description": "Ejercicio de empuje con el peso corporal. Refuerza pectorales, hombros y tríceps. En corredores, las flexiones mejoran la estabilidad del tren superior y la potencia del braceo, contribuyendo a una zancada más eficiente, especialmente en subida.",
+    "formCues": [
+      "Apoya las manos en el suelo, algo más separadas que los hombros",
+      "Mantén el cuerpo en línea recta de la cabeza a los talones, como en una plancha",
+      "Baja flexionando los codos hasta que el pecho casi toque el suelo",
+      "Mantén los codos a 45 grados del cuerpo, sin pegarlos ni abrirlos a 90 grados",
+      "Empuja el suelo para subir manteniendo el core activo"
+    ],
+    "name": "Flexiones"
+  },
+  "EX-UB-002": {
+    "$src": "860a4727",
+    "description": "Tracción horizontal con una mancuerna, un brazo cada vez. Refuerza la parte superior de la espalda y los romboides, esenciales para mantener una buena postura al correr. Una postura erguida, con los hombros hacia atrás, optimiza la capacidad respiratoria y la eficiencia biomecánica durante la carrera.",
+    "formCues": [
+      "Apoya una rodilla y una mano en un banco, con la espalda plana y paralela al suelo",
+      "Sujeta la mancuerna con la mano libre y deja el brazo extendido hacia abajo",
+      "Tira del codo hacia el techo retrayendo la escápula",
+      "Lleva la mancuerna junto a las costillas, con el codo cerca del cuerpo",
+      "Baja despacio y con control, sin girar el tronco"
+    ],
+    "name": "Remo con mancuerna"
+  },
+  "EX-UB-003": {
+    "$src": "56fe19fe",
+    "description": "Apertura de una banda elástica a la altura del pecho. Trabaja los retractores escapulares (romboides y trapecio medio) para corregir la postura cifótica. Los corredores que pasan muchas horas encorvados se benefician especialmente de este ejercicio sencillo y eficaz.",
+    "formCues": [
+      "Sujeta la banda con ambas manos delante de ti, con los brazos extendidos a la altura del pecho",
+      "Separa las manos llevando la banda hacia el pecho",
+      "Junta las escápulas al final del movimiento",
+      "Mantén los hombros bajos, sin encogerlos",
+      "Vuelve despacio a la posición inicial, controlando el retorno"
+    ],
+    "name": "Apertura con banda"
+  },
+  "EX-UB-004": {
+    "$src": "188efba6",
+    "description": "Tumbado boca abajo, eleva los brazos por encima de la cabeza formando una Y. Refuerza la parte superior de la espalda, el trapecio inferior y los músculos estabilizadores de los hombros. Corrige la postura del tren superior y combate el desequilibrio muscular entre la parte anterior y posterior, habitual en corredores.",
+    "formCues": [
+      "Túmbate boca abajo con los brazos extendidos en forma de Y, a 45 grados",
+      "Orienta los pulgares hacia arriba para activar los rotadores externos",
+      "Eleva los brazos del suelo llevando las escápulas hacia abajo y atrás",
+      "Mantén la frente apoyada en el suelo, sin levantar la cabeza",
+      "Mantén 2-3 segundos arriba y baja despacio"
+    ],
+    "name": "Elevación en Y"
+  },
+  "EX-UB-005": {
+    "$src": "9573433d",
+    "description": "Flexión y extensión de brazos con las manos apoyadas detrás en un cajón o banco. Refuerza los tríceps y la estabilidad de los hombros. En corredores, unos brazos fuertes y resistentes favorecen un braceo eficiente en largas distancias, especialmente cuando aparece la fatiga al final de la carrera.",
+    "formCues": [
+      "Apoya las manos en el borde de un cajón o banco, con los dedos hacia delante",
+      "Apoya los pies en el suelo, con las piernas rectas o flexionadas para facilitarlo",
+      "Baja flexionando los codos hasta unos 90 grados",
+      "Mantén la espalda cerca del cajón, sin alejarte de él",
+      "Empuja para subir sin bloquear por completo los codos"
+    ],
+    "name": "Fondos en banco"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "ASS-001": {
+    "$src": "16ec8aab",
+    "coachingTips": [
+      "Sal rápido, pero sin esprintar",
+      "Mantén un esfuerzo constante durante los 6 minutos",
+      "Anota la distancia con precisión de un metro",
+      "VAM (km/h) = distancia (m) / 100"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido y hundirse",
+      "No haber calentado lo suficiente",
+      "Hacer el test en un terreno sin medir"
+    ],
+    "cooldownStructure.0.description": "Caminar y después trotar muy despacio",
+    "cooldownTemplate.0.description": "Caminar y después trotar muy despacio",
+    "description": "Test de 6 minutos para estimar la VAM (medio Cooper). Distancia recorrida x 10 = VAM aproximada. Protocolo sencillo y fiable.",
+    "mainSetStructure.0.description": "Test de 6 minutos: recorre la mayor distancia posible",
+    "mainSetTemplate.0.description": "Test de 6 minutos: recorre la mayor distancia posible",
+    "name": "Test de VAM medio Cooper",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 3x aceleraciones",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 3x aceleraciones"
+  },
+  "ASS-002": {
+    "$src": "e3417dce",
+    "coachingTips": [
+      "CV = (D2-D1) / (T2-T1), con D en metros y T en segundos",
+      "Los 1200 m deben correrse al máximo",
+      "Los 3600 m requieren una buena gestión del ritmo",
+      "La CV corresponde aproximadamente al ritmo entre 10K y media maratón"
+    ],
+    "commonMistakes": [
+      "No estar lo bastante descansado para este test",
+      "Recuperación demasiado corta entre las dos contrarrelojes",
+      "Gestionar mal el ritmo en los 3600 m"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Test para determinar la velocidad crítica (Critical Velocity). Se basa en dos contrarrelojes (1200 m y 3600 m) para calcular la CV. Protocolo de Billat.",
+    "mainSetStructure.0.description": "Contrarreloj de 1200 m (esfuerzo máximo)",
+    "mainSetStructure.1.description": "Recuperación completa",
+    "mainSetStructure.2.description": "Contrarreloj de 3600 m (esfuerzo máximo)",
+    "mainSetTemplate.0.description": "Contrarreloj de 1200 m (esfuerzo máximo)",
+    "mainSetTemplate.1.description": "Recuperación completa",
+    "mainSetTemplate.2.description": "Contrarreloj de 3600 m (esfuerzo máximo)",
+    "name": "Test de velocidad crítica (CV)",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y aceleraciones",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y aceleraciones"
+  },
+  "ASS-003": {
+    "$src": "9b1e8d7e",
+    "coachingTips": [
+      "Gestiona el ritmo: el primer km no debe ser el más rápido",
+      "Busca parciales regulares",
+      "Este tiempo permite estimar la VAM, el umbral y los ritmos de maratón",
+      "Preferiblemente en pista o en un recorrido homologado"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido",
+      "No conocer tu ritmo objetivo",
+      "Hacer el test con fatiga"
+    ],
+    "cooldownStructure.0.description": "Caminar y después hacer un rodaje de recuperación",
+    "cooldownTemplate.0.description": "Caminar y después hacer un rodaje de recuperación",
+    "description": "Contrarreloj de 5 km para evaluar tu estado de forma actual y predecir el rendimiento en otras distancias. Una referencia clásica.",
+    "mainSetStructure.0.description": "5000 m contrarreloj (esfuerzo máximo)",
+    "mainSetTemplate.0.description": "5000 m contrarreloj (esfuerzo máximo)",
+    "name": "Contrarreloj de 5K",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 4x rectas progresivas",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 4x rectas progresivas"
+  },
+  "ASS-004": {
+    "$src": "e894db63",
+    "coachingTips": [
+      "Necesitas una pista de audio o una aplicación para el test",
+      "Velocidad inicial: 8 km/h, +0,5 km/h por escalón",
+      "VAM = último escalón completado",
+      "Test validado científicamente (Léger & Lambert, 1982)"
+    ],
+    "commonMistakes": [
+      "No tener el archivo de audio correcto",
+      "Medir mal la distancia entre los conos",
+      "Parar antes del agotamiento real"
+    ],
+    "cooldownStructure.0.description": "Caminar y recuperar",
+    "cooldownTemplate.0.description": "Caminar y recuperar",
+    "description": "Test de VAM de campo con recorridos de ida y vuelta de 20 m (protocolo VAMEVAL o Luc Léger). Progresivo hasta el agotamiento.",
+    "mainSetStructure.0.description": "Test progresivo de ida y vuelta de 20 m (señal sonora) hasta detenerte",
+    "mainSetTemplate.0.description": "Test progresivo de ida y vuelta de 20 m (señal sonora) hasta detenerte",
+    "name": "Test de VAM de campo (ida y vuelta)",
+    "warmupStructure.0.description": "Rodaje suave",
+    "warmupStructure.1.description": "Movilidad y aceleraciones cortas",
+    "warmupTemplate.0.description": "Rodaje suave",
+    "warmupTemplate.1.description": "Movilidad y aceleraciones cortas"
+  },
+  "ASS-005": {
+    "$src": "da2a3ef6",
+    "coachingTips": [
+      "Dosifica el esfuerzo: sal a un ritmo que puedas mantener 12 minutos, sin esprintar",
+      "El ritmo ideal está entre tu ritmo de 3000 m y el de 5000 m",
+      "Anota la distancia total con precisión de un metro para calcular el VO2máx"
+    ],
+    "commonMistakes": [
+      "Salir esprintando y hundirse a los 3-4 minutos",
+      "No calentar lo suficiente antes de un esfuerzo máximo",
+      "Hacer el test con calor o viento, lo que distorsiona los resultados"
+    ],
+    "cooldownStructure.0.description": "Caminar 3 min y después trotar muy despacio",
+    "cooldownTemplate.0.description": "Caminar 3 min y después trotar muy despacio",
+    "description": "Test de resistencia de 12 minutos creado por el Dr. Kenneth Cooper en 1968. Recorre la mayor distancia posible en 12 minutos. Fórmula: VO2máx = (distancia en metros - 504,9) / 44,73. Correlación de 0,90 con el VO2máx medido en laboratorio.",
+    "mainSetStructure.0.description": "Test de 12 minutos: recorre la mayor distancia posible con un esfuerzo sostenido",
+    "mainSetTemplate.0.description": "Test de 12 minutos: recorre la mayor distancia posible con un esfuerzo sostenido",
+    "name": "Test de Cooper (12 minutos)",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica atlética y 3x aceleraciones progresivas",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica atlética y 3x aceleraciones progresivas"
+  },
+  "ASS-006": {
+    "$src": "2b574d7a",
+    "coachingTips": [
+      "Para este test es imprescindible un pulsómetro preciso",
+      "El punto de deflexión es el momento en que la FC deja de aumentar linealmente con la velocidad",
+      "Haz el test en pista para controlar la velocidad con precisión"
+    ],
+    "commonMistakes": [
+      "Aumentar la velocidad de forma irregular entre escalones",
+      "No llevar un pulsómetro fiable",
+      "Hacer el test con fatiga o deshidratación"
+    ],
+    "cooldownStructure.0.description": "Caminar y después trotar muy despacio para recuperar",
+    "cooldownTemplate.0.description": "Caminar y después trotar muy despacio para recuperar",
+    "description": "Test progresivo para determinar el umbral anaeróbico mediante la deflexión de la frecuencia cardíaca. La velocidad aumenta 0,5 km/h cada 2 minutos. El punto de deflexión (HRDP) indica el umbral anaeróbico. Protocolo de Francesco Conconi (1982).",
+    "mainSetStructure.0.description": "Carrera progresiva: empieza a 8-9 km/h y aumenta 0,5 km/h cada 200 m (o 2 min). Anota la FC en cada escalón. Continúa hasta el agotamiento.",
+    "mainSetTemplate.0.description": "Carrera progresiva: empieza a 8-9 km/h y aumenta 0,5 km/h cada 200 m (o 2 min). Anota la FC en cada escalón. Continúa hasta el agotamiento.",
+    "name": "Test de Conconi",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Movilidad y 2x aceleraciones suaves",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Movilidad y 2x aceleraciones suaves"
+  },
+  "ASS-007": {
+    "$src": "095be785",
+    "coachingTips": [
+      "Progresa poco a poco: empieza con 4x800 m y añade una repetición por semana",
+      "La recuperación debe durar exactamente lo mismo que el esfuerzo de los 800 m",
+      "No es un test científico preciso, pero sí una excelente referencia del estado de forma"
+    ],
+    "commonMistakes": [
+      "Querer hacer las 10 repeticiones desde la primera sesión",
+      "Correr los primeros 800 m demasiado rápido respecto a los últimos",
+      "Acortar la recuperación, lo que distorsiona la predicción"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Sesión de 10x800 m creada por Bart Yasso para predecir el tiempo de maratón. El tiempo de cada 800 m en minutos:segundos predice el maratón en horas:minutos. Ej.: 3 min 30 s por 800 m = 3 h 30 min en maratón. Recuperación igual al tiempo de esfuerzo.",
+    "mainSetStructure.0.between.0.description": "Trote lento de 4 min (misma duración que el esfuerzo)",
+    "mainSetStructure.0.steps.0.description": "800 m a ritmo objetivo (tiempo en min:s = tiempo de maratón en h:min)",
+    "mainSetTemplate.0.description": "10x800 m a ritmo objetivo (tiempo en min:s = tiempo de maratón en h:min)",
+    "mainSetTemplate.0.recovery": "Trote lento de 4 min (misma duración que el esfuerzo)",
+    "name": "Yasso 800 (predictor de maratón)",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 4x rectas progresivas",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 4x rectas progresivas"
+  },
+  "ASS-008": {
+    "$src": "ccb0d6ad",
+    "coachingTips": [
+      "La FC MAF debe mantenerse constante: si sube, reduce el ritmo de inmediato",
+      "Es normal que el primer kilómetro sea el más rápido y el último el más lento",
+      "Repite este test cada mes en las mismas condiciones para seguir tu progresión aeróbica"
+    ],
+    "commonMistakes": [
+      "No respetar estrictamente la FC MAF y correr demasiado rápido",
+      "Comparar tests hechos en condiciones diferentes (calor, viento, terreno)",
+      "Desanimarse si los ritmos iniciales son muy lentos, es el punto de partida normal"
+    ],
+    "cooldownStructure.0.description": "Reducción progresiva del ritmo durante 10-15 min",
+    "cooldownTemplate.0.description": "Reducción progresiva del ritmo durante 10-15 min",
+    "description": "Test mensual de seguimiento aeróbico del Dr. Phil Maffetone. Corre 5 km a la frecuencia cardíaca MAF (180 - edad, ajustada). Mide el tiempo por kilómetro: la mejora de los tiempos refleja el progreso aeróbico.",
+    "mainSetStructure.0.description": "5 km a FC MAF constante (180 - edad). Anota el tiempo de cada kilómetro.",
+    "mainSetTemplate.0.description": "5 km a FC MAF constante (180 - edad). Anota el tiempo de cada kilómetro.",
+    "name": "Test MAF (función aeróbica máxima)",
+    "warmupStructure.0.description": "Calentamiento progresivo: camina y después acelera muy gradualmente durante 12-15 min hasta alcanzar la FC MAF",
+    "warmupTemplate.0.description": "Calentamiento progresivo: camina y después acelera muy gradualmente durante 12-15 min hasta alcanzar la FC MAF"
+  },
+  "ASS-009": {
+    "$src": "93e94cec",
+    "coachingTips": [
+      "Sal rápido desde el principio, el objetivo es agotar la reserva anaeróbica (D') en los primeros 150 segundos",
+      "Velocidad crítica (CS) = ritmo medio de los últimos 30 segundos",
+      "D' = distancia total − (CS en m/s × 180 segundos)",
+      "Usa un GPS o referencias en pista para medir con precisión"
+    ],
+    "commonMistakes": [
+      "Gestionar el esfuerzo como un 1000 m en lugar de salir al máximo",
+      "No mantener un esfuerzo máximo durante los 3 minutos completos",
+      "Olvidar anotar por separado el ritmo de los últimos 30 segundos"
+    ],
+    "cooldownStructure.0.description": "Caminar y después trotar muy despacio",
+    "cooldownTemplate.0.description": "Caminar y después trotar muy despacio",
+    "description": "Test máximo de 3 minutos en pista para determinar la velocidad crítica (CS) y la reserva anaeróbica (D') en un solo esfuerzo. El ritmo de los últimos 30 segundos corresponde a la velocidad crítica.",
+    "mainSetStructure.0.description": "3 minutos de esfuerzo máximo sostenido en pista. Anota la distancia total y el ritmo de los últimos 30 segundos",
+    "mainSetTemplate.0.description": "3 minutos de esfuerzo máximo sostenido en pista. Anota la distancia total y el ritmo de los últimos 30 segundos",
+    "name": "Test de 3 minutos al máximo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica y 3× aceleraciones progresivas",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica y 3× aceleraciones progresivas"
+  },
+  "ASS-010": {
+    "$src": "c1b8fb23",
+    "coachingTips": [
+      "LT1 (umbral aeróbico) ≈ escalón donde la FC aumenta por encima de la tendencia lineal (~2 mmol/L)",
+      "LT2 (umbral anaeróbico) ≈ escalón donde el esfuerzo se vuelve muy difícil de mantener (~4 mmol/L)",
+      "Incluso sin medidor de lactato, la combinación de FC + RPE por escalón permite estimar los umbrales",
+      "Haz este test al principio de un ciclo para calibrar tus zonas de entrenamiento"
+    ],
+    "commonMistakes": [
+      "Aumentar la velocidad demasiado rápido entre escalones",
+      "No respetar la duración de cada escalón (4-5 minutos completos)",
+      "Olvidar anotar los datos al final de cada escalón"
+    ],
+    "cooldownStructure.0.description": "Caminar y después trotar muy despacio",
+    "cooldownTemplate.0.description": "Caminar y después trotar muy despacio",
+    "description": "Test incremental en pista con escalones de 4-5 minutos y aumento progresivo de la velocidad. Permite identificar los dos umbrales de lactato (LT1 y LT2) y definir con precisión todas las zonas de entrenamiento.",
+    "mainSetStructure.0.description": "Escalones de 4-5 min a velocidad creciente (+0,5 km/h por escalón). Empieza a ~60% de la VAM. Al final de cada escalón: anota FC, RPE y lactato si dispones de medidor. Continúa hasta el agotamiento",
+    "mainSetTemplate.0.description": "Escalones de 4-5 min a velocidad creciente (+0,5 km/h por escalón). Empieza a ~60% de la VAM. Al final de cada escalón: anota FC, RPE y lactato si dispones de medidor. Continúa hasta el agotamiento",
+    "name": "Test por escalones (perfil de lactato de campo)",
+    "warmupStructure.0.description": "Rodaje lento",
+    "warmupTemplate.0.description": "Rodaje lento"
+  }
+}

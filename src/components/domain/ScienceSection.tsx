@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ZoneBadge } from "@/components/domain";
 import { GlossaryLinkedText } from "@/components/domain/GlossaryLinkedText";
-import { ChevronDown } from "@/components/icons";
+import { Disclosure } from "@/components/ui/disclosure";
 import { ScienceIcon, EffortIcon, GoalIcon, ArticleIcon } from "@/components/domain/ConceptIcon";
 import { TARGET_SYSTEM_SCIENCE } from "@/data/science";
 import type { TargetSystemScience, ScientificReference } from "@/data/science";
@@ -102,14 +102,14 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
           grey are a wall of text; the count plus author and year is what
           a reader scans, and the full record is one tap away. */}
       {science.references.length > 0 && (
-        <details className="zn-science__refs">
-          <summary className="zn-science__summary">
-            <ArticleIcon className="zn-science__glyph" />
-            <span className="zn-fill">
+        <Disclosure
+          label={
+            <>
+              <ArticleIcon className="zn-science__glyph" />
               {t("science.referencesCount", { count: science.references.length })}
-            </span>
-            <ChevronDown className="zn-science__chevron" />
-          </summary>
+            </>
+          }
+        >
           <ul className="zn-stack zn-science__reflist" style={GROUP_GAP}>
             {science.references.map((ref: ScientificReference, i: number) => (
               <li key={i} className="zn-science__ref">
@@ -130,7 +130,7 @@ export function ScienceSection({ workout }: ScienceSectionProps) {
               </li>
             ))}
           </ul>
-        </details>
+        </Disclosure>
       )}
     </div>
   );

@@ -161,6 +161,9 @@
         "address": "Die Anrede (tu oder voi): Die Texte mischen beide Formen.",
         "warnings": "Die Warnhinweise im Glossar: Hyponatriämie als medizinischer Notfall, Nebenwirkungen von Koffein über 6 mg/kg, ärztliche Abklärung bei Verdacht auf einen Ermüdungsbruch."
       },
+      "es": {
+        "terms": "Die Verwendung von umbral, rodaje, series und VAM (velocidad aeróbica máxima) in der Laufterminologie prüfen."
+      },
       "de": {
         "terms": "Trainingsbegriffe auf natürliche und einheitliche Verwendung prüfen: Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max und vVO2max."
       }

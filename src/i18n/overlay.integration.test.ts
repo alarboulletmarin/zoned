@@ -19,7 +19,7 @@ test("real catalogues retain overlay references before/after loading; saved plan
   const translations: Record<string, Overlay> = {
     "workouts-recovery": { "REC-001": { name: "Workout XX", "mainSetTemplate.0.description": "Step XX" } },
     glossary: { vma: { term: "Term XX" } },
-    "prebuilt-plans": { "5k-debutant": { name: "Plan XX", "weeks.0.sessions.1.notes": "Notes XX" } },
+    "prebuilt-plans": { "5k-debutant": { name: "Plan XX", "weeks.0.sessions.0.notes": "Notes XX" } },
     "session-type-labels": { recovery: { value: "Label XX" } },
     articles: { zones: { title: "Article XX", content: "Content XX" } },
   };
@@ -81,7 +81,7 @@ test("real catalogues retain overlay references before/after loading; saved plan
     check();
     const converted = convertPrebuiltToPlan(plan);
     expect(savePlan(converted).ok).toBe(true);
-    expect(pickField(getPlan(converted.id)!.weeks[0].sessions.find((session) => session.dayOfWeek === plan.weeks[0].sessions[1].dayOfWeek && session.workoutId === plan.weeks[0].sessions[1].workoutId)!, "notes", "xx", registry)).toBe("Notes XX");
+    expect(pickField(getPlan(converted.id)!.weeks[0].sessions.find((session) => session.dayOfWeek === plan.weeks[0].sessions[0].dayOfWeek && session.workoutId === plan.weeks[0].sessions[0].workoutId)!, "notes", "xx", registry)).toBe("Notes XX");
   } finally {
     for (const { items } of touched) items.forEach(clearFakeFields);
     delete registry.xx;

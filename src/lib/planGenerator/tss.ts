@@ -43,42 +43,12 @@ export function tssFromHoursAndIf(durationHours: number, intensityFactor: number
 
 // ── Cycling ────────────────────────────────────────────────────────
 
-/**
- * Cycling TSS from normalised power and FTP (most precise when available).
- * TSS = (duration_hours × NP × IF) / FTP × 100, which reduces to the core
- * formula with IF = NP/FTP.
- */
-export function bikeTssFromPower(args: {
-  durationMin: number;
-  normalizedPowerWatts: number;
-  ftpWatts: number;
-}): number {
-  const { durationMin, normalizedPowerWatts, ftpWatts } = args;
-  if (!Number.isFinite(ftpWatts) || ftpWatts <= 0) return 0;
-  const intensityFactor = normalizedPowerWatts / ftpWatts;
-  return tssFromHoursAndIf(durationMin / 60, intensityFactor);
-}
-
 /** Cycling TSS approximated from zone midpoints (used when no NP is available). */
 export function bikeTssFromZone(durationMin: number, zone: CogganZone): number {
   return tssFromHoursAndIf(durationMin / 60, COGGAN_ZONE_INTENSITY_FACTORS[zone]);
 }
 
 // ── Swimming ───────────────────────────────────────────────────────
-
-/** Swim TSS from pace and CSS (preferred when timing is available). */
-export function swimTssFromPace(args: {
-  durationMin: number;
-  avgPaceSecPer100m: number;
-  cssSecPer100m: number;
-}): number {
-  const { durationMin, avgPaceSecPer100m, cssSecPer100m } = args;
-  if (!Number.isFinite(avgPaceSecPer100m) || avgPaceSecPer100m <= 0) return 0;
-  if (!Number.isFinite(cssSecPer100m) || cssSecPer100m <= 0) return 0;
-  // For swim, faster pace = higher IF: IF = CSS / avgPace (inverse).
-  const intensityFactor = cssSecPer100m / avgPaceSecPer100m;
-  return tssFromHoursAndIf(durationMin / 60, intensityFactor);
-}
 
 /** Swim TSS from a zone midpoint (used for planned sessions). */
 export function swimTssFromZone(durationMin: number, zone: SwimZone): number {
@@ -94,23 +64,6 @@ export function swimTssFromZone(durationMin: number, zone: SwimZone): number {
 export function runTssFromZone(durationMin: number, zone: number): number {
   const factor = RUNNING_IF_BY_ZONE[zone] ?? RUNNING_IF_BY_ZONE[2];
   return tssFromHoursAndIf(durationMin / 60, factor);
-}
-
-/**
- * Run TSS from normalised graded pace vs threshold pace (Skiba 2008).
- * Both paces are in min/km, faster pace = lower number.
- */
-export function runTssFromPace(args: {
-  durationMin: number;
-  avgPaceMinPerKm: number;
-  thresholdPaceMinPerKm: number;
-}): number {
-  const { durationMin, avgPaceMinPerKm, thresholdPaceMinPerKm } = args;
-  if (!Number.isFinite(avgPaceMinPerKm) || avgPaceMinPerKm <= 0) return 0;
-  if (!Number.isFinite(thresholdPaceMinPerKm) || thresholdPaceMinPerKm <= 0) return 0;
-  // Faster pace (lower number) → higher IF.
-  const intensityFactor = thresholdPaceMinPerKm / avgPaceMinPerKm;
-  return tssFromHoursAndIf(durationMin / 60, intensityFactor);
 }
 
 // ── Unified API ────────────────────────────────────────────────────
@@ -136,40 +89,6 @@ export function crossDisciplineTss(input: CrossDisciplineTssInput): number {
     case "swimming":
       return swimTssFromZone(durationMin, typeof zone === "string" ? (zone as SwimZone) : "Z2");
   }
-}
-
-/**
- * Given a target TSS and a target discipline/zone, solve for the duration (in
- * minutes) that produces an equivalent stress. Useful for substitutions:
- * "this easy 45-min run is worth ~30 TSS → how long should the replacement
- * easy ride be?".
- *
- * Returns 0 when the zone's IF is zero (invalid input).
- */
-export function equivalentDurationMinForTss(args: {
-  targetTss: number;
-  discipline: Discipline;
-  zone: number | CogganZone | SwimZone;
-}): number {
-  const { targetTss, discipline, zone } = args;
-  if (!Number.isFinite(targetTss) || targetTss <= 0) return 0;
-
-  let intensityFactor = 0;
-  if (discipline === "running") {
-    intensityFactor = RUNNING_IF_BY_ZONE[typeof zone === "number" ? zone : 2] ?? 0;
-  } else if (discipline === "cycling") {
-    intensityFactor = COGGAN_ZONE_INTENSITY_FACTORS[
-      (typeof zone === "string" ? zone : "Z2") as CogganZone
-    ] ?? 0;
-  } else {
-    intensityFactor = SWIM_ZONE_INTENSITY_FACTORS[
-      (typeof zone === "string" ? zone : "Z2") as SwimZone
-    ] ?? 0;
-  }
-
-  if (intensityFactor <= 0) return 0;
-  const hours = targetTss / (intensityFactor * intensityFactor * 100);
-  return Math.round(hours * 60);
 }
 
 /**

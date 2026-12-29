@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
+import { feltTooHard } from "@/lib/feltTooHard";
 import { SEOHead } from "@/components/seo";
 import { WeekRings } from "@/components/weekly/WeekRings";
 import { ActivityLogPanel } from "@/components/domain/ActivityLogPanel";
@@ -313,6 +314,8 @@ export function PlanViewPage() {
         estimatedDurationMin: session.estimatedDurationMin,
         scaledRepetitions: session.scaledRepetitions,
         targetDistanceKm: session.targetDistanceKm,
+        paceNotes: session.paceNotes,
+        session,
         scrollY: window.scrollY,
       };
       transitionFrom(origin, "wk", session.workoutId, ".zn-plansess__name", () => {
@@ -597,9 +600,6 @@ export function PlanViewPage() {
         plan.config.runnerLevel ?? "intermediate",
         plan.config.raceDistance ?? "10K",
         all,
-        [],
-        weekData.volumePercent,
-        plan.config.elevationGain,
         plan.config.daysPerWeek,
         weekData.sessions.map((s) => s.workoutId),
         session.estimatedDurationMin,
@@ -739,7 +739,9 @@ export function PlanViewPage() {
   }
 
   const ended = isPlanEnded(plan, today);
-  const pacesEstimated = plan.config.planMode !== "free" && plan.config.vma === undefined;
+  // Nothing to estimate in a plan that quotes no pace (From Zero to 30 Minutes).
+  const quotesPaces = plan.weeks.some((w) => w.sessions.some((s) => s.paceNotes?.length || /\d:\d{2}/.test(s.notes ?? "")));
+  const pacesEstimated = quotesPaces && plan.config.planMode !== "free" && plan.config.vma === undefined;
   const lastChange = plan._lastUndoableChange;
   const showLastChange = lastChange && lastChange.kind !== "edit";
 
@@ -808,6 +810,7 @@ export function PlanViewPage() {
             </Button>
           </div>
         )}
+        {!editing && week && <p className="zn-planpage__phasehint">{t(`page.phaseHint.${isRecoveryAfterRace(plan, week) ? "afterRace" : model.phase}`)}</p>}
         {recovery && (
           <RaceRecoveryPanel
             plan={plan}
@@ -927,8 +930,9 @@ export function PlanViewPage() {
                 workoutNames={workoutNames}
                 workoutTemplates={templates}
                 onEditDates={() => setDialog("dates")}
-                onUnavailability={() => setDialog("unavailability")}
-                onReschedule={() => actions.previewReschedule(currentWeek)}
+                onAdapt={() => setDialog("adapt")}
+                selectedWeek={selectedWeek}
+                onRepeatWeek={() => setDialog("repeatWeek")}
                 onAddWeek={() => setDialog("addWeek")}
                 onRaceRecovery={actions.setRaceRecovery}
                 onDuplicate={() => setDialog("duplicate")}
@@ -946,15 +950,10 @@ export function PlanViewPage() {
           {/* En mode Modifier, ces panneaux gardent leur place mais n'écrivent
               pas dans le plan à côté du brouillon. */}
           <div className="zn-planpage__notes" inert={editing}>
-            <StorageNote />
             {ended && <Alert kind="info">{t("view.planEnded")}</Alert>}
-            {pacesEstimated && (
-              <PlanVmaForm onSave={(vma) => actions.updateVma(vma, isoDateOnly(today))} />
-            )}
             {showLastChange && (
               <LastChangePanel
-                label={lastChange.label}
-                labelEn={lastChange.labelEn}
+                label={pick(lastChange, "label")}
                 at={lastChange.at}
                 onUndo={undoPlanChange}
               />
@@ -1007,6 +1006,14 @@ export function PlanViewPage() {
               {weekPage(ghost, ghostModel, ghostRings)}
             </div>
           )}
+        </div>
+
+        {/* Sous la semaine : la première séance passe avant ces encarts. */}
+        <div className="zn-planpage__notes" inert={editing}>
+          {pacesEstimated && (
+            <PlanVmaForm onSave={(vma) => actions.updateVma(vma, isoDateOnly(today))} />
+          )}
+          <StorageNote />
         </div>
       </div>
 
@@ -1076,7 +1083,14 @@ export function PlanViewPage() {
         weekNumber={completion?.week ?? 0}
         sessionName={completionSession ? nameOf(completionSession) : ""}
         onSave={(data) => {
-          if (completion && actions.saveCompletion(completion.week, completion.index, data)) setCompletion(null);
+          if (!completion || !actions.saveCompletion(completion.week, completion.index, data)) return;
+          setCompletion(null);
+          if (completionSession && feltTooHard(completionSession, data.rpe)) {
+            toast.info(t("sessionCompletion.tooHard"), {
+              duration: 12_000,
+              action: { label: t("adaptPlan.title"), onClick: () => setDialog("adapt") },
+            });
+          }
         }}
         anchorElement={completion?.anchor ?? null}
       />

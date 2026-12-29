@@ -91,10 +91,6 @@ export function saveRunnerProfile(profile: RunnerProfile): Outcome {
   }
 }
 
-export function clearRunnerProfile(): void {
-  localStorage.removeItem(STORAGE_KEY);
-}
-
 function loadOrCreate(): RunnerProfile {
   return loadRunnerProfile() ?? createEmptyProfile();
 }
@@ -125,14 +121,6 @@ export function addBenchmark(entry: Omit<BenchmarkEntry, "id">): Outcome {
   return saveRunnerProfile(profile);
 }
 
-export function updateBenchmark(id: string, updates: Partial<BenchmarkEntry>): Outcome {
-  const profile = loadOrCreate();
-  const index = profile.benchmarks.findIndex((b) => b.id === id);
-  if (index === -1) return failed("notFound");
-  profile.benchmarks[index] = { ...profile.benchmarks[index], ...updates };
-  return saveRunnerProfile(profile);
-}
-
 export function deleteBenchmark(id: string): Outcome {
   const profile = loadOrCreate();
   const before = profile.benchmarks.length;
@@ -144,13 +132,6 @@ export function deleteBenchmark(id: string): Outcome {
 export function addPersonalRecord(record: PersonalRecord): Outcome {
   const profile = loadOrCreate();
   profile.personalRecords.push(record);
-  return saveRunnerProfile(profile);
-}
-
-export function updatePersonalRecord(index: number, record: PersonalRecord): Outcome {
-  const profile = loadOrCreate();
-  if (index < 0 || index >= profile.personalRecords.length) return failed("notFound");
-  profile.personalRecords[index] = record;
   return saveRunnerProfile(profile);
 }
 

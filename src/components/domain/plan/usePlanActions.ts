@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
+import { copyLanguages } from "@/lib/i18n-utils";
 import {
   deletePlan,
   deleteSessionFromPlan,
@@ -13,18 +14,17 @@ import {
   undoLastChange,
   updatePlanSession,
   updateSessionCompletion,
-  updateUnavailabilities,
   withUndoSnapshot,
   type SessionCompletionData,
 } from "@/lib/planStorage";
+import { repeatWeek } from "@/lib/planGenerator/repeatWeek";
 import { computeAdaptation, type AdaptationPreview } from "@/lib/planGenerator/adapt";
 import { adaptRaceRecovery, addRaceRecovery, applyRaceRecovery, mergeDebrief, recoveryMode, removeRaceRecovery } from "@/lib/planGenerator/raceRecovery";
-import { autoReschedule } from "@/lib/planGenerator/reschedule";
 import { applyAuditFix } from "@/lib/planGenerator/auditFix";
 import type { PlanFinding } from "@/lib/planGenerator/audit";
 import { applyWeekValidationDecision, getUnresolvedSessions, getWeekResolutionSummary, type UnresolvedSessionPreview } from "@/lib/weekValidation";
 import { getPlanMonday, dateToWeekAndDay, isoDateOnly, planLastDay } from "@/lib/planDates";
-import type { AutoChange, PlanSession, RaceDebrief, TrainingPlan, Unavailability } from "@/types/plan";
+import type { AutoChange, PlanSession, RaceDebrief, TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate } from "@/types";
 import { activityKindOf, defaultActivityDraft, makeActivitySession } from "@/lib/activitySession";
 import { loadCommutePattern } from "@/lib/athleteProfile";
@@ -41,8 +41,7 @@ export interface WeekValidationPrompt {
 /**
  * Les gestes de la page d'un plan, ceux qu'elle avait déjà, regroupés hors
  * du rendu : déplacer, retirer, dupliquer, ajouter, remplacer, clore une
- * séance, valider une semaine, réorganiser autour des indisponibilités,
- * appliquer une adaptation, corriger un constat d'audit, supprimer le plan.
+ * séance, valider une semaine, appliquer une adaptation, corriger un constat d'audit, supprimer le plan.
  *
  * Chacun écrit par les fonctions de `planStorage`, recharge le plan et dit
  * son échec par un toast : aucune règle nouvelle n'est écrite ici.
@@ -53,7 +52,6 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
 
   const [adaptationPreview, setAdaptationPreview] = useState<AdaptationPreview | null>(null);
   const [recoveryPreview, setRecoveryPreview] = useState<{ changes: AutoChange[]; updatedPlan: TrainingPlan } | null>(null);
-  const [reschedulePreview, setReschedulePreview] = useState<{ changes: AutoChange[]; updatedPlan: TrainingPlan } | null>(null);
   const [weekValidation, setWeekValidation] = useState<WeekValidationPrompt | null>(null);
 
   /* Les jours marqués indisponibles, "semaine-jour". */
@@ -216,7 +214,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
         (s) => s.status === "completed" || s.status === "modified" || s.status === "skipped",
       );
       if (!allResolved) return;
-      const preview = computeAdaptation(fresh, weekNumber);
+      const preview = computeAdaptation(fresh, weekNumber, isoDateOnly(new Date()));
       if (preview.adapted) setAdaptationPreview(preview);
       else if (showToast) toast.success(t("view.weekValidated", { week: weekNumber }));
     },
@@ -294,27 +292,53 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     [planId, reload, t],
   );
 
+  const repeatDisplayedWeek = useCallback((weekNumber: number): boolean => {
+    if (!planId) return false;
+    const ok = withUndoSnapshot(planId, "adaptation", t("repeatWeek.saved", { lng: "fr" }), t("repeatWeek.saved", { lng: "en" }), fresh => {
+      Object.assign(fresh, repeatWeek(fresh, weekNumber));
+      return [];
+    }, {
+      labelIt: t("repeatWeek.saved", { lng: "it" }),
+      labelEs: t("repeatWeek.saved", { lng: "es" }),
+      labelDe: t("repeatWeek.saved", { lng: "de" }),
+    });
+    if (!ok) {
+      toast.failure(t("errors.planSaveFailed"));
+      return false;
+    }
+    reload();
+    undoToast("repeatWeek.saved", "adaptation.undo", "lastChange.undone");
+    return true;
+  }, [planId, reload, t, undoToast]);
+
   const applyAdaptation = useCallback(() => {
     if (!planId || !adaptationPreview) return;
+    const { weekNumber } = adaptationPreview;
+    const seen = (p: AdaptationPreview) => JSON.stringify([p.changes, p.sessionChanges]);
+    let stale = false;
     const ok = withUndoSnapshot(
       planId,
       "adaptation",
       adaptationPreview.summary,
       adaptationPreview.summaryEn,
       (mutable) => {
-        for (const draft of adaptationPreview.updatedPlan.weeks) {
-          const target = mutable.weeks.find((w) => w.weekNumber === draft.weekNumber);
-          if (!target) continue;
-          target.volumePercent = draft.volumePercent;
-          target.targetKm = draft.targetKm;
-          target.isRecoveryWeek = draft.isRecoveryWeek;
-          target._originalVolumePercent = draft._originalVolumePercent;
-          target._originalTargetKm = draft._originalTargetKm;
-          target._originalIsRecovery = draft._originalIsRecovery;
-        }
-        return adaptationPreview.changes;
+        const fresh = computeAdaptation(mutable, weekNumber, isoDateOnly(new Date()));
+        stale = seen(fresh) !== seen(adaptationPreview);
+        if (stale) throw new Error("stale preview");
+        mutable.weeks = fresh.updatedPlan.weeks;
+        mutable.peakWeeklyKm = fresh.updatedPlan.peakWeeklyKm;
+        mutable.peakLongRunKm = fresh.updatedPlan.peakLongRunKm;
+        return [...fresh.changes, ...fresh.sessionChanges];
       },
+      copyLanguages(adaptationPreview, "summary", "label") as Partial<Record<`label${string}`, string>>,
     );
+    if (stale) {
+      // Le plan a changé depuis, dans un autre onglet : on montre ce qui vaut maintenant.
+      reload();
+      setAdaptationPreview(null);
+      runAdaptationIfReady(weekNumber, false);
+      return;
+    }
     if (!ok) {
       toast.failure(t("errors.planSaveFailed"));
       return;
@@ -322,7 +346,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     reload();
     setAdaptationPreview(null);
     undoToast("adaptation.applied", "adaptation.undo", "adaptation.undone");
-  }, [planId, adaptationPreview, reload, undoToast, t]);
+  }, [planId, adaptationPreview, reload, runAdaptationIfReady, undoToast, t]);
 
   // ── La récupération après la course ─────────────────────────────────
 
@@ -374,6 +398,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
         if (stale) throw new Error("stale preview");
         return recoveryPreview.changes;
       },
+      { labelIt: "Recupero adattato al bilancio", labelDe: "Erholung an die Auswertung angepasst", labelEs: "Recuperación adaptada al balance" },
     );
     if (stale) {
       // Le plan a changé depuis, dans un autre onglet : on montre ce qui vaut maintenant.
@@ -402,6 +427,9 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
           Object.assign(mutable, on ? addRaceRecovery(mutable) : removeRaceRecovery(mutable));
           return [];
         },
+        on
+          ? { labelIt: "Recupero aggiunto", labelDe: "Erholung hinzugefügt", labelEs: "Recuperación añadida" }
+          : { labelIt: "Recupero rimosso", labelDe: "Erholung entfernt", labelEs: "Recuperación eliminada" },
       );
       if (!ok) {
         toast.failure(t("errors.planSaveFailed"));
@@ -412,53 +440,6 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     },
     [planId, reload, undoToast, t],
   );
-
-  // ── Indisponibilités et réorganisation ──────────────────────────────
-
-  const saveUnavailabilities = useCallback(
-    (items: Unavailability[]): boolean => {
-      if (!planId) return false;
-      if (!updateUnavailabilities(planId, items)) {
-        toast.failure(t("errors.planSaveFailed"));
-        return false;
-      }
-      reload();
-      return true;
-    },
-    [planId, reload, t],
-  );
-
-  const previewReschedule = useCallback(
-    (currentWeek: number) => {
-      if (!plan) return;
-      const result = autoReschedule(plan, currentWeek > 0 ? currentWeek : 1);
-      setReschedulePreview({ changes: result.changes, updatedPlan: result.updatedPlan });
-    },
-    [plan],
-  );
-
-  const applyReschedule = useCallback(() => {
-    if (!planId || !reschedulePreview) return;
-    const n = reschedulePreview.changes.length;
-    const ok = withUndoSnapshot(
-      planId,
-      "reschedule",
-      `${n} séance(s) marquée(s) comme sautée(s) (indisponibilité)`,
-      `${n} session(s) marked as skipped (unavailability)`,
-      (mutable) => {
-        mutable.weeks = reschedulePreview.updatedPlan.weeks;
-        mutable.config = reschedulePreview.updatedPlan.config;
-        return reschedulePreview.changes;
-      },
-    );
-    if (!ok) {
-      toast.failure(t("errors.planSaveFailed"));
-      return;
-    }
-    reload();
-    setReschedulePreview(null);
-    undoToast("reschedule.applied", "reschedule.undo", "reschedule.undone");
-  }, [planId, reschedulePreview, reload, undoToast, t]);
 
   // ── Le plan lui-même ────────────────────────────────────────────────
 
@@ -547,6 +528,7 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     adaptationPreview,
     setAdaptationPreview,
     applyAdaptation,
+    repeatDisplayedWeek,
     saveDebrief,
     setPainGone,
     recoverySummaryMode: recoveryMode(recoveryPreview?.updatedPlan.raceDebrief),
@@ -555,11 +537,6 @@ export function usePlanActions(plan: TrainingPlan | null, reload: () => void) {
     previewRecovery,
     applyRecovery,
     setRaceRecovery,
-    saveUnavailabilities,
-    reschedulePreview,
-    setReschedulePreview,
-    previewReschedule,
-    applyReschedule,
     fixFinding,
     saveDates,
     rename,

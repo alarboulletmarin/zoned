@@ -69,6 +69,14 @@ describe("encode/decode round-trip", () => {
   });
 });
 
+test("0 km a week survives the link, a missing volume stays missing (#355)", () => {
+  const volume = (currentWeeklyKm?: number) =>
+    decodeSharedPlan(encodeSharedPlan({ ...CONFIG, currentWeeklyKm }))!.currentWeeklyKm;
+  expect(volume(0)).toBe(0);
+  expect(volume(1)).toBe(1);
+  expect(volume(undefined)).toBeUndefined();
+});
+
 describe("URL length", () => {
   test("a full marathon config stays under 350 chars", () => {
     expect(sharedPlanUrl(CONFIG).length).toBeLessThan(350);

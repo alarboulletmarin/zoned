@@ -164,6 +164,7 @@ toujours une semaine calendaire, et `calendarWeekRange` suffit pour les bilans.
 - **La page du plan lit la composition** : sous le kicker, une ligne mono
   liste les semaines posées sur ce plan et sur quelle semaine à lui, avec
   un lien chacune. Lecture seule.
+- **Adapter mon plan** ouvre la même feuille que la page du plan (`AdaptPlanSheet`), sur le plan suivi, sans quitter le cockpit. Voir `docs/plan-page.md`.
 - **Les conflits** : `weekConflicts` (`lib/cockpit.ts`) signale les jours où
   deux sources posent chacune une séance clé. Deux séances le même jour ne
   sont pas un conflit, c'est le cas nominal ; deux séances clés le sont,

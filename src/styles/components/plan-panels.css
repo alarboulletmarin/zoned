@@ -819,81 +819,6 @@ textarea.zn-pfield {
   }
 }
 
-/* ── UnavailabilityManager ────────────────────────────────────────────── */
-
-.zn-punavail {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-}
-
-.zn-punavail__empty {
-  margin: 0;
-  padding-block: var(--sp-6);
-  text-align: center;
-  font: var(--type-body-sm);
-  color: var(--text-faint);
-}
-
-.zn-punavail__row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-  padding: var(--sp-5) var(--sp-6);
-
-  background: var(--surface-band);
-  border: var(--border-rule);
-  border-radius: var(--r-lg);
-}
-
-.zn-punavail__date {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-body);
-}
-
-.zn-punavail__note {
-  min-inline-size: 0;
-  font: var(--type-caption);
-  color: var(--text-faint);
-}
-
-.zn-punavail__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-  padding: var(--sp-11);
-
-  background: var(--surface-band);
-  border: var(--border-dashed);
-  border-radius: var(--r-xl);
-}
-
-.zn-punavail__pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-6);
-}
-
-/* DateInput renders a Button; it has to fill its column. */
-.zn-punavail__pair .zn-date-input {
-  inline-size: 100%;
-}
-
-.zn-punavail__actions {
-  display: flex;
-  gap: var(--sp-5);
-  justify-content: flex-end;
-}
-
-.zn-punavail__actions[data-align="split"] {
-  justify-content: space-between;
-}
-
 /* ── the RPE ramp, shared by both completion surfaces ─────────────────── */
 
 /* Perceived effort rides the zone ink ramp through rpeColor(), and the fill
@@ -1275,7 +1200,7 @@ textarea.zn-pfield {
      liste longue, celui de la liste (40 vh) et celui du dialogue (85 vh,
      .zn-dialog.zn-pdialog plus bas, qui défile) : deux barres l'une contre
      l'autre, et le titre du dialogue sorti par le haut pendant que la liste
-     défilait toute seule. Mesuré sur l'aperçu de replanification d'un plan à
+     défilait toute seule. Mesuré sur un aperçu d'un plan à
      25 jours bloqués, à 390 x 600 comme à 1280 x 700. */
   flex: 1 1 auto;
   min-block-size: 0;
@@ -1318,28 +1243,20 @@ textarea.zn-pfield {
   color: var(--text-body);
 }
 
-/* The one change that is unambiguously good news gets the success hue; every
-   other kind stays ink, because the word already says which way it went. */
-.zn-ppreview__label[data-tone="up"] {
-  color: var(--ok);
-}
-
-.zn-ppreview__label[data-tone="quiet"] {
-  color: var(--text-muted);
-}
-
-.zn-ppreview__flag {
-  flex: none;
-  margin-inline-start: auto;
-  color: var(--text-faint);
-}
-
 .zn-ppreview__empty {
   margin: 0;
   padding-block: var(--sp-13);
   text-align: center;
   font: var(--type-body-sm);
   color: var(--text-faint);
+}
+
+/* The session list under the summary scrolls on its own, like the list above. */
+.zn-ppreview__sessions {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  max-block-size: 40vh;
+  overflow-y: auto;
 }
 
 .zn-dialog.zn-pdialog {

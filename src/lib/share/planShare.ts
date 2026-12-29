@@ -3,9 +3,8 @@
  *
  * A generated 12-week plan serializes to ~1700 chars; the config that produced
  * it is ~250. So the link carries the *recipe*, and the recipient's browser
- * regenerates the plan. That only works because `generatePlan()` is seeded
- * from the config (see `planGenerator/rng.ts`), without that, the same link
- * would produce a different plan for every recipient.
+ * regenerates the plan. That only works because `generatePlan()` draws nothing
+ * at random: the same config gives every recipient the same plan.
  *
  * Consequence: only assisted plans are shareable this way. Free plans are
  * hand-built and have no config to replay; prebuilt plans already have a
@@ -90,7 +89,7 @@ export function encodeSharedPlan(config: PlanConfig): string {
     ...(config.elevationGain && { eg: config.elevationGain }),
     ...(config.startDate && { sd: config.startDate }),
     ...(config.totalWeeksOverride && { tw: config.totalWeeksOverride }),
-    ...(config.currentWeeklyKm && { wk: config.currentWeeklyKm }),
+    ...(config.currentWeeklyKm !== undefined && { wk: config.currentWeeklyKm }),
     ...(config.currentLongRunKm && { lr: config.currentLongRunKm }),
     ...(config.includeStrength && { str: 1 as const }),
     ...(config.strengthFrequency && { sf: config.strengthFrequency }),
@@ -109,7 +108,7 @@ const num = (value: unknown): number | undefined =>
 
 /**
  * Decode into a config ready for `generatePlan()`. `id`/`createdAt` are minted
- * by the caller, they are excluded from the generation seed on purpose.
+ * by the caller, they change nothing in the sessions.
  */
 export function decodeSharedPlan(
   encoded: string,
@@ -150,7 +149,7 @@ export function decodeSharedPlan(
       ? { startDate: obj.sd }
       : {}),
     ...(num(obj.tw) && { totalWeeksOverride: num(obj.tw) }),
-    ...(num(obj.wk) && { currentWeeklyKm: num(obj.wk) }),
+    ...((num(obj.wk) || obj.wk === 0) && { currentWeeklyKm: num(obj.wk) ?? 0 }),
     ...(num(obj.lr) && { currentLongRunKm: num(obj.lr) }),
     ...(obj.str === 1 && { includeStrength: true }),
     ...(strengthFrequency && { strengthFrequency }),

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { usePickLang } from "@/lib/i18n-utils";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -55,22 +56,24 @@ export function PrebuiltPlansPage() {
       />
 
       <div className="zn-pw">
-        <Link to="/plan/new" className="zn-back zn-pw__back">
-          <ArrowLeft size={16} />
-          {t("prebuiltList.back")}
-        </Link>
+        <PageLine>
+          <Link to="/plan/new" className="zn-back">
+            <ArrowLeft size={16} />
+            {t("prebuiltList.back")}
+          </Link>
+        </PageLine>
 
         <section className="zn-pw__band">
           <div
             className="zn-stack"
             style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
           >
+            <h1 className="zn-display" data-level="3">
+              {t("prebuiltList.title")}
+            </h1>
             <span className="zn-kicker">
               {t("prebuiltList.available", { count: plans.length })}
             </span>
-            <h1 className="zn-display" data-level="2">
-              {t("prebuiltList.title")}
-            </h1>
             <p className="zn-body zn-body--lead zn-pw__lede">
               {t("prebuiltList.subtitle")}
             </p>

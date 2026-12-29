@@ -14,7 +14,7 @@ test("a level gap falls back to the nearest level above, not any level", async (
     for (let minutes = 40; minutes <= 150; minutes += 10) {
       const pick = selectWorkout(
         { dayOfWeek: 6, slotType: "long_run", sessionTypes: ["long_run"] },
-        phase, "beginner", "semi", catalogue, [], 100, undefined, 4, [], minutes,
+        phase, "beginner", "semi", catalogue, 4, [], minutes,
       );
       if (!pick) continue;
       expect(catalogue.find((w) => w.id === pick.workoutId)?.difficulty).toBe("intermediate");

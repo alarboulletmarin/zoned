@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -186,8 +187,10 @@ export function SharedWeekPage() {
               className="zn-stack zn-pw__headtext"
               style={{ "--gap": "var(--sp-6)" } as React.CSSProperties}
             >
-              <span className="zn-kicker">{kicker}</span>
-              <h1 className="zn-display" data-level="2">
+              <PageLine>
+                <span className="zn-kicker">{kicker}</span>
+              </PageLine>
+              <h1 className="zn-display" data-level="3">
                 {payload.n}
               </h1>
               <p className="zn-body zn-body--lead zn-pw__lede">

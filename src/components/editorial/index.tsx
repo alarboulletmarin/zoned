@@ -18,10 +18,7 @@
  * `.zn-title` roles in `src/styles/components/_type.css`.
  */
 
-import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-
-export { InteractiveCard } from "./InteractiveCard";
 
 // ────────────────────────────────────────────────────────────────────────────
 // EditorialTitle
@@ -65,84 +62,14 @@ export function EditorialTitle({
 // Stagger reveal (grid)
 // ────────────────────────────────────────────────────────────────────────────
 
-/**
- * Wraps a grid or list. The cascade it used to run is gone; the wrapper stays
- * so its 20-odd call sites keep their layout class and their DOM shape.
- */
-export function StaggerGrid({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return <div className={className}>{children}</div>;
-}
-
-/** A child of `StaggerGrid`. Renders its children directly. */
-export function StaggerItem({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
-}
-
 // ────────────────────────────────────────────────────────────────────────────
 // FadeUp
 // ────────────────────────────────────────────────────────────────────────────
-
-/**
- * Was a scroll-triggered fade. Now a plain element of the requested tag,
- * `delay` is accepted and ignored so no call site has to change.
- */
-export function FadeUp({
-  children,
-  className,
-  delay,
-  as = "div",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  as?: "div" | "p" | "section";
-}) {
-  void delay;
-  const Comp = as;
-  return <Comp className={className}>{children}</Comp>;
-}
 
 // ────────────────────────────────────────────────────────────────────────────
 // useCountUp
 // ────────────────────────────────────────────────────────────────────────────
 
-/**
- * Returns `target`.
- *
- * It used to animate an integer up from zero over 900ms. A number counting
- * itself up is the clearest case of movement that decorates: it delays the one
- * thing the reader came for. The hook stays so its call sites keep working,
- * and `durationMs` is accepted and ignored.
- *
- * The `useState`/`useEffect` pair is kept rather than returning the argument
- * directly, because `target` arrives asynchronously on several of these
- * screens and a plain return would not re-render on the value it settles on.
- */
-export function useCountUp(target: number, durationMs = 900): number {
-  void durationMs;
-  const [value, setValue] = useState(target);
-  useEffect(() => {
-    setValue(target);
-  }, [target]);
-  return value;
-}
-
 // ────────────────────────────────────────────────────────────────────────────
 // Shared class strings
 // ────────────────────────────────────────────────────────────────────────────
-
-/**
- * The hover treatment for a card that is itself a link or a button.
- *
- * It used to lift the card and drop a soft shadow under it. The system allows
- * neither: nothing changes size or elevation on hover, and a list card never
- * carries a shadow, the one shadow in the system is a hard offset reserved for
- * surfaces that genuinely float. A hovered card changes colour, and that is all.
- */
-export const editorialCardHover = "zn-card-hover";

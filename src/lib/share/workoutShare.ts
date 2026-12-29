@@ -112,11 +112,6 @@ export function publicWorkoutUrl(workout: WorkoutTemplate): string {
     : `${shareOrigin()}/workout/${workout.id}`;
 }
 
-/** Same question for a workout we only have the id of, a catalogue id by construction. */
-export function catalogueWorkoutUrl(workoutId: string): string {
-  return `${shareOrigin()}/workout/${workoutId}`;
-}
-
 // ── Decoding ───────────────────────────────────────────────────────
 
 function decodeStep(raw: unknown, depth: number): WorkoutStep | null {

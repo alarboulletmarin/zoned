@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { localeTo } from "@/lib/seo/locale-to";
 import type { CSSProperties } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -130,19 +131,21 @@ export function CollectionDetailPage() {
           className="zn-disc__head zn-stack"
           style={{ "--gap": "var(--sp-6)" } as CSSProperties}
         >
-          <Link to={localeTo("/collections", lang)} className="zn-back">
-            <ArrowLeft size={16} />
-            {t("collections.backToCollections")}
-          </Link>
+          <PageLine>
+            <Link to={localeTo("/collections", lang)} className="zn-back">
+              <ArrowLeft size={16} />
+              {t("collections.backToCollections")}
+            </Link>
+          </PageLine>
 
-          <span className="zn-kicker">
-            {t("collectionsDetail.kicker", { count: workoutCount, kind })}
-          </span>
           <FallbackRow mark={title.mark} below>
-            <h1 className="zn-display" data-level="2" lang={title.lang}>
+            <h1 className="zn-display" data-level="3" lang={title.lang}>
               {name}
             </h1>
           </FallbackRow>
+          <span className="zn-kicker">
+            {t("collectionsDetail.kicker", { count: workoutCount, kind })}
+          </span>
         </section>
 
         {/* 2, what the parcours is for */}

@@ -2,6 +2,7 @@ import { LANGUAGES, parseLanguage } from "@/i18n/languages";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { SplitBars } from "@/components/calc";
+import { Disclosure } from "@/components/ui/disclosure";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatPaceDisplay, formatSplitTime, type SplitStrategy } from "@/lib/splits";
 import type { RacePlan } from "@/lib/raceSimulator";
@@ -151,14 +152,13 @@ export function RacePrepDocument({
           onToggle={onToggle}
         />
         {plan.raceDayChecklist.length > 0 && (
-          <details className="zn-rs-doc__more">
-            <summary>{t("doc.eve.bag", { count: plan.raceDayChecklist.length })}</summary>
+          <Disclosure label={t("doc.eve.bag", { count: plan.raceDayChecklist.length })}>
             <Checklist
               entries={plan.raceDayChecklist.map((item, i) => ({ key: `packing:${i}`, text: pick(item, "text") }))}
               checked={checked}
               onToggle={onToggle}
             />
-          </details>
+          </Disclosure>
         )}
       </li>
 
@@ -222,10 +222,9 @@ export function RacePrepDocument({
         )}
         <p className="zn-rs-doc__line">{fuelLine(plan, t)}</p>
         {hasSplits && (
-          <details className="zn-rs-doc__more zn-rs-doc__passages">
-            <summary>{t("doc.race.passages", { count: plan.splits.length })}</summary>
+          <Disclosure className="zn-rs-doc__passages" label={t("doc.race.passages", { count: plan.splits.length })}>
             <PassagesTable plan={plan} />
-          </details>
+          </Disclosure>
         )}
       </li>
 

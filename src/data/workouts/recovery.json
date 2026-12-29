@@ -1849,8 +1849,8 @@
     },
     {
       "id": "REC-017",
-      "name": "Décrassage entre deux séances de qualité",
-      "nameEn": "Recovery Run Between Quality Sessions",
+      "name": "Footing très léger",
+      "nameEn": "Very Easy Run",
       "description": "Footing de 40 à 50 minutes en zone 1 stricte, placé au lendemain d'une séance dure. Assez long pour relancer la circulation et tenir le volume, assez lent pour que la séance de qualité du surlendemain ne soit pas entamée.",
       "descriptionEn": "40 to 50 minute strict zone 1 run, placed the day after a hard session. Long enough to restore circulation and hold volume, slow enough to leave the next quality session untouched.",
       "category": "recovery",
@@ -1979,8 +1979,8 @@
     },
     {
       "id": "REC-018",
-      "name": "Récupération longue elite",
-      "nameEn": "Elite Long Recovery Run",
+      "name": "Récupération longue à haut volume",
+      "nameEn": "High-Volume Long Recovery Run",
       "description": "Footing de 55 à 70 minutes en zone 1, sur terrain souple. Chez les coureurs à très fort volume, la récupération ne se fait pas en s'arrêtant mais en courant très lentement pendant une durée que l'organisme ne perçoit plus comme une charge.",
       "descriptionEn": "55 to 70 minute zone 1 run on soft ground. For very high-volume runners, recovery does not come from stopping but from running very slowly for a duration the body no longer registers as load.",
       "category": "recovery",

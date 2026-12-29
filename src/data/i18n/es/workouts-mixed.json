@@ -1,0 +1,395 @@
+{
+  "MIX-001": {
+    "$src": "824654ec",
+    "coachingTips": [
+      "El tempo prepara las piernas para los intervalos",
+      "Reserva lo mejor para el final",
+      "Sesión exigente, adapta la recuperación posterior"
+    ],
+    "commonMistakes": [
+      "Subestimar la fatiga antes de los intervalos",
+      "Hacer el tempo demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Bloque de tempo seguido de intervalos de VAM. Desarrolla varias cualidades en una sesión.",
+    "mainSetStructure.0.description": "Bloque de tempo",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.between.0.description": "30 s de rodaje",
+    "mainSetStructure.2.steps.0.description": "30/30 VAM",
+    "mainSetTemplate.0.description": "Bloque de tempo",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "10x30/30 VAM",
+    "mainSetTemplate.2.recovery": "30 s de rodaje",
+    "name": "Combinado tempo-VAM",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica dinámicos",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica dinámicos"
+  },
+  "MIX-002": {
+    "$src": "64aaa32f",
+    "coachingTips": [
+      "Las cuestas intermedias rompen la monotonía",
+      "Trabajo de fuerza + resistencia",
+      "Sesión completa y variada"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido en el tramo de resistencia",
+      "Descuidar las cuestas"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Salida de resistencia con una secuencia de cuestas integrada.",
+    "mainSetStructure.0.description": "Resistencia Z2",
+    "mainSetStructure.1.between.0.description": "1-2 min de bajada",
+    "mainSetStructure.1.steps.0.description": "Cuestas cortas",
+    "mainSetStructure.2.description": "Resistencia Z2",
+    "mainSetTemplate.0.description": "Resistencia Z2",
+    "mainSetTemplate.1.description": "6x cuestas cortas",
+    "mainSetTemplate.1.recovery": "1-2 min de bajada",
+    "mainSetTemplate.2.description": "Resistencia Z2",
+    "name": "Resistencia + cuestas",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-003": {
+    "$src": "65a331ba",
+    "coachingTips": [
+      "Los 4 min son la cima de la pirámide",
+      "Mismo ritmo en todos los intervalos",
+      "Sesión mentalmente variada"
+    ],
+    "commonMistakes": [
+      "Acelerar en los intervalos cortos",
+      "Aflojar en los largos"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Sesión piramidal que abarca todas las zonas: 1-2-3-4-3-2-1 min.",
+    "mainSetStructure.0.description": "1 min Z4",
+    "mainSetStructure.1.description": "1 min Z2",
+    "mainSetStructure.10.description": "2 min Z4",
+    "mainSetStructure.11.description": "1 min Z2",
+    "mainSetStructure.12.description": "1 min Z4",
+    "mainSetStructure.2.description": "2 min Z4",
+    "mainSetStructure.3.description": "1 min Z2",
+    "mainSetStructure.4.description": "3 min Z4",
+    "mainSetStructure.5.description": "2 min Z2",
+    "mainSetStructure.6.description": "4 min Z4",
+    "mainSetStructure.7.description": "2 min Z2",
+    "mainSetStructure.8.description": "3 min Z4",
+    "mainSetStructure.9.description": "2 min Z2",
+    "mainSetTemplate.0.description": "1 min Z4",
+    "mainSetTemplate.0.recovery": "1 min Z2",
+    "mainSetTemplate.1.description": "2 min Z4",
+    "mainSetTemplate.1.recovery": "1 min Z2",
+    "mainSetTemplate.2.description": "3 min Z4",
+    "mainSetTemplate.2.recovery": "2 min Z2",
+    "mainSetTemplate.3.description": "4 min Z4",
+    "mainSetTemplate.3.recovery": "2 min Z2",
+    "mainSetTemplate.4.description": "3 min Z4",
+    "mainSetTemplate.4.recovery": "2 min Z2",
+    "mainSetTemplate.5.description": "2 min Z4",
+    "mainSetTemplate.5.recovery": "1 min Z2",
+    "mainSetTemplate.6.description": "1 min Z4",
+    "name": "Pirámide completa",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-004": {
+    "$src": "99bf8701",
+    "coachingTips": [
+      "Adapta el bloque de calidad a tu forma",
+      "La fatiga previa hace más duro el bloque",
+      "Formato flexible y eficaz"
+    ],
+    "commonMistakes": [
+      "Correr demasiado rápido en el tramo de resistencia",
+      "Bloque de calidad demasiado ambicioso"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Resistencia - Calidad - Resistencia. Formato polivalente.",
+    "mainSetStructure.0.description": "Resistencia Z2",
+    "mainSetStructure.1.description": "Bloque de calidad a elegir (tempo o umbral)",
+    "mainSetStructure.2.description": "Resistencia Z2",
+    "mainSetTemplate.0.description": "Resistencia Z2",
+    "mainSetTemplate.1.description": "Bloque de calidad a elegir (tempo o umbral)",
+    "mainSetTemplate.2.description": "Resistencia Z2",
+    "name": "Sesión sándwich",
+    "warmupStructure.0.description": "Inicio tranquilo",
+    "warmupTemplate.0.description": "Inicio tranquilo"
+  },
+  "MIX-005": {
+    "$src": "f5e6062e",
+    "coachingTips": [
+      "Acelera ligeramente en cada intervalo",
+      "El tempo llega con las piernas ya trabajadas",
+      "Sesión muy completa"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido en los 4 min",
+      "Hundirse en el tempo final"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Intervalos decrecientes seguidos de un bloque de tempo.",
+    "mainSetStructure.0.description": "4 min Z4",
+    "mainSetStructure.1.description": "2 min Z1",
+    "mainSetStructure.2.description": "3 min Z4",
+    "mainSetStructure.3.description": "90 s Z1",
+    "mainSetStructure.4.description": "2 min Z4",
+    "mainSetStructure.5.description": "1 min Z1",
+    "mainSetStructure.6.description": "1 min Z4+",
+    "mainSetStructure.7.description": "Recuperación",
+    "mainSetStructure.8.description": "Tempo Z3",
+    "mainSetTemplate.0.description": "4 min Z4",
+    "mainSetTemplate.0.recovery": "2 min Z1",
+    "mainSetTemplate.1.description": "3 min Z4",
+    "mainSetTemplate.1.recovery": "90 s Z1",
+    "mainSetTemplate.2.description": "2 min Z4",
+    "mainSetTemplate.2.recovery": "1 min Z1",
+    "mainSetTemplate.3.description": "1 min Z4+",
+    "mainSetTemplate.4.description": "Recuperación",
+    "mainSetTemplate.5.description": "Tempo Z3",
+    "name": "Intervalos decrecientes + tempo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-006": {
+    "$src": "71c36300",
+    "coachingTips": [
+      "Mínimo 6 h entre las dos sesiones",
+      "La mañana prepara la tarde",
+      "Solo para corredores experimentados"
+    ],
+    "commonMistakes": [
+      "Sesiones demasiado próximas",
+      "Hacer demasiado por la mañana"
+    ],
+    "cooldownStructure.0.description": "Recuperación",
+    "cooldownTemplate.0.description": "Recuperación",
+    "description": "Dos minisesiones en el día. Recuperación por la mañana, calidad por la tarde.",
+    "mainSetStructure.0.description": "Sesión de tarde: calentamiento",
+    "mainSetStructure.1.description": "Sesión de tarde: bloque de calidad",
+    "mainSetTemplate.0.description": "Sesión de tarde: calentamiento",
+    "mainSetTemplate.1.description": "Sesión de tarde: bloque de calidad",
+    "name": "Doble sesión",
+    "warmupStructure.0.description": "Sesión de mañana: rodaje de activación Z1",
+    "warmupTemplate.0.description": "Sesión de mañana: rodaje de activación Z1"
+  },
+  "MIX-007": {
+    "$src": "ceac35ce",
+    "coachingTips": [
+      "El fartlek despierta las piernas",
+      "El tempo controla el esfuerzo",
+      "Buen equilibrio entre diversión y estructura"
+    ],
+    "commonMistakes": [
+      "Fartlek demasiado intenso",
+      "No tener suficiente energía para el tempo"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Fartlek libre seguido de un bloque de tempo estructurado.",
+    "mainSetStructure.0.description": "Fartlek libre variado",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.description": "Tempo continuo",
+    "mainSetTemplate.0.description": "Fartlek libre variado",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "Tempo continuo",
+    "name": "Fartlek + tempo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-008": {
+    "$src": "f72d46c9",
+    "coachingTips": [
+      "El test indica la forma del día",
+      "Adapta el resto en consecuencia",
+      "Aprende a interpretar tus sensaciones"
+    ],
+    "commonMistakes": [
+      "Ignorar el resultado del test",
+      "Hacer siempre lo mismo después"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Test de esfuerzo corto seguido de una sesión adaptada al resultado.",
+    "mainSetStructure.0.description": "Test de 1000 m o 3 min para evaluar la forma",
+    "mainSetStructure.1.description": "Recuperación y análisis",
+    "mainSetStructure.2.description": "Sesión adaptada al resultado del test",
+    "mainSetTemplate.0.description": "Test de 1000 m o 3 min para evaluar la forma",
+    "mainSetTemplate.1.description": "Recuperación y análisis",
+    "mainSetTemplate.2.description": "Sesión adaptada al resultado del test",
+    "name": "Test + calidad",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Ejercicios de técnica",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Ejercicios de técnica"
+  },
+  "MIX-009": {
+    "$src": "9f1ae9a6",
+    "coachingTips": [
+      "Las aceleraciones despiertan las piernas",
+      "Sin demasiada intensidad, solo Z4",
+      "Rompe la monotonía de las tiradas largas"
+    ],
+    "commonMistakes": [
+      "Demasiadas aceleraciones",
+      "Aceleraciones demasiado largas o intensas"
+    ],
+    "cooldownStructure.0.description": "Vuelta a la calma",
+    "cooldownTemplate.0.description": "Vuelta a la calma",
+    "description": "Tirada larga con aceleraciones breves intercaladas.",
+    "mainSetStructure.0.description": "Carrera Z2 con 6-8 aceleraciones de 20-30 s repartidas",
+    "mainSetTemplate.0.description": "Carrera Z2 con 6-8 aceleraciones de 20-30 s repartidas",
+    "name": "Tirada larga con aceleraciones",
+    "warmupStructure.0.description": "Inicio muy progresivo",
+    "warmupTemplate.0.description": "Inicio muy progresivo"
+  },
+  "MIX-010": {
+    "$src": "8c7992c1",
+    "coachingTips": [
+      "Solo un recordatorio de los distintos ritmos",
+      "Sin fatiga residual",
+      "Termina con confianza y a punto"
+    ],
+    "commonMistakes": [
+      "Hacer demasiado antes de la carrera",
+      "Correr los esfuerzos demasiado fuerte"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Recordatorio de varios ritmos antes de una carrera. Toca un poco de todo sin fatigar.",
+    "mainSetStructure.0.description": "5 min a ritmo de competición",
+    "mainSetStructure.1.description": "Recuperación",
+    "mainSetStructure.2.between.0.description": "1 min de rodaje",
+    "mainSetStructure.2.steps.0.description": "30 s rápidos",
+    "mainSetTemplate.0.description": "5 min a ritmo de competición",
+    "mainSetTemplate.1.description": "Recuperación",
+    "mainSetTemplate.2.description": "3x30 s rápidos",
+    "mainSetTemplate.2.recovery": "1 min de rodaje",
+    "name": "Sesión previa a la competición",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-011": {
+    "$src": "22553694",
+    "coachingTips": [
+      "El esprint de 10 s debe ser máximo",
+      "Los 30 s deben ser realmente lentos (Z1)",
+      "Estudio: +4% de VO2máx en 7 semanas con menos km",
+      "Sesión ideal para corredores con poco tiempo"
+    ],
+    "commonMistakes": [
+      "No esprintar de verdad en los 10 s",
+      "Correr los 30 s demasiado rápido",
+      "Saltarse la recuperación entre bloques"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Método Bangsbo original: 30 s Z1 / 20 s Z3 / 10 s de esprint x 5 repeticiones x 3-4 bloques. Mejora el VO2máx y el rendimiento con menos volumen (Gunnarsson & Bangsbo, 2012).",
+    "mainSetStructure.0.between.0.description": "Recuperación entre bloques",
+    "mainSetStructure.0.steps.0.steps.0.description": "30 s Z1",
+    "mainSetStructure.0.steps.0.steps.1.description": "20 s Z3",
+    "mainSetStructure.0.steps.0.steps.2.description": "10 s de esprint",
+    "mainSetTemplate.0.description": "Bloque 1: 5x (30 s Z1 + 20 s Z3 + 10 s de esprint)",
+    "mainSetTemplate.1.description": "Recuperación entre bloques",
+    "mainSetTemplate.2.description": "Bloque 2: 5x (30 s Z1 + 20 s Z3 + 10 s de esprint)",
+    "mainSetTemplate.3.description": "Recuperación entre bloques",
+    "mainSetTemplate.4.description": "Bloque 3: 5x (30 s Z1 + 20 s Z3 + 10 s de esprint)",
+    "name": "10-20-30 Bangsbo clásico",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Movilidad y aceleraciones",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Movilidad y aceleraciones"
+  },
+  "MIX-012": {
+    "$src": "8ea89b10",
+    "coachingTips": [
+      "80% del esprint = rápido pero controlado",
+      "Perfecto para descubrir el protocolo",
+      "Progresa hacia la versión clásica",
+      "Menor estrés neuromuscular"
+    ],
+    "commonMistakes": [
+      "Empezar directamente por la versión máxima",
+      "Aumentar la intensidad demasiado rápido"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Versión moderada del 10-20-30: esprint al 80% en lugar de máximo. Ideal para iniciarse en el protocolo o en periodos de carga moderada.",
+    "mainSetStructure.0.between.0.description": "Recuperación entre bloques",
+    "mainSetStructure.0.steps.0.steps.0.description": "30 s Z1",
+    "mainSetStructure.0.steps.0.steps.1.description": "20 s Z3",
+    "mainSetStructure.0.steps.0.steps.2.description": "10 s rápidos al 80%",
+    "mainSetTemplate.0.description": "Bloque 1: 5x (30 s Z1 + 20 s Z3 + 10 s rápidos al 80%)",
+    "mainSetTemplate.1.description": "Recuperación entre bloques",
+    "mainSetTemplate.2.description": "Bloque 2: 5x (30 s Z1 + 20 s Z3 + 10 s rápidos al 80%)",
+    "mainSetTemplate.3.description": "Recuperación entre bloques",
+    "mainSetTemplate.4.description": "Bloque 3: 5x (30 s Z1 + 20 s Z3 + 10 s rápidos al 80%)",
+    "name": "10-20-30 submáximo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupTemplate.0.description": "Rodaje progresivo"
+  },
+  "MIX-013": {
+    "$src": "85bdea2a",
+    "coachingTips": [
+      "Añade un bloque cada 2 semanas",
+      "No superes los 4 bloques por sesión",
+      "Máximo 2-3 sesiones por semana",
+      "Sustituye parte del volumen habitual"
+    ],
+    "commonMistakes": [
+      "Progresar demasiado rápido",
+      "Hacer demasiadas sesiones por semana",
+      "No respetar las fases de recuperación"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación",
+    "cooldownTemplate.0.description": "Rodaje de recuperación",
+    "description": "Versión progresiva: 2 bloques la primera semana, después 3 y luego 4. Plan de progresión de 4-6 semanas según Bangsbo.",
+    "mainSetStructure.0.description": "Semanas 1-2: 2 bloques de 5x(30 s Z1 + 20 s Z3 + 10 s de esprint)",
+    "mainSetStructure.1.description": "O semanas 3-4: 3 bloques",
+    "mainSetStructure.2.description": "O semanas 5-6: 4 bloques",
+    "mainSetTemplate.0.description": "Semanas 1-2: 2 bloques de 5x(30 s Z1 + 20 s Z3 + 10 s de esprint)",
+    "mainSetTemplate.1.description": "O semanas 3-4: 3 bloques",
+    "mainSetTemplate.2.description": "O semanas 5-6: 4 bloques",
+    "name": "10-20-30 progresivo",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Movilidad",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Movilidad"
+  },
+  "MIX-014": {
+    "$src": "881229e1",
+    "coachingTips": [
+      "Prioriza la reactividad en el suelo sobre la altura de los saltos",
+      "Aterriza sobre el antepié con un tiempo de contacto mínimo",
+      "Los 150 m finales sirven para integrar el trabajo pliométrico en la zancada de carrera",
+      "Empieza en una superficie blanda (hierba) para limitar el impacto articular"
+    ],
+    "commonMistakes": [
+      "Saltar demasiado alto en lugar de buscar rapidez de rebote",
+      "Descuidar la recuperación entre vueltas al circuito",
+      "Hacer esta sesión con las piernas fatigadas o en una superficie dura"
+    ],
+    "cooldownStructure.0.description": "Rodaje de recuperación y estiramientos dinámicos",
+    "cooldownTemplate.0.description": "Rodaje de recuperación y estiramientos dinámicos",
+    "description": "Circuito que combina ejercicios pliométricos específicos (saltos a una pierna, zancadas en salto, saltos desde altura) y repeticiones rápidas cortas. Mejora la economía de carrera al aumentar la rigidez tendinosa y la eficacia del ciclo de estiramiento-acortamiento.",
+    "mainSetStructure.0.between.0.description": "2 min caminando",
+    "mainSetStructure.0.steps.0.description": "10 saltos a una pierna por lado + 10 zancadas en salto + 8 saltos desde altura + 10 A-skip por lado",
+    "mainSetStructure.1.between.0.description": "150 m de regreso caminando",
+    "mainSetStructure.1.steps.0.description": "150 m al 85% centrados en el rebote elástico y la frecuencia",
+    "mainSetTemplate.0.description": "3 vueltas: 10 saltos a una pierna por lado + 10 zancadas en salto + 8 saltos desde altura (banco/peldaño) + 10 A-skip por lado. 2 min de recuperación entre vueltas",
+    "mainSetTemplate.0.recovery": "2 min caminando",
+    "mainSetTemplate.1.description": "4 × 150 m al 85% centrados en el rebote elástico y la frecuencia",
+    "mainSetTemplate.1.recovery": "150 m de regreso caminando",
+    "name": "Circuito pliométrico de economía de carrera",
+    "warmupStructure.0.description": "Rodaje progresivo",
+    "warmupStructure.1.description": "Técnica dinámica: rodillas altas, talones al glúteo, pasos laterales",
+    "warmupTemplate.0.description": "Rodaje progresivo",
+    "warmupTemplate.1.description": "Técnica dinámica: rodillas altas, talones al glúteo, pasos laterales"
+  }
+}

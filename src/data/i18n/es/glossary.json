@@ -1,0 +1,822 @@
+{
+  "macrocycle": {
+    "$src": "72cd2a3f",
+    "example": "Para un maratón en abril, tu macrociclo de 20 semanas podría incluir 8 semanas de base, 8 de desarrollo, 3 de pico y 1 de puesta a punto.",
+    "fullDefinition": "El macrociclo es la unidad más amplia de planificación del entrenamiento y suele abarcar una temporada completa o un año. Incluye todas las fases de preparación que conducen a uno o varios objetivos principales. Un macrociclo típico comprende fases de base, desarrollo, pico y recuperación.",
+    "shortDefinition": "Periodo de planificación a largo plazo, normalmente una temporada completa.",
+    "term": "Macrociclo"
+  },
+  "mesocycle": {
+    "$src": "9f9bcf70",
+    "example": "Un mesociclo de 4 semanas para desarrollar el umbral: 3 semanas de carga progresiva con 2 sesiones de umbral por semana y después 1 semana de recuperación.",
+    "fullDefinition": "Un mesociclo es un bloque de entrenamiento de 3-6 semanas con un objetivo de desarrollo concreto. Cada mesociclo se centra en una cualidad determinada (resistencia de base, umbral, potencia, etc.) y suele seguir una progresión con una semana de recuperación (3:1 o 2:1).",
+    "shortDefinition": "Bloque de entrenamiento de 3-6 semanas con un objetivo concreto.",
+    "term": "Mesociclo"
+  },
+  "microcycle": {
+    "$src": "d35c28a1",
+    "example": "Microciclo típico de maratón: lunes descanso, martes series, miércoles rodaje suave, jueves tempo, viernes descanso, sábado rodaje suave y domingo tirada larga.",
+    "fullDefinition": "El microciclo es la unidad básica de planificación, normalmente una semana. Define la distribución de las sesiones, su tipo e intensidad y los días de descanso. Un buen microciclo alterna de forma razonada sesiones de calidad, resistencia y recuperación para optimizar las adaptaciones.",
+    "shortDefinition": "Semana de entrenamiento típica con sesiones planificadas.",
+    "term": "Microciclo"
+  },
+  "taper": {
+    "$src": "7657d48c",
+    "example": "Para un maratón, una puesta a punto de 3 semanas: semana 1, -30 % de volumen; semana 2, -50 %; semana 3, -70 %, con 2 sesiones específicas por semana.",
+    "fullDefinition": "La puesta a punto, o taper, es una reducción planificada del volumen de entrenamiento durante las 1-3 semanas anteriores a una competición importante. Busca disipar la fatiga y mantener la forma adquirida. El volumen se reduce un 40-60 %, pero se mantiene la intensidad de las sesiones clave para conservar las adaptaciones neuromusculares.",
+    "shortDefinition": "Reducción progresiva del volumen antes de competir para llegar con frescura.",
+    "term": "Puesta a punto"
+  },
+  "peaking": {
+    "$src": "2ed7fd80",
+    "example": "Para un Ironman, el pico de forma se planifica para la última semana: sesiones muy cortas a ritmo de competición, mucho descanso y una nutrición optimizada.",
+    "fullDefinition": "Buscar el pico de forma consiste en alcanzar el mejor estado para una competición concreta. Combina las últimas semanas de trabajo específico con la puesta a punto para optimizar a la vez la forma (CTL) y la frescura (TSB positivo). Un buen pico solo se mantiene 1-2 semanas, de ahí la importancia de elegir bien los objetivos.",
+    "shortDefinition": "Fase final de preparación que busca el máximo rendimiento el día de la carrera.",
+    "term": "Pico de forma"
+  },
+  "base-building": {
+    "$src": "9a293b62",
+    "example": "Durante una fase de base de 8 semanas para un maratón, el 80 % del volumen es de resistencia de base y la tirada larga aumenta progresivamente de 1 h 30 min a 2 h 30 min.",
+    "fullDefinition": "La fase de base, o preparación general, es el cimiento de cualquier plan de entrenamiento. Desarrolla la capacidad aeróbica y la economía de carrera y refuerza las estructuras (tendones, músculos y huesos). El volumen es alto, pero la intensidad se mantiene baja (80-85 % en zona 2). Esta fase suele durar 8-12 semanas y condiciona la calidad del trabajo posterior.",
+    "shortDefinition": "Fase de desarrollo de la resistencia de base y la capacidad aeróbica.",
+    "term": "Desarrollo de la base"
+  },
+  "surcompensation": {
+    "$src": "4c85a2e8",
+    "example": "Tras una sesión intensa de series, la supercompensación óptima suele producirse 48-72 horas después. Es el momento ideal para la siguiente sesión de calidad.",
+    "fullDefinition": "La supercompensación es un principio fundamental del entrenamiento: después de un estímulo (sesión), el cuerpo no se limita a volver al estado inicial, sino que se adapta y aumenta ligeramente su capacidad. Este fenómeno requiere un tiempo de recuperación adecuado. Encadenar sesiones sin dejar ese tiempo impide la supercompensación y conduce a una sobrecarga.",
+    "shortDefinition": "Adaptación por la que el cuerpo mejora su capacidad tras recuperarse de un estímulo.",
+    "term": "Supercompensación"
+  },
+  "progressive-overload": {
+    "$src": "f92b9c07",
+    "example": "Si corres 40 km esta semana, la siguiente no debería superar los 44 km (+10 %). El aumento también puede ser cualitativo: el mismo volumen, pero una sesión más en zona 3.",
+    "fullDefinition": "La sobrecarga progresiva establece que la dificultad del entrenamiento debe aumentar gradualmente para seguir estimulando adaptaciones. Puede aumentar el volumen, la intensidad, la frecuencia o la densidad. Una regla habitual es no incrementar la carga más de un 10 % por semana.",
+    "shortDefinition": "Principio de aumento gradual del estímulo de entrenamiento para progresar.",
+    "term": "Sobrecarga progresiva"
+  },
+  "deload": {
+    "$src": "f536ef6a",
+    "example": "Patrón clásico 3:1: 3 semanas de carga progresiva y después 1 de descarga. En la descarga, mantén 1-2 sesiones de calidad, pero reduce el volumen total un 40 %.",
+    "fullDefinition": "Una semana de descarga, o de recuperación, es una reducción planificada de la carga de entrenamiento para que el cuerpo se recupere y consolide las adaptaciones. Normalmente se reduce el volumen un 30-50 % y se mantiene o reduce ligeramente la intensidad. Estas semanas son esenciales para evitar el sobreentrenamiento y mantener la progresión a largo plazo.",
+    "shortDefinition": "Semana de recuperación con menor carga de entrenamiento.",
+    "term": "Semana de descarga"
+  },
+  "periodization-ondulee": {
+    "$src": "5c0a84d6",
+    "example": "Semana ondulante: martes VO2máx (5 × 1000 m), jueves tempo (20 min al umbral), domingo tirada larga (2 h en zona 2). Todas las cualidades se trabajan cada semana.",
+    "fullDefinition": "La periodización ondulante, o no lineal, varía los estímulos de entrenamiento dentro de un mismo microciclo en vez de dedicar bloques enteros a una cualidad. Cada semana incluye distintos tipos de sesión (resistencia, umbral y velocidad). Este enfoque puede adaptarse mejor a deportistas aficionados con poco tiempo y mantiene una variedad que reduce la monotonía.",
+    "shortDefinition": "Variación de la intensidad dentro de una misma semana en lugar de por bloques.",
+    "term": "Periodización ondulante"
+  },
+  "block-periodization": {
+    "$src": "b9650804",
+    "example": "Preparación de maratón: bloque 1 (4 semanas), volumen de resistencia; bloque 2 (4 semanas), trabajo de umbral; bloque 3 (3 semanas), ritmo específico de maratón; después, puesta a punto.",
+    "fullDefinition": "La periodización por bloques concentra el entrenamiento en desarrollar una cualidad concreta durante 2-4 semanas antes de pasar a la siguiente. Cada bloque acumula trabajo dirigido (por ejemplo, un bloque de resistencia, otro de umbral y otro de velocidad). Este método puede ser más eficaz para deportistas avanzados que buscan maximizar cualidades específicas.",
+    "shortDefinition": "Concentración del trabajo en cualidades concretas mediante bloques sucesivos.",
+    "term": "Periodización por bloques"
+  },
+  "entraînement-polarise": {
+    "$src": "6855c9d1",
+    "example": "En una semana de 10 horas de entrenamiento polarizado: 8 h de resistencia de base (zona 2), 2 h de series intensas (zonas 4-5) y casi nada en zona 3.",
+    "fullDefinition": "El entrenamiento polarizado distribuye la intensidad con aproximadamente un 80 % del volumen en zonas 1-2 (suave) y un 20 % en zonas 4-5 (intenso), evitando en lo posible la zona 3 o zona gris. Este enfoque, estudiado por Stephen Seiler en deportistas de resistencia de élite, maximiza las adaptaciones aeróbicas y permite una recuperación adecuada. Se contrapone al enfoque de umbral, que acumula tiempo en zona 3.",
+    "shortDefinition": "Distribución 80/20: mucho volumen suave, poca alta intensidad y poco trabajo intermedio.",
+    "term": "Entrenamiento polarizado"
+  },
+  "marathon": {
+    "$src": "0745bc24",
+    "example": "Para un corredor con una VAM de 16 km/h, el ritmo de maratón ronda los 12-13 km/h (4:35-5:00/km). El objetivo es terminar con las reservas de glucógeno en su nivel más bajo.",
+    "fullDefinition": "El maratón es una carrera de 42,195 km que requiere como mínimo 12-20 semanas de preparación específica. Los factores clave del rendimiento son el VO2máx, el umbral de lactato, la economía de carrera y la capacidad de utilizar grasas. El ritmo de maratón corresponde aproximadamente al 75-85 % de la VAM o, en atletas de élite, a una intensidad justo por debajo del umbral de lactato.",
+    "shortDefinition": "Carrera de 42,195 km, la prueba de referencia de la resistencia en carrera a pie.",
+    "term": "Maratón"
+  },
+  "semi-marathon": {
+    "$src": "8f458dcc",
+    "example": "Para un corredor con una VAM de 16 km/h, el ritmo de medio maratón ronda los 13,5-14 km/h (4:15-4:30/km). Hay menos riesgo de encontrarse con el muro que en un maratón.",
+    "fullDefinition": "El medio maratón (21,0975 km) suele considerarse una distancia ideal: lo bastante larga para poner a prueba la resistencia y lo bastante corta para mantener una intensidad alta. Su ritmo corresponde aproximadamente al 85-90 % de la VAM, cerca del umbral de lactato. La preparación es más corta que para un maratón (8-12 semanas) y menos exigente en cuanto al aporte de energía.",
+    "shortDefinition": "Carrera de 21,1 km, un excelente equilibrio entre velocidad y resistencia.",
+    "term": "Medio maratón"
+  },
+  "vma": {
+    "$src": "5574f89f",
+    "example": "Si tu VAM es de 16 km/h, una sesión al 85 % de la VAM se hará a 13,6 km/h, aproximadamente 4:25/km.",
+    "fullDefinition": "La velocidad aeróbica máxima (VAM) es la velocidad de carrera a la que un deportista alcanza su consumo máximo de oxígeno (VO2máx). Es un indicador clave del rendimiento de resistencia, especialmente en carrera a pie. Sirve de referencia para ajustar los ritmos de entrenamiento y personalizar las intensidades. Aquí VAM se expresa en km/h y no debe confundirse con la velocidad de ascenso en montaña, también abreviada VAM y expresada en metros de desnivel por hora.",
+    "shortDefinition": "Velocidad de carrera a la que el consumo de oxígeno alcanza su máximo.",
+    "term": "Velocidad aeróbica máxima",
+    "acronym": "VAM",
+    "formula": "VAM (km/h) = Distancia recorrida (km) / Tiempo (h)",
+    "externalLinks.0.label": "Test de VAM de Léger-Boucher"
+  },
+  "ftp": {
+    "$src": "1d3348b7",
+    "example": "Con un FTP de 250 W, tu zona de resistencia (Z2) estaría entre 137-187 W y tu zona de umbral (Z4) entre 237-262 W.",
+    "fullDefinition": "El FTP es la potencia (en vatios) que un ciclista puede mantener durante aproximadamente una hora sin una acumulación excesiva de lactato. Es el equivalente del umbral de lactato en ciclismo y sirve de base para definir las zonas de entrenamiento por potencia. Suele estimarse como el 95 % de la potencia media de un test de 20 minutos.",
+    "shortDefinition": "Potencia máxima sostenible durante aproximadamente una hora en ciclismo.",
+    "term": "Umbral de potencia funcional",
+    "formula": "FTP ≈ Potencia media en 20 min × 0,95"
+  },
+  "tss": {
+    "$src": "5b67a88c",
+    "example": "Una tirada larga de 3 h de resistencia puede generar 150 TSS, mientras que una sesión intensa de series de 1 h puede dar 80 TSS.",
+    "fullDefinition": "El TSS es una métrica desarrollada por Andrew Coggan que combina la duración y la intensidad de una sesión para cuantificar la carga de entrenamiento. Un TSS de 100 corresponde a una hora de esfuerzo al umbral de potencia funcional (FTP). Permite comparar sesiones de distinto tipo y planificar la carga semanal.",
+    "shortDefinition": "Puntuación que cuantifica la carga de una sesión según su intensidad y duración.",
+    "term": "Puntuación de estrés del entrenamiento",
+    "formula": "TSS = (Duración en s × NP × IF) / (FTP × 3600) × 100"
+  },
+  "trimp": {
+    "$src": "214fa790",
+    "example": "Una sesión de 60 minutos al 75 % de tu FC de reserva generará aproximadamente 100 unidades TRIMP.",
+    "fullDefinition": "El TRIMP (Training Impulse) es un método de cuantificación de la carga de entrenamiento desarrollado por Banister. Utiliza la duración del esfuerzo y la intensidad relativa de la frecuencia cardiaca para calcular una puntuación. A diferencia del TSS, que requiere un potenciómetro, el TRIMP puede calcularse con un simple pulsómetro.",
+    "shortDefinition": "Método de cuantificación de la carga basado en la frecuencia cardiaca.",
+    "term": "Impulso de entrenamiento",
+    "formula": "TRIMP = Duración (min) × Proporción de aumento de la FC × Factor de ponderación"
+  },
+  "if": {
+    "$src": "ea3ac658",
+    "example": "Un critérium intenso puede tener un IF de 1,05-1,10, mientras que una salida de resistencia tendrá un IF de 0,65-0,75.",
+    "fullDefinition": "El factor de intensidad (IF) mide la intensidad relativa de una sesión respecto al umbral funcional. Un IF de 1,0 significa que la sesión se realizó exactamente al nivel del FTP. Esta métrica permite comparar rápidamente la intensidad de sesiones de distinta duración.",
+    "shortDefinition": "Relación entre la potencia normalizada y el FTP.",
+    "term": "Factor de intensidad"
+  },
+  "rpe": {
+    "$src": "bd39c4b7",
+    "example": "Un RPE de 6-7 corresponde a un esfuerzo duro pero sostenible, típico de una sesión tempo. Un RPE de 9-10 se reserva para esfuerzos máximos cortos.",
+    "fullDefinition": "El RPE es una escala de percepción subjetiva del esfuerzo, normalmente de 1 a 10 (escala de Borg modificada). Permite evaluar la intensidad percibida con independencia de los datos fisiológicos. Es una herramienta valiosa porque integra todos los factores de estrés (físico, mental y fatiga acumulada).",
+    "shortDefinition": "Escala subjetiva de percepción del esfuerzo de 1 a 10.",
+    "term": "Percepción del esfuerzo"
+  },
+  "doms": {
+    "$src": "dc6db54a",
+    "example": "Después de una primera sesión de cuestas o de una carrera de trail con muchas bajadas, es habitual tener agujetas en los cuádriceps durante 2-3 días.",
+    "fullDefinition": "Las agujetas, o dolor muscular de aparición tardía (DOMS), suelen aparecer 24-72 horas después de un esfuerzo poco habitual, especialmente tras contracciones excéntricas (bajadas, series). Se deben a microrroturas musculares y forman parte del proceso de adaptación. No son un indicador fiable de la calidad del entrenamiento.",
+    "shortDefinition": "Dolor muscular que aparece 24-72 h después del esfuerzo.",
+    "term": "Dolor muscular de aparición tardía"
+  },
+  "hrv": {
+    "$src": "cb0b3d79",
+    "example": "Si tu VFC media es de 65 ms y baja a 45 ms durante varios días, es una señal de alerta que indica la necesidad de recuperar.",
+    "fullDefinition": "La variabilidad de la frecuencia cardiaca (VFC o HRV) mide las variaciones del tiempo entre cada latido (intervalos R-R). Una VFC alta suele indicar una buena recuperación y predominio parasimpático, mientras que una VFC baja puede señalar fatiga, estrés o sobreentrenamiento. Debe medirse en condiciones estandarizadas (al despertar, tumbado) y analizarse a lo largo de varios días.",
+    "shortDefinition": "Variación del tiempo entre latidos, un indicador de recuperación.",
+    "term": "Variabilidad de la frecuencia cardiaca"
+  },
+  "acwr": {
+    "$src": "fdb9831a",
+    "example": "Si tu carga media de las últimas 4 semanas es de 400 TSS y esta semana haces 600 TSS, tu ACWR es de 1,5, dentro de la zona de peligro.",
+    "fullDefinition": "La relación entre carga aguda y crónica (ACWR) compara la carga de entrenamiento de la semana actual (carga aguda) con la media de las 4 semanas anteriores (carga crónica). Se considera óptima una relación de entre 0,8 y 1,3. Por encima de 1,5, el riesgo de lesión aumenta significativamente. Esta relación ayuda a planificar aumentos progresivos de la carga.",
+    "shortDefinition": "Relación entre la carga reciente y la habitual, un indicador del riesgo de lesión.",
+    "term": "Relación entre carga aguda y crónica",
+    "formula": "ACWR = Carga de la semana actual / Carga media de 4 semanas"
+  },
+  "ctl": {
+    "$src": "308d2d71",
+    "example": "Un corredor principiante puede tener una CTL de 30-40, un aficionado constante de 60-80 y un atleta de élite de 100-150 o más.",
+    "fullDefinition": "La CTL es la media móvil exponencial de la carga de entrenamiento de aproximadamente 42 días. Indica la forma adquirida a largo plazo. Una CTL alta señala una buena base de entrenamiento, pero debe construirse de forma progresiva para evitar lesiones.",
+    "shortDefinition": "Carga de entrenamiento crónica que representa la forma a largo plazo.",
+    "term": "Carga de entrenamiento crónica"
+  },
+  "atl": {
+    "$src": "04167bf5",
+    "example": "Durante un bloque de entrenamiento intensivo, tu ATL puede subir a 80-100 TSS al día y generar una fatiga importante.",
+    "fullDefinition": "La ATL es la media móvil exponencial de la carga de entrenamiento de aproximadamente 7 días. Indica la fatiga acumulada recientemente. Una ATL alta respecto a la CTL señala un periodo de carga importante que requerirá recuperación.",
+    "shortDefinition": "Carga de entrenamiento aguda que representa la fatiga reciente.",
+    "term": "Carga de entrenamiento aguda"
+  },
+  "tsb": {
+    "$src": "3af2f6a9",
+    "example": "Después de 3 semanas de carga progresiva, tu TSB puede estar en -20. Tras 10 días de puesta a punto, sube a +15, ideal para una carrera.",
+    "fullDefinition": "El TSB es la diferencia entre la CTL y la ATL (TSB = CTL - ATL). Un TSB positivo indica que el deportista está fresco y potencialmente en condiciones de rendir. Un TSB negativo indica fatiga acumulada. Para una competición importante, se suele buscar un TSB de entre +10 y +25.",
+    "shortDefinition": "Diferencia entre la forma (CTL) y la fatiga (ATL) que indica la frescura.",
+    "term": "Balance de estrés del entrenamiento"
+  },
+  "np": {
+    "$src": "07bdb12d",
+    "example": "En una salida con muchas aceleraciones, puedes tener una potencia media de 180 W, pero una NP de 220 W, que refleja el esfuerzo real.",
+    "fullDefinition": "La potencia normalizada estima la potencia que un ciclista podría haber mantenido de forma constante para producir el mismo coste fisiológico que un esfuerzo variable. Siempre es igual o superior a la potencia media y refleja mejor el estrés real de la sesión, especialmente en recorridos ondulados o critériums.",
+    "shortDefinition": "Potencia normalizada que tiene en cuenta la variabilidad del esfuerzo.",
+    "term": "Potencia normalizada"
+  },
+  "vi": {
+    "$src": "a732fcd4",
+    "example": "Una contrarreloj bien gestionada tendrá un VI de 1,02-1,05, mientras que una carrera en pelotón puede tener un VI de 1,15-1,25.",
+    "fullDefinition": "El índice de variabilidad mide lo regular que ha sido el esfuerzo durante una sesión. Un VI de 1,0 significa un esfuerzo perfectamente constante. Cuanto mayor es el VI, más ha variado el esfuerzo (aceleraciones, cuestas y cambios de ritmo). Para una contrarreloj óptima, se busca un VI cercano a 1,05.",
+    "shortDefinition": "Relación entre la potencia normalizada y la media que indica la regularidad del esfuerzo.",
+    "term": "Índice de variabilidad",
+    "formula": "VI = NP / Potencia media"
+  },
+  "css": {
+    "$src": "f94f31f5",
+    "example": "Con una CSS de 1:40/100 m, tu zona de resistencia estaría alrededor de 1:50/100 m y tus series de umbral alrededor de 1:35-1:40/100 m.",
+    "fullDefinition": "La CSS es la velocidad de nado teóricamente sostenible de forma indefinida sin acumulación de lactato. En la práctica, es el ritmo que puedes mantener durante 1500-2000 m. Sirve de base para definir las zonas de entrenamiento de natación, igual que la VAM en carrera o el FTP en ciclismo.",
+    "shortDefinition": "Velocidad crítica de natación, equivalente al umbral de lactato en el agua.",
+    "term": "Velocidad crítica de natación",
+    "formula": "CSS = (400 m - 200 m) / (Tiempo en 400 m - Tiempo en 200 m)"
+  },
+  "fc-max": {
+    "$src": "ef7dd7fd",
+    "example": "Con una FC máxima de 185 lpm, tu zona 2 (resistencia) estaría aproximadamente en 120-145 lpm según el método de Karvonen.",
+    "fullDefinition": "La FC máxima es el mayor número de latidos por minuto que tu corazón puede alcanzar durante un esfuerzo máximo. Es relativamente estable y disminuye ligeramente con la edad (aproximadamente 1 lpm al año). Sirve de referencia para calcular las zonas de entrenamiento por frecuencia cardiaca. Las fórmulas de estimación (220 menos la edad) son muy imprecisas; es preferible un test de campo.",
+    "shortDefinition": "Número máximo de latidos por minuto que puede alcanzar el corazón.",
+    "term": "Frecuencia cardiaca máxima",
+    "acronym": "FCmáx",
+    "formula": "Estimación: 220 - Edad (poco fiable, ±10-15 lpm)"
+  },
+  "fc-repos": {
+    "$src": "dea0fdf3",
+    "example": "Un principiante puede tener una FC en reposo de 70-80 lpm, mientras que un deportista de resistencia bien entrenado puede bajar a 40-50 lpm.",
+    "fullDefinition": "La FC en reposo se mide al despertar, tumbado, antes de levantarte. Refleja la eficiencia cardiaca y el nivel de entrenamiento de resistencia. Una FC en reposo baja (40-50 lpm en deportistas entrenados) indica un corazón eficiente. Se utiliza en el método de Karvonen para calcular las zonas de entrenamiento con mayor precisión.",
+    "shortDefinition": "Número de latidos por minuto en reposo completo.",
+    "term": "Frecuencia cardiaca en reposo",
+    "acronym": "FC reposo"
+  },
+  "vitesse-critique": {
+    "$src": "586e7dac",
+    "example": "Si tu VC es de 15 km/h, teóricamente puedes mantener ese ritmo (4:00/km) durante 30-40 min. Entrenar a ritmo de VC desarrolla específicamente las fibras musculares de tipo IIa.",
+    "fullDefinition": "La velocidad crítica (VC) marca el límite entre los dominios de esfuerzo intenso y severo. Es el ritmo máximo al que se estabilizan el consumo de oxígeno y el lactato sanguíneo. Por encima de la VC, las reservas anaeróbicas (D') se agotan progresivamente y detenerse se vuelve inevitable. En la práctica, corresponde aproximadamente al ritmo de una carrera de 30-40 minutos. Predice el rendimiento de resistencia con más precisión que el VO2máx por sí solo.",
+    "shortDefinition": "Velocidad máxima sostenible sin acumulación continua de fatiga, límite entre los dominios de esfuerzo intenso y severo.",
+    "term": "Velocidad crítica",
+    "formula": "VC = (Distancia larga - Distancia corta) / (Tiempo largo - Tiempo corto)"
+  },
+  "vo2max": {
+    "$src": "55ac3944",
+    "example": "Una persona sedentaria tiene un VO2máx de 35-40 ml/kg/min, un corredor aficionado entrenado de 50-60 y un atleta de élite mundial de 80-90 o más. El de Kipchoge se estima en unos 85 ml/kg/min.",
+    "fullDefinition": "El VO2máx (consumo máximo de oxígeno) es la cantidad máxima de oxígeno que el cuerpo puede utilizar por minuto durante un esfuerzo intenso. Se expresa en ml/kg/min y es un indicador principal de la capacidad aeróbica. Depende de factores centrales (gasto cardiaco) y periféricos (extracción muscular de O2). Es en gran parte genético, pero puede mejorar un 15-25 % con el entrenamiento.",
+    "shortDefinition": "Consumo máximo de oxígeno, un indicador de la capacidad aeróbica.",
+    "term": "VO2máx"
+  },
+  "aerobic-capacity": {
+    "$src": "4aa097a0",
+    "example": "La capacidad aeróbica mejora principalmente mediante el volumen de entrenamiento en zona 2, que desarrolla las mitocondrias y la capilarización muscular.",
+    "fullDefinition": "La capacidad aeróbica reúne las aptitudes del cuerpo para producir energía utilizando oxígeno. Depende de varios factores: el sistema cardiovascular (aporte de O2), la densidad capilar (distribución), las mitocondrias (utilización) y la disponibilidad de sustratos (glucógeno y grasas). Es la base de todo rendimiento de resistencia.",
+    "shortDefinition": "Capacidad de producir energía mediante el sistema aeróbico utilizando oxígeno.",
+    "term": "Capacidad aeróbica"
+  },
+  "running-economy": {
+    "$src": "f5d1d952",
+    "example": "Los corredores kenianos suelen tener una excelente economía de carrera gracias a unas piernas ligeras, una zancada eficiente y años de correr descalzos durante la infancia.",
+    "fullDefinition": "La economía de carrera mide la cantidad de oxígeno (y, por tanto, de energía) necesaria para mantener una velocidad dada. Dos corredores con el mismo VO2máx pueden rendir de forma muy distinta si uno tiene mejor economía. Depende de la biomecánica, la elasticidad de los tendones, el peso corporal y las fibras musculares. Mejora con los años de práctica y el trabajo técnico.",
+    "shortDefinition": "Eficiencia energética a una velocidad dada: menos O2 significa mejor economía.",
+    "term": "Economía de carrera"
+  },
+  "cadence": {
+    "$src": "3a9c85a4",
+    "example": "La cadencia ideal de 180 pasos por minuto es un mito: varía según la velocidad y la anatomía. Lo importante es evitar cadencias muy bajas (< 160 pasos/min), que aumentan el impacto.",
+    "fullDefinition": "La cadencia es la frecuencia de los movimientos cíclicos: pasos por minuto al correr (normalmente 160-190 en corredores eficientes) o vueltas por minuto en ciclismo (generalmente 80-100 rpm). Una cadencia más alta suele reducir la carga articular y mejorar la economía, pero la cadencia óptima varía según la persona y la situación.",
+    "shortDefinition": "Número de pasos por minuto al correr o de vueltas de pedal por minuto en ciclismo.",
+    "term": "Cadencia"
+  },
+  "power-to-weight": {
+    "$src": "a2e47e5d",
+    "example": "Un ciclista de 75 kg con un FTP de 300 W tiene una relación de 4 W/kg. Para subir el Alpe d'Huez en menos de 1 h hacen falta aproximadamente 5 W/kg.",
+    "fullDefinition": "La relación potencia-peso (W/kg) es un indicador crucial del rendimiento, especialmente en deportes donde debes desplazar tu propio peso (carrera a pie y ciclismo en subida). A igual potencia, un deportista más ligero será más rápido en subida. En ciclismo, un FTP de 4 W/kg corresponde a un buen nivel aficionado y 5-6 W/kg al nivel profesional.",
+    "shortDefinition": "Relación entre la potencia producida y el peso corporal, clave en las subidas.",
+    "term": "Relación potencia-peso",
+    "formula": "Relación = Potencia (W) / Peso corporal (kg)"
+  },
+  "mitochondries": {
+    "$src": "a9ac5c88",
+    "example": "Tras varios meses de entrenamiento de resistencia, la densidad mitocondrial puede aumentar un 50-100 %. Es una de las principales adaptaciones al entrenamiento en zona 2.",
+    "fullDefinition": "Las mitocondrias son orgánulos celulares responsables de producir energía aeróbica (ATP). Cuantas más mitocondrias tengan tus músculos y más eficientes sean, más energía aeróbica podrás producir. El entrenamiento de resistencia, especialmente en zona 2, aumenta significativamente la densidad mitocondrial y la actividad de las enzimas oxidativas.",
+    "shortDefinition": "Centrales energéticas de las células que producen ATP mediante oxidación.",
+    "term": "Mitocondrias"
+  },
+  "capillarisation": {
+    "$src": "8eb75846",
+    "example": "Un deportista de resistencia puede tener 2-3 veces más capilares por fibra muscular que una persona sedentaria. Esta adaptación tarda meses en desarrollarse.",
+    "fullDefinition": "La capilarización es el desarrollo de la red de capilares (los vasos sanguíneos más pequeños) alrededor de las fibras musculares. Una mejor capilarización aumenta el aporte de oxígeno y nutrientes a los músculos y facilita la eliminación de residuos metabólicos. Mejora principalmente mediante el entrenamiento de resistencia a baja intensidad.",
+    "shortDefinition": "Densidad de los pequeños vasos sanguíneos que irrigan los músculos.",
+    "term": "Capilarización"
+  },
+  "fibre-musculaire": {
+    "$src": "d7fd4f06",
+    "example": "Es probable que Kipchoge tenga más de un 90 % de fibras de tipo I en las piernas. Un velocista como Usain Bolt tiene predominio de fibras de tipo II.",
+    "fullDefinition": "Los músculos contienen dos grandes tipos de fibras: tipo I (lentas, aeróbicas y resistentes a la fatiga) y tipo II (rápidas, potentes y fatigables). La proporción es en gran parte genética, pero el entrenamiento puede modificarla ligeramente. Los deportistas de resistencia suelen tener un 70-90 % de fibras de tipo I, mientras que los velocistas tienen más de tipo II.",
+    "shortDefinition": "Fibras lentas (tipo I) y rápidas (tipo II) que determinan las aptitudes musculares.",
+    "term": "Tipos de fibras musculares"
+  },
+  "tempo-run": {
+    "$src": "7ed5e2d4",
+    "example": "Tempo clásico: 15 min de calentamiento, 20-40 min a ritmo tempo (unos 15-20 s/km más lento que tu ritmo de 10 km) y 10 min de vuelta a la calma.",
+    "fullDefinition": "Un rodaje tempo es una sesión continua a un ritmo sostenido pero controlado, normalmente alrededor del 75-85 % de la VAM o en zona 3. El esfuerzo debe ser exigente, pero llevadero: puedes decir frases cortas, aunque no mantener una conversación. Es excelente para mejorar la resistencia al umbral y la economía de carrera.",
+    "shortDefinition": "Carrera sostenida a un ritmo exigente pero controlado, cerca del umbral aeróbico.",
+    "term": "Rodaje tempo"
+  },
+  "threshold": {
+    "$src": "1c7a1b41",
+    "example": "Sesión de umbral: 3 × 10 min al umbral con 3 min de recuperación al trote. El ritmo corresponde aproximadamente al de 15 km o medio maratón.",
+    "fullDefinition": "Las sesiones de umbral trabajan específicamente la intensidad del umbral de lactato (aproximadamente 85-90 % de la VAM, zona 4). Es la intensidad máxima a la que el lactato producido todavía se elimina de forma eficaz. Estas sesiones mejoran la capacidad de mantener un ritmo rápido durante mucho tiempo y son esenciales para distancias de 10 km a maratón.",
+    "shortDefinition": "Trabajo al umbral de lactato, ritmo máximo sostenible durante 45-60 minutos.",
+    "term": "Trabajo de umbral"
+  },
+  "intervals": {
+    "$src": "3b5141e2",
+    "example": "Sesión clásica de VO2máx: 6 × 1000 m al 100 % de la VAM con 2 min de recuperación al trote. Con una VAM de 15 km/h, cada 1000 m se corre en 4:00.",
+    "fullDefinition": "Las series alternan periodos de esfuerzo intenso (90-105 % de la VAM, zona 5) con recuperaciones activas o pasivas. El objetivo es acumular tiempo a alta intensidad para estimular adaptaciones cardiovasculares y neuromusculares. La duración varía según el objetivo: cortas (200-400 m) para la velocidad, medias (800-1000 m) para el VO2máx y largas (1500-2000 m) para el umbral.",
+    "shortDefinition": "Alternancia de esfuerzos intensos y recuperaciones para desarrollar el VO2máx.",
+    "term": "Series"
+  },
+  "fartlek": {
+    "$src": "a0bf69de",
+    "example": "Fartlek en trail: durante 45 min, acelera en cada cuesta, recupera en las bajadas y haz cambios de ritmo de 30 s cuando te apetezca. Deja que tus sensaciones guíen la intensidad.",
+    "fullDefinition": "El fartlek (juego de velocidades en sueco) es un entrenamiento libre en el que el deportista varía el ritmo según las sensaciones o el terreno, sin una estructura rígida. Es excelente para trabajar varios sistemas energéticos en una misma sesión, desarrollar la capacidad de cambiar de ritmo y romper la monotonía de las sesiones estructuradas.",
+    "shortDefinition": "Juego de velocidades con variaciones de ritmo sin una estructura rígida.",
+    "term": "Fartlek"
+  },
+  "brick": {
+    "$src": "a5374e1e",
+    "example": "Transición estándar: 1 h 30 min de bicicleta de resistencia e inmediatamente 20-30 min de carrera. Es normal que los primeros kilómetros corriendo resulten incómodos.",
+    "fullDefinition": "El entrenamiento de transición, o brick, es una sesión específica de triatlón y duatlón que encadena dos disciplinas con poca o ninguna recuperación. La combinación más habitual es bicicleta y carrera a pie. Busca acostumbrar al cuerpo a la transición, especialmente a las piernas, que pasan de pedalear a correr. Se dice que el nombre brick procede de la sensación de tener piernas de ladrillo en las primeras transiciones.",
+    "shortDefinition": "Sesión que encadena dos disciplinas sin descanso, típica del triatlón.",
+    "term": "Entrenamiento de transición"
+  },
+  "recovery-run": {
+    "$src": "8a7ece57",
+    "example": "El día después de una sesión intensa de series: 30-40 min de rodaje muy lento (60-70 % de la FC máxima), centrado en relajarte y recuperar.",
+    "fullDefinition": "El rodaje de recuperación es una salida muy suave en zona 1 cuyo único objetivo es favorecer la recuperación, aumentando ligeramente el flujo sanguíneo sin añadir estrés. El ritmo debe permitir conversar con facilidad. Si no puedes mantener una conversación, vas demasiado rápido. En otras regiones hispanohablantes también se llama trote de recuperación.",
+    "shortDefinition": "Rodaje muy lento para favorecer la recuperación activa.",
+    "term": "Rodaje de recuperación"
+  },
+  "long-run": {
+    "$src": "bfea377b",
+    "example": "Tirada larga para maratón: 2 h 30 min-3 h en zona 2, aproximadamente 1 min/km más lento que tu ritmo de maratón. Aprovéchala para probar la nutrición y la hidratación.",
+    "fullDefinition": "La tirada larga es la sesión clave para desarrollar la resistencia, especialmente importante para medio maratón y maratón. Desarrolla las adaptaciones aeróbicas (capilarización y densidad mitocondrial), mejora el uso de las grasas como combustible y prepara mentalmente para esfuerzos prolongados. El ritmo suele ser de zona 2, a veces con un tramo final más rápido (progresivo). En varios países de América Latina también se llama fondo.",
+    "shortDefinition": "Carrera prolongada que desarrolla la resistencia y las adaptaciones aeróbicas.",
+    "term": "Tirada larga"
+  },
+  "race-pace": {
+    "$src": "f2bdf595",
+    "example": "Ritmo de maratón: tras calentar, 3 × 3 km al ritmo objetivo de maratón con 1 km de recuperación al trote. Si buscas 3 h 30 min, cada tramo de 3 km debe durar 15:00.",
+    "fullDefinition": "Las sesiones a ritmo de competición se realizan exactamente al ritmo previsto para la carrera objetivo. Ayudan a ajustar el ritmo, acostumbran al cuerpo a ese esfuerzo concreto y refuerzan la confianza. El tiempo total a ritmo de competición aumenta progresivamente a lo largo del plan.",
+    "shortDefinition": "Entrenamiento al ritmo específico de la carrera objetivo.",
+    "term": "Ritmo de competición"
+  },
+  "hill-repeats": {
+    "$src": "dd1c3d0d",
+    "example": "Sesión de cuestas: 8-10 repeticiones de 60-90 s en subida a esfuerzo sostenido (RPE 8-9), bajando al trote para recuperar. Busca una cuesta con una pendiente del 6-10 %.",
+    "fullDefinition": "Las series en cuesta consisten en correr en subida a alta intensidad y bajar para recuperar. Desarrollan la fuerza muscular específica de la carrera y la potencia, y mejoran la economía de carrera. También son un excelente trabajo cardiovascular con menor carga articular que las series en llano.",
+    "shortDefinition": "Repeticiones en subida para desarrollar fuerza y potencia.",
+    "term": "Series en cuesta"
+  },
+  "strides": {
+    "$src": "da57ca48",
+    "example": "Al final de un rodaje de recuperación: 4-6 aceleraciones progresivas de 80 m, buscando una zancada fluida y relajada. Recupera por completo entre ellas (andando o al trote suave).",
+    "fullDefinition": "Las rectas progresivas son carreras cortas (80-100 m, 15-20 s) a velocidad submáxima (aproximadamente 90-95 % de la máxima) con una técnica relajada. Suelen hacerse después del calentamiento o al final de un rodaje suave. Mantienen las cualidades de velocidad, mejoran la economía de carrera y preparan el cuerpo para esfuerzos intensos sin generar una fatiga importante.",
+    "shortDefinition": "Aceleraciones cortas y fluidas para trabajar la técnica y la velocidad.",
+    "term": "Rectas progresivas"
+  },
+  "negative-split": {
+    "$src": "260d1053",
+    "example": "Tirada larga de 2 h con parciales negativos: primera hora a 5:30/km y segunda a 5:15/km. Deberías sentirte mejor en la segunda mitad.",
+    "fullDefinition": "Correr con parciales negativos, o negative split, consiste en hacer la segunda mitad de una carrera más rápido que la primera. Se considera una estrategia óptima para pruebas de resistencia porque permite gestionar mejor la energía y evita salir demasiado rápido. En el entrenamiento también es un excelente ejercicio de disciplina y de interpretación de las sensaciones.",
+    "shortDefinition": "Estrategia que consiste en correr la segunda mitad más rápido que la primera.",
+    "term": "Parciales negativos"
+  },
+  "progressive-run": {
+    "$src": "3b2ef4f3",
+    "example": "Progresivo de 1 h: 20 min en zona 2, 20 min en zona 3 y 20 min en zona 4. Cada parte es ligeramente más rápida que la anterior.",
+    "fullDefinition": "Un rodaje progresivo empieza despacio y acelera gradualmente hasta un ritmo sostenido. Enseña a tener paciencia al principio, desarrolla la capacidad de acelerar con fatiga y permite trabajar varias zonas de forma natural en una misma sesión.",
+    "shortDefinition": "Carrera que aumenta gradualmente el ritmo de principio a fin.",
+    "term": "Rodaje progresivo"
+  },
+  "sweet-spot": {
+    "$src": "298b2b63",
+    "example": "Sesión de sweet spot en bicicleta: 2 × 20 min al 90 % del FTP con 5 min de recuperación. Es duro pero sostenible, y puedes hacer otra sesión de calidad 48 horas después.",
+    "fullDefinition": "El sweet spot es una zona de intensidad entre el 84-97 % del FTP (o el 88-93 % del umbral en carrera). Ofrece un excelente equilibrio entre el estímulo de entrenamiento y la capacidad de recuperación: es lo bastante intenso para provocar adaptaciones importantes, pero sin requerir una recuperación prolongada. Es especialmente popular en ciclismo.",
+    "shortDefinition": "Zona de intensidad justo por debajo del umbral con una excelente relación entre esfuerzo y beneficio.",
+    "term": "Sweet spot"
+  },
+  "over-unders": {
+    "$src": "5d16f9e1",
+    "example": "Over-unders en bicicleta: 3 × 12 min alternando 2 min al 105 % del FTP y 1 min al 90 % del FTP, sin pausa. Recupera 5 min entre bloques.",
+    "fullDefinition": "Las alternancias sobre y bajo el umbral, u over-unders, son series que alternan periodos ligeramente por encima del umbral con otros ligeramente por debajo, sin una recuperación real. Desarrollan la capacidad de eliminar lactato mientras se mantiene un esfuerzo alto, simulando las variaciones de ritmo en competición o las aceleraciones tras las subidas.",
+    "shortDefinition": "Series que alternan intensidades justo por encima y por debajo del umbral.",
+    "term": "Alternancias sobre y bajo el umbral"
+  },
+  "surge": {
+    "$src": "573f715e",
+    "example": "Tempo con cambios de ritmo: durante un tempo de 25 min en Z3, introduce cada 5 minutos una aceleración de 30 s a ritmo de 5 km y vuelve inmediatamente al ritmo tempo.",
+    "fullDefinition": "Un cambio de ritmo es una aceleración breve (20-40 segundos) a alta intensidad dentro de un esfuerzo continuo (tempo, tirada larga o competición). A diferencia de una serie clásica, no va seguido de una recuperación suave: el corredor vuelve inmediatamente al ritmo de base. Estos cambios entrenan el ciclo de producción y eliminación de lactato bajo carga y simulan cambios de ritmo de competición (aceleraciones tras curvas, ataques tácticos y cuestas).",
+    "shortDefinition": "Aceleración breve e intensa dentro de un esfuerzo continuo, normalmente de 20-40 segundos.",
+    "term": "Cambio de ritmo"
+  },
+  "sprint": {
+    "$src": "5b4cc04b",
+    "example": "Sesión de esprints: 8 × 100 m al máximo con 2-3 min de recuperación andando o al trote. El ritmo debe ser realmente máximo en cada repetición.",
+    "fullDefinition": "Los esprints son esfuerzos máximos de unos segundos a 30 segundos, en zona 6. Desarrollan la potencia neuromuscular, la capacidad anaeróbica y la explosividad. Aunque parezcan alejados de las necesidades de resistencia, mejoran la economía de carrera y la capacidad de terminar fuerte. La recuperación entre esprints debe ser completa (2-3 min como mínimo).",
+    "shortDefinition": "Esfuerzo máximo muy corto que desarrolla la potencia neuromuscular.",
+    "term": "Esprint"
+  },
+  "pyramide": {
+    "$src": "69a426aa",
+    "example": "Pirámide clásica de VO2máx: 200-400-600-800-600-400-200 m al 100-105 % de la VAM. Recuperación: la mitad del tiempo de esfuerzo.",
+    "fullDefinition": "Una sesión piramidal varía progresivamente la duración de las series: aumenta (200-400-600-800 m) y después disminuye (600-400-200 m), o a la inversa. Esta estructura aporta variedad mental, permite trabajar distintos ritmos en una sesión y enseña a gestionar el esfuerzo. Las pirámides pueden dirigirse a distintas zonas según el objetivo.",
+    "shortDefinition": "Series cuya duración aumenta y después disminuye, o a la inversa.",
+    "term": "Sesión piramidal"
+  },
+  "sortie-longue-progressive": {
+    "$src": "88c5f323",
+    "example": "Tirada larga progresiva para maratón: 2 h 30 min en total, con 1 h 30 min en zona 2 y los últimos 60 minutos a ritmo de maratón. Ideal 3-4 semanas antes de la carrera.",
+    "fullDefinition": "La tirada larga progresiva combina el volumen de una tirada larga clásica con trabajo específico a ritmo de maratón. Empieza en zona 2 y termina con los últimos 30-60 minutos a ritmo de maratón o ligeramente más rápido. Esta sesión simula las condiciones del final del maratón (fatiga y ritmo) y refuerza la confianza.",
+    "shortDefinition": "Tirada larga que termina acelerando hasta el ritmo de maratón.",
+    "term": "Tirada larga progresiva"
+  },
+  "zones-entraînement": {
+    "$src": "18f3420d",
+    "example": "Zoned utiliza 6 zonas: Z1 (recuperación), Z2 (resistencia), Z3 (tempo), Z4 (umbral), Z5 (VO2máx) y Z6 (anaeróbica). Tus zonas se calculan automáticamente a partir de tu FC máxima, FC en reposo y VAM.",
+    "fullDefinition": "Las zonas de entrenamiento dividen la intensidad del esfuerzo en 5 o 6 niveles diferenciados. Cada zona corresponde a adaptaciones fisiológicas específicas. El modelo más habitual usa 5 zonas basadas en la frecuencia cardiaca (método de Karvonen) o el ritmo (porcentaje de la VAM). El entrenamiento polarizado recomienda pasar el 80 % del tiempo en zonas 1-2 (suave) y el 20 % en zonas 4-5 (intenso), evitando la zona gris o zona 3.",
+    "shortDefinition": "Sistema de clasificación de la intensidad basado en la frecuencia cardiaca o el ritmo.",
+    "term": "Zonas de entrenamiento"
+  },
+  "zone-1": {
+    "$src": "80583d6b",
+    "example": "FC en zona 1: si tu FC máxima es de 185 y tu FC en reposo de 50, tu zona 1 es aproximadamente de 117-131 lpm (método de Karvonen). Corriendo, es un ritmo al que casi podrías caminar deprisa.",
+    "fullDefinition": "La zona 1 corresponde a un esfuerzo de recuperación activa, muy suave. La frecuencia cardiaca es baja (50-60 % de la FC máxima o 50-60 % de la FC de reserva). Puedes hablar con facilidad sin quedarte sin aliento. Se utiliza para rodajes de recuperación, calentamientos y vueltas a la calma.",
+    "shortDefinition": "Recuperación activa: esfuerzo muy suave y conversación sin dificultad.",
+    "term": "Zona 1"
+  },
+  "zone-2": {
+    "$src": "31b6f217",
+    "example": "Con una VAM de 15 km/h, la zona 2 corresponde aproximadamente a 10,5-12 km/h, es decir, 5:00-5:45/km. Deberías poder hablar mientras corres.",
+    "fullDefinition": "La zona 2 es la zona de resistencia de base, el núcleo del entrenamiento de resistencia (60-70 % de la FC de reserva, 70-80 % de la VAM). Es el ritmo al que puedes conversar con frases completas. Desarrolla la base aeróbica, la eficiencia metabólica y la capacidad de utilizar grasas como combustible. Debería representar el 80 % del volumen de entrenamiento.",
+    "shortDefinition": "Resistencia de base: ritmo sostenible que permite conversar.",
+    "term": "Zona 2"
+  },
+  "zone-3": {
+    "$src": "c6bf2bb2",
+    "example": "Una sesión tempo de 30 min en zona 3 supone un esfuerzo sostenido pero controlado. Notas que estás trabajando, pero podrías mantenerlo durante 1 h-1 h 30 min.",
+    "fullDefinition": "La zona 3 es una zona intermedia, a menudo llamada zona gris o zona tempo (70-80 % de la FC de reserva, 80-87 % de la VAM). El esfuerzo es moderadamente difícil: puedes hablar con frases cortas. Es útil para sesiones tempo, pero el entrenamiento polarizado recomienda limitar el tiempo en ella y dar prioridad a las zonas 2 y 4-5.",
+    "shortDefinition": "Tempo: zona gris intermedia, de dificultad moderada.",
+    "term": "Zona 3"
+  },
+  "zone-4": {
+    "$src": "fd00879a",
+    "example": "En zona 4, respiras profunda y rápidamente y notas el esfuerzo en los músculos. Es tu ritmo de medio maratón si estás bien entrenado.",
+    "fullDefinition": "La zona 4 corresponde al umbral de lactato (80-90 % de la FC de reserva, 87-93 % de la VAM). Es la intensidad máxima sostenible durante 45-60 minutos para un deportista entrenado. A este nivel, el lactato producido apenas logra eliminarse. Solo puedes decir palabras aisladas. Es la zona de las sesiones de umbral y las carreras de 10 km a medio maratón.",
+    "shortDefinition": "Umbral de lactato: esfuerzo duro, límite de lo sostenible durante un tiempo prolongado.",
+    "term": "Zona 4"
+  },
+  "zone-5": {
+    "$src": "b2b71a54",
+    "example": "Las series de 5 × 1000 m al 100 % de la VAM se hacen en zona 5. Cada repetición es dura y la recuperación entre series es necesaria.",
+    "fullDefinition": "La zona 5 es la zona de desarrollo del VO2máx (90-100 % de la FC de reserva, 93-100 % de la VAM). El esfuerzo es muy intenso y solo se puede mantener 3-8 minutos seguidos. No puedes hablar. Estimula las adaptaciones cardiovasculares máximas y se trabaja principalmente mediante series. Representa aproximadamente el 10-15 % del volumen de entrenamiento en un modelo polarizado.",
+    "shortDefinition": "VO2máx: esfuerzo muy intenso para desarrollar la potencia aeróbica máxima.",
+    "term": "Zona 5"
+  },
+  "zone-6": {
+    "$src": "5e4c805e",
+    "example": "Un esprint de 200 m al final de una carrera o aceleraciones de 30 segundos al máximo corresponden a la zona 6. El esfuerzo es máximo y la recuperación debe ser completa.",
+    "fullDefinition": "La zona 6 es la zona anaeróbica, por encima del VO2máx (> 100 % de la VAM). Es un esfuerzo máximo sostenible solo desde unos segundos hasta 2 minutos. Predomina el sistema anaeróbico, que produce mucho lactato. Desarrolla la potencia neuromuscular, la capacidad de esprint y la tolerancia al lactato. Se trabaja mediante esprints cortos y series muy cortas.",
+    "shortDefinition": "Anaeróbica: esfuerzo máximo, esprints y potencia pura.",
+    "term": "Zona 6"
+  },
+  "endurance-fondamentale": {
+    "$src": "2e427ef0",
+    "example": "El 80 % de tu kilometraje semanal debería ser de resistencia de base. Si corres 50 km por semana, 40 km deberían ser en zona 2.",
+    "fullDefinition": "La resistencia de base es el cimiento de todo entrenamiento de resistencia. Corresponde principalmente a la zona 2 y se caracteriza por un ritmo suave, sostenible durante varias horas. En esta zona se desarrollan adaptaciones fisiológicas esenciales: aumento del volumen sistólico, de la densidad capilar y mitocondrial y de la eficiencia metabólica de las grasas. En carrera se trabaja con rodajes suaves; en otras regiones también se habla de trote suave.",
+    "shortDefinition": "Base del entrenamiento aeróbico, a un ritmo suave y sostenible durante mucho tiempo.",
+    "term": "Resistencia de base"
+  },
+  "seuil-aerobie": {
+    "$src": "66e60058",
+    "example": "El umbral aeróbico suele corresponder al 75-80 % de tu FC máxima o al 70-75 % de tu VAM. Es la intensidad a la que pasas de un esfuerzo suave a uno moderado.",
+    "fullDefinition": "El umbral aeróbico (o VT1, primer umbral ventilatorio) marca el primer aumento significativo del lactato sanguíneo por encima de los valores de reposo (aproximadamente 2 mmol/L). Corresponde aproximadamente al límite superior de la zona 2. Por debajo de este umbral, el esfuerzo puede mantenerse mucho tiempo porque el metabolismo es principalmente aeróbico, con un uso importante de las grasas.",
+    "shortDefinition": "Primer aumento del lactato por encima de los valores de reposo.",
+    "term": "Umbral aeróbico"
+  },
+  "seuil-lactique": {
+    "$src": "7dab7865",
+    "example": "Tu umbral de lactato probablemente corresponde a tu ritmo de 10 km si tienes un nivel medio o al de medio maratón si estás bien entrenado.",
+    "fullDefinition": "El umbral de lactato (o MLSS, máximo estado estable de lactato, o VT2) es la intensidad máxima a la que la producción de lactato iguala su eliminación (aproximadamente 4 mmol/L). Por encima, el lactato se acumula rápidamente. Es la intensidad aproximada de un esfuerzo de una hora (de 10 km a medio maratón según el nivel) y la referencia para las sesiones de umbral.",
+    "shortDefinition": "Intensidad máxima a la que el lactato se mantiene estable, límite de la resistencia prolongada.",
+    "term": "Umbral de lactato",
+    "externalLinks.0.label": "Conceptos de umbral de lactato: ¿hasta qué punto son válidos?"
+  },
+  "capacite-anaerobie": {
+    "$src": "6bea8561",
+    "example": "Las pruebas de 400 m y 800 m de atletismo exigen una gran capacidad anaeróbica. También un final explosivo en los últimos 200 metros de un 5 km.",
+    "fullDefinition": "La capacidad anaeróbica es la cantidad total de energía disponible mediante los sistemas anaeróbicos (fosfocreatina y glucólisis anaeróbica). Determina el rendimiento en esfuerzos cortos e intensos (esprints y finales de carrera). Es relativamente limitada, pero puede mejorar mediante entrenamientos específicos, como esprints repetidos y series muy cortas a intensidad máxima.",
+    "shortDefinition": "Capacidad de producir energía sin oxígeno para esfuerzos máximos cortos.",
+    "term": "Capacidad anaeróbica"
+  },
+  "attaque-talon": {
+    "$src": "ba309172",
+    "example": "Si observas un desgaste marcado en la parte trasera de tus zapatillas, probablemente apoyas de talón. No es necesariamente un problema, especialmente a ritmos lentos.",
+    "fullDefinition": "El apoyo de talón, o de retropié, es un patrón de carrera en el que el talón es la primera parte del pie que toca el suelo. Es el más habitual entre corredores aficionados (aproximadamente 75-80 %). Genera un pico de impacto mayor y un efecto de frenado en cada zancada, al apoyar el pie por delante del centro de gravedad. Carga más las rodillas y las tibias, pero exige relativamente menos a las pantorrillas y al tendón de Aquiles. La transición a otro patrón de apoyo debe ser muy gradual para evitar lesiones.",
+    "shortDefinition": "Patrón de pisada en el que el talón toca el suelo primero.",
+    "term": "Apoyo de talón"
+  },
+  "medio-pied": {
+    "$src": "0dedfe63",
+    "example": "Para trabajar el apoyo de mediopié, prueba ejercicios descalzo sobre hierba: la superficie natural favorece instintivamente un apoyo más plano.",
+    "fullDefinition": "El apoyo de mediopié es un patrón de carrera en el que el pie aterriza plano, con el talón y el antepié tocando el suelo casi a la vez. A menudo se considera el equilibrio biomecánico más eficiente: reduce el pico de impacto frente al apoyo de talón y evita la sobrecarga de pantorrillas y tendón de Aquiles asociada al apoyo de antepié. Favorece un apoyo más cercano al centro de gravedad, que reduce el frenado. Muchos fondistas de élite lo adoptan de forma natural.",
+    "shortDefinition": "Apoyo plano del pie, sin tocar primero con el talón ni con el antepié.",
+    "term": "Apoyo de mediopié"
+  },
+  "avant-pied": {
+    "$src": "229a9028",
+    "example": "Durante series cortas (200 m, 400 m), pasas de forma natural al apoyo de antepié. Es normal y adecuado para esos ritmos rápidos.",
+    "fullDefinition": "El apoyo de antepié es un patrón de carrera en el que la parte delantera del pie, a la altura de los metatarsos, toca el suelo primero. Es habitual entre velocistas y mediofondistas de élite. Elimina el pico de impacto inicial, pero carga mucho las pantorrillas, el tendón de Aquiles y los metatarsos. Es natural a altas velocidades, pero difícil de mantener durante largas distancias para la mayoría de los corredores. Una transición demasiado rápida a este patrón es una causa frecuente de tendinopatía de Aquiles y fracturas por estrés de los metatarsos.",
+    "shortDefinition": "Apoyo en el que la parte delantera del pie (metatarsos) toca el suelo primero.",
+    "term": "Apoyo de antepié"
+  },
+  "pronation": {
+    "$src": "bdb91910",
+    "example": "Si tus zapatillas se desgastan mucho más por la parte interior, probablemente tienes sobrepronación. Consulta a un podólogo deportivo antes de comprar zapatillas correctoras.",
+    "fullDefinition": "La pronación es el giro natural del pie hacia dentro tras el contacto inicial con el suelo. Es un mecanismo esencial de amortiguación: el pie se hunde ligeramente hacia dentro, el arco se aplana y se distribuye la energía del impacto. Una pronación moderada (neutra) es perfectamente normal y deseable. La sobrepronación se asocia a algunas lesiones, como periostitis tibial, fascitis plantar y síndrome femoropatelar, aunque las investigaciones recientes matizan la relación directa entre pronación y lesiones.",
+    "shortDefinition": "Giro natural del pie hacia dentro después de tocar el suelo.",
+    "term": "Pronación"
+  },
+  "supination": {
+    "$src": "fef276d0",
+    "example": "Si el desgaste de tus suelas se concentra en el borde externo, eres supinador. Evita las zapatillas de estabilidad, que agravarían el problema.",
+    "fullDefinition": "La supinación, o pronación insuficiente, es el giro del pie hacia fuera, con el peso principalmente sobre su borde externo. Es el patrón opuesto a la pronación y mucho menos frecuente (aproximadamente 5-10 % de los corredores). Reduce la capacidad natural de amortiguación del pie y aumenta las fuerzas de impacto transmitidas a huesos y articulaciones. Los supinadores tienen mayor riesgo de fracturas por estrés, esguinces de tobillo y síndrome de la cintilla iliotibial. Se suelen recomendar zapatillas neutras con buena amortiguación.",
+    "shortDefinition": "Giro del pie hacia fuera (pronación insuficiente), menos frecuente.",
+    "term": "Supinación"
+  },
+  "oscillation-verticale": {
+    "$src": "ae1e7392",
+    "example": "Si tu reloj muestra una oscilación vertical superior a 10 cm, incorpora ejercicios de técnica (skipping, zarpazos) y fuerza para mejorar la propulsión horizontal.",
+    "fullDefinition": "La oscilación vertical mide la amplitud del movimiento del centro de gravedad hacia arriba y abajo en cada zancada. Los valores habituales van de 6 a 13 cm. Una oscilación alta significa que gran parte de la energía se gasta en subir y bajar en vez de avanzar. Los corredores de élite suelen oscilar menos (6-8 cm) gracias a una mejor economía de carrera. Para reducirla se puede trabajar la cadencia, la estabilidad del tronco, la técnica de carrera y la fuerza de los extensores de cadera. La mayoría de los relojes GPS actuales miden esta variable.",
+    "shortDefinition": "Amplitud del rebote vertical en cada zancada, que conviene minimizar.",
+    "term": "Oscilación vertical"
+  },
+  "temps-contact-sol": {
+    "$src": "57c05843",
+    "example": "Tu TCS baja de 280 ms a ritmo suave a 200 ms a ritmo de 10 km. Esta variación es normal: no intentes tener un TCS corto a todos los ritmos.",
+    "fullDefinition": "El tiempo de contacto con el suelo (TCS) mide en milisegundos cuánto tiempo está el pie en contacto con el suelo en cada zancada. Los corredores de élite tienen un TCS de 160-200 ms, frente a 250-350 ms entre aficionados. Disminuye de forma natural al aumentar la velocidad y la cadencia. Un TCS corto suele reflejar una mayor rigidez musculotendinosa y una restitución más eficiente de la energía elástica. La pliometría, los esprints en cuesta y la técnica de carrera ayudan a reducirlo.",
+    "shortDefinition": "Tiempo que el pie permanece en el suelo en cada zancada.",
+    "term": "Tiempo de contacto con el suelo"
+  },
+  "drop-chaussure": {
+    "$src": "63f219d6",
+    "example": "Si pasas de una zapatilla de 12 mm de drop a una de 4 mm, haz la transición durante 4-6 semanas alternando ambos pares para evitar una tendinopatía de Aquiles.",
+    "fullDefinition": "El drop es la diferencia de altura entre la parte trasera y la delantera de la suela de una zapatilla de correr, expresada en milímetros. Las zapatillas tradicionales tienen 10-12 mm de drop, las intermedias 6-8 mm y las minimalistas 0-4 mm. Un drop alto favorece el apoyo de talón y descarga el tendón de Aquiles. Un drop bajo favorece un apoyo más natural (mediopié o antepié), pero exige más a las pantorrillas y al tendón de Aquiles. La elección debe adaptarse a tu biomecánica y cualquier cambio importante debe hacerse gradualmente.",
+    "shortDefinition": "Diferencia de altura en mm entre el talón y el antepié de la zapatilla.",
+    "term": "Drop de la zapatilla"
+  },
+  "longueur-foulee": {
+    "$src": "aef33e1d",
+    "example": "En vez de intentar alargar la zancada llevando el pie hacia delante, céntrate en un impulso dinámico y un buen movimiento de cadera. La longitud llegará de forma natural.",
+    "fullDefinition": "La longitud de zancada es la distancia recorrida entre dos contactos sucesivos del mismo pie con el suelo. Depende de la longitud de las piernas, la extensión de cadera, la fuerza propulsiva y la velocidad de carrera. La velocidad equivale a la cadencia multiplicada por la longitud de zancada, de modo que aumentar cualquiera de las dos permite acelerar. Sin embargo, una zancada excesivamente larga sitúa el pie demasiado por delante del centro de gravedad, aumentando las fuerzas de frenado y el riesgo de lesión. La zancada óptima se alarga de forma natural con la velocidad, sobre todo gracias a una mayor extensión posterior de cadera y no a adelantar demasiado el pie.",
+    "shortDefinition": "Distancia recorrida por zancada, determinada por la velocidad y las proporciones corporales.",
+    "term": "Longitud de zancada"
+  },
+  "cycle-foulee": {
+    "$src": "8de5936c",
+    "example": "Pide que graben tu carrera a cámara lenta en una cinta: observa las transiciones entre apoyo y vuelo para detectar posibles asimetrías o ineficiencias.",
+    "fullDefinition": "El ciclo de zancada describe la secuencia completa de movimientos entre el contacto inicial de un pie y el siguiente contacto de ese mismo pie. Se divide en dos fases principales: apoyo (contacto con el suelo) y vuelo (suspensión en el aire). Al correr, el apoyo representa aproximadamente el 40 % del ciclo y el vuelo el 60 %, a diferencia de caminar, donde no hay fase aérea. Comprender el ciclo ayuda a detectar ineficiencias biomecánicas y optimizar la técnica de carrera. El vídeo a cámara lenta es la herramienta más habitual para estudiarlo.",
+    "shortDefinition": "Ciclo completo desde un apoyo hasta el siguiente apoyo del mismo pie.",
+    "term": "Ciclo de zancada"
+  },
+  "phase-appui": {
+    "$src": "48bdcf10",
+    "example": "Fortalecer pantorrillas, cuádriceps y glúteos es esencial para gestionar fuerzas de 2-3 veces el peso corporal en cada fase de apoyo.",
+    "fullDefinition": "La fase de apoyo es la parte del ciclo de zancada durante la cual el pie está en contacto con el suelo. Al correr, representa aproximadamente el 40 % del ciclo total (menos a alta velocidad y más a baja velocidad). Se divide en tres subfases: contacto inicial (absorción del impacto), apoyo medio (el cuerpo pasa por encima del pie) e impulso (se genera la fuerza propulsiva). Las fuerzas de reacción del suelo alcanzan 2-3 veces el peso corporal durante esta fase. La mayoría de las lesiones de carrera se producen durante el apoyo, porque las estructuras musculoesqueléticas deben absorber y devolver fuerzas considerables.",
+    "shortDefinition": "Periodo en el que el pie toca el suelo (aproximadamente el 40 % del ciclo de zancada).",
+    "term": "Fase de apoyo"
+  },
+  "phase-envol": {
+    "$src": "9078eb92",
+    "example": "Cuanto más rápido corres, más larga es la fase de vuelo. Por eso los velocistas parecen flotar entre apoyos, mientras que a ritmo suave la zancada se mantiene más cerca del suelo.",
+    "fullDefinition": "La fase de vuelo, o fase aérea, es la parte del ciclo de zancada en la que ningún pie toca el suelo. Es la característica que distingue fundamentalmente correr de caminar. Representa aproximadamente el 60 % del ciclo total y su duración aumenta con la velocidad. El cuerpo sigue una trayectoria balística determinada por la fuerza y la dirección del impulso anterior. Durante esta fase, la pierna libre se recoloca hacia delante para preparar el siguiente apoyo. Una buena recuperación del talón hacia el glúteo (ciclo posterior) mejora la eficiencia de la zancada.",
+    "shortDefinition": "Periodo con ambos pies en el aire (aproximadamente el 60 % del ciclo de zancada).",
+    "term": "Fase de vuelo"
+  },
+  "periostite-tibiale": {
+    "$src": "5d9afc01",
+    "example": "Tras duplicar el kilometraje en dos semanas, notas un dolor sordo a lo largo de la tibia al correr. Reduce el volumen, aplica hielo después del ejercicio y retoma la actividad gradualmente.",
+    "fullDefinition": "La periostitis tibial (síndrome de estrés tibial medial) es una inflamación del periostio, la membrana que recubre la tibia. Se presenta como dolor difuso en su borde interno, normalmente en el tercio medio o inferior. Es una de las lesiones más frecuentes en principiantes o tras un aumento brusco del volumen. Sus causas incluyen un aumento demasiado rápido del kilometraje, superficies duras, zapatillas gastadas o inadecuadas y debilidad muscular del pie y la pantorrilla. La prevención pasa por progresar gradualmente (regla del 10 %), fortalecer los músculos tibiales, usar calzado adecuado y variar las superficies. Si el dolor persiste, es esencial consultar a un médico para descartar una fractura por estrés.",
+    "shortDefinition": "Dolor en el borde interno de la tibia por cargas repetidas sobre el hueso y los tejidos conectivos.",
+    "term": "Periostitis tibial"
+  },
+  "fasciite-plantaire": {
+    "$src": "aae2d33e",
+    "example": "Cada mañana, los primeros pasos te provocan un dolor agudo bajo el talón. Haz rodar una pelota de tenis bajo el pie durante 5 minutos y estira las pantorrillas antes de correr.",
+    "fullDefinition": "La fascitis plantar es una inflamación de la fascia plantar, una banda gruesa de tejido conectivo que une el talón con los dedos y sostiene el arco del pie. Provoca dolor agudo bajo el talón, especialmente intenso en los primeros pasos de la mañana o tras un periodo de inactividad. Los factores de riesgo incluyen sobrecarga (mucho volumen de carrera), rigidez de pantorrillas y tendones de Aquiles, pies planos o cavos, sobrepeso y zapatillas con poco soporte. El tratamiento incluye estiramientos de fascia y pantorrilla, masaje plantar (pelota de tenis), fortalecimiento del pie y, a veces, plantillas. La recuperación puede tardar varios meses. Consulta a un podólogo o médico deportivo si el dolor persiste más de unas semanas.",
+    "shortDefinition": "Inflamación de la fascia plantar que provoca dolor agudo en el talón, sobre todo por la mañana.",
+    "term": "Fascitis plantar"
+  },
+  "syndrome-essuie-glace": {
+    "$src": "8e4a46f5",
+    "example": "En cada bajada, notas un dolor agudo en la cara externa de la rodilla después de 20 minutos. Añade ejercicios de glúteos, como aperturas de cadera de lado y pasos laterales con banda.",
+    "fullDefinition": "El síndrome de la cintilla iliotibial es una lesión por sobreuso en la que la cintilla roza con el cóndilo femoral externo y provoca dolor en la cara externa de la rodilla. Suele aparecer tras cierto tiempo corriendo y empeora en las bajadas. Los factores de riesgo incluyen debilidad de los glúteos (sobre todo del glúteo medio), aumento rápido del kilometraje, bajadas repetidas, desgaste inclinado de las zapatillas y desequilibrios musculares. El tratamiento combina reposo relativo, fortalecimiento de abductores de cadera y glúteos, automasaje de la cintilla con rodillo y corrección de factores biomecánicos. Se recomienda consulta médica si el dolor impide correr.",
+    "shortDefinition": "Dolor en la cara externa de la rodilla por fricción de la cintilla iliotibial.",
+    "term": "Síndrome de la cintilla iliotibial"
+  },
+  "tendinite-achille": {
+    "$src": "85b42ba5",
+    "example": "Después de añadir dos sesiones de series por semana, notas dolor en el tendón de Aquiles por la mañana. Empieza el protocolo excéntrico y reduce temporalmente la intensidad.",
+    "fullDefinition": "La tendinitis de Aquiles (más precisamente, tendinopatía de Aquiles) es una lesión por sobreuso del mayor tendón del cuerpo, que une los músculos de la pantorrilla con el calcáneo. Produce dolor y rigidez detrás del talón o en la parte baja de la pantorrilla, especialmente al empezar la actividad. Sus causas incluyen un aumento rápido de intensidad o volumen (sobre todo sesiones de velocidad), pantorrillas rígidas, un drop insuficiente durante la transición y terreno con desnivel. El tratamiento de referencia es el protocolo excéntrico de Alfredson: bajar lentamente los talones desde un escalón. La recuperación puede tardar 3-6 meses. Una rotura del tendón de Aquiles es una urgencia médica que requiere atención inmediata.",
+    "shortDefinition": "Inflamación o degeneración del tendón de Aquiles que provoca dolor detrás del talón.",
+    "term": "Tendinitis de Aquiles"
+  },
+  "syndrome-rotulien": {
+    "$src": "6e3ba9f1",
+    "example": "Notas un dolor sordo detrás de la rótula al bajar escaleras y tras pasar mucho tiempo sentado. Fortalece cuádriceps y glúteos con sentadillas a una pierna y puentes de glúteos.",
+    "fullDefinition": "El síndrome de dolor femoropatelar, o rodilla del corredor, es una de las causas más comunes de dolor de rodilla en corredores. Produce dolor difuso alrededor o detrás de la rótula, que empeora al subir o bajar escaleras, hacer sentadillas o estar sentado mucho tiempo (signo de la butaca de cine). Las causas son múltiples: debilidad del cuádriceps (sobre todo del vasto medial), debilidad de glúteos, mala alineación de la rótula, sobrecarga de entrenamiento y rigidez de isquiotibiales o cuádriceps. El tratamiento se basa en fortalecer cuádriceps (ejercicios isométricos y después progresivos) y glúteos y en trabajar la propiocepción. El dolor puede tardar varias semanas en desaparecer. Consulta a un fisioterapeuta deportivo para un programa personalizado.",
+    "shortDefinition": "Dolor sordo alrededor o detrás de la rótula, que empeora en las escaleras y al estar sentado mucho tiempo.",
+    "term": "Síndrome femoropatelar"
+  },
+  "fracture-stress": {
+    "$src": "305a854e",
+    "example": "Un dolor puntual en el empeine que empeora al correr y ya no desaparece en reposo podría ser una fractura por estrés de un metatarsiano. Deja de correr y consulta a un médico.",
+    "fullDefinition": "Una fractura por estrés es una pequeña fisura en el hueso causada por la acumulación de cargas mecánicas repetidas sin tiempo suficiente de recuperación. En corredores, las zonas más habituales son la tibia, los metatarsos, el fémur y el calcáneo. El dolor es localizado, empeora con la actividad y acaba persistiendo en reposo. Los factores de riesgo incluyen aumento demasiado rápido del volumen, déficit energético relativo en el deporte (RED-S), baja densidad ósea, déficit de calcio y vitamina D, alteraciones menstruales y superficies muy duras. El diagnóstico suele requerir una resonancia magnética, ya que las radiografías suelen ser normales al principio. El tratamiento exige dejar de correr por completo durante 6-12 semanas, según la localización. Es una lesión grave: consulta inmediatamente a un médico deportivo si la sospechas.",
+    "shortDefinition": "Pequeña fisura ósea por impactos repetidos que requiere varias semanas de reposo completo.",
+    "term": "Fractura por estrés"
+  },
+  "crampe": {
+    "$src": "c2d6fc53",
+    "example": "En el kilómetro 35 de un maratón, se te contrae violentamente la pantorrilla. Para, estira suavemente el músculo, masajéalo y toma electrolitos antes de retomar la marcha gradualmente.",
+    "fullDefinition": "Los calambres asociados al ejercicio son contracciones musculares involuntarias, dolorosas y transitorias durante el esfuerzo o poco después. En corredores afectan sobre todo a pantorrillas, isquiotibiales y cuádriceps. Sus mecanismos exactos siguen en debate. Conviven dos teorías principales: deshidratación y desequilibrio electrolítico (pérdida de sodio, potasio y magnesio) y alteración del control neuromuscular por fatiga. La fatiga muscular parece ser el factor principal. La prevención incluye entrenamiento adecuado al nivel de competición, hidratación con electrolitos y calentamiento suficiente. Durante un calambre, estirar suavemente y masajear el músculo afectado son las respuestas inmediatas más eficaces.",
+    "shortDefinition": "Contracción muscular involuntaria y repentina durante o después del ejercicio.",
+    "term": "Calambre muscular"
+  },
+  "ampoule": {
+    "$src": "bea9de26",
+    "example": "En tu primera tirada larga con zapatillas nuevas, aparece una ampolla en el dedo pequeño. La próxima vez, aplica vaselina y usa calcetines de lana merina.",
+    "fullDefinition": "Las ampollas son lesiones cutáneas muy frecuentes en corredores, causadas por la fricción repetida entre la piel y la zapatilla o el calcetín. Se forman cuando las capas superficiales de la piel se separan y se acumula líquido en el espacio creado. Afectan sobre todo a dedos, talón y planta del pie. Las favorecen las zapatillas mal ajustadas (grandes o pequeñas), los calcetines de algodón que retienen humedad, las distancias largas, el calor y la sudoración excesiva. La mejor estrategia es prevenir: calcetines técnicos antiampollas (fibras sintéticas o lana merina), zapatillas bien ajustadas, vaselina o lubricante antirrozaduras en zonas sensibles y material probado en tiradas largas antes de competir. Nunca pinches una ampolla con un instrumento sin esterilizar para evitar infecciones.",
+    "shortDefinition": "Bolsa de líquido bajo la piel causada por el roce entre el pie y la zapatilla.",
+    "term": "Ampolla"
+  },
+  "ongle-noir": {
+    "$src": "228d2333",
+    "example": "Después de tu primer maratón, la uña del dedo gordo está completamente negra. Para las próximas carreras, elige media talla más y córtate las uñas el día anterior.",
+    "fullDefinition": "La uña negra del corredor, o hematoma subungueal, es una acumulación de sangre bajo la uña por microtraumatismos repetidos del dedo contra la parte superior o delantera de la zapatilla. La uña adquiere un color azul negruzco. Es muy frecuente en corredores de larga distancia, sobre todo en bajadas prolongadas o carreras en asfalto. Los principales factores de riesgo son zapatillas pequeñas (para correr hace falta aproximadamente media talla más que la habitual), cordones flojos que permiten deslizarse al pie, uñas largas y bajadas prolongadas. Se previene con espacio suficiente delante (el ancho de un pulgar entre el dedo más largo y la puntera), uñas recortadas y cordones ajustados. La uña suele caerse sola y vuelve a crecer en unos meses. Consulta a un médico si hay dolor intenso o signos de infección.",
+    "shortDefinition": "Hematoma bajo la uña por golpes repetidos del dedo contra la zapatilla.",
+    "term": "Uña negra"
+  },
+  "syndrome-loges": {
+    "$src": "7df9a1cd",
+    "example": "Cada vez que corres más de 15 minutos, notas una tensión extrema en la parte anterior de la pierna con hormigueo, y todo desaparece 20 minutos después de parar. Es una presentación típica del síndrome compartimental crónico.",
+    "fullDefinition": "El síndrome compartimental se produce cuando aumenta excesivamente la presión dentro de un compartimento muscular, una envoltura fascial inextensible que rodea un grupo muscular. Hay dos formas: el síndrome compartimental crónico por esfuerzo (el más habitual en corredores) y el agudo (urgencia quirúrgica). El crónico provoca dolor creciente, tensión extrema y a veces entumecimiento en la pierna durante el ejercicio, que desaparecen con el reposo en 15-30 minutos. El compartimento anterior de la pierna es el más afectado. Las causas exactas no se conocen bien, pero el aumento del flujo sanguíneo en un espacio limitado parece ser clave. El diagnóstico se confirma midiendo la presión intracompartimental. Primero se prueba un tratamiento conservador (adaptar el entrenamiento y la técnica, plantillas). Si falla, se puede plantear una fasciotomía quirúrgica. Consulta a un médico deportivo ante cualquier dolor de pierna reproducible con el ejercicio que desaparezca en reposo.",
+    "shortDefinition": "Aumento de presión en un compartimento muscular que provoca dolor y tensión durante el ejercicio.",
+    "term": "Síndrome compartimental"
+  },
+  "active-recovery": {
+    "$src": "b6d7f27b",
+    "example": "El día después de un medio maratón, 20-30 minutos de rodaje muy lento o bicicleta suave pueden ayudar a recuperar más rápido que el reposo completo.",
+    "fullDefinition": "La recuperación activa consiste en realizar una actividad física ligera (rodaje muy lento, bicicleta suave o natación tranquila) en vez de reposo completo después de un esfuerzo intenso. Favorece la circulación sanguínea, acelera la eliminación de residuos metabólicos y puede reducir el dolor muscular. Para que resulte beneficiosa, la intensidad debe mantenerse muy baja (zona 1).",
+    "shortDefinition": "Actividad suave tras el esfuerzo para favorecer la eliminación de residuos metabólicos.",
+    "term": "Recuperación activa"
+  },
+  "foam-rolling": {
+    "$src": "041e8622",
+    "example": "Entre 10 y 15 minutos de rodillo en cuádriceps, pantorrillas y cintilla iliotibial tras una sesión de cuestas pueden ayudar a prevenir la acumulación de tensión.",
+    "fullDefinition": "El automasaje con rodillo, o liberación miofascial, consiste en rodar sobre un rodillo de espuma para masajear músculos tensos. Puede mejorar la movilidad, reducir la tensión y potencialmente acelerar la recuperación. Su eficacia científica es moderada, pero muchos deportistas perciben beneficios subjetivos.",
+    "shortDefinition": "Automasaje con un rodillo para liberar tensiones musculares.",
+    "term": "Automasaje con rodillo"
+  },
+  "compression": {
+    "$src": "7d59f683",
+    "example": "Llevar calcetines de compresión durante un vuelo largo antes de una competición o usar botas de compresión neumática tras una sesión dura.",
+    "fullDefinition": "Las prendas de compresión (calcetines, perneras y mallas) aplican una presión graduada sobre los músculos para mejorar el retorno venoso y reducir la oscilación muscular. La evidencia científica sobre el rendimiento es dispar, pero más favorable para la recuperación percibida y la reducción de agujetas. Las botas de compresión neumática (como NormaTec) son más eficaces.",
+    "shortDefinition": "Prendas o dispositivos compresivos para mejorar la recuperación.",
+    "term": "Compresión"
+  },
+  "adaptation": {
+    "$src": "5feeb568",
+    "example": "Después de varias semanas de tiradas largas, tu cuerpo se adapta: más mitocondrias, mejor capilarización y mayor capacidad de almacenar glucógeno.",
+    "fullDefinition": "La adaptación es el proceso fisiológico por el que el cuerpo responde al estímulo de entrenamiento y se vuelve más fuerte y eficiente. Las adaptaciones pueden ser estructurales (densidad ósea y mitocondrias), funcionales (gasto cardiaco y capacidad tampón) o neuromusculares (coordinación y reclutamiento). Requiere el ciclo de estímulo → recuperación → supercompensación.",
+    "shortDefinition": "Proceso por el que el cuerpo mejora su capacidad gracias al entrenamiento.",
+    "term": "Adaptación"
+  },
+  "overtraining": {
+    "$src": "2ddcf535",
+    "example": "Un deportista que aumenta bruscamente el volumen, ignora la fatiga, duerme mal y ve caer su rendimiento pese a entrenar más puede estar sobreentrenado.",
+    "fullDefinition": "El síndrome de sobreentrenamiento (OTS) es un estado de fatiga crónica causado por un desequilibrio prolongado entre carga de entrenamiento y recuperación. Sus síntomas incluyen bajada sostenida del rendimiento, fatiga persistente, alteraciones del sueño, irritabilidad y mayor susceptibilidad a infecciones. La recuperación puede tardar varios meses. Se diferencia de la sobrecarga funcional, una fatiga normal que desaparece en pocos días.",
+    "shortDefinition": "Estado de fatiga crónica por un desequilibrio prolongado entre carga y recuperación.",
+    "term": "Síndrome de sobreentrenamiento"
+  },
+  "overreaching-fonctionnel": {
+    "$src": "58e7bac0",
+    "example": "Durante las 3 semanas de carga anteriores a una descarga, acumulas fatiga (FOR). Tras la semana de recuperación, supercompensas y mejoras tu capacidad.",
+    "fullDefinition": "La sobrecarga funcional (FOR) es una fase de fatiga acumulada de forma intencionada durante un periodo de carga alta. A diferencia del sobreentrenamiento, es una etapa normal y planificada que precede a la supercompensación. Tras unos días de recuperación (5-14 días), el deportista vuelve con mayor capacidad. Es el principio de los bloques de carga seguidos de una descarga.",
+    "shortDefinition": "Fatiga temporal planificada que conduce a la supercompensación tras el descanso.",
+    "term": "Sobrecarga funcional"
+  },
+  "overreaching-non-fonctionnel": {
+    "$src": "4db5641d",
+    "example": "Si tras 2 semanas de descanso no has recuperado tus sensaciones ni tu rendimiento, probablemente estás en NFOR y necesitas prolongar la recuperación.",
+    "fullDefinition": "La sobrecarga no funcional (NFOR) es un estado intermedio entre la sobrecarga funcional y el síndrome de sobreentrenamiento. La fatiga es más profunda y requiere varias semanas (2-8) de recuperación para recuperar el rendimiento. Es una señal de alerta que hay que atender para evitar llegar a un verdadero sobreentrenamiento.",
+    "shortDefinition": "Fatiga excesiva que requiere varias semanas de recuperación.",
+    "term": "Sobrecarga no funcional"
+  },
+  "glycogene": {
+    "$src": "6b4795a6",
+    "example": "Tras una tirada larga de 2 h en zona 2, las reservas musculares de glucógeno se reducen considerablemente. Una comida rica en hidratos de carbono (pasta, arroz o patatas) en las 2 h siguientes acelera su reposición.",
+    "fullDefinition": "El glucógeno es un polisacárido formado por largas cadenas de glucosa, almacenado sobre todo en los músculos (unos 400-500 g) y el hígado (unos 100 g). Es el principal combustible del ejercicio de intensidad moderada a alta (zonas 3-6). Las reservas totales representan unas 2000 kcal, suficientes para unos 90-120 minutos de esfuerzo sostenido. Al agotarse, el cuerpo pasa a oxidar grasas, un proceso más lento que obliga a bajar el ritmo. El glucógeno se repone mediante hidratos de carbono, con una resíntesis óptima en las horas posteriores al esfuerzo.",
+    "shortDefinition": "Forma de almacenamiento de glucosa en músculos e hígado, principal combustible del esfuerzo.",
+    "term": "Glucógeno"
+  },
+  "mur-marathon": {
+    "$src": "be35812d",
+    "example": "Un corredor que sale demasiado rápido en un maratón y no se alimenta con regularidad se arriesga a encontrarse con el muro en el km 32: el ritmo cae de golpe 30-60 segundos por kilómetro.",
+    "fullDefinition": "El muro del maratón es una caída brusca del rendimiento que suele producirse entre los km 30 y 35. Se debe al agotamiento de las reservas de glucógeno muscular y hepático, que obliga al cuerpo a depender casi exclusivamente de la oxidación de grasas, un proceso más lento que no permite mantener un ritmo rápido. Sus síntomas incluyen piernas pesadas, fatiga extrema, dificultad de concentración y, a veces, confusión. La prevención se apoya en tres pilares: carga de hidratos de carbono adecuada antes de la carrera, aporte regular durante el esfuerzo (30-60 g/h) y un planteamiento conservador que preserve el glucógeno.",
+    "shortDefinition": "Fatiga repentina por agotamiento del glucógeno, normalmente hacia el km 30.",
+    "term": "El muro del maratón"
+  },
+  "fenetre-anabolique": {
+    "$src": "42d41036",
+    "example": "Tras una sesión intensa de series, toma un tentempié con 40-50 g de hidratos de carbono y 20 g de proteínas (por ejemplo, leche con cacao o yogur con plátano) en la hora siguiente.",
+    "fullDefinition": "La ventana anabólica es el periodo inmediatamente posterior al ejercicio (tradicionalmente 30-60 minutos) en el que aumenta la sensibilidad a la insulina y la resíntesis de glucógeno es más rápida. Las investigaciones recientes matizan este concepto: la ventana probablemente es más amplia (hasta 2 h) y su importancia depende del contexto (mayor si has entrenado en ayunas o tienes otra sesión el mismo día). Lo ideal es consumir una combinación de hidratos de carbono (1-1,2 g/kg) y proteínas (20-40 g) en las 2 h posteriores al ejercicio para maximizar la recuperación.",
+    "shortDefinition": "Periodo posterior al ejercicio (30-60 min) en el que el cuerpo es más receptivo a los nutrientes de recuperación.",
+    "term": "Ventana anabólica"
+  },
+  "electrolytes": {
+    "$src": "c00bc08b",
+    "example": "En una tirada larga de más de 2 h en verano, añade una pastilla de electrolitos o una pizca de sal al bidón para compensar las pérdidas por sudor.",
+    "fullDefinition": "Los electrolitos son minerales con carga eléctrica disueltos en los líquidos corporales. Los principales son sodio (Na+), potasio (K+), magnesio (Mg2+) y calcio (Ca2+). Son esenciales para la contracción muscular, la transmisión nerviosa, el equilibrio de líquidos y la regulación del pH. El sudor contiene sobre todo sodio (unos 900 mg/L de media) y potasio (unos 200 mg/L). En esfuerzos de menos de 60-90 minutos, el agua suele ser suficiente. Por encima, aportar electrolitos (bebida deportiva, pastilla o pizca de sal) ayuda a mantener el rendimiento, prevenir calambres y favorecer la absorción de agua.",
+    "shortDefinition": "Minerales (sodio, potasio y magnesio) perdidos con el sudor, esenciales para la función muscular.",
+    "term": "Electrolitos"
+  },
+  "hydratation": {
+    "$src": "d150bf35",
+    "example": "Antes de un maratón con calor, pésate antes y después de un entrenamiento similar para estimar tu tasa de sudoración. Durante la carrera, bebe según la sed una bebida con sodio.",
+    "fullDefinition": "La hidratación en carrera consiste en mantener un nivel adecuado de líquidos para sostener las funciones termorreguladoras y cardiovasculares. Una deshidratación del 2 % del peso corporal ya causa una bajada medible del rendimiento (mayor FC, menor flujo sanguíneo y peor termorregulación). La sobrehidratación (hiponatremia) también es peligrosa: beber demasiada agua sin electrolitos diluye el sodio sanguíneo y puede causar náuseas, confusión e incluso coma. La recomendación actual es beber según la sed en vez de seguir un plan rígido, ajustando la ingesta a la temperatura, la humedad y la intensidad del ejercicio.",
+    "shortDefinition": "Mantenimiento del equilibrio de líquidos antes, durante y después del ejercicio para preservar el rendimiento.",
+    "term": "Hidratación"
+  },
+  "gels-energetiques": {
+    "$src": "be6fd43f",
+    "example": "En un maratón, empieza con un gel en el km 5 y después toma uno cada 30 min. Con geles de doble fuente puedes aspirar a 60-90 g de hidratos de carbono por hora para un rendimiento óptimo.",
+    "fullDefinition": "Los geles energéticos son sobres de hidratos de carbono concentrados (normalmente 20-25 g por gel) diseñados para tomarlos durante el ejercicio. Aportan energía de absorción rápida sin necesidad de masticar. La mayoría utiliza maltodextrina o fructosa. Los geles de doble fuente (glucosa y fructosa en una proporción aproximada de 2:1) permiten absorber un máximo de 60-90 g de hidratos de carbono por hora. La regla de oro es probarlos siempre en entrenamiento antes de competir, porque los problemas digestivos son frecuentes. Tómalos con agua, normalmente cada 30-45 minutos en esfuerzos de más de 60-90 minutos.",
+    "shortDefinition": "Suplementos concentrados de hidratos de carbono para mantener la energía durante esfuerzos largos.",
+    "term": "Geles energéticos"
+  },
+  "index-glycemique": {
+    "$src": "605967b6",
+    "example": "La mañana de la carrera, elige un desayuno de IG bajo o moderado (avena y plátano) 3 h antes de la salida. Durante la carrera, pasa a hidratos de carbono de IG alto (geles y bebida deportiva).",
+    "fullDefinition": "El índice glucémico (IG) clasifica los alimentos con hidratos de carbono en una escala de 0 a 100 según la rapidez con que elevan la glucosa sanguínea tras consumirlos. Los de IG alto (>70: pan blanco, miel y dátiles) la elevan rápidamente y son útiles durante el ejercicio y justo después para aportar energía y reponer glucógeno con rapidez. Los de IG bajo (<55: avena, lentejas y boniato) liberan energía gradualmente y son preferibles en comidas previas a correr (2-4 h antes), para un aporte sostenido sin pico de insulina. Los de IG moderado (55-70: arroz basmati y plátano) sirven de transición.",
+    "shortDefinition": "Escala de 0-100 que mide la rapidez con que un alimento eleva la glucosa sanguínea.",
+    "term": "Índice glucémico (IG)"
+  },
+  "charge-glucidique": {
+    "$src": "8adbb090",
+    "example": "Los 3 días anteriores al maratón, pasa a unos 10 g de hidratos de carbono/kg al día: pasta, arroz, pan y fruta. Un corredor de 70 kg buscaría unos 700 g diarios. Reduce la fibra y las grasas para compensar.",
+    "fullDefinition": "La carga de hidratos de carbono, o supercompensación de glucógeno, busca maximizar las reservas musculares de glucógeno antes de una prueba de resistencia. El protocolo moderno consiste en aumentar la ingesta a 8-12 g/kg al día durante los 2-3 días previos a la carrera, reduciendo a la vez el volumen de entrenamiento (puesta a punto). Puede aumentar las reservas un 25-50 % respecto a una dieta normal. Solo resulta beneficiosa para esfuerzos de más de 90 minutos; en distancias menores bastan las reservas normales. No la confundas con comer más: se trata de cambiar la proporción de hidratos, no de duplicar las calorías.",
+    "shortDefinition": "Estrategia de aumentar los hidratos de carbono antes de una carrera larga para maximizar las reservas de glucógeno.",
+    "term": "Carga de hidratos de carbono"
+  },
+  "cafeine": {
+    "$src": "9d299155",
+    "example": "Toma 3-4 mg/kg de cafeína (un café expreso doble o un gel con cafeína) 45 min antes de la carrera. Pruébalo siempre primero en entrenamiento para evaluar tu tolerancia digestiva.",
+    "fullDefinition": "La cafeína es la ayuda ergogénica legal más estudiada y eficaz para el rendimiento de resistencia. Actúa principalmente bloqueando los receptores de adenosina en el cerebro, reduciendo la percepción del esfuerzo y retrasando la fatiga central. También aumenta la movilización de ácidos grasos y puede mejorar la contractilidad muscular. La dosis óptima es de 3-6 mg/kg de peso corporal, 30-60 minutos antes del esfuerzo. Para un corredor de 70 kg son 210-420 mg (aproximadamente 2-4 cafés expresos). Por encima de 6 mg/kg, los efectos secundarios (nerviosismo, problemas digestivos y taquicardia) superan los beneficios. La tolerancia es individual y la sensibilidad disminuye con el consumo habitual.",
+    "shortDefinition": "Ayuda ergogénica legal que mejora el rendimiento de resistencia un 2-4 %.",
+    "term": "Cafeína"
+  },
+  "fer-coureur": {
+    "$src": "610a0768",
+    "example": "Si tienes fatiga persistente y tu rendimiento se estanca pese a entrenar bien, pide una medición de ferritina. Muchos corredores descubren un déficit de hierro mediante un análisis de sangre.",
+    "fullDefinition": "Los corredores necesitan más hierro que la población general por varios mecanismos: hemólisis por impacto (destrucción de glóbulos rojos en los capilares del pie), pérdidas digestivas asociadas al ejercicio, pérdidas por sudor y dilución por aumento del volumen plasmático (pseudoanemia del deportista). El déficit de hierro, incluso sin anemia manifiesta (ferritina <30-50 ng/mL), causa fatiga, bajada del rendimiento, menor VO2máx y peor recuperación. Las mujeres premenopáusicas tienen especial riesgo por la menstruación. Se recomiendan controles periódicos de ferritina y hemoglobina, sobre todo ante fatiga inexplicable. La suplementación debe hacerse bajo supervisión médica.",
+    "shortDefinition": "Mayores necesidades de hierro en corredores, con riesgo de déficit que afecta al rendimiento.",
+    "term": "Hierro en corredores (ferropenia)"
+  },
+  "proteines-recuperation": {
+    "$src": "d5e2484d",
+    "example": "Tras una sesión de cuestas, toma un vaso de leche con cacao (proteínas e hidratos de carbono) o un yogur griego con un plátano. Es sencillo, eficaz y económico.",
+    "fullDefinition": "Las proteínas son clave en la recuperación del corredor porque aportan los aminoácidos necesarios para reparar el daño muscular microscópico y las adaptaciones estructurales del entrenamiento. Se recomienda consumir 20-40 g de proteínas de alta calidad en las 2 h posteriores al ejercicio, idealmente con hidratos de carbono. La calidad importa: las fuentes ricas en leucina (suero de leche, huevos y soja) estimulan mejor la síntesis de proteínas musculares. Para un corredor que entrena regularmente, la ingesta óptima es de 1,4-1,8 g/kg al día, repartida en 3-5 comidas. Las necesidades aumentan en periodos de carga alta y restricción calórica.",
+    "shortDefinition": "Aporte de proteínas tras el esfuerzo para favorecer la reparación muscular y la adaptación.",
+    "term": "Proteínas para la recuperación"
+  },
+  "sodium": {
+    "$src": "69388bc8",
+    "example": "Si ves marcas blancas en tu camiseta después del ejercicio, probablemente pierdes mucho sodio al sudar. Añade sodio a la bebida deportiva (500-700 mg/L) y usa cápsulas de sal en carreras largas.",
+    "fullDefinition": "El sodio es el electrolito más abundante del sudor (unos 900 mg/L de media, con variaciones de 200-1600 mg/L según la persona). Es fundamental para mantener el volumen plasmático, retener líquidos, transmitir impulsos nerviosos y contraer los músculos. Quienes pierden mucho sodio al sudar, reconocibles por las marcas blancas en la ropa, pueden perder 1-2 g de sodio por hora de ejercicio intenso. En esfuerzos prolongados (>2-3 h) se recomienda aportar 300-600 mg/h mediante bebidas deportivas, pastillas o cápsulas de sal. Un déficit importante de sodio (hiponatremia) es una urgencia médica potencialmente mortal, a menudo causada por beber demasiada agua sola.",
+    "shortDefinition": "Principal electrolito del sudor, esencial para retener líquidos y para la función muscular.",
+    "term": "Sodio"
+  },
+  "boisson-isotonique": {
+    "$src": "25e142db",
+    "example": "Prepara una bebida isotónica casera: 500 ml de agua + 30-40 g de maltodextrina + una pizca de sal (1-2 g) + un chorrito de limón para dar sabor. Pruébala en entrenamiento antes de competir.",
+    "fullDefinition": "Una bebida isotónica tiene una osmolalidad similar a la del plasma sanguíneo (unos 280-320 mOsm/kg), lo que permite una absorción rápida en el intestino delgado. Suele contener un 6-8 % de hidratos de carbono (60-80 g/L) y electrolitos (400-800 mg/L de sodio). Es el tipo de bebida más recomendado para sesiones de más de 60-90 minutos: hidrata, aporta energía y repone electrolitos a la vez. Las bebidas hipotónicas (<6 % de hidratos) hidratan más rápido, pero aportan menos energía. Las hipertónicas (>8 %, como los zumos puros) retrasan el vaciado gástrico y pueden causar molestias digestivas durante el ejercicio.",
+    "shortDefinition": "Bebida con una concentración de partículas cercana a la de la sangre que optimiza la absorción de líquidos.",
+    "term": "Bebida isotónica"
+  },
+  "maltodextrine": {
+    "$src": "d2186750",
+    "example": "Para una bebida deportiva casera económica: 60 g de maltodextrina en polvo + 30 g de fructosa + 1 g de sal en 750 ml de agua. Obtienes unos 90 g de hidratos de carbono por hora si bebes el bidón en 1 h.",
+    "fullDefinition": "La maltodextrina es un hidrato de carbono complejo obtenido por hidrólisis parcial del almidón (maíz, trigo o patata). Pese a llamarse complejo, tiene un índice glucémico muy alto (IG 85-105) y se absorbe casi tan rápido como la glucosa pura. Su ventaja es que, a igual concentración, tiene una osmolalidad mucho menor, lo que permite concentrar más hidratos en una bebida sin provocar problemas digestivos. Se transporta en el intestino mediante SGLT1. Al combinarla con fructosa (transportador GLUT5), se supera el límite de absorción de un solo transportador y se alcanzan 90-120 g de hidratos de carbono por hora (proporción maltodextrina:fructosa de 1:0,8 a 2:1).",
+    "shortDefinition": "Polímero de glucosa de absorción rápida, ingrediente principal de bebidas y geles deportivos.",
+    "term": "Maltodextrina"
+  },
+  "ratio-glucose-fructose": {
+    "$src": "1899cc1f",
+    "example": "Los geles Maurten, SiS Beta Fuel y Precision Fuel utilizan esta proporción optimizada de glucosa y fructosa. En la preparación de maratón, busca 80-120 g/h de hidratos de carbono de doble fuente durante la carrera.",
+    "fullDefinition": "La proporción glucosa-fructosa indica la relación entre ambos azúcares en productos de nutrición deportiva. La glucosa (o maltodextrina) y la fructosa utilizan transportadores intestinales distintos (SGLT1 y GLUT5, respectivamente). Al combinarlas, se abren dos vías de absorción simultáneas y se supera el límite de unos 60 g/h de glucosa sola para alcanzar 90-120 g/h. Según los estudios más recientes, la proporción óptima validada por la investigación es aproximadamente 1:0,8 (maltodextrina:fructosa), aunque la clásica de 2:1 sigue siendo muy utilizada. Es la base de los geles y bebidas modernos de doble fuente: más energía absorbida, mejor tolerancia digestiva y una mejora del rendimiento demostrada en esfuerzos de más de 2 h 30 min.",
+    "shortDefinition": "Proporción óptima de glucosa y fructosa en bebidas deportivas para maximizar la absorción de hidratos de carbono.",
+    "term": "Proporción glucosa-fructosa"
+  },
+  "bcaa": {
+    "$src": "27e31786",
+    "example": "En vez de comprar BCAA en polvo, invierte en una buena proteína de suero o simplemente come huevos o yogur griego después del esfuerzo. Tendrás todos los BCAA necesarios y los demás aminoácidos esenciales.",
+    "fullDefinition": "Los BCAA son tres aminoácidos esenciales de cadena ramificada: leucina, isoleucina y valina, que representan aproximadamente el 35 % de los aminoácidos musculares. La leucina es la más importante: activa la vía mTOR, que indica al cuerpo que inicie la síntesis de proteínas musculares. Se han promocionado mucho como suplementos de recuperación, pero la investigación muestra que tomarlos aislados aporta poco si la ingesta diaria de proteínas es suficiente (1,4-1,8 g/kg al día), porque las proteínas completas (suero de leche, huevos y carne) ya contienen abundantes BCAA. Pueden tener un interés marginal en esfuerzos muy largos (ultrarresistencia) o en periodos de restricción calórica severa.",
+    "shortDefinition": "Aminoácidos ramificados (leucina, isoleucina y valina) usados como suplemento, pero poco útiles con suficiente aporte de proteínas.",
+    "term": "BCAA"
+  },
+  "vitamine-d": {
+    "$src": "b659e3d1",
+    "example": "Pide una medición de vitamina D en otoño. Si tu nivel es <30 ng/mL, toma un suplemento de 1000-2000 UI al día de octubre a abril. Es uno de los suplementos más útiles para un corredor en clima templado.",
+    "fullDefinition": "La vitamina D es una hormona esteroidea que la piel sintetiza por acción de los rayos UVB, crucial para absorber calcio, mantener los huesos, la función inmunitaria y la contractilidad muscular. Su déficit (nivel sanguíneo <30 ng/mL) es muy frecuente, sobre todo en corredores que entrenan en interiores o viven en latitudes altas (norte de Francia, Bélgica y Canadá). Las consecuencias son importantes: mayor riesgo de fracturas por estrés, recuperación más lenta, alteración de la función muscular y mayor susceptibilidad a infecciones respiratorias altas. Sin suficiente exposición solar (15-30 min al día con brazos y piernas descubiertos), se suele recomendar un suplemento de 1000-2000 UI al día, idealmente tras un análisis de sangre.",
+    "shortDefinition": "Vitamina esencial para los huesos, la inmunidad y la función muscular, cuyo déficit es frecuente en corredores.",
+    "term": "Vitamina D"
+  }
+}

@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import {
   useCallback,
@@ -23,6 +24,7 @@ import { useLanguage, usePickLocale, usePickLang } from "@/lib/i18n-utils";
 import { localeTo } from "@/lib/seo/locale-to";
 import { preloadWorkoutDetail } from "@/lib/sharedTransition";
 import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/disclosure";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -365,7 +367,7 @@ export function LibraryPage() {
 
   // ── les textes ─────────────────────────────────────────────────────────
 
-  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.` });
+  const seoDescription = pickLocale({ en: `Browse ${allWorkouts.length} science-based training sessions. Filter by family, intensity peak, duration, and more.`, fr: `Parcourez ${allWorkouts.length} séances d'entraînement scientifiques. Filtrez par famille, pic d'intensité, durée et plus.`, it: `Sfoglia ${allWorkouts.length} sedute di allenamento basate sulla scienza. Filtra per famiglia, picco di intensità, durata e altro.`, de: `Entdecke ${allWorkouts.length} wissenschaftlich fundierte Trainingseinheiten. Filtere nach Familie, Intensitätsspitze, Dauer und mehr.`, es: `Explora ${allWorkouts.length} sesiones de entrenamiento con base científica. Filtra por familia, pico de intensidad, duración y más.` });
 
   const query = filters.searchQuery.trim();
   const resultTitle = openFamily
@@ -429,11 +431,13 @@ export function LibraryPage() {
       <div className="zn-lib">
         {/* 1, le catalogue, nommé et compté, et les pages voisines */}
         <header className="zn-lib__head">
-          <span className="zn-kicker">
-            {stats.workouts > 0
-              ? t("catalogueFamilies", { workouts: stats.workouts, families: categories.length })
-              : "\u00a0"}
-          </span>
+          <PageLine>
+            <span className="zn-kicker">
+              {stats.workouts > 0
+                ? t("catalogueFamilies", { workouts: stats.workouts, families: categories.length })
+                : "\u00a0"}
+            </span>
+          </PageLine>
           <h1 className="zn-display zn-lib__title" data-level="2">
             {t("title")}
           </h1>
@@ -740,12 +744,8 @@ export function LibraryPage() {
         </section>
 
         {!isLoading && allWorkouts.length > 0 && (
-          <details className="zn-crawl zn-disclosure">
-            <summary className="zn-disclosure__summary">
-              {t("catalogueIndex")}
-              <ChevronDown className="zn-disclosure__chevron" aria-hidden="true" />
-            </summary>
-            <nav className="zn-disclosure__panel" aria-label={t("catalogueIndex")}>
+          <Disclosure className="zn-crawl" label={t("catalogueIndex")}>
+            <nav aria-label={t("catalogueIndex")}>
               <ul className="zn-crawl__list">
                 {allWorkouts.map((workout) => (
                   <li key={workout.id}>
@@ -756,7 +756,7 @@ export function LibraryPage() {
                 ))}
               </ul>
             </nav>
-          </details>
+          </Disclosure>
         )}
       </div>
 

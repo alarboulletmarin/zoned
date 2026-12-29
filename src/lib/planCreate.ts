@@ -17,6 +17,7 @@ import {
 } from "@/lib/planDates";
 import { sortIntermediateGoals } from "@/lib/intermediateGoalValidation";
 import { parseVma } from "@/lib/paceFields";
+import { walkRunEntry, WALK_RUN_SESSIONS } from "@/lib/planGenerator/walkRun";
 
 /**
  * Le parcours de création d'un plan, sans React.
@@ -147,7 +148,7 @@ export function earliestRaceDate(minWeeks: number, today: string, startThisWeek 
  */
 export function levelOf(form: Pick<PlanForm, "runnerLevel" | "currentWeeklyKm" | "vma">): Difficulty {
   if (form.runnerLevel) return form.runnerLevel;
-  const km = toInt(form.currentWeeklyKm);
+  const km = weeklyKmOf(form.currentWeeklyKm);
   if (km !== undefined) return levelFromWeeklyKm(km);
   const vma = parseVma(form.vma);
   if (vma) return vma < 12 ? "beginner" : vma <= 15 ? "intermediate" : vma <= 18 ? "advanced" : "elite";
@@ -175,6 +176,40 @@ const toInt = (raw: string) => {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 };
 
+/** Le plus grand volume hebdomadaire que le générateur accepte, comme l'import (`importPayload.ts`). */
+export const MAX_WEEKLY_KM = 300;
+
+/** Les km courus par semaine : 0 est une réponse (je ne cours pas encore), le vide n'en est pas une. */
+export function weeklyKmOf(raw: string): number | undefined {
+  const n = parseInt(raw, 10);
+  return Number.isFinite(n) && n >= 0 ? Math.min(n, MAX_WEEKLY_KM) : undefined;
+}
+
+/**
+ * Les km déclarés, tels que le générateur les lit. Débuter au niveau débutant
+ * sans répondre vaut 0 : c'est ce que dit la question, et le repère du niveau
+ * demandait 41 minutes d'affilée la première semaine.
+ */
+function declaredWeeklyKm(form: PlanForm): number | undefined {
+  return weeklyKmOf(form.currentWeeklyKm)
+    ?? ((form.planPurpose === "beginner_start" || form.planPurpose === "return_from_injury") && form.runnerLevel === "beginner" ? 0 : undefined);
+}
+
+/** Le plan commence en alternant course et marche. */
+export function startsWithWalkRun(form: PlanForm): boolean {
+  return walkRunEntry({
+    planPurpose: form.planPurpose,
+    runnerLevel: levelOf(form),
+    currentWeeklyKm: declaredWeeklyKm(form),
+    currentLongRunKm: toInt(form.currentLongRunKm),
+  }) !== null;
+}
+
+/** Les séances par semaine du plan : trois en marche-course, quoi qu'on ait choisi avant. */
+export function sessionsPerWeekOf(form: PlanForm): number {
+  return startsWithWalkRun(form) ? WALK_RUN_SESSIONS : form.daysPerWeek;
+}
+
 /**
  * La configuration du générateur, à partir des réponses. Une seule source
  * pour l'aperçu et la création. `id` et `createdAt` n'entrent pas dans la
@@ -199,7 +234,7 @@ export function buildAssistedConfig(
     raceDate: endDate,
     raceName: race ? form.raceName.trim() || undefined : undefined,
     runnerLevel: levelOf(form),
-    daysPerWeek: form.daysPerWeek,
+    daysPerWeek: sessionsPerWeekOf(form),
     longRunDay: form.longRunDay,
     vma: parseVma(form.vma),
     targetPaceMinKm: pace ? pace / 60 : undefined,
@@ -212,7 +247,7 @@ export function buildAssistedConfig(
     planPurpose: form.planPurpose,
     trainingGoal: form.trainingGoal,
     totalWeeksOverride: race ? undefined : form.totalWeeksOverride,
-    currentWeeklyKm: toInt(form.currentWeeklyKm),
+    currentWeeklyKm: declaredWeeklyKm(form),
     currentLongRunKm: toInt(form.currentLongRunKm),
     includeStrength: form.includeStrength || undefined,
     strengthFrequency: form.includeStrength ? form.strengthFrequency : undefined,

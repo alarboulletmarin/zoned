@@ -16,14 +16,15 @@ import {
 import { toast } from "@/components/ui/toast";
 import { AddWeekToPlanSheet } from "@/components/domain/AddWeekToPlanSheet";
 import { AdaptationPreviewDialog } from "@/components/domain/AdaptationPreviewDialog";
-import { ReschedulePreviewDialog } from "@/components/domain/ReschedulePreviewDialog";
-import { UnavailabilityManager } from "@/components/domain/UnavailabilityManager";
-import { formatDateMedium, formatDateShort, formatWeekday, usePickLocale } from "@/lib/i18n-utils";
+import { AdaptPlanSheet } from "@/components/domain/plan/AdaptPlanSheet";
+import { formatDate, formatDateMedium, formatDateShort, formatWeekday, usePickLang, usePickLocale } from "@/lib/i18n-utils";
+import { repeatWeekLimit, repeatWeekReason, weeksWithRepeat } from "@/lib/planGenerator/repeatWeek";
+import { planLastDay } from "@/lib/planDates";
 import { SESSION_TYPE_LABELS } from "@/lib/labels";
 import type { TrainingPlan } from "@/types/plan";
 import type { usePlanActions } from "./usePlanActions";
 
-export type PlanDialog = "dates" | "unavailability" | "addWeek" | "duplicate" | "rename" | "delete" | null;
+export type PlanDialog = "dates" | "repeatWeek" | "adapt" | "addWeek" | "duplicate" | "rename" | "delete" | null;
 
 interface PlanDialogsProps {
   plan: TrainingPlan;
@@ -49,7 +50,7 @@ function nextMondayIso(): { iso: string; date: Date } {
 
 /**
  * Les boîtes de la page d'un plan, celles qu'elle avait déjà : les dates,
- * les indisponibilités et leur réorganisation, l'ajout d'une semaine,
+ * Adapter mon plan, l'ajout d'une semaine,
  * l'adaptation, la validation d'une semaine, la suppression ; plus renommer
  * et dupliquer, qui vivaient sur /plans et que le menu ··· reprend.
  */
@@ -71,6 +72,7 @@ export function PlanDialogs({
     actions.recoverySummaryMode === "easy" && plan.raceDebrief?.appliedMode !== "no_run"
       ? "easyAgain"
       : actions.recoverySummaryMode;
+  const pick = usePickLang();
   const pickLocale = usePickLocale();
   const [startDate, setStartDate] = useState("");
   const [name, setName] = useState("");
@@ -121,18 +123,25 @@ export function PlanDialogs({
   })();
 
   const monday = nextMondayIso();
+  const repeatReason = repeatWeekReason(plan, selectedWeek);
+  const repeatEnd = planLastDay(plan.config.startDate || plan.config.createdAt, weeksWithRepeat(plan, selectedWeek));
 
   return (
     <>
-      <UnavailabilityManager
-        open={dialog === "unavailability"}
-        onOpenChange={close}
-        planId={plan.id}
-        unavailabilities={plan.config.unavailabilities ?? []}
-        onSave={(items) => {
-          if (actions.saveUnavailabilities(items)) onClose();
-        }}
-      />
+      <Dialog open={dialog === "repeatWeek"} onOpenChange={close}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("repeatWeek.title")}</DialogTitle>
+            <DialogDescription>{t("repeatWeek.confirm", { week: selectedWeek, date: formatDate(repeatEnd, { weekday: "short", day: "numeric", month: "long" }) })}</DialogDescription>
+          </DialogHeader>
+          {repeatReason && <Alert kind="warning">{t(`repeatWeek.${repeatReason}`, { max: repeatWeekLimit(plan) })}</Alert>}
+          <DialogFooter>
+            <DialogClose asChild><Button variant="outline">{t("common:actions.cancel")}</Button></DialogClose>
+            <Button disabled={repeatReason !== null} onClick={() => { if (actions.repeatDisplayedWeek(selectedWeek)) onClose(); }}>{t("repeatWeek.title")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <AdaptPlanSheet plan={plan} open={dialog === "adapt"} onOpenChange={close} onChanged={reload} />
 
       <AddWeekToPlanSheet
         plan={plan}
@@ -141,24 +150,15 @@ export function PlanDialogs({
         onMerged={reload}
       />
 
-      <ReschedulePreviewDialog
-        open={actions.reschedulePreview !== null}
-        onOpenChange={(open) => {
-          if (!open) actions.setReschedulePreview(null);
-        }}
-        changes={actions.reschedulePreview?.changes ?? []}
-        workoutNames={workoutNames}
-        onApply={actions.applyReschedule}
-      />
-
       <AdaptationPreviewDialog
         open={actions.adaptationPreview !== null}
         onOpenChange={(open) => {
           if (!open) actions.setAdaptationPreview(null);
         }}
         changes={actions.adaptationPreview?.changes ?? []}
-        summary={actions.adaptationPreview?.summary ?? ""}
-        summaryEn={actions.adaptationPreview?.summaryEn ?? ""}
+        sessionChanges={actions.adaptationPreview?.sessionChanges}
+        plan={actions.adaptationPreview?.updatedPlan}
+        summary={pick(actions.adaptationPreview, "summary")}
         onApply={actions.applyAdaptation}
       />
 
@@ -169,7 +169,6 @@ export function PlanDialogs({
         }}
         changes={actions.recoveryPreview?.changes ?? []}
         summary={t(`raceRecovery.preview.${recoverySummary}`)}
-        summaryEn={t(`raceRecovery.preview.${recoverySummary}`)}
         workoutNames={workoutNames}
         onApply={actions.applyRecovery}
       />

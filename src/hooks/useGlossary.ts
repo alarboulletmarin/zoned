@@ -1,4 +1,3 @@
-import { extraLanguages, useLanguage } from "@/lib/i18n-utils";
 import { useState, useEffect, useMemo } from "react";
 import type {
   GlossaryTerm,
@@ -120,62 +119,6 @@ export function useGlossaryCategoryInfo(
 ): GlossaryCategoryInfo | undefined {
   if (!categoryId) return undefined;
   return getCategoryInfoSync(categoryId);
-}
-
-/**
- * Hook to get terms filtered by category
- */
-export function useGlossaryByCategory(
-  category: GlossaryCategory | "all"
-): UseGlossaryResult {
-  const { terms: allTerms, isLoading, error } = useGlossary();
-
-  const terms = useMemo(() => {
-    if (category === "all") {
-      return allTerms;
-    }
-    return allTerms.filter((t) => t.category === category);
-  }, [allTerms, category]);
-
-  return { terms, isLoading, error };
-}
-
-/**
- * Hook to search glossary terms
- */
-export function useGlossarySearch(query: string): UseGlossaryResult {
-  const lang = useLanguage();
-  const { terms: allTerms, isLoading, error } = useGlossary();
-
-  const terms = useMemo(() => {
-    const normalizedQuery = query.toLowerCase().trim();
-
-    if (!normalizedQuery) {
-      return allTerms;
-    }
-
-    return allTerms.filter((term) => {
-      const searchableText = [
-        term.term,
-        term.termEn,
-        term.acronym,
-        term.shortDefinition,
-        term.shortDefinitionEn,
-        ...(term.keywords ?? []),
-        ...extraLanguages(term, "term"),
-        ...extraLanguages(term, "shortDefinition"),
-        ...extraLanguages(term, "acronym"),
-        ...extraLanguages(term, "keywords"),
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-      return searchableText.includes(normalizedQuery);
-    });
-  }, [allTerms, query, lang]);
-
-  return { terms, isLoading, error };
 }
 
 /**

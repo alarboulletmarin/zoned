@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useTranslation } from "react-i18next";
 import { SEOHead } from "@/components/seo";
 import { SheetRow } from "@/components/domain/article/SheetList";
@@ -37,6 +38,7 @@ export function GuidesPage() {
 
       <div className="zn-sheetpage">
         <header className="zn-sheetpage__head">
+          <PageLine />
           <h1 className="zn-display" data-level="2">
             {t("guides.heading")}
           </h1>

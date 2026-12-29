@@ -5,6 +5,7 @@ import { computePlanStats } from "@/lib/planStats";
 import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import type { TrainingPlan } from "@/types/plan";
 import { usePlanFormats } from "./planFormat";
+import { preparationWeeks, raceDateOf } from "@/lib/planUtils";
 
 interface PlanSummaryRowProps {
   plan: TrainingPlan;
@@ -22,15 +23,15 @@ export function PlanSummaryRow({ plan, end, onOpen }: PlanSummaryRowProps) {
   const { t } = useTranslation("plan");
   const f = usePlanFormats();
   const km = useMemo(() => Math.round(computePlanStats(plan).totalEstimatedKm), [plan]);
-  const raceDate = plan.config.raceDate?.split("T")[0];
-  const count = plan.totalWeeks;
+  const raceDate = raceDateOf(plan);
+  const count = preparationWeeks(plan);
   const date = f.dayDate(raceDate ?? end);
   // Un plan sans kilomètres (renfo, vélo seul) ne dit pas 0 km.
   const base =
     km > 0
       ? t(raceDate ? "page.summary.race" : "page.summary.end", { count, km, date })
       : t(raceDate ? "page.sheet.subtitleRace" : "page.sheet.subtitle", { count, date });
-  const text = hasRaceRecovery(plan) ? base + t("raceRecovery.included") : base;
+  const text = hasRaceRecovery(plan) ? base + t("raceRecovery.included", { count: plan.totalWeeks - count }) : base;
 
   return (
     <button type="button" className="zn-plansummary" aria-label={`${text}. ${t("page.summary.label")}`} onClick={onOpen}>

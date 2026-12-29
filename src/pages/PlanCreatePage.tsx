@@ -25,6 +25,9 @@ import {
   planEndOf,
   planStartOf,
   planWeeksOf,
+  sessionsPerWeekOf,
+  startsWithWalkRun,
+  weeklyKmOf,
   type PlanForm,
   type PlanGoal,
 } from "@/lib/planCreate";
@@ -214,7 +217,9 @@ export function PlanCreatePage() {
      l'aperçu. */
   const wide = useMediaQuery("(min-width: 1024px)");
   const withAside = wide && (step === "date" || step === "path" || step === "you");
-  const liveNeeded = step === "preview" || withAside;
+  // Un volume déclaré demande le plan dès cet écran : sa semaine 1 dit s'il tient.
+  const declaredKm = weeklyKmOf(form.currentWeeklyKm);
+  const liveNeeded = step === "preview" || withAside || (step === "you" && !!declaredKm);
   const liveConfig = useMemo(() => {
     if (prebuilt || !goalKey || !dateOk || !liveNeeded) return null;
     const settled: PlanForm = { ...form, ...(JSON.parse(textLater) as TypedFields) };
@@ -351,7 +356,20 @@ export function PlanCreatePage() {
           />
         );
       case "you":
-        return <YouScreen form={form} patch={patch} onContinue={() => go("preview")} />;
+        return (
+          <YouScreen
+            form={form}
+            patch={patch}
+            onContinue={() => go("preview")}
+            // Pas le plan d'une réponse précédente, encore à l'écran pendant le calcul.
+            firstWeekKm={
+              live.plan?.config.currentWeeklyKm === declaredKm &&
+              live.plan?.config.daysPerWeek === sessionsPerWeekOf(form)
+                ? live.plan?.weeks[0]?.targetKm
+                : undefined
+            }
+          />
+        );
       case "preview":
         return (
           <PreviewScreen
@@ -364,8 +382,8 @@ export function PlanCreatePage() {
             start={anchored?.ok ? anchored.startDate : start}
             raceDate={isRace ? form.raceDate : null}
             raceName={isRace ? form.raceName.trim() || null : null}
-            sessionsPerWeek={prebuilt ? prebuilt.sessionsPerWeek : form.daysPerWeek}
-            noVma={!prebuilt && !vma}
+            sessionsPerWeek={prebuilt ? prebuilt.sessionsPerWeek : sessionsPerWeekOf(form)}
+            noVma={!prebuilt && !vma && (form.planPurpose === "race" || !startsWithWalkRun(form))}
             onCreate={handleCreate}
             creating={isGenerating}
             blocked={!goalsValidation.valid}
@@ -440,7 +458,7 @@ export function PlanCreatePage() {
               raceDate={form.raceDate}
               weeks={weeks}
               start={start}
-              week={step === "you" ? { days: form.daysPerWeek, longRunDay: form.longRunDay } : null}
+              week={step === "you" ? { days: sessionsPerWeekOf(form), longRunDay: form.longRunDay } : null}
               plan={dateOk ? plan : null}
               busy={live.busy}
             />

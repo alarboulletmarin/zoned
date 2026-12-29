@@ -26,6 +26,7 @@
       "noAccount": "No account"
     },
     "hero": {
+      "beginner": "New to running? Go from zero to 30 minutes",
       "head": "Training",
       "tail": "without the noise",
       "accent": [

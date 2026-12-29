@@ -14,27 +14,14 @@
  * unique, cibles à 44 px.
  */
 
-/* La colonne est étroite et CENTRÉE sur le téléphone, et lorsqu'il n'y a
- * pas de semaine à poser à côté de la séance.
- *
- * Le reste de l'app est aligné à gauche dans une colonne large, ce qui est
- * juste pour une page qu'on lit. Une séance seule dans ce cadre se collait
- * à gauche : ~700 px de vide à droite, et un dessin seul au milieu de rien.
- * L'écran de dix secondes n'a pas de colonne à remplir, il a un centre.
- *
- * Dès 900 px, une semaine ouverte quitte cette colonne et prend celle de la
- * page : la liste des jours à gauche, la séance à droite. Le TEXTE de la
- * séance reste aligné à gauche. Un titre centré se lirait moins bien. */
+/* Le cadre est celui de toutes les pages, aligné à gauche. Dès 900 px, une
+ * semaine ouverte pose la liste des jours à côté de la séance. */
 .zn-cockpit {
   display: flex;
   flex-direction: column;
   gap: var(--sp-11);
   inline-size: 100%;
-  max-inline-size: 620px;
-  margin-inline: auto;
-  /* .zn-page already pays the side margin once. */
-  padding-inline: 0;
-  padding-block: var(--sp-14) var(--sp-16);
+  padding-block-end: var(--sp-16);
 }
 
 /* ── La réponse ─────────────────────────────────────────────────────────── */
@@ -388,19 +375,15 @@
    elle passe à 604. Puis les anneaux de la semaine, repliés en bande sous
    la liste des jours : 90 px de bande et 14 d'écart, elle passe à 708.
 
-   La valeur est celle d'un jour de séance, l'état pour lequel cet écran est
-   fait. Mesurée au navigateur, pas calculée, sur la même semaine à neuf
-   largeurs : 604 px à partir de 768, 557 de 430 à 640, 632 à 390 et 648 à
-   360, les plus étroits repliant une ligne de plus sur la position dans le
-   plan.    On garde la valeur des larges, comme depuis toujours. La bande des
-   anneaux y ajoute 104 px partout (140 sous 375 px, où son texte passe sous
-   les anneaux), mesurés au navigateur le 19 novembre 2026. Dès 900 px la
-   réserve est celle de la liste à côté de la séance, mesurée plus bas.
-   Toute retouche aux écarts de `.zn-cockpit__answer`, à la réserve du titre,
-   au créneau de `.zn-cockpit__day-bar`, à la rangée de `.zn-cockpit__day-kinds`
-   ou à la réserve de `.zn-cockpit__how` invalide ces nombres. */
+   Mesurée au navigateur le 26 décembre 2026 avec un plan ouvert : 900 px
+   de 641 à 899, 851 de 430 à 640, 943 en dessous, où le texte des anneaux
+   passe sous eux. Dès 900 px la réserve est celle de la liste à côté de la
+   séance, mesurée plus bas. Toute retouche aux écarts de
+   `.zn-cockpit__answer`, à la réserve du titre, au créneau de
+   `.zn-cockpit__day-bar`, à la rangée de `.zn-cockpit__day-kinds` ou à la
+   réserve de `.zn-cockpit__how` invalide ces nombres. */
 .zn-cockpit__hold {
-  min-block-size: 708px;
+  min-block-size: 900px;
 }
 
 /* ── La bande des sept jours ────────────────────────────────────────────────
@@ -911,6 +894,13 @@
    il propose ; le seul aplat de l'écran reste voir le détail. */
 .zn-cockpit__add {
   align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+}
+
+.zn-cockpit__add > .zn-btn {
+  flex: 1 1 auto;
 }
 
 
@@ -1686,16 +1676,20 @@
 @media (max-width: 640px) {
   .zn-cockpit {
     gap: var(--sp-10);
-    padding-block-start: var(--sp-11);
   }
 
   .zn-cockpit__art {
     --slot-w: 98px;
   }
 
-  /* 557 mesurés de 430 à 640, plus les 104 de la bande des anneaux. */
   .zn-cockpit__hold {
-    min-block-size: 664px;
+    min-block-size: 851px;
+  }
+}
+
+@media (max-width: 429px) {
+  .zn-cockpit__hold {
+    min-block-size: 943px;
   }
 }
 
@@ -2150,7 +2144,9 @@
 .zn-cockpit__date {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--sp-3);
+  min-block-size: var(--sp-14);
 }
 
 /* La seconde ligne est réservée, vide sur aujourd'hui : elle garde sa
@@ -2332,60 +2328,37 @@
 }
 
 @media (min-width: 900px) {
-  /* La page paie déjà sa marge. Une seconde, dans le cockpit, rétrécissait
-     les deux colonnes sans les aligner sur le reste de l'app. La largeur
-     est celle du premier rendu : la lecture du plan arrive une frame plus
-     tard, et un cockpit qui s'élargit à ce moment-là déplace la figure. */
-  .zn-cockpit {
-    max-inline-size: none;
-    padding-inline: 0;
-    padding-block-start: var(--sp-18);
+  /* La date sur la ligne au-dessus du titre, comme partout (`PageLine`,
+     shell.css), et le retour à aujourd'hui à côté : choisir un autre jour ne
+     décale rien. */
+  .zn-cockpit__date {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--sp-10);
+    block-size: var(--sp-14);
+    margin-block-end: calc(var(--sp-4) - var(--sp-7));
   }
 
-  /* Sans semaine, la réponse reste la colonne du téléphone, au centre.
-     L'élargir recollait le titre à gauche dans un champ vide. La figure
-     suit le bord gauche de cette colonne. Pendant le premier rendu elle
-     reste au bord de la page, là où la semaine la posera : la déplacer
-     au moment où le plan arrive ferait sauter le dessin. */
-  .zn-cockpit:not(:has(.zn-cockpit__split)) .zn-cockpit__resume {
-    max-inline-size: 620px;
-    margin-inline: auto;
-    inline-size: 100%;
-  }
-
-  /* Sans plan, deux colonnes : les choix, puis l'aperçu et son bouton. */
-  .zn-cockpit:has(.zn-tup) .zn-cockpit__resume,
-  .zn-cockpit:has(.zn-tempty) .zn-cockpit__resume {
-    max-inline-size: 1080px;
-  }
-
-  .zn-cockpit:not(:has(.zn-cockpit__split)):not([data-pending]) .zn-cockpit__art {
-    margin-inline-start: max(0px, calc((100% - 620px) / 2));
-  }
-
-  /* Mesuré au navigateur, 1440 px, un jour de séance, journal vide :
-     862 px. Depuis les anneaux de la semaine, c'est la colonne de droite qui
-     donne la hauteur (commutateur, liste des sept jours, puis la carte des
-     anneaux), et la séance s'étire sur elle : le nombre ne dépend plus du
-     jour choisi. Un journal non vide ajoute la ligne hors plan, 76 px de
-     plus ; on garde la valeur sans, l'état d'arrivée de quelqu'un qui n'a
-     rien noté. C'était 607 avant les anneaux. Toute retouche aux écarts du
-     bureau ou à la carte des anneaux invalide ce nombre. */
+  /* Mesuré au navigateur le 26 décembre 2026 : 797 px à 1440, journal vide.
+     C'est la colonne de droite (liste des sept jours, puis les anneaux) qui
+     donne la hauteur, elle ne dépend pas du jour choisi. Toute retouche aux
+     écarts du bureau ou aux anneaux invalide ce nombre. */
   .zn-cockpit__hold {
-    min-block-size: 862px;
+    min-block-size: 797px;
   }
 
   /* Le retour à aujourd'hui suit l'écart. En bout de ligne, sur la largeur
      de la page, il s'en éloignait d'un écran. */
-  .zn-cockpit:has(.zn-cockpit__split) .zn-cockpit__date-row {
+  .zn-cockpit__date-row {
     justify-content: flex-start;
     gap: var(--sp-8);
   }
 
   /* Le bureau n'est pas une version dilatée du téléphone. La journée est
-     l'objet principal : elle prend la surface encre et la semaine devient son
-     index. Cette opposition évite deux colonnes pâles de même poids, qui ne
-     disent pas où regarder en premier. */
+     l'objet principal, sous le logo comme le titre de toute autre page ; la
+     semaine est son index, derrière un filet. La journée était un panneau
+     teinté : son titre partait 72 px plus à droite que tous les autres. */
   .zn-cockpit__split {
     grid-template-columns: minmax(440px, 1.18fr) minmax(300px, 0.82fr);
     grid-template-areas:
@@ -2422,7 +2395,7 @@
   }
 
   .zn-cockpit__split-switch {
-    padding: var(--sp-10) 0 0 var(--sp-14);
+    padding: 0 0 0 var(--sp-14);
   }
 
   .zn-cockpit__split-grid {
@@ -2442,8 +2415,22 @@
        plus haut, donc choisir un autre jour ne déplace ni la liste ni le
        bilan. Pas de défilement interne : ce qui dépasse allonge la page. */
     display: grid;
-    padding: clamp(var(--sp-16), 5vw, var(--sp-20));
-    background: var(--surface-band);
+    padding-inline-end: var(--sp-14);
+    border-inline-end: var(--border-divider);
+  }
+
+  /* Le jour est déjà sur la ligne de date : ici l'étiquette suit le titre, et
+     un jour de repos garde sa place sans la remplir. */
+  .zn-cockpit__split-answer .zn-cockpit__answer > .zn-kicker {
+    order: 1;
+  }
+
+  .zn-cockpit__split-answer .zn-cockpit__answer > .zn-kicker ~ :not(h1, .zn-cockpit__title-row) {
+    order: 2;
+  }
+
+  .zn-cockpit__split-answer .zn-cockpit__answer > .zn-kicker:has(+ h1) {
+    visibility: hidden;
   }
 
   .zn-cockpit__split-answer .zn-cockpit__day-pane {
@@ -2482,8 +2469,7 @@
 
   .zn-cockpit__split-review:not(:has(> :nth-child(2))) {
     display: block;
-    padding: var(--sp-16) clamp(var(--sp-14), 4vw, var(--sp-18));
-    background: var(--surface-band);
+    border-block-start: var(--border-divider);
   }
 
   .zn-cockpit__split-review:not(:has(> :nth-child(2))) > .zn-wreview[data-variant="bare"] {

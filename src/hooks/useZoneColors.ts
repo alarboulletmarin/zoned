@@ -48,35 +48,10 @@ const ZONE_COLORS_BY_DISCIPLINE: Record<Discipline, ZoneColorMap> = {
 };
 
 /**
- * Discipline accent, single hue for plan-level visual cues (calendar dots,
- * sparklines, badges) where the full zone ramp would be visual noise.
- */
-const DISCIPLINE_ACCENT: Record<Discipline, string> = {
-  running: "var(--primary)",
-  cycling: "var(--discipline-cycling)",
-  swimming: "var(--discipline-swimming)",
-};
-
-/** Non-hook accessor (use inside .ts utilities, not React components). */
-export function getZoneColors(discipline: Discipline = "running"): ZoneColorMap {
-  return ZONE_COLORS_BY_DISCIPLINE[discipline];
-}
-
-/** Non-hook accessor for discipline accent color. */
-export function getDisciplineAccent(discipline: Discipline = "running"): string {
-  return DISCIPLINE_ACCENT[discipline];
-}
-
-/**
  * React hook variant, memoized so consumers can pass the result to dependency
  * arrays without re-rendering on every parent update. Discipline defaults to
  * "running" so legacy call sites keep working.
  */
 export function useZoneColors(discipline: Discipline = "running"): ZoneColorMap {
   return useMemo(() => ZONE_COLORS_BY_DISCIPLINE[discipline], [discipline]);
-}
-
-/** React hook variant for discipline accent. */
-export function useDisciplineAccent(discipline: Discipline = "running"): string {
-  return useMemo(() => DISCIPLINE_ACCENT[discipline], [discipline]);
 }

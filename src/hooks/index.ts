@@ -3,9 +3,6 @@ export { useKeyboardShortcuts } from "./useKeyboardShortcuts";
 export {
   useWorkouts,
   useWorkout,
-  useCategoryWorkouts,
-  useRelatedWorkouts,
-  useFilteredWorkouts,
 } from "./useWorkouts";
 // useTips stays out of the barrel: the shell imports it and would carry the tips to every page.
 export { usePWA } from "./usePWA";

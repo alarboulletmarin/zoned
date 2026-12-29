@@ -118,9 +118,11 @@
   },
   "workoutBuilder": {
     "myWorkouts": "Le mie sedute",
-    "workoutsExported": "{{count}} seduta/e esportata/e",
+    "workoutsExported_one": "{{count}} seduta esportata",
+    "workoutsExported_other": "{{count}} sedute esportate",
     "workoutExported": "Seduta esportata",
-    "workoutsImported": "{{count}} seduta/e importata/e",
+    "workoutsImported_one": "{{count}} seduta importata",
+    "workoutsImported_other": "{{count}} sedute importate",
     "invalidFile": "File non valido",
     "seoTitle": "Le mie Sedute",
     "create": "Crea",

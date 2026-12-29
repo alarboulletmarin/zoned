@@ -18,16 +18,6 @@ import type { Difficulty } from "@/types";
 /** Coggan power-based training zones. */
 export type CogganZone = "Z1" | "Z2" | "Z3" | "Z4" | "Z5" | "Z6" | "Z7";
 
-/** Coggan intensity labels matching the 7-zone model. */
-export type CogganIntensity =
-  | "active_recovery"
-  | "endurance"
-  | "tempo"
-  | "threshold"
-  | "vo2max"
-  | "anaerobic"
-  | "neuromuscular";
-
 export interface PowerZone {
   /** Lower bound of the zone in watts (inclusive). */
   minWatts: number;
@@ -248,10 +238,4 @@ export function cyclingSessionTypeToZone(sessionType: string): CogganZone {
 export function formatPowerRange(zone: PowerZone): string {
   if (zone.maxWatts === undefined) return `${zone.minWatts}+ W`;
   return `${zone.minWatts}-${zone.maxWatts} W`;
-}
-
-/** Format an HR range as a compact "min-max bpm" string. */
-export function formatHrRange(zone: HrZone): string {
-  if (zone.maxBpm === undefined) return `${zone.minBpm}+ bpm`;
-  return `${zone.minBpm}-${zone.maxBpm} bpm`;
 }

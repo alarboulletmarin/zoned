@@ -1,0 +1,161 @@
+{
+  "title": "Contribuir",
+  "subtitle": "Propón una sesión a la comunidad",
+  "description": "Comparte tus sesiones de entrenamiento favoritas con la comunidad de Zoned",
+  "quickIdea": {
+    "title": "Idea rápida",
+    "subtitle": "Describe tu idea de sesión en pocas palabras",
+    "nameLabel": "Nombre de la sesión",
+    "namePlaceholder": "Ej.: Fartlek en la naturaleza",
+    "descriptionLabel": "Descripción",
+    "descriptionPlaceholder": "Describe la sesión, su objetivo y cómo hacerla…",
+    "categoryLabel": "Categoría",
+    "difficultyLabel": "Nivel"
+  },
+  "fullWorkout": {
+    "title": "Sesión completa",
+    "subtitle": "Construye una sesión detallada, con vista previa",
+    "step1Title": "Información",
+    "step2Title": "Calentamiento y parte principal",
+    "step3Title": "Vuelta a la calma",
+    "step4Title": "Vista previa",
+    "nameLabel": "Nombre (FR)",
+    "nameEnLabel": "Nombre (EN)",
+    "nameEnPlaceholder": "English name (optional)",
+    "descriptionLabel": "Descripción (FR)",
+    "descriptionEnLabel": "Descripción (EN)",
+    "descriptionEnPlaceholder": "English description (optional)",
+    "sessionTypeLabel": "Tipo de sesión",
+    "targetSystemLabel": "Sistema trabajado",
+    "durationLabel": "Duración típica",
+    "durationMin": "Mín.",
+    "durationMax": "Máx."
+  },
+  "blocks": {
+    "warmup": "Calentamiento",
+    "mainSet": "Parte principal",
+    "cooldown": "Vuelta a la calma",
+    "addBlock": "Añadir un bloque",
+    "addSegment": "Añadir un segmento",
+    "addRepeat": "Añadir una repetición",
+    "removeBlock": "Eliminar",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "segment": "Segmento",
+    "repeat": "Repetición",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Ej.: Rodaje progresivo en Z2",
+    "descriptionEn": "Descripción (EN)",
+    "descriptionEnPlaceholder": "English description (optional)",
+    "duration": "Duración",
+    "durationMinutes": "Minutos",
+    "durationSeconds": "Segundos",
+    "durationClock": "Duración",
+    "distanceM": "Distancia (m)",
+    "zone": "Zona",
+    "zonePlaceholder": "Ej.: Z2 o Z4-Z5",
+    "repetitions": "Repeticiones",
+    "count": "Número",
+    "unit": "Unidad",
+    "steps": "Pasos del bucle",
+    "between": "Pasos entre iteraciones",
+    "role": "Función",
+    "roles": { "effort": "Esfuerzo", "recovery": "Recuperación", "transition": "Transición" },
+    "units": { "reps": "Repeticiones", "sets": "Series", "blocks": "Bloques" },
+    "recovery": "Recuperación",
+    "recoveryPlaceholder": "Ej.: 2min de trote en Z1",
+    "emptyState": "No hay bloques. Añade uno para empezar."
+  },
+  "tips": {
+    "coachingLabel": "Consejos de entrenador",
+    "coachingPlaceholder": "Ej.: Mantén una zancada suelta y regular",
+    "mistakesLabel": "Errores habituales",
+    "mistakesPlaceholder": "Ej.: Salir demasiado rápido en las primeras repeticiones",
+    "coachingEnLabel": "Coaching tips (EN)",
+    "mistakesEnLabel": "Common mistakes (EN)",
+    "addTip": "Añadir",
+    "removeTip": "Eliminar"
+  },
+  "environment": {
+    "title": "Entorno",
+    "requiresHills": "Requiere cuestas",
+    "requiresTrack": "Requiere pista",
+    "prefersFlat": "Mejor en llano",
+    "prefersSoft": "Mejor en terreno blando"
+  },
+  "preview": {
+    "title": "Vista previa",
+    "show": "Mostrar la vista previa",
+    "hide": "Ocultar la vista previa",
+    "emptyState": "Rellena los campos de arriba para ver la vista previa de tu sesión"
+  },
+  "submit": {
+    "generateIssue": "Enviar a GitHub",
+    "copyDescription": "Copiar la descripción",
+    "openGithub": "Abrir GitHub",
+    "urlTooLong": "La descripción es demasiado larga para un enlace directo. Se ha copiado en tu portapapeles.",
+    "copied": "¡Copiado en el portapapeles!",
+    "success": "¡Gracias por tu contribución!",
+    "thankYou": "Los mantenedores del proyecto revisarán tu sesión.",
+    "required": "Este campo es obligatorio",
+    "atLeastOneBlock": "Añade al menos un bloque en la parte principal"
+  },
+  "steps": { "next": "Siguiente", "previous": "Anterior", "step": "Paso" },
+  "kicker": "Proponer una sesión",
+  "translation": {
+    "modeLabel": "Qué quieres proponer",
+    "modeWorkout": "Una sesión",
+    "modeTranslation": "Una traducción",
+    "subtitle": "Ayuda a traducir Zoned a tu idioma, pasaje a pasaje o área a área.",
+    "progressTitle": "Cómo va cada idioma",
+    "progressHint": "Parte del texto de Zoned, interfaz y contenidos, contada en palabras. Se recalcula en cada versión.",
+    "areasTitle": "{{language}}, área por área",
+    "missing": "Lo que falta",
+    "complete": "Completo",
+    "proposeTitle": "¿No está tu idioma?",
+    "proposeText": "Abre una issue: un idioma llega en cuanto alguien se compromete a traducirlo, primero la interfaz y luego los contenidos.",
+    "proposeButton": "Proponer un idioma",
+    "rulesTitle": "Las reglas",
+    "rules": {
+      "source": "Traducir del francés, el texto original. El inglés ya es una traducción.",
+      "variables": "Dejar las variables como {{count}} y las etiquetas tal cual.",
+      "complete": "Decirlo todo. Una advertencia médica del glosario se traduce entera, nunca resumida.",
+      "license": "Escribir tú y revisar cualquier traducción automática. Conservas tus derechos de autor. La traducción adopta la licencia del texto original, CC BY 4.0 para las sesiones y los planes. No hay ningún CLA que firmar."
+    },
+    "waysTitle": "Tres formas de ayudar",
+    "ways": {
+      "passage": {
+        "title": "Un pasaje, sobre la marcha",
+        "text": "Abre una página en tu idioma: cada texto marcado EN tiene un botón Traducir, que prepara una issue de GitHub.",
+        "link": "Explorar las sesiones"
+      },
+      "batch": {
+        "title": "Un lote, en GitHub",
+        "text": "Descarga los textos que faltan de un área, tradúcelos y propónlos en una pull request en src/data/i18n.",
+        "link": "Textos que faltan, {{language}} (.json)",
+        "pull": "Abrir una pull request de traducción"
+      },
+      "review": {
+        "title": "Una revisión",
+        "text": "Revisa una traducción ya publicada y señala lo que suene mal.",
+        "link": "Lista de revisión"
+      }
+    },
+    "nativeReview": {
+      "title": "{{language}}, pendiente de revisión",
+      "hint": "Ninguna persona nativa ha hecho todavía esta revisión.",
+      "de": { "terms": "Comprobar el uso de Schwelle, Grundlagenausdauer, Tempodauerlauf, VO2max y vVO2max en el vocabulario de la carrera a pie." },
+      "it": {
+        "terms": "Coherencia de los términos VAM y VO2max.",
+        "address": "Tuteo o tratamiento de cortesía (tu o voi): los textos mezclan ambos.",
+        "warnings": "Las advertencias del glosario: la hiponatremia como urgencia médica, los efectos secundarios de la cafeína por encima de 6 mg/kg, la consulta médica ante la sospecha de fractura por estrés."
+      },
+      "es": { "terms": "Comprobar el uso de umbral, rodaje, series y VAM (velocidad aeróbica máxima) en el vocabulario de la carrera a pie." }
+    },
+    "thanksTitle": "Gracias",
+    "kicker": "Traducir Zoned",
+    "areaLanguage": "Idioma que traducir",
+    "thanksBy": ", por "
+  },
+  "workoutFormat": "Formato de la sesión"
+}

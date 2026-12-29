@@ -4,9 +4,9 @@
     {
       "id": "STR-008",
       "kind": "strength",
-      "name": "Core stability coureur",
+      "name": "Gainage du coureur",
       "nameEn": "Runner Core Stability",
-      "description": "Séance de gainage fondamentale pour coureurs, basée sur les trois piliers anti-mouvement : anti-extension, anti-rotation et anti-flexion latérale. Renforce la stabilité du tronc pour un meilleur transfert d'energie à chaque foulée.",
+      "description": "Séance de gainage fondamentale pour coureurs, basée sur les trois piliers anti-mouvement : anti-extension, anti-rotation et anti-flexion latérale. Renforce la stabilité du tronc pour un meilleur transfert d'énergie à chaque foulée.",
       "descriptionEn": "Foundational core stability session for runners, based on the three anti-movement pillars: anti-extension, anti-rotation, and anti-lateral flexion. Strengthens trunk stability for better energy transfer at each stride.",
       "category": "runner_core",
       "difficulty": "beginner",

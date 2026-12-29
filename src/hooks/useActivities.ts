@@ -1,7 +1,6 @@
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import {
-  activitiesBetween,
   addActivity,
   deleteActivity,
   getAllActivities,
@@ -100,22 +99,4 @@ export function useActivities() {
   const reload = useCallback(() => refresh(), []);
 
   return { activities, add, update, remove, reload };
-}
-
-/**
- * Les activités d'un intervalle, mémoïsées.
- *
- * Le bilan de semaine et les statistiques d'un plan filtrent tous les deux sur
- * des dates ; sans mémoïsation le tableau change d'identité à chaque rendu et
- * le `useMemo` du bilan derrière ne sert plus à rien.
- */
-export function useActivitiesBetween(
-  activities: readonly ComplementaryActivity[],
-  from: string | null,
-  to: string | null,
-): ComplementaryActivity[] {
-  return useMemo(() => {
-    if (!from || !to) return [];
-    return activitiesBetween(activities, from, to);
-  }, [activities, from, to]);
 }

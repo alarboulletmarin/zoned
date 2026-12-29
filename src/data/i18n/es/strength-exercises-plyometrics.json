@@ -1,0 +1,98 @@
+{
+  "EX-PL-001": {
+    "$src": "2fddba3d",
+    "description": "Salto vertical a un cajón. Desarrolla la potencia explosiva del tren inferior combinando fuerza y velocidad. Mejora el reclutamiento de fibras musculares rápidas y la economía de carrera mediante un mejor aprovechamiento del ciclo de estiramiento-acortamiento (Beattie 2017).",
+    "formCues": [
+      "Colócate frente al cajón con los pies a la anchura de los hombros",
+      "Balancea los brazos y flexiona las caderas para preparar el salto",
+      "Impúlsate con fuerza hacia arriba empujando con ambos pies",
+      "Aterriza con suavidad sobre el cajón, con ambos pies planos",
+      "Ponte completamente erguido arriba y baja dando un paso con control"
+    ],
+    "name": "Salto al cajón"
+  },
+  "EX-PL-002": {
+    "$src": "da04015c",
+    "description": "Saltos verticales llevando las rodillas al pecho en el aire. Ejercicio de fuerza reactiva que mejora la potencia del ciclo de estiramiento-acortamiento. Desarrolla la capacidad de producir fuerza rápidamente, con transferencia directa a la velocidad de carrera.",
+    "formCues": [
+      "Colócate de pie con los pies a la anchura de los hombros",
+      "Salta en vertical lo más alto que puedas",
+      "Lleva las rodillas hacia el pecho en el punto más alto del salto",
+      "Aterriza suavemente sobre los antepiés, con las rodillas flexionadas",
+      "Enlaza de inmediato el siguiente salto, minimizando el tiempo de contacto con el suelo"
+    ],
+    "name": "Saltos con rodillas al pecho"
+  },
+  "EX-PL-003": {
+    "$src": "84d72a73",
+    "description": "Carrera exagerando cada zancada con una fase de vuelo prolongada. El ejercicio pliométrico más específico para correr: desarrolla la potencia horizontal, la coordinación de brazos y piernas y el almacenamiento de energía elástica en los tendones. Lo utilizan tanto velocistas como fondistas en su preparación.",
+    "formCues": [
+      "Empieza con un trote suave para tomar impulso",
+      "Exagera cada zancada, empujando con fuerza con la pierna trasera",
+      "Lleva la rodilla alta y bien hacia delante",
+      "Usa los brazos de forma coordinada y amplia",
+      "Busca amplitud y altura, no velocidad"
+    ],
+    "name": "Zancadas con salto"
+  },
+  "EX-PL-004": {
+    "$src": "e610a7ae",
+    "description": "Saltos repetidos hacia delante sobre una pierna. Ejercicio unilateral que desarrolla la fuerza reactiva y la estabilidad del tobillo específicas del apoyo al correr. Cada zancada es un pequeño salto sobre una pierna, por lo que este ejercicio tiene transferencia directa.",
+    "formCues": [
+      "Apóyate en una pierna con la rodilla ligeramente flexionada",
+      "Salta hacia delante impulsándote con el tobillo y la rodilla",
+      "Aterriza sobre el mismo pie con suavidad y la rodilla flexionada",
+      "Encadena los saltos con ritmo",
+      "Mantén el tronco erguido y las caderas estables"
+    ],
+    "name": "Saltos a una pierna"
+  },
+  "EX-PL-005": {
+    "$src": "ac8dc43a",
+    "description": "Caída desde un cajón seguida de un salto vertical inmediato. Ejercicio pliométrico avanzado que maximiza la fuerza reactiva del ciclo de estiramiento-acortamiento. Reservado a corredores con una base sólida de fuerza y pliometría. Mejora de forma significativa la economía de carrera (Beattie 2017).",
+    "formCues": [
+      "Colócate sobre un cajón de 30-50 cm, sin empezar demasiado alto",
+      "Da un paso para bajar del cajón, sin saltar desde él, y aterriza sobre ambos pies",
+      "Al tocar el suelo, salta de inmediato lo más alto que puedas",
+      "Minimiza el tiempo de contacto con el suelo, rebotando como una pelota",
+      "Aterriza suavemente tras el último salto y amortigua con las piernas"
+    ],
+    "name": "Salto en profundidad"
+  },
+  "EX-PL-006": {
+    "$src": "dbd5d53e",
+    "description": "Skipping elevando las rodillas lo más alto posible. Ejercicio de coordinación y potencia que reproduce la fase de propulsión de la zancada, con énfasis en la elevación de rodilla. Excelente como calentamiento pliométrico y ejercicio de técnica de carrera.",
+    "formCues": [
+      "Empieza con un skipping normal y aumenta después la altura",
+      "Empuja con fuerza con la pierna de apoyo para elevar la rodilla contraria",
+      "Eleva la rodilla al menos hasta la altura de la cadera",
+      "Coordina los brazos, llevando el brazo contrario a la rodilla elevada",
+      "Mantén el ritmo y la fluidez del movimiento"
+    ],
+    "name": "Skipping alto"
+  },
+  "EX-PL-007": {
+    "$src": "b93ada1b",
+    "description": "Saltos de lado a lado en el plano frontal. Refuerza aductores, abductores y la estabilidad lateral de tobillos y rodillas. Importante para corredores de trail y campo a través, y para prevenir esguinces de tobillo en terreno irregular.",
+    "formCues": [
+      "Colócate de pie con los pies juntos o ligeramente separados",
+      "Salta lateralmente hacia un lado, unos 50-80 cm",
+      "Aterriza suavemente sobre ambos pies, con las rodillas flexionadas",
+      "Estabilízate un instante y salta hacia el otro lado",
+      "Mantén el tronco erguido y las caderas al mismo nivel"
+    ],
+    "name": "Saltos laterales"
+  },
+  "EX-PL-008": {
+    "$src": "44648b99",
+    "description": "Salto vertical desde la posición de sentadilla. Ejercicio de iniciación a la pliometría, ideal para corredores que empiezan. Desarrolla la potencia explosiva de cuádriceps y glúteos sin el elevado impacto de ejercicios más avanzados.",
+    "formCues": [
+      "Colócate en posición de sentadilla con los pies a la anchura de los hombros",
+      "Baja hasta el fondo de la sentadilla, con los muslos paralelos al suelo",
+      "Impúlsate con fuerza hacia arriba extendiendo por completo caderas y rodillas",
+      "Usa los brazos para aumentar el impulso vertical",
+      "Aterriza suavemente y vuelve directamente a la posición de sentadilla"
+    ],
+    "name": "Sentadilla con salto"
+  }
+}

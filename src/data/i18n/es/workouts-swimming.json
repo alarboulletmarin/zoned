@@ -1,0 +1,225 @@
+{
+  "SWM-001": {
+    "$src": "3c5b0a6c",
+    "coachingTips": [
+      "Cuenta las brazadas por largo e intenta reducirlas a lo largo de la serie",
+      "Si puedes, respira a ambos lados para equilibrar la brazada",
+      "Primero las sensaciones, nunca el cronómetro"
+    ],
+    "commonMistakes": [
+      "Subir la intensidad para \"no perder el tiempo\"",
+      "Escatimar en los ejercicios técnicos porque aburren"
+    ],
+    "cooldownStructure.0.description": "200m muy suaves a crol completo",
+    "cooldownTemplate.0.description": "200m muy suaves a crol completo",
+    "description": "Sesión de técnica a baja intensidad. Alterna ejercicios clásicos (punto muerto, puños, 6 patadas-3 brazadas) con nado completo suave para fijar las sensaciones.",
+    "mainSetStructure.0.between.0.description": "20s de descanso",
+    "mainSetStructure.0.steps.0.description": "100m de técnica (punto muerto / puños / 6-3)",
+    "mainSetStructure.1.between.0.description": "15s de descanso",
+    "mainSetStructure.1.steps.0.description": "50m buscando el deslizamiento (pocas brazadas, largas y lentas)",
+    "mainSetTemplate.0.description": "6×100m de técnica (punto muerto / puños / 6-3), 20\" de descanso entre ellos",
+    "mainSetTemplate.0.recovery": "20s de descanso",
+    "mainSetTemplate.1.description": "4×50m buscando el deslizamiento (pocas brazadas, largas y lentas)",
+    "mainSetTemplate.1.recovery": "15s de descanso",
+    "name": "Técnica y ejercicios",
+    "warmupStructure.0.description": "400m variados: 100m nado completo, 100m técnica, 100m nado completo, 100m espalda",
+    "warmupTemplate.0.description": "400m variados: 100m nado completo, 100m técnica, 100m nado completo, 100m espalda"
+  },
+  "SWM-002": {
+    "$src": "6e71c8d9",
+    "coachingTips": [
+      "Ritmo constante, el mismo parcial por 100m en los tres bloques",
+      "No salgas demasiado rápido: gana la regularidad",
+      "Respira cada 3 brazadas si te resulta cómodo"
+    ],
+    "commonMistakes": [
+      "Apretar en los últimos 500m y distorsionar los datos",
+      "Recortar el descanso para acabar antes"
+    ],
+    "cooldownStructure.0.description": "200m suaves",
+    "cooldownTemplate.0.description": "200m suaves",
+    "description": "Sesión aeróbica continua en torno a un bloque principal de 1500m en Z2. Desarrolla resistencia y eficiencia a ritmo de nado largo.",
+    "mainSetStructure.0.between.0.description": "30s de descanso",
+    "mainSetStructure.0.steps.0.description": "500m en Z2 (CSS + 8s",
+    "mainSetTemplate.0.description": "3×500m en Z2 (CSS + 8s/100m), 30\" de descanso entre ellos",
+    "mainSetTemplate.0.recovery": "30s de descanso",
+    "name": "Resistencia 2000m",
+    "warmupStructure.0.description": "300m progresivos en Z1",
+    "warmupTemplate.0.description": "300m progresivos en Z1"
+  },
+  "SWM-003": {
+    "$src": "1c60a4e1",
+    "coachingTips": [
+      "Tiempo objetivo = CSS (segundos/100m) × 2",
+      "Si el parcial se desvía más de 3s entre la repetición 1 y la 8, la CSS era demasiado ambiciosa",
+      "Mantén un ritmo de respiración constante"
+    ],
+    "commonMistakes": [
+      "Empezar por debajo de la CSS y hundirte a mitad de la serie",
+      "Alargar los descansos a medida que avanza la serie"
+    ],
+    "cooldownStructure.0.description": "300m suaves",
+    "cooldownTemplate.0.description": "300m suaves",
+    "description": "Sesión clásica de umbral: 8 × 200m a velocidad crítica de nado (CSS), 20 segundos de descanso. Eleva el umbral anaeróbico en natación.",
+    "mainSetStructure.0.between.0.description": "20s de descanso",
+    "mainSetStructure.0.steps.0.description": "200m a CSS, 20\" de descanso entre ellos",
+    "mainSetTemplate.0.description": "8×200m a CSS, 20\" de descanso entre ellos",
+    "mainSetTemplate.0.recovery": "20s de descanso",
+    "name": "Umbral 8×200m a CSS",
+    "warmupStructure.0.description": "400m progresivos + 4×50m en progresión",
+    "warmupTemplate.0.description": "400m progresivos + 4×50m en progresión"
+  },
+  "SWM-004": {
+    "$src": "232e342d",
+    "coachingTips": [
+      "Céntrate en la propulsión: longitud de brazada, no frecuencia",
+      "Haz virajes limpios, cuentan en los 50",
+      "Si la técnica se viene abajo, para antes en lugar de seguir"
+    ],
+    "commonMistakes": [
+      "Forzar la longitud de brazada para ir más rápido: pierdes eficiencia",
+      "Saltarte la vuelta a la calma"
+    ],
+    "cooldownStructure.0.description": "200m de vuelta a la calma",
+    "cooldownTemplate.0.description": "200m de vuelta a la calma",
+    "description": "Series cortas y rápidas. 16 × 50m en Z5 (CSS − 3s/100m), 30 segundos de descanso. Desarrolla la VO2máx conservando la técnica de nado.",
+    "mainSetStructure.0.between.0.description": "30s de descanso",
+    "mainSetStructure.0.steps.0.description": "50m en Z5 (CSS − 3s",
+    "mainSetTemplate.0.description": "16×50m en Z5 (CSS − 3s/100m), 30\" de descanso",
+    "mainSetTemplate.0.recovery": "30s de descanso",
+    "name": "VO2máx 16×50m",
+    "warmupStructure.0.description": "400m + 4×50m en progresión",
+    "warmupTemplate.0.description": "400m + 4×50m en progresión"
+  },
+  "SWM-005": {
+    "$src": "85566975",
+    "coachingTips": [
+      "Pull-buoy alto entre los muslos, sin mover las piernas",
+      "Céntrate en la longitud de brazada y la tracción subacuática",
+      "Cuenta las brazadas cada 50m"
+    ],
+    "commonMistakes": [
+      "Dar patada aunque lleves pull-buoy: se pierde el sentido",
+      "Aumentar la frecuencia de brazada para tapar una tracción débil"
+    ],
+    "cooldownStructure.0.description": "200m suaves",
+    "cooldownTemplate.0.description": "200m suaves",
+    "description": "Sesión con pull-buoy para aislar el tren superior. Cinco bloques de 200m a CSS+5s/100m, 25 segundos de descanso. Refuerza la propulsión de brazos y mejora la sensación del agua.",
+    "mainSetStructure.0.between.0.description": "25s de descanso",
+    "mainSetStructure.0.steps.0.description": "200m con pull-buoy a CSS+5s",
+    "mainSetTemplate.0.description": "5×200m con pull-buoy a CSS+5s/100m, 25\" de descanso",
+    "mainSetTemplate.0.recovery": "25s de descanso",
+    "name": "Series de brazos 5×200m",
+    "warmupStructure.0.description": "300m variados de nado y técnica",
+    "warmupTemplate.0.description": "300m variados de nado y técnica"
+  },
+  "SWM-006": {
+    "$src": "f67009de",
+    "coachingTips": [
+      "Patada desde la cadera, piernas largas y tobillos relajados",
+      "Cabeza dentro del agua, mirada hacia abajo",
+      "Alterna boca abajo y boca arriba si puedes, para equilibrar"
+    ],
+    "commonMistakes": [
+      "Doblar demasiado las rodillas: pedaleo ineficaz",
+      "Sacar la cabeza del agua sobre la tabla rompe la alineación"
+    ],
+    "cooldownStructure.0.description": "200m suaves a crol completo",
+    "cooldownTemplate.0.description": "200m suaves a crol completo",
+    "description": "Sesión solo de patada. Ocho bloques de 50m (con tabla o brazos extendidos), 30 segundos de descanso. Mejora la posición del cuerpo, la propulsión de piernas y la flexibilidad del tobillo.",
+    "mainSetStructure.0.between.0.description": "30s de descanso",
+    "mainSetStructure.0.steps.0.description": "50m de patada (tabla o superman), 30\" de descanso",
+    "mainSetTemplate.0.description": "8×50m de patada (tabla o superman), 30\" de descanso",
+    "mainSetTemplate.0.recovery": "30s de descanso",
+    "name": "Series de patada 8×50m",
+    "warmupStructure.0.description": "200m de nado suave",
+    "warmupTemplate.0.description": "200m de nado suave"
+  },
+  "SWM-007": {
+    "$src": "8e4536df",
+    "coachingTips": [
+      "Máxima regularidad, el mismo parcial por 100m en los 4 bloques",
+      "Respira cada 3 brazadas si te resulta cómodo; si no, cada 2 de forma constante",
+      "Bebe entre bloques si la sesión pasa de 60 minutos"
+    ],
+    "commonMistakes": [
+      "Salir demasiado rápido e ir bajando el ritmo",
+      "Dejar que la técnica se deteriore con la excusa de la fatiga"
+    ],
+    "cooldownStructure.0.description": "300m variados de vuelta a la calma",
+    "cooldownTemplate.0.description": "300m variados de vuelta a la calma",
+    "description": "Sesión larga de resistencia. Cuatro bloques de 400m en Z2 (CSS+10s/100m), 45 segundos de descanso. Construye la base aeróbica y la eficiencia de brazada en distancia.",
+    "mainSetStructure.0.between.0.description": "45s de descanso",
+    "mainSetStructure.0.steps.0.description": "400m en Z2 (CSS+10s",
+    "mainSetTemplate.0.description": "4×400m en Z2 (CSS+10s/100m), 45\" de descanso",
+    "mainSetTemplate.0.recovery": "45s de descanso",
+    "name": "Resistencia larga 4×400m",
+    "warmupStructure.0.description": "400m progresivos",
+    "warmupTemplate.0.description": "400m progresivos"
+  },
+  "SWM-008": {
+    "$src": "4f65d643",
+    "coachingTips": [
+      "Si un estilo te falla, usa un ejercicio (patada de espalda, brazada de braza)",
+      "Adapta la respiración a cada estilo, sin agobios en mariposa",
+      "Mejor cadencia que velocidad"
+    ],
+    "commonMistakes": [
+      "Saltarte los estilos que peor se te dan anula el beneficio de la variedad",
+      "Forzar la mariposa al principio y quemarte"
+    ],
+    "cooldownStructure.0.description": "200m suaves a crol",
+    "cooldownTemplate.0.description": "200m suaves a crol",
+    "description": "Sesión de estilos. Ocho bloques de 100m alternando los 4 estilos (mariposa, espalda, braza, crol) en Z2-Z3 moderada, 20 segundos de descanso. Variedad para romper la rutina del crol y trabajar otras cadenas musculares.",
+    "mainSetStructure.0.between.0.description": "20s de descanso",
+    "mainSetStructure.0.steps.0.description": "100m estilos (2× cada estilo), 20\" de descanso",
+    "mainSetTemplate.0.description": "8×100m estilos (2× cada estilo), 20\" de descanso",
+    "mainSetTemplate.0.recovery": "20s de descanso",
+    "name": "Estilos 8×100m",
+    "warmupStructure.0.description": "300m progresivos a crol + 100m de técnica en los 4 estilos",
+    "warmupTemplate.0.description": "300m progresivos a crol + 100m de técnica en los 4 estilos"
+  },
+  "SWM-009": {
+    "$src": "dc3383a3",
+    "coachingTips": [
+      "Recuperación COMPLETA, nada de medios esprints",
+      "Sal con zambullida o impulso desde la pared: aprovecha la inercia inicial",
+      "Si el parcial se desvía más de 1s entre la repetición 1 y la 12, para antes"
+    ],
+    "commonMistakes": [
+      "Recortar el descanso para ahorrar tiempo anula el trabajo de velocidad",
+      "Hacer series continuas sin descanso: eso es otra sesión"
+    ],
+    "cooldownStructure.0.description": "200m de vuelta a la calma",
+    "cooldownTemplate.0.description": "200m de vuelta a la calma",
+    "description": "Sesión de esprint anaeróbico aláctico. Doce bloques de 25m a tope (Z6, más rápido que CSS−10s/100m), 1 minuto de descanso completo. Trabajo puro de velocidad y reclutamiento neuromuscular.",
+    "mainSetStructure.0.between.0.description": "1min de descanso",
+    "mainSetStructure.0.steps.0.description": "25m a tope, 1' de descanso completo",
+    "mainSetTemplate.0.description": "12×25m a tope, 1' de descanso completo",
+    "mainSetTemplate.0.recovery": "1min de descanso",
+    "name": "Esprints a tope 12×25m",
+    "warmupStructure.0.description": "400m + 4×25m en progresión",
+    "warmupTemplate.0.description": "400m + 4×25m en progresión"
+  },
+  "SWM-010": {
+    "$src": "14b989a9",
+    "coachingTips": [
+      "Mantén el mismo parcial por 100m en todos los bloques (±2s)",
+      "El 400m es el más duro mentalmente, mantén el ritmo",
+      "Respiración constante, no dispares la frecuencia de brazada"
+    ],
+    "commonMistakes": [
+      "Ir demasiado rápido en los primeros 100m y perder el ritmo",
+      "Apretar en los últimos 100m para \"acabar fuerte\""
+    ],
+    "cooldownStructure.0.description": "300m suaves",
+    "cooldownTemplate.0.description": "300m suaves",
+    "description": "Sesión en pirámide a CSS. Cinco bloques en progresión y regresión (100, 200, 400, 200, 100m) a CSS, 30 segundos de descanso. Entrena la regularidad del ritmo en distancias variadas.",
+    "mainSetStructure.0.description": "Pirámide 100/200/400/200/100m a CSS, 30\" de descanso entre cada bloque",
+    "mainSetTemplate.0.description": "Pirámide 100/200/400/200/100m a CSS, 30\" de descanso entre cada bloque",
+    "mainSetTemplate.0.recovery": "30s de descanso",
+    "name": "Pirámide CSS 100/200/400/200/100m",
+    "warmupStructure.0.description": "400m progresivos + 4×50m en progresión",
+    "warmupTemplate.0.description": "400m progresivos + 4×50m en progresión"
+  }
+}

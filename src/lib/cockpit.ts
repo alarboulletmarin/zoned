@@ -13,6 +13,7 @@ import {
   type TodayComposition,
   type TodaySource,
 } from "@/lib/todayComposition";
+import { raceDateOf } from "@/lib/planUtils";
 
 /**
  * Ce que le cockpit reprend.
@@ -362,11 +363,11 @@ export function planPosition(focus: TodayFocus, today: Date = new Date()): PlanP
   if (!plan || focus.weekNumber <= 0) return null;
 
   const midnight = startOfDay(today);
-  const raceDate = plan.config.raceDate;
+  const raceDate = raceDateOf(plan);
   let goal: Date | null = null;
 
   if (raceDate) {
-    const [y, m, d] = raceDate.split("T")[0].split("-").map(Number);
+    const [y, m, d] = raceDate.split("-").map(Number);
     if (Number.isFinite(y) && Number.isFinite(m) && Number.isFinite(d)) {
       goal = new Date(y, m - 1, d);
     }
@@ -430,8 +431,9 @@ export function upcomingWeek(focus: TodayFocus, today: Date): UpcomingWeek | nul
   const until = (date: Date) => Math.round((startOfDay(date).getTime() - midnight.getTime()) / DAY_MS);
 
   let race: UpcomingWeek["race"] = null;
-  if (!isWeek && plan.config.raceDate) {
-    const date = dateFromIso(plan.config.raceDate.split("T")[0]);
+  const raceDate = raceDateOf(plan);
+  if (!isWeek && raceDate) {
+    const date = dateFromIso(raceDate);
     const left = until(date);
     if (left >= 0) race = { date, days: left };
   }

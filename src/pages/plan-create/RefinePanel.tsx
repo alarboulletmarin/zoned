@@ -2,21 +2,11 @@ import { useId, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle, ChevronDown, Plus, Trash2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { ChronoInput } from "@/components/ui/chrono-input";
 import { DateInput } from "@/components/ui/date-input";
 import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
-import { usePickLang, formatDecimal } from "@/lib/i18n-utils";
-import {
-  formatPaceDigits,
-  paceDigits,
-  paceDigitsToSeconds,
-  secondsToPaceDigits,
-  secondsToTimeDigits,
-  timeDigitsToSeconds,
-} from "@/lib/paceFields";
-import { formatReadableTime } from "@/lib/splits";
+import { usePickLang } from "@/lib/i18n-utils";
 import { addDaysToDate, isoDayOfWeek, mondayOfDate } from "@/lib/planDates";
 import type { ValidationResult } from "@/lib/intermediateGoalValidation";
 import { raceRecoveryProfile } from "@/lib/planGenerator/raceRecovery";
@@ -24,6 +14,7 @@ import type { PlanForm } from "@/lib/planCreate";
 import type { TerrainType } from "@/types";
 import { OFFERED_RACE_DISTANCES, RACE_DISTANCE_META, type IntermediateGoal } from "@/types/plan";
 import { Option } from "./Option";
+import { PaceFields, asksTargetTime } from "./PaceFields";
 import { PRIORITY_OPTIONS, VALIDATION_KEYS } from "./constants";
 
 const TERRAINS: TerrainType[] = ["trail_runnable", "trail_technical", "mountain"];
@@ -69,7 +60,11 @@ export function RefinePanel({ form, patch, today, start, isTrail, goalsValidatio
       >
         <span>{t("parcours.refine.title")}</span>
         <span className="zn-pc__tile-sub zn-pc__refine-sum">
-          {isTrail ? t("parcours.refine.summaryTrail") : t("parcours.refine.summaryRoad")}
+          {isTrail
+            ? t("parcours.refine.summaryTrail")
+            : asksTargetTime(form)
+              ? t("parcours.refine.summaryTime")
+              : t("parcours.refine.summaryRoad")}
         </span>
         <ChevronDown size={18} />
       </button>
@@ -154,7 +149,7 @@ export function RefinePanel({ form, patch, today, start, isTrail, goalsValidatio
               />
             </>
           ) : (
-            form.planPurpose === "race" && <PaceFields form={form} patch={patch} />
+            form.planPurpose === "race" && !asksTargetTime(form) && <PaceFields form={form} patch={patch} />
           )}
 
           {form.planPurpose === "race" && form.raceDistance && (
@@ -243,79 +238,6 @@ function NumberRow(props: {
         />
         {props.unit}
       </span>
-    </div>
-  );
-}
-
-/**
- * L'allure cible et le temps visé, liés : on remplit celui qu'on connaît, on
- * lit l'autre. Route seulement : en trail, l'allure ne veut pas dire grand-chose.
- */
-function PaceFields({ form, patch }: { form: PlanForm; patch: (next: Partial<PlanForm>) => void }) {
-  const { t } = useTranslation("plan");
-  const pick = usePickLang();
-  const uid = useId();
-  const meta = form.raceDistance ? RACE_DISTANCE_META[form.raceDistance] : null;
-  const distanceKm = meta?.distanceKm ?? 0;
-  const paceSeconds = paceDigitsToSeconds(paceDigits(form.targetPace));
-  const finishFromPace = (seconds: number | undefined) =>
-    seconds && distanceKm > 0 ? secondsToTimeDigits(Math.round(seconds * distanceKm), distanceKm) : "";
-  const [finishDigits, setFinishDigits] = useState(() => finishFromPace(paceSeconds));
-  const finishSeconds = timeDigitsToSeconds(finishDigits, distanceKm);
-  const speed =
-    paceSeconds && paceSeconds > 0 ? formatDecimal((3600 / paceSeconds).toFixed(1)) : null;
-
-  return (
-    <div className="zn-pc__set">
-      <p className="zn-pc__hint">{t("pace.linkedHint")}</p>
-      <div className="zn-pc__inline">
-        <label htmlFor={`${uid}-pace`}>{t("pace.targetPaceLabel")}</label>
-        <span className="zn-chrono">
-          <ChronoInput
-            id={`${uid}-pace`}
-            format="ms"
-            placeholder="0:00"
-            digits={paceDigits(form.targetPace)}
-            onDigitsChange={(digits) => {
-              patch({ targetPace: formatPaceDigits(digits) });
-              setFinishDigits(finishFromPace(paceDigitsToSeconds(digits)));
-            }}
-            className="zn-chrono__input"
-          />
-          <span className="zn-chrono__unit" aria-hidden="true">
-            min/km
-          </span>
-        </span>
-      </div>
-      {speed && <p className="zn-pc__hint">{t("pace.speedReading", { speed })}</p>}
-      {meta && (
-        <div className="zn-pc__inline">
-          <label htmlFor={`${uid}-finish`}>
-            {t("pace.targetFinishTimeLabel", { distance: pick(meta, "label") })}
-          </label>
-          <span className="zn-chrono">
-            <ChronoInput
-              id={`${uid}-finish`}
-              format="hms"
-              distanceKm={distanceKm}
-              placeholder="0:00:00"
-              digits={finishDigits}
-              onDigitsChange={(digits) => {
-                setFinishDigits(digits);
-                const total = timeDigitsToSeconds(digits, distanceKm);
-                patch({
-                  targetPace:
-                    total && distanceKm > 0 ? formatPaceDigits(secondsToPaceDigits(total / distanceKm)) : "",
-                });
-              }}
-              className="zn-chrono__input"
-            />
-          </span>
-        </div>
-      )}
-      {finishSeconds ? (
-        <p className="zn-pc__hint">{t("pace.timeReading", { time: formatReadableTime(finishSeconds) })}</p>
-      ) : null}
     </div>
   );
 }

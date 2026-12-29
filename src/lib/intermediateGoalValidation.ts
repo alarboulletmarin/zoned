@@ -20,6 +20,7 @@ export interface IntermediateGoalError {
   code: IntermediateGoalErrorCode;
   message: string;
   messageEn: string;
+  messageEs?: string;
 }
 
 export interface ValidationResult {
@@ -89,6 +90,7 @@ export function validateIntermediateGoals(
         code: "INVALID_DATE",
         message: "Date invalide (format attendu : AAAA-MM-JJ)",
         messageEn: "Invalid date (expected format: YYYY-MM-DD)",
+        messageEs: "Fecha no válida (formato esperado: AAAA-MM-DD)",
       });
       continue; // Skip further checks for this goal, date is unusable
     }
@@ -100,6 +102,7 @@ export function validateIntermediateGoals(
         code: "BEFORE_START",
         message: "La date doit \u00eatre apr\u00e8s le d\u00e9but du plan",
         messageEn: "Date must be after the plan start",
+        messageEs: "La fecha debe ser posterior al inicio del plan",
       });
     }
 
@@ -110,6 +113,7 @@ export function validateIntermediateGoals(
         code: "AFTER_MAIN_RACE",
         message: "La date doit \u00eatre avant la course principale",
         messageEn: "Date must be before the main race",
+        messageEs: "La fecha debe ser anterior a la carrera principal",
       });
     }
 
@@ -120,6 +124,7 @@ export function validateIntermediateGoals(
         code: "TOO_CLOSE_TO_MAIN",
         message: "Trop proche de la course principale (min. 2 semaines)",
         messageEn: "Too close to the main race (min. 2 weeks)",
+        messageEs: "Demasiado cerca de la carrera principal (mín. 2 semanas)",
       });
     }
 
@@ -132,6 +137,7 @@ export function validateIntermediateGoals(
           code: "TOO_CLOSE_TO_EACH_OTHER",
           message: "Trop proche d'une autre course interm\u00e9diaire (min. 2 semaines)",
           messageEn: "Too close to another intermediate race (min. 2 weeks)",
+          messageEs: "Demasiado cerca de otra carrera intermedia (mín. 2 semanas)",
         });
       }
     }
@@ -143,6 +149,7 @@ export function validateIntermediateGoals(
         code: "PRIORITY_A_IN_TAPER_ZONE",
         message: "Une course priorit\u00e9 A ne peut pas \u00eatre aussi proche de l'objectif principal",
         messageEn: "A priority-A race cannot be this close to the main goal",
+        messageEs: "Una carrera de prioridad A no puede estar tan cerca del objetivo principal",
       });
     }
 
@@ -155,6 +162,7 @@ export function validateIntermediateGoals(
         code: "DISTANCE_LONGER_THAN_MAIN",
         message: "La distance de cette course dépasse celle de l'objectif principal",
         messageEn: "This race distance exceeds the main goal distance",
+        messageEs: "La distancia de esta carrera supera la del objetivo principal",
       });
     }
 
@@ -165,6 +173,7 @@ export function validateIntermediateGoals(
         code: "DISTANCE_TOO_LONG_FOR_PRIORITY",
         message: "Une course de cette distance sera automatiquement trait\u00e9e comme un objectif important (A)",
         messageEn: "A race of this distance will automatically be treated as an important goal (A)",
+        messageEs: "Una carrera de esta distancia se tratará automáticamente como un objetivo importante (A)",
       });
     }
   }

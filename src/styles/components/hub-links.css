@@ -1,7 +1,7 @@
 /* Liens contextuels et index de catalogue. Texte reel, pas un bouton generique. */
 
 .zn-hub {
-  margin-top: var(--sp-14);
+  margin-top: calc(var(--gap-section) / 2);
   padding-top: var(--sp-10);
   border-top: 1px solid var(--line-divider);
   display: flex;
@@ -34,10 +34,6 @@
 
 .zn-crawl {
   margin-top: var(--sp-7);
-}
-
-.zn-crawl > .zn-disclosure__summary {
-  justify-content: space-between;
 }
 
 .zn-crawl__list a {

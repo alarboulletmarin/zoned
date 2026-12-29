@@ -123,6 +123,10 @@ export interface PaceNote {
   description: string;    // e.g., "Allure seuil"
   descriptionEn: string;  // e.g., "Threshold pace"
   descriptionIt?: string;
+  descriptionEs?: string;
+  descriptionDe?: string;
+  /** The runner's race pace, in place of the zone's band */
+  race?: boolean;
 }
 
 // ── Plan session (single scheduled workout) ────────────────────────
@@ -144,11 +148,15 @@ export interface PlanSession {
   notes?: string;
   notesEn?: string;
   notesIt?: string;
+  notesEs?: string;
+  notesDe?: string;
   // ── New fields (v2, all optional for backward compat) ──
   targetDistanceKm?: number;     // Target distance for this session
   targetDurationMin?: number;    // Refined duration from pace engine
+  fullDurationMin?: number;      // Length before a return from a break shortened it (planGenerator/adaptPlan.ts)
   loadScore?: number;            // TRIMP-like load score
-  scaledRepetitions?: number;    // Scaled reps (from workout scaling)
+  standsFor?: string;           // The step of the plan it replaces with the same effort, "THR-002 x3" (planGenerator/variety.ts)
+  scaledRepetitions?: number;    // Repetitions the plan asks for, instead of the template's
   paceNotes?: PaceNote[];        // Structured pace annotations
   // ── Completion tracking (Phase 4) ──
   status?: "planned" | "completed" | "skipped" | "modified";
@@ -217,6 +225,7 @@ export interface PlanWeek {
   weekLabelEn?: string;
   weekLabelIt?: string;
   weekLabelDe?: string;
+  weekLabelEs?: string;
   // ── New fields (v2, all optional) ──
   targetKm?: number;             // Weekly km target
   targetLongRunKm?: number;      // Long run distance target
@@ -260,7 +269,7 @@ export interface RaceDebrief {
 // ── Auto-change tracking (shared by reschedule + adaptation) ──────
 
 export interface AutoChange {
-  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted" | "removed" | "added" | "swapped";
+  kind: "moved" | "skipped" | "unplaced" | "volume_adjusted" | "recovery_inserted" | "removed" | "added" | "swapped" | "resized";
   weekNumber: number;
   fromDay?: number;
   toWeekNumber?: number;
@@ -268,8 +277,9 @@ export interface AutoChange {
   workoutId?: string;
   /** What takes the place of `workoutId`, for "added" and "swapped". */
   toWorkoutId?: string;
+  fromDurationMin?: number;
   toDurationMin?: number;
-  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key" | "race_debrief";
+  reason: "unavailability" | "spacing" | "capacity" | "fatigue" | "missed_key" | "race_debrief" | "return";
 }
 
 export interface PlanUndoableChange {
@@ -293,6 +303,8 @@ export interface TrainingPlan {
   name: string;
   nameEn: string;
   nameIt?: string;
+  nameEs?: string;
+  nameDe?: string;
   // ── New fields (v2) ──
   version?: number;              // 1 = legacy, 2 = evidence-based engine
   peakWeeklyKm?: number;         // Peak weekly volume

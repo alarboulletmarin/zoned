@@ -1,3 +1,4 @@
+import { PageLine } from "@/components/layout/PageLine";
 import { useMemo, type CSSProperties } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -106,17 +107,14 @@ export function SharedWorkoutPage() {
 
       <div className="zn-shared">
         <header className="zn-shared__head">
-          <div
-            className="zn-cluster"
-            style={{ "--gap": "var(--sp-5)" } as CSSProperties}
-          >
+          <PageLine>
             <Badge variant="outline">{formatDurationMinutes(totalMin)}</Badge>
             <Badge variant="secondary">
               {blockCount} {t("calculators:workoutBuilder.blocks")}
             </Badge>
-          </div>
+          </PageLine>
 
-          <h1 className="zn-display" data-level="2">
+          <h1 className="zn-display" data-level="3">
             {workout.name}
           </h1>
 

@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { useHeld } from "@/components/ui/native-dialog";
 import { toast } from "@/components/ui/toast";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { useLanguage, usePickLang, getDateLocale, usePickLocale } from "@/lib/i18n-utils";
+import { inReaderLanguage, useLanguage, usePickLang, getDateLocale, usePickLocale } from "@/lib/i18n-utils";
 import { getAllPlans } from "@/lib/planStorage";
 import { loadTodayComposition } from "@/lib/todayComposition";
 import {
@@ -90,7 +90,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
 
   const dayName = (index: number) => {
     const label = t(`plan:days.${index}`);
-    return pickLocale({ en: label, fr: label.toLocaleLowerCase("fr") });
+    return pickLocale({ en: label, fr: label.toLocaleLowerCase("fr"), it: label.toLocaleLowerCase("it"), de: label, es: label.toLocaleLowerCase("es") });
   };
   const dateFormat = new Intl.DateTimeFormat(getDateLocale(), {
     weekday: "short",
@@ -153,6 +153,7 @@ export function AddToSheet({ workout, durationMin, open, onOpenChange, side }: A
     const labels: AddLabels = {
       label: t("session:addTo.snapshot", { name: workout.name, lng: "fr" }),
       labelEn: t("session:addTo.snapshot", { name: workout.nameEn ?? workout.name, lng: "en" }),
+      ...inReaderLanguage("label", t("session:addTo.snapshot", { name: pick(workout, "name") })),
       freshWeekName: "",
     };
 
