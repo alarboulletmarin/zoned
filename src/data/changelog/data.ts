@@ -3,6 +3,180 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.8.0",
+    date: "2026-12-29",
+    changes: {
+      added: [
+        {
+          text: "Zoned est disponible en espagnol (Espagne), interface et catalogue d'entraînement compris.",
+          textEn: "Zoned is available in Spanish (Spain), including the interface and the training catalogue.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "De zéro à 30 minutes, un plan prêt pour qui n'a jamais couru, proposé en premier sous Débuter. Dix semaines, trois sorties par semaine : huit fois une minute de course entrecoupées de marche au départ, trente minutes sans s'arrêter à la fin.",
+          textEn: "From Zero to 30 Minutes, a ready-made plan for someone who has never run, offered first under Get started. Ten weeks, three outings a week: eight times one minute of running with walking in between at the start, thirty minutes without stopping at the end.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Adapter mon plan, dans le menu du plan et sur Aujourd'hui : dis ce qui se passe (vacances, jours sans course, besoin de repos, trop facile, trop dur), vois chaque séance qui change avec sa date, puis accepte ou garde le plan tel quel. Tout s'annule d'un geste et la semaine de course ne change jamais. Il remplace Indisponibilités et Replanifier, et il est aussi proposé quand une séance facile a paru très dure.",
+          textEn: "Adapt my plan, in the plan menu and on Today: say what is happening (holidays, days off, a need for rest, too easy, too hard), see every session that changes with its date, then accept or keep the plan as it is. One tap undoes it all, and the race week never changes. It replaces Unavailability and Reschedule, and is also offered when an easy session felt very hard.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Refaire cette semaine, dans le menu d'un plan sans course : la semaine revient une fois de plus, le plan finit une semaine plus tard, et cela s'annule. La semaine allégée arrive toujours après trois semaines pleines au plus.",
+          textEn: "Repeat this week, in the menu of a plan without a race: the week comes back once more, the plan ends a week later, and it can be undone. The light week still comes after three full weeks at most.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "L'accueil a une entrée directe pour qui débute, et ses séances suggérées sont de niveau débutant ou intermédiaire. La recherche comprend des mots comme commencer à courir ou essoufflé, une durée comme 40 min donne d'abord les séances les plus proches, et la collection Débuter le running s'ouvre sur les étapes de marche et course.",
+          textEn: "The home page has a direct way in for new runners, and its suggested sessions are beginner or intermediate ones. Search understands words such as start running or out of breath, a duration like 40 min lists the closest sessions first, and the Getting Started with Running collection opens with the walk-run steps.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+      changed: [
+        {
+          text: "Les plans sont maintenant écrits pas à pas, à tous les niveaux, sur route, en trail, pour une base ou un retour de blessure : un footing, une sortie longue et une séance dure par semaine, deux à partir de cinq sorties passé le niveau débutant, chacune un cran au-dessus de la précédente. Avant, les séances étaient tirées de la bibliothèque et changeaient sans suite d'une semaine à l'autre. Les onze plans prêts sont refaits de la même façon et disent ce qu'ils demandent dès le premier jour.",
+          textEn: "Plans are now written step by step, at every level, for the road, trail, a base or a return from injury: an easy run, a long run and one harder session a week, two from five runs a week past beginner, each one step up from the last. Sessions used to be drawn from the library and changed from week to week with no thread. The eleven ready-made plans are redone the same way and say what they ask of you on the first day.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Un plan ne répète plus les mêmes séances pendant des semaines. La séance dure garde son effort mais change de forme, 3 fois 8 minutes au seuil une semaine, 6 fois 4 la suivante, et un footing par semaine prend des lignes droites ou, passé le niveau débutant, des côtes douces. De nouvelles séances rejoignent la bibliothèque pour cela.",
+          textEn: "A plan no longer repeats the same sessions for weeks. The hard session keeps its effort but changes form, 3 times 8 minutes at threshold one week, 6 times 4 the next, and one easy run a week takes strides or, past beginner, gentle hills. New sessions join the library for it.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les allures d'un plan partent de ton temps visé quand il est à ta portée, même sans VMA, et un débutant qui vise un temps court à cette allure dès la deuxième ou troisième semaine. Sans temps ni VMA, les séances dures d'un plan de course à partir du niveau intermédiaire se courent à la sensation. Si tu vises un temps sans VMA ni allure, un test de six minutes est proposé dans la première semaine allégée, passé le niveau débutant et à partir de 12 semaines de plan.",
+          textEn: "A plan takes its paces from your target time when it is within reach, even without a VMA, and a beginner who aims at a time runs at that pace from the second or third week. Without a time or a VMA, the harder sessions of a race plan from intermediate level up are run by feel. If you aim at a time without a VMA or a pace, a six-minute test comes in the first light week, past beginner and from 12 weeks of plan.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "La semaine grandit de 15 % au plus dans ces plans, et la sortie longue, clairement la plus longue de sa semaine, s'ouvre près de celle que tu déclares. Un plan marathon court son allure dans la sortie longue passé le niveau débutant et atteint son plus gros travail quatre à cinq semaines avant la course. Qui veut seulement finir un marathon n'a plus de séance à cette allure.",
+          textEn: "The week grows by 15% at most in these plans, and the long run, clearly the longest of its week, opens close to the one you declare. Past beginner, a marathon plan runs its pace inside the long run and reaches its biggest work four to five weeks before the race. Whoever only wants to finish a marathon no longer has sessions at that pace.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Performer demande maintenant plus que Un temps au-dessus du niveau débutant : les séances dures ont un cran d'avance et la plus grosse semaine monte jusqu'à 12 % plus haut. Les deux choix donnaient le même plan neuf fois sur dix.",
+          textEn: "Perform now asks for more than A time above beginner level: the harder sessions run one step ahead, and the biggest week is up to 12% above. The two choices gave the same plan nine times out of ten.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Un plan trail apprend à courir en descente, avec un nouveau footing de courtes descentes relâchées, et ses côtes grandissent d'une minute à des montées de 10. La sortie longue se compte en temps, avec un dénivelé qui se rapproche de celui de ta course, et dit de marcher les montées raides, de faire de petits pas en descente, de boire et de manger.",
+          textEn: "A trail plan teaches you to run downhill, with a new easy run of short relaxed descents, and its hills grow from one minute to climbs of 10. The long run is counted in time, with a climb that moves towards that of your race, and says to walk the steep climbs, take short steps downhill, drink and eat.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Le retour de blessure ne contient que de la course facile, avec quatre semaines avant les premières petites accélérations et rien de plus dur ensuite. Les deux plans prêts de reprise commencent par alterner course et marche, et Reprise après longue pause se trouve maintenant sous Reprendre.",
+          textEn: "A return from injury is easy running only, with four weeks before the first short pick-ups and nothing harder after them. The two ready-made plans to come back start by alternating running and walking, and Return After Long Break is now under Come back.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Après des jours sans course, une maladie ou une longue fatigue, le plan remonte peu à peu depuis ce que tu as vraiment couru, séances sautées comprises, et reprend ses séances dures là où elles s'étaient arrêtées. Une petite douleur commence par trois jours de repos avant tout vélo ou natation. Si l'arrêt finit trop près de la course, l'aperçu conseille de viser d'abord l'arrivée.",
+          textEn: "After days off, an illness or a long spell of fatigue, the plan climbs back step by step from what you really ran, skipped sessions included, and takes its hard sessions up where they stopped. A small pain starts with three days of rest before any cycling or swimming. If the break ends too close to the race, the preview says to aim to finish first.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Le jour de la course dit comment la courir : comment partir, quand accélérer, quand marcher, boire et manger, avec ton allure quand elle est connue. La semaine de course garde tes jours habituels avec des footings courts, et la semaine après un marathon est du repos.",
+          textEn: "Race day now says how to run it: how to start, when to speed up, when to walk, drink and eat, with your pace when it is known. Race week keeps your usual days with short easy runs, and the week after a marathon is rest.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Une séance ouverte depuis un plan montre ses allures, sa durée et tous les conseils du plan en mots simples : quoi boire et manger, à quel point les blocs sont durs, quand marcher. Elle dit que la récupération se prend entre les répétitions, et les séances en côte ou en escaliers se décrivent par l'effort plutôt que par une allure au kilomètre.",
+          textEn: "A session opened from a plan shows its paces, its duration and all the advice of the plan in plain words: what to drink and eat, how hard the blocks are, when to walk. It says that recovery comes between repetitions, and hill and stair sessions are described by effort instead of a pace per kilometre.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Créer un plan est plus clair : Débuter vient en premier, le temps visé se donne sur le même écran que le niveau, et Je ne la connais pas explique la VMA sur place. Avant la création, l'aperçu dit quand le point de départ ou la date laisse le plan trop court pour la course, et ce qui aiderait.",
+          textEn: "Creating a plan is clearer: Get started comes first, the target time is asked on the same screen as your level, and I don't know it explains VMA in place. Before the plan is created, the preview says when the starting point or the date leaves it short of what the race asks, and what would help.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Sur la page d'un plan, la première séance passe avant le formulaire de VMA, une séance à faire montre une case vide, une semaine à venir dit quand elle commence, et les phases comme l'échelle RPE sont expliquées sur place. Composer une semaine rouvre la semaine vide du même lundi au lieu d'en créer une autre.",
+          textEn: "On a plan page, the first session comes before the VMA form, a session to do shows an empty box, a week to come says when it starts, and the phases and the RPE scale are explained on the spot. Composing a week reopens the empty week of the same Monday instead of creating another.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Toutes les pages partagent le même cadre, sur téléphone, tablette et ordinateur : barre du haut, titre, contenu et pied de page partent du même bord gauche, et le titre est partout à la même hauteur. Sur ordinateur, les calculateurs mettent leur résultat à côté des champs et la recherche de la barre se réduit à son icône.",
+          textEn: "Every page shares one frame, on phone, tablet and desktop: the top bar, the title, the content and the footer start on the same left edge, and the title sits at the same height everywhere. On a desktop, the calculators put their result beside the fields and the search of the top bar is its icon alone.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+        {
+          text: "Ce qui se touche se voit sans survol : tout ce qui se déplie est la même ligne pleine largeur avec un chevron, les termes du glossaire et les liens d'article portent un soulignement plein et un petit point d'interrogation, et les liens qui ressemblaient à du texte sont soulignés.",
+          textEn: "What can be tapped looks like it without hovering: everything that folds open is the same full-width row with a chevron, glossary terms and article links carry a solid underline and a small question mark, and links that looked like plain text are underlined.",
+          category: "Design",
+          categoryEn: "Design",
+        },
+      ],
+      fixed: [
+        {
+          text: "Un plan commence là où tu en es. Déclarer 0 km par semaine donnait 41 minutes de course d'affilée dès la première semaine ; jusqu'à 9 km par semaine, un plan pour débuter, un retour de blessure ou un plan de course débutant commence maintenant par alterner course et marche.",
+          textEn: "A plan begins where you are. Declaring 0 km a week gave 41 minutes of running in a row the first week; up to 9 km a week, a plan to get started, a return from injury or a beginner's race plan now starts by alternating running and walking.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "La sortie longue d'un plan grandit cran par cran, dure ce que sa distance demande et n'est plus suivie d'une autre très longue sortie le lendemain. Presque la moitié des plans affichaient une durée trop longue pour leurs kilomètres. Une semaine générée ne contient plus qu'une sortie longue.",
+          textEn: "The long run of a plan grows one step at a time, lasts what its distance takes and is no longer followed by another very long run the next day. Nearly half of the plans showed a duration too long for their kilometres. A generated week holds only one long run.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Autour d'une course de préparation, les séances suivent le volume annoncé, la veille et le lendemain ne sont jamais durs et la reprise est progressive. Avec une course un lundi, un mardi ou un mercredi, la sortie longue ne tombe plus dans les trois derniers jours.",
+          textEn: "Around a tune-up race, sessions follow the volume announced, the day before and the day after are never hard, and the way back is gradual. With a race on a Monday, Tuesday or Wednesday, the long run no longer lands in the last three days.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Le renforcement d'un débutant ou d'un retour de blessure reste sur trois séances sans matériel : jambes, gainage et hanches. Des sauts sur caisse ou des charges lourdes pouvaient y apparaître. À tous les niveaux, les jambes s'éloignent du lendemain d'une séance dure.",
+          textEn: "Strength for a beginner or a return from injury stays on three sessions with nothing to buy: legs, core and hips. Box jumps or heavy barbell work could appear there. At every level, leg work moves away from the day after a hard session.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les chiffres d'un plan concordent : le nombre de répétitions ou de montées est celui que la séance montre, un footing avec lignes droites affiche son allure facile, une séance en côte ou à allure marathon compte ses vrais kilomètres, et baisser ta VMA ne laisse plus l'ancienne allure de course.",
+          textEn: "The figures of a plan agree: the number of repetitions or climbs is the one the session shows, an easy run with strides shows its easy pace, a hill or marathon-pace session counts its real kilometres, and lowering your VMA no longer leaves the former race pace.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "À la création d'un plan, 0 km par semaine compte comme une réponse, un volume au-delà de 300 km est plafonné et une VMA hors de 5 à 30 km/h est signalée. Un plan sans course ne montre plus sa date de fin comme une course, ni une dernière semaine nommée Semaine de course.",
+          textEn: "When creating a plan, 0 km a week counts as an answer, a volume over 300 km is capped and a VMA outside 5 to 30 km/h is reported. A plan without a race no longer shows its end date as a race, nor a last week called Race Week.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Les exports PDF et calendrier d'un plan écrivent la récupération dans ta langue, et non plus toujours en français, et un plan exporté porte le nom affiché sur sa page. En italien et en allemand, plusieurs textes restés en anglais sont traduits, et les noms, semaines et notes d'allure d'un plan généré le sont en allemand.",
+          textEn: "The PDF and calendar exports of a plan write the recovery in your language instead of always in French, and an exported plan carries the name shown on its page. In Italian and German, several texts left in English are translated, and so are the names, weeks and pace notes of a generated plan in German.",
+          category: "Internationalisation",
+          categoryEn: "Internationalization",
+        },
+        {
+          text: "Sur téléphone, les filtres de zone de la bibliothèque ne se chevauchent plus, et un affûtage trop court pour son nom sous la frise du plan le laisse de côté. Les pluriels, les virgules décimales et les unités par semaine sont corrigés, et la page des plans vide dit qu'il n'y a pas de plan de triathlon.",
+          textEn: "On a phone, the library's zone filters no longer overlap, and a taper too short for its label under the plan timeline leaves it out. Plurals, decimal commas and weekly units are corrected, and the empty plans page says there is no triathlon plan.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+      ],
+    },
+  },
+  {
     version: "1.7.1",
     date: "2026-12-22",
     changes: {
