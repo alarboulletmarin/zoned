@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
 ### Added
 
 - Zoned is available in Spanish (Spain), including the interface and training catalogue. (#306)
