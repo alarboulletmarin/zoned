@@ -34,6 +34,7 @@ import { pickField } from "../src/lib/i18n-utils";
 import { readSiteStats } from "./site-stats";
 import { replaceDefaultSeo } from "./default-seo";
 import { workoutImage } from "../src/lib/workoutImage";
+import { routeOgImageFile } from "../src/lib/seo/og-image";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -647,7 +648,7 @@ function buildSeoBlock(route: RouteMeta, lang: SupportedLanguage = DEFAULT_LANGU
   // "/" is the only path that keeps its trailing slash, matching the sitemap.
   const url = `${SITE_URL}${localePath(route.path, lang)}`;
   const fullTitle = route.path === "/" ? title : `${title} | Zoned`;
-  const image = `${SITE_URL}/${route.image ?? "og-image.png"}`;
+  const image = `${SITE_URL}/${route.image ?? routeOgImageFile(route.path)}`;
   const alt = `Zoned, ${title}`;
 
   const tags = [
@@ -755,6 +756,16 @@ async function main() {
       throw new Error(`Duplicate route metadata for ${route.path}`);
     }
     seen.add(route.path);
+
+    // <SEOHead> falls back to routeOgImageFile(route.path) when a page omits
+    // ogImage, and prerender replaces the shell's tags with its own. Fail the
+    // build if the two would disagree. Workout pages pass a per-session ogImage
+    // explicitly, so their per-session cards are exempt here.
+    if (!route.path.startsWith("/workout/") && route.image && route.image !== routeOgImageFile(route.path)) {
+      throw new Error(
+        `Route ${route.path} image "${route.image}" disagrees with shared card "${routeOgImageFile(route.path)}" in src/lib/seo/og-image.ts`
+      );
+    }
 
     // Search engines truncate past roughly these lengths; data-derived copy is
     // already clamped, so anything here is hand-written and worth rewriting.

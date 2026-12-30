@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Section pages, articles, glossary terms and ready-made plans keep their own share card in prerendered pages instead of falling back to og-image.png. (#116)
+
 ## [1.8.0] - 2026-12-29
 
 ### Added
