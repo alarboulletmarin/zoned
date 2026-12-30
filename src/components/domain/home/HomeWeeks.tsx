@@ -6,9 +6,12 @@ import Zone3 from "@/assets/doodles/zone-3.svg?react";
 import Zone4 from "@/assets/doodles/zone-4.svg?react";
 import Zone5 from "@/assets/doodles/zone-5.svg?react";
 import Finish from "@/assets/doodles/finish.svg?react";
+import { usePointThrow } from "@/components/domain/home/usePointThrow";
 import { RunCycle } from "@/components/ui/run-cycle";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { phasesOf, poseOf, type HomeWeek } from "@/lib/homePlan";
+
+const isStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const POSES = { 1: Zone1, 2: Zone2, 3: Zone3, 4: Zone4, 5: Zone5, finish: Finish } as const;
 
@@ -24,8 +27,9 @@ interface HomeWeeksProps {
  * kilomètres et son encre la part de temps facile, soutenue et dure.
  *
  * Le Point se tient sur la semaine choisie, dans la pose de sa phase, et court
- * jusqu'à la suivante. C'est le geste de la personne qui le porte : rien ne
- * bouge à l'arrivée sur la page, et sous mouvement réduit il est déjà arrivé
+ * jusqu'à la suivante. On peut aussi l'attraper, et le poser ou le lancer sur
+ * une autre. C'est le geste de la personne qui le porte : rien ne bouge à
+ * l'arrivée sur la page, et sous mouvement réduit il est déjà arrivé
  * (docs/doodles.md, La coquille court).
  */
 export function HomeWeeks({ weeks, selected, onSelect }: HomeWeeksProps) {
@@ -39,12 +43,23 @@ export function HomeWeeks({ weeks, selected, onSelect }: HomeWeeksProps) {
   /* Où est le Point, en % de la largeur, et dans quel sens il court. Arrondi :
      la même place dans un plan plus long ne déclenche pas de transition, donc
      rien ne viendrait dire que la course est finie. */
-  const at = Math.round(((selected + 0.5) / weeks.length) * 1e4) / 100;
+  const placeOf = (week: number) => Math.round(((week + 0.5) / weeks.length) * 1e4) / 100;
+  const at = placeOf(selected);
   const [run, setRun] = useState<{ at: number; to: "left" | "right" | null }>({ at, to: null });
   if (run.at !== at) {
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setRun({ at, to: still ? null : at > run.at ? "right" : "left" });
+    setRun({ at, to: isStill() ? null : at > run.at ? "right" : "left" });
   }
+  const { held, handlers } = usePointThrow({
+    total: weeks.length,
+    onCatch: () => setRun({ at, to: null }),
+    onTap: onSelect,
+    onLand: (week) => {
+      setRun({ at: placeOf(week), to: null });
+      onSelect(week);
+    },
+  });
+  // En main, il court dans le vide.
+  const running = held && !isStill() ? held.to : run.to;
 
   return (
     <div className="zn-hweeks" style={{ "--weeks": weeks.length } as CSSProperties}>
@@ -57,6 +72,7 @@ export function HomeWeeks({ weeks, selected, onSelect }: HomeWeeksProps) {
               className="zn-hweeks__week"
               aria-label={week.km > 0 ? t("home.plan.week", { n: i + 1, km: number.format(week.km) }) : t("home.plan.title", { n: i + 1, total: weeks.length })}
               aria-pressed={i === selected}
+              data-aim={held?.over === i || undefined}
               onClick={() => onSelect(i)}
             >
               <span
@@ -69,11 +85,13 @@ export function HomeWeeks({ weeks, selected, onSelect }: HomeWeeksProps) {
         <span
           className="zn-hweeks__point"
           aria-hidden="true"
+          data-held={held ? "" : undefined}
+          {...handlers}
           style={{ "--h": weeks[selected].km / top, insetInlineStart: `${at}%` } as CSSProperties}
           onTransitionEnd={(e) => e.propertyName.includes("left") || e.propertyName.includes("inline-start") ? setRun({ at, to: null }) : undefined}
         >
-          {run.to ? (
-            <span className="zn-hweeks__run" data-to={run.to}>
+          {running ? (
+            <span className="zn-hweeks__run" data-to={running}>
               <RunCycle />
             </span>
           ) : (

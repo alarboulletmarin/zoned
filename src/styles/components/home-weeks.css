@@ -5,7 +5,8 @@
    down. The Point stands on the chosen bar and runs to the next one.
 
    Two things move here, and only here: the Point and the height of the bars.
-   Both answer a gesture. The duration is a multiple of a motion token, so the
+   Both answer a gesture. The Point can also be picked up and thrown
+   (usePointThrow). The duration is a multiple of a motion token, so the
    reduced-motion setting brings it down with the others. */
 
 .zn-hweeks {
@@ -65,7 +66,8 @@
   transition: block-size var(--run) var(--ease-out);
 }
 
-.zn-hweeks__week[aria-pressed="true"] .zn-hweeks__bar {
+.zn-hweeks__week[aria-pressed="true"] .zn-hweeks__bar,
+.zn-hweeks__week[data-aim] .zn-hweeks__bar {
   --easy: var(--zone-3);
 }
 
@@ -85,6 +87,28 @@
   transition:
     inset-inline-start var(--run) var(--ease-in-out),
     inset-block-end var(--run) var(--ease-in-out);
+}
+
+/* Only its ink can be picked up: around it, the bars behind still answer. A
+   finger on it carries it, and does not scroll the page. */
+.zn-hweeks__point * {
+  pointer-events: visiblePainted;
+  cursor: grab;
+}
+
+.zn-hweeks__point {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zn-hweeks__point[data-held] {
+  z-index: 1;
+  transition: none;
+}
+
+.zn-hweeks__point[data-held] * {
+  cursor: grabbing;
 }
 
 .zn-hweeks__point > svg {
