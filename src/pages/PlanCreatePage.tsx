@@ -36,6 +36,7 @@ import { RACE_DISTANCE_META } from "@/types/plan";
 import { PRACTICES, practiceFromRaceDistance, type Practice } from "@/types/practice";
 import { generateId, getTodayDateInputValue } from "./plan-create/helpers";
 import { isScreenId, reachableStep, stepsFor, type ScreenId } from "./plan-create/flows";
+import { formForLink, LINK_PARAMS } from "./plan-create/linkParams";
 import { usePlanDraft } from "./plan-create/usePlanDraft";
 import { useLivePlan } from "@/hooks/useLivePlan";
 import { useDebouncedValue } from "./plan-create/useDebouncedValue";
@@ -121,7 +122,7 @@ export function PlanCreatePage() {
     };
   });
   const [form, setForm] = useState<PlanForm>(() =>
-    formForPrebuilt(initialForm, searchParams.get("prebuilt")),
+    formForPrebuilt(formForLink(initialForm, searchParams, today), searchParams.get("prebuilt")),
   );
   const patch = useCallback((next: Partial<PlanForm>) => setForm((f) => ({ ...f, ...next })), []);
 
@@ -146,7 +147,9 @@ export function PlanCreatePage() {
     ? urlStep
     : searchParams.has("prebuilt")
       ? "date"
-      : "goal";
+      : searchParams.has("distance")
+        ? "you"
+        : "goal";
   const step = reachableStep(wanted, steps, { goal: !!goal, date: dateOk });
   const at = steps.indexOf(step);
 
@@ -156,7 +159,7 @@ export function PlanCreatePage() {
         (prev) => {
           const params = new URLSearchParams(prev);
           params.set("step", next);
-          params.delete("prebuilt");
+          for (const key of ["prebuilt", ...LINK_PARAMS]) params.delete(key);
           return params;
         },
         { replace },
@@ -164,9 +167,10 @@ export function PlanCreatePage() {
     [setSearchParams],
   );
 
-  // `?prebuilt=` est lu une fois, au premier rendu ; ensuite l'URL dit l'écran.
+  // `?prebuilt=` et `?distance=` sont lus une fois, au premier rendu ; ensuite l'URL dit l'écran.
   useEffect(() => {
     if (searchParams.has("prebuilt")) go("date", true);
+    else if (searchParams.has("distance")) go("you", true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -182,6 +186,10 @@ export function PlanCreatePage() {
     (s) => go(isScreenId(s) ? s : "goal", true),
     (stored) => ({ ...initialForm, ...stored }),
   );
+
+  /* Un lien ouvre le parcours plus loin que la première question : le bandeau
+     du brouillon l'y attend, sinon la première réponse l'écraserait sans rien dire. */
+  const [entryStep] = useState(step);
 
   /* Chaque écran s'ouvre en haut, le focus sur sa question. Pas au premier
      rendu : une page ouverte par un lien n'a pas à bouger. */
@@ -430,7 +438,7 @@ export function PlanCreatePage() {
 
         <div className="zn-pc__grid">
           <div className="zn-pc__main">
-            {hasDraft && step === "goal" && (
+            {hasDraft && (step === "goal" || step === entryStep) && (
               <Alert
                 kind="info"
                 title={t("draft.found")}
