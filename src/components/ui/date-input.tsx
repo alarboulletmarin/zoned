@@ -23,9 +23,10 @@ import type { Matcher } from "react-day-picker";
 /* Le calendrier (react-day-picker) arrive à la première ouverture : un champ
    fermé, sur une page qui n'en demande peut-être jamais la date, ne le paie pas.
    S'il n'arrive pas, le panneau le dit : la page et la saisie restent. */
+type Loaded = { default: ComponentType<CalendarProps> };
 const Calendar = lazy(() =>
-  import("@/components/ui/calendar").then(
-    (m) => ({ default: m.Calendar as ComponentType<CalendarProps> }),
+  import("@/components/ui/calendar").then<Loaded, Loaded>(
+    (m) => ({ default: m.Calendar }),
     (cause: unknown) => ({ default: () => <CalendarFailed reason={failureReason(cause)} /> }),
   ),
 );
