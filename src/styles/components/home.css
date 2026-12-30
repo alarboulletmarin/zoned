@@ -300,14 +300,7 @@
 
 /* ── faq ──────────────────────────────────────────────────────────────── */
 
-.zn-home__faq-index {
-  flex: none;
-  inline-size: 24px;
-}
-
 .zn-home__faq-a {
-  /* Under the question, past its number. */
-  padding-inline-start: calc(24px + var(--sp-6));
   max-inline-size: 70ch;
   /* The assistant answer quotes a whole import link, one unbroken word. */
   overflow-wrap: anywhere;

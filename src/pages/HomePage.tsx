@@ -383,16 +383,13 @@ function EndBand() {
           {t("home.faq.title")}
         </h2>
         <div>
-          {FAQ_IDS.map((id, i) => (
+          {FAQ_IDS.map((id) => (
             <Disclosure
               key={id}
               label={
-                <>
-                  <span className="zn-mono zn-faint zn-home__faq-index">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="zn-title" data-level="4">
-                    {t(`home.faq.q.${id}.q`)}
-                  </span>
-                </>
+                <span className="zn-title" data-level="4">
+                  {t(`home.faq.q.${id}.q`)}
+                </span>
               }
             >
               <p className="zn-body zn-home__faq-a">
