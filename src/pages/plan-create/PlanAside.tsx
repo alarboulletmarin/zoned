@@ -4,7 +4,7 @@ import { PlanTimeline } from "@/components/domain/PlanTimeline";
 import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { buildPlanCardModel } from "@/lib/planCardModel";
 import type { TrainingPlan } from "@/types/plan";
-import { usePlanTemplates } from "./useLivePlan";
+import { usePlanTemplates } from "@/hooks/useLivePlan";
 
 interface PlanAsideProps {
   name: string;

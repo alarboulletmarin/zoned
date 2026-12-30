@@ -19,7 +19,7 @@ import { hasRaceRecovery } from "@/lib/planGenerator/raceRecovery";
 import { preparationWeeks } from "@/lib/planUtils";
 import type { FailureReason } from "@/lib/failure";
 import type { TrainingPlan } from "@/types/plan";
-import { usePlanTemplates } from "./useLivePlan";
+import { usePlanTemplates } from "@/hooks/useLivePlan";
 import { ScreenHead } from "./ScreenHead";
 
 interface PreviewScreenProps {

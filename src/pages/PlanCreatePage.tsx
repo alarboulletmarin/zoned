@@ -37,7 +37,7 @@ import { PRACTICES, practiceFromRaceDistance, type Practice } from "@/types/prac
 import { generateId, getTodayDateInputValue } from "./plan-create/helpers";
 import { isScreenId, reachableStep, stepsFor, type ScreenId } from "./plan-create/flows";
 import { usePlanDraft } from "./plan-create/usePlanDraft";
-import { useLivePlan } from "./plan-create/useLivePlan";
+import { useLivePlan } from "@/hooks/useLivePlan";
 import { useDebouncedValue } from "./plan-create/useDebouncedValue";
 import { GoalScreen } from "./plan-create/GoalScreen";
 import { DateScreen } from "./plan-create/DateScreen";
