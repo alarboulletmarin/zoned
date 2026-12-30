@@ -37,6 +37,12 @@ Le générateur et le catalogue se chargent à la première réponse changée (`
 
 Seuls le Point et la hauteur des barres bougent, et seulement quand on choisit une semaine ou une réponse. Rien ne bouge à l'arrivée. En mouvement réduit, tout est en place d'un coup. L'exception est écrite dans `docs/doodles.md`.
 
+**On peut attraper le Point**, à la souris ou au doigt, et le poser ou le lancer sur une semaine (`usePointThrow`). Il suit la main, la barre visée fonce, et au lâcher il garde son élan, retombe, et la première barre touchée est la semaine choisie (`src/lib/pointFlight.ts`). Les bords du graphique le renvoient, on peut le rattraper en vol, et un geste interrompu le ramène à sa semaine. En mouvement réduit il suit la main, puis il est posé sans vol. La semaine ne change qu'à l'atterrissage : la liste des séances ne défile pas sous la main. Seule son encre s'attrape : autour, les barres répondent, et un clic sur lui choisit la barre qu'il cache. Le geste n'a pas d'équivalent à apprendre au clavier : les barres et les flèches font déjà la même chose.
+
+## Ce qui reste au retour
+
+Ouvrir une séance puis revenir ne remet rien à zéro : la phrase, son plan, la semaine choisie et la séance tirée sont gardés en mémoire (`useKeptState`). Un rechargement repart de l'instantané, le seul état que le HTML prérendu connaît.
+
 ## Les largeurs
 
 | Fenêtre | Séances | Familles | Phases | Fin de page |

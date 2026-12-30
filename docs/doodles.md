@@ -93,7 +93,7 @@ Le cycle comporte **8 images en 640 ms**, soit 80 ms par image. L'animation
 dit qu'une attente est réelle et qu'elle avance ; ailleurs, une course sans
 raison deviendrait un ornement.
 
-**Une exception, l'accueil.** Dans le graphique du plan (`HomeWeeks`), le Point court d'une barre à l'autre quand la personne choisit une semaine. Sa course a une raison et une fin : elle répond à un geste, va d'un endroit à un autre, puis il reprend une pose fixe. Il ne court ni à l'arrivée sur la page, ni en boucle, ni en mouvement réduit, où il est déjà à sa place. La règle reste la même partout ailleurs.
+**Une exception, l'accueil.** Dans le graphique du plan (`HomeWeeks`), le Point court d'une barre à l'autre quand la personne choisit une semaine. Sa course a une raison et une fin : elle répond à un geste, va d'un endroit à un autre, puis il reprend une pose fixe. On peut aussi l'attraper et le lancer sur une semaine : il court dans le vide tant qu'on le tient, et jusqu'à ce qu'il retombe. Il ne court ni à l'arrivée sur la page, ni en boucle, ni en mouvement réduit, où il est déjà à sa place. La règle reste la même partout ailleurs.
 
 **L'ouverture** se joue une fois, sans boucle, et un seul objet bouge du
 début à la fin (`src/opening.ts`, planche Ouverture, en mouvement du canevas) :

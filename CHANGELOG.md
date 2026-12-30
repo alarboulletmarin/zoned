@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. Start this plan opens the plan flow with those answers. (#363)
+- The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. The Point can be picked up and dropped, or thrown, onto another week. Coming back from a session, the page is as you left it. Start this plan opens the plan flow with those answers. (#363)
 - A link can open the plan flow with its answers filled in: `/plan/new?distance=10K&date=2027-05-30&days=3`. A wrong value is ignored, and a draft in progress is offered, never overwritten without a word. (#363)
 - The home page shows how the beginner plan grows, from eight times one minute of running to half an hour without walking. (#363)
 
