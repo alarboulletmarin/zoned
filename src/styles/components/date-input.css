@@ -100,3 +100,9 @@
   inline-size: 100%;
   padding: 0;
 }
+
+/* The calendar loads at the first opening: its six rows are kept, so the panel
+   does not grow under the pointer. */
+.zn-date-input__wait {
+  min-block-size: 340px;
+}
