@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { HOME_SNAPSHOT } from "@/data/home-snapshot";
+import { useKeptState } from "@/hooks/useKeptState";
 import { useLivePlan } from "@/hooks/useLivePlan";
 import { failureReason, type FailureReason } from "@/lib/failure";
 import { homeConfig, INITIAL_ANSWERS, isInitial, type HomeAnswers, type HomePlan } from "@/lib/homePlan";
@@ -18,7 +19,7 @@ const INITIAL: Shown = { plan: HOME_SNAPSHOT.plan, answers: INITIAL_ANSWERS };
  * calcul, après un échec ou pour une date trop proche, le plan d'avant reste.
  */
 export function useHomePlan(answers: HomeAnswers, today: string | null): Shown & { error: FailureReason | null } {
-  const [shown, setShown] = useState(INITIAL);
+  const [shown, setShown] = useKeptState("home-plan", INITIAL);
   const [error, setError] = useState<FailureReason | null>(null);
   const config = useMemo(() => (today ? homeConfig(answers, today) : null), [answers, today]);
   const live = useLivePlan(config);
@@ -46,7 +47,7 @@ export function useHomePlan(answers: HomeAnswers, today: string | null): Shown &
     return () => {
       stale = true;
     };
-  }, [answers, generated]);
+  }, [answers, generated, setShown]);
 
   return { ...shown, error: error ?? live.error };
 }

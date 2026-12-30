@@ -23,6 +23,7 @@ import { ZoneScale } from "@/components/visualization/ZoneScale";
 import { HOME_SNAPSHOT } from "@/data/home-snapshot";
 import { loadAllWorkouts } from "@/data/workouts";
 import { useHomePlan } from "@/hooks/useHomePlan";
+import { useKeptState } from "@/hooks/useKeptState";
 import { withDirectionalTransition } from "@/lib/directionalTransition";
 import { formatDate } from "@/lib/i18n-utils";
 import {
@@ -121,7 +122,7 @@ export function HomePage() {
 function PlanBand() {
   const { t } = useTranslation(["homepage", "common", "plan"]);
   const f = usePlanFormats();
-  const [answers, setAnswers] = useState<HomeAnswers>(INITIAL_ANSWERS);
+  const [answers, setAnswers] = useKeptState<HomeAnswers>("home-answers", INITIAL_ANSWERS);
 
   // Le HTML est écrit au build : la date du jour n'arrive qu'après.
   const [today, setToday] = useState<string | null>(null);
@@ -134,7 +135,7 @@ function PlanBand() {
   const total = plan.weeks.length;
 
   // La semaine choisie garde sa place quand le plan change de longueur.
-  const [picked, setPicked] = useState({ total, index: openingWeek(plan.weeks) });
+  const [picked, setPicked] = useKeptState("home-week", { total, index: openingWeek(plan.weeks) });
   if (picked.total !== total) setPicked({ total, index: samePlace(picked.index, picked.total, total) });
   const index = Math.min(picked.index, total - 1);
   const select = (next: number) => setPicked({ total, index: next });
@@ -262,17 +263,20 @@ function PlanBand() {
 
 function DrawSection() {
   const { t } = useTranslation(["homepage", "library", "common"]);
-  const [{ workout, rolls }, setDraw] = useState({ workout: HOME_SNAPSHOT.draw, rolls: 0 });
+  const [workout, setWorkout] = useKeptState("home-draw", HOME_SNAPSHOT.draw);
+  // Pas gardé : au retour sur la page, le dé ne tourne pas tout seul.
+  const [rolls, setRolls] = useState(0);
 
   const draw = async () => {
     try {
       const runs = await loadAllWorkouts();
-      withDirectionalTransition("next", () =>
-        setDraw((last) => {
-          const others = runs.filter((w) => isWelcomingPick(w) && w.id !== last.workout.id);
-          return { workout: others[Math.floor(Math.random() * others.length)], rolls: last.rolls + 1 };
-        }),
-      );
+      withDirectionalTransition("next", () => {
+        setRolls((n) => n + 1);
+        setWorkout((last) => {
+          const others = runs.filter((w) => isWelcomingPick(w) && w.id !== last.id);
+          return others[Math.floor(Math.random() * others.length)];
+        });
+      });
     } catch (cause) {
       toast.failure(t("common:errors.generic"), cause);
     }
