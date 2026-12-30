@@ -1,197 +1,72 @@
 {
   "home": {
     "seoTitle": "L'entraînement structuré, sans bruit.",
-    "findWorkout": "Trouve ta séance",
-    "findWorkoutDesc": "5 questions pour trouver la séance parfaite",
-    "raceSimulator": "Simulateur",
-    "raceSimulatorSplits": "Allures par tranche, nutrition, jour-J",
-    "planYourRace": "Planifier ta course",
-    "random": "Aléatoire",
-    "surpriseMe": "Surprends-moi !",
-    "calculators": "Calculateurs",
-    "nineTools": "10 outils",
-    "myZones": "Mes Zones",
-    "hrPaceZones": "FC & allures",
-    "featuredWorkouts": "Séances en vedette",
-    "viewAll": "Voir tout",
-    "strengthForRunners": "Renforcement pour coureurs",
-    "strengthForRunnersDesc": "Séances de renforcement basées sur la science pour améliorer ton économie de course et prévenir les blessures.",
-    "seeAll": "Voir tout",
-    "browseByCategory": "Parcourir par catégorie",
-    "masthead": {
-      "volume": "Vol.",
-      "issue": "N°",
-      "openSource": "Open-source",
-      "local": "100 % local",
-      "noAccount": "Sans compte"
-    },
-    "hero": {
-      "beginner": "Tu débutes ? Passe de zéro à 30 minutes de course",
-      "head": "L'entraînement",
-      "tail": "sans bruit",
-      "accent": [
-        "structuré",
-        "lisible",
-        "outillé",
-        "documenté"
-      ],
-      "lead": "Sache exactement quoi courir demain. {{plans}} plans d'entraînement du 5K au marathon, {{sessions}} séances expliquées par la science (Seiler, Daniels, Billat, Coggan) et {{calculators}} calculateurs. Gratuit, sans compte, tout reste dans ton navigateur.",
-      "ctaPrimary": "Générer mon plan",
-      "ctaSecondary": "Explorer les séances",
-      "scrollHint": "Découvrir l'app",
-      "title": "Qu'est-ce que je cours aujourd'hui ?",
-      "lede": "{{plans}} plans du 5K au marathon, {{sessions}} séances expliquées par la science, {{calculators}} calculateurs. Gratuit, sans compte, tout reste dans ton navigateur.",
-      "week": "semaine {{n}}",
-      "illustrationBrief": "Duo de coureurs, trait continu 2 px, sans remplissage, encre currentColor, appui au sol en vermillon",
-      "illustrationLabel": "Deux coureurs dessinés d'un trait",
-      "fig": {
-        "kicker": "Fig. 01, modèle polarisé",
-        "source": "Seiler, Scand J Med Sci Sports, 2006",
-        "title": "À quoi ressemble une semaine bien dosée",
-        "body": "Répartition du temps par zone d'effort. La règle : 80 % facile, 20 % difficile, presque rien au milieu.",
-        "zones": {
-          "z1": "Récupération",
-          "z2": "Endurance",
-          "z3": "Tempo",
-          "z4": "Seuil",
-          "z5": "VO₂max",
-          "z6": "Anaérobie"
-        },
-        "lowRange": "Facile (Z1-Z2)",
-        "lowCaption": "volume aérobie",
-        "highRange": "Au-dessus du seuil (Z4-Z6)",
-        "highCaption": "qualité intense"
-      }
-    },
-    "stats": {
-      "sessions": "Séances classées",
-      "plansFrom": "Plans",
-      "calculators": "Calculateurs",
-      "trackers": "Tracker",
-      "noAccount": "0 compte"
-    },
-    "s01": {
-      "kicker": "Trois entrées",
-      "title": "Un outil par usage, pas par persona",
-      "body": "Zoned ne te demande pas qui tu es. Il te laisse choisir comment l'aborder.",
-      "e1Kicker": "Le catalogue",
-      "e2Kicker": "À plus long terme",
-      "e3Kicker": "La science",
-      "e1Title": "Trouver la séance du jour",
-      "e1Body": "Filtre par discipline, zone, durée, niveau. Chaque carte annonce sa difficulté et son coût TSS.",
-      "e1Link": "Bibliothèque",
-      "e2Title": "Suivre un plan structuré",
-      "e2Body": "Du 5 km au marathon, 6 à 30 semaines selon la distance, charge progressive et affûtage.",
-      "e2Link": "Plans",
-      "e3Title": "Comprendre la science",
-      "e3Body": "Chaque séance cite sa méthode, la zone visée et sa référence publiée.",
-      "e3Link": "Méthodes"
-    },
-    "s02": {
-      "kicker": "Au hasard dans le catalogue",
-      "title": "Une course, un vélo, une nage",
-      "body": "Trois séances tirées au sort à chaque visite, une par sport. Recharge la page pour en voir d'autres.",
-      "sport": {
-        "running": "Course à pied",
-        "cycling": "Vélo",
-        "swimming": "Natation"
-      }
-    },
-    "s04": {
-      "kicker": "Les méthodes",
-      "title": "Chercheurs & méthodes de référence",
-      "body": "Chaque zone et chaque séance s'appuient sur des travaux publiés. Voici les sources.",
-      "viewPublication": "Voir la publication",
-      "researchers": {
-        "seiler": {
-          "contribution": "Modèle d'entraînement polarisé (80/20).",
-          "citation": "Quantifying training intensity distribution in elite endurance athletes, Scand J Med Sci Sports, 2006."
-        },
-        "billat": {
-          "contribution": "Chercheuse française. vVO₂max et protocole 30/30.",
-          "citation": "Interval training at VO₂max: effects on aerobic performance, Med Sci Sports Exerc, 1999."
-        },
-        "daniels": {
-          "contribution": "Système VDOT et zones d'entraînement (1933-2025).",
-          "citation": "Daniels' Running Formula (Human Kinetics, 3ᵉ éd., 2014)."
-        },
-        "lydiard": {
-          "contribution": "Périodisation et construction de la base aérobie.",
-          "citation": "Pionnier néo-zélandais de l'approche par construction de base, années 1950-60."
-        },
-        "noakes": {
-          "contribution": "Théorie du gouverneur central et limites perçues à l'effort.",
-          "citation": "Lore of Running (Oxford University Press, 4ᵉ éd., 2003)."
-        },
-        "cologne": {
-          "contribution": "Origines du concept de seuil lactique, groupe de Cologne.",
-          "citation": "Travaux fondateurs sur le métabolisme lactique, années 1970."
-        },
-        "faude": {
-          "contribution": "Revue définitive des concepts de seuil lactique.",
-          "citation": "Lactate Threshold Concepts: How Valid Are They?, Sports Med, 2009."
-        },
-        "sanMillan": {
-          "contribution": "Entraînement en Zone 2 et santé métabolique.",
-          "citation": "Recherche sur la fonction mitochondriale et la flexibilité métabolique chez les athlètes d'endurance."
-        }
-      }
-    },
-    "s05": {
-      "kicker": "Plans, 5K → Marathon",
-      "title": "Une trajectoire pour chaque distance",
-      "body": "{{count}} plans, {{min}} à {{max}} semaines. Charge progressive, récupération tous les 21 jours, affûtage.",
-      "quick": "Plan actif en 2 clics, exportable en PDF ou calendrier.",
-      "weeks": "semaines",
-      "sessionsPerWeek": "séances / semaine",
-      "choose": "choisir",
-      "legend": "Phases d'un macrocycle",
-      "phases": {
-        "base": "Base aérobie",
-        "build": "Construction",
-        "peak": "Spécifique",
-        "taper": "Affûtage"
+    "build": {
+      "sentence": "Je prépare <goal/> <date/> et je cours <days/> par semaine.",
+      "sentenceZero_one": "Je prépare <goal/> de course sans marcher, en {{count}} semaine.",
+      "sentenceZero_other": "Je prépare <goal/> de course sans marcher, en {{count}} semaines.",
+      "goal": {
+        "zero": "mes 30 premières minutes",
+        "5K": "un 5 km",
+        "10K": "un 10 km",
+        "semi": "un semi",
+        "marathon": "un marathon"
       },
-      "fig": "Fig. 03, Phases-types d'un macrocycle : base, construction, spécifique, affûtage",
-      "distance": {
-        "5K": "5K",
-        "10K": "10K",
-        "semi": "Semi",
-        "marathon": "Marathon",
-        "trail": "Trail"
-      }
+      "inWeeks_one": "dans {{count}} semaine",
+      "inWeeks_other": "dans {{count}} semaines",
+      "onDate": "le {{date}}",
+      "days_one": "{{count}} fois",
+      "days_other": "{{count}} fois",
+      "goalLabel": "Mon objectif, {{value}}",
+      "dateLabel": "La date de ma course, {{value}}",
+      "daysLabel": "Mes sorties par semaine, {{value}}",
+      "lede": "Zoned te construit le plan et t'explique chaque séance. Gratuit, sans compte, tout reste dans ton navigateur.",
+      "start": "Commencer ce plan",
+      "explore": "Explorer les séances"
     },
-    "s06": {
-      "kicker": "Calculateurs",
-      "title": "Mesurer mes plages",
-      "link": "Calculateurs",
-      "body": "Tous les calculs tournent dans ton navigateur. Les formules sont documentées.",
-      "tools": {
-        "zones": "Calcule tes zones FC et allures depuis ta VMA ou ta FCmax.",
-        "treadmill": "Convertis vitesse et inclinaison en allure équivalente.",
-        "splits": "Planifie tes passages pour atteindre ton objectif chrono.",
-        "vma": "Ta VMA et tes temps sur toutes les distances, depuis un seul résultat.",
-        "raceSimulator": {
-          "title": "Simulateur jour de course",
-          "desc": "Plan complet pour ton jour de course : horaires, allures, nutrition, mental."
-        },
-        "allures": "Passe de min/km à km/h et au mile, et vois le temps que ça donne sur 5 km comme sur marathon."
-      }
+    "plan": {
+      "chart": "Kilomètres par semaine, du début à la fin du plan",
+      "week": "Semaine {{n}}, {{km}} km",
+      "title": "Semaine {{n}} sur {{total}}",
+      "axes": "Hauteur : les kilomètres. Encre : l'effort.",
+      "easy": "facile",
+      "steady": "soutenu",
+      "hard": "dur",
+      "light": "semaine allégée",
+      "beforeRace": "{{distance}} avant la course",
+      "goal": "Ton objectif : {{goal}}",
+      "note": "Aperçu calculé pour un niveau intermédiaire. Tu règles ton niveau, ta VMA et tes jours à l'étape suivante.",
+      "noteZero": "Trois sorties par semaine. Tu choisis tes jours à l'étape suivante.",
+      "kept": "Le plan affiché n'a pas changé."
     },
-    "s07": {
-      "kicker": "Séance de la semaine",
-      "open": "Lancer la séance",
-      "target": "Adaptation visée",
-      "metrics": "Métriques",
-      "dur": "Durée",
-      "zone": "Zone",
-      "lvl": "Niveau"
+    "draw": {
+      "title": "Et aujourd'hui, je cours quoi ?"
     },
-    "s09": {
-      "kicker": "Questions fréquentes",
+    "library": {
+      "title_one": "{{count}} séance dans la bibliothèque",
+      "title_other": "{{count}} séances dans la bibliothèque",
+      "body": "Route, trail, côtes ou fartlek : chaque séance dit sa zone, sa durée et la méthode dont elle vient.",
+      "open": "Ouvrir la bibliothèque",
+      "peak": "Ou par pic d'intensité"
+    },
+    "zero": {
+      "title": "Jamais couru ? Commence par une minute.",
+      "body": "Trois sorties par semaine, où la course remplace peu à peu la marche. Une semaine trop dure ? Tu la refais.",
+      "start": "Partir de zéro",
+      "figure": "Le Point s'étire avant de partir",
+      "times_one": "{{count}} fois {{minutes}} min",
+      "times_other": "{{count}} fois {{minutes}} min",
+      "range": "{{from}} à {{to}} min sans marcher",
+      "run": "course",
+      "walk": "marche"
+    },
+    "numbers": {
+      "title": "Tu as déjà un chiffre en tête ?",
+      "body": "Calcule <vma>ta VMA</vma>, <zones>tes zones</zones> et <paces>tes allures</paces>, ou <race>simule ta course</race>. Et pour savoir d'où viennent les formules, lis <methods>les méthodes</methods>.",
+      "figure": "Le Z et le Point courent ensemble"
+    },
+    "faq": {
       "title": "Quatre questions avant de commencer",
-      "more": "{{count}} articles complémentaires dans la bibliothèque pédagogique.",
-      "moreLink": "Tout lire →",
       "q": {
         "hrm": {
           "q": "Faut-il un capteur cardiaque ?",
@@ -212,7 +87,6 @@
         }
       }
     },
-    "tip": "Conseil du jour",
     "footer": {
       "groups": {
         "product": "Produit",

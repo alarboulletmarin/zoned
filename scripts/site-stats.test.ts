@@ -16,7 +16,7 @@ test("hand-written catalogue counts match the data", () => {
     ["index.html", /(\d+) séances structurées/g, workouts],
     ["index.html", /(\d+) plans d'entraînement/g, plans],
     ["index.html", /(\d+) calculateurs/g, calculators],
-    ["src/pages/HomePage.tsx", /"(\d+) science-based workouts/g, workouts],
+    ["src/data/home-snapshot.json", /"sessions":(\d+),"running"/g, workouts],
     ["README.md", /\*\*(\d+) sessions, each explained/g, workouts],
     ["README.md", /one of (\d+) ready-made plans/g, plans],
   ];

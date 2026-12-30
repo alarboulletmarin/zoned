@@ -1,101 +1,300 @@
-/* Home, the page that answers "what am I running today?".
+/* Home, the page of someone who discovers the app (docs/accueil.md).
  *
- * The screen reads top to bottom as one sheet of paper: mono kicker, display
- * title, body, then data. Bands are separated by blank space alone
- * (--gap-section, half of it per side) since 12 September 2026, they were
- * separated by the full-width ink rule .zn-section used to draw.
+ * The first screen is their plan: the title composes it, the bars show it.
+ * Then one session for today, the library, the way in for someone who has
+ * never run, and the four questions.
  *
- * The shell wraps every route in .zn-page, which pays the 40px screen margin
- * once. This page draws rules that must reach the edge of that column, so the
- * root cancels the inset and each band re-applies it, the rule spans the
- * paper, the type stays on the margin.
+ * The shell states the width and the side margin (.zn-page). A band whose
+ * paint must reach the edges of the window paints OUTSIDE its box, with a
+ * border-image: paint is not layout, so nothing ever scrolls sideways.
  */
 
 .zn-home {
-  margin-inline: calc(var(--pad-screen-x) * -1);
+  --home-band: clamp(var(--sp-17), 5vw, var(--sp-20));
 }
 
-/* ── hero ─────────────────────────────────────────────────────────────── */
-
-/* 460px is the illustration column: a fixed slot, not a fraction, because the
-   doodle that lands there is drawn at one size.
-
-   Le héros se fermait sur un filet pleine largeur, et ce filet ÉTAIT le sol du
-   duo : les deux colonnes s'alignaient sur la fin, le bouton vermillon et les
-   semelles vermillon partageaient un plancher, et le padding bas valait zéro
-   parce que le filet était le bas.
-
-   Le filet est parti avec les séparateurs de sections (12 septembre 2026). Les
-   deux colonnes s'alignent toujours sur la fin, le bouton et les semelles
-   partagent donc encore une ligne, simplement elle n'est plus tracée. La bande
-   paie maintenant son demi-écart en bas, comme les autres. */
-.zn-home__hero {
-  display: grid;
-  grid-template-columns: 1fr 460px;
-  gap: var(--sp-18);
-  align-items: end;
-  /* Le padding bas était à ZÉRO parce que le filet était le bas. Sans filet,
-     la bande paie la moitié d'un écart comme les autres, sinon la semelle du
-     duo s'écrase sur le contenu de la bande suivante. */
-  padding: 0 var(--pad-screen-x) calc(var(--gap-section) / 2);
-}
-
-/* The duo's width. 460px is the column it is drawn for; the slot caps itself
-   at the column it has, so a tablet's single column gets the same 460. */
-.zn-home__duo {
-  --slot-w: 460px;
-}
-
-/* One column: kicker, title, lede, buttons, then the duo on the rule. 16px
-   of gap plus the 6 viewBox units of air above the drawing's head (≈3.5px
-   at 240px wide) puts the runners' ink 19-20px under the buttons. */
-@media (max-width: 1100px) {
-  .zn-home__hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-8);
+/* Between a phone and a desktop the sentence is 40 to 54px: the section titles
+   step down with it. */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .zn-home .zn-display[data-level="3"] {
+    font-size: var(--fs-h1);
   }
 }
 
-/* 16ch keeps the 88px display title to three or four words a line, past that
-   it stops being a title and becomes a paragraph in the wrong size. */
-.zn-home__headline {
-  max-inline-size: 16ch;
+.zn-home__band {
+  padding-block: var(--home-band);
 }
 
-.zn-home__lede {
-  max-inline-size: 52ch;
+.zn-home__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+  padding-block-start: 0;
 }
 
-/* ── doors ────────────────────────────────────────────────────────────── */
+/* A rule above and below, from one edge of the window to the other. */
+.zn-home__band--ruled {
+  border-block: var(--border-rule);
+  border-image: linear-gradient(var(--line-strong) 0 0) 1 / 1 / 0 100vw;
+}
 
-/* Les quatre portes suivent le héros de près : elles sont ses propres choix,
-   pas la section suivante, donc elles gardent le haut plus serré d'une bande
-   plutôt que celui d'une section. Le filet qui fermait le héros est parti le
-   12 septembre 2026, c'est l'espace qui les rattache à lui désormais.
+/* A ground of its own, edge to edge. The drawing stands on it: its paper
+   parts take the band's colour. */
+.zn-home__band--accent {
+  --doodle-paper: var(--accent-soft);
+  background: var(--accent-soft);
+  border-image: linear-gradient(var(--accent-soft) 0 0) 0 fill / 0 / 0 100vw;
+}
 
-   Le bas paie la moitié de --gap-section, pas --sp-17 : la section d'après paie
-   déjà sa moitié, et deux pleines valeurs faisaient 72 px de frontière. */
-.zn-home__doors {
+.zn-home__block + .zn-home__block {
+  margin-block-start: clamp(var(--sp-15), 4.5vw, var(--sp-19));
+}
+
+.zn-home__block > .zn-draw__stage {
+  margin-block-start: var(--sp-12);
+}
+
+/* A promise on the left, its button on the right; one under the other when
+   the line is too short for both. */
+.zn-home__pitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-10) var(--sp-15);
+}
+
+.zn-home__pitch > :first-child {
+  flex: 1 1 340px;
+  max-inline-size: 54ch;
+}
+
+.zn-home__plan > .zn-home__pitch {
+  align-items: center;
+}
+
+.zn-home__block > .zn-home__pitch > :first-child {
+  max-inline-size: 700px;
+}
+
+.zn-home__pitch .zn-display + .zn-body {
+  margin-block-start: var(--sp-7);
+  max-inline-size: 54ch;
+}
+
+.zn-home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+}
+
+/* ── the chosen week ──────────────────────────────────────────────────── */
+
+.zn-home__weekhead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  margin-block-start: var(--sp-6);
+}
+
+.zn-home__weekhead > :first-child {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The dates arrive after the first render: their second line on a phone is
+   kept from the start, or the cards under it would move. */
+.zn-home__weekmeta {
+  margin-block-start: var(--sp-4);
+}
+
+@media (max-width: 640px) {
+  .zn-home__weekmeta {
+    min-block-size: 2lh;
+  }
+}
+
+.zn-home__sessions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-grid);
-  padding: var(--sp-14) var(--pad-screen-x) calc(var(--gap-section) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (max-width: 1100px) {
-  .zn-home__doors {
+.zn-home__sessions[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.zn-home__sessions[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zn-home__sessions[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.zn-home__sessions > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-inline-size: 0;
+}
+
+.zn-home__sessions > li > :last-child {
+  flex: 1;
+  block-size: auto;
+}
+
+.zn-home__sessions .zn-plansess__race {
+  block-size: 100%;
+}
+
+.zn-home__day {
+  font: var(--type-body-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* Day names are lowercase in most of our languages, and open the line here. */
+.zn-home__day::first-letter {
+  text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+  .zn-home__sessions[data-count] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .zn-home__sessions > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
-/* Two columns all the way down. Stacked, the four doors were 1290px, three
-   phone screens of the same card repeated, and the reader had to scroll past
-   all of it to reach the week. Paired, they are one screen: the kicker and
-   the title are what a door needs to be recognised, and the sentence under
-   each one is what the destination is for. */
 @media (max-width: 640px) {
-  .zn-home__doors {
-    gap: var(--sp-6);
+  .zn-home__sessions[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── the library ──────────────────────────────────────────────────────── */
+
+.zn-lib__indexlist.zn-home__families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--sp-14);
+  margin-block: var(--sp-12) var(--sp-13);
+  border-block-start: var(--border-rule);
+}
+
+.zn-home__families .zn-lib__indexrow {
+  text-decoration: none;
+}
+
+@media (max-width: 1023px) {
+  .zn-lib__indexlist.zn-home__families {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-10);
+  }
+}
+
+/* Two families side by side on a phone. */
+@media (max-width: 640px) {
+  .zn-lib__indexlist.zn-home__families {
+    column-gap: var(--sp-6);
+  }
+
+  .zn-home__families .zn-lib__indexrow {
+    column-gap: var(--sp-2);
+  }
+
+  .zn-home__families .zn-lib__indexname {
+    font-size: var(--fs-body);
+  }
+}
+
+/* The longest names are one word, Wettkampftempo in German: on a narrow phone
+   a name takes the whole 154px, and the chevron steps down beside the count. */
+@media (max-width: 420px) {
+  .zn-home__families .zn-lib__indexname {
+    grid-column: 1 / -1;
+    font-size: 15px;
+  }
+
+  .zn-home__families .zn-lib__indexrow > .zn-lib__indexchevron {
+    grid-row: 2;
+  }
+}
+
+/* ── two columns: from zero, and the end of the page ──────────────────── */
+
+.zn-home__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--sp-15) var(--sp-20);
+  align-items: center;
+}
+
+.zn-home__split > section,
+.zn-home__split > div {
+  min-inline-size: 0;
+}
+
+.zn-home__split .zn-display + .zn-body {
+  max-inline-size: 44ch;
+  margin-block: var(--sp-9) var(--sp-13);
+}
+
+/* The stretch is drawn with air on its left: pulled back so its ink starts on
+   the margin the text starts on. */
+.zn-home__stretch {
+  --slot-w: 198px;
+  margin-inline-start: calc(-1 * var(--sp-14));
+  margin-block-end: var(--sp-6);
+}
+
+.zn-home__end {
+  align-items: stretch;
+  padding-block-end: 0;
+}
+
+.zn-home__end > section:first-child {
+  padding-block-end: var(--sp-18);
+}
+
+.zn-home__end > section:first-child > .zn-title {
+  margin-block-end: var(--sp-10);
+}
+
+.zn-home__numbers {
+  display: flex;
+  flex-direction: column;
+  order: -1;
+}
+
+.zn-home__numbers > .zn-body {
+  max-inline-size: 40ch;
+  margin-block: var(--sp-7) var(--sp-14);
+}
+
+/* The duo stands on the footer. The soles end 13 units above the bottom of
+   its 510 by 310 frame, so the drawing goes down by as much. */
+.zn-home__duo {
+  --slot-w: 400px;
+  margin-block: auto calc(min(100%, 400px) * -13 / 510);
+}
+
+.zn-main:has(.zn-home) {
+  padding-block-end: 0;
+}
+
+.zn-main:has(.zn-home) + .zn-footer {
+  margin-block-start: 0;
+}
+
+@media (max-width: 1023px) {
+  .zn-home__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zn-home__end {
+    row-gap: 0;
+  }
+
+  .zn-home__numbers {
+    order: 0;
   }
 }
 
@@ -113,4 +312,3 @@
   /* The assistant answer quotes a whole import link, one unbroken word. */
   overflow-wrap: anywhere;
 }
-

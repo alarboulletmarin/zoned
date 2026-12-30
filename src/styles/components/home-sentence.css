@@ -1,0 +1,68 @@
+/* The sentence with holes, the title of the home page.
+
+   Each answer is a button that reads as a word of the title: same type, a
+   vermillon line under it, a chevron at its end. The line belongs to the text
+   and not to the button, so a long answer on a phone wraps with it. */
+
+/* 64px on a desktop, 36 on a phone, always above the section titles (home.css).
+   The slope keeps the sentence on two lines from 768px up. */
+.zn-hole-title {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .zn-hole-title {
+    font-size: clamp(32px, 9.2vw, 36px);
+  }
+}
+
+.zn-hole {
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.zn-hole:active {
+  transform: translateY(var(--press-shift));
+}
+
+.zn-hole:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.zn-hole__text {
+  /* The chevron's place is kept as padding: it follows the last word, and
+     never wraps to a line of its own. */
+  position: relative;
+  padding-inline-end: 0.58em;
+  background: linear-gradient(var(--accent) 0 0) 0 100% / 100% 4px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.zn-hole:hover .zn-hole__text {
+  /* The chevron's place is kept as padding: it follows the last word, and
+     never wraps to a line of its own. */
+  position: relative;
+  padding-inline-end: 0.58em;
+  background-size: 100% 6px;
+}
+
+.zn-hole__chevron {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0.36em;
+  inline-size: 0.42em;
+  block-size: 0.42em;
+  color: var(--accent);
+}

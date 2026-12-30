@@ -1,0 +1,75 @@
+/* The walk-run steps of the beginner's plan: one outing a line, width is time
+   at one scale for all, a tall ink block runs and a thin grey line walks. */
+
+.zn-walkrun__list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--sp-9) var(--sp-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zn-walkrun__list > li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: end;
+}
+
+.zn-walkrun__week {
+  font: var(--type-body-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.zn-walkrun__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+}
+
+.zn-walkrun__blocks {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-1);
+  block-size: var(--sp-12);
+}
+
+.zn-walkrun__blocks > span {
+  flex: var(--min) 1 0;
+  min-inline-size: 0;
+  block-size: 5px;
+  border-radius: var(--r-xs);
+  background: var(--ink-3);
+}
+
+.zn-walkrun__blocks > [data-run] {
+  block-size: 100%;
+  background: var(--ink-1);
+}
+
+.zn-walkrun__legend {
+  display: flex;
+  gap: var(--sp-10);
+  margin-block-start: var(--sp-9);
+}
+
+.zn-walkrun__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.zn-walkrun__legend > span::before {
+  content: "";
+  inline-size: var(--sp-9);
+  block-size: 5px;
+  border-radius: var(--r-xs);
+  background: var(--ink-3);
+}
+
+.zn-walkrun__legend > [data-run]::before {
+  block-size: var(--sp-7);
+  background: var(--ink-1);
+}

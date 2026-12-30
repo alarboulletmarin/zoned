@@ -1,197 +1,72 @@
 {
   "home": {
     "seoTitle": "Structured training, without the noise.",
-    "findWorkout": "Find your workout",
-    "findWorkoutDesc": "5 questions to find the perfect session",
-    "raceSimulator": "Race simulator",
-    "raceSimulatorSplits": "Splits, nutrition, race day",
-    "planYourRace": "Plan your race",
-    "random": "Random",
-    "surpriseMe": "Surprise me!",
-    "calculators": "Calculators",
-    "nineTools": "10 tools",
-    "myZones": "My Zones",
-    "hrPaceZones": "HR & pace zones",
-    "featuredWorkouts": "Featured Workouts",
-    "viewAll": "View all",
-    "strengthForRunners": "Strength for Runners",
-    "strengthForRunnersDesc": "Science-based strength sessions to improve running economy and prevent injuries.",
-    "seeAll": "See all",
-    "browseByCategory": "Browse by Category",
-    "masthead": {
-      "volume": "Vol.",
-      "issue": "No.",
-      "openSource": "Open-source",
-      "local": "100 % local",
-      "noAccount": "No account"
-    },
-    "hero": {
-      "beginner": "New to running? Go from zero to 30 minutes",
-      "head": "Training",
-      "tail": "without the noise",
-      "accent": [
-        "structured",
-        "readable",
-        "instrumented",
-        "documented"
-      ],
-      "lead": "Know exactly what to run tomorrow. {{plans}} training plans from 5K to marathon, {{sessions}} workouts grounded in the science (Seiler, Daniels, Billat, Coggan) and {{calculators}} calculators. Free, no account, everything stays in your browser.",
-      "ctaPrimary": "Generate my plan",
-      "ctaSecondary": "Explore the workouts",
-      "scrollHint": "Scroll to discover",
-      "title": "What am I running today?",
-      "lede": "{{plans}} plans from 5K to marathon, {{sessions}} sessions explained by the science, {{calculators}} calculators. Free, no account, everything stays in your browser.",
-      "week": "week {{n}}",
-      "illustrationBrief": "Two runners, continuous 2 px line, no fill, ink currentColor, ground contact in vermillon",
-      "illustrationLabel": "Two runners drawn in one line",
-      "fig": {
-        "kicker": "Fig. 01, polarised model",
-        "source": "Seiler, Scand J Med Sci Sports, 2006",
-        "title": "What a well-dosed week looks like",
-        "body": "Time distributed by effort zone. The rule: 80 % easy, 20 % hard, almost nothing in between.",
-        "zones": {
-          "z1": "Recovery",
-          "z2": "Endurance",
-          "z3": "Tempo",
-          "z4": "Threshold",
-          "z5": "VO₂max",
-          "z6": "Anaerobic"
-        },
-        "lowRange": "Easy (Z1-Z2)",
-        "lowCaption": "aerobic volume",
-        "highRange": "Above threshold (Z4-Z6)",
-        "highCaption": "intense quality"
-      }
-    },
-    "stats": {
-      "sessions": "Catalogued sessions",
-      "plansFrom": "Plans",
-      "calculators": "Calculators",
-      "trackers": "Tracker",
-      "noAccount": "0 account"
-    },
-    "s01": {
-      "kicker": "Three entry points",
-      "title": "One tool per use, not per persona",
-      "body": "Zoned doesn't ask who you are. It lets you choose how to approach the work.",
-      "e1Kicker": "The catalogue",
-      "e2Kicker": "Longer term",
-      "e3Kicker": "The science",
-      "e1Title": "Find today's session",
-      "e1Body": "Filter by discipline, zone, duration, level. Every card states its difficulty and TSS cost.",
-      "e1Link": "Library",
-      "e2Title": "Follow a structured plan",
-      "e2Body": "From 5K to marathon, 6 to 30 weeks by distance, progressive load and taper.",
-      "e2Link": "Plans",
-      "e3Title": "Understand the science",
-      "e3Body": "Every session cites its method, the zone it targets and its published reference.",
-      "e3Link": "Methods"
-    },
-    "s02": {
-      "kicker": "At random from the catalogue",
-      "title": "A run, a ride, a swim",
-      "body": "Three sessions drawn at random on every visit, one per sport. Reload the page to see others.",
-      "sport": {
-        "running": "Running",
-        "cycling": "Cycling",
-        "swimming": "Swimming"
-      }
-    },
-    "s04": {
-      "kicker": "The methods",
-      "title": "Researchers & reference methods",
-      "body": "Every zone and every session rests on published work. Here are the sources.",
-      "viewPublication": "View publication",
-      "researchers": {
-        "seiler": {
-          "contribution": "Polarised training model (80/20).",
-          "citation": "\"Quantifying training intensity distribution in elite endurance athletes\", Scand J Med Sci Sports, 2006."
-        },
-        "billat": {
-          "contribution": "French researcher. vVO₂max and the 30/30 protocol.",
-          "citation": "\"Interval training at VO₂max: effects on aerobic performance\", Med Sci Sports Exerc, 1999."
-        },
-        "daniels": {
-          "contribution": "VDOT system and training zones (1933-2025).",
-          "citation": "Daniels' Running Formula (Human Kinetics, 3rd ed., 2014)."
-        },
-        "lydiard": {
-          "contribution": "Periodisation and aerobic base building.",
-          "citation": "New-Zealand pioneer of the base-building approach, 1950-60s."
-        },
-        "noakes": {
-          "contribution": "Central governor theory and perceived effort.",
-          "citation": "Lore of Running (Oxford University Press, 4th ed., 2003)."
-        },
-        "cologne": {
-          "contribution": "Origins of the lactate threshold concept, Cologne group.",
-          "citation": "Foundational work on lactate metabolism, 1970s."
-        },
-        "faude": {
-          "contribution": "Definitive review of lactate threshold concepts.",
-          "citation": "\"Lactate Threshold Concepts: How Valid Are They?\", Sports Med, 2009."
-        },
-        "sanMillan": {
-          "contribution": "Zone 2 training and metabolic health.",
-          "citation": "Research on mitochondrial function and metabolic flexibility in endurance athletes."
-        }
-      }
-    },
-    "s05": {
-      "kicker": "Plans, 5K → Marathon",
-      "title": "One trajectory per distance",
-      "body": "{{count}} plans, {{min}} to {{max}} weeks. Progressive load, recovery every 21 days, taper.",
-      "quick": "An active plan in 2 clicks, exportable to PDF or calendar.",
-      "weeks": "weeks",
-      "sessionsPerWeek": "sessions / wk",
-      "choose": "choose",
-      "legend": "Macrocycle phases",
-      "phases": {
-        "base": "Aerobic base",
-        "build": "Build",
-        "peak": "Specific",
-        "taper": "Taper"
+    "build": {
+      "sentence": "I'm training for <goal/> <date/> and I run <days/> a week.",
+      "sentenceZero_one": "I'm training for <goal/> of running without walking, in {{count}} week.",
+      "sentenceZero_other": "I'm training for <goal/> of running without walking, in {{count}} weeks.",
+      "goal": {
+        "zero": "my first 30 minutes",
+        "5K": "a 5K",
+        "10K": "a 10K",
+        "semi": "a half marathon",
+        "marathon": "a marathon"
       },
-      "fig": "Fig. 03, Standard macrocycle phases: base, build, specific, taper",
-      "distance": {
-        "5K": "5K",
-        "10K": "10K",
-        "semi": "Half",
-        "marathon": "Marathon",
-        "trail": "Trail"
-      }
+      "inWeeks_one": "in {{count}} week",
+      "inWeeks_other": "in {{count}} weeks",
+      "onDate": "on {{date}}",
+      "days_one": "{{count}} time",
+      "days_other": "{{count}} times",
+      "goalLabel": "My goal, {{value}}",
+      "dateLabel": "My race date, {{value}}",
+      "daysLabel": "My runs per week, {{value}}",
+      "lede": "Zoned builds your plan and explains every session. Free, no account, everything stays in your browser.",
+      "start": "Start this plan",
+      "explore": "Explore the workouts"
     },
-    "s06": {
-      "kicker": "Calculators",
-      "title": "Measure my ranges",
-      "link": "Calculators",
-      "body": "Every computation runs in your browser. The formulas are documented.",
-      "tools": {
-        "zones": "Compute your HR and pace zones from your VMA or HRmax.",
-        "treadmill": "Convert speed and incline into an equivalent outdoor pace.",
-        "splits": "Plan your splits to hit your target time.",
-        "vma": "Your vVO2max and your times over every distance, from one result.",
-        "raceSimulator": {
-          "title": "Race-day simulator",
-          "desc": "Full race-day plan: schedule, paces, nutrition, mental cues."
-        },
-        "allures": "Move between min/km, km/h and mile, and see the time it gives from 5K to marathon."
-      }
+    "plan": {
+      "chart": "Kilometres per week, from the start to the end of the plan",
+      "week": "Week {{n}}, {{km}} km",
+      "title": "Week {{n}} of {{total}}",
+      "axes": "Height: kilometres. Ink: effort.",
+      "easy": "easy",
+      "steady": "steady",
+      "hard": "hard",
+      "light": "recovery week",
+      "beforeRace": "{{distance}} before the race",
+      "goal": "Your goal: {{goal}}",
+      "note": "Preview calculated for an intermediate level. You set your level, your VMA and your days in the next step.",
+      "noteZero": "Three runs a week. You choose your days in the next step.",
+      "kept": "The plan shown has not changed."
     },
-    "s07": {
-      "kicker": "Session of the week",
-      "open": "Start session",
-      "target": "Targeted adaptation",
-      "metrics": "Metrics",
-      "dur": "Duration",
-      "zone": "Zone",
-      "lvl": "Level"
+    "draw": {
+      "title": "So, what am I running today?"
     },
-    "s09": {
-      "kicker": "Frequently asked",
+    "library": {
+      "title_one": "{{count}} workout in the library",
+      "title_other": "{{count}} workouts in the library",
+      "body": "Road, trail, hills or fartlek: each workout states its zone, its duration and the method it comes from.",
+      "open": "Open the library",
+      "peak": "Or by intensity peak"
+    },
+    "zero": {
+      "title": "Never run before? Start with one minute.",
+      "body": "Three runs a week, where running gradually replaces walking. A week too hard? Do it again.",
+      "start": "Start from zero",
+      "figure": "The Dot stretches before heading out",
+      "times_one": "{{count}} time {{minutes}} min",
+      "times_other": "{{count}} times {{minutes}} min",
+      "range": "{{from}} to {{to}} min without walking",
+      "run": "run",
+      "walk": "walk"
+    },
+    "numbers": {
+      "title": "Already have a number in mind?",
+      "body": "Calculate <vma>your VMA</vma>, <zones>your zones</zones> and <paces>your paces</paces>, or <race>simulate your race</race>. And to see where the formulas come from, read <methods>the methods</methods>.",
+      "figure": "The Z and the Dot run together"
+    },
+    "faq": {
       "title": "Four questions before you start",
-      "more": "{{count}} more articles in the learning library.",
-      "moreLink": "Read all →",
       "q": {
         "hrm": {
           "q": "Do I need a heart rate strap?",
@@ -212,7 +87,6 @@
         }
       }
     },
-    "tip": "Tip of the day",
     "footer": {
       "groups": {
         "product": "Product",

@@ -1,161 +1,73 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { ArrowRight } from "@/components/icons";
-import { Disclosure } from "@/components/ui/disclosure";
-import { Button } from "@/components/ui/button";
-import { SEOHead } from "@/components/seo";
-import { useWorkouts } from "@/hooks";
-import { useAppStats } from "@/hooks/useAppStats";
-import { useCrossDisciplineWorkouts } from "@/hooks/useCrossDisciplineWorkouts";
-import { useIdleAfterLoad } from "@/hooks/useIdleAfterLoad";
-import { useLanguage, getDateLocale } from "@/lib/i18n-utils";
-import { getISOWeek, isWelcomingPick, pickRandomWorkouts } from "@/lib/landing-stats";
-import { getAllPrebuiltPlans } from "@/data/prebuilt-plans";
-import { WorkoutCard } from "@/components/domain/WorkoutCard";
-import { ACTIVITY_ICONS } from "@/components/domain/ActivityIcon";
-import { DoorCard } from "@/components/domain/DoorCard";
-import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
+import { Trans, useTranslation } from "react-i18next";
 import duoRaw from "@/assets/doodles/duo.svg?raw";
+import Stretch from "@/assets/doodles/stretch.svg?react";
+import { ArrowRight, ChevronLeft, ChevronRight, Dices } from "@/components/icons";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import { DrawResultCard } from "@/components/domain/DrawResultCard";
+import { HomeWeeks } from "@/components/domain/home/HomeWeeks";
+import { PlanSentence } from "@/components/domain/home/PlanSentence";
+import { WalkRunSteps } from "@/components/domain/home/WalkRunSteps";
+import { IllustrationSlot } from "@/components/domain/IllustrationSlot";
+import { RaceDay } from "@/components/domain/plan/RaceDay";
+import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { pointScene } from "@/components/domain/PointScene";
+import { WorkoutCard } from "@/components/domain/WorkoutCard";
+import { SEOHead } from "@/components/seo";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/disclosure";
+import { toast } from "@/components/ui/toast";
+import { ZoneScale } from "@/components/visualization/ZoneScale";
+import { HOME_SNAPSHOT } from "@/data/home-snapshot";
+import { loadAllWorkouts } from "@/data/workouts";
+import { useHomePlan } from "@/hooks/useHomePlan";
+import { withDirectionalTransition } from "@/lib/directionalTransition";
+import { formatDate } from "@/lib/i18n-utils";
+import {
+  INITIAL_ANSWERS,
+  isTooSoon,
+  minWeeksOf,
+  openingWeek,
+  RACE_DAY,
+  raceDateOf,
+  samePlace,
+  startHref,
+  ZERO_SLUG,
+  type HomeAnswers,
+  type HomeSession,
+} from "@/lib/homePlan";
+import { isWelcomingPick } from "@/lib/landing-stats";
+import { addDaysToDate, defaultPlanStart, planLastDay } from "@/lib/planDates";
+import { MAX_PLAN_WEEKS } from "@/lib/planGenerator/constants";
+import { planSessionWorkout } from "@/lib/planSessionWorkout";
+import { isStrengthWorkout } from "@/types";
+import { getTodayDateInputValue } from "./plan-create/helpers";
 
 const Duo = pointScene("duo", duoRaw);
 
-// ────────────────────────────────────────────────────────────────────────────
-
-// Every calculator surfaced on the home page. Each entry maps 1:1 to an
-// existing route in App.tsx, and the title/desc come from calculators.json
-// (or a fallback in homepage.json for the ones that don't have a dedicated
-// key) so the wording stays in sync with the destination page.
-const CALCULATORS: Array<{
-  key: string;
-  slug: string;
-  titleKey: string;
-  descKey: string;
-}> = [
-  {
-    key: "zones",
-    slug: "/calculators/zones",
-    titleKey: "calculators:hub.names.zones",
-    descKey: "homepage:home.s06.tools.zones",
-  },
-  {
-    key: "vma",
-    slug: "/calculators/vma",
-    titleKey: "calculators:hub.names.vma",
-    descKey: "homepage:home.s06.tools.vma",
-  },
-  {
-    key: "allures",
-    slug: "/calculators/allures",
-    titleKey: "calculators:hub.names.allures",
-    descKey: "homepage:home.s06.tools.allures",
-  },
-  {
-    key: "treadmill",
-    slug: "/calculators/tapis-roulant",
-    titleKey: "calculators:hub.names.tapis-roulant",
-    descKey: "homepage:home.s06.tools.treadmill",
-  },
-  {
-    key: "splits",
-    slug: "/calculators/splits",
-    titleKey: "calculators:hub.names.splits",
-    descKey: "homepage:home.s06.tools.splits",
-  },
-  {
-    key: "raceSimulator",
-    slug: "/race-simulator",
-    titleKey: "calculators:hub.names.race-simulator",
-    descKey: "homepage:home.s06.tools.raceSimulator.desc",
-  },
-];
-
-// Les questions qu'on se pose AVANT de commencer, et seulement celles-là :
-// faut-il un capteur, est-ce gratuit, où vont mes données. La page en posait
-// sept, dont l'export vers la montre et le hors-ligne, qui sont des questions
-// de la deuxième semaine ; le titre promettait cinq. L'id choisit la question
-// et la réponse dans homepage.s09.q[id].
+// Les questions qu'on se pose AVANT de commencer, et seulement celles-là.
+// L'id choisit la question et la réponse dans homepage.faq.q[id].
 const FAQ_IDS = ["hrm", "free", "data", "ai"] as const;
-/** An answer that points somewhere: its link text is `s09.q.<id>.link`. */
+/** An answer that points somewhere: its link text is `faq.q.<id>.link`. */
 const FAQ_LINKS: Partial<Record<(typeof FAQ_IDS)[number], string>> = { ai: "/agents" };
 
-// ────────────────────────────────────────────────────────────────────────────
-// HomePage
-// ────────────────────────────────────────────────────────────────────────────
+/** Un lundi quelconque : de quoi nommer les jours sans connaître la date. */
+const A_MONDAY = "2026-01-05";
+const ZERO_WEEKS = Math.max(...HOME_SNAPSHOT.walkRun.map((step) => step.week));
 
+/**
+ * L'accueil, pour quelqu'un qui découvre : son plan d'abord, composé dans le
+ * titre, puis une séance pour aujourd'hui, la bibliothèque, et le chemin de
+ * qui n'a jamais couru. Décisions et repères : docs/accueil.md.
+ */
 export function HomePage() {
-  const { t } = useTranslation(["homepage", "common", "calculators"]);
-  const lang = useLanguage();
+  const { t } = useTranslation(["homepage", "common"]);
 
-  // Catalogue counts, read straight off the shipped data (never hardcoded).
-  const appStats = useAppStats();
-  const prebuiltPlans = useMemo(() => getAllPrebuiltPlans(), []);
-
-  // The three weekly picks need the workout chunks. None of it is
-  // LCP-critical, the hero renders without them, so wait for load+idle
-  // before fetching to keep the bandwidth free for the hero on slow mobile.
-  const libraryFetchReady = useIdleAfterLoad();
-  const { workouts: runWorkouts } = useWorkouts({ enabled: libraryFetchReady });
-  const { workouts: cyclingWorkouts } = useCrossDisciplineWorkouts("cycling", {
-    enabled: libraryFetchReady,
-  });
-  const { workouts: swimWorkouts } = useCrossDisciplineWorkouts("swimming", {
-    enabled: libraryFetchReady,
-  });
-
-  // ── Une course, un vélo, une nage, tirés au sort à chaque visite. Le trio
-  // était figé pour la semaine ISO et rien ne disait que c'étaient trois
-  // sports : chaque carte porte maintenant le sien en en-tête. Le tirage
-  // course évite les footings de récupération, qui ne montrent rien du
-  // catalogue.
-  const suggested = useMemo(() => {
-    const running = pickRandomWorkouts(
-      runWorkouts,
-      (w) =>
-        (w.discipline ?? "running") === "running" && w.category !== "recovery" && isWelcomingPick(w),
-      1,
-    )[0];
-    const cycling = pickRandomWorkouts(cyclingWorkouts, isWelcomingPick, 1)[0];
-    const swimming = pickRandomWorkouts(swimWorkouts, isWelcomingPick, 1)[0];
-    return [
-      running && { sport: "running" as const, workout: running },
-      cycling && { sport: "cycling" as const, workout: cycling },
-      swimming && { sport: "swimming" as const, workout: swimming },
-    ]
-      .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
-      .map((entry) => ({ ...entry, Icon: ACTIVITY_ICONS[entry.sport] }));
-  }, [runWorkouts, cyclingWorkouts, swimWorkouts]);
-
-  // ── Plans by distance, ordered race-progression. Filter to distances that
-  // actually have a plan shipped so empty rows never render.
-  //
-
-  // The hero kicker: today's date and the ISO week, the way a training log
-  // is dated. Mono, uppercased by the stylesheet.
-  // La date du jour ne peut pas etre dans le HTML pret a l'emploi : il est
-  // genere au build, et l'hydratation des jours suivants ne collerait plus.
-  const [dateLine, setDateLine] = useState("");
-  useEffect(() => {
-    const today = new Date();
-    setDateLine(
-      `${today.toLocaleDateString(getDateLocale(), {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-      })}, ${t("homepage:home.hero.week", { n: getISOWeek(today) })}`,
-    );
-  }, [lang, t]);
-
-  const seoDescription = t("common:pages.home.seoDescription", {
-    count: appStats.workouts || 200,
-  });
-
-  // Rich JSON-LD for the homepage. SEOHead already injects WebSite + Organization
-  // site-wide, so we only add the homepage-specific layers here:
-  // - WebApplication descriptor (we're a free running app, closest type)
-  // - FAQPage so questions qualify for "People also ask" snippets
-  const homepageJsonLd: Record<string, unknown>[] = [
+  // Rich JSON-LD for the homepage. SEOHead already injects WebSite and
+  // Organization site-wide. The FAQ is the one printed on the page.
+  const jsonLd: Record<string, unknown>[] = [
     {
       "@type": "WebApplication",
       name: "Zoned",
@@ -163,74 +75,25 @@ export function HomePage() {
       applicationCategory: "SportsApplication",
       operatingSystem: "Web, iOS, Android",
       browserRequirements: "Requires JavaScript. Works offline as a PWA.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "EUR",
-      },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       featureList: [
-        "307 science-based workouts: running, trail, cycling, swimming, strength",
+        `${HOME_SNAPSHOT.sessions} science-based workouts: running, trail, cycling, swimming, strength`,
         "6-zone training system",
         "Personalised training plans",
         "VMA / HRmax / pace calculators",
         "Race simulator with nutrition timing",
         "FIT, PDF, ICS exports",
-        "Bilingual FR / EN",
+        "Available in several languages",
         "Open source, no account, no tracking",
       ],
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Est-ce que Zoned est gratuit ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Oui. Zoned est gratuit, sans compte, sans publicité et sans tracking. Le code source est ouvert sur GitHub.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Faut-il créer un compte pour utiliser Zoned ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Non. Aucune inscription n'est requise. Vos préférences (zones personnelles, favoris, plans) sont stockées localement dans votre navigateur.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Sur quelles bases scientifiques s'appuie Zoned ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Zoned s'appuie sur les travaux de Stephen Seiler (polarisé 80/20), Véronique Billat (vVO₂max, 30/30), Jack Daniels (VDOT), Joe Friel (zones LTHR) et Phil Maffetone (MAF 180).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Combien de séances sont disponibles ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `Plus de ${appStats.workouts || 200} séances de course à pied, plus 10 séances cyclisme et 10 séances natation pour le cross-training, organisées en 6 zones d'intensité.`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Puis-je créer mon plan Zoned avec ChatGPT, Claude ou Gemini ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Oui. L'assistant écrit un lien d'import, par exemple https://zoned.run/plan/import#distance=10K&date=2027-05-30&days=3&time=1:10:00, et Zoned construit le plan avec son propre générateur, sans compte ni clé d'API. Mode d'emploi pour les assistants : https://zoned.run/agents.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Puis-je exporter les séances sur ma montre Garmin ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Oui. Chaque séance peut être exportée au format FIT (Garmin), PDF imprimable, ICS (calendrier) ou PNG image.",
-          },
-        },
-      ],
+      mainEntity: FAQ_IDS.map((id) => ({
+        "@type": "Question",
+        name: t(`homepage:home.faq.q.${id}.q`),
+        acceptedAnswer: { "@type": "Answer", text: t(`homepage:home.faq.q.${id}.a`) },
+      })),
     },
   ];
 
@@ -238,268 +101,332 @@ export function HomePage() {
     <div className="zn-home">
       <SEOHead
         title={t("homepage:home.seoTitle")}
-        description={seoDescription}
+        description={t("common:pages.home.seoDescription", { count: HOME_SNAPSHOT.running })}
         canonical="/"
-        jsonLd={homepageJsonLd}
+        jsonLd={jsonLd}
       />
+      <PlanBand />
+      <div className="zn-home__band zn-home__band--ruled">
+        <DrawSection />
+        <LibrarySection />
+      </div>
+      <ZeroBand />
+      <EndBand />
+    </div>
+  );
+}
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          HERO, the question the reader is asking, and the two ways out
-          ═══════════════════════════════════════════════════════════════════ */}
-      {/* The hero closes on a full-width ink rule, and the duo stands on it:
-          its files carry no ground line, the bottom of its box is its ground,
-          and that ground is a line the page already draws. On a wide screen
-          the button row ends on the same rule; on a phone the duo comes after
-          the buttons, still on the rule (docs/doodles.md). */}
-      <section className="zn-home__hero">
-        <div className="zn-stack" style={{ "--gap": "var(--sp-13)" } as CSSProperties}>
-          {/* A no-break space until the date is known: the prerendered HTML
-              has no date, and an empty kicker took no line, so filling it in
-              pushed the whole hero down after hydration (CLS). */}
-          <span className="zn-kicker">{dateLine || "\u00a0"}</span>
-          <h1 className="zn-display zn-home__headline">
-            {t("homepage:home.hero.title")}
-          </h1>
-          <p className="zn-body zn-body--lead zn-home__lede">
-            {t("homepage:home.hero.lede", {
-              sessions: appStats.workouts,
-              plans: prebuiltPlans.length,
-              calculators: CALCULATORS.length,
-            })}
-          </p>
-          {/* The way in for someone who has never run: the ready plan, its goal
-              already answered. */}
-          <p className="zn-body">
-            <Link to="/plan/new?prebuilt=zero-a-30-minutes" className="zn-inline-link">
-              {t("homepage:home.hero.beginner")}
+// ── Le plan ─────────────────────────────────────────────────────────────────
+
+function PlanBand() {
+  const { t } = useTranslation(["homepage", "common", "plan"]);
+  const f = usePlanFormats();
+  const [answers, setAnswers] = useState<HomeAnswers>(INITIAL_ANSWERS);
+
+  // Le HTML est écrit au build : la date du jour n'arrive qu'après.
+  const [today, setToday] = useState<string | null>(null);
+  useEffect(() => setToday(getTodayDateInputValue()), []);
+
+  const { plan, answers: shown, error } = useHomePlan(answers, today);
+  const total = plan.weeks.length;
+
+  // La semaine choisie garde sa place quand le plan change de longueur.
+  const [picked, setPicked] = useState({ total, index: openingWeek(plan.weeks) });
+  if (picked.total !== total) setPicked({ total, index: samePlace(picked.index, picked.total, total) });
+  const index = Math.min(picked.index, total - 1);
+  const select = (next: number) => setPicked({ total, index: next });
+
+  const week = plan.weeks[index];
+  const start = today && defaultPlanStart(today);
+  const monday = start && addDaysToDate(start, index * 7);
+  const km = (value: number) => `${new Intl.NumberFormat(f.locale, { maximumFractionDigits: 1 }).format(value)}\u00a0km`;
+  const phase = f.phase(week.phase);
+  const raceWeek = week.sessions.some((s) => s.workoutId === RACE_DAY);
+
+  const dayOf = (session: HomeSession) => {
+    const name = f.dayLong(addDaysToDate(A_MONDAY, session.dayOfWeek));
+    if (session.workoutId === RACE_DAY) {
+      return today
+        ? formatDate(raceDateOf(shown, today), { weekday: "long", day: "numeric", month: "long" })
+        : name;
+    }
+    return session.targetDistanceKm ? `${name}, ${km(session.targetDistanceKm)}` : name;
+  };
+
+  return (
+    <section className="zn-home__band zn-home__plan">
+      <PlanSentence
+        answers={answers}
+        onAnswer={(next) => setAnswers((a) => ({ ...a, ...next }))}
+        minDate={start ? addDaysToDate(start, (minWeeksOf(answers.goal) - 1) * 7) : undefined}
+        maxDate={start ? planLastDay(start, MAX_PLAN_WEEKS) : undefined}
+        zeroWeeks={ZERO_WEEKS}
+      />
+      {today && isTooSoon(answers, today) ? (
+        <Alert kind="warning" title={t("plan:date.tooSoon", { min: minWeeksOf(answers.goal) })}>
+          {t("homepage:home.plan.kept")}
+        </Alert>
+      ) : (
+        error && (
+          <Alert kind="error" title={t(`common:failure.${error}`)}>
+            {t("homepage:home.plan.kept")}
+          </Alert>
+        )
+      )}
+      <div className="zn-home__pitch">
+        <p className="zn-body zn-body--lead">{t("homepage:home.build.lede")}</p>
+        <div className="zn-home__actions">
+          <Button asChild size="lg">
+            <Link to={startHref(answers, today)}>
+              {t("homepage:home.build.start")}
+              <ArrowRight />
             </Link>
-          </p>
-          {/* The screen's single vermillon fill lives here and nowhere else.
-
-              Un seul lecteur depuis le 20 septembre 2026 : la personne qui
-              découvre. Quelqu'un qui a un plan n'arrive plus ici, la racine
-              l'emmène au cockpit (RootPage, App.tsx), donc le bouton n'a
-              plus de condition et la page n'a plus qu'une tâche, faire
-              créer un plan. */}
-          <div className="zn-cluster" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
-            <Button asChild size="lg">
-              <Link to="/plan/new">
-                {t("homepage:home.hero.ctaPrimary")}
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/library">{t("homepage:home.hero.ctaSecondary")}</Link>
-            </Button>
-          </div>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link to="/library">{t("homepage:home.build.explore")}</Link>
+          </Button>
         </div>
+      </div>
 
-        {/* The width lives in home.css (.zn-home__duo): 460px, the column the
-            duo is drawn for, and at most 240px on a phone, less where the
-            floating MENU pill would otherwise cover it. The height follows
-            the viewBox. */}
-        {/* Plus de `ground="rule"` : le filet du héros était son sol, et il est
-            parti avec les séparateurs de sections (12 septembre 2026, décision
-            du propriétaire). La prop tirait la figure d'un pixel vers le bas
-            pour mordre un trait qui n'existe plus ; la garder raconterait un
-            contrat que la page ne tient pas. Le duo garde son appui vermillon,
-            qui ne touche donc plus rien, c'est le coût assumé de la
-            décision, écrit dans docs/doodles.md. */}
-        <IllustrationSlot
-          className="zn-home__duo"
-          art={Duo}
-          brief={t("homepage:home.hero.illustrationBrief")}
-          label={t("homepage:home.hero.illustrationLabel")}
-        />
-      </section>
+      <HomeWeeks weeks={plan.weeks} selected={index} onSelect={select} />
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          §01, the four doors, directly under the hero
-          ═══════════════════════════════════════════════════════════════════ */}
-      {/* Bare doors: kicker, title, promise. The 64px vignettes went, under
-          84px a crossing line reads as a pictogram, and the one figure this
-          screen gets is the duo above. The five doors keep their drawings at
-          200px in the menu, where they have a ground to stand on. */}
-      <section className="zn-home__doors" aria-labelledby="home-doors-title">
-        <h2 id="home-doors-title" className="sr-only">
-          {t("homepage:home.s01.title")}
-        </h2>
-        <DoorCard
-          to="/library"
-          kicker={t("homepage:home.s01.e1Kicker")}
-          title={t("homepage:home.s01.e1Title")}
-          body={t("homepage:home.s01.e1Body")}
-          cta={t("homepage:home.s01.e1Link")}
-        />
-        <DoorCard
-          to="/plans"
-          kicker={t("homepage:home.s01.e2Kicker")}
-          title={t("homepage:home.s01.e2Title")}
-          body={t("homepage:home.s01.e2Body")}
-          cta={t("homepage:home.s01.e2Link")}
-        />
-        <DoorCard
-          to="/methodology"
-          kicker={t("homepage:home.s01.e3Kicker")}
-          title={t("homepage:home.s01.e3Title")}
-          body={t("homepage:home.s01.e3Body")}
-          cta={t("homepage:home.s01.e3Link")}
-        />
-        {/* The calculators used to get a section of their own listing all
-            twelve. One door says the same thing: the hub is one click away,
-            and the number is already in the lede. */}
-        <DoorCard
-          to="/calculators"
-          kicker={t("homepage:home.s06.kicker")}
-          title={t("homepage:home.s06.title")}
-          body={t("homepage:home.s06.body")}
-          cta={t("homepage:home.s06.link")}
-        />
-      </section>
+      <div className="zn-home__weekhead">
+        <div aria-live="polite">
+          <h2 className="zn-title" data-level="2">
+            {t("homepage:home.plan.title", { n: index + 1, total })}
+          </h2>
+          <p className="zn-body zn-muted zn-home__weekmeta">
+            {[
+              monday
+                ? t("plan:page.week.meta", { phase, dates: f.range(monday, addDaysToDate(monday, 6)) })
+                : phase,
+              // La distance de la course n'est pas comptée : le dire, ou ne rien dire.
+              !raceWeek ? km(week.km) : week.km > 0 && t("homepage:home.plan.beforeRace", { distance: km(week.km) }),
+              week.light && t("homepage:home.plan.light"),
+            ]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="icon-lg"
+          aria-label={t("plan:page.week.prev")}
+          disabled={index === 0}
+          onClick={() => select(index - 1)}
+        >
+          <ChevronLeft />
+        </Button>
+        <Button
+          variant="outline"
+          size="icon-lg"
+          aria-label={t("plan:page.week.next")}
+          disabled={index === total - 1}
+          onClick={() => select(index + 1)}
+        >
+          <ChevronRight />
+        </Button>
+      </div>
 
-      {/* Fig. 01, the polarised week, and the four-number strip both lived
-          here. The figure restated in six bars what the zone atlas below says
-          with six drawings, and the strip printed "256 séances, 9 plans, 12
-          calculateurs, 0 compte" one screen under a lede that already says
-          exactly that. On a phone the strip's four labels also collided into
-          each other. Both are gone; /methodology keeps the 80/20 argument and
-          its sources. */}
+      <ul className="zn-home__sessions" data-count={week.sessions.length}>
+        {week.sessions.map((session, i) => {
+          const workout = plan.workouts[session.workoutId];
+          return (
+            <li key={`${index}-${i}`}>
+              <span className="zn-home__day">{dayOf(session)}</span>
+              {session.workoutId === RACE_DAY ? (
+                <div className="zn-plansess" data-kind="race">
+                  <RaceDay
+                    title={t("plan:page.race.title")}
+                    lines={[t("homepage:home.plan.goal", { goal: t(`homepage:home.build.goal.${shown.goal}`) })]}
+                  />
+                </div>
+              ) : (
+                <WorkoutCard workout={isStrengthWorkout(workout) ? workout : planSessionWorkout(workout, session)} />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="zn-body zn-body--sm zn-muted">
+        {t(shown.goal === "zero" ? "homepage:home.plan.noteZero" : "homepage:home.plan.note")}
+      </p>
+    </section>
+  );
+}
 
-      {/* §05, the plans section lived here. It re-sold what the "Suivre un
-          plan structuré" door already offers three screens higher up, so it
-          folded into that door. /plans stays in the nav, the footer and the
-          palette. */}
+// ── Une séance pour aujourd'hui ─────────────────────────────────────────────
 
-      <section
-        className="zn-section zn-stack"
-        style={{ "--gap": "var(--sp-12)" } as CSSProperties}
-        aria-labelledby="home-week-title"
-      >
-        <SectionHead
-          id="home-week-title"
-          kicker={t("homepage:home.s02.kicker")}
-          title={t("homepage:home.s02.title")}
-          body={t("homepage:home.s02.body")}
-        />
-        {/* --gap is re-stated here: the section sets its own, and custom
-            properties inherit. */}
-        <div className="zn-grid" style={{ "--gap": "var(--gap-grid)" } as CSSProperties}>
-          {suggested.map(({ sport, workout, Icon }) => (
-            <div
-              key={workout.id}
-              className="zn-stack"
-              style={{ "--gap": "var(--sp-4)" } as CSSProperties}
-            >
-              {/* Le sport au-dessus de la carte : la carte, elle, ne le dit
-                  que par le préfixe de son identifiant, CYC ou SWM, ce que
-                  personne ne lit. */}
-              <span
-                className="zn-row zn-kicker zn-kicker--inline"
-                style={{ "--gap": "var(--sp-4)" } as CSSProperties}
-              >
-                <Icon size={20} />
-                {t(`homepage:home.s02.sport.${sport}`)}
+function DrawSection() {
+  const { t } = useTranslation(["homepage", "library", "common"]);
+  const [{ workout, rolls }, setDraw] = useState({ workout: HOME_SNAPSHOT.draw, rolls: 0 });
+
+  const draw = async () => {
+    try {
+      const runs = await loadAllWorkouts();
+      withDirectionalTransition("next", () =>
+        setDraw((last) => {
+          const others = runs.filter((w) => isWelcomingPick(w) && w.id !== last.workout.id);
+          return { workout: others[Math.floor(Math.random() * others.length)], rolls: last.rolls + 1 };
+        }),
+      );
+    } catch (cause) {
+      toast.failure(t("common:errors.generic"), cause);
+    }
+  };
+
+  return (
+    <section className="zn-home__block" aria-labelledby="home-draw">
+      <h2 id="home-draw" className="zn-display" data-level="3">
+        {t("homepage:home.draw.title")}
+      </h2>
+      <div className="zn-draw__stage">
+        <div className="zn-draw__controls">
+          <Button size="lg" className="zn-draw__cta" onClick={() => void draw()}>
+            <span key={rolls} className="zn-draw__dice" data-rolled={rolls > 0 || undefined}>
+              <Dices size={18} />
+            </span>
+            {t("library:draw.redraw")}
+          </Button>
+        </div>
+        <div className="zn-draw__landing" aria-live="polite">
+          <DrawResultCard workout={workout} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── La bibliothèque ─────────────────────────────────────────────────────────
+
+function LibrarySection() {
+  const { t } = useTranslation(["homepage", "library"]);
+  return (
+    <section className="zn-home__block" aria-labelledby="home-library">
+      <div className="zn-home__pitch">
+        <div>
+          <h2 id="home-library" className="zn-display" data-level="3">
+            {t("homepage:home.library.title", { count: HOME_SNAPSHOT.sessions })}
+          </h2>
+          <p className="zn-body zn-body--lead">{t("homepage:home.library.body")}</p>
+        </div>
+        <Button asChild size="lg">
+          <Link to="/library">
+            {t("homepage:home.library.open")}
+            <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+      <ul className="zn-lib__indexlist zn-home__families">
+        {HOME_SNAPSHOT.families.map(({ category, count }) => (
+          <li key={category}>
+            <Link to={`/library?category=${category}`} className="zn-lib__indexrow">
+              <span className="zn-lib__indexname zn-category-label">
+                <CategoryIcon category={category} size="sm" />
+                {t(`library:categories.${category}`)}
               </span>
-              <WorkoutCard workout={workout} />
-            </div>
+              <span className="zn-lib__indexmeta">{t("library:meta.results", { count })}</span>
+              <ChevronRight size={16} className="zn-lib__indexchevron" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <ZoneScale title={t("homepage:home.library.peak")} linkTo={(zone) => `/library?peak=${zone}`} />
+    </section>
+  );
+}
+
+// ── De zéro ─────────────────────────────────────────────────────────────────
+
+function ZeroBand() {
+  const { t } = useTranslation("homepage");
+  return (
+    <section className="zn-home__band zn-home__band--accent zn-home__split" aria-labelledby="home-zero">
+      <div>
+        <IllustrationSlot
+          className="zn-home__stretch"
+          art={Stretch}
+          brief={t("home.zero.figure")}
+          label={t("home.zero.figure")}
+        />
+        <h2 id="home-zero" className="zn-display" data-level="3">
+          {t("home.zero.title")}
+        </h2>
+        <p className="zn-body zn-body--lead">{t("home.zero.body")}</p>
+        <Button asChild size="lg">
+          <Link to={`/plan/new?prebuilt=${ZERO_SLUG}`}>
+            {t("home.zero.start")}
+            <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+      <WalkRunSteps steps={HOME_SNAPSHOT.walkRun} />
+    </section>
+  );
+}
+
+// ── Un chiffre, quatre questions, et le duo sur le pied de page ─────────────
+
+function EndBand() {
+  const { t } = useTranslation("homepage");
+  return (
+    <div className="zn-home__band zn-home__split zn-home__end">
+      <section aria-labelledby="home-faq">
+        <h2 id="home-faq" className="zn-title" data-level="2">
+          {t("home.faq.title")}
+        </h2>
+        <div>
+          {FAQ_IDS.map((id, i) => (
+            <Disclosure
+              key={id}
+              label={
+                <>
+                  <span className="zn-mono zn-faint zn-home__faq-index">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="zn-title" data-level="4">
+                    {t(`home.faq.q.${id}.q`)}
+                  </span>
+                </>
+              }
+            >
+              <p className="zn-body zn-home__faq-a">
+                {t(`home.faq.q.${id}.a`)}
+                {FAQ_LINKS[id] && (
+                  <>
+                    {" "}
+                    <Link to={FAQ_LINKS[id]} className="zn-inline-link">
+                      {t(`home.faq.q.${id}.link`)}
+                    </Link>
+                  </>
+                )}
+              </p>
+            </Disclosure>
           ))}
         </div>
       </section>
-
-      {/* §04, the researchers, their citations and the quote of the day were
-          here. A landing page makes the claim; /methodology is where it is
-          argued and sourced, and that page carries the same list in full. */}
-
-      {/* §06, the twelve calculator cards lived here. They are a door now:
-          the hub lists them, and a landing page does not need to name all
-          twelve to say they exist. */}
-
-      {/* §03, l'atlas des zones (six dessins puis une table de six lignes),
-          §08, la bande éthos (quatre compteurs à zéro) et l'appel de fin de
-          page ont vécu ici. À 390 px la page faisait 6 300 px pour un seul
-          lecteur, la personne qui découvre : l'atlas est une page de
-          référence (Mes zones, Méthodes la portent), la bande répétait en
-          chiffres ce que le chapô dit en une phrase, et le bouton de fin ne
-          servait qu'à une page trop longue pour son héros. Un seul primaire,
-          celui du héros. */}
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          §09, questions answered in place
-          ═══════════════════════════════════════════════════════════════════ */}
-      <section className="zn-section" aria-labelledby="home-faq-title">
-        <div className="zn-stack" style={{ "--gap": "var(--sp-11)" } as CSSProperties}>
-          <SectionHead
-            id="home-faq-title"
-            kicker={t("homepage:home.s09.kicker")}
-            title={t("homepage:home.s09.title")}
+      <section className="zn-home__numbers" aria-labelledby="home-numbers">
+        <h2 id="home-numbers" className="zn-title" data-level="1">
+          {t("home.numbers.title")}
+        </h2>
+        <p className="zn-body zn-body--lead">
+          <Trans
+            t={t}
+            i18nKey="home.numbers.body"
+            components={{
+              vma: <Link to="/calculators/vma" className="zn-inline-link" />,
+              zones: <Link to="/calculators/zones" className="zn-inline-link" />,
+              paces: <Link to="/calculators/allures" className="zn-inline-link" />,
+              race: <Link to="/race-simulator" className="zn-inline-link" />,
+              methods: <Link to="/methodology" className="zn-inline-link" />,
+            }}
           />
-          <div>
-            {FAQ_IDS.map((id, i) => (
-              <Disclosure
-                key={id}
-                label={
-                  <>
-                    <span className="zn-mono zn-faint zn-home__faq-index">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="zn-title" data-level="4">
-                      {t(`homepage:home.s09.q.${id}.q`)}
-                    </span>
-                  </>
-                }
-              >
-                <p className="zn-body zn-home__faq-a">
-                  {t(`homepage:home.s09.q.${id}.a`)}
-                  {FAQ_LINKS[id] && (
-                    <>
-                      {" "}
-                      <Link to={FAQ_LINKS[id]} className="zn-inline-link">
-                        {t(`homepage:home.s09.q.${id}.link`)}
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </Disclosure>
-            ))}
-          </div>
-        </div>
+        </p>
+        <IllustrationSlot
+          className="zn-home__duo"
+          art={Duo}
+          brief={t("home.numbers.figure")}
+          label={t("home.numbers.figure")}
+        />
       </section>
-
     </div>
   );
 }
-
-// ────────────────────────────────────────────────────────────────────────────
-// Sub-components, local to the landing. The global footer lives in
-// src/components/layout/Footer.tsx and is rendered by App.tsx.
-// ────────────────────────────────────────────────────────────────────────────
-
-/** The head of a band: mono kicker, then the title, then the body. Every
- *  section on this page opens the same way, which is what makes the page read
- *  as one document rather than as a stack of widgets. */
-function SectionHead({
-  id,
-  kicker,
-  title,
-  body,
-  note,
-}: {
-  id: string;
-  kicker: string;
-  title: ReactNode;
-  body?: string;
-  /** One extra line under the body, a practical aside, not a second body. */
-  note?: string;
-}) {
-  return (
-    <div className="zn-stack" style={{ "--gap": "var(--sp-8)" } as CSSProperties}>
-      <span className="zn-kicker">{kicker}</span>
-      <h2 id={id} className="zn-title" data-level="1">
-        {title}
-      </h2>
-      {body && <p className="zn-body zn-measure">{body}</p>}
-      {note && <p className="zn-body zn-body--sm zn-muted zn-measure">{note}</p>}
-    </div>
-  );
-}
-
