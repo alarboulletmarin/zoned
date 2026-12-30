@@ -21,10 +21,10 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { EmptyState } from "@/components/ui/empty-state";
-import { WorkoutCardChrome, DifficultyIcon } from "@/components/domain";
+import { DifficultyIcon } from "@/components/domain";
 import { StatBlock } from "@/components/domain/StatBlock";
-import { FavoriteButton } from "@/components/domain/FavoriteButton";
-import { formatDurationMinutes, ZoneScale } from "@/components/visualization";
+import { DrawResultCard } from "@/components/domain/DrawResultCard";
+import { ZoneScale } from "@/components/visualization";
 import { SEOHead } from "@/components/seo";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useWorkouts } from "@/hooks";
@@ -35,10 +35,6 @@ import {
   DISCIPLINES,
   DURATION_NO_LIMIT,
   defaultFilterCriteria,
-  getAnyWorkoutDuration,
-  getAnyWorkoutTss,
-  getAnyWorkoutZones,
-  getDrawDiscipline,
   isFilterActive,
   matchesFilters,
   type DrawDiscipline,
@@ -51,13 +47,11 @@ import type {
 } from "@/types";
 import {
   getPeakZone,
-  isStrengthWorkout,
   isRunningWorkout,
 } from "@/types";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { withDirectionalTransition } from "@/lib/directionalTransition";
 import { cn } from "@/lib/utils";
-import type { Translate } from "@/i18n/types";
 
 // ────────────────────────────────────────────────────────────────────────────
 // Constants & helpers
@@ -89,12 +83,6 @@ const ZONE_NUMBERS: ZoneNumber[] = [1, 2, 3, 4, 5, 6];
 const LEVELS: Difficulty[] = ["beginner", "intermediate", "advanced", "elite"];
 
 const HISTORY_LIMIT = 5;
-
-/** "VMA-001" → "001", "LR-014" → "014". */
-function getWorkoutNumber(id: string): string {
-  const parts = id.split("-");
-  return parts[parts.length - 1] || id;
-}
 
 /** Pick a uniformly random element. */
 function sample<T>(arr: readonly T[]): T {
@@ -150,7 +138,6 @@ function writeDrawSnapshot(snap: DrawSnapshot): void {
 export function DrawSessionPage() {
   const pickLocale = usePickLocale();
   const { t } = useTranslation(["library", "common"]);
-  const { t: tStrength } = useTranslation("strength");
   const pick = usePickLang();
   const isMobile = useIsMobile();
 
@@ -536,12 +523,7 @@ export function DrawSessionPage() {
                 />
               ) : result ? (
                 <div className="zn-draw__landing">
-                  <ResultCard
-                    workout={result}
-                    pick={pick}
-                    t={t}
-                    tStrength={tStrength}
-                  />
+                  <DrawResultCard workout={result} />
                 </div>
               ) : (
                 <EmptyState
@@ -655,129 +637,6 @@ function FilterGroup({
         {label}
       </span>
       {children}
-    </div>
-  );
-}
-
-/**
- * Full result card with profile, zones and metrics.
- *
- * Like a library card, the whole card is a link to the workout detail and
- * carries a favourite toggle, plus an explicit "view detail" button below.
- * Running-family workouts reuse the shared {@link WorkoutCardChrome};
- * strength sessions (no aerobic zones / intensity profile, different template
- * type) fall back to a lightweight layout, mirroring how the rest of the app
- * branches on `isStrengthWorkout`.
- */
-function ResultCard({
-  workout,
-  pick,
-  t,
-  tStrength,
-}: {
-  workout: AnyWorkoutTemplate;
-  pick: ReturnType<typeof usePickLang>;
-  t: Translate;
-  tStrength: Translate;
-}) {
-  const isStrength = isStrengthWorkout(workout);
-  const discipline = getDrawDiscipline(workout);
-  const DisciplineIcon = DISCIPLINE_ICONS[discipline];
-  const dominantZone = isRunningWorkout(workout) ? getPeakZone(workout) : 2;
-  const zones = getAnyWorkoutZones(workout);
-  const duration = getAnyWorkoutDuration(workout);
-  const tss = getAnyWorkoutTss(workout);
-
-  const methodLabel = isStrength
-    ? tStrength(`categories.${workout.category}`)
-    : t(`categories.${workout.category}`);
-
-  // Eyebrow: discipline, method, n°
-  const eyebrow = (
-    <div
-      className="zn-row zn-kicker zn-kicker--inline"
-      style={{ "--gap": "var(--sp-4)" } as CSSProperties}
-    >
-      <DisciplineIcon size={20} />
-      <span>{t(`activityToggle.${discipline}`)}</span>
-      <span className="zn-category-label">{isStrengthWorkout(workout) && <CategoryIcon category={workout.category} size="sm" />}{methodLabel}</span>
-      <span className="zn-mono">n°{getWorkoutNumber(workout.id)}</span>
-    </div>
-  );
-
-  const metrics = (
-    <div className="zn-draw__metrics">
-      <StatBlock
-        size="sm"
-        className="zn-draw__metric"
-        label={t("draw.metrics.duration")}
-        value={formatDurationMinutes(duration)}
-      />
-      <StatBlock
-        size="sm"
-        className="zn-draw__metric"
-        label={t("draw.metrics.tss")}
-        value={tss != null ? String(tss) : "-"}
-      />
-      <StatBlock
-        size="sm"
-        className="zn-draw__metric"
-        label={t("draw.metrics.zone")}
-        value={zones.length > 0 ? `Z${dominantZone}` : "-"}
-      />
-      <StatBlock
-        size="sm"
-        className="zn-draw__metric"
-        label={t("draw.metrics.level")}
-        value={t(`difficulty.${workout.difficulty}`)}
-      />
-    </div>
-  );
-
-  // Explicit "view detail" CTA. Kept outside the card link below to avoid an
-  // anchor nested inside an anchor (the whole card is already a link).
-  const detailAction = (
-    <Button asChild variant="outline">
-      <Link to={`/workout/${workout.id}`}>{t("draw.viewDetail")}</Link>
-    </Button>
-  );
-
-  // Running / cycling / swimming → reuse the shared library card chrome.
-  if (isRunningWorkout(workout)) {
-    return (
-      <div className="zn-draw__result">
-        <Link to={`/workout/${workout.id}`}>
-          <WorkoutCardChrome
-            workout={workout}
-            eyebrow={eyebrow}
-            metrics={metrics}
-            showZoneBadges
-            showPeek={false}
-            showBadges={false}
-          />
-        </Link>
-        <div>{detailAction}</div>
-      </div>
-    );
-  }
-
-  // Strength fallback (no zones / intensity profile).
-  return (
-    <div className="zn-draw__result">
-      <Link to={`/workout/${workout.id}`} className="zn-draw__plaincard">
-        <div className="zn-row zn-row--start zn-row--split">
-          {eyebrow}
-          <FavoriteButton workoutId={workout.id} size="sm" />
-        </div>
-        <h3 className="zn-title" data-level="4">
-          {pick(workout, "name")}
-        </h3>
-        <p className="zn-body zn-body--sm zn-muted zn-clamp">
-          {pick(workout, "description")}
-        </p>
-        {metrics}
-      </Link>
-      <div>{detailAction}</div>
     </div>
   );
 }
