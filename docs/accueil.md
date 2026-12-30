@@ -31,7 +31,7 @@ Le générateur et le catalogue se chargent à la première réponse changée (`
 | `/plan/new?distance=10K&date=2027-05-30&days=3` | ouvre l'écran « Toi et ta semaine », les réponses déjà données |
 | `/plan/new?prebuilt=zero-a-30-minutes` | ouvre le plan prêt du débutant |
 
-`distance` est un `RaceDistance`, `date` un jour `AAAA-MM-JJ`, `days` un nombre de sorties proposé par le parcours. Ils sont lus une fois, puis retirés de l'URL (`src/pages/plan-create/linkParams.ts`). Une valeur fausse est ignorée et sa question reste à poser ; une date trop proche mène à l'écran de la date. Un lien n'efface pas un brouillon : le bandeau le propose sur l'écran où le lien arrive.
+`distance` est un `RaceDistance`, `date` un jour `AAAA-MM-JJ`, `days` un nombre de sorties proposé par le parcours. Ils sont lus une fois, puis retirés de l'URL (`src/pages/plan-create/linkParams.ts`). Une valeur fausse est ignorée et sa question reste à poser ; une date trop proche mène à l'écran de la date. Un lien n'efface pas un brouillon : le bandeau le propose sur chaque écran, jusqu'à la première réponse donnée.
 
 ## Ce qui bouge
 

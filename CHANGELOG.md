@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Changing screen in the plan flow without answering anything no longer replaces a saved draft. (#363)
+- After a failed load of the library, trying again works without reloading the page. (#363)
 - On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
 
 ## [1.8.0] - 2026-12-29
