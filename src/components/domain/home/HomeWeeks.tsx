@@ -55,7 +55,7 @@ export function HomeWeeks({ weeks, selected, onSelect }: HomeWeeksProps) {
               key={i}
               type="button"
               className="zn-hweeks__week"
-              aria-label={t("home.plan.week", { n: i + 1, km: number.format(week.km) })}
+              aria-label={week.km > 0 ? t("home.plan.week", { n: i + 1, km: number.format(week.km) }) : t("home.plan.title", { n: i + 1, total: weeks.length })}
               aria-pressed={i === selected}
               onClick={() => onSelect(i)}
             >

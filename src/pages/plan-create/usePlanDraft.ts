@@ -50,7 +50,9 @@ export function usePlanDraft<F>(
 
   useEffect(() => {
     if (finalizedRef.current) return;
-    if (form === initialFormRef.current && step === initialStepRef.current) return;
+    // Changer d'écran sans répondre n'en est pas une non plus, tant qu'un
+    // brouillon attend : un lien peut ouvrir le parcours à mi-chemin.
+    if (form === initialFormRef.current && (hasDraft || step === initialStepRef.current)) return;
     const payload: DraftPayload<F> = { version: DRAFT_VERSION, ts: Date.now(), step, form };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -59,7 +61,7 @@ export function usePlanDraft<F>(
     } catch {
       // Quota plein ou navigation privée : le parcours marche sans brouillon.
     }
-  }, [form, step]);
+  }, [form, step, hasDraft]);
 
   const restoreDraft = useCallback(() => {
     const draft = readDraft<F>();

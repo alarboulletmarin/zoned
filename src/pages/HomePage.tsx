@@ -126,6 +126,9 @@ function PlanBand() {
   // Le HTML est écrit au build : la date du jour n'arrive qu'après.
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => setToday(getTodayDateInputValue()), []);
+  // Les dates s'écrivent à l'arrivée : on n'annonce que ce qui change ensuite.
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(today !== null), [today]);
 
   const { plan, answers: shown, error } = useHomePlan(answers, today);
   const total = plan.weeks.length;
@@ -191,7 +194,7 @@ function PlanBand() {
       <HomeWeeks weeks={plan.weeks} selected={index} onSelect={select} />
 
       <div className="zn-home__weekhead">
-        <div aria-live="polite">
+        <div aria-live={live ? "polite" : "off"}>
           <h2 className="zn-title" data-level="2">
             {t("homepage:home.plan.title", { n: index + 1, total })}
           </h2>

@@ -187,10 +187,6 @@ export function PlanCreatePage() {
     (stored) => ({ ...initialForm, ...stored }),
   );
 
-  /* Un lien ouvre le parcours plus loin que la première question : le bandeau
-     du brouillon l'y attend, sinon la première réponse l'écraserait sans rien dire. */
-  const [entryStep] = useState(step);
-
   /* Chaque écran s'ouvre en haut, le focus sur sa question. Pas au premier
      rendu : une page ouverte par un lien n'a pas à bouger. */
   const shownStep = useRef(step);
@@ -438,7 +434,7 @@ export function PlanCreatePage() {
 
         <div className="zn-pc__grid">
           <div className="zn-pc__main">
-            {hasDraft && (step === "goal" || step === entryStep) && (
+            {hasDraft && (
               <Alert
                 kind="info"
                 title={t("draft.found")}

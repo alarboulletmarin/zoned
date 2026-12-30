@@ -106,3 +106,8 @@
 .zn-date-input__wait {
   min-block-size: 340px;
 }
+
+.zn-date-input__failed {
+  max-inline-size: 34ch;
+  padding: var(--sp-8);
+}

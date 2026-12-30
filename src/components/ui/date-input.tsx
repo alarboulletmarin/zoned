@@ -1,7 +1,8 @@
-import { lazy, Suspense, useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Calendar as CalendarIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import type { CalendarProps } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
@@ -15,12 +16,28 @@ import {
 } from "@/components/ui/sheet";
 import { pickLocale } from "@/lib/i18n-utils";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { failureReason, type FailureReason } from "@/lib/failure";
 import { cn } from "@/lib/utils";
 import type { Matcher } from "react-day-picker";
 
 /* Le calendrier (react-day-picker) arrive à la première ouverture : un champ
-   fermé, sur une page qui n'en demande peut-être jamais la date, ne le paie pas. */
-const Calendar = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
+   fermé, sur une page qui n'en demande peut-être jamais la date, ne le paie pas.
+   S'il n'arrive pas, le panneau le dit : la page et la saisie restent. */
+const Calendar = lazy(() =>
+  import("@/components/ui/calendar").then(
+    (m) => ({ default: m.Calendar as ComponentType<CalendarProps> }),
+    (cause: unknown) => ({ default: () => <CalendarFailed reason={failureReason(cause)} /> }),
+  ),
+);
+
+function CalendarFailed({ reason }: { reason: FailureReason }) {
+  const { t } = useTranslation("common");
+  return (
+    <p role="alert" className="zn-body zn-body--sm zn-date-input__failed">
+      {t(`failure.${reason}`)}
+    </p>
+  );
+}
 
 interface DateInputProps {
   value?: string;

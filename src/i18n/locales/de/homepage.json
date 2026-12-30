@@ -17,7 +17,7 @@
       "onDate": "am {{date}}",
       "days_one": "{{count}}-mal",
       "days_other": "{{count}}-mal",
-      "goalLabel": "Mein Ziel, {{value}}",
+      "goalLabel": "Ich trainiere für {{value}}",
       "dateLabel": "Das Datum meines Rennens, {{value}}",
       "daysLabel": "Meine Läufe pro Woche, {{value}}",
       "lede": "Zoned baut dir den Plan und erklärt jede Einheit. Kostenlos, ohne Konto, alles bleibt in deinem Browser.",
@@ -34,7 +34,7 @@
       "hard": "hart",
       "light": "Entlastungswoche",
       "beforeRace": "{{distance}} vor dem Rennen",
-      "goal": "Dein Ziel: {{goal}}",
+      "goal": "Du trainierst für {{goal}}",
       "note": "Vorschau für ein mittleres Niveau berechnet. Niveau, vVO2max und Tage stellst du im nächsten Schritt ein.",
       "noteZero": "Drei Läufe pro Woche. Deine Tage wählst du im nächsten Schritt.",
       "kept": "Der angezeigte Plan hat sich nicht geändert."

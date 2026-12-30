@@ -51,10 +51,6 @@
 }
 
 .zn-hole:hover .zn-hole__text {
-  /* The chevron's place is kept as padding: it follows the last word, and
-     never wraps to a line of its own. */
-  position: relative;
-  padding-inline-end: 0.58em;
   background-size: 100% 6px;
 }
 
