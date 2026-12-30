@@ -1,0 +1,61 @@
+# L'accueil
+
+Ce document fixe ce que montre `/`, pourquoi, et d'où viennent ses chiffres. Lire avant de toucher `src/pages/HomePage.tsx`, `src/components/domain/home/`, `src/lib/homePlan.ts`, `src/lib/homePlanBuild.ts`, `src/hooks/useHomePlan.ts`, `src/data/home-snapshot.json` ou `src/styles/components/home*.css`.
+
+La référence visuelle est `docs/design/home.reference.html`. C'est une maquette à lire, pas du code à copier. Les écarts voulus sont listés à la fin.
+
+L'accueil est la page de la personne qui découvre l'app. Celle qui l'utilise déjà a `/today` : rien ici ne lit ses plans ni ses semaines.
+
+## Les décisions
+
+1. **Le titre compose le plan.** « Je prépare un 10 km dans 12 semaines et je cours 3 fois par semaine » : les trois groupes soulignés se changent, et tout l'écran répond. La page montrait des portes vers les outils ; elle montre maintenant ce que l'app fabrique.
+2. **Un vrai plan, celui du générateur.** Le graphique, les titres de séance et les distances sortent de `generatePlan`, avec la configuration que le parcours `/plan/new` aurait construite pour les mêmes réponses (un test compare les deux). Le niveau est intermédiaire, et la note sous les séances le dit.
+3. **Une date, relative puis exacte.** La phrase dit « dans 12 semaines » tant que personne n'a choisi de jour, puis « le 30 mai ». Le nombre de semaines relatif monte au minimum de la distance (14 pour un marathon). Une date choisie ne change jamais toute seule : trop proche, elle reste écrite, la page dit combien de semaines il faut, et le plan affiché ne bouge pas.
+4. **Débuter n'est pas une distance.** « Mes 30 premières minutes » remplace la date et le nombre de sorties par la durée du plan prêt De zéro à 30 minutes, et « Commencer ce plan » y mène.
+5. **Les séances sont des `WorkoutCard`.** Même carte que partout ailleurs, avec le jour et la distance au-dessus. Le jour de course est le `RaceDay` de la page plan. Ses kilomètres ne sont pas dans le total de la semaine, donc la ligne dit « 10 km avant la course ».
+6. **Une séance tout de suite.** « Et aujourd'hui, je cours quoi ? » reprend la page de tirage (`DrawResultCard`). Le tirage ne propose que des séances de course, de niveau débutant ou intermédiaire, sans les étapes de programme qui ne veulent rien dire seules (`isWelcomingPick`), et jamais deux fois de suite la même.
+7. **Quatre questions, pas plus.** Celles qu'on se pose avant de commencer. Le JSON-LD `FAQPage` est construit avec les mêmes textes.
+
+## L'instantané
+
+Aucun plan n'est généré au chargement. `src/data/home-snapshot.json` contient le plan de départ, ses séances, la première séance tirée, le nombre de séances par famille et la frise du débutant. C'est aussi ce que dit le HTML prérendu.
+
+`bun run generate:home` l'écrit à partir du vrai générateur et du vrai catalogue. `scripts/generate-home-snapshot.test.ts` le recalcule pour plusieurs dates et échoue s'il ne correspond plus : une séance ajoutée ou un changement du générateur demandent de le relancer. Ne jamais le modifier à la main.
+
+Le générateur et le catalogue se chargent à la première réponse changée (`useHomePlan`, sur le `useLivePlan` du parcours de création). Pendant le calcul et après un échec, l'ancien plan reste à l'écran ; l'échec est dit.
+
+## Les liens vers le créateur
+
+| Lien | Effet |
+|---|---|
+| `/plan/new?distance=10K&date=2027-05-30&days=3` | ouvre l'écran « Toi et ta semaine », les réponses déjà données |
+| `/plan/new?prebuilt=zero-a-30-minutes` | ouvre le plan prêt du débutant |
+
+`distance` est un `RaceDistance`, `date` un jour `AAAA-MM-JJ`, `days` un nombre de sorties proposé par le parcours. Ils sont lus une fois, puis retirés de l'URL (`src/pages/plan-create/linkParams.ts`). Une valeur fausse est ignorée et sa question reste à poser ; une date trop proche mène à l'écran de la date. Un lien n'efface pas un brouillon : le bandeau le propose sur l'écran où le lien arrive.
+
+## Ce qui bouge
+
+Seuls le Point et la hauteur des barres bougent, et seulement quand on choisit une semaine ou une réponse. Rien ne bouge à l'arrivée. En mouvement réduit, tout est en place d'un coup. L'exception est écrite dans `docs/doodles.md`.
+
+## Les largeurs
+
+| Fenêtre | Séances | Familles | Phases | Fin de page |
+|---|---|---|---|---|
+| jusqu'à 640 px | 1 colonne | 2 colonnes | la phase de la semaine choisie | questions, puis chiffre et duo |
+| 641 à 1023 px | 2 colonnes, la dernière pleine largeur si leur nombre est impair | 2 colonnes | toutes | questions, puis chiffre et duo |
+| à partir de 1024 px | autant que de séances jusqu'à 4, sinon 3 | 4 colonnes | toutes | chiffre et duo à gauche, questions à droite |
+
+Tout est en CSS, pour que le HTML prérendu soit déjà juste à chaque largeur (voir la règle d'hydratation dans `CLAUDE.md`). Les bandes peignent jusqu'aux bords de la fenêtre avec `border-image`, qui ne compte pas dans la mise en page : elles ne créent aucun défilement.
+
+## Accessibilité
+
+Le texte du `h1` est la phrase seule : les options n'existent qu'une fois la liste ouverte. Chaque trou est un bouton nommé (« Mon objectif, un 10 km »). Le graphique est un groupe de boutons nommés (« Semaine 6, 28,5 km »), et un changement de semaine est annoncé poliment. Précédent et suivant font 44 px.
+
+## Écarts avec la maquette
+
+- « Semaine 1 » dans la frise du débutant, et non « S1 » : le dépôt n'abrège pas.
+- « 25 à 30 min sans marcher » la semaine 10 : ce que disent les séances du plan, la maquette écrivait 20 à 30.
+- Le Point est déjà sur la semaine choisie à l'arrivée : `motion.css` ne joue rien au chargement.
+- Le titre fait quatre lignes sur téléphone, parce que « dans 12 semaines » est plus long que « le 30 mai », et trois pour un marathon sur bureau tant qu'aucune date n'est choisie.
+- En allemand, le titre fait trois lignes à toutes les largeurs de bureau et de tablette : « einen 10-km-Lauf » est trop long pour deux.
+- Sous 420 px, le chevron d'une famille est à côté du nombre de séances et non centré : « Wettkampftempo » a besoin de toute la largeur.

@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. Start this plan opens the plan flow with those answers. (#363)
+- A link can open the plan flow with its answers filled in: `/plan/new?distance=10K&date=2027-05-30&days=3`. A wrong value is ignored, and a draft in progress is offered, never overwritten without a word. (#363)
+- The home page shows how the beginner plan grows, from eight times one minute of running to half an hour without walking. (#363)
+
+### Changed
+
+- The home page answers what am I running today with a drawn session you can draw again, lists the twelve families of the library with their count, and ends on four questions. The four doors, the three suggested sessions and the date line are gone. (#363)
+
+### Fixed
+
+- On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
+
 ## [1.8.0] - 2026-12-29
 
 ### Added
