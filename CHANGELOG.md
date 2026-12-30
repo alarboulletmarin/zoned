@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Changing screen in the plan flow without answering anything no longer replaces a saved draft. (#363)
 - Starting a ready plan that has no race, such as zero to 30 minutes, opens its preview. It used to stop on how many weeks, with nothing to choose. (#363)
+- Reloading the plan flow, or coming back to it, keeps the screen and its answers. It used to go back to the first question. (#363)
 - After a failed load of the library, trying again works without reloading the page. (#363)
 - On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
 

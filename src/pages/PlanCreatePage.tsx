@@ -37,7 +37,7 @@ import { PRACTICES, practiceFromRaceDistance, type Practice } from "@/types/prac
 import { generateId, getTodayDateInputValue } from "./plan-create/helpers";
 import { isScreenId, reachableStep, stepsFor, type ScreenId } from "./plan-create/flows";
 import { formForLink, LINK_PARAMS } from "./plan-create/linkParams";
-import { usePlanDraft } from "./plan-create/usePlanDraft";
+import { readTabForm, usePlanDraft } from "./plan-create/usePlanDraft";
 import { useLivePlan } from "@/hooks/useLivePlan";
 import { useDebouncedValue } from "./plan-create/useDebouncedValue";
 import { GoalScreen } from "./plan-create/GoalScreen";
@@ -120,9 +120,12 @@ export function PlanCreatePage() {
       currentLongRunKm: rp?.currentLongRunKm != null ? String(rp.currentLongRunKm) : "",
     };
   });
-  const [form, setForm] = useState<PlanForm>(() =>
-    formForPrebuilt(formForLink(initialForm, searchParams, today), searchParams.get("prebuilt")),
-  );
+  const [form, setForm] = useState<PlanForm>(() => {
+    // `?step=` dès l'arrivée : la page est rechargée, ou rouverte par le bouton retour.
+    const kept = searchParams.has("step") ? readTabForm<PlanForm>() : null;
+    if (kept) return { ...initialForm, ...kept };
+    return formForPrebuilt(formForLink(initialForm, searchParams, today), searchParams.get("prebuilt"));
+  });
   const patch = useCallback((next: Partial<PlanForm>) => setForm((f) => ({ ...f, ...next })), []);
 
   // ── Le parcours ─────────────────────────────────────────────────
