@@ -81,7 +81,6 @@ function formForPrebuilt(form: PlanForm, slug: string | null): PlanForm {
     raceDistance: null,
     practice: form.practice ?? "road",
     ...PURPOSE_DEFAULTS[purpose],
-    totalWeeksOverride: pb.totalWeeks,
     prebuiltSlug: pb.slug,
   };
 }
@@ -132,9 +131,13 @@ export function PlanCreatePage() {
   // La liste ne dépend que de l'objectif.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const prebuilts = useMemo(() => (goal ? matchingPrebuilts(goal) : []), [goalKey]);
-  const prebuilt = prebuilts.find((p) => p.slug === form.prebuiltSlug) ?? null;
-  const steps = stepsFor({ prebuiltSlug: prebuilt?.slug ?? null }, prebuilts.length);
   const isRace = form.planPurpose === "race";
+  const urlStep = searchParams.get("step");
+  /* Sans course, un plan prêt a déjà sa durée. Revenir à cette question, c'est
+     rouvrir le choix : le plan prêt ne compte plus sur cet écran. */
+  const picksWeeks = !isRace && urlStep === "date";
+  const prebuilt = picksWeeks ? null : (prebuilts.find((p) => p.slug === form.prebuiltSlug) ?? null);
+  const steps = stepsFor({ prebuiltSlug: prebuilt?.slug ?? null }, prebuilts.length);
 
   const weeks = planWeeksOf(form, today);
   const start = planStartOf(form, today);
@@ -142,11 +145,11 @@ export function PlanCreatePage() {
   const rec = RECOMMENDED_PLAN_WEEKS[form.raceDistance ?? "10K"];
   const dateOk = isRace ? !!form.raceDate && weeks >= rec.min && weeks <= MAX_PLAN_WEEKS : true;
 
-  const urlStep = searchParams.get("step");
+  // Un plan prêt vise l'aperçu : sans date de course, `reachableStep` la demande d'abord.
   const wanted: ScreenId = isScreenId(urlStep)
     ? urlStep
     : searchParams.has("prebuilt")
-      ? "date"
+      ? "preview"
       : searchParams.has("distance")
         ? "you"
         : "goal";
@@ -169,7 +172,7 @@ export function PlanCreatePage() {
 
   // `?prebuilt=` et `?distance=` sont lus une fois, au premier rendu ; ensuite l'URL dit l'écran.
   useEffect(() => {
-    if (searchParams.has("prebuilt")) go("date", true);
+    if (searchParams.has("prebuilt")) go("preview", true);
     else if (searchParams.has("distance")) go("you", true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -337,7 +340,6 @@ export function PlanCreatePage() {
             start={anchored?.ok ? anchored.startDate : start}
             end={end}
             dateOk={dateOk}
-            prebuilt={prebuilt && !isRace ? prebuilt : null}
             onContinue={afterDate}
           />
         );

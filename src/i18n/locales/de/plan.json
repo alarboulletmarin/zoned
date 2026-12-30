@@ -1261,8 +1261,7 @@
       "title": "Über wie viele Wochen?",
       "lede": "{{goal}}. Du kannst den Plan später verlängern.",
       "weeks": "Wochen",
-      "range": "Vom {{start}} bis {{end}}",
-      "prebuilt": "{{name}} dauert {{count}} Wochen."
+      "range": "Vom {{start}} bis {{end}}"
     },
     "path": {
       "title": "Ein fertiger Plan oder einer nach Maß?",
