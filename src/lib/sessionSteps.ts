@@ -83,6 +83,8 @@ export function stepAt(workout: WorkoutStructureSource, path: string): WorkoutSt
 
 /** La taille d'une étape : sa durée, sinon sa distance. */
 export function stepSize(step: WorkoutStepSegment): string | null {
+  // The stored minute is only an estimate, for the total.
+  if (step.lapButton) return "Lap";
   if (step.durationSec != null && step.durationSec > 0) return formatDurationMinutes(step.durationSec / 60);
   if (step.distanceKm != null) return `${step.distanceKm}\u00a0km`;
   if (step.distanceM != null) return `${step.distanceM}\u00a0m`;
