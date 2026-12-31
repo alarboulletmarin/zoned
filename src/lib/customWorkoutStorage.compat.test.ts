@@ -16,7 +16,8 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 
 import type { WorkoutTemplate } from "@/types";
-import { getCustomWorkout, getCustomWorkouts } from "./customWorkoutStorage";
+import { getCustomWorkout, getCustomWorkouts, saveCustomWorkout } from "./customWorkoutStorage";
+import { fromTemplate, toTemplate } from "./compose/template";
 import { normalizeWorkoutStructureSource } from "./workoutStructure";
 
 // ── Minimal localStorage shim for bun test (jsdom-free) ────────────
@@ -166,6 +167,47 @@ describe("a pre-structure custom workout still reads back usable", () => {
     const once = getCustomWorkouts()[0];
     const twice = normalizeWorkoutStructureSource(once);
     expect(twice).toEqual(once);
+  });
+});
+
+describe("the builder opens an old workout without rewriting it", () => {
+  test("opened and saved unedited, it is the same workout", () => {
+    localStorage.setItem(STORAGE_KEY, FROZEN_PRE_STRUCTURE_BLOB);
+    const workout = getCustomWorkouts()[0];
+    expect(toTemplate(fromTemplate(workout), { base: workout, vma: 15 })).toEqual(workout);
+  });
+
+  test("one edited step leaves the others, the name and the tips alone", () => {
+    localStorage.setItem(STORAGE_KEY, FROZEN_PRE_STRUCTURE_BLOB);
+    const workout = getCustomWorkouts()[0];
+    const [warmup, ...rest] = fromTemplate(workout);
+    const edited = toTemplate([{ ...warmup, q: ["t", 1200] } as typeof warmup, ...rest], { base: workout, vma: 15 });
+    expect(edited.warmupStructure).toEqual([{ ...workout.warmupStructure![0], durationSec: 1200 } as never]);
+    expect(edited.mainSetStructure).toEqual(workout.mainSetStructure);
+    expect(edited.cooldownStructure).toEqual(workout.cooldownStructure);
+    expect(edited).toMatchObject({ name: "Séance seuil maison", category: "threshold", coachingTips: ["Rester régulier"] });
+  });
+});
+
+describe("two windows on the same workout", () => {
+  test("a save that expects what is stored goes through, a stale one is refused", () => {
+    localStorage.setItem(STORAGE_KEY, FROZEN_PRE_STRUCTURE_BLOB);
+    const seen = getCustomWorkout("CUSTOM-legacy1")!;
+    const here = saveCustomWorkout({ ...seen, name: "ici" }, seen);
+    expect(() => saveCustomWorkout({ ...seen, name: "ailleurs" }, seen)).toThrow();
+    expect(getCustomWorkout("CUSTOM-legacy1")!.name).toBe("ici");
+    saveCustomWorkout({ ...seen, name: "encore ici" }, here);
+    saveCustomWorkout({ ...seen, name: "sans garde" });
+    expect(getCustomWorkout("CUSTOM-legacy1")!.name).toBe("sans garde");
+  });
+
+  test("a workout deleted elsewhere is not brought back in silence", () => {
+    localStorage.setItem(STORAGE_KEY, FROZEN_PRE_STRUCTURE_BLOB);
+    const seen = getCustomWorkout("CUSTOM-legacy1")!;
+    localStorage.clear();
+    expect(() => saveCustomWorkout(seen, seen)).toThrow();
+    // `null`: the caller has never seen it stored.
+    expect(() => saveCustomWorkout(seen, null)).not.toThrow();
   });
 });
 

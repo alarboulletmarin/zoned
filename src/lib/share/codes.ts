@@ -8,6 +8,7 @@
 
 import type {
   Difficulty,
+  RacePace,
   SessionType,
   TerrainType,
   WorkoutRepeatUnit,
@@ -45,6 +46,7 @@ export const TERRAIN_CODES: TerrainType[] = [
   "trail_technical",
   "mountain",
 ];
+export const RACE_PACE_CODES: RacePace[] = ["5k", "10k", "half", "marathon"];
 export const DIFFICULTY_CODES: Difficulty[] = [
   "beginner",
   "intermediate",

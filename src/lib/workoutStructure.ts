@@ -69,6 +69,9 @@ export interface FlattenedWorkoutSegment {
   zone: ZoneSpec | null;
   role: WorkoutStepRole;
   depth: number;
+  /** Only when the distance is what ends the step: a stated duration wins, as in `stepSize`. */
+  distanceM?: number;
+  lapButton?: boolean;
   repetitionIndex?: number;
   totalRepetitions?: number;
   setIndex?: number;
@@ -456,6 +459,8 @@ function flattenSteps(
         zone: step.zone ?? null,
         role: step.role ?? "effort",
         depth: context.depth,
+        ...(step.durationSec == null && (step.distanceM != null || step.distanceKm != null) ? { distanceM: step.distanceM ?? Math.round(step.distanceKm! * 1000) } : {}),
+        ...(step.lapButton ? { lapButton: true } : {}),
         repetitionIndex: context.repetitionIndex,
         totalRepetitions: context.totalRepetitions,
         setIndex: context.setIndex,
@@ -579,7 +584,7 @@ function formatDurationToken(durationSec: number): string {
   return `${minutes}'${seconds.toString().padStart(2, "0")}`;
 }
 
-function getStepsDurationSeconds(steps: WorkoutStep[]): number {
+export function getStepsDurationSeconds(steps: WorkoutStep[]): number {
   return flattenSteps(steps, "main", { depth: 0 }).reduce((sum, segment) => sum + segment.durationSec, 0);
 }
 
@@ -606,6 +611,8 @@ function getSegmentDurationSeconds(
   discipline?: Discipline,
 ): number {
   if (segment.durationSec != null) return segment.durationSec;
+  const metres = segment.distanceM ?? (segment.distanceKm ?? 0) * 1000;
+  if (segment.paceSecPerKm && metres > 0) return Math.round((metres / 1000) * segment.paceSecPerKm);
   if (segment.distanceKm != null) {
     return estimateSecondsFromDistance(segment.distanceKm, segment.zone, discipline);
   }

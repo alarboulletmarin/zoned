@@ -19,6 +19,7 @@ import { replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import { decodePayload, encodePayload, shareOrigin, shareUrl } from "./codec";
 import {
   INTENSITY_CODES,
+  RACE_PACE_CODES,
   REPEAT_UNIT_CODES,
   STEP_ROLE_CODES,
   TERRAIN_CODES,
@@ -30,9 +31,12 @@ import {
 
 /** Guards against hand-crafted payloads nesting deep enough to blow the stack. */
 const MAX_DEPTH = 6;
-const MAX_STEPS_PER_PHASE = 60;
+const MAX_STEPS_PER_PHASE = 200;
 
 type StepTuple = unknown[];
+
+/** Bits of slot 14, one per yes/no field. Append only, like the slots themselves. */
+const FLAGS = ["lapButton", "walk", "uphill"] as const satisfies readonly (keyof WorkoutStepSegment)[];
 
 export interface SharedWorkoutPayload {
   v: 1;
@@ -78,6 +82,10 @@ function encodeStep(step: WorkoutStep): StepTuple {
     step.elevationGainM ?? 0,
     step.gradientPercent ?? 0,
     toCode(TERRAIN_CODES, step.terrainType),
+    step.paceSecPerKm ?? 0,
+    toCode(RACE_PACE_CODES, step.racePace),
+    FLAGS.reduce((bits, flag, i) => (step[flag] ? bits | (1 << i) : bits), 0),
+    step.cue ?? "",
   ]);
 }
 
@@ -135,7 +143,7 @@ function decodeStep(raw: unknown, depth: number): WorkoutStep | null {
   }
 
   if (raw[0] !== 0) return null;
-  const [, description, durationSec, distanceM, zone, role, vma, intensity, km, elev, gradient, terrain] = raw;
+  const [, description, durationSec, distanceM, zone, role, vma, intensity, km, elev, gradient, terrain, pace, race, flags, cue] = raw;
   if (typeof description !== "string") return null;
 
   const segment: WorkoutStepSegment = { kind: "segment", description };
@@ -152,6 +160,10 @@ function decodeStep(raw: unknown, depth: number): WorkoutStep | null {
   segment.elevationGainM = num(elev);
   segment.gradientPercent = num(gradient);
   segment.terrainType = fromCode(TERRAIN_CODES, terrain);
+  segment.paceSecPerKm = num(pace);
+  segment.racePace = fromCode(RACE_PACE_CODES, race);
+  FLAGS.forEach((flag, i) => { if (typeof flags === "number" && flags & (1 << i)) segment[flag] = true; });
+  if (typeof cue === "string" && cue) segment.cue = cue;
 
   // Strip the undefined slots so decoded steps compare equal to authored ones.
   for (const key of Object.keys(segment) as (keyof WorkoutStepSegment)[]) {

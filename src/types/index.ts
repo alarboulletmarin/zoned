@@ -29,7 +29,21 @@ export interface WorkoutStepSegment {
   elevationGainM?: number;
   gradientPercent?: number;
   terrainType?: TerrainType;
+  // Written by the workout builder. All optional: a step without them reads as before.
+  /** An imposed pace, in seconds per kilometre. */
+  paceSecPerKm?: number;
+  /** Run at the pace of this race. */
+  racePace?: RacePace;
+  /** Ends when the runner presses Lap; `durationSec` is then only an estimate. */
+  lapButton?: boolean;
+  walk?: boolean;
+  /** Run uphill, when nobody gave a gradient. */
+  uphill?: boolean;
+  /** The runner's own instruction, in the language they typed it. */
+  cue?: string;
 }
+
+export type RacePace = "5k" | "10k" | "half" | "marathon";
 
 export type TerrainType = "road" | "trail_runnable" | "trail_technical" | "mountain";
 
