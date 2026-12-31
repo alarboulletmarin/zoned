@@ -3,6 +3,132 @@ import type { ChangelogVersion } from "./types";
 
 export const changelogVersions: ChangelogVersion[] = [
   {
+    version: "1.8.1",
+    date: "2026-12-31",
+    changes: {
+      added: [
+        {
+          text: "L'accueil compose un plan. Son titre est une phrase avec trois réponses à changer, l'objectif, la date et le nombre de sorties par semaine, et la page montre le plan qu'elles donnent : une barre par semaine, ses phases, et les séances de la semaine choisie. Le Point s'attrape et se pose, ou se lance, sur une autre semaine. Au retour d'une séance, la page est comme tu l'as laissée. Commencer ce plan ouvre la création de plan avec ces réponses.",
+          textEn: "The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. The Dot can be picked up and dropped, or thrown, onto another week. Coming back from a session, the page is as you left it. Start this plan opens the plan flow with those answers.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Un lien peut ouvrir la création de plan avec ses réponses déjà remplies : /plan/new?distance=10K&date=2027-05-30&days=3. Une valeur fausse est ignorée, et un brouillon en cours t'est proposé, jamais remplacé sans te le dire.",
+          textEn: "A link can open the plan flow with its answers filled in: /plan/new?distance=10K&date=2027-05-30&days=3. A wrong value is ignored, and a draft in progress is offered, never overwritten without a word.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "L'accueil montre comment grandit le plan pour débuter, de huit fois une minute de course à une demi-heure sans marcher.",
+          textEn: "The home page shows how the beginner plan grows, from eight times one minute of running to half an hour without walking.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Crée une séance en la décrivant en une phrase, au clavier ou à la voix : 15 min facile, 10x400 récup 1 min, 10 min calme. La phrase et la liste des blocs sont la même séance, changer l'une réécrit l'autre, dans les cinq langues. Un mot qui n'est pas compris est signalé et le reste est gardé.",
+          textEn: "Create a workout by describing it in one sentence, typed or spoken: 15 min easy, 10x400 rest 1 min, 10 min cool down. The sentence and the list of blocks are the same workout, changing one rewrites the other, in the five languages. A word that is not understood is shown and the rest is kept.",
+          category: "Fonctionnalité",
+          categoryEn: "Feature",
+        },
+        {
+          text: "Un bloc peut durer jusqu'à l'appui sur le bouton Lap, se courir en côte, se marcher, suivre une allure au kilomètre, une part de VMA ou une allure de course, et porter une courte consigne. La récupération entre les répétitions peut aussi suivre la dernière.",
+          textEn: "A block can run until the Lap button is pressed, uphill, walked, at a pace per kilometre, at a share of VMA or at a race pace, and carry a short instruction. Recovery between repetitions can also follow the last one.",
+          category: "Fonctionnalité",
+          categoryEn: "Feature",
+        },
+        {
+          text: "Partager une séance peut copier un message avec son nom, sa phrase, sa durée et son lien. Quand un bloc impose une allure, Zoned demande d'abord s'il faut la garder ou l'adapter à chacun.",
+          textEn: "Sharing a workout can copy a message with its name, its sentence, its duration and its link. When a block imposes a pace, Zoned first asks whether to keep it or to adapt it to each runner.",
+          category: "Fonctionnalité",
+          categoryEn: "Feature",
+        },
+        {
+          text: "Toutes les séances de course de la bibliothèque peuvent être ajustées dans la page de création, et plus seulement celles qui ont des réglages prévus.",
+          textEn: "Every running workout of the library can be adjusted in the builder, not only those with declared settings.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+      ],
+      changed: [
+        {
+          text: "L'accueil répond à Et aujourd'hui, je cours quoi ? par une séance tirée au sort, à relancer autant que tu veux, liste les douze familles de la bibliothèque avec leur nombre de séances, et finit sur quatre questions. Les quatre portes, les trois séances suggérées et la ligne de date disparaissent.",
+          textEn: "The home page answers So, what am I running today? with a drawn session you can draw again, lists the twelve families of the library with their count, and ends on four questions. The four doors, the three suggested sessions and the date line are gone.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "La création de séance n'a plus de panneau latéral ni de fenêtre de réglages : tout se règle dans la page, sous le bloc touché, et s'enregistre au fur et à mesure. Le navigateur garde 200 séances personnelles au lieu de 20.",
+          textEn: "The workout builder has no side panel or settings dialog left: everything is set in the page, under the block that was touched, and is saved as you go. The browser keeps 200 personal workouts instead of 20.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Une séance ouverte dans deux fenêtres n'est jamais écrasée en silence : la page le dit et te laisse choisir. Quand le stockage est plein, un message reste sur la page jusqu'à ce que la séance soit enregistrée.",
+          textEn: "A workout open in two windows is never overwritten silently: the page says so and lets you choose. When the storage is full, one message stays on the page until the workout is saved.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Les fichiers FIT portent les distances comme des distances et les étapes Lap comme des étapes ouvertes. Avant, une montre recevait la durée estimée d'un 400 m.",
+          textEn: "FIT files carry distances as distances and Lap steps as open steps. A watch used to receive the estimated duration of a 400 m.",
+          category: "Export",
+          categoryEn: "Export",
+        },
+        {
+          text: "Le PDF, les fichiers de calendrier, les images et les liens partagés décrivent chaque bloc d'une séance personnelle dans la langue affichée.",
+          textEn: "PDF, calendar files, images and shared links describe each block of a personal workout in the language on screen.",
+          category: "Export",
+          categoryEn: "Export",
+        },
+      ],
+      fixed: [
+        {
+          text: "Changer d'écran dans la création de plan sans rien répondre ne remplace plus un brouillon enregistré.",
+          textEn: "Changing screen in the plan flow without answering anything no longer replaces a saved draft.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Commencer un plan prêt sans course, comme De zéro à 30 minutes, ouvre son aperçu. Avant, il s'arrêtait sur le nombre de semaines, sans rien à choisir.",
+          textEn: "Starting a ready plan that has no race, such as From Zero to 30 Minutes, opens its preview. It used to stop on how many weeks, with nothing to choose.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Recharger la création de plan, ou y revenir, garde l'écran et ses réponses. Avant, elle repartait à la première question.",
+          textEn: "Reloading the plan flow, or coming back to it, keeps the screen and its answers. It used to go back to the first question.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Sous un plan, le nom d'une phase courte ne se coupe plus au milieu du mot sur téléphone.",
+          textEn: "Under a plan, the name of a short phase no longer breaks in the middle of the word on a phone.",
+          category: "Plans",
+          categoryEn: "Plans",
+        },
+        {
+          text: "Après un échec de chargement de la bibliothèque, réessayer fonctionne sans recharger la page.",
+          textEn: "After a failed load of the library, trying again works without reloading the page.",
+          category: "Bibliothèque",
+          categoryEn: "Library",
+        },
+        {
+          text: "Sur le tirage d'une séance, un nom de niveau long comme Intermédiaire ne sort plus de son cadre sur téléphone.",
+          textEn: "On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone.",
+          category: "UX",
+          categoryEn: "UX",
+        },
+        {
+          text: "Les pages de rubrique, les articles, les termes du glossaire et les plans prêts gardent leur propre image de partage au lieu de l'image générale du site.",
+          textEn: "Section pages, articles, glossary terms and ready-made plans keep their own share card instead of falling back to the general image of the site.",
+          category: "SEO",
+          categoryEn: "SEO",
+        },
+      ],
+    },
+  },
+  {
     version: "1.8.0",
     date: "2026-12-29",
     changes: {
