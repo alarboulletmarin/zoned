@@ -124,38 +124,18 @@
     "workoutsImported_one": "{{count}} Einheit importiert",
     "workoutsImported_other": "{{count}} Einheiten importiert",
     "invalidFile": "Ungültige Datei",
-    "seoTitle": "Meine Einheiten",
-    "create": "Erstellen",
     "import": "Importieren",
     "exportAll": "Alle exportieren",
-    "noWorkoutsYet": "Noch keine eigenen Einheiten",
-    "createFirst": "Erstelle oben deine erste Einheit",
-    "noWorkoutsDescription": "Keine eigene Einheit in diesem Browser. Du kannst 20 behalten, fang mit der ersten an.",
     "listKicker_one": "{{count}} Einheit gespeichert",
     "listKicker_other": "{{count}} Einheiten gespeichert",
-    "editorKicker": "Lokaler Entwurf",
-    "sectionCount_one": "{{count}} Block",
-    "sectionCount_other": "{{count}} Blöcke",
     "untitled": "Ohne Titel",
     "blocks": "Blöcke",
-    "deleteConfirm": "Diese Einheit löschen?",
-    "deleteDescription": "Das lässt sich nicht rückgängig machen. Die Einheit wird endgültig gelöscht.",
-    "cancel": "Abbrechen",
     "delete": "Löschen",
     "workoutSaved": "Einheit gespeichert",
-    "maxReached": "Höchstzahl von 20 eigenen Einheiten erreicht",
+    "maxReached": "Höchstzahl von 200 eigenen Einheiten erreicht",
     "saveFailed": "Die Einheit wurde nicht gespeichert.",
-    "warmup": "Aufwärmen",
-    "mainSet": "Hauptteil",
-    "cooldown": "Cooldown",
     "builderTitle": "Einheiten-Baukasten",
-    "backToList": "← Meine Einheiten",
-    "namePlaceholder": "Name der Einheit…",
-    "save": "Speichern",
-    "preview": "Vorschau",
     "addBlock": "Block hinzufügen",
-    "listSubtitle": "Eigene Einheiten, lokal in deinem Browser gespeichert",
-    "shareLink": "Link",
     "shared": {
       "title": "Geteilte Einheit",
       "subtitle": "Jemand hat dir diese Einheit geschickt. Füge sie deinen Einheiten hinzu, um sie zu bearbeiten oder zu exportieren.",
@@ -163,22 +143,122 @@
       "invalid": "Der Link ist unvollständig, wahrscheinlich beim Kopieren abgeschnitten. Deine gespeicherten Einheiten sind unverändert.",
       "invalidTitle": "Dieser Freigabelink ist unvollständig"
     },
-    "parameters": {
-      "title": "Parameter",
-      "hint": "Passe die wichtigsten Werte der Einheit an. Der Regler deckt den empfohlenen Bereich ab, das Feld nimmt jeden Wert an.",
-      "kinds": {
-        "sets": "Sätze",
-        "reps": "Wdh.",
-        "blocks": "Blöcke",
-        "effortDuration": "Belastung",
-        "recoveryDuration": "Erholung",
-        "distance": "Distanz"
-      },
-      "offRecommendation": "Außerhalb des empfohlenen Bereichs ({{range}})"
-    },
     "actionsLabel": "Aktionen für die Einheit {{name}}",
     "exportJson": "Als JSON exportieren",
-    "deleteMenu": "Löschen…"
+    "compose": {
+      "lede": "Beschreib sie in einem Satz, getippt oder gesprochen",
+      "field": "Beschreib deine Einheit",
+      "clear": "Satz löschen",
+      "misread": "Nicht verstanden: {{words}}",
+      "misreadBody": "Der Rest wird berücksichtigt.",
+      "phraseUnavailable": "Der Satz-Leser konnte nicht geladen werden.",
+      "examples": {
+        "intervals": "15 min locker, 10x400 pause 1 min, 10 min auslaufen",
+        "easy": "45 min locker, 5 steigerungen",
+        "short": "2x(12x30/30) pause 3 min",
+        "threshold": "3x10 min schwelle pause 2 min"
+      },
+      "add": {
+        "easy": {
+          "label": "Dauerlauf",
+          "phrase": "20 min locker"
+        },
+        "intervals": {
+          "label": "Intervalle",
+          "phrase": "10x400 pause 1 min"
+        },
+        "threshold": {
+          "label": "Schwelle",
+          "phrase": "3x8 min schwelle pause 2 min"
+        },
+        "tempo": {
+          "label": "Tempo",
+          "phrase": "20 min tempo"
+        },
+        "hills": {
+          "label": "Bergläufe",
+          "phrase": "8x30 s bergauf pause 1 min 30"
+        },
+        "strides": {
+          "label": "Steigerungen",
+          "phrase": "5 steigerungen pause 1 min"
+        }
+      },
+      "saved": "In deinem Browser gespeichert",
+      "name": "Name der Einheit",
+      "finish": "Fertig",
+      "place": "In meine Woche legen",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "retry": "Erneut versuchen",
+      "cold": "Harter Start ohne Aufwärmen",
+      "coldAdd": "15 min ergänzen",
+      "profile": "Profil der Einheit",
+      "inside": "Block in der Schleife hinzufügen",
+      "restLast": "Auch nach der letzten pausieren",
+      "after": {
+        "reps": "Nach jeder Wiederholung",
+        "sets": "Nach jeder Serie",
+        "blocks": "Nach jedem Block"
+      },
+      "count": {
+        "reps": "Anzahl Wiederholungen",
+        "sets": "Anzahl Serien",
+        "blocks": "Anzahl Blöcke"
+      },
+      "moreActions": "{{name}}, weitere Aktionen",
+      "settings": "Block-Einstellungen",
+      "duplicate": "Duplizieren",
+      "repeat": "Wiederholen",
+      "unroll": "Schleife auflösen",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "deleted": "Block gelöscht",
+      "moved": "{{name}}, Position {{n}} von {{total}}",
+      "ends": "Endet nach",
+      "time": "Zeit",
+      "distance": "Distanz",
+      "lap": "Lap-Taste",
+      "lapHint": "Der Block läuft, bis du Lap drückst.",
+      "duration": "Dauer",
+      "metres": "Distanz in Metern",
+      "less": "Weniger, {{label}}",
+      "more": "Mehr, {{label}}",
+      "intensity": "Intensität",
+      "zone": "Zone",
+      "pace": "Pace",
+      "vma": "vVO2max",
+      "race": "Rennen",
+      "walk": "Gehen",
+      "pacePerKm": "Pace pro km",
+      "vmaShare": "Anteil der vVO2max",
+      "vmaPace": ", also {{pace}} /km",
+      "cue": "Hinweis",
+      "cuePlaceholder": "Hinweis: Schultern locker",
+      "starters": "Starte mit einer Zoned-Einheit",
+      "library": "Ganze Bibliothek",
+      "listActions": "Aktionen für alle deine Einheiten",
+      "copyName": "{{name}} (Kopie)",
+      "sessionDeleted": "Einheit gelöscht",
+      "conflict": {
+        "title": "Diese Einheit wurde in einem anderen Fenster geändert",
+        "body": "Beide Versionen sind da, nichts wurde überschrieben. Wähle, welche du behältst.",
+        "keep": "Diese behalten",
+        "take": "Die andere nehmen",
+        "kept": "Beide Versionen sind in Meine Einheiten"
+      },
+      "gone": {
+        "title": "Diese Einheit wurde in einem anderen Fenster gelöscht",
+        "body": "Hier ist sie noch vollständig. Behalte sie, um sie wieder zu speichern.",
+        "leave": "Gelöscht lassen"
+      },
+      "other": {
+        "title": "Der Baukasten kann nur Laufen",
+        "body": "Diese Einheit bleibt, wie sie ist. Du kannst sie umbenennen, exportieren oder löschen.",
+        "catalogue": "Diese Einheit lässt sich hier nicht bearbeiten.",
+        "open": "Einheit ansehen"
+      }
+    }
   },
   "raceSimulator": {
     "seoBreadcrumb": "Rennsimulator",

@@ -245,6 +245,18 @@ A `segment` is one effort:
 
 **Every effort of the main set has a zone.** `qa-workout-schema` fails on a `mainSetStructure` segment whose role is `effort` (or absent, which reads as effort) and that carries no `zone`: without one the profile hatches it like recovery and the session's peak falls back to Z2. Drills written as prose, a yoga sequence or the hours between the two halves of a double session are not running: they take `"role": "transition"`. Warm-up and cool-down segments are not held to this rule.
 
+Six more optional fields come from the workout builder (`docs/creation-seance.md`). The catalogue does not use them yet, and a session without them reads exactly as before:
+
+| Field | Type | Notes |
+|---|---|---|
+| `paceSecPerKm` | `number` | Imposed pace, in seconds per kilometre. A step given by distance is timed at that pace. |
+| `racePace` | `"5k" \| "10k" \| "half" \| "marathon"` | Runs at that race pace. |
+| `lapButton` | `boolean` | The step lasts until Lap is pressed. `durationSec` is then an estimate, for the total only. |
+| `walk` / `uphill` | `boolean` | Walked, or run uphill. |
+| `cue` | `string` | The runner's own instruction, shown as typed in every language. |
+
+`zone` stays the reference for colours, load and the profile: it is always set beside them. A new field also takes a slot at the END of the tuple in `src/lib/share/workoutShare.ts`, or links already sent would be misread.
+
 A `repeat` repeats `steps` `count` times, inserting `between` **in the gaps**, so `count - 1` times rather than after the last rep:
 
 ```jsonc

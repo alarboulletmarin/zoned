@@ -1,5 +1,5 @@
 import { LANGUAGE_CODES } from "@/i18n/languages";
-import { getLanguage, pickField, pickLocaleValue } from "@/lib/i18n-utils";
+import { getLanguage, pickField, pickLang, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * FIT Export - Garmin format
  *
@@ -60,8 +60,10 @@ export async function exportToFIT(workout: WorkoutTemplate): Promise<void> {
       en: workout.nameEn || workout.name,
     }, getLanguage());
     const fitData = encodeFitWorkout(name, segments.map((segment: TimelineSegment) => ({
-      name: segment.description,
+      name: pickLang(segment, "description"),
       durationMs: Math.round(segment.durationMin * 60 * 1000),
+      distanceM: segment.distanceM,
+      open: segment.lapButton,
       zone: Math.min(segment.zoneNumber || 2, FIT_MAX_HR_ZONE),
       intensity: getIntensity(segment.type, segment.isRecovery),
     })));

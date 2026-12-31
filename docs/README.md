@@ -15,6 +15,7 @@ Each one settles what a screen shows and why, so the next change does not replay
 
 | Page | Screen or topic |
 |---|---|
+| [accueil.md](accueil.md) | `/`, the home page: the sentence, its plan, the snapshot |
 | [aujourdhui.md](aujourdhui.md) | `/today`, the cockpit: what it follows |
 | [anneaux.md](anneaux.md) | the week's rings on the cockpit |
 | [plans.md](plans.md) | `/plans` |

@@ -34,6 +34,7 @@ import { pickField } from "../src/lib/i18n-utils";
 import { readSiteStats } from "./site-stats";
 import { replaceDefaultSeo } from "./default-seo";
 import { workoutImage } from "../src/lib/workoutImage";
+import { routeOgImageFile } from "../src/lib/seo/og-image";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -47,7 +48,7 @@ interface RouteMeta {
   path: string;
   title: string;
   description: string;
-  /** Filename under /public, defaults to the site-wide card. */
+  /** Filename under /public, defaults to routeOgImageFile(path). */
   image?: string;
   ogType?: "website" | "article";
   /** Page-specific schema.org entities, appended to WebSite + Organization. */
@@ -647,7 +648,7 @@ function buildSeoBlock(route: RouteMeta, lang: SupportedLanguage = DEFAULT_LANGU
   // "/" is the only path that keeps its trailing slash, matching the sitemap.
   const url = `${SITE_URL}${localePath(route.path, lang)}`;
   const fullTitle = route.path === "/" ? title : `${title} | Zoned`;
-  const image = `${SITE_URL}/${route.image ?? "og-image.png"}`;
+  const image = `${SITE_URL}/${route.image ?? routeOgImageFile(route.path)}`;
   const alt = `Zoned, ${title}`;
 
   const tags = [

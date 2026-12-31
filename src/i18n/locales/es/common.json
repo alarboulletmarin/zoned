@@ -195,6 +195,17 @@
       "nowLoading": "Cargando",
       "restLower": "descanso",
       "blocksPlain": "bloques"
+    },
+    "message": {
+      "label": "Mensaje",
+      "copied": "Mensaje copiado, pégalo en tu conversación",
+      "failed": "El mensaje no se ha copiado."
+    },
+    "pace": {
+      "title": "Esta sesión impone tu ritmo",
+      "body": "Un bloque está fijado en minutos por kilómetro. En porcentaje de VAM, cada uno lo corre a su nivel. Tu sesión no cambia.",
+      "keep": "Mantener mi ritmo",
+      "adapt": "Adaptar a cada uno"
     }
   },
   "export": {

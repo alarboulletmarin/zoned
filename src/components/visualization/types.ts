@@ -18,6 +18,10 @@ export interface TimelineSegment {
   type: BlockType;
   description: string;
   durationMin: number;
+  /** The distance that ends the step, when no duration does. */
+  distanceM?: number;
+  /** Ends on the Lap button; `durationMin` is an estimate. */
+  lapButton?: boolean;
   /** Raw zone spec as authored, e.g. `Z5` or the range `Z1-Z2`. */
   zoneSpec?: string;
   /** Dominant (hardest) zone of `zoneSpec`, used for colour and height. */

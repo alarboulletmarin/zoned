@@ -4,6 +4,7 @@
  * Creates calendar events for every session across all weeks of a training plan.
  */
 
+import { readableBlocks } from "@/lib/compose/template";
 import { createEvents, type EventAttributes } from "ics";
 import type { TrainingPlan } from "@/types/plan";
 import type { AnyWorkoutTemplate } from "@/types";
@@ -176,7 +177,7 @@ export function exportPlanToICS(
               }
             }
           } else if (template && isRunningWorkout(template)) {
-            const running = template;
+            const running = readableBlocks(template);
             const desc = pickLang(running, "description");
             descriptionLines.push("");
             descriptionLines.push(desc);

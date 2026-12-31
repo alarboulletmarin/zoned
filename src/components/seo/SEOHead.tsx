@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES, localePath } from "@/i18n/languages";
 import { useLanguage, pickLocaleValue } from "@/lib/i18n-utils";
+import { defaultOgImagePath } from "@/lib/seo/og-image";
 
 const SITE_URL = "https://zoned.run";
 const SITE_NAME = "Zoned";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 const TWITTER_HANDLE = "@zoned_run";
 
 interface SEOHeadProps {
@@ -42,7 +42,7 @@ export function SEOHead({
   title,
   description,
   canonical,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
   ogType = "website",
   noindex = false,
   jsonLd,
@@ -75,7 +75,10 @@ export function SEOHead({
   const canonicalUrl = `${SITE_URL}${localePath(baseLoc, lang)}`;
 
   const locale = LANGUAGES[lang].ogLocale;
-  const fullOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
+  // Pages without an explicit card use their section's card, the same mapping
+  // the static route shells are built from (src/lib/seo/og-image.ts).
+  const cardImage = ogImage ?? defaultOgImagePath(baseLoc);
+  const fullOgImage = cardImage.startsWith("http") ? cardImage : `${SITE_URL}${cardImage}`;
   const desc = description ?? "";
 
   // Site-wide JSON-LD (WebSite + Organization). Every page gets these for

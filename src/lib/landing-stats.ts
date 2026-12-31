@@ -1,6 +1,6 @@
 /**
  * What the home page and the workout cards read from the catalogue: the zones
- * a session touches, its training stress, and the sessions the home page picks.
+ * a session touches, its training stress, and the sessions the home page may draw.
  */
 
 import type {
@@ -51,42 +51,6 @@ function collectFromBlocks(
     const minutes = (block.durationMin ?? 1) * reps * sets;
     out.push({ zone: getZoneNumber(block.zone), minutes });
   }
-}
-
-/** ISO week number, for the session of the week. */
-export function getISOWeek(d: Date = new Date()): number {
-  const target = new Date(d.valueOf());
-  const dayNr = (d.getDay() + 6) % 7;
-  target.setDate(target.getDate() - dayNr + 3);
-  const firstThursday = target.valueOf();
-  target.setMonth(0, 1);
-  if (target.getDay() !== 4) {
-    target.setMonth(0, 1 + ((4 - target.getDay() + 7) % 7));
-  }
-  return 1 + Math.ceil((firstThursday - target.valueOf()) / 604800000);
-}
-
-/**
- * Tire N séances au hasard, sans remise, parmi celles qui passent le filtre.
- *
- * Le trio de l'accueil était choisi par semaine ISO, le même du lundi au
- * dimanche : c'était une revue hebdomadaire. Le propriétaire a voulu un
- * tirage à chaque visite (20 septembre 2026), pour que la page montre la
- * largeur du catalogue plutôt que trois séances figées. Fisher-Yates partiel
- * sur `Math.random`, rien à reproduire, rien à stocker.
- */
-export function pickRandomWorkouts(
-  workouts: WorkoutTemplate[],
-  filter: (w: WorkoutTemplate) => boolean,
-  count: number,
-): WorkoutTemplate[] {
-  const pool = workouts.filter(filter);
-  const n = Math.min(count, pool.length);
-  for (let i = 0; i < n; i++) {
-    const j = i + Math.floor(Math.random() * (pool.length - i));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, n);
 }
 
 /** Fit for the home page, where a first visitor lands: no advanced or elite

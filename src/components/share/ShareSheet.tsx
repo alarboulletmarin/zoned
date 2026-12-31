@@ -51,6 +51,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Send,
 } from "@/components/icons";
 import { NativeDialog, usePresence } from "@/components/ui/native-dialog";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -90,6 +91,8 @@ interface ShareSheetProps<P extends object> {
   subjectId: string;
   /** The link "Copier le lien" copies. */
   shareUrl: string;
+  /** A ready-to-paste message; without one, the action is not offered. */
+  message?: string;
   title: string;
   subtitle: string;
 }
@@ -106,6 +109,7 @@ export function ShareSheet<P extends object>({
   subject,
   subjectId,
   shareUrl,
+  message,
   title,
   subtitle,
 }: ShareSheetProps<P>) {
@@ -529,6 +533,22 @@ export function ShareSheet<P extends object>({
             icon={linkCopied ? <Check /> : <Link2 />}
             label={linkCopied ? t("share.copiedShort") : t("share.action.copyLink")}
           />
+          {message && (
+            <ActionButton
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(message);
+                  toast.success(t("share.message.copied"));
+                } catch (err) {
+                  toast.failure(t("share.message.failed"), err);
+                }
+              }}
+              disabled={!!busy}
+              busy={false}
+              icon={<Send />}
+              label={t("share.message.label")}
+            />
+          )}
           <span className="sr-only" aria-live="polite">
             {linkCopied ? t("share.toast.linkCopied") : ""}
           </span>

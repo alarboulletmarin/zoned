@@ -2,7 +2,7 @@
  * Transform structured workout data into visualization-ready segments.
  */
 
-import { pickLang } from "@/lib/i18n-utils";
+import { copyLanguages, pickLang } from "@/lib/i18n-utils";
 import { parseZoneSpan } from "@/types";
 import {
   flattenWorkoutSegments,
@@ -45,6 +45,9 @@ export function transformSessionBlocks(input: TransformInput): SessionVisualizat
     id: `${segment.phase}-${index}`,
     type: segment.phase,
     description: segment.description,
+    ...copyLanguages(segment, "description"),
+    distanceM: segment.distanceM,
+    lapButton: segment.lapButton,
     durationMin: segment.durationSec / 60,
     zoneSpec: segment.zone ?? undefined,
     zoneNumber: parseZoneNumber(segment.zone ?? undefined),

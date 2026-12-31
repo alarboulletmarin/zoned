@@ -638,6 +638,14 @@ export function Menu({ className, size = 24 }: Omit<IconProps, "filled">) {
   );
 }
 
+export function Minus({ className, size = 24 }: Omit<IconProps, "filled">) {
+  return (
+    <Svg size={size} className={className}>
+      {<><path d="M8 24H40" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></>}
+    </Svg>
+  );
+}
+
 export function Moon({ className, size = 24 }: Omit<IconProps, "filled">) {
   return (
     <Svg size={size} className={className}>

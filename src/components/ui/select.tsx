@@ -30,22 +30,32 @@ function SelectValue({
 function SelectTrigger({
   className,
   size = "default",
+  bare = false,
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: SelectTriggerSize;
+  /** The trigger paints itself, chevron included: a word of a sentence. */
+  bare?: boolean;
 }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn("zn-select-trigger", className)}
+      className={cn(!bare && "zn-select-trigger", className)}
       {...props}
     >
-      {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDown size={16} />
-      </SelectPrimitive.Icon>
+      {/* Alone when bare: asChild takes a single child. */}
+      {bare ? (
+        children
+      ) : (
+        <>
+          {children}
+          <SelectPrimitive.Icon asChild>
+            <ChevronDown size={16} />
+          </SelectPrimitive.Icon>
+        </>
+      )}
     </SelectPrimitive.Trigger>
   );
 }

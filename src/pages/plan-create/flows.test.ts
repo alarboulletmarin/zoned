@@ -30,6 +30,11 @@ describe("reachableStep", () => {
     expect(reachableStep("date", steps, { goal: true, date: false })).toBe("date");
   });
 
+  test("un plan prêt vise l'aperçu : la date d'abord s'il prépare une course", () => {
+    expect(reachableStep("preview", stepsFor(ready, 1), { goal: true, date: false })).toBe("date");
+    expect(reachableStep("preview", stepsFor(ready, 1), { goal: true, date: true })).toBe("preview");
+  });
+
   test("un écran absent du parcours mène au dernier", () => {
     expect(reachableStep("you", stepsFor(ready, 1), { goal: true, date: true })).toBe("preview");
     expect(reachableStep("path", stepsFor(custom, 0), { goal: true, date: true })).toBe("preview");

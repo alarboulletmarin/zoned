@@ -36,8 +36,9 @@ import { RACE_DISTANCE_META } from "@/types/plan";
 import { PRACTICES, practiceFromRaceDistance, type Practice } from "@/types/practice";
 import { generateId, getTodayDateInputValue } from "./plan-create/helpers";
 import { isScreenId, reachableStep, stepsFor, type ScreenId } from "./plan-create/flows";
-import { usePlanDraft } from "./plan-create/usePlanDraft";
-import { useLivePlan } from "./plan-create/useLivePlan";
+import { formForLink, LINK_PARAMS } from "./plan-create/linkParams";
+import { readTabForm, usePlanDraft } from "./plan-create/usePlanDraft";
+import { useLivePlan } from "@/hooks/useLivePlan";
 import { useDebouncedValue } from "./plan-create/useDebouncedValue";
 import { GoalScreen } from "./plan-create/GoalScreen";
 import { DateScreen } from "./plan-create/DateScreen";
@@ -80,7 +81,6 @@ function formForPrebuilt(form: PlanForm, slug: string | null): PlanForm {
     raceDistance: null,
     practice: form.practice ?? "road",
     ...PURPOSE_DEFAULTS[purpose],
-    totalWeeksOverride: pb.totalWeeks,
     prebuiltSlug: pb.slug,
   };
 }
@@ -120,9 +120,12 @@ export function PlanCreatePage() {
       currentLongRunKm: rp?.currentLongRunKm != null ? String(rp.currentLongRunKm) : "",
     };
   });
-  const [form, setForm] = useState<PlanForm>(() =>
-    formForPrebuilt(initialForm, searchParams.get("prebuilt")),
-  );
+  const [form, setForm] = useState<PlanForm>(() => {
+    // `?step=` dès l'arrivée : la page est rechargée, ou rouverte par le bouton retour.
+    const kept = searchParams.has("step") ? readTabForm<PlanForm>() : null;
+    if (kept) return { ...initialForm, ...kept };
+    return formForPrebuilt(formForLink(initialForm, searchParams, today), searchParams.get("prebuilt"));
+  });
   const patch = useCallback((next: Partial<PlanForm>) => setForm((f) => ({ ...f, ...next })), []);
 
   // ── Le parcours ─────────────────────────────────────────────────
@@ -131,9 +134,13 @@ export function PlanCreatePage() {
   // La liste ne dépend que de l'objectif.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const prebuilts = useMemo(() => (goal ? matchingPrebuilts(goal) : []), [goalKey]);
-  const prebuilt = prebuilts.find((p) => p.slug === form.prebuiltSlug) ?? null;
-  const steps = stepsFor({ prebuiltSlug: prebuilt?.slug ?? null }, prebuilts.length);
   const isRace = form.planPurpose === "race";
+  const urlStep = searchParams.get("step");
+  /* Sans course, un plan prêt a déjà sa durée. Revenir à cette question, c'est
+     rouvrir le choix : le plan prêt ne compte plus sur cet écran. */
+  const picksWeeks = !isRace && urlStep === "date";
+  const prebuilt = picksWeeks ? null : (prebuilts.find((p) => p.slug === form.prebuiltSlug) ?? null);
+  const steps = stepsFor({ prebuiltSlug: prebuilt?.slug ?? null }, prebuilts.length);
 
   const weeks = planWeeksOf(form, today);
   const start = planStartOf(form, today);
@@ -141,12 +148,14 @@ export function PlanCreatePage() {
   const rec = RECOMMENDED_PLAN_WEEKS[form.raceDistance ?? "10K"];
   const dateOk = isRace ? !!form.raceDate && weeks >= rec.min && weeks <= MAX_PLAN_WEEKS : true;
 
-  const urlStep = searchParams.get("step");
+  // Un plan prêt vise l'aperçu : sans date de course, `reachableStep` la demande d'abord.
   const wanted: ScreenId = isScreenId(urlStep)
     ? urlStep
     : searchParams.has("prebuilt")
-      ? "date"
-      : "goal";
+      ? "preview"
+      : searchParams.has("distance")
+        ? "you"
+        : "goal";
   const step = reachableStep(wanted, steps, { goal: !!goal, date: dateOk });
   const at = steps.indexOf(step);
 
@@ -156,7 +165,7 @@ export function PlanCreatePage() {
         (prev) => {
           const params = new URLSearchParams(prev);
           params.set("step", next);
-          params.delete("prebuilt");
+          for (const key of ["prebuilt", ...LINK_PARAMS]) params.delete(key);
           return params;
         },
         { replace },
@@ -164,9 +173,10 @@ export function PlanCreatePage() {
     [setSearchParams],
   );
 
-  // `?prebuilt=` est lu une fois, au premier rendu ; ensuite l'URL dit l'écran.
+  // `?prebuilt=` et `?distance=` sont lus une fois, au premier rendu ; ensuite l'URL dit l'écran.
   useEffect(() => {
-    if (searchParams.has("prebuilt")) go("date", true);
+    if (searchParams.has("prebuilt")) go("preview", true);
+    else if (searchParams.has("distance")) go("you", true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -333,7 +343,6 @@ export function PlanCreatePage() {
             start={anchored?.ok ? anchored.startDate : start}
             end={end}
             dateOk={dateOk}
-            prebuilt={prebuilt && !isRace ? prebuilt : null}
             onContinue={afterDate}
           />
         );
@@ -430,7 +439,7 @@ export function PlanCreatePage() {
 
         <div className="zn-pc__grid">
           <div className="zn-pc__main">
-            {hasDraft && step === "goal" && (
+            {hasDraft && (
               <Alert
                 kind="info"
                 title={t("draft.found")}

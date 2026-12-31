@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-31
+
+### Added
+
+- The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. The Dot can be picked up and dropped, or thrown, onto another week. Coming back from a session, the page is as you left it. Start this plan opens the plan flow with those answers. (#363)
+- A link can open the plan flow with its answers filled in: `/plan/new?distance=10K&date=2027-05-30&days=3`. A wrong value is ignored, and a draft in progress is offered, never overwritten without a word. (#363)
+- The home page shows how the beginner plan grows, from eight times one minute of running to half an hour without walking. (#363)
+- Create a workout by describing it in one sentence, typed or spoken: "15 min easy, 10x400 rest 1 min, 10 min cool down". The sentence and the list of blocks are the same workout, changing one rewrites the other, in the five languages. A word that is not understood is shown and the rest is kept. (#365, #61)
+- A block can run until the Lap button is pressed, uphill, walked, at a pace per kilometre, at a share of VMA or at a race pace, and carry a short instruction. Recovery between repetitions can also follow the last one.
+- Sharing a workout can copy a message with its name, its sentence, its duration and its link. When a block imposes a pace, Zoned first asks whether to keep it or to adapt it to each runner.
+- Every running workout of the library can be adjusted in the builder, not only those with declared settings.
+
+### Changed
+
+- The home page answers what am I running today with a drawn session you can draw again, lists the twelve families of the library with their count, and ends on four questions. The four doors, the three suggested sessions and the date line are gone. (#363)
+- The workout builder has no side panel or dialog left: everything is set in the page, under the block that was touched, and is saved as you go. The browser keeps 200 personal workouts instead of 20.
+- A workout open in two windows is never overwritten silently: the page says so and lets you choose. When the storage is full, one message stays on the page until the workout is saved.
+- FIT files carry distances as distances and Lap steps as open steps. A watch used to receive the estimated duration of a 400 m.
+- PDF, calendar files, images and shared links describe each block of a personal workout in the language on screen.
+
+### Fixed
+
+- Changing screen in the plan flow without answering anything no longer replaces a saved draft. (#363)
+- Starting a ready plan that has no race, such as zero to 30 minutes, opens its preview. It used to stop on how many weeks, with nothing to choose. (#363)
+- Reloading the plan flow, or coming back to it, keeps the screen and its answers. It used to go back to the first question. (#363)
+- Under a plan, the name of a short phase no longer breaks in the middle of the word on a phone. (#363)
+- After a failed load of the library, trying again works without reloading the page. (#363)
+- On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
+- Section pages, articles, glossary terms and ready-made plans keep their own share card in prerendered pages instead of falling back to og-image.png. (#116)
+
 ## [1.8.0] - 2026-12-29
 
 ### Added

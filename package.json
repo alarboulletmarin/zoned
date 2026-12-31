@@ -1,6 +1,6 @@
 {
   "name": "zoned",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -21,6 +21,7 @@
     "generate:sitemap": "bun run scripts/generate-sitemap.ts",
     "generate:licenses": "bun run scripts/generate-licenses.ts",
     "generate:og": "bun run scripts/generate-og-image.ts",
+    "generate:home": "bun run scripts/generate-home-snapshot.ts",
     "generate:og:workouts": "bun run scripts/generate-og-workouts.ts",
     "generate:icons": "bun run scripts/generate-icons.ts",
     "check:icons": "bun run scripts/generate-icons.ts --check",

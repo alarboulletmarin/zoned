@@ -58,6 +58,7 @@
 @import "./components/stamp.css" layer(components);
 @import "./components/today-compose.css" layer(components);
 @import "./components/content.css" layer(components);
+@import "./components/compose.css" layer(components);
 @import "./components/contribute.css" layer(components);
 @import "./components/date-input.css" layer(components);
 @import "./components/dialog.css" layer(components);
@@ -70,6 +71,9 @@
 @import "./components/footer.css" layer(components);
 @import "./components/guides.css" layer(components);
 @import "./components/home.css" layer(components);
+@import "./components/home-sentence.css" layer(components);
+@import "./components/home-weeks.css" layer(components);
+@import "./components/walk-run.css" layer(components);
 @import "./components/hub-nav.css" layer(components);
 @import "./components/zone-figures.css" layer(components);
 @import "./components/illustration-slot.css" layer(components);

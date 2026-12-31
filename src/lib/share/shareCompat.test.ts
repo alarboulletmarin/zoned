@@ -28,6 +28,7 @@ import type { WorkoutStep } from "@/types";
 import {
   DIFFICULTY_CODES,
   INTENSITY_CODES,
+  RACE_PACE_CODES,
   REPEAT_UNIT_CODES,
   SESSION_TYPE_CODES,
   STEP_ROLE_CODES,
@@ -219,6 +220,7 @@ describe("frozen v1 share links still decode to the same workout", () => {
 
 describe("share wire codes are append-only", () => {
   test.each([
+    ["RACE_PACE_CODES", RACE_PACE_CODES as readonly string[], ["5k", "10k", "half", "marathon"]],
     ["SESSION_TYPE_CODES", SESSION_TYPE_CODES as readonly string[], [
       "recovery",
       "endurance",
@@ -386,6 +388,29 @@ describe("frozen v1 race-simulation links still decode to the same inputs", () =
     ],
   ])("%s", (_label, encoded, expected) => {
     expect(decodeSharedSimulation(encoded)).toEqual(expected);
+  });
+});
+
+// FROZEN: encoded by the first build of the sentence builder, never regenerate.
+// Slots 12 to 15 of a segment: pace in s/km, race, flags (Lap 1, walk 2, uphill 4), cue.
+const FROZEN_BUILDER =
+  "eyJ2IjoxLCJuIjoiNSDDlyAxIGttIiwidyI6W1swLCJGYWNpbGUsIGp1c3F14oCZYXUgYm91dG9uIExhcCIsNjAsMCwyLDEsMCwwLDAsMCwwLDAsMCwwLDFdXSwibSI6W1sxLDUsMSxbWzAsIsOAIDQ6MDAva20sIHJlbMOiY2hlIiwwLDEwMDAsNSwxLDAsMCwwLDAsMCwwLDI0MCwwLDAsInJlbMOiY2hlIl1dLFtbMCwiTWFyY2hlIiwxMjAsMCwxLDIsMCwwLDAsMCwwLDAsMCwwLDJdXV0sWzAsIkFsbHVyZSBzZW1pLCBlbiBjw7R0ZSIsMTIwMCwwLDQsMSw4NSwwLDAsMCwwLDAsMCwzLDRdXSwiY2QiOltdfQ";
+
+describe("a frozen link of the sentence builder keeps what it imposes", () => {
+  test("pace, race pace, Lap button, walk, uphill and instruction", () => {
+    const workout = sharedWorkoutToTemplate(decodeSharedWorkout(FROZEN_BUILDER)!);
+    expect(workout.name).toBe("5 × 1 km");
+    expect(workout.warmupStructure).toEqual([
+      { kind: "segment", description: "Facile, jusqu’au bouton Lap", durationSec: 60, zone: "Z2", role: "effort", lapButton: true },
+    ]);
+    expect(workout.mainSetStructure).toEqual([
+      {
+        kind: "repeat", count: 5, unit: "reps",
+        steps: [{ kind: "segment", description: "À 4:00/km, relâche", distanceM: 1000, zone: "Z5", role: "effort", paceSecPerKm: 240, cue: "relâche" }],
+        between: [{ kind: "segment", description: "Marche", durationSec: 120, zone: "Z1", role: "recovery", walk: true }],
+      },
+      { kind: "segment", description: "Allure semi, en côte", durationSec: 1200, zone: "Z4", role: "effort", vmaPercent: 85, racePace: "half", uphill: true },
+    ]);
   });
 });
 

@@ -124,38 +124,18 @@
     "workoutsImported_one": "{{count}} workout imported",
     "workoutsImported_other": "{{count}} workouts imported",
     "invalidFile": "Invalid file",
-    "seoTitle": "My Workouts",
-    "create": "Create",
     "import": "Import",
     "exportAll": "Export all",
-    "noWorkoutsYet": "No custom workouts yet",
-    "createFirst": "Create your first workout above",
-    "noWorkoutsDescription": "No custom workout in this browser. You can keep 20, start with the first one.",
     "listKicker_one": "{{count}} workout saved",
     "listKicker_other": "{{count}} workouts saved",
-    "editorKicker": "Local draft",
-    "sectionCount_one": "{{count}} block",
-    "sectionCount_other": "{{count}} blocks",
     "untitled": "Untitled",
     "blocks": "blocks",
-    "deleteConfirm": "Delete this workout?",
-    "deleteDescription": "This action cannot be undone. The workout will be permanently deleted.",
-    "cancel": "Cancel",
     "delete": "Delete",
     "workoutSaved": "Workout saved",
-    "maxReached": "Maximum 20 custom workouts reached",
+    "maxReached": "Maximum 200 custom workouts reached",
     "saveFailed": "The workout was not saved.",
-    "warmup": "Warm-up",
-    "mainSet": "Main set",
-    "cooldown": "Cool-down",
     "builderTitle": "Workout builder",
-    "backToList": "← My workouts",
-    "namePlaceholder": "Workout name…",
-    "save": "Save",
-    "preview": "Preview",
     "addBlock": "Add block",
-    "listSubtitle": "Custom workouts stored locally in your browser",
-    "shareLink": "Link",
     "shared": {
       "title": "Shared workout",
       "subtitle": "Someone sent you this session. Add it to your workouts to edit or export it.",
@@ -163,22 +143,122 @@
       "invalid": "The link is incomplete, most likely cut short when copied. Your saved workouts are untouched.",
       "invalidTitle": "This share link is incomplete"
     },
-    "parameters": {
-      "title": "Parameters",
-      "hint": "Adjust the session's key values. The slider spans the recommended range; the field takes any value.",
-      "kinds": {
-        "sets": "Sets",
-        "reps": "Reps",
-        "blocks": "Blocks",
-        "effortDuration": "Effort",
-        "recoveryDuration": "Recovery",
-        "distance": "Distance"
-      },
-      "offRecommendation": "Outside the recommended range ({{range}})"
-    },
     "actionsLabel": "Actions for session {{name}}",
     "exportJson": "Export as JSON",
-    "deleteMenu": "Delete…"
+    "compose": {
+      "lede": "Describe it in one sentence, typed or spoken",
+      "field": "Describe your session",
+      "clear": "Clear the sentence",
+      "misread": "Didn't get: {{words}}",
+      "misreadBody": "The rest is taken into account.",
+      "phraseUnavailable": "The sentence reader couldn't load.",
+      "examples": {
+        "intervals": "15 min easy, 10x400 rest 1 min, 10 min cool down",
+        "easy": "45 min easy, 5 strides",
+        "short": "2x(12x30/30) rest 3 min",
+        "threshold": "3x10 min threshold rest 2 min"
+      },
+      "add": {
+        "easy": {
+          "label": "Easy run",
+          "phrase": "20 min easy"
+        },
+        "intervals": {
+          "label": "Intervals",
+          "phrase": "10x400 rest 1 min"
+        },
+        "threshold": {
+          "label": "Threshold",
+          "phrase": "3x8 min threshold rest 2 min"
+        },
+        "tempo": {
+          "label": "Tempo",
+          "phrase": "20 min tempo"
+        },
+        "hills": {
+          "label": "Hills",
+          "phrase": "8x30 s uphill rest 1 min 30"
+        },
+        "strides": {
+          "label": "Strides",
+          "phrase": "5 strides rest 1 min"
+        }
+      },
+      "saved": "Saved in your browser",
+      "name": "Session name",
+      "finish": "Done",
+      "place": "Add to my week",
+      "undo": "Undo",
+      "redo": "Redo",
+      "retry": "Try again",
+      "cold": "That's a hard start, with no warm-up",
+      "coldAdd": "Add 15 min",
+      "profile": "Session profile",
+      "inside": "Add a block inside the loop",
+      "restLast": "Recover after the last one too",
+      "after": {
+        "reps": "After each rep",
+        "sets": "After each set",
+        "blocks": "After each block"
+      },
+      "count": {
+        "reps": "Number of reps",
+        "sets": "Number of sets",
+        "blocks": "Number of blocks"
+      },
+      "moreActions": "{{name}}, more actions",
+      "settings": "Block settings",
+      "duplicate": "Duplicate",
+      "repeat": "Repeat",
+      "unroll": "Undo the loop",
+      "up": "Move up",
+      "down": "Move down",
+      "deleted": "Block deleted",
+      "moved": "{{name}}, position {{n}} of {{total}}",
+      "ends": "Ends on",
+      "time": "Time",
+      "distance": "Distance",
+      "lap": "Lap button",
+      "lapHint": "The block lasts until you press Lap.",
+      "duration": "Duration",
+      "metres": "Distance in metres",
+      "less": "Less, {{label}}",
+      "more": "More, {{label}}",
+      "intensity": "Intensity",
+      "zone": "Zone",
+      "pace": "Pace",
+      "vma": "% vVO2max",
+      "race": "Race",
+      "walk": "Walk",
+      "pacePerKm": "Pace per km",
+      "vmaShare": "Share of vVO2max",
+      "vmaPace": ", that is {{pace}} /km",
+      "cue": "Cue",
+      "cuePlaceholder": "Cue: shoulders down",
+      "starters": "Start from a Zoned session",
+      "library": "The whole library",
+      "listActions": "Actions on all your sessions",
+      "copyName": "{{name}} (copy)",
+      "sessionDeleted": "Session deleted",
+      "conflict": {
+        "title": "This session changed in another window",
+        "body": "Both versions exist, nothing was overwritten. Choose the one to keep.",
+        "keep": "Keep this one",
+        "take": "Take the other one",
+        "kept": "Both versions are in My workouts"
+      },
+      "gone": {
+        "title": "This session was deleted in another window",
+        "body": "It's still all here. Keep it to save it again.",
+        "leave": "Leave it deleted"
+      },
+      "other": {
+        "title": "The builder only handles running",
+        "body": "This session stays as it is. You can rename, export or delete it.",
+        "catalogue": "This session can't be edited here.",
+        "open": "View the session"
+      }
+    }
   },
   "raceSimulator": {
     "seoBreadcrumb": "Race Simulator",
