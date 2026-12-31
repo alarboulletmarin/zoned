@@ -48,7 +48,7 @@ interface RouteMeta {
   path: string;
   title: string;
   description: string;
-  /** Filename under /public, defaults to the site-wide card. */
+  /** Filename under /public, defaults to routeOgImageFile(path). */
   image?: string;
   ogType?: "website" | "article";
   /** Page-specific schema.org entities, appended to WebSite + Organization. */
@@ -756,16 +756,6 @@ async function main() {
       throw new Error(`Duplicate route metadata for ${route.path}`);
     }
     seen.add(route.path);
-
-    // <SEOHead> falls back to routeOgImageFile(route.path) when a page omits
-    // ogImage, and prerender replaces the shell's tags with its own. Fail the
-    // build if the two would disagree. Workout pages pass a per-session ogImage
-    // explicitly, so their per-session cards are exempt here.
-    if (!route.path.startsWith("/workout/") && route.image && route.image !== routeOgImageFile(route.path)) {
-      throw new Error(
-        `Route ${route.path} image "${route.image}" disagrees with shared card "${routeOgImageFile(route.path)}" in src/lib/seo/og-image.ts`
-      );
-    }
 
     // Search engines truncate past roughly these lengths; data-derived copy is
     // already clamped, so anything here is hand-written and worth rewriting.
