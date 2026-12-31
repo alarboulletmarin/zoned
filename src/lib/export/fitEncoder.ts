@@ -2,12 +2,16 @@
  * Independently implemented subset of the public FIT wire format:
  * https://developer.garmin.com/fit/protocol/
  * https://developer.garmin.com/fit/file-types/workout/
- * Only file_id, workout and time/heart-rate workout_step messages are emitted.
+ * Only file_id, workout and heart-rate workout_step messages are emitted.
  * CRC uses the reflected CRC-16 polynomial, without a vendor lookup table.
  */
 export interface FitWorkoutStep {
   name: string;
   durationMs: number;
+  /** Ends the step instead of the duration. */
+  distanceM?: number;
+  /** Open step: the runner presses Lap. */
+  open?: boolean;
   zone: number;
   intensity: number;
 }
@@ -61,13 +65,15 @@ export function encodeFitWorkout(name: string, steps: FitWorkoutStep[], now = Da
 
   definition(2, 27, [[254, 2, 0x84], [0, 33, 7], [1, 1, 0], [2, 4, 0x86], [3, 1, 0], [4, 4, 0x86], [7, 1, 0]]);
   steps.forEach((step, index) => {
-    if (!Number.isInteger(step.durationMs) || step.durationMs < 0 || step.durationMs > 0xfffffffe) {
+    // wkt_step_duration: 0 time in ms, 1 distance in cm, 5 open (no value).
+    const [type, value] = step.open ? [5, 0xffffffff] : step.distanceM != null ? [1, Math.round(step.distanceM * 100)] : [0, step.durationMs];
+    if (!step.open && (!Number.isInteger(value) || value < 0 || value > 0xfffffffe)) {
       throw new RangeError("Invalid FIT step duration");
     }
     data.push(2);
     uint(index, 2);
-    data.push(...fitString(step.name, 32), 0); // Time duration.
-    uint(step.durationMs, 4); // Seconds scaled by 1000, exactly once.
+    data.push(...fitString(step.name, 32), type);
+    uint(value, 4);
     data.push(1); // Heart-rate target.
     uint(step.zone, 4);
     data.push(step.intensity);

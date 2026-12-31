@@ -91,6 +91,21 @@ test("zero steps and numeric encoding boundaries do not wrap", () => {
   expect(() => encodeFitWorkout("", Array(0x1001).fill(step))).toThrow(RangeError);
 });
 
+test("a step ends on its distance, on the Lap button or on its time", () => {
+  const messages = readMessages(encodeFitWorkout("", [
+    { ...step, distanceM: 400 },
+    { ...step, distanceM: 21097.5 },
+    { ...step, durationMs: 60000, open: true },
+    step,
+  ]));
+  // wkt_step_duration, then its value: centimetres, "invalid" for an open step, milliseconds.
+  expect(messages.slice(2).map(({ fields }) => [fields[1], fields[2]])).toEqual([[1, 40000], [1, 2109750], [5, 0xffffffff], [0, 30500]]);
+  // The target stays a heart-rate zone: no pace, whatever the block says.
+  expect(messages.slice(2).every(({ fields }) => fields[3] === 1 && fields[4] === 5)).toBe(true);
+  expect(() => encodeFitWorkout("", [{ ...step, distanceM: -1 }])).toThrow(RangeError);
+  expect(() => encodeFitWorkout("", [{ ...step, distanceM: NaN }])).toThrow(RangeError);
+});
+
 test("public export preserves locale names, step mapping and offline download", () => {
   // Isolate locale/DOM stubs from the rest of the suite.
   const script = `
@@ -108,7 +123,10 @@ test("public export preserves locale names, step mapping and offline download", 
     const workout = { ...templates[0], id: "FIT-001", name: "Seance", nameEn: "Session", nameIt: "Seduta",
       warmupStructure: [segment("Warmup")],
       mainSetStructure: [segment("Sprint", "Z6"), segment("Rest", "Z1", "recovery")],
-      cooldownStructure: [segment("Cooldown", "Z2")] };
+      cooldownStructure: [segment("Cooldown", "Z2"),
+        { kind: "segment", description: "Vite", descriptionIt: "Veloce", distanceM: 400, zone: "Z5" },
+        { kind: "segment", description: "Trail", distanceKm: 1.2, durationSec: 600, zone: "Z2" },
+        { kind: "segment", description: "Libre", lapButton: true, durationSec: 60, zone: "Z1" }] };
     const results = [];
     for (const language of ["fr", "en", "it"]) {
       locale.language = language;
@@ -126,12 +144,15 @@ test("public export preserves locale names, step mapping and offline download", 
     expect(output.filename).toBe("FIT-001.fit");
     expect(output.type).toBe("application/octet-stream");
     const messages = readMessages(new Uint8Array(output.bytes));
-    expect(messages[1].fields).toEqual({ 4: 1, 6: 4, 8: locale === 2 ? "Seduta" : "Session" });
+    expect(messages[1].fields).toEqual({ 4: 1, 6: 7, 8: locale === 2 ? "Seduta" : "Session" });
     expect(messages.slice(2).map(message => message.fields)).toEqual([
       { 254: 0, 0: "Warmup", 1: 0, 2: 30500, 3: 1, 4: 2, 7: 2 },
       { 254: 1, 0: "Sprint", 1: 0, 2: 30500, 3: 1, 4: 5, 7: 0 },
       { 254: 2, 0: "Rest", 1: 0, 2: 30500, 3: 1, 4: 1, 7: 1 },
       { 254: 3, 0: "Cooldown", 1: 0, 2: 30500, 3: 1, 4: 2, 7: 3 },
+      { 254: 4, 0: locale === 2 ? "Veloce" : "Vite", 1: 1, 2: 40000, 3: 1, 4: 5, 7: 3 },
+      { 254: 5, 0: "Trail", 1: 0, 2: 600000, 3: 1, 4: 2, 7: 3 },
+      { 254: 6, 0: "Libre", 1: 5, 2: 0xffffffff, 3: 1, 4: 1, 7: 3 },
     ]);
   });
 });

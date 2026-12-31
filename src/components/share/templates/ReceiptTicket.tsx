@@ -6,6 +6,7 @@
  * the bottom. Designed to feel physical/analog.
  */
 
+import { readableBlocks } from "@/lib/compose/template";
 import { useTranslation } from "react-i18next";
 import { usePickLang } from "@/lib/i18n-utils";
 import { formatDurationMinutes } from "@/components/visualization";
@@ -45,7 +46,8 @@ function blockLineItem(block: WorkoutBlock, idx: number): {
   };
 }
 
-export function ReceiptTicket({ workout, transparent }: ShareTemplateProps) {
+export function ReceiptTicket({ workout: source, transparent }: ShareTemplateProps) {
+  const workout = readableBlocks(source);
   const word = useCardWord();
   const { t } = useTranslation(["library"]);
   const pickLang = usePickLang();
