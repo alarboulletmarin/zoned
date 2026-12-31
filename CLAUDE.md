@@ -195,7 +195,7 @@ Some QA scripts exist only on a developer machine, so a CI step naming one would
 
 ## Docs worth reading before a related change
 
-`docs/pratiques.md` (practice axis, triathlon stance), `docs/seance.md` (the session page and Add to), `docs/bibliotheque.md` (the library: one row, the families, filters and their URL parameters), `docs/accueil.md` (the home page: the sentence, its plan and the snapshot written by `bun run generate:home`), `docs/aujourdhui.md` (what `/today`
+`docs/pratiques.md` (practice axis, triathlon stance), `docs/seance.md` (the session page and Add to), `docs/creation-seance.md` (the workout builder: the sentence, the blocks, what is saved), `docs/bibliotheque.md` (the library: one row, the families, filters and their URL parameters), `docs/accueil.md` (the home page: the sentence, its plan and the snapshot written by `bun run generate:home`), `docs/aujourdhui.md` (what `/today`
 follows: plans plus placed weeks, and the roadmap for writing back), `docs/workout-format.md` (authoring
 a valid workout), `docs/icon-mapping.md`, `docs/doodles.md` (19 doodles and 24 pictograms generated
 from `scripts/doodles/{rig,poses,run,pictos}.mjs`), `CONTRIBUTING.md` (bilingual policy, id conventions).

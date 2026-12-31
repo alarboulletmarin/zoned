@@ -271,8 +271,10 @@ corbeille toujours visible :
   partager : PDF, ICS, JSON, Lien), à toutes les largeurs : avec une ligne
   de plus, le menu dépassait la place sur un iPhone SE et cachait Supprimer
   sous un défilement. Il fait 258 px et s'ouvre en entier.
-- **Mes séances** (`/workout/builder`). L'export JSON et la corbeille passent
-  dans le bouton ···. Le favori reste dehors : c'est un état, pas une action.
+- **Mes séances** (`/workout/builder`). Modifier, Dupliquer, Partager,
+  l'export JSON et Supprimer sont dans le bouton ···. Importer et Tout exporter
+  sont dans celui du titre de la liste. Le favori se met sur la page de séance
+  (`docs/creation-seance.md`).
   Sous 480 px la flèche de la ligne, redondante avec la ligne-lien, rend sa
   place au nom, et les faits sont des segments (`1` et `blocs` se
   coupaient).
