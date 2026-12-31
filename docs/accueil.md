@@ -10,7 +10,7 @@ L'accueil est la page de la personne qui découvre l'app. Celle qui l'utilise d�
 
 1. **Le titre compose le plan.** « Je prépare un 10 km dans 12 semaines et je cours 3 fois par semaine » : les trois groupes soulignés se changent, et tout l'écran répond. La page montrait des portes vers les outils ; elle montre maintenant ce que l'app fabrique.
 2. **Un vrai plan, celui du générateur.** Le graphique, les titres de séance et les distances sortent de `generatePlan`, avec la configuration que le parcours `/plan/new` aurait construite pour les mêmes réponses (un test compare les deux). Le niveau est intermédiaire, et la note sous les séances le dit.
-3. **Une date, relative puis exacte.** La phrase dit « dans 12 semaines » tant que personne n'a choisi de jour, puis « le 30 mai ». Le nombre de semaines relatif monte au minimum de la distance (14 pour un marathon). Une date choisie ne change jamais toute seule : trop proche, elle reste écrite, la page dit combien de semaines il faut, et le plan affiché ne bouge pas.
+3. **Une date, relative puis exacte.** La phrase dit « dans 12 semaines » tant que personne n'a choisi de jour, puis « le 30 mai ». Le nombre de semaines relatif monte au minimum de la distance (14 pour un marathon). Une date choisie ne change jamais toute seule : trop proche, elle reste écrite, la page dit combien de semaines il faut à la place du texte sous le titre, et le plan affiché ne bouge pas.
 4. **Débuter n'est pas une distance.** « Mes 30 premières minutes » remplace la date et le nombre de sorties par la durée du plan prêt De zéro à 30 minutes, et « Commencer ce plan » y mène.
 5. **Les séances sont des `WorkoutCard`.** Même carte que partout ailleurs, avec le jour et la distance au-dessus. Le jour de course est le `RaceDay` de la page plan. Ses kilomètres ne sont pas dans le total de la semaine, donc la ligne dit « 10 km avant la course ».
 6. **Une séance tout de suite.** « Et aujourd'hui, je cours quoi ? » reprend la page de tirage (`DrawResultCard`). Le tirage ne propose que des séances de course, de niveau débutant ou intermédiaire, sans les étapes de programme qui ne veulent rien dire seules (`isWelcomingPick`), et jamais deux fois de suite la même.
@@ -39,6 +39,12 @@ Seuls le Point et la hauteur des barres bougent, et seulement quand on choisit u
 
 **On peut attraper le Point**, à la souris ou au doigt, et le poser ou le lancer sur une semaine (`usePointThrow`). Il suit la main, la barre visée fonce, et au lâcher il garde son élan, retombe, et la première barre touchée est la semaine choisie (`src/lib/pointFlight.ts`). Les bords du graphique le renvoient, on peut le rattraper en vol, et un geste interrompu le ramène à sa semaine. En mouvement réduit il suit la main, puis il est posé sans vol. La semaine ne change qu'à l'atterrissage : la liste des séances ne défile pas sous la main. Seule son encre s'attrape : autour, les barres répondent, et un clic sur lui choisit la barre qu'il cache. Le geste n'a pas d'équivalent à apprendre au clavier : les barres et les flèches font déjà la même chose.
 
+**Changer une réponse ne décale rien.** Un décalage qui suit un clic ne compte pas dans le CLS, donc Lighthouse ne le voit pas : il se mesure à la main.
+
+- Les coupes du titre sont écrites dans la traduction (`<l>` une ligne de téléphone, `<r>` une ligne à partir de 768 px), et les deux phrases d'une langue en ont autant : 4 et 2 en français, 5 et 3 ailleurs. La taille suit la ligne la plus longue possible (`--longest`, `home-sentence.css`). Une nouvelle langue ou une réponse plus longue demande de la remesurer.
+- Le message « Trop proche » et celui d'un échec prennent la case du texte sous le titre, qui garde sa place. Un message d'échec, plus long, peut encore ajouter une ligne ou deux.
+- La carte tirée garde sa hauteur sur téléphone, à partir de 360 px, et elle seule entre : une transition de vue repeindrait toute la page.
+
 ## Ce qui reste au retour
 
 Ouvrir une séance puis revenir ne remet rien à zéro : la phrase, son plan, la semaine choisie et la séance tirée sont gardés en mémoire (`useKeptState`). Un rechargement repart de l'instantané, le seul état que le HTML prérendu connaît.
@@ -47,7 +53,7 @@ Ouvrir une séance puis revenir ne remet rien à zéro : la phrase, son plan, la
 
 | Fenêtre | Séances | Familles | Phases | Fin de page |
 |---|---|---|---|---|
-| jusqu'à 640 px | 1 colonne | 2 colonnes | la phase de la semaine choisie | questions, puis chiffre et duo |
+| jusqu'à 640 px | 1 colonne | 2 colonnes | toutes, une sur deux un rang plus bas | questions, puis chiffre et duo |
 | 641 à 1023 px | 2 colonnes, la dernière pleine largeur si leur nombre est impair | 2 colonnes | toutes | questions, puis chiffre et duo |
 | à partir de 1024 px | autant que de séances jusqu'à 4, sinon 3 | 4 colonnes | toutes | chiffre et duo à gauche, questions à droite |
 
@@ -62,6 +68,5 @@ Le texte du `h1` est la phrase seule : les options n'existent qu'une fois la lis
 - « Semaine 1 » dans la frise du débutant, et non « S1 » : le dépôt n'abrège pas.
 - « 25 à 30 min sans marcher » la semaine 10 : ce que disent les séances du plan, la maquette écrivait 20 à 30.
 - Le Point est déjà sur la semaine choisie à l'arrivée : `motion.css` ne joue rien au chargement.
-- Le titre fait quatre lignes sur téléphone, parce que « dans 12 semaines » est plus long que « le 30 mai », et trois pour un marathon sur bureau tant qu'aucune date n'est choisie.
-- En allemand, le titre fait trois lignes à toutes les largeurs de bureau et de tablette : « einen 10-km-Lauf » est trop long pour deux.
+- Le titre fait toujours quatre lignes sur téléphone et deux au-delà (cinq et trois dans les autres langues, dont les mots sont plus longs), et il est un peu plus petit que sur la maquette : voir « Ce qui bouge ».
 - Sous 420 px, le chevron d'une famille est à côté du nombre de séances et non centré : « Wettkampftempo » a besoin de toute la largeur.

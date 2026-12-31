@@ -2,9 +2,9 @@
   "home": {
     "seoTitle": "L'entraînement structuré, sans bruit.",
     "build": {
-      "sentence": "Je prépare <goal/> <date/> et je cours <days/> par semaine.",
-      "sentenceZero_one": "Je prépare <goal/> de course sans marcher, en {{count}} semaine.",
-      "sentenceZero_other": "Je prépare <goal/> de course sans marcher, en {{count}} semaines.",
+      "sentence": "<r><l>Je prépare <goal/></l> <l><date/></l></r> <r><l>et je cours <days/></l> <l>par semaine.</l></r>",
+      "sentenceZero_one": "<r><l>Je prépare <goal/></l></r> <r><l>de course sans marcher,</l> <l>en {{count}} semaine.</l></r>",
+      "sentenceZero_other": "<r><l>Je prépare <goal/></l></r> <r><l>de course sans marcher,</l> <l>en {{count}} semaines.</l></r>",
       "goal": {
         "zero": "mes 30 premières minutes",
         "5K": "un 5 km",

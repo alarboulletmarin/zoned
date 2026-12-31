@@ -15,7 +15,6 @@ import { usePlanFormats } from "@/components/domain/plan/planFormat";
 import { pointScene } from "@/components/domain/PointScene";
 import { WorkoutCard } from "@/components/domain/WorkoutCard";
 import { SEOHead } from "@/components/seo";
-import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
 import { toast } from "@/components/ui/toast";
@@ -24,7 +23,6 @@ import { HOME_SNAPSHOT } from "@/data/home-snapshot";
 import { loadAllWorkouts } from "@/data/workouts";
 import { useHomePlan } from "@/hooks/useHomePlan";
 import { useKeptState } from "@/hooks/useKeptState";
-import { withDirectionalTransition } from "@/lib/directionalTransition";
 import { formatDate } from "@/lib/i18n-utils";
 import {
   INITIAL_ANSWERS,
@@ -140,6 +138,11 @@ function PlanBand() {
   const index = Math.min(picked.index, total - 1);
   const select = (next: number) => setPicked({ total, index: next });
 
+  const problem =
+    today && isTooSoon(answers, today)
+      ? t("plan:date.tooSoon", { min: minWeeksOf(answers.goal) })
+      : error && t(`common:failure.${error}`);
+
   const week = plan.weeks[index];
   const start = today && defaultPlanStart(today);
   const monday = start && addDaysToDate(start, index * 7);
@@ -166,19 +169,20 @@ function PlanBand() {
         maxDate={start ? planLastDay(start, MAX_PLAN_WEEKS) : undefined}
         zeroWeeks={ZERO_WEEKS}
       />
-      {today && isTooSoon(answers, today) ? (
-        <Alert kind="warning" title={t("plan:date.tooSoon", { min: minWeeksOf(answers.goal) })}>
-          {t("homepage:home.plan.kept")}
-        </Alert>
-      ) : (
-        error && (
-          <Alert kind="error" title={t(`common:failure.${error}`)}>
-            {t("homepage:home.plan.kept")}
-          </Alert>
-        )
-      )}
       <div className="zn-home__pitch">
-        <p className="zn-body zn-body--lead">{t("homepage:home.build.lede")}</p>
+        {/* Le message prend la place du texte, qui la garde : rien ne descend. */}
+        <div className="zn-home__say">
+          <p className="zn-body zn-body--lead" data-covered={problem ? "" : undefined}>
+            {t("homepage:home.build.lede")}
+          </p>
+          <p className="zn-body zn-body--lead" role="status">
+            {problem && (
+              <>
+                <strong>{problem}</strong> {t("homepage:home.plan.kept")}
+              </>
+            )}
+          </p>
+        </div>
         <div className="zn-home__actions">
           <Button asChild size="lg">
             <Link to={startHref(answers, today)}>
@@ -270,12 +274,10 @@ function DrawSection() {
   const draw = async () => {
     try {
       const runs = await loadAllWorkouts();
-      withDirectionalTransition("next", () => {
-        setRolls((n) => n + 1);
-        setWorkout((last) => {
-          const others = runs.filter((w) => isWelcomingPick(w) && w.id !== last.id);
-          return others[Math.floor(Math.random() * others.length)];
-        });
+      setRolls((n) => n + 1);
+      setWorkout((last) => {
+        const others = runs.filter((w) => isWelcomingPick(w) && w.id !== last.id);
+        return others[Math.floor(Math.random() * others.length)];
       });
     } catch (cause) {
       toast.failure(t("common:errors.generic"), cause);
@@ -297,7 +299,10 @@ function DrawSection() {
           </Button>
         </div>
         <div className="zn-draw__landing" aria-live="polite">
-          <DrawResultCard workout={workout} />
+          {/* La carte seule entre : pas de transition de vue, qui refait toute la page. */}
+          <div key={rolls} className="zn-draw__fresh" data-rolled={rolls > 0 || undefined}>
+            <DrawResultCard workout={workout} />
+          </div>
         </div>
       </div>
     </section>

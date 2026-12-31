@@ -2,9 +2,9 @@
   "home": {
     "seoTitle": "Strukturiertes Training, ohne Ballast.",
     "build": {
-      "sentence": "Ich trainiere für <goal/> <date/> und laufe <days/> pro Woche.",
-      "sentenceZero_one": "Ich trainiere für <goal/> Laufen ohne Gehpause, in {{count}} Woche.",
-      "sentenceZero_other": "Ich trainiere für <goal/> Laufen ohne Gehpause, in {{count}} Wochen.",
+      "sentence": "<r><l>Ich trainiere für</l> <l><goal/></l></r> <r><l><date/></l></r> <r><l>und laufe <days/></l> <l>pro Woche.</l></r>",
+      "sentenceZero_one": "<r><l>Ich trainiere für</l> <l><goal/></l></r> <r><l>Laufen</l> <l>ohne Gehpause,</l></r> <r><l>in {{count}} Woche.</l></r>",
+      "sentenceZero_other": "<r><l>Ich trainiere für</l> <l><goal/></l></r> <r><l>Laufen</l> <l>ohne Gehpause,</l></r> <r><l>in {{count}} Wochen.</l></r>",
       "goal": {
         "zero": "meine ersten 30 Minuten",
         "5K": "einen 5-km-Lauf",

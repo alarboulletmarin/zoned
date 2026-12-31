@@ -172,6 +172,15 @@
   color: var(--text-body);
 }
 
+/* The rule thickens under the weeks of the current phase. */
+.zn-hweeks__phase[data-on]::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto -1px;
+  block-size: 4px;
+  background: var(--line-strong);
+}
+
 /* ── the legend ───────────────────────────────────────────────────────── */
 
 .zn-hweeks__legend {
@@ -212,8 +221,27 @@
     --gap: 3px;
   }
 
-  /* No room for four names side by side: the one of the chosen week. */
-  .zn-hweeks__phase:not([data-on]) > span {
-    display: none;
+  /* No room for four names side by side: every other one goes a row down, and
+     its tick with it. The last one, right-aligned, covers its own tick. */
+  .zn-hweeks__phases {
+    block-size: 50px;
+  }
+
+  .zn-hweeks__phase:nth-child(even) {
+    block-size: 50px;
+  }
+
+  .zn-hweeks__phase:nth-child(even) > span {
+    inset-block-start: 29px;
+  }
+
+  /* A long name may run over the tick of the next phase: it stays readable. */
+  .zn-hweeks__phase > span {
+    z-index: 1;
+    background: var(--surface-page);
+  }
+
+  .zn-hweeks__phase:last-child:nth-child(even) {
+    block-size: 24px;
   }
 }

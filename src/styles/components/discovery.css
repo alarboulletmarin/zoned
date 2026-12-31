@@ -598,6 +598,11 @@ html[data-move]::view-transition-new(zn-draw-result) {
   animation: zn-draw-in var(--dur-base) var(--ease-out) var(--dur-fast) backwards;
 }
 
+/* L'accueil : le reste de la page ne passe pas par une transition de vue. */
+.zn-draw__fresh[data-rolled] {
+  animation: zn-draw-in var(--dur-base) var(--ease-out);
+}
+
 @keyframes zn-draw-out {
   from { opacity: 1; transform: none; }
   to { opacity: 0; transform: translateY(12px); }

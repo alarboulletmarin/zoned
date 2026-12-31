@@ -12,6 +12,10 @@ import { formatDate } from "@/lib/i18n-utils";
  * Le texte du titre est la phrase seule. Chaque trou est un bouton, qui dit
  * sa question à un lecteur d'écran et ouvre la liste ou le calendrier de
  * l'app ; les autres réponses n'entrent dans la page qu'à son ouverture.
+ *
+ * Les coupes sont écrites dans la traduction, `<l>` une ligne de téléphone et
+ * `<r>` une ligne plus large : une réponse plus longue n'ajoute jamais de ligne,
+ * donc rien ne se décale dessous. Les deux phrases d'une langue en ont autant.
  */
 export function PlanSentence({
   answers,
@@ -45,15 +49,18 @@ export function PlanSentence({
     />
   );
 
+  const lines = { r: <span className="zn-hole-row" />, l: <span className="zn-hole-line" /> };
+
   return (
     <h1 className="zn-display zn-hole-title">
       {answers.goal === "zero" ? (
-        <Trans t={t} i18nKey="home.build.sentenceZero" count={zeroWeeks} components={{ goal }} />
+        <Trans t={t} i18nKey="home.build.sentenceZero" count={zeroWeeks} components={{ ...lines, goal }} />
       ) : (
         <Trans
           t={t}
           i18nKey="home.build.sentence"
           components={{
+            ...lines,
             goal,
             date: (
               <DateInput
@@ -97,11 +104,14 @@ function Choice<T extends string>({
 }) {
   return (
     <Select value={value} onValueChange={(next) => onChange(next as T)}>
-      <SelectTrigger bare className="zn-hole" aria-label={label}>
-        {/* La liste s'aligne sur SelectValue : sans lui, elle s'ouvre hors de l'écran. */}
-        <SelectValue>
-          <Face>{text}</Face>
-        </SelectValue>
+      {/* Un span, car un button ne se coupe pas entre deux lignes du titre. */}
+      <SelectTrigger bare asChild className="zn-hole" aria-label={label}>
+        <span tabIndex={0}>
+          {/* La liste s'aligne sur SelectValue : sans lui, elle s'ouvre hors de l'écran. */}
+          <SelectValue>
+            <Face>{text}</Face>
+          </SelectValue>
+        </span>
       </SelectTrigger>
       <SelectContent position="popper" align="start">
         {options.map((option) => (

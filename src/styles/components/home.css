@@ -54,6 +54,23 @@
   margin-block-start: var(--sp-12);
 }
 
+/* Drawing again must not push the library. On a phone the title keeps the place
+   of three lines, and on a narrow one the card keeps the height of the longest
+   titles: 519px is the tallest of every drawable session, in every language,
+   from 360px up. */
+@media (max-width: 640px) {
+  .zn-home .zn-draw__landing .zn-wcard__title {
+    min-block-size: 3lh;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .zn-home .zn-draw__landing {
+    min-block-size: 519px;
+  }
+}
+
 /* A promise on the left, its button on the right; one under the other when
    the line is too short for both. */
 .zn-home__pitch {
@@ -80,6 +97,19 @@
 .zn-home__pitch .zn-display + .zn-body {
   margin-block-start: var(--sp-7);
   max-inline-size: 54ch;
+}
+
+/* The promise and the message that can take its place share one cell. */
+.zn-home__say {
+  display: grid;
+}
+
+.zn-home__say > * {
+  grid-area: 1 / 1;
+}
+
+.zn-home__say > [data-covered] {
+  visibility: hidden;
 }
 
 .zn-home__actions {

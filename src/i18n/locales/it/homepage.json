@@ -2,9 +2,9 @@
   "home": {
     "seoTitle": "Allenamento strutturato, senza rumore.",
     "build": {
-      "sentence": "Preparo <goal/> <date/> e corro <days/> a settimana.",
-      "sentenceZero_one": "Preparo <goal/> di corsa senza camminare, in {{count}} settimana.",
-      "sentenceZero_other": "Preparo <goal/> di corsa senza camminare, in {{count}} settimane.",
+      "sentence": "<r><l>Preparo</l> <l><goal/></l></r> <r><l><date/></l></r> <r><l>e corro <days/></l> <l>a settimana.</l></r>",
+      "sentenceZero_one": "<r><l>Preparo</l> <l><goal/></l></r> <r><l>di corsa</l> <l>senza camminare,</l></r> <r><l>in {{count}} settimana.</l></r>",
+      "sentenceZero_other": "<r><l>Preparo</l> <l><goal/></l></r> <r><l>di corsa</l> <l>senza camminare,</l></r> <r><l>in {{count}} settimane.</l></r>",
       "goal": {
         "zero": "i miei primi 30 minuti",
         "5K": "una 5 km",

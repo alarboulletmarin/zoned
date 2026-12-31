@@ -2,9 +2,9 @@
   "home": {
     "seoTitle": "Structured training, without the noise.",
     "build": {
-      "sentence": "I'm training for <goal/> <date/> and I run <days/> a week.",
-      "sentenceZero_one": "I'm training for <goal/> of running without walking, in {{count}} week.",
-      "sentenceZero_other": "I'm training for <goal/> of running without walking, in {{count}} weeks.",
+      "sentence": "<r><l>I'm training for</l> <l><goal/></l></r> <r><l><date/></l></r> <r><l>and I run <days/></l> <l>a week.</l></r>",
+      "sentenceZero_one": "<r><l>I'm training for</l> <l><goal/></l></r> <r><l>of running</l> <l>without walking,</l></r> <r><l>in {{count}} week.</l></r>",
+      "sentenceZero_other": "<r><l>I'm training for</l> <l><goal/></l></r> <r><l>of running</l> <l>without walking,</l></r> <r><l>in {{count}} weeks.</l></r>",
       "goal": {
         "zero": "my first 30 minutes",
         "5K": "a 5K",

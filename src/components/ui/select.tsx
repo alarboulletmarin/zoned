@@ -45,11 +45,16 @@ function SelectTrigger({
       className={cn(!bare && "zn-select-trigger", className)}
       {...props}
     >
-      {children}
-      {!bare && (
-        <SelectPrimitive.Icon asChild>
-          <ChevronDown size={16} />
-        </SelectPrimitive.Icon>
+      {/* Alone when bare: asChild takes a single child. */}
+      {bare ? (
+        children
+      ) : (
+        <>
+          {children}
+          <SelectPrimitive.Icon asChild>
+            <ChevronDown size={16} />
+          </SelectPrimitive.Icon>
+        </>
       )}
     </SelectPrimitive.Trigger>
   );
