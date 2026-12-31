@@ -240,6 +240,12 @@ function missingAgentDoor(pathname: string, html: string): string | null {
   return miss ? `ne mène pas les assistants à l'import (${miss.source})` : null;
 }
 
+/** og:image advertised by a static shell or by the hoisted head of a rendered page. */
+function ogImageFromHtml(html: string): string | null {
+  const tag = /<meta\b[^>]*\bproperty="og:image"[^>]*>/i.exec(html)?.[0];
+  return tag ? (/\bcontent="([^"]*)"/i.exec(tag)?.[1] ?? null) : null;
+}
+
 async function main(): Promise<void> {
   if (!existsSync(join(DIST, "index.html"))) {
     console.error("dist/index.html est absent. Lancer vite build d'abord.");
@@ -297,6 +303,15 @@ async function main(): Promise<void> {
           continue;
         }
         const html = applyRender(shell, rendered, pathname, lang);
+        // generate-route-meta.ts wrote the card the shell advertises. The
+        // rendered page replaces that block with <SEOHead>'s own tags, so a
+        // wrong ogImage prop, or a missing canonical falling back to "/",
+        // would ship a different card without failing the build.
+        const card = ogImageFromHtml(shell);
+        const renderedCard = ogImageFromHtml(rendered);
+        if (!card || renderedCard !== card) {
+          failures.push(`${lang} ${pathname} : og:image ${renderedCard ?? "absent"} au lieu de ${card ?? "absent"} dans la coquille`);
+        }
         if (!/<h1[\s>]/i.test(html)) failures.push(`${lang} ${pathname} : pas de h1`);
         if (!/<a\s[^>]*href="/i.test(html)) failures.push(`${lang} ${pathname} : pas de lien`);
         const unlocalized = unlocalizedContentLinks(html, lang);
