@@ -337,6 +337,17 @@
       "nowLoading": "Now Loading",
       "restLower": "repos",
       "blocksPlain": "blocks"
+    },
+    "message": {
+      "label": "Message",
+      "copied": "Message copié, colle-le dans ta conversation",
+      "failed": "Le message n'a pas été copié."
+    },
+    "pace": {
+      "title": "Cette séance impose ton allure",
+      "body": "Un bloc est réglé en minutes au kilomètre. En pourcentage de VMA, chacun la court à son niveau. Ta séance, elle, ne change pas.",
+      "keep": "Garder mon allure",
+      "adapt": "Adapter à chacun"
     }
   },
   "export": {

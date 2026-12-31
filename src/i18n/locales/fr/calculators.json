@@ -124,38 +124,18 @@
     "workoutsImported_one": "{{count}} séance importée",
     "workoutsImported_other": "{{count}} séances importées",
     "invalidFile": "Fichier invalide",
-    "seoTitle": "Mes séances",
-    "create": "Créer",
     "import": "Importer",
     "exportAll": "Tout exporter",
-    "noWorkoutsYet": "Aucune séance personnalisée",
-    "createFirst": "Crée ta première séance ci-dessus",
-    "noWorkoutsDescription": "Aucune séance personnalisée dans ce navigateur. Tu peux en garder 20, commence par la première.",
     "listKicker_one": "{{count}} séance enregistrée",
     "listKicker_other": "{{count}} séances enregistrées",
-    "editorKicker": "Brouillon local",
-    "sectionCount_one": "{{count}} bloc",
-    "sectionCount_other": "{{count}} blocs",
     "untitled": "Sans titre",
     "blocks": "blocs",
-    "deleteConfirm": "Supprimer cette séance ?",
-    "deleteDescription": "Cette action est irréversible. La séance sera définitivement supprimée.",
-    "cancel": "Annuler",
     "delete": "Supprimer",
     "workoutSaved": "Séance sauvegardée",
-    "maxReached": "Maximum de 20 séances personnalisées atteint",
+    "maxReached": "Maximum de 200 séances personnalisées atteint",
     "saveFailed": "La séance n'a pas été enregistrée.",
-    "warmup": "Échauffement",
-    "mainSet": "Corps de séance",
-    "cooldown": "Retour au calme",
     "builderTitle": "Créer une séance",
-    "backToList": "← Mes séances",
-    "namePlaceholder": "Nom de la séance…",
-    "save": "Enregistrer",
-    "preview": "Aperçu",
     "addBlock": "Ajouter un bloc",
-    "listSubtitle": "Séances personnalisées stockées dans ton navigateur",
-    "shareLink": "Lien",
     "shared": {
       "title": "Séance partagée",
       "subtitle": "Quelqu'un t'a envoyé cette séance. Ajoute-la à tes séances pour la modifier ou l'exporter.",
@@ -163,22 +143,122 @@
       "invalid": "Le lien est incomplet, sans doute coupé au copier-coller. Tes séances enregistrées sont intactes.",
       "invalidTitle": "Ce lien de partage est incomplet"
     },
-    "parameters": {
-      "title": "Paramètres",
-      "hint": "Ajuste les valeurs clés de la séance. Le curseur couvre la plage conseillée ; le champ accepte toute valeur.",
-      "kinds": {
-        "sets": "Séries",
-        "reps": "Répétitions",
-        "blocks": "Blocs",
-        "effortDuration": "Effort",
-        "recoveryDuration": "Récupération",
-        "distance": "Distance"
-      },
-      "offRecommendation": "Hors de la plage conseillée ({{range}})"
-    },
     "actionsLabel": "Actions de la séance {{name}}",
     "exportJson": "Exporter en JSON",
-    "deleteMenu": "Supprimer…"
+    "compose": {
+      "lede": "Décris-la en une phrase, au clavier ou à la voix",
+      "field": "Décris ta séance",
+      "clear": "Effacer la phrase",
+      "misread": "Pas compris : {{words}}",
+      "misreadBody": "Le reste est pris en compte.",
+      "phraseUnavailable": "La lecture de la phrase n'a pas pu se charger.",
+      "examples": {
+        "intervals": "15 min facile, 10x400 récup 1 min, 10 min calme",
+        "easy": "45 min facile, 5 lignes droites",
+        "short": "2x(12x30/30) récup 3 min",
+        "threshold": "3x10 min seuil récup 2 min"
+      },
+      "add": {
+        "easy": {
+          "label": "Footing",
+          "phrase": "20 min facile"
+        },
+        "intervals": {
+          "label": "Fractionné",
+          "phrase": "10x400 récup 1 min"
+        },
+        "threshold": {
+          "label": "Seuil",
+          "phrase": "3x8 min seuil récup 2 min"
+        },
+        "tempo": {
+          "label": "Tempo",
+          "phrase": "20 min tempo"
+        },
+        "hills": {
+          "label": "Côtes",
+          "phrase": "8x30 s en côte récup 1 min 30"
+        },
+        "strides": {
+          "label": "Lignes droites",
+          "phrase": "5 lignes droites récup 1 min"
+        }
+      },
+      "saved": "Enregistrée dans ton navigateur",
+      "name": "Nom de la séance",
+      "finish": "Terminer",
+      "place": "Poser dans ma semaine",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "retry": "Réessayer",
+      "cold": "Ça démarre fort, sans échauffement",
+      "coldAdd": "Ajouter 15 min",
+      "profile": "Profil de la séance",
+      "inside": "Ajouter un bloc dans la boucle",
+      "restLast": "Récupérer aussi après la dernière",
+      "after": {
+        "reps": "Après chaque répétition",
+        "sets": "Après chaque série",
+        "blocks": "Après chaque bloc"
+      },
+      "count": {
+        "reps": "Nombre de répétitions",
+        "sets": "Nombre de séries",
+        "blocks": "Nombre de blocs"
+      },
+      "moreActions": "{{name}}, plus d'actions",
+      "settings": "Réglages du bloc",
+      "duplicate": "Dupliquer",
+      "repeat": "Répéter",
+      "unroll": "Défaire la boucle",
+      "up": "Monter",
+      "down": "Descendre",
+      "deleted": "Bloc supprimé",
+      "moved": "{{name}}, place {{n}} sur {{total}}",
+      "ends": "Se termine",
+      "time": "Temps",
+      "distance": "Distance",
+      "lap": "Bouton Lap",
+      "lapHint": "Le bloc dure jusqu'à ce que tu appuies sur Lap.",
+      "duration": "Durée",
+      "metres": "Distance en mètres",
+      "less": "Moins, {{label}}",
+      "more": "Plus, {{label}}",
+      "intensity": "Intensité",
+      "zone": "Zone",
+      "pace": "Allure",
+      "vma": "% VMA",
+      "race": "Course",
+      "walk": "Marche",
+      "pacePerKm": "Allure par km",
+      "vmaShare": "Part de VMA",
+      "vmaPace": ", soit {{pace}} /km",
+      "cue": "Consigne",
+      "cuePlaceholder": "Consigne : épaules basses",
+      "starters": "Partir d'une séance de Zoned",
+      "library": "Toute la bibliothèque",
+      "listActions": "Actions sur toutes tes séances",
+      "copyName": "{{name}} (copie)",
+      "sessionDeleted": "Séance supprimée",
+      "conflict": {
+        "title": "Cette séance a changé dans une autre fenêtre",
+        "body": "Les deux versions existent, rien n'a été écrasé. Choisis celle à garder.",
+        "keep": "Garder celle-ci",
+        "take": "Prendre l'autre",
+        "kept": "Les deux versions sont dans Mes séances"
+      },
+      "gone": {
+        "title": "Cette séance a été supprimée dans une autre fenêtre",
+        "body": "Elle est encore entière ici. Garde-la pour l'enregistrer de nouveau.",
+        "leave": "La laisser supprimée"
+      },
+      "other": {
+        "title": "Le créateur ne connaît que la course à pied",
+        "body": "Cette séance reste comme elle est. Tu peux la renommer, l'exporter ou la supprimer.",
+        "catalogue": "Cette séance ne se modifie pas ici.",
+        "open": "Voir la séance"
+      }
+    }
   },
   "raceSimulator": {
     "seoBreadcrumb": "Simulateur de course",

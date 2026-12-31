@@ -1,691 +1,418 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type CSSProperties } from "react";
+import { useLocation, useNavigate, useParams, useSearchParams, type Location } from "react-router-dom";
+import { ArrowLeft, Check, Plus, Redo2, Share, Undo2, X } from "@/components/icons";
+import { CategoryIcon } from "@/components/domain/CategoryIcon";
+import { OtherSport } from "@/components/domain/compose/OtherSport";
+import { Shelf } from "@/components/domain/compose/Shelf";
+import { useWords, type StepAction } from "@/components/domain/compose/StepEditor";
+import { StepList } from "@/components/domain/compose/StepList";
+import { useAutosave } from "@/components/domain/compose/useAutosave";
+import { ZonePersonalizationCTA } from "@/components/domain/ZonePersonalizationCTA";
 import { PageLine } from "@/components/layout/PageLine";
-import { renameCustomWorkout } from "@/lib/customWorkoutStorage";
-import { getLanguage } from "@/lib/i18n-utils";
-import { useState, useCallback, useReducer, useRef, useEffect, useMemo, type CSSProperties } from "react";
-import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { Save, Trash2, Plus, ChevronDown, ChevronUp, ArrowRight, ArrowLeft, Download, Upload, Undo2, Redo2, Link2 } from "@/components/icons";
-import { useUndoRedo } from "@/hooks/useUndoRedo";
-import { formatDurationMinutes } from "@/components/visualization/transforms";
-import { Button } from "@/components/ui/button";
-import { ActionsMenu } from "@/components/ui/actions-menu";
-import { Segs } from "@/components/domain/PlanCard";
-import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { EmptyState } from "@/components/ui/empty-state";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { SEOHead } from "@/components/seo";
-import { WorkoutStepListEditor } from "@/components/domain/contribute/WorkoutStepListEditor";
-import { WorkoutParameterPanel } from "@/components/domain/WorkoutParameterPanel";
-import { SessionTimeline } from "@/components/visualization/SessionTimeline";
+import { ShareDialog } from "@/components/share/ShareDialog";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { PageLoader } from "@/components/ui/page-loader";
-import { getStructuredWorkoutDurationMinutes, getWorkoutPhaseSteps, normalizeWorkoutStructureSource, replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
-import { isMac } from "@/lib/platform";
-import { ExportMenu } from "@/components/domain/ExportMenu";
-import { FavoriteButton } from "@/components/domain/FavoriteButton";
-import { useFavorites } from "@/hooks";
 import { toast } from "@/components/ui/toast";
-import { sharedWorkoutUrl } from "@/lib/share/workoutShare";
-import {
-  getCustomWorkout,
-  getCustomWorkouts,
-  saveCustomWorkout,
-  deleteCustomWorkout,
-  createEmptyWorkout,
-  exportWorkoutsToJSON,
-  importWorkoutsFromJSON,
-} from "@/lib/customWorkoutStorage";
-import {
-  applyAdjustments,
-  createAdjustedCopy,
-  getAdjustableParams,
-  mergeParamBounds,
-  widenParamTo,
-} from "@/lib/workoutAdjust";
+import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
+import { formatDurationMinutes } from "@/components/visualization/transforms";
 import { getWorkoutById } from "@/data/workouts";
+import { useUndoRedo } from "@/hooks/useUndoRedo";
+import { loadLexicons } from "@/lib/compose/lexicon";
+import type { Lexicon } from "@/lib/compose/lexicon/types";
+import { fmtQ, parse, write, zone, type Item, type Loop } from "@/lib/compose/phrase";
+import { FALLBACK_VMA, autoName, fromTemplate, phasesOf, stepName, stepsSeconds, toTemplate, typedName } from "@/lib/compose/template";
+import { closingRest, copy, easyMinute, isUnder, leaves, merge, removeAt, runOrder, spotAt, type Spot } from "@/lib/compose/tree";
+import { createCustomWorkoutId, getCustomWorkout, getCustomWorkouts } from "@/lib/customWorkoutStorage";
+import { AppFailure } from "@/lib/failure";
+import { useLanguage } from "@/lib/i18n-utils";
+import { peakOf } from "@/lib/sessionFacts";
+import { createAdjustedCopy } from "@/lib/workoutAdjust";
+import { getStructuredWorkoutDurationMinutes } from "@/lib/workoutStructure";
 import { isRunningWorkout } from "@/lib/workoutTemplate";
-import type { WorkoutTemplate, WorkoutStep } from "@/types";
-import { failureReason } from "@/lib/failure";
+import { getWorkoutDiscipline } from "@/types";
+import { calculateAllZones, loadUserZonePrefs } from "@/lib/zones";
+import type { WorkoutCategory, WorkoutTemplate } from "@/types";
 
-type SectionKey = "warmup" | "main" | "cooldown";
+/** La semaine et le jour où poser la séance, quand on vient d'une semaine. */
+interface PlaceOnWeek { weekId: string; day: number }
+export const placeOnOf = (location: Location) => (location.state as { placeOn?: PlaceOnWeek } | null)?.placeOn ?? null;
 
-// ── List view (no id param) ──────────────────────────────────────────
+interface Draft { text: string; tree: Item[]; name: string }
 
-function WorkoutListView() {
-  const { t } = useTranslation("common");
-  const navigate = useNavigate();
-  const [, forceUpdate] = useReducer((x: number) => x + 1, 0);
-  const workouts = getCustomWorkouts();
-  const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const { removeFavorite } = useFavorites();
-
-  const handleDelete = useCallback((id: string) => {
-    deleteCustomWorkout(id);
-    removeFavorite(id);
-    setDeleteTarget(null);
-    forceUpdate();
-  }, [removeFavorite]);
-
-  const handleExportAll = useCallback(() => {
-    if (workouts.length === 0) return;
-    exportWorkoutsToJSON(workouts);
-    toast.success(t("calculators:workoutBuilder.workoutsExported", { count: workouts.length }));
-  }, [workouts, t]);
-
-  const handleExportOne = useCallback((workout: WorkoutTemplate) => {
-    exportWorkoutsToJSON([workout]);
-    toast.success(t("calculators:workoutBuilder.workoutExported"));
-  }, [t]);
-
-  const handleImport = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const count = await importWorkoutsFromJSON(file);
-      forceUpdate();
-      toast.success(t("calculators:workoutBuilder.workoutsImported", { count }));
-    } catch {
-      toast.error(t("calculators:workoutBuilder.invalidFile"));
-    }
-    // Reset input so same file can be re-imported
-    e.target.value = "";
-  }, [t]);
-
-  const createDraft = useCallback(() => {
-    const w = createEmptyWorkout();
-    navigate(`/workout/builder/${w.id}`, { state: { fresh: true } });
-  }, [navigate]);
-
-  return (
-    <>
-      <SEOHead
-        noindex
-        title={t("calculators:workoutBuilder.myWorkouts")}
-        canonical="/workout/builder"
-      />
-
-      <div className="zn-disc">
-        {/* 1, what is stored here, counted */}
-        <section
-          className="zn-disc__head zn-stack"
-          style={{ "--gap": "var(--sp-6)" } as CSSProperties}
-        >
-          <PageLine>
-            <span className="zn-kicker">
-              {t("calculators:workoutBuilder.listKicker", { count: workouts.length })}
-            </span>
-          </PageLine>
-          <h1 className="zn-display" data-level="2">
-            {t("calculators:workoutBuilder.myWorkouts")}
-          </h1>
-          <p className="zn-body zn-body--lead zn-disc__lede">
-            {t("calculators:workoutBuilder.listSubtitle")}
-          </p>
-
-          <div className="zn-cluster zn-disc__headactions">
-            {/* The screen's one vermillon fill */}
-            <Button onClick={createDraft}>
-              <Plus size={17} />
-              {t("calculators:workoutBuilder.create")}
-            </Button>
-            {/* Driven by the button next to it, kept out of the tab order,
-                exactly as the `hidden` class it replaces did. */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json"
-              onChange={handleImport}
-              hidden
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Upload size={15} />
-              {t("calculators:workoutBuilder.import")}
-            </Button>
-            {workouts.length > 0 && (
-              <Button variant="outline" size="sm" onClick={handleExportAll}>
-                <Download size={15} />
-                {t("calculators:workoutBuilder.exportAll")}
-              </Button>
-            )}
-          </div>
-        </section>
-
-        {/* 2, the drafts */}
-        <section className="zn-disc__results">
-          {workouts.length === 0 ? (
-            <EmptyState
-              variant="not-started"
-              icon={Plus}
-              title={t("calculators:workoutBuilder.noWorkoutsYet")}
-              description={t("calculators:workoutBuilder.noWorkoutsDescription")}
-              action={
-                <Button variant="outline" onClick={createDraft}>
-                  <Plus size={17} />
-                  {t("calculators:workoutBuilder.create")}
-                </Button>
-              }
-            />
-          ) : (
-            <div className="zn-build__list">
-              {workouts.map((w) => {
-                const totalMin = getStructuredWorkoutDurationMinutes(w);
-                const mainStepCount = getWorkoutPhaseSteps(w, "main").length;
-                return (
-                  <div key={w.id} className="zn-build__row">
-                    <Link
-                      to={`/workout/builder/${w.id}`}
-                      className="zn-build__rowlink"
-                    >
-                      <span
-                        className="zn-stack zn-fill"
-                        style={{ "--gap": "var(--sp-2)" } as CSSProperties}
-                      >
-                        <span className="zn-build__rowname">
-                          {w.name || t("calculators:workoutBuilder.untitled")}
-                        </span>
-                        {/* Des segments : un téléphone coupait 1 et blocs
-                            sur deux lignes. */}
-                        <Segs
-                          className="zn-mono zn-faint"
-                          parts={[
-                            `~${formatDurationMinutes(totalMin)}`,
-                            `${mainStepCount} ${t("calculators:workoutBuilder.blocks")}`,
-                          ]}
-                        />
-                      </span>
-                      <ArrowRight size={16} className="zn-fixed zn-faint zn-build__rowarrow" />
-                    </Link>
-                    <FavoriteButton workoutId={w.id} size="sm" />
-                    {/* L'export et la suppression, les gestes rares, dans le
-                        bouton ··· ; la corbeille n'est plus toujours visible
-                        au poids du nom. Le favori reste dehors : c'est un
-                        état, pas une action. */}
-                    <ActionsMenu
-                      label={t("calculators:workoutBuilder.actionsLabel", {
-                        name: w.name || t("calculators:workoutBuilder.untitled"),
-                      })}
-                    >
-                      <DropdownMenuItem onSelect={() => handleExportOne(w)}>
-                        <Download />
-                        {t("calculators:workoutBuilder.exportJson")}
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        variant="destructive"
-                        className="zn-more__danger"
-                        onSelect={() => setDeleteTarget(w.id)}
-                      >
-                        <Trash2 />
-                        {t("calculators:workoutBuilder.deleteMenu")}
-                      </DropdownMenuItem>
-                    </ActionsMenu>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      </div>
-
-      {/* Delete Confirmation */}
-      <Dialog open={deleteTarget !== null} onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>
-              {t("calculators:workoutBuilder.deleteConfirm")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("calculators:workoutBuilder.deleteDescription")}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteTarget(null)}>
-              {t("calculators:workoutBuilder.cancel")}
-            </Button>
-            <Button variant="destructive" onClick={() => deleteTarget && handleDelete(deleteTarget)}>
-              <Trash2 size={17} />
-              {t("calculators:workoutBuilder.delete")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-// ── Seed resolution ──────────────────────────────────────────────────
-
-/** A blank draft under the id the URL asked for. */
-function emptyDraft(workoutId: string): WorkoutTemplate {
-  return normalizeWorkoutStructureSource({ ...createEmptyWorkout(), id: workoutId });
-}
-
-/**
- * What the editor opens on. Three cases: an already-saved custom workout, a
- * copy adapted from a catalogue workout (`?from=`, issue #130), or a blank
- * draft.
- *
- * The adapted copy is resolved here rather than inside the editor because the
- * catalogue loads asynchronously, and `useUndoRedo` reads its initial value
- * once: seeding it late would leave the first history entry empty and flash a
- * blank editor. Nothing is written to storage until the user saves, and the id
- * lives in the URL, so a reload rebuilds the same copy.
- */
-function WorkoutEditorGate({ workoutId, sourceId }: { workoutId: string; sourceId?: string }) {
-  const [seed, setSeed] = useState<WorkoutTemplate | null>(() => {
-    const existing = getCustomWorkout(workoutId);
-    if (existing) return normalizeWorkoutStructureSource(existing);
-    return sourceId ? null : emptyDraft(workoutId);
-  });
-
-  useEffect(() => {
-    if (seed || !sourceId) return;
-
-    let cancelled = false;
-    getWorkoutById(sourceId)
-      .then((source) => {
-        if (cancelled) return;
-        setSeed(
-          source && isRunningWorkout(source)
-            ? normalizeWorkoutStructureSource(createAdjustedCopy(source, workoutId))
-            : emptyDraft(workoutId),
-        );
-      })
-      .catch(() => {
-        if (!cancelled) setSeed(emptyDraft(workoutId));
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [seed, sourceId, workoutId]);
-
-  if (!seed) return <PageLoader />;
-
-  return <WorkoutEditorView initialWorkout={seed} />;
-}
-
-// ── Editor view (with id param) ──────────────────────────────────────
-
-/**
- * Where a saved session should land, when the builder was opened from a
- * week's picker: that week, on that day. Carried in the router state, so a
- * builder reached from the library keeps its own behaviour.
- */
-export interface PlaceOnWeek {
-  weekId: string;
-  day: number;
-}
-
-function WorkoutEditorView({ initialWorkout }: { initialWorkout: WorkoutTemplate }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const placeOn = (location.state as { placeOn?: PlaceOnWeek } | null)?.placeOn ?? null;
-  const { t } = useTranslation("common");
-
-  const {
-    present: workout,
-    set: setWorkoutHistory,
-    replace: replaceWorkoutHistory,
-    reset: resetWorkoutHistory,
-    undo,
-    redo,
-    canUndo,
-    canRedo,
-  } = useUndoRedo<WorkoutTemplate>(initialWorkout);
-
-  const setWorkout = useCallback(
-    (action: WorkoutTemplate | ((prev: WorkoutTemplate) => WorkoutTemplate)) => {
-      isDirtyRef.current = true;
-      setWorkoutHistory(action);
-    },
-    [setWorkoutHistory],
-  );
-
-  const [collapsed, setCollapsed] = useState<Record<SectionKey, boolean>>({
-    warmup: false,
-    main: false,
-    cooldown: false,
-  });
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const isDirtyRef = useRef(false);
-
-  // Warn before leaving with unsaved changes
-  useEffect(() => {
-    const handler = (e: BeforeUnloadEvent) => {
-      if (isDirtyRef.current) {
-        e.preventDefault();
-      }
-    };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
-  }, []);
-
-  const canSave = workout.name.trim().length > 0;
-
-  const handleSave = useCallback(() => {
-    if (!canSave) return;
-    try {
-      const totalMin = getStructuredWorkoutDurationMinutes(workout);
-      const updated = {
-        ...workout,
-        typicalDuration: { min: Math.max(totalMin - 5, 0), max: totalMin + 5 },
-      };
-      saveCustomWorkout(updated);
-      resetWorkoutHistory(updated);
-      isDirtyRef.current = false;
-      setIsSaved(true);
-      toast.success(t("calculators:workoutBuilder.workoutSaved"));
-      // Opened from a week: the session goes back to it and lands on its day.
-      if (placeOn) {
-        navigate(`/weeks/${placeOn.weekId}`, {
-          state: { placeWorkoutId: updated.id, day: placeOn.day },
-        });
-      }
-    } catch (err) {
-      // The cap and a full storage used to share one message; only one of
-      // them was ever true. The reason tells them apart.
-      const reason = failureReason(err);
-      toast.failure(
-        t(reason === "limit" ? "calculators:workoutBuilder.maxReached" : "calculators:workoutBuilder.saveFailed"),
-        reason,
-      );
-    }
-  }, [workout, canSave, t, navigate, placeOn]);
-
-  // Everything the link needs lives in the URL, so an unsaved draft shares fine.
-  const handleShare = useCallback(async () => {
-    if (!canSave) return;
-    const url = sharedWorkoutUrl(workout);
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: workout.name, url });
-      } catch {
-        // Share sheet dismissed, nothing to do.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(t("common:share.toast.linkCopied"));
-    } catch (err) {
-      toast.failure(t("common:share.toast.linkCopyFailed"), err);
-    }
-  }, [workout, canSave, t]);
-
-  const handleDelete = useCallback(() => {
-    deleteCustomWorkout(workout.id);
-    navigate("/workout/builder");
-  }, [workout.id, navigate]);
-
-  const getSteps = (section: SectionKey): WorkoutStep[] => {
-    return getWorkoutPhaseSteps(workout, section);
-  };
-
-  const updateSteps = useCallback((section: SectionKey, steps: WorkoutStep[]) => {
-    setWorkout((prev) => replaceWorkoutPhaseSteps(prev, section, steps));
-  }, [setWorkout]);
-
-  // ── Bounded parameters, for a draft adapted from the catalogue ──
-  // Bounds are read once from the seed so a scale cannot move under the
-  // cursor; only the values track the draft. A workout built from scratch has
-  // no source to bound it, and gets the step editor alone.
-  const baseParams = useMemo(
-    () => (initialWorkout.sourceWorkoutId ? getAdjustableParams(initialWorkout) : []),
-    [initialWorkout],
-  );
-  const params = useMemo(
-    () => (baseParams.length > 0 ? mergeParamBounds(getAdjustableParams(workout), baseParams) : []),
-    [workout, baseParams],
-  );
-
-  // A drag renders every frame but lands in history once, on release, built
-  // from where the gesture started, otherwise one slider sweep evicts the
-  // whole undo stack.
-  const preDragRef = useRef<WorkoutTemplate | null>(null);
-
-  const previewParam = useCallback((paramId: string, value: number) => {
-    if (!preDragRef.current) preDragRef.current = workout;
-    isDirtyRef.current = true;
-    replaceWorkoutHistory(applyAdjustments(workout, { [paramId]: value }, params));
-  }, [workout, params, replaceWorkoutHistory]);
-
-  // A typed value may land outside the recommendation; admitting it means
-  // opening that parameter's range first, or `applyAdjustments` would clamp it
-  // straight back and the field would look broken.
-  const commitParam = useCallback((paramId: string, value: number) => {
-    const base = preDragRef.current ?? workout;
-    preDragRef.current = null;
-    const admitted = params.map((param) =>
-      param.id === paramId ? widenParamTo(param, value) : param,
-    );
-    setWorkout(applyAdjustments(base, { [paramId]: value }, admitted));
-  }, [workout, params, setWorkout]);
-
-  const toggleCollapse = (key: SectionKey) => {
-    setCollapsed((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  const [isSaved, setIsSaved] = useState(() => getCustomWorkouts().some((w) => w.id === workout.id));
-
-  const totalMin = getStructuredWorkoutDurationMinutes(workout);
-
-  const blockCount =
-    getSteps("warmup").length +
-    getSteps("main").length +
-    getSteps("cooldown").length;
-
-  const sections: { key: SectionKey; label: string }[] = [
-    { key: "warmup", label: t("calculators:workoutBuilder.warmup") },
-    { key: "main", label: t("calculators:workoutBuilder.mainSet") },
-    { key: "cooldown", label: t("calculators:workoutBuilder.cooldown") },
-  ];
-
-  return (
-    <>
-      <SEOHead
-        noindex
-        title={t("calculators:workoutBuilder.builderTitle")}
-        canonical="/workout/builder"
-      />
-
-      <div className="zn-disc">
-        {/* 1, the draft, named in place */}
-        <section
-          className="zn-disc__head zn-stack"
-          style={{ "--gap": "var(--sp-6)" } as CSSProperties}
-        >
-          <Button variant="link" asChild>
-            <Link to="/workout/builder">
-              <ArrowLeft size={16} />
-              {t("calculators:workoutBuilder.myWorkouts")}
-            </Link>
-          </Button>
-
-          <span className="zn-kicker">
-            {t("calculators:workoutBuilder.editorKicker")}
-          </span>
-
-          <input
-            type="text"
-            value={workout.name}
-            onChange={(e) => setWorkout((prev) => renameCustomWorkout(prev, e.target.value, getLanguage()))}
-            placeholder={t("calculators:workoutBuilder.namePlaceholder")}
-            aria-label={t("calculators:workoutBuilder.namePlaceholder")}
-            className="zn-build__name"
-          />
-
-          <div className="zn-row" style={{ "--gap": "var(--sp-6)" } as CSSProperties}>
-            <span className="zn-mono zn-faint">
-              ~{totalMin} min, {blockCount} {t("calculators:workoutBuilder.blocks")}
-            </span>
-            {isSaved && <FavoriteButton workoutId={workout.id} />}
-          </div>
-
-          <div className="zn-build__actions zn-disc__headactions">
-            {/* The screen's one vermillon fill */}
-            <Button onClick={handleSave} disabled={!canSave}>
-              <Save size={17} />
-              {t("calculators:workoutBuilder.save")}
-            </Button>
-            <div className="zn-row" style={{ "--gap": "var(--sp-2)" } as CSSProperties}>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={undo}
-                disabled={!canUndo}
-                aria-label={t("calculators:workoutBuilder.undo", "Annuler")}
-                title={t("calculators:workoutBuilder.undo", "Annuler") + (isMac ? " (⌘Z)" : " (Ctrl+Z)")}
-              >
-                <Undo2 size={16} />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={redo}
-                disabled={!canRedo}
-                aria-label={t("calculators:workoutBuilder.redo", "Rétablir")}
-                title={t("calculators:workoutBuilder.redo", "Rétablir") + (isMac ? " (⇧⌘Z)" : " (Ctrl+Shift+Z)")}
-              >
-                <Redo2 size={16} />
-              </Button>
-            </div>
-            <Button variant="outline" onClick={handleShare} disabled={!canSave}>
-              <Link2 size={17} />
-              {t("calculators:workoutBuilder.shareLink")}
-            </Button>
-            {isSaved && <ExportMenu workout={workout} />}
-            {isSaved && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  exportWorkoutsToJSON([workout]);
-                  toast.success(t("calculators:workoutBuilder.workoutExported"));
-                }}
-              >
-                <Download size={17} />
-                JSON
-              </Button>
-            )}
-            {isSaved && (
-              <Button
-                variant="outline-primary"
-                onClick={() => setShowDeleteConfirm(true)}
-              >
-                <Trash2 size={17} />
-                {t("calculators:workoutBuilder.delete")}
-              </Button>
-            )}
-          </div>
-        </section>
-
-        {/* 2, the profile the numbers below produce */}
-        <section className="zn-disc__group">
-          <div className="zn-build__preview">
-            <span className="zn-kicker zn-kicker--inline">
-              {t("calculators:workoutBuilder.preview")}
-            </span>
-            <SessionTimeline workout={workout} />
-          </div>
-
-          <WorkoutParameterPanel
-            params={params}
-            onPreview={previewParam}
-            onCommit={commitParam}
-          />
-        </section>
-
-        {/* 3, one phase per band */}
-        <section className="zn-disc__group">
-          {sections.map(({ key, label }) => {
-            const steps = getSteps(key);
-            const isCollapsed = collapsed[key];
-            return (
-              <div key={key} className="zn-build__section">
-                <button
-                  type="button"
-                  onClick={() => toggleCollapse(key)}
-                  className="zn-build__sectionhead"
-                  aria-expanded={!isCollapsed}
-                  aria-controls={`builder-${key}`}
-                >
-                  {isCollapsed ? (
-                    <ChevronDown className="zn-build__chevron" />
-                  ) : (
-                    <ChevronUp className="zn-build__chevron" />
-                  )}
-                  <span className="zn-title zn-fill" data-level="4">
-                    {label}
-                  </span>
-                  <span className="zn-mono zn-faint">
-                    {t("calculators:workoutBuilder.sectionCount", {
-                      count: steps.length,
-                    })}
-                  </span>
-                </button>
-
-                <div id={`builder-${key}`} hidden={isCollapsed}>
-                  <div className="zn-build__steps">
-                    <WorkoutStepListEditor
-                      steps={steps}
-                      onChange={(nextSteps) => updateSteps(key, nextSteps)}
-                      label={label}
-                    />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </section>
-      </div>
-
-      {/* Delete Confirmation */}
-      <Dialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>
-              {t("calculators:workoutBuilder.deleteConfirm")}
-            </DialogTitle>
-            <DialogDescription>
-              {t("calculators:workoutBuilder.deleteDescription")}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setShowDeleteConfirm(false)}>
-              {t("calculators:workoutBuilder.cancel")}
-            </Button>
-            <Button variant="destructive" onClick={handleDelete}>
-              <Trash2 size={17} />
-              {t("calculators:workoutBuilder.delete")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-// ── Route dispatcher ─────────────────────────────────────────────────
+const EXAMPLES = ["intervals", "easy", "short", "threshold"] as const;
+const BLOCKS: { key: string; category: WorkoutCategory }[] = [
+  { key: "easy", category: "endurance" },
+  { key: "intervals", category: "vma_intervals" },
+  { key: "threshold", category: "threshold" },
+  { key: "tempo", category: "tempo" },
+  { key: "hills", category: "hills" },
+  { key: "strides", category: "fartlek" },
+];
+const calm = (minutes: number): Item => ({ k: "s", q: ["t", minutes * 60], tg: ["z", 1], rec: false, walk: false, hill: false, note: "" });
 
 export function WorkoutBuilderPage() {
   const { id } = useParams<{ id: string }>();
-  // `?from=` carries the catalogue workout an Adjust action came from.
-  const [searchParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const { key } = useLocation();
+  // Relire la séance enregistrée quand une autre fenêtre l'a changée.
+  const [version, setVersion] = useState(0);
+  return <Gate key={`${key}-${version}`} id={id ?? null} from={params.get("from")} onReload={() => setVersion((v) => v + 1)} />;
+}
 
-  if (!id) {
-    return <WorkoutListView />;
-  }
+/** Une séance à soi, la copie d'une séance du catalogue (`?from=`), ou une page blanche. */
+function Gate({ id, from, onReload }: { id: string | null; from: string | null; onReload: () => void }) {
+  const [stored] = useState(() => (id ? getCustomWorkout(id) : undefined));
+  const [base, setBase] = useState<WorkoutTemplate | null | undefined>(() => stored ?? (from ? undefined : null));
+  useEffect(() => {
+    if (base !== undefined || !from) return;
+    let gone = false;
+    getWorkoutById(from)
+      .then((w) => { if (!gone) setBase(w && isRunningWorkout(w) ? createAdjustedCopy(w, id ?? undefined) : null); })
+      // Hors ligne et jamais chargée : une page blanche, avec la raison.
+      .catch((err) => { if (!gone) { toast.failure(t("common:failure.offline"), err); setBase(null); } });
+    return () => { gone = true; };
+  }, [base, from, id]);
+  const { t } = useWords();
 
-  return <WorkoutEditorGate workoutId={id} sourceId={searchParams.get("from") ?? undefined} />;
+  if (base === undefined) return <PageLoader />;
+  if (base && getWorkoutDiscipline(base) !== "running") return <OtherSport workout={base} stored={stored !== undefined} />;
+  return <Editor id={id} base={base ?? undefined} stored={stored ?? null} onReload={onReload} />;
+}
+
+function Editor({ id, base, stored, onReload }: { id: string | null; base?: WorkoutTemplate; stored: WorkoutTemplate | null; onReload: () => void }) {
+  const { t, c } = useWords();
+  const lang = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const placeOn = placeOnOf(location);
+  const workoutId = useRef(id ?? createCustomWorkoutId()).current;
+
+  const [prefs, setPrefs] = useState(loadUserZonePrefs);
+  const vma = prefs?.vma ?? FALLBACK_VMA;
+  const zones = useMemo(() => (prefs ? calculateAllZones(prefs) : undefined), [prefs]);
+
+  const [seed] = useState<Draft>(() => {
+    const tree = base ? fromTemplate(base) : [];
+    return { tree, text: write(tree, lang), name: base ? typedName(base, vma, lang) : "" };
+  });
+  const { present: draft, set, replace, undo, redo, canUndo, canRedo } = useUndoRedo<Draft>(seed, { capacity: 60 });
+  const { tree } = draft;
+  const composing = tree.length > 0;
+  const [bad, setBad] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [spoken, setSpoken] = useState("");
+
+  const workout = useMemo(
+    () => ({ ...toTemplate(tree, { base, name: draft.name === seed.name ? undefined : draft.name, vma }), id: workoutId }),
+    [tree, draft.name, base, seed.name, workoutId, vma],
+  );
+  const blocks = useMemo(() => toZoneBarBlocks(workout), [workout]);
+  const order = useMemo(() => runOrder(tree), [tree]);
+  const phases = useMemo(() => phasesOf(tree, vma), [tree, vma]);
+  const minutes = getStructuredWorkoutDurationMinutes(workout);
+  const peak = composing ? peakOf(workout) : null;
+  const lit = useMemo(() => new Set(order.flatMap((path, i) => (hovered !== null ? (i === hovered ? [i] : []) : selected && isUnder(path, selected) ? [i] : []))), [order, selected, hovered]);
+
+  // Ouvrir une séance ne la réécrit pas : seule une modification le fait.
+  const touched = tree !== seed.tree || draft.name !== seed.name;
+  const { save, trouble, resolve, discard } = useAutosave(workout, { stored, composing, touched });
+
+  // ── la phrase ──
+  const field = useRef<HTMLTextAreaElement>(null);
+  const lastKey = useRef(0);
+  const [lexicons, setLexicons] = useState<Lexicon[] | null>(null);
+  /** La séance telle qu'elle était avant de reprendre la phrase, et ce qu'on relit de sa phrase. */
+  const origin = useRef<{ tree: Item[]; was: Item[]; last: Item[] } | null>(null);
+  const type = useCallback((text: string, words = lexicons) => {
+    if (!words) return replace((p) => ({ ...p, text })); // relue dès que les mots sont là
+    if (origin.current?.last !== tree) origin.current = { tree, was: parse(write(tree, lang), lang, words).tree, last: tree };
+    const read = parse(text, lang, words);
+    const next = merge(origin.current.tree, origin.current.was, read.tree);
+    origin.current.last = next;
+    const change = (p: Draft) => ({ ...p, text, tree: next });
+    if (Date.now() - lastKey.current > 900) set(change); else replace(change);
+    lastKey.current = Date.now();
+    setSelected(null);
+    setBad(read.bad);
+  }, [lexicons, tree, lang, set, replace]);
+  const [readLang, setReadLang] = useState(lang);
+  useEffect(() => {
+    let gone = false;
+    void loadLexicons(lang).then((list) => {
+      if (gone) return;
+      if (!list.length) toast.failure(c("phraseUnavailable"), new AppFailure("offline"));
+      setLexicons(list);
+    });
+    return () => { gone = true; };
+    // `c` change à chaque rendu ; seule la langue compte.
+  }, [lang]);
+  useEffect(() => {
+    // Tapé avant que les mots n'arrivent.
+    if (lexicons && draft.text.trim() && !tree.length) type(draft.text, lexicons);
+  }, [lexicons]);
+  useEffect(() => {
+    if (readLang === lang) return;
+    setReadLang(lang);
+    setBad([]);
+    if (tree.length) replace((p) => ({ ...p, text: write(p.tree, lang) }));
+  }, [lang, readLang, tree.length, replace]);
+
+  const [saidBad, setSaidBad] = useState<string[]>([]);
+  useEffect(() => { const timer = setTimeout(() => setSaidBad(bad), bad.length ? 700 : 0); return () => clearTimeout(timer); }, [bad]);
+  useEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    const fit = () => { el.style.height = "auto"; el.style.height = `${el.scrollHeight + 2}px`; };
+    fit();
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, [draft.text, composing]);
+
+  const paste = (e: ClipboardEvent) => {
+    const link = /workout\/shared\?d=([\w-]+)/.exec(e.clipboardData.getData("text"));
+    if (link) { e.preventDefault(); navigate(`/workout/shared?d=${link[1]}`); }
+  };
+  const clear = () => {
+    origin.current = null;
+    set((p) => ({ ...p, text: "", tree: [] }));
+    setBad([]);
+    setSelected(null);
+    field.current?.focus();
+  };
+  const back = (step: () => void) => { step(); setBad([]); setSelected(null); };
+
+  // ── les blocs ──
+  const edit = useCallback((change: (tree: Item[]) => void) => {
+    const next = copy(tree);
+    change(next);
+    set((p) => ({ ...p, tree: next, text: write(next, lang) }));
+    setBad([]);
+  }, [tree, set, lang]);
+  const editAt = (path: string, change: (spot: Spot) => void) => edit((x) => { const s = spotAt(x, path); if (s) change(s); });
+  const spot = spotAt(tree, selected);
+
+  const list = useRef<HTMLDivElement>(null);
+  /** Où poser le focus une fois la liste redessinée. */
+  const focusNext = useRef<string | null>(null);
+  useEffect(() => {
+    if (selected === null) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      setSelected(null);
+      list.current?.querySelector<HTMLElement>(`[data-path="${selected}"]`)?.focus();
+    };
+    addEventListener("keydown", close);
+    list.current?.querySelector(`[data-path="${selected}"]`)?.scrollIntoView({ block: "nearest" });
+    return () => removeEventListener("keydown", close);
+  }, [selected]);
+  useEffect(() => {
+    if (!focusNext.current) return;
+    list.current?.querySelector<HTMLElement>(focusNext.current)?.focus({ preventScroll: true });
+    focusNext.current = null;
+  }, [tree, selected]);
+  const row = (path: string) => `[data-path="${path}"]`;
+
+  const move = (path: string, to: number, by?: "up" | "down") => {
+    const at = spotAt(tree, path);
+    if (!at || to < 0 || to >= at.list.length) return;
+    editAt(path, (s) => { s.list.splice(to, 0, ...s.list.splice(s.index, 1)); });
+    setSelected(selected === path ? at.base + to : null);
+    const editor = `[id="edit-${at.base + to}"]`;
+    focusNext.current = by ? `${editor} [data-act="${by}"]:not(:disabled), ${editor} [data-act="${by === "up" ? "down" : "up"}"]:not(:disabled)` : row(at.base + to);
+    setSpoken(c("moved", { name: nameOf(at.node, at.between), n: to + 1, total: at.list.length }));
+  };
+  const act = (action: StepAction) => {
+    if (!spot || selected === null) return;
+    if (action === "up" || action === "down") return move(selected, spot.index + (action === "up" ? -1 : 1), action);
+    if (action === "duplicate") {
+      editAt(selected, (s) => { s.list.splice(s.index + 1, 0, copy(s.node)); });
+      focusNext.current = row(spot.base + (spot.index + 1));
+      return setSelected(spot.base + (spot.index + 1));
+    }
+    if (action === "repeat") {
+      focusNext.current = row(selected);
+      return editAt(selected, (s) => {
+        if (s.node.k !== "s") return;
+        const { ph, ...body } = { ...copy(s.node), rec: false };
+        if (body.tg[0] === "z" && body.tg[1] === 1 && !body.walk) body.tg = ["z", 5];
+        s.list[s.index] = { k: "r", n: 4, b: [body], r: [easyMinute()], ...(ph ? { ph } : {}) };
+      });
+    }
+    setSelected(null);
+    if (action === "unroll") {
+      focusNext.current = row(selected);
+      return editAt(selected, (s) => { const { ph } = s.node; s.list.splice(s.index, 1, ...(s.node as Loop).b.map((x) => (ph ? { ...x, ph } : x))); });
+    }
+    edit((x) => removeAt(x, selected));
+    focusNext.current = `${row(spot.base + spot.index)}, ${row(spot.base + (spot.index - 1))}`;
+    toast.success(c("deleted"), { action: { label: c("undo"), onClick: () => back(undo) } });
+  };
+  const insert = (node: Item | undefined, index: number) => {
+    if (!node) return;
+    edit((x) => { x.splice(index, 0, node); });
+    focusNext.current = row(String(index));
+    setSelected(String(index));
+  };
+  const addInside = (path: string) => {
+    const at = spotAt(tree, path)?.node;
+    if (at?.k !== "r") return;
+    const n = at.b.length - closingRest(at).length;
+    editAt(path, ({ node }) => { if (node.k === "r") node.b.splice(n, 0, copy(node.b[n - 1])); });
+    focusNext.current = row(`${path}.b.${n}`);
+    setSelected(`${path}.b.${n}`);
+  };
+  const nameOf = (x: Item, between: boolean) => (x.k === "s"
+    ? stepName(x, vma, between, lang)
+    : t(`session:page.repeatName.${x.unit ?? (x.b.some((e) => e.k === "r") ? "sets" : "reps")}`, { count: x.n }));
+
+  // ── sortir ──
+  const finish = () => {
+    if (!save({ always: true })) return window.scrollTo({ top: 0 });
+    if (placeOn) navigate(`/weeks/${placeOn.weekId}`, { state: { placeWorkoutId: workoutId, day: placeOn.day } });
+    else navigate(`/workout/${workoutId}`);
+  };
+  // La séance s'enregistre en quittant l'écran, d'où qu'on parte.
+  const toList = () => navigate("/workout/builder", { state: location.state });
+
+  const steps = leaves(tree);
+  const cold = composing && zone(steps[0], vma) >= 3 && steps.some((s) => zone(s, vma) > 3);
+  const focus = hovered !== null ? order[hovered] : selected;
+  const read = focus ? spotAt(tree, focus) : null;
+
+  const actions = (
+    <div className="zn-session__actions">
+      <Button size="lg" onClick={finish}><Check />{c(placeOn ? "place" : "finish")}</Button>
+      <Button variant="outline" size="icon" aria-label={c("undo")} title={c("undo")} disabled={!canUndo} onClick={() => back(undo)}><Undo2 /></Button>
+      <Button variant="outline" size="icon" aria-label={c("redo")} title={c("redo")} disabled={!canRedo} onClick={() => back(redo)}><Redo2 /></Button>
+      <Button variant="outline" size="icon" aria-label={t("common:share.trigger")} title={t("common:share.trigger")} onClick={() => setSharing(true)}><Share /></Button>
+    </div>
+  );
+  const readout = !read ? [t("session:page.readAll"), formatDurationMinutes(minutes)]
+    : [nameOf(read.node, read.between), read.node.k === "s" ? fmtQ(read.node.q, lang) : formatDurationMinutes(stepsSeconds([read.node], vma) / 60)];
+
+  return (
+    <>
+      <SEOHead noindex title={t("calculators:workoutBuilder.builderTitle")} canonical="/workout/builder" />
+      <div className={composing ? "zn-session zn-session--run zn-compose" : "zn-disc zn-compose"}>
+        {composing && (
+          <>
+            <div className="zn-session__trail">
+              <button type="button" className="zn-back" onClick={toList}><ArrowLeft />{t("calculators:workoutBuilder.myWorkouts")}</button>
+            </div>
+            <div className="zn-session__bar">
+              <Button variant="ghost" size="icon" aria-label={t("calculators:workoutBuilder.myWorkouts")} onClick={toList}><ArrowLeft /></Button>
+              <CategoryIcon category={workout.category} size="sm" />
+              <span className="zn-session__bar-meta">{!trouble && c("saved")}</span>
+            </div>
+          </>
+        )}
+        <div className={composing ? "zn-session__column" : "zn-disc__head zn-stack"} style={composing ? undefined : ({ "--gap": "var(--sp-8)" } as CSSProperties)}>
+          {composing ? (
+            <header className="zn-session__header">
+              <h1 className="sr-only">{t("calculators:workoutBuilder.builderTitle")}</h1>
+              <input className="zn-build__name" aria-label={c("name")} maxLength={60} placeholder={autoName(tree, vma, lang)} value={draft.name} onChange={(e) => replace((p) => ({ ...p, name: e.target.value }))} />
+              <p className="zn-sfacts"><strong>{formatDurationMinutes(minutes)}</strong>{peak && `, ${t("session:page.peakFor", { zone: peak.zone, duration: formatDurationMinutes(peak.seconds / 60) })}`}</p>
+              {actions}
+            </header>
+          ) : (
+            <>
+              <PageLine><span className="zn-kicker">{t("calculators:workoutBuilder.listKicker", { count: getCustomWorkouts().length })}</span></PageLine>
+              <h1 className="zn-display" data-level="2">{t("calculators:workoutBuilder.builderTitle")}</h1>
+              <p className="zn-body zn-body--lead zn-disc__lede">{c("lede")}</p>
+            </>
+          )}
+
+          <div className={composing ? "zn-session__structure" : "zn-compose-start"}>
+            {composing && (
+              <div className="zn-session__stick" role="group" aria-label={c("profile")}>
+                <div className="zn-session__graph">
+                  <p className="zn-sread">
+                    <span className="zn-sread__name">{readout[0]}</span>
+                    <span className="zn-sread__info">{readout[1]}</span>
+                  </p>
+                  {/* À la souris et au doigt seulement : au clavier, la liste dessous donne les mêmes blocs. */}
+                  <div
+                    className="zn-session__profile"
+                    onPointerMove={(e) => { if (e.pointerType === "mouse") setHovered(barAt(e)); }}
+                    onPointerLeave={() => setHovered(null)}
+                    onClick={(e) => { const i = barAt(e); if (order[i]) setSelected(order[i]); setHovered(null); }}
+                  >
+                    <ZoneBar blocks={blocks} lit={lit.size ? lit : undefined} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div ref={list} className="zn-compose-body zn-stack" style={{ "--gap": "var(--sp-8)" } as CSSProperties}>
+              {trouble && (
+                trouble.kind === "failed"
+                  ? <Alert kind="error" title={t("calculators:workoutBuilder.saveFailed")} action={<Button variant="outline" size="sm" onClick={() => save()}>{c("retry")}</Button>}>{t(`common:failure.${trouble.reason}`)}</Alert>
+                  : (
+                    <Alert
+                      kind="error"
+                      title={c(trouble.kind === "gone" ? "gone.title" : "conflict.title")}
+                      action={(
+                        <span className="zn-cluster">
+                          <Button variant="outline" size="sm" onClick={resolve}>{c("conflict.keep")}</Button>
+                          <Button variant="ghost" size="sm" onClick={() => { discard(); if (trouble.kind === "gone") navigate("/workout/builder"); else onReload(); }}>{c(trouble.kind === "gone" ? "gone.leave" : "conflict.take")}</Button>
+                        </span>
+                      )}
+                    >
+                      {c(trouble.kind === "gone" ? "gone.body" : "conflict.body")}
+                    </Alert>
+                  )
+              )}
+              <div className="zn-compose-say">
+                <label htmlFor="compose-phrase" className="sr-only">{c("field")}</label>
+                <textarea ref={field} id="compose-phrase" className="zn-contrib-input" rows={1} enterKeyHint="done" autoCapitalize="off" autoComplete="off" spellCheck={false}
+                  placeholder={c("add.intervals.phrase")} value={draft.text} onChange={(e) => type(e.target.value)} onPaste={paste}
+                  onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.blur(); } }} />
+                {draft.text && <Button variant="ghost" size="icon" aria-label={c("clear")} onClick={clear}><X /></Button>}
+              </div>
+              {saidBad.length > 0 && <Alert kind="warning" title={c("misread", { words: saidBad.slice(0, 4).join(", ") })}>{composing && c("misreadBody")}</Alert>}
+
+              {composing ? (
+                <>
+                  {cold && <Alert kind="info" title={c("cold")} action={<Button variant="outline" size="sm" onClick={() => insert(calm(15), 0)}><Plus />{c("coldAdd")}</Button>} />}
+                  <StepList tree={tree} selected={selected} isLit={(path) => (hovered !== null ? order[hovered] === path : selected !== null && isUnder(path, selected))} zones={zones} vma={vma}
+                    onPick={(path) => setSelected((p) => (p === path ? null : path))} onEdit={editAt} onAct={act} onMove={move} onAddInside={addInside} />
+                  <p className="sr-only" aria-live="polite">{spoken}</p>
+                  <div className="zn-cluster" role="group" aria-label={t("calculators:workoutBuilder.addBlock")}>
+                    {!phases.warmup.length && !cold && <AddButton label={t("session:structure.warmup")} category="recovery" onClick={() => insert(calm(15), 0)} />}
+                    {BLOCKS.map((b) => (
+                      <AddButton key={b.key} label={c(`add.${b.key}.label`)} category={b.category}
+                        onClick={() => insert(lexicons ? parse(c(`add.${b.key}.phrase`), lang, lexicons).tree[0] : undefined, tree.length - phases.cooldown.length)} />
+                    ))}
+                    {!phases.cooldown.length && <AddButton label={t("session:structure.cooldown")} category="recovery" onClick={() => insert(calm(10), tree.length)} />}
+                  </div>
+                  <ZonePersonalizationCTA className="zn-session__zone-cta" current={prefs} onSaved={() => setPrefs(loadUserZonePrefs())} />
+                </>
+              ) : (
+                <div className="zn-cluster">
+                  {EXAMPLES.map((key) => <Button key={key} variant="outline" size="sm" className="zn-compose-example" onClick={() => type(c(`examples.${key}`))}>{c(`examples.${key}`)}</Button>)}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        {!composing && <Shelf />}
+        {composing && <div className="zn-session__dock">{actions}</div>}
+      </div>
+      <ShareDialog workout={workout} open={sharing} onOpenChange={setSharing} />
+    </>
+  );
+}
+
+const barAt = (e: { currentTarget: EventTarget & HTMLElement; clientX: number }) => {
+  const bars = [...e.currentTarget.querySelectorAll(".zn-zonebar__block")];
+  const i = bars.findIndex((el) => e.clientX < el.getBoundingClientRect().right);
+  return i < 0 ? bars.length - 1 : i;
+};
+
+function AddButton({ label, category, onClick }: { label: string; category: WorkoutCategory; onClick: () => void }) {
+  return <Button variant="outline" size="sm" onClick={onClick}><CategoryIcon category={category} size="sm" />{label}</Button>;
 }

@@ -337,6 +337,17 @@
       "nowLoading": "Now Loading",
       "restLower": "repos",
       "blocksPlain": "blocks"
+    },
+    "message": {
+      "label": "Message",
+      "copied": "Message copied, paste it into your chat",
+      "failed": "The message was not copied."
+    },
+    "pace": {
+      "title": "This session sets your pace",
+      "body": "One block is set in minutes per kilometre. As a percentage of vVO2max, everyone runs it at their own level. Your session doesn't change.",
+      "keep": "Keep my pace",
+      "adapt": "Adapt to each runner"
     }
   },
   "export": {

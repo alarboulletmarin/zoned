@@ -1,3 +1,4 @@
+import { readableBlocks } from "@/lib/compose/template";
 import { LANGUAGES, fallbackChain, isOptional, type SupportedLanguage } from "@/i18n/languages";
 /**
  * The house style, for every PDF the app prints.
@@ -263,7 +264,8 @@ export function createHouse(fonts: HouseFonts, lang: SupportedLanguage = getLang
   /** Room for the phase names: a translation can run longer ("Riscaldamento"). */
   const phaseWidth = isOptional(lang) ? 62 : 44;
 
-  const runningStructure = (template: WorkoutTemplate, opts: StructureOptions = {}): Content => {
+  const runningStructure = (source: WorkoutTemplate, opts: StructureOptions = {}): Content => {
+    const template = readableBlocks(source);
     const sections: { phase: string; blocks: WorkoutBlock[] }[] = [];
     if (template.warmupTemplate?.length) sections.push({ phase: phaseLabel("warmup"), blocks: template.warmupTemplate });
     if (template.mainSetTemplate?.length) sections.push({ phase: phaseLabel("mainSet"), blocks: template.mainSetTemplate });

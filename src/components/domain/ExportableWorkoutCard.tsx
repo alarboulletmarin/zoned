@@ -19,6 +19,7 @@ import { SessionTimeline, ZoneDistribution } from "@/components/visualization";
 import type { WorkoutTemplate } from "@/types";
 import { getPeakZone } from "@/types";
 import { getWorkoutDuration } from "@/components/visualization";
+import { readableBlocks } from "@/lib/compose/template";
 import { usePickLang } from "@/lib/i18n-utils";
 
 interface ExportableWorkoutCardProps {
@@ -28,7 +29,8 @@ interface ExportableWorkoutCardProps {
 export const ExportableWorkoutCard = forwardRef<
   HTMLDivElement,
   ExportableWorkoutCardProps
->(function ExportableWorkoutCard({ workout }, ref) {
+>(function ExportableWorkoutCard({ workout: source }, ref) {
+  const workout = readableBlocks(source);
   const { t } = useTranslation(["session", "library", "common"]);
   const pickLang = usePickLang();
 

@@ -3,7 +3,7 @@ import { createAdjustedCopy } from "@/lib/workoutAdjust";
 import { createFreePlan } from "@/lib/createFreePlan";
 import { applyPlanVma } from "@/lib/planGenerator/sessionBuilder";
 import { calculateTrainingPaces, formatPaceRange } from "@/lib/planGenerator/paceEngine";
-import { createDefaultSegment, describeStep, renameCustomWorkout } from "@/lib/customWorkoutStorage";
+import { createDefaultSegment, describeStep } from "@/lib/customWorkoutStorage";
 import { describe, expect, test } from "bun:test";
 import { LANGUAGES, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
 import { extraLanguages, everyLanguage, pickField } from "./i18n-utils";
@@ -110,16 +110,6 @@ test("a step created in an optional language shows what is typed, French and Eng
   expect(createDefaultSegment("effort", "en")).toHaveProperty("descriptionEn", "");
   const step = { ...createDefaultSegment("effort", "it"), description: "Corsa" };
   expect(pickField(step, "description", "it", registry)).toBe("Corsa");
-});
-
-test("renaming never leaves the name of another language behind", () => {
-  const named = renameCustomWorkout({ name: "", nameEn: "" } as WorkoutTemplate, "Corsa", "it", registry);
-  expect(pickField(named, "name", "it", registry)).toBe("Corsa");
-  const renamed = renameCustomWorkout({ ...named, nameIt: "Corsa" } as WorkoutTemplate, "Renommee", "fr", registry);
-  for (const lang of ["fr", "en", "it"]) expect(pickField(renamed, "name", lang, registry)).toBe("Renommee");
-  // A translation that came with the copy survives a French rename (#67), unchanged rule.
-  const copy = renameCustomWorkout({ name: "A", nameEn: "B", nameIt: "C" } as unknown as WorkoutTemplate, "A2", "fr", registry);
-  expect(copy).toEqual({ name: "A2", nameEn: "B" } as WorkoutTemplate);
 });
 
 // ── Text that changed keeps every translation that is still true ──

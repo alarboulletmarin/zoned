@@ -9,6 +9,7 @@ import type { WorkoutTemplate } from "@/types";
 import { getWorkoutDuration } from "@/components/visualization";
 import i18n from "@/i18n";
 import { pickLang, pickLangArray } from "@/lib/i18n-utils";
+import { readableBlocks } from "@/lib/compose/template";
 import { triggerDownload } from "./download";
 
 /**
@@ -18,7 +19,8 @@ import { triggerDownload } from "./download";
  * so the human-readable breakdown (description → warmup/main/cooldown →
  * tips) stays consistent across surfaces.
  */
-export function formatWorkoutDescription(workout: WorkoutTemplate): string {
+export function formatWorkoutDescription(source: WorkoutTemplate): string {
+  const workout = readableBlocks(source);
   const lines: string[] = [];
   const t = (key: string) => i18n.t(`common:export.ics.${key}`);
 

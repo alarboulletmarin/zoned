@@ -13,6 +13,7 @@
  * placeholder row spanning the table.
  */
 
+import { readableBlocks } from "@/lib/compose/template";
 import type { Content, Size, TableCell } from "pdfmake/interfaces";
 import type { WorkoutTemplate, WorkoutBlock } from "@/types";
 import { CATEGORY_META, DIFFICULTY_META, getPeakZone } from "@/types";
@@ -126,7 +127,8 @@ function ruledList(h: House, items: string[]): Content {
  * @param workout - The workout template to export
  * @returns Promise that resolves when download is triggered
  */
-export async function exportToPDF(workout: WorkoutTemplate): Promise<void> {
+export async function exportToPDF(source: WorkoutTemplate): Promise<void> {
+  const workout = readableBlocks(source);
   try {
     const { pdfMake, fonts } = await preparePdfMake();
     const h = createHouse(fonts);

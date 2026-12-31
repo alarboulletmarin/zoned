@@ -125,7 +125,8 @@ function StepRow({ step, path, ctx }: { step: WorkoutStepSegment; path: string; 
   const localize = useLocalize();
   const description = localize.text(step, "description", { kind: "step" });
   const label = stripLeadingDuration(description.value, step.durationSec);
-  const target = stepTarget(step.zone, ctx.userZones, { paces: ctx.paces });
+  // An imposed pace is already in the label: the zone's range beside it would contradict it.
+  const target = step.paceSecPerKm ? null : stepTarget(step.zone, ctx.userZones, { paces: ctx.paces });
   const extra =
     step.elevationGainM != null && step.elevationGainM > 0 ? `+${step.elevationGainM} m D+` : null;
   const sub = [target, extra]

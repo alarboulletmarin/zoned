@@ -337,6 +337,17 @@
       "nowLoading": "Caricamento",
       "restLower": "riposo",
       "blocksPlain": "blocchi"
+    },
+    "message": {
+      "label": "Messaggio",
+      "copied": "Messaggio copiato, incollalo nella tua chat",
+      "failed": "Il messaggio non è stato copiato."
+    },
+    "pace": {
+      "title": "Questa seduta impone il tuo ritmo",
+      "body": "Un blocco è impostato in minuti al chilometro. In percentuale della VAM, ognuno lo corre al proprio livello. La tua seduta non cambia.",
+      "keep": "Tieni il mio ritmo",
+      "adapt": "Adatta a ognuno"
     }
   },
   "export": {

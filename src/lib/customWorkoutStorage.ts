@@ -5,7 +5,7 @@ import { triggerDownload } from "@/lib/export/download";
 import { AppFailure } from "@/lib/failure";
 
 const STORAGE_KEY = "zoned-custom-workouts";
-const MAX_WORKOUTS = 20;
+const MAX_WORKOUTS = 200;
 const CUSTOM_ID_PREFIX = "CUSTOM-";
 
 export function getCustomWorkouts(): WorkoutTemplate[] {
@@ -22,10 +22,22 @@ export function getCustomWorkout(id: string): WorkoutTemplate | undefined {
   return getCustomWorkouts().find((w) => w.id === id);
 }
 
-export function saveCustomWorkout(workout: WorkoutTemplate): void {
+/** Another window saved or deleted this workout since the caller last saw it. */
+export class WorkoutChangedElsewhere extends Error {}
+
+/**
+ * `seen` is what the caller last read or wrote (`null`: nothing was stored).
+ * Given, the write is refused when the store holds something else, so two
+ * windows on one workout cannot overwrite each other in silence. Returns what
+ * was stored, to pass back as `seen` next time.
+ */
+export function saveCustomWorkout(workout: WorkoutTemplate, seen?: WorkoutTemplate | null): WorkoutTemplate {
   const workouts = getCustomWorkouts();
   const normalized = normalizeWorkoutStructureSource(workout);
   const index = workouts.findIndex((w) => w.id === workout.id);
+  if (seen !== undefined && JSON.stringify(workouts[index] ?? null) !== JSON.stringify(seen)) {
+    throw new WorkoutChangedElsewhere(workout.id);
+  }
   if (index >= 0) {
     workouts[index] = normalized;
   } else {
@@ -37,6 +49,8 @@ export function saveCustomWorkout(workout: WorkoutTemplate): void {
     workouts.push(normalized);
   }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(workouts));
+  // Read back: JSON drops `undefined`, and the comparison above is on stored text.
+  return JSON.parse(JSON.stringify(normalized)) as WorkoutTemplate;
 }
 
 export function deleteCustomWorkout(id: string): void {
@@ -182,18 +196,4 @@ export function describeStep(
 ): WorkoutStepSegment {
   const kept = withoutOptional(step, "description", registry);
   return { ...kept, description, ...(isOptional(lang) ? { descriptionEn: description || undefined } : {}) };
-}
-
-/**
- * The builder is single-language (#67), so it mirrors the name into its English
- * twin. A workout adapted from the catalogue arrives with a real translation,
- * though, and mirroring would destroy it on the first keystroke, so mirror only
- * while the two are already the same, i.e. a workout built from scratch. Typed
- * in an optional language, the name shows everywhere, that language included.
- * Optional twins always go: they carry the previous name.
- */
-export function renameCustomWorkout(
-  workout: WorkoutTemplate, name: string, lang: string, registry: LanguageRegistry = LANGUAGES,
-): WorkoutTemplate {
-  return { ...withoutOptional(workout, "name", registry), name, nameEn: isOptional(lang) || workout.nameEn === workout.name ? name : workout.nameEn };
 }
