@@ -90,7 +90,6 @@ import { computeTrailMetrics } from "@/lib/workoutMetrics";
 import { MuscleGroupBadges } from "@/components/domain/MuscleGroupBadge";
 import { StrengthExerciseList } from "@/components/domain/StrengthExerciseList";
 import { loadUserZonePrefs, calculateAllZones } from "@/lib/zones";
-import { hasAdjustableParams } from "@/lib/workoutAdjust";
 import {
   createCustomWorkoutId,
   isCustomWorkoutId,
@@ -259,9 +258,9 @@ export function WorkoutDetailPage() {
   const peakZone = getPeakZone(workout);
   const workoutDiscipline = getWorkoutDiscipline(workout);
   // Adjusting means copying: a workout already living in My Workouts is edited
-  // in place instead, and one with no number to move has nothing to offer.
+  // in place instead, and the builder only knows running.
   const isOwnWorkout = isCustomWorkoutId(workout.id);
-  const canAdjust = !isOwnWorkout && hasAdjustableParams(workout);
+  const canAdjust = !isOwnWorkout && workoutDiscipline === "running";
   // Plan context: duration from plan generation (volume-scaled, may differ for long runs)
   const planEstimatedDuration = locationState?.estimatedDurationMin;
   const planTargetDistanceKm = locationState?.targetDistanceKm;
@@ -364,7 +363,7 @@ export function WorkoutDetailPage() {
   const category = t(`library:metaLine.category.${workout.category}`);
   // Minuscule en milieu de ligne, sauf pour un sigle (VMA session).
   const kind = /^\p{Lu}\p{Ll}/u.test(category) ? category.charAt(0).toLocaleLowerCase() + category.slice(1) : category;
-  const metaShort = [workout.id, kind, discipline].filter(Boolean).join(", ");
+  const metaShort = [isCustomWorkoutId(workout.id) ? null : workout.id, kind, discipline].filter(Boolean).join(", ");
   if (discipline) metaParts.push(discipline);
   if (workout.environment.requiresTrack) metaParts.push(t("library:metaLine.terrain.track"));
   if (workout.environment.requiresHills && !hasTrail) metaParts.push(t("library:metaLine.terrain.hills"));

@@ -730,44 +730,12 @@
   }
 }
 
-/* ══ WorkoutParameterPanel ═══════════════════════════════════════════════ */
-
-.zn-params {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-11);
-  padding: var(--pad-card-sm);
-
-  background: var(--surface-card);
-  border: var(--border-rule);
-  border-radius: var(--r-2xl);
-}
-
-.zn-params__title {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono-sm);
-  letter-spacing: var(--ls-mono-label);
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
+/* ══ Block settings (compose) ═══════════════════════════════════════════════ */
 
 .zn-params__hint {
   margin: var(--sp-2) 0 0;
   font: var(--type-caption);
   color: var(--text-muted);
-}
-
-.zn-params__phase {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-8);
-}
-
-.zn-params__phase-title {
-  margin: 0;
-  font: var(--fw-semibold) var(--fs-body-sm) / 1.2 var(--font-display);
-  letter-spacing: var(--ls-h4);
 }
 
 .zn-params__row {
@@ -794,25 +762,6 @@
 
 .zn-params__context {
   color: var(--text-muted);
-}
-
-.zn-params__fields {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  flex: none;
-}
-
-/* Out of the recommended range is a warning, and the system's warning is the
-   accent, as type, next to the range it names. */
-.zn-params__warning {
-  margin: 0;
-  font: var(--type-caption);
-  color: var(--text-link);
-}
-
-.zn-params__warning:empty {
-  display: none;
 }
 
 /* ══ ZonePersonalizationCTA ══════════════════════════════════════════════

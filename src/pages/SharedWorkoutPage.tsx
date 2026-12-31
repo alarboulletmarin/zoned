@@ -1,5 +1,5 @@
 import { PageLine } from "@/components/layout/PageLine";
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
@@ -8,8 +8,9 @@ import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo";
-import { ZoneBar, toZoneBarBlocks } from "@/components/visualization/ZoneBar";
-import { ZoneScale } from "@/components/visualization/ZoneScale";
+import { SessionStructure } from "@/components/domain/session/SessionStructure";
+import { ZonePersonalizationCTA } from "@/components/domain/ZonePersonalizationCTA";
+import { calculateAllZones, loadUserZonePrefs } from "@/lib/zones";
 import { formatDurationMinutes } from "@/components/visualization/transforms";
 import {
   decodeSharedWorkout,
@@ -18,18 +19,13 @@ import {
 import {
   getStructuredWorkoutDurationMinutes,
   getWorkoutPhaseSteps,
-  summarizeWorkoutSteps,
 } from "@/lib/workoutStructure";
+import { received } from "@/lib/compose/template";
 import { saveCustomWorkout } from "@/lib/customWorkoutStorage";
-import { useLanguage } from "@/lib/i18n-utils";
 import type { WorkoutPhaseKey } from "@/types";
 import { failureReason } from "@/lib/failure";
 
-const PHASES: { key: WorkoutPhaseKey; labelKey: string }[] = [
-  { key: "warmup", labelKey: "workoutBuilder.warmup" },
-  { key: "main", labelKey: "workoutBuilder.mainSet" },
-  { key: "cooldown", labelKey: "workoutBuilder.cooldown" },
-];
+const PHASES: { key: WorkoutPhaseKey }[] = [{ key: "warmup" }, { key: "main" }, { key: "cooldown" }];
 
 /**
  * A session that arrived by link.
@@ -42,12 +38,14 @@ export function SharedWorkoutPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { t } = useTranslation(["calculators", "session", "common"]);
-  const lang = useLanguage();
+
+  const [prefs, setPrefs] = useState(loadUserZonePrefs);
+  const zones = useMemo(() => (prefs ? calculateAllZones(prefs) : undefined), [prefs]);
 
   const encoded = searchParams.get("d");
   const workout = useMemo(() => {
     const payload = encoded ? decodeSharedWorkout(encoded) : null;
-    return payload ? sharedWorkoutToTemplate(payload) : null;
+    return payload ? received(sharedWorkoutToTemplate(payload)) : null;
   }, [encoded]);
 
   if (!workout) {
@@ -79,12 +77,7 @@ export function SharedWorkoutPage() {
   }
 
   const totalMin = getStructuredWorkoutDurationMinutes(workout);
-  const phases = PHASES.map(({ key, labelKey }) => ({
-    key,
-    label: t(`calculators:${labelKey}`),
-    steps: getWorkoutPhaseSteps(workout, key),
-  })).filter((phase) => phase.steps.length > 0);
-  const blockCount = phases.reduce((sum, phase) => sum + phase.steps.length, 0);
+  const blockCount = PHASES.reduce((sum, { key }) => sum + getWorkoutPhaseSteps(workout, key).length, 0);
 
   const handleAdd = () => {
     try {
@@ -98,7 +91,7 @@ export function SharedWorkoutPage() {
       return;
     }
     toast.success(t("calculators:workoutBuilder.workoutSaved"));
-    navigate(`/workout/builder/${workout.id}`);
+    navigate(`/workout/${workout.id}`);
   };
 
   return (
@@ -132,56 +125,9 @@ export function SharedWorkoutPage() {
           </div>
         </header>
 
-        {/* The profile, then the legend that names the ramp it is drawn in. */}
-        <section
-          className="zn-stack"
-          style={{ "--gap": "var(--sp-12)" } as CSSProperties}
-          aria-labelledby="shared-profile"
-        >
-          <h2 id="shared-profile" className="zn-title" data-level="3">
-            {t("calculators:workoutBuilder.preview")}
-          </h2>
-          <div>
-            <ZoneBar
-              blocks={toZoneBarBlocks(workout)}
-              height={112}
-              className="zn-session__profile"
-            />
-            <div className="zn-session__axis">
-              <span className="zn-kicker zn-kicker--inline">
-                {t("session:screen.axisStart")}
-              </span>
-              <span className="zn-kicker zn-kicker--inline">
-                {t("session:screen.axisEnd", {
-                  duration: formatDurationMinutes(totalMin),
-                })}
-              </span>
-            </div>
-          </div>
-          <ZoneScale />
-        </section>
-
-        <section
-          className="zn-stack"
-          style={{ "--gap": "var(--sp-8)" } as CSSProperties}
-          aria-labelledby="shared-phases"
-        >
-          <h2 id="shared-phases" className="zn-title" data-level="3">
-            {t("session:screen.structureTitle")}
-          </h2>
-          <div>
-            {phases.map((phase) => (
-              <div key={phase.key} className="zn-shared__phase">
-                <span className="zn-kicker zn-kicker--inline">
-                  {phase.label}
-                </span>
-                <p className="zn-body zn-body--sm">
-                  {summarizeWorkoutSteps(phase.steps, lang)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <SessionStructure workout={workout} userZones={zones} duration={totalMin}>
+          <ZonePersonalizationCTA className="zn-session__zone-cta" current={prefs} onSaved={() => setPrefs(loadUserZonePrefs())} />
+        </SessionStructure>
       </div>
 
       {/* Thumb-zone call on a phone. */}

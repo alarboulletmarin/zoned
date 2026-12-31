@@ -1,0 +1,49 @@
+/* Le créateur de séance : seulement ce que les autres feuilles n'ont pas. */
+.zn-compose-say { position: relative; }
+.zn-compose-say textarea.zn-contrib-input { min-block-size: 56px; padding: 15px 52px 15px var(--sp-8); font: var(--type-body); overflow: hidden; border-radius: var(--r-xl); }
+.zn-compose-say > .zn-btn { position: absolute; inset-block-start: 7px; inset-inline-end: 7px; }
+.zn-compose-example { flex-shrink: 1; white-space: normal; text-align: start; }
+.zn-compose-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--hit-min); align-items: center; }
+.zn-compose-grip { display: grid; place-items: center; block-size: var(--hit-min); color: var(--text-faint); cursor: grab; touch-action: none; }
+.zn-compose-grip:empty { cursor: default; }
+.zn-plist [data-row] { background: var(--surface-card); }
+.zn-plist [data-dragging] { position: relative; z-index: 2; border-radius: var(--r-md); box-shadow: var(--shadow-block); }
+.zn-plist:has([data-dragging]) [data-row]:not([data-dragging]) { transition: transform var(--dur-fast) var(--ease-out); }
+.zn-compose-inside { margin-inline-start: var(--sp-4); }
+.zn-compose-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: var(--sp-3); }
+.zn-compose-zones .zn-chip { justify-content: flex-start; min-block-size: var(--hit-min); text-align: start; }
+.zn-compose-zones small { display: block; }
+.zn-compose-body { min-inline-size: 0; }
+@media (min-width: 1024px) { .zn-session__structure > .zn-compose-body { grid-column: 2; grid-row: 1 / 4; } }
+.zn-share-dialog__actions:has(> :nth-child(5)) { gap: var(--sp-2); }
+.zn-share-dialog__actions:has(> :nth-child(5)) .zn-share-dialog__action-label { font-size: 11px; letter-spacing: -0.01em; }
+/* À 360 px, l'icône d'un bouton sans texte reste : c'est tout ce qu'il a. */
+@media (max-width: 360px) { .zn-session__dock .zn-session__actions > .zn-btn[aria-label] > svg { display: block !important; } }
+/* Les actions sont rendues aux deux places, la largeur choisit : sous le nom, ou en bas sur téléphone. */
+@media (min-width: 641px) { .zn-compose > .zn-session__dock { display: none; } }
+.zn-compose .zn-session__dock .zn-btn:disabled { color: var(--text-faint); box-shadow: none; }
+@media (pointer: coarse) { .zn-compose .zn-build__name, .zn-compose .zn-compose-inside, .zn-compose .zn-btn[data-size="icon"] { min-block-size: var(--hit-min); min-inline-size: var(--hit-min); } }
+/* Un champ atteint au clavier du téléphone reste sous le profil collé. */
+@media (min-height: 640px) and (max-width: 1023px) { .zn-compose-body :is(input, textarea, button) { scroll-margin-block: 220px 88px; } }
+/* Les réglages d'un bloc, dépliés dans la liste. */
+.zn-compose-edit { display: flex; flex-direction: column; gap: var(--sp-8); margin: var(--sp-1) 0 var(--sp-4); padding: var(--sp-6) var(--sp-4); background: var(--surface-band); border-radius: var(--r-lg); animation: fade-in var(--dur-base) var(--ease-out); }
+.zn-compose-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.zn-compose-line > .zn-segmented { flex: 1 1 260px; }
+.zn-compose-stepper { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; }
+.zn-compose-stepper .zn-numfield { background: var(--surface-card); }
+.zn-compose-count { display: flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
+.zn-compose-count .zn-numfield { --field-w: 2.4ch; }
+.zn-compose-count .zn-plist__counter { flex: 1; min-block-size: var(--hit-min); }
+.zn-compose-count .zn-plist__counter svg { color: var(--text-faint); transition: rotate var(--dur-fast) var(--ease-out); }
+.zn-compose-count .zn-plist__counter[aria-expanded="true"] svg { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .zn-compose-edit { animation: none; } }
+.zn-compose-zones .zn-chip { padding-inline: var(--sp-4); gap: var(--sp-2); min-inline-size: 0; }
+@media (max-width: 640px) {
+  .zn-compose-edit { margin-inline: calc(-1 * var(--sp-2)); padding-inline: var(--sp-3); }
+  .zn-compose-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .zn-compose-zones .zn-chip { padding-inline: var(--sp-3); font-size: 13px; }
+  .zn-compose-edit .zn-segmented button { padding-inline: 2px; font-size: 13px; }
+  .zn-compose-line { justify-content: center; }
+}
+@media (max-width: 370px) { .zn-compose-count, .zn-compose-count .zn-compose-stepper, .zn-compose-count .zn-plist__counter { gap: 0; } .zn-compose-count .zn-plist__counter { padding-inline: 2px; } .zn-compose-zones .zn-zone-swatch { display: none; } .zn-compose-edit .zn-segmented button { font-size: 12px; } }
+.zn-compose-last { display: flex; align-items: center; gap: var(--sp-4); min-block-size: var(--hit-min); padding-inline: var(--sp-4); font: var(--type-body-sm, var(--fw-regular) var(--fs-body-sm) / 1.3 var(--font-text)); color: var(--text-muted); cursor: pointer; }

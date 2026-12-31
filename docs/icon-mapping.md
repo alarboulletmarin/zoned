@@ -141,7 +141,7 @@ Deux reprises directes de l'ancien set n'avaient aucun rapport avec ce qu'elles 
 | `Heart` | `favorite` | oui | exact | — |
 | `Pencil` | `edit` | oui | exact | — |
 | `Plus` | `add` | oui | exact | — |
-| `Minus` | `remove` | oui | exact | export jamais importé |
+| `Minus` | `remove` | oui | exact | — |
 | `Copy` | `content_copy` | oui | exact | — |
 | `Share` | `share` | oui | **approchant** | Lucide = flèche hors boîte (proche de `ios_share`), Material = nœuds reliés |
 | `Eye` | `visibility` | oui | exact | — |

@@ -160,7 +160,7 @@ export function ClimbFact({ workout }: { workout: AnyWorkoutTemplate }) {
  * La ligne des faits, qui passe à la ligne si besoin. Aucun séparateur : un
  * point médian en fin de ligne est ce qu'on obtient dès qu'un fait manque.
  */
-function WorkoutFacts({
+export function WorkoutFacts({
   id,
   workout,
   className,
