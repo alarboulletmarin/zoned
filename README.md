@@ -8,7 +8,7 @@ Free running training plans and workouts, explained by the science. No account, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/home_en_dark.png" />
-  <img src="assets/home_en_light.png" alt="The Zoned home page: What am I running today?" />
+  <img src="assets/home_en_light.png" alt="The Zoned home page: I'm training for a 10K in 12 weeks and I run 3 times a week, with the plan it gives" />
 </picture>
 
 **[zoned.run](https://zoned.run)** · [English](https://zoned.run/?lang=en) · [Changelog](CHANGELOG.md) · [Agent API](docs/agent-api.md) · [Contributing](CONTRIBUTING.md)

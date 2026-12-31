@@ -1,3 +1,4 @@
+import { Link, type To } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { ZoneBadge } from "@/components/domain/ZoneBadge";
@@ -23,6 +24,8 @@ interface ZoneScaleProps {
    * that looks pressable and does nothing is a promise the screen breaks.
    */
   onToggle?: (zone: ZoneNumber) => void;
+  /** Makes each entry a link, where another page does the filtering. */
+  linkTo?: (zone: ZoneNumber) => To;
   /** The zones currently on, with `onToggle`. */
   selected?: readonly ZoneNumber[];
   className?: string;
@@ -47,6 +50,7 @@ export function ZoneScale({
   showTitle = true,
   title,
   onToggle,
+  linkTo,
   selected = [],
   className,
 }: ZoneScaleProps) {
@@ -76,6 +80,14 @@ export function ZoneScale({
             >
               <ZoneBadge zone={zone} showLabel />
             </button>
+          ))}
+        </span>
+      ) : linkTo ? (
+        <span className="zn-zonescale__items">
+          {zones.map((zone) => (
+            <Link key={zone} to={linkTo(zone)} className="zn-zonescale__toggle">
+              <ZoneBadge zone={zone} showLabel />
+            </Link>
           ))}
         </span>
       ) : (

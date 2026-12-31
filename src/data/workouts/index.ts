@@ -101,13 +101,13 @@ export async function loadDisciplineWorkouts(
     return disciplineLoadingPromises[discipline]!;
   }
 
+  // A load that failed is forgotten too: the next caller tries again.
   const promise = (async () => {
     const data = await disciplineLoaders[discipline]();
     registerCollection(`workouts-${discipline}`, data.templates);
     disciplineCache[discipline] = data.templates;
-    delete disciplineLoadingPromises[discipline];
     return data.templates;
-  })();
+  })().finally(() => delete disciplineLoadingPromises[discipline]);
 
   disciplineLoadingPromises[discipline] = promise;
   return promise;
@@ -160,9 +160,8 @@ export async function loadCategory(
     const data = await loader();
     registerCollection(`workouts-${category === "vma_intervals" ? "vma" : category}`, data.templates);
     categoryCache[category] = data.templates;
-    delete categoryLoadingPromises[category];
     return data.templates;
-  })();
+  })().finally(() => delete categoryLoadingPromises[category]);
 
   categoryLoadingPromises[category] = loadPromise;
   return loadPromise;
@@ -186,9 +185,10 @@ export async function loadAllWorkouts(): Promise<WorkoutTemplate[]> {
   allWorkoutsLoadingPromise = (async () => {
     const results = await Promise.all(categories.map(loadCategory));
     allWorkoutsCache = results.flat();
-    allWorkoutsLoadingPromise = null;
     return allWorkoutsCache;
-  })();
+  })().finally(() => {
+    allWorkoutsLoadingPromise = null;
+  });
 
   return allWorkoutsLoadingPromise;
 }

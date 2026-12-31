@@ -1,5 +1,5 @@
 import { ActivityIcon } from "@/components/domain/ActivityIcon";
-import { FinishIcon } from "@/components/domain/ConceptIcon";
+import { RaceDay } from "@/components/domain/plan/RaceDay";
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { usePickLang, usePickLocale } from "@/lib/i18n-utils";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -197,16 +197,10 @@ export function PlanDayList({
       return (
         <div key={index} className="zn-plansess" data-kind={slot.kind}>
           {intermediate && <span className="zn-plansess__tag">{t("page.race.intermediate")}</span>}
-          <div className="zn-plansess__race">
-            <FinishIcon size={20} />
-            <span className="zn-plansess__racename">
-              <span>{intermediate ? t("page.race.intermediate") : t("page.race.title")}</span>
-              {sub && <span className="zn-plansess__racesub">{sub}</span>}
-              {!intermediate && raceDayAdvice(pickLang(session, "notes")).map((line) => (
-                <span key={line} className="zn-plansess__racesub">{line}</span>
-              ))}
-            </span>
-          </div>
+          <RaceDay
+            title={intermediate ? t("page.race.intermediate") : t("page.race.title")}
+            lines={[sub, ...(intermediate ? [] : raceDayAdvice(pickLang(session, "notes")))]}
+          />
         </div>
       );
     }

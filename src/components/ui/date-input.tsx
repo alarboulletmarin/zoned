@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Calendar as CalendarIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import type { CalendarProps } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
@@ -13,11 +14,31 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Calendar } from "@/components/ui/calendar";
 import { pickLocale } from "@/lib/i18n-utils";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { failureReason, type FailureReason } from "@/lib/failure";
 import { cn } from "@/lib/utils";
 import type { Matcher } from "react-day-picker";
+
+/* Le calendrier (react-day-picker) arrive à la première ouverture : un champ
+   fermé, sur une page qui n'en demande peut-être jamais la date, ne le paie pas.
+   S'il n'arrive pas, le panneau le dit : la page et la saisie restent. */
+type Loaded = { default: ComponentType<CalendarProps> };
+const Calendar = lazy(() =>
+  import("@/components/ui/calendar").then<Loaded, Loaded>(
+    (m) => ({ default: m.Calendar }),
+    (cause: unknown) => ({ default: () => <CalendarFailed reason={failureReason(cause)} /> }),
+  ),
+);
+
+function CalendarFailed({ reason }: { reason: FailureReason }) {
+  const { t } = useTranslation("common");
+  return (
+    <p role="alert" className="zn-body zn-body--sm zn-date-input__failed">
+      {t(`failure.${reason}`)}
+    </p>
+  );
+}
 
 interface DateInputProps {
   value?: string;
@@ -29,6 +50,8 @@ interface DateInputProps {
   disabled?: boolean;
   id?: string;
   "aria-label"?: string;
+  /** Replaces the field's own face, paint included: a word of a sentence. */
+  face?: ReactNode;
 }
 
 function isoToDate(iso: string): Date {
@@ -106,6 +129,7 @@ function DateInput({
   disabled,
   id,
   "aria-label": ariaLabel,
+  face: ownFace,
 }: DateInputProps) {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation("common");
@@ -147,46 +171,47 @@ function DateInput({
 
   const label = ariaLabel ?? t("actions.pickDate");
 
-  const face = (
-    <>
-      <span className="zn-date-input__value">
-        {value ? formatDisplayDate(value) : placeholder ?? defaultPlaceholder}
-      </span>
-      <CalendarIcon className="zn-date-input__icon" />
-    </>
-  );
+  const trigger = (gesture: Pick<ComponentProps<"button">, "aria-haspopup" | "aria-expanded" | "onClick"> = {}) => {
+    const shared = { id, disabled, "aria-label": ariaLabel, ...gesture };
+    return ownFace ? (
+      <button type="button" className={className} {...shared}>
+        {ownFace}
+      </button>
+    ) : (
+      <Button
+        variant="outline"
+        data-placeholder={value ? undefined : ""}
+        className={cn("zn-date-input", className)}
+        {...shared}
+      >
+        <span className="zn-date-input__value">
+          {value ? formatDisplayDate(value) : placeholder ?? defaultPlaceholder}
+        </span>
+        <CalendarIcon className="zn-date-input__icon" />
+      </Button>
+    );
+  };
 
   const calendar = (
-    <Calendar
-      mode="single"
-      captionLayout="dropdown"
-      selected={selected}
-      onSelect={handleSelect}
-      defaultMonth={months.defaultMonth}
-      startMonth={months.startMonth}
-      endMonth={months.endMonth}
-      disabled={disabledMatcher.length > 0 ? disabledMatcher : undefined}
-      autoFocus
-    />
+    <Suspense fallback={<div className="zn-date-input__wait" aria-busy="true" />}>
+      <Calendar
+        mode="single"
+        captionLayout="dropdown"
+        selected={selected}
+        onSelect={handleSelect}
+        defaultMonth={months.defaultMonth}
+        startMonth={months.startMonth}
+        endMonth={months.endMonth}
+        disabled={disabledMatcher.length > 0 ? disabledMatcher : undefined}
+        autoFocus
+      />
+    </Suspense>
   );
 
   if (compact) {
     return (
       <>
-        <Button
-          id={id}
-          type="button"
-          variant="outline"
-          disabled={disabled}
-          aria-label={ariaLabel}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          data-placeholder={value ? undefined : ""}
-          className={cn("zn-date-input", className)}
-          onClick={() => setOpen(true)}
-        >
-          {face}
-        </Button>
+        {trigger({ "aria-haspopup": "dialog", "aria-expanded": open, onClick: () => setOpen(true) })}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetContent side="bottom" className="zn-date-input__sheet">
             <SheetHeader>
@@ -201,18 +226,7 @@ function DateInput({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          id={id}
-          variant="outline"
-          disabled={disabled}
-          aria-label={ariaLabel}
-          data-placeholder={value ? undefined : ""}
-          className={cn("zn-date-input", className)}
-        >
-          {face}
-        </Button>
-      </PopoverTrigger>
+      <PopoverTrigger asChild>{trigger()}</PopoverTrigger>
       {/* `collisionPadding` : la grille fait ~320px et le champ prend toute la
           colonne, donc le panneau touchait le bord de la fenêtre sur une
           fenêtre étroite. */}

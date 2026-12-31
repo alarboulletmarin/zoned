@@ -1261,8 +1261,7 @@
       "title": "Over how many weeks?",
       "lede": "{{goal}}. You can extend the plan later.",
       "weeks": "weeks",
-      "range": "From {{start}} to {{end}}",
-      "prebuilt": "{{name}} lasts {{count}} weeks."
+      "range": "From {{start}} to {{end}}"
     },
     "path": {
       "title": "A ready-made plan, or a tailored one?",

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { generatePlan } from "@/lib/planGenerator";
 import { failureReason, type FailureReason } from "@/lib/failure";
 import { getWorkoutById, getWorkoutByIdSync } from "@/data/workouts";
 import { usePickLang } from "@/lib/i18n-utils";
@@ -22,12 +21,17 @@ export interface LivePlan {
   error: FailureReason | null;
   /** Une génération dure depuis plus de 300 ms. */
   busy: boolean;
+  /** `plan` répond bien à la demande en cours, pas à la précédente. */
+  fresh: boolean;
 }
 
 /**
  * Le plan généré en direct, sans être enregistré. Chaque demande rend la
  * précédente caduque : un résultat qui arrive après une demande plus récente
  * est jeté, l'aperçu ne montre jamais un plan périmé.
+ *
+ * Le générateur se charge à la première demande : l'accueil appelle ce hook
+ * sans le faire entrer dans la page.
  */
 export function useLivePlan(config: AssistedPlanConfig | null): LivePlan {
   const key = config ? JSON.stringify(config) : "";
@@ -51,7 +55,7 @@ export function useLivePlan(config: AssistedPlanConfig | null): LivePlan {
     }, BUSY_AFTER_MS);
     const run = () => {
       if (request !== latest.current) return undefined;
-      return generatePlan(current).then(
+      return import("@/lib/planGenerator").then((m) => m.generatePlan(current)).then(
         (plan) => {
           if (request === latest.current) setState({ key, plan, error: null });
         },
@@ -67,10 +71,10 @@ export function useLivePlan(config: AssistedPlanConfig | null): LivePlan {
     return () => window.clearTimeout(timer);
   }, [key]);
 
-  if (!config) return { plan: null, error: null, busy: false };
+  if (!config) return { plan: null, error: null, busy: false, fresh: false };
   // Une erreur ne vaut que pour la demande qui l'a produite.
   const error = state.key === key ? state.error : null;
-  return { plan: error ? null : state.plan, error, busy };
+  return { plan: error ? null : state.plan, error, busy, fresh: state.key === key && !error };
 }
 
 /**

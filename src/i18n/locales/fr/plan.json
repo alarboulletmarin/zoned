@@ -1261,8 +1261,7 @@
       "title": "Sur combien de semaines ?",
       "lede": "{{goal}}. Tu pourras prolonger le plan plus tard.",
       "weeks": "semaines",
-      "range": "Du {{start}} au {{end}}",
-      "prebuilt": "{{name}} dure {{count}} semaines."
+      "range": "Du {{start}} au {{end}}"
     },
     "path": {
       "title": "Un plan tout fait, ou sur mesure ?",

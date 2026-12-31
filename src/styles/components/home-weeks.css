@@ -1,0 +1,250 @@
+/* The plan of the home page, one bar a week.
+
+   Height is kilometres (--h, a share of the longest week), ink is effort: the
+   shares of steady and hard time (--mid, --hard) are painted from the top
+   down. The Point stands on the chosen bar and runs to the next one.
+
+   Two things move here, and only here: the Point and the height of the bars.
+   Both answer a gesture. The Point can also be picked up and thrown
+   (usePointThrow). The duration is a multiple of a motion token, so the
+   reduced-motion setting brings it down with the others. */
+
+.zn-hweeks {
+  --bar-max: 210px;
+  --point: 118px;
+  --gap: var(--sp-3);
+  --run: calc(var(--dur-slow) * 3);
+
+  /* On the last bar of a long plan the frame of the Point is wider than what is
+     left of a phone: it may use the side margin, never scroll the page. */
+  margin-inline: calc(var(--pad-screen-x) * -1);
+  padding-inline: var(--pad-screen-x);
+  overflow-x: clip;
+}
+
+.zn-hweeks__plot {
+  position: relative;
+  /* The Point's head stays inside, above the longest week. */
+  block-size: calc(var(--bar-max) + var(--point) * 0.86);
+}
+
+.zn-hweeks__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--gap);
+}
+
+/* The whole column answers a press, not only the painted bar. */
+.zn-hweeks__week {
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.zn-hweeks__week:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--r-sm);
+}
+
+.zn-hweeks__bar {
+  --easy: var(--zone-2);
+  inline-size: 100%;
+  block-size: calc(var(--h) * var(--bar-max));
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: linear-gradient(
+    var(--zone-6) var(--hard),
+    var(--zone-4) var(--hard) calc(var(--hard) + var(--mid)),
+    var(--easy) calc(var(--hard) + var(--mid))
+  );
+  transition: block-size var(--run) var(--ease-out);
+}
+
+.zn-hweeks__week[aria-pressed="true"] .zn-hweeks__bar,
+.zn-hweeks__week[data-aim] .zn-hweeks__bar {
+  --easy: var(--zone-3);
+}
+
+.zn-hweeks__week:hover .zn-hweeks__bar {
+  opacity: 0.8;
+}
+
+/* 360 by 320 is the frame every pose is drawn in. Its soles end 7% above the
+   bottom of the frame. */
+.zn-hweeks__point {
+  position: absolute;
+  inset-block-end: calc(var(--h) * var(--bar-max) - var(--point) * 0.064);
+  inline-size: var(--point);
+  block-size: calc(var(--point) * 320 / 360);
+  margin-inline-start: calc(var(--point) * -0.53);
+  pointer-events: none;
+  transition:
+    inset-inline-start var(--run) var(--ease-in-out),
+    inset-block-end var(--run) var(--ease-in-out);
+}
+
+/* Only its ink can be picked up: around it, the bars behind still answer. A
+   finger on it carries it, and does not scroll the page. */
+.zn-hweeks__point * {
+  pointer-events: visiblePainted;
+  cursor: grab;
+}
+
+.zn-hweeks__point {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zn-hweeks__point[data-held] {
+  z-index: 1;
+  transition: none;
+}
+
+.zn-hweeks__point[data-held] * {
+  cursor: grabbing;
+}
+
+.zn-hweeks__point > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The run cycle has a tighter frame, 280 by 270: same scale, same ground. */
+.zn-hweeks__run {
+  --rc-start: 0ms;
+  position: absolute;
+  inset-inline-start: 11%;
+  inset-block-end: 3%;
+  inline-size: 78%;
+}
+
+.zn-hweeks__run .zn-run-cycle {
+  inline-size: 100%;
+}
+
+.zn-hweeks__run[data-to="left"] {
+  transform: scaleX(-1);
+}
+
+/* ── the phases ───────────────────────────────────────────────────────── */
+
+.zn-hweeks__phases {
+  display: flex;
+  gap: var(--gap);
+  border-block-start: var(--border-rule);
+}
+
+.zn-hweeks__phase {
+  flex: var(--n) 1 0;
+  position: relative;
+  min-inline-size: 0;
+  block-size: 30px;
+  border-inline-start: var(--border-rule);
+  font: var(--type-mono);
+  color: var(--text-faint);
+}
+
+.zn-hweeks__phase > span {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-start: var(--sp-4);
+  white-space: nowrap;
+}
+
+/* The last phase is a week or two: its name ends on the edge of the chart, and
+   its paper covers the rule it may run over. */
+.zn-hweeks__phase:last-child:not(:first-child) > span {
+  inset-inline: auto 0;
+  padding-inline-start: var(--sp-2);
+  background: var(--surface-page);
+}
+
+.zn-hweeks__phase[data-on] {
+  font-weight: var(--fw-semibold);
+  color: var(--text-body);
+}
+
+/* The rule thickens under the weeks of the current phase. */
+.zn-hweeks__phase[data-on]::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto -1px;
+  block-size: 4px;
+  background: var(--line-strong);
+}
+
+/* ── the legend ───────────────────────────────────────────────────────── */
+
+.zn-hweeks__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-12);
+  margin-block-start: var(--sp-3);
+}
+
+.zn-hweeks__inks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-9);
+}
+
+.zn-hweeks__inks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.zn-hweeks__inks > span::before {
+  content: "";
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: var(--r-xs);
+  background: var(--zone-2);
+}
+
+.zn-hweeks__inks > [data-ink="steady"]::before { background: var(--zone-4); }
+.zn-hweeks__inks > [data-ink="hard"]::before { background: var(--zone-6); }
+
+@media (max-width: 640px) {
+  .zn-hweeks {
+    --bar-max: 150px;
+    --point: 78px;
+    --gap: 3px;
+  }
+
+  /* The four names on one line: smaller, and each under a short tick, so that
+     the last one, right-aligned, may start before its own. */
+  .zn-hweeks__phases {
+    block-size: 27px;
+  }
+
+  .zn-hweeks__phase {
+    block-size: 8px;
+    font-size: var(--fs-mono-xs);
+  }
+
+  /* Höhepunkt, Puesta a punto: longer names, smaller again. */
+  .zn-hweeks__phase:lang(de),
+  .zn-hweeks__phase:lang(es) {
+    font-size: 9px;
+    letter-spacing: -0.04em;
+  }
+
+  .zn-hweeks__phase > span {
+    inset-block-start: 10px;
+    inset-inline-start: 0;
+  }
+
+  .zn-hweeks__phase:last-child:not(:first-child) > span {
+    padding: 0;
+  }
+}

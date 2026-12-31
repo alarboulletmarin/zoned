@@ -1,0 +1,87 @@
+/* The sentence with holes, the title of the home page.
+
+   Each answer is a button that reads as a word of the title: same type, a
+   vermillon line under it, a chevron at its end. The line belongs to the text
+   and not to the button, so a long answer on a phone wraps with it. */
+
+/* The line breaks are written in the translation, so that changing an answer
+   never adds a line and nothing under the title moves. The size follows: the
+   longest line any answer can give, in em, chevron included, fits the page.
+   A new language, or a longer answer, has to be measured against --longest. */
+.zn-hole-title {
+  --longest: 12.2;
+  font-size: min(calc((100vw - 2 * var(--pad-screen-x)) / var(--longest)), 46px);
+  line-height: 1.16;
+}
+
+.zn-hole-title:lang(fr) {
+  --longest: 11.45;
+}
+
+.zn-hole-row,
+.zn-hole-line {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .zn-hole-title,
+  .zn-hole-title:lang(fr) {
+    --longest: 20.2;
+    font-size: min(calc((100vw - 2 * var(--pad-screen-x)) / var(--longest)), 56px);
+  }
+
+  .zn-hole-line {
+    display: inline;
+  }
+}
+
+.zn-hole {
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* Radix turns the value off for the pointer. In a button the press falls on the
+   button behind it; an inline span has nothing behind its text. */
+.zn-hole > [data-slot="select-value"] {
+  pointer-events: auto !important;
+}
+
+.zn-hole:active {
+  transform: translateY(var(--press-shift));
+}
+
+.zn-hole:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.zn-hole__text {
+  /* The chevron's place is kept as padding: it follows the last word, and
+     never wraps to a line of its own. */
+  position: relative;
+  padding-inline-end: 0.58em;
+  background: linear-gradient(var(--accent) 0 0) 0 100% / 100% 4px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.zn-hole:hover .zn-hole__text {
+  background-size: 100% 6px;
+}
+
+.zn-hole__chevron {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0.36em;
+  inline-size: 0.42em;
+  block-size: 0.42em;
+  color: var(--accent);
+}

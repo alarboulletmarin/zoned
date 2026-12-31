@@ -6,8 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The home page composes a plan. Its title is a sentence with three answers to change, the goal, the date and the runs per week, and the page shows the plan they give: one bar a week, its phases, and the sessions of the week you pick. The Point can be picked up and dropped, or thrown, onto another week. Coming back from a session, the page is as you left it. Start this plan opens the plan flow with those answers. (#363)
+- A link can open the plan flow with its answers filled in: `/plan/new?distance=10K&date=2027-05-30&days=3`. A wrong value is ignored, and a draft in progress is offered, never overwritten without a word. (#363)
+- The home page shows how the beginner plan grows, from eight times one minute of running to half an hour without walking. (#363)
+
+### Changed
+
+- The home page answers what am I running today with a drawn session you can draw again, lists the twelve families of the library with their count, and ends on four questions. The four doors, the three suggested sessions and the date line are gone. (#363)
+
 ### Fixed
 
+- Changing screen in the plan flow without answering anything no longer replaces a saved draft. (#363)
+- Starting a ready plan that has no race, such as zero to 30 minutes, opens its preview. It used to stop on how many weeks, with nothing to choose. (#363)
+- Reloading the plan flow, or coming back to it, keeps the screen and its answers. It used to go back to the first question. (#363)
+- Under a plan, the name of a short phase no longer breaks in the middle of the word on a phone. (#363)
+- After a failed load of the library, trying again works without reloading the page. (#363)
+- On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
 - Section pages, articles, glossary terms and ready-made plans keep their own share card in prerendered pages instead of falling back to og-image.png. (#116)
 
 ## [1.8.0] - 2026-12-29
