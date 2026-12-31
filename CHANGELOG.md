@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Under a plan, the name of a short phase no longer breaks in the middle of the word on a phone. (#363)
 - After a failed load of the library, trying again works without reloading the page. (#363)
 - On the session draw, a long level name such as Intermediate no longer runs out of its box on a phone. (#363)
+- Section pages, articles, glossary terms and ready-made plans keep their own share card in prerendered pages instead of falling back to og-image.png. (#116)
 
 ## [1.8.0] - 2026-12-29
 
