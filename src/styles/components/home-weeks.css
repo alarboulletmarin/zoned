@@ -221,27 +221,30 @@
     --gap: 3px;
   }
 
-  /* No room for four names side by side: every other one goes a row down, and
-     its tick with it. The last one, right-aligned, covers its own tick. */
+  /* The four names on one line: smaller, and each under a short tick, so that
+     the last one, right-aligned, may start before its own. */
   .zn-hweeks__phases {
-    block-size: 50px;
+    block-size: 27px;
   }
 
-  .zn-hweeks__phase:nth-child(even) {
-    block-size: 50px;
+  .zn-hweeks__phase {
+    block-size: 8px;
+    font-size: var(--fs-mono-xs);
   }
 
-  .zn-hweeks__phase:nth-child(even) > span {
-    inset-block-start: 29px;
+  /* Höhepunkt, Puesta a punto: longer names, smaller again. */
+  .zn-hweeks__phase:lang(de),
+  .zn-hweeks__phase:lang(es) {
+    font-size: 9px;
+    letter-spacing: -0.04em;
   }
 
-  /* A long name may run over the tick of the next phase: it stays readable. */
   .zn-hweeks__phase > span {
-    z-index: 1;
-    background: var(--surface-page);
+    inset-block-start: 10px;
+    inset-inline-start: 0;
   }
 
-  .zn-hweeks__phase:last-child:nth-child(even) {
-    block-size: 24px;
+  .zn-hweeks__phase:last-child:not(:first-child) > span {
+    padding: 0;
   }
 }

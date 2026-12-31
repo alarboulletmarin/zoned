@@ -53,7 +53,7 @@ Ouvrir une séance puis revenir ne remet rien à zéro : la phrase, son plan, la
 
 | Fenêtre | Séances | Familles | Phases | Fin de page |
 |---|---|---|---|---|
-| jusqu'à 640 px | 1 colonne | 2 colonnes | toutes, une sur deux un rang plus bas | questions, puis chiffre et duo |
+| jusqu'à 640 px | 1 colonne | 2 colonnes | toutes, sur une ligne, en 10 px (9 px en allemand et en espagnol) | questions, puis chiffre et duo |
 | 641 à 1023 px | 2 colonnes, la dernière pleine largeur si leur nombre est impair | 2 colonnes | toutes | questions, puis chiffre et duo |
 | à partir de 1024 px | autant que de séances jusqu'à 4, sinon 3 | 4 colonnes | toutes | chiffre et duo à gauche, questions à droite |
 
