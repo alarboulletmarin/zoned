@@ -337,6 +337,17 @@
       "nowLoading": "Wird geladen",
       "restLower": "Pause",
       "blocksPlain": "Blöcke"
+    },
+    "message": {
+      "label": "Nachricht",
+      "copied": "Nachricht kopiert, füg sie in deinen Chat ein",
+      "failed": "Die Nachricht wurde nicht kopiert."
+    },
+    "pace": {
+      "title": "Diese Einheit gibt deine Pace vor",
+      "body": "Ein Block ist in Minuten pro Kilometer festgelegt. In Prozent der vVO2max läuft ihn jeder auf seinem Niveau. Deine Einheit ändert sich nicht.",
+      "keep": "Meine Pace behalten",
+      "adapt": "Für alle anpassen"
     }
   },
   "export": {

@@ -124,38 +124,18 @@
     "workoutsImported_one": "{{count}} seduta importata",
     "workoutsImported_other": "{{count}} sedute importate",
     "invalidFile": "File non valido",
-    "seoTitle": "Le mie Sedute",
-    "create": "Crea",
     "import": "Importa",
     "exportAll": "Esporta tutto",
-    "noWorkoutsYet": "Ancora nessuna seduta personalizzata",
-    "createFirst": "Crea la tua prima seduta qui sopra",
-    "noWorkoutsDescription": "Nessuna seduta personalizzata in questo browser. Puoi salvarne 20, inizia dalla prima.",
     "listKicker_one": "{{count}} seduta salvata",
     "listKicker_other": "{{count}} sedute salvate",
-    "editorKicker": "Bozza locale",
-    "sectionCount_one": "{{count}} blocco",
-    "sectionCount_other": "{{count}} blocchi",
     "untitled": "Senza titolo",
     "blocks": "blocchi",
-    "deleteConfirm": "Eliminare questa seduta?",
-    "deleteDescription": "Questa azione non può essere annullata. La seduta sarà eliminata definitivamente.",
-    "cancel": "Annulla",
     "delete": "Elimina",
     "workoutSaved": "Seduta salvata",
-    "maxReached": "Raggiunto il massimo di 20 sedute personalizzate",
+    "maxReached": "Raggiunto il massimo di 200 sedute personalizzate",
     "saveFailed": "La seduta non è stata salvata.",
-    "warmup": "Riscaldamento",
-    "mainSet": "Corpo centrale",
-    "cooldown": "Defaticamento",
     "builderTitle": "Costruttore seduta",
-    "backToList": "← Le mie sedute",
-    "namePlaceholder": "Nome della seduta…",
-    "save": "Salva",
-    "preview": "Anteprima",
     "addBlock": "Aggiungi blocco",
-    "listSubtitle": "Sedute personalizzate salvate localmente nel browser",
-    "shareLink": "Link",
     "shared": {
       "title": "Seduta condivisa",
       "subtitle": "Qualcuno ti ha inviato questa seduta. Aggiungila alle tue sedute per modificarla o esportarla.",
@@ -163,22 +143,122 @@
       "invalid": "Il link è incompleto, probabilmente tagliato durante la copia. Le tue sedute salvate sono intatte.",
       "invalidTitle": "Questo link di condivisione è incompleto"
     },
-    "parameters": {
-      "title": "Parametri",
-      "hint": "Regola i valori chiave della seduta. Il cursore copre la forcella consigliata; il campo accetta qualsiasi valore.",
-      "kinds": {
-        "sets": "Serie",
-        "reps": "Rip",
-        "blocks": "Blocchi",
-        "effortDuration": "Sforzo",
-        "recoveryDuration": "Recupero",
-        "distance": "Distanza"
-      },
-      "offRecommendation": "Fuori dall'intervallo consigliato ({{range}})"
-    },
     "actionsLabel": "Azioni per la seduta {{name}}",
     "exportJson": "Esporta come JSON",
-    "deleteMenu": "Elimina…"
+    "compose": {
+      "lede": "Descrivila in una frase, scritta o a voce",
+      "field": "Descrivi la tua seduta",
+      "clear": "Cancella la frase",
+      "misread": "Non ho capito: {{words}}",
+      "misreadBody": "Il resto è stato preso in conto.",
+      "phraseUnavailable": "Non è stato possibile caricare la lettura della frase.",
+      "examples": {
+        "intervals": "15 min facile, 10x400 recupero 1 min, 10 min defaticamento",
+        "easy": "45 min facile, 5 allunghi",
+        "short": "2x(12x30/30) recupero 3 min",
+        "threshold": "3x10 min soglia recupero 2 min"
+      },
+      "add": {
+        "easy": {
+          "label": "Corsa facile",
+          "phrase": "20 min facile"
+        },
+        "intervals": {
+          "label": "Ripetute",
+          "phrase": "10x400 recupero 1 min"
+        },
+        "threshold": {
+          "label": "Soglia",
+          "phrase": "3x8 min soglia recupero 2 min"
+        },
+        "tempo": {
+          "label": "Medio",
+          "phrase": "20 min medio"
+        },
+        "hills": {
+          "label": "Salite",
+          "phrase": "8x30 s in salita recupero 1 min 30"
+        },
+        "strides": {
+          "label": "Allunghi",
+          "phrase": "5 allunghi recupero 1 min"
+        }
+      },
+      "saved": "Salvata nel tuo browser",
+      "name": "Nome della seduta",
+      "finish": "Fine",
+      "place": "Metti nella mia settimana",
+      "undo": "Annulla",
+      "redo": "Ripeti",
+      "retry": "Riprova",
+      "cold": "Parti forte, senza riscaldamento",
+      "coldAdd": "Aggiungi 15 min",
+      "profile": "Profilo della seduta",
+      "inside": "Aggiungi un blocco nel ciclo",
+      "restLast": "Recupera anche dopo l'ultima",
+      "after": {
+        "reps": "Dopo ogni ripetizione",
+        "sets": "Dopo ogni serie",
+        "blocks": "Dopo ogni blocco"
+      },
+      "count": {
+        "reps": "Numero di ripetizioni",
+        "sets": "Numero di serie",
+        "blocks": "Numero di blocchi"
+      },
+      "moreActions": "{{name}}, altre azioni",
+      "settings": "Impostazioni del blocco",
+      "duplicate": "Duplica",
+      "repeat": "Ripeti",
+      "unroll": "Sciogli il ciclo",
+      "up": "Sposta su",
+      "down": "Sposta giù",
+      "deleted": "Blocco eliminato",
+      "moved": "{{name}}, posizione {{n}} di {{total}}",
+      "ends": "Finisce",
+      "time": "Tempo",
+      "distance": "Distanza",
+      "lap": "Tasto Lap",
+      "lapHint": "Il blocco dura finché non premi Lap.",
+      "duration": "Durata",
+      "metres": "Distanza in metri",
+      "less": "Meno, {{label}}",
+      "more": "Più, {{label}}",
+      "intensity": "Intensità",
+      "zone": "Zona",
+      "pace": "Ritmo",
+      "vma": "% VAM",
+      "race": "Gara",
+      "walk": "Cammino",
+      "pacePerKm": "Ritmo al km",
+      "vmaShare": "Quota di VAM",
+      "vmaPace": ", cioè {{pace}} /km",
+      "cue": "Indicazione",
+      "cuePlaceholder": "Nota: spalle basse",
+      "starters": "Parti da una seduta di Zoned",
+      "library": "Tutta la libreria",
+      "listActions": "Azioni su tutte le tue sedute",
+      "copyName": "{{name}} (copia)",
+      "sessionDeleted": "Seduta eliminata",
+      "conflict": {
+        "title": "Questa seduta è cambiata in un'altra finestra",
+        "body": "Esistono entrambe le versioni, niente è stato sovrascritto. Scegli quale tenere.",
+        "keep": "Tieni questa",
+        "take": "Prendi l'altra",
+        "kept": "Le due versioni sono in Le mie sedute"
+      },
+      "gone": {
+        "title": "Questa seduta è stata eliminata in un'altra finestra",
+        "body": "Qui è ancora intera. Tienila per salvarla di nuovo.",
+        "leave": "Lasciala eliminata"
+      },
+      "other": {
+        "title": "Il costruttore conosce solo la corsa",
+        "body": "Questa seduta resta com'è. Puoi rinominarla, esportarla o eliminarla.",
+        "catalogue": "Questa seduta non si modifica qui.",
+        "open": "Vedi la seduta"
+      }
+    }
   },
   "raceSimulator": {
     "seoBreadcrumb": "Simulatore Gara",

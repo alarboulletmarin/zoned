@@ -124,38 +124,18 @@
     "workoutsImported_one": "{{count}} sesión importada",
     "workoutsImported_other": "{{count}} sesiones importadas",
     "invalidFile": "Archivo no válido",
-    "seoTitle": "Mis sesiones",
-    "create": "Crear",
     "import": "Importar",
     "exportAll": "Exportar todo",
-    "noWorkoutsYet": "No hay sesiones personalizadas",
-    "createFirst": "Crea tu primera sesión arriba",
-    "noWorkoutsDescription": "No hay sesiones personalizadas en este navegador. Puedes guardar 20, empieza por la primera.",
     "listKicker_one": "{{count}} sesión guardada",
     "listKicker_other": "{{count}} sesiones guardadas",
-    "editorKicker": "Borrador local",
-    "sectionCount_one": "{{count}} bloque",
-    "sectionCount_other": "{{count}} bloques",
     "untitled": "Sin título",
     "blocks": "bloques",
-    "deleteConfirm": "¿Eliminar esta sesión?",
-    "deleteDescription": "Esta acción no se puede deshacer. La sesión se eliminará definitivamente.",
-    "cancel": "Cancelar",
     "delete": "Eliminar",
     "workoutSaved": "Sesión guardada",
-    "maxReached": "Has alcanzado el máximo de 20 sesiones personalizadas",
+    "maxReached": "Has alcanzado el máximo de 200 sesiones personalizadas",
     "saveFailed": "La sesión no se ha guardado.",
-    "warmup": "Calentamiento",
-    "mainSet": "Parte principal",
-    "cooldown": "Vuelta a la calma",
     "builderTitle": "Crear una sesión",
-    "backToList": "← Mis sesiones",
-    "namePlaceholder": "Nombre de la sesión…",
-    "save": "Guardar",
-    "preview": "Vista previa",
     "addBlock": "Añadir un bloque",
-    "listSubtitle": "Sesiones personalizadas guardadas en tu navegador",
-    "shareLink": "Enlace",
     "shared": {
       "title": "Sesión compartida",
       "subtitle": "Alguien te ha enviado esta sesión. Añádela a tus sesiones para editarla o exportarla.",
@@ -163,22 +143,122 @@
       "invalid": "El enlace está incompleto, seguramente cortado al copiar y pegar. Tus sesiones guardadas siguen intactas.",
       "invalidTitle": "Este enlace compartido está incompleto"
     },
-    "parameters": {
-      "title": "Parámetros",
-      "hint": "Ajusta los valores clave de la sesión. El control deslizante cubre el intervalo recomendado; el campo admite cualquier valor.",
-      "kinds": {
-        "sets": "Series",
-        "reps": "Repeticiones",
-        "blocks": "Bloques",
-        "effortDuration": "Esfuerzo",
-        "recoveryDuration": "Recuperación",
-        "distance": "Distancia"
-      },
-      "offRecommendation": "Fuera del intervalo recomendado ({{range}})"
-    },
     "actionsLabel": "Acciones de la sesión {{name}}",
     "exportJson": "Exportar como JSON",
-    "deleteMenu": "Eliminar…"
+    "compose": {
+      "lede": "Descríbela en una frase, con el teclado o con la voz",
+      "field": "Describe tu sesión",
+      "clear": "Borrar la frase",
+      "misread": "No he entendido: {{words}}",
+      "misreadBody": "El resto sí se tiene en cuenta.",
+      "phraseUnavailable": "No se ha podido cargar la lectura de la frase.",
+      "examples": {
+        "intervals": "15 min suave, 10x400 recuperación 1 min, 10 min vuelta a la calma",
+        "easy": "45 min suave, 5 rectas",
+        "short": "2x(12x30/30) recuperación 3 min",
+        "threshold": "3x10 min umbral recuperación 2 min"
+      },
+      "add": {
+        "easy": {
+          "label": "Rodaje",
+          "phrase": "20 min suave"
+        },
+        "intervals": {
+          "label": "Series",
+          "phrase": "10x400 recuperación 1 min"
+        },
+        "threshold": {
+          "label": "Umbral",
+          "phrase": "3x8 min umbral recuperación 2 min"
+        },
+        "tempo": {
+          "label": "Tempo",
+          "phrase": "20 min tempo"
+        },
+        "hills": {
+          "label": "Cuestas",
+          "phrase": "8x30 s en cuesta recuperación 1 min 30"
+        },
+        "strides": {
+          "label": "Rectas",
+          "phrase": "5 rectas recuperación 1 min"
+        }
+      },
+      "saved": "Guardada en tu navegador",
+      "name": "Nombre de la sesión",
+      "finish": "Terminar",
+      "place": "Ponerla en mi semana",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "retry": "Reintentar",
+      "cold": "Empiezas fuerte, sin calentamiento",
+      "coldAdd": "Añadir 15 min",
+      "profile": "Perfil de la sesión",
+      "inside": "Añadir un bloque dentro del bucle",
+      "restLast": "Recuperar también tras la última",
+      "after": {
+        "reps": "Después de cada repetición",
+        "sets": "Después de cada serie",
+        "blocks": "Después de cada bloque"
+      },
+      "count": {
+        "reps": "Número de repeticiones",
+        "sets": "Número de series",
+        "blocks": "Número de bloques"
+      },
+      "moreActions": "{{name}}, más acciones",
+      "settings": "Ajustes del bloque",
+      "duplicate": "Duplicar",
+      "repeat": "Repetir",
+      "unroll": "Deshacer el bucle",
+      "up": "Subir",
+      "down": "Bajar",
+      "deleted": "Bloque eliminado",
+      "moved": "{{name}}, posición {{n}} de {{total}}",
+      "ends": "Termina por",
+      "time": "Tiempo",
+      "distance": "Distancia",
+      "lap": "Botón Lap",
+      "lapHint": "El bloque dura hasta que pulses Lap.",
+      "duration": "Duración",
+      "metres": "Distancia en metros",
+      "less": "Menos, {{label}}",
+      "more": "Más, {{label}}",
+      "intensity": "Intensidad",
+      "zone": "Zona",
+      "pace": "Ritmo",
+      "vma": "% VAM",
+      "race": "Carrera",
+      "walk": "Caminar",
+      "pacePerKm": "Ritmo por km",
+      "vmaShare": "Porcentaje de VAM",
+      "vmaPace": ", es decir {{pace}} /km",
+      "cue": "Consigna",
+      "cuePlaceholder": "Consigna: hombros bajos",
+      "starters": "Parte de una sesión de Zoned",
+      "library": "Toda la biblioteca",
+      "listActions": "Acciones sobre todas tus sesiones",
+      "copyName": "{{name}} (copia)",
+      "sessionDeleted": "Sesión eliminada",
+      "conflict": {
+        "title": "Esta sesión ha cambiado en otra ventana",
+        "body": "Existen las dos versiones, no se ha sobrescrito nada. Elige cuál conservar.",
+        "keep": "Conservar esta",
+        "take": "Quedarme con la otra",
+        "kept": "Las dos versiones están en Mis sesiones"
+      },
+      "gone": {
+        "title": "Esta sesión se ha eliminado en otra ventana",
+        "body": "Aquí sigue entera. Consérvala para guardarla de nuevo.",
+        "leave": "Dejarla eliminada"
+      },
+      "other": {
+        "title": "El creador solo conoce la carrera a pie",
+        "body": "Esta sesión se queda como está. Puedes renombrarla, exportarla o eliminarla.",
+        "catalogue": "Esta sesión no se puede modificar aquí.",
+        "open": "Ver la sesión"
+      }
+    }
   },
   "raceSimulator": {
     "seoBreadcrumb": "Simulador de carrera",
@@ -239,7 +319,11 @@
       "thresholdFoot": "/km, según tu VAM",
       "race": "Próxima carrera"
     },
-    "families": { "benchmarks": "Fijar tus referencias", "convert": "Convertir", "race": "Preparar una carrera" },
+    "families": {
+      "benchmarks": "Fijar tus referencias",
+      "convert": "Convertir",
+      "race": "Preparar una carrera"
+    },
     "names": {
       "zones": "Zonas de entrenamiento",
       "vma": "Desde una marca",
@@ -355,7 +439,13 @@
       "seoDescription": "Estima tu VAM y tus tiempos de 5 km a maratón a partir de una marca de carrera con el modelo de Péronnet y Thibault. Compara distancias y fija tus zonas.",
       "seoAppName": "Calculadora de VAM y marcas equivalentes",
       "distance": "Distancia",
-      "distances": { "5k": "5 km", "10k": "10 km", "semi": "Media", "marathon": "Maratón", "custom": "Otra" },
+      "distances": {
+        "5k": "5 km",
+        "10k": "10 km",
+        "semi": "Media",
+        "marathon": "Maratón",
+        "custom": "Otra"
+      },
       "customDistance": "Distancia personalizada",
       "chrono": "Tu marca",
       "paceHint": "es decir, {{pace}}/km",
