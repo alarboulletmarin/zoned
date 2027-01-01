@@ -55,7 +55,7 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^1.2.0",
-    "vite-plugin-svgr": "^4.5.0"
+    "vite-plugin-svgr": "^5.2.0"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.2.1",
