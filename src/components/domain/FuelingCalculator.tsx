@@ -17,7 +17,7 @@ import { StepChrono, StepField } from "@/components/calc";
 import { useMyNumbers } from "@/hooks/useMyNumbers";
 import { useSettings } from "@/hooks/useSettings";
 import { raceLabel } from "@/lib/myNumbers";
-import { convertDistance } from "@/lib/units";
+import { convertDistance, formatFluidVolume } from "@/lib/units";
 
 // ---------------------------------------------------------------------------
 // The four usual distances, for a race that is not in a plan
@@ -31,14 +31,14 @@ const PRESETS = [
 
 const MI_PER_KM = convertDistance(1, "imperial");
 const LB_PER_KG = 2.20462;
-const ML_PER_FL_OZ = 29.5735;
 
 /** The plan for one race: carbs, gels, water and salt per hour, then minute by minute. */
 export function FuelingCalculator() {
   const { t } = useTranslation(["guides", "simulator"]);
   const lang = useLanguage();
   const pickLang = usePickLang();
-  const imperial = useSettings().settings.unitSystem === "imperial";
+  const unitSystem = useSettings().settings.unitSystem;
+  const imperial = unitSystem === "imperial";
   const { numbers, ready } = useMyNumbers();
   const [params] = useSearchParams();
 
@@ -63,15 +63,14 @@ export function FuelingCalculator() {
   const seconds = secondsEdit !== null ? secondsEdit : race?.targetSeconds;
   const result =
     km && seconds
-      ? calculateFueling({ distanceKm: km, durationMin: Math.round(seconds / 60), bodyWeightKg: weightKg })
+      ? calculateFueling({ distanceKm: km, durationMin: Math.round(seconds / 60), bodyWeightKg: weightKg, unitSystem })
       : null;
   const presetOptions: SegmentedOption<string>[] = PRESETS.map((p) => ({
     value: p.label,
     label: pickLang(p, "label"),
   }));
   const preset = PRESETS.find((p) => p.km === km)?.label ?? "";
-  const fluid = (ml: number) =>
-    imperial ? `${Math.round(ml / ML_PER_FL_OZ)} fl oz` : `${ml} ml`;
+  const fluid = (ml: number) => formatFluidVolume(ml, unitSystem);
 
   return (
     <Card>
