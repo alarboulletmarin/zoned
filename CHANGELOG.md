@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The fueling calculator uses fluid ounces throughout the schedule when imperial units are selected, not just in the summary. (#65)
+
 ### Added
 
 - A card in the corner says a new design is in the works and links to its GitHub discussion, for opinions and ideas. Closed or answered, it does not come back. (#372)

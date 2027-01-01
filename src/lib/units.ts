@@ -7,6 +7,7 @@ import type { UnitSystem } from "@/types/settings";
 
 const KM_TO_MILES = 0.621371;
 const METERS_TO_YARDS = 1.09361;
+const ML_PER_FL_OZ = 29.5735;
 
 /**
  * Convert distance in km to the target unit system
@@ -112,4 +113,18 @@ export function formatDistanceWithUnit(km: number, unit: UnitSystem): string {
   const distance = convertDistance(km, unit);
   const suffix = unit === "imperial" ? "mi" : "km";
   return `${formatDecimal(distance.toFixed(1))} ${suffix}`;
+}
+
+
+/** Format millilitres (or a range) in the chosen display unit, without changing the calculation.
+ * The metric separator preserves the spelling in existing localized sentences.
+ */
+export function formatFluidVolume(
+  ml: number | readonly [number, number],
+  unit: UnitSystem,
+  metricSeparator = " ",
+): string {
+  const convert = (value: number) => unit === "imperial" ? Math.round(value / ML_PER_FL_OZ) : value;
+  const value = typeof ml === "number" ? convert(ml) : ml.map(convert).join("-");
+  return unit === "imperial" ? `${value} fl oz` : `${value}${metricSeparator}ml`;
 }

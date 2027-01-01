@@ -1,9 +1,13 @@
 import type { FuelingStrategy } from "./types";
+import { formatFluidVolume } from "@/lib/units";
+import type { UnitSystem } from "@/types/settings";
 
 export interface FuelingInput {
   durationMin: number;
   distanceKm: number;
   bodyWeightKg?: number;
+  /** Display only: all calculated fluid quantities remain in millilitres. */
+  unitSystem?: UnitSystem;
 }
 
 export interface FuelingResult {
@@ -115,7 +119,9 @@ function roundTo(value: number, step: number): number {
  * IOC Consensus on Sports Nutrition (2018, 2023).
  */
 export function calculateFueling(input: FuelingInput): FuelingResult {
-  const { durationMin, distanceKm, bodyWeightKg } = input;
+  const { durationMin, distanceKm, bodyWeightKg, unitSystem = "metric" } = input;
+  const volume = (ml: number | readonly [number, number], separator = "") =>
+    formatFluidVolume(ml, unitSystem, separator);
   const durationH = durationMin / 60;
   const strategy = findStrategy(durationMin);
   const weight = bodyWeightKg ?? 70; // default 70kg
@@ -191,11 +197,11 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
   // T-15min: final hydration
   timeline.push({
     timeMin: -15,
-    action: `Hydratation finale : 150-200ml d'eau ou boisson sport. Arrêter de boire pour éviter l'inconfort.`,
-    actionEn: `Final hydration: 150-200ml water or sports drink. Stop drinking to avoid discomfort.`,
-    actionIt: `Ultima idratazione: 150-200ml d'acqua o bevanda sportiva. Poi smetti di bere per evitare fastidi.`,
-    actionDe: "Letztes Trinken: 150-200 ml Wasser oder Sportgetränk. Danach nichts mehr, damit der Bauch ruhig bleibt.",
-    actionEs: "Última hidratación: 150-200 ml de agua o bebida deportiva. Después, deja de beber para evitar molestias.",
+    action: `Hydratation finale : ${volume([150, 200])} d'eau ou boisson sport. Arrêter de boire pour éviter l'inconfort.`,
+    actionEn: `Final hydration: ${volume([150, 200])} water or sports drink. Stop drinking to avoid discomfort.`,
+    actionIt: `Ultima idratazione: ${volume([150, 200])} d'acqua o bevanda sportiva. Poi smetti di bere per evitare fastidi.`,
+    actionDe: `Letztes Trinken: ${volume([150, 200], "\u00a0")} Wasser oder Sportgetränk. Danach nichts mehr, damit der Bauch ruhig bleibt.`,
+    actionEs: `Última hidratación: ${volume([150, 200], " ")} de agua o bebida deportiva. Después, deja de beber para evitar molestias.`,
   });
 
   // During race
@@ -203,11 +209,11 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
     // Short effort: water only
     timeline.push({
       timeMin: 0,
-      action: `Départ. Eau disponible, boire selon la soif (400-600ml/h).`,
-      actionEn: `Start. Water available, drink to thirst (400-600ml/h).`,
-      actionIt: `Partenza. Acqua a disposizione, bevi secondo la sete (400-600ml/h).`,
-      actionDe: "Start. Wasser steht bereit, trink nach Durst (400-600 ml/h).",
-      actionEs: "Salida. Agua disponible, bebe según la sed (400-600 ml/h).",
+      action: `Départ. Eau disponible, boire selon la soif (${volume([400, 600])}/h).`,
+      actionEn: `Start. Water available, drink to thirst (${volume([400, 600])}/h).`,
+      actionIt: `Partenza. Acqua a disposizione, bevi secondo la sete (${volume([400, 600])}/h).`,
+      actionDe: `Start. Wasser steht bereit, trink nach Durst (${volume([400, 600], "\u00a0")}/h).`,
+      actionEs: `Salida. Agua disponible, bebe según la sed (${volume([400, 600], " ")}/h).`,
     });
     if (durationMin > 30) {
       timeline.push({
@@ -240,20 +246,20 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
         if (isEvenGel && electrolyteDrink) {
           timeline.push({
             timeMin: gelTime,
-            action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + boisson électrolytes (${Math.round(fluidMlPerHour / 3)}ml avec ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
-            actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + electrolyte drink (${Math.round(fluidMlPerHour / 3)}ml with ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
-            actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + bevanda con elettroliti (${Math.round(fluidMlPerHour / 3)}ml con ${Math.round(sodiumMgPerHour / 3)}mg di sodio).`,
-            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + Elektrolytgetränk (${Math.round(fluidMlPerHour / 3)} ml mit ${Math.round(sodiumMgPerHour / 3)} mg Natrium).`,
-            actionEs: `Gel #${gelNumber} (${CARBS_PER_GEL} g de hidratos de carbono) + bebida con electrolitos (${Math.round(fluidMlPerHour / 3)} ml con ${Math.round(sodiumMgPerHour / 3)} mg de sodio).`,
+            action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + boisson électrolytes (${volume(Math.round(fluidMlPerHour / 3))} avec ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
+            actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + electrolyte drink (${volume(Math.round(fluidMlPerHour / 3))} with ${Math.round(sodiumMgPerHour / 3)}mg sodium).`,
+            actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + bevanda con elettroliti (${volume(Math.round(fluidMlPerHour / 3))} con ${Math.round(sodiumMgPerHour / 3)}mg di sodio).`,
+            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + Elektrolytgetränk (${volume(Math.round(fluidMlPerHour / 3), "\u00a0")} mit ${Math.round(sodiumMgPerHour / 3)} mg Natrium).`,
+            actionEs: `Gel #${gelNumber} (${CARBS_PER_GEL} g de hidratos de carbono) + bebida con electrolitos (${volume(Math.round(fluidMlPerHour / 3), " ")} con ${Math.round(sodiumMgPerHour / 3)} mg de sodio).`,
           });
         } else {
           timeline.push({
             timeMin: gelTime,
-            action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + 150-200ml d'eau.`,
-            actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + 150-200ml water.`,
-            actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + 150-200ml d'acqua.`,
-            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + 150-200 ml Wasser.`,
-            actionEs: `Gel #${gelNumber} (${CARBS_PER_GEL} g de hidratos de carbono) + 150-200 ml de agua.`,
+            action: `Gel #${gelNumber} (${CARBS_PER_GEL}g glucides) + ${volume([150, 200])} d'eau.`,
+            actionEn: `Gel #${gelNumber} (${CARBS_PER_GEL}g carbs) + ${volume([150, 200])} water.`,
+            actionIt: `Gel #${gelNumber} (${CARBS_PER_GEL}g di carboidrati) + ${volume([150, 200])} d'acqua.`,
+            actionDe: `Gel #${gelNumber} (${CARBS_PER_GEL} g Kohlenhydrate) + ${volume([150, 200], "\u00a0")} Wasser.`,
+            actionEs: `Gel #${gelNumber} (${CARBS_PER_GEL} g de hidratos de carbono) + ${volume([150, 200], " ")} de agua.`,
           });
         }
         gelTime += gelFrequencyMin;
@@ -269,11 +275,11 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
         if (!existing) {
           timeline.push({
             timeMin: midpoint,
-            action: `Mi-course : bois si tu as soif, ${fluidMlPerHour} ml/h au plus.`,
-            actionEn: `Mid-race: drink if you are thirsty, ${fluidMlPerHour} ml/h at most.`,
-            actionIt: `Metà gara: bevi se hai sete, al massimo ${fluidMlPerHour} ml/h.`,
-            actionDe: `Rennhälfte: Trink, wenn du Durst hast, höchstens ${fluidMlPerHour} ml/h.`,
-            actionEs: `Mitad de carrera: bebe si tienes sed, ${fluidMlPerHour} ml/h como máximo.`,
+            action: `Mi-course : bois si tu as soif, ${volume(fluidMlPerHour, " ")}/h au plus.`,
+            actionEn: `Mid-race: drink if you are thirsty, ${volume(fluidMlPerHour, " ")}/h at most.`,
+            actionIt: `Metà gara: bevi se hai sete, al massimo ${volume(fluidMlPerHour, " ")}/h.`,
+            actionDe: `Rennhälfte: Trink, wenn du Durst hast, höchstens ${volume(fluidMlPerHour, "\u00a0")}/h.`,
+            actionEs: `Mitad de carrera: bebe si tienes sed, ${volume(fluidMlPerHour, " ")}/h como máximo.`,
           });
         }
       }
@@ -286,11 +292,11 @@ export function calculateFueling(input: FuelingInput): FuelingResult {
   // another session is planned within 4h. Otherwise, the next regular meal is fine.
   timeline.push({
     timeMin: durationMin,
-    action: `Arrivée ! Dans les 2 h : ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g glucides + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protéines. Réhydrater : ${roundTo(totalFluidMl * 0.5, 50)}ml minimum. La fenêtre 30 min n'est cruciale que si tu enchaînes une autre séance sous 4 h.`,
-    actionEn: `Finish! Within 2h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g carbs + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protein. Rehydrate: ${roundTo(totalFluidMl * 0.5, 50)}ml minimum. The 30-min window matters mainly if another session is within 4h.`,
-    actionIt: `Traguardo! Entro 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g di carboidrati + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g di proteine. Reidratati: almeno ${roundTo(totalFluidMl * 0.5, 50)}ml. La finestra dei 30 min conta soprattutto se hai un'altra seduta entro 4 h.`,
-    actionDe: `Ziel! In den nächsten 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)} g Kohlenhydrate + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)} g Eiweiß. Trink mindestens ${roundTo(totalFluidMl * 0.5, 50)} ml. Das 30-Minuten-Fenster zählt vor allem, wenn innerhalb von 4 h noch eine Einheit folgt.`,
-    actionEs: `¡Meta! En las 2 h siguientes: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)} g de hidratos de carbono + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)} g de proteínas. Rehidrátate: al menos ${roundTo(totalFluidMl * 0.5, 50)} ml. La ventana de 30 min solo es crucial si haces otra sesión antes de 4 h.`,
+    action: `Arrivée ! Dans les 2 h : ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g glucides + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protéines. Réhydrater : ${volume(roundTo(totalFluidMl * 0.5, 50))} minimum. La fenêtre 30 min n'est cruciale que si tu enchaînes une autre séance sous 4 h.`,
+    actionEn: `Finish! Within 2h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g carbs + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g protein. Rehydrate: ${volume(roundTo(totalFluidMl * 0.5, 50))} minimum. The 30-min window matters mainly if another session is within 4h.`,
+    actionIt: `Traguardo! Entro 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)}g di carboidrati + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)}g di proteine. Reidratati: almeno ${volume(roundTo(totalFluidMl * 0.5, 50))}. La finestra dei 30 min conta soprattutto se hai un'altra seduta entro 4 h.`,
+    actionDe: `Ziel! In den nächsten 2 h: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)} g Kohlenhydrate + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)} g Eiweiß. Trink mindestens ${volume(roundTo(totalFluidMl * 0.5, 50), "\u00a0")}. Das 30-Minuten-Fenster zählt vor allem, wenn innerhalb von 4 h noch eine Einheit folgt.`,
+    actionEs: `¡Meta! En las 2 h siguientes: ${Math.round(weight * 1)}-${Math.round(weight * 1.2)} g de hidratos de carbono + ${Math.round(weight * 0.3)}-${Math.round(weight * 0.4)} g de proteínas. Rehidrátate: al menos ${volume(roundTo(totalFluidMl * 0.5, 50), " ")}. La ventana de 30 min solo es crucial si haces otra sesión antes de 4 h.`,
   });
 
   // Sort timeline by time
