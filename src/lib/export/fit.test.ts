@@ -133,13 +133,19 @@ test("public export preserves locale names, step mapping and offline download", 
       await exportToFIT(workout);
       results.push({ filename, type: blob.type, bytes: [...new Uint8Array(await blob.arrayBuffer())] });
     }
+    locale.language = "fr";
+    await exportToFIT({ ...workout, id: "CUSTOM-001" });
+    results.push({ filename, type: blob.type, bytes: [...new Uint8Array(await blob.arrayBuffer())] });
     console.log(JSON.stringify(results));
     process.exit(0);
   `;
   const result = Bun.spawnSync([process.execPath, "--eval", script], { cwd: import.meta.dir + "/../../.." });
   if (result.exitCode !== 0) throw new Error(result.stderr.toString());
   const exports = JSON.parse(result.stdout.toString()) as { filename: string; type: string; bytes: number[] }[];
-  expect(exports).toHaveLength(3);
+  expect(exports).toHaveLength(4);
+  const custom = exports.pop()!;
+  expect(custom.filename).toBe("CUSTOM-001.fit");
+  expect(readMessages(new Uint8Array(custom.bytes))[1].fields[8]).toBe("Seance");
   exports.forEach((output, locale) => {
     expect(output.filename).toBe("FIT-001.fit");
     expect(output.type).toBe("application/octet-stream");

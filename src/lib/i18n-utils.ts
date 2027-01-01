@@ -1,5 +1,6 @@
 /** Localized catalogue fields, with nullish fallback (empty strings are intentional). */
 import i18n from "@/i18n";
+import { isCustomWorkoutId } from "@/lib/customWorkout";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES, fallbackChain, isOptional, parseLanguage, type LanguageRegistry, type SupportedLanguage } from "@/i18n/languages";
 
@@ -40,12 +41,17 @@ export function pickFieldFrom(
 ): { value: unknown; from: string | undefined } {
   if (!obj) return { value: undefined, from: undefined };
   const record = obj as Record<string, unknown>;
-  for (const code of fallbackChain(lang)) {
+  // A runner may only write one translation. Empty catalogue fields remain intentional.
+  const customText = (field === "name" || field === "description") && typeof record.id === "string" && isCustomWorkoutId(record.id);
+  const chain = fallbackChain(lang);
+  const languages = customText ? new Set([...chain, ...Object.keys(registry)]) : chain;
+  for (const code of languages) {
     const suffix = registry[code]?.suffix;
     if (suffix === undefined) continue;
     const value = record[`${field}${suffix}`] ?? (code === "fr" ? record[`${field}Fr`] : undefined);
-    if (value != null) return { value, from: code };
+    if (value != null && (!customText || value !== "")) return { value, from: code };
   }
+  if (customText) return { value: "", from: undefined };
   const value = record[`${field}Fr`];
   return { value, from: value == null ? undefined : "fr" };
 }
@@ -139,7 +145,6 @@ export function formatWeekday(date: Date | string): string {
   return formatDate(date, { weekday: "long" });
 }
 
-/** A name typed by the runner is the same in every language. */
 /** `{ labelEs: text }` for a Spanish reader: a stored text only their language bundle can give. */
 export function inReaderLanguage<F extends string>(field: F, text: string): Record<`${F}${string}`, string> {
   return { [`${field}${LANGUAGES[getLanguage()].suffix}`]: text } as Record<`${F}${string}`, string>;

@@ -186,6 +186,9 @@
       },
       "saved": "Saved in your browser",
       "name": "Session name",
+      "description": "Session description",
+      "textLanguage": "Text language",
+      "textFallback": "Empty fields can show text from another language.",
       "finish": "Done",
       "place": "Add to my week",
       "undo": "Undo",
@@ -254,7 +257,7 @@
       },
       "other": {
         "title": "The builder only handles running",
-        "body": "This session stays as it is. You can rename, export or delete it.",
+        "body": "You can edit the session name and description, export the session or delete it.",
         "catalogue": "This session can't be edited here.",
         "open": "View the session"
       }

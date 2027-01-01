@@ -186,6 +186,9 @@
       },
       "saved": "In deinem Browser gespeichert",
       "name": "Name der Einheit",
+      "description": "Beschreibung der Einheit",
+      "textLanguage": "Textsprache",
+      "textFallback": "Leere Felder können Text aus einer anderen Sprache anzeigen.",
       "finish": "Fertig",
       "place": "In meine Woche legen",
       "undo": "Rückgängig",
@@ -254,7 +257,7 @@
       },
       "other": {
         "title": "Der Baukasten kann nur Laufen",
-        "body": "Diese Einheit bleibt, wie sie ist. Du kannst sie umbenennen, exportieren oder löschen.",
+        "body": "Du kannst den Namen und die Beschreibung der Einheit ändern, sie exportieren oder löschen.",
         "catalogue": "Diese Einheit lässt sich hier nicht bearbeiten.",
         "open": "Einheit ansehen"
       }

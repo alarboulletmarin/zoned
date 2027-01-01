@@ -1,4 +1,8 @@
 /* Le créateur de séance : seulement ce que les autres feuilles n'ont pas. */
+.zn-compose-text { display: grid; gap: var(--sp-4); min-inline-size: 0; }
+.zn-compose-language { display: flex; align-items: center; gap: var(--sp-5); font: var(--type-label); }
+.zn-compose-language select.zn-contrib-input { inline-size: auto; padding: var(--sp-3) var(--sp-5); }
+.zn-compose-text textarea.zn-contrib-input { resize: vertical; }
 .zn-compose-say { position: relative; }
 .zn-compose-say textarea.zn-contrib-input { min-block-size: 56px; padding: 15px 52px 15px var(--sp-8); font: var(--type-body); overflow: hidden; border-radius: var(--r-xl); }
 .zn-compose-say > .zn-btn { position: absolute; inset-block-start: 7px; inset-inline-end: 7px; }

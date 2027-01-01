@@ -186,6 +186,9 @@
       },
       "saved": "Enregistrée dans ton navigateur",
       "name": "Nom de la séance",
+      "description": "Description de la séance",
+      "textLanguage": "Langue du texte",
+      "textFallback": "Si un champ est vide, le texte d'une autre langue peut s'afficher.",
       "finish": "Terminer",
       "place": "Poser dans ma semaine",
       "undo": "Annuler",
@@ -254,7 +257,7 @@
       },
       "other": {
         "title": "Le créateur ne connaît que la course à pied",
-        "body": "Cette séance reste comme elle est. Tu peux la renommer, l'exporter ou la supprimer.",
+        "body": "Tu peux modifier le nom et la description de cette séance, l'exporter ou la supprimer.",
         "catalogue": "Cette séance ne se modifie pas ici.",
         "open": "Voir la séance"
       }
