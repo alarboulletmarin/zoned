@@ -30,6 +30,7 @@ function dismissalSeed(): Record<string, string> {
     "zoned-pwa-install-dismissed": String(Date.now()),
     "zoned-storage-warning-seen": "true",
     "zoned-zone-cta-dismissed": "true",
+    "zoned-design-feedback-seen": "true",
   };
 }
 

@@ -65,6 +65,14 @@
   }
 }
 
+/* The design question is not worth a page's own call: where one is docked to
+   the bottom of a small screen, the card waits for the next page. */
+@media (max-width: 1023px) {
+  .zn-app:has(.zn-session__dock, .zn-shared__dock, .zn-pw__dock, .zn-planshared__cta, .zn-rsp__bar) ~ .zn-prompts > .zn-prompt--feedback {
+    display: none;
+  }
+}
+
 /* The kind, as an ink disc rather than an accent-tinted glyph: the banner
    already spends the screen's one vermillon fill on its action button. */
 .zn-prompt__glyph {

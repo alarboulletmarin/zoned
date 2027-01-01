@@ -1059,6 +1059,11 @@
       ]
     }
   },
+  "designFeedback": {
+    "title": "Zoned is getting a new design",
+    "text": "These are still mockups, and your opinion counts. Tell me on GitHub what you would keep, what bothers you, your ideas.",
+    "action": "Give my opinion"
+  },
   "pwa": {
     "installTitle": "Install Zoned",
     "installDesc": "Zoned on your home screen, and available offline.",

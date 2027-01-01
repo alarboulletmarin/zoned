@@ -1059,6 +1059,11 @@
       ]
     }
   },
+  "designFeedback": {
+    "title": "Zoned change de design",
+    "text": "Ce sont encore des maquettes, et ton avis compte. Dis-moi sur GitHub ce que tu garderais, ce qui te gêne, tes idées.",
+    "action": "Donner mon avis"
+  },
   "pwa": {
     "installTitle": "Installer Zoned",
     "installDesc": "Zoned sur ton écran d'accueil, et disponible hors ligne.",
