@@ -833,6 +833,11 @@
       "accentWords": ["5K", "10K", "medio maratón", "maratón", "trail"]
     }
   },
+  "designFeedback": {
+    "title": "Zoned cambia de diseño",
+    "text": "Todavía son maquetas, y tu opinión cuenta. Dime en GitHub qué conservarías, qué te molesta, tus ideas.",
+    "action": "Dar mi opinión"
+  },
   "pwa": {
     "installTitle": "Instalar Zoned",
     "installDesc": "Zoned en tu pantalla de inicio y disponible sin conexión.",

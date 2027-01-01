@@ -1059,6 +1059,11 @@
       ]
     }
   },
+  "designFeedback": {
+    "title": "Zoned bekommt ein neues Design",
+    "text": "Noch sind es Entwürfe, und deine Meinung zählt. Sag mir auf GitHub, was du behalten würdest, was dich stört, welche Ideen du hast.",
+    "action": "Meinung sagen"
+  },
   "pwa": {
     "installTitle": "Zoned installieren",
     "installDesc": "Zoned auf deinem Startbildschirm, auch offline.",

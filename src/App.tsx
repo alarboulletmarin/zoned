@@ -25,6 +25,7 @@ import { SettingsProvider } from "@/hooks/useSettings";
 import { CommandPaletteProvider, useCommandPalette } from "@/components/search";
 import { GlossaryMatcherProvider } from "@/contexts/GlossaryMatcherContext";
 import { StorageWarning } from "@/components/domain/StorageWarning";
+import { DesignFeedbackPrompt } from "@/components/domain/DesignFeedbackPrompt";
 import { PWAInstallPrompt } from "@/components/domain/PWAInstallPrompt";
 import { UpdatePrompt } from "@/components/domain/UpdatePrompt";
 import { usePWA } from "@/hooks/usePWA";
@@ -470,7 +471,9 @@ export default function App({ ssrLocation }: { ssrLocation?: string } = {}) {
               stale is the wrong order. The stack puts it on top by itself. */}
           <div className="zn-prompts">
             <UpdatePrompt />
-            {canInstall && <PWAInstallPrompt onInstall={promptInstall} onDismiss={dismissInstall} />}
+            <DesignFeedbackPrompt>
+              {canInstall && <PWAInstallPrompt onInstall={promptInstall} onDismiss={dismissInstall} />}
+            </DesignFeedbackPrompt>
           </div>
           {/* The wrapper is what gets promoted into the top layer while a
               <dialog> is open, see native-dialog.tsx. A modal dialog paints

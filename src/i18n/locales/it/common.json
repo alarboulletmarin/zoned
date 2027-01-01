@@ -1060,6 +1060,11 @@
       ]
     }
   },
+  "designFeedback": {
+    "title": "Zoned cambia design",
+    "text": "Sono ancora bozze, e la tua opinione conta. Dimmi su GitHub cosa terresti, cosa non ti convince, le tue idee.",
+    "action": "Dire la mia"
+  },
   "pwa": {
     "installTitle": "Installa Zoned",
     "installDesc": "Zoned sulla tua schermata Home, disponibile anche offline.",
