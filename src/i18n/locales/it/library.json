@@ -53,6 +53,7 @@
   "filters": {
     "title": "Filtri",
     "duration": "Durata",
+    "minElevation": "Dislivello positivo minimo",
     "terrain": "Terreno",
     "searchPlaceholder": "Cerca: “30/30”, “soglia”, “salite”…",
     "searchLabel": "Cerca sedute",
@@ -61,6 +62,14 @@
     "peak": "Picco d'intensità",
     "sport": "Sport",
     "level": "Livello"
+  },
+  "elevationFilter": {
+    "any": "Tutti",
+    "minimum": "{{value}} m+",
+    "custom": "Personalizzato",
+    "customValue": "Personaliz. · {{value}} m",
+    "inputLabel": "Dislivello min. (m)",
+    "apply": "Applica"
   },
   "emptyState": {
     "noResults": "Nessuna seduta trovata",

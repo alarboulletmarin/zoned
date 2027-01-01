@@ -53,6 +53,7 @@
   "filters": {
     "title": "Filter",
     "duration": "Dauer",
+    "minElevation": "Mindestens Höhenmeter",
     "terrain": "Gelände",
     "searchPlaceholder": "Suche: „30/30“, „Schwelle“, „Hügel“…",
     "searchLabel": "Einheiten suchen",
@@ -61,6 +62,14 @@
     "peak": "Spitzenintensität",
     "sport": "Sport",
     "level": "Niveau"
+  },
+  "elevationFilter": {
+    "any": "Alle",
+    "minimum": "{{value}} m+",
+    "custom": "Benutzerdefiniert",
+    "customValue": "Individuell · {{value}} m",
+    "inputLabel": "Mindestanstieg (m)",
+    "apply": "Anwenden"
   },
   "emptyState": {
     "noResults": "Keine Einheiten gefunden",

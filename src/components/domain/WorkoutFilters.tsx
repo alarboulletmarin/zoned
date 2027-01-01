@@ -1,6 +1,7 @@
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { useTranslation } from "react-i18next";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { Mountain } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { ZONE_META } from "@/types";
@@ -14,11 +15,13 @@ import {
   DIFFICULTIES,
   DURATION_BUCKETS,
   DURATION_OPEN,
+  ELEVATION_MINIMUMS,
   PEAK_ZONES,
   TERRAIN_FILTERS,
   bucketOfRange,
   defaultFilters,
   rangeOfBucket,
+  readMinimumElevation,
   toggleTerrain,
   type ActivityType,
   type DurationBucket,
@@ -134,6 +137,74 @@ function FilterRow({
       </span>
       {children}
     </div>
+  );
+}
+
+/** A few thumb-friendly presets, with an explicit custom minimum in metres. */
+const ELEVATION_CHOICES = [250, 500, 750, 0, "custom"] as const satisfies readonly (typeof ELEVATION_MINIMUMS[number] | "custom")[];
+type ElevationChoice = (typeof ELEVATION_CHOICES)[number];
+
+function MinimumElevationFilter({ value, onChange }: {
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const { t } = useTranslation("library");
+  const preset = ELEVATION_MINIMUMS.find((n) => n === value);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(value > 0 ? String(value) : "");
+  useEffect(() => {
+    setEditing(false);
+    setDraft(value > 0 ? String(value) : "");
+  }, [value]);
+  const choice: ElevationChoice = editing ? "custom" : preset ?? "custom";
+  const railRef = useRef<HTMLDivElement>(null);
+  const choose = (next: ElevationChoice) => {
+    if (next === "custom") {
+      setDraft(value > 0 ? String(value) : "");
+      setEditing(true);
+    } else {
+      setEditing(false);
+      onChange(next);
+    }
+  };
+  const rail = useRadioRail<ElevationChoice>({
+    items: ELEVATION_CHOICES,
+    value: choice,
+    onChange: choose,
+    railRef,
+  });
+  const customValue = readMinimumElevation(draft);
+  return (
+    <FilterRow label={t("filters.minElevation")} className="zn-lib__row--elevation">
+      <div ref={railRef} className="zn-lib__elevation-choices" role="radiogroup"
+        aria-label={t("filters.minElevation")} onKeyDown={rail.onKeyDown}>
+        {ELEVATION_CHOICES.map((option) => (
+          <Chip key={option} role="radio" selected={choice === option}
+            label={option === "custom"
+              ? (preset === undefined
+                ? t("elevationFilter.customValue", { value })
+                : t("elevationFilter.custom"))
+              : option === 0 ? t("elevationFilter.any") : t("elevationFilter.minimum", { value: option })}
+            onClick={() => choose(option)} />
+        ))}
+      </div>
+      {editing && (
+        <form className="zn-lib__elevation-custom" onSubmit={(e) => {
+          e.preventDefault();
+          if (customValue > 0) {
+            onChange(customValue);
+            setEditing(false);
+          }
+        }}>
+          <label className="zn-lib__elevation-input">
+            <span>{t("elevationFilter.inputLabel")}</span>
+            <input type="text" inputMode="numeric" pattern="[0-9]+" autoComplete="off"
+              value={draft} onChange={(e) => setDraft(e.target.value)} />
+          </label>
+          <Button type="submit" disabled={customValue === 0}>{t("elevationFilter.apply")}</Button>
+        </form>
+      )}
+    </FilterRow>
   );
 }
 
@@ -326,7 +397,11 @@ export function WorkoutFilters({
               key={terrain}
               selected={filters.terrain.includes(terrain)}
               onClick={() =>
-                onFiltersChange({ ...filters, terrain: toggleTerrain(filters.terrain, terrain) })
+                onFiltersChange({
+                  ...filters,
+                  terrain: toggleTerrain(filters.terrain, terrain),
+                  minElevationM: terrain === "no_hills" && !filters.terrain.includes(terrain) ? 0 : filters.minElevationM,
+                })
               }
             >
               {terrain === "climb" && <Mountain size={15} />}
@@ -334,6 +409,16 @@ export function WorkoutFilters({
             </Chip>
           ))}
         </FilterRow>
+      )}
+
+      {showTerrain && (
+        <MinimumElevationFilter value={filters.minElevationM} onChange={(minElevationM) => {
+          onFiltersChange({
+            ...filters,
+            minElevationM,
+            terrain: minElevationM > 0 ? filters.terrain.filter((terrain) => terrain !== "no_hills") : filters.terrain,
+          });
+        }} />
       )}
 
       {showStrengthFilters && (

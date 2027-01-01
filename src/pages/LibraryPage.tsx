@@ -110,7 +110,7 @@ function filtersForActivity(prev: WorkoutFiltersState, next: ActivityType): Work
     // Le D+ et les côtes sont des notions de course ; Sans piste, lui, est un
     // raccourci visible partout et ne trie rien hors course.
     ...(next !== "running" && next !== "all"
-      ? { terrain: prev.terrain.filter((t) => t === "no_track") }
+      ? { terrain: prev.terrain.filter((t) => t === "no_track"), minElevationM: 0 }
       : {}),
     ...(endurance ? { strengthCategory: [], equipment: [], muscleGroup: [] } : {}),
   };

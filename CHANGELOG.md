@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Filter the workout library by a minimum elevation gain using 250, 500 or 750 m presets or a custom value. (#120)
+
 - A card in the corner says a new design is in the works and links to its GitHub discussion, for opinions and ideas. Closed or answered, it does not come back. (#372)
 
 ## [1.8.1] - 2026-12-31

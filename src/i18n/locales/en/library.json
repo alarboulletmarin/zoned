@@ -53,6 +53,7 @@
   "filters": {
     "title": "Filters",
     "duration": "Duration",
+    "minElevation": "Minimum elevation gain",
     "terrain": "Terrain",
     "searchPlaceholder": "Search: “30/30”, “threshold”, “hills”…",
     "searchLabel": "Search workouts",
@@ -61,6 +62,14 @@
     "peak": "Intensity peak",
     "sport": "Sport",
     "level": "Level"
+  },
+  "elevationFilter": {
+    "any": "Any",
+    "minimum": "{{value}} m+",
+    "custom": "Custom",
+    "customValue": "Custom · {{value}} m",
+    "inputLabel": "Minimum gain (m)",
+    "apply": "Apply"
   },
   "emptyState": {
     "noResults": "No workouts found",

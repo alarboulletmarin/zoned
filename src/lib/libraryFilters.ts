@@ -99,12 +99,22 @@ export const DURATION_BUCKETS: readonly { id: DurationBucket; range: [number, nu
   { id: "gt90", range: [90, DURATION_OPEN] },
 ];
 
+export const ELEVATION_MINIMUMS = [0, 250, 500, 750] as const;
+
+/** Mètres de D+ entiers, 0 désactive le filtre. */
+export function readMinimumElevation(raw: string | null): number {
+  if (raw === null || !/^\d+$/.test(raw.trim())) return 0;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+}
+
 export interface WorkoutFiltersState {
   /** Les familles. Une famille ouverte est `[famille]` ; un vieux lien peut en porter plusieurs. */
   category: WorkoutCategory[];
   difficulty: Difficulty[];
   /** Minutes, borne basse exclusive (sauf 0), borne haute inclusive. */
   durationRange: [number, number];
+  minElevationM: number;
   searchQuery: string;
   terrain: TerrainFilter[];
   /** Le pic d'intensité, `getPeakZone`. */
@@ -119,6 +129,7 @@ export const defaultFilters: WorkoutFiltersState = {
   category: [],
   difficulty: [],
   durationRange: [0, DURATION_OPEN],
+  minElevationM: 0,
   searchQuery: "",
   terrain: [],
   peak: [],
@@ -225,6 +236,7 @@ export function workoutPassesFilters(
   const [min, max] = f.durationRange;
   if (min > 0 && m.duration <= min) return false;
   if (max < DURATION_OPEN && m.duration > max) return false;
+  if (f.minElevationM > 0 && m.climbM < f.minElevationM) return false;
 
   if (!matchesPracticeContext(workout, ctx)) return false;
   if (f.searchQuery && !matchesSearch(workout, f.searchQuery)) return false;
@@ -278,6 +290,7 @@ export function countActiveFilters(f: WorkoutFiltersState, activityType: Activit
   if (f.durationRange[0] !== 0 || f.durationRange[1] !== DURATION_OPEN) count += 1;
   count += f.difficulty.length;
   count += f.terrain.length;
+  if (f.minElevationM > 0) count += 1;
   if (f.favoritesOnly) count += 1;
   count += f.strengthCategory.length;
   count += f.equipment.length;
@@ -495,6 +508,10 @@ export function parseLibraryParams(params: URLSearchParams): LibraryParams {
   const min = minutesParam(params, "minDuration") ?? 0;
   const max = minutesParam(params, "maxDuration") ?? DURATION_OPEN;
 
+  const minElevationM = activityType === "all" || activityType === "running"
+    ? readMinimumElevation(params.get("minElevationM"))
+    : 0;
+
   const peak = listParam(params, "peak", PEAK_ZONES.map(String)).map(Number) as ZoneNumber[];
   peak.sort((a, b) => a - b);
 
@@ -512,10 +529,11 @@ export function parseLibraryParams(params: URLSearchParams): LibraryParams {
       category: listParam(params, "category", categories),
       difficulty: listParam(params, "difficulty", DIFFICULTIES),
       durationRange: min < max ? [min, max] : [0, DURATION_OPEN],
+      minElevationM,
       // La palette de commandes envoie `?search=`, le SearchAction déclaré aux
       // moteurs promet `?q=`.
       searchQuery: params.get("search") ?? params.get("q") ?? "",
-      terrain: parseTerrain(params),
+      terrain: parseTerrain(params).filter((t) => minElevationM === 0 || t !== "no_hills"),
       peak,
       favoritesOnly: params.get("favorites") === "1",
       strengthCategory: listParam(params, "strengthCategory", strengthCategories),
@@ -541,6 +559,9 @@ export function serializeLibraryParams(state: {
   if (f.peak.length > 0) params.set("peak", [...f.peak].sort((a, b) => a - b).join(","));
   if (f.durationRange[0] > 0) params.set("minDuration", String(f.durationRange[0]));
   if (f.durationRange[1] < DURATION_OPEN) params.set("maxDuration", String(f.durationRange[1]));
+  if ((activityType === "all" || activityType === "running") && f.minElevationM > 0) {
+    params.set("minElevationM", String(f.minElevationM));
+  }
   if (f.difficulty.length > 0) params.set("difficulty", f.difficulty.join(","));
   if (f.terrain.length > 0) params.set("terrain", f.terrain.join(","));
   if (f.favoritesOnly) params.set("favorites", "1");

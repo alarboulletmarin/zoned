@@ -29,6 +29,7 @@
   "filters": {
     "title": "Filtros",
     "duration": "Duración",
+    "minElevation": "Desnivel positivo mínimo",
     "terrain": "Terreno",
     "searchPlaceholder": "Buscar: 30/30, umbral, cuestas…",
     "searchLabel": "Buscar sesiones",
@@ -37,6 +38,14 @@
     "peak": "Pico de intensidad",
     "sport": "Deporte",
     "level": "Nivel"
+  },
+  "elevationFilter": {
+    "any": "Todos",
+    "minimum": "{{value}} m+",
+    "custom": "Personalizado",
+    "customValue": "Personaliz. · {{value}} m",
+    "inputLabel": "Desnivel mínimo (m)",
+    "apply": "Aplicar"
   },
   "emptyState": {
     "noResults": "No se ha encontrado ninguna sesión",
