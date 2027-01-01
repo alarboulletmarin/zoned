@@ -1,12 +1,9 @@
 /**
  * Share a custom workout as a URL, no backend involved.
  *
- * The builder only edits a name and a tree of `WorkoutStep`s, so that is all
- * we encode: everything else on a `WorkoutTemplate` (category, difficulty,
- * selection criteria…) is rebuilt from `createEmptyWorkout()` defaults on the
- * receiving side. Encoding the full template instead would cost ~1850 chars
- * against ~210 here, mostly in bilingual text the builder never fills in
- * (it mirrors `name` into `nameEn`).
+ * The v1 link carries the displayed name and a tree of `WorkoutStep`s.
+ * Descriptions and other translations stay out of the URL. Use the JSON
+ * export to keep all the fields.
  *
  * Steps are fixed-position tuples with trailing zeros trimmed, so a plain
  * "20min Z2" segment costs 5 slots while a trail segment carrying gradient and
@@ -15,6 +12,7 @@
 
 import type { WorkoutStep, WorkoutStepSegment, WorkoutTemplate } from "@/types";
 import { createEmptyWorkout, isCustomWorkoutId } from "@/lib/customWorkoutStorage";
+import { pickLang } from "@/lib/i18n-utils";
 import { replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import { decodePayload, encodePayload, shareOrigin, shareUrl } from "./codec";
 import {
@@ -92,7 +90,7 @@ function encodeStep(step: WorkoutStep): StepTuple {
 export function encodeSharedWorkout(workout: WorkoutTemplate): string {
   const payload: SharedWorkoutPayload = {
     v: 1,
-    n: workout.name,
+    n: pickLang(workout, "name"),
     w: (workout.warmupStructure ?? []).map(encodeStep),
     m: (workout.mainSetStructure ?? []).map(encodeStep),
     cd: (workout.cooldownStructure ?? []).map(encodeStep),

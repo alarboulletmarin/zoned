@@ -60,6 +60,11 @@ function buildWorkout(): WorkoutTemplate {
 }
 
 describe("encode/decode round-trip", () => {
+  test("a name in just one language survives the compact link", () => {
+    const workout = { ...buildWorkout(), name: "", nameEn: "Park run" };
+    expect(decodeSharedWorkout(encodeSharedWorkout(workout))?.n).toBe("Park run");
+  });
+
   test("preserves the nested step tree", () => {
     const workout = buildWorkout();
     const payload = decodeSharedWorkout(encodeSharedWorkout(workout));

@@ -1,4 +1,5 @@
 import { LANGUAGE_CODES } from "@/i18n/languages";
+import { isCustomWorkoutId } from "@/lib/customWorkout";
 import { getLanguage, pickField, pickLang, pickLocaleValue } from "@/lib/i18n-utils";
 /**
  * FIT Export - Garmin format
@@ -54,7 +55,7 @@ function getIntensity(type: BlockType, isRecovery: boolean): number {
 export async function exportToFIT(workout: WorkoutTemplate): Promise<void> {
   try {
     const { segments } = transformSessionBlocks(workout);
-    const name = pickLocaleValue({
+    const name = isCustomWorkoutId(workout.id) ? pickLang(workout, "name") : pickLocaleValue({
       ...Object.fromEntries(LANGUAGE_CODES.map((code) => [code, pickField(workout, "name", code) as string])),
       fr: workout.nameEn || workout.name,
       en: workout.nameEn || workout.name,

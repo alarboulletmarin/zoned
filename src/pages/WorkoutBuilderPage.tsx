@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Plus, Redo2, Share, Undo2, X } from "@/components/ico
 import { CategoryIcon } from "@/components/domain/CategoryIcon";
 import { OtherSport } from "@/components/domain/compose/OtherSport";
 import { Shelf } from "@/components/domain/compose/Shelf";
+import { WorkoutTextFields } from "@/components/domain/compose/WorkoutTextFields";
 import { useWords, type StepAction } from "@/components/domain/compose/StepEditor";
 import { StepList } from "@/components/domain/compose/StepList";
 import { useAutosave } from "@/components/domain/compose/useAutosave";
@@ -22,8 +23,9 @@ import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { loadLexicons } from "@/lib/compose/lexicon";
 import type { Lexicon } from "@/lib/compose/lexicon/types";
 import { fmtQ, parse, write, zone, type Item, type Loop } from "@/lib/compose/phrase";
-import { FALLBACK_VMA, autoName, fromTemplate, phasesOf, stepName, stepsSeconds, toTemplate, typedName } from "@/lib/compose/template";
+import { FALLBACK_VMA, editorDetails, fromTemplate, phasesOf, stepName, stepsSeconds, toTemplate } from "@/lib/compose/template";
 import { closingRest, copy, easyMinute, isUnder, leaves, merge, removeAt, runOrder, spotAt, type Spot } from "@/lib/compose/tree";
+import type { WorkoutDetails } from "@/lib/customWorkout";
 import { createCustomWorkoutId, getCustomWorkout, getCustomWorkouts } from "@/lib/customWorkoutStorage";
 import { AppFailure } from "@/lib/failure";
 import { useLanguage } from "@/lib/i18n-utils";
@@ -39,7 +41,7 @@ import type { WorkoutCategory, WorkoutTemplate } from "@/types";
 interface PlaceOnWeek { weekId: string; day: number }
 export const placeOnOf = (location: Location) => (location.state as { placeOn?: PlaceOnWeek } | null)?.placeOn ?? null;
 
-interface Draft { text: string; tree: Item[]; name: string }
+interface Draft { text: string; tree: Item[]; details: WorkoutDetails }
 
 const EXAMPLES = ["intervals", "easy", "short", "threshold"] as const;
 const BLOCKS: { key: string; category: WorkoutCategory }[] = [
@@ -95,7 +97,7 @@ function Editor({ id, base, stored, onReload }: { id: string | null; base?: Work
 
   const [seed] = useState<Draft>(() => {
     const tree = base ? fromTemplate(base) : [];
-    return { tree, text: write(tree, lang), name: base ? typedName(base, vma, lang) : "" };
+    return { tree, text: write(tree, lang), details: editorDetails(base, vma) };
   });
   const { present: draft, set, replace, undo, redo, canUndo, canRedo } = useUndoRedo<Draft>(seed, { capacity: 60 });
   const { tree } = draft;
@@ -107,8 +109,8 @@ function Editor({ id, base, stored, onReload }: { id: string | null; base?: Work
   const [spoken, setSpoken] = useState("");
 
   const workout = useMemo(
-    () => ({ ...toTemplate(tree, { base, name: draft.name === seed.name ? undefined : draft.name, vma }), id: workoutId }),
-    [tree, draft.name, base, seed.name, workoutId, vma],
+    () => ({ ...toTemplate(tree, { base, details: draft.details === seed.details ? undefined : draft.details, vma }), id: workoutId }),
+    [tree, draft.details, base, seed.details, workoutId, vma],
   );
   const blocks = useMemo(() => toZoneBarBlocks(workout), [workout]);
   const order = useMemo(() => runOrder(tree), [tree]);
@@ -118,7 +120,7 @@ function Editor({ id, base, stored, onReload }: { id: string | null; base?: Work
   const lit = useMemo(() => new Set(order.flatMap((path, i) => (hovered !== null ? (i === hovered ? [i] : []) : selected && isUnder(path, selected) ? [i] : []))), [order, selected, hovered]);
 
   // Ouvrir une séance ne la réécrit pas : seule une modification le fait.
-  const touched = tree !== seed.tree || draft.name !== seed.name;
+  const touched = tree !== seed.tree || draft.details !== seed.details;
   const { save, trouble, resolve, discard } = useAutosave(workout, { stored, composing, touched });
 
   // ── la phrase ──
@@ -314,7 +316,7 @@ function Editor({ id, base, stored, onReload }: { id: string | null; base?: Work
           {composing ? (
             <header className="zn-session__header">
               <h1 className="sr-only">{t("calculators:workoutBuilder.builderTitle")}</h1>
-              <input className="zn-build__name" aria-label={c("name")} maxLength={60} placeholder={autoName(tree, vma, lang)} value={draft.name} onChange={(e) => replace((p) => ({ ...p, name: e.target.value }))} />
+              <WorkoutTextFields workout={workout} details={draft.details} onChange={(details) => replace((p) => ({ ...p, details }))} />
               <p className="zn-sfacts"><strong>{formatDurationMinutes(minutes)}</strong>{peak && `, ${t("session:page.peakFor", { zone: peak.zone, duration: formatDurationMinutes(peak.seconds / 60) })}`}</p>
               {actions}
             </header>

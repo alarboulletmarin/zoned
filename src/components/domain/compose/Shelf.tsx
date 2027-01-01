@@ -10,7 +10,10 @@ import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdow
 import { toast } from "@/components/ui/toast";
 import { getWorkoutById } from "@/data/workouts";
 import { createCustomWorkoutId, deleteCustomWorkout, exportWorkoutsToJSON, getCustomWorkouts, importWorkoutsFromJSON, saveCustomWorkout } from "@/lib/customWorkoutStorage";
-import { everyLanguage, usePickLang } from "@/lib/i18n-utils";
+import { loadBundle } from "@/i18n";
+import { LANGUAGE_CODES } from "@/i18n/languages";
+import { readWorkoutDetails, withWorkoutDetails } from "@/lib/customWorkout";
+import { usePickLang } from "@/lib/i18n-utils";
 import { isRunningWorkout } from "@/lib/workoutTemplate";
 import type { WorkoutTemplate } from "@/types";
 import { useWords } from "./StepEditor";
@@ -43,6 +46,17 @@ export function Shelf() {
   const store = (w: WorkoutTemplate) => {
     try { saveCustomWorkout(w); } catch (err) { toast.failure(b("saveFailed"), err); }
     refresh();
+  };
+  const duplicate = async (w: WorkoutTemplate) => {
+    const details = readWorkoutDetails(w);
+    // Le suffixe de chaque nom vient de sa langue, ou de celle de l'écran hors ligne.
+    const codes = LANGUAGE_CODES.filter((code) => details.name[code]);
+    const bundles = await Promise.allSettled(codes.map((code) => loadBundle(code, "calculators")));
+    codes.forEach((code, i) => {
+      const name = details.name[code];
+      details.name[code] = c("copyName", { name, lng: bundles[i].status === "fulfilled" ? code : undefined });
+    });
+    store({ ...withWorkoutDetails(w, details), id: createCustomWorkoutId() });
   };
   const remove = (w: WorkoutTemplate) => {
     deleteCustomWorkout(w.id);
@@ -88,7 +102,7 @@ export function Shelf() {
                   </Link>
                   <ActionsMenu label={b("actionsLabel", { name })}>
                     <DropdownMenuItem onSelect={() => navigate(`/workout/builder/${w.id}`, { state })}><Pencil />{t("session:actions.edit")}</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => store({ ...w, id: createCustomWorkoutId(), ...everyLanguage("name", c("copyName", { name })) })}><Copy />{c("duplicate")}</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => void duplicate(w)}><Copy />{c("duplicate")}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => setSharing(w)}><Share />{t("common:share.trigger")}</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => { exportWorkoutsToJSON([w]); toast.success(b("workoutExported")); }}><Download />{b("exportJson")}</DropdownMenuItem>
                     <DropdownMenuSeparator />

@@ -186,6 +186,9 @@
       },
       "saved": "Salvata nel tuo browser",
       "name": "Nome della seduta",
+      "description": "Descrizione della seduta",
+      "textLanguage": "Lingua del testo",
+      "textFallback": "I campi vuoti possono mostrare il testo in un'altra lingua.",
       "finish": "Fine",
       "place": "Metti nella mia settimana",
       "undo": "Annulla",
@@ -254,7 +257,7 @@
       },
       "other": {
         "title": "Il costruttore conosce solo la corsa",
-        "body": "Questa seduta resta com'è. Puoi rinominarla, esportarla o eliminarla.",
+        "body": "Puoi modificare il nome e la descrizione della seduta, esportarla o eliminarla.",
         "catalogue": "Questa seduta non si modifica qui.",
         "open": "Vedi la seduta"
       }

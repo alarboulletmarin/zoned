@@ -186,6 +186,9 @@
       },
       "saved": "Guardada en tu navegador",
       "name": "Nombre de la sesión",
+      "description": "Descripción de la sesión",
+      "textLanguage": "Idioma del texto",
+      "textFallback": "Los campos vacíos pueden mostrar texto en otro idioma.",
       "finish": "Terminar",
       "place": "Ponerla en mi semana",
       "undo": "Deshacer",
@@ -254,7 +257,7 @@
       },
       "other": {
         "title": "El creador solo conoce la carrera a pie",
-        "body": "Esta sesión se queda como está. Puedes renombrarla, exportarla o eliminarla.",
+        "body": "Puedes cambiar el nombre y la descripción de la sesión, exportarla o eliminarla.",
         "catalogue": "Esta sesión no se puede modificar aquí.",
         "open": "Ver la sesión"
       }

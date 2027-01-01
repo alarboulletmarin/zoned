@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { LANGUAGE_CODES } from "@/i18n/languages";
+import { pickField } from "@/lib/i18n-utils";
 import { getWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import { isRunningWorkout, type WorkoutStepSegment, type WorkoutTemplate } from "@/types";
 import { loadLexicons } from "./lexicon";
 import { parse, write, type Item, type Loop, type Step } from "./phrase";
-import { fromTemplate, readableBlocks, received, toTemplate, typedName } from "./template";
+import { editorDetails, fromTemplate, readableBlocks, received, toTemplate } from "./template";
 import { closingRest, copy, leaves, merge, paceToVma, toggleClosingRest } from "./tree";
 
 const VMA = 15;
@@ -101,13 +102,13 @@ describe("une modification ne touche que ce qu'elle concerne", () => {
 });
 
 describe("une séance neuve", () => {
-  const make = async (text: string, name?: string) => toTemplate(parse(text, "fr", await loadLexicons("fr")).tree, { name, vma: VMA });
+  const make = async (text: string) => toTemplate(parse(text, "fr", await loadLexicons("fr")).tree, { vma: VMA });
 
   test("range les phases, nomme et classe", async () => {
     const w = await make("15 min facile, 10x400 récup 1 min, 10 min calme");
     expect(PHASES.map((p) => getWorkoutPhaseSteps(w, p).length)).toEqual([1, 1, 1]);
     expect(w).toMatchObject({ name: "10 × 400 m", category: "vma_intervals" });
-    expect(typedName(w, VMA, "fr")).toBe("");
+    expect(editorDetails(w, VMA).name).toEqual({});
     expect(readableBlocks(w).mainSetTemplate[0]).toMatchObject({ description: "10x400 m récup 1 min", descriptionDe: "10x400 m Pause 1 min", distanceM: 400 });
   });
 
@@ -119,10 +120,46 @@ describe("une séance neuve", () => {
     for (const text of ["20 min facile", "20 min facile, 10 min facile"]) expect(getWorkoutPhaseSteps(await make(text), "main").length).toBe(1);
   });
 
-  test("un nom donné vaut dans toutes les langues", async () => {
-    const w = await make("45 min facile", "  Ma sortie ");
-    expect(w).toMatchObject({ name: "Ma sortie", nameEn: "Ma sortie", nameDe: "Ma sortie" });
-    expect(typedName(w, VMA, "en")).toBe("Ma sortie");
+  test("le nom et la description restent indépendants pour chaque langue", async () => {
+    const tree = fromTemplate(await make("45 min facile"));
+    const details = {
+      name: { fr: "  Ma sortie ", en: "My run", de: "Mein Lauf" },
+      description: { fr: "Au lac", en: "By the lake" },
+    };
+    const w = toTemplate(tree, { vma: VMA, details });
+    expect(w).toMatchObject({ name: "Ma sortie", nameEn: "My run", nameDe: "Mein Lauf", description: "Au lac", descriptionEn: "By the lake" });
+    expect(pickField(w, "description", "de")).toBe("By the lake");
+    const reopened = editorDetails(w, VMA);
+    expect(reopened.description.de).toBeUndefined();
+    reopened.name.fr = "En forêt";
+    reopened.description.en = "";
+    const edited = toTemplate(tree, { base: w, vma: VMA, details: reopened });
+    expect(edited).toMatchObject({ name: "En forêt", nameEn: "My run", nameDe: "Mein Lauf", description: "Au lac", descriptionEn: "" });
+    expect(pickField(edited, "description", "en")).toBe("Au lac");
+    expect(w.name).toBe("Ma sortie");
+  });
+
+  test("une seule langue suffit, sans remplir les autres champs à la réouverture", async () => {
+    const tree = fromTemplate(await make("30 min facile"));
+    for (const lang of LANGUAGE_CODES) {
+      const details = { name: { [lang]: "Parc" }, description: { [lang]: "Deux tours" } };
+      const w = toTemplate(tree, { vma: VMA, details });
+      for (const other of LANGUAGE_CODES) {
+        expect(pickField(w, "name", other)).toBe("Parc");
+        expect(pickField(w, "description", other)).toBe("Deux tours");
+      }
+      expect(editorDetails(w, VMA)).toEqual(details);
+      expect(toTemplate(fromTemplate(w), { base: w, vma: VMA })).toEqual(w);
+    }
+  });
+
+  test("effacer le dernier nom rétablit les noms automatiques sans perdre la description", async () => {
+    const original = await make("45 min facile");
+    const tree = fromTemplate(original);
+    const named = toTemplate(tree, { vma: VMA, details: { name: { en: "Park run" }, description: {} } });
+    const next = toTemplate(tree, { base: named, vma: VMA, details: { name: { en: " " }, description: { en: "Two laps" } } });
+    expect(next).toMatchObject({ name: original.name, nameEn: original.nameEn, descriptionEn: "Two laps" });
+    expect(editorDetails(next, VMA).name).toEqual({});
   });
 
   test("allure imposée, course, côte, marche, Lap et consigne reviennent telles quelles", async () => {

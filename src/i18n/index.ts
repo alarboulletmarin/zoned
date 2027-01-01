@@ -145,7 +145,7 @@ export function activeLanguage(): SupportedLanguage {
 const loadedBundles = new Set<string>(["fr:common", "fr:homepage"]);
 const bundlePromises = new Map<string, Promise<void>>();
 
-function loadBundle(lng: SupportedLanguage, ns: string): Promise<void> {
+export function loadBundle(lng: SupportedLanguage, ns: string): Promise<void> {
   const key = `${lng}:${ns}`;
   if (loadedBundles.has(key)) return Promise.resolve();
   let promise = bundlePromises.get(key);
@@ -155,7 +155,7 @@ function loadBundle(lng: SupportedLanguage, ns: string): Promise<void> {
       ? loader().then((mod) => {
           i18n.addResourceBundle(lng, ns, mod.default, true, true);
           loadedBundles.add(key);
-        })
+        }).finally(() => bundlePromises.delete(key))
       : Promise.resolve();
     bundlePromises.set(key, promise);
   }
@@ -173,7 +173,6 @@ export function ensureTranslations(
     ...languages.flatMap((code) => NAMESPACES.map((ns) =>
       LANGUAGES[code].required ? loadBundle(code, ns) : loadBundle(code, ns).catch((error) => {
         // Optional languages are not precached: offline, English stands in.
-        bundlePromises.delete(`${code}:${ns}`);
         console.warn("i18n: bundle load failed", code, ns, error);
       }))),
     loadOverlays(lng),

@@ -1,6 +1,7 @@
 import { LANGUAGES, LANGUAGE_CODES, type SupportedLanguage } from "@/i18n/languages";
 import { createEmptyWorkout } from "@/lib/customWorkoutStorage";
-import { everyLanguage, pickField } from "@/lib/i18n-utils";
+import { readWorkoutDetails, withWorkoutDetails, type WorkoutDetails } from "@/lib/customWorkout";
+import { pickField } from "@/lib/i18n-utils";
 import { stripLeadingDuration } from "@/lib/stepLabel";
 import { flattenWorkoutSegments, getStepsDurationSeconds, getStructuredWorkoutDurationMinutes, getWorkoutPhaseSteps, replaceWorkoutPhaseSteps } from "@/lib/workoutStructure";
 import { getZoneNumber, parseZoneSpan, type WorkoutBlock, type WorkoutPhaseKey, type WorkoutStep, type WorkoutStepSegment, type WorkoutTemplate } from "@/types";
@@ -203,10 +204,17 @@ export function autoName(tree: Item[], vma: number, lang: SupportedLanguage): st
   return say.name.easy(fmtT(Math.max(60, Math.round(seconds(tree, vma) / 60) * 60)));
 }
 
-/** Le nom que la personne a donné, vide quand la séance porte encore son nom automatique. */
-export function typedName(workout: WorkoutTemplate, vma: number, lang: SupportedLanguage): string {
-  const name = (pickField(workout, "name", lang) as string | undefined) ?? "";
-  return LANGUAGE_CODES.some((code) => name === autoName(fromTemplate(workout), vma, code)) ? "" : name;
+/** Les noms automatiques restent des indications, jamais du texte saisi. */
+export function editorDetails(workout: WorkoutTemplate | undefined, vma: number): WorkoutDetails {
+  const details = readWorkoutDetails(workout);
+  if (!workout) return details;
+  const tree = fromTemplate(workout);
+  const generated = LANGUAGE_CODES.every((code) => {
+    const name = details.name[code];
+    return name ? name === autoName(tree, vma, code) : !LANGUAGES[code].required;
+  });
+  if (generated) details.name = {};
+  return details;
 }
 
 /**
@@ -253,13 +261,13 @@ function spanOf(workout: WorkoutTemplate) {
 export interface ToTemplate {
   /** La séance ouverte : tout ce que le créateur ne montre pas vient d'elle. */
   base?: WorkoutTemplate;
-  /** Vide : nom automatique, dans chaque langue. Absent : le nom de `base` ne bouge pas. */
-  name?: string;
+  /** Sans nom saisi, la séance reçoit un nom automatique dans chaque langue. */
+  details?: WorkoutDetails;
   vma: number;
 }
 
 /** L'arbre édité, dans le format que tout Zoned sait lire. */
-export function toTemplate(tree: Item[], { base, name, vma }: ToTemplate): WorkoutTemplate {
+export function toTemplate(tree: Item[], { base, details, vma }: ToTemplate): WorkoutTemplate {
   const start = base ?? createEmptyWorkout();
   const phases = phasesOf(tree, vma);
   let out = start;
@@ -277,7 +285,8 @@ export function toTemplate(tree: Item[], { base, name, vma }: ToTemplate): Worko
     if (unsorted || !same(kind, classify(start))) out = { ...out, ...kind };
     out = { ...out, typicalDuration: spanOf(out) };
   }
-  if (name === undefined && base?.name && typedName(base, vma, "fr")) return out;
-  const typed = name?.trim();
-  return { ...out, ...(typed ? everyLanguage("name", typed) : inEveryLanguage("name", (lang) => autoName(tree, vma, lang))) };
+  if (details) out = withWorkoutDetails(out, details);
+  const names = details?.name ?? editorDetails(base, vma).name;
+  if (Object.values(names).some((name) => name.trim())) return out;
+  return { ...out, ...inEveryLanguage("name", (lang) => autoName(tree, vma, lang)) };
 }
