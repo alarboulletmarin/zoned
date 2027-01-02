@@ -67,7 +67,7 @@
     "any": "Alle",
     "minimum": "{{value}} m+",
     "custom": "Benutzerdefiniert",
-    "customValue": "Individuell · {{value}} m",
+    "customValue": "Individuell, {{value}} m",
     "inputLabel": "Mindestanstieg (m)",
     "apply": "Anwenden"
   },

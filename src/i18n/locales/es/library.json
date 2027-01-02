@@ -43,7 +43,7 @@
     "any": "Todos",
     "minimum": "{{value}} m+",
     "custom": "Personalizado",
-    "customValue": "Personaliz. · {{value}} m",
+    "customValue": "Personaliz., {{value}} m",
     "inputLabel": "Desnivel mínimo (m)",
     "apply": "Aplicar"
   },

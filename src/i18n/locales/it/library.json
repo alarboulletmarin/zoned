@@ -67,7 +67,7 @@
     "any": "Tutti",
     "minimum": "{{value}} m+",
     "custom": "Personalizzato",
-    "customValue": "Personaliz. · {{value}} m",
+    "customValue": "Personaliz., {{value}} m",
     "inputLabel": "Dislivello min. (m)",
     "apply": "Applica"
   },

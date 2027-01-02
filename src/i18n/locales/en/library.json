@@ -67,7 +67,7 @@
     "any": "Any",
     "minimum": "{{value}} m+",
     "custom": "Custom",
-    "customValue": "Custom · {{value}} m",
+    "customValue": "Custom, {{value}} m",
     "inputLabel": "Minimum gain (m)",
     "apply": "Apply"
   },

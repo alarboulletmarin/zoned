@@ -141,7 +141,7 @@ function FilterRow({
 }
 
 /** A few thumb-friendly presets, with an explicit custom minimum in metres. */
-const ELEVATION_CHOICES = [250, 500, 750, 0, "custom"] as const satisfies readonly (typeof ELEVATION_MINIMUMS[number] | "custom")[];
+const ELEVATION_CHOICES = [0, 250, 500, 750, "custom"] as const satisfies readonly (typeof ELEVATION_MINIMUMS[number] | "custom")[];
 type ElevationChoice = (typeof ELEVATION_CHOICES)[number];
 
 function MinimumElevationFilter({ value, onChange }: {
@@ -185,6 +185,7 @@ function MinimumElevationFilter({ value, onChange }: {
                 ? t("elevationFilter.customValue", { value })
                 : t("elevationFilter.custom"))
               : option === 0 ? t("elevationFilter.any") : t("elevationFilter.minimum", { value: option })}
+            dataValue={String(option)}
             onClick={() => choose(option)} />
         ))}
       </div>
@@ -192,6 +193,12 @@ function MinimumElevationFilter({ value, onChange }: {
         <form className="zn-lib__elevation-custom" onSubmit={(e) => {
           e.preventDefault();
           if (customValue > 0) {
+            const nextChoice = ELEVATION_MINIMUMS.find((n) => n === customValue) ?? "custom";
+            // Move focus out of the form before it unmounts, including when
+            // the submitted value matches an existing preset.
+            railRef.current
+              ?.querySelector<HTMLButtonElement>(`[data-value="${nextChoice}"]`)
+              ?.focus();
             onChange(customValue);
             setEditing(false);
           }

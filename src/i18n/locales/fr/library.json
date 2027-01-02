@@ -67,7 +67,7 @@
     "any": "Tous",
     "minimum": "{{value}} m+",
     "custom": "Personnalisé",
-    "customValue": "Perso · {{value}} m",
+    "customValue": "Perso, {{value}} m",
     "inputLabel": "D+ minimum (m)",
     "apply": "Appliquer"
   },
