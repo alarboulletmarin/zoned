@@ -17,6 +17,7 @@ const {
   measureWorkout,
   parseLibraryParams,
   rangeOfBucket,
+  readMinimumElevation,
   serializeLibraryParams,
   sortWorkouts,
   toggleTerrain,
@@ -187,6 +188,53 @@ describe("le terrain corrigé", () => {
     expect(toggleTerrain(["climb"], "no_hills")).toEqual(["no_hills"]);
     expect(toggleTerrain(["climb"], "climb")).toEqual([]);
     expect(toggleTerrain(["climb"], "no_track")).toEqual(["climb", "no_track"]);
+  });
+});
+
+describe("le D+ minimum", () => {
+  test("0 ne change pas les résultats ; la borne est inclusive", () => {
+    expect(only({ minElevationM: 0 })).toEqual(ids(ALL));
+    expect(only({ minElevationM: 250 })).toEqual(["LIBT-TRL"]);
+    expect(only({ minElevationM: 400 })).toEqual(["LIBT-TRL"]);
+    expect(only({ minElevationM: 401 })).toEqual([]);
+  });
+
+  test("le D+ mesuré est requis, pas seulement les côtes exigées", () => {
+    expect(only({ terrain: ["climb"], minElevationM: 1 })).toEqual(["LIBT-TRL"]);
+    expect(only({ minElevationM: 1, difficulty: ["beginner"] })).toEqual([]);
+    expect(only({ minElevationM: 400, durationRange: rangeOfBucket("gt90") })).toEqual(["LIBT-TRL"]);
+    expect(only({ minElevationM: 400 }, { ...ctx, practice: "trail" })).toEqual(["LIBT-TRL"]);
+  });
+
+  test("le compteur et le repos tiennent compte du D+", () => {
+    const filters = { ...defaultFilters, minElevationM: 250 };
+    expect(countActiveFilters(filters, "all")).toBe(1);
+    expect(isLibraryAtRest(filters, "all")).toBe(false);
+  });
+
+  test("les valeurs personnalisées sont des mètres entiers positifs", () => {
+    expect(readMinimumElevation("375")).toBe(375);
+    expect(readMinimumElevation("  375  ")).toBe(375);
+    for (const raw of [null, "", "-1", "3.5", "NaN", "Infinity", "1e3", "0x10", "9007199254740992"]) {
+      expect(readMinimumElevation(raw)).toBe(0);
+    }
+  });
+
+  test("les liens conservent la valeur personnalisée et écartent Sans côte", () => {
+    const state = parseLibraryParams(new URLSearchParams("type=running&minElevationM=375&terrain=no_hills,no_track"));
+    expect(state.filters.minElevationM).toBe(375);
+    expect(state.filters.terrain).toEqual(["no_track"]);
+    expect(serializeLibraryParams(state).get("minElevationM")).toBe("375");
+    expect(parseLibraryParams(serializeLibraryParams(state))).toEqual(state);
+  });
+
+  test("le filtre est ignoré pour les sports qui ne le montrent pas", () => {
+    for (const type of ["cycling", "swimming", "strength"]) {
+      const state = parseLibraryParams(new URLSearchParams(`type=${type}&minElevationM=500`));
+      expect(state.filters.minElevationM).toBe(0);
+      expect(serializeLibraryParams(state).has("minElevationM")).toBe(false);
+    }
+    expect(parseLibraryParams(new URLSearchParams("minElevationM=-250")).filters.minElevationM).toBe(0);
   });
 });
 

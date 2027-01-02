@@ -460,6 +460,58 @@
   }
 }
 
+/* Minimum elevation: ordinary chips, with an inline numeric field only on demand. */
+.zn-lib__row--elevation {
+  align-items: flex-start;
+}
+
+.zn-lib__elevation-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.zn-lib__elevation-choices > .zn-chip {
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--sp-4);
+  min-inline-size: 0;
+}
+
+.zn-lib__elevation-choices > .zn-chip:last-child {
+  grid-column: span 2;
+}
+
+.zn-lib__elevation-custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  inline-size: 100%;
+}
+
+.zn-lib__elevation-input {
+  display: grid;
+  gap: var(--sp-2);
+  flex: 1 1 140px;
+  min-inline-size: 0;
+  font-size: var(--fs-body-sm);
+}
+
+.zn-lib__elevation-input input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--hit-min);
+  padding: var(--sp-4);
+  border: var(--border-rule);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-1);
+  font: inherit;
+}
+
 .zn-lib__zonecode {
   font-family: var(--font-mono);
   font-weight: var(--fw-bold);

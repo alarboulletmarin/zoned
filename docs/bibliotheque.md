@@ -145,10 +145,12 @@ sports (Vélo, Natation, Renforcement) pose le sport.
 
 Dans l'ordre : Sport (Tout, Course, Vélo, Natation, Renfo, avec leur compte,
 en radios : il décide des autres rangées, donc il passe en premier), Pic
-d'intensité (endurance), Durée, Niveau, Terrain (Tout ou Course), puis les
+d'intensité (endurance), Durée, Niveau, Terrain et D+ minimum (Tout ou Course), puis les
 filtres de renfo quand le sport l'est. Partis : Système ciblé, le curseur,
 l'interrupteur Favoris, le sélecteur d'affichage, et les familles, qui sont
 sur la page.
+
+Le D+ minimum propose 250, 500, 750 m ou une valeur personnalisée, sans curseur. Il utilise le D+ déjà calculé pour les séances, exclut celles sans D+ mesuré lorsqu’une valeur positive est choisie et s’efface en sélectionnant Sans côte ou un autre sport.
 
 Le compteur du bouton Filtres compte ce qui se pose dans le panneau, sport
 compris ; ni la famille (le titre des résultats la nomme) ni la recherche.
@@ -176,6 +178,7 @@ L'état vit dans React, l'URL en est l'écho, écrit par
 | `minDuration`, `maxDuration` | minutes ; `maxDuration` seul marche | absent : pas de borne |
 | `difficulty` | `beginner,intermediate,advanced,elite` | absent |
 | `terrain` | `no_track,climb,no_hills` | absent |
+| `minElevationM` | mètres entiers, minimum inclusif | absent : pas de borne |
 | `favorites` | `1` | absent |
 | `sort` | `duration`, `intensity`, `level` | absent : durée |
 | `strengthCategory`, `equipment`, `muscleGroup` | comme avant | absent |

@@ -53,6 +53,7 @@
   "filters": {
     "title": "Filtres",
     "duration": "Durée",
+    "minElevation": "Dénivelé positif minimum",
     "terrain": "Terrain",
     "searchPlaceholder": "Rechercher : 30/30, seuil, côtes…",
     "searchLabel": "Rechercher des séances",
@@ -61,6 +62,14 @@
     "peak": "Pic d'intensité",
     "sport": "Sport",
     "level": "Niveau"
+  },
+  "elevationFilter": {
+    "any": "Tous",
+    "minimum": "{{value}} m+",
+    "custom": "Personnalisé",
+    "customValue": "Perso, {{value}} m",
+    "inputLabel": "D+ minimum (m)",
+    "apply": "Appliquer"
   },
   "emptyState": {
     "noResults": "Aucune séance trouvée",
